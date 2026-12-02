@@ -121,7 +121,7 @@ extension HanlinAppleHealthService {
                 guard let type = definition.type as? HKQuantityType else {
                     throw HanlinAppleHealthError.invalidRequest("units_apply_only_to_quantity_samples")
                 }
-                if unitID != .preferred && !(try type.is(compatibleWith: HanlinAppleHealthUnits.native(unitID))) {
+                if unitID != .preferred, !(try type.is(compatibleWith: HanlinAppleHealthUnits.native(unitID))) {
                     throw HanlinAppleHealthError.unsupportedUnit(unitID.rawValue)
                 }
             }

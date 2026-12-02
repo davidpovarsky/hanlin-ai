@@ -1,0 +1,72 @@
+{
+  "schema": "pro03.finite-products-custody-admission/1",
+  "state": "AUTHORIZED_CUSTODY_ONLY_CONDITIONAL_ON_FRESH_ADMISSION",
+  "integrationOwner": "/root",
+  "soleExecutor": "/root/native_readiness",
+  "issuedAtUTC": "2026-12-02T09:07:15.126267+00:00",
+  "latestNewStartUTC": "2026-12-02T09:37:15.126267+00:00",
+  "proposal": {
+    "path": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/app-readiness-a0d8f3b4ce55/same-path-sequential-proposal/PRESERVATION-AND-REUSE-PROPOSAL.json",
+    "bytes": 15938,
+    "sha256": "ccaa702f5d0c5bf4f04051105eb1f87f61559db41201f2c30c564811111b9397",
+    "manifestSHA256": "91294dc7cd21a20cf4c9bf11f77bb3eb406ac3c62aed0885c5c0abf1bdecbe1a"
+  },
+  "authorizationBasis": "User explicitly authorized full development/testing/integration with original acceptance gates. Non-destructive custody of our completed original Products is necessary before separately reviewed sequential reuse.",
+  "sourceProducts": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products",
+  "originalSource": {
+    "sha": "1eeee5528a1107b862daa79a899ca2faf826066b",
+    "tree": "ee66f0b61a4dbbaf82af092a03255cb3ddb957db",
+    "clean": true
+  },
+  "ownedNewWorkspace": "/Users/m1/builds/hanlin-pro03-mcp29-products-preservation-1eeee5528a11",
+  "allowedOperations": [
+    "read/hash full original Products and exact original source delta/metadata without editing",
+    "create one fixed5GiB metadata-preserving APFS image only in the named new workspace",
+    "original native ditto into the own mounted image and exact inventory verification",
+    "detach only own image/device identity returned by attach plist",
+    "unchanged original archive-object encrypted put and verified remote readback",
+    "retire only the first newly generated image after verified PUT/readback while all original Products remain unchanged",
+    "fresh original archive-object get to the distinct restore filename using actual sealed SHA256",
+    "read-only own restored-image mount and complete content/metadata/xattr/ACL/Mach-O verification against original",
+    "after verified freshrestore and detach/closed handles retire only the newly generated local restored image; retain all small evidence/custody receipts"
+  ],
+  "allowedTemporaryImagePaths": [
+    "/Users/m1/builds/hanlin-pro03-mcp29-products-preservation-1eeee5528a11/mcp29-original-products-1eeee5528a11.dmg",
+    "/Users/m1/builds/hanlin-pro03-mcp29-products-preservation-1eeee5528a11/restore/mcp29-original-products-1eeee5528a11.dmg"
+  ],
+  "limits": {
+    "ownPeakBytes": 5905580032,
+    "sharedMarginBytes": 10737418240,
+    "freshMinimumBytesBeforeActualPeers": 16642998272,
+    "actualAdditionalPeerRemainingMustBeIncluded": true,
+    "wholeFinitePhaseTimeoutSeconds": 1800,
+    "oneImageAtATime": true,
+    "automaticRetries": false,
+    "oldProductsAndSourceUntouched": true,
+    "noCredentialOrConfigurationBodies": true
+  },
+  "startConditions": [
+    "Complete and close the currently owned128MiB graph/description task first; no competing own phase",
+    "Publish this finite custody reservation to the existing central Asana queue",
+    "Recheck actual free space, live native/archiving processes, source/product identities and all current valid forward owner reservations",
+    "Acquire existing exact MCP29 workspace flock nonblocking; existing finished7447 lease and protected source remain verified; register only own finite new phase/pin using installed machinery",
+    "Use normalm1 UID501, the exact installed original archive helper and an owned TMPDIR; retain original trust/configuration/pins",
+    "If any current peer allocation changes or capacity fails, stop before mutation or stop only this exact own helper and retain truthful partial artifacts"
+  ],
+  "notAuthorized": [
+    "retire any of the originalfive Products leaves",
+    "change original source HEAD/index/refs/pins/config or advance to a0d8",
+    "delete any original Products/cache/source/evidence/archives/simulator or foreign path",
+    "package resolution/download/preparation or application build/enumeration/test",
+    "start a signed archive or TestFlight release",
+    "clear stale foreign leases or revoke future peer intent"
+  ],
+  "requiredHandback": [
+    "exact original/restored inventory and SHA/mode/mtime/birthtime/xattr/ACL/Mach-O joins",
+    "actual archive size/SHA, original helper put/get stdout/stderr/status and verified remote path",
+    "actual measured own peak/free-space chronology and any peer changes",
+    "original source/Products identities/content unchanged at end, all own mounts/devices detached",
+    "literal errors/partial attempts preserved; no success inferred from process exit alone",
+    "closed small evidence on Mac+Google and encrypted evidence custody; separate originalfive-leaf grant remains pending"
+  ]
+}

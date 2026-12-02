@@ -1,0 +1,542 @@
+{
+  "at": "2026-12-02T10:55:02.367442+00:00",
+  "branch": "pro03/maktabah-future-contract-20261202",
+  "commit": "8f24ccff34e1b7f9bb7a86d96bde7d23a1949f4a",
+  "executions": {
+    "appBuildsRun": 0,
+    "asanaWrite": false,
+    "installerRun": false,
+    "nativeTestsRun": 0,
+    "publicPush": false,
+    "resolverRun": false,
+    "sdkActivation": false,
+    "sourceControlsRun": 0
+  },
+  "mergeBase": "8783ab4f06063c5af03ad485af77f80a41fb1e13",
+  "normalNoFFMerge": true,
+  "objectJoinReceipt": {
+    "name": "OBJECT-JOIN.json",
+    "sha256": "66035e40cc19967c2bafa0c51e747faad808ae5a6c928b7c17b45641a09107c8"
+  },
+  "objectTransfer": {
+    "exitCode": 0,
+    "fetchHeadChanged": false,
+    "localOnly": true,
+    "persistentRemoteConfigOrAlternatesAdded": false,
+    "revision": "f4d45113c5d9de29f963b797bdbcb59ddf819ba9",
+    "source": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-full-sdk-next-20261202",
+    "sourceRefsChanged": false
+  },
+  "openGates": [
+    "Original full SDK/admission and public-import/App compilation remain open; old9bc/38d is unchanged.",
+    "Actual99 selected14 profile retains Kit968 and is not qualification of consumer Kit96.",
+    "Original scoped launch, opaque Open task, transfer and non-Swift engine lifetime remain upstream obligations; no cancellation/rollback claim.",
+    "Focused actual MiniApps/native UI and engine acceptance remains NOT_RUN."
+  ],
+  "originalOwnerStates": {
+    "groupedLibrary": {
+      "after": {
+        "alternates": {
+          "exists": true,
+          "sha256": "cd88e9344d818ec5c6f9594dcb00ae22bd8fda1a4e8c584bf76aae3f46388c72"
+        },
+        "branch": "otz/pro03-grouped-library-next-20261202",
+        "common": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-grouped-library-next-20261202/.git",
+        "config": {
+          "exists": true,
+          "sha256": "8570287c24af374cc9e20af99070c5799361aea02978be3462925e8c973cab38"
+        },
+        "fetchHead": {
+          "exists": false,
+          "sha256": null
+        },
+        "head": "8783ab4f06063c5af03ad485af77f80a41fb1e13",
+        "index": {
+          "exists": true,
+          "sha256": "49ddef06ea1b28f2d7c0e3f376868d4dbefbc735a94ec2722afc768bc963ac94"
+        },
+        "owner": "ubuntu",
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-grouped-library-next-20261202",
+        "refCount": 6,
+        "refsSHA256": "894a15e03b99caf46ac9d1a888690b3136054a81d5087291914cee030f23c1be",
+        "status": "",
+        "tree": "e6d89759b1f69fc2150fdd241a356a6ed9169736"
+      },
+      "before": {
+        "alternates": {
+          "exists": true,
+          "sha256": "cd88e9344d818ec5c6f9594dcb00ae22bd8fda1a4e8c584bf76aae3f46388c72"
+        },
+        "branch": "otz/pro03-grouped-library-next-20261202",
+        "common": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-grouped-library-next-20261202/.git",
+        "config": {
+          "exists": true,
+          "sha256": "8570287c24af374cc9e20af99070c5799361aea02978be3462925e8c973cab38"
+        },
+        "fetchHead": {
+          "exists": false,
+          "sha256": null
+        },
+        "head": "8783ab4f06063c5af03ad485af77f80a41fb1e13",
+        "index": {
+          "exists": true,
+          "sha256": "49ddef06ea1b28f2d7c0e3f376868d4dbefbc735a94ec2722afc768bc963ac94"
+        },
+        "owner": "ubuntu",
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-grouped-library-next-20261202",
+        "refCount": 6,
+        "refsSHA256": "5f2d82bcf3f390169a0560c1857924edd9999a24cb3c88b06a5e9151975a0dd9",
+        "status": "",
+        "tree": "e6d89759b1f69fc2150fdd241a356a6ed9169736"
+      },
+      "headWorktreeIndexUnchanged": true,
+      "onlySharedRefChange": "refs/heads/pro03/maktabah-future-contract-20261202"
+    },
+    "miniApps": {
+      "after": {
+        "alternates": {
+          "exists": true,
+          "sha256": "272694608ef9db6c346a6d2fa77269334aa06d473c708af26b23a11dbfecf26b"
+        },
+        "branch": "otz/pro03-miniapps-full-sdk-next-20261202",
+        "common": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-full-sdk-next-20261202/.git",
+        "config": {
+          "exists": true,
+          "sha256": "8c380b2af572fe3b50d194c72816ef1124b91903f5209193efe289ca37758cbd"
+        },
+        "fetchHead": {
+          "exists": true,
+          "sha256": "b6cdb861bc2ad2f1f9c902791b7407276162568015598f613947fa4f74c656e2"
+        },
+        "head": "f4d45113c5d9de29f963b797bdbcb59ddf819ba9",
+        "index": {
+          "exists": true,
+          "sha256": "c8c2e23376df0d6341f7002bef080e89448136ebaf9dba2ef6f2ce78a85a468b"
+        },
+        "owner": "ubuntu",
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-full-sdk-next-20261202",
+        "refCount": 6,
+        "refsSHA256": "f4eb0ee3b76f4358b9b25b75fe393ca10c0cf975fe98cd34017d7d19a19d5f35",
+        "status": "",
+        "tree": "9e26339a81027b0d2b57856d65b2fd5b18f197a2"
+      },
+      "before": {
+        "alternates": {
+          "exists": true,
+          "sha256": "272694608ef9db6c346a6d2fa77269334aa06d473c708af26b23a11dbfecf26b"
+        },
+        "branch": "otz/pro03-miniapps-full-sdk-next-20261202",
+        "common": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-full-sdk-next-20261202/.git",
+        "config": {
+          "exists": true,
+          "sha256": "8c380b2af572fe3b50d194c72816ef1124b91903f5209193efe289ca37758cbd"
+        },
+        "fetchHead": {
+          "exists": true,
+          "sha256": "b6cdb861bc2ad2f1f9c902791b7407276162568015598f613947fa4f74c656e2"
+        },
+        "head": "f4d45113c5d9de29f963b797bdbcb59ddf819ba9",
+        "index": {
+          "exists": true,
+          "sha256": "c8c2e23376df0d6341f7002bef080e89448136ebaf9dba2ef6f2ce78a85a468b"
+        },
+        "owner": "ubuntu",
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-full-sdk-next-20261202",
+        "refCount": 6,
+        "refsSHA256": "f4eb0ee3b76f4358b9b25b75fe393ca10c0cf975fe98cd34017d7d19a19d5f35",
+        "status": "",
+        "tree": "9e26339a81027b0d2b57856d65b2fd5b18f197a2"
+      },
+      "unchanged": true
+    }
+  },
+  "ownAfter": {
+    "alternates": {
+      "exists": true,
+      "sha256": "cd88e9344d818ec5c6f9594dcb00ae22bd8fda1a4e8c584bf76aae3f46388c72"
+    },
+    "branch": "pro03/maktabah-future-contract-20261202",
+    "common": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-grouped-library-next-20261202/.git",
+    "config": {
+      "exists": true,
+      "sha256": "8570287c24af374cc9e20af99070c5799361aea02978be3462925e8c973cab38"
+    },
+    "fetchHead": {
+      "exists": false,
+      "sha256": null
+    },
+    "head": "8f24ccff34e1b7f9bb7a86d96bde7d23a1949f4a",
+    "index": {
+      "exists": true,
+      "sha256": "9b41a2b88fae6c5a5af2fea63778de87eb11379a23adb7a62b367908220baaca"
+    },
+    "owner": "ubuntu",
+    "path": "/mnt/development/projects/agent-workspaces/maktabah-pro03-future-contract-20261202",
+    "refCount": 6,
+    "refsSHA256": "894a15e03b99caf46ac9d1a888690b3136054a81d5087291914cee030f23c1be",
+    "status": "",
+    "tree": "086eeebe458572148263cc69a50940082e691183"
+  },
+  "ownBefore": {
+    "alternates": {
+      "exists": true,
+      "sha256": "cd88e9344d818ec5c6f9594dcb00ae22bd8fda1a4e8c584bf76aae3f46388c72"
+    },
+    "branch": "pro03/maktabah-future-contract-20261202",
+    "common": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-grouped-library-next-20261202/.git",
+    "config": {
+      "exists": true,
+      "sha256": "8570287c24af374cc9e20af99070c5799361aea02978be3462925e8c973cab38"
+    },
+    "fetchHead": {
+      "exists": false,
+      "sha256": null
+    },
+    "head": "156d6d3edd23cd69fb71916b35e50d6416687181",
+    "index": {
+      "exists": true,
+      "sha256": "47fe036add0b19d598ff6da98221c03651b39f6d4a4d3a1a9387432205935844"
+    },
+    "owner": "ubuntu",
+    "path": "/mnt/development/projects/agent-workspaces/maktabah-pro03-future-contract-20261202",
+    "refCount": 6,
+    "refsSHA256": "5f2d82bcf3f390169a0560c1857924edd9999a24cb3c88b06a5e9151975a0dd9",
+    "status": "",
+    "tree": "ab987c47ae1ce37b937612a34f1272b40e61ba80"
+  },
+  "ownerIntake": {
+    "originalAcceptedSource": "b8681b461805fca8bc0efe41edbce7dd3c663384",
+    "originalNineBlobsExact": true,
+    "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-full-sdk-next-20261202/build/otz-pro03-miniapps-intake-20261202/attempt01/COMMIT.json",
+    "retainedCopy": "ORIGINAL-OWNER-COMMIT.json",
+    "sha256": "539c15ede2efab623180b3d4a06c9da1f546cca0d5aa09691b1de3d0751d8924"
+  },
+  "parents": [
+    "156d6d3edd23cd69fb71916b35e50d6416687181",
+    "f4d45113c5d9de29f963b797bdbcb59ddf819ba9"
+  ],
+  "protectedJoin": {
+    "allExactAcrossBaseBothParentsAndResult": true,
+    "count": 14,
+    "hanlinSDKGitlink": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+    "pbx": "Exact f4 postimage; only the admitted eight additive iOS registration lines relative to8783; no dependency/settings changes.",
+    "torahInspectorKit": "96c94e6d730516982fc51bbdaaf78a0a2ce46963",
+    "tuples": [
+      {
+        "mode": "160000",
+        "oid": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+        "path": "Vendor/HanlinSDK",
+        "type": "commit"
+      },
+      {
+        "bytes": 2450,
+        "mode": "100755",
+        "oid": "13e0283e18450fefd77f87532412f30be5a3124b",
+        "path": ".gitignore",
+        "sha256": "f61986067b91a1e1f25c16cd84b7633340daa66842e9e14f77030651e7849173",
+        "type": "blob"
+      },
+      {
+        "bytes": 245,
+        "mode": "100644",
+        "oid": "dbefe3a99b1c267817d7e95a8979554b08d8f9a8",
+        "path": ".gitmodules",
+        "sha256": "59c874c50c37cc6630a473c26ab2662d5381a55b1154d3f2ac0e904f6821f860",
+        "type": "blob"
+      },
+      {
+        "bytes": 6296,
+        "mode": "100644",
+        "oid": "f0be923e94f64678a82ad997499ffdb8b33e0560",
+        "path": "Package.swift",
+        "sha256": "e584f4b441c461706df52183098e816d5010dc547b6e4122b5f7af8adbce14f9",
+        "type": "blob"
+      },
+      {
+        "bytes": 5988,
+        "mode": "100644",
+        "oid": "bc5b157aab02f6101a81495a9efa7c904808587e",
+        "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "sha256": "403c6ca7b9b945cfa071959898cc7989e7b2f2b3e71a58879a0324b2069e6229",
+        "type": "blob"
+      },
+      {
+        "bytes": 368419,
+        "mode": "100644",
+        "oid": "2770267331eae487c4164d4197691bf70652f7c0",
+        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+        "sha256": "c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae",
+        "type": "blob"
+      },
+      {
+        "bytes": 7956,
+        "mode": "100644",
+        "oid": "1e856a8c0c501909b0acdedfea8f09fe41ed6cb0",
+        "path": "Scripts/CI/prepare_hanlin_source_composition.py",
+        "sha256": "fd0e85621c4a3f37b93dad92be6489f1af60a500e73f4882c8bba7e820fea0cb",
+        "type": "blob"
+      },
+      {
+        "bytes": 10834,
+        "mode": "100644",
+        "oid": "e3da7d15f1c44b0175787373d6f6835a08076804",
+        "path": "Scripts/CI/original_editor_hanlin_source_composition.py",
+        "sha256": "975abc1a7096651cb3a554189fdd625ebaae79ed74baa3600117a13b8aceade3",
+        "type": "blob"
+      },
+      {
+        "bytes": 15493,
+        "mode": "100644",
+        "oid": "a3fff96963f7a15083a53a189e71636b1a2e0a30",
+        "path": "Scripts/CI/original_editor_hanlin_equivalence.py",
+        "sha256": "fb4fc231001d29273fbd97635284a7e5112fc2d6c978d76106a5ac95fdfc71ca",
+        "type": "blob"
+      },
+      {
+        "bytes": 2368,
+        "mode": "100644",
+        "oid": "1fafea8253aec1e7b754bd46d81b3cc594a6049a",
+        "path": "Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json",
+        "sha256": "5b06638c30bfd99eb2dd455d6ca9a68b2ddcc6f0173613b7bc1090267c7c5ad5",
+        "type": "blob"
+      },
+      {
+        "bytes": 16095,
+        "mode": "100644",
+        "oid": "e078acf466ee8e97b9139a073adcb2129099068f",
+        "path": "Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json",
+        "sha256": "5c8b29fc0a91511aac8c2a7e49a30553f006df30f68d13126d9b72a07048bc69",
+        "type": "blob"
+      },
+      {
+        "bytes": 39373,
+        "mode": "100644",
+        "oid": "20055c4a39b3b7f7a49707a2cf2428cf6c9c9c52",
+        "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+        "sha256": "06176aaa7998b6a827c1ed0881671d6a940dcb244f817b7e81326084ff4b7300",
+        "type": "blob"
+      },
+      {
+        "bytes": 17462,
+        "mode": "100644",
+        "oid": "5d7fa6c9ab663476b8714e66017276ba1f15a95a",
+        "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+        "sha256": "22e1d816a0fbbf8b54742ab699b6c13df3f5582e009f22427dcd3ed07d5a16ea",
+        "type": "blob"
+      },
+      {
+        "bytes": 114294,
+        "mode": "100644",
+        "oid": "db39c0fa2d5435d3b923d18ac65aabcd90c2a531",
+        "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+        "sha256": "93f5f24a7e3da04ed20cd01476f281dc5cab451e67774b28ed92e2339a009efd",
+        "type": "blob"
+      }
+    ]
+  },
+  "publicStatus": "Neither local integration nor original f4 source was published by this unit.",
+  "recovery": "Keep both immutable parents. Any later reversal is a separately authorized operation on the owned integration branch; no owner checkout reset.",
+  "repository": "https://github.com/davidpovarsky/Maktabah.git",
+  "schemaVersion": 1,
+  "semanticResolution": false,
+  "sourceJoin": {
+    "allEntriesCompared": 21637,
+    "allOtherEntryCount": 21621,
+    "donorPathCount": 11,
+    "everyBlobAndModeEqualsExactSelectedParent": true,
+    "everyOtherEntryEqualsBothParentsAndBase": true,
+    "paths": [
+      {
+        "bytes": 190781,
+        "mode": "100644",
+        "oid": "9fd3fb4275405d47345c4e38eb1510d81339726c",
+        "path": "Scripts/CI/hanlin-application-source.inputs.json",
+        "selectedFrom": "156d6d3edd23cd69fb71916b35e50d6416687181",
+        "sha256": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
+        "type": "blob"
+      },
+      {
+        "bytes": 33926,
+        "mode": "100644",
+        "oid": "760cecebff860257f216afebeb8f70fea8f3c323",
+        "path": "Scripts/CI/hanlin_application_source.py",
+        "selectedFrom": "156d6d3edd23cd69fb71916b35e50d6416687181",
+        "sha256": "23214f3c2d36e52d3ef10780f89bb6c017bc20ac6dfb49c28da354dc5289da52",
+        "type": "blob"
+      },
+      {
+        "bytes": 5427,
+        "mode": "100644",
+        "oid": "f3864092dadd8214ff43b1a3a909cfb9cec0f925",
+        "path": "Scripts/CI/prepare-hanlin-sdk.py",
+        "selectedFrom": "156d6d3edd23cd69fb71916b35e50d6416687181",
+        "sha256": "fc445d744f3b085fd87c5c998bed2440c6f5b8f02947a8d00508e98016dd79b2",
+        "type": "blob"
+      },
+      {
+        "bytes": 29034,
+        "mode": "100644",
+        "oid": "5dc43358a67221189f24ed92c6a3a1a174888bdc",
+        "path": "Scripts/CI/test_hanlin_application_source.py",
+        "selectedFrom": "156d6d3edd23cd69fb71916b35e50d6416687181",
+        "sha256": "478207a352940cfc26932ea7fd23a8c23927f420ae982c52e02e98b012ad55c9",
+        "type": "blob"
+      },
+      {
+        "bytes": 20852,
+        "mode": "100644",
+        "oid": "a65a0ba2cb5cf5d5273321c86b509c85dac9cd33",
+        "path": "docs/pro02/HANLIN_APPLICATION_SOURCE_CONTRACT.md",
+        "selectedFrom": "156d6d3edd23cd69fb71916b35e50d6416687181",
+        "sha256": "14cc81744a6b6080c3046d6e13c4c4f8ab4bf89dd84a19ab63a2718d88493c08",
+        "type": "blob"
+      },
+      {
+        "bytes": 795665,
+        "mode": "100644",
+        "oid": "a33eb11b087efc655ae35bf274b674577d319e20",
+        "path": "Maktabah.xcodeproj/project.pbxproj",
+        "selectedFrom": "f4d45113c5d9de29f963b797bdbcb59ddf819ba9",
+        "sha256": "67f3f88473b41e8a075d9337312a5c1bcb5542a2a3322656b8c41383a5c58146",
+        "type": "blob"
+      },
+      {
+        "bytes": 69894,
+        "mode": "100644",
+        "oid": "555dc8ed95e57b6983954b9501a8cba0768a6a02",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+        "selectedFrom": "f4d45113c5d9de29f963b797bdbcb59ddf819ba9",
+        "sha256": "2cce0645816caba56579d77b4fddd6c3e44685f170f0cdc0a66c952ff7e06bd1",
+        "type": "blob"
+      },
+      {
+        "bytes": 32208,
+        "mode": "100644",
+        "oid": "689681a84a0d43cd555f923c94974338fbdcb242",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+        "selectedFrom": "f4d45113c5d9de29f963b797bdbcb59ddf819ba9",
+        "sha256": "d01d81e2be2c051e6af1b5b2f9f5e1743313d58e169b7c09b9068332d52a0fc0",
+        "type": "blob"
+      },
+      {
+        "bytes": 4735,
+        "mode": "100644",
+        "oid": "cacfd25977ab3bcd1d9e2de060427d3f0434d1ea",
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogSession.swift",
+        "selectedFrom": "f4d45113c5d9de29f963b797bdbcb59ddf819ba9",
+        "sha256": "fcc8809c947a892295d5bedf85c2206ebb7cb53e5eb909c1a0b56b8a30be39e0",
+        "type": "blob"
+      },
+      {
+        "bytes": 1677,
+        "mode": "100644",
+        "oid": "745d65040521d1a4c066424a7bfc8cadbef3d25d",
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogView.swift",
+        "selectedFrom": "f4d45113c5d9de29f963b797bdbcb59ddf819ba9",
+        "sha256": "20c99b318e86fe17e298dab32b3717247f9fe37c7c5cf559d2ae67b5cb0ae12a",
+        "type": "blob"
+      },
+      {
+        "bytes": 3627,
+        "mode": "100644",
+        "oid": "13a009f248a65c53f5cfbd9d637c54c395f52576",
+        "path": "docs/hq-integration/20261202-pro03-miniapps-native-catalog/API-PROVENANCE.json",
+        "selectedFrom": "f4d45113c5d9de29f963b797bdbcb59ddf819ba9",
+        "sha256": "c51cd3b27d31d54a2e3c0b310d488210cd129d62c18e123027e5dfd3f09bc6be",
+        "type": "blob"
+      },
+      {
+        "bytes": 10074,
+        "mode": "100644",
+        "oid": "16e854a1c7119f5f9c97b6fe65d0ec76e0bb688c",
+        "path": "docs/hq-integration/20261202-pro03-miniapps-native-catalog/HANDOFF.md",
+        "selectedFrom": "f4d45113c5d9de29f963b797bdbcb59ddf819ba9",
+        "sha256": "2204174e7cd9df65eb0a6640fb468b035c72163d2dab68105512590e1f01bced",
+        "type": "blob"
+      },
+      {
+        "bytes": 3486,
+        "mode": "100644",
+        "oid": "f666ee32b7f28fc23d30eecdd3c02f4c79bfb7fe",
+        "path": "docs/hq-integration/20261202-pro03-miniapps-native-catalog/INDEPENDENT-REVIEW.json",
+        "selectedFrom": "f4d45113c5d9de29f963b797bdbcb59ddf819ba9",
+        "sha256": "a15503a15533e5c793fd8e23582abaed6063e1e568c3978c66a084b7e83b3529",
+        "type": "blob"
+      },
+      {
+        "bytes": 6028,
+        "mode": "100644",
+        "oid": "d02718d4b6ef0173368b7bc74a65bae5fce80094",
+        "path": "docs/hq-integration/20261202-pro03-miniapps-native-catalog/NATIVE-ACCEPTANCE.md",
+        "selectedFrom": "f4d45113c5d9de29f963b797bdbcb59ddf819ba9",
+        "sha256": "3e60af77a4c45b539cc17aef543db4db37f1a2e56305ffcf4605c3d344b94017",
+        "type": "blob"
+      },
+      {
+        "bytes": 4294,
+        "mode": "100644",
+        "oid": "ab20e00fb38e1cc8a3f0218c0cd7c65f07b9e564",
+        "path": "docs/hq-integration/20261202-pro03-miniapps-native-catalog/ROOT-INTEGRATION.md",
+        "selectedFrom": "f4d45113c5d9de29f963b797bdbcb59ddf819ba9",
+        "sha256": "29a4b341cf7e95de036243c187433ace7af4d5e41ee76fb1ab7f8e2381792d6f",
+        "type": "blob"
+      },
+      {
+        "bytes": 1833,
+        "mode": "100644",
+        "oid": "1301cfbbd4d528ec9a0a3c6a19dcd78c0e959c9d",
+        "path": "docs/hq-integration/20261202-pro03-miniapps-native-catalog/SOURCE.json",
+        "selectedFrom": "f4d45113c5d9de29f963b797bdbcb59ddf819ba9",
+        "sha256": "0d921e0a7812c04aca787bbcf0299ce4063532b772463e942607a175464a6102",
+        "type": "blob"
+      }
+    ],
+    "publicContractPathCount": 5,
+    "unionPathCount": 16
+  },
+  "sparseCheckout": {
+    "allFiveContractPathsCommittedButUnmaterialized": true,
+    "claim": "Git source composition only; no installer or runtime acceptance.",
+    "correctionReceipt": {
+      "bytes": 2835,
+      "name": "SPARSE-GUARD-CORRECTION.json",
+      "path": "/mnt/development/projects/evidence/maktabah-future-contract-integration-20261202/gateway-156d-f4d45113/SPARSE-GUARD-CORRECTION.json",
+      "sha256": "58e7e3fafeb16ecae44534895247ca5a145983fea86aceb4570bff6671ba1c77"
+    },
+    "omittedCommittedPaths": [
+      "Scripts/CI/hanlin-application-source.inputs.json",
+      "Scripts/CI/hanlin_application_source.py",
+      "Scripts/CI/prepare-hanlin-sdk.py",
+      "Scripts/CI/test_hanlin_application_source.py",
+      "docs/pro02/HANLIN_APPLICATION_SOURCE_CONTRACT.md",
+      "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+      "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogSession.swift",
+      "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogView.swift",
+      "docs/hq-integration/20261202-pro03-miniapps-native-catalog/API-PROVENANCE.json",
+      "docs/hq-integration/20261202-pro03-miniapps-native-catalog/HANDOFF.md",
+      "docs/hq-integration/20261202-pro03-miniapps-native-catalog/INDEPENDENT-REVIEW.json",
+      "docs/hq-integration/20261202-pro03-miniapps-native-catalog/NATIVE-ACCEPTANCE.md",
+      "docs/hq-integration/20261202-pro03-miniapps-native-catalog/ROOT-INTEGRATION.md",
+      "docs/hq-integration/20261202-pro03-miniapps-native-catalog/SOURCE.json"
+    ],
+    "presentExactPaths": [
+      "Maktabah.xcodeproj/project.pbxproj"
+    ],
+    "state": {
+      "config": {
+        "exists": true,
+        "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13"
+      },
+      "patterns": {
+        "exists": true,
+        "sha256": "92c0fc0f8bbd9ede5f2608deae349f96d8a567755d57e2f2476f1db777d2c02f"
+      }
+    },
+    "unchanged": true
+  },
+  "status": "LOCAL_INACTIVE_SOURCE_COMPOSITION_COMPLETE",
+  "tree": "086eeebe458572148263cc69a50940082e691183",
+  "worktree": "/mnt/development/projects/agent-workspaces/maktabah-pro03-future-contract-20261202",
+  "worktreeClean": true
+}

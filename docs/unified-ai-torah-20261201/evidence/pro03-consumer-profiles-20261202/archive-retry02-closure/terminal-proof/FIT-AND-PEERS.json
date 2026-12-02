@@ -1,0 +1,112 @@
+{
+  "at": "2026-12-02T09:29:03.104219+00:00",
+  "actualFreeBytes": 14205431808,
+  "liveObservedNativeOrArchiveProcesses": [
+    {
+      "pid": 37583,
+      "ppid": 1,
+      "pgid": 37583,
+      "started": "Wed Dec 2 10:18:18 2026",
+      "command": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/lorvex-rich-native-20261129/full28-c76522e8-owner-ssh-prepared-v4/full28-owner-ssh-tracker.py ipad-he"
+    },
+    {
+      "pid": 37584,
+      "ppid": 37583,
+      "pgid": 37584,
+      "started": "Wed Dec 2 10:18:18 2026",
+      "command": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/lorvex-rich-native-20261129/supervise-native-rich-ui-serial-triplet-first-retained-events-c76522e8-v4.py --profile ipad-he --attempt v4"
+    },
+    {
+      "pid": 37610,
+      "ppid": 37584,
+      "pgid": 37610,
+      "started": "Wed Dec 2 10:18:28 2026",
+      "command": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/lorvex-rich-native-20261129/run-native-rich-ui-serial-triplet-first-retained-events-630c3532-v2.py --source-sha c76522e8dc497be714ad67a4c3ab91277e60d88d --build-receipt /Users/m1/builds/lorvex-rich-native-20261129/native-build-c76522e8-v1/build-receipt.json --output /Users/m1/builds/lorvex-rich-native-20261129/native-ui-c76522e8-ipad-he-triplet-first-events-v4 --cases ipad-he --mode profile"
+    },
+    {
+      "pid": 40975,
+      "ppid": 37610,
+      "pgid": 40975,
+      "started": "Wed Dec 2 10:28:09 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/builds/lorvex-rich-native-20261129/DerivedData/Build/Products/LorvexMobileUITests_iphonesimulator27.0-arm64.workspace-he-native-ui-c76522e8-ipad-he-triplet-first-events-v4.xctestrun -destination platform=iOS Simulator,id=D25DCACB-0026-4160-AC2A-E8328E71B861 -destination-timeout 90 -jobs 2 -parallel-testing-enabled NO -collect-test-diagnostics never -testLanguage he -testRegion IL -resultBundlePath /Users/m1/builds/lorvex-rich-native-20261129/native-ui-c76522e8-ipad-he-triplet-first-events-v4/ipad-he/matrix/result.xcresult -only-testing:LorvexMobileUITests/TaskMatrixIntegrationTests/testMatrixCanonicalEditsAndCancellationSurviveRelaunch test-without-building"
+    }
+  ],
+  "nonfinishedLeaseRecords": [
+    {
+      "state": "running",
+      "pid": 81265,
+      "child_pid": 81267,
+      "started": "2026-12-02T03:15:32.224606+00:00",
+      "workspace": "/Users/m1/builds/itorah-actions-bdec0fe-20261202",
+      "project": "iTorahShortcutsKit",
+      "profile": "actions-ios27-debug",
+      "estimate_incremental_bytes": 2147483648,
+      "remaining_growth_bytes": null
+    }
+  ],
+  "queue": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/BUILD-QUEUE.md",
+      "bytes": 83063,
+      "sha256": "4515890bf7d0e852fbdd35b07afb1efc1116108e077841b7ad80254d42ebb91b",
+      "localRelativePath": "terminal-proof/queue/0-BUILD-QUEUE.md"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/PRO-03/bft11-a674-root-execution-admission-v2-20261202/EXECUTION-ADMISSION.json",
+      "bytes": 8994,
+      "sha256": "b9b7d13c23fcb1639e84a4a81a15fce3dff4aec302b5c865c4aa0c80b0e22832",
+      "localRelativePath": "terminal-proof/queue/1-EXECUTION-ADMISSION.json"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/otz-pro-coordination-20261201/OTZ-PRO-03-STATUS.json",
+      "bytes": 103513,
+      "sha256": "51cf50b5f0d8cdd62a12a92e38eac73b1aef39bb17e43ed69da799e5a235ad39",
+      "localRelativePath": "terminal-proof/queue/2-OTZ-PRO-03-STATUS.json"
+    }
+  ],
+  "privateOTZPreservationCurrentRecordedState": {
+    "admission_free_bytes": 15401349120,
+    "archive": {
+      "bytes": 217108480,
+      "raw_private_remains_mac": true,
+      "sha256": "7d380b492942849bb0e5662b52fcef4d037ba029916e92610d283926d8cd12a0"
+    },
+    "elapsed_seconds": 5.348,
+    "exit": 1,
+    "failure": "Original bsdtar failed to set file flags: Operation not permitted for probe copies of /Applications, /Library/Frameworks and /usr/local.",
+    "final_free_bytes": 14953484288,
+    "finished_at": "2026-12-02T08:22:09.988466+00:00",
+    "installation_permitted": false,
+    "installer_registration_or_workflow_runs": 0,
+    "job": "job_f9dcd6411fbb",
+    "native_private_restore_verified": false,
+    "original_cli_invocations": 1,
+    "original_maintenance_locks_released": true,
+    "owner_request_story": "1221086141682482",
+    "post_restore_inventory_reached": false,
+    "private_archive_and_partial_probe_retained": true,
+    "required_bytes": 13639200582,
+    "resource_reservation_closed": true,
+    "restore_comparator_reached": false,
+    "root_read_original_contract_sha256": "1d3c6387f2532832132ad61c8282198592b81f1cb5bc580cf85dfdc2ecdc5c1a",
+    "sanitized_archive_sha256": "a6fcb130f690ed6a2f08918300ca866be193675c0698de75b1336b47c1660ca7",
+    "sanitized_custody_sha256": "a8a04f7faa65e047a13475456f2af0ebf364f79d1ea3c3febf8aafce44f4aeb6",
+    "sanitized_handoff_sha256": "c22cbbc4c8824f70216f38ec9cbb0ad03a0c2aedc4fe5b16db5dc1cdf17de809",
+    "source_changes_or_retries": 0,
+    "started_at": "2026-12-02T08:22:04.640057+00:00",
+    "status": "FAILED_LOCAL_PROBE_RETAINED"
+  },
+  "privateOTZClosedInterpretation": "resource_reservation_closed applies only to this exact private_backup phase; it does not release any other OTZ future phase, delete retained data or close a foreign managed lease.",
+  "originalPreparationGrant": {
+    "sha256": "b9b7d13c23fcb1639e84a4a81a15fce3dff4aec302b5c865c4aa0c80b0e22832",
+    "expiresAtUTC": "2026-12-02T09:36:16.798418+00:00",
+    "reservedGrowthBytes": 1073741824
+  },
+  "custodyBaseRequiredBytes": 16642998272,
+  "fitsBeforePeers": false,
+  "appForecastUnchangedBytes": 8589934592,
+  "sharedMarginUnchangedBytes": 10737418240,
+  "ProductsCustody": "NOT_STARTED",
+  "proposedCustodyWorkspaceExists": false,
+  "noPeerGrantMutation": true
+}

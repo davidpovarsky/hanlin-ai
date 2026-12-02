@@ -4,6 +4,7 @@ import SwiftUI
 import HanlinPresentationKit
 
 public struct HanlinSourcesButton: View {
+    @Environment(\.hanlinChatAppearance) private var appearance
     public let sources: [HanlinSourceReference]
     public let title: String
     public let action: @MainActor () -> Void
@@ -15,8 +16,8 @@ public struct HanlinSourcesButton: View {
             Button(action: action) {
                 HStack(spacing: 6) {
                     ForEach(Array(sources.prefix(3))) { source in HanlinSourceIcon(url: source.iconURL) }
-                    Text(title).font(HanlinTypography.caption.weight(.medium))
-                    Text("\(sources.count)", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption.monospacedDigit()).foregroundStyle(.secondary)
+                    Text(title).font(appearance.sourceFont ?? HanlinTypography.caption.weight(.medium))
+                    Text("\(sources.count)", bundle: HanlinLocalization.bundle).font(appearance.metadataFont ?? HanlinTypography.caption.monospacedDigit()).foregroundStyle(.secondary)
                 }.padding(.horizontal, 10).padding(.vertical, 7)
                     .background(.quaternary, in: Capsule())
             }.buttonStyle(.plain).accessibilityIdentifier("hanlin-all-sources")
@@ -26,6 +27,7 @@ public struct HanlinSourcesButton: View {
 
 public struct HanlinSourcesList: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.hanlinChatAppearance) private var appearance
     public let sources: [HanlinSourceReference]
     public let title: String
     public let open: @MainActor (HanlinSourceReference) -> Void
@@ -39,6 +41,9 @@ public struct HanlinSourcesList: View {
                     HStack(spacing: 12) {
                         HanlinSourceIcon(url: source.iconURL)
                         Text(source.title).foregroundStyle(.primary).multilineTextAlignment(.leading)
+                            .transformEnvironment(\.font) { font in
+                                if let sourceFont = appearance.sourceFont { font = sourceFont }
+                            }
                     }.padding(.vertical, 4)
                 }.buttonStyle(.plain)
                     .listRowBackground(Color.clear)

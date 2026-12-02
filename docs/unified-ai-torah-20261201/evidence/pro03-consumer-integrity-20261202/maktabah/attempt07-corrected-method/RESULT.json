@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python3",
+    "Scripts/CI/test_hanlin_application_source.py",
+    "ApplicationSourceTests.test_forged_native_support_receipt_is_rejected"
+  ],
+  "cwd": "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202",
+  "exitCode": 0,
+  "durationSeconds": 1.6354055599949788,
+  "at": "2026-12-02T09:49:15.303439+00:00",
+  "source": {
+    "Scripts/CI/prepare-hanlin-sdk.py": "fc445d744f3b085fd87c5c998bed2440c6f5b8f02947a8d00508e98016dd79b2",
+    "Scripts/CI/hanlin_application_source.py": "23214f3c2d36e52d3ef10780f89bb6c017bc20ac6dfb49c28da354dc5289da52",
+    "Scripts/CI/test_hanlin_application_source.py": "478207a352940cfc26932ea7fd23a8c23927f420ae982c52e02e98b012ad55c9",
+    "Scripts/CI/hanlin-application-source.inputs.json": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422"
+  },
+  "stderrSHA256": "c09da4f363e1decb93587d5234b7b0eddd74c9697bc4d30ee7f438f4ce8f3eda",
+  "scope": "Only the one corrected fixture method; original production/shared fixture/other31 methods unchanged; no installer/native"
+}

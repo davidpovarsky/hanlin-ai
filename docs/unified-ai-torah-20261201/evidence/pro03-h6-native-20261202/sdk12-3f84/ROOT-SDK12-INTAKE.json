@@ -1,0 +1,97 @@
+{
+  "state": "ROOT_VERIFIED_SDK12_NATIVE_PASS",
+  "at": "2026-12-02T06:38:54.782566+00:00",
+  "sourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "sourceTree": "d8bf501b079ddb1e3ccdcdbdb4dfa0ab872de1b2",
+  "methodCount": 12,
+  "executedCases": 18,
+  "failed": 0,
+  "skipped": 0,
+  "sourceFilesVerifiedAgainstGit": 737,
+  "payloadsVerified": 25,
+  "rawLogSHA256": "cfd6c56fa61913b10b8f8c949a109495097d436ed24402fd7b41117ffc69646b",
+  "auditSHA256": "b67b677ce2920e9212e64100f3fe28077be0c41df85c75b89198a75c10c94867",
+  "exactPassRecords": [
+    {
+      "method": "modelSelectionRefusesAnOriginalProducerUntilItHasDrained",
+      "cases": 1,
+      "seconds": 0.049
+    },
+    {
+      "method": "stoppingAfterTerminalObservationKeepsOneCompletionAndOriginalWriter",
+      "cases": 1,
+      "seconds": 0.068
+    },
+    {
+      "method": "retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord",
+      "cases": 2,
+      "seconds": 0.069
+    },
+    {
+      "method": "retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite",
+      "cases": 6,
+      "seconds": 0.074
+    },
+    {
+      "method": "cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay",
+      "cases": 1,
+      "seconds": 0.075
+    },
+    {
+      "method": "originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt",
+      "cases": 1,
+      "seconds": 0.093
+    },
+    {
+      "method": "cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns",
+      "cases": 1,
+      "seconds": 0.12
+    },
+    {
+      "method": "uncooperativeProviderKeepsNoAuthorityAfterDeadline",
+      "cases": 1,
+      "seconds": 1.005
+    },
+    {
+      "method": "deadlineIncludesPreparationWithoutInventingItsCompletion",
+      "cases": 1,
+      "seconds": 1.008
+    },
+    {
+      "method": "primaryDeadlineCancelsTheProviderAndRejectsItsLateTool",
+      "cases": 1,
+      "seconds": 1.018
+    },
+    {
+      "method": "deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays",
+      "cases": 1,
+      "seconds": 1.027
+    },
+    {
+      "method": "completingARunCancelsItsDeadlineBeforeTheNextRun",
+      "cases": 1,
+      "seconds": 1.298
+    }
+  ],
+  "nativePhases": [
+    {
+      "label": "SDK12-discovery",
+      "exitCode": 0,
+      "elapsedSeconds": 173.447,
+      "startedAt": "2026-12-02T06:21:33.177043+00:00",
+      "finishedAt": "2026-12-02T06:24:26.623951+00:00"
+    },
+    {
+      "label": "SDK12-tests",
+      "exitCode": 0,
+      "elapsedSeconds": 3.123,
+      "startedAt": "2026-12-02T06:24:27.458813+00:00",
+      "finishedAt": "2026-12-02T06:24:30.581978+00:00"
+    }
+  ],
+  "xunitExists": false,
+  "collectorFailureRetained": true,
+  "currentProgramSource": "5410256f88b68ee61a4015b3dd7c0a571a952c48",
+  "fourComponentTreesIdenticalToCurrentProgram": true,
+  "qualification": "Exactly12methods/18cases on native macOS arm64, using raw SwiftTesting method/suite result. Not iOS/app/physical/full-SDK/release acceptance."
+}

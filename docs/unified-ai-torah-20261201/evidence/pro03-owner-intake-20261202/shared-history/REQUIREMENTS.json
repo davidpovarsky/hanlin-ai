@@ -1,0 +1,263 @@
+{
+  "auditOwner": "/root/requirements",
+  "createdAtUTC": "2026-12-02T07:22:45.391594+00:00",
+  "externalInputs": [
+    "verified common principal/account/workspace mapping",
+    "entitled conversation-only directory and common installed profiles",
+    "trusted application registry",
+    "trusted source-navigation mapping"
+  ],
+  "integrationOwner": "/root",
+  "limitations": [
+    "Configuration alone does not close the four source obligations.",
+    "No source implementation, app execution, physical cross-app/AppGroup acceptance or release acceptance was performed by this audit."
+  ],
+  "nativeExecution": false,
+  "obligations": [
+    {
+      "id": "shared-renderer",
+      "paths": [
+        "AI_HLY/Downstream/SharedConversations/HanlinSharedHistoryInstallation.swift",
+        "AI_HLY/Downstream/SDK/HanlinConversationView.swift",
+        "AI_HLY/ChatView.swift",
+        "AI_HLY/Downstream/SDK/HanlinConversationController.swift"
+      ],
+      "proof": [
+        "HanlinSharedHistoryInstallation requires an injected conversationView callback.",
+        "HanlinResolvedConversationView queries local ChatRecords and mounts ChatView only for exactly one row.",
+        "HanlinConversationController initializes from application.record and local messages."
+      ],
+      "required": "Original shared-store-backed transcript/presentation adapter preserving rich content, source/attachment provenance and canonical UUID without a writable ChatRecords clone.",
+      "status": "SOURCE_MISSING"
+    },
+    {
+      "id": "shared-writer-and-store-selection",
+      "paths": [
+        "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+        "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift",
+        "AI_HLY/Downstream/ChatCore/HanlinAppConversationStore.swift",
+        "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedExecutionConversationStore.swift",
+        "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSQLiteConversationStore.swift"
+      ],
+      "proof": [
+        "HanlinAppAgentSessionOwner.prepareRun constructs HanlinAppConversationStore and passes that store to the original Session.",
+        "The hostServices hook can replace host services but cannot select another store.",
+        "HanlinAppHostIntegration retains a concrete HanlinAppConversationStore.",
+        "HanlinSharedExecutionConversationStore delegates only execution-record load/save/delete, not shared transcript append."
+      ],
+      "required": "Explicit original store selection and original transcript writer integration with existing appendMessages/CAS and namespace-owned execution records.",
+      "status": "SOURCE_MISSING"
+    },
+    {
+      "id": "receiving-session-factory-and-mount",
+      "paths": [
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+        "AI_HLY/Downstream/SharedConversations/HanlinSharedHistoryInstallation.swift",
+        "AI_HLY/Downstream/SDK/HanlinAssistantServices.swift",
+        "AI_HLY/Downstream/SDK/HanlinAssistantConversationHost.swift",
+        "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
+        "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift"
+      ],
+      "proof": [
+        "HanlinSharedHistoryInstallationFactory accepts the actual scene UUID.",
+        "AI_HLY.swift invokes the original context-only HanlinApplicationScene initializer, which sets sharedConversations nil.",
+        "No production construction of HanlinSharedHistoryInstallation or shared execution-store installation was found."
+      ],
+      "required": "Fresh authenticated receiving-scene Host/Session and same-lease store assembly, original renderer callback and real main mount. The original assistant facade/model factory and retained drain are already present and are not missing prerequisites.",
+      "status": "SOURCE_ASSEMBLY_MISSING"
+    },
+    {
+      "id": "durable-original-writer-cutover",
+      "paths": [
+        "AI_HLY/Downstream/SharedConversations/HanlinLegacyConversationExport.swift",
+        "AI_HLY/Downstream/SharedConversations/HanlinSharedHistoryInstallation.swift",
+        "AI_HLY/Downstream/ChatCore/HanlinConversationRunLease.swift",
+        "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+        "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+        "AI_HLY/Model/ChatRecords.swift"
+      ],
+      "proof": [
+        "exportSharedConversation/importAndVerify provide immutable export and verified canonical readback, not original-writer retirement.",
+        "HanlinConversationRunLease is process-local static state, not a restart-safe migration fence.",
+        "updateMigratedConversationIDs retires only UI projection and explicitly does not perform cutover.",
+        "Current invalidateAndDrain joins original producer, tools, cancellation and persistence tails and refuses unresolved effects; this is a reusable primitive, not durable migration orchestration."
+      ],
+      "required": "Define recovery/rollback at each boundary and prevent legacy admission after relaunch. UI retirement or nonthrowing invalidation alone cannot prove the switch.",
+      "requiredSequence": [
+        "stop original write admission",
+        "join all captured original writers and propagate drain failures",
+        "save clean original data",
+        "persist restart-safe old-writer fence",
+        "export and import",
+        "verify canonical readback",
+        "switch original writer",
+        "publish migrated UUIDs"
+      ],
+      "status": "SOURCE_MISSING"
+    }
+  ],
+  "ownership": {
+    "canonicalCutoverIntake": "Original Hanlin PRO-03 task1221080523101007",
+    "contract": "Record one exclusive writer for each touched path and explicit transfer for any spanning patch; no second original-P01 author on existing UnifiedP1 presentation paths.",
+    "originalSessionHostProfileLifetime": "Original Hanlin PRO-02 via task1220542419128390",
+    "programIntegration": "Unified PRO-03 /root",
+    "sharedHistoryAndAllocatedPresentation": "Unified P1 conv-c54c8f9f484d425ea92905a1f8a52690"
+  },
+  "ownershipLedger": {
+    "bytes": 95379,
+    "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/OWNERSHIP.md",
+    "sha256": "e102c9b8c50531cb1c9531d3aa8a8887a35255562fda09777c302b7842b38da9",
+    "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/OWNERSHIP-snapshot.md"
+  },
+  "p1": {
+    "localCommit": "fa8130db724666b259daaa0b27345af237a46141",
+    "publicCommit": "390234db11e1be15b8e0bd65649bd40b7e798c07",
+    "soleExecutionConversation": "conv-c54c8f9f484d425ea92905a1f8a52690",
+    "tree": "a6f94ca132d0c98dfe377fe873188aa026f56c36"
+  },
+  "parentReportedRoutingComments": [
+    "1221083939156181",
+    "1221083939213670",
+    "1221083743822998"
+  ],
+  "requiredHandoffFields": [
+    "immutable base/result SHA and exact owned paths",
+    "original renderer API bound to same store/access/canonical UUID",
+    "original store selection and transcript-vs-execution-record responsibilities",
+    "fresh receiving-scene Host/Session replacement and drain contract",
+    "durable fence/recovery/readback/switch contract",
+    "preserved original callables/CAS/namespaces/UUID/assertions",
+    "new/affected selectors marked NOT_RUN until admitted",
+    "actual trusted runtime configuration separately identified"
+  ],
+  "schema": "hanlin-shared-history-source-obligations-v1",
+  "source": {
+    "commit": "9018d5dbee4b91debd4665e694b3baf971819a5e",
+    "tree": "75c94dc8dcb8ae57c82e24532ed9dc231b06ccef"
+  },
+  "sourceEdits": false,
+  "sourceInventory": {
+    "AI_HLY/AI_HLY.swift": {
+      "bytes": 1057,
+      "sha256": "68e1f6a51fdc9bf9a313c5fea760085844d3980fd54a937075b2e3ca42879bd7",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/AI_HLY.swift"
+    },
+    "AI_HLY/ChatView.swift": {
+      "bytes": 143443,
+      "sha256": "0bbe7b060782dc46dfd46cbfe0b42c93f09bce50ad6ab15b01c11670869982d9",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/ChatView.swift"
+    },
+    "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift": {
+      "bytes": 80182,
+      "sha256": "186dace36013e2351380d3e827a8bd97db56929fd47013b3acb2421ae19855c0",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift"
+    },
+    "AI_HLY/Downstream/ChatCore/HanlinAppConversationStore.swift": {
+      "bytes": 15452,
+      "sha256": "7f69bf2c11845deb33efc0db30bb8bebfc3599912d3425e142a5e51055c8da55",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/Downstream/ChatCore/HanlinAppConversationStore.swift"
+    },
+    "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift": {
+      "bytes": 9437,
+      "sha256": "029db30179906447fc10e591485d484f9a1b7a462613fada5dccd0a8391ffce3",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift"
+    },
+    "AI_HLY/Downstream/ChatCore/HanlinConversationRunLease.swift": {
+      "bytes": 4704,
+      "sha256": "fa9e8767c99112fcb5f46aec8053bd8dec34d728e506247fd48800347ceaf235",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/Downstream/ChatCore/HanlinConversationRunLease.swift"
+    },
+    "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift": {
+      "bytes": 12769,
+      "sha256": "e7e84d620d979ea4969e9045ccaeea2da34f875f5025b1c082da44bb35ea4539",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift"
+    },
+    "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift": {
+      "bytes": 5396,
+      "sha256": "f1ed6b71087b7b7c4fd7711b866f31dc1d528f68efafa2f70a990ed9135af7b2",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/Downstream/SDK/HanlinApplicationScene.swift"
+    },
+    "AI_HLY/Downstream/SDK/HanlinAssistantConversationHost.swift": {
+      "bytes": 19367,
+      "sha256": "d3cd7113c0de2e0bbea7af951f13ed000ff8db728124e06e0bd25c4c695d0e84",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/Downstream/SDK/HanlinAssistantConversationHost.swift"
+    },
+    "AI_HLY/Downstream/SDK/HanlinAssistantServices.swift": {
+      "bytes": 4515,
+      "sha256": "eba00b331436c06e64dc0869bf57b02cfb1a6fd89167047182ee6336f3f5e459",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/Downstream/SDK/HanlinAssistantServices.swift"
+    },
+    "AI_HLY/Downstream/SDK/HanlinConversationController.swift": {
+      "bytes": 32561,
+      "sha256": "90ccd38d4da92852036a3cb80c86ddc9f8fe9c4d1311e108f8cb2cf03eec2220",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/Downstream/SDK/HanlinConversationController.swift"
+    },
+    "AI_HLY/Downstream/SDK/HanlinConversationView.swift": {
+      "bytes": 3772,
+      "sha256": "36f5157f08dd1aed9d5a5ea8617f858d660cd40360e80a28c5e0aa64082d91e5",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/Downstream/SDK/HanlinConversationView.swift"
+    },
+    "AI_HLY/Downstream/SharedConversations/HanlinLegacyConversationExport.swift": {
+      "bytes": 19142,
+      "sha256": "3ee359c4607a4e8367550e6e31d3d0c8b1b8185c1dd41c08974bc8771a76fe72",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/Downstream/SharedConversations/HanlinLegacyConversationExport.swift"
+    },
+    "AI_HLY/Downstream/SharedConversations/HanlinSharedHistoryInstallation.swift": {
+      "bytes": 7068,
+      "sha256": "fab651ada6b6b3802e3b055262892e512aebbfffc224222e9e178ca030693044",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/Downstream/SharedConversations/HanlinSharedHistoryInstallation.swift"
+    },
+    "AI_HLY/Model/ChatRecords.swift": {
+      "bytes": 4345,
+      "sha256": "be2b36aeeb74f24627a2a09b6935d8b22899272a6db35a86ee3b13bdfa527964",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/AI_HLY/Model/ChatRecords.swift"
+    },
+    "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift": {
+      "bytes": 61357,
+      "sha256": "f2c25489fb57ed52710b760fcf75eb3ad1a9e6ac3f2badc8c051b5f363a2a4df",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift"
+    },
+    "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSQLiteConversationStore.swift": {
+      "bytes": 26123,
+      "sha256": "2b05707def29f21b99cf2bc46f6313a3eabbd50314f5618b2144cea6c1f09b3f",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSQLiteConversationStore.swift"
+    },
+    "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedExecutionConversationStore.swift": {
+      "bytes": 1296,
+      "sha256": "e9a38f9cccd2eb2d667fe8f6009fb8f35f6e4d68bdd2b1dc2f29ff358eec7d94",
+      "snapshot": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/source/Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedExecutionConversationStore.swift"
+    }
+  },
+  "sourceSearchProof": {
+    "mainMountAndMigration": {
+      "exitCode": 0,
+      "pattern": "HanlinApplicationScene\\(|exportSharedConversation\\(|importAndVerify\\(|updateMigratedConversationIDs\\(|HanlinSharedHistoryInstallation\\(",
+      "scope": "AI_HLY production source",
+      "stdout": "9018d5dbee4b91debd4665e694b3baf971819a5e:AI_HLY/AI_HLY.swift:27:        HanlinApplicationScene(context: context)\n9018d5dbee4b91debd4665e694b3baf971819a5e:AI_HLY/Downstream/SharedConversations/HanlinLegacyConversationExport.swift:20:    public func importAndVerify(\n9018d5dbee4b91debd4665e694b3baf971819a5e:AI_HLY/Downstream/SharedConversations/HanlinLegacyConversationExport.swift:71:    func exportSharedConversation(\n9018d5dbee4b91debd4665e694b3baf971819a5e:AI_HLY/Downstream/SharedConversations/HanlinSharedHistoryCoordinator.swift:126:    func updateMigratedConversationIDs(_ ids: Set<UUID>) {\n9018d5dbee4b91debd4665e694b3baf971819a5e:AI_HLY/Downstream/SharedConversations/HanlinSharedHistoryInstallation.swift:50:    public func updateMigratedConversationIDs(_ ids: Set<UUID>) {\n9018d5dbee4b91debd4665e694b3baf971819a5e:AI_HLY/Downstream/SharedConversations/HanlinSharedHistoryInstallation.swift:51:        coordinator.updateMigratedConversationIDs(ids)\n"
+    },
+    "sharedWriterCalls": {
+      "exitCode": 1,
+      "pattern": "appendMessages\\(|continueConversation\\(|HanlinSharedExecutionConversationStore\\(|migrationReceipt\\(|rollbackMigration\\(",
+      "scope": "AI_HLY production source",
+      "stdout": ""
+    }
+  },
+  "status": "FOUR_PRODUCTION_SOURCE_OBLIGATIONS_OPEN",
+  "tasks": [
+    {
+      "completed": false,
+      "gid": "1221089653672602",
+      "modifiedAt": "2026-12-02T05:07:16.138Z",
+      "name": "PRO-01 — Hanlin SDK: shared conversations, design system, app-history sidebar",
+      "notes": "בעלות בלעדית: חוזה שיחות, אחסון מתואם multi-process, migration, פרופילי עיצוב ו-UI של Hanlin הראשי.\nמפרט מלא: https://github.com/davidpovarsky/hanlin-ai/blob/docs/unified-ai-torah-20261201/docs/unified-ai-torah-20261201/PRO-01-HANLIN.md\nשיחה אחת ו-UUID אחד, מקור בלתי משתנה, שיוך Hanlin בהמשך בפועל, הרשאות נפרדות. סיידבאר: קיצורי אפליקציות בראש במקום MiniApps; מסך היסטוריה במרכז ברקע ובטיפוגרפיה של המארח, MiniApps נגישים בנתיב חלופי. עיצוב בסיס Hanlin אחיד, הרחבות מוגבלות. תנאי קבלה P1-A01–A12.\nמסמך אב: https://github.com/davidpovarsky/hanlin-ai/blob/docs/unified-ai-torah-20261201/docs/unified-ai-torah-20261201/MASTER.md\nמשימת אב: https://app.asana.com/0/0/1221075880840442\nלפני פיתוח בדוק AGENTS.md, owners, HEAD, worktrees, disk, dependency pins. תתי סוכנים זמינים בלבד, חלוקת קבצים ומבחנים ללא כפילות. ראיות אמיתיות, עדכון Asana ו-Heartbeat. אין השלמה על בסיס תכנון.\n\nEXECUTION — 2026-12-02 (verified code; final handoff active)\n[MAIN_SESSION] conv-c54c8f9f484d425ea92905a1f8a52690; run chat-2ca23410ba52486d812187db351556c8. Original basef2e6b256; isolated unified-ai/pro01-integration-20261202. Actual whole-app native source1c4c01d70daed0dbc470c4294e7ee3475a693bbf. Three real built-in writers retained; original active trees/pins untouched. PRO-03 retains final merge/release.\nImplemented canonical SQLite WAL store, exact visibility/membership and immutable original execution namespaces, CAS/idempotency, schema2 origin-owned migration/checkpoint/rollback, bounded byte paging/hash attachments, real original rich SwiftData exporter with safe future-format retention, top app shortcuts/central histories/scoped restoration, actual-scene optional factory with exact lease binding, original appearance signatures and six typography consumers.\nEXECUTED: store24unique new +5affected existing persistence declarations PASS across retained03/04/05; four actual processes80messages, lock-witnessed SIGKILL recovery,3000history/page50 comparison. Presentation52unique/73expanded PASS across retained corrected runs; includes real UIKit, initializer references, six roles and composer IME cancellation. No single full52 rerun claimed. Store/presentation offload+explicitrestore verified.\nNEW ORIGINAL-APP RESULT: native attempt10 on1c4c01d70da reached real compile/link/install/test and exited0 in154.08s. Raw test log29tests/4suites PASS in1.485s:10history+8realSwiftDataexport+4installation+7affected original model-import cases. Structured xcresult/name/source proof and closed archive are being sealed. Prior01–09 actual preparation/compiler failures are retained separately, zero tests; original CI preparation and bounded compatibility fixes repaired the real baseline, no stubs/skips/disabled assertions. Test fixture correction keeps actual SwiftData row on MainActor and preserves cancellation/identity semantics.\nFresh originalP01 review followup1221080815444528 accepted: search-field font changes during composition need pending/composition-end path; explicit opaque SwiftUI Font precedence wording must be scoped correctly for typed UIKit consumers. Existing presentation writer handles exact search source+focused realUIKit case and docs; unaffected native evidence reused, no duplicate app29 run. Final topic publication waits this concrete followup and final source/evidence index.\nEvidence /mnt/development/projects/evidence/hanlin-unified-p1-20261202/. Production factory/common identity/original Session/durable old-writer cutover is routed through original-owner handoff1221080523101007. Default main is not yet activated with guessed shared identity. A10 physical cross-app/installed common AppGroup, final device accessibility/performance/combined regression and release remainOPEN. Parent and product gates are not declared complete.\n\nVERIFIED SOURCE HANDOFF — 2026-12-02\nPublished 390234db11e1be15b8e0bd65649bd40b7e798c07 on unified-ai/pro01-shared-20261202-c54c8f9f\nhttps://github.com/davidpovarsky/hanlin-ai/commit/390234db11e1be15b8e0bd65649bd40b7e798c07\nExact full Git tree a6f94ca132d0c98dfe377fe873188aa026f56c36 = isolated Google fa8130db724666b259daaa0b27345af237a46141; normal fetch-back verified, clean local source. Parent is actual original f2e6b256ae7b94a0da938f30bd2998d1003fe71c. Authorized Git Data API publication used because host CLI push had no credentials; no credentials/configuration changed, no force push/main merge/release.\nNative source/receipt index: https://github.com/davidpovarsky/hanlin-ai/blob/390234db11e1be15b8e0bd65649bd40b7e798c07/Docs/SDK/Evidence/HanlinSharedConversationsNative-20261202.json\nIndex SHA256 098ca1d3e9924e9f253d56c92a5ee40ba492bff16182fe3fc4fbbd7c2a230488. Acceptance ledger: https://github.com/davidpovarsky/hanlin-ai/blob/390234db11e1be15b8e0bd65649bd40b7e798c07/Docs/SDK/HanlinSharedConversationAcceptance.md\n\nבוצעו פיתוח, תיקונים, קומיטים ופרסום בפועל ב-Google ובדיקות Native במק, עם שלושה תתי-סוכנים ובעלות קבצים/בדיקות נפרדת. הקוד והראיות זמינים בקומיט לעיל. Original AI_HLY:29/29 PASS,0failed/skipped/expected failures at1c4c (10routes+8SwiftData+4installation+7original regressions); store24unique new+5original retained PASS; presentation52unique/73expanded retained PASS and existing search-only case1/1 at e914bc37. These are joined exact source receipts, not a claim of one final all-suite run. All10locks preserved. Public raw structured app summary/test tree and exact Swift/Xcode stdout included. Final search Native ended04:07:19.733149Z; no P1 native job remains.\n\nProduction activation is still OPEN: real common verified principal/account/workspace and entitled conversation-only directory, actual original renderer/fresh Host/Session factory, and durable legacy-writer stop/drain/fence/import/readback/switch. Handoff https://app.asana.com/0/0/1221080523101007 and original SDK02 retain that authority. Canonical P1/P2/P3 materializer/source composition, installed common profiles, physical app→Hanlin→app kill/relaunch, final A09/A11/A12 and final release remain PRO-03. The current HanlinConversationView still resolves SwiftData ChatRecords; it is not itself a shared-SQLite renderer for foreign history. No identity, local record clone or obsolete HostModel was fabricated.\n\nEvidence retained: store and earlier presentation + app01–09 encrypted offload AND explicit restore verified. Final app10 and search12 closed bundles are SHA-verified on Mac+Google; their single encrypted-archive uploads were blocked by Drive403 RATE_LIMIT_EXCEEDED, with no retry/cleanup or remote-success claim. The actual Native PASS remains verified. Parent and children remain incomplete until full specification gates are met."
+    },
+    {
+      "completed": false,
+      "gid": "1221080523101007",
+      "modifiedAt": "2026-12-02T04:23:40.584Z",
+      "name": "[HANDOFF][Unified PRO-01] Shared conversation factory and durable original-writer cutover",
+      "notes": "Type: cross-owner integration handoff. Executor: Unified PRO-01 conv-c54c8f9f484d425ea92905a1f8a52690. Source tasks1221089653672602 (P1),1221075880840442(MASTER); coordinated with newP3 task1221075810967698/comment1221080694088851. Original Hanlin P03 remains central integration/publisher; original P02 retains Session/Host/profile/lifetime authority under ownership reconciliation55c3ec88.\n\nConcrete source on Google: /mnt/development/projects/worktrees/hanlin-unified-p1-integration-20261202, unified-ai/pro01-integration-20261202, code50a8f25138be9b12a34d667f82a1cd1257d728b8, docs e73c7e6e3e191ce58345597a672ea1ce2c524613, original basef2e6b256. Active original trees untouched. Final topic publication/evidence pin will be appended here once the existing original-app qualification reaches terminal.\n\nImplemented contract: public @MainActor @Sendable HanlinSharedHistoryInstallationFactory(UUID sceneID) async throws -> HanlinSharedHistoryInstallation. Mount through HanlinApplicationScene(context:sharedConversations:), HanlinWorkspaceView(context:sharedConversations:deepLinkTarget:), or .hanlinApplicationContext(_:sharedConversations:). Installation requires concrete HanlinSQLiteConversationStore + SAME HanlinSharedConversationAccess instance, exact app/account/workspace and actual receiving scene, trusted HanlinSharedHistoryApplication descriptors, original same-UUID renderer callback and optional trusted source navigation. Scoped cancellation/deactivation/disappearance revokes lease. Existing initializer forms retained. Original HanlinAgentSession uses the new original-HanlinConversationStore adapter; no second engine, grant store or ChatRecords clone.\n\nRequired original P02 handoff: provide the admitted source pin for the actual shared principal/account/workspace mapping, fresh receiving-scene Host/Session factory, real entitled conversation-only container, trusted application registry/profile/renderer, and a durable old-writer fence. The source producer must stop admission/drain pending legacy writes, save clean original data, persist a restart-safe fence, export/import/verify canonical readback, then switch its writer and publish migrated UUIDs. The UI retirement set alone is not a writer fence. Existing Session owner and active downstream producers are not modified by this new lane. No legacy default or independent app account is guessed to be a common principal.\n\nEvidence: actual store24unique new +5affected existing persistence cases PASS; 4independent processes,80messages, witnessed-write-lock crash recovery, source64file exact match. Presentation52unique/73expanded cases PASS across retained runs, all6font roles, initializer references, actual UIKit and IME cancellation;15topic source hashes match. Store and presentation encrypted offload+explicitrestore verified. Full original AI_HLY22selectedcases are still in one owned native qualification (attempt05 compiling actual AI_Hanlin after7original CIpreparation stagesPASS). No physical product success inferred.\n\nEvidence/guide: /mnt/development/projects/evidence/hanlin-unified-p1-20261202; Docs/SDK/HanlinSharedConversationsV1.md; Docs/SDK/HanlinSharedConversationAcceptance.md. Proposal: original P02 supplies one concrete adapter/cutover commit; PRO-03 composes it with the final P1 topic and consumer pins, then owns A10 and final release. This task is not a production completion or release admission. P1 continues source/native/publication work independently while awaiting the real producer integration.\n\nPRO-02 actual consumer attachment request — 2026-12-02T04:18:34.032Z\nP2 execution conv-9711320d9a5b44cbb05adb2b22a25b70 / task1221075583825090. Actual Pinkha original Heart Inspector now injects same HanlinExecutionConversationStore into same AgentSession, validates exact session, synchronously revokes exact lease once before real drain. Publicsourcee83f049b6e886fdd6d1aa770f93a4916586ca164; six realUIKit tests authored/NOT_RUN. Notebook actual original Workspace currently lacks full Hanlin host; P2 has identified canonical P1 HanlinConversationView(context:conversationID:) and is implementing explicit real-context/UUID/factory adapter. Needed from original authority: verified common principal/account/workspace mapping, entitled actual conversation directory, existing canonical UUID access, fresh receiving-scene original Host/Session factory, durable old-writer cutover. No guessed local default or model-provided identity is accepted.\nOriginal Maktabah consumer uses SDK9bc AssistantServices/AssistantConversationHost and original shared tool executor. Those six SDK facade files and their26+5path original c2e053dd/abea6770 producer closure are missing from isolated P1 and new P3 current59e. Routed to P3task1221075810967698 for coherent same-root intake preserving original MCP/Session ownership. No obsolete model/file copying or duplicate engine is being done. Please return actual admitted API/pin and author owner for this precise activation seam; P2 continues feasible source/native work.\n\nVERIFIED SOURCE HANDOFF — 2026-12-02\nPublished 390234db11e1be15b8e0bd65649bd40b7e798c07 on unified-ai/pro01-shared-20261202-c54c8f9f\nhttps://github.com/davidpovarsky/hanlin-ai/commit/390234db11e1be15b8e0bd65649bd40b7e798c07\nExact full Git tree a6f94ca132d0c98dfe377fe873188aa026f56c36 = isolated Google fa8130db724666b259daaa0b27345af237a46141; normal fetch-back verified, clean local source. Parent is actual original f2e6b256ae7b94a0da938f30bd2998d1003fe71c. Authorized Git Data API publication used because host CLI push had no credentials; no credentials/configuration changed, no force push/main merge/release.\nNative source/receipt index: https://github.com/davidpovarsky/hanlin-ai/blob/390234db11e1be15b8e0bd65649bd40b7e798c07/Docs/SDK/Evidence/HanlinSharedConversationsNative-20261202.json\nIndex SHA256 098ca1d3e9924e9f253d56c92a5ee40ba492bff16182fe3fc4fbbd7c2a230488. Acceptance ledger: https://github.com/davidpovarsky/hanlin-ai/blob/390234db11e1be15b8e0bd65649bd40b7e798c07/Docs/SDK/HanlinSharedConversationAcceptance.md\n\nFinal P1 source is now immutable and public as above. Original app29/29, store24new+5existing, retained presentation52/73 plus corrected existing search1/1 have terminal verified receipts. Full source joins and exact toolchain are in the index. This supersedes earlier pending-Native staging statements in this task without erasing their historical evidence.\n\nAcknowledged P2's04:18 attachment request: Pinkha's actual store/lease injection and Notebook's real context/UUID adapter should consume the original current APIs after canonical composition. Concrete renderer boundary verified in current source AI_HLY/Downstream/SDK/HanlinConversationView.swift: HanlinResolvedConversationView performs @Query<ChatRecords> by UUID and renders ChatView only for exactly one SwiftData row. Passing an externally shared canonical UUID to HanlinConversationView alone does not mount canonical SQLite history. Do not create a duplicate writable ChatRecords clone or infer principal from that row. The original Session/renderer owner must supply the actual shared-store-backed rendering/continuation factory through the published callback seam, same UUID, actual lease and fresh authenticated scene context.\n\nRequired admission remains one original-owner source commit: actual shared principal/account/workspace mapping, entitled conversation directory, trusted registry and fresh Host/Session/original renderer factory plus durable old-writer fence/drain/save/import/readback/switch/rollback. Hand off to PRO-03 for the coherent original generator/materializer profile and consumer pins. Current historical HostModel/facade incompatibilities remain P3's canonical reconciliation; no obsolete file copying or competing source ownership is authorized by this handoff. Final physical/common-group/regression/release gates stay OPEN. Exact existing original Native evidence is available for reuse, no duplicate test request."
+    }
+  ]
+}

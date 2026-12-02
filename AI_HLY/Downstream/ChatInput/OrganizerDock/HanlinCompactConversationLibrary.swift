@@ -12,6 +12,7 @@ import HanlinLocalization
 
 import SwiftUI
 import SwiftData
+import HanlinHostContracts
 
 @MainActor
 struct HanlinCompactConversationLibrary: View {
@@ -30,14 +31,38 @@ struct HanlinCompactConversationLibrary: View {
     var isPresented: Bool = true
     var selectedConversationID: UUID? = nil
     var keyboardOwner: HanlinCompactKeyboardOwner? = nil
+    var selectedSharedAppID: String? = nil
+    var onSelectSharedApplication: (String) -> Void = { _ in }
+    var onSelectSharedConversation: (HanlinSharedConversationSummary) -> Void = { _ in }
+    @Environment(\.hanlinSharedHistoryCoordinator) private var sharedHistory
+
+    private var visibleLegacyRecords: [ChatRecords] {
+        let migratedIDs = sharedHistory?.migratedConversationIDs ?? []
+        return chatRecords.filter { record in
+            record.id.map { !migratedIDs.contains($0) } ?? true
+        }
+    }
 
     private var filteredRecords: [ChatRecords] {
-        ListView.filterAndSortChatRecords(chatRecords, searchText: searchText)
+        ListView.filterAndSortChatRecords(visibleLegacyRecords, searchText: searchText)
     }
 
     var body: some View {
         List {
-            if filteredRecords.isEmpty {
+            if let sharedHistory {
+                HanlinSharedApplicationShortcuts(coordinator: sharedHistory,
+                    selectedAppID: selectedSharedAppID) { appID in
+                        endSearch()
+                        onSelectSharedApplication(appID)
+                    }
+                HanlinSharedHistoryRecentSection(coordinator: sharedHistory,
+                    excludingIDs: Set(visibleLegacyRecords.compactMap(\.id)), search: searchText) { summary in
+                        endSearch()
+                        onSelectSharedConversation(summary)
+                    }
+                    .id(ObjectIdentifier(sharedHistory))
+            }
+            if filteredRecords.isEmpty && sharedHistory == nil {
                 ContentUnavailableView(
                     searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                         ? String(localized: "No Conversations", bundle: HanlinLocalization.bundle)

@@ -1,0 +1,383 @@
+{
+  "admission": "SOURCE_SCOPE_VALIDATED_ONLY; actualXcodeenumeration/finalgraph/pins/nativecapacityandoriginalSkillcoordinationstillrequired. No nativeexecution or automaticcurrentPASS inferred.",
+  "atUTC": "2026-12-02T07:08:25.598842+00:00",
+  "groups": [
+    {
+      "declaredCases": 99,
+      "id": "primary_app_native_impact",
+      "methods": 48,
+      "status": "PENDING_NATIVE_EXECUTION"
+    },
+    {
+      "declaredCases": 9,
+      "id": "main_mount_native_impact",
+      "methods": 7,
+      "status": "PENDING_NATIVE_EXECUTION"
+    },
+    {
+      "declaredCases": 1,
+      "id": "additional_production_skill_catalog",
+      "methods": 1,
+      "status": "PENDING_NATIVE_EXECUTION"
+    },
+    {
+      "declaredCases": 5,
+      "id": "owner_coordinated_skill_boundary",
+      "methods": 3,
+      "status": "PENDING_OWNER_COORDINATION_AND_NATIVE_EXECUTION"
+    },
+    {
+      "declaredCases": 33,
+      "id": "historical_mcp_eligible_reuse",
+      "methods": 13,
+      "status": "SOURCE_MATCH_ONLY_PENDING_FINAL_CONFIGURATION_QUALIFICATION"
+    }
+  ],
+  "manifest": {
+    "bytes": 260260,
+    "path": "/mnt/development/projects/evidence/hanlin-original-app-impact-20261202/source-9018d5dbee4b/ORIGINAL-AI_HLY-NATIVE-IMPACT.json",
+    "sha256": "f0a42d90bb84d5e19a0efcf08deca4ec2ef3bfa4326e9fe0123cff77f5c653fe"
+  },
+  "matchedInputs": [
+    {
+      "byteIdentical541": true,
+      "bytes": 22785,
+      "kind": "test",
+      "path": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+      "sha256": "8bdf3db223b7c0a3772626ceab9a3ac5fd2fd37420e8a368dd1160fe4b24286c"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 15038,
+      "kind": "test",
+      "path": "AI_HLYTests/MCPRemoteControllerAuthorizationTests.swift",
+      "sha256": "d621362435acbb774461bf30588d583c6eece67890d7f2f3ef4377b8db669541"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 18600,
+      "kind": "test",
+      "path": "AI_HLYTests/MCPRemoteHTTPTransportTests.swift",
+      "sha256": "673ffc7ccad1ef8f26cf85fe104584716e4c41fdadc2ffba3633f6068eb0da3e"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 4784,
+      "kind": "test",
+      "path": "AI_HLYTests/MCPRemoteCatalogOrderingTests.swift",
+      "sha256": "7fc7184dee091076687fb7a1534a29babf3ef6f3990521c53889be1c2237c737"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 43933,
+      "kind": "test",
+      "path": "AI_HLYTests/MCPResourcePromptTests.swift",
+      "sha256": "bf683609c7d84527424f399d4e9365886b3ae0539e3a02253673aca38b24ad33"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 31847,
+      "kind": "test",
+      "path": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+      "sha256": "c7d3760e82f540013e264763ae56d6efdf657ed585a8c428a19a1f685addffec"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 7299,
+      "kind": "test",
+      "path": "AI_HLYTests/HanlinOriginalToolExecutionTests.swift",
+      "sha256": "7955fdd81358d6276e88f6e6e4c33b060b2cc47f8779518271ef21aaa8285a25"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 9834,
+      "kind": "test",
+      "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+      "sha256": "b06f0a85126b44e0834b773f357c887aacf1fec8d7c4e52a3bd59dcc9cfc9266"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 16910,
+      "kind": "test",
+      "path": "AI_HLYTests/HanlinApplicationBridgeMountTests.swift",
+      "sha256": "ece1fbb34922623a94afe80bafdd39f577c102da57f17e415238713febb028b3"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 19573,
+      "kind": "test",
+      "path": "AI_HLYTests/AgentSkillsExposureTests.swift",
+      "sha256": "8148c2808bd2023990921fd6fb60d21424f27568d6d6a8db2a9b4c082898f58c"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 3891,
+      "kind": "test",
+      "path": "AI_HLYTests/HanlinToolApprovalStoreTests.swift",
+      "sha256": "559cb492cbccb54d416fa69652c45ecb1b318e137dc8774c3d0cfd0a6f49b8ee"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 18661,
+      "kind": "test",
+      "path": "AI_HLYTests/RuntimeToolContractTests.swift",
+      "sha256": "ee5062ddf4f386a488014aae5d20f6a74ae45eaf7d02ff076a6fdf91933da8d8"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 11329,
+      "kind": "test",
+      "path": "AI_HLYTests/HanlinAutonomousRuntimeTests.swift",
+      "sha256": "4e6901c09632350692b7ce63d8dcf12155e459a2706660f1b8773b1a5438004f"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 2403,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/MCP/Core/MCPRemoteToolConsent.swift",
+      "sha256": "5332da9133a3ab7ce5155bc6d1c475b79320df2adee710636959b5e8318b598a"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 73490,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/MCP/Runtime/MCPRuntimeController.swift",
+      "sha256": "cc9248a2d24df72ba3ec43f082644790cccfe141e1d658e2d395121fbc899be2"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 16002,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/MCP/Runtime/MCPClientSession.swift",
+      "sha256": "82ae9a72cb248d70630f465b5bf21348569b717f7e09abdf826f54cdb408b7f2"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 19531,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/MCP/Runtime/MCPRemoteHTTPTransport.swift",
+      "sha256": "bb64ba9184d9931532f975730788fae0bd520c2cade2fe6745a78947b882ce03"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 9275,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/MCP/ToolIntegration/MCPToolBridge.swift",
+      "sha256": "44bfbd5d9b0828747b305007b90cc4cacf9c9221af72324060ac6866b85e8add"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 17618,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/MCP/ToolIntegration/AssistantToolBridge.swift",
+      "sha256": "5b52825585940fbda5812081131104aa8e4bf129158354773ad4d5b6b3093997"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 11682,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationMCP.swift",
+      "sha256": "25c0ddcb2ab759f2befe9126bd0994a237f5894e313c550e7b0a008b9b0b89d5"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 19578,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift",
+      "sha256": "2cef8c2799de25db00c0d9316bcb6f281bd8776a02f4987823bd54d42517403b"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 4723,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolCatalog.swift",
+      "sha256": "27fcbd82c6afb082235a3f5a90bede3320f07833b632a9742990b0ca909b9b3f"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 4425,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolResultStorage.swift",
+      "sha256": "67fad64c6d08d0f243ef9b901682f38caca9ef87f52376e7847c48f8b3d9f4ad"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 787,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/SDK/HanlinAISDKToolAdapter+OriginalExecution.swift",
+      "sha256": "61e61ebc32cd891f2948fcf6c7a8c3b5c5232696c094f89d470eff57a6c36c3f"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 4515,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/SDK/HanlinAssistantServices.swift",
+      "sha256": "eba00b331436c06e64dc0869bf57b02cfb1a6fd89167047182ee6336f3f5e459"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 19367,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/SDK/HanlinAssistantConversationHost.swift",
+      "sha256": "d3cd7113c0de2e0bbea7af951f13ed000ff8db728124e06e0bd25c4c695d0e84"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 12769,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
+      "sha256": "e7e84d620d979ea4969e9045ccaeea2da34f875f5025b1c082da44bb35ea4539"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 6308,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationBridge.swift",
+      "sha256": "eb9c4d704cd43a4f4df31407e02ff441f598851838510b457db69f3d7159d076"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 5396,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "sha256": "f1ed6b71087b7b7c4fd7711b866f31dc1d528f68efafa2f70a990ed9135af7b2"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 21968,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/AgentSkills/HanlinSkillCatalog.swift",
+      "sha256": "3f81e8a5b1692f95727f06904f310346f801d8ac9949678731c0b1a0ed993d5c"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 5607,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/AgentSkills/HanlinInstalledSkillSource.swift",
+      "sha256": "e290cff63a32d639bd7078c4a54074eb3165671ed9abe888c7134efbbabb171e"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 1378,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/AgentSkills/HanlinSkillToolSource.swift",
+      "sha256": "5d5a22efe7cd9b99344670610a79a5cf237ecf1141ce3929a337ad9a6a552ece"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 15844,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/AgentSkills/SkillResourceExecutor.swift",
+      "sha256": "47619ea1fa82b2e5e0809f570916fdc56d82967b35566def493e3ecf9227d9ae"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 51278,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/AgentSkills/HanlinAISDKToolAdapter.swift",
+      "sha256": "c3279f275279fce443d4c80f15bb5d1a25e0bd2a7e2682b0bd9e16bed589ab44"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 5701,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/AgentSkills/AssistantToolExposurePlanner.swift",
+      "sha256": "f68d519bd4aebe165f826a81db60a766e41e20d7c7f5a15f0dc1c7a4f7bb0b86"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 4530,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/AgentSkills/AssistantCapabilitySession+Selections.swift",
+      "sha256": "8f2352995ec23d39d0f553f2f4fd4a91236126e0ccf90b36ab06c66e72d46f3f"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 2010,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/RuntimeCore/Tools/ExecuteSkillResourceTool.swift",
+      "sha256": "bdbcdb2c507847525cc6a84317dab6fd52a7a8d7694eb64d63a00905b44b3a88"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 7258,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/ChatCore/HanlinToolApprovalScopeFactory.swift",
+      "sha256": "2e2c5b6d7edf32345485210d76adbb9d309282771db85a23d33b5a0d272c3b00"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 3352,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/CanonicalTools/CanonicalToolSearchRecord.swift",
+      "sha256": "6627e8ad81f7f58d4ec1172ae89b3d3cd1c9472ace0b5d2edc3e1c5f98be6565"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 3604,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/ChatCore/HanlinToolApprovalStore.swift",
+      "sha256": "2ed4cf08bf4c3c62e9156b3693c136e68274a5e4f6ed8511f6cc97e249f2627f"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 6422,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/AgentSkills/ToolSearchTool.swift",
+      "sha256": "15bee58718d4b9a44fa3031b49a4ae1afdda873f332d30811719b1c774f00d3b"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 14577,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/AgentSkills/AssistantCapabilitySession.swift",
+      "sha256": "22a94e9112b44e25a9f8ff30623855f4a3b8568262f9a24207e6df2d9c607d81"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 5885,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/MCP/Core/MCPRemoteServerConfiguration.swift",
+      "sha256": "a5ffdc95798872c232d8c086343329996ab33aba4362f936c01b3f5c8504b501"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 12011,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/MCP/Core/MCPServerDescriptor.swift",
+      "sha256": "78762083e2c6ebc46e4e7ffc4a3b4e37d20177bc1970d22d4957dc79f85782d5"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 1900,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/MCP/Core/MCPServerConfiguration.swift",
+      "sha256": "c161dc1433dabbf8dbf64b4c036edebe56812c5fd5edff48dcead8d862aa4312"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 3297,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/MCP/Core/MCPServerSettings.swift",
+      "sha256": "65a95ddb099453784921a3038f51e6e82fd04ccdea339a810190afe588252ef7"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 13133,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/MCP/Persistence/MCPServerRegistryStore.swift",
+      "sha256": "f10286894a5769f89bed8af62da2b42f4ab720b89b24f4128ef2f56dbbec1088"
+    },
+    {
+      "byteIdentical541": true,
+      "bytes": 2675,
+      "kind": "production",
+      "path": "AI_HLY/Downstream/MCP/ToolIntegration/MCPToolCatalog.swift",
+      "sha256": "e2f63aac0587c2ef7e2016da32d0d3522b0c6a03d7103bca442cd5f3d032d679"
+    }
+  ],
+  "schema": "hanlin-pro03-original-app-scope-root-intake-v1",
+  "source": "9018d5dbee4b91debd4665e694b3baf971819a5e",
+  "totalUniqueSourceMethodsIncludingReuse": 72,
+  "tree": "75c94dc8dcb8ae57c82e24532ed9dc231b06ccef"
+}

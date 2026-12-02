@@ -1,0 +1,117 @@
+{
+  "schema": "pro03.original-profile-description/1",
+  "state": "FAILED_OR_BLOCKED",
+  "startedAt": "2026-12-02T09:11:17.598154+00:00",
+  "sourceSHA": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+  "sourceTree": "9d9b3bc1cde493b20d1c629c6896090c493a4325",
+  "publicEquivalentRevision": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "publicEquivalentTree": "72d1e61ebb884a468171e88eae4ccd8f37fb8e02",
+  "scope": "Original selected16 root dump only; original selected14 generator/check/root dump and pure installer/native-catalog projections. No install/resolver/artifact preparation/build/tests/simulator/signing.",
+  "phases": [
+    {
+      "name": "selected16-root-dump",
+      "argv": [
+        "swift",
+        "package",
+        "--package-path",
+        "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile16-a0d8f3b4ce55/source",
+        "dump-package"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile16-a0d8f3b4ce55/source",
+      "startedAt": "2026-12-02T09:11:19.723628+00:00",
+      "deadlineSeconds": 180,
+      "stdout": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/evidence/selected16-root-dump.stdout",
+      "stderr": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/evidence/selected16-root-dump.stderr",
+      "pid": 35507,
+      "pgid": 35507,
+      "exitCode": -15,
+      "finishedAt": "2026-12-02T09:11:20.313939+00:00",
+      "seconds": 0.59
+    }
+  ],
+  "sourceProof": {
+    "path": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile16-a0d8f3b4ce55/source-inputs-qualified.json",
+    "sha256": "a9fbfe31c25332f9b5e6206f906b9167512134d443b9b57285d89137c52d3d45",
+    "count": 763,
+    "qualification": "Existing unchanged source proof reused; no repeated763-body Git join."
+  },
+  "selected16OutputsBefore": {
+    "Package.swift": "c9c7e587d40e72059eef9d0ffd759b47186cd1f4a1ce4b516bd44e580bb38cf2",
+    "docs/agent-sdk/unified-package-manifest.json": "594d3444b9c624f359853a2096efe24e61e417875cb01e5ca44459f95681d891"
+  },
+  "fullOutputsBefore": {
+    "Package.swift": "7f0a3a090973f678e274efecdd989f6164674d66487c643055e99995ea620bbb",
+    "docs/agent-sdk/unified-package-manifest.json": "ea4448a156a2a963f0444164ab8a627764a84d16627e54c3c00bcb240f69ac4a",
+    "AI_HLY.xcodeproj/project.pbxproj": "0bebe3ef15e6a4888f79198d9015114d19549d52d92b53fa1f789b5ff63fc494"
+  },
+  "locks16Before": {
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "e368859fb86b710b57f1ce067ac2c48ae38ad5c659ab029c273ec54c1ab548b6",
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinCoreAI/Package.resolved": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+    "Packages/HanlinParityMiniApp/Package.resolved": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+    "Packages/HanlinSefariaMiniApp/Package.resolved": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+    "Packages/HanlinSkillFormat/Package.resolved": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+    "Packages/HanlinSwiftUIBridgeGenerator/Package.resolved": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+    "Packages/HanlinTextStudioMiniApp/Package.resolved": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+    "Packages/HanlinWikipediaMiniApp/Package.resolved": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f"
+  },
+  "peakOwnedGrowthBytes": 180224,
+  "minimumObservedFreeBytes": 17620168704,
+  "admission": {
+    "at": "2026-12-02T09:11:17.668089+00:00",
+    "freeBytes": 17620344832,
+    "ownedGrowthBytes": 45056,
+    "peerGrowthBytes": 0,
+    "peers": [],
+    "ownGrowthCapBytes": 134217728,
+    "sharedMarginBytes": 10737418240,
+    "requiredBeforeStartBytes": 10871635968,
+    "existingWorkspaceLock": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/.manifest-source-cache.lock"
+  },
+  "helperInputs": [
+    {
+      "path": "Scripts/SDK/install.py",
+      "bytes": 20736,
+      "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463",
+      "sourceSHA": "a0d8f3b4ce558a4b27412710d48b38dde8812753"
+    },
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "bytes": 50426,
+      "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+      "sourceSHA": "a0d8f3b4ce558a4b27412710d48b38dde8812753"
+    },
+    {
+      "path": "docs/native-artifacts.json",
+      "bytes": 29920,
+      "sha256": "da5eaca19ca815eea02a232593d5ab2201864577fbf36dd1ae1617a37c3ad4cb",
+      "sourceSHA": "a0d8f3b4ce558a4b27412710d48b38dde8812753"
+    },
+    {
+      "path": "INDEPENDENT-ACCEPTANCE.json",
+      "bytes": 8123,
+      "sha256": "e104f66918198c5e7b864f979645d06a0f40be5dd511e9012b61c9aa5f53e687"
+    }
+  ],
+  "environment": {
+    "PATHPrefix": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/tooling",
+    "CLANG_MODULE_CACHE_PATH": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/clang",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TORAH_INSPECTOR_KIT_PATH": "absent",
+    "swiftDumpOnlyLauncherSHA256": "ad14b57036e0e18087428e1fac3a525535d50a607dc9387191c2a3b8d5e274c6",
+    "actualSwiftExecutable": "/usr/bin/swift",
+    "originalLauncherFlags": [
+      "package",
+      "--cache-path",
+      "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm",
+      "--manifest-cache",
+      "local"
+    ],
+    "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]"
+  },
+  "error": "RuntimeError: New unjoined native peer observed: [{\"pid\": 35513, \"ppid\": 35507, \"pgid\": 35513, \"command\": \"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -print-target-info -target arm64-apple-macosx27.0.0\"}]",
+  "finishedAt": "2026-12-02T09:11:20.316454+00:00",
+  "freeBytesAfter": 17620164608,
+  "ownedGrowthBytesAfter": 184320
+}

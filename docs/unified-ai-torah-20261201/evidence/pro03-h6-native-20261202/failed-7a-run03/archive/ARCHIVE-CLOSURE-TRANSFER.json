@@ -1,0 +1,74 @@
+{
+  "state": "VERIFIED_ARCHIVE_CLOSURE_TRANSFER",
+  "at": "2026-12-02T06:06:01.762799+00:00",
+  "sourceSHA": "7a3fe96d773d51a5d6339699599942cc658f27e0",
+  "nativeGate": "BLOCKED",
+  "suitePass": false,
+  "files": [
+    {
+      "name": "ARCHIVE-RECEIPT.json",
+      "bytes": 2287,
+      "sha256": "b20ebb6120f26fcbfbb86b620591907173887a5e1c6e07bda204e2847fec7f87"
+    },
+    {
+      "name": "archive-get.stderr.log",
+      "bytes": 263,
+      "sha256": "f7c3ab62b83eca4e38ee6db57a97f8489bc545eb633560f4a87aab11ed5bcec3"
+    },
+    {
+      "name": "archive-get.stdout.log",
+      "bytes": 566,
+      "sha256": "5fb9cfae7006d3a84c04770fe78a652690834cdda02d0f62f47a72294ec5408f"
+    },
+    {
+      "name": "archive-input.json",
+      "bytes": 263,
+      "sha256": "abec98e4bef75ea5e21a7976cf3bd44f38d0ea7651c17cd4fe95f797efd2d80a"
+    },
+    {
+      "name": "archive-launch.json",
+      "bytes": 189,
+      "sha256": "0f58b5e9f977e347552ccdb9c80d758623907885ac246b62fa601f9a249dcd5f"
+    },
+    {
+      "name": "archive-members.json",
+      "bytes": 5857,
+      "sha256": "d42b51a2e4dc6ad3be4ea0bb03a045515744b2402d7ff9be5a0e4b3ca39891d6"
+    },
+    {
+      "name": "archive-put.stderr.log",
+      "bytes": 526,
+      "sha256": "994b50db16a2176f9f083fe6dba66564f2efd1533b2a2576abbdfb486ea27897"
+    },
+    {
+      "name": "archive-put.stdout.log",
+      "bytes": 564,
+      "sha256": "da74851ec95479d1999224b555f15981f34ddbd28becb891c074d03fed518825"
+    },
+    {
+      "name": "archive-runner.log",
+      "bytes": 421,
+      "sha256": "1cfd70abf1f56f9ec3491f802a4e163dbc55d530b72170ea1a8c01ae77a6805e"
+    },
+    {
+      "name": "archive-runner.py",
+      "bytes": 3670,
+      "sha256": "1f085b5032b8130324f4b388e368dc709b749198bfca12e36bce4e0ce4bf8003"
+    },
+    {
+      "name": "archive-status.json",
+      "bytes": 505,
+      "sha256": "8270d4016d11b3bbd0923299749374ad4c9ba541c9762a7f3a1952fddf4ae03c"
+    },
+    {
+      "name": "helper-status.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "helper-status.stdout.log",
+      "bytes": 228,
+      "sha256": "e7a5a55aa7554429b56380fa44f4c281897209355df81d930dfb5ccf143e2a08"
+    }
+  ]
+}

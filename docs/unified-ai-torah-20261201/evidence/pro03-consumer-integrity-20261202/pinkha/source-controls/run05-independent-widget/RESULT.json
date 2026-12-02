@@ -1,0 +1,41 @@
+{
+  "after": {
+    "Tools/Hanlin/APPLICATION_INTEGRITY.md": "21bd54d2bdb413e1734d7b23a34f769923f5dcec0e946dd403427be6e3588c5e",
+    "Tools/Hanlin/application-source.json": "7e0b16a2b3c064fbae778e6007a780a82847432a3176b53ecb8d05434d66506e",
+    "Tools/Hanlin/application_source.py": "5e987c598d36bacd38e5eba880c2cd82c1fb7a5cf0a63244130d864bf03d1c21",
+    "Tools/Hanlin/test_application_source_integrity.py": "8a87ff6d1bd4aeae54d2524605e3952e90136dd4c118349bec535e8dfef85b87"
+  },
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Tools/Hanlin",
+    "-p",
+    "test_application_source_integrity.py",
+    "-v"
+  ],
+  "before": {
+    "Tools/Hanlin/APPLICATION_INTEGRITY.md": "21bd54d2bdb413e1734d7b23a34f769923f5dcec0e946dd403427be6e3588c5e",
+    "Tools/Hanlin/application-source.json": "7e0b16a2b3c064fbae778e6007a780a82847432a3176b53ecb8d05434d66506e",
+    "Tools/Hanlin/application_source.py": "5e987c598d36bacd38e5eba880c2cd82c1fb7a5cf0a63244130d864bf03d1c21",
+    "Tools/Hanlin/test_application_source_integrity.py": "8a87ff6d1bd4aeae54d2524605e3952e90136dd4c118349bec535e8dfef85b87"
+  },
+  "elapsedSeconds": 5.233787565986859,
+  "exitCode": 0,
+  "logs": {
+    "stderr.log": {
+      "bytes": 4613,
+      "sha256": "d867b67e27d47028553cdf9f88609f55a4da14ff1f8c1cf3bbf0c7a640e12a7a"
+    },
+    "stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "nativeAcceptance": false,
+  "originalWidgetData": "Original checksum-verified five-file payload read as temporary fixture data; no installer/app activation",
+  "scope": "22_GOOGLE_SOURCE_CONTROLS_NO_INSTALLER_NATIVE"
+}

@@ -1,0 +1,567 @@
+{
+  "schema": "pro03-selected16-and-pinkha-exact-copy-manifest-v1",
+  "createdAtUTC": "2026-12-02T08:40:53.409513+00:00",
+  "author": {
+    "executionMode": "SUBAGENT",
+    "task": "/root/requirements"
+  },
+  "integrationOwner": "/root",
+  "documentationBase": {
+    "googleCommit": "2c865c0c80a3332008ab52ac557f03883ca550ca",
+    "tree": "72d1e61ebb884a468171e88eae4ccd8f37fb8e02",
+    "publicEquivalent": "99cee455f07354153d12e5213e0be68b5bfc37ca"
+  },
+  "copyCount": 43,
+  "copyBytes": 1410322,
+  "groups": {
+    "selected16-original": 29,
+    "selected16-independent": 8,
+    "pinkha-owner": 2,
+    "pinkha-contract-review": 2,
+    "pinkha-contract-final": 2
+  },
+  "copies": [
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/ARCHIVE-CLOSURE-TRANSFER.json",
+      "destination": "selected16-original/ARCHIVE-CLOSURE-TRANSFER.json",
+      "bytes": 2145,
+      "sha256": "951c111c5a81d7bad2b50b28b752f17010d18abcca07d2f1f46d2fb480f2dac4",
+      "stagedGitBlob": "af4f1043509b1e999d84d0157a28862456f81531",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/AUDIT.json",
+      "destination": "selected16-original/AUDIT.json",
+      "bytes": 10473,
+      "sha256": "5993b0b24ce898c1914bffe4e31a7c663a12e02709038e1a8b4bf8cf9455bd33",
+      "stagedGitBlob": "53ed51f7071ff8693e9a4a641d6b10b7d08ef141",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/HEARTBEAT-CLOSED.json",
+      "destination": "selected16-original/HEARTBEAT-CLOSED.json",
+      "bytes": 805,
+      "sha256": "4c0c8c81c0607496e76aa829f6d4a48896f39a8498eedc8dc6a93ba40c2341e7",
+      "stagedGitBlob": "d827e21acf70c32de90cfa6ef2623d221db0f1d3",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/HEARTBEAT.json",
+      "destination": "selected16-original/HEARTBEAT.json",
+      "bytes": 828,
+      "sha256": "0b06ac3a1eae3fb089e0805084aac42b73a1b287ec5d14af085cdce2e897b339",
+      "stagedGitBlob": "4027ae5aff3ff71d4cc76ff136bce950598424bd",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/OWNER.json",
+      "destination": "selected16-original/OWNER.json",
+      "bytes": 307,
+      "sha256": "265c9b2e96a5207089e3bc45c8dcb9398f6a2e58d65b1507d0b8345788a38c37",
+      "stagedGitBlob": "2e0208a351074dcb71bc5bfcfafd5e6b40744fc6",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/TRANSFER-RECEIPT.json",
+      "destination": "selected16-original/TRANSFER-RECEIPT.json",
+      "bytes": 610,
+      "sha256": "d159af40daab9f13bae49ff65f65b62bfa9f80d052dcce75e47ba1150eb647b7",
+      "stagedGitBlob": "836d76a1c3f6f14ee8344b6d1e2d9a8777a30e31",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/archive/ARCHIVE-RECEIPT.json",
+      "destination": "selected16-original/archive/ARCHIVE-RECEIPT.json",
+      "bytes": 2512,
+      "sha256": "74f423bd891d8177d4099043e027c5d295b807ec378f804c5fa4cf02bf258e74",
+      "stagedGitBlob": "2161c32cc1da7130a078f4a3b8a0d45f5da6ae08",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/archive/archive-get.stderr.log",
+      "destination": "selected16-original/archive/archive-get.stderr.log",
+      "bytes": 263,
+      "sha256": "65b01bc064e59e537dd1b22b4a61d4ce083e73a5e2f64c16ea43cc99591b0519",
+      "stagedGitBlob": "0b4020d23c99c22f25fef258dd0d63a941e7b4bf",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/archive/archive-get.stdout.log",
+      "destination": "selected16-original/archive/archive-get.stdout.log",
+      "bytes": 580,
+      "sha256": "a3105b05fbe832dd7b6cc8cac409b57da2988a9d83c7fe97433331d3a8bf2c3f",
+      "stagedGitBlob": "6510e9ab9bd2e2f398aed4e653d22e949267ef8d",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/archive/archive-input.json",
+      "destination": "selected16-original/archive/archive-input.json",
+      "bytes": 267,
+      "sha256": "b3ce949b2500b3be3691bdab2d02a888fa4eab9baa1944968f4d4973e172713e",
+      "stagedGitBlob": "48c9bd470ad8a990732524ed5e4c033258e425cf",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/archive/archive-members.json",
+      "destination": "selected16-original/archive/archive-members.json",
+      "bytes": 2763,
+      "sha256": "9cded851fbe87996d83ffcb44bee4ea6180a431f9bdc9f5d53d5dbce524bacc2",
+      "stagedGitBlob": "79da9b7fdf06df9198253918d5589de34288deaa",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/archive/archive-put.stderr.log",
+      "destination": "selected16-original/archive/archive-put.stderr.log",
+      "bytes": 526,
+      "sha256": "8b2f73c9de88caf7aef43ba5cde71436acf9dea19fa2f414a7434bb94df7e431",
+      "stagedGitBlob": "d2fcb54e513b84e7efd24ccf424aee2d1ea5e9c3",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/archive/archive-put.stdout.log",
+      "destination": "selected16-original/archive/archive-put.stdout.log",
+      "bytes": 578,
+      "sha256": "591ba91aef13bc7d4085c7dfc149ebe0f38ddb40f8aac24f81dd5feae7969115",
+      "stagedGitBlob": "6cf82ea55f7a8c7686b148653cca71f93086cdd0",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/archive/archive-runner.py",
+      "destination": "selected16-original/archive/archive-runner.py",
+      "bytes": 3959,
+      "sha256": "917507cf0f4c8bcf4095619270203b6290bb1684463d32203b36b15731f38ed6",
+      "stagedGitBlob": "818b692a46ee3e0c5a4ca2f5e16ee4ce5572d876",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/archive/archive-status.json",
+      "destination": "selected16-original/archive/archive-status.json",
+      "bytes": 505,
+      "sha256": "c012cdb9c396fb2f656577cf864a7b758dc74d6c1443efd477bc4ceaaf594112",
+      "stagedGitBlob": "ced1c5a2dcf1efacc54a393a2ec5cb972bd3f945",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/archive/helper-status.stderr.log",
+      "destination": "selected16-original/archive/helper-status.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stagedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/archive/helper-status.stdout.log",
+      "destination": "selected16-original/archive/helper-status.stdout.log",
+      "bytes": 228,
+      "sha256": "96a38a63ba8527a3fc6077d79e787736fc93c9c6638877a71c4d1870faeb746f",
+      "stagedGitBlob": "e97802451f2e97b3fb552ea3eeb08ba46198667c",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/archive/runner.log",
+      "destination": "selected16-original/archive/runner.log",
+      "bytes": 421,
+      "sha256": "99d8652b803b1cecd9d1232fd41c817d1d2d438b082df019bd262e48ca048d26",
+      "stagedGitBlob": "9fe90e844bc796b40ab1f320194a7456dbb1837f",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/evidence/check-selected16.log",
+      "destination": "selected16-original/evidence/check-selected16.log",
+      "bytes": 4032,
+      "sha256": "f4b72dccd58e8b21f62916b6a0bda57adbe0a2278785ec6d79f9d5bebaaec292",
+      "stagedGitBlob": "8f0f5cf4c2fa618ad4edfc311ea0e9461d4efce0",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/evidence/generate-selected16.log",
+      "destination": "selected16-original/evidence/generate-selected16.log",
+      "bytes": 4021,
+      "sha256": "7d2810ef45894470fd0638a4928109c325f40ea4c8e5d9cb9fcfa6d167a40f93",
+      "stagedGitBlob": "931d1ac9d6d1ad4f8de4dbaac2bf8c1a5f8dafda",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/evidence/google-source-metadata.stderr.log",
+      "destination": "selected16-original/evidence/google-source-metadata.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stagedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/evidence/result.json",
+      "destination": "selected16-original/evidence/result.json",
+      "bytes": 18825,
+      "sha256": "811b3a70d2759893991f97917f6d23da9092f539aa3eefecb32e0d0b8385956b",
+      "stagedGitBlob": "04cd3744084806a53af9b754cac831e728ede71b",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/export/Package.swift",
+      "destination": "selected16-original/export/Package.swift",
+      "bytes": 83845,
+      "sha256": "c9c7e587d40e72059eef9d0ffd759b47186cd1f4a1ce4b516bd44e580bb38cf2",
+      "stagedGitBlob": "4eabe61976421cff160e689b860ba44dbc8cf280",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/export/unified-package-manifest.json",
+      "destination": "selected16-original/export/unified-package-manifest.json",
+      "bytes": 3709,
+      "sha256": "594d3444b9c624f359853a2096efe24e61e417875cb01e5ca44459f95681d891",
+      "stagedGitBlob": "02b3ebb0b1cdd84bbcba817c0e7de3d9a165e287",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/hanlin-selected16-graph-a0d8f3b4ce55.tar.gz",
+      "destination": "selected16-original/hanlin-selected16-graph-a0d8f3b4ce55.tar.gz",
+      "bytes": 183128,
+      "sha256": "74a46933c41623a12abb5f654e6e670aa19c45f977cd727ec4f0de55fafbf3b4",
+      "stagedGitBlob": "3056701ae32a5562d9b63dbe1c0ad3ac310be8e6",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/runner.py",
+      "destination": "selected16-original/runner.py",
+      "bytes": 13318,
+      "sha256": "0deb733736cb6750f476ba045a0f3d22a350d82d32831b45c2b95777f491a7d6",
+      "stagedGitBlob": "0dee92ddef022e7a164b98cb93dc031e8a3eb365",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/source-inputs-qualified.json",
+      "destination": "selected16-original/source-inputs-qualified.json",
+      "bytes": 319721,
+      "sha256": "a9fbfe31c25332f9b5e6206f906b9167512134d443b9b57285d89137c52d3d45",
+      "stagedGitBlob": "b991c4495f007842f3e29a8284a46272ae31f5ba",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/source-inputs.json",
+      "destination": "selected16-original/source-inputs.json",
+      "bytes": 327041,
+      "sha256": "f7fc42b49c168a90a9f6f52a46098d87ab2552572f6123b5a59e2366030dfbae",
+      "stagedGitBlob": "4ddd0c5b8f44f62a0be5bdb82884dd07973b29c3",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/manifest-selected16-a0d8f3b4ce55/closed-selected16-graph/terminal-members.json",
+      "destination": "selected16-original/terminal-members.json",
+      "bytes": 2763,
+      "sha256": "9cded851fbe87996d83ffcb44bee4ea6180a431f9bdc9f5d53d5dbce524bacc2",
+      "stagedGitBlob": "79da9b7fdf06df9198253918d5589de34288deaa",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-pro03-selected16-independent-20261202/source-a0d8f3b4ce55/GRAPH-AND-CUSTODY.json",
+      "destination": "selected16-independent/GRAPH-AND-CUSTODY.json",
+      "bytes": 21349,
+      "sha256": "2941a1e64b4041338c692c05757fe52e3b3cd22d6429664f67f61c530c928303",
+      "stagedGitBlob": "1cf12bfa64cffad2344a831562580c0ab0355632",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-pro03-selected16-independent-20261202/source-a0d8f3b4ce55/INDEPENDENT-ACCEPTANCE.json",
+      "destination": "selected16-independent/INDEPENDENT-ACCEPTANCE.json",
+      "bytes": 8123,
+      "sha256": "e104f66918198c5e7b864f979645d06a0f40be5dd511e9012b61c9aa5f53e687",
+      "stagedGitBlob": "97a6b25158b1b81e7e4e4742dbc82d0700eadac6",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-pro03-selected16-independent-20261202/source-a0d8f3b4ce55/INPUT-FINGERPRINTS.json",
+      "destination": "selected16-independent/INPUT-FINGERPRINTS.json",
+      "bytes": 9062,
+      "sha256": "324395fd5e296e0aac015dfeec91a22f49d02070fccb55206192f2965c7d526a",
+      "stagedGitBlob": "bb764209bd3d553ad1e6612c4545f929023f27dc",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-pro03-selected16-independent-20261202/source-a0d8f3b4ce55/PROPOSAL-JOIN.json",
+      "destination": "selected16-independent/PROPOSAL-JOIN.json",
+      "bytes": 14713,
+      "sha256": "17722b28bf6d6ef0c2f234341d6099c21f9cce09f4c1278dd0780ddb38eeddaf",
+      "stagedGitBlob": "24aa4eb933524c48e76ea54f6849f4ba3c8d323e",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-pro03-selected16-independent-20261202/source-a0d8f3b4ce55/PUBLIC-COMMIT.json",
+      "destination": "selected16-independent/PUBLIC-COMMIT.json",
+      "bytes": 1936,
+      "sha256": "f4b55ad6b2bff8349bce2c4815d9e5eb46bfe4ef74c597cb8aac5208b006f810",
+      "stagedGitBlob": "bf0c1416c47e84bc434b6ca386aec538134bdf19",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-pro03-selected16-independent-20261202/source-a0d8f3b4ce55/README.md",
+      "destination": "selected16-independent/README.md",
+      "bytes": 4960,
+      "sha256": "57f0138cd9c8631770d440621179b354706c3352aee50bc36cbde248f4bbe2c9",
+      "stagedGitBlob": "fe9bdc5d218a87bbb56cb68dc209a5f6315b09b8",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-pro03-selected16-independent-20261202/source-a0d8f3b4ce55/SEAL.json",
+      "destination": "selected16-independent/SEAL.json",
+      "bytes": 2102,
+      "sha256": "7e8f7cbe7bc9d39597ef73d656718e803516556966adcb8596401f307de16b81",
+      "stagedGitBlob": "53f6bed76bddcfa56f8ce0db9db264a5659433f0",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-pro03-selected16-independent-20261202/source-a0d8f3b4ce55/SOURCE-JOIN.json",
+      "destination": "selected16-independent/SOURCE-JOIN.json",
+      "bytes": 293512,
+      "sha256": "4fc0fa030a4d7b4b5782064e7d781ed945eacd006f56fe7f217bfd65b630e4df",
+      "stagedGitBlob": "2a33a88ac3e2429975982e263acc2a523252b2ee",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/pinkha-892e649d/REVIEW.json",
+      "destination": "pinkha-owner/REVIEW.json",
+      "bytes": 28282,
+      "sha256": "2054bc807fccdf42ee219ddb42808148af9dc435320a99b63939cff30167d477",
+      "stagedGitBlob": "9ca4a20dd83f26ccafa645c2c724814a23e3e14e",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/pinkha-892e649d/README.md",
+      "destination": "pinkha-owner/README.md",
+      "bytes": 5262,
+      "sha256": "0a204003bb8a53b7c0cc139ab89957f939807aa49218d2418fc92334b396914c",
+      "stagedGitBlob": "1f837646b3faf2849cf1a07515d4f99c1f264c2c",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/pinkha-contract-a0d8/REVIEW.json",
+      "destination": "pinkha-contract-review/REVIEW.json",
+      "bytes": 23341,
+      "sha256": "b6952c0a5a67248d5d720582cc90b4a3e6c90c882c925eddc72213067f0e3c65",
+      "stagedGitBlob": "305b0a913631cb8b3e31f88d60a60e3488e8ae74",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/pinkha-contract-a0d8/README.md",
+      "destination": "pinkha-contract-review/README.md",
+      "bytes": 4217,
+      "sha256": "3df62928823dbfd04bf5c5eb69524c6725fc893982a2fc0d961f9d783843bd0a",
+      "stagedGitBlob": "a8dd45f0652d120617b357e8df3d3f1ff7e64284",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/pinkha-coherent-contract-20261202/FINAL-PUBLIC-CONTRACT.json",
+      "destination": "pinkha-contract-final/FINAL-PUBLIC-CONTRACT.json",
+      "bytes": 3073,
+      "sha256": "d8f90b554ab8dfcef54055ad6b846da117ead8537392dbad7183ed8f00ad478a",
+      "stagedGitBlob": "54e696526c8285784a6056428e1977dc423a23bd",
+      "originalFilesystemAndStagedBytesMatch": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/pinkha-coherent-contract-20261202/PUBLICATION-4c78c593.json",
+      "destination": "pinkha-contract-final/PUBLICATION-4c78c593.json",
+      "bytes": 2217,
+      "sha256": "c4a5ad2921ac2fab690aba0244e24d5bac958cddbff74788c1da4bff24eb2248",
+      "stagedGitBlob": "69cb06bf504cfe509b7bfcf71cfe0e1e4ff92010",
+      "originalFilesystemAndStagedBytesMatch": true
+    }
+  ],
+  "newIndex": {
+    "path": "README.md",
+    "gitBlob": "97c5c25fd5375f651c7c003ac807eb6edeab43c8",
+    "bytes": 8072,
+    "sha256": "fceb66d362efef5a91b134936cc51bc1a96badb4f7bfdce5b77a83438f71f8eb"
+  },
+  "relativeMarkdownLinksAgainstGitIndex": [
+    {
+      "from": "README.md",
+      "target": "selected16-original/AUDIT.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-original/AUDIT.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "README.md",
+      "target": "selected16-independent/INDEPENDENT-ACCEPTANCE.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-independent/INDEPENDENT-ACCEPTANCE.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "README.md",
+      "target": "pinkha-owner/REVIEW.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/pinkha-owner/REVIEW.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "README.md",
+      "target": "pinkha-contract-review/REVIEW.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/pinkha-contract-review/REVIEW.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "README.md",
+      "target": "pinkha-contract-final/FINAL-PUBLIC-CONTRACT.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/pinkha-contract-final/FINAL-PUBLIC-CONTRACT.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "README.md",
+      "target": "selected16-independent/SOURCE-JOIN.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-independent/SOURCE-JOIN.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "README.md",
+      "target": "selected16-independent/PROPOSAL-JOIN.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-independent/PROPOSAL-JOIN.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "README.md",
+      "target": "selected16-original/hanlin-selected16-graph-a0d8f3b4ce55.tar.gz",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-original/hanlin-selected16-graph-a0d8f3b4ce55.tar.gz",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "README.md",
+      "target": "selected16-original/archive/ARCHIVE-RECEIPT.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-original/archive/ARCHIVE-RECEIPT.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "README.md",
+      "target": "selected16-original/ARCHIVE-CLOSURE-TRANSFER.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-original/ARCHIVE-CLOSURE-TRANSFER.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "README.md",
+      "target": "selected16-original/source-inputs-qualified.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-original/source-inputs-qualified.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "README.md",
+      "target": "pinkha-contract-final/PUBLICATION-4c78c593.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/pinkha-contract-final/PUBLICATION-4c78c593.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "README.md",
+      "target": "../pro03-owner-intake-20261202/shared-history/REQUIREMENTS.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-owner-intake-20261202/shared-history/REQUIREMENTS.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "README.md",
+      "target": "COPY-MANIFEST.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/COPY-MANIFEST.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "pinkha-contract-review/README.md",
+      "target": "REVIEW.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/pinkha-contract-review/REVIEW.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "pinkha-owner/README.md",
+      "target": "REVIEW.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/pinkha-owner/REVIEW.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "selected16-independent/README.md",
+      "target": "INDEPENDENT-ACCEPTANCE.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-independent/INDEPENDENT-ACCEPTANCE.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "selected16-independent/README.md",
+      "target": "SOURCE-JOIN.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-independent/SOURCE-JOIN.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "selected16-independent/README.md",
+      "target": "PROPOSAL-JOIN.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-independent/PROPOSAL-JOIN.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "selected16-independent/README.md",
+      "target": "GRAPH-AND-CUSTODY.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-independent/GRAPH-AND-CUSTODY.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "selected16-independent/README.md",
+      "target": "PUBLIC-COMMIT.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-independent/PUBLIC-COMMIT.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "selected16-independent/README.md",
+      "target": "INPUT-FINGERPRINTS.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-independent/INPUT-FINGERPRINTS.json",
+      "trackedGitBlob": true
+    },
+    {
+      "from": "selected16-independent/README.md",
+      "target": "SEAL.json",
+      "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-selected16-and-pinkha-20261202/selected16-independent/SEAL.json",
+      "trackedGitBlob": true
+    }
+  ],
+  "scope": {
+    "selected16Original": {
+      "source": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+      "status": "ORIGINAL_GENERATOR_CHECK_PASS; INDEPENDENT_SOURCE_PROFILE_AND_RECORDED_CUSTODY_PASS",
+      "products": 16,
+      "targets": 87,
+      "applicationSwiftSources": 643,
+      "manifestInputs": 22,
+      "locks": 10,
+      "sourceInputRecords": 763,
+      "declaredContractIdentities": 26,
+      "installerResolverNativeOrRuntimeQualification": false
+    },
+    "pinkhaOwner": {
+      "reviewedCommit": "892e649d58639caae11ca2bb43bb82bcd5732a09",
+      "tree": "4fef83778f824180af98f24548388b0ae98e4213",
+      "reviewScope": "Retained owner, configuration, original factory/router/session source chain only",
+      "testMethods": 11,
+      "declaredCases": 11,
+      "nativeStatus": "NOT_RUN",
+      "laterOpenFinding": {
+        "story": "1221085280535833",
+        "createdAtUTC": "2026-12-02T08:14:27Z",
+        "finding": "Active foreground after unchanged-source background lacks original setAvailability(.visible); actual visibility/onAppear and stale-resume fences require the original owner's successor.",
+        "owner": "Existing sole P2 Pinkha consumer writer",
+        "closingSuccessorOrReceiptInThisPacket": false
+      }
+    },
+    "pinkhaContract": {
+      "googleCommit": "51e8da74d7571a592756dcc70bbdca82de83a5c2",
+      "publicCommit": "4c78c5933eddef9f37554cec46c91f50ae021003",
+      "tree": "0aadcdc5455e80a24f9aadea9b9baebcddf9c46b",
+      "hanlinSource": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+      "status": "SOURCE_AND_PROFILE_VERIFIED_COMMITTED_NOT_INSTALLED",
+      "publicationReceipt": "pinkha-contract-final/PUBLICATION-4c78c593.json",
+      "runtimeAcceptance": false,
+      "pullRequestCreated": false
+    },
+    "historicalMetadata": "All original bytes and historical pending/delta/archive/previous-output fields are retained. Qualified current records and actual original phase results define source/profile acceptance; no new source transfer is claimed."
+  },
+  "operations": {
+    "sourceEdits": 0,
+    "nativeJobs": 0,
+    "generatorReruns": 0,
+    "installerOrResolverRuns": 0,
+    "archiveTransfers": 0,
+    "pinEdits": 0,
+    "asanaWrites": 0,
+    "pushes": 0,
+    "pullRequests": 0,
+    "documentationOnly": true
+  }
+}

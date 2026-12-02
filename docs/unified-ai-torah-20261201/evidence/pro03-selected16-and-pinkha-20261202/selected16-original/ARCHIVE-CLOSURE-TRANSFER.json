@@ -1,0 +1,69 @@
+{
+  "state": "VERIFIED_ARCHIVE_CLOSURE_CUSTODY",
+  "at": "2026-12-02T08:07:04.668633+00:00",
+  "sourceSHA": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+  "archiveReceiptSHA256": "74f423bd891d8177d4099043e027c5d295b807ec378f804c5fa4cf02bf258e74",
+  "files": [
+    {
+      "name": "ARCHIVE-RECEIPT.json",
+      "bytes": 2512,
+      "sha256": "74f423bd891d8177d4099043e027c5d295b807ec378f804c5fa4cf02bf258e74"
+    },
+    {
+      "name": "archive-get.stderr.log",
+      "bytes": 263,
+      "sha256": "65b01bc064e59e537dd1b22b4a61d4ce083e73a5e2f64c16ea43cc99591b0519"
+    },
+    {
+      "name": "archive-get.stdout.log",
+      "bytes": 580,
+      "sha256": "a3105b05fbe832dd7b6cc8cac409b57da2988a9d83c7fe97433331d3a8bf2c3f"
+    },
+    {
+      "name": "archive-input.json",
+      "bytes": 267,
+      "sha256": "b3ce949b2500b3be3691bdab2d02a888fa4eab9baa1944968f4d4973e172713e"
+    },
+    {
+      "name": "archive-members.json",
+      "bytes": 2763,
+      "sha256": "9cded851fbe87996d83ffcb44bee4ea6180a431f9bdc9f5d53d5dbce524bacc2"
+    },
+    {
+      "name": "archive-put.stderr.log",
+      "bytes": 526,
+      "sha256": "8b2f73c9de88caf7aef43ba5cde71436acf9dea19fa2f414a7434bb94df7e431"
+    },
+    {
+      "name": "archive-put.stdout.log",
+      "bytes": 578,
+      "sha256": "591ba91aef13bc7d4085c7dfc149ebe0f38ddb40f8aac24f81dd5feae7969115"
+    },
+    {
+      "name": "archive-runner.py",
+      "bytes": 3959,
+      "sha256": "917507cf0f4c8bcf4095619270203b6290bb1684463d32203b36b15731f38ed6"
+    },
+    {
+      "name": "archive-status.json",
+      "bytes": 505,
+      "sha256": "c012cdb9c396fb2f656577cf864a7b758dc74d6c1443efd477bc4ceaaf594112"
+    },
+    {
+      "name": "helper-status.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "helper-status.stdout.log",
+      "bytes": 228,
+      "sha256": "96a38a63ba8527a3fc6077d79e787736fc93c9c6638877a71c4d1870faeb746f"
+    },
+    {
+      "name": "runner.log",
+      "bytes": 421,
+      "sha256": "99d8652b803b1cecd9d1232fd41c817d1d2d438b082df019bd262e48ca048d26"
+    }
+  ],
+  "nativeAppStatus": "NOT_RUN"
+}

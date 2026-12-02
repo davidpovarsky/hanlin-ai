@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/h6-components-run02.py", line 121, in <module>
+    assert {line for line in all_ids if re.search(regex,line)}=={x["actualDiscoveredID"] for x in selected},"Portable suite/method filter differs from exact selected discovery IDs"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Portable suite/method filter differs from exact selected discovery IDs

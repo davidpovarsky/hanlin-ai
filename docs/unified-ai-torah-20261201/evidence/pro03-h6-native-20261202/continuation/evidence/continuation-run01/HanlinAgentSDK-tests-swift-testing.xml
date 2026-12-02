@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.3167e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="9.0833e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.7625e-05"/>
+    <testsuite name="TestResults" errors="0" tests="25" failures="0" skipped="0" time="0.137028666">
+        <testcase classname="HanlinAgentCoreTests.HanlinLocalTextProviderTests" name="changedHostLeaseRefusesLateLocalOutputAndStillDrains()" time="0.006794583"/>
+        <testcase classname="HanlinAgentCoreTests.HanlinLocalTextProviderTests" name="originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation()" time="0.134426167"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission()" time="0.07258025"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="inlinePresentationFailedDurableAssociationPreventsHostEffect()" time="0.124400875"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority()" time="0.130920417"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun(stopAtEOF:)" time="0.13531275"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity()" time="0.1313535"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="structuredChannelPreservesInterleavingAndDeduplicatesExactReplay()" time="0.113828917"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="existingEngineRunsHostToolOnceAndPersistsCorrelation()" time="0.120684791"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority()" time="0.1314535"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="invalidationDuringInteractionPreparationRejectsCapturedAdmission()" time="0.108250875"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation()" time="0.127711875"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="invalidationDuringCapturedEventContextSuppressesDelivery()" time="0.07374625"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite()" time="0.084776583"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt()" time="0.097879959"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="stopWaitsForOriginalNativeWorkerAndKeepsAccountFence(changeAccount:)" time="0.130968958"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect()" time="0.136396833"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="failedAssociationSaveNeverStartsExternalEffect()" time="0.124505333"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity()" time="0.094771542"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection()" time="0.130881875"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt()" time="0.124761208"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="invalidationDrainPropagatesTheOriginalFinalPersistenceFailure()" time="0.079598542"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript()" time="0.124640583"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates()" time="0.127607042"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="stopDoesNotConvertUncertainReceiptIntoPermissionToRetry()" time="0.108204"/>
+    </testsuite>
+</testsuites>

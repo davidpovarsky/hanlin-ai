@@ -1,0 +1,172 @@
+{
+  "activeSQLiteReservationPreserved": [
+    {
+      "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "sha256": "06176aaa7998b6a827c1ed0881671d6a940dcb244f817b7e81326084ff4b7300"
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "sha256": "22e1d816a0fbbf8b54742ab699b6c13df3f5582e009f22427dcd3ed07d5a16ea"
+    },
+    {
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "sha256": "93f5f24a7e3da04ed20cd01476f281dc5cab451e67774b28ed92e2339a009efd"
+    }
+  ],
+  "heartbeatReadOnlyAcknowledgement": {
+    "agent": "agent-79ece5c0ca2f44508d5310cceeec993d",
+    "at": "2026-12-02T09:58:01Z",
+    "conversation": "conv-80005acccef14dd4b3fda5d735ec00a1",
+    "mutationRepeated": false,
+    "run": "chat-657276d28c8648a5b3524ab3e7fcfa70",
+    "state": "done"
+  },
+  "historicalLimitations": [
+    {
+      "exitCode": 128,
+      "noRetry": true,
+      "operation": "Exact origin fetch of 791fb5cea2bb2086ec4e076090019c103deffc72 with --no-tags --no-write-fetch-head --recurse-submodules=no",
+      "refsHEADAndStatusUnchanged": true,
+      "stderr": "fatal: remote error: upload-pack: not our ref 791fb5cea2bb2086ec4e076090019c103deffc72"
+    },
+    {
+      "exitCodes": [
+        1,
+        128
+      ],
+      "missingObject": "7f9c3b0cd1b6593effaf1f03b983dfbf93d7bf03",
+      "notUsed": "No unrelated-history override, history repair, synthetic commit or persistent alternate configuration.",
+      "operation": "Default latest-FUTURE/P2 merge-base and merge-tree, including command-local existing mirror alternate"
+    }
+  ],
+  "p2Overlap": {
+    "bothChanged": 27,
+    "byteIdenticalBoth": 21,
+    "conflictingPaths": 4,
+    "exactP2Postimages": [
+      {
+        "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+        "sha256": "6ea67f639b923df9c7fb605dea944ab0168c59dd1f36f67cdb48f346d5a95a00"
+      },
+      {
+        "path": "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift",
+        "sha256": "f35e345420da06bc87eff2c421592c8e005e94f0df3ea56d5376f715e84dd095"
+      }
+    ]
+  },
+  "protected": {
+    "admission": "Original 9bc/9565 source composition, equality, original38d provider proof and legacy route remain binding and unmodified.",
+    "composition": {
+      "bytes": 368419,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "result": "Preserved exactly; already equals original P2 proposal postimage and supplies HanlinSourcePreparation/prepareHanlinSource.",
+      "sha256": "c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae"
+    },
+    "gitlink": {
+      "path": "Vendor/HanlinSDK",
+      "revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+      "unchanged": true
+    },
+    "ignore": {
+      "path": ".gitignore",
+      "requiredApplicationLinePresent": false,
+      "sha256": "f61986067b91a1e1f25c16cd84b7633340daa66842e9e14f77030651e7849173",
+      "unchanged": true
+    }
+  },
+  "remainingGates": {
+    "admission": "A versioned original full-root SDK/provider/ordinary-import/source-inventory admission is required; old9bc/38d proof cannot be relabelled.",
+    "appAcceptance": false,
+    "consumer": "Complete existing P2 carrier supplies original checked ChatOwner/Session/ExternalBridgeOwner/HostAdapter/Core drainage; minimal retirement-only increment lacks that predecessor. Original owner must reconcile complete admitted closure.",
+    "kit": "Three original FUTURE declarations use96c94e6d730516982fc51bbdaaf78a0a2ce46963; P2541 and qualified Hanlin99 use968893c1eb902b7a78e227cb6df9aa26980f96f2. Canonical2421b58f request is a separate root-owned transition.",
+    "materialization": false,
+    "miniapps": "Existing original MiniApps source assignment reserves ChatSession/ChatView; its eventual immutable successor must be coordinated.",
+    "nativeExecution": false,
+    "releaseAcceptance": false,
+    "runtimeAcceptance": false,
+    "sqlite": "Original09:51 same-path SQLite correction remains with its existing P2 writer; no overlap or acceptance claimed."
+  },
+  "results": [
+    {
+      "base": "4e7262920401d3cc8766b116f854404f45bf0f63",
+      "conflicts": [],
+      "exitCode": 0,
+      "inputs": [
+        "77ca88169e5d1e365737a12d6754f033e3a2e340",
+        "541e120f0371385bc4e4f2eaa93915d22740b980"
+      ],
+      "tree": "a29ba5f737791c063c3712abb2297df224cdbb89"
+    },
+    {
+      "base": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+      "conflicts": [],
+      "delta": "Exactly the five published materializer files; all five exact public blobs.",
+      "exitCode": 0,
+      "inputs": [
+        "8783ab4f06063c5af03ad485af77f80a41fb1e13",
+        "77ca88169e5d1e365737a12d6754f033e3a2e340"
+      ],
+      "tree": "ab987c47ae1ce37b937612a34f1272b40e61ba80"
+    },
+    {
+      "base": "4e7262920401d3cc8766b116f854404f45bf0f63",
+      "baseMode": "Explicit independently established base after proving the closed single-parent FUTURE-to-d2 chain",
+      "conflicts": [
+        "Maktabah.xcodeproj/project.pbxproj",
+        "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "Package.swift",
+        "docs/unified-ai-torah-20261202/ORIGINAL-ZAYIT-PACKAGE.md"
+      ],
+      "exitCode": 1,
+      "inputs": [
+        "8783ab4f06063c5af03ad485af77f80a41fb1e13",
+        "541e120f0371385bc4e4f2eaa93915d22740b980"
+      ],
+      "tree": "32a06b68ffbac1467e3ba1ed028350fceef6d581",
+      "treeContainsConflictMarkers": true
+    }
+  ],
+  "schema": "pro03.maktabah.integration-feasibility.v1",
+  "scope": "Immutable source feasibility only. No P2 consumer merge was admitted or applied.",
+  "sourceCarriers": {
+    "materializer": {
+      "base": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+      "localCommit": "7989703c9d8a40fb0aa9f01b95f161d939a38f9a",
+      "publicCommit": "77ca88169e5d1e365737a12d6754f033e3a2e340",
+      "tree": "b1ae800a9f8523d44423f5e4c9c0001f1595507a"
+    },
+    "originalFuture": {
+      "branch": "otz/pro03-grouped-library-next-20261202",
+      "commit": "8783ab4f06063c5af03ad485af77f80a41fb1e13",
+      "observedClean": true,
+      "owner": "ubuntu",
+      "publicCounterpart": "NOT_ESTABLISHED",
+      "tree": "e6d89759b1f69fc2150fdd241a356a6ed9169736",
+      "worktree": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-grouped-library-next-20261202"
+    },
+    "p2": {
+      "localCommit": "e9e5a798bf2031c9eaca00e1e6fd8b30da8fb0b7",
+      "publicCommit": "541e120f0371385bc4e4f2eaa93915d22740b980",
+      "tree": "b88e2fdee9b89cbc44effe4432b23c1ccc039393"
+    }
+  },
+  "sourceReferences": [
+    {
+      "path": "/mnt/development/projects/evidence/otz-pro03-hanlin-20261201/root541-retirement-source-review-20261202/REVIEW.md",
+      "sha256": "0407d6ce4d324735d3b61ab416f5ffe87a974fd5b67e84e76c04af0ab427f9b3"
+    },
+    {
+      "observedSha256": "d14c5c8308c3b4fb2387bc089e8dce4e228d4e1277145cc2950cc0972985af34",
+      "path": "/mnt/development/projects/evidence/otz-pro-coordination-20261201/OTZ-PRO-03-STATUS.json"
+    },
+    {
+      "asanaStory": "1221087785452191",
+      "observedAt": "2026-12-02T09:53:24.454Z"
+    },
+    {
+      "asanaStory": "1221087665296689",
+      "observedAt": "2026-12-02T09:51:28.285Z"
+    }
+  ],
+  "status": "READ_ONLY_FEASIBILITY_COMPLETE"
+}

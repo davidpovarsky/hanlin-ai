@@ -18,6 +18,7 @@ public struct HanlinMarkdownView: View {
     private let onSelectionAction: (@MainActor @Sendable (String, MarkdownTextSelection) -> Void)?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.hanlinHostSurface) private var hostSurface
     @Environment(\.hanlinMarkdownConfigurationTransform) private var configurationTransform
     @State private var listener = HanlinMarkdownListener()
     @State private var citationIcons: [URL: Data] = [:]
@@ -46,20 +47,21 @@ public struct HanlinMarkdownView: View {
     }
 
     private var config: MarkdownRenderConfig {
-        func fonts(_ style: UIFont.TextStyle) -> TextFonts {
-            let normal = HanlinTypography.uiFont(style)
+        func fonts(_ style: UIFont.TextStyle, role: HostTypographyRole) -> TextFonts {
+            let normal = hostSurface.uiFont(for: role, dynamicTypeSize: dynamicTypeSize) ?? HanlinTypography.uiFont(style)
             func variant(_ traits: UIFontDescriptor.SymbolicTraits) -> UIFont? {
                 normal.fontDescriptor.withSymbolicTraits(traits).map { UIFont(descriptor: $0, size: 0) }
             }
             return TextFonts(normal: normal, italic: variant(.traitItalic), bold: variant(.traitBold),
                 boldItalic: variant([.traitBold, .traitItalic]), preferredLetterSpacing: nil, preferredLineHeight: nil)
         }
-        let body = MarkdownRenderConfig.MarkdownTextStyle(textFonts: fonts(.body), textColor: .primary)
+        let body = MarkdownRenderConfig.MarkdownTextStyle(textFonts: fonts(.body, role: .body), textColor: .primary)
         let codeStyle = CodeBlockConfig.default
-        let codeFonts = TextFonts(normal: UIFont.monospacedSystemFont(ofSize: HanlinTypography.uiFont(.callout).pointSize, weight: .regular),
+        let hostCodeFont = hostSurface.uiFont(for: .code, dynamicTypeSize: dynamicTypeSize)
+        let codeFonts = TextFonts(normal: hostCodeFont ?? UIFont.monospacedSystemFont(ofSize: HanlinTypography.uiFont(.callout).pointSize, weight: .regular),
             italic: nil, bold: nil, boldItalic: nil, preferredLetterSpacing: nil, preferredLineHeight: nil)
-        let original = MarkdownRenderConfig.default
-            .withCitationConfig(value: .init(font: HanlinTypography.uiFont(.caption1),
+        var original = MarkdownRenderConfig.default
+            .withCitationConfig(value: .init(font: hostSurface.uiFont(for: .source, dynamicTypeSize: dynamicTypeSize) ?? HanlinTypography.uiFont(.caption1),
                 textColor: .secondary, backgroundColor: Color.secondary.opacity(0.10),
                 iconsByCitationURL: iconsByCitationURL, iconOnTrailingEdge: layoutDirection == .rightToLeft))
             .withImageConfig(imageConfig)
@@ -67,15 +69,34 @@ public struct HanlinMarkdownView: View {
             .withBlockSpacing(value: 12)
             .withParagraphStyle(value: body)
             .withCodeBlockConfig(value: .init(theme: codeStyle.theme, backgroundColor: codeStyle.backgroundColor,
-                foregroundColor: codeStyle.foregroundColor, codeTextFonts: codeFonts, chromeTextFonts: fonts(.caption1)))
+                foregroundColor: codeStyle.foregroundColor, codeTextFonts: codeFonts, chromeTextFonts: fonts(.caption1, role: .metadata)))
             .withOrderedListStyle(value: body)
             .withBlockQuoteStyle(value: body)
-            .withHeadingStyle(value: .init(h1Font: fonts(.title1), h2Font: fonts(.title2), h3Font: fonts(.title3),
-                h4Font: fonts(.headline), h5Font: fonts(.subheadline), h6Font: fonts(.subheadline), textColor: .primary))
+            .withHeadingStyle(value: .init(h1Font: fonts(.title1, role: .headline), h2Font: fonts(.title2, role: .headline), h3Font: fonts(.title3, role: .headline),
+                h4Font: fonts(.headline, role: .headline), h5Font: fonts(.subheadline, role: .headline), h6Font: fonts(.subheadline, role: .headline), textColor: .primary))
             .withTextSelectionConfig(value: .init(isEnabled: false, continuousSelection: true))
             .withTextContextMenu(value: contextMenuItems.isEmpty ? nil : TextContextMenu(menuGroups: [
                 TextContextMenuGroup(title: nil, image: nil, displayInline: true, items: contextMenuItems)
             ]))
+        // These paths previously used the renderer's defaults. Only an explicit
+        // role changes them; nil keeps every original font and decoration.
+        let hostBodyFont = hostSurface.uiFont(for: .body, dynamicTypeSize: dynamicTypeSize)
+        if hostBodyFont != nil {
+            let table = original.tableStyle
+            original = original.withTableStyle(value: .init(textFonts: body.textFonts,
+                headerTextColor: table.headerTextColor, regularTextColor: table.regularTextColor,
+                headerBackgroundColor: table.headerBackgroundColor, borderColor: table.borderColor,
+                actionButtonColor: table.actionButtonColor))
+        }
+        if hostBodyFont != nil || hostCodeFont != nil {
+            let inline = original.inlineStyle
+            original = original.withInlineStyle(value: .init(boldTextColor: inline.boldTextColor,
+                linkTextFont: hostBodyFont ?? inline.linkTextFont, linkTextColor: inline.linkTextColor,
+                linkUnderlineStyle: inline.linkUnderlineStyle, codeTextFont: hostCodeFont ?? inline.codeTextFont,
+                codeTextColor: inline.codeTextColor, codeBackgroundColor: inline.codeBackgroundColor,
+                codeUnderlineColor: inline.codeUnderlineColor))
+        }
+        // The existing host configuration hook remains the final authority.
         return configurationTransform(original)
     }
 

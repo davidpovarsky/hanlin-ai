@@ -1,0 +1,53 @@
+{
+  "commit": "7989703c9d8a40fb0aa9f01b95f161d939a38f9a",
+  "tree": "b1ae800a9f8523d44423f5e4c9c0001f1595507a",
+  "parent": "01c71d86a06833dfcdc7d0919586e202194f8f6b",
+  "originalBase": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+  "originalBaseTree": "3e0a2929f26daff42d37eff4ecf381c4ffff828c",
+  "origin": "https://github.com/davidpovarsky/Maktabah.git",
+  "branch": "pro03/maktabah-coherent-hanlin-contract-20261202",
+  "worktree": "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202",
+  "files": {
+    "Scripts/CI/prepare-hanlin-sdk.py": {
+      "bytes": 5427,
+      "sha256": "fc445d744f3b085fd87c5c998bed2440c6f5b8f02947a8d00508e98016dd79b2",
+      "gitBlob": "f3864092dadd8214ff43b1a3a909cfb9cec0f925"
+    },
+    "Scripts/CI/hanlin-application-source.inputs.json": {
+      "bytes": 190781,
+      "sha256": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
+      "gitBlob": "9fd3fb4275405d47345c4e38eb1510d81339726c"
+    },
+    "Scripts/CI/hanlin_application_source.py": {
+      "bytes": 33926,
+      "sha256": "23214f3c2d36e52d3ef10780f89bb6c017bc20ac6dfb49c28da354dc5289da52",
+      "gitBlob": "760cecebff860257f216afebeb8f70fea8f3c323"
+    },
+    "Scripts/CI/test_hanlin_application_source.py": {
+      "bytes": 29034,
+      "sha256": "478207a352940cfc26932ea7fd23a8c23927f420ae982c52e02e98b012ad55c9",
+      "gitBlob": "5dc43358a67221189f24ed92c6a3a1a174888bdc"
+    },
+    "docs/pro02/HANLIN_APPLICATION_SOURCE_CONTRACT.md": {
+      "bytes": 20852,
+      "sha256": "14cc81744a6b6080c3046d6e13c4c4f8ab4bf89dd84a19ab63a2718d88493c08",
+      "gitBlob": "a65a0ba2cb5cf5d5273321c86b509c85dac9cd33"
+    }
+  },
+  "clean": true,
+  "legacyCallableBodiesUnchanged": true,
+  "profileStatus": "QUALIFIED_ORIGINAL_GENERATOR",
+  "nativePreparedSourceBinding": "00836c46486e0aad42d4235387f8f5d3b0d1cef3d0f2ceb6d985cde059711b51",
+  "controlCoverage": {
+    "acceptedDistinctMethods": 32,
+    "reuse": 31,
+    "correctedActualPass": 1,
+    "receiptSHA256": "81a79de25f8fe23d15519defa63190d2af6b3eda3d76a42de79d2b871d23b05e",
+    "newAll32FinalSuite": false
+  },
+  "workflowAssessmentSHA256": "5795626056fe58a047bb03853b9e4ab562946339936e6f4cd4acda1dc9d9143e",
+  "nativeExecuted": false,
+  "installerExecuted": false,
+  "originalAppAdmission": false,
+  "at": "2026-12-02T09:53:35.667320+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "after": {
+    "Tools/Hanlin/APPLICATION_INTEGRITY.md": "8ae4c1b8003f78bd57f2995a880ab5673dbc769f560807f62d95ca068d769801",
+    "Tools/Hanlin/application-source.json": "c4d425b89bc1ee1460eb7a80bcf0f8a1e82ab5b005630a0b2ed835fa3c00eee3",
+    "Tools/Hanlin/application_source.py": "e20fd04bd11e68e72fb85e2e5922bdbaa2983f4e76066094ff6ff137c128a04d",
+    "Tools/Hanlin/test_application_source_integrity.py": "8a87ff6d1bd4aeae54d2524605e3952e90136dd4c118349bec535e8dfef85b87"
+  },
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_application_source_integrity.ApplicationSourceIntegrityTests.test_paired_widget_body_and_receipt_forgery_is_rejected_before_delegate",
+    "test_application_source_integrity.ApplicationSourceIntegrityTests.test_materialized_tracked_file_cannot_be_replaced_by_a_directory"
+  ],
+  "before": {
+    "Tools/Hanlin/APPLICATION_INTEGRITY.md": "8ae4c1b8003f78bd57f2995a880ab5673dbc769f560807f62d95ca068d769801",
+    "Tools/Hanlin/application-source.json": "c4d425b89bc1ee1460eb7a80bcf0f8a1e82ab5b005630a0b2ed835fa3c00eee3",
+    "Tools/Hanlin/application_source.py": "e20fd04bd11e68e72fb85e2e5922bdbaa2983f4e76066094ff6ff137c128a04d",
+    "Tools/Hanlin/test_application_source_integrity.py": "8a87ff6d1bd4aeae54d2524605e3952e90136dd4c118349bec535e8dfef85b87"
+  },
+  "elapsedSeconds": 0.9182641649967991,
+  "exitCode": 1,
+  "expected": "FAIL: mutable widget map and materialized unselected tracked-directory gaps",
+  "logs": {
+    "stderr.log": {
+      "bytes": 2595,
+      "sha256": "d4d2b7db83b3f74a7ebadff1e0201cd3b36359e8be9fab8eea24434b42bf99f9"
+    },
+    "stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "scope": "TWO_TARGETED_SOURCE_REGRESSIONS_NO_INSTALLER_NATIVE"
+}

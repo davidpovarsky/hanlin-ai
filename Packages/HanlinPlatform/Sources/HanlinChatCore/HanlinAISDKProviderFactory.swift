@@ -34,6 +34,8 @@ public enum HanlinAISDKProviderFactory {
 
         if company == "APPLE" || apiType == "apple-on-device" {
             kind = .appleOnDevice
+        } else if company == "LOCAL" || apiType == "local-llm" {
+            kind = .localLLM
         } else if ["openai-response", "openai-responses", "openairesponse", "openai-chatgpt-plan"].contains(apiType) {
             // The saved app dialect is singular "OpenAI-Response"; explicit
             // Responses endpoints remain Responses when hosted by a custom proxy.
@@ -50,6 +52,10 @@ public enum HanlinAISDKProviderFactory {
 
         if kind == .appleOnDevice {
             return HanlinAISDKProviderDescriptor(kind: kind, modelID: configuration.baseModelID, baseURL: URL(filePath: "/apple-on-device"))
+        }
+
+        if kind == .localLLM {
+            return HanlinAISDKProviderDescriptor(kind: kind, modelID: configuration.baseModelID, baseURL: configuration.endpoint)
         }
 
         var headers: [String: String] = [:]
@@ -93,7 +99,7 @@ public enum HanlinAISDKProviderFactory {
         var path = components?.path ?? endpoint.path
         let suffixes: [String]
         switch kind {
-        case .appleOnDevice:
+        case .appleOnDevice, .localLLM:
             return endpoint
         case .openAI, .openAIResponses, .openAICompatible:
             suffixes = ["/chat/completions", "/responses"]
@@ -127,7 +133,7 @@ extension HanlinAISDKProviderFactory {
         let model: any LanguageModelV3
 
         switch descriptor.kind {
-        case .appleOnDevice:
+        case .appleOnDevice, .localLLM:
             throw HanlinAISDKError.nativeProviderInjectionRequired
         case .openAI, .openAIResponses:
             let provider = try createOpenAIProvider(settings: .init(
@@ -198,7 +204,7 @@ extension HanlinAISDKProviderFactory {
         }
         if configuration.supportsReasoning {
             switch kind {
-            case .appleOnDevice:
+            case .appleOnDevice, .localLLM:
                 break
             case .openAI, .openAIResponses:
                 if let effort = configuration.reasoningEffort, !effort.isEmpty {
@@ -244,7 +250,7 @@ extension HanlinAISDKProviderFactory {
         switch kind {
         case .openAI, .openAIResponses: provider = "openai"
         case .openAICompatible: provider = "hanlin-openai-compatible"
-        case .appleOnDevice, .anthropic, .google: return options
+        case .appleOnDevice, .localLLM, .anthropic, .google: return options
         }
         var result = options ?? [:]
         if effort.isEmpty {
@@ -266,7 +272,7 @@ extension HanlinAISDKProviderFactory {
         guard policy.requestsExplicitControls,
               configuration.apiType?.lowercased() != "openai-chatgpt-plan" else { return [:] }
         switch kind {
-        case .appleOnDevice, .openAICompatible:
+        case .appleOnDevice, .localLLM, .openAICompatible:
             return [:]
         case .openAI, .openAIResponses:
             var options: [String: JSONValue] = [:]

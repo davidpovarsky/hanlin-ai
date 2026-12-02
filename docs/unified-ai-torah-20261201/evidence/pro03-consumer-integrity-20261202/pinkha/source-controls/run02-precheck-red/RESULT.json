@@ -1,0 +1,36 @@
+{
+  "after": {
+    "Tools/Hanlin/APPLICATION_INTEGRITY.md": "04afab5d0d1c69e57cc83e385a8eb20e75ab8f3bff93d893dbace9578932547d",
+    "Tools/Hanlin/application-source.json": "4ae2a99e2c0b6aa58d5d5afd5b2083d3cf0cc947f956f4ffd66311e95d444422",
+    "Tools/Hanlin/application_source.py": "98f3c733f2f36a7cbfeda86e3dfdb5133530a82411e58148e884bd8633125325",
+    "Tools/Hanlin/test_application_source_integrity.py": "fbb12c8b07374612d477d9b6e81417f3d0ef2464d5aa599db83f0364655c9f87"
+  },
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_application_source_integrity.ApplicationSourceIntegrityTests.test_hidden_original_app_intents_generator_is_rejected_before_any_delegate"
+  ],
+  "before": {
+    "Tools/Hanlin/APPLICATION_INTEGRITY.md": "04afab5d0d1c69e57cc83e385a8eb20e75ab8f3bff93d893dbace9578932547d",
+    "Tools/Hanlin/application-source.json": "4ae2a99e2c0b6aa58d5d5afd5b2083d3cf0cc947f956f4ffd66311e95d444422",
+    "Tools/Hanlin/application_source.py": "98f3c733f2f36a7cbfeda86e3dfdb5133530a82411e58148e884bd8633125325",
+    "Tools/Hanlin/test_application_source_integrity.py": "fbb12c8b07374612d477d9b6e81417f3d0ef2464d5aa599db83f0364655c9f87"
+  },
+  "elapsedSeconds": 1.2244740259775426,
+  "exitCode": 1,
+  "expected": "FAIL: old ordering reaches mocked delegate before hidden tracked generator rejection",
+  "logs": {
+    "stderr.log": {
+      "bytes": 1564,
+      "sha256": "1cec35ab5f98476dea9aeb407453fede01b4e1914c26d4e65cca0715abcf5fc0"
+    },
+    "stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "scope": "SOURCE_CONTROL_REGRESSION_ONLY_NO_INSTALLER_NATIVE"
+}

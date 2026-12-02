@@ -1,0 +1,18 @@
+{
+  "raw": {
+    "content": [
+      {
+        "text": "[Reading 3 new lines (total: 3 lines)]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 19, in <module>\nAssertionError: {'code': 128, 'stdout': '', 'stderr': \"fatal: 'refs/heads/pro03/maktabah-future-contract-20261202' - not a valid ref\\n\"}\n✅ Process completed with exit code 1 (runtime: 3.48s)",
+        "type": "text"
+      },
+      {
+        "text": "\n[executed on device: torah-social (90c59e84-e301-46bd-b02f-bcd886ea1699)]",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "reason": "Missing ref without --quiet returns128; guard expected1. Corrected absence check uses --verify --quiet. No source mutation or test occurred.",
+  "status": "READ_ONLY_GUARD_FAILURE_BEFORE_ANY_WORKTREE_OR_REF_MUTATION"
+}

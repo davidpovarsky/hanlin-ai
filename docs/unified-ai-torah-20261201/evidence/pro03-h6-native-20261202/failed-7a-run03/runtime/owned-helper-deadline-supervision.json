@@ -1,0 +1,20 @@
+{
+  "sourceSHA": "7a3fe96d773d51a5d6339699599942cc658f27e0",
+  "phasePID": 65480,
+  "ownedHelperPID": 65679,
+  "initial": "65679 65480 65679   501 Wed Dec  2 06:43:50 2026     S    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper",
+  "phaseStartedAt": "2026-12-02T05:43:46.825949+00:00",
+  "finiteBudgetSeconds": 600,
+  "postDriverGraceSeconds": 12,
+  "notBefore": "2026-12-02T05:53:58.825949+00:00",
+  "startedAt": "2026-12-02T05:53:38.801181+00:00",
+  "actions": [
+    {
+      "signal": "SIGTERM",
+      "pid": 65679,
+      "at": "2026-12-02T05:53:58.842353+00:00"
+    }
+  ],
+  "after": null,
+  "finishedAt": "2026-12-02T05:53:58.863167+00:00"
+}

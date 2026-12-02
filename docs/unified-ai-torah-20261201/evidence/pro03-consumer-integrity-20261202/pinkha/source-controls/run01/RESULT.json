@@ -1,0 +1,34 @@
+{
+  "exit": 0,
+  "seconds": 4.619,
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Tools/Hanlin",
+    "-p",
+    "test_application_source_integrity.py",
+    "-v"
+  ],
+  "source": {
+    "Tools/Hanlin/application_source.py": {
+      "bytes": 31384,
+      "sha256": "98f3c733f2f36a7cbfeda86e3dfdb5133530a82411e58148e884bd8633125325"
+    },
+    "Tools/Hanlin/application-source.json": {
+      "bytes": 6644,
+      "sha256": "4ae2a99e2c0b6aa58d5d5afd5b2083d3cf0cc947f956f4ffd66311e95d444422"
+    },
+    "Tools/Hanlin/test_application_source_integrity.py": {
+      "bytes": 16015,
+      "sha256": "7acdc7034509dc20aabd4b37bae82418933f6796bf23804d9febb22f1eb93298"
+    }
+  },
+  "sourcesUnchanged": true,
+  "qualification": "Temporary Git/source guard fixtures only; original install/native execution boundary mocked; no installation, resolver, native or app acceptance",
+  "nativeRuns": 0,
+  "installerRuns": 0
+}

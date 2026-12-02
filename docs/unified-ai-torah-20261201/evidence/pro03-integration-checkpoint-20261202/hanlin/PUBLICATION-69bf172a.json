@@ -1,0 +1,67 @@
+{
+  "schema": "pro03.selected16-documentation-publication/1",
+  "publicCommit": "69bf172aca7c267283b4715be977aa6b47ea6b5d",
+  "publicTree": "fedb763b488658a9f96a09de9411eb4762fdeb80",
+  "googleCommit": "9e08909c6d72491bbdc264f3929ee548ff3bf81b",
+  "googleTree": "fedb763b488658a9f96a09de9411eb4762fdeb80",
+  "parent": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "producerConsumerPin": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "productionGeneratedFreeze": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+  "branch": "hanlin/unified-program-integration-20261202",
+  "publicationMode": "normal non-force expected-head update",
+  "changedEntries": 47,
+  "exactCopiedArtifacts": 43,
+  "packetJSONBytes": 1665223,
+  "packetJSONSHA256": "cf8d3258e20f9155d0479a8c2d55ae69b0ddb3b8c4a3692c86af961a76073b66",
+  "pr": {
+    "url": "https://github.com/davidpovarsky/hanlin-ai/pull/26",
+    "head": "69bf172aca7c267283b4715be977aa6b47ea6b5d",
+    "draft": true,
+    "open": true,
+    "mergeable": true,
+    "changed_files": 418
+  },
+  "apiCommit": {
+    "sha": "69bf172aca7c267283b4715be977aa6b47ea6b5d",
+    "node_id": "C_kwDOTTRem9oAKDY5YmYxNzJhY2E3YzI2NzI4M2I0NzE1YmU5NzdhYTZiNDdlYTZiNWQ",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/69bf172aca7c267283b4715be977aa6b47ea6b5d",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/69bf172aca7c267283b4715be977aa6b47ea6b5d",
+    "author": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-12-02T09:12:03Z"
+    },
+    "committer": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-12-02T09:12:03Z"
+    },
+    "tree": {
+      "sha": "fedb763b488658a9f96a09de9411eb4762fdeb80",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/fedb763b488658a9f96a09de9411eb4762fdeb80"
+    },
+    "message": "Record selected consumer profile and exact materializer acceptance boundaries\n\nPreserve43 original profile, source-review and contract publication artifacts, including existing archive/raw custody. Keep foreground, installation-integrity, original App and release gates explicit.\n\nExact Google commit: 9e08909c6d72491bbdc264f3929ee548ff3bf81b\nComplete tree: fedb763b488658a9f96a09de9411eb4762fdeb80\nProduction/generated freeze remains a0d8f3b4ce558a4b27412710d48b38dde8812753. Producer consumer pin remains99cee455f07354153d12e5213e0be68b5bfc37ca. Documentation and evidence only.",
+    "parents": [
+      {
+        "sha": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/99cee455f07354153d12e5213e0be68b5bfc37ca",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/99cee455f07354153d12e5213e0be68b5bfc37ca"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "scope": "Documentation and existing source/profile/custody evidence only. No production/generated source changes, new app/native PASS, installation, signing or TestFlight.",
+  "verifiedAtUTC": "2026-12-02T09:14:42.379565+00:00",
+  "state": "VERIFIED_PUBLIC_COMPLETE_TREE_AND_GOOGLE_FETCH_BACK",
+  "googleFetchBack": {
+    "exitCode": 0,
+    "sourceHeadUnchanged": true,
+    "workingTreeClean": true
+  }
+}

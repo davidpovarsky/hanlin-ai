@@ -1,0 +1,1910 @@
+{
+  "acceptance": {
+    "AppGroups": "Four existing extension assignments/profile coverage open; Apple secure sign-in cancelled by user",
+    "HanlinLive": "Existing --final-product-source route requires new exact manifest/build; no runner hash edit. Current Live selected method879cbc preserved e292→ce54/4e; continuation separately added, NOT_RUN",
+    "LibrarySearchProduction": "b449 source intaken4e; real original13/13Reader +6journal component controls/2SDK typechecks retained; current productionApp gates OPEN",
+    "MiniApps": "8f source reviewed and merged610/0d;42 original affected/new controlsPASS evidence reused; native3case+separate recoveryNOT_RUN",
+    "Native116": "Original82PASS34FAIL;2 passed Hanlin cases affected; other80historicalPASS reuse requires final exact dependency equivalence; no current native PASS",
+    "Release114Plus2": "Historical subset; current136UI+2oracles",
+    "Release134Plus2": "Historical prior contract retained, current136+2 supersedes",
+    "Release136Plus2": "Original load_manifest declarations/hashes PASS20:38:32 on047483e5,0a7876e3; native0",
+    "Study22": "NOT_RUN current app",
+    "SystemActionComponent": "Owner report originalcf155 Action arm64 actualbuildPASS21:36:35; job_1da1cb8827a8, RESULT7ca8b21d719836057f9dd7357e6326fa9e881c89ea8993b8cf2885c0ab1444de; unsigned component, not current combinedApp/runtime",
+    "UnifiedEditors": "UD owner source/component work in progress; current app gate pending",
+    "VoiceOver": "Historical genuine capability1PASS retained; current App/Study cases open",
+    "current_route_scope": {
+      "current_native_executions": 0,
+      "debug38d": "Hosted6+Embedded observer, Hanlin consent pad1+phone1, Study focused3, MiniApps3 and separate recovery1; each actual build/export/input prerequisite still required",
+      "requires_original_three_variants": [
+        "Hanlin Live including continuation",
+        "Study22",
+        "Library v40 final-source"
+      ]
+    },
+    "physical": "availability unverified current; historical unavailable"
+  },
+  "active_app_candidate": {
+    "actual_attempt01_exit": 1,
+    "attempt02_admitted": false,
+    "branch": "otz/pro03-next-r3-20261202",
+    "current_native_acceptance": false,
+    "current_sdk_nonce": null,
+    "head": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+    "product_source": "3a579ebb67b0d1a93495549a498ba11d12b1ac05",
+    "state": "SOURCE_BOUND; ORIGINAL_APP_RETRY_NOT_STARTED",
+    "system_phase": "R2"
+  },
+  "agent_id": "OTZ-PRO-03",
+  "app_preflight_attempts": [
+    {
+      "at": "2026-12-02T02:34:56.238919+00:00",
+      "attempt": 1,
+      "job": "job_d65391215138",
+      "native_driver_started": false,
+      "status": "REFUSED_NEW_CONCURRENT_NATIVE_PROCESS"
+    },
+    {
+      "at": "2026-12-02T02:50:54.734206+00:00",
+      "attempt": 2,
+      "free_bytes": 33566965760,
+      "job": "job_e944dcf4f176",
+      "launcher_sha256": "93623c32edda8e9928c37f4fcc5768646614b0ccd374f0ef924473a42d457d15",
+      "native_driver_started": false,
+      "pids": [
+        61426,
+        62137,
+        67069
+      ],
+      "status": "REFUSED_NEW_CONCURRENT_NATIVE_PROCESS"
+    },
+    {
+      "at": "2026-12-02T02:56:10.208Z",
+      "attempt": 3,
+      "job": "job_069716c35eba",
+      "native_driver_started": false,
+      "status": "REFUSED_NEW_VREADER_PHASE_AFTER_R13_TERMINAL"
+    },
+    {
+      "at": "2026-12-02T03:13:34Z",
+      "attempt": 4,
+      "job": "job_86873626d907",
+      "native_driver_started": false,
+      "status": "REFUSED_UNATTRIBUTED_NATIVE_PROCESS"
+    },
+    {
+      "at": "2026-12-02T03:16:45Z",
+      "attempt": 5,
+      "job": "job_1cffabda357b",
+      "native_driver_started": false,
+      "status": "REFUSED_UNATTRIBUTED_NATIVE_PROCESS"
+    },
+    {
+      "at": "2026-12-02T03:23:58.827Z",
+      "attempt": 6,
+      "free_bytes": 33753763840,
+      "job": "job_950e1a714464",
+      "native_driver_started": false,
+      "status": "REFUSED_UNATTRIBUTED_NATIVE_PROCESS"
+    },
+    {
+      "at": "2026-12-02T03:27:56.488431Z",
+      "attempt": 7,
+      "free_bytes": 32161792000,
+      "job": "job_068afe7b1915",
+      "launcher_sha256": "a7af78a12b825b9bf01c3f30298c7bb2275cc5012f8c046dc537c1c5b9099fd5",
+      "native_driver_started": false,
+      "phase": "Original iTorahBridge test-without-building; exact current attribution pending",
+      "pids": [
+        89668
+      ],
+      "status": "REFUSED_UNATTRIBUTED_NATIVE_PROCESS"
+    },
+    {
+      "at": "2026-12-02T03:37:08Z",
+      "attempt": 8,
+      "native_driver_started": false,
+      "note": "Retained only; root phase-specific attribution corrected the overly restrictive outer preflight, no original gate changed.",
+      "status": "REFUSED_UNATTRIBUTED_OR_CHANGED_INDEPENDENT_PHASE"
+    },
+    {
+      "at": "2026-12-02T03:38:57Z",
+      "attempt": 9,
+      "native_driver_started": false,
+      "note": "Retained only; root phase-specific attribution corrected the overly restrictive outer preflight, no original gate changed.",
+      "status": "REFUSED_UNATTRIBUTED_OR_CHANGED_INDEPENDENT_PHASE"
+    },
+    {
+      "at": "2026-12-02T03:39:45Z",
+      "attempt": 10,
+      "native_driver_started": false,
+      "note": "Retained only; root phase-specific attribution corrected the overly restrictive outer preflight, no original gate changed.",
+      "status": "REFUSED_UNATTRIBUTED_OR_CHANGED_INDEPENDENT_PHASE"
+    },
+    {
+      "at": "2026-12-02T03:40:11.811948+00:00",
+      "attempt": 11,
+      "native_driver_started": true,
+      "original_driver_pid": 642,
+      "plan_sha256": "a458ac9966fedca78cbfa0212f25d04f8d1bf6d21909ef4a4d998ab0645fca77",
+      "runner_sha256": "221bb556d74d28f271d6393e3ec533db6c1c13eed8d8d485d422c1c1daaf414f",
+      "status": "STARTED_ORIGINAL_BOUNDED_DEBUG_APP_DRIVER",
+      "wrapper_pid": 641
+    }
+  ],
+  "application_source": "3a579ebb67b0d1a93495549a498ba11d12b1ac05",
+  "base": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+  "blockers": [
+    "Current2dc Appattempt01 and never-launched retry02 remain retained. Latest08:22free14,953,484,288B below own6GiBprep+10GiBmargin. No Appattempt03 or nonce. Original hosted934 source route accepted; source/admission regeneration and real hosted capacity pending.",
+    "Original fresh38d binary admission, full App compile and nativeMini3/separateRecovery1 remain open. Original467source/f5fdproposal/publication/three-hostbindings passed; restoration3297files is provenance only. Every actual original SDK admission uses a new600snonce.",
+    "OriginalAnytypeall-three SDK remains unqualified: one genuine private backup created217MB but local probe failed protectedancestor fileflags; nativePrivateRestoreVerified and installerpermissionfalse. Originalowner contract/source option request1221086141682482. CoherentHanlin99cee nowpublic but materializer/publicimport/App qualification pending; pins9bc/38dunchanged.",
+    "System extension AppGroups/profile coverage remains open. Original supported provisioning hitDevelopmentcertificatequota; no provenDistributionoverride. Appleportal sign-in was cancelled and has notbeen retried.",
+    "Fresh authenticated ASC06:14:04 shows51builds/max/latest11201 VALID/IN_BETA_TESTING/internalgroup verified, source attributionnull. No newerbuildnumber allocated/upload; finalsharedpublisherUnifiedDocumentsPRO03.",
+    "Original PRO02 producer/checked-lock/editor and UnifiedDocuments renderer handoffs need exact combinedsource acceptance. New74bfproducer source is reported future-only; pairedcorpus/fullApp/device gates remain open.",
+    "Future d2 accepted source and CI934 frozen locally; new original sourcebinding/admission notyetready. ThreeSefariasemanticcaller gates and wholeApp/UIKit/Inspector5 remainopen. NewA03groupedproducer and fullHanlin99cee under separate source review.",
+    "Asana11 lifetimecommentcaps stillunproven; secure same-accountmethodchoicepending. RealproviderLive and currentphysicaldevice/VoiceOver acceptance remain explicit gaps."
+  ],
+  "branch": "otz/pro03-next-r3-20261202",
+  "census": {
+    "additional_ui_motion_plan": "All8 task nodes read and ownership reconciled; Master/W5 ACKs1221079137026678/1221079026800241; original owners unchanged; no new candidate scope",
+    "additional_unified_ai_execution": "P2 task1221075583825090 now authorized implementation from01:33; owner reported3workers; immutableH2SDKpins unchanged; current source handoff not yet intaken",
+    "browser_authentication": "Same-account Asana method choice pending; no auth initiated",
+    "capped_tasks_remaining": 11,
+    "comment_limit_observed": 50,
+    "current_project_census_note": "Actual131 unique project tasks in100+31pages06:09:44.541; one known added mailbox,11changedexisting,119unchanged,no removals.11capped lifetime discussions remain unproven.",
+    "current_project_census_path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-consumer-20261201/build/debug-consumer-controls-20261201/project-recovery-delta-20261202-0608/closed/CURRENT-CENSUS.json",
+    "current_project_census_sha256": "74eaa736020489aedf8b98abfc6911b1aa2b98770319d818f756d073094f78d1",
+    "delta_custody_sha256": "deb69c0f0c2bd5d7fad36c4fd7609ddb1a349482f9fa925b31b8dadf6d234f72",
+    "delta_report_sha256": "fd6913bafd8b6fe3cabfe358713366a47b15061d3e8fe4fb1998d9742903218a",
+    "history_complete": false,
+    "missing_comment_total": null,
+    "new_plan_nodes_read": 24,
+    "new_plan_scope": "documentation only; no competing SDK/store/corpus implementation",
+    "plan_snapshot_sha256": "1f62af3e33c88949b2b5f9b65090e90611e26db214ce015fab2f6d16d7dcaa89",
+    "project_tasks_cached": 131,
+    "total_cached": 234,
+    "total_cached_scope": "Historical/context234-ID union; not a newly performed recursive census",
+    "ui_motion_review_sha256": "df40aada23c82ed43671fe1431a59d0a13e7ee049ff0a5eb8ee792ee4bc24e77",
+    "unread_known_descendants": 0
+  },
+  "context_note": "Top-level source/branch/worktree/publication now refer to the actual current2dc execution carrier. Historical controls610 origin is retained under historical_controls_origin. GitHub main is a separate preserved ref. No new App/native/Release acceptance is inferred.",
+  "conversation_id": "conv-b78dffa9490948d1ab0e24a5acd92ded",
+  "current_controls_head": "610ba295d5a6a805064f56142bb3bc8bfe223619",
+  "current_execution": {
+    "actual_driver_exit": 1,
+    "actual_duration_seconds": 77.917,
+    "actual_error": "Previous command evidence must be retained",
+    "actual_finished_at": "2026-12-02T06:37:44.491860+00:00",
+    "actual_original_driver_currently_running": false,
+    "actual_original_driver_started": true,
+    "all_three_host_readiness_story": "1221082290126969",
+    "app_build": "ATTEMPT01_TERMINAL_RETAINED; ATTEMPT02_PREFLIGHT_REFUSED; NEXT_ATTEMPT03_NOT_STARTED",
+    "attempt01_consumer_result_sha256": "b15056ade0b41b0e2ca504ec540ba954926d53de9ba98bcdd1a1ae8e2c9dcd68",
+    "attempt01_retention": {
+      "at": "2026-12-02T06:47:05.613666+00:00",
+      "atime_collector_failure_preserved": true,
+      "current_consumer_sha256": "b15056ade0b41b0e2ca504ec540ba954926d53de9ba98bcdd1a1ae8e2c9dcd68",
+      "files": [
+        "legacy-h2-explicit-debug-build-original-app-build.log",
+        "original-consumer-build/RESULT.json"
+      ],
+      "gcp_archive_bytes": 87001,
+      "gcp_archive_sha256": "7e67425bf87e5295c4da5141e5f35ffebbaa991333f27144e0ac478dde3fdb1a",
+      "gcp_closed_files": 13,
+      "job": "job_c029f333e917",
+      "old_command_sha256": "cbeef984e1200963681ad29f563be628bd8ee6984507f8d7eff067172fc43b39",
+      "status": "EXACT_BYTES_RENAMED_SAME_FILESYSTEM_AND_READBACK",
+      "zero_bytes_deleted": true
+    },
+    "attempt02": {
+      "at": "2026-12-02T06:48:29.475859+00:00",
+      "compiler_started": false,
+      "driver_started": false,
+      "free_bytes": 19073658880,
+      "job": "job_c60dde49527f",
+      "memory_free_percent": 67,
+      "nonce": null,
+      "original_binding": "PASS",
+      "status": "INITIAL_PREPARATION_NOT_ADMITTED",
+      "then_required_bytes": 19327352832,
+      "then_unbudgeted_lorvex_pid": 91801
+    },
+    "binary_sdk_admission": "NOT_RUN_FOR_THIS_EXECUTION",
+    "capacity_gate": "HELD; latest bounded actual free below own6GiB preparation +10GiB shared margin, before any other current peer growth",
+    "compiler_forecast_bytes": 21474836480,
+    "compiler_phase_authorized": false,
+    "compiler_required_before_lorvex_bytes": null,
+    "compiler_required_before_other_current_peers_bytes": 32212254720,
+    "compiler_wait_seconds": 1800,
+    "config_sha256": "717322b9179faabe2c6367e15ed1edd6a87eec56faec1b83a252361a9dd0b5f5",
+    "google_head": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+    "head": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+    "initial_evidence": "/Users/m1/builds/Maktabah-otz-pro03-debug-mirror-3384369d-20261201/build/otz-pro03-app-2dc567bf-20261202/attempt01",
+    "initial_required_before_lorvex_bytes": null,
+    "initial_required_before_other_current_peers_bytes": 17179869184,
+    "latest_free_bytes": 14953484288,
+    "latest_resource_read_at": "2026-12-02T08:22:09.988466+00:00",
+    "mac_head": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+    "manifest_sha256": "a6adcfe713732e660c41efae6a23ee965fc0d4468843a28752e1be8e677bb6f3",
+    "native_acceptance": "NOT_RUN",
+    "new_build_number": null,
+    "new_native_or_nonce_since_attempt01": false,
+    "new_upload": false,
+    "next_action": "Publish/review isolated016 hosted candidate and one exact standard-hosted Debug build. Existing2dc Mac attempt03 and fresh nonce remain idle.",
+    "nonce": null,
+    "original_driver_launch": "2026-12-02T06:36:26.549480+00:00",
+    "original_wrapper_pid": 81558,
+    "preserved_remote_main": "baed775aa8b79704a7d2e2db22e48107d8f4b0d9",
+    "product_source": "3a579ebb67b0d1a93495549a498ba11d12b1ac05",
+    "same_source_native_start_is_not_claimed": true,
+    "shared_margin_bytes": 10737418240,
+    "source_and_sdk_proposal_preparation": "PASS",
+    "source_publication": "PASS_NORMAL_ATOMIC_FAST_FORWARD",
+    "system_phase": "R2",
+    "windows_head": "2dc567bf57e4824f8b63e6cccf942330c1719548"
+  },
+  "current_integration_candidate": {
+    "branch": "otz/pro03-next-r3-20261202",
+    "config_sha256": "717322b9179faabe2c6367e15ed1edd6a87eec56faec1b83a252361a9dd0b5f5",
+    "head": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+    "mac_object_stage_job": "job_d2d48740d538",
+    "mac_objects_staged_only": false,
+    "mac_source_head": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+    "manifest_sha256": "a6adcfe713732e660c41efae6a23ee965fc0d4468843a28752e1be8e677bb6f3",
+    "native_gate": "NOT_RUN_RESOURCE_GATE_CLOSED",
+    "prepare_head": "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b",
+    "product_source": "3a579ebb67b0d1a93495549a498ba11d12b1ac05",
+    "publication_job": "job_aa8f9cbc822b",
+    "publication_receipt_sha256": "c5242483060de6c274064af3c2939bda60318aae763dc7ad5c1e07f751024196",
+    "published_at": "2026-12-02T05:25:58.473809+00:00",
+    "published_confirmed": true,
+    "source_gate": "PASS467",
+    "system_phase": "R2",
+    "windows_preparation": "ORIGINAL_F5FD_PASS_GENUINE_PROPOSAL_ADOPTED",
+    "windows_publication_preparation_owner": "OTZ-PRO-03-SDK",
+    "windows_source_head": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+    "worktree": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r3-20261202"
+  },
+  "execution_coordination_task": "1221082216929607",
+  "future_grouped_library_intake": {
+    "branch": "otz/pro03-grouped-library-next-20261202",
+    "git_status": "clean",
+    "head": "791fb5cea2bb2086ec4e076090019c103deffc72",
+    "input_sha256": "f6a9e7e2f13b34269938ebb4a04610d78f6f118ce035a30ca8cee67e32077bf7",
+    "kit_full_review_sha256": "7e9eebde5dccfeb5690b1ad04baf142e31a03257fcdf3408bff4cf82389eeafb",
+    "kit_original_native40_raw_verified": true,
+    "kit_original_native40_reuse": "41_of44_source_inputs_identical; three_grouped_gate_inputs_changed",
+    "kit_pin_changed": false,
+    "native_acceptance": false,
+    "new_original_native7_kit4_packet": "https://github.com/davidpovarsky/TorahInspectorKit/tree/1c2d89b7c14aefb363977e3269975c406cd0edb5/docs/unified-ai-torah-20261202/native-root3-kit4-paired7",
+    "new_raw_receipt_review": "ASSIGNED_TO_EXISTING_HANLIN_REVIEWER",
+    "original_postimages": 16,
+    "original_source": "9b8c35c5ce73c0919bb1e18da02b2a58bc05121f",
+    "parent": "01660f612e88fa2725d52b9b6b5b23937c9a2ba2",
+    "product_paths": 13,
+    "published": false,
+    "reader_intake_pending": true,
+    "result_sha256": "3627dd4351e0338a42fae59d3d6e0fb1585f490bcfc8de7fa7ff40140decdbe2",
+    "sdk_pin_changed": false,
+    "source_ci_repo_unchanged": true,
+    "source_intake_at": "2026-12-02T09:16:48.751284+00:00",
+    "source_manifest_current": false,
+    "tree": "1d973a698a9fbb5ebfc3e319971a73050232daa0",
+    "worktree": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-grouped-library-next-20261202"
+  },
+  "future_hanlin_source_preparation": {
+    "aggregate_packet_commit": "f41fa3da162d2d315f4935678980937bc6675c75",
+    "base_product": "3a579ebb67b0d1a93495549a498ba11d12b1ac05",
+    "branch": "otz/pro03-hanlin-menu-next-20261202",
+    "current_execution_changed": false,
+    "descends_from_current_2dc": false,
+    "future_base": "17bc3945a4e74194f33818d680d1b2f485684fbc",
+    "independent_review_sha256": "6a2b8e3874d3f95cd9e3abf017f482e25710ec41f3dcfa01a7a2102d9d43b838",
+    "native_accepted": false,
+    "original_posted_at": "2026-12-02T05:53:14.769Z",
+    "original_story": "1221082611809992",
+    "ownership_addendum_sha256": "aac1349f13110412cb39b00409f7903e60563428fca3678f2e10513114feacde",
+    "portable_controls": {
+      "failed": 0,
+      "passed": 20,
+      "rerun": false,
+      "result_sha256": "f4bcaf38f335948f2f9099688e308ce2d300d3496fccc38292d693f69da3511b",
+      "scope": "Exact original preparation/projector/Observation with native/backend/SDK identity fixture ports; no App/UIKit/ABI qualification"
+    },
+    "postimage_sha256": "c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae",
+    "preimage_sha256": "5576763938caad132cf6d94152c5ec6e24e56ade1d7c5cf0bb2d1cb390b041e2",
+    "previous_source_publications": [
+      {
+        "product_commit": "fd854b89f80ac9bf3f2d3cb1db67282759bd4dba",
+        "publication": {
+          "custody_archive_sha256": "b6cb23c2ce4666261b1070cf6e41e08afbb3cc62cbd9d608f91986217740c9d1",
+          "custody_members": 132,
+          "finished_at": "2026-12-02T07:01:00.951217+00:00",
+          "gcp_verifier_failure_retained": true,
+          "job": "job_b6972c3665f2",
+          "only_future_ref_changed": true,
+          "receipt_sha256": "87b9a2c607ef93f52745eca4c80e1dc4b587ff57a1856625c64e3ada259bd6be",
+          "remote_heads": 543,
+          "report_sha256": "1839c236d3c071d0270faa9f7f6552eda3eb2ce1d081e272d9f9be28b8558b02",
+          "windows_unchanged_original_bundle_verify": "PASS",
+          "worker_and_publisher_preserved": true
+        },
+        "source": "ce13c4d46a6dea295be9505ab0da3d02a285a285",
+        "source_tree": "7d5ac0fc55f092620cc27e128e871db9beb4ac42",
+        "tree": "eaae7d18e475901e65742e9c376b72ef911dd852"
+      }
+    ],
+    "product_commit": "e307ddec1dca0f4cceb0dc19c56895bd9b8f09ff",
+    "publication": {
+      "custody_archive_sha256": "19e7eed2559226522ee582884e7e74249352e43ec6db8b48b47ce3b74b5bf485",
+      "finished_at": "2026-12-02T07:48:55.497064+00:00",
+      "job": "job_4d7d8c5ac584",
+      "only_owned_future_ref_changed": true,
+      "ordinary_nonforce_atomic_pushes": 1,
+      "original_bundle_verify": "PASS",
+      "receipt_sha256": "ea3db21c319370d1c54e035142b5119d44f13fee5d2187cad8c17812cb7d37d1",
+      "remote_heads": 543,
+      "source_or_native_tests_run": 0,
+      "worker2dc_unchanged": true
+    },
+    "sdk_pins_changed": false,
+    "source": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+    "source_tree": "c7fcaa47c0ca1abd248fbd82973c31a30f0d5089",
+    "status": "SOURCE_ONLY_FUTURE_PUBLISHED; MANIFEST_AND_ADMISSION_REGENERATION_REQUIRED",
+    "tree": "3e0a2929f26daff42d37eff4ecf381c4ffff828c",
+    "unpublished_hosted_ci_candidate": {
+      "branch": "otz/pro03-debug-hosted-ci-20261202",
+      "native_qualified": false,
+      "original_debug_sdk_admission": "PENDING_REBIND",
+      "root": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-20261202",
+      "sha": "934c1581383225a2ea0178f72e5713b5a0b32f77",
+      "source_binding_regeneration": "IN_PROGRESS",
+      "source_tree": "c7fcaa47c0ca1abd248fbd82973c31a30f0d5089"
+    }
+  },
+  "future_original_menu_source": {
+    "all_other_observed_refs_preserved": true,
+    "app_source_manifest_rebound": false,
+    "at": "2026-12-02T06:10:32.423409+00:00",
+    "branch": "refs/heads/otz/pro03-hanlin-menu-next-20261202",
+    "controller_custody_directory": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/publication-menu-17bc-20261202/controller-closed",
+    "current_execution_carrier": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+    "current_future_branch_head": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+    "evidence_intake": "8c0dafefaee927cd459d0e8c7777f1205034e2a3",
+    "existing_original_control_scope": "18 Menu/Spotlight original fixture controls, reused with declared boundaries; Menu source-only intake, no Spotlight product adoption",
+    "main": "baed775aa8b79704a7d2e2db22e48107d8f4b0d9",
+    "native_or_release_acceptance_granted": false,
+    "new_tests_run": 0,
+    "original_evidence_and_harness_paths": 27,
+    "original_evidence_donor": "8a7db9c91a7b1766dea1f69b75353683fbd6f6a8",
+    "original_product_donor": "ff518e79db54cb7dc7df50930cad91f3859d92c1",
+    "product_changed_paths": 1,
+    "product_source_intake": "7f62c3846da7a2e3b0e140d041da164c25dbecaf",
+    "publication_job": "job_2656a04095ef",
+    "publication_sha256": "dbb06662188736fec73fd34cb50839c283c7737e4fb8bcafd55780cc83b8eda3",
+    "published_at": "2026-12-02T06:02:24.574766+00:00",
+    "remote_heads_after": 543,
+    "remote_heads_before": 542,
+    "root_acceptance": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/build/root-menu-publication-17bc-20261202/attempt02/ROOT-PUBLICATION-ACCEPTANCE.json",
+    "source": "17bc3945a4e74194f33818d680d1b2f485684fbc",
+    "source_tree": "29bdd641e788491725e5707e8b768377c8c6daa5",
+    "status": "ROOT_ACCEPTED_ORIGINAL_SOURCE_PUBLICATION_ONLY",
+    "worker_and_publisher_unchanged": true
+  },
+  "hanlin_public_successor_review": {
+    "branch": "hanlin/unified-program-integration-20261202",
+    "code_graph_freeze": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+    "component_app_lock_mismatches": [
+      "TorahInspectorKit968893c1(native) vs414e0d3e(app)",
+      "ZIPFoundation0.9.19/02b6abe5(native) vs0.9.20/22787ffb(app)"
+    ],
+    "current_9bc_d2_readiness_report": "93b1b97b7f411d5816109363dbe9c6b554a724d93b847c6a3366b84966882426",
+    "google_source": "2c865c0c80a3332008ab52ac557f03883ca550ca",
+    "independent_materializer_export_review": "SDK_AGENT_IN_PROGRESS",
+    "ordinary_public_import_app_accepted": false,
+    "original_publication_at": "2026-12-02T08:13:03.671803+00:00",
+    "original_publication_receipt_sha256": "35135a1952270234655bfcc8104f40b02e540575cd5a59d3d75b42e6f26d2b54",
+    "pins_changed": false,
+    "pr": 26,
+    "public_source": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "repository": "davidpovarsky/hanlin-ai",
+    "root_read_original_receipt": true,
+    "tree": "72d1e61ebb884a468171e88eae4ccd8f37fb8e02"
+  },
+  "hanlin_resource_owner_reconciliation": {
+    "bridge_torah_current": {
+      "bridge": {
+        "cases": 18,
+        "methods": 17,
+        "native_finished_at": "2026-12-02T07:04:32.675319+00:00"
+      },
+      "cache_bytes_reclaimed": 0,
+      "closed_named_remaining_forecast_bytes": 1342177280,
+      "current_named_remaining_bytes": 0,
+      "four_package_trees_identical": true,
+      "later_generator_or_whole_owner_budget": "NOT_ESTABLISHED_BY_THIS_COMPONENT_RECEIPT",
+      "macos_component_scope_only": true,
+      "native_source": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+      "original_tests_rerun": false,
+      "qualified_canonical_source": "9018d5dbee4b91debd4665e694b3baf971819a5e",
+      "report_sha256": "108701f7923d7009e5e8469e953035355d8185a4cc954235638117694e4744b7",
+      "resource_sha256": "f41c4dc17716a58f44b237fdacdd590a0de6174b2f3492e0c8cf3ceacfeffa70",
+      "source_entries": 737,
+      "torah": {
+        "cases": 7,
+        "controller_finished_at": "2026-12-02T07:10:04.891911+00:00",
+        "methods": 7
+      }
+    },
+    "cold_qualification_sha256": "a0ddc8cb0c477c325877328cfa71cad96fe16d05b580200230ab28901198a855",
+    "device_or_foreign_cache_retirement_qualified": false,
+    "iphone_terminal_sha256": "686413119a5ff244efeaf77fda096fb346c43b3ff306f9038b55fbbf77ba8b93",
+    "maktabah_acceptance_from_hanlin_run": false,
+    "next_owner_coordination_story": "1221083048574730",
+    "next_owner_storage_phase_request": "1221082612970279",
+    "performance_remaining_growth_bytes": 0,
+    "performance_resource_reconciliation_sha256": "e7415ead0217a8134096a22057b45ffa8dfcc66a831cbeb45f1cff8d5787d37d",
+    "performance_terminal_receipt_sha256": "1f0def0838fed67540091fdd90eda5f6b9313db0f8d03cec868172aea4a3b059",
+    "report_sha256": "ee4594db4bcf78e0ae95410a304c39f074fb7ed44980adebf5261410072ff89b",
+    "retained_disk_retired_by_root": false,
+    "sdk12_current": {
+      "archive_sha256": "754db2c4131028eef60e897bf1e77a41c643682721078c33a37ea017631102b3",
+      "cases": 18,
+      "coherent_program_source": "5410256f88b68ee61a4015b3dd7c0a571a952c48",
+      "failed": 0,
+      "full_generated_facade_export_pending": true,
+      "methods": 12,
+      "native_source": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+      "new_request_story": "1221083594574691",
+      "no_rerun": true,
+      "original_collector_failure_preserved": true,
+      "original_owner_story": "1221083492849860",
+      "remaining_phase": "Prior Bridge/Torah forecast closed by actual named terminals; separately queued DEFAULT generator/public facade/export remains unresolved",
+      "remaining_phase_bytes": 0,
+      "resource_handback_sha256": "8310dc72f8beedf1475366413176c093a81a865a770d826c2eecd25b6c341db9",
+      "retained_cache_retired": false,
+      "root_intake_sha256": "6400c8181b44471b23ba6b58231b5f3fa5b775078de9ca5bd5bf9a5cb0fbeb2d",
+      "scope": "Native macOS arm64 original component only",
+      "sdk_pin_changed": false
+    },
+    "separate_sdk06_initial_job": 143246500890,
+    "separate_sdk06_initial_run": 46818637716,
+    "separate_sdk06_source": "07d3f73dd371489fe5059fd8b0da34d9e950ada1",
+    "separate_sdk06_state_at_initial_read": "queued; not current API poll",
+    "separate_sdk06_state_at_latest_owner_story": "FAILED SDK/Host mismatch, original owner minimal correction inprogress; no newpoll orMaktabahacceptance",
+    "ui_linux_custody_sha256": "79a875b39f1eaedb262c1f4920db174e20f234729efd020550dc8a114d327bcf"
+  },
+  "historical_app_candidates": [
+    {
+      "record": {
+        "actual_execution": {
+          "at": "2026-12-02T03:40:34.152014Z",
+          "driver_alive_at_recorded_launch_observation": true,
+          "launch": {
+            "app_or_native_pass_claimed": false,
+            "at": "2026-12-02T03:40:11.811948+00:00",
+            "evidence": "/Users/m1/builds/Maktabah-otz-pro03-debug-mirror-3384369d-20261201/build/otz-pro03-app-c7d5-20261202/attempt11",
+            "head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+            "plan": "/Users/m1/builds/Maktabah-otz-pro03-debug-mirror-3384369d-20261201/build/otz-pro03-compiler-capacity-c7d5-20261202/0001.json",
+            "plan_sha256": "a458ac9966fedca78cbfa0212f25d04f8d1bf6d21909ef4a4d998ab0645fca77",
+            "resource": {
+              "admitted_independent_native_processes": [
+                {
+                  "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+                  "pid": 526,
+                  "ppid": 99719
+                },
+                {
+                  "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+                  "pid": 588,
+                  "ppid": 99719
+                },
+                {
+                  "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+                  "pid": 596,
+                  "ppid": 99719
+                },
+                {
+                  "comm": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+                  "pid": 95505,
+                  "ppid": 91095
+                },
+                {
+                  "comm": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+                  "pid": 99584,
+                  "ppid": 99577
+                }
+              ],
+              "at": "2026-12-02T03:40:11.807323+00:00",
+              "blocked_native_processes": [],
+              "current_peer_details": [
+                {
+                  "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/caches/managed/derived/0a113bbb528a28cd40e6549b/Build/Products/HanlinQAHarness_iphonesimulator27.0-arm64-x86_64.xctestrun -destination platform=iOS Simulator,id=2709CA8C-D112-46DD-8AE4-F5B58867EA8D -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 -maximum-parallel-testing-workers 1 -only-testing:HanlinQAHarnessUITests/HanlinExternalTests/testRealTwoScenesExternal -resultBundlePath /Users/m1/itorah-quality-lab/reports/hanlin-pilot-20261202-resume01/phase2/testRealTwoScenesExternal.xcresult\n",
+                  "cwd": "p95505\nfcwd\nn/Users/m1/itorah-quality-lab\n",
+                  "pid": 95505,
+                  "ppid": 91095
+                },
+                {
+                  "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project OtzariaMotionLab.xcodeproj -scheme OtzariaMotionLab -configuration Debug -destination platform=iOS Simulator,id=A30B9757-9CD3-4C57-8E08-5F5F2FFEBF0D -derivedDataPath /Users/m1/caches/DerivedData/otzaria-motion-lab-rtl-20261202-sim -parallel-testing-enabled NO -only-testing:OtzariaMotionLabUITests/CatalogExpansionRTLTests -resultBundlePath /Users/m1/builds/otzaria-motion-lab-catalog-20261202/catalog-rtl.xcresult CODE_SIGNING_ALLOWED=NO -jobs 3 test\n",
+                  "cwd": "p99584\nfcwd\nn/Users/m1/builds/otzaria-motion-lab-catalog-20261202\n",
+                  "pid": 99584,
+                  "ppid": 99577
+                }
+              ],
+              "free_bytes": 39212859392,
+              "initial_preparation_forecast_bytes": 6442450944,
+              "initial_preparation_memory_forecast_bytes": 4294967296,
+              "load_average": [
+                8.103515625,
+                9.48583984375,
+                25.32666015625
+              ],
+              "margin_bytes": 8589934592,
+              "memory_pressure": {
+                "exit": 0,
+                "observed_available_bytes": 10823317585,
+                "physical_bytes": 17179869184,
+                "stderr": "",
+                "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 63%\n"
+              },
+              "other_phases": [
+                {
+                  "evidence": "Exact original process/CWD/xctestrun/one selected test/one worker/dedicated2709 simulator observed in current preflight; peer not compiling. Root explicitly conservative4GiB incremental test-output/simulator growth allowance, NOT owner or measured remaining proof. Prior original read custodyfc40979090494c32811e47bfaa7fa183f833ae9dc61475ad0fd18c576a4c16ac; owner coordination1221080817426904. Protected2F225 untouched; no peer mutation, lease fabrication, or same writable product/cache.",
+                  "phase": "Original isolated HanlinQAHarness selected phase2 test-without-building, parent91095 child95505",
+                  "remaining_bytes": 4294967296
+                },
+                {
+                  "evidence": "Current ps+CWD+explicit separate DerivedData verified. Root conservative6GiB incremental growth allowance PER currently observed isolated lab native phase, not a measured remaining or owner estimate. Root original App uses its own workspace/DerivedData, so no mutable product collision. Four peer compiler workers observed at03:37:08 and fresh memory/disk fit checked here. No claim of peer acceptance/ownership transfer.",
+                  "phase": "Original isolated OtzariaMotionLab compile/archive/test child99584 parent99577",
+                  "remaining_bytes": 6442450944
+                }
+              ],
+              "process_rows": 1104,
+              "selected_native_processes": [
+                {
+                  "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+                  "pid": 526,
+                  "ppid": 99719
+                },
+                {
+                  "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+                  "pid": 588,
+                  "ppid": 99719
+                },
+                {
+                  "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+                  "pid": 596,
+                  "ppid": 99719
+                },
+                {
+                  "comm": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+                  "pid": 95505,
+                  "ppid": 91095
+                },
+                {
+                  "comm": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+                  "pid": 99584,
+                  "ppid": 99577
+                }
+              ],
+              "tools": {
+                "cargo": null,
+                "cmake": "/opt/homebrew/bin/cmake",
+                "git": "/usr/bin/git",
+                "ninja": null,
+                "node": "/opt/homebrew/bin/node",
+                "npm": "/opt/homebrew/bin/npm",
+                "pod": "/Users/m1/.gem/ruby/3.3.0/bin/pod",
+                "ruby": "/opt/homebrew/opt/ruby@3.3/bin/ruby",
+                "xcodebuild": "/usr/bin/xcodebuild",
+                "xcrun": "/usr/bin/xcrun"
+              }
+            },
+            "runner_sha256": "221bb556d74d28f271d6393e3ec533db6c1c13eed8d8d485d422c1c1daaf414f",
+            "status": "STARTED_ORIGINAL_BOUNDED_DEBUG_APP_DRIVER",
+            "wrapper_pid": 641
+          },
+          "launch_sha256": "b5c8f8e94db6c74ba83affa97164dfb1d178cdaa7dc811726a009878393346ca",
+          "original_driver_pid": 642,
+          "original_pid_sha256": "ee224a116e1e3ab86ac72c4b5b30916096f959255cd2ff369632ad72966ba647",
+          "start_sha256": "0de5f1695cbd39fc7eb449df7487893c891c15c8bde19262f1552605c9a57b83",
+          "wrapper_pid": 641
+        },
+        "actual_terminal": {
+          "at": "2026-12-02T03:43:35.219731Z",
+          "driver_absent_observed_at": "2026-12-02T03:46:32.814738Z",
+          "duration_seconds": 203.379,
+          "error": "An original native target has missing, duplicate or foreign Expo provider membership",
+          "native_cases_executed": 0,
+          "new_nonces": 0,
+          "original_app_result_sha256": "d032d1fe6f8c9015be66a2c0cd138d4442b85ff463532788d54872482d5b5d72",
+          "original_consumer_result_sha256": "1d76e4a7197c9b2d16a5a674663aef604fd120b7c084e6adf75581d831437822",
+          "returncode": 1,
+          "wrapper_result_sha256": "2a5fbf823aa7e24e8b9c8301ef5afe00793d6b90296fe5ba4e4624567dd7d6dc"
+        },
+        "application_source": "4e7262920401d3cc8766b116f854404f45bf0f63",
+        "branch": "otz/pro03-next-r2-20261201",
+        "manifest_sha256": "6a84cfb4d25e260cc2d4097a2d1fb6db9caffc9e83d9c1993d105c5cb6558ec0",
+        "no_new_root_dispatch_since_terminal": true,
+        "own_driver_absent_observed_at": "2026-12-02T03:46:32.814738Z",
+        "product_source": "4e7262920401d3cc8766b116f854404f45bf0f63",
+        "published_head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "state": "CLOSED FAILED H2: original Expo provider membership rejected declared SystemIntents; corrected observer accepted separately at73a1. No App compiler or new SDK nonce executed. Future3c28 candidate not yet dispatched."
+      },
+      "superseded_at": "2026-12-02T07:13:15.630799+00:00"
+    }
+  ],
+  "historical_controls_origin": {
+    "application_source": "2593318783a129a209feeb1b3acf718a7df90dbf",
+    "branch": "otz/pro03-integration-20261201",
+    "current_controls_head": "610ba295d5a6a805064f56142bb3bc8bfe223619",
+    "publication_observed_at": "2026-12-02T00:54:56.872748+00:00",
+    "published_head": "610ba295d5a6a805064f56142bb3bc8bfe223619",
+    "worktree": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-integration-20261201"
+  },
+  "hosted_debug_ci_source_repair": {
+    "branch": "otz/pro03-debug-hosted-ci-20261202",
+    "commit_at": "2026-12-02T08:23:59+00:00",
+    "controls": {
+      "affected_original_debug_refusals": 8,
+      "affected_original_release": 13,
+      "localized_identity_methods_reexecuted": 12,
+      "native_acceptance": false,
+      "new_unique_portable": 21,
+      "receipt_sha256": "c62a31d3fa4001815943fc284856e11a69bd760f2ab327b8f544146b7539531e",
+      "root_read_five_raw_logs": true,
+      "synthetic_metadata_transport_doubles_explicit": true
+    },
+    "current2dc_mirror_route": "unchanged sentinel-fresh-get-v1",
+    "current_candidate": "01660f612e88fa2725d52b9b6b5b23937c9a2ba2",
+    "defaults_all_three_release_preserved": true,
+    "explicit_new_mirror_route": "original fresh authenticated GitHub current_mirror GET",
+    "latest_state": "ORIGINAL_SOURCE_AND_DEBUG_PREPARATION_PASSED_CONFIG_COMMITTED016_PUBLICATION_ASSIGNED",
+    "native_or_dispatch_started": false,
+    "original_child_timeout_seconds": 7200,
+    "original_common_objects_readonly_dependency": true,
+    "original_compiler_forecast_bytes": 21474836480,
+    "owner": "OTZ-PRO-03 SDK & Release worker",
+    "ownership_story": "1221084592166866",
+    "parent": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+    "published": false,
+    "root": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-20261202",
+    "root_review_sha256": "1e13a62bc9e4233c376220fbf4a46c7ac66b34af5294ace9f6b0bb90065c21c7",
+    "setup_receipt_sha256": "97a1aec5418ee90f6d46dacc50e82927a54dbf36eaa1f1a4fb8cd36ed91a2061",
+    "six_original_CI_inputs_differ_from2dc": true,
+    "source": "934c1581383225a2ea0178f72e5713b5a0b32f77",
+    "source_base": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+    "source_manifest_and_admission_regeneration_required": true,
+    "source_preparation": {
+      "actual_system_phase": "R2",
+      "at": "2026-12-02T08:38:46+00:00",
+      "job": "job_c281a33ed229",
+      "last_observed": "running",
+      "original_preparer_sha256": "f477fadf40e981f79e85326bbdaa143e4243c3fb711583700dc10b25331feaad",
+      "reviewed_product_delta_count": 29,
+      "separate_review_sha256": "a92e5f66e8cb0d723c953441101af9493e06125c53271c7fcfb3f6ba4046ad39"
+    },
+    "source_review_report_sha256": "f9472089068f36a70e66d323f9cd82cf55412765beba341200e1db26823df552",
+    "state": "SOURCE_COMMITTED_ROOT_ACCEPTED; ORIGINAL_SOURCE_BINDING_PREPARATION_IN_PROGRESS",
+    "tree": "01306f6cce78456a837b949b9c4d0371b3064e96"
+  },
+  "identity_kind": "internal_reporting_uuid_not_native_chatgpt_id",
+  "infrastructure": {
+    "all_sdk_assets_mac": {
+      "archive_expansions": 0,
+      "bytes": 497979136,
+      "gcp_receipt_sha256": "8941b7929701e451e715cd0d2dfa84a676e4f6e8d3fc6ad2afe9d51ee366d381",
+      "independent_reconciliation_sha256": "acb45513e76012a955f4f440362050fdd68d88f8b8461036d4585e47f5b5dda4",
+      "mac_receipt_sha256": "845e2c056998243ca14d8227e16f70758b3a737348db136e59ca59abeea4edb3",
+      "roles": 10,
+      "root_stage_job": "job_5b963af90df2",
+      "sdk_binary_admitted": false,
+      "status": "PASS_TEN_ROLE_TRANSPORT_RECONCILIATION"
+    },
+    "asc_fresh_receipt_sha256": "6454c3f3443df12b9d27a0e0c442daa1c0c7ff2962809175ef120969f3a24baf",
+    "asc_last_known_build": "2026-12-02T02:01:33Z complete51 builds, latest/max11201 VALID expired=false IN_BETA_TESTING; exact internal group04958ecd-edac-4820-b277-8cc626e1ff64 ALL_BUILDS",
+    "closed_evidence_archive": {
+      "encrypted_offload": "NOT_DONE: original crypt Drive 403 requests-per-minute quota before bytes, two bounded attempts; no further Drive calls",
+      "h2_zip_bytes": 876717,
+      "h2_zip_sha256": "9a969cbc95cfe67dcf984b5dcbca2e142d9a5dd53955a6f83dbe25a1c268b2fa",
+      "hanlin_zip_bytes": 2058530,
+      "hanlin_zip_sha256": "33567750b8a4a019435b53b13964d21efd5d296120f43af0c934d764d2c611ed",
+      "owner": "OTZ-PRO-03-SDK sole executor",
+      "staging_receipt_sha256": "8d26b4384e9ec6c740be5f4f0ce6c0be27d6d58affee53baaeadef7143415d4a",
+      "windows_staging": "Both exact closed originals transferred and hashed, job_0652fff703a7 PASS04:15:34; sources preserved"
+    },
+    "cocoapods_process_environment": {
+      "attempt02_path_resolution_verified": true,
+      "installed_or_global_config_changed": false,
+      "pod": "/Users/m1/.gem/ruby/3.3.0/bin/pod",
+      "ruby": "/opt/homebrew/opt/ruby@3.3/bin/ruby",
+      "verified_at": "2026-12-02T02:38:27.388Z",
+      "version": "1.17.0"
+    },
+    "development": "Google Cloud",
+    "mac_default_keychain_identity_count_at_1810": 0,
+    "mac_free_bytes_at_1810": 159074893824,
+    "mac_h2_scoped_restoration": {
+      "at": "2026-12-02T04:38:55.704032Z",
+      "head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+      "index_config_untracked_inventory_unchanged": true,
+      "native_execution": false,
+      "restored_tracked_paths": [
+        "Maktabah.xcodeproj/project.pbxproj",
+        "Source/PrivacyInfo.xcprivacy"
+      ],
+      "retained_postimages_manifest_sha256": "c17bdce9d33a8c74ea5ce88f042544bf8d6929f57ef183df4740e89abc56183b",
+      "tracked_clean": true
+    },
+    "mac_latest_read_only": {
+      "at": "2026-12-02T04:30:59.719066Z",
+      "free_bytes": 33978712064,
+      "memory_free_percent": 74,
+      "other_phase": "Original Hanlin selected UI test F998 separate workspace/cache; no root ownership or idle claim",
+      "own_app_process_count": 0
+    },
+    "mac_latest_source_stage": {
+      "at": "2026-12-02T02:05:58.168479+00:00",
+      "clean": true,
+      "free_bytes": 42173911040,
+      "head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+      "not_idle_claim": true
+    },
+    "mac_observation": {
+      "apple_compiler_processes": 0,
+      "at": "2026-12-01T19:01:07.980856Z",
+      "bounded_df_ps": "PASS",
+      "free_bytes": 143261110272,
+      "historical_only": true,
+      "load": [
+        102.7065,
+        162.6338,
+        235.981
+      ],
+      "process_count": 2645,
+      "runnable": 66
+    },
+    "mac_source_materialization": {
+      "borrowed_donor_unchanged_by_this_operation": true,
+      "custody_index": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-integration-20261201/build/otz-pro03-mac-source-stage-480b2649-20261202/INDEX.json",
+        "sha256": "6f893c38d6b597b48f348163dcec10e655e9af810d4439e3bdd5b26a5e578f69"
+      },
+      "finished_at": "2026-12-02T01:11:10.441986+00:00",
+      "free_after": 52801527808,
+      "free_before": 53594763264,
+      "head": "480b2649cda61db171184eaba83e475d7da241dc",
+      "indexed_entries_sha256_after": "f43908f6ffbd29c5b0701e4b7b7acc913de854b27c5dde91049e8aaeade8830d",
+      "indexed_entries_sha256_before": "f43908f6ffbd29c5b0701e4b7b7acc913de854b27c5dde91049e8aaeade8830d",
+      "job": "job_94595d30dd55",
+      "logical_tracked_file_bytes": 743372646,
+      "native_executions": 0,
+      "preserved_original_assets": 9,
+      "started_at": "2026-12-02T01:11:06.026554+00:00",
+      "status": "PASS_FULL_SUPERPROJECT_MATERIALIZED",
+      "status_clean": true,
+      "submodule_preparation": "NOT_RUN_OR_ADMITTED",
+      "tracked_files": 21184
+    },
+    "mac_source_preflight": {
+      "finished_at": "2026-12-02T01:22:57.247295Z",
+      "job": "job_7588edcb8b8d",
+      "native_executions": 0,
+      "prior_failure_preserved": "System diff:objc changed original patch formatting; corrected process environment only, GIT_ATTR_NOSYSTEM=1",
+      "raw_sha256": "5613d32925aaf0d908d477743809775bb46a88bb546c6d53e4cd6fb929844897",
+      "status": "PASS"
+    },
+    "original_all_three_sdk_latest": {
+      "latest_run": "46751600199",
+      "newer_producer_qualified": false,
+      "observed_at": "2026-12-02T04:35:05.591315Z",
+      "original_owner": "OTZ-PRO-01",
+      "separate_hanlin_sdk06_is_not_this_gate": true,
+      "source": "be91054a",
+      "status": "completed FAILURE",
+      "workflow_total_runs": 27
+    },
+    "original_gitlink_preparation": {
+      "custody_index_sha256": "1ffce39e2c4b2fd73abb1ebd5fbd2abb8caf049d40c906e2c59b4fb8ff67539d",
+      "hanlin": {
+        "job": "job_66b6df47aab1",
+        "proof_sha256": "235781895f3708e942aba5c23e9615af6df1ecb301adf5a833a078097f4dc98a",
+        "sha": "9bcdecfc829d446a773a78b249e894e204b1bcaa"
+      },
+      "sefaria": {
+        "job": "job_786a2f85fd0e",
+        "sha": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c"
+      },
+      "status": "PASS_SOURCE_ONLY"
+    },
+    "original_mac_manager_scope": "Original30704B manager7653f2a1ecf09988f305a5a727df100c9989f0e394bd4edd0185cd72dc4ddf06 has plan/build/status/maintain/self-test only; no reserve/register API. No fabricated lease or original manager changes.",
+    "original_sdk_archive_transfer": {
+      "actual_bytes": 492777389,
+      "continuation_job": "job_4f29c9b776ba",
+      "expected_bytes": 492777389,
+      "finished_at": "2026-12-02T01:24:06.335777Z",
+      "first_timeout_job": "job_2fea8a3bc5e3",
+      "full_archive_admitted": false,
+      "last_durable_checkpoint_at": "2026-12-02T01:14:18Z",
+      "last_durable_checkpoint_bytes": 349579264,
+      "prefix_sha256": "68021761d45e55c15febee302624514723d58e163be0ccf7912513458ffd1705",
+      "remaining_at_start": 428410797,
+      "sha256": "cfef3d006bf1fa2ccd8a0fd90ca5dc97e1b9460dd82617566480695ad7d4e32d",
+      "status": "PASS_EXACT_GOOGLE_ARCHIVE",
+      "verified_prefix_bytes": 64366592
+    },
+    "retained_inputs": {
+      "known_static_bytes": 3713014510,
+      "no_original_asset_redownload": true,
+      "not_compiler_capacity_pass": true,
+      "original_38d_staging_owner": "OTZ-PRO-03-SDK",
+      "original_mac_dependency_zips": 4,
+      "plan_sha256": "85ab1f9d0ab54d35d18dad9d0cf98f5cd6c8dd32f699fe2433c3a530a027ea71",
+      "sdk_roles": 10
+    },
+    "sdk_metadata_stage": {
+      "bytes": 5201747,
+      "files": 9,
+      "finished_at": "2026-12-02T00:56:05.481435Z",
+      "native_executions": 0,
+      "receipt_sha256": "1c89e028404f044c65b0a7e58840736eca2955f6335a488ca1429905742397bd"
+    },
+    "signing_identity": "Apple Distribution David Povarsky (NA6HPWARQ2),644940FCF25D1730DBD1BF7596AEBA7229E2B8FD; originalm1helpers unlocked,1valid identity",
+    "signing_note": "2026-12-01 normal m1 original signing helpers: exactly one valid Apple Distribution identity for NA6HPWARQ2; existing credentials reused.",
+    "swift": "6.4.3 x86_64 /mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+    "windows_preparation": {
+      "closed_custody_zip_sha256": "270b71fa5d2473412f7482c69f3c0351e68bca57d906cc6bfce363fe50b2cafe",
+      "config_unchanged": true,
+      "crlf_only_files_restored": 1749,
+      "exact_post_readback": true,
+      "head": "480b2649cda61db171184eaba83e475d7da241dc",
+      "historical_objects_verified": 1074,
+      "ignored_files_preserved": 42,
+      "indexed_entries_unchanged": true,
+      "original_producer_intentional_crlf_preserved": true,
+      "physical_bytes": 743372646,
+      "physical_tracked_files": 21184
+    }
+  },
+  "latest_coordination_refresh": {
+    "existing_historical_comment_gaps_retained": 11,
+    "materializer_owner_story": "1221085889244233",
+    "modified_project_tasks_observed": 10,
+    "modified_since": "2026-12-02T06:09:00Z",
+    "next_page": null,
+    "no_competing_materializer": true,
+    "original_14_graph_description_story": "1221086677568570",
+    "original_materializer_owner": "Unified_Hanlin_PRO03_one_gateway_writer",
+    "root_heartbeat_ack": 1796202509,
+    "unified_story": "1221101587226371"
+  },
+  "latest_parallel_work": {
+    "all_three_sdk": "Original repair1a publicly retained,11native and inventory scopedPASS. One private backup archive created but restore refused protected-directory flags; original installer stillblocked, no retry.",
+    "all_three_sdk_request_story": "1221082609644216",
+    "at": "2026-12-02T08:41:15.306006+00:00",
+    "history_recovery": "131taskdelta sealed30membersdeb69c;11 lifetime commentcaps unresolved, securemethodchoicepending",
+    "hosted_ci": "934 committed and root source accepted; original phaseR2 binding regenerates using reviewed29path source plan a92e5f66. No dispatch/build/native.",
+    "inspector_preparation": "Original99cee coherent public successor receipt read; independent original materializer/public export review assigned. Existing pin9bc unchanged.",
+    "menu": "Future d2 retains original Menu+Composition source; Sefaria three semantic destinations remain fail-closed pending original source-latch authority.",
+    "new_native_or_nonce": false,
+    "original_app": "Attempt01 guard failure preserved and original fixed paths retained06:47; attempt02 not admitted06:48. Fresh07:09 resource read found new original Lorvexv2 + HanlinTorah7 with17,086,517,248B free. No retry03/nonce/compiler yet.",
+    "producer_review": "OriginalA039b8+Kit96c newlypublic source review assigned; outside interim934. Existinge307 native3 component proof retained.",
+    "root_owned_disk_qualification": "Only two own ModuleCaches retired253272064allocatedB,69noncachefilesunchanged; no other rootcleanup. Later space changes notattributedtoours."
+  },
+  "lorvex_resource_coordination": {
+    "actual_named_successor_terminal": {
+      "actual_native_receipt_sha256": "c35ab6a35599a63a24bb65ddcdddf613de491abbc399707a4c48434cb324162d",
+      "actual_native_scope": "FAILED_OWNED_SUPERVISOR_INTERRUPTION; COMPLETE_MATRIX_AND_FULL28_FALSE",
+      "current_named_phase_closed": true,
+      "exit": 1,
+      "finished_at": "2026-12-02T07:52:03.501768+00:00",
+      "future_owner_allocation_or_cache_release_inferred": false,
+      "operation": "native-ui-c76522e8-ipad-he-triplet-first-events-v2",
+      "peer_process_changes_by_root": 0,
+      "resource_receipt_sha256": "bb4984731bc19158daf8b4029ebd5453ca8d38e53c87415ff5a818b3fcd4142c",
+      "root_read_at": "2026-12-02T08:08:33+00:00",
+      "source": "c76522e8dc497be714ad67a4c3ab91277e60d88d",
+      "status": "completed"
+    },
+    "coordination_story": "1221085186209160",
+    "current_dispatcher_pid": 99791,
+    "current_observed_at": "2026-12-02T07:09:28.067710+00:00",
+    "current_parent_pid": 99807,
+    "current_phase": "Existing original v2 one Workspace diagnostic test-without-building",
+    "current_simulator": "5AF0EC86-06BA-45EF-A34C-880EB4E655FE",
+    "current_tracker_pid": 99790,
+    "current_xcodebuild_pid": 1395,
+    "fleet_idle_claimed": false,
+    "foreign_processes_or_data_changed": false,
+    "fresh_read_sha256": "47616b86031afa43feff73515cd079ee4665c7262cb0dbd6a180d2ad67ce151a",
+    "latest_owner_note": {
+      "at": "2026-12-02T07:35:37.843Z",
+      "remaining_growth_not_supplied": true,
+      "root_native_receipt_for_that_successor": "NOT_READ",
+      "source": "Original RICH05 task notes",
+      "statement": "Original c765 full28 running, first iPad/he; readiness PASS; no source change or observer"
+    },
+    "original_v1_case_finished": "2026-12-02T06:56:44.884082+00:00",
+    "original_v1_exit": 124,
+    "original_v1_terminal_receipt_sha256": "4fbe6a4da9fa3c7270096e9ff58c3c88518b8a28f5d587c53646f51564ad2008",
+    "owner_conversation": "conv-03e23d8559944820bacf709f81ab6cde",
+    "owner_task": "1220975263887896",
+    "remaining_growth_not_yet_supplied": true,
+    "request_story": "1221083684582041",
+    "source": "c76522e8dc497be714ad67a4c3ab91277e60d88d"
+  },
+  "mailbox_rollover": {
+    "checkbox_completion_inferred": false,
+    "current": "1221082216929607",
+    "previous": "1221080522033008",
+    "project_snapshot_130_plus_this_later_task": true,
+    "reason": "connector50-comment rolling window; exact latest predecessor snapshot retained",
+    "retained_snapshot": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r3-20261202/build/otz-pro03-asana-mailbox-rollover-0512-20261202",
+    "story": "1221082122977084"
+  },
+  "metadata_relay": {
+    "SDK_binary_admitted": false,
+    "at": "2026-12-01T22:33:22.637830Z",
+    "carrier": "3384369d7d7f3dc894a6d6315a8376b60cfe47b8",
+    "closed_custody_index": "4a3df9a881d089427a38075b875cbeae65d8882e10d8e82436e6bd48d371b6af",
+    "current_mirror_sha256": "f36e04b7d5dab34b2b8d2098d83d2e3ff76293792950389e2716067a874fc4e9",
+    "future_admission_requires_fresh_nonce": true,
+    "mac_cold_archive": "VERIFIED_OFFLOAD_OK",
+    "mac_job": "job_77d00b621fc5",
+    "members": 43,
+    "status": "PASS_METADATA_ONLY",
+    "windows_cold_archive": "Two query-quota403 failures; exact ZIP retained Windows+Google",
+    "windows_job": "job_3b6a0a0a91c2"
+  },
+  "new_original_a03_review": {
+    "native_tests_rerun": 0,
+    "not_in_intermediate934": true,
+    "original_kit_source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963",
+    "original_p2_owner_preserved": true,
+    "original_product_source": "9b8c35c5ce73c0919bb1e18da02b2a58bc05121f",
+    "review_owner": "OTZ-PRO-03 Hanlin worker",
+    "status": "ACTUAL_SOURCE_REVIEW_IN_PROGRESS; EXISTING_NATIVE_RECEIPTS_REQUESTED"
+  },
+  "next_candidates": {
+    "ActionSourceR3": {
+      "actions_exact_head_count": 0,
+      "base": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+      "branch": "otz/pro03-next-r3-20261202",
+      "bundle_sha256": "584923e7f7ee3c268c42a5cfbfa2cd97ff500675e9a68b373aac39997f2bc460",
+      "custody_path": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/publication-r3-85f68f0c-20261202/",
+      "github_main_preserved": "baed775aa8b79704a7d2e2db22e48107d8f4b0d9",
+      "native_accepted": false,
+      "product_source": "81b13381cc9b413d474f35aea4c9ccf3aee32e68",
+      "publication_custody_sha256": "931f02f47ba244474a23663bddd83d646379f5a154b9f23dbde00622e8894748",
+      "publication_job": "job_a8908a54cdbf",
+      "publication_observed_at": "2026-12-02T03:22:27.638410Z",
+      "published_head": "85f68f0c5aa461dc0ff8e8040cab1cf900275c67",
+      "review_sha256": "d5338623357b1bf51393ed588578502e094eb14b9a51115183d4f06d620319fb",
+      "source_intake": "PASS_NORMAL_ORIGINAL_CHERRY_PICKS_NO_CONFLICT",
+      "source_preparation_rebinding": {
+        "duration_seconds": 195.8,
+        "finished_at": "2026-12-02T03:48:58.133470Z",
+        "full_committed_gate": "NOT_RUN",
+        "job": "job_b77ee6be07ce",
+        "metadata_commit": "4e348035d6480b9f73e36361d48c21dcca598cf5",
+        "metadata_committed": true,
+        "new_manifest_sha256": "a393d3a49db593c8a35ff540f263864244e3eb18011aac189b3bd49e5cc79c07",
+        "phase": "R2",
+        "review_sha256": "7a2e2e2cf25f3900931870ee059a566815a87a3bffe4e8cf062cceac38fb4373",
+        "source": "85f68f0c5aa461dc0ff8e8040cab1cf900275c67",
+        "status": "SOURCE_BOUND_NATIVE_NOT_RUN; later accepted source requires original rebind again",
+        "superseded_for_new_candidate": true
+      }
+    },
+    "CombinedAppR3": {
+      "background_closure": "APPLIED exact original bf->0cf->1f795 in a659a071/506ef11a/887d354d; three runtime paths only. Original898-byte protocol addition preserves allH2 bytes. Independent review6a47e4f8 retained.",
+      "branch": "otz/pro03-next-r3-20261202",
+      "clean_observed_at": "2026-12-02T04:18:15.243404+00:00",
+      "expo_observer_commit": "73a1c305613055eae97ef953fbeab3f525e8d1f0",
+      "expo_observer_sha256": "c70f194b26b6639db20541badb29226ac0081a0a7c0eb6b09014c9af16233ac8",
+      "expo_policy_acceptance": {
+        "candidate01": "36 PASS / 1 FAIL; actual foreign host invocation defect retained",
+        "candidate02": "3 targeted PASS; 35 unaffected prior passes retained without rerun",
+        "exact_original_report": "1 source-policy PASS; original FAILED App report remains unchanged",
+        "native": false
+      },
+      "hanlin_cherry_pick": "3c28c3dd0fa2bd591e3c184ea22e9b13392508c8",
+      "hanlin_control_dependency_delta": "Only original1f0 ActionExecutor truncated-window correction differs among107 compared dependencies; historical51 controls remain component evidence",
+      "hanlin_intake": "48 exact postimages: 17 product,24 owned tests,7 docs; no conflicts",
+      "hanlin_original_source": "7d8aad9a6d9ff72088ed0a7c37a262d458096ff0",
+      "head": "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b",
+      "manifest_sha256": "a6adcfe713732e660c41efae6a23ee965fc0d4468843a28752e1be8e677bb6f3",
+      "native_acceptance": false,
+      "new_sdk_nonce": false,
+      "prior_published_head": "85f68f0c5aa461dc0ff8e8040cab1cf900275c67",
+      "product_source": "3a579ebb67b0d1a93495549a498ba11d12b1ac05",
+      "publication_stage": "Original Windows sole executor authorized exact415039-byte bundle75489315; normal remote85f68->850 publication/readback then owned Windows H_prepare and unchanged f5fd preparation. No completion claimed until actual receipt.",
+      "published": false,
+      "release_allocation": false,
+      "source_gate": {
+        "components": 129,
+        "duration_seconds": 142.706,
+        "finished_at": "2026-12-02T04:43:31.259756Z",
+        "job": "job_0004ad17319e",
+        "original_verifier_sha256": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55",
+        "prior_failure": "Same original gate initially refused omitted physical1426-byte historicalSHARED_SOURCE in sparse GCPcopy; exact committed ca09fffa restored with no source/index change. FAIL retained.",
+        "proof_sha256": "1fa29a953bc196ef2f5afc86d07812c01616873a8a97d807257074e9b2144e53",
+        "rows": 467,
+        "started_at": "2026-12-02T04:41:08.553618Z",
+        "status": "PASS"
+      },
+      "source_preparation": {
+        "changed_source_paths": 20,
+        "duration_seconds": 183.323,
+        "job": "job_38707751a5f0",
+        "metadata_audit_sha256": "8dfbee90287fb09a0e6590ae3b1f4c63d60109fc339fccf9897b662f0f9e9ed2",
+        "new_components": 5,
+        "preserved_components": 124,
+        "review_sha256": "ef539d19dcc1b41c200d8b87d286c8114d9105bc6cc671b704cea5682d518fe8",
+        "status": "SOURCE_BOUND_NATIVE_NOT_RUN"
+      },
+      "system_phase": "R2",
+      "worktree": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r3-20261202"
+    },
+    "Hanlin": {
+      "a2ui_not_in_first_app": true,
+      "composition_authority": {
+        "current480_changed": false,
+        "owner": "OTZ-PRO-03 Hanlin",
+        "request_story": "1221079410384576",
+        "root_ack": "1221079411542451",
+        "state": "Original isolated17-path source accepted into root future3c28; Menu/Spotlight/Reading caller files remain OTZ-PRO-01 owned"
+      },
+      "composition_fence": "Immutable reviewed candidate06 committed7d8aad9a, normal exact48-file root intake3c28c3dd. Current06 direct4+10+1 controls PASS; historical51 distinct methods not one final suite. Independent source R2/R3 findings closed. Three new semantic JS destinations explicitly refuse pending original typed caller witness. No Apple/App/native credit.",
+      "integrated_ce54_merge": "0da61b526ae376adc5727626101979aff9f6c434",
+      "live_continuation": {
+        "all_three_sdk_and_matching_ui_required": true,
+        "new_distinct_controls_passed": 19,
+        "not_in_current480": true,
+        "published": true,
+        "remote_readback_at": "2026-12-02T01:32:02.697202Z",
+        "sha": "192aa18fc3962da26025ae7161547e5c6962ee73",
+        "source_review": "ROOT_AND_INDEPENDENT_ACCEPTED"
+      },
+      "localization": "c7ee0f301226d46ac34ca976de50ed8ca2126e94",
+      "original_donor": "3fe336115a244ce8a3e7ade1510f94a35de6f248",
+      "original_note_producer_adoption": "4c9c7d9b0f456e812c1a08d144d8647b613652dd",
+      "sdk17": "NOT_RUN original Hanlin PRO03 /root/apple_continuation; no runnable adapter handed off",
+      "separate_a2ui": "34c3612a786edd7a61ad4005b6ea1fc0fa67547e"
+    },
+    "MiniApps": {
+      "accepted_source": "8f4659b192d73d8cf01fd8503358cb1e3143ce02",
+      "integrated_controls": "610ba295d5a6a805064f56142bb3bc8bfe223619",
+      "integrated_next": "0d35c46ecc4d2da19b2e66b0f94f8810da52b084",
+      "native": "NOT_RUN",
+      "native_command_handoff": {
+        "first_independent_routes": [
+          "miniapps3",
+          "miniapps-recovery1"
+        ],
+        "guide_sha256": "b5d785151120d0629f10eced6cf7099b268cf630d2f77e2bb4645c391861b900",
+        "no_full_v40_or_safari_prerequisite_for_these": true,
+        "status": "READY_NOT_RUN"
+      }
+    },
+    "Study": {
+      "checked_lock_and_editor_successors": "Original PRO02 owned, not accepted",
+      "integrated_peer": "c155e91ebc164a2fa1cc962bbef483f7d1a19999",
+      "merged_at": "cf380b07046f95d26eda985c074987d81a81e360",
+      "next_under_review": "b449 accepted and merged at4e726292; original13/13 Reader,6 journal controls and2/2 SDK typechecks retained without currentApp credit"
+    },
+    "System": {
+      "background_reading_service": {
+        "evidence": "2ec12cbaec40f5531380ba71b6c8a309636d8931",
+        "reason": "Exact original bf catalog and0cf completeness prerequisites applied with H2 protocol intent preserved; original1f795 exact99d5 output, independent43-file dependency reconciliation; historical31/17/11 component evidence only",
+        "source": "1f795da5cebcc2562c3fdffb0dd74eca75cd1d32",
+        "status": "SOURCE_INTEGRATED887d354d, original467 gatePASS at850; native acceptance open"
+      },
+      "branch": "otz/pro03-next-r2-20261201",
+      "identity_handoff_under_review": "ACCEPTED_AND_PUBLISHED_SOURCE_ONLY: original adbdcd4e -> c49aed13 ->1f0ef0e4 with original40273e/e82a38e evidence; exactly3 product paths, no conflict.55identity/24Core controls retained; original default32 provider1/1 NOT H2 qualified because6dependency differences. R3 needs original source/preparation rebinding, no native credit.",
+      "new_published_source_handoffs": [
+        "300976d514c886681fdb4ee405b0058c0e5ade47",
+        "a706db906e12a64791ecb7c0b7ae2dfe996819f1",
+        "40273e6e9ea3666349cc3d28b2db4820cd13d6bd",
+        "e82a38e9ed20ccf36fc9de1f09bcbb4edd7f5ecc"
+      ],
+      "public_identity_owner_ack": "1221078758665751: preserve original numeric book:<id> public contract/Core/UIRouteCodec; original DB facade joins private catalog; diagnostic RED immutable",
+      "published_head": "480b2649cda61db171184eaba83e475d7da241dc",
+      "r2_source": "d747e4830a906385e19918bb919c648466ab5d4e",
+      "read_actions_94bf": "NOT_DIRECT_R2_INTAKE; original seven-existing-path adaptation requested, R6 stays separate",
+      "source_gate": "460 rows PASS on3cf416e2; NOT currentc7ee native acceptance"
+    },
+    "UnifiedDocuments": {
+      "mode_api_apple_component": "3 new tests +2 ordinary-import compiles PASS a2e6a288",
+      "new_native088": "HELD no accepted binary",
+      "original_framework_build_only": "7bc60135a038c16cf786a9c29dc7b7e11c12dfd2",
+      "separate_process_keychain": "FAIL -25291 before second process",
+      "source061_public": "4ca27034ee85096a867a4dc94785798fe88adb2e"
+    },
+    "combined": {
+      "head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+      "manifest_sha256": "6a84cfb4d25e260cc2d4097a2d1fb6db9caffc9e83d9c1993d105c5cb6558ec0",
+      "native_accepted": false,
+      "product_source": "4e7262920401d3cc8766b116f854404f45bf0f63",
+      "published": true,
+      "source_manifest_status": "PASS_ORIGINAL_FULL_SOURCE_GATE"
+    }
+  },
+  "next_hosted_app_candidate": {
+    "app_native_acceptance": false,
+    "binary_sdk_admission": false,
+    "branch": "otz/pro03-debug-hosted-ci-20261202",
+    "candidate": "01660f612e88fa2725d52b9b6b5b23937c9a2ba2",
+    "debug_config_sha256": "5c8b29fc0a91511aac8c2a7e49a30553f006df30f68d13126d9b72a07048bc69",
+    "dispatch": "NOT_STARTED",
+    "manifest_sha256": "5c50908f4cf291df5a63206d333963b01d2b85b1eecc79d22ff956e2af9b469b",
+    "new_build_number": null,
+    "new_upload": false,
+    "nonce": null,
+    "original_debug_preparation": {
+      "custody": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/preparation-785669-20261202/proposal-attempt1",
+      "custody_members": 82,
+      "duration_seconds": 451.766,
+      "exit_code": 0,
+      "invocations": 1,
+      "job": "job_074aca1fdc54",
+      "original_finished_at": "2026-12-02T09:07:01.195967+00:00",
+      "original_product_objects_verified": 470,
+      "original_started_at": "2026-12-02T08:59:29.434885+00:00",
+      "preparation_sha256": "0fcb23d5013d5a21ca5a4119f9166abb1b8d8a1dd0a96388024fbcc3defc8b9d",
+      "result_sha256": "a08db65bdf4610648d38b20e6d6e97c70c7be194a0ab017f2f71ebe3729dc994",
+      "source_and_2dc_worker_unchanged": true
+    },
+    "producer_sha256": "bcffb356b5d0ff79e9d387ee3f116031cb2816102fa0c82a3dd8a8457eb6370d",
+    "publication": "ASSIGNED_TO_EXISTING_SOLE_WINDOWS_PUBLISHER_NOT_YET_ROOT_VERIFIED",
+    "release_acceptance": false,
+    "root_commit": {
+      "at": "2026-12-02T09:11:41.221536+00:00",
+      "paths": [
+        "Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json"
+      ],
+      "result_sha256": "e60e52568e7a13f9c88712ea47b3b41717c6098d40ea8b3bae4e13b90100e662",
+      "review_sha256": "88f858d15c8f1f74864b96992a2c5bd3c9b609bda5f8486b37e819da4034e845",
+      "seven_product_and_test_trees_unchanged": true
+    },
+    "source_binding_commit": "7856697735545e015857496fab7bb52b4317a3f1",
+    "source_commit": "934c1581383225a2ea0178f72e5713b5a0b32f77",
+    "source_preparation": {
+      "exit_code": 0,
+      "finished_at": "2026-12-02T08:40:09.887825+00:00",
+      "job": "job_c281a33ed229",
+      "started_at": "2026-12-02T08:37:34.539497+00:00"
+    },
+    "tree": "9f22484c9d5c72dc6beedba1fbfa43325e3571ab",
+    "worktree": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-20261202"
+  },
+  "observedAt": "2026-12-02T09:19:18.396628+00:00",
+  "original_anytype_recovery_inventory": {
+    "backup_installer_registrar_executions": 1,
+    "focused_native": {
+      "actual_synthetic_fixture_methods": 5,
+      "injected_syscall_boundary_methods": 6,
+      "original20_rerun": false,
+      "passed": 11,
+      "result_sha256": "f25c3e0e2617507319d925bd4287d38bf2eba134f8b0cf2192ffac3b2e0de0c7"
+    },
+    "helper_source": "321c2eb1bbd943efee8a80f3be29c54623a45512",
+    "installation_permitted_by_original_helper": false,
+    "inventory": {
+      "custody_members": 17,
+      "elapsed_seconds": 3.042125375010073,
+      "entry_count": 7574,
+      "file_content_bytes": 203476139,
+      "finished_at": "2026-12-02T07:46:47.647226+00:00",
+      "invocations": 1,
+      "job": "job_62b604269eef",
+      "private_raw_remains_on_mac": true,
+      "result_sha256": "d24da5e40e451d0c68e501a96557cdd71d9ff3c46ba7d8a2a47cd8e0cff30609",
+      "status": "READ_ONLY_INVENTORY_RETAINED",
+      "terminal_sha256": "efe550a5930acb0a249a860bed84cd4fdea782612d3f8d76664c6f122e0018d3"
+    },
+    "native_restore_or_process_custody_verified": false,
+    "next": "Original owner resolves protected-ancestor package preservation contract or a supported existing-installation qualification path; no restore weakening or retry. MiniApps worker reviews original source only.",
+    "original_AttributeError_retained": true,
+    "original_owner": "OTZ-PRO-01 SYS-R6 1221006210943541",
+    "original_parent": "fb504b0d00db2a9bb56a9467fb5b6898994c2ded",
+    "original_private_backup_forecast": {
+      "estimated_incremental_bytes": 485863238,
+      "formula_from_original_helper": "2*(selected regular-file bytes + selected ACL/xattr bytes + 4096*selected entry count) + 16MiB; add original 2GiB OS reserve",
+      "not_installer_or_build_forecast": true,
+      "private_backup_executed": false,
+      "selected_entries": 7573,
+      "selected_metadata_bytes": 47864,
+      "selected_regular_file_bytes": 203476139,
+      "with_original_2GiB_reserve_bytes": 2633346886
+    },
+    "private_backup": {
+      "admission_free_bytes": 15401349120,
+      "archive": {
+        "bytes": 217108480,
+        "raw_private_remains_mac": true,
+        "sha256": "7d380b492942849bb0e5662b52fcef4d037ba029916e92610d283926d8cd12a0"
+      },
+      "elapsed_seconds": 5.348,
+      "exit": 1,
+      "failure": "Original bsdtar failed to set file flags: Operation not permitted for probe copies of /Applications, /Library/Frameworks and /usr/local.",
+      "final_free_bytes": 14953484288,
+      "finished_at": "2026-12-02T08:22:09.988466+00:00",
+      "installation_permitted": false,
+      "installer_registration_or_workflow_runs": 0,
+      "job": "job_f9dcd6411fbb",
+      "native_private_restore_verified": false,
+      "original_cli_invocations": 1,
+      "original_maintenance_locks_released": true,
+      "owner_request_story": "1221086141682482",
+      "post_restore_inventory_reached": false,
+      "private_archive_and_partial_probe_retained": true,
+      "required_bytes": 13639200582,
+      "resource_reservation_closed": true,
+      "restore_comparator_reached": false,
+      "root_read_original_contract_sha256": "1d3c6387f2532832132ad61c8282198592b81f1cb5bc580cf85dfdc2ecdc5c1a",
+      "sanitized_archive_sha256": "a6fcb130f690ed6a2f08918300ca866be193675c0698de75b1336b47c1660ca7",
+      "sanitized_custody_sha256": "a8a04f7faa65e047a13475456f2af0ebf364f79d1ea3c3febf8aafce44f4aeb6",
+      "sanitized_handoff_sha256": "c22cbbc4c8824f70216f38ec9cbb0ad03a0c2aedc4fe5b16db5dc1cdf17de809",
+      "source_changes_or_retries": 0,
+      "started_at": "2026-12-02T08:22:04.640057+00:00",
+      "status": "FAILED_LOCAL_PROBE_RETAINED"
+    },
+    "root_source_review_sha256": "acc586212c5d7e7f38d4387da3a4a5370e860e18ef4c0f4ba2cc633816a976d9",
+    "scoped_executor": "OTZ-PRO-03 MiniApps",
+    "source_publication": {
+      "actual_windows_bundle_verify": "PASS",
+      "branch": "otz/pro03-original-sdk-xattr-20261202",
+      "finished_at": "2026-12-02T08:31:14.943911+00:00",
+      "gcp_git243_failure_retained": true,
+      "job": "job_3ce0f6248cf0",
+      "only_owned_new_ref_added": true,
+      "ordinary_nonforce_atomic_pushes": 1,
+      "original_installer_owner_preserved": true,
+      "publisher_and_current2dc_worker_unchanged": true,
+      "raw_receipt_sha256": "7bdfa465f4794574b88642747d13f64cdc30d70dff74ff7a647edfd4f433c139",
+      "remote_heads_after": 545,
+      "remote_heads_before": 544,
+      "root_read_and_checked": true,
+      "source": "1a1066922e0cbae66e93056538ec3ccaaea081da",
+      "status": "PASS_NORMAL_ATOMIC_NEW_HELPER_REF"
+    }
+  },
+  "original_anytype_route_decision": {
+    "all_terminal": true,
+    "branch": "codex/otzaria-wave1-sdk-shared-deps-20261129",
+    "coordination_actual_at": "2026-12-02T09:07:23.864Z",
+    "coordination_story": "1221086569599438",
+    "current_actual_job_count": 2,
+    "current_run": 46751600199,
+    "current_success": false,
+    "hosted_capacity_and_availability": "UNVERIFIED_UNTIL_ACTUAL_JOB",
+    "http_status": 200,
+    "installer_permitted": false,
+    "local_private_restore_verified": false,
+    "relevant_runs": 27,
+    "repository": "davidpovarsky/anytype-swift",
+    "review_sha256": "f2e8d0177e8dc27c224739ac0e79271f761f0a0998b6567841b1913ada5f5801",
+    "root_route_mutation": false,
+    "root_sdk_workflow_dispatch": false,
+    "root_selected_next_route": "EXISTING_NORMAL_GITHUB_HOSTED_XCODE27",
+    "selector": "scaleway-mac-sdk-20261130",
+    "selector_observed_at": "2026-12-02T09:00:57Z",
+    "selector_receipt_sha256": "68b9fd1e3de8681eabbe5809e340c04a613c114105eb84f2f56c37eb23a2fb05",
+    "sole_mutation_execution_owner": "OTZ-PRO-01_SYS-R6",
+    "source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d",
+    "timestamp_correction_story": "1221086679782734"
+  },
+  "original_producer_future_intake": {
+    "current2dc_unchanged": true,
+    "evidence_commit": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+    "manifest_rebind_required": true,
+    "original_native3": {
+      "all_seven_tested_inputs_equal": true,
+      "failed": 0,
+      "finished_at": "2026-12-02T06:39:56.467346+00:00",
+      "job": "job_97a0c990e46d",
+      "passed": 3,
+      "rerun": false,
+      "result_sha256": "e67fa92b9e07c1a2dfbb737eaa51802cf3715a7dc546eb53ec6e6f53bd764da7",
+      "scope": "Actual Apple standalone original fixture pair; not DB+index grouped generation, production corpus, crash or whole App",
+      "skipped": 0
+    },
+    "original_p2_a03_owner_preserved": true,
+    "original_published_source": "655b5fe42e7c45edda3cdb829ac91db2e8d3b947",
+    "paths": 13,
+    "product_commit": "e307ddec1dca0f4cceb0dc19c56895bd9b8f09ff",
+    "production_paths": 8
+  },
+  "owners": [
+    {
+      "base": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+      "evidence": "R2storageACK1221074879679807; notes immutable9c8448/39GREEN; Action actualPASS1221075353496004; next6R2journeys8paths exclusively reserved",
+      "owner": "OTZ-PRO-01",
+      "scope": "System Integration, Apple Native, R1-R6, original menu and Share input cancellation"
+    },
+    {
+      "base": "e4982e89c08ac558dea43d34b2ff733715e50916",
+      "evidence": "Published9ab54/43/34 source scopes; R2boundaryACK1221075357920977; new37XCTesttypecheck reportedPASS; migrationhandoff pending",
+      "owner": "OTZ-PRO-02",
+      "scope": "Study, Reader, Library, Search; malformed manifest, snippet identity/cancellation, layout maps"
+    },
+    {
+      "owner": "Unified Documents PRO-03",
+      "published_sha": "7576f667a27a16525bd2bc793df121beeed76d0b",
+      "scope": "Editor choice/storage/AnnotationExchange and original Hanlin study receiver; sole writer integration/pro03-unified-documents-20261201"
+    },
+    {
+      "branch": "otz/pro03-hanlin-a2ui-20261201",
+      "owner": "OTZ-PRO-03-Hanlin",
+      "scope": "HanlinHostAdapter/ChatSession/View/tests; narrow issueHanlinHostSession and hanlinSourceDestination hooks only",
+      "sdk_pin": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+      "state": "192aa18 explicitLivecontinuation source19distinct newcontrols passed; pending independentreview/matchingUI/all-three originalSDK;34cA2UI separate; originalActionidentityrepairownedOTZ01"
+    },
+    {
+      "branch": "otz/pro03-debug-consumer-20261201",
+      "native": "NOT_RUN",
+      "owner": "OTZ-PRO-03-MiniApps",
+      "scope": "OtzariaMiniAppsCoordinator wrong-library callback recovery",
+      "state": "Acceptance matrix sealed;2of6 changedAppKitfragments exact,4require originalPRO02sourcejoin;13/13historicalcomponent only; independent192reviewnext; no native"
+    },
+    {
+      "branch": "otz/pro03-release-20261201",
+      "native": "NOT_RUN",
+      "owner": "OTZ-PRO-03-Release",
+      "scope": "wait-for-testflight-build.py exact app/build/expiration/group validation",
+      "state": "5cd committed and integrated1f7d95ee;27/27 response controls and actual existing11201 group GETPASS; signing identity verified"
+    },
+    {
+      "branch": "otz/pro03-debug-mirror-20261201",
+      "owner": "OTZ-PRO-03-SDK",
+      "scope": "Exact38dDebug original source/mirror/preparer and fresh consumer transport; no producer/Release takeover",
+      "state": "OriginalWindows f5fdpreparer running exact480/6a84;9metadata Macstaged; exact38darchive singleverified-prefix continuation"
+    }
+  ],
+  "previous_execution_coordination_task": "1221080522033008",
+  "previous_sdk_preparation": {
+    "admission_sha256": "08f6aef8ae1af23c486b9992b3cd6a4aa65404a9d4ff15d9cb9c022e0a137fae",
+    "app_native_executions": 0,
+    "binary_sdk_admitted": false,
+    "checkout": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro03-debug-admission-20261201",
+    "exit_code": 0,
+    "finished_at": "2026-12-01T21:15:57Z",
+    "first_failed_job": "job_f51201bc400d",
+    "head": "2ded7016f2b04d04ccfb81eb788ed7757931e20c",
+    "job": "job_b1cb37041cef",
+    "last_observed_status": "PASS",
+    "mirror_release": 465371587,
+    "output_truncated": false,
+    "preparation_sha256": "a578e11f15c585587247514ce39eb49b7a2ce7ddea0285734789269c61dbcfa3",
+    "producer_sha256": "bcffb356b5d0ff79e9d387ee3f116031cb2816102fa0c82a3dd8a8457eb6370d",
+    "scope": "Exact successful Debug job; workflowFAILURE preserved; no App/Release credit",
+    "source": "38d217775b3ef8ec82d76ac82699db339708c265"
+  },
+  "project": "Maktabah / Otzaria",
+  "publication": true,
+  "publication_in_progress": {
+    "bundle_sha256": "1755858d9b880e2264f288541f36889f20f383450aea73148d29103369139c25",
+    "remote_refs": {
+      "refs/heads/otz/pro03-integration-20261201": "610ba295d5a6a805064f56142bb3bc8bfe223619",
+      "refs/heads/otz/pro03-next-r2-20261201": "480b2649cda61db171184eaba83e475d7da241dc"
+    },
+    "retained_failures": [
+      "SSH180second timeout before bytes",
+      "separate documented download endpoint HTTP403; not retried"
+    ],
+    "status": "PASS_NORMAL_ATOMIC_PUSH_AND_REMOTE_READBACK",
+    "windows_job": "job_5fcf848101af"
+  },
+  "publication_observed_at": "2026-12-02T05:25:58.473809+00:00",
+  "published_head": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+  "release_readonly_current": {
+    "asc": {
+      "allSelectedInternallyVerified": true,
+      "appId": "6809559414",
+      "buildCount": 51,
+      "bundleId": "com.davidpovarsky.chavrusatext",
+      "currentExecutionAppAcceptance": false,
+      "currentIOSMaximumBuild": {
+        "buildId": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+        "buildNumber": "11201",
+        "expired": false,
+        "platform": "IOS",
+        "preReleaseVersionId": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+        "processingState": "VALID",
+        "uploadedDate": "2026-11-09T18:40:04-08:00",
+        "version": "1.0.0"
+      },
+      "elapsedSeconds": 4.504,
+      "exitCode": 0,
+      "latestUploadedBuild": {
+        "buildId": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+        "buildNumber": "11201",
+        "expired": false,
+        "platform": "IOS",
+        "preReleaseVersionId": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+        "processingState": "VALID",
+        "uploadedDate": "2026-11-09T18:40:04-08:00",
+        "version": "1.0.0"
+      },
+      "login": false,
+      "maximumNumericBuilds": [
+        {
+          "buildId": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+          "buildNumber": "11201",
+          "expired": false,
+          "platform": "IOS",
+          "preReleaseVersionId": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+          "processingState": "VALID",
+          "uploadedDate": "2026-11-09T18:40:04-08:00",
+          "version": "1.0.0"
+        }
+      ],
+      "newBuildAllocated": false,
+      "observedAt": "2026-12-02T06:14:04.815029+00:00",
+      "pageCount": 1,
+      "paginationComplete": true,
+      "physicalDeviceAcceptance": false,
+      "receiptDirectory": "/Users/m1/builds/otzaria-pro03-release-readonly-20261202/current-release-0609/attempt01",
+      "requestCount": 6,
+      "startedAt": "2026-12-02T06:14:00.310873+00:00",
+      "status": "OBSERVED",
+      "upload": false,
+      "verification": [
+        {
+          "appId": "6809559414",
+          "ascBuildSourceSHA": null,
+          "buildBetaDetailId": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+          "buildId": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+          "buildNumber": "11201",
+          "bundleId": "com.davidpovarsky.chavrusatext",
+          "currentExecutionReference": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+          "expired": false,
+          "internalBuildState": "IN_BETA_TESTING",
+          "internalGroup": {
+            "access": "ALL_BUILDS",
+            "appId": "6809559414",
+            "hasAccessToAllBuilds": true,
+            "id": "04958ecd-edac-4820-b277-8cc626e1ff64",
+            "isInternalGroup": true,
+            "name": "חברותא"
+          },
+          "observedAt": "2026-12-02T06:14:04.807112+00:00",
+          "originalVerifierSHA256": "0faacba26c5353df8238153e713aa8937b96535b638bdbb0daf890bcfa1f4e84",
+          "physicalDeviceAcceptance": false,
+          "platform": "IOS",
+          "polling": false,
+          "processingState": "VALID",
+          "singleObservation": true,
+          "uploadedDate": "2026-11-09T18:40:04-08:00",
+          "verificationScope": "INTERNAL_GROUP",
+          "verificationState": "VERIFIED",
+          "version": "1.0.0"
+        }
+      ],
+      "verificationScope": "ASC_READ_ONLY",
+      "version": "1.0.0"
+    },
+    "asc_receipt_sha256": "db0ca053320666ae46fdcaefde4f896965c82394489241fcf7022457aa007a55",
+    "ci_pass_inferred": false,
+    "github_exact_heads": [
+      {
+        "actions": 0,
+        "branch": "otz/pro03-next-r3-20261202",
+        "checks": 0,
+        "open_prs": 0,
+        "sha": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+        "statuses": 0
+      },
+      {
+        "actions": 0,
+        "branch": "otz/pro03-hanlin-menu-next-20261202",
+        "checks": 0,
+        "open_prs": 0,
+        "sha": "17bc3945a4e74194f33818d680d1b2f485684fbc",
+        "statuses": 0
+      }
+    ],
+    "github_observed_at": "2026-12-02T06:10:54.184128+00:00",
+    "github_receipt_sha256": "6aaba5e8a1514062694d33df2de8dc5766fd252e2ac0e7a2abcff8c85cf83976",
+    "new_build_number_allocated": false,
+    "new_upload": false
+  },
+  "schema": "otz-pro03-integration-status/1",
+  "sdk_binding_publication": {
+    "bundle": {
+      "bytes": 32608,
+      "path": "C:\\Users\\DAVID\\AppData\\Local\\MaktabahDevelopment\\OTZ-PRO03-20261201\\incoming\\publication-sdk-c7d5cbcef920-20261202\\otz-pro03-sdk-c7d5cbcef920.bundle",
+      "sha256": "c9a06203b734c8e3655ddabccda8d429645055988d0e879c27eeeee595da34fc"
+    },
+    "head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+    "job": "job_a81ab56f8b68",
+    "observed_at": "2026-12-02T02:04:39.948381+00:00",
+    "remote_refs": {
+      "refs/heads/otz/pro03-hanlin-live-continuation-20261202": "192aa18fc3962da26025ae7161547e5c6962ee73",
+      "refs/heads/otz/pro03-integration-20261201": "610ba295d5a6a805064f56142bb3bc8bfe223619",
+      "refs/heads/otz/pro03-next-r2-20261201": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a"
+    },
+    "status": "PASS_NORMAL_FAST_FORWARD_PUSH_AND_REMOTE_READBACK"
+  },
+  "sdk_current_stage": {
+    "all_five_product_trees_unchanged": true,
+    "head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+    "mac_finished_at": "2026-12-02T02:05:58.168479+00:00",
+    "mac_job": "job_6ef7775a5b7a",
+    "mac_original_consumer_binding": {
+      "controls": {
+        "Scripts/CI/current-hosted-sdk-ownership-review-38d21777.json": {
+          "bytes": 13667,
+          "sha256": "658677593baf6b7a167828ed6c65dbe232ee5a85deca6ba90e9728f89c675cd0"
+        },
+        "Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json": {
+          "bytes": 16095,
+          "sha256": "f9e01c72e803954cd4db78197db7401a1b794ccab19e30f8527c5425300037d3"
+        },
+        "Scripts/CI/original_editor_current_hosted_ownership.py": {
+          "bytes": 23218,
+          "sha256": "5618cedec8a74a251bcf1de9ba6f47d479c0c42717eda1a7218ed5988762aec5"
+        },
+        "Scripts/CI/original_editor_debug_job_admission.py": {
+          "bytes": 8007,
+          "sha256": "5ade1a6f481b62c95185c7ca62c7ea7544659da14cdbaa58a9e0603de91ad803"
+        },
+        "Scripts/CI/original_editor_debug_live_mirror.py": {
+          "bytes": 25125,
+          "sha256": "93c764f9bf3d4f196700e6168c2abaf31c9cf3c128fc2520ec3ab3d02084a87f"
+        },
+        "Scripts/CI/original_editor_hosted_admission.py": {
+          "bytes": 46227,
+          "sha256": "750368b224c6e64bdeee7f2525126e72076e8259e2ae7037db0e2ae97ac535f8"
+        }
+      },
+      "head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+      "job_conclusion": "success",
+      "sdk_job_id": 142440544804,
+      "sdk_run_id": 46588607805,
+      "sdk_source_sha": "38d217775b3ef8ec82d76ac82699db339708c265",
+      "workflow_conclusion": "failure"
+    },
+    "windows_binding_sha256": "ebe515a732d7b52e0fc54d07cc2d5c9564ccab46c0f4bd2a9815b18e13e15369",
+    "windows_job": "job_bb4409eba5ee",
+    "windows_stage_result_sha256": "b96c7fd9f43ae404489bd677e9dad68434fdbe4f3ddef1e1a5665d6c938f6bee"
+  },
+  "sdk_preparation": {
+    "admission_sha256": "f9e01c72e803954cd4db78197db7401a1b794ccab19e30f8527c5425300037d3",
+    "app_native_executions": 0,
+    "attempt3_exact_started_at": "2026-12-02T01:38:18.138036+00:00",
+    "binary_sdk_admitted": false,
+    "execution_sha256": "44b343d662c0e6612e371449c67dde2d206820215ac88dd4b2ac0680d4120e31",
+    "finished_at": "2026-12-02T01:46:40.946633+00:00",
+    "head": "480b2649cda61db171184eaba83e475d7da241dc",
+    "job": "job_55ca1f778717",
+    "last_observed_status": "PASS_ORIGINAL_PREPARATION_PROPOSAL",
+    "manifest_sha256": "6a84cfb4d25e260cc2d4097a2d1fb6db9caffc9e83d9c1993d105c5cb6558ec0",
+    "output": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro03-debug-admission-20261201\\build\\otz-pro03-debug-sdk-proposal-480b2649-attempt3",
+    "preparation_sha256": "2e9a28854e8c8399054276c2d37cd0bee47d87b391b61651e010d32631eec888",
+    "previous_attempt2": "FAILED original source gate on physical EOL mismatch; retained",
+    "previous_attempt2_observation": "Original preparer PID41616 with actual Git child; terminal absent, stdout/stderr0",
+    "previous_attempt2_observed_at": "2026-12-02T01:16:35Z",
+    "previous_attempt2_started_at": "2026-12-02T01:06:40.514142Z",
+    "published_carrier": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+    "scope": "Original preparation on480; exact proposal publishedc7d5; no binary/native credit",
+    "source": "38d217775b3ef8ec82d76ac82699db339708c265",
+    "started_at": "2026-12-02T01:38:18.138036+00:00",
+    "state": "ORIGINAL_ATTEMPT3_RUNNING_LAST_OBSERVED"
+  },
+  "sdk_restoration_current": {
+    "binary_sdk_admitted": false,
+    "created_at": "2026-12-02T02:07:50.748476+00:00",
+    "expires_at": "2026-12-02T02:17:50.748476+00:00",
+    "files": 3297,
+    "finished_at": "2026-12-02T02:12:46.622632+00:00",
+    "head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+    "job": "job_6e53420978e5",
+    "mac_custody_zip_sha256": "d4df7d88bf2c7813b7e0e6fdae66b0d2ae4ca4e111a50fb7bf91884100f8867e",
+    "native_executions": 0,
+    "nonce": "01881415268f62a4612fe5eae1195fc302a20eeb837a8b0e464c403580428657",
+    "original_nonce_consumed": true,
+    "receipt_sha256": "6d230cc15d7a50e0bdbdb921d91b01e960d950192262e1c2f9232e38ae44b79e",
+    "recorder_finished_at": "2026-12-02T02:12:33.095913+00:00",
+    "recorder_job": "job_e874851b306a",
+    "request_sha256": "82f926b5781ac6ea5e5e663003d82484e2c7895ffe0ca513902daa069335b6b6",
+    "status": "PASS_ORIGINAL_RESTORATION_PROVENANCE_ONLY",
+    "windows_custody_zip_sha256": "4f1628028dfa7030d36c3a4260f2f12308eeaddb3b1b4f7946d942ac1449a21b",
+    "windows_worker_job": "job_a36f7e06dcf0"
+  },
+  "shared_release": {
+    "acknowledgements": [
+      "1221070039816305",
+      "1221070302784871"
+    ],
+    "active_root_app_native_lease": false,
+    "active_root_original_app_driver": false,
+    "current_peer_phase": "Named Lorvex c765 and Hanlin Bridge/Torah phases actually ended. Original SDK backup probe ended failed and released locks; retained archive is not reclaimed space. No global idle or future peer budget inferred.",
+    "current_root_app_allocation": "No active App executor. Hosted934 source-only preparation; actual standard-hosted runner capacity must pass20GiB+10GiB. UnifiedDocumentsPRO03 remains sole final shared merger/three-app publisher.",
+    "external_bridge_phase": "Actual package job3e5991404c41 terminal02:08:31,49/49macOS; later iOS held; no root App credit",
+    "final_publisher_queue_ack": "ACK1221076416724411",
+    "final_three_app_publisher": "Unified Documents PRO-03",
+    "hanlin_prior_heavy_slot_release": "Original owner story1221079870392412 at01:52:20; root nextApp allocation retained; separate external bridge proposal1221079826066905 under explicit queue coordination",
+    "next_app_acknowledgement": "1221074879679807 / root1221075208273443",
+    "next_combined_debug_app_owner": "OTZ-PRO-03",
+    "no_shared_production_merge_archive_upload_started": true,
+    "original_producer_allocation_release": "1221076416478763; root review3fb2b867; root ACK1221078224917216",
+    "otz_intake_integrator": "OTZ-PRO-03",
+    "root_phase_owner_claim": "Same2dc App retry03 remains solelyOTZPRO03; prior attempt01terminal, evidenceguardresolved, retry02notstarted. No nativeleaseinvented.",
+    "shared_native_gate_owner": "One agreed candidate/lease with existing Unified Documents native worker",
+    "unified_documents_branch_owner": "Unified Documents PRO-03"
+  },
+  "shared_release_owner_latest_read": {
+    "at": "2026-12-02T05:48:04.329014+00:00",
+    "content_updated_at": "2026-12-01T18:46:43.878655+00:00",
+    "file": "PRO03-STATUS.json",
+    "old_capacity_reused": false,
+    "ownership_preserved": true,
+    "sha256": "89f72d38079cf0069f17662d09f32b8b1f81968b9427b21310d95bedc493a382"
+  },
+  "source_gate": {
+    "application_source": "4e7262920401d3cc8766b116f854404f45bf0f63",
+    "components": 121,
+    "execution_head": "6383060db961e5e881e4c1fe2ca9e55876b77907",
+    "finished_at": "2026-12-02T00:41:46.552485Z",
+    "job": "job_0bbdd744d0a5",
+    "manifest_sha256": "6a84cfb4d25e260cc2d4097a2d1fb6db9caffc9e83d9c1993d105c5cb6558ec0",
+    "native_executions": 0,
+    "native_stageb_qualified": false,
+    "new_native_build_required": true,
+    "original_result_sha256": "6e666e63639a7fd4e8e245a4863485f497a5f630bf9d084ff8b55e93ce29b2a4",
+    "rows": 465,
+    "scope": "Current combined source only; native build required",
+    "status": "PASS"
+  },
+  "source_intake": {
+    "anytype_notice": "2593318783a129a209feeb1b3acf718a7df90dbf",
+    "evidence_commit": "2ded7016f2b04d04ccfb81eb788ed7757931e20c",
+    "integrated_ci_release_merge": "e4247e14cd1ae6b29de06215ffdf8f5d57b69e41",
+    "integrated_hanlin": "d9548057806cdaaaae7683a38b5791be54848f86",
+    "integrated_miniapps": "294e965112ba635a25986441569921e162b2f2c1",
+    "integrated_miniapps_native_test": "6be93b3f8e9267ef02a7add9efbe8ffc3c981ed8",
+    "integrated_pro02": "3072b7e00d8f73611456126536cf45a617223636",
+    "integrated_release_verifier": "1f7d95ee3137284dadfcae9976417673739445e9",
+    "integrated_saved_catalog": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+    "integrated_study": "9e34cb4916cdc9c73c515c96b242dfa52b727198",
+    "menu_ci": "9fd63dab3a17664d704560d34084ac055e2f4998",
+    "preserve_original_engines": true,
+    "required": [
+      "full SHA and branch",
+      "changed paths",
+      "real test results and input hashes",
+      "SDK versions",
+      "remaining blockers",
+      "acceptance receipts"
+    ],
+    "sdk_closure": "047483e58546420d6ed22fd241a2b3c1a1024aa9",
+    "sdk_code": "a3e5f428d9b467458008dbe422463c3e3009c984",
+    "sdk_debug_proposal": "78cd0ade81bafd5c014d14b97615942dc441c23f",
+    "source_binding": "b35096c3dbc127667d919da969e23ad85e657cc2"
+  },
+  "state": "working",
+  "successor_execution_preparation": {
+    "execute_head": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+    "mac": {
+      "changed_paths_verified": 347,
+      "closed_fixed_output_retention": {
+        "at": "2026-12-02T05:08:14.281027+00:00",
+        "bytes": 1569048,
+        "files": 13,
+        "job": "job_8df7e5825b90",
+        "method": "owned-files-only-rename",
+        "result_sha256": "b9794f4fa5fdf424aa2f3e831199bb19aebedf6fa011ba4bf732d52415736aca",
+        "source_assets_and_inputs_preserved": true
+      },
+      "head": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+      "head_refs_index_config_untracked_unchanged_on_stage": true,
+      "new_app_started": false,
+      "new_nonce": null,
+      "original_consumer_binding": "PASS_DEFAULT_MAC_CONTRACT",
+      "original_consumer_binding_sha256": "6003dcffdfbdceefd6fdd305f99d795f3b3e0413b78cce6b4764fda07123950d",
+      "prepare_objects_staged": "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b",
+      "resources": {
+        "actual_initial_preflight": {
+          "admitted_independent_native_processes": [],
+          "at": "2026-12-02T06:36:26.547393+00:00",
+          "closed_hanlin_performance": {
+            "closure_at": "2026-12-02T06:24:18.110244+00:00",
+            "original_receipt_sha256": "1f0def0838fed67540091fdd90eda5f6b9313db0f8d03cec868172aea4a3b059",
+            "remaining_growth_bytes": 0,
+            "retained_disk_reclaimed": false,
+            "terminal_reconciliation_sha256": "e7415ead0217a8134096a22057b45ffa8dfcc66a831cbeb45f1cff8d5787d37d"
+          },
+          "consumer_binding": {
+            "controls": {
+              "Scripts/CI/current-hosted-sdk-ownership-review-38d21777.json": {
+                "bytes": 13667,
+                "sha256": "658677593baf6b7a167828ed6c65dbe232ee5a85deca6ba90e9728f89c675cd0"
+              },
+              "Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json": {
+                "bytes": 16095,
+                "sha256": "717322b9179faabe2c6367e15ed1edd6a87eec56faec1b83a252361a9dd0b5f5"
+              },
+              "Scripts/CI/original_editor_current_hosted_ownership.py": {
+                "bytes": 23218,
+                "sha256": "5618cedec8a74a251bcf1de9ba6f47d479c0c42717eda1a7218ed5988762aec5"
+              },
+              "Scripts/CI/original_editor_debug_job_admission.py": {
+                "bytes": 8007,
+                "sha256": "5ade1a6f481b62c95185c7ca62c7ea7544659da14cdbaa58a9e0603de91ad803"
+              },
+              "Scripts/CI/original_editor_debug_live_mirror.py": {
+                "bytes": 25125,
+                "sha256": "93c764f9bf3d4f196700e6168c2abaf31c9cf3c128fc2520ec3ab3d02084a87f"
+              },
+              "Scripts/CI/original_editor_hosted_admission.py": {
+                "bytes": 46227,
+                "sha256": "750368b224c6e64bdeee7f2525126e72076e8259e2ae7037db0e2ae97ac535f8"
+              }
+            },
+            "head": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+            "job_conclusion": "success",
+            "sdk_job_id": 142440544804,
+            "sdk_run_id": 46588607805,
+            "sdk_source_sha": "38d217775b3ef8ec82d76ac82699db339708c265",
+            "workflow_conclusion": "failure"
+          },
+          "free_bytes": 24223272960,
+          "initial_preparation_forecast_bytes": 6442450944,
+          "initial_preparation_memory_forecast_bytes": 4294967296,
+          "initial_required_bytes": 19327352832,
+          "memory": {
+            "exit": 0,
+            "observed_available_bytes": 13400297963,
+            "physical_bytes": 17179869184,
+            "stderr": "",
+            "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 78%\n"
+          },
+          "other_phases": [
+            {
+              "evidence": "Original run02 DISPATCH-OBSERVATION.json SHA2a27712d854ed7f481e503258efa37494b294e5ef7ef293468768eeb0cc055de at06:22:15, discovery parent75900/source3f84bb30383b1882b890b1a10031a68527a73c1c. Entire initial2GiB growth retained conservatively until original terminal. Separate workspace/cache. Original phase margin3GiB+sharedOS5GiB included by our10GiB shared margin. No ownership or native PASS inferred.",
+              "phase": "Original Unified SDK12 repair at3f84, sole owner, exact isolated workspace",
+              "remaining_bytes": 2147483648
+            }
+          ],
+          "shared_margin_bytes": 10737418240,
+          "unattributed_native_processes": []
+        },
+        "at": "2026-12-02T05:03:27.133729+00:00",
+        "cache_deletion_performed": false,
+        "compiler_fits_even_without_peer_growth": false,
+        "compiler_gate": "EXPLICIT_PHASE_NOT_AUTHORIZED",
+        "evidence": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r3-20261202/build/otz-pro03-successor-source-advance-20261202/MAC-RESOURCE-0503.stdout",
+        "foreign_processes_or_files_changed": false,
+        "free_bytes": 23683829760,
+        "initial_required_bytes": null,
+        "latest_disk_read_at": "2026-12-02T07:36:41.721281+00:00",
+        "latest_free_bytes": 15946121216,
+        "latest_read_job": "job_12cc1b4428a3",
+        "latest_root_native_observation": {
+          "fleet_idle_claimed": false,
+          "memory_free_percent": 69,
+          "native_compiler_count": 0,
+          "owner_scope": "Original Lorvex test-without-building; no ownership transfer",
+          "parent_pid": 61421,
+          "simulator": "4C8BC993-E19B-4E1B-A098-570239E89AA2",
+          "workspace": "/Users/m1/builds/lorvex-rich-native-20261129/source",
+          "xcodebuild_pid": 62003
+        },
+        "memory_pressure_free_percent": 64,
+        "minimum_compiler_before_other_peers_bytes": 32212254720,
+        "minimum_initial_before_other_peers_bytes": 17179869184,
+        "observed_native_phase": "Lorvex original existing test-without-building pid43005 parent42378; separate workspace/source and20EF simulator",
+        "original_hanlin_ipad_reservation": "RELEASED_BY_ORIGINAL_ROOT_05:09_STORY_1221082216686828",
+        "original_hanlin_iphone_admission": "TERMINAL; original686413 releases process/memory/incremental-growth only; retained disk not retired",
+        "original_hanlin_performance_admission": "ACTUAL_TERMINAL06:20:59; original1f0def/e741 owned resources closed06:24:18. Remaining growth0; retained disk not retired; benchmark review remains separate",
+        "original_hanlin_sdk12": "TERMINAL_WITH_EXPLICIT_BRIDGE_TORAH_REMAINING1.25GIB",
+        "original_managed_lease_read": {
+          "at": "2026-12-02T05:43:24.526786+00:00",
+          "current_phase_or_capacity_inferred": false,
+          "job": "job_b8a1238136a4",
+          "lease": "2085ac0ed0527a02e0eb4736",
+          "modified": false,
+          "recorded_child_pid": 81267,
+          "recorded_pid": 81265,
+          "recorded_sha256": "a2dca441e93a301dc03b2151da58c1fc33997f6f6df47eddbbe10aa9adebb7e0",
+          "recorded_state": "running"
+        },
+        "original_owner_coordination_story": "1221082124561896",
+        "original_storage_owner_request_story": "1221082057128597",
+        "other_phases": [
+          {
+            "evidence": "Actual original terminals+finishedlease; resourcef41c4dc. No cache/wholeowner release.",
+            "phase": "Original Hanlin named Bridge/Torah",
+            "remaining_bytes": 0
+          },
+          {
+            "evidence": "Separate queuedphase; currentstatus/budgetnotobserved bycomponentread",
+            "phase": "Original Hanlin DEFAULT generator or other successor",
+            "remaining_bytes": null
+          },
+          {
+            "evidence": "OwnerRICH05notes07:35; actualsuccessorreceipt/budgetnotyetprovided",
+            "phase": "Original Lorvex full28 successor",
+            "remaining_bytes": null
+          }
+        ],
+        "own_compiler_and_margin_shortfall_before_peers_bytes": 7988981760,
+        "own_compiler_forecast_bytes": 21474836480,
+        "own_margin_bytes": 8589934592,
+        "required_compiler_before_lorvex_bytes": null,
+        "required_compiler_with_current_peers_bytes": null,
+        "root_owned_generated_cache_retirement": {
+          "allocated_bytes": 253272064,
+          "at": "2026-12-02T05:58:31.817284+00:00",
+          "concurrent_activity": true,
+          "custody_sha256": "0c230e3494ece8178a513fe76647d3afbf1ba781bb39a883d2076ef6d7dcecab",
+          "exact_removed_paths": [
+            "/Users/m1/builds/otz-pro03-miniapps-ui-typecheck-1f7d95ee-20261201/execution/ModuleCache",
+            "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/ModuleCache"
+          ],
+          "exclusive_reclaimed_bytes": null,
+          "job": "job_a1a6a67c2c47",
+          "no_further_cleanup_authorized": true,
+          "noncache_files_unchanged": 69,
+          "observed_free_space_delta_bytes": 253362176,
+          "terminal_sha256": "01c70d5c69105ba68f81935a35a874b10a9bd9fb3572660053a2af86fb199d54"
+        },
+        "separate_hanlin_iphone_admission": "Conditional original6GiB+10GiB; actual start/terminal not yet read; no simultaneous fit inferred",
+        "shared_cache_inventory_total_kib": 1000224
+      },
+      "source_advance_at": "2026-12-02T05:28:05.314726+00:00",
+      "source_advance_job": "job_afe36aaf6b80",
+      "source_advance_receipt_sha256": "10c5f4b999d2155c4f69e6fb70e728264ca48eb110d9abaad26fe161dcf45514",
+      "ud_pro02_r15_actual_terminal": {
+        "budget_excess_bytes": 21876736,
+        "exit_code": 143,
+        "finished_at": "2026-12-02T05:02:54.638937+00:00",
+        "future_phase_requires_new_measured_admission": true,
+        "measured_peak_growth_bytes": 2169360384,
+        "observed_at": "2026-12-02T05:10:30.056320+00:00",
+        "owned_bytes_after": 7735271424,
+        "reason": "original owner stopped own phase after approved2GiB growth exceeded",
+        "receipt_sha256": "7d12e9e30c9e71c77227aa5dce100f68e43c5335deba6dad2f441a1962a8b381",
+        "retained_cache_bytes_not_reclaimed": true,
+        "root_receipt_from": "OTZ-PRO-03-MiniApps original strict-SSH normal-m1 read",
+        "runner45623_absent": true,
+        "status": "FAILED_INCREMENTAL_BUILD_FOR_TESTING",
+        "test_or_simulator_acceptance": false
+      }
+    },
+    "manifest_sha256": "a6adcfe713732e660c41efae6a23ee965fc0d4468843a28752e1be8e677bb6f3",
+    "native_acceptance": false,
+    "no_new_testflight_build_allocated": true,
+    "observedAt": "2026-12-02T05:31:31.274543+00:00",
+    "prepare_head": "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b",
+    "product_source": "3a579ebb67b0d1a93495549a498ba11d12b1ac05",
+    "system_phase": "R2",
+    "tool_reconnect": "Sentinel hub deployment briefly returned internal errors/agent_offline; current original reads succeeded; no service/auth/config mutation",
+    "windows": {
+      "execution_head": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+      "execution_stage_at": "2026-12-02T05:27:13.998032+00:00",
+      "execution_stage_job": "job_e7b9634a87b1",
+      "execution_stage_receipt_sha256": "19acda02ffdc2877af357858f5834273608ecc2eaf3de2c53bb3a1b14d6894de",
+      "index_mode_blob_flags_and_source_bytes_unchanged": true,
+      "new_git_object_requirements_present": 41,
+      "original_clean_consumer_binding": "PASS",
+      "original_debug_preparer_finished_at": "2026-12-02T05:12:03.432163+00:00",
+      "original_debug_preparer_job": "job_615c9b6e723c",
+      "original_debug_preparer_pid": 45468,
+      "original_debug_preparer_receipt_sha256": "d2a4b5748aa374669bd651354eb48d9d25e31f777c92313a89986c44898021fe",
+      "original_debug_preparer_started_at": "2026-12-02T05:04:58.868436+00:00",
+      "original_debug_preparer_status": "PASS_ORIGINAL_PREPARER_AND_UNCHANGED_SOURCE_POSTCONDITIONS",
+      "physical_postimages_verified": 342,
+      "ready_for_new_actual_nonce": true,
+      "source_gate_repeated_separately": false,
+      "source_proof_exactly_equals_prior_google_proof": true,
+      "stage_failure_retained": true,
+      "stat_refresh": "PASS",
+      "stat_refresh_finished_at": "2026-12-02T05:04:04.942384+00:00",
+      "stat_refresh_job": "job_3d318867bd42",
+      "stat_refresh_receipt_sha256": "1529ce26936350e8fffff3c23de88c4c51b6e1f1c31aebda962790434da5377d"
+    }
+  },
+  "worktree": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r3-20261202"
+}

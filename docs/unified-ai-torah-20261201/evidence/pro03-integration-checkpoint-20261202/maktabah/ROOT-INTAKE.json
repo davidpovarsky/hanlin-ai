@@ -1,0 +1,50 @@
+{
+  "activation": "INACTIVE",
+  "allOtherOriginalGitTuplesPreserved": true,
+  "atUTC": "2026-12-02T10:28:39.182900+00:00",
+  "clean": true,
+  "exactContractFiles": [
+    {
+      "mode": "100644",
+      "path": "Scripts/CI/hanlin-application-source.inputs.json",
+      "sha": "9fd3fb4275405d47345c4e38eb1510d81339726c",
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "Scripts/CI/hanlin_application_source.py",
+      "sha": "760cecebff860257f216afebeb8f70fea8f3c323",
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "Scripts/CI/prepare-hanlin-sdk.py",
+      "sha": "f3864092dadd8214ff43b1a3a909cfb9cec0f925",
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "Scripts/CI/test_hanlin_application_source.py",
+      "sha": "5dc43358a67221189f24ed92c6a3a1a174888bdc",
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "docs/pro02/HANLIN_APPLICATION_SOURCE_CONTRACT.md",
+      "sha": "a65a0ba2cb5cf5d5273321c86b509c85dac9cd33",
+      "type": "blob"
+    }
+  ],
+  "fullP2KitAndAdmissionTransition": "PENDING_ORIGINAL_OWNER",
+  "installerResolverNativeRuntimeRelease": "NOT_RUN",
+  "localCommit": "156d6d3edd23cd69fb71916b35e50d6416687181",
+  "parents": [
+    "8783ab4f06063c5af03ad485af77f80a41fb1e13",
+    "77ca88169e5d1e365737a12d6754f033e3a2e340"
+  ],
+  "protectedOriginalTupleCount": 21624,
+  "publication": "NOT_PUBLISHED; latest original parent public counterpart not established",
+  "reviewer": "root",
+  "sourceCompositionReceiptSHA256": "a59832b21fe841ead8249cdae41a5079a96ae87b42a7324c29b6d088f8ed0c19",
+  "tree": "ab987c47ae1ce37b937612a34f1272b40e61ba80"
+}

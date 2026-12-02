@@ -8,7 +8,9 @@ actor MCPRuntimeController {
     private let secrets: MCPSecretStore
     private let runtimeEnvironment: RuntimeEnvironmentStore
     private let pathResolver: MCPServerPathResolver
+    private let remoteExchangeFactory: @Sendable () -> any MCPRemoteHTTPExchanging
     private let catalog = MCPToolCatalog()
+    private let remoteConsentControllerID = UUID()
     private var slots: [UUID: MCPServerRuntimeSlot] = [:]
     private var remoteCredentialResolver: MCPRemoteCredentialResolver?
     private var remoteAuthorizationRevision: UInt64 = 0
@@ -26,10 +28,22 @@ actor MCPRuntimeController {
         runtimeEnvironment: RuntimeEnvironmentStore = AppRuntimeCore.shared.environment,
         fileLayout: MCPFileLayout = .default
     ) {
+        self.init(runtime: runtime, registry: registry, secrets: secrets,
+            runtimeEnvironment: runtimeEnvironment, fileLayout: fileLayout,
+            remoteExchangeFactory: { MCPRemoteHTTPExchange() })
+    }
+
+    /// Uses the original remote HTTP transport with its existing exchange seam.
+    /// The original initializer and production URLSession behavior stay intact.
+    init(runtime: NodeRuntimeService, registry: MCPServerRegistryStore,
+         secrets: MCPSecretStore, runtimeEnvironment: RuntimeEnvironmentStore,
+         fileLayout: MCPFileLayout,
+         remoteExchangeFactory: @escaping @Sendable () -> any MCPRemoteHTTPExchanging) {
         self.runtime = runtime
         self.registry = registry
         self.secrets = secrets
         self.runtimeEnvironment = runtimeEnvironment
+        self.remoteExchangeFactory = remoteExchangeFactory
         pathResolver = MCPServerPathResolver(fileLayout: fileLayout)
     }
 
@@ -105,6 +119,7 @@ actor MCPRuntimeController {
         reason: MCPActivationReason,
         expectedRemoteIdentity: HanlinBridgeOAuthVerifiedIdentity?
     ) async throws -> MCPClientSession {
+        try requireScopedRemoteToolConsent(for: server)
         let remoteBinding: MCPResolvedRemoteBinding?
         let remoteIntent: UInt64?
         if server.remoteConfiguration != nil {
@@ -115,6 +130,7 @@ actor MCPRuntimeController {
                 for: server, expectedIdentity: expectedRemoteIdentity
             )
             try requireRemoteIntent(intent, serverID: server.id)
+            try requireScopedRemoteToolConsent(for: server)
         } else {
             guard server.compatibility.verdict != .unsupported else {
                 throw MCPError.incompatiblePackage(server.compatibility.findings.map(\.message))
@@ -125,6 +141,7 @@ actor MCPRuntimeController {
 
         while true {
             try Task.checkCancellation()
+            try requireScopedRemoteToolConsent(for: server)
             if let remoteBinding {
                 try requireRemoteRevision(remoteBinding.revision)
                 try requireRemoteAdmission(server.id)
@@ -167,6 +184,7 @@ actor MCPRuntimeController {
                     remoteIntentRevision: remoteIntent
                 ).value
             }
+            try requireScopedRemoteToolConsent(for: server)
             guard let session = acquired else { continue }
             if let remoteBinding {
                 try requireAcquiredRemoteSession(session, server: server, binding: remoteBinding)
@@ -355,6 +373,9 @@ actor MCPRuntimeController {
     }
 
     func restart(_ server: MCPServerDescriptor) async throws {
+        // Scoped business approval never grants remote lifecycle administration.
+        if MCPRemoteToolConsentContext.requiresBoundRemoteConsent,
+           server.remoteConfiguration != nil { throw MCPRemoteServerError.authorizationChanged }
         if server.remoteConfiguration != nil {
             remoteServerIDs.insert(server.id)
             let intent = advanceRemoteIntent(server.id)
@@ -390,10 +411,13 @@ actor MCPRuntimeController {
     func refreshTools(_ server: MCPServerDescriptor) async throws {
         do {
             let session = try await ensureRunning(server, reason: .refreshTools)
+            try requireScopedRemoteToolConsent(for: server)
             let generation = slots[server.id]?.generation
             let authorization = remoteAuthorizations[server.id]
             let tools = try await session.refreshTools()
+            try requireScopedRemoteToolConsent(for: server)
             try await validateRemoteResult(session, server: server)
+            try requireScopedRemoteToolConsent(for: server)
             guard generation == slots[server.id]?.generation,
                   slots[server.id]?.phase == .running,
                   slots[server.id]?.session === session else { return }
@@ -404,6 +428,7 @@ actor MCPRuntimeController {
             let registered = await catalog.replace(
                 server: server, tools: tools, remoteRevision: catalogRevision
             )
+            try requireScopedRemoteToolConsent(for: server)
             guard generation == slots[server.id]?.generation,
                   slots[server.id]?.phase == .running,
                   slots[server.id]?.session === session else { return }
@@ -452,9 +477,13 @@ actor MCPRuntimeController {
         var failures: [MCPServerResolutionFailure] = []
         for server in selected {
             do {
+                try requireScopedRemoteToolConsent(for: server)
                 let session = try await ensureRunning(server, reason: .chatToolSchema)
+                try requireScopedRemoteToolConsent(for: server)
                 let serverDescriptors = await catalog.descriptors(serverIDs: [server.id])
+                try requireScopedRemoteToolConsent(for: server)
                 try await validateRemoteResult(session, server: server)
+                try requireScopedRemoteToolConsent(for: server)
                 descriptors.append(contentsOf: serverDescriptors)
             } catch {
                 failures.append(resolutionFailure(server: server, error: error))
@@ -483,18 +512,36 @@ actor MCPRuntimeController {
         toolName: String,
         argumentsJSON: String
     ) async throws -> MCPToolCallOutput {
+        try await call(serverID: serverID, toolName: toolName, argumentsJSON: argumentsJSON,
+            expectedDescriptor: nil, beforeDispatch: nil)
+    }
+
+    func call(
+        serverID: UUID,
+        toolName: String,
+        argumentsJSON: String,
+        expectedDescriptor: MCPToolDescriptor? = nil,
+        beforeDispatch: (@Sendable () async throws -> Void)? = nil
+    ) async throws -> MCPToolCallOutput {
         guard let server = try await registry.load().first(where: {
             $0.id == serverID
         }), server.isGloballyEnabled else {
             throw MCPError.serverNotFound
         }
+        try requireScopedRemoteToolConsent(for: server)
         do {
             let session = try await ensureRunning(server, reason: .toolCall)
-            if await catalog.liveDescriptor(serverID: serverID, toolName: toolName) == nil {
+            try requireScopedRemoteToolConsent(for: server)
+            guard let generation = slots[server.id]?.generation else { throw CancellationError() }
+            let initialDescriptor = await catalog.liveDescriptor(serverID: serverID, toolName: toolName)
+            try requireScopedRemoteToolConsent(for: server)
+            if initialDescriptor == nil {
                 let generation = slots[server.id]?.generation
                 let authorization = remoteAuthorizations[server.id]
                 let tools = try await session.refreshTools()
+                try requireScopedRemoteToolConsent(for: server)
                 try await validateRemoteResult(session, server: server)
+                try requireScopedRemoteToolConsent(for: server)
                 guard generation == slots[server.id]?.generation,
                       slots[server.id]?.phase == .running,
                       slots[server.id]?.session === session else {
@@ -509,6 +556,7 @@ actor MCPRuntimeController {
                 let registered = await catalog.replace(
                     server: server, tools: tools, remoteRevision: catalogRevision
                 )
+                try requireScopedRemoteToolConsent(for: server)
                 guard generation == slots[server.id]?.generation,
                       slots[server.id]?.phase == .running,
                       slots[server.id]?.session === session else {
@@ -524,14 +572,134 @@ actor MCPRuntimeController {
             guard let descriptor = await catalog.liveDescriptor(
                 serverID: serverID, toolName: toolName
             ) else { throw MCPError.toolNotFound }
+            try requireScopedRemoteToolConsent(for: server)
+            if let expectedDescriptor, descriptor != expectedDescriptor { throw MCPError.toolNotFound }
             try await validateRemoteResult(session, server: server)
-            let result = try await session.call(
-                name: descriptor.originalName, argumentsJSON: argumentsJSON
-            )
+            try requireScopedRemoteToolConsent(for: server)
+            let validateRemoteSubmission: (@Sendable () async throws -> Void)?
+            if server.remoteConfiguration != nil,
+               MCPRemoteToolConsentContext.originalMCPServerID == server.id {
+                guard let validate = MCPRemoteToolConsentContext.validateOriginalDispatch else {
+                    throw MCPRemoteServerError.authorizationChanged
+                }
+                // Bind the exact original arguments and route to this tools/call.
+                // The credential owner invokes this after its last refresh await;
+                // no new token request or business-argument projection occurs here.
+                validateRemoteSubmission = { [weak self] in
+                    guard let self else { throw CancellationError() }
+                    try await self.validateOriginalToolDispatch(
+                        session, server: server, generation: generation, descriptor: descriptor)
+                    try await validate(argumentsJSON)
+                }
+            } else {
+                validateRemoteSubmission = nil
+            }
+            let result = try await MCPRemoteToolConsentContext.$validateOriginalRemoteSubmission.withValue(
+                validateRemoteSubmission
+            ) {
+                try await session.call(
+                    name: descriptor.originalName, argumentsJSON: argumentsJSON,
+                    expectedDescriptor: descriptor,
+                    beforeDispatch: { [weak self] in
+                        guard let self else { throw CancellationError() }
+                        try await beforeDispatch?()
+                        try await self.validateOriginalToolDispatch(
+                            session, server: server, generation: generation, descriptor: descriptor)
+                        // Preserve the original approval/schema check at the SDK
+                        // boundary as well as the later credential-return boundary.
+                        if MCPRemoteToolConsentContext.originalMCPServerID == server.id {
+                            guard let validate = MCPRemoteToolConsentContext.validateOriginalDispatch else {
+                                throw MCPRemoteServerError.authorizationChanged
+                            }
+                            try await validate(argumentsJSON)
+                        }
+                    }
+                )
+            }
+            try requireScopedRemoteToolConsent(for: server)
             try await validateRemoteResult(session, server: server)
+            try requireScopedRemoteToolConsent(for: server)
             return result
         } catch {
             throw safeRemoteError(error, for: server)
+        }
+    }
+
+    /// The original prepared tool can await consent or host validation. Recheck
+    /// the same controller slot, current principal and exact catalog afterwards.
+    private func validateOriginalToolDispatch(
+        _ session: MCPClientSession, server: MCPServerDescriptor,
+        generation: UInt64, descriptor: MCPToolDescriptor
+    ) async throws {
+        try requireScopedRemoteToolConsent(for: server)
+        let owner = RuntimeUserOperation.current
+        try owner?.checkInterruption()
+        try Task.checkCancellation()
+        guard slots[server.id]?.phase == .running,
+              slots[server.id]?.generation == generation,
+              slots[server.id]?.session === session else { throw CancellationError() }
+        try await validateRemoteResult(session, server: server)
+        try requireScopedRemoteToolConsent(for: server)
+        guard slots[server.id]?.phase == .running,
+              slots[server.id]?.generation == generation,
+              slots[server.id]?.session === session else { throw CancellationError() }
+        guard await catalog.liveDescriptor(serverID: server.id,
+            toolName: descriptor.originalName) == descriptor else { throw MCPError.toolNotFound }
+        try requireScopedRemoteToolConsent(for: server)
+        try await validateRemoteResult(session, server: server)
+        try requireScopedRemoteToolConsent(for: server)
+        try owner?.checkInterruption()
+        try Task.checkCancellation()
+        guard slots[server.id]?.phase == .running,
+              slots[server.id]?.generation == generation,
+              slots[server.id]?.session === session else { throw CancellationError() }
+    }
+
+    /// Reads an already-running original admission. Consent preparation never
+    /// starts a server, a Node worker, an OAuth browser or a second credential owner.
+    func remoteToolConsent(serverID: UUID) async throws -> MCPRemoteToolConsent? {
+        guard let server = try await registry.load().first(where: { $0.id == serverID }),
+              server.isGloballyEnabled else { throw MCPError.serverNotFound }
+        guard server.remoteConfiguration != nil else { return nil }
+        guard let authorization = remoteAuthorizations[serverID],
+              let slot = slots[serverID], slot.phase == .running,
+              let session = slot.session else { throw MCPRemoteServerError.authorizationChanged }
+        try requireRemoteAuthorization(authorization, serverID: serverID)
+        try await validateRemoteResult(session, server: server)
+        try requireRemoteAuthorization(authorization, serverID: serverID)
+        guard slots[serverID]?.phase == .running,
+              slots[serverID]?.session === session else { throw MCPRemoteServerError.authorizationChanged }
+        return try remoteToolConsent(serverID: serverID, authorization: authorization)
+    }
+
+    private func remoteToolConsent(
+        serverID: UUID, authorization: MCPRemoteSessionAuthorization
+    ) throws -> MCPRemoteToolConsent {
+        try .init(controllerID: remoteConsentControllerID, serverID: serverID,
+            generation: authorization.generation,
+            authorizationRevision: authorization.revision,
+            intentRevision: authorization.intentRevision,
+            configuration: authorization.configuration, verifiedIdentity: authorization.identity)
+    }
+
+    private func requireScopedRemoteToolConsent(for server: MCPServerDescriptor) throws {
+        guard MCPRemoteToolConsentContext.requiresBoundRemoteConsent else { return }
+        guard server.remoteConfiguration != nil else {
+            guard MCPRemoteToolConsentContext.expected == nil else {
+                throw MCPRemoteServerError.authorizationChanged
+            }
+            return
+        }
+        guard let expected = MCPRemoteToolConsentContext.expected,
+              expected.serverID == server.id,
+              expected.configuration == server.remoteConfiguration,
+              let authorization = remoteAuthorizations[server.id],
+              slots[server.id]?.phase == .running else {
+            throw MCPRemoteServerError.authorizationChanged
+        }
+        try requireRemoteAuthorization(authorization, serverID: server.id)
+        guard try remoteToolConsent(serverID: server.id, authorization: authorization) == expected else {
+            throw MCPRemoteServerError.authorizationChanged
         }
     }
 
@@ -569,7 +737,9 @@ actor MCPRuntimeController {
         try Task.checkCancellation()
         guard let server = try await registry.load().first(where: { $0.id == serverID }),
               server.isGloballyEnabled else { throw MCPError.serverNotFound }
+        try requireScopedRemoteToolConsent(for: server)
         let session = try await ensureRunning(server, reason: .diagnostics)
+        try requireScopedRemoteToolConsent(for: server)
         let generation = slots[serverID]?.generation
         try owner?.checkInterruption()
         try Task.checkCancellation()
@@ -579,7 +749,9 @@ actor MCPRuntimeController {
         let result: Result
         do { result = try await operation(session) }
         catch { throw safeRemoteError(error, for: server) }
+        try requireScopedRemoteToolConsent(for: server)
         try await validateRemoteResult(session, server: server)
+        try requireScopedRemoteToolConsent(for: server)
         try owner?.checkInterruption()
         try Task.checkCancellation()
         guard slots[serverID]?.phase == .running,
@@ -713,7 +885,8 @@ actor MCPRuntimeController {
                     revokeToken: { try await resolved.binding.credentials.revoke() }
                 )
                 transport = try MCPRemoteHTTPTransport(
-                    serverID: server.id, endpoint: configuration.endpoint, credentials: credentials
+                    serverID: server.id, endpoint: configuration.endpoint, credentials: credentials,
+                    exchangeFactory: remoteExchangeFactory
                 )
                 activeServer = server
                 remoteAuthorization = authorization
@@ -1336,6 +1509,19 @@ actor MCPRuntimeController {
             throw MCPRemoteServerError.authorizationChanged
         }
         try requireRemoteAuthorization(authorization, serverID: server.id)
+        if MCPRemoteToolConsentContext.isToolCallSubmission,
+           MCPRemoteToolConsentContext.originalMCPServerID == server.id {
+            guard let validate = MCPRemoteToolConsentContext.validateOriginalRemoteSubmission else {
+                throw MCPRemoteServerError.authorizationChanged
+            }
+            // Refresh may outlive the user's remembered approval. Reuse its
+            // original live grant/schema check after all resolver/token awaits.
+            // The bound check finishes with the MainActor approval callback.
+            try await validate()
+            try Task.checkCancellation()
+            try requireRemoteAuthorization(authorization, serverID: server.id)
+            try requireScopedRemoteToolConsent(for: server)
+        }
         return token
     }
 

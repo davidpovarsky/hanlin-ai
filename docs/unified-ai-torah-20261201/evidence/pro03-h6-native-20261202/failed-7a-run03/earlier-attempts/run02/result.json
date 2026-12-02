@@ -1,0 +1,47 @@
+{
+  "state": "BLOCKED",
+  "sourceSHA": "7a3fe96d773d51a5d6339699599942cc658f27e0",
+  "sourceTree": "8c6a811490653af67c995c1367e498518f52897c",
+  "metadataSHA256": "6169dea807d0873b83e500a28b0155391d7f36553f0eddcb69048ddb5dd196d2",
+  "scopeSHA256": "ad9042d87bc010ef72a722f64143c6311fb2245c6861cb3fb12870d83f93f536",
+  "startedAt": "2026-12-02T05:42:44.427844+00:00",
+  "owner": "/root/native_readiness",
+  "heartbeatRun": "chat-b4f3c91087b445fc86786952d1e5fe75",
+  "expectedMethods": 82,
+  "expectedDeclaredCases": 95,
+  "phases": [],
+  "components": {},
+  "admissions": [
+    {
+      "at": "2026-12-02T05:42:44.461995+00:00",
+      "availableBytes": 16646508544,
+      "ownRemainingIncrementalBytes": 4563402752,
+      "managedPeerBytes": 0,
+      "knownP2RetryAllowanceBytes": 2147483648,
+      "phaseOSMarginBytes": 5368709120,
+      "activePeers": []
+    },
+    {
+      "at": "2026-12-02T05:42:44.716360+00:00",
+      "availableBytes": 16646434816,
+      "ownRemainingIncrementalBytes": 4563402752,
+      "managedPeerBytes": 0,
+      "knownP2RetryAllowanceBytes": 2147483648,
+      "phaseOSMarginBytes": 5368709120,
+      "activePeers": []
+    }
+  ],
+  "removedOptionalKitPathOverride": false,
+  "verifiedInputsBefore": 732,
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "reusedOriginalDiscovery": {
+    "path": "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/evidence/run01/HanlinAgentSDK-discovery.log",
+    "sha256": "ae4f065aad3bc341f531931d1ff375b766001f2844992581bbc3b6765e0cb6bf",
+    "sourceSHA": "7a3fe96d773d51a5d6339699599942cc658f27e0",
+    "reason": "run01 compiled and discovered successfully; its fully anchored filter ran zero tests. No source/pin changes."
+  },
+  "error": "AssertionError: Portable suite/method filter differs from exact selected discovery IDs",
+  "finishedAt": "2026-12-02T05:42:45.100940+00:00",
+  "availableBytesAfter": 16645410816
+}

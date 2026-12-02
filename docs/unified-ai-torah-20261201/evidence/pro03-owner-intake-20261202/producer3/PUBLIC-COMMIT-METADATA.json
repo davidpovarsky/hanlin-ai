@@ -1,0 +1,35 @@
+{
+  "author": {
+    "date": "2026-12-02T06:38:42Z",
+    "email": "davidpovarski1@gmail.com",
+    "name": "davidpovarsky"
+  },
+  "committer": {
+    "date": "2026-12-02T06:38:42Z",
+    "email": "davidpovarski1@gmail.com",
+    "name": "davidpovarsky"
+  },
+  "html_url": "https://github.com/davidpovarsky/Maktabah/commit/655b5fe42e7c45edda3cdb829ac91db2e8d3b947",
+  "message": "fix: resolve original file lease calls on Apple Swift\n\nUse the same unqualified flock binding already established by the original file lease and shared reader. Preserve the original operations, EINTR retry, errors and lock ordering. The prior producer compile failure remains retained; its three controls have not yet executed.",
+  "node_id": "C_kwDOTEwysNoAKDY1NWI1ZmU0MmU3YzQ1ZWRkYTNjZGI4MjlhYzkxZGIyZThkM2I5NDc",
+  "parents": [
+    {
+      "html_url": "https://github.com/davidpovarsky/Maktabah/commit/74bf3a11499bcc64037c62278aac3e4e065cef94",
+      "sha": "74bf3a11499bcc64037c62278aac3e4e065cef94",
+      "url": "https://api.github.com/repos/davidpovarsky/Maktabah/git/commits/74bf3a11499bcc64037c62278aac3e4e065cef94"
+    }
+  ],
+  "sha": "655b5fe42e7c45edda3cdb829ac91db2e8d3b947",
+  "tree": {
+    "sha": "72ea63d67f65729232f3bdb5a8148be3dadf6709",
+    "url": "https://api.github.com/repos/davidpovarsky/Maktabah/git/trees/72ea63d67f65729232f3bdb5a8148be3dadf6709"
+  },
+  "url": "https://api.github.com/repos/davidpovarsky/Maktabah/git/commits/655b5fe42e7c45edda3cdb829ac91db2e8d3b947",
+  "verification": {
+    "payload": null,
+    "reason": "unsigned",
+    "signature": null,
+    "verified": false,
+    "verified_at": null
+  }
+}

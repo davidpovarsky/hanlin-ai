@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/run-sdk12-3f84-02.py", line 186, in <module>
+    assert len(passed)==12 and {x[0] for x in passed}==expected,("Actual named pass set differs",passed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('Actual named pass set differs', [('modelSelectionRefusesAnOriginalProducerUntilItHasDrained', '0.049'), ('stoppingAfterTerminalObservationKeepsOneCompletionAndOriginalWriter', '0.068'), ('cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay', '0.075'), ('originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt', '0.093'), ('cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns', '0.120'), ('uncooperativeProviderKeepsNoAuthorityAfterDeadline', '1.005'), ('deadlineIncludesPreparationWithoutInventingItsCompletion', '1.008'), ('primaryDeadlineCancelsTheProviderAndRejectsItsLateTool', '1.018'), ('deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays', '1.027'), ('completingARunCancelsItsDeadlineBeforeTheNextRun', '1.298')])

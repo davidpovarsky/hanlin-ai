@@ -1,0 +1,78 @@
+{
+  "schema": "pro03.current-custody-fit-assessment/1",
+  "state": "BLOCKED_CAPACITY_NO_START",
+  "observedAt": "2026-12-02T09:48:19.785186+00:00",
+  "snapshotSHA256": "9dd55a914e6e375e5da3dea4ad0dde8bee74aa47a55c5d14cac443d8112520fd",
+  "actualFreeBytes": 13459361792,
+  "ownCustodyPeakBytes": 5905580032,
+  "unchangedSharedMarginBytes": 10737418240,
+  "baseRequiredBeforePeersBytes": 16642998272,
+  "shortfallBeforePeersBytes": 3183636480,
+  "comparison": "13,459,361,792 < 16,642,998,272 + actual remaining live peer growth. Fails with zero peers; no unknown peer estimate is fabricated.",
+  "peerReservations": [
+    {
+      "owner": "This Products custody",
+      "state": "EXPIRED_UNSTARTED_CLOSED",
+      "remainingGrowthBytes": 0,
+      "closureSHA256": "ae2a0df1734efef1c6d746feca1e44bc4969cde525812d3766a39d5af0cbb760"
+    },
+    {
+      "owner": "Original Hanlin a674 source preparation",
+      "state": "ACTUAL_TERMINAL_EXIT0_NO_NATIVE_BUILD_TEST",
+      "remainingGrowthBytes": 0,
+      "startedAt": "2026-12-02T09:12:34.550171+00:00",
+      "finishedAt": "2026-12-02T09:12:42.613014+00:00",
+      "controlSHA256": "8d129b5cb54377b1fb4868447569070c0759a0c6e859f0f371303a038d313af7",
+      "ownedGroupsClosed": true,
+      "retainedFilesNotReclaimed": true
+    },
+    {
+      "owner": "Original OTZ private-backup probe",
+      "state": "FAILED_LOCAL_PROBE_RETAINED",
+      "recordedResourceReservationClosed": true,
+      "finishedAt": "2026-12-02T08:22:09.988466+00:00",
+      "remainingGrowthBytes": 0,
+      "nativePrivateRestoreVerified": false,
+      "retainedPrivateArchiveNotDeleted": true
+    },
+    {
+      "owner": "Original Lorvex v4",
+      "state": "ACTUAL_LIVE_RICH_TASK_TEST",
+      "processes": [
+        37583,
+        37584,
+        37610,
+        44114
+      ],
+      "remainingGrowthBytes": null,
+      "qualification": "Live owner phase preserved; numerical remaining budget not independently joined. Its growth is additional to a baseline that already fails."
+    },
+    {
+      "owner": "Original OTZ future Mac source/native phase",
+      "state": "HELD; latest bounded actual free below own6GiB preparation +10GiB shared margin, before any other current peer growth",
+      "qualification": "A held/prospective gate is not reclassified as dispatched or released by this snapshot."
+    }
+  ],
+  "staleManagedLease": [
+    {
+      "path": "/Users/m1/.local/state/mac-storage/leases/2085ac0ed0527a02e0eb4736.json",
+      "sha256": "a2dca441e93a301dc03b2151da58c1fc33997f6f6df47eddbbe10aa9adebb7e0",
+      "state": "running",
+      "pid": 81265,
+      "childPid": 81267,
+      "referencedPIDsPresent": [],
+      "workspace": "/Users/m1/builds/itorah-actions-bdec0fe-20261202",
+      "profile": "actions-ios27-debug",
+      "remaining_growth_bytes": null,
+      "estimate_incremental_bytes": 2147483648
+    }
+  ],
+  "staleLeaseQualification": "Referenced81265/81267 absent. Historical running record retained unchanged; no foreign lease cleanup or new forward allocation inferred.",
+  "originalSourceSHA": "1eeee5528a1107b862daa79a899ca2faf826066b",
+  "originalTrackedStatus": "",
+  "originalFinishedLeaseSHA256": "8f3850c92bf0ebce3c31f811cf16045e3e354a2075e3ab5647804a4d5c75096a",
+  "ownedLockProbe": "Both exact existing lock files available through nonblocking read-only-FD flock, immediately released, no file bytes/mtime/inode changes. lsof found no open handles.",
+  "noCustodyImageLeaseCleanupBuildSourceOrPeerChange": true,
+  "previousGrantNotRenewed": true,
+  "noFurtherPolling": true
+}

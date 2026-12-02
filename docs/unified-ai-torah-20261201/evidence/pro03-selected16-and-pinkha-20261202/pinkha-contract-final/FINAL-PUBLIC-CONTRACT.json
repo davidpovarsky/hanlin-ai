@@ -1,0 +1,84 @@
+{
+  "schema": "pro03.pinkha-coherent-contract-final/1",
+  "state": "SOURCE_AND_PROFILE_VERIFIED_COMMITTED_NOT_INSTALLED",
+  "at": "2026-12-02T08:27:16.484001+00:00",
+  "repository": "davidpovarsky/anytype-swift",
+  "worktree": "/mnt/development/projects/agent-workspaces/pinkha-pro03-coherent-hanlin-contract-20261202",
+  "branch": "codex/chatgpt-wave15-pro03-hanlin-contract-20261202",
+  "base": "2aaed58689048e2725481eb103a2a956af96847d",
+  "commit": "51e8da74d7571a592756dcc70bbdca82de83a5c2",
+  "tree": "0aadcdc5455e80a24f9aadea9b9baebcddf9c46b",
+  "source": {
+    "publicCommit": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "tree": "72d1e61ebb884a468171e88eae4ccd8f37fb8e02",
+    "codeAndGeneratedFreeze": "a0d8f3b4ce558a4b27412710d48b38dde8812753"
+  },
+  "files": [
+    {
+      "path": "Tools/Hanlin/application-source.json",
+      "mode": "100644",
+      "gitBlob": "01a73540cc6664c59f135fa2b1b5720312cf34e1",
+      "bytes": 5047,
+      "sha256": "b0d034255c6685611d9e7ceb42ed4ad0225523a6527e28361b44acb527e3fd33"
+    },
+    {
+      "path": "Tools/Hanlin/application_source.py",
+      "mode": "100644",
+      "gitBlob": "26afa5216809a7ed81c3e0a8b09f0cd734b94ff9",
+      "bytes": 16705,
+      "sha256": "e685913a118e12371bbb928f7c03fd04f66e469aa808ecfb68ef5fd2adaa5878"
+    }
+  ],
+  "proposalSHA256": "361ef4eac30ee6c49f65ea3341749e9900904c3ca78e44d6a658c9f36415fa1a",
+  "independentContractReviewSHA256": "b6952c0a5a67248d5d720582cc90b4a3e6c90c882c925eddc72213067f0e3c65",
+  "independentSelected16AcceptanceSHA256": "e104f66918198c5e7b864f979645d06a0f40be5dd511e9012b61c9aa5f53e687",
+  "independentSelected16SealSHA256": "7e8f7cbe7bc9d39597ef73d656718e803516556966adcb8596401f307de16b81",
+  "manifestInputs": 22,
+  "originalPackageManifests": 21,
+  "products": [
+    "HanlinAgentActivityCore",
+    "HanlinAgentActivityUI",
+    "HanlinAgentCore",
+    "HanlinApplication",
+    "HanlinChatCore",
+    "HanlinChatUI",
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinHostContracts",
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinPersistenceAdapters",
+    "HanlinPlatformContracts",
+    "HanlinPresentationKit",
+    "HanlinScriptUI",
+    "HanlinTorahTools"
+  ],
+  "sourceBlobJoins": 26,
+  "actualOriginalValidation": [
+    "read_contract",
+    "verify_bootstrap",
+    "verify_manifest_inputs",
+    "verify_blob(requiredOriginalSource)"
+  ],
+  "selected16Scope": {
+    "products": 16,
+    "targets": 87,
+    "applicationSwiftSources": 643,
+    "fullAIHanlinTargetEqualDEFAULT": true,
+    "localPackageEdges": 0
+  },
+  "runtimeAcceptance": false,
+  "diffCheck": 0,
+  "workingTreeClean": true,
+  "notPerformed": [
+    "materialize_application",
+    "invoke_original installer",
+    "native artifact installation",
+    "package resolution",
+    "compilation",
+    "runtime tests",
+    "source activation",
+    "release"
+  ],
+  "commitResult": "[codex/chatgpt-wave15-pro03-hanlin-contract-20261202 51e8da74d7] Bind Pinkha original application profile to coherent Hanlin SDK\n 2 files changed, 28 insertions(+), 23 deletions(-)\n"
+}

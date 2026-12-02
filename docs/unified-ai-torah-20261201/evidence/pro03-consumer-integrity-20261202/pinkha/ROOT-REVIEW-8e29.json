@@ -1,0 +1,52 @@
+{
+  "atUTC": "2026-12-02T09:51:53.485197+00:00",
+  "baseTree": "0aadcdc5455e80a24f9aadea9b9baebcddf9c46b",
+  "decision": "CLEAR_BOUNDED_SOURCE_INTEGRITY_AND_PROFILE_FOR_PUBLICATION",
+  "fileCount": 4,
+  "genuineSelected16Binding": {
+    "bytes": 207696,
+    "path": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/profile-descriptions-a0d8f3b4ce55/closed-original-descriptions/evidence-run03/selected16-binding.json",
+    "sha256": "6df600de0ad5b8fbbab95392cccdc2931d2233cb0605f960b00c6cb47e5a2c82"
+  },
+  "independentWidgetArchiveBinding": {
+    "bytes": 6332,
+    "path": "/mnt/development/projects/evidence/hanlin-widget-artifact-qualification-20261202/ORIGINAL-WIDGET-ARCHIVE-QUALIFICATION.json",
+    "sha256": "00836c46486e0aad42d4235387f8f5d3b0d1cef3d0f2ceb6d985cde059711b51"
+  },
+  "localCandidate": "8e29e812bda065ee87548448b9c27e518bd13344",
+  "notPerformed": [
+    "installer",
+    "materializer",
+    "resolver",
+    "Swift/native app",
+    "realOAuth/ChatGPT",
+    "signing/release"
+  ],
+  "peerReview": {
+    "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/gateway-8e29/REVIEW.json",
+    "sha256": "187788d850ec6da2aeddf6831acd3298677a37d2b3d73905b77683bafabcc506"
+  },
+  "publicParent": "4c78c5933eddef9f37554cec46c91f50ae021003",
+  "publicationPending": true,
+  "rootReviewed": "Complete relevant source/inventory/qualifiedprofile/pre-delegation/native-prepared guards and unchanged17original signatures; exactgenuine16/full5hashoriginalWidgetproof; actual22methodrawterminalresult0 andsourcecode/testidentities",
+  "rootWorktreeClean": true,
+  "rootWorktreeHEAD": "8e29e812bda065ee87548448b9c27e518bd13344",
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "sourceControls": {
+    "methods": 22,
+    "processSeconds": 5.233787565986859,
+    "result": {
+      "bytes": 1687,
+      "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run05-independent-widget/RESULT.json",
+      "sha256": "3b50a22295dcb4d80700f5fb165478fb007cbf78cc7923e4481cfe9f0a5aecf1"
+    },
+    "stderr": {
+      "bytes": 4613,
+      "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run05-independent-widget/stderr.log",
+      "sha256": "d867b67e27d47028553cdf9f88609f55a4da14ff1f8c1cf3bbf0c7a640e12a7a"
+    },
+    "unittestSeconds": 5.007
+  },
+  "tree": "2bc27cb49f19f4fe1e87644ed60fa2ea7d8afe63"
+}

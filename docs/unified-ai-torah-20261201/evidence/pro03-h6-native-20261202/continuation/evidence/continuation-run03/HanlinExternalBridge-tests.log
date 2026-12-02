@@ -1,0 +1,47 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite HanlinExternalHostBridgeTests started.
+◇ Suite HanlinExternalBridgeClientTests started.
+◇ Suite HanlinBridgeSecurityRaceTests started.
+◇ Test contextChangeSuppressesPrivateResult() started.
+◇ Test invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(_:) started.
+◇ Test failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation() started.
+◇ Test sameKeyChangedArgumentsConflicts() started.
+◇ Test uncertainCommitIsNeverRepeated() started.
+◇ Test externalWriteOptInDoesNotBypassConsent() started.
+◇ Test originalDispatcherUsedForEmbeddedAndExternal() started.
+◇ Test cachedResultRequiresCurrentCatalog() started.
+◇ Test originalArgumentBytesPreserved() started.
+◇ Test replayReturnsSameReceiptAndSingleCommit() started.
+◇ Test oldSuspensionCannotEraseSuccessorReservation() started.
+◇ Test catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt() started.
+◇ Test cachedResultRequiresCurrentContext() started.
+◇ Test byteDifferentCanonicallyEquivalentArgumentsConflict() started.
+◇ Test staleScopedCleanupLeavesSuccessorActive() started.
+◇ Test case passing 1 argument acknowledgement → "{"accepted":false}" to invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(_:) started.
+◇ Test case passing 1 argument acknowledgement → "{}" to invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(_:) started.
+◇ Test cancellationDuringCachedDeliveryDoesNotReleasePayload() started.
+◇ Test concurrentConflictingRequestCannotEnterOriginalHostTwice() started.
+✔ Test contextChangeSuppressesPrivateResult() passed after 0.010 seconds.
+✔ Test originalDispatcherUsedForEmbeddedAndExternal() passed after 0.010 seconds.
+✔ Test externalWriteOptInDoesNotBypassConsent() passed after 0.010 seconds.
+✔ Test uncertainCommitIsNeverRepeated() passed after 0.010 seconds.
+✔ Test replayReturnsSameReceiptAndSingleCommit() passed after 0.010 seconds.
+✔ Test originalArgumentBytesPreserved() passed after 0.010 seconds.
+✔ Test sameKeyChangedArgumentsConflicts() passed after 0.010 seconds.
+✔ Suite HanlinExternalHostBridgeTests passed after 0.010 seconds.
+✔ Test byteDifferentCanonicallyEquivalentArgumentsConflict() passed after 0.010 seconds.
+✔ Test cachedResultRequiresCurrentContext() passed after 0.010 seconds.
+✔ Test cachedResultRequiresCurrentCatalog() passed after 0.011 seconds.
+✔ Test staleScopedCleanupLeavesSuccessorActive() passed after 0.011 seconds.
+✔ Test catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt() passed after 0.011 seconds.
+✔ Test concurrentConflictingRequestCannotEnterOriginalHostTwice() passed after 0.012 seconds.
+✔ Test oldSuspensionCannotEraseSuccessorReservation() passed after 0.012 seconds.
+✔ Test cancellationDuringCachedDeliveryDoesNotReleasePayload() passed after 0.012 seconds.
+✔ Suite HanlinBridgeSecurityRaceTests passed after 0.013 seconds.
+✔ Test invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(_:) with 2 test cases passed after 0.018 seconds.
+✔ Test failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation() passed after 0.021 seconds.
+✔ Suite HanlinExternalBridgeClientTests passed after 0.021 seconds.
+✔ Test run with 17 tests in 3 suites passed after 0.021 seconds.

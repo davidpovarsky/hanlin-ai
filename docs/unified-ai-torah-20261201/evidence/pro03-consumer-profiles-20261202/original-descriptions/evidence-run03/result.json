@@ -1,0 +1,771 @@
+{
+  "schema": "pro03.original-profile-description/1",
+  "state": "ORIGINAL_SELECTED16_DESCRIPTION_AND_SELECTED14_GRAPH_DESCRIPTION_PASS",
+  "startedAt": "2026-12-02T09:13:47.383027+00:00",
+  "sourceSHA": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+  "sourceTree": "9d9b3bc1cde493b20d1c629c6896090c493a4325",
+  "publicEquivalentRevision": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "publicEquivalentTree": "72d1e61ebb884a468171e88eae4ccd8f37fb8e02",
+  "scope": "Original selected16 root dump only; original selected14 generator/check/root dump and pure installer/native-catalog projections. No install/resolver/artifact preparation/build/tests/simulator/signing.",
+  "phases": [
+    {
+      "name": "selected16-root-dump",
+      "argv": [
+        "swift",
+        "package",
+        "--package-path",
+        "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile16-a0d8f3b4ce55/source",
+        "dump-package"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile16-a0d8f3b4ce55/source",
+      "startedAt": "2026-12-02T09:13:49.500553+00:00",
+      "deadlineSeconds": 180,
+      "stdout": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/evidence-run03/selected16-root-dump.stdout",
+      "stderr": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/evidence-run03/selected16-root-dump.stderr",
+      "pid": 35972,
+      "pgid": 35972,
+      "exitCode": 0,
+      "finishedAt": "2026-12-02T09:13:51.153287+00:00",
+      "seconds": 1.653,
+      "stdoutBytes": 153246,
+      "stdoutSHA256": "3a468da6c4d268c7a7c75de7f86df6c5fdd5df890239f6c6972476ad5f65981e",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "generate-selected14",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Scripts/SDK/generate_manifest.py",
+        "--products",
+        "HanlinAgentCore",
+        "HanlinApplication",
+        "HanlinChatCore",
+        "HanlinChatUI",
+        "HanlinExternalBridge",
+        "HanlinExternalBridgeUI",
+        "HanlinHostContracts",
+        "HanlinMiniAppsBridge",
+        "HanlinMiniAppsPicker",
+        "HanlinPlatformContracts",
+        "HanlinPresentationKit",
+        "HanlinRichUI",
+        "HanlinScriptUI",
+        "HanlinTorahTools"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source",
+      "startedAt": "2026-12-02T09:13:51.522530+00:00",
+      "deadlineSeconds": 180,
+      "stdout": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/evidence-run03/generate-selected14.stdout",
+      "stderr": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/evidence-run03/generate-selected14.stderr",
+      "pid": 36014,
+      "pgid": 36014,
+      "exitCode": 0,
+      "finishedAt": "2026-12-02T09:13:58.839751+00:00",
+      "seconds": 7.317,
+      "stdoutBytes": 3331,
+      "stdoutSHA256": "a73a64acd2c9dd111b8ff78763efeb2a63e4e710e1374d4393812ab7d3d9c5eb",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "check-selected14",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Scripts/SDK/generate_manifest.py",
+        "--check",
+        "--products",
+        "HanlinAgentCore",
+        "HanlinApplication",
+        "HanlinChatCore",
+        "HanlinChatUI",
+        "HanlinExternalBridge",
+        "HanlinExternalBridgeUI",
+        "HanlinHostContracts",
+        "HanlinMiniAppsBridge",
+        "HanlinMiniAppsPicker",
+        "HanlinPlatformContracts",
+        "HanlinPresentationKit",
+        "HanlinRichUI",
+        "HanlinScriptUI",
+        "HanlinTorahTools"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source",
+      "startedAt": "2026-12-02T09:13:58.893605+00:00",
+      "deadlineSeconds": 180,
+      "stdout": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/evidence-run03/check-selected14.stdout",
+      "stderr": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/evidence-run03/check-selected14.stderr",
+      "pid": 36557,
+      "pgid": 36557,
+      "exitCode": 0,
+      "finishedAt": "2026-12-02T09:14:02.247360+00:00",
+      "seconds": 3.354,
+      "stdoutBytes": 3331,
+      "stdoutSHA256": "a73a64acd2c9dd111b8ff78763efeb2a63e4e710e1374d4393812ab7d3d9c5eb",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "selected14-root-dump",
+      "argv": [
+        "swift",
+        "package",
+        "--package-path",
+        "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source",
+        "dump-package"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source",
+      "startedAt": "2026-12-02T09:14:02.332497+00:00",
+      "deadlineSeconds": 180,
+      "stdout": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/evidence-run03/selected14-root-dump.stdout",
+      "stderr": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/evidence-run03/selected14-root-dump.stderr",
+      "pid": 36754,
+      "pgid": 36754,
+      "exitCode": 0,
+      "finishedAt": "2026-12-02T09:14:03.449548+00:00",
+      "seconds": 1.117,
+      "stdoutBytes": 152768,
+      "stdoutSHA256": "372b171e79c1703f98571619622763fc05124e9e90b89a0c82bd1d541198b9c6",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "sourceProof": {
+    "path": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile16-a0d8f3b4ce55/source-inputs-qualified.json",
+    "sha256": "a9fbfe31c25332f9b5e6206f906b9167512134d443b9b57285d89137c52d3d45",
+    "count": 763,
+    "qualification": "Existing unchanged source proof reused; no repeated763-body Git join."
+  },
+  "selected16OutputsBefore": {
+    "Package.swift": "c9c7e587d40e72059eef9d0ffd759b47186cd1f4a1ce4b516bd44e580bb38cf2",
+    "docs/agent-sdk/unified-package-manifest.json": "594d3444b9c624f359853a2096efe24e61e417875cb01e5ca44459f95681d891"
+  },
+  "fullOutputsBefore": {
+    "Package.swift": "7f0a3a090973f678e274efecdd989f6164674d66487c643055e99995ea620bbb",
+    "docs/agent-sdk/unified-package-manifest.json": "ea4448a156a2a963f0444164ab8a627764a84d16627e54c3c00bcb240f69ac4a",
+    "AI_HLY.xcodeproj/project.pbxproj": "0bebe3ef15e6a4888f79198d9015114d19549d52d92b53fa1f789b5ff63fc494"
+  },
+  "locks16Before": {
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "e368859fb86b710b57f1ce067ac2c48ae38ad5c659ab029c273ec54c1ab548b6",
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinCoreAI/Package.resolved": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+    "Packages/HanlinParityMiniApp/Package.resolved": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+    "Packages/HanlinSefariaMiniApp/Package.resolved": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+    "Packages/HanlinSkillFormat/Package.resolved": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+    "Packages/HanlinSwiftUIBridgeGenerator/Package.resolved": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+    "Packages/HanlinTextStudioMiniApp/Package.resolved": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+    "Packages/HanlinWikipediaMiniApp/Package.resolved": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f"
+  },
+  "peakOwnedGrowthBytes": 14794752,
+  "minimumObservedFreeBytes": 17599389696,
+  "admission": {
+    "at": "2026-12-02T09:13:47.441598+00:00",
+    "freeBytes": 17611063296,
+    "ownedGrowthBytes": 212992,
+    "peerGrowthBytes": 0,
+    "peers": [],
+    "ownGrowthCapBytes": 134217728,
+    "sharedMarginBytes": 10737418240,
+    "requiredBeforeStartBytes": 10871635968,
+    "existingWorkspaceLock": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/.manifest-source-cache.lock"
+  },
+  "helperInputs": [
+    {
+      "path": "Scripts/SDK/install.py",
+      "bytes": 20736,
+      "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463",
+      "sourceSHA": "a0d8f3b4ce558a4b27412710d48b38dde8812753"
+    },
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "bytes": 50426,
+      "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+      "sourceSHA": "a0d8f3b4ce558a4b27412710d48b38dde8812753"
+    },
+    {
+      "path": "docs/native-artifacts.json",
+      "bytes": 29920,
+      "sha256": "da5eaca19ca815eea02a232593d5ab2201864577fbf36dd1ae1617a37c3ad4cb",
+      "sourceSHA": "a0d8f3b4ce558a4b27412710d48b38dde8812753"
+    },
+    {
+      "path": "INDEPENDENT-ACCEPTANCE.json",
+      "bytes": 8123,
+      "sha256": "e104f66918198c5e7b864f979645d06a0f40be5dd511e9012b61c9aa5f53e687"
+    }
+  ],
+  "environment": {
+    "PATHPrefix": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/tooling",
+    "CLANG_MODULE_CACHE_PATH": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/clang",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TORAH_INSPECTOR_KIT_PATH": "absent",
+    "swiftDumpOnlyLauncherSHA256": "ad14b57036e0e18087428e1fac3a525535d50a607dc9387191c2a3b8d5e274c6",
+    "actualSwiftExecutable": "/usr/bin/swift",
+    "originalLauncherFlags": [
+      "package",
+      "--cache-path",
+      "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm",
+      "--manifest-cache",
+      "local"
+    ],
+    "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]"
+  },
+  "observedOwnedProcessIdentities": [
+    {
+      "pid": 35972,
+      "ppid": 35960,
+      "pgid": 35972,
+      "started": "Wed Dec 2 10:13:49 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/hanlin-external-consumer-manifest-20261202/tooling/swift package --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile16-a0d8f3b4ce55/source dump-package"
+    },
+    {
+      "pid": 35984,
+      "ppid": 35983,
+      "pgid": 35984,
+      "started": "Wed Dec 2 10:13:49 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile16-a0d8f3b4ce55/source/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.vsn0qu/vfs.yaml -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.2.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.9bzl2n/Package-1.o"
+    },
+    {
+      "pid": 35983,
+      "ppid": 35972,
+      "pgid": 35983,
+      "started": "Wed Dec 2 10:13:49 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.vsn0qu/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -package-description-version 6.2.0 /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile16-a0d8f3b4ce55/source/Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.UXt1Hz/source-manifest"
+    },
+    {
+      "pid": 35992,
+      "ppid": 35983,
+      "pgid": 35992,
+      "started": "Wed Dec 2 10:13:50 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.9bzl2n/Package-1.o -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks --sysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk --target=arm64-apple-macosx14.0 -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/swift -rpath /usr/lib/swift -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.UXt1Hz/source-manifest"
+    },
+    {
+      "pid": 36014,
+      "ppid": 35960,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:51 2026",
+      "command": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Scripts/SDK/generate_manifest.py --products HanlinAgentCore HanlinApplication HanlinChatCore HanlinChatUI HanlinExternalBridge HanlinExternalBridgeUI HanlinHostContracts HanlinMiniAppsBridge HanlinMiniAppsPicker HanlinPlatformContracts HanlinPresentationKit HanlinRichUI HanlinScriptUI HanlinTorahTools"
+    },
+    {
+      "pid": 36020,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:51 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinAgentSDK dump-package"
+    },
+    {
+      "pid": 36021,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:51 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinAppExtensionsSDK dump-package"
+    },
+    {
+      "pid": 36062,
+      "ppid": 36021,
+      "pgid": 36062,
+      "started": "Wed Dec 2 10:13:52 2026",
+      "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.F1Iamq/hanlinappextensionssdk-manifest -fileno 4 -context {\"packageDirectory\":\"\\/Users\\/m1\\/builds\\/hanlin-external-consumer-manifest-20261202\\/profile14-a0d8f3b4ce55\\/source\\/Packages\\/HanlinAppExtensionsSDK\"}"
+    },
+    {
+      "pid": 36063,
+      "ppid": 36020,
+      "pgid": 36063,
+      "started": "Wed Dec 2 10:13:52 2026",
+      "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.w9zaZm/hanlinagentsdk-manifest -fileno 4 -context {\"packageDirectory\":\"\\/Users\\/m1\\/builds\\/hanlin-external-consumer-manifest-20261202\\/profile14-a0d8f3b4ce55\\/source\\/Packages\\/HanlinAgentSDK\"}"
+    },
+    {
+      "pid": 36069,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:52 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinExpoNativeAPI dump-package"
+    },
+    {
+      "pid": 36070,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:52 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinExpoRuntime dump-package"
+    },
+    {
+      "pid": 36087,
+      "ppid": 36069,
+      "pgid": 36087,
+      "started": "Wed Dec 2 10:13:52 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.IgWvmd/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -package-description-version 6.2.0 /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinExpoNativeAPI/Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.KTociz/hanlinexponativeapi-manifest"
+    },
+    {
+      "pid": 36088,
+      "ppid": 36070,
+      "pgid": 36088,
+      "started": "Wed Dec 2 10:13:52 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.0J93xw/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -package-description-version 6.2.0 /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinExpoRuntime/Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.joWEj7/hanlinexporuntime-manifest"
+    },
+    {
+      "pid": 36089,
+      "ppid": 36088,
+      "pgid": 36089,
+      "started": "Wed Dec 2 10:13:52 2026",
+      "command": "(swift-frontend)"
+    },
+    {
+      "pid": 36090,
+      "ppid": 36087,
+      "pgid": 36090,
+      "started": "Wed Dec 2 10:13:52 2026",
+      "command": "(swift-frontend)"
+    },
+    {
+      "pid": 36136,
+      "ppid": 36122,
+      "pgid": 36136,
+      "started": "Wed Dec 2 10:13:53 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.3usAQi/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -package-description-version 6.2.0 /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinExpoWidgetSubset/Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.dOApoa/hanlinexpowidgetsubset-manifest"
+    },
+    {
+      "pid": 36137,
+      "ppid": 36123,
+      "pgid": 36137,
+      "started": "Wed Dec 2 10:13:53 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.SvgSg8/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -package-description-version 6.2.0 /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinExternalBridge/Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.bCVupb/hanlinexternalbridge-manifest"
+    },
+    {
+      "pid": 36122,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:52 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinExpoWidgetSubset dump-package"
+    },
+    {
+      "pid": 36123,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:52 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinExternalBridge dump-package"
+    },
+    {
+      "pid": 36171,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:53 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinMiniAppsBridge dump-package"
+    },
+    {
+      "pid": 36172,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:53 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinNativeScriptRuntime dump-package"
+    },
+    {
+      "pid": 36175,
+      "ppid": 36171,
+      "pgid": 36175,
+      "started": "Wed Dec 2 10:13:53 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -print-target-info -target arm64-apple-macosx27.0.0"
+    },
+    {
+      "pid": 36176,
+      "ppid": 36172,
+      "pgid": 36176,
+      "started": "Wed Dec 2 10:13:53 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -print-target-info -target arm64-apple-macosx27.0.0"
+    },
+    {
+      "pid": 36220,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:54 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinParityMiniApp dump-package"
+    },
+    {
+      "pid": 36221,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:54 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinPlatform dump-package"
+    },
+    {
+      "pid": 36271,
+      "ppid": 36221,
+      "pgid": 36271,
+      "started": "Wed Dec 2 10:13:54 2026",
+      "command": "(hanlinplatform-m)"
+    },
+    {
+      "pid": 36320,
+      "ppid": 36273,
+      "pgid": 36320,
+      "started": "Wed Dec 2 10:13:55 2026",
+      "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.vOI73F/hanlinpresentationsdk-manifest -fileno 4 -context {\"packageDirectory\":\"\\/Users\\/m1\\/builds\\/hanlin-external-consumer-manifest-20261202\\/profile14-a0d8f3b4ce55\\/source\\/Packages\\/HanlinPresentationSDK\"}"
+    },
+    {
+      "pid": 36273,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:54 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinPresentationSDK dump-package"
+    },
+    {
+      "pid": 36274,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:54 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinProductSplit dump-package"
+    },
+    {
+      "pid": 36314,
+      "ppid": 36274,
+      "pgid": 36314,
+      "started": "Wed Dec 2 10:13:55 2026",
+      "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.cxz1xE/hanlinproductsplit-manifest -fileno 4 -context {\"packageDirectory\":\"\\/Users\\/m1\\/builds\\/hanlin-external-consumer-manifest-20261202\\/profile14-a0d8f3b4ce55\\/source\\/Packages\\/HanlinProductSplit\"}"
+    },
+    {
+      "pid": 36326,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:55 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinQuickJS dump-package"
+    },
+    {
+      "pid": 36327,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:55 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinSefariaMiniApp dump-package"
+    },
+    {
+      "pid": 36368,
+      "ppid": 36327,
+      "pgid": 36368,
+      "started": "Wed Dec 2 10:13:55 2026",
+      "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.VatFBX/hanlinsefariaminiapp-manifest -fileno 4 -context {\"packageDirectory\":\"\\/Users\\/m1\\/builds\\/hanlin-external-consumer-manifest-20261202\\/profile14-a0d8f3b4ce55\\/source\\/Packages\\/HanlinSefariaMiniApp\"}"
+    },
+    {
+      "pid": 36369,
+      "ppid": 36326,
+      "pgid": 36369,
+      "started": "Wed Dec 2 10:13:55 2026",
+      "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.T3y69E/hanlinquickjs-manifest -fileno 4 -context {\"packageDirectory\":\"\\/Users\\/m1\\/builds\\/hanlin-external-consumer-manifest-20261202\\/profile14-a0d8f3b4ce55\\/source\\/Packages\\/HanlinQuickJS\"}"
+    },
+    {
+      "pid": 36389,
+      "ppid": 36375,
+      "pgid": 36389,
+      "started": "Wed Dec 2 10:13:56 2026",
+      "command": "(swift-driver)"
+    },
+    {
+      "pid": 36390,
+      "ppid": 36376,
+      "pgid": 36390,
+      "started": "Wed Dec 2 10:13:56 2026",
+      "command": "(swift-driver)"
+    },
+    {
+      "pid": 36393,
+      "ppid": 36389,
+      "pgid": 36393,
+      "started": "Wed Dec 2 10:13:56 2026",
+      "command": "(clang)"
+    },
+    {
+      "pid": 36394,
+      "ppid": 36390,
+      "pgid": 36394,
+      "started": "Wed Dec 2 10:13:56 2026",
+      "command": "(clang)"
+    },
+    {
+      "pid": 36395,
+      "ppid": 36394,
+      "pgid": 36394,
+      "started": "Wed Dec 2 10:13:56 2026",
+      "command": "(ld)"
+    },
+    {
+      "pid": 36396,
+      "ppid": 36393,
+      "pgid": 36393,
+      "started": "Wed Dec 2 10:13:56 2026",
+      "command": "(ld)"
+    },
+    {
+      "pid": 36375,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:56 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinSkillFormat dump-package"
+    },
+    {
+      "pid": 36376,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:56 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinTextStudioMiniApp dump-package"
+    },
+    {
+      "pid": 36424,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:56 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinTorahTools dump-package"
+    },
+    {
+      "pid": 36425,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:56 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinWidgetSDK dump-package"
+    },
+    {
+      "pid": 36438,
+      "ppid": 36424,
+      "pgid": 36438,
+      "started": "Wed Dec 2 10:13:57 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.9lmaMh/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -package-description-version 6.2.0 /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinTorahTools/Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.SbqFSm/hanlintorahtools-manifest"
+    },
+    {
+      "pid": 36439,
+      "ppid": 36425,
+      "pgid": 36439,
+      "started": "Wed Dec 2 10:13:57 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.zxRw1L/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -package-description-version 6.2.0 /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinWidgetSDK/Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.syM0Vv/hanlinwidgetsdk-manifest"
+    },
+    {
+      "pid": 36441,
+      "ppid": 36438,
+      "pgid": 36441,
+      "started": "Wed Dec 2 10:13:57 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinTorahTools/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.9lmaMh/vfs.yaml -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.2.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.Cw5xjw/Package-1.o"
+    },
+    {
+      "pid": 36442,
+      "ppid": 36439,
+      "pgid": 36442,
+      "started": "Wed Dec 2 10:13:57 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinWidgetSDK/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.zxRw1L/vfs.yaml -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.2.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.OpLGGf/Package-1.o"
+    },
+    {
+      "pid": 36475,
+      "ppid": 36424,
+      "pgid": 36475,
+      "started": "Wed Dec 2 10:13:57 2026",
+      "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.SbqFSm/hanlintorahtools-manifest -fileno 4 -context {\"packageDirectory\":\"\\/Users\\/m1\\/builds\\/hanlin-external-consumer-manifest-20261202\\/profile14-a0d8f3b4ce55\\/source\\/Packages\\/HanlinTorahTools\"}"
+    },
+    {
+      "pid": 36460,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:57 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinWikipediaMiniApp dump-package"
+    },
+    {
+      "pid": 36513,
+      "ppid": 36508,
+      "pgid": 36513,
+      "started": "Wed Dec 2 10:13:58 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -print-target-info -target arm64-apple-macosx27.0.0"
+    },
+    {
+      "pid": 36486,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:57 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/IOSSystemLite dump-package"
+    },
+    {
+      "pid": 36524,
+      "ppid": 36486,
+      "pgid": 36524,
+      "started": "Wed Dec 2 10:13:58 2026",
+      "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.zYMC8l/iossystemlite-manifest -fileno 4 -context {\"packageDirectory\":\"\\/Users\\/m1\\/builds\\/hanlin-external-consumer-manifest-20261202\\/profile14-a0d8f3b4ce55\\/source\\/Packages\\/IOSSystemLite\"}"
+    },
+    {
+      "pid": 36508,
+      "ppid": 36014,
+      "pgid": 36014,
+      "started": "Wed Dec 2 10:13:58 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/TorahLibraryKit dump-package"
+    },
+    {
+      "pid": 36557,
+      "ppid": 35960,
+      "pgid": 36557,
+      "started": "Wed Dec 2 10:13:58 2026",
+      "command": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Scripts/SDK/generate_manifest.py --check --products HanlinAgentCore HanlinApplication HanlinChatCore HanlinChatUI HanlinExternalBridge HanlinExternalBridgeUI HanlinHostContracts HanlinMiniAppsBridge HanlinMiniAppsPicker HanlinPlatformContracts HanlinPresentationKit HanlinRichUI HanlinScriptUI HanlinTorahTools"
+    },
+    {
+      "pid": 36577,
+      "ppid": 36557,
+      "pgid": 36557,
+      "started": "Wed Dec 2 10:13:59 2026",
+      "command": "(swift-package)"
+    },
+    {
+      "pid": 36578,
+      "ppid": 36557,
+      "pgid": 36557,
+      "started": "Wed Dec 2 10:13:59 2026",
+      "command": "(swift-package)"
+    },
+    {
+      "pid": 36627,
+      "ppid": 36557,
+      "pgid": 36557,
+      "started": "Wed Dec 2 10:13:59 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinParityMiniApp dump-package"
+    },
+    {
+      "pid": 36628,
+      "ppid": 36557,
+      "pgid": 36557,
+      "started": "Wed Dec 2 10:13:59 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinPlatform dump-package"
+    },
+    {
+      "pid": 36661,
+      "ppid": 36557,
+      "pgid": 36557,
+      "started": "Wed Dec 2 10:14:00 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinQuickJS dump-package"
+    },
+    {
+      "pid": 36662,
+      "ppid": 36557,
+      "pgid": 36557,
+      "started": "Wed Dec 2 10:14:00 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinSefariaMiniApp dump-package"
+    },
+    {
+      "pid": 36701,
+      "ppid": 36557,
+      "pgid": 36557,
+      "started": "Wed Dec 2 10:14:01 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinTorahTools dump-package"
+    },
+    {
+      "pid": 36702,
+      "ppid": 36557,
+      "pgid": 36557,
+      "started": "Wed Dec 2 10:14:01 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/HanlinWidgetSDK dump-package"
+    },
+    {
+      "pid": 36736,
+      "ppid": 36734,
+      "pgid": 36736,
+      "started": "Wed Dec 2 10:14:01 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -print-target-info"
+    },
+    {
+      "pid": 36734,
+      "ppid": 36557,
+      "pgid": 36557,
+      "started": "Wed Dec 2 10:14:01 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --cache-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/swiftpm --manifest-cache local --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Packages/TorahLibraryKit dump-package"
+    },
+    {
+      "pid": 36754,
+      "ppid": 35960,
+      "pgid": 36754,
+      "started": "Wed Dec 2 10:14:02 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/hanlin-external-consumer-manifest-20261202/tooling/swift package --package-path /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source dump-package"
+    },
+    {
+      "pid": 36766,
+      "ppid": 36754,
+      "pgid": 36766,
+      "started": "Wed Dec 2 10:14:02 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.00lpp7/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -package-description-version 6.2.0 /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.oLfhew/source-manifest"
+    },
+    {
+      "pid": 36767,
+      "ppid": 36766,
+      "pgid": 36767,
+      "started": "Wed Dec 2 10:14:02 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile14-a0d8f3b4ce55/source/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.00lpp7/vfs.yaml -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.2.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.rCLt0d/Package-1.o"
+    }
+  ],
+  "selected16": {
+    "bindingPath": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/evidence-run03/selected16-binding.json",
+    "bindingSHA256": "6df600de0ad5b8fbbab95392cccdc2931d2233cb0605f960b00c6cb47e5a2c82",
+    "targetCount": 87,
+    "sourcePaths": 66,
+    "patterns": 77,
+    "binaryTargets": 23,
+    "managedTargets": 15,
+    "nativeRecords": 20,
+    "descriptionCanonicalJSONSHA256": "460bb3666004fa4e2189f91563d5bce53d658c99e3cb7ceec820f58a710e9668"
+  },
+  "locks14Before": {
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "e368859fb86b710b57f1ce067ac2c48ae38ad5c659ab029c273ec54c1ab548b6",
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinCoreAI/Package.resolved": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+    "Packages/HanlinParityMiniApp/Package.resolved": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+    "Packages/HanlinSefariaMiniApp/Package.resolved": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+    "Packages/HanlinSkillFormat/Package.resolved": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+    "Packages/HanlinSwiftUIBridgeGenerator/Package.resolved": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+    "Packages/HanlinTextStudioMiniApp/Package.resolved": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+    "Packages/HanlinWikipediaMiniApp/Package.resolved": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f"
+  },
+  "selected14": {
+    "bindingPath": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/evidence-run03/selected14-binding.json",
+    "bindingSHA256": "74009951a51a75ecbfee917a1d578a178677494f381f03cbf8552948a33bd78b",
+    "targetCount": 87,
+    "sourcePaths": 66,
+    "patterns": 77,
+    "binaryTargets": 23,
+    "managedTargets": 15,
+    "nativeRecords": 20,
+    "descriptionCanonicalJSONSHA256": "21c7a010681734b47c26d4444c9ca9f88f1785f7fa4dfd0560ad6c3191e97e50"
+  },
+  "AIHanlinTargetCanonicalSHA256": "44a190a3e68bd306a595674606518bbc23a135b3c9b2b82d02b424ea71eb620b",
+  "AIHanlinTargetEqualBetweenProfiles": true,
+  "selected16OutputsAfter": {
+    "Package.swift": "c9c7e587d40e72059eef9d0ffd759b47186cd1f4a1ce4b516bd44e580bb38cf2",
+    "docs/agent-sdk/unified-package-manifest.json": "594d3444b9c624f359853a2096efe24e61e417875cb01e5ca44459f95681d891"
+  },
+  "fullOutputsAfter": {
+    "Package.swift": "7f0a3a090973f678e274efecdd989f6164674d66487c643055e99995ea620bbb",
+    "docs/agent-sdk/unified-package-manifest.json": "ea4448a156a2a963f0444164ab8a627764a84d16627e54c3c00bcb240f69ac4a",
+    "AI_HLY.xcodeproj/project.pbxproj": "0bebe3ef15e6a4888f79198d9015114d19549d52d92b53fa1f789b5ff63fc494"
+  },
+  "locks16After": {
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "e368859fb86b710b57f1ce067ac2c48ae38ad5c659ab029c273ec54c1ab548b6",
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinCoreAI/Package.resolved": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+    "Packages/HanlinParityMiniApp/Package.resolved": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+    "Packages/HanlinSefariaMiniApp/Package.resolved": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+    "Packages/HanlinSkillFormat/Package.resolved": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+    "Packages/HanlinSwiftUIBridgeGenerator/Package.resolved": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+    "Packages/HanlinTextStudioMiniApp/Package.resolved": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+    "Packages/HanlinWikipediaMiniApp/Package.resolved": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f"
+  },
+  "locks14After": {
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "e368859fb86b710b57f1ce067ac2c48ae38ad5c659ab029c273ec54c1ab548b6",
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinCoreAI/Package.resolved": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+    "Packages/HanlinParityMiniApp/Package.resolved": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+    "Packages/HanlinSefariaMiniApp/Package.resolved": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+    "Packages/HanlinSkillFormat/Package.resolved": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+    "Packages/HanlinSwiftUIBridgeGenerator/Package.resolved": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+    "Packages/HanlinTextStudioMiniApp/Package.resolved": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+    "Packages/HanlinWikipediaMiniApp/Package.resolved": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f"
+  },
+  "finalResourceCheck": {
+    "at": "2026-12-02T09:14:03.533903+00:00",
+    "freeBytes": 17599389696,
+    "ownedGrowthBytes": 14794752,
+    "peerGrowthBytes": 0,
+    "peers": []
+  },
+  "finishedAt": "2026-12-02T09:14:03.533982+00:00",
+  "freeBytesAfter": 17599389696,
+  "ownedGrowthBytesAfter": 14794752
+}

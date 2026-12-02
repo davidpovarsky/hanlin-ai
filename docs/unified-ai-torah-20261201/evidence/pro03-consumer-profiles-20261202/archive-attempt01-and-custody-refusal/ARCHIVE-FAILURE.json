@@ -1,0 +1,32 @@
+{
+  "schema": "pro03.description-archive-attempt/1",
+  "state": "OFFLOAD_FAILED_NO_VERIFIED_RESTORE",
+  "graphAndTransfer": "PASS remains separately source-qualified",
+  "graphPacket": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/profile-descriptions-a0d8f3b4ce55/closed-original-descriptions",
+  "graphArchiveSHA256": "4a81b292966ad0717086d335e19044cc49da7db282efecd599ec6c89a1a4eea7",
+  "graphArchiveBytes": 217952,
+  "putExit": 2,
+  "reason": "Google Drive HTTP403 RATE_LIMIT_EXCEEDED shared-client Queries per-minute project quota. Existing helper internally attempted twice. No new retry or configuration/auth change.",
+  "status": {
+    "status": "BLOCKED",
+    "sourceSHA": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+    "authoritySHA256": null,
+    "startedAt": "2026-12-02T09:21:47.864367+00:00",
+    "phases": [
+      {
+        "name": "helper-status",
+        "exitCode": 0
+      },
+      {
+        "name": "archive-put",
+        "exitCode": 2
+      }
+    ],
+    "error": "RuntimeError: archive-put returned 2; exact owned logs retained",
+    "finishedAt": "2026-12-02T09:22:03.181716+00:00"
+  },
+  "encryptedCustody": "NOT_ESTABLISHED",
+  "rawStderrSHA256": "b2f37d8f44c9d70dfa30c066389fcd697f9aafe962534a6f0d6f3e93e5de0414",
+  "rawStderrBytes": 4818,
+  "at": "2026-12-02T09:24:46.752277+00:00"
+}

@@ -343,7 +343,11 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
     public func makeUIView(context: Context) -> MultilineInnerTextView {
         let textView = MultilineInnerTextView()
         textView.delegate = context.coordinator
-        textView.font = HanlinTypography.uiFont(.body)
+        context.coordinator.updatePreferredFont(context.environment.hanlinHostSurface.uiFont(for: .composer,
+            dynamicTypeSize: context.environment.dynamicTypeSize) ?? HanlinTypography.uiFont(.body), in: textView)
+        textView.onCompositionEnded = { [weak coordinator = context.coordinator] view in
+            coordinator?.compositionEnded(in: view)
+        }
         textView.adjustsFontForContentSizeCategory = true
         textView.backgroundColor = .clear
         textView.textContainerInset = UIEdgeInsets(top: 8, left: 4, bottom: 8, right: 4)
@@ -381,6 +385,11 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         uiView.onPasteFile = onPasteFile
         uiView.onSendMessage = onSendMessage
 
+        // Remember the latest font even while an IME owns marked text. A real
+        // composition end applies it even when cancellation makes no Binding write.
+        context.coordinator.updatePreferredFont(context.environment.hanlinHostSurface.uiFont(for: .composer,
+            dynamicTypeSize: context.environment.dynamicTypeSize) ?? HanlinTypography.uiFont(.body), in: uiView)
+
         guard uiView.markedTextRange == nil else { return }
 
         context.coordinator.synchronizeText(in: uiView)
@@ -390,6 +399,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
     }
 
     public static func dismantleUIView(_ uiView: MultilineInnerTextView, coordinator: Coordinator) {
+        uiView.onCompositionEnded = nil
         coordinator.detach()
         coordinator.parent.onLifecycleEvent?(uiView, .detached)
     }
@@ -416,6 +426,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         private var isAttached = true
         private var measurementGeneration: UInt64 = 0
         private var heightUpdateTask: Task<Void, Never>?
+        private var preferredFont: UIFont?
         private struct MeasurementKey: Equatable {
             let generation: UInt64
             let width: CGFloat
@@ -427,6 +438,25 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
             let insets: UIEdgeInsets
         }
         private var cachedMeasurement: (key: MeasurementKey, height: CGFloat, scrolling: Bool)?
+
+        fileprivate func updatePreferredFont(_ font: UIFont, in textView: UITextView) {
+            preferredFont = font
+            _ = applyPreferredFont(in: textView)
+        }
+
+        private func applyPreferredFont(in textView: UITextView) -> Bool {
+            guard isAttached, textView.markedTextRange == nil,
+                  let preferredFont, textView.font != preferredFont else { return false }
+            textView.font = preferredFont
+            return true
+        }
+
+        fileprivate func compositionEnded(in textView: UITextView) {
+            guard applyPreferredFont(in: textView) else { return }
+            // Measurement already keys on UIFont; keep the same text, selection
+            // and responder and defer only the existing height publication.
+            updateHeight(in: textView, deferred: true)
+        }
 
         private func measurementKey(for textView: UITextView) -> MeasurementKey {
             MeasurementKey(generation: measurementGeneration,
@@ -748,6 +778,19 @@ public final class MultilineInnerTextView: UITextView {
     var onPasteImage: ((UIImage) -> Void)?
     var onPasteFile: ((URL) -> Void)?
     var onSendMessage: (() -> Void)?
+    var onCompositionEnded: ((UITextView) -> Void)?
+
+    public override func unmarkText() {
+        let wasComposing = markedTextRange != nil
+        super.unmarkText()
+        if wasComposing, markedTextRange == nil { onCompositionEnded?(self) }
+    }
+
+    public override func setMarkedText(_ markedText: String?, selectedRange: NSRange) {
+        let wasComposing = markedTextRange != nil
+        super.setMarkedText(markedText, selectedRange: selectedRange)
+        if wasComposing, markedTextRange == nil { onCompositionEnded?(self) }
+    }
 
     #if DEBUG || HANLIN_TESTING
     // Observe the real responder caller only when the existing edit diagnostic is enabled.

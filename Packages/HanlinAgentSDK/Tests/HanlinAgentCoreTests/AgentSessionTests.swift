@@ -268,9 +268,9 @@ private actor ControlledTextSource {
         if continuation != nil { return }
         await withCheckedContinuation { installedWaiter = $0 }
     }
-    func emitText() {
+    func emitText(_ text: String = "must not be delivered") {
         continuation?.yield(.textStart(id: "held", providerMetadata: nil))
-        continuation?.yield(.textDelta(id: "held", delta: "must not be delivered", providerMetadata: nil))
+        continuation?.yield(.textDelta(id: "held", delta: text, providerMetadata: nil))
         continuation?.yield(.textEnd(id: "held", providerMetadata: nil))
     }
     func finish() {
@@ -454,6 +454,48 @@ private actor EnteredReceiptStore: HanlinConversationStore {
 }
 
 @Suite struct AgentSessionTests {
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func stoppingAfterTerminalObservationKeepsOneCompletionAndOriginalWriter() async throws {
+        let namespace = try HanlinConversationNamespace(app: "terminal-observation", account: "a", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: namespace, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let host = EnteredReceiptHost(context: context)
+        let configuration = HanlinChatModelConfiguration(modelID: "fixture", endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let engine = HanlinAISDKAgentEngine(configuration: configuration, model: .v3(ToolScriptModel()))
+        let session = HanlinAgentSession(identity: identity, host: host, engine: engine, store: HanlinInMemoryConversationStore())
+        var completions: [HanlinAgentRunCompletion] = []
+        var cleanupFired = false
+        session.onRunCompletion = { completions.append($0) }
+        let stream = try await session.stream(messages: [.init(role: .user, text: "One entered original writer")],
+            modelReference: .init(provider: "fixture", modelID: "scripted"))
+        let run = try #require(session.currentRunID)
+        let consumer = Task { @MainActor () -> Bool in
+            do { for try await _ in stream {}; return false } catch { return true }
+        }
+        let cleanup = Task { @MainActor in
+            do { try await Task.sleep(for: .seconds(5)) } catch { return }
+            cleanupFired = true
+            await host.release()
+        }
+        defer { cleanup.cancel(); consumer.cancel(); Task { await host.release() } }
+        await host.waitForExecution()
+        await session.invalidate()
+        #expect(await consumer.value)
+        #expect(!cleanupFired && session.isRunning && session.currentRunID == nil)
+        #expect(completions.count == 1)
+        #expect(completions.first?.session == identity && completions.first?.runID == run)
+        #expect(throws: HanlinHostError.staleContext) { try session.selectModelEngineForNextRun(engine) }
+        let stop = Task { @MainActor in try await session.cancelCurrentRun() }
+        await Task.yield()
+        #expect(session.isRunning)
+        await host.release()
+        let cancellation = try #require(try await stop.value)
+        try await session.invalidateAndDrain()
+        #expect(cancellation.session == identity && cancellation.runID == run)
+        #expect(!session.isRunning && completions.count == 1 && !cleanupFired)
+        #expect(await host.invocations.count == 1)
+    }
+
     @Test(.timeLimit(.minutes(1))) @MainActor
     func cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay() async throws {
         let namespace = try HanlinConversationNamespace(app: "entered-drain", account: "a", workspace: "w", space: "s")
@@ -1365,4 +1407,617 @@ private actor EnteredReceiptStore: HanlinConversationStore {
         #expect(!record.entries.contains { if case .presentationReference = $0.payload { return true }; return false })
     }
 
+}
+
+extension AgentSessionTests {
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript() async throws {
+        let namespace = try HanlinConversationNamespace(app: "model-selection", account: "account-a", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: namespace, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let host = SyntheticFixtureHost(context: context), store = HanlinInMemoryConversationStore()
+        func engine(_ answer: String) -> HanlinAISDKAgentEngine {
+            let configuration = HanlinChatModelConfiguration(modelID: answer, endpoint: URL(filePath: "/fixture"), apiKey: "")
+            return HanlinAISDKAgentEngine(configuration: configuration, model: .v3(StructuredScriptModel(parts: [
+                .textStart(id: answer, providerMetadata: nil),
+                .textDelta(id: answer, delta: answer, providerMetadata: nil),
+                .textEnd(id: answer, providerMetadata: nil)
+            ])))
+        }
+        let session = HanlinAgentSession(identity: identity, host: host, engine: engine("first"), store: store)
+        let dispatcher = session.dispatcher
+        let first = try await session.stream(messages: [.init(role: .user, text: "First model")],
+            modelReference: .init(provider: "fixture", modelID: "first"))
+        for try await event in first { #expect(event.session == identity) }
+        let before = try #require(await store.load(identity.conversationID, namespace: namespace))
+        try session.selectModelEngineForNextRun(engine("second"))
+        #expect(session.identity == identity)
+        #expect(session.dispatcher === dispatcher)
+        let second = try await session.stream(messages: [.init(role: .user, text: "Second model")],
+            modelReference: .init(provider: "fixture", modelID: "second"))
+        var output = ""
+        for try await event in second {
+            #expect(event.session == identity)
+            if case .textDelta(let value) = event.event { output += value }
+        }
+        let after = try #require(await store.load(identity.conversationID, namespace: namespace))
+        #expect(output == "second")
+        #expect(after.entries.count > before.entries.count)
+        let originalEncoder = JSONEncoder(); originalEncoder.outputFormatting = [.sortedKeys]
+        let originalPrefix = Array(after.entries.prefix(before.entries.count))
+        let prefixBytes = try originalEncoder.encode(originalPrefix)
+        let beforeBytes = try originalEncoder.encode(before.entries)
+        #expect(prefixBytes == beforeBytes)
+        #expect(after.model?.modelID == "second")
+        #expect(await host.executions == 0)
+        try await session.invalidateAndDrain()
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func modelSelectionRefusesAnOriginalProducerUntilItHasDrained() async throws {
+        let namespace = try HanlinConversationNamespace(app: "model-selection-live", account: "a", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: namespace, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let host = SyntheticFixtureHost(context: context), source = ControlledTextSource()
+        let configuration = HanlinChatModelConfiguration(modelID: "held", endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let runningEngine = HanlinAISDKAgentEngine(configuration: configuration, model: .v3(ControlledTextModel(source: source)))
+        let replacement = HanlinAISDKAgentEngine(configuration: configuration, model: .v3(StructuredScriptModel(parts: [])))
+        let session = HanlinAgentSession(identity: identity, host: host, engine: runningEngine, store: HanlinInMemoryConversationStore())
+        let stream = try await session.stream(messages: [.init(role: .user, text: "Hold")],
+            modelReference: .init(provider: "fixture", modelID: "held"))
+        var completedText = ""
+        let consumer = Task { @MainActor in
+            for try await event in stream {
+                if case .textDelta(let text) = event.event { completedText += text }
+            }
+        }
+        defer { consumer.cancel(); Task { await source.finish() } }
+        await source.waitUntilInstalled()
+        #expect(throws: HanlinHostError.duplicateInvocation) {
+            try session.selectModelEngineForNextRun(replacement)
+        }
+        // Finish a valid original provider response. An empty .stop is
+        // intentionally rejected by the unchanged incomplete-response guard.
+        await source.emitText("Original producer completed")
+        await source.finish()
+        try await consumer.value
+        #expect(completedText == "Original producer completed")
+        #expect(!session.isRunning)
+        try session.selectModelEngineForNextRun(replacement)
+        #expect(session.identity == identity)
+        try await session.invalidateAndDrain()
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func modelSelectionCannotReviveARevokedAccountSession() async throws {
+        let namespace = try HanlinConversationNamespace(app: "model-selection-revoked", account: "old-account", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: namespace, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let host = SyntheticFixtureHost(context: context), store = HanlinInMemoryConversationStore()
+        let configuration = HanlinChatModelConfiguration(modelID: "fixture", endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let engine = HanlinAISDKAgentEngine(configuration: configuration, model: .v3(StructuredScriptModel(parts: [])))
+        let session = HanlinAgentSession(identity: identity, host: host, engine: engine, store: store)
+        try await session.invalidateAndDrain()
+        #expect(throws: HanlinHostError.staleContext) {
+            try session.selectModelEngineForNextRun(engine)
+        }
+        #expect(session.identity.context.namespace == namespace)
+        let record = try await store.load(identity.conversationID, namespace: namespace)
+        #expect(record == nil)
+        #expect(await host.executions == 0)
+    }
+}
+
+
+private actor CancellationTestLatch {
+    private var opened = false
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+    func open() {
+        opened = true
+        let current = waiters; waiters.removeAll()
+        for waiter in current { waiter.resume() }
+    }
+    func wait() async {
+        if opened { return }
+        await withCheckedContinuation { waiters.append($0) }
+    }
+}
+
+private struct CancellationTwoTurnModel: LanguageModelV3 {
+    let provider = "fixture"
+    let modelId = "cancel-resume"
+    let first: ControlledTextSource
+    let second: ControlledTextSource
+    let counter = StepCounter()
+    func doGenerate(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3GenerateResult {
+        throw HanlinHostError.unsupportedProviderCapability
+    }
+    func doStream(options: LanguageModelV3CallOptions) async throws -> LanguageModelV3StreamResult {
+        let index = await counter.next()
+        return await (index == 1 ? first : second).install()
+    }
+}
+
+/// Fixture of the real host contract: execute returns uncertainty on cancellation
+/// while an independent native worker still owns its original account mutation.
+/// The SDK must join that worker without retrying or retargeting it.
+private actor CancellationDrainHost: HanlinHostCancellationDrainSource {
+    nonisolated let apiVersion = HanlinAPIVersion(major: 1, minor: 0)
+    let base: SyntheticFixtureHost
+    let entered = CancellationTestLatch()
+    let cancelled = CancellationTestLatch()
+    let draining = CancellationTestLatch()
+    let released = CancellationTestLatch()
+    private var current: HanlinHostContext
+    private var invocation: HanlinHostInvocation?
+    private(set) var executions = 0
+    private(set) var nativeCompletions = 0
+    private(set) var cancellationRequests = 0
+    let resolvesEffect: Bool
+    let receiptBeforeCancellation: Bool
+
+    init(context: HanlinHostContext, resolvesEffect: Bool = true, receiptBeforeCancellation: Bool = false) {
+        current = context; base = .init(context: context); self.resolvesEffect = resolvesEffect
+        self.receiptBeforeCancellation = receiptBeforeCancellation
+    }
+    func context(for session: HanlinHostSession) -> HanlinHostContext { current }
+    func changeContext(_ value: HanlinHostContext) { current = value }
+    func catalog(for context: HanlinHostContext) async throws -> HanlinHostCatalog {
+        try await base.catalog(for: context)
+    }
+    func execute(_ invocation: HanlinHostInvocation, progress: @escaping HanlinHostProgressHandler) async throws -> HanlinHostExecutionResult {
+        self.invocation = invocation
+        executions += 1
+        await entered.open()
+        if !receiptBeforeCancellation { await cancelled.wait() }
+        return receipt(invocation, effect: receiptBeforeCancellation ? .confirmedCommitted : .uncertain)
+    }
+    func cancel(_ invocation: HanlinToolInvocationID) async {
+        guard self.invocation?.request.id == invocation else { return }
+        cancellationRequests += 1
+        await cancelled.open()
+    }
+    func drainCancelledInvocation(_ id: HanlinToolInvocationID) async -> HanlinHostExecutionResult? {
+        guard let invocation, invocation.request.id == id else { return nil }
+        await draining.open()
+        await released.wait()
+        nativeCompletions += 1
+        return receipt(invocation, effect: resolvesEffect ? .confirmedCommitted : .uncertain)
+    }
+    func open(_ destination: HanlinHostDestination) async throws -> HanlinHostNavigationResult {
+        throw SessionFixtureError.unsupportedNavigation
+    }
+    private func receipt(_ invocation: HanlinHostInvocation, effect: HanlinHostEffectState) -> HanlinHostExecutionResult {
+        .init(result: .init(invocationID: invocation.request.id, logicalToolID: invocation.request.logicalToolID,
+            outcome: .completed([.text("Original native worker receipt")]), completedAt: .now),
+            effectState: effect, context: invocation.session.context,
+            reconciliationReference: invocation.request.id.rawValue)
+    }
+}
+
+extension AgentSessionTests {
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates() async throws {
+        let ns = try HanlinConversationNamespace(app: "fixture", account: "a", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: ns, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let firstSource = ControlledTextSource(), nextSource = ControlledTextSource()
+        let config = HanlinChatModelConfiguration(modelID: "fixture", endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let engine = HanlinAISDKAgentEngine(configuration: config,
+            model: .v3(CancellationTwoTurnModel(first: firstSource, second: nextSource)))
+        let store = HanlinInMemoryConversationStore()
+        let session = HanlinAgentSession(identity: identity, host: SyntheticFixtureHost(context: context), engine: engine, store: store)
+        let model = HanlinModelReference(provider: "fixture", modelID: "cancel-resume")
+        var invalidations = 0
+        session.onSessionInvalidated = { _ in invalidations += 1 }
+        let delivered = CancellationTestLatch()
+        var originalRun: UUID?
+        let stream = try await session.stream(messages: [.init(role: .user, text: "first")], modelReference: model)
+        let consumer = Task { @MainActor in
+            do {
+                for try await event in stream {
+                    originalRun = event.runID
+                    if case .textDelta = event.event { await delivered.open() }
+                }
+            } catch { /* Explicit stop ends this stream, not the presentation. */ }
+        }
+        await firstSource.waitUntilInstalled()
+        await firstSource.emitText("Retained partial answer")
+        await delivered.wait()
+        let stopped = try #require(await session.cancelCurrentRun())
+        await consumer.value
+        #expect(stopped.runID == originalRun && !stopped.requiresReconciliation)
+        #expect(!session.isRunning && invalidations == 0)
+        let saved = try #require(await store.load(identity.conversationID, namespace: ns))
+        #expect(saved.entries.contains { if case .text("Retained partial answer") = $0.payload { return true }; return false })
+        #expect(saved.entries.contains { $0.runID == originalRun && $0.payload == .cancelled })
+
+        let next = try await session.stream(messages: [.init(role: .user, text: "continue")], modelReference: model)
+        var nextRuns = Set<UUID>()
+        let nextConsumer = Task { @MainActor in
+            for try await event in next { nextRuns.insert(event.runID) }
+        }
+        await nextSource.waitUntilInstalled()
+        consumer.cancel() // A late old consumer cannot clear/revoke this live run.
+        await firstSource.emitText("Late old bytes")
+        await firstSource.finish()
+        #expect(session.isRunning && invalidations == 0)
+        await nextSource.emitText("Continued answer")
+        await nextSource.finish()
+        try await nextConsumer.value
+        #expect(nextRuns.count == 1 && !nextRuns.contains(stopped.runID))
+        let final = try #require(await store.load(identity.conversationID, namespace: ns))
+        #expect(final.entries.contains { if case .text("Continued answer") = $0.payload { return true }; return false })
+        #expect(!final.entries.contains { if case .text("Late old bytes") = $0.payload { return true }; return false })
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation() async throws {
+        let ns = try HanlinConversationNamespace(app: "fixture", account: "a", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: ns, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let host = GatedContextHost(context: context)
+        let store = HanlinInMemoryConversationStore()
+        let model = HanlinModelReference(provider: "fixture", modelID: "scripted")
+        let old = HanlinConversationRecord(namespace: ns, conversationID: identity.conversationID, revision: 0, model: model,
+            entries: [.init(runID: UUID(), step: 0, sequence: 0, payload: .text("Earlier answer"))])
+        try await store.save(old, replacing: nil)
+        let config = HanlinChatModelConfiguration(modelID: "fixture", endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let engine = HanlinAISDKAgentEngine(configuration: config, model: .v3(ToolScriptModel()))
+        let session = HanlinAgentSession(identity: identity, host: host, engine: engine, store: store)
+        await host.gateContext()
+        let first = Task { @MainActor in
+            try await session.stream(messages: [.init(role: .user, text: "first")], modelReference: model)
+        }
+        await host.waitUntilContextIsSuspended()
+        // This actor task starts only once the direct stop call below reaches
+        // its first suspension, after the exact run's cancellation fence is set.
+        let release = Task { @MainActor in
+            #expect(session.isRunning)
+            do {
+                _ = try await session.stream(messages: [.init(role: .user, text: "too early")], modelReference: model)
+                Issue.record("Preparation was reused before cancellation drained")
+            } catch { #expect(error as? HanlinHostError == .duplicateInvocation) }
+            await host.releaseCapturedContext()
+        }
+        let stopped = try #require(await session.cancelCurrentRun())
+        await release.value
+        do { _ = try await first.value; Issue.record("Stopped preparation started a producer") }
+        catch { #expect(error as? HanlinHostError == .cancelled) }
+        #expect(!stopped.requiresReconciliation && !session.isRunning)
+        #expect(await store.load(identity.conversationID, namespace: ns) == old)
+        #expect(await host.base.executions == 0)
+        let next = try await session.stream(messages: [.init(role: .user, text: "continue")], modelReference: model)
+        for try await _ in next {}
+        #expect(await host.base.executions == 1)
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [false, true]) @MainActor
+    func stopWaitsForOriginalNativeWorkerAndKeepsAccountFence(changeAccount: Bool) async throws {
+        let ns = try HanlinConversationNamespace(app: "fixture", account: "a", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: ns, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let host = CancellationDrainHost(context: context)
+        let store = HanlinInMemoryConversationStore()
+        let config = HanlinChatModelConfiguration(modelID: "fixture", endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let engine = HanlinAISDKAgentEngine(configuration: config, model: .v3(ToolScriptModel()))
+        let session = HanlinAgentSession(identity: identity, host: host, engine: engine, store: store)
+        let model = HanlinModelReference(provider: "fixture", modelID: "scripted")
+        var callbacks = 0, completions = 0
+        session.onHostResult = { _ in callbacks += 1 }
+        session.onRunCompletion = { if case .cancelled = $0.outcome { completions += 1 } }
+        let stream = try await session.stream(messages: [.init(role: .user, text: "write")], modelReference: model)
+        let consumer = Task { @MainActor in do { for try await _ in stream {} } catch {} }
+        await host.entered.wait()
+        let stopping = Task { @MainActor in try await session.cancelCurrentRun() }
+        await host.draining.wait()
+        #expect(session.isRunning && completions == 0)
+        #expect(await host.nativeCompletions == 0)
+        do {
+            _ = try await session.stream(messages: [.init(role: .user, text: "too early")], modelReference: model)
+            Issue.record("Send became available while the native write was still running")
+        } catch { #expect(error as? HanlinHostError == .duplicateInvocation) }
+        if changeAccount {
+            let nextNS = try HanlinConversationNamespace(app: "fixture", account: "b", workspace: "w", space: "s")
+            await host.changeContext(.init(namespace: nextNS, sceneID: context.sceneID, generation: UUID()))
+        }
+        let release = Task { @MainActor in await host.released.open() }
+        let joined = try #require(await session.cancelCurrentRun())
+        await release.value
+        let result = try #require(await stopping.value)
+        await consumer.value
+        #expect(joined.runID == result.runID && !result.requiresReconciliation)
+        #expect(!session.isRunning && completions == 1 && callbacks == 0)
+        #expect(await host.executions == 1)
+        #expect(await host.nativeCompletions == 1)
+        #expect(await host.cancellationRequests == 1)
+        let saved = try #require(await store.load(identity.conversationID, namespace: ns))
+        let outcomes = saved.entries.compactMap { entry -> HanlinHostExecutionResult? in
+            if case .toolResult(_, let receipt) = entry.payload { return receipt }; return nil
+        }
+        #expect(outcomes.last?.effectState == .confirmedCommitted)
+        #expect(outcomes.allSatisfy { $0.context == context })
+        if changeAccount {
+            do {
+                _ = try await session.stream(messages: [.init(role: .user, text: "new account")], modelReference: model)
+                Issue.record("Original receipt reauthorized a different account")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+        } else {
+            let next = try await session.stream(messages: [.init(role: .user, text: "continue")], modelReference: model)
+            for try await _ in next {}
+        }
+        #expect(await host.executions == 1)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func stopDoesNotConvertUncertainReceiptIntoPermissionToRetry() async throws {
+        let ns = try HanlinConversationNamespace(app: "fixture", account: "a", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: ns, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let host = CancellationDrainHost(context: context, resolvesEffect: false)
+        let config = HanlinChatModelConfiguration(modelID: "fixture", endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let engine = HanlinAISDKAgentEngine(configuration: config, model: .v3(ToolScriptModel()))
+        let session = HanlinAgentSession(identity: identity, host: host, engine: engine, store: HanlinInMemoryConversationStore())
+        let model = HanlinModelReference(provider: "fixture", modelID: "scripted")
+        let stream = try await session.stream(messages: [.init(role: .user, text: "write")], modelReference: model)
+        let consumer = Task { @MainActor in do { for try await _ in stream {} } catch {} }
+        await host.entered.wait()
+        let stopping = Task { @MainActor in try await session.cancelCurrentRun() }
+        await host.draining.wait()
+        await host.released.open()
+        let result = try #require(await stopping.value)
+        await consumer.value
+        #expect(result.requiresReconciliation)
+        do {
+            _ = try await session.stream(messages: [.init(role: .user, text: "retry")], modelReference: model)
+            Issue.record("Uncertain native receipt was silently cleared by Stop")
+        } catch { #expect(error as? HanlinHostError == .unresolvedWrite) }
+        #expect(await host.executions == 1)
+    }
+}
+
+
+extension AgentSessionTests {
+    @Test(.timeLimit(.minutes(1)), arguments: [false, true]) @MainActor
+    func stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun(stopAtEOF: Bool) async throws {
+        let ns = try HanlinConversationNamespace(app: "fixture", account: "a", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: ns, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let host = CancellationDrainHost(context: context, receiptBeforeCancellation: true)
+        let config = HanlinChatModelConfiguration(modelID: "fixture", endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let engine = HanlinAISDKAgentEngine(configuration: config, model: .v3(ToolScriptModel()))
+        let store = HanlinInMemoryConversationStore()
+        let session = HanlinAgentSession(identity: identity, host: host, engine: engine, store: store)
+        let model = HanlinModelReference(provider: "fixture", modelID: "scripted")
+        var consumerEnded = false, completed = 0, cancelled = 0
+        session.onRunCompletion = {
+            switch $0.outcome {
+            case .completed: completed += 1
+            case .cancelled: cancelled += 1
+            case .failed: Issue.record("Confirmed original completion unexpectedly failed")
+            }
+        }
+        let stream = try await session.stream(messages: [.init(role: .user, text: "write")], modelReference: model)
+        let consumer = Task { @MainActor in
+            do { for try await _ in stream {} } catch { if !stopAtEOF { Issue.record(error) } }
+            consumerEnded = true
+        }
+        await host.draining.wait() // The provider has ended; only its original native lease remains.
+        #expect(session.isRunning && !consumerEnded && completed == 0 && cancelled == 0)
+        #expect(await host.nativeCompletions == 0)
+        #expect(await host.executions == 1)
+        do {
+            _ = try await session.stream(messages: [.init(role: .user, text: "too early")], modelReference: model)
+            Issue.record("Provider EOF released the run while the native worker was still alive")
+        } catch { #expect(error as? HanlinHostError == .duplicateInvocation) }
+        if stopAtEOF {
+            let release = Task { @MainActor in
+                #expect(session.isRunning && !consumerEnded)
+                await host.released.open()
+            }
+            let stopped = try #require(await session.cancelCurrentRun())
+            await release.value
+            #expect(!stopped.requiresReconciliation && stopped.session == identity)
+        } else {
+            await host.released.open()
+        }
+        await consumer.value
+        #expect(!session.isRunning && consumerEnded)
+        #expect(completed == (stopAtEOF ? 0 : 1) && cancelled == (stopAtEOF ? 1 : 0))
+        #expect(await host.nativeCompletions == 1)
+        #expect(await host.cancellationRequests == 0)
+        let saved = try #require(await store.load(identity.conversationID, namespace: ns))
+        #expect(saved.entries.contains { if case .toolResult(_, let result) = $0.payload { return result.effectState == .confirmedCommitted }; return false })
+        let next = try await session.stream(messages: [.init(role: .user, text: "continue")], modelReference: model)
+        for try await _ in next {}
+        #expect(await host.executions == 1)
+    }
+}
+
+extension AgentSessionTests {
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt() async throws {
+        let namespace = try HanlinConversationNamespace(app: "drain-inline-stop", account: "a", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: namespace, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let host = CancellationDrainHost(context: context)
+        let store = HanlinInMemoryConversationStore()
+        let config = HanlinChatModelConfiguration(modelID: "fixture", endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let engine = HanlinAISDKAgentEngine(configuration: config, model: .v3(StructuredScriptModel(parts: [
+            .textStart(id: "answer", providerMetadata: nil),
+            .textDelta(id: "answer", delta: "An original inline request", providerMetadata: nil),
+            .textEnd(id: "answer", providerMetadata: nil)
+        ])))
+        let session = HanlinAgentSession(identity: identity, host: host, engine: engine, store: store)
+        var originalRun: UUID?
+        let stream = try await session.stream(messages: [.init(role: .user, text: "Render")],
+            modelReference: .init(provider: "fixture", modelID: "fixture"))
+        for try await event in stream { originalRun = event.runID }
+        let origin = HanlinHostInteractionOrigin(session: identity, runID: try #require(originalRun),
+            messageID: UUID(), partID: UUID())
+        try session.admitInlinePresentation(origin)
+        let request = HanlinHostInteractionRequest(origin: origin, actionID: "openui.query", arguments: .null)
+        let inline = Task { @MainActor in
+            try await session.executePresentationTool(request, alias: "fixture_create",
+                argumentsJSON: #"{"text":"test"}"#)
+        }
+        defer {
+            inline.cancel()
+            Task { await host.released.open() }
+        }
+        await host.entered.wait()
+        let stop = Task { @MainActor in try await session.cancelCurrentRun() }
+        defer { stop.cancel() }
+        // This is the original Stop's actual host-worker join, not a test-set Session flag.
+        await host.draining.wait()
+        #expect(await host.cancellationRequests == 1)
+        #expect(await host.nativeCompletions == 0)
+        #expect(session.isRunning)
+
+        let invalidated = CancellationTestLatch()
+        session.onSessionInvalidated = { _ in Task { await invalidated.open() } }
+        var drainEnded = false
+        let drain = Task { @MainActor in
+            defer { drainEnded = true }
+            try await session.invalidateAndDrain()
+        }
+        defer { drain.cancel() }
+        await invalidated.wait()
+        await Task.yield()
+        #expect(!drainEnded)
+        #expect(await host.nativeCompletions == 0)
+        // No producer Task owns this inline call. The retained cancellation task
+        // must join it and save the original receipt before the drain may succeed.
+        await host.released.open()
+        let stopped = try #require(await stop.value)
+        do { _ = try await inline.value; Issue.record("Revoked inline work was delivered as a live result") }
+        catch { /* The original call keeps its cancellation/stale delivery failure. */ }
+        try await drain.value
+        #expect(drainEnded && !session.isRunning)
+        #expect(stopped.session == identity && !stopped.requiresReconciliation)
+        #expect(await host.executions == 1)
+        #expect(await host.nativeCompletions == 1)
+        let saved = try #require(await store.load(identity.conversationID, namespace: namespace))
+        #expect(saved.entries.contains {
+            guard $0.runID == stopped.runID else { return false }
+            if case .cancelled = $0.payload { return true }
+            return false
+        })
+        #expect(saved.entries.contains {
+            guard $0.runID == stopped.runID else { return false }
+            if case .toolResult(_, let result) = $0.payload { return result.effectState == .confirmedCommitted }
+            return false
+        })
+        try await session.invalidateAndDrain()
+        #expect(await host.executions == 1)
+    }
+}
+
+
+extension AgentSessionTests {
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection() async throws {
+        let namespace = try HanlinConversationNamespace(app: "host-only-stop", account: "a", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: namespace, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let host = CancellationDrainHost(context: context)
+        let store = HanlinInMemoryConversationStore()
+        let session = HanlinAgentSession(identity: identity, host: host, store: store)
+        let originalDispatcher = session.dispatcher
+        let profile = HanlinAgentProfile(name: "Original host-only profile",
+            model: .init(provider: "fixture", modelID: "unused-without-model"))
+        let tool = try SyntheticFixtureHost.tool("fixture_create", risk: .write, guarantee: .independentObjectCreation)
+        var cancelled = 0, delivered = 0
+        session.onRunCompletion = {
+            switch $0.outcome {
+            case .cancelled: cancelled += 1
+            case .completed: break
+            case .failed: Issue.record("Explicit Stop published a competing failure completion")
+            }
+        }
+        session.onHostResult = { _ in delivered += 1 }
+        let operation = Task { @MainActor in
+            try await session.executeHostOperation(logicalToolID: tool.route.logicalToolID,
+                arguments: .object(["text": .string("Original scoped write")]),
+                invocationID: UUID(), profile: profile)
+        }
+        defer {
+            operation.cancel()
+            Task { await host.released.open() }
+        }
+        await host.entered.wait()
+        let stop = Task { @MainActor in try await session.cancelCurrentRun() }
+        defer { stop.cancel() }
+        await host.draining.wait()
+        #expect(session.isRunning && cancelled == 0 && delivered == 0)
+        #expect(await host.nativeCompletions == 0)
+        do {
+            _ = try await session.executeHostOperation(logicalToolID: tool.route.logicalToolID,
+                arguments: .object(["text": .string("Must wait for the original writer")]),
+                invocationID: UUID(), profile: profile)
+            Issue.record("A new host-only operation entered while Stop still owned the original writer")
+        } catch { #expect(error as? HanlinHostError == .staleContext) }
+        await host.released.open()
+        let stopped = try #require(await stop.value)
+        do { _ = try await operation.value; Issue.record("Stopped work was delivered as live success") }
+        catch { #expect(error is HanlinAgentHostOperationFailure) }
+        #expect(stopped.session == identity && !stopped.requiresReconciliation)
+        #expect(!session.isRunning && !session.isInvalidated && cancelled == 1 && delivered == 0)
+        #expect(session.dispatcher === originalDispatcher)
+        #expect(await host.executions == 1)
+        #expect(await host.nativeCompletions == 1)
+        let saved = try #require(await store.load(identity.conversationID, namespace: namespace))
+        #expect(saved.agentProfileSnapshots?[stopped.runID] == profile)
+        #expect(saved.entries.contains { $0.runID == stopped.runID && $0.payload == .cancelled })
+        #expect(saved.entries.contains {
+            guard $0.runID == stopped.runID, case .toolResult(_, let receipt) = $0.payload else { return false }
+            return receipt.effectState == .confirmedCommitted && receipt.context == context
+        })
+        #expect(!saved.entries.contains { if case .workflowHostReceipt = $0.payload { return true }; return false })
+        let receipts = await session.dispatcher.drainOriginalWorkers(runID: stopped.runID, session: identity)
+        let originalReceipt = try #require(receipts.first)
+        #expect(throws: HanlinHostError.staleContext) {
+            _ = try session.admitHostResultInteraction(originalReceipt, messageID: UUID())
+        }
+
+        // The optional-engine facade can explicitly adopt the original engine after its Stop drains.
+        let engine = HanlinAISDKAgentEngine(configuration: .init(modelID: "fixture",
+            endpoint: URL(filePath: "/fixture"), apiKey: ""), model: .v3(StructuredScriptModel(parts: [
+                .textStart(id: "next", providerMetadata: nil),
+                .textDelta(id: "next", delta: "Fresh original turn", providerMetadata: nil),
+                .textEnd(id: "next", providerMetadata: nil)
+            ])))
+        try session.selectModelEngineForNextRun(engine)
+        let next = try await session.stream(messages: [.init(role: .user, text: "Continue")],
+            modelReference: .init(provider: "fixture", modelID: "fixture"))
+        var nextText = ""
+        for try await event in next {
+            #expect(event.session == identity && event.runID != stopped.runID)
+            if case .textDelta(let text) = event.event { nextText += text }
+        }
+        #expect(nextText == "Fresh original turn" && session.dispatcher === originalDispatcher)
+        #expect(await host.executions == 1)
+    }
+}
+
+
+extension AgentSessionTests {
+    @Test @MainActor
+    func originalInjectedEngineInitializerRemainsANamedCallable() async {
+        let initialize = HanlinAISDKAgentEngine.init(
+            configuration:model:descriptor:providerOptions:telemetry:
+        )
+        let configuration = HanlinChatModelConfiguration(modelID: "injected-callable",
+            endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let expected = HanlinAISDKProviderFactory.descriptor(for: configuration)
+        let referenced = initialize(configuration, .v3(StructuredScriptModel(parts: [])), expected, nil, nil)
+        let ordinary = HanlinAISDKAgentEngine(configuration: configuration,
+            model: .v3(StructuredScriptModel(parts: [])))
+        let referencedDescriptor = await referenced.providerDescriptor
+        let ordinaryDescriptor = await ordinary.providerDescriptor
+        #expect(referencedDescriptor.kind == expected.kind)
+        #expect(referencedDescriptor.modelID == expected.modelID)
+        #expect(ordinaryDescriptor.kind == expected.kind)
+        #expect(ordinaryDescriptor.modelID == expected.modelID)
+    }
 }

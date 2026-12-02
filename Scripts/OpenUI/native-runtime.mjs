@@ -10,6 +10,26 @@ import {
 const unwrap = value => value && typeof value === 'object' && 'componentType' in value ? value.value : value;
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
+// Finite native form projection of react-ui 0.18.9 selectionFieldUtils (MIT).
+// No parser, evaluator, validation rule or persistent state owner is replaced.
+const selectionDefault = (type, value) => {
+  if (type === 'single') {
+    if (typeof value === 'string') return value || undefined;
+    if (Array.isArray(value) && typeof value[0] === 'string') return value[0] || undefined;
+    return undefined;
+  }
+  if (Array.isArray(value)) return value.filter(item => typeof item === 'string');
+  if (typeof value === 'string') return value ? [value] : [];
+  return undefined;
+};
+const validationValue = (field, value, useDefault = false) => {
+  if (!field.selectionType) return value;
+  const resolved = useDefault ? value ?? field.selectionDefault : value;
+  return field.selectionType === 'single'
+    ? typeof resolved === 'string' && resolved ? resolved : undefined
+    : Array.isArray(resolved) && resolved.length ? resolved : undefined;
+};
+
 export class NativeRuntime {
   constructor({ library, toolProvider, onTree, onState, onAction, onError,
     policy = 'live', allowsPreviewAction = false }) {
@@ -49,6 +69,13 @@ export class NativeRuntime {
 
   update(program, complete, state) {
     if (this.disposed) return;
+    const previousSnapshot = this.store.getSnapshot();
+    // A repeated host/source render must not turn an unchanged local selection
+    // default into a persistence callback. The metadata is from the original
+    // fields map; no extra dirty/default state store is introduced.
+    const retainsSelectionDefault = [...this.fields.values()].some(field =>
+      field.selectionType && field.selectionDefault !== undefined &&
+      equal(field.value, field.selectionDefault));
     this.stream = !complete;
     this.result = this.parser.set(program, complete);
     this.hydrating = true;
@@ -61,7 +88,10 @@ export class NativeRuntime {
     this.lastState = this.store.getSnapshot();
     this.hydrating = false;
     // Newly declared defaults belong to the shared message as well.
-    if (!equal(this.lastState, state ?? {})) this.onState?.(this.lastState, state ?? {});
+    if (!equal(this.lastState, state ?? {}) &&
+        !(retainsSelectionDefault && equal(this.lastState, previousSnapshot))) {
+      this.onState?.(this.lastState, state ?? {});
+    }
     this.render();
   }
 
@@ -113,7 +143,23 @@ export class NativeRuntime {
             if (form) this.store.set(form, { ...(this.store.get(form) ?? {}), [name]: wrapped });
             else this.store.set(name, wrapped);
           });
-        this.fields.set(id, { ...field, formName: form, rules: parseStructuredRules(el.props.rules) });
+        const selectionType = el.typeName === 'Chips' ? el.props.type ?? 'multiple'
+          : el.typeName === 'OptionCards' ? el.props.type ?? 'single' : undefined;
+        const defaultValue = selectionType ? selectionDefault(selectionType, el.props.defaultValue) : undefined;
+        if (selectionType) {
+          // resolveStateField coalesces null; the original selection renderer
+          // distinguishes a stored null from a missing (undefined) form value.
+          const name = el.props.name ?? id;
+          field.value = unwrap(form ? this.store.get(form)?.[name] : this.store.get(name));
+          if (!this.stream && field.value === undefined && defaultValue !== undefined) {
+            const wasHydrating = this.hydrating;
+            this.hydrating = true;
+            try { field.setValue(defaultValue); } finally { this.hydrating = wasHydrating; }
+            field.value = defaultValue;
+          }
+        }
+        this.fields.set(id, { ...field, formName: form, rules: parseStructuredRules(el.props.rules),
+          selectionType, selectionDefault: defaultValue });
         props.currentValue = field.value ?? el.props.defaultValue ?? null;
         props.validationError = this.errors.get(id) ?? null;
       }
@@ -135,9 +181,13 @@ export class NativeRuntime {
     if (this.disposed || this.stream) return;
     const field = this.fields.get(id);
     if (!field) return;
-    field.setValue(value);
+    // The existing JSON bridge carries the original single-clear undefined as
+    // null. Initial stored null remains untouched; only this explicit edit is
+    // converted, so the original default effect can re-apply on the next render.
+    const next = field.selectionType && value === null ? undefined : value;
+    field.setValue(next);
     if (field.rules?.length && field.formName) {
-      const error = validate(value, field.rules);
+      const error = validate(validationValue(field, next), field.rules);
       if (error) this.errors.set(id, error); else this.errors.delete(id);
       this.schedule();
     }
@@ -179,7 +229,7 @@ export class NativeRuntime {
       let valid = true;
       for (const [fieldID, field] of this.fields) {
         if (field.formName !== formName || !field.rules?.length) continue;
-        const error = validate(field.value, field.rules);
+        const error = validate(validationValue(field, field.value, true), field.rules);
         if (error) { this.errors.set(fieldID, error); valid = false; }
         else this.errors.delete(fieldID);
       }

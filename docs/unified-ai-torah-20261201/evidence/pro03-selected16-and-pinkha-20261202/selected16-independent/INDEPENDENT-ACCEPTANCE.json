@@ -1,0 +1,180 @@
+{
+  "schema": "pro03-selected16-independent-acceptance-v1",
+  "reviewer": "/root/requirements",
+  "integrationOwner": "/root",
+  "executionMode": "SUBAGENT",
+  "verdict": "PASS_SOURCE_PROFILE_AND_RECORDED_CUSTODY_ONLY",
+  "source": {
+    "commit": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+    "tree": "9d9b3bc1cde493b20d1c629c6896090c493a4325"
+  },
+  "publication": {
+    "publicCommit": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "publicTree": "72d1e61ebb884a468171e88eae4ccd8f37fb8e02",
+    "googleCommit": "2c865c0c80a3332008ab52ac557f03883ca550ca",
+    "googleTree": "72d1e61ebb884a468171e88eae4ccd8f37fb8e02",
+    "publicCommitReadURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "independentPublicReadMatchesRecordedPublication": true,
+    "documentationOnlyDeltaPaths": 64,
+    "allQualifiedInputsUnchanged": true
+  },
+  "originalRecordedExecution": {
+    "owner": "/root/native_readiness",
+    "status": "EXECUTED_PASS",
+    "scope": "Original default-profile public --products generator/check only. No installer/native-artifact preparation, resolution, target build, tests, simulator or signing. Full DEFAULT outputs protected.",
+    "phases": [
+      {
+        "name": "generate-selected16",
+        "exitCode": 0,
+        "seconds": 7.381,
+        "startedAt": "2026-12-02T07:59:18.414577+00:00",
+        "finishedAt": "2026-12-02T07:59:25.794862+00:00",
+        "logSHA256": "7d2810ef45894470fd0638a4928109c325f40ea4c8e5d9cb9fcfa6d167a40f93"
+      },
+      {
+        "name": "check-selected16",
+        "exitCode": 0,
+        "seconds": 3.123,
+        "startedAt": "2026-12-02T07:59:25.816522+00:00",
+        "finishedAt": "2026-12-02T07:59:28.938111+00:00",
+        "logSHA256": "f4b72dccd58e8b21f62916b6a0bda57adbe0a2278785ec6d79f9d5bebaaec292"
+      }
+    ],
+    "originalAuditSHA256": "5993b0b24ce898c1914bffe4e31a7c663a12e02709038e1a8b4bf8cf9455bd33"
+  },
+  "publicSourceQualification": {
+    "status": "REUSED_VERIFIED_PASS",
+    "qualification": "The recorded original selected16 generator/check result applies to the exact unchanged763 input records,10 locks,22 manifest/mapping hashes and26 declared identities in public99cee455, established via complete-tree equality to local2c865. This reviewer ran no generator or project execution."
+  },
+  "verified": {
+    "sourceRecords": 763,
+    "sourceBytes": 9947869,
+    "locks": 10,
+    "currentRecipeIdentityJoins": 17,
+    "proposalIdentities": 26,
+    "products": 16,
+    "targets": 87,
+    "targetKinds": {
+      "target": 63,
+      "systemLibrary": 1,
+      "binaryTarget": 23
+    },
+    "applicationModule": "AI_Hanlin",
+    "applicationSwiftSources": 643,
+    "manifestInputs": 22,
+    "originalPackageManifests": 21,
+    "localPackageEdges": 0,
+    "selectedBuildProfile": null,
+    "fullAIHanlinTarget": {
+      "bytes": 43732,
+      "sha256": "9b41126209723428c076378912c9b2718a4ab5122eb159067a0f666b6fb332ee",
+      "byteEqualToActualGitDEFAULT": true
+    },
+    "protectedDefaultOutputsUnchanged": 3,
+    "binaryPrerequisites": {
+      "localPathTargets": 15,
+      "urlTargets": 8,
+      "artifactInstallOrDownloadQualification": false
+    }
+  },
+  "proposal": {
+    "path": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/pinkha-coherent-contract-20261202/PROPOSAL-a0d8.json",
+    "bytes": 5066,
+    "sha256": "361ef4eac30ee6c49f65ea3341749e9900904c3ca78e44d6a658c9f36415fa1a",
+    "draftContractSHA256": "101b73be485546647175c354cbc0ef9ed9ef83cb85447a25ad250fffd471b7e7",
+    "validatorSHA256": "e685913a118e12371bbb928f7c03fd04f66e469aa808ecfb68ef5fd2adaa5878",
+    "independentPriorContractReviewSHA256": "b6952c0a5a67248d5d720582cc90b4a3e6c90c882c925eddc72213067f0e3c65",
+    "exactProductInputAndIdentityMapsMatch": true,
+    "publicRevisionReplacementSourcePrerequisiteSatisfied": true,
+    "draftOrValidatorModifiedByThisReviewer": false,
+    "privateDraftRevisionNotRelabeledAsPublic": true,
+    "runtimeAcceptance": false
+  },
+  "recordedArchive": {
+    "payloadMembers": 11,
+    "archiveMembers": 12,
+    "closureFiles": 12,
+    "bytes": 183128,
+    "sha256": "74a46933c41623a12abb5f654e6e670aa19c45f977cd727ec4f0de55fafbf3b4",
+    "archiveReceiptSHA256": "74f423bd891d8177d4099043e027c5d295b807ec378f804c5fa4cf02bf258e74",
+    "archiveClosureSHA256": "951c111c5a81d7bad2b50b28b752f17010d18abcca07d2f1f46d2fb480f2dac4",
+    "allPayloadAndClosureHashesVerified": true,
+    "allArchivedPayloadModesAndMtimesMatched": true,
+    "rawPutAndRestoreReceiptsMatch": true,
+    "encryptedRemote": "dev_archive_crypt:evidence/hanlin-unified-program/a0d8f3b4ce558a4b27412710d48b38dde8812753/original-selected16-graph/hanlin-selected16-graph-a0d8f3b4ce55.tar.gz",
+    "newUploadOrRestoreByReviewer": false,
+    "originalLocalEvidencePreserved": true
+  },
+  "historicalMetadata": {
+    "originalsUnchanged": true,
+    "rawFileSHA256": "f7fc42b49c168a90a9f6f52a46098d87ab2552572f6123b5a59e2366030dfbae",
+    "qualifiedFileSHA256": "a9fbfe31c25332f9b5e6206f906b9167512134d443b9b57285d89137c52d3d45",
+    "qualification": "The raw source metadata inherited parent DEFAULT scope,9018 delta/archive/previous-output fields and historic recipe labels. Those remain historical. Actual selected16 execution is established by the qualified current763 records and original phase argv/logs/result; no inherited archive field is described as a new source transfer."
+  },
+  "collectorNotes": [
+    {
+      "phase": "Independent read collector only",
+      "observation": "Initial reader omitted inherited recipe paths outside the763 input records from its Git batch, producing KeyError for RuntimeDependencies.lock.json.",
+      "resolution": "Added the explicit17 recipe paths to the read-only Git identity union; kept source-input count763 unchanged.",
+      "projectExecution": false
+    },
+    {
+      "phase": "Independent static target inventory only",
+      "observation": "Initial target-kind regex omitted the actual CSQLite .systemLibrary declaration.",
+      "resolution": "Counted all original target kinds:63 .target +1 .systemLibrary +23 .binaryTarget =87; no source or assertion was changed.",
+      "projectExecution": false
+    }
+  ],
+  "notQualifiedByThisPacket": [
+    "Consumer materializer execution or physical installation inventory",
+    "Original bootstrap/native-artifact download or installation",
+    "SwiftPM or Xcode dependency resolution",
+    "Application or target compilation and runtime tests",
+    "Authenticated consumer configuration/factory activation",
+    "Real model, corpus, gateway, ChatGPT or device acceptance",
+    "Signing, release or TestFlight"
+  ],
+  "nextRootAction": "Root may replace/reseal the exact draft private source revision with verified public99cee455 while preserving declared input/API/bootstrap identities and runtimeAcceptance:false. Original install, consumer resolution, app/native and release gates remain separate.",
+  "operations": {
+    "sourceEdits": 0,
+    "draftEdits": 0,
+    "generatorExecutions": 0,
+    "materializerExecutions": 0,
+    "installerExecutions": 0,
+    "resolverExecutions": 0,
+    "nativeJobs": 0,
+    "archiveTransfers": 0,
+    "asanaWrites": 0,
+    "commits": 0,
+    "pushes": 0,
+    "evidenceWritesOnly": true
+  },
+  "evidence": [
+    {
+      "file": "SOURCE-JOIN.json",
+      "bytes": 293512,
+      "sha256": "4fc0fa030a4d7b4b5782064e7d781ed945eacd006f56fe7f217bfd65b630e4df"
+    },
+    {
+      "file": "PROPOSAL-JOIN.json",
+      "bytes": 14713,
+      "sha256": "17722b28bf6d6ef0c2f234341d6099c21f9cce09f4c1278dd0780ddb38eeddaf"
+    },
+    {
+      "file": "GRAPH-AND-CUSTODY.json",
+      "bytes": 21349,
+      "sha256": "2941a1e64b4041338c692c05757fe52e3b3cd22d6429664f67f61c530c928303"
+    },
+    {
+      "file": "PUBLIC-COMMIT.json",
+      "bytes": 1936,
+      "sha256": "f4b55ad6b2bff8349bce2c4815d9e5eb46bfe4ef74c597cb8aac5208b006f810"
+    },
+    {
+      "file": "INPUT-FINGERPRINTS.json",
+      "bytes": 9062,
+      "sha256": "324395fd5e296e0aac015dfeec91a22f49d02070fccb55206192f2965c7d526a"
+    }
+  ],
+  "sealedAtUTC": "2026-12-02T08:26:03.487450+00:00"
+}

@@ -1,0 +1,1809 @@
+{
+  "observedUTC": "2026-12-02T10:06:14.217151+00:00",
+  "scope": "Exact immutable aggregate successor and object-only public-history merge analysis; no worktree/ref changes",
+  "sourceCandidateToPublicDelta": {
+    "argv": [
+      "sudo",
+      "-n",
+      "-u",
+      "sentinelx",
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "GIT_TERMINAL_PROMPT=0",
+      "git",
+      "-C",
+      "/mnt/development/projects/agent-workspaces/pinkha-pro03-coherent-hanlin-contract-20261202",
+      "diff",
+      "--no-ext-diff",
+      "--no-renames",
+      "--unified=6",
+      "099dc2844227e790fc6967953972cf306b90ee6e",
+      "02c9fc7474bb720f95502daf85d458288dc16090"
+    ],
+    "exit": 0,
+    "stdout": "diff --git a/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift b/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift\nindex c6b27cf2f0..0bffe3aa17 100644\n--- a/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift\n+++ b/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift\n@@ -64,23 +64,23 @@ struct TorahNoteSourceIdentityTests {\n \n     @Test func exactAndLegacyNotesUseTheirOriginalBacklinksWithoutUpgradingLegacy() throws {\n         let identity = try TorahNoteSourceIdentity(source: source())\n         let other = try TorahNoteSourceIdentity(source: source(edition: \"edition-b\"))\n         let exactOrigin = try origin(identity: identity)\n         let exactSource = try sourceLink(identity: identity)\n-        let exactMatch = try #require(identity.match(origin: exactOrigin, noteAssociations: [exactSource]))\n+        let exactMatch = try #require(try identity.match(origin: exactOrigin, noteAssociations: [exactSource]))\n         #expect(!exactMatch.isUnversioned)\n         #expect(exactMatch.sourceAssociations == [exactSource])\n         #expect(try other.match(origin: exactOrigin, noteAssociations: [exactSource]) == nil)\n         #expect(try TorahNoteSourceIdentity.recorded(in: exactOrigin) == identity)\n \n         let legacyOrigin = try origin(identity: nil)\n         let legacyLink = try sourceLink(identity: nil)\n         #expect(try identity.match(origin: legacyOrigin, noteAssociations: []) == nil)\n         #expect(try identity.match(origin: legacyOrigin, noteAssociations: [exactSource]) == nil)\n-        let legacyMatch = try #require(identity.match(origin: legacyOrigin, noteAssociations: [legacyLink, exactSource]))\n+        let legacyMatch = try #require(try identity.match(origin: legacyOrigin, noteAssociations: [legacyLink, exactSource]))\n         #expect(legacyMatch.isUnversioned)\n         #expect(legacyMatch.sourceAssociations == [legacyLink])\n         #expect(legacyMatch.origin == legacyOrigin)\n         #expect(legacyMatch.origin.customMetadata?[\"userTag\"] == \"keep-my-tag\")\n         #expect(legacyMatch.origin.unknownFields[\"userExtension\"] == .string(\"preserve\"))\n         #expect(try TorahNoteSourceIdentity.recorded(in: legacyMatch.origin) == nil)\n@@ -133,13 +133,13 @@ struct TorahNoteSourceIdentityTests {\n     }\n \n     @Test func admittedUnlinkCannotBroadenOrEraseChangedRecordsOnRetry() throws {\n         let identity = try TorahNoteSourceIdentity(source: source())\n         let origin = try origin(identity: nil)\n         let captured = try sourceLink(identity: nil, id: \"captured-original-link\")\n-        let match = try #require(identity.match(origin: origin, noteAssociations: [captured]))\n+        let match = try #require(try identity.match(origin: origin, noteAssociations: [captured]))\n         let later = try sourceLink(identity: nil, id: \"later-link\")\n         #expect(try match.remainingSourceAssociations(in: [captured, later]) == [captured])\n         #expect(try match.remainingSourceAssociations(in: [later]).isEmpty)\n         try match.validateOrigin(origin)\n \n         var changedSource = captured\ndiff --git a/docs/pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md b/docs/pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md\nindex f207c4397d..5a8bab5ac2 100644\n--- a/docs/pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md\n+++ b/docs/pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md\n@@ -63,6 +63,12 @@ The new existing-target file is `Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/To\n \n All **six methods / nine cases are NOT_RUN** in this source handoff. They exercise the changed pure admission policy, not a fake native note store. The original T5 flow tests already cover its retained object and partial-write behavior; they were not copied or rerun. Actual app service compilation, injected resolver integration and native note creation/open/unlink still require the parent's admitted native/app gate.\n \n The original repository explicitly remains the single-active-writer track with per-document queueing and native readback. This patch does not add a compare-and-swap API for captured association records, a cross-document transaction, multi-client synchronization, durable process-crash recovery, or stronger uncertain-write receipts. Concurrent native mutation beyond that original boundary and the experimental `PinkhaAnyIntegration.AnyTorahNotesService` remain with the original document/G3 owner. A source-only helper pass must not be reported as their acceptance.\n \n For qualification, use the same original PinkhaKit package and its existing `TORAH_INSPECTOR_KIT_ROOT` override pointing at the parent's verified exact-source Kit checkout (source `ff570c4719a5f5609d3116f58e69502e33676f46` or its byte-identical published composition), plus the parent's admitted original shared reader dependency. No package pins or test harness are changed here. Final dependency integration and release remain PRO-03-owned.\n+\n+## Native compile correction — 2026-12-02\n+\n+The parent's first combined Native attempt used public source `773305353b9c523c1d30afd32aa39823c0a3d772`. It compiled production sources but stopped before executing any tests: three new `#require` expressions in this helper test file omitted the inner `try` for `identity.match`. The retained failure log SHA-256 is `3f421ed9716eb2bcc22e70efdd7c9849985c65119623365c4ccc1630d03e0935`.\n+\n+This isolated successor adds only those three inner `try` expressions, preserving every assertion, fixture and all six methods / nine cases. The production source is unchanged. The existing inventory now records the corrected test bytes and this receipt. No Swift, compiler, resolver or Native command was run by this correction's author; the corrected cohort remains **NOT_RUN** pending the parent's next admission.\ndiff --git a/docs/pro02/DURABLE_NOTE_SOURCE_INVENTORY.json b/docs/pro02/DURABLE_NOTE_SOURCE_INVENTORY.json\nindex 7df5aaa1b9..a20bf0dfac 100644\n--- a/docs/pro02/DURABLE_NOTE_SOURCE_INVENTORY.json\n+++ b/docs/pro02/DURABLE_NOTE_SOURCE_INVENTORY.json\n@@ -19,18 +19,27 @@\n       \"bytes\": 11548,\n       \"sha256\": \"e2c6ca4d9d018587adad20976cb99c039cff74e01e95b66a24dd7f5e031f5702\",\n       \"base_sha256\": null\n     },\n     {\n       \"path\": \"Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift\",\n-      \"bytes\": 11774,\n-      \"sha256\": \"e55156dccfccc94dea061ecb3c7b609bc0b7bf3200f41fc2b61fedd77a1772c8\",\n+      \"bytes\": 11786,\n+      \"sha256\": \"a0d5d5750fb7fed2ac9a12d1b7b9adefd0c01551f14f6d0e2bb8ec33e0c9b427\",\n       \"base_sha256\": null\n     },\n     {\n       \"path\": \"docs/pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md\",\n-      \"bytes\": 9072,\n-      \"sha256\": \"b10f5b7cd220ff704a2b5d8ce7322a0cc184382c0e5822f567a38a8b8fa51b5d\",\n+      \"bytes\": 9921,\n+      \"sha256\": \"5d524778f25cc5f930ba7ad859e6e578cdec2a32b87abade8a9fd36690e656f0\",\n       \"base_sha256\": null\n     }\n-  ]\n+  ],\n+  \"compile_correction\": {\n+    \"source_base\": \"773305353b9c523c1d30afd32aa39823c0a3d772\",\n+    \"worktree\": \"/mnt/development/projects/worktrees/pinkha-pro02-notes-test-try-20261202\",\n+    \"scope\": \"Only three inner try expressions in existing #require(identity.match(...)) controls; no production/assertion/test-count changes\",\n+    \"parent_native_failure_log_sha256\": \"3f421ed9716eb2bcc22e70efdd7c9849985c65119623365c4ccc1630d03e0935\",\n+    \"parent_native_outcome_before_correction\": \"Compilation failed before any test executed\",\n+    \"compiler_executed_on_corrected_source\": false,\n+    \"tests_executed_on_corrected_source\": false\n+  }\n }\n",
+    "stderr": ""
+  },
+  "foreground17PathJoin": [
+    {
+      "path": "Anytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift",
+      "reviewed": "100644 blob b54f1ecf69bcc40b2ded0adc8ca888e819db702b\tAnytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift",
+      "publicAggregate": "100644 blob b54f1ecf69bcc40b2ded0adc8ca888e819db702b\tAnytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift",
+      "same": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+      "reviewed": "100644 blob 9aa85aab4b343abd27562593f93484272fe19545\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+      "publicAggregate": "100644 blob 9aa85aab4b343abd27562593f93484272fe19545\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+      "same": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+      "reviewed": "100644 blob 92ab88f2a8f795832411c59d108c3abe67d30f6d\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+      "publicAggregate": "100644 blob 92ab88f2a8f795832411c59d108c3abe67d30f6d\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+      "same": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift",
+      "reviewed": "100644 blob 208138d28b0316a944fc67a3d1e25cd4afe1a0d3\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift",
+      "publicAggregate": "100644 blob 208138d28b0316a944fc67a3d1e25cd4afe1a0d3\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift",
+      "same": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+      "reviewed": "100644 blob 3bcdab805ed5da3219554ad126b73d308505795c\tAnytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+      "publicAggregate": "100644 blob 3bcdab805ed5da3219554ad126b73d308505795c\tAnytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+      "same": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+      "reviewed": "100644 blob e5346f8d3637ff93981ccb6397f25b4ea0d2236c\tAnytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+      "publicAggregate": "100644 blob e5346f8d3637ff93981ccb6397f25b4ea0d2236c\tAnytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+      "same": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+      "reviewed": "100644 blob 500e7748a135859c44372037e22c4043a0860480\tAnytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+      "publicAggregate": "100644 blob 500e7748a135859c44372037e22c4043a0860480\tAnytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+      "same": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+      "reviewed": "100644 blob 5a131df466cd4b4a1910ebad2087bf769fa2983b\tAnytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+      "publicAggregate": "100644 blob 5a131df466cd4b4a1910ebad2087bf769fa2983b\tAnytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+      "same": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+      "reviewed": "100644 blob 368dc334a6ba5db110135117120d76b2bc93abfa\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+      "publicAggregate": "100644 blob 368dc334a6ba5db110135117120d76b2bc93abfa\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+      "same": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+      "reviewed": "100644 blob 20fcdcac6496867ee5259d488e9932673ebff78c\tAnytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+      "publicAggregate": "100644 blob 20fcdcac6496867ee5259d488e9932673ebff78c\tAnytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+      "same": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+      "reviewed": "100644 blob fa4ee7f978b7e007a4b4937db1231b55a1867f57\tAnytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+      "publicAggregate": "100644 blob fa4ee7f978b7e007a4b4937db1231b55a1867f57\tAnytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+      "same": true
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md",
+      "reviewed": "100644 blob 3d0c4e4346075b009e7c02718fd16e9d173fbea3\tModules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md",
+      "publicAggregate": "100644 blob 3d0c4e4346075b009e7c02718fd16e9d173fbea3\tModules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md",
+      "same": true
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Package.swift",
+      "reviewed": "100644 blob f730af781f3af5117fd1902fabc6b597d8a15c10\tModules/PinkhaAnyHanlin/Package.swift",
+      "publicAggregate": "100644 blob f730af781f3af5117fd1902fabc6b597d8a15c10\tModules/PinkhaAnyHanlin/Package.swift",
+      "same": true
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+      "reviewed": "100644 blob f2edd9df6d93554d04fc350be5b586b184b03492\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+      "publicAggregate": "100644 blob f2edd9df6d93554d04fc350be5b586b184b03492\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+      "same": true
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift",
+      "reviewed": "100644 blob 88add30206beb77eda09681f7cdc50b5ad9aea97\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift",
+      "publicAggregate": "100644 blob 88add30206beb77eda09681f7cdc50b5ad9aea97\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift",
+      "same": true
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift",
+      "reviewed": "100644 blob 467ec01f9700f15b215928440c401b21772f1441\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift",
+      "publicAggregate": "100644 blob 467ec01f9700f15b215928440c401b21772f1441\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift",
+      "same": true
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift",
+      "reviewed": "100644 blob 70c0ed773de36595fe1a31f5813e9644e006f5ae\tModules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift",
+      "publicAggregate": "100644 blob 70c0ed773de36595fe1a31f5813e9644e006f5ae\tModules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift",
+      "same": true
+    }
+  ],
+  "allForeground17OriginalBlobsInPublicAggregate": true,
+  "publicAggregateHandoff": "# PRO-02 original-source consumer candidate\n\nThis isolated feature candidate combines the reviewed PRO-02 changes for Native qualification. It is not a canonical integration/release merge, and it does not activate a deployed OAuth configuration, managed write capability or signed application. PRO-03 retains final integration, dependency contracts and release.\n\n## Exact source lineage\n\n- Original external-window source: public `4ac70d5abf11fb090f62a05d20205cd00c5ef79c`, equivalent to local78a9/treec9b4e0a9.\n- Durable original note service/helper: local `c69b4cf3573280a0dca15a8b3b9d1c239a700614`, independently reviewed by the parent.\n- Same original registry/status/search adoption: local `57e0401dc4a2f621035f2b5d71625c63e8622f60`, plus `1f3b3a5c9ae32c9ae7263d357b93964087964988`.\n- Exact Sefaria client/provider/search: public `d8b8c71b5365209d99a590725470a26934e0a5f9`, equivalent to localaa26/tree38d46a7e. The documentation-only successor corrects the earlier Maktabah compatibility claim; production remains the reviewed2e440 source.\n\nThe independent consumer review found and corrected an account A-to-B-to-A admission problem before publication or native execution of this candidate. The app now captures the SAME original AccountManager editorWriteLifetime/token; synchronous original invalidation cannot be reversed by reopening an account with the same ID. Existing document, selection and presentation checks remain. No new authority or lease was added.\n\n## One focused package gate\n\nUse the original `Modules/PinkhaKit` package with its already-existing exact-source override seams:\n\n- `TORAH_INSPECTOR_KIT_ROOT`: verified original Kit source from public2421b58f0aec4a82a12cd3deacfa6827060ee66e (production bytes tested at3fb9b701).\n- `OTZARIA_SHARED_CORPUS_ROOT`: parent's admitted original Maktabah checkout, explicitly recorded in each execution receipt.\n\nSelect ONLY `SefariaSearchProviderTests|SefariaSharedSearchRegistrationTests|TorahNoteSourceIdentityTests`: **18 new methods / 30 parameterized invocations expected**, currently NOT_RUN in this source freeze. These cover the actual original client/providers and pure durable-identity admission. Closed prior cohorts are retained, not replayed. No test fixture is substituted for an actual native editor or write receipt.\n\nThis package gate does not compile the whole app's account/window/native note service path. The app service and thirteen new UIKit external-owner controls retain their separate native gates. The frozen original Maktabah reader dependency used by this component gate must not be presented as qualification of its pending local no-fill/provider adoption.\n\n## Required original composition and open limits\n\nDefault release pins remain with their owners. The original exact-source Kit APIs, new Sefaria registration, original note resolver, and original local-reader no-fill admission must be assembled coherently before product acceptance. Full Hanlin99 currently pins Kit968; PRO-03 owns its coherent Kit242 successor and original materializer integrity checks. Unsupported root overrides, trimmed SDK manifests, substitute binaries and manually changed resolution locks are not valid substitutes.\n\nThe same original runtime supplies actual corpus availability. Missing runtime or missing note capability stays unavailable. A registered provider does not prove a ready corpus or a valid generation. New exact notes persist Core's generation-independent stableAssociation; older notes retain real backlinks and explicit unversioned labeling. The original T5 creation flows, repository, codec and editor remain in use.\n\nCaptured note-record checks remain application-side reads under the original single-active-writer/readback contract. The original remove-by-ID API does not provide captured-record CAS; a concurrent update between the check and queued native removal is not excluded. The parent has handed this concrete original-authority boundary to G3. This candidate adds no cross-document transaction, durable recovery journal, authenticated principal or atomic quote writer.\n\nReal full corpus installation/engines/performance, three-app App Group/device use, actual shared history/authentication and atomic editor insertion remain separately open. Native results will be attached without rewriting the literal original source/runner results.\n",
+  "publicAggregateRecentHistory": "02c9fc7474bb720f95502daf85d458288dc16090 773305353b9c523c1d30afd32aa39823c0a3d772 2026-12-02T11:40:51+02:00 PRO-02: correct throwing note-identity test macro calls\n773305353b9c523c1d30afd32aa39823c0a3d772 4ac70d5abf11fb090f62a05d20205cd00c5ef79c 2026-12-02T11:22:27+02:00 feat: assemble reviewed original Torah source search and durable note identity\n4ac70d5abf11fb090f62a05d20205cd00c5ef79c aaade3aa0c28d722c91f4bd89739448de610c204 2026-12-02T10:53:53+02:00 feat: bind original Hanlin read sessions to authenticated Pinkha windows\naaade3aa0c28d722c91f4bd89739448de610c204 d47d78591fe60d189393795c2fd68a3f281c73f8 2026-12-02T08:09:49+02:00 test: supply original notes dependency to provider picker fixture\nd47d78591fe60d189393795c2fd68a3f281c73f8 670942961c365c78770e8e66647d85ba8139cafe 2026-12-02T08:00:03+02:00 test: qualify original Pinkha registry alongside shared registry\n",
+  "merges": {
+    "publicContract_publicAggregate": {
+      "base": "aaade3aa0c28d722c91f4bd89739448de610c204",
+      "left": "cead433aaa3529492ca9f972593efdfe89fc14dc",
+      "right": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "leftChangedPaths": [
+        "Tools/Hanlin/APPLICATION_INTEGRITY.md",
+        "Tools/Hanlin/application-source.json",
+        "Tools/Hanlin/application_source.py",
+        "Tools/Hanlin/test_application_source_integrity.py"
+      ],
+      "rightChangedPaths": [
+        "Anytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift",
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+        "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+        "Anytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+        "Anytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+        "Modules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md",
+        "Modules/PinkhaAnyHanlin/Package.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift",
+        "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift",
+        "Modules/PinkhaKit/SEFARIA_SEARCH_20261202.md",
+        "Modules/PinkhaKit/SEFARIA_SEARCH_SOURCE_INVENTORY.json",
+        "Modules/PinkhaKit/SHARED_SEARCH_ADOPTION.md",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaClient.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaSearchProvider.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaTextProvider.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahInspectorRepositoryFactory.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift",
+        "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaSearchProviderTests.swift",
+        "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift",
+        "Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SefariaSharedSearchRegistrationTests.swift",
+        "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+        "docs/pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md",
+        "docs/pro02/DURABLE_NOTE_SOURCE_INVENTORY.json",
+        "docs/pro02/P2_SOURCE_CANDIDATE_20261202.md"
+      ],
+      "overlap": [],
+      "exit": 0,
+      "tree": "f52cce24c5aae6f3ee323a88c455cc3eceebd4d5",
+      "stdout": "f52cce24c5aae6f3ee323a88c455cc3eceebd4d5\n",
+      "stderr": "",
+      "resultPathUnionExact": true,
+      "resultChangedPaths": [
+        "Anytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift",
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+        "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+        "Anytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+        "Anytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+        "Modules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md",
+        "Modules/PinkhaAnyHanlin/Package.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift",
+        "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift",
+        "Modules/PinkhaKit/SEFARIA_SEARCH_20261202.md",
+        "Modules/PinkhaKit/SEFARIA_SEARCH_SOURCE_INVENTORY.json",
+        "Modules/PinkhaKit/SHARED_SEARCH_ADOPTION.md",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaClient.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaSearchProvider.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaTextProvider.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahInspectorRepositoryFactory.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift",
+        "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaSearchProviderTests.swift",
+        "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift",
+        "Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SefariaSharedSearchRegistrationTests.swift",
+        "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+        "Tools/Hanlin/APPLICATION_INTEGRITY.md",
+        "Tools/Hanlin/application-source.json",
+        "Tools/Hanlin/application_source.py",
+        "Tools/Hanlin/test_application_source_integrity.py",
+        "docs/pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md",
+        "docs/pro02/DURABLE_NOTE_SOURCE_INVENTORY.json",
+        "docs/pro02/P2_SOURCE_CANDIDATE_20261202.md"
+      ],
+      "resultOriginalBlobJoin": [
+        {
+          "source": "cead433aaa3529492ca9f972593efdfe89fc14dc",
+          "path": "Tools/Hanlin/APPLICATION_INTEGRITY.md",
+          "expected": "100644 blob 06f68b3fb197a90b77d37ca8cfca2ed1e4bb150c\tTools/Hanlin/APPLICATION_INTEGRITY.md",
+          "actual": "100644 blob 06f68b3fb197a90b77d37ca8cfca2ed1e4bb150c\tTools/Hanlin/APPLICATION_INTEGRITY.md",
+          "same": true
+        },
+        {
+          "source": "cead433aaa3529492ca9f972593efdfe89fc14dc",
+          "path": "Tools/Hanlin/application-source.json",
+          "expected": "100644 blob 94c8f8a27a8cf9abb8b10940f9d681a82182ef0a\tTools/Hanlin/application-source.json",
+          "actual": "100644 blob 94c8f8a27a8cf9abb8b10940f9d681a82182ef0a\tTools/Hanlin/application-source.json",
+          "same": true
+        },
+        {
+          "source": "cead433aaa3529492ca9f972593efdfe89fc14dc",
+          "path": "Tools/Hanlin/application_source.py",
+          "expected": "100644 blob 24ad427a5b7eb3b6af63aba998e215fdf2d3761c\tTools/Hanlin/application_source.py",
+          "actual": "100644 blob 24ad427a5b7eb3b6af63aba998e215fdf2d3761c\tTools/Hanlin/application_source.py",
+          "same": true
+        },
+        {
+          "source": "cead433aaa3529492ca9f972593efdfe89fc14dc",
+          "path": "Tools/Hanlin/test_application_source_integrity.py",
+          "expected": "100644 blob b48cac69ed3d5f86f0453b6b310c7dc777f94d96\tTools/Hanlin/test_application_source_integrity.py",
+          "actual": "100644 blob b48cac69ed3d5f86f0453b6b310c7dc777f94d96\tTools/Hanlin/test_application_source_integrity.py",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Anytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift",
+          "expected": "100644 blob b54f1ecf69bcc40b2ded0adc8ca888e819db702b\tAnytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift",
+          "actual": "100644 blob b54f1ecf69bcc40b2ded0adc8ca888e819db702b\tAnytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+          "expected": "100644 blob 9aa85aab4b343abd27562593f93484272fe19545\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+          "actual": "100644 blob 9aa85aab4b343abd27562593f93484272fe19545\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+          "expected": "100644 blob 92ab88f2a8f795832411c59d108c3abe67d30f6d\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+          "actual": "100644 blob 92ab88f2a8f795832411c59d108c3abe67d30f6d\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift",
+          "expected": "100644 blob 208138d28b0316a944fc67a3d1e25cd4afe1a0d3\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift",
+          "actual": "100644 blob 208138d28b0316a944fc67a3d1e25cd4afe1a0d3\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+          "expected": "100644 blob 3bcdab805ed5da3219554ad126b73d308505795c\tAnytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+          "actual": "100644 blob 3bcdab805ed5da3219554ad126b73d308505795c\tAnytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+          "expected": "100644 blob e5346f8d3637ff93981ccb6397f25b4ea0d2236c\tAnytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+          "actual": "100644 blob e5346f8d3637ff93981ccb6397f25b4ea0d2236c\tAnytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+          "expected": "100644 blob 500e7748a135859c44372037e22c4043a0860480\tAnytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+          "actual": "100644 blob 500e7748a135859c44372037e22c4043a0860480\tAnytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+          "expected": "100644 blob 5a131df466cd4b4a1910ebad2087bf769fa2983b\tAnytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+          "actual": "100644 blob 5a131df466cd4b4a1910ebad2087bf769fa2983b\tAnytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+          "expected": "100644 blob 4875ad8daac67140740b9009fae00a65c62f1cd9\tAnytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+          "actual": "100644 blob 4875ad8daac67140740b9009fae00a65c62f1cd9\tAnytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+          "expected": "100644 blob eb5bab72213b01a3357584256e3e514cbc2e7794\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+          "actual": "100644 blob eb5bab72213b01a3357584256e3e514cbc2e7794\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+          "expected": "100644 blob 368dc334a6ba5db110135117120d76b2bc93abfa\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+          "actual": "100644 blob 368dc334a6ba5db110135117120d76b2bc93abfa\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+          "expected": "100644 blob 248097149da5b2639549ad196d593ff90a5450c1\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+          "actual": "100644 blob 248097149da5b2639549ad196d593ff90a5450c1\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Anytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+          "expected": "100644 blob 20fcdcac6496867ee5259d488e9932673ebff78c\tAnytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+          "actual": "100644 blob 20fcdcac6496867ee5259d488e9932673ebff78c\tAnytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Anytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+          "expected": "100644 blob fa4ee7f978b7e007a4b4937db1231b55a1867f57\tAnytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+          "actual": "100644 blob fa4ee7f978b7e007a4b4937db1231b55a1867f57\tAnytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md",
+          "expected": "100644 blob 3d0c4e4346075b009e7c02718fd16e9d173fbea3\tModules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md",
+          "actual": "100644 blob 3d0c4e4346075b009e7c02718fd16e9d173fbea3\tModules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaAnyHanlin/Package.swift",
+          "expected": "100644 blob f730af781f3af5117fd1902fabc6b597d8a15c10\tModules/PinkhaAnyHanlin/Package.swift",
+          "actual": "100644 blob f730af781f3af5117fd1902fabc6b597d8a15c10\tModules/PinkhaAnyHanlin/Package.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+          "expected": "100644 blob f2edd9df6d93554d04fc350be5b586b184b03492\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+          "actual": "100644 blob f2edd9df6d93554d04fc350be5b586b184b03492\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift",
+          "expected": "100644 blob 88add30206beb77eda09681f7cdc50b5ad9aea97\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift",
+          "actual": "100644 blob 88add30206beb77eda09681f7cdc50b5ad9aea97\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift",
+          "expected": "100644 blob 467ec01f9700f15b215928440c401b21772f1441\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift",
+          "actual": "100644 blob 467ec01f9700f15b215928440c401b21772f1441\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift",
+          "expected": "100644 blob 70c0ed773de36595fe1a31f5813e9644e006f5ae\tModules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift",
+          "actual": "100644 blob 70c0ed773de36595fe1a31f5813e9644e006f5ae\tModules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaKit/SEFARIA_SEARCH_20261202.md",
+          "expected": "100644 blob cfbda01780126ed563cd763376a16b5f31186775\tModules/PinkhaKit/SEFARIA_SEARCH_20261202.md",
+          "actual": "100644 blob cfbda01780126ed563cd763376a16b5f31186775\tModules/PinkhaKit/SEFARIA_SEARCH_20261202.md",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaKit/SEFARIA_SEARCH_SOURCE_INVENTORY.json",
+          "expected": "100644 blob 0fc38ca2613136506ac0f37d95363475be414e33\tModules/PinkhaKit/SEFARIA_SEARCH_SOURCE_INVENTORY.json",
+          "actual": "100644 blob 0fc38ca2613136506ac0f37d95363475be414e33\tModules/PinkhaKit/SEFARIA_SEARCH_SOURCE_INVENTORY.json",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaKit/SHARED_SEARCH_ADOPTION.md",
+          "expected": "100644 blob 28122d91f6069e6bf5a8debaaccdcb3a391069ee\tModules/PinkhaKit/SHARED_SEARCH_ADOPTION.md",
+          "actual": "100644 blob 28122d91f6069e6bf5a8debaaccdcb3a391069ee\tModules/PinkhaKit/SHARED_SEARCH_ADOPTION.md",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaClient.swift",
+          "expected": "100644 blob 645198610a8acc30f2fababe7062f10db2b0fa3f\tModules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaClient.swift",
+          "actual": "100644 blob 645198610a8acc30f2fababe7062f10db2b0fa3f\tModules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaClient.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaSearchProvider.swift",
+          "expected": "100644 blob 7ec329aacfeee0ace5e070b382e8baff5a53f229\tModules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaSearchProvider.swift",
+          "actual": "100644 blob 7ec329aacfeee0ace5e070b382e8baff5a53f229\tModules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaSearchProvider.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaTextProvider.swift",
+          "expected": "100644 blob 1f9c93f6e2b348d241fabeb1222678760091459f\tModules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaTextProvider.swift",
+          "actual": "100644 blob 1f9c93f6e2b348d241fabeb1222678760091459f\tModules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaTextProvider.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahInspectorRepositoryFactory.swift",
+          "expected": "100644 blob f6aa02c2013823c5c82a85e3317377dd456b6523\tModules/PinkhaKit/Sources/PinkhaKit/Torah/TorahInspectorRepositoryFactory.swift",
+          "actual": "100644 blob f6aa02c2013823c5c82a85e3317377dd456b6523\tModules/PinkhaKit/Sources/PinkhaKit/Torah/TorahInspectorRepositoryFactory.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift",
+          "expected": "100644 blob fa325c4164232be80a00bf02729b042cd20a3fee\tModules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift",
+          "actual": "100644 blob fa325c4164232be80a00bf02729b042cd20a3fee\tModules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift",
+          "expected": "100644 blob 9fb255fb7b68dd0cb553d1cbe7eef7418a88e4c0\tModules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift",
+          "actual": "100644 blob 9fb255fb7b68dd0cb553d1cbe7eef7418a88e4c0\tModules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift",
+          "expected": "100644 blob ae2e1e34373b1ee0225d1b1c0a0b5a1dd39fde6a\tModules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift",
+          "actual": "100644 blob ae2e1e34373b1ee0225d1b1c0a0b5a1dd39fde6a\tModules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaSearchProviderTests.swift",
+          "expected": "100644 blob 8409106221541902aeca44df65f65793afb5e806\tModules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaSearchProviderTests.swift",
+          "actual": "100644 blob 8409106221541902aeca44df65f65793afb5e806\tModules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaSearchProviderTests.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift",
+          "expected": "100644 blob 0bffe3aa17e0304c87f9a448758ebe7cf1297481\tModules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift",
+          "actual": "100644 blob 0bffe3aa17e0304c87f9a448758ebe7cf1297481\tModules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SefariaSharedSearchRegistrationTests.swift",
+          "expected": "100644 blob 632cdb49c01ce4d1b8abbb6adc1f71e94a98a3c6\tModules/PinkhaKit/Tests/PinkhaSharedTorahTests/SefariaSharedSearchRegistrationTests.swift",
+          "actual": "100644 blob 632cdb49c01ce4d1b8abbb6adc1f71e94a98a3c6\tModules/PinkhaKit/Tests/PinkhaSharedTorahTests/SefariaSharedSearchRegistrationTests.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+          "expected": "100644 blob c23aa84b1c7bcbe7e5a2a7f86c80a69f33c5591c\tModules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+          "actual": "100644 blob c23aa84b1c7bcbe7e5a2a7f86c80a69f33c5591c\tModules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "docs/pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md",
+          "expected": "100644 blob 5a8bab5ac2ee470722497f0f19cc53832752b5b3\tdocs/pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md",
+          "actual": "100644 blob 5a8bab5ac2ee470722497f0f19cc53832752b5b3\tdocs/pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "docs/pro02/DURABLE_NOTE_SOURCE_INVENTORY.json",
+          "expected": "100644 blob a20bf0dfac87f46c34f0bd1180c893e8c94f4233\tdocs/pro02/DURABLE_NOTE_SOURCE_INVENTORY.json",
+          "actual": "100644 blob a20bf0dfac87f46c34f0bd1180c893e8c94f4233\tdocs/pro02/DURABLE_NOTE_SOURCE_INVENTORY.json",
+          "same": true
+        },
+        {
+          "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "path": "docs/pro02/P2_SOURCE_CANDIDATE_20261202.md",
+          "expected": "100644 blob fe14e82834b6430daab205ea4e111db856e366a8\tdocs/pro02/P2_SOURCE_CANDIDATE_20261202.md",
+          "actual": "100644 blob fe14e82834b6430daab205ea4e111db856e366a8\tdocs/pro02/P2_SOURCE_CANDIDATE_20261202.md",
+          "same": true
+        }
+      ],
+      "allOriginalBlobsPreserved": true
+    },
+    "localContract_publicAggregate": {
+      "base": "b4e913992a24a5874a85631fa8912807019e3ad7",
+      "left": "8e29e812bda065ee87548448b9c27e518bd13344",
+      "right": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "leftChangedPaths": [
+        "Anytype.xcodeproj/project.pbxproj",
+        "Anytype/Anytype.entitlements",
+        "Anytype/AnytypeDebug.entitlements",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinChatPresentation.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+        "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageContext.swift",
+        "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHanlinEmbedding.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahSharedSources.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+        "Anytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+        "Anytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+        "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+        "Config/Signing/AnytypeOwner.entitlements",
+        "Config/Signing/AnytypeOwnerRelease.entitlements",
+        "Modules/PinkhaAnyHanlin/ORIGINAL_HOST_HANDOFF.md",
+        "Modules/PinkhaAnyHanlin/PRO02_OWNER_HANDOFF.md",
+        "Modules/PinkhaAnyHanlin/Package.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinHost.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostAdapter.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostRouter.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinReadRace.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinTorahInstallation.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/AnyHanlinPresentation.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatPresentation.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatView.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinConversationPersistence.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinEmbeddedChat.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinEmbeddedMount.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinPresentationHost.swift",
+        "Modules/PinkhaAnyHanlin/TORAH_TOOLS_INTEGRATION.md",
+        "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinEmbeddedMountTests.swift",
+        "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinTorahRoutingTests.swift",
+        "Modules/PinkhaAnyHost/Package.resolved",
+        "Modules/PinkhaAnyNative/Package.swift",
+        "Modules/PinkhaAnyUI/Package.swift",
+        "Modules/PinkhaKit/Package.swift",
+        "Modules/PinkhaKit/SHARED_TORAH.md",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/AnytypeTorahWorkspace.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahProviderRegistry.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedCorpusProvider.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedSourceVerifier.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift",
+        "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahInspectorRepositoryBridgeTests.swift",
+        "Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SharedSourceCompositionTests.swift",
+        "Modules/PinkhaTorahPresentation/AI_INTEGRATION.md",
+        "Modules/PinkhaTorahPresentation/Package.swift",
+        "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorAIHost.swift",
+        "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+        "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahSourcesSearchPresenter.swift",
+        "Modules/PinkhaTorahPresentation/Tests/PinkhaTorahPresentationTests/SharedProviderSelectionTests.swift",
+        "Modules/UnifiedDocumentsSDK/Package.resolved",
+        "Tools/Hanlin/APPLICATION_INTEGRITY.md",
+        "Tools/Hanlin/application-source.json",
+        "Tools/Hanlin/application_source.py",
+        "Tools/Hanlin/test_application_source_integrity.py",
+        "docs/pro02/ORIGINAL_BRIDGE_SCENES.md"
+      ],
+      "rightChangedPaths": [
+        "Anytype.xcodeproj/project.pbxproj",
+        "Anytype/Anytype.entitlements",
+        "Anytype/AnytypeDebug.entitlements",
+        "Anytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift",
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinChatPresentation.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+        "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageContext.swift",
+        "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHanlinEmbedding.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahSharedSources.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+        "Anytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+        "Anytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+        "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+        "Config/Signing/AnytypeOwner.entitlements",
+        "Config/Signing/AnytypeOwnerRelease.entitlements",
+        "Modules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md",
+        "Modules/PinkhaAnyHanlin/ORIGINAL_HOST_HANDOFF.md",
+        "Modules/PinkhaAnyHanlin/PRO02_OWNER_HANDOFF.md",
+        "Modules/PinkhaAnyHanlin/Package.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinHost.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostAdapter.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostRouter.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinReadRace.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinTorahInstallation.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/AnyHanlinPresentation.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatPresentation.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatView.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinConversationPersistence.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinEmbeddedChat.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinEmbeddedMount.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinPresentationHost.swift",
+        "Modules/PinkhaAnyHanlin/TORAH_TOOLS_INTEGRATION.md",
+        "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinEmbeddedMountTests.swift",
+        "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift",
+        "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinTorahRoutingTests.swift",
+        "Modules/PinkhaAnyHost/Package.resolved",
+        "Modules/PinkhaAnyNative/Package.swift",
+        "Modules/PinkhaAnyUI/Package.swift",
+        "Modules/PinkhaKit/Package.swift",
+        "Modules/PinkhaKit/SEFARIA_SEARCH_20261202.md",
+        "Modules/PinkhaKit/SEFARIA_SEARCH_SOURCE_INVENTORY.json",
+        "Modules/PinkhaKit/SHARED_SEARCH_ADOPTION.md",
+        "Modules/PinkhaKit/SHARED_TORAH.md",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/AnytypeTorahWorkspace.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaClient.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaSearchProvider.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaTextProvider.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahInspectorRepositoryFactory.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahProviderRegistry.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedCorpusProvider.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedSourceVerifier.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift",
+        "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaSearchProviderTests.swift",
+        "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahInspectorRepositoryBridgeTests.swift",
+        "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift",
+        "Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SefariaSharedSearchRegistrationTests.swift",
+        "Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SharedSourceCompositionTests.swift",
+        "Modules/PinkhaTorahPresentation/AI_INTEGRATION.md",
+        "Modules/PinkhaTorahPresentation/Package.swift",
+        "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorAIHost.swift",
+        "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+        "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahSourcesSearchPresenter.swift",
+        "Modules/PinkhaTorahPresentation/Tests/PinkhaTorahPresentationTests/SharedProviderSelectionTests.swift",
+        "Modules/UnifiedDocumentsSDK/Package.resolved",
+        "docs/pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md",
+        "docs/pro02/DURABLE_NOTE_SOURCE_INVENTORY.json",
+        "docs/pro02/ORIGINAL_BRIDGE_SCENES.md",
+        "docs/pro02/P2_SOURCE_CANDIDATE_20261202.md"
+      ],
+      "overlap": [
+        "Anytype.xcodeproj/project.pbxproj",
+        "Anytype/Anytype.entitlements",
+        "Anytype/AnytypeDebug.entitlements",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinChatPresentation.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+        "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageContext.swift",
+        "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHanlinEmbedding.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahSharedSources.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+        "Anytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+        "Anytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+        "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+        "Config/Signing/AnytypeOwner.entitlements",
+        "Config/Signing/AnytypeOwnerRelease.entitlements",
+        "Modules/PinkhaAnyHanlin/ORIGINAL_HOST_HANDOFF.md",
+        "Modules/PinkhaAnyHanlin/PRO02_OWNER_HANDOFF.md",
+        "Modules/PinkhaAnyHanlin/Package.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinHost.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostAdapter.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostRouter.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinReadRace.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinTorahInstallation.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/AnyHanlinPresentation.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatPresentation.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatView.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinConversationPersistence.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinEmbeddedChat.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinEmbeddedMount.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinPresentationHost.swift",
+        "Modules/PinkhaAnyHanlin/TORAH_TOOLS_INTEGRATION.md",
+        "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinEmbeddedMountTests.swift",
+        "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinTorahRoutingTests.swift",
+        "Modules/PinkhaAnyHost/Package.resolved",
+        "Modules/PinkhaAnyNative/Package.swift",
+        "Modules/PinkhaAnyUI/Package.swift",
+        "Modules/PinkhaKit/Package.swift",
+        "Modules/PinkhaKit/SHARED_TORAH.md",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/AnytypeTorahWorkspace.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahProviderRegistry.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedCorpusProvider.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedSourceVerifier.swift",
+        "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift",
+        "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahInspectorRepositoryBridgeTests.swift",
+        "Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SharedSourceCompositionTests.swift",
+        "Modules/PinkhaTorahPresentation/AI_INTEGRATION.md",
+        "Modules/PinkhaTorahPresentation/Package.swift",
+        "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorAIHost.swift",
+        "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+        "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahSourcesSearchPresenter.swift",
+        "Modules/PinkhaTorahPresentation/Tests/PinkhaTorahPresentationTests/SharedProviderSelectionTests.swift",
+        "Modules/UnifiedDocumentsSDK/Package.resolved",
+        "docs/pro02/ORIGINAL_BRIDGE_SCENES.md"
+      ],
+      "exit": 1,
+      "tree": "93727dfb361b0e9d2e855fec0c7839a0bd3537a6",
+      "stdout": "93727dfb361b0e9d2e855fec0c7839a0bd3537a6\n100644 5eb8d83984b9e32037fc0ad9faa3476c7d4a5a40 1\tAnytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift\n100644 6ef29357ceb90b4834225820df7037f133473791 2\tAnytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift\n100644 3bcdab805ed5da3219554ad126b73d308505795c 3\tAnytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift\n100644 185bdd1cec0418464cdee1ec4959774fc72b3eb1 1\tAnytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift\n100644 1a214b140d9c3ed4468673d49e2f3f34aa04d226 2\tAnytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift\n100644 e5346f8d3637ff93981ccb6397f25b4ea0d2236c 3\tAnytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift\n100644 cb77c90a4aeee72a8927cfe8d8d6e117734628a9 1\tAnytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift\n100644 34e95fdb6c5e9b98dccfa42077696341ce4250d9 2\tAnytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift\n100644 5a131df466cd4b4a1910ebad2087bf769fa2983b 3\tAnytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift\n100644 a7d778a5827efd573800f96e14fdc60fd58b5fc7 1\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift\n100644 6a9aae0f6ea47aeb5711a50a1532604689432583 2\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift\n100644 eb5bab72213b01a3357584256e3e514cbc2e7794 3\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift\n100644 c198aadaebb5b430390cf08ce63bbd284d4b9943 2\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift\n100644 368dc334a6ba5db110135117120d76b2bc93abfa 3\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift\n100644 640bf7e0074d4db3e7a3cb6bc2c3af41a09b5ca7 1\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift\n100644 fdfb8fc43740d7a89a9b6c96b9b0c49e5f2b2ec0 2\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift\n100644 248097149da5b2639549ad196d593ff90a5450c1 3\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift\n100644 a33fb6ac29c8c5421e7491d11b23053d49359440 1\tAnytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift\n100644 11d5a73c6dafc83b2cb12f3f84b9fe503b28f774 2\tAnytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift\n100644 20fcdcac6496867ee5259d488e9932673ebff78c 3\tAnytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift\n100644 598cd292a45d786c6138ccd4c4a7ddbf23f7f37d 1\tAnytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift\n100644 86b6b7714e52cfd47d54c9a11283db9bf7723e7e 2\tAnytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift\n100644 fa4ee7f978b7e007a4b4937db1231b55a1867f57 3\tAnytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift\n100644 3f185a21e51123cdadb9ed023b3ec7b1e78150a5 1\tModules/PinkhaAnyHanlin/Package.swift\n100644 45fb0893d376a0b633d4871055a0567fd4c61b72 2\tModules/PinkhaAnyHanlin/Package.swift\n100644 f730af781f3af5117fd1902fabc6b597d8a15c10 3\tModules/PinkhaAnyHanlin/Package.swift\n100644 ef9095bceef64e25432882a037bfa599c975b58c 2\tModules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift\n100644 9fb255fb7b68dd0cb553d1cbe7eef7418a88e4c0 3\tModules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift\n100644 bc5167c3ed99d79f534c3af4af0bf83b55a650e3 2\tModules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift\n100644 ae2e1e34373b1ee0225d1b1c0a0b5a1dd39fde6a 3\tModules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift\n\nAuto-merging Anytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift\nCONFLICT (content): Merge conflict in Anytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift\nAuto-merging Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift\nCONFLICT (content): Merge conflict in Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift\nAuto-merging Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift\nCONFLICT (content): Merge conflict in Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift\nAuto-merging Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift\nCONFLICT (content): Merge conflict in Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift\nAuto-merging Anytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift\nCONFLICT (add/add): Merge conflict in Anytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift\nAuto-merging Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift\nCONFLICT (content): Merge conflict in Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift\nAuto-merging Anytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift\nCONFLICT (content): Merge conflict in Anytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift\nAuto-merging Anytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift\nCONFLICT (content): Merge conflict in Anytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift\nAuto-merging Modules/PinkhaAnyHanlin/Package.swift\nCONFLICT (content): Merge conflict in Modules/PinkhaAnyHanlin/Package.swift\nAuto-merging Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift\nCONFLICT (add/add): Merge conflict in Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift\nAuto-merging Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift\nCONFLICT (add/add): Merge conflict in Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift\nAuto-merging Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift\n",
+      "stderr": ""
+    }
+  },
+  "workflowSubtreeIdentity": {
+    "contract": "57e0cb562e646a8fd803513e401e01cb784bec00",
+    "contractPublic": "57e0cb562e646a8fd803513e401e01cb784bec00",
+    "foreground": "57e0cb562e646a8fd803513e401e01cb784bec00",
+    "sourceCandidate": "57e0cb562e646a8fd803513e401e01cb784bec00",
+    "sourceCandidatePublic": "57e0cb562e646a8fd803513e401e01cb784bec00"
+  },
+  "workflowSubtreesAllEqual": true,
+  "prospectiveBranch": "pro03/pinkha-integrated-20261202",
+  "workflowParseErrors": [],
+  "workflowRows": [
+    {
+      "path": ".github/workflows/automerge.yaml",
+      "sha256": "3b493b9867514ff2531afeaa00e3cfd29f5d919080edcb3ed09192818ed60058",
+      "events": [
+        "pull_request_target"
+      ],
+      "runners": [
+        "ubuntu-latest"
+      ]
+    },
+    {
+      "path": ".github/workflows/branch_build.yaml",
+      "sha256": "7f83c1c969cd177f1c7286b4f8ba05a16fd709a51ebecfd5a4bf4a1d6b1c3245",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "macos-26"
+      ]
+    },
+    {
+      "path": ".github/workflows/cla.yml",
+      "sha256": "976e548a3c60142b0d949185f39b05c41960161dfbd88c1e07c66a80fc429b8a",
+      "events": [
+        "issue_comment",
+        "pull_request_target"
+      ],
+      "runners": []
+    },
+    {
+      "path": ".github/workflows/claude-code-review.yml",
+      "sha256": "f8ef06d82b175775663019a337d91935375d1ef94a5b9a0fcd8383bf07131804",
+      "events": [
+        "pull_request"
+      ],
+      "runners": [
+        "ubuntu-latest"
+      ]
+    },
+    {
+      "path": ".github/workflows/claude.yml",
+      "sha256": "9f9e3d0ecc50006c07a827dbcc40e285077bb2ac8ff6ba041db0a6535255d6f9",
+      "events": [
+        "issue_comment",
+        "pull_request_review_comment",
+        "issues",
+        "pull_request_review"
+      ],
+      "runners": [
+        "ubuntu-latest"
+      ]
+    },
+    {
+      "path": ".github/workflows/dev_build.yaml",
+      "sha256": "8f4c7f5d4e4877418d5c1de28adedfe2edc47b49908e67dc8f49f18076a3663b",
+      "events": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "macos-26"
+      ]
+    },
+    {
+      "path": ".github/workflows/generator_checks.yaml",
+      "sha256": "e0e6869eaaf10609db623d2acf1429956a942115329f35e22e21c22dad2366a4",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "macos-26"
+      ]
+    },
+    {
+      "path": ".github/workflows/ipa.yaml",
+      "sha256": "78f6277a36b17bf5210ce0228bdc7c4a93a33263dc6d288fd7d022bd12fa22a4",
+      "events": [
+        "workflow_dispatch",
+        "repository_dispatch"
+      ],
+      "runners": [
+        "macos-26"
+      ]
+    },
+    {
+      "path": ".github/workflows/license-checks.yml",
+      "sha256": "25587c37dd532e6c0ddea4d61f1b0b108bdd674f9e5b0545739f9d52adb39871",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "macos-26"
+      ]
+    },
+    {
+      "path": ".github/workflows/link_issue_to_release.yaml",
+      "sha256": "2d212c5c31e7d67764234086d22696d43dd94962b72a9aa6ecf6241c8e1c9690",
+      "events": [
+        "pull_request"
+      ],
+      "runners": [
+        "ubuntu-latest"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-any-engine-port.yml",
+      "sha256": "92f344e6284654eb744c3f84cd70355067e04639dfa712f3c14d7cd43787d86b",
+      "events": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "xcode-27"
+      ],
+      "pushFilters": {
+        "branches": [
+          "codex/any-engine-port-20261119"
+        ],
+        "paths": [
+          "Modules/PinkhaAnyEngine/**",
+          "Modules/PinkhaAnyIntegration/**",
+          "Modules/PinkhaAnyRuntime/**",
+          "Modules/PinkhaAnyHost/**",
+          "Modules/PinkhaAnyHanlin/**",
+          "Modules/PinkhaAnyNative/**",
+          "NativeApp/**",
+          "Modules/PinkhaAnyUI/**",
+          "Modules/PinkhaTorahPresentation/**",
+          "Anytype/Sources/Pinkha/**",
+          "AnyTypeTests/Pinkha/**",
+          "docs/any-engine-port/SOURCE_REFACTOR_MAP.json",
+          "Modules/PinkhaKit/**",
+          "Tools/AnyEnginePort/**",
+          "Tools/AnyEngineValidation/**",
+          ".github/workflows/pinkha-any-engine-port.yml"
+        ]
+      },
+      "prospectiveBranchMatches": false
+    },
+    {
+      "path": ".github/workflows/pinkha-any-native-ui-original-products.yml",
+      "sha256": "1237ab248bba792e361ca606aa6077f8d8dff427a0b6430dc50b9e892af67a56",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-any-native-ui-runner-continuation.yml",
+      "sha256": "be8af38cb623a2802ba490154e021c639c0199262f1d27ace2719d07b4446eb8",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-any-native-ui-transition-candidate.yml",
+      "sha256": "45f4d2f875042d41fc7f20d2ac6e9c04ddcd7ef915f387222c9b98e8a43f7b39",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-application-build.yml",
+      "sha256": "790cf4408d80c27243114f8a59c6c7b72eaa259c74e0b71ebc56d212e542ef51",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-application-resolution.yml",
+      "sha256": "af43d140ff84e1ecec40006444f282e9f8f1c29a539ee073ba7b35d5c9384a72",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-authorized-operation-read-packages.yml",
+      "sha256": "d8e42a53d21ad48e22e0bf1260c9af8bfc5fdaac1389a14f1bd365421e8d03c4",
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-coherent-heart-apple.yml",
+      "sha256": "877616dd330096125b07ed95a212b8ecad9f6d480135b5a2106a73aed9c33170",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "['self-hosted', 'macOS', 'ARM64', 'pinkha-scaleway-mac']"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-coherent-heart-native.yml",
+      "sha256": "d74fdb56ea980ac513f2affdd207648cfa07a41922c85795bae56413abeb8a3c",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-coherent-heart-peers.yml",
+      "sha256": "745abdfe84d108ecb164c357d42de17dec5e1bf11f639015557d5bce09f0bafa",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-coherent-original-products.yml",
+      "sha256": "7f22a40884d7ac96136446581d319722daf3b3afba0ad8f84f0a1ad5bd48f34c",
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-current-any-swift-acceptance.yml",
+      "sha256": "80162807deac10f7b77870056fce99c6e70ae572e75d9c6904c20d998dbab0fc",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-current-heart-native.yml",
+      "sha256": "1fa96b621edc329d8659cb14100c78a54d3951ecd868ccc4fce105403fe262b0",
+      "events": [
+        "push"
+      ],
+      "runners": [
+        "xcode-27"
+      ],
+      "pushFilters": {
+        "branches": [
+          "codex/chatgpt-wave15-final-20261125"
+        ],
+        "paths": [
+          "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/request.json"
+        ]
+      },
+      "prospectiveBranchMatches": false
+    },
+    {
+      "path": ".github/workflows/pinkha-current-native-build.yml",
+      "sha256": "fdb33eaf719fe7219390bc9abbb89e337bb18e48146b6b8f10e008370cf32417",
+      "events": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "xcode-27"
+      ],
+      "pushFilters": {
+        "branches": [
+          "codex/chatgpt-wave15-final-20261125"
+        ],
+        "paths": [
+          "Tools/PinkhaHostedAcceptance/request.json"
+        ]
+      },
+      "prospectiveBranchMatches": false
+    },
+    {
+      "path": ".github/workflows/pinkha-current-native-ui-failed.yml",
+      "sha256": "b7a8945abffda5dc9297820d237156487ed837b30fd122f470655f2b60183a53",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "['self-hosted', 'macOS', 'ARM64', 'pinkha-scaleway-mac']"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-current-original-swift.yml",
+      "sha256": "10ef3816b629c132fd6fb7263712740e05e7d4d8f8d93a1b8b8b698328bccccc",
+      "events": [
+        "push"
+      ],
+      "runners": [
+        "xcode-27"
+      ],
+      "pushFilters": {
+        "branches": [
+          "codex/chatgpt-wave15-final-20261125"
+        ],
+        "paths": [
+          "Tools/AnyEngineValidation/w3_current_swift_generation_hosted_20261129/request.json"
+        ]
+      },
+      "prospectiveBranchMatches": false
+    },
+    {
+      "path": ".github/workflows/pinkha-current-page154-mounted.yml",
+      "sha256": "84fe1dfee001dc4c1d8ca63c9e1ade4fe9750607ef53dac67ed65dc1904609a6",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "['self-hosted', 'macOS', 'ARM64', 'pinkha-scaleway-mac']"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-current-release-return-rtl.yml",
+      "sha256": "4b4f4927cb2655ace54f58663132d148d012ad3b1924954d37fcd5ac37376d1c",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "['self-hosted', 'macOS', 'ARM64', 'pinkha-scaleway-mac']"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-fast-ci.yml",
+      "sha256": "b62ffc3c8ad97623b31b60b522e771041f3a767aad0085e488685eacdfefd02b",
+      "events": [
+        "push"
+      ],
+      "runners": [
+        "xcode-27"
+      ],
+      "pushFilters": {
+        "branches": [
+          "pinkha/torah-associations-native-ux-persistence-localization-2026-10-20"
+        ]
+      },
+      "prospectiveBranchMatches": false
+    },
+    {
+      "path": ".github/workflows/pinkha-full-acceptance.yml",
+      "sha256": "ac606c80f06b21d020df6484654a42f23650a82c167a448b930e4b918a1c101f",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-hanlin-journal-probe.yml",
+      "sha256": "b4513c01b64ddf83a2742d93e3b33fc98962e34886c4618f960e86499184fa43",
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-heart-authorized-read-ios.yml",
+      "sha256": "75bdca8022e4220ea10b33a4deae6eb37606aaefd18724eeb34168c08a339f22",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-heart-authorized-read-runtime.yml",
+      "sha256": "2f963fdcb6bc3336761f61342989c55b4eae09cc437b24f3e2c69270257d4421",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-heart-dependencies.yml",
+      "sha256": "c62b20d8e85d7eaa03fc4054987be3c5702b42e9c68abe5970b2fed27d68aefd",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-heart-runtime.yml",
+      "sha256": "9e4446ef5efc8278cbaab71e7b1fe8ba224dcf0d6cb80c5ab4cfc7e41b95aca8",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-ipa-only.yml",
+      "sha256": "8927bbcd88c8a7a3c464219b11c1588bde4d370d98383bc3f664786ef8baa363",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-loaded-account-arm64-compiler.yml",
+      "sha256": "d21711d98031fb8a2ef585e81bed98c9c3bb5acc3f8388d2f84046c718fd6f64",
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "ubuntu-24.04-arm"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-loaded-account-arm64-native.yml",
+      "sha256": "815fe86ba69428a16e9b57dec32f4248d385abade4f65b10ababfd97d1ba5771",
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "ubuntu-24.04-arm"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-native-derived.yml",
+      "sha256": "3d0403c6ddfbef60ce8e71240d7dff2c7e1eb78692fa924ad8eaa4dbcf74406d",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "macos-15-intel"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-native-diagnostics.yml",
+      "sha256": "0e8be732729549324eabcb83865150a03b34191779d2bc07e62c59efc40ac134",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-native-fast-ipa.yml",
+      "sha256": "6ba2671c58e823de1ddbd930da5a4c44f5033906477055e1c2440ee46a446448",
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-native-ipa-fast.yml",
+      "sha256": "d71ba82f190db8160e9b7431cafaacd08fa23ed3e9e2cad0c417e458f4da3598",
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "macos-15-intel"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-owned-simulator-inventory-diagnostic.yml",
+      "sha256": "d30fe8e4011225763cab8dc72906f717dc38c85a97a4118f0eafb0754aace405",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-prepared-inline-file-apple.yml",
+      "sha256": "b08251afb32de31ee8c2a5903c0ddb4f4587c527da45edc7a2b7f60d66331d70",
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-prepared-migration-apple.yml",
+      "sha256": "67afae3001c7760905182855be82920be9ea4fce6cd4e938c268676106a693b1",
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-related-read-authority.yml",
+      "sha256": "ebab908f3648c34281f0eb965c80020576848260c6b4904fafcc568ae7aba0b1",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-sdk06-basename-probe.yml",
+      "sha256": "084142af3a6c38cf227e87a2952146931b65e63e1a47f4f8488930d06a22d5d2",
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-sdk06-enumeration-probe.yml",
+      "sha256": "012a41cdd9737b67061a794d1489001782d3744a20b636e23b6dda9a29514a80",
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-sdk06-original-native-continuation.yml",
+      "sha256": "c402856366ae1ca1fcbe74717a53d4e4fd5b95d6b99f760ba5cef23640d0821a",
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "['self-hosted', 'macOS', 'ARM64', 'pinkha-scaleway-mac']"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-sdk06-projected-components.yml",
+      "sha256": "54a2cf8b9f34df088e06b11b0946672f5d0519f3c5a6132adf291f1c8c601ba0",
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "['self-hosted', 'macOS', 'ARM64', 'pinkha-scaleway-mac']"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-sdk06-qualified-continuation.yml",
+      "sha256": "d79c9eb43ad11d494985f310b241fb9a7bed555e5f8182523f2fd5194e2f770c",
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-sdk06-tagged-continuation.yml",
+      "sha256": "bb1d5c97f981a962f75a34b927160b7ff171f7ba23ef597180f01e6d3249cf33",
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-sdk06-tests.yml",
+      "sha256": "7e32182ea3edd5531b9208e262cbf20be183f3fa74438ac05d2ebeff8d325377",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-semantic-anchor-native.yml",
+      "sha256": "5368370694b872ecb33c9754a71b234613fd9655c0c56e3512cc72a47ae7aa29",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-semantic-page-apple-consumer.yml",
+      "sha256": "adb9a45eff69664bbb97a511fc88923b3067da6296a27aeb0681cb8bd6443b21",
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-semantic-page-apple-mounted.yml",
+      "sha256": "f57059d980542845ca44e4019064550147186e48a78196b61390c9e10b1f6b42",
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-semantic-page-apple-runtime.yml",
+      "sha256": "ca28404ac1a5a5fca7edbc0eafabfacd4ccc9fbdf710842bfc049b141e2ec4f6",
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-semantic-page-startup-warning.yml",
+      "sha256": "035b3fb1ca27fff1efba846dabe38aaf0757547d6a0a4be0f8ebb84f1cbe823f",
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-simulator-ui27.yml",
+      "sha256": "b731b3eb700ace7fd0c13e2a35622c99314f156b6c36e1e11168e34b60e3d97a",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "${{ fromJSON((inputs.acceptance_lane == 'coherent-heart-release' || (inputs.acceptance_lane == 'hanlin-selection' && github.ref_name == 'codex/anytype-miniapps-bridge-20261123')) && '[\"self-hosted\", \"macOS\", \"ARM64\", \"pinkha-scaleway-mac\"]' || '[\"xcode-27\"]') }}"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t2-account-lifecycle.yml",
+      "sha256": "23bd6e3a2aee116ca15137af594f5e0e68058b6bcc1a90ebb610fcc90707e917",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t2-account-rpc.yml",
+      "sha256": "8151a47204288fe5445b2f17f19d015d30ae343499f7cbf83b1e5b5da0bf64b5",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t2-native-clients.yml",
+      "sha256": "21610d7f45683d7c5ae62502816df90c79b152c17a363cb1d17c5b7a3b491b25",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t2-native-operations.yml",
+      "sha256": "469c5e659df2c05c9a0aabdeb21aa6f9b0293cca9573cdc907c20c51cde03598",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t2-native-rpc.yml",
+      "sha256": "fde74e2996045832c95f0f4ba18ebee5b1b66af6aece6ab4de9bdc2733b68a61",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t2-rpc-lifecycle-races.yml",
+      "sha256": "4f0190779b892c2e1c030cf0b61c8ee9c42ddc1efeafd4a375c196f90b89ef77",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t2-rpc-space-close.yml",
+      "sha256": "46a595cb97d8fe6a1e032cace5233319353449add236c05259695c468fe320d1",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-account-pairs.yml",
+      "sha256": "f1b8a8667990d16ae1b8c73fe607b973903c7011e64a9109d4021582354eb76e",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-apple-pair.yml",
+      "sha256": "6589fca110ca6d3f51551eb4a1fb52929a3b1a9c607982dbca29af5e36b65e6c",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-attachment-runtime.yml",
+      "sha256": "7a8d131cc307925def9d07cf444c07ef93fd4d788685b39846e9ec8993bad617",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-compatibility-pairs.yml",
+      "sha256": "63aa8906c2500b9565dec9414764deaa79f4eb31cb5f45afcd42bfeb974b9a98",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-corrected-ui.yml",
+      "sha256": "a10b6946776d423d500f95330510a2c87f3ab2ddbff1ec009d7e95710e4f2cdf",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-coverage-proof.yml",
+      "sha256": "48c9780a78c199c1eed095ef533e3a032f5dddff02a3fcb67912d26fc740194e",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-native-attachment.yml",
+      "sha256": "27d0fce19120bb711b2941af2cb8a4d512f7e77dc54ad612929de467932f5834",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-native-pagination.yml",
+      "sha256": "2b86714c87e3aac3a109cb103f14961b264ea7148e87df0c31afb8099e4978e2",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-r05-alias.yml",
+      "sha256": "7cf9f4dd98dd06342615129ef19222b51831ea485fe988eb85b3426f9a9a0a16",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-r15-runtime.yml",
+      "sha256": "b32cb247bea87341a49057f008c60e84a667103a9bfc8d5f8ce54adf7d01609a",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-signed-revocation.yml",
+      "sha256": "c8b04698c10ed28bcda692eec93675ddd789daac6dad2512d20c079597457377",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-tests.yaml",
+      "sha256": "b6c01fb97a82dc61868aa1de91e453fe674638aa553b7b1e7e8b8f9f579083af",
+      "events": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "macos-26"
+      ],
+      "pushFilters": {
+        "branches": [
+          "pinkha/*"
+        ],
+        "paths": [
+          "Modules/PinkhaKit/**",
+          "Anytype/Sources/Pinkha/**",
+          ".github/workflows/pinkha-tests.yaml"
+        ]
+      },
+      "prospectiveBranchMatches": false
+    },
+    {
+      "path": ".github/workflows/pinkha-ui27-release-gate.yml",
+      "sha256": "43e215659eab883a6d2707b314d2a45c91e985e0f94f88553c188d48be9848a7",
+      "events": [
+        "workflow_call"
+      ],
+      "runners": [
+        "ubuntu-22.04"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha-validation.yml",
+      "sha256": "a59709a06fca470eef8e238f42719b674a0b4ac7abb937005376359020d58722",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "macos-26"
+      ]
+    },
+    {
+      "path": ".github/workflows/pinkha_t2l_native_probe.yml",
+      "sha256": "36891612f99f98ba50ec54f8c91cc95a9f1ae9b5688072559e86c6e5c0225231",
+      "events": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "macos-26"
+      ],
+      "pushFilters": {
+        "branches": [
+          "pinkha/torah-functional-ui-single-device-2026-10-18"
+        ],
+        "paths": [
+          "Anytype/Sources/Pinkha/Torah/Storage/**",
+          "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationPayloadCodec.swift",
+          "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationRepository.swift",
+          "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahCanonicalAssociations.swift",
+          "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/**",
+          "AnyTypeTests/Pinkha/TorahAssociationNativeMiddlewareProbeTests.swift",
+          "AnyTypeTests/Pinkha/TorahAssociationNativeRepositoryTests.swift"
+        ]
+      },
+      "prospectiveBranchMatches": false
+    },
+    {
+      "path": ".github/workflows/pinkha_u10_native_tests.yml",
+      "sha256": "5c3d9d8963b3e5a1758cfa651cc7de33ee9368fc324430abf64d15cc1719983c",
+      "events": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "macos-26"
+      ],
+      "pushFilters": {
+        "branches": [
+          "pinkha/upstream-u10-validation-2026-10-18"
+        ],
+        "paths-ignore": [
+          "docs/pinkha/torah-integration/UPSTREAM_U10_VALIDATION_2026-10-18.md"
+        ]
+      },
+      "prospectiveBranchMatches": false
+    },
+    {
+      "path": ".github/workflows/pr_tests.yml",
+      "sha256": "723c88abe7f247bfeed2c2836abae1749585b23e996697afdd4b79664e4ee295",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "macos-26"
+      ]
+    },
+    {
+      "path": ".github/workflows/release_build.yaml",
+      "sha256": "9da594cf2a2636a6f6e77d84a4b76b091b39160db4b46db445b08bde1d3e056c",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "macos-26"
+      ]
+    },
+    {
+      "path": ".github/workflows/test_fastlane_build.yaml",
+      "sha256": "f7d2f094ee2bb755047a9e4332c4b75cf1854d31db1e0c86a12acedf302eb9d3",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "macos-26"
+      ]
+    },
+    {
+      "path": ".github/workflows/torah-inspector-ipados27.yml",
+      "sha256": "c26cfecdf10029af3e2a2d4f58c78e532561e5c907629a6e343a09e2202c5bbb",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "['self-hosted', 'macOS', 'ARM64', 'pinkha-scaleway-mac']",
+        "ubuntu-24.04",
+        "ubuntu-24.04-arm",
+        "ubuntu-latest",
+        "xcode-27"
+      ]
+    },
+    {
+      "path": ".github/workflows/update_cache.yaml",
+      "sha256": "3b6fa3d3e30404757c1c5313b0c207d6cd4b2024cd9650775cec6019149bb91b",
+      "events": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "runners": [
+        "macos-26"
+      ]
+    },
+    {
+      "path": ".github/workflows/update_middleware.yaml",
+      "sha256": "304ce59242b7d9ced368d819844cfde8d2d445a90a4b2394e6cd33880c04162e",
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "runners": [
+        "macos-26"
+      ]
+    },
+    {
+      "path": ".github/workflows/update_middleware_nightly.yaml",
+      "sha256": "337fed366abd49474791b28375aa920d2fa1ffda515f9640bad6e3bba9532807",
+      "events": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "runners": [
+        "ubuntu-latest"
+      ]
+    }
+  ],
+  "ownerStatesFinal": [
+    {
+      "path": "/mnt/development/projects/agent-workspaces/pinkha-pro03-coherent-hanlin-contract-20261202",
+      "owner": "sentinelx",
+      "head": "8e29e812bda065ee87548448b9c27e518bd13344",
+      "branch": "codex/chatgpt-wave15-pro03-hanlin-contract-20261202",
+      "status": ""
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/pinkha-pro02-external-owner-20261202",
+      "owner": "ubuntu",
+      "head": "78a9c52383823453c90c6f44e23e72e711cd7bfb",
+      "branch": "pro02/pinkha-external-owner-20261202",
+      "status": ""
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "owner": "sentinelx",
+      "head": "2aaed58689048e2725481eb103a2a956af96847d",
+      "branch": "pro02/pinkha-integration-20261202",
+      "status": ""
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/pinkha-pro02-source-candidate-20261202",
+      "owner": "sentinelx",
+      "head": "099dc2844227e790fc6967953972cf306b90ee6e",
+      "branch": "pro02/pinkha-source-candidate-20261202",
+      "status": ""
+    }
+  ],
+  "ownerStatesUnchangedSinceInitial": true,
+  "nativeControls": "NOT_RUN",
+  "reviewLimit": "Aggregate handoff reports original parent review, but this bounded unit does not independently certify all 20 additional source/test/docs paths or native execution."
+}

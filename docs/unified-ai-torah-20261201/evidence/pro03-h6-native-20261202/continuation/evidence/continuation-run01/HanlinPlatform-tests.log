@@ -1,0 +1,19 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Cancellation at a host catalog reload" started.
+◇ Suite "Transient host tool catalog continuation" started.
+◇ Suite "HanlinAISDKAgentEngine Integration Tests" started.
+◇ Test "Cancellation during final catalog lookup cannot start another provider step" started.
+◇ Test "Cancelling an original SDK approval never executes or continues the provider" started.
+◇ Test "A catalog restored after the stop decision still delivers the original empty tool result" started.
+◇ Test "Explicit cancellation after 45 actual steps cancels the executing tool" started.
+✔ Test "Cancellation during final catalog lookup cannot start another provider step" passed after 0.011 seconds.
+✔ Suite "Cancellation at a host catalog reload" passed after 0.011 seconds.
+✔ Test "Cancelling an original SDK approval never executes or continues the provider" passed after 0.011 seconds.
+✔ Test "A catalog restored after the stop decision still delivers the original empty tool result" passed after 0.012 seconds.
+✔ Suite "Transient host tool catalog continuation" passed after 0.012 seconds.
+✔ Test "Explicit cancellation after 45 actual steps cancels the executing tool" passed after 0.068 seconds.
+✔ Suite "HanlinAISDKAgentEngine Integration Tests" passed after 0.069 seconds.
+✔ Test run with 4 tests in 3 suites passed after 0.069 seconds.

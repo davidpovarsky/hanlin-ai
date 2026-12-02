@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="0.000121375"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.8792e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.3833e-05"/>
+    <testsuite name="TestResults" errors="0" tests="12" failures="0" skipped="0" time="1.299085625">
+        <testcase classname="HanlinAgentCoreTests.HanlinAgentRuntimeSettingsTests" name="deadlineIncludesPreparationWithoutInventingItsCompletion()" time="1.008140792"/>
+        <testcase classname="HanlinAgentCoreTests.HanlinAgentRuntimeSettingsTests" name="deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays()" time="1.027984333"/>
+        <testcase classname="HanlinAgentCoreTests.HanlinAgentRuntimeSettingsTests" name="completingARunCancelsItsDeadlineBeforeTheNextRun()" time="1.298228417"/>
+        <testcase classname="HanlinAgentCoreTests.HanlinAgentRuntimeSettingsTests" name="primaryDeadlineCancelsTheProviderAndRejectsItsLateTool()" time="1.01818075"/>
+        <testcase classname="HanlinAgentCoreTests.HanlinAgentRuntimeSettingsTests" name="uncooperativeProviderKeepsNoAuthorityAfterDeadline()" time="1.005611"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite(reply:)" time="0.074820583"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="stoppingAfterTerminalObservationKeepsOneCompletionAndOriginalWriter()" time="0.068553292"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay()" time="0.075140083"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord(mutation:)" time="0.069153625"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt()" time="0.093679959"/>
+        <testcase classname="HanlinAgentCoreTests.AgentSessionTests" name="modelSelectionRefusesAnOriginalProducerUntilItHasDrained()" time="0.049170792"/>
+        <testcase classname="HanlinAgentCoreTests.HanlinLocalTextProviderTests" name="cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns()" time="0.120921375"/>
+    </testsuite>
+</testsuites>

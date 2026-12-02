@@ -1,0 +1,55 @@
+test_paired_prepared_resource_and_mutable_receipt_edit_is_denied (__main__.ApplicationSourceTests.test_paired_prepared_resource_and_mutable_receipt_edit_is_denied) ... FAIL
+test_skip_worktree_selected_blob_cannot_be_replaced_by_a_directory (__main__.ApplicationSourceTests.test_skip_worktree_selected_blob_cannot_be_replaced_by_a_directory) ... FAIL
+
+======================================================================
+FAIL: test_paired_prepared_resource_and_mutable_receipt_edit_is_denied (__main__.ApplicationSourceTests.test_paired_prepared_resource_and_mutable_receipt_edit_is_denied)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202/Scripts/CI/test_hanlin_application_source.py", line 423, in test_paired_prepared_resource_and_mutable_receipt_edit_is_denied
+    self.rejected_before_original(self.inspect, "immutable published")
+  File "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202/Scripts/CI/test_hanlin_application_source.py", line 172, in rejected_before_original
+    action()
+  File "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202/Scripts/CI/test_hanlin_application_source.py", line 157, in inspect
+    return app.inspect_application(self.host, self.contract, raw,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202/Scripts/CI/hanlin_application_source.py", line 504, in inspect_application
+    actual = invoke_original(installer, root, lock, None, check=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+AssertionError: original execution must not be reached
+
+======================================================================
+FAIL: test_skip_worktree_selected_blob_cannot_be_replaced_by_a_directory (__main__.ApplicationSourceTests.test_skip_worktree_selected_blob_cannot_be_replaced_by_a_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202/Scripts/CI/test_hanlin_application_source.py", line 431, in test_skip_worktree_selected_blob_cannot_be_replaced_by_a_directory
+    self.rejected_before_original(self.inspect, "directory")
+  File "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202/Scripts/CI/test_hanlin_application_source.py", line 172, in rejected_before_original
+    action()
+  File "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202/Scripts/CI/test_hanlin_application_source.py", line 157, in inspect
+    return app.inspect_application(self.host, self.contract, raw,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202/Scripts/CI/hanlin_application_source.py", line 504, in inspect_application
+    actual = invoke_original(installer, root, lock, None, check=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+AssertionError: original execution must not be reached
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.640s
+
+FAILED (failures=2)

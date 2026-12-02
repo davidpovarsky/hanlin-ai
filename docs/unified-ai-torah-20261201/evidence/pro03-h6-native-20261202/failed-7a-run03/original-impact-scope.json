@@ -1,0 +1,2753 @@
+{
+  "schema": 1,
+  "kind": "READ_ONLY_SOURCE_IMPACT_PLAN",
+  "author": "/root/requirements",
+  "createdDate": "2026-12-02",
+  "sourceSHA": "356993f9f01b897a6bb5ace17d26bf3311609801",
+  "sourceTree": "859c7746397a15e5dd8957ec64ee24a624f44f8d",
+  "baselineSHA": "9e659e5d62454f35a2f296012ba4e80e4678c50d",
+  "worktree": "/mnt/development/projects/agent-workspaces/hanlin-unified-program-integration-20261202",
+  "authorization": "Root delegated read-only source/receipt analysis and own evidence files only; no source changes, native jobs, Asana writes, or new executor.",
+  "status": "NEEDS_TEST",
+  "executionPerformed": false,
+  "newCandidateRuntimePass": false,
+  "freezeBlocker": {
+    "status": "SOURCE_CORRECTION_INCLUDED_INDEPENDENT_REVIEW_PENDING",
+    "finding": "Gateway independent review: RunKey and cached drain key bind only session UUID/run, allowing same-ID altered HanlinHostSession to reuse/mask original metadata or cancellation state.",
+    "correctionSHA": "356993f9f01b897a6bb5ace17d26bf3311609801",
+    "changedPaths": [
+      "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+      "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HostDrainScopeTests.swift"
+    ],
+    "publicAPI": "No public API change reported by root; exact delta contains only original Dispatcher plus new HostDrainScopeTests.",
+    "nativeStatus": "NEEDS_TEST",
+    "next": "Gateway owns independent security review; native executor owns final frozen source and nonzero real test gate."
+  },
+  "counts": {
+    "newH6Core": {
+      "methods": 20,
+      "declaredCases": 26
+    },
+    "newH6App": {
+      "methods": 5,
+      "declaredCases": 5
+    },
+    "newH6Total": {
+      "methods": 25,
+      "declaredCases": 31
+    },
+    "selectedExistingCoreBoundaries": {
+      "methods": 38,
+      "declaredCases": 44
+    },
+    "bridgeNeedsTest": {
+      "methods": 17,
+      "declaredCases": 18
+    },
+    "bridgeRetainedMethods": 37,
+    "p2NeedsTest": {
+      "methods": 7,
+      "declaredCases": 7
+    },
+    "p2RetainedMethods": 6,
+    "plannedKnownMethods": {
+      "methods": 87,
+      "declaredCases": 100
+    }
+  },
+  "newH6": {
+    "status": "NEEDS_TEST",
+    "core": [
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript",
+        "filterRegex": "AgentSessionTests[/\\.]modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "modelSelectionRefusesAnOriginalProducerUntilItHasDrained",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/modelSelectionRefusesAnOriginalProducerUntilItHasDrained",
+        "filterRegex": "AgentSessionTests[/\\.]modelSelectionRefusesAnOriginalProducerUntilItHasDrained\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "modelSelectionCannotReviveARevokedAccountSession",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/modelSelectionCannotReviveARevokedAccountSession",
+        "filterRegex": "AgentSessionTests[/\\.]modelSelectionCannotReviveARevokedAccountSession\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates",
+        "filterRegex": "AgentSessionTests[/\\.]stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation",
+        "filterRegex": "AgentSessionTests[/\\.]stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "stopWaitsForOriginalNativeWorkerAndKeepsAccountFence",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 2,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopWaitsForOriginalNativeWorkerAndKeepsAccountFence",
+        "filterRegex": "AgentSessionTests[/\\.]stopWaitsForOriginalNativeWorkerAndKeepsAccountFence\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "stopDoesNotConvertUncertainReceiptIntoPermissionToRetry",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopDoesNotConvertUncertainReceiptIntoPermissionToRetry",
+        "filterRegex": "AgentSessionTests[/\\.]stopDoesNotConvertUncertainReceiptIntoPermissionToRetry\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 2,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun",
+        "filterRegex": "AgentSessionTests[/\\.]stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt",
+        "filterRegex": "AgentSessionTests[/\\.]invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection",
+        "filterRegex": "AgentSessionTests[/\\.]hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "originalInjectedEngineInitializerRemainsANamedCallable",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/originalInjectedEngineInitializerRemainsANamedCallable",
+        "filterRegex": "AgentSessionTests[/\\.]originalInjectedEngineInitializerRemainsANamedCallable\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HanlinLocalTextProviderTests",
+        "method": "localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HanlinLocalTextProviderTests/localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles",
+        "filterRegex": "HanlinLocalTextProviderTests[/\\.]localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HanlinLocalTextProviderTests",
+        "method": "originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HanlinLocalTextProviderTests/originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation",
+        "filterRegex": "HanlinLocalTextProviderTests[/\\.]originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HanlinLocalTextProviderTests",
+        "method": "cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HanlinLocalTextProviderTests/cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns",
+        "filterRegex": "HanlinLocalTextProviderTests[/\\.]cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HanlinLocalTextProviderTests",
+        "method": "changedHostLeaseRefusesLateLocalOutputAndStillDrains",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HanlinLocalTextProviderTests/changedHostLeaseRefusesLateLocalOutputAndStillDrains",
+        "filterRegex": "HanlinLocalTextProviderTests[/\\.]changedHostLeaseRefusesLateLocalOutputAndStillDrains\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HostDrainScopeTests",
+        "method": "drainCacheUsesFullSessionInEitherCallOrder",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HostDrainScopeTests.swift",
+        "declaredCases": 4,
+        "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/drainCacheUsesFullSessionInEitherCallOrder",
+        "filterRegex": "HostDrainScopeTests[/\\.]drainCacheUsesFullSessionInEitherCallOrder\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HostDrainScopeTests",
+        "method": "mismatchedStopCannotCancelOrFenceOriginalRun",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HostDrainScopeTests.swift",
+        "declaredCases": 2,
+        "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/mismatchedStopCannotCancelOrFenceOriginalRun",
+        "filterRegex": "HostDrainScopeTests[/\\.]mismatchedStopCannotCancelOrFenceOriginalRun\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HostDrainScopeTests",
+        "method": "stopWaiterJoinsOnlyItsExactOriginalSession",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HostDrainScopeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/stopWaiterJoinsOnlyItsExactOriginalSession",
+        "filterRegex": "HostDrainScopeTests[/\\.]stopWaiterJoinsOnlyItsExactOriginalSession\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HostDrainScopeTests",
+        "method": "revokedOriginalSessionRetainsItsOwnReceipt",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HostDrainScopeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/revokedOriginalSessionRetainsItsOwnReceipt",
+        "filterRegex": "HostDrainScopeTests[/\\.]revokedOriginalSessionRetainsItsOwnReceipt\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HostDrainScopeTests",
+        "method": "emptyDrainDoesNotCacheFutureAdmission",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HostDrainScopeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/emptyDrainDoesNotCacheFutureAdmission",
+        "filterRegex": "HostDrainScopeTests[/\\.]emptyDrainDoesNotCacheFutureAdmission\\("
+      }
+    ],
+    "app": [
+      {
+        "target": "AI_HLYTests",
+        "suite": "ProviderModelCatalogTests",
+        "method": "originalHostModelAdmissionRefusesAChangedDurableProvider",
+        "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+        "declaredCases": 1,
+        "logicalID": "AI_HLYTests/ProviderModelCatalogTests/originalHostModelAdmissionRefusesAChangedDurableProvider",
+        "filterRegex": "ProviderModelCatalogTests[/\\.]originalHostModelAdmissionRefusesAChangedDurableProvider\\(",
+        "xcodeSelector": "-only-testing:AI_HLYTests/ProviderModelCatalogTests/originalHostModelAdmissionRefusesAChangedDurableProvider"
+      },
+      {
+        "target": "AI_HLYTests",
+        "suite": "ProviderModelCatalogTests",
+        "method": "originalHostModelAdmissionNeverRelabelsRevokedHostOrChangedModel",
+        "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+        "declaredCases": 1,
+        "logicalID": "AI_HLYTests/ProviderModelCatalogTests/originalHostModelAdmissionNeverRelabelsRevokedHostOrChangedModel",
+        "filterRegex": "ProviderModelCatalogTests[/\\.]originalHostModelAdmissionNeverRelabelsRevokedHostOrChangedModel\\(",
+        "xcodeSelector": "-only-testing:AI_HLYTests/ProviderModelCatalogTests/originalHostModelAdmissionNeverRelabelsRevokedHostOrChangedModel"
+      },
+      {
+        "target": "AI_HLYTests",
+        "suite": "ProviderModelCatalogTests",
+        "method": "originalAgentPresetKeepsWireProviderAndRefusesChangedPersonality",
+        "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+        "declaredCases": 1,
+        "logicalID": "AI_HLYTests/ProviderModelCatalogTests/originalAgentPresetKeepsWireProviderAndRefusesChangedPersonality",
+        "filterRegex": "ProviderModelCatalogTests[/\\.]originalAgentPresetKeepsWireProviderAndRefusesChangedPersonality\\(",
+        "xcodeSelector": "-only-testing:AI_HLYTests/ProviderModelCatalogTests/originalAgentPresetKeepsWireProviderAndRefusesChangedPersonality"
+      },
+      {
+        "target": "AI_HLYTests",
+        "suite": "ProviderModelCatalogTests",
+        "method": "originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules",
+        "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+        "declaredCases": 1,
+        "logicalID": "AI_HLYTests/ProviderModelCatalogTests/originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules",
+        "filterRegex": "ProviderModelCatalogTests[/\\.]originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules\\(",
+        "xcodeSelector": "-only-testing:AI_HLYTests/ProviderModelCatalogTests/originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules"
+      },
+      {
+        "target": "AI_HLYTests",
+        "suite": "ProviderModelCatalogTests",
+        "method": "localFileGenerationChangeDoesNotMasqueradeAsOriginalModel",
+        "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+        "declaredCases": 1,
+        "logicalID": "AI_HLYTests/ProviderModelCatalogTests/localFileGenerationChangeDoesNotMasqueradeAsOriginalModel",
+        "filterRegex": "ProviderModelCatalogTests[/\\.]localFileGenerationChangeDoesNotMasqueradeAsOriginalModel\\(",
+        "xcodeSelector": "-only-testing:AI_HLYTests/ProviderModelCatalogTests/localFileGenerationChangeDoesNotMasqueradeAsOriginalModel"
+      }
+    ],
+    "caseRule": "Original e9 H6 delta:20 methods/22 cases. Successor356 adds5 full-session scope methods/9 cases: first test is [false,true] × [false,true] (4), second [false,true] (2), remaining3 single. Final25 methods/31 source-declared cases (20 core/26 cases +5 app/5). Inventory is not an execution result."
+  },
+  "existingRegressions": {
+    "status": "NEEDS_TEST",
+    "agentSession": [
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay",
+        "filterRegex": "AgentSessionTests[/\\.]cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 6,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite",
+        "filterRegex": "AgentSessionTests[/\\.]retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 2,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord",
+        "filterRegex": "AgentSessionTests[/\\.]retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite",
+        "filterRegex": "AgentSessionTests[/\\.]invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "invalidationDrainPropagatesTheOriginalFinalPersistenceFailure",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDrainPropagatesTheOriginalFinalPersistenceFailure",
+        "filterRegex": "AgentSessionTests[/\\.]invalidationDrainPropagatesTheOriginalFinalPersistenceFailure\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "invalidationDrainCannotInventCompletionForAnUnjoinedPreparation",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDrainCannotInventCompletionForAnUnjoinedPreparation",
+        "filterRegex": "AgentSessionTests[/\\.]invalidationDrainCannotInventCompletionForAnUnjoinedPreparation\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "generalMutationDuplicateAndChangedArgumentsCannotRedispatch",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/generalMutationDuplicateAndChangedArgumentsCannotRedispatch",
+        "filterRegex": "AgentSessionTests[/\\.]generalMutationDuplicateAndChangedArgumentsCannotRedispatch\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "generalMutationPolicyDenialAndPostDispatchUncertaintyStayDistinct",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/generalMutationPolicyDenialAndPostDispatchUncertaintyStayDistinct",
+        "filterRegex": "AgentSessionTests[/\\.]generalMutationPolicyDenialAndPostDispatchUncertaintyStayDistinct\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "generalMutationProgressAndReceiptKeepOriginalContextAndStep",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/generalMutationProgressAndReceiptKeepOriginalContextAndStep",
+        "filterRegex": "AgentSessionTests[/\\.]generalMutationProgressAndReceiptKeepOriginalContextAndStep\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity",
+        "filterRegex": "AgentSessionTests[/\\.]nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt",
+        "filterRegex": "AgentSessionTests[/\\.]originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect",
+        "filterRegex": "AgentSessionTests[/\\.]unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt",
+        "filterRegex": "AgentSessionTests[/\\.]invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "invalidationDuringCapturedEventContextSuppressesDelivery",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDuringCapturedEventContextSuppressesDelivery",
+        "filterRegex": "AgentSessionTests[/\\.]invalidationDuringCapturedEventContextSuppressesDelivery\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "concurrentStartIsReservedBeforeInitialContextAwait",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/concurrentStartIsReservedBeforeInitialContextAwait",
+        "filterRegex": "AgentSessionTests[/\\.]concurrentStartIsReservedBeforeInitialContextAwait\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "existingEngineRunsHostToolOnceAndPersistsCorrelation",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/existingEngineRunsHostToolOnceAndPersistsCorrelation",
+        "filterRegex": "AgentSessionTests[/\\.]existingEngineRunsHostToolOnceAndPersistsCorrelation\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "duplicateReceiptRetainsIdentityAndNewRunSeparatesProviderCallID",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/duplicateReceiptRetainsIdentityAndNewRunSeparatesProviderCallID",
+        "filterRegex": "AgentSessionTests[/\\.]duplicateReceiptRetainsIdentityAndNewRunSeparatesProviderCallID\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "structuredChannelPreservesInterleavingAndDeduplicatesExactReplay",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/structuredChannelPreservesInterleavingAndDeduplicatesExactReplay",
+        "filterRegex": "AgentSessionTests[/\\.]structuredChannelPreservesInterleavingAndDeduplicatesExactReplay\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "providerMustAdvertiseStructuredChannelAndProseCannotEnterIt",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/providerMustAdvertiseStructuredChannelAndProseCannotEnterIt",
+        "filterRegex": "AgentSessionTests[/\\.]providerMustAdvertiseStructuredChannelAndProseCannotEnterIt\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission",
+        "filterRegex": "AgentSessionTests[/\\.]interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority",
+        "filterRegex": "AgentSessionTests[/\\.]interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "invalidationDuringInteractionPreparationRejectsCapturedAdmission",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDuringInteractionPreparationRejectsCapturedAdmission",
+        "filterRegex": "AgentSessionTests[/\\.]invalidationDuringInteractionPreparationRejectsCapturedAdmission\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity",
+        "filterRegex": "AgentSessionTests[/\\.]hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority",
+        "filterRegex": "AgentSessionTests[/\\.]inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "inlinePresentationFailedDurableAssociationPreventsHostEffect",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/inlinePresentationFailedDurableAssociationPreventsHostEffect",
+        "filterRegex": "AgentSessionTests[/\\.]inlinePresentationFailedDurableAssociationPreventsHostEffect\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "AgentSessionTests",
+        "method": "failedAssociationSaveNeverStartsExternalEffect",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/failedAssociationSaveNeverStartsExternalEffect",
+        "filterRegex": "AgentSessionTests[/\\.]failedAssociationSaveNeverStartsExternalEffect\\("
+      }
+    ],
+    "otherBoundaries": [
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HanlinAgentRuntimeSettingsTests",
+        "method": "primaryDeadlineCancelsTheProviderAndRejectsItsLateTool",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/primaryDeadlineCancelsTheProviderAndRejectsItsLateTool",
+        "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]primaryDeadlineCancelsTheProviderAndRejectsItsLateTool\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HanlinAgentRuntimeSettingsTests",
+        "method": "uncooperativeProviderKeepsNoAuthorityAfterDeadline",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/uncooperativeProviderKeepsNoAuthorityAfterDeadline",
+        "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]uncooperativeProviderKeepsNoAuthorityAfterDeadline\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HanlinAgentRuntimeSettingsTests",
+        "method": "deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays",
+        "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HanlinAgentRuntimeSettingsTests",
+        "method": "completingARunCancelsItsDeadlineBeforeTheNextRun",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/completingARunCancelsItsDeadlineBeforeTheNextRun",
+        "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]completingARunCancelsItsDeadlineBeforeTheNextRun\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HanlinAgentRuntimeSettingsTests",
+        "method": "deadlineIncludesPreparationWithoutInventingItsCompletion",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/deadlineIncludesPreparationWithoutInventingItsCompletion",
+        "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]deadlineIncludesPreparationWithoutInventingItsCompletion\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HanlinAgentWorkflowTests",
+        "method": "hostOnlySessionRequiresNoModelEngineAndPreservesOriginalPresentationReference",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentWorkflowTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentWorkflowTests/hostOnlySessionRequiresNoModelEngineAndPreservesOriginalPresentationReference",
+        "filterRegex": "HanlinAgentWorkflowTests[/\\.]hostOnlySessionRequiresNoModelEngineAndPreservesOriginalPresentationReference\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HanlinAgentWorkflowTests",
+        "method": "deterministicOperationUsesOriginalHostAndRejectsDuplicateInvocation",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentWorkflowTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentWorkflowTests/deterministicOperationUsesOriginalHostAndRejectsDuplicateInvocation",
+        "filterRegex": "HanlinAgentWorkflowTests[/\\.]deterministicOperationUsesOriginalHostAndRejectsDuplicateInvocation\\("
+      },
+      {
+        "target": "HanlinAgentCoreTests",
+        "suite": "HanlinAgentWorkflowTests",
+        "method": "actualCommittedReceiptSurvivesDeliveryLossAndReopenWithoutReplay",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentWorkflowTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentWorkflowTests/actualCommittedReceiptSurvivesDeliveryLossAndReopenWithoutReplay",
+        "filterRegex": "HanlinAgentWorkflowTests[/\\.]actualCommittedReceiptSurvivesDeliveryLossAndReopenWithoutReplay\\("
+      },
+      {
+        "target": "HanlinChatCoreTests",
+        "suite": "HanlinAISDKAgentEngineTests",
+        "method": "cancellationWhileProviderApprovalIsPendingHasNoEffect",
+        "path": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinAISDKTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinChatCoreTests/HanlinAISDKAgentEngineTests/cancellationWhileProviderApprovalIsPendingHasNoEffect",
+        "filterRegex": "HanlinAISDKAgentEngineTests[/\\.]cancellationWhileProviderApprovalIsPendingHasNoEffect\\("
+      },
+      {
+        "target": "HanlinChatCoreTests",
+        "suite": "HanlinAISDKAgentEngineTests",
+        "method": "cancellationAfterFortyStopsTheActualTool",
+        "path": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinAISDKTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinChatCoreTests/HanlinAISDKAgentEngineTests/cancellationAfterFortyStopsTheActualTool",
+        "filterRegex": "HanlinAISDKAgentEngineTests[/\\.]cancellationAfterFortyStopsTheActualTool\\("
+      },
+      {
+        "target": "HanlinChatCoreTests",
+        "suite": "HanlinCatalogReloadCancellationTests",
+        "method": "cancellationDuringFinalCatalogLookupStopsBeforeAnotherProviderStep",
+        "path": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinCatalogReloadCancellationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinChatCoreTests/HanlinCatalogReloadCancellationTests/cancellationDuringFinalCatalogLookupStopsBeforeAnotherProviderStep",
+        "filterRegex": "HanlinCatalogReloadCancellationTests[/\\.]cancellationDuringFinalCatalogLookupStopsBeforeAnotherProviderStep\\("
+      },
+      {
+        "target": "HanlinChatCoreTests",
+        "suite": "HanlinTransientToolCatalogTests",
+        "method": "restoredCatalogContinuesTheOriginalEmptyToolResult",
+        "path": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinTransientToolCatalogTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinChatCoreTests/HanlinTransientToolCatalogTests/restoredCatalogContinuesTheOriginalEmptyToolResult",
+        "filterRegex": "HanlinTransientToolCatalogTests[/\\.]restoredCatalogContinuesTheOriginalEmptyToolResult\\("
+      }
+    ],
+    "selectionReason": "26 existing AgentSession methods actually traverse changed session/dispatch/engine flow, omitting two pure parser/accumulator methods. Add five deadline/preparation cases, three host-only/workflow receipt cases, and four engine cancellation/catalog continuation cases. This is a bounded boundary regression cohort, not a request for every SDK or UI suite.",
+    "excludedPureAgentMethods": [
+      "nativeSnapshotsEmitOnlyNewSuffixAndRejectRevision",
+      "structuredChannelRejectsConflictingReplayOrderAndInvalidVersion"
+    ],
+    "excludedMisleadingEngineMethod": {
+      "method": "HanlinNonEmptyLanguageModelTests/testE12CancellationDuringFirstAttemptNoRetry",
+      "reason": "Directly calls unchanged HanlinNonEmptyLanguageModel; does not execute AgentEngine. No new PASS asserted."
+    },
+    "indirectSuites": "Delegation, full provider-conformance, broader UI and other unchanged policy suites are not scheduled here. No new runtime coverage or PASS is inferred for them; selected original session boundaries cover the changed common mechanism."
+  },
+  "bridge": {
+    "priorSourceSHA": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+    "packageTreeAtPriorAndCurrent": "d730f90e3b260303287fbb16999b2b10028d8368",
+    "priorResult": "54 methods PASS; iOS arm64 simulator target compile PASS, no physical-device/runtime acceptance.",
+    "tests": [
+      {
+        "target": "HanlinExternalBridgeUITests",
+        "suite": "",
+        "method": "unknownErrorsAndAuditMessagesAreNeverPresentedVerbatim",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeUITests/HanlinBridgePresentationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeUITests/unknownErrorsAndAuditMessagesAreNeverPresentedVerbatim",
+        "filterRegex": "unknownErrorsAndAuditMessagesAreNeverPresentedVerbatim\\(",
+        "priorXMLTestName": "unknownErrorsAndAuditMessagesAreNeverPresentedVerbatim()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged UI presentation/actions/localization values; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeUITests",
+        "suite": "",
+        "method": "connectingAndReconnectingOfferCancellationWithoutClaimingConnection",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeUITests/HanlinBridgePresentationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeUITests/connectingAndReconnectingOfferCancellationWithoutClaimingConnection",
+        "filterRegex": "connectingAndReconnectingOfferCancellationWithoutClaimingConnection\\(",
+        "priorXMLTestName": "connectingAndReconnectingOfferCancellationWithoutClaimingConnection()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged UI presentation/actions/localization values; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeUITests",
+        "suite": "",
+        "method": "everyUserFacingKeyHasEnglishAndHebrewTranslations",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeUITests/HanlinBridgePresentationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeUITests/everyUserFacingKeyHasEnglishAndHebrewTranslations",
+        "filterRegex": "everyUserFacingKeyHasEnglishAndHebrewTranslations\\(",
+        "priorXMLTestName": "everyUserFacingKeyHasEnglishAndHebrewTranslations()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged UI presentation/actions/localization values; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeUITests",
+        "suite": "",
+        "method": "unavailableActionDoesNotInvokeAnotherAuthorityCallback",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeUITests/HanlinBridgePresentationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeUITests/unavailableActionDoesNotInvokeAnotherAuthorityCallback",
+        "filterRegex": "unavailableActionDoesNotInvokeAnotherAuthorityCallback\\(",
+        "priorXMLTestName": "unavailableActionDoesNotInvokeAnotherAuthorityCallback()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged UI presentation/actions/localization values; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeUITests",
+        "suite": "",
+        "method": "disconnectAndRevocationCanInterruptPendingWork",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeUITests/HanlinBridgePresentationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeUITests/disconnectAndRevocationCanInterruptPendingWork",
+        "filterRegex": "disconnectAndRevocationCanInterruptPendingWork\\(",
+        "priorXMLTestName": "disconnectAndRevocationCanInterruptPendingWork()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged UI presentation/actions/localization values; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeUITests",
+        "suite": "",
+        "method": "inactivePhasesNeverShowAnActiveStripEvenWithFutureLease",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeUITests/HanlinBridgePresentationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeUITests/inactivePhasesNeverShowAnActiveStripEvenWithFutureLease",
+        "filterRegex": "inactivePhasesNeverShowAnActiveStripEvenWithFutureLease\\(",
+        "priorXMLTestName": "inactivePhasesNeverShowAnActiveStripEvenWithFutureLease()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged UI presentation/actions/localization values; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeUITests",
+        "suite": "",
+        "method": "leaseExpiryHidesConnectedAndBusyWithoutAnotherSnapshot",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeUITests/HanlinBridgePresentationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeUITests/leaseExpiryHidesConnectedAndBusyWithoutAnotherSnapshot",
+        "filterRegex": "leaseExpiryHidesConnectedAndBusyWithoutAnotherSnapshot\\(",
+        "priorXMLTestName": "leaseExpiryHidesConnectedAndBusyWithoutAnotherSnapshot()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged UI presentation/actions/localization values; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeUITests",
+        "suite": "",
+        "method": "leaseScheduleIncludesExactExpiryWithoutContinualPolling",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeUITests/HanlinBridgePresentationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeUITests/leaseScheduleIncludesExactExpiryWithoutContinualPolling",
+        "filterRegex": "leaseScheduleIncludesExactExpiryWithoutContinualPolling\\(",
+        "priorXMLTestName": "leaseScheduleIncludesExactExpiryWithoutContinualPolling()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged UI presentation/actions/localization values; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeUITests",
+        "suite": "",
+        "method": "missingLeaseDoesNotClaimConnection",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeUITests/HanlinBridgePresentationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeUITests/missingLeaseDoesNotClaimConnection",
+        "filterRegex": "missingLeaseDoesNotClaimConnection\\(",
+        "priorXMLTestName": "missingLeaseDoesNotClaimConnection()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged UI presentation/actions/localization values; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeUITests",
+        "suite": "",
+        "method": "reducedMotionAndIdleConnectionHaveNoMotion",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeUITests/HanlinBridgePresentationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeUITests/reducedMotionAndIdleConnectionHaveNoMotion",
+        "filterRegex": "reducedMotionAndIdleConnectionHaveNoMotion\\(",
+        "priorXMLTestName": "reducedMotionAndIdleConnectionHaveNoMotion()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged UI presentation/actions/localization values; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeUITests",
+        "suite": "",
+        "method": "permissionActionsRequestOriginalHostWithExactDesiredValue",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeUITests/HanlinBridgePresentationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeUITests/permissionActionsRequestOriginalHostWithExactDesiredValue",
+        "filterRegex": "permissionActionsRequestOriginalHostWithExactDesiredValue\\(",
+        "priorXMLTestName": "permissionActionsRequestOriginalHostWithExactDesiredValue()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged UI presentation/actions/localization values; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeOAuthValidationTests",
+        "method": "exactIssuerStateAndRedirectAcceptOneCode",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests/exactIssuerStateAndRedirectAcceptOneCode",
+        "filterRegex": "HanlinBridgeOAuthValidationTests[/\\.]exactIssuerStateAndRedirectAcceptOneCode\\(",
+        "priorXMLTestName": "exactIssuerStateAndRedirectAcceptOneCode()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged OAuth validation/encoding/PKCE; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeOAuthValidationTests",
+        "method": "oauthDenialDoesNotReturnProviderDescription",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests/oauthDenialDoesNotReturnProviderDescription",
+        "filterRegex": "HanlinBridgeOAuthValidationTests[/\\.]oauthDenialDoesNotReturnProviderDescription\\(",
+        "priorXMLTestName": "oauthDenialDoesNotReturnProviderDescription()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged OAuth validation/encoding/PKCE; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeOAuthValidationTests",
+        "method": "tokenExpiryAndAccountBindingAreValidated",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests/tokenExpiryAndAccountBindingAreValidated",
+        "filterRegex": "HanlinBridgeOAuthValidationTests[/\\.]tokenExpiryAndAccountBindingAreValidated\\(",
+        "priorXMLTestName": "tokenExpiryAndAccountBindingAreValidated()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged OAuth validation/encoding/PKCE; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeOAuthValidationTests",
+        "method": "untrustedEndpointFormsAreRejected",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests/untrustedEndpointFormsAreRejected",
+        "filterRegex": "HanlinBridgeOAuthValidationTests[/\\.]untrustedEndpointFormsAreRejected\\(",
+        "priorXMLTestName": "untrustedEndpointFormsAreRejected(endpoint:)",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged OAuth validation/encoding/PKCE; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeOAuthValidationTests",
+        "method": "invalidTokenLifetimeIsRejected",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests/invalidTokenLifetimeIsRejected",
+        "filterRegex": "HanlinBridgeOAuthValidationTests[/\\.]invalidTokenLifetimeIsRejected\\(",
+        "priorXMLTestName": "invalidTokenLifetimeIsRejected(lifetime:)",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged OAuth validation/encoding/PKCE; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeOAuthValidationTests",
+        "method": "ambiguousCodeAndErrorAreRejected",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests/ambiguousCodeAndErrorAreRejected",
+        "filterRegex": "HanlinBridgeOAuthValidationTests[/\\.]ambiguousCodeAndErrorAreRejected\\(",
+        "priorXMLTestName": "ambiguousCodeAndErrorAreRejected()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged OAuth validation/encoding/PKCE; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeOAuthValidationTests",
+        "method": "alteredScopeSetIsRejected",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests/alteredScopeSetIsRejected",
+        "filterRegex": "HanlinBridgeOAuthValidationTests[/\\.]alteredScopeSetIsRejected\\(",
+        "priorXMLTestName": "alteredScopeSetIsRejected(scope:)",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged OAuth validation/encoding/PKCE; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeOAuthValidationTests",
+        "method": "callbackRedirectMustMatchExactly",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests/callbackRedirectMustMatchExactly",
+        "filterRegex": "HanlinBridgeOAuthValidationTests[/\\.]callbackRedirectMustMatchExactly\\(",
+        "priorXMLTestName": "callbackRedirectMustMatchExactly(base:)",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged OAuth validation/encoding/PKCE; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeOAuthValidationTests",
+        "method": "formEncodingDoesNotTreatLiteralPlusOrAmpersandAsSyntax",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests/formEncodingDoesNotTreatLiteralPlusOrAmpersandAsSyntax",
+        "filterRegex": "HanlinBridgeOAuthValidationTests[/\\.]formEncodingDoesNotTreatLiteralPlusOrAmpersandAsSyntax\\(",
+        "priorXMLTestName": "formEncodingDoesNotTreatLiteralPlusOrAmpersandAsSyntax()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged OAuth validation/encoding/PKCE; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeOAuthValidationTests",
+        "method": "expiredOrFutureAuthorizationIsRejected",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests/expiredOrFutureAuthorizationIsRejected",
+        "filterRegex": "HanlinBridgeOAuthValidationTests[/\\.]expiredOrFutureAuthorizationIsRejected\\(",
+        "priorXMLTestName": "expiredOrFutureAuthorizationIsRejected(elapsed:)",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged OAuth validation/encoding/PKCE; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeOAuthValidationTests",
+        "method": "duplicateCallbackParametersAreRejected",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests/duplicateCallbackParametersAreRejected",
+        "filterRegex": "HanlinBridgeOAuthValidationTests[/\\.]duplicateCallbackParametersAreRejected\\(",
+        "priorXMLTestName": "duplicateCallbackParametersAreRejected()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged OAuth validation/encoding/PKCE; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeOAuthValidationTests",
+        "method": "wrongStateAndIssuerFailBeforeCodeRedemption",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests/wrongStateAndIssuerFailBeforeCodeRedemption",
+        "filterRegex": "HanlinBridgeOAuthValidationTests[/\\.]wrongStateAndIssuerFailBeforeCodeRedemption\\(",
+        "priorXMLTestName": "wrongStateAndIssuerFailBeforeCodeRedemption()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged OAuth validation/encoding/PKCE; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeOAuthValidationTests",
+        "method": "missingOrReusedRotatingRefreshTokenIsRejected",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests/missingOrReusedRotatingRefreshTokenIsRejected",
+        "filterRegex": "HanlinBridgeOAuthValidationTests[/\\.]missingOrReusedRotatingRefreshTokenIsRejected\\(",
+        "priorXMLTestName": "missingOrReusedRotatingRefreshTokenIsRejected()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged OAuth validation/encoding/PKCE; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeOAuthValidationTests",
+        "method": "pkceMatchesRFC7636KnownVectorAndAuthorizationURL",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeOAuthValidationTests/pkceMatchesRFC7636KnownVectorAndAuthorizationURL",
+        "filterRegex": "HanlinBridgeOAuthValidationTests[/\\.]pkceMatchesRFC7636KnownVectorAndAuthorizationURL\\(",
+        "priorXMLTestName": "pkceMatchesRFC7636KnownVectorAndAuthorizationURL()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Unchanged OAuth validation/encoding/PKCE; no Session/Dispatcher/Engine execution."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "uncertainCommitIsNeverRepeated",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/uncertainCommitIsNeverRepeated",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]uncertainCommitIsNeverRepeated\\(",
+        "priorXMLTestName": "uncertainCommitIsNeverRepeated()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "originalDispatcherUsedForEmbeddedAndExternal",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/originalDispatcherUsedForEmbeddedAndExternal",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]originalDispatcherUsedForEmbeddedAndExternal\\(",
+        "priorXMLTestName": "originalDispatcherUsedForEmbeddedAndExternal()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "expiredLeaseCannotRenew",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/expiredLeaseCannotRenew",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]expiredLeaseCannotRenew\\(",
+        "priorXMLTestName": "expiredLeaseCannotRenew()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Catalog/pre-dispatch rejection/state path never dispatches; unchanged Dispatcher initializer and optional invalidate only."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "selectionRequiresExplicitLocalOptIn",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/selectionRequiresExplicitLocalOptIn",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]selectionRequiresExplicitLocalOptIn\\(",
+        "priorXMLTestName": "selectionRequiresExplicitLocalOptIn()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Catalog/pre-dispatch rejection/state path never dispatches; unchanged Dispatcher initializer and optional invalidate only."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "sameKeyChangedArgumentsConflicts",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/sameKeyChangedArgumentsConflicts",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]sameKeyChangedArgumentsConflicts\\(",
+        "priorXMLTestName": "sameKeyChangedArgumentsConflicts()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "catalogIsPlainSchemaAndFiltersWrites",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/catalogIsPlainSchemaAndFiltersWrites",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]catalogIsPlainSchemaAndFiltersWrites\\(",
+        "priorXMLTestName": "catalogIsPlainSchemaAndFiltersWrites()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Catalog/pre-dispatch rejection/state path never dispatches; unchanged Dispatcher initializer and optional invalidate only."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "originalArgumentBytesPreserved",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/originalArgumentBytesPreserved",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]originalArgumentBytesPreserved\\(",
+        "priorXMLTestName": "originalArgumentBytesPreserved()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "contextChangeSuppressesPrivateResult",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/contextChangeSuppressesPrivateResult",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]contextChangeSuppressesPrivateResult\\(",
+        "priorXMLTestName": "contextChangeSuppressesPrivateResult()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "writesDeniedWithoutLocalOptIn",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/writesDeniedWithoutLocalOptIn",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]writesDeniedWithoutLocalOptIn\\(",
+        "priorXMLTestName": "writesDeniedWithoutLocalOptIn()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Catalog/pre-dispatch rejection/state path never dispatches; unchanged Dispatcher initializer and optional invalidate only."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "inactiveAndExpiredStateAreNotLive",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/inactiveAndExpiredStateAreNotLive",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]inactiveAndExpiredStateAreNotLive\\(",
+        "priorXMLTestName": "inactiveAndExpiredStateAreNotLive()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Pure connection snapshot/scene availability values."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "suspendRejectsOldCallsAndOldSession",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/suspendRejectsOldCallsAndOldSession",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]suspendRejectsOldCallsAndOldSession\\(",
+        "priorXMLTestName": "suspendRejectsOldCallsAndOldSession()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Catalog/pre-dispatch rejection/state path never dispatches; unchanged Dispatcher initializer and optional invalidate only."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "wrongAccountNeverReachesHost",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/wrongAccountNeverReachesHost",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]wrongAccountNeverReachesHost\\(",
+        "priorXMLTestName": "wrongAccountNeverReachesHost()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Catalog/pre-dispatch rejection/state path never dispatches; unchanged Dispatcher initializer and optional invalidate only."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "staleRevisionDoesNotDispatch",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/staleRevisionDoesNotDispatch",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]staleRevisionDoesNotDispatch\\(",
+        "priorXMLTestName": "staleRevisionDoesNotDispatch()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Catalog/pre-dispatch rejection/state path never dispatches; unchanged Dispatcher initializer and optional invalidate only."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "externalWriteOptInDoesNotBypassConsent",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/externalWriteOptInDoesNotBypassConsent",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]externalWriteOptInDoesNotBypassConsent\\(",
+        "priorXMLTestName": "externalWriteOptInDoesNotBypassConsent()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "replayReturnsSameReceiptAndSingleCommit",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/replayReturnsSameReceiptAndSingleCommit",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]replayReturnsSameReceiptAndSingleCommit\\(",
+        "priorXMLTestName": "replayReturnsSameReceiptAndSingleCommit()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalHostBridgeTests",
+        "method": "deadlinesAndCatalogChangeFailBeforeDispatch",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/deadlinesAndCatalogChangeFailBeforeDispatch",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]deadlinesAndCatalogChangeFailBeforeDispatch\\(",
+        "priorXMLTestName": "deadlinesAndCatalogChangeFailBeforeDispatch()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Catalog/pre-dispatch rejection/state path never dispatches; unchanged Dispatcher initializer and optional invalidate only."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalBridgeClientTests",
+        "method": "stalePollCannotDispatchOrPublishNamesIntoSuccessor",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalBridgeClientTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalBridgeClientTests/stalePollCannotDispatchOrPublishNamesIntoSuccessor",
+        "filterRegex": "HanlinExternalBridgeClientTests[/\\.]stalePollCannotDispatchOrPublishNamesIntoSuccessor\\(",
+        "priorXMLTestName": "stalePollCannotDispatchOrPublishNamesIntoSuccessor()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Registration/revoke/stale-poll path never dispatches; only unchanged Dispatcher initializer/invalidate is reached."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalBridgeClientTests",
+        "method": "invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalBridgeClientTests.swift",
+        "declaredCases": 2,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalBridgeClientTests/invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite",
+        "filterRegex": "HanlinExternalBridgeClientTests[/\\.]invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite\\(",
+        "priorXMLTestName": "invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(_:)",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalBridgeClientTests",
+        "method": "credentialRevocationFinishesBeforeConcurrentStartCanRegister",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalBridgeClientTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalBridgeClientTests/credentialRevocationFinishesBeforeConcurrentStartCanRegister",
+        "filterRegex": "HanlinExternalBridgeClientTests[/\\.]credentialRevocationFinishesBeforeConcurrentStartCanRegister\\(",
+        "priorXMLTestName": "credentialRevocationFinishesBeforeConcurrentStartCanRegister()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Registration/revoke/stale-poll path never dispatches; only unchanged Dispatcher initializer/invalidate is reached."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalBridgeClientTests",
+        "method": "backgroundDuringRegistrationRevokesLateLeaseWithoutPublishingConnected",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalBridgeClientTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalBridgeClientTests/backgroundDuringRegistrationRevokesLateLeaseWithoutPublishingConnected",
+        "filterRegex": "HanlinExternalBridgeClientTests[/\\.]backgroundDuringRegistrationRevokesLateLeaseWithoutPublishingConnected\\(",
+        "priorXMLTestName": "backgroundDuringRegistrationRevokesLateLeaseWithoutPublishingConnected()",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Registration/revoke/stale-poll path never dispatches; only unchanged Dispatcher initializer/invalidate is reached."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinExternalBridgeClientTests",
+        "method": "failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalBridgeClientTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalBridgeClientTests/failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation",
+        "filterRegex": "HanlinExternalBridgeClientTests[/\\.]failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation\\(",
+        "priorXMLTestName": "failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeSecurityRaceTests",
+        "method": "oldSuspensionCannotEraseSuccessorReservation",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/oldSuspensionCannotEraseSuccessorReservation",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]oldSuspensionCannotEraseSuccessorReservation\\(",
+        "priorXMLTestName": "oldSuspensionCannotEraseSuccessorReservation()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "All eight enter original Dispatcher.dispatch at least once."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeSecurityRaceTests",
+        "method": "cancellationDuringCachedDeliveryDoesNotReleasePayload",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/cancellationDuringCachedDeliveryDoesNotReleasePayload",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]cancellationDuringCachedDeliveryDoesNotReleasePayload\\(",
+        "priorXMLTestName": "cancellationDuringCachedDeliveryDoesNotReleasePayload()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "All eight enter original Dispatcher.dispatch at least once."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeSecurityRaceTests",
+        "method": "concurrentConflictingRequestCannotEnterOriginalHostTwice",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/concurrentConflictingRequestCannotEnterOriginalHostTwice",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]concurrentConflictingRequestCannotEnterOriginalHostTwice\\(",
+        "priorXMLTestName": "concurrentConflictingRequestCannotEnterOriginalHostTwice()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "All eight enter original Dispatcher.dispatch at least once."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeSecurityRaceTests",
+        "method": "staleScopedCleanupLeavesSuccessorActive",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/staleScopedCleanupLeavesSuccessorActive",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]staleScopedCleanupLeavesSuccessorActive\\(",
+        "priorXMLTestName": "staleScopedCleanupLeavesSuccessorActive()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "All eight enter original Dispatcher.dispatch at least once."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeSecurityRaceTests",
+        "method": "byteDifferentCanonicallyEquivalentArgumentsConflict",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/byteDifferentCanonicallyEquivalentArgumentsConflict",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]byteDifferentCanonicallyEquivalentArgumentsConflict\\(",
+        "priorXMLTestName": "byteDifferentCanonicallyEquivalentArgumentsConflict()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "All eight enter original Dispatcher.dispatch at least once."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeSecurityRaceTests",
+        "method": "cachedResultRequiresCurrentCatalog",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/cachedResultRequiresCurrentCatalog",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]cachedResultRequiresCurrentCatalog\\(",
+        "priorXMLTestName": "cachedResultRequiresCurrentCatalog()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "All eight enter original Dispatcher.dispatch at least once."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeSecurityRaceTests",
+        "method": "cachedResultRequiresCurrentContext",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/cachedResultRequiresCurrentContext",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]cachedResultRequiresCurrentContext\\(",
+        "priorXMLTestName": "cachedResultRequiresCurrentContext()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "All eight enter original Dispatcher.dispatch at least once."
+      },
+      {
+        "target": "HanlinExternalBridgeTests",
+        "suite": "HanlinBridgeSecurityRaceTests",
+        "method": "catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt",
+        "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt\\(",
+        "priorXMLTestName": "catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt()",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "All eight enter original Dispatcher.dispatch at least once."
+      }
+    ],
+    "proof": "Whole Bridge package, tests, resources and manifest are identical. No Bridge fixture constructs HanlinAgentSession. Changed platform contract tree is actually unchanged; original HostContracts declarations are unchanged with only additive drain/shared-history types. Reused paths execute only unchanged Dispatcher constructor/invalidate, never modified dispatch/drain. All new candidate package compilation remains required. The e9→356 delta again leaves Bridge package and Dispatcher initializer/invalidate byte-identical, so the same37-method reuse classification still applies.",
+    "receipt": {
+      "root": "/mnt/development/projects/evidence/hanlin-external-bridge-20261202/native/run04",
+      "sourceManifestSHA256": "da168829e62f1a292906beedab79cc9670a1c1d569960883a574b2a168273ad6",
+      "sourceFiles": 708,
+      "hashes": [
+        {
+          "path": "/mnt/development/projects/evidence/hanlin-external-bridge-20261202/native/run04/macos-tests-swift-testing.xml",
+          "bytes": 8709,
+          "sha256": "1e149698f21cc1c8c217445975447b7919483f79ecec68bc7c9f819c361d69a3"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/hanlin-external-bridge-20261202/native/run04/macos-tests.log",
+          "bytes": 14002,
+          "sha256": "5a6baa2b589e97d9b267b7fbe94d7abcae4e0d5f9e4a8705d9e2759812d7696a"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/hanlin-external-bridge-20261202/native/run04/result.json",
+          "bytes": 5201,
+          "sha256": "2976c0dd2c053277983c4130cbc69b4737a8f9959d6164aa0ab4328ee94eb55a"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/hanlin-external-bridge-20261202/native/run04/ios-simulator-build.log",
+          "bytes": 6921,
+          "sha256": "213acf16cc1de940385fda6cf4288b1a87f0e4e6d4760a7028da2ebc26d52a6c"
+        }
+      ],
+      "archive": {
+        "bytes": 41091,
+        "sha256": "a0fa4f36639b15d2a2051ffcb5aa49d38a63e2b1fe7c72f2ffdd703189650526",
+        "uri": "dev_archive_crypt:evidence/hanlin-external-bridge/a5fdf16430697e5e8394bc29c3395797f492fea0/native-run04/hanlin-external-bridge-native-run04-a5fdf1643069.tar.gz"
+      },
+      "xmlRecheck": {
+        "methods": 54,
+        "failures": 0,
+        "skips": 0
+      }
+    }
+  },
+  "p2": {
+    "priorLocalSourceSHA": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+    "priorPublishedSourceSHA": "4a1211b77f4fb13fc99aa6985dd9eb6eab5458d9",
+    "priorTree": "33ccd46e1eda3a14fe9190334cf4f2d1a7e0ec50",
+    "kitSource": "968893c1eb902b7a78e227cb6df9aa26980f96f2",
+    "tests": [
+      {
+        "target": "HanlinTorahToolsTests",
+        "suite": "HanlinTorahToolsTests",
+        "method": "dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload",
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload\\(",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "TorahToolsFixture.dispatch calls actual modified HanlinHostDispatcher.dispatch."
+      },
+      {
+        "target": "HanlinTorahToolsTests",
+        "suite": "HanlinTorahToolsTests",
+        "method": "uncertainNativeEffectUsesOriginalDispatcherReplayProtection",
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/uncertainNativeEffectUsesOriginalDispatcherReplayProtection",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]uncertainNativeEffectUsesOriginalDispatcherReplayProtection\\(",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "TorahToolsFixture.dispatch calls actual modified HanlinHostDispatcher.dispatch."
+      },
+      {
+        "target": "HanlinTorahToolsTests",
+        "suite": "HanlinTorahToolsTests",
+        "method": "successWithoutAnOriginalReceiptIsNotReportedAsCommitted",
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/successWithoutAnOriginalReceiptIsNotReportedAsCommitted",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]successWithoutAnOriginalReceiptIsNotReportedAsCommitted\\(",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "TorahToolsFixture.dispatch calls actual modified HanlinHostDispatcher.dispatch."
+      },
+      {
+        "target": "HanlinTorahToolsTests",
+        "suite": "HanlinTorahToolsTests",
+        "method": "offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine",
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine\\(",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "TorahToolsFixture.dispatch calls actual modified HanlinHostDispatcher.dispatch."
+      },
+      {
+        "target": "HanlinTorahToolsTests",
+        "suite": "HanlinTorahToolsTests",
+        "method": "originalAliasesAreUniqueAndWriteIsOmittedWithoutNativeAuthority",
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/originalAliasesAreUniqueAndWriteIsOmittedWithoutNativeAuthority",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]originalAliasesAreUniqueAndWriteIsOmittedWithoutNativeAuthority\\(",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Calls unchanged contributor tools/execute/schema/authority directly; fixture only initializes Dispatcher, never dispatches. Its own Task cancellation is independent of Session/RunControl."
+      },
+      {
+        "target": "HanlinTorahToolsTests",
+        "suite": "HanlinTorahToolsTests",
+        "method": "dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery",
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery\\(",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "TorahToolsFixture.dispatch calls actual modified HanlinHostDispatcher.dispatch."
+      },
+      {
+        "target": "HanlinTorahToolsTests",
+        "suite": "HanlinTorahToolsTests",
+        "method": "exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt",
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt\\(",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "TorahToolsFixture.dispatch calls actual modified HanlinHostDispatcher.dispatch."
+      },
+      {
+        "target": "HanlinTorahToolsTests",
+        "suite": "HanlinTorahToolsTests",
+        "method": "originalHostConsentDenialPreventsBothSourceReadAndMutation",
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/originalHostConsentDenialPreventsBothSourceReadAndMutation",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]originalHostConsentDenialPreventsBothSourceReadAndMutation\\(",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Calls unchanged contributor tools/execute/schema/authority directly; fixture only initializes Dispatcher, never dispatches. Its own Task cancellation is independent of Session/RunControl."
+      },
+      {
+        "target": "HanlinTorahToolsTests",
+        "suite": "HanlinTorahToolsTests",
+        "method": "alreadyCancelledInvocationNeverReadsOrMutates",
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/alreadyCancelledInvocationNeverReadsOrMutates",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]alreadyCancelledInvocationNeverReadsOrMutates\\(",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Calls unchanged contributor tools/execute/schema/authority directly; fixture only initializes Dispatcher, never dispatches. Its own Task cancellation is independent of Session/RunControl."
+      },
+      {
+        "target": "HanlinTorahToolsTests",
+        "suite": "HanlinTorahToolsTests",
+        "method": "exactSchemaRejectsModelSuppliedQuoteTextAndLossyProjectionBeforeRead",
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/exactSchemaRejectsModelSuppliedQuoteTextAndLossyProjectionBeforeRead",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]exactSchemaRejectsModelSuppliedQuoteTextAndLossyProjectionBeforeRead\\(",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Calls unchanged contributor tools/execute/schema/authority directly; fixture only initializes Dispatcher, never dispatches. Its own Task cancellation is independent of Session/RunControl."
+      },
+      {
+        "target": "HanlinTorahToolsTests",
+        "suite": "HanlinTorahToolsTests",
+        "method": "staleSourceEditionCannotEnterOriginalEditor",
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/staleSourceEditionCannotEnterOriginalEditor",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]staleSourceEditionCannotEnterOriginalEditor\\(",
+        "priorStatus": "PASS",
+        "status": "NEEDS_TEST",
+        "reason": "TorahToolsFixture.dispatch calls actual modified HanlinHostDispatcher.dispatch."
+      },
+      {
+        "target": "HanlinTorahToolsTests",
+        "suite": "HanlinTorahToolsTests",
+        "method": "revokingOriginalHostWhileReadSuspendsRejectsPublication",
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/revokingOriginalHostWhileReadSuspendsRejectsPublication",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]revokingOriginalHostWhileReadSuspendsRejectsPublication\\(",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Calls unchanged contributor tools/execute/schema/authority directly; fixture only initializes Dispatcher, never dispatches. Its own Task cancellation is independent of Session/RunControl."
+      },
+      {
+        "target": "HanlinTorahToolsTests",
+        "suite": "HanlinTorahToolsTests",
+        "method": "missingWriterOrExpectedRevisionNeverFetchesOrMutates",
+        "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+        "declaredCases": 1,
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/missingWriterOrExpectedRevisionNeverFetchesOrMutates",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]missingWriterOrExpectedRevisionNeverFetchesOrMutates\\(",
+        "priorStatus": "PASS",
+        "status": "PRIOR_PASS_REUSED_UNCHANGED_EXECUTED_PATH",
+        "reason": "Calls unchanged contributor tools/execute/schema/authority directly; fixture only initializes Dispatcher, never dispatches. Its own Task cancellation is independent of Session/RunControl."
+      }
+    ],
+    "proof": "All six direct contributor paths invoke original schema/registry/host authority independently of Session/RunControl. Their complete package source/test/manifest and JSON/schema/PlatformContracts inputs are unchanged. Package README alone differs. Additive HostContracts drain protocol is not adopted by TorahHostFixture. Prior 13 does not qualify seven changed Dispatcher paths. The e9→356 delta only changes Dispatcher and adds its focused test file; direct-contributor closure remains unchanged.",
+    "receiptVerification": {
+      "receiptRoot": "/mnt/development/projects/worktrees/torah-pro02-delivery-20261202/docs/unified-ai-torah-20261202/native-hanlin13-notebook12",
+      "files": [
+        {
+          "file": "README.md",
+          "bytes": 5347,
+          "sha256": "a527a72ac0eb01299a0598611298ef4ea9196c42ea76c3e6835cbebee4b4b0b8"
+        },
+        {
+          "file": "consumer-native-proof-manifest.json",
+          "bytes": 2302,
+          "sha256": "4ed911fb4ab75081e7c08e43aa7809f1c24ffea8b9ee461fda0121eecc5fa75c"
+        },
+        {
+          "file": "hanlin-native-r1-input.json",
+          "bytes": 128437,
+          "sha256": "08ad3a62cc0ffd0dee4d451b3d78f47900dcbba68ce0400afad8752d083b8487"
+        },
+        {
+          "file": "hanlin-native-r1-result.json",
+          "bytes": 1682,
+          "sha256": "530ec5ae127ce61aa7c7de89118ccf5d4cc2d2f2178130106d4aa534f5650f20"
+        },
+        {
+          "file": "hanlin-native-r1-tools.log",
+          "bytes": 14291,
+          "sha256": "8d5134adfa485827485238b96e953a38b1a280efdaa076be8fac310808ae70c8"
+        }
+      ],
+      "result": {
+        "name": "Hanlin",
+        "source_sha": "4a1211b77f4fb13fc99aa6985dd9eb6eab5458d9",
+        "source_tree": "33ccd46e1eda3a14fe9190334cf4f2d1a7e0ec50",
+        "plan": {
+          "workspace": "/Users/m1/builds/pro02-torah-20261202/Hanlin",
+          "workspace_lock_key": "a411c00b3e98076acc4a380b.workspace.lock",
+          "project": "HanlinTorahTools",
+          "profile": "swiftpm-pro02",
+          "job_key": "763f6ce4b8416adfa7f29772",
+          "package_key": "193b94f667dfc97395d34cb4",
+          "derived": "/Users/m1/caches/managed/derived/763f6ce4b8416adfa7f29772",
+          "sources": "/Users/m1/caches/managed/sources/763f6ce4b8416adfa7f29772",
+          "packages": "/Users/m1/caches/managed/packages/193b94f667dfc97395d34cb4"
+        },
+        "free_bytes": 36178948096,
+        "incremental_estimate_bytes": 3221225472,
+        "margin_bytes": 2147483648,
+        "started": "2026-12-02T02:29:50.950012+00:00",
+        "phases": [
+          {
+            "phase": "tools",
+            "command": [
+              "swift",
+              "test",
+              "--package-path",
+              "/Users/m1/builds/pro02-torah-20261202/Hanlin/Packages/HanlinTorahTools",
+              "--scratch-path",
+              "/Users/m1/builds/pro02-torah-20261202/.build-hanlin",
+              "--jobs",
+              "1",
+              "--filter",
+              "HanlinTorahToolsTests"
+            ],
+            "exit": 0,
+            "seconds": 267.86472175,
+            "log": "/Users/m1/builds/pro02-torah-20261202/hanlin-native-r1-tools.log",
+            "log_sha256": "8d5134adfa485827485238b96e953a38b1a280efdaa076be8fac310808ae70c8"
+          }
+        ],
+        "source_inputs": 758,
+        "completed": "2026-12-02T02:34:19.100184+00:00",
+        "tracked_inputs_unchanged": true,
+        "changed_inputs": [],
+        "exit": 0,
+        "status_after": "?? .storage-active\n?? Packages/HanlinTorahTools/Package.resolved\n"
+      },
+      "passedMethods": [
+        "dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload",
+        "uncertainNativeEffectUsesOriginalDispatcherReplayProtection",
+        "successWithoutAnOriginalReceiptIsNotReportedAsCommitted",
+        "offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine",
+        "originalAliasesAreUniqueAndWriteIsOmittedWithoutNativeAuthority",
+        "dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery",
+        "exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt",
+        "originalHostConsentDenialPreventsBothSourceReadAndMutation",
+        "alreadyCancelledInvocationNeverReadsOrMutates",
+        "exactSchemaRejectsModelSuppliedQuoteTextAndLossyProjectionBeforeRead",
+        "staleSourceEditionCannotEnterOriginalEditor",
+        "revokingOriginalHostWhileReadSuspendsRejectsPublication",
+        "missingWriterOrExpectedRevisionNeverFetchesOrMutates"
+      ],
+      "terminal": "✔ Test run with 13 tests in 1 suite passed after 10.597 seconds.",
+      "manifestMatches": true,
+      "testedHanlinBinding": {
+        "count": 714,
+        "mismatches": [],
+        "exit": 0
+      },
+      "currentHanlinDelta": {
+        "count": 714,
+        "mismatches": [
+          {
+            "path": "Hanlin/Package.swift",
+            "expected": "ce7fdbcf80642ca034b3baf6ef827a2a4429f871030aa40a158f20b2a8e5aaf9",
+            "actual": "3e0a640c3e6d6a601c159f443883793eb5353190e0bcb68b1f7a6a7b653bff93"
+          },
+          {
+            "path": "Hanlin/Packages/HanlinAgentSDK/Package.swift",
+            "expected": "16becff5f9e626f171d21f0277684c249c773f3169334fc9a63a37876c44a36e",
+            "actual": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c"
+          },
+          {
+            "path": "Hanlin/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+            "expected": "4432b78a014f44b24a988c2a91ab03cc3cf1042076ab3b10123b484b756700f0",
+            "actual": "ed088c1ebac22f5f980cdea7d7b1ab3e94c0fae06502e546cb2843d9d7d351aa"
+          },
+          {
+            "path": "Hanlin/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+            "expected": "e5d6d0fb7d9f6d71408497bd68e3140c80ac5956aeb218460beffc7ac58207d0",
+            "actual": "ab79ebc6b68df581a1ecf2c975d6ac5a4ad130732ce61fd00cbc1057bd0a8ef4"
+          },
+          {
+            "path": "Hanlin/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+            "expected": "5058e0e331612aa8d9eba2372f77530947719156efc7c8c40c0bee98144df7bf",
+            "actual": "caf7beba523d9e462ef8b173b814308d22047cc666aa47a19e1e564162916124"
+          },
+          {
+            "path": "Hanlin/Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+            "expected": "5c495c2035906be7498e582a2e65c589a3eb8e7a59275e40f5949397fd4e1fdf",
+            "actual": "4fa5d3533023da65736c3bfdf3b29fb09b4c3832af088529d64adbf5ddb81608"
+          },
+          {
+            "path": "Hanlin/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+            "expected": "c43ae33e345e0bc20feed4636d5c76b8d220cb42c23ac5db2bdc1443d2e7763f",
+            "actual": "73774455b148e20ca8c3f08106261d5f195a9ae370e599291e9010bab91aca28"
+          },
+          {
+            "path": "Hanlin/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift",
+            "expected": "c5c14c6feb0643b286cb23373887c5ec1c8b291f318fc900536718b601105474",
+            "actual": "ff95c3f0a26a7bfd523a64f8472fabd676021c4ffa02273c89804e229e9a8fc6"
+          },
+          {
+            "path": "Hanlin/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift",
+            "expected": "be548dde809ea5cc2d17d33e16a052f7b9af272eb3579bf1ae0a372a83feb089",
+            "actual": "29aece17c197e4c0245114accbfd1b43296df35e1491f592ae466afe8c6c36f2"
+          },
+          {
+            "path": "Hanlin/Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift",
+            "expected": "3d4dca321ec21c8e374ff2a74305405fbb8b97a044187684c1a1825f7416881a",
+            "actual": "3fdb79a52045c9b47f58fcd9989add41a8523aa33f1cbacfba0e9fc7d4e7ec7d"
+          },
+          {
+            "path": "Hanlin/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthService+Operations.swift",
+            "expected": "7aeede9f50211dd499782dd86bb2fee6049be25f03fac28c87ed08452200a8f4",
+            "actual": "1ab0508894ec950218bb51a94dcefe5d73d391f8af4522e40e4609e9d3da5b77"
+          },
+          {
+            "path": "Hanlin/Packages/HanlinTorahTools/README.md",
+            "expected": "ed142fe0bf37ca886871a4bba39a6ec835e8efb810109a69c8cf4cf899502e0b",
+            "actual": "f82f2ce0907c97bfff01e79fadc360c7cf598e282fc6fee181262fd5a8b82790"
+          }
+        ],
+        "exit": 0,
+        "sourceSHA": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d"
+      },
+      "kitBinding": {
+        "count": 44,
+        "mismatches": [],
+        "exit": 0
+      },
+      "p2SourceInputs": {
+        "Hanlin/Packages/HanlinTorahTools/Package.swift": "68ece5098dd877a8b7159f25583a3baa9807bc5ff7435b407cde89f37cf3eb7d",
+        "Hanlin/Packages/HanlinTorahTools/README.md": "ed142fe0bf37ca886871a4bba39a6ec835e8efb810109a69c8cf4cf899502e0b",
+        "Hanlin/Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahHostAuthority.swift": "0c692364c905ad69aebd1ab1567a09d400d7df579c48d48a1e585da2ed273a90",
+        "Hanlin/Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolContributor.swift": "50226c8fa0a84a0f6e52f19c51d5e103146b6bdeffda9c5b45962c10db9a78d7",
+        "Hanlin/Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolSchema.swift": "38ffee4715602ff30e8fc0bd1613d5f14c3f68fb1e3dac36d6de24a9eb33dfdb",
+        "Hanlin/Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift": "0f08909abe3894a5d4e53d2e47414d0ba2e55507091fa714aa5277b10936a51c",
+        "Hanlin/Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/TorahToolsFixtures.swift": "9da72f07d5ecd16ee2d4e1dd770d6d0d7f4ecdddede761cf6a73f962e55ba53b"
+      },
+      "publishedTree": "33ccd46e1eda3a14fe9190334cf4f2d1a7e0ec50",
+      "receiptCarrier": "07eb81ae10d7190aa215cfbf489abff270a7e1d9",
+      "carrierMatches": {
+        "README.md": true,
+        "consumer-native-proof-manifest.json": true,
+        "hanlin-native-r1-input.json": true,
+        "hanlin-native-r1-result.json": true,
+        "hanlin-native-r1-tools.log": true
+      },
+      "successorNote": "The12 listed old-source input differences were computed at e9;356 additionally changes only the same Dispatcher file (new SHA in successorDelta) and adds HostDrainScopeTests absent from old input manifest."
+    }
+  },
+  "fingerprints": {
+    "objects": [
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinExternalBridge",
+        "object": "d730f90e3b260303287fbb16999b2b10028d8368",
+        "type": "tree"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinTorahTools",
+        "object": "d26be9bcc951a2168bb0cf2f998706612e08c2f7",
+        "type": "tree"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinAgentSDK",
+        "object": "3de18d39930c43475100d1783243515bbc3a740d",
+        "type": "tree"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinPlatform",
+        "object": "2241c02a1bc69e01ae0e346d4e78f969e22922ab",
+        "type": "tree"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts",
+        "object": "461987f01a9d5594f4e90da2e535d7f6e246ff2a",
+        "type": "tree"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+        "object": "8f7b501a89d092d0015bb839268c1af6bd4aee4e",
+        "type": "tree"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostSchemaValidation.swift",
+        "object": "bb1db7e1a2dc1463cb7c8ed94c210c408381a826",
+        "type": "blob",
+        "bytes": 12703,
+        "sha256": "3607f6a6fe85707f61ce2c3f4e1bdd96e9ef64a3c85f81508406ad289d72c088"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+        "object": "0585348c9fa89cd8165cfbdcb240f627895a43da",
+        "type": "blob",
+        "bytes": 22282,
+        "sha256": "ab79ebc6b68df581a1ecf2c975d6ac5a4ad130732ce61fd00cbc1057bd0a8ef4"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+        "object": "b1ccf2be5fab47bd9921046e4c0389cb0e9ed1bf",
+        "type": "blob",
+        "bytes": 60010,
+        "sha256": "ed088c1ebac22f5f980cdea7d7b1ab3e94c0fae06502e546cb2843d9d7d351aa"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+        "object": "98c2a92b74be3ccadd47e00b52f99be6a000d571",
+        "type": "blob",
+        "bytes": 51631,
+        "sha256": "73774455b148e20ca8c3f08106261d5f195a9ae370e599291e9010bab91aca28"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKRunControl.swift",
+        "object": "5b6ccf8a27601905e24c442be73d47400133957c",
+        "type": "blob",
+        "bytes": 1389,
+        "sha256": "271bebe38767759adac2a49914b8aef4a85c01823232784797ee8055e26aea07"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "object": "8e07330d48e1bfe1f76af0a314cf034ad23c5301",
+        "type": "blob",
+        "bytes": 124821,
+        "sha256": "4fa5d3533023da65736c3bfdf3b29fb09b4c3832af088529d64adbf5ddb81608"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+        "object": "ddd0f7cb0029daa309dbc15c448ee894fb872ee5",
+        "type": "blob",
+        "bytes": 12210,
+        "sha256": "260cd9a94e371a0f305b42ed3758928176d938b53faaa8dc40950b205ba85e53"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+        "object": "da76ec984f31ccd5bf9ff3f5e8cdb65a2e646af8",
+        "type": "blob",
+        "bytes": 9834,
+        "sha256": "b06f0a85126b44e0834b773f357c887aacf1fec8d7c4e52a3bd59dcc9cfc9266"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "object": "6d2262bd483772180516f033e8f461ab7ec690cc",
+        "type": "blob",
+        "bytes": 3581,
+        "sha256": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c"
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "object": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "type": "blob",
+        "bytes": 11187,
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "path": "Packages/HanlinExternalBridge",
+        "object": "d730f90e3b260303287fbb16999b2b10028d8368",
+        "type": "tree"
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "path": "Packages/HanlinAgentSDK",
+        "object": "edc841df0824a315596532302c3b7f62e632d8b6",
+        "type": "tree"
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "path": "Packages/HanlinPlatform",
+        "object": "646605449ced5f9261769d809477c7d339dffd47",
+        "type": "tree"
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts",
+        "object": "6b0d101c5a9489707a7aa4e90fad231ea36b9a96",
+        "type": "tree"
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+        "object": "8f7b501a89d092d0015bb839268c1af6bd4aee4e",
+        "type": "tree"
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostSchemaValidation.swift",
+        "object": "bb1db7e1a2dc1463cb7c8ed94c210c408381a826",
+        "type": "blob",
+        "bytes": 12703,
+        "sha256": "3607f6a6fe85707f61ce2c3f4e1bdd96e9ef64a3c85f81508406ad289d72c088"
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+        "object": "724909368ae673eb5a4376c226427164e5155323",
+        "type": "blob",
+        "bytes": 17622,
+        "sha256": "e5d6d0fb7d9f6d71408497bd68e3140c80ac5956aeb218460beffc7ac58207d0"
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+        "object": "df53cd0f010c56f215bb8a290beca3b3a4484644",
+        "type": "blob",
+        "bytes": 51868,
+        "sha256": "4432b78a014f44b24a988c2a91ab03cc3cf1042076ab3b10123b484b756700f0"
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+        "object": "944e55f5252ba99d8294a80dcecef6a0bb6b420c",
+        "type": "blob",
+        "bytes": 48707,
+        "sha256": "c43ae33e345e0bc20feed4636d5c76b8d220cb42c23ac5db2bdc1443d2e7763f"
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "object": "8707265a1ea7d068f3fd72b147aa8b98a3632525",
+        "type": "blob",
+        "bytes": 89008,
+        "sha256": "5c495c2035906be7498e582a2e65c589a3eb8e7a59275e40f5949397fd4e1fdf"
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+        "object": "1c4beed3f418c0b245713e5086b8a0ae14de99de",
+        "type": "blob",
+        "bytes": 1372,
+        "sha256": "fc30c9c4da9503c032ae51744db5249561f820feb37e2082920570277af0263f"
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "object": "fcf99a97a6fab9fa5885c44521e950da37467405",
+        "type": "blob",
+        "bytes": 3056,
+        "sha256": "16becff5f9e626f171d21f0277684c249c773f3169334fc9a63a37876c44a36e"
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "object": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "type": "blob",
+        "bytes": 11187,
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "path": "Packages/HanlinTorahTools",
+        "object": "7fe3ac61a4745541b3662059dfaad96641c6a92f",
+        "type": "tree"
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "path": "Packages/HanlinAgentSDK",
+        "object": "edc841df0824a315596532302c3b7f62e632d8b6",
+        "type": "tree"
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "path": "Packages/HanlinPlatform",
+        "object": "646605449ced5f9261769d809477c7d339dffd47",
+        "type": "tree"
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts",
+        "object": "6b0d101c5a9489707a7aa4e90fad231ea36b9a96",
+        "type": "tree"
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+        "object": "8f7b501a89d092d0015bb839268c1af6bd4aee4e",
+        "type": "tree"
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostSchemaValidation.swift",
+        "object": "bb1db7e1a2dc1463cb7c8ed94c210c408381a826",
+        "type": "blob",
+        "bytes": 12703,
+        "sha256": "3607f6a6fe85707f61ce2c3f4e1bdd96e9ef64a3c85f81508406ad289d72c088"
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+        "object": "724909368ae673eb5a4376c226427164e5155323",
+        "type": "blob",
+        "bytes": 17622,
+        "sha256": "e5d6d0fb7d9f6d71408497bd68e3140c80ac5956aeb218460beffc7ac58207d0"
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+        "object": "df53cd0f010c56f215bb8a290beca3b3a4484644",
+        "type": "blob",
+        "bytes": 51868,
+        "sha256": "4432b78a014f44b24a988c2a91ab03cc3cf1042076ab3b10123b484b756700f0"
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+        "object": "944e55f5252ba99d8294a80dcecef6a0bb6b420c",
+        "type": "blob",
+        "bytes": 48707,
+        "sha256": "c43ae33e345e0bc20feed4636d5c76b8d220cb42c23ac5db2bdc1443d2e7763f"
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "object": "8707265a1ea7d068f3fd72b147aa8b98a3632525",
+        "type": "blob",
+        "bytes": 89008,
+        "sha256": "5c495c2035906be7498e582a2e65c589a3eb8e7a59275e40f5949397fd4e1fdf"
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+        "object": "1c4beed3f418c0b245713e5086b8a0ae14de99de",
+        "type": "blob",
+        "bytes": 1372,
+        "sha256": "fc30c9c4da9503c032ae51744db5249561f820feb37e2082920570277af0263f"
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "object": "fcf99a97a6fab9fa5885c44521e950da37467405",
+        "type": "blob",
+        "bytes": 3056,
+        "sha256": "16becff5f9e626f171d21f0277684c249c773f3169334fc9a63a37876c44a36e"
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "object": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "type": "blob",
+        "bytes": 11187,
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+      }
+    ],
+    "locks": [
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "file": "Packages/HanlinAgentSDK/Package.resolved",
+        "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+        "bytes": 1771
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "file": "Packages/HanlinPlatform/Package.resolved",
+        "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+        "bytes": 1771
+      },
+      {
+        "rev": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+        "file": "Packages/HanlinTorahTools/Package.swift",
+        "sha256": "68ece5098dd877a8b7159f25583a3baa9807bc5ff7435b407cde89f37cf3eb7d",
+        "bytes": 1727
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "file": "Packages/HanlinAgentSDK/Package.resolved",
+        "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+        "bytes": 1771
+      },
+      {
+        "rev": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+        "file": "Packages/HanlinPlatform/Package.resolved",
+        "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+        "bytes": 1771
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "file": "Packages/HanlinAgentSDK/Package.resolved",
+        "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+        "bytes": 1771
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "file": "Packages/HanlinPlatform/Package.resolved",
+        "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+        "bytes": 1771
+      },
+      {
+        "rev": "81ace9c50a88e277b6c1baeb0b3bea045c396171",
+        "file": "Packages/HanlinTorahTools/Package.swift",
+        "sha256": "68ece5098dd877a8b7159f25583a3baa9807bc5ff7435b407cde89f37cf3eb7d",
+        "bytes": 1727
+      }
+    ],
+    "dispatcherInitializer": {
+      "declaration": "public init(host: any HanlinHostIntegration) { self.host = host }",
+      "sha256": "fb1835e366152dfbec7ecde475a866d3a73b979495f9aa3552be23947233847f"
+    },
+    "unchangedInvalidateSHA256": "484dbc7826f9aad908df13d1f1dc83022063ac7afb863f27b348abd4473eb0d0",
+    "hostContractsDelta": "diff --git a/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift b/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift\nindex 99ac76dd172..a43fab2862f 100644\n--- a/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift\n+++ b/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift\n@@ -103,6 +103,17 @@ public protocol HanlinHostIntegration: Sendable {\n     func open(_ destination: HanlinHostDestination) async throws -> HanlinHostNavigationResult\n }\n \n+/// Optional completion boundary for hosts whose native worker can outlive an\n+/// execute() result, including a receipt delivered before its native lease ends.\n+/// The SDK also joins this boundary at normal EOF without requesting cancellation.\n+/// Cancellation remains a request, never rollback.\n+/// Implementations wait for the ORIGINAL worker and return only its original\n+/// scoped metadata receipt. They must remain callable after account revocation;\n+/// draining grants no authority to read, write, navigate or retry in a new scope.\n+public protocol HanlinHostCancellationDrainSource: HanlinHostIntegration {\n+    func drainCancelledInvocation(_ invocation: HanlinToolInvocationID) async -> HanlinHostExecutionResult?\n+}\n+\n public protocol HanlinHostPermissionService: Sendable {\n     func request(_ request: HanlinPermissionRequest) async throws -> HanlinPermissionDecision\n     func effectivePermission(for request: HanlinPolicyEvaluationRequest) async throws -> HanlinEffectivePermission\n",
+    "coreDeltaFromOldP2": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift\nPackages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift\nPackages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift\n",
+    "additionalTestFileSHA256": [
+      {
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+        "sha256": "b4f0e5b5b8cb7964f9ce6f574d28920113b9e1788345c4cb0a1d24f2be9c65ed"
+      },
+      {
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentWorkflowTests.swift",
+        "sha256": "4f27e4983cdf69b702d8146efe3a7e625ec2513ed3219e583be770a471c5658b"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinAISDKTests.swift",
+        "sha256": "aa16486f9288494c0abfdc24ea15d16116cb0228be76d84c8c486e17f7c77264"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinCatalogReloadCancellationTests.swift",
+        "sha256": "187084c5b97cd02c0e490f92b5238289d04deff0ffe1a16c81843ff7a7dc0ccc"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinTransientToolCatalogTests.swift",
+        "sha256": "1f5f18df56420a7b9b41acfb67f9995d8c4596cc42609c75337f542fcf1de65a"
+      },
+      {
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+        "sha256": "260cd9a94e371a0f305b42ed3758928176d938b53faaa8dc40950b205ba85e53"
+      }
+    ],
+    "successorDelta": {
+      "from": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+      "to": "356993f9f01b897a6bb5ace17d26bf3311609801",
+      "onlyChangedPaths": [
+        "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+        "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HostDrainScopeTests.swift"
+      ],
+      "objects": [
+        {
+          "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HostDrainScopeTests.swift",
+          "object": "b478f3c2bbac3f2527c3d275e6cfb4c224f2edc4",
+          "sha256": "af8ce3c1563001ac2c73da74bc53a3d5f996b03e24d603c369168e873f012111",
+          "bytes": 10852
+        },
+        {
+          "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+          "object": "7e39f7d5224f16e6d807ad1f3e12deafef7bf8a0",
+          "sha256": "254d59b8691e24e727662dfe4a2278a88ffef8f09b7102dadce29c80ced1fa77",
+          "bytes": 22656
+        },
+        {
+          "path": "Packages/HanlinExternalBridge",
+          "object": "d730f90e3b260303287fbb16999b2b10028d8368",
+          "type": "tree"
+        },
+        {
+          "path": "Packages/HanlinTorahTools",
+          "object": "d26be9bcc951a2168bb0cf2f998706612e08c2f7",
+          "type": "tree"
+        },
+        {
+          "path": "Packages/HanlinAgentSDK",
+          "object": "0d997e192052faea1cd9bdc902fac08fe85e9eab",
+          "type": "tree"
+        },
+        {
+          "path": "Packages/HanlinPlatform",
+          "object": "2241c02a1bc69e01ae0e346d4e78f969e22922ab",
+          "type": "tree"
+        }
+      ],
+      "unchangedInvalidateSHA256": "484dbc7826f9aad908df13d1f1dc83022063ac7afb863f27b348abd4473eb0d0",
+      "unchangedInitializer": "public init(host: any HanlinHostIntegration) { self.host = host }"
+    },
+    "currentObjects": [
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinExternalBridge",
+        "object": "d730f90e3b260303287fbb16999b2b10028d8368",
+        "type": "tree"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinTorahTools",
+        "object": "d26be9bcc951a2168bb0cf2f998706612e08c2f7",
+        "type": "tree"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinAgentSDK",
+        "object": "0d997e192052faea1cd9bdc902fac08fe85e9eab",
+        "type": "tree"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinPlatform",
+        "object": "2241c02a1bc69e01ae0e346d4e78f969e22922ab",
+        "type": "tree"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts",
+        "object": "461987f01a9d5594f4e90da2e535d7f6e246ff2a",
+        "type": "tree"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+        "object": "8f7b501a89d092d0015bb839268c1af6bd4aee4e",
+        "type": "tree"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostSchemaValidation.swift",
+        "object": "bb1db7e1a2dc1463cb7c8ed94c210c408381a826",
+        "type": "blob",
+        "bytes": 12703,
+        "sha256": "3607f6a6fe85707f61ce2c3f4e1bdd96e9ef64a3c85f81508406ad289d72c088"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+        "object": "7e39f7d5224f16e6d807ad1f3e12deafef7bf8a0",
+        "type": "blob",
+        "bytes": 22656,
+        "sha256": "254d59b8691e24e727662dfe4a2278a88ffef8f09b7102dadce29c80ced1fa77"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+        "object": "b1ccf2be5fab47bd9921046e4c0389cb0e9ed1bf",
+        "type": "blob",
+        "bytes": 60010,
+        "sha256": "ed088c1ebac22f5f980cdea7d7b1ab3e94c0fae06502e546cb2843d9d7d351aa"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+        "object": "98c2a92b74be3ccadd47e00b52f99be6a000d571",
+        "type": "blob",
+        "bytes": 51631,
+        "sha256": "73774455b148e20ca8c3f08106261d5f195a9ae370e599291e9010bab91aca28"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKRunControl.swift",
+        "object": "5b6ccf8a27601905e24c442be73d47400133957c",
+        "type": "blob",
+        "bytes": 1389,
+        "sha256": "271bebe38767759adac2a49914b8aef4a85c01823232784797ee8055e26aea07"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "object": "8e07330d48e1bfe1f76af0a314cf034ad23c5301",
+        "type": "blob",
+        "bytes": 124821,
+        "sha256": "4fa5d3533023da65736c3bfdf3b29fb09b4c3832af088529d64adbf5ddb81608"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+        "object": "ddd0f7cb0029daa309dbc15c448ee894fb872ee5",
+        "type": "blob",
+        "bytes": 12210,
+        "sha256": "260cd9a94e371a0f305b42ed3758928176d938b53faaa8dc40950b205ba85e53"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+        "object": "da76ec984f31ccd5bf9ff3f5e8cdb65a2e646af8",
+        "type": "blob",
+        "bytes": 9834,
+        "sha256": "b06f0a85126b44e0834b773f357c887aacf1fec8d7c4e52a3bd59dcc9cfc9266"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "object": "6d2262bd483772180516f033e8f461ab7ec690cc",
+        "type": "blob",
+        "bytes": 3581,
+        "sha256": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c"
+      },
+      {
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "object": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "type": "blob",
+        "bytes": 11187,
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+      },
+      {
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HostDrainScopeTests.swift",
+        "object": "b478f3c2bbac3f2527c3d275e6cfb4c224f2edc4",
+        "sha256": "af8ce3c1563001ac2c73da74bc53a3d5f996b03e24d603c369168e873f012111",
+        "bytes": 10852,
+        "rev": "356993f9f01b897a6bb5ace17d26bf3311609801",
+        "type": "blob"
+      }
+    ]
+  },
+  "compilePrerequisites": {
+    "status": "NEEDS_TEST",
+    "core": "Original HanlinAgentSDK package target HanlinAgentCoreTests: HanlinAgentCore, HanlinPersistenceAdapters, HanlinSDKTestFixtures and original AISDKProvider dependency; transitive HanlinChatCore/PlatformContracts. Tools6.2, Swift6; original iOS27/macOS26 minimum. New core files import no AI_Hanlin, UIKit, SwiftData or CoreAI module.",
+    "presentSymbols": [
+      {
+        "file": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+        "bytes": 60010,
+        "symbolOccurrences": {
+          "selectModelEngineForNextRun": 1,
+          "cancelCurrentRun": 1,
+          "invalidateAndDrain": 1,
+          "executeHostOperation": 1,
+          "executePresentationTool": 1
+        }
+      },
+      {
+        "file": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKRunControl.swift",
+        "bytes": 1389,
+        "symbolOccurrences": {
+          "HanlinAISDKRunControl": 1
+        }
+      },
+      {
+        "file": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+        "bytes": 51631,
+        "symbolOccurrences": {
+          "providerDrain": 7,
+          "runControl": 3,
+          "supportsHostTools": 0
+        }
+      },
+      {
+        "file": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift",
+        "bytes": 10822,
+        "symbolOccurrences": {
+          "HanlinLocalText": 13
+        }
+      },
+      {
+        "file": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HostDrainScopeTests.swift",
+        "bytes": 10852,
+        "symbolOccurrences": {
+          "HostDrainScopeTests": 1,
+          "HanlinHostCancellationDrainSource": 1
+        }
+      }
+    ],
+    "app": "Five ProviderModelCatalogTests methods import @testable AI_Hanlin, SwiftData, HanlinHostContracts and HanlinChatCore; use original app build/generator, no test-only HostModel substitute.",
+    "graph": "HanlinAISDKRunControl and local provider are automatically included by original package source discovery; composed application source graph/materializer must be regenerated and verified on the final successor. Native executor owns actual graph/cache admission.",
+    "toolchainBaseline": "Bridge receipt used Xcode27.0 build27A266a /Swift6.4 native arm64; no current native compile performed by this audit.",
+    "limits": "No claim that source reading proves compilation. Source baseline contains retained original multiline-string trailing whitespace warnings. No new unresolved source symbol prerequisite was found by this bounded check."
+  },
+  "separateMCP29": {
+    "sourceSHA": "1a4777c4e9f1922fb39dbaf1d2e64be76c3e6713",
+    "tree": "59d42de666339a89d3693dfddc0eba79ee0b0657",
+    "owner": "/root/native_readiness",
+    "status": "NOT_RUN",
+    "latestPeerReport": "Initial original-app attempt failed before tests on missing original A2UI plugin-generated output after cache relocation. No MCP/H6 runtime pass inferred. Executor owns exact terminal receipt and remedy.",
+    "evidenceRoot": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/native-1a4777c4e9f1",
+    "action": "Do not rerun or combine its 29 methods with H6 counts. No history22/original14 duplicate run requested."
+  },
+  "executionInstructions": [
+    "No job is dispatched by this file.",
+    "Complete independent review of frozen356 full-session drain fix; re-freeze/re-hash any later changes before native execution. The5 scope methods are included in the final25 new-method count.",
+    "Reuse the original compatible package/workspace cache only after the sole native executor verifies source root, toolchain, flags, locks and generated outputs. Do not relocate/mutate another owner cache.",
+    "Use source-level filterRegex/logicalID as precise selections; native executor should bind them to actual discovered test IDs and retain nonzero selected/expanded/ran/pass counts. Xcode selectors are included only for original app methods.",
+    "Retain prior PASS solely in its original source/platform/scope plus the reviewed unchanged executed paths. New combined compilation/runtime is NEEDS_TEST until actual terminal evidence exists.",
+    "Physical iPad, real OAuth/ChatGPT, signed App Groups, four apps, corpus/profile/identity and release gates remain separate and open."
+  ],
+  "previousFrozenSHA": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+  "filtersByPackage": {
+    "Packages/HanlinAgentSDK": [
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript",
+        "filterRegex": "AgentSessionTests[/\\.]modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/modelSelectionRefusesAnOriginalProducerUntilItHasDrained",
+        "filterRegex": "AgentSessionTests[/\\.]modelSelectionRefusesAnOriginalProducerUntilItHasDrained\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/modelSelectionCannotReviveARevokedAccountSession",
+        "filterRegex": "AgentSessionTests[/\\.]modelSelectionCannotReviveARevokedAccountSession\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates",
+        "filterRegex": "AgentSessionTests[/\\.]stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation",
+        "filterRegex": "AgentSessionTests[/\\.]stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopWaitsForOriginalNativeWorkerAndKeepsAccountFence",
+        "filterRegex": "AgentSessionTests[/\\.]stopWaitsForOriginalNativeWorkerAndKeepsAccountFence\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopDoesNotConvertUncertainReceiptIntoPermissionToRetry",
+        "filterRegex": "AgentSessionTests[/\\.]stopDoesNotConvertUncertainReceiptIntoPermissionToRetry\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun",
+        "filterRegex": "AgentSessionTests[/\\.]stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt",
+        "filterRegex": "AgentSessionTests[/\\.]invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection",
+        "filterRegex": "AgentSessionTests[/\\.]hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/originalInjectedEngineInitializerRemainsANamedCallable",
+        "filterRegex": "AgentSessionTests[/\\.]originalInjectedEngineInitializerRemainsANamedCallable\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HanlinLocalTextProviderTests/localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles",
+        "filterRegex": "HanlinLocalTextProviderTests[/\\.]localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HanlinLocalTextProviderTests/originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation",
+        "filterRegex": "HanlinLocalTextProviderTests[/\\.]originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HanlinLocalTextProviderTests/cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns",
+        "filterRegex": "HanlinLocalTextProviderTests[/\\.]cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HanlinLocalTextProviderTests/changedHostLeaseRefusesLateLocalOutputAndStillDrains",
+        "filterRegex": "HanlinLocalTextProviderTests[/\\.]changedHostLeaseRefusesLateLocalOutputAndStillDrains\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/drainCacheUsesFullSessionInEitherCallOrder",
+        "filterRegex": "HostDrainScopeTests[/\\.]drainCacheUsesFullSessionInEitherCallOrder\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/mismatchedStopCannotCancelOrFenceOriginalRun",
+        "filterRegex": "HostDrainScopeTests[/\\.]mismatchedStopCannotCancelOrFenceOriginalRun\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/stopWaiterJoinsOnlyItsExactOriginalSession",
+        "filterRegex": "HostDrainScopeTests[/\\.]stopWaiterJoinsOnlyItsExactOriginalSession\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/revokedOriginalSessionRetainsItsOwnReceipt",
+        "filterRegex": "HostDrainScopeTests[/\\.]revokedOriginalSessionRetainsItsOwnReceipt\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/emptyDrainDoesNotCacheFutureAdmission",
+        "filterRegex": "HostDrainScopeTests[/\\.]emptyDrainDoesNotCacheFutureAdmission\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay",
+        "filterRegex": "AgentSessionTests[/\\.]cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite",
+        "filterRegex": "AgentSessionTests[/\\.]retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord",
+        "filterRegex": "AgentSessionTests[/\\.]retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite",
+        "filterRegex": "AgentSessionTests[/\\.]invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDrainPropagatesTheOriginalFinalPersistenceFailure",
+        "filterRegex": "AgentSessionTests[/\\.]invalidationDrainPropagatesTheOriginalFinalPersistenceFailure\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDrainCannotInventCompletionForAnUnjoinedPreparation",
+        "filterRegex": "AgentSessionTests[/\\.]invalidationDrainCannotInventCompletionForAnUnjoinedPreparation\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/generalMutationDuplicateAndChangedArgumentsCannotRedispatch",
+        "filterRegex": "AgentSessionTests[/\\.]generalMutationDuplicateAndChangedArgumentsCannotRedispatch\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/generalMutationPolicyDenialAndPostDispatchUncertaintyStayDistinct",
+        "filterRegex": "AgentSessionTests[/\\.]generalMutationPolicyDenialAndPostDispatchUncertaintyStayDistinct\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/generalMutationProgressAndReceiptKeepOriginalContextAndStep",
+        "filterRegex": "AgentSessionTests[/\\.]generalMutationProgressAndReceiptKeepOriginalContextAndStep\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity",
+        "filterRegex": "AgentSessionTests[/\\.]nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt",
+        "filterRegex": "AgentSessionTests[/\\.]originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect",
+        "filterRegex": "AgentSessionTests[/\\.]unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt",
+        "filterRegex": "AgentSessionTests[/\\.]invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDuringCapturedEventContextSuppressesDelivery",
+        "filterRegex": "AgentSessionTests[/\\.]invalidationDuringCapturedEventContextSuppressesDelivery\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/concurrentStartIsReservedBeforeInitialContextAwait",
+        "filterRegex": "AgentSessionTests[/\\.]concurrentStartIsReservedBeforeInitialContextAwait\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/existingEngineRunsHostToolOnceAndPersistsCorrelation",
+        "filterRegex": "AgentSessionTests[/\\.]existingEngineRunsHostToolOnceAndPersistsCorrelation\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/duplicateReceiptRetainsIdentityAndNewRunSeparatesProviderCallID",
+        "filterRegex": "AgentSessionTests[/\\.]duplicateReceiptRetainsIdentityAndNewRunSeparatesProviderCallID\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/structuredChannelPreservesInterleavingAndDeduplicatesExactReplay",
+        "filterRegex": "AgentSessionTests[/\\.]structuredChannelPreservesInterleavingAndDeduplicatesExactReplay\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/providerMustAdvertiseStructuredChannelAndProseCannotEnterIt",
+        "filterRegex": "AgentSessionTests[/\\.]providerMustAdvertiseStructuredChannelAndProseCannotEnterIt\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission",
+        "filterRegex": "AgentSessionTests[/\\.]interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority",
+        "filterRegex": "AgentSessionTests[/\\.]interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDuringInteractionPreparationRejectsCapturedAdmission",
+        "filterRegex": "AgentSessionTests[/\\.]invalidationDuringInteractionPreparationRejectsCapturedAdmission\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity",
+        "filterRegex": "AgentSessionTests[/\\.]hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority",
+        "filterRegex": "AgentSessionTests[/\\.]inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/inlinePresentationFailedDurableAssociationPreventsHostEffect",
+        "filterRegex": "AgentSessionTests[/\\.]inlinePresentationFailedDurableAssociationPreventsHostEffect\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/AgentSessionTests/failedAssociationSaveNeverStartsExternalEffect",
+        "filterRegex": "AgentSessionTests[/\\.]failedAssociationSaveNeverStartsExternalEffect\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/primaryDeadlineCancelsTheProviderAndRejectsItsLateTool",
+        "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]primaryDeadlineCancelsTheProviderAndRejectsItsLateTool\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/uncooperativeProviderKeepsNoAuthorityAfterDeadline",
+        "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]uncooperativeProviderKeepsNoAuthorityAfterDeadline\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays",
+        "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/completingARunCancelsItsDeadlineBeforeTheNextRun",
+        "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]completingARunCancelsItsDeadlineBeforeTheNextRun\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/deadlineIncludesPreparationWithoutInventingItsCompletion",
+        "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]deadlineIncludesPreparationWithoutInventingItsCompletion\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentWorkflowTests/hostOnlySessionRequiresNoModelEngineAndPreservesOriginalPresentationReference",
+        "filterRegex": "HanlinAgentWorkflowTests[/\\.]hostOnlySessionRequiresNoModelEngineAndPreservesOriginalPresentationReference\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentWorkflowTests/deterministicOperationUsesOriginalHostAndRejectsDuplicateInvocation",
+        "filterRegex": "HanlinAgentWorkflowTests[/\\.]deterministicOperationUsesOriginalHostAndRejectsDuplicateInvocation\\("
+      },
+      {
+        "logicalID": "HanlinAgentCoreTests/HanlinAgentWorkflowTests/actualCommittedReceiptSurvivesDeliveryLossAndReopenWithoutReplay",
+        "filterRegex": "HanlinAgentWorkflowTests[/\\.]actualCommittedReceiptSurvivesDeliveryLossAndReopenWithoutReplay\\("
+      }
+    ],
+    "ORIGINAL_APP": [
+      {
+        "logicalID": "AI_HLYTests/ProviderModelCatalogTests/originalHostModelAdmissionRefusesAChangedDurableProvider",
+        "filterRegex": "ProviderModelCatalogTests[/\\.]originalHostModelAdmissionRefusesAChangedDurableProvider\\(",
+        "xcodeSelector": "-only-testing:AI_HLYTests/ProviderModelCatalogTests/originalHostModelAdmissionRefusesAChangedDurableProvider"
+      },
+      {
+        "logicalID": "AI_HLYTests/ProviderModelCatalogTests/originalHostModelAdmissionNeverRelabelsRevokedHostOrChangedModel",
+        "filterRegex": "ProviderModelCatalogTests[/\\.]originalHostModelAdmissionNeverRelabelsRevokedHostOrChangedModel\\(",
+        "xcodeSelector": "-only-testing:AI_HLYTests/ProviderModelCatalogTests/originalHostModelAdmissionNeverRelabelsRevokedHostOrChangedModel"
+      },
+      {
+        "logicalID": "AI_HLYTests/ProviderModelCatalogTests/originalAgentPresetKeepsWireProviderAndRefusesChangedPersonality",
+        "filterRegex": "ProviderModelCatalogTests[/\\.]originalAgentPresetKeepsWireProviderAndRefusesChangedPersonality\\(",
+        "xcodeSelector": "-only-testing:AI_HLYTests/ProviderModelCatalogTests/originalAgentPresetKeepsWireProviderAndRefusesChangedPersonality"
+      },
+      {
+        "logicalID": "AI_HLYTests/ProviderModelCatalogTests/originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules",
+        "filterRegex": "ProviderModelCatalogTests[/\\.]originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules\\(",
+        "xcodeSelector": "-only-testing:AI_HLYTests/ProviderModelCatalogTests/originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules"
+      },
+      {
+        "logicalID": "AI_HLYTests/ProviderModelCatalogTests/localFileGenerationChangeDoesNotMasqueradeAsOriginalModel",
+        "filterRegex": "ProviderModelCatalogTests[/\\.]localFileGenerationChangeDoesNotMasqueradeAsOriginalModel\\(",
+        "xcodeSelector": "-only-testing:AI_HLYTests/ProviderModelCatalogTests/localFileGenerationChangeDoesNotMasqueradeAsOriginalModel"
+      }
+    ],
+    "Packages/HanlinPlatform": [
+      {
+        "logicalID": "HanlinChatCoreTests/HanlinAISDKAgentEngineTests/cancellationWhileProviderApprovalIsPendingHasNoEffect",
+        "filterRegex": "HanlinAISDKAgentEngineTests[/\\.]cancellationWhileProviderApprovalIsPendingHasNoEffect\\("
+      },
+      {
+        "logicalID": "HanlinChatCoreTests/HanlinAISDKAgentEngineTests/cancellationAfterFortyStopsTheActualTool",
+        "filterRegex": "HanlinAISDKAgentEngineTests[/\\.]cancellationAfterFortyStopsTheActualTool\\("
+      },
+      {
+        "logicalID": "HanlinChatCoreTests/HanlinCatalogReloadCancellationTests/cancellationDuringFinalCatalogLookupStopsBeforeAnotherProviderStep",
+        "filterRegex": "HanlinCatalogReloadCancellationTests[/\\.]cancellationDuringFinalCatalogLookupStopsBeforeAnotherProviderStep\\("
+      },
+      {
+        "logicalID": "HanlinChatCoreTests/HanlinTransientToolCatalogTests/restoredCatalogContinuesTheOriginalEmptyToolResult",
+        "filterRegex": "HanlinTransientToolCatalogTests[/\\.]restoredCatalogContinuesTheOriginalEmptyToolResult\\("
+      }
+    ],
+    "Packages/HanlinExternalBridge": [
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/uncertainCommitIsNeverRepeated",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]uncertainCommitIsNeverRepeated\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/originalDispatcherUsedForEmbeddedAndExternal",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]originalDispatcherUsedForEmbeddedAndExternal\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/sameKeyChangedArgumentsConflicts",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]sameKeyChangedArgumentsConflicts\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/originalArgumentBytesPreserved",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]originalArgumentBytesPreserved\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/contextChangeSuppressesPrivateResult",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]contextChangeSuppressesPrivateResult\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/externalWriteOptInDoesNotBypassConsent",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]externalWriteOptInDoesNotBypassConsent\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/replayReturnsSameReceiptAndSingleCommit",
+        "filterRegex": "HanlinExternalHostBridgeTests[/\\.]replayReturnsSameReceiptAndSingleCommit\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalBridgeClientTests/invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite",
+        "filterRegex": "HanlinExternalBridgeClientTests[/\\.]invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinExternalBridgeClientTests/failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation",
+        "filterRegex": "HanlinExternalBridgeClientTests[/\\.]failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/oldSuspensionCannotEraseSuccessorReservation",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]oldSuspensionCannotEraseSuccessorReservation\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/cancellationDuringCachedDeliveryDoesNotReleasePayload",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]cancellationDuringCachedDeliveryDoesNotReleasePayload\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/concurrentConflictingRequestCannotEnterOriginalHostTwice",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]concurrentConflictingRequestCannotEnterOriginalHostTwice\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/staleScopedCleanupLeavesSuccessorActive",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]staleScopedCleanupLeavesSuccessorActive\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/byteDifferentCanonicallyEquivalentArgumentsConflict",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]byteDifferentCanonicallyEquivalentArgumentsConflict\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/cachedResultRequiresCurrentCatalog",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]cachedResultRequiresCurrentCatalog\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/cachedResultRequiresCurrentContext",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]cachedResultRequiresCurrentContext\\("
+      },
+      {
+        "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt",
+        "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt\\("
+      }
+    ],
+    "Packages/HanlinTorahTools": [
+      {
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload\\("
+      },
+      {
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/uncertainNativeEffectUsesOriginalDispatcherReplayProtection",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]uncertainNativeEffectUsesOriginalDispatcherReplayProtection\\("
+      },
+      {
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/successWithoutAnOriginalReceiptIsNotReportedAsCommitted",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]successWithoutAnOriginalReceiptIsNotReportedAsCommitted\\("
+      },
+      {
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine\\("
+      },
+      {
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery\\("
+      },
+      {
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt\\("
+      },
+      {
+        "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/staleSourceEditionCannotEnterOriginalEditor",
+        "filterRegex": "HanlinTorahToolsTests[/\\.]staleSourceEditionCannotEnterOriginalEditor\\("
+      }
+    ]
+  }
+}

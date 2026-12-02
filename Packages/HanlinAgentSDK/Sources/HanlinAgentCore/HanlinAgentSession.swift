@@ -19,6 +19,13 @@ public struct HanlinAgentRunCompletion: Sendable {
     public let outcome: Outcome
 }
 
+public struct HanlinAgentRunCancellation: Sendable {
+    public let session: HanlinHostSession
+    public let runID: UUID
+    /// An uncertain or missing host outcome still requires original-host reconciliation.
+    public let requiresReconciliation: Bool
+}
+
 public struct HanlinAgentToolApproval: Sendable {
     public let session: HanlinHostSession
     public let runID: UUID
@@ -54,17 +61,28 @@ public final class HanlinAgentSession {
     public var onProviderToolApproval: (@MainActor @Sendable (HanlinAgentToolApproval) async -> Bool)?
     public var onSessionInvalidated: (@MainActor @Sendable (HanlinHostSession) -> Void)?
     private let host: any HanlinHostIntegration
-    private let engine: HanlinAISDKAgentEngine?
+    private var engine: HanlinAISDKAgentEngine?
     private let store: any HanlinConversationStore
     private let capabilities: (any HanlinHostCapabilitySource)?
     private let interactions: (any HanlinHostInteractionSource)?
     private let diagnostics: (any HanlinDiagnosticsSink)?
     public let dispatcher: HanlinHostDispatcher
-    public var isRunning: Bool { activeRun != nil || !toolExecutions.isEmpty }
+    public var isRunning: Bool { activeRun != nil || cancellationTask != nil || !toolExecutions.isEmpty }
     /// Actual synchronous revocation state, including cancellation while host IO drains.
     public var isInvalidated: Bool { invalidated }
     private var activeRun: UUID?
-    public var currentRunID: UUID? { activeRun }
+    private var activeRunControl: HanlinAISDKRunControl?
+    private var transcriptRun: UUID?
+    private var cancelledRuns = Set<UUID>()
+    private var cancellationTask: (run: UUID, task: Task<HanlinAgentRunCancellation, Error>)?
+    private var runWaiters: [UUID: [CheckedContinuation<Void, Never>]] = [:]
+    // Observation may terminate while this exact producer still owns native work.
+    // Preparation has no installed observation and keeps its original visible ID.
+    public var currentRunID: UUID? {
+        activeRun == terminatedObservationRun ? nil : activeRun
+    }
+    private var terminatedObservationRun: UUID?
+    private var reportedRunCompletions = Set<UUID>()
     private var profileSnapshots: [UUID: HanlinAgentProfile] = [:]
     private var runLineage: [UUID: HanlinAgentRunLineage] = [:]
     private var record: HanlinConversationRecord?
@@ -80,6 +98,7 @@ public final class HanlinAgentSession {
     // The stream consumer can finish before a cancelled, already-entered Host call.
     // Retain each real execution through its original metadata CAS, not only its consumer.
     private var toolExecutions: [UUID: Task<HanlinAISDKToolExecutionOutput, Error>] = [:]
+    private var toolExecutionRuns: [UUID: UUID] = [:]
     private var persistenceTail: Task<Void, Error>?
     private var associatedInvocations: [HanlinToolInvocationID: String] = [:]
     private var currentCatalog: HanlinHostCatalog?
@@ -99,6 +118,19 @@ public final class HanlinAgentSession {
         // like step capabilities. Keep inference for existing SDK clients.
         self.interactions = interactions ?? (host as? any HanlinHostInteractionSource)
         self.dispatcher = HanlinHostDispatcher(host: host)
+    }
+
+    /// Selects the original shared engine for a later turn without replacing this
+    /// Session, dispatcher, store, interaction origins or native host authority.
+    /// The previous producer and cancellation owner must already have drained.
+    /// The next original stream still obtains fresh host/context admission.
+    public func selectModelEngineForNextRun(_ replacement: HanlinAISDKAgentEngine) throws {
+        try Task.checkCancellation()
+        guard !invalidated else { throw HanlinHostError.staleContext }
+        guard !isRunning, producerTask == nil, toolExecutions.isEmpty else {
+            throw HanlinHostError.duplicateInvocation
+        }
+        engine = replacement
     }
 
     public func stream(messages: [HanlinAISDKMessage], systemPrompt: String? = nil,
@@ -129,6 +161,8 @@ public final class HanlinAgentSession {
         // Reserve before ANY store/host await. Concurrent starts cannot share a producer.
         let run = UUID()
         activeRun = run
+        let runControl = HanlinAISDKRunControl()
+        activeRunControl = runControl
         let runtime = HanlinAgentProfileContext.current?.runtime
         let deadline = RunDeadline()
         // The profile's budget includes preparation, not only provider streaming.
@@ -159,6 +193,7 @@ public final class HanlinAgentSession {
             if let lineage { runLineage[run] = lineage }
             guard entries.last?.sequence != UInt64.max else { throw HanlinHostError.storageLimitExceeded }
             sequence = (entries.last?.sequence).map { $0 + 1 } ?? 0
+            transcriptRun = run
             step = 0; preparationError = nil
             persistenceTail = nil
             associatedInvocations = [:]
@@ -191,7 +226,9 @@ public final class HanlinAgentSession {
             }
             try await persist(model: modelReference)
             try requireActive(run: run)
-            let definitions = try makeDefinitions(catalog: currentCatalog ?? catalog, run: run, model: modelReference)
+            let localTextOnly = await engine.providerDescriptor.kind == .localLLM
+            try await requireCurrent(run: run)
+            let definitions = localTextOnly ? [] : try makeDefinitions(catalog: currentCatalog ?? catalog, run: run, model: modelReference)
             let source = try await engine.stream(messages: messages, baseSystemPrompt: systemPrompt, tools: definitions,
                 maxSteps: maxSteps,
                 temperature: runtime?.temperature,
@@ -210,7 +247,7 @@ public final class HanlinAgentSession {
                            Set(prior.tools.map(\.route.alias)) == Set(scoped.tools.map(\.route.alias)),
                            prior.revision != scoped.revision { throw HanlinHostError.staleContext }
                         self.currentCatalog = scoped
-                        return try self.makeDefinitions(catalog: scoped, run: run, model: modelReference)
+                        return localTextOnly ? [] : try self.makeDefinitions(catalog: scoped, run: run, model: modelReference)
                     } catch {
                         if self.activeRun == run { self.preparationError = (error as? HanlinHostError) ?? .denied }
                         return []
@@ -239,6 +276,7 @@ public final class HanlinAgentSession {
                     promptVersion: "hanlin-system-v2"
                 ),
                 transport: transport,
+                runControl: runControl,
                 prepareStep: { [weak self] index in
                     guard let self, !self.invalidated, self.activeRun == run else { return .init(activeToolAliases: []) }
                     self.step = index
@@ -254,9 +292,9 @@ public final class HanlinAgentSession {
                         let defaults = self.activeAgentScope == nil ? scopedCatalog.tools.map(\.route.alias) : direct
                         let aliases = Array(Set((prepared?.activeAliases ?? defaults) + direct)).sorted()
                         guard Set(aliases).isSubset(of: known) else { throw HanlinHostError.unknownTool }
-                        return .init(activeToolAliases: aliases, loadedSkillIDs: prepared?.skillIDs ?? [],
+                        return .init(activeToolAliases: localTextOnly ? [] : aliases, loadedSkillIDs: prepared?.skillIDs ?? [],
                                      loadedSkillInstructions: prepared?.instructions ?? [],
-                                     visibleSchemaBytes: try scopedCatalog.tools.filter { aliases.contains($0.route.alias) }
+                                     visibleSchemaBytes: try scopedCatalog.tools.filter { !localTextOnly && aliases.contains($0.route.alias) }
                                         .reduce(0) { try $0 + $1.descriptor.inputSchema.canonicalJSONData().count })
                     } catch {
                         if self.activeRun == run { self.preparationError = (error as? HanlinHostError) ?? .denied }
@@ -300,47 +338,164 @@ public final class HanlinAgentSession {
                                 runID: run, step: streamStep, sequence: eventSequence, event: event))
                             eventSequence += 1
                         }
+                        // Cancellation can end AsyncThrowingStream iteration with nil.
+                        // Observe it before joining an uncooperative original producer.
+                        try self.requireActive(run: run)
+                        await runControl.waitUntilFinished()
+                        await self.waitForToolExecutions(run)
+                        _ = await self.dispatcher.drainOriginalWorkers(runID: run, session: self.identity)
+                        try self.requireActive(run: run)
                         try await self.persist(model: modelReference)
                         try self.requireActive(run: run)
-                        self.activeRun = nil
-                        self.producerTask = nil
+                        self.finishRun(run)
                         if wasCancelled {
                             self.revokeInteractions(run: run)
                             if let interactionOrigin { self.revokeInteraction(interactionOrigin) }
                         } else {
                             self.completedLiveRuns.insert(run)
                         }
-                        self.onRunCompletion?(.init(session: self.identity, runID: run,
-                            outcome: wasCancelled ? .cancelled : .completed))
+                        self.reportRunCompletion(run, outcome: wasCancelled ? .cancelled : .completed)
                         await self.diagnostics?.record(.init(kind: .runFinished, runID: run))
                         continuation.finish()
                     } catch {
+                        runControl.cancel()
+                        // Close this stream's admission before any failure-persistence await.
+                        if self.activeRun == run { self.terminatedObservationRun = run }
                         self.revokeInteractions(run: run)
                         if let interactionOrigin { self.revokeInteraction(interactionOrigin) }
                         let failure: Error = deadline.expired ? HanlinHostError.deadlineExceeded : error
-                        let safe = (failure as? HanlinHostError) ?? (Task.isCancelled ? .cancelled : .unsupportedProviderCapability)
-                        self.onRunCompletion?(.init(session: self.identity, runID: run, outcome: .failed(safe)))
-                        do { try self.append(.failed(code: safe), run: run); try await self.persist(model: modelReference) }
-                        catch { self.activeRun = nil; self.producerTask = nil; continuation.finish(throwing: error); return }
-                        self.activeRun = nil
-                        self.producerTask = nil
-                        await self.diagnostics?.record(.init(kind: .hostFailure, runID: run))
-                        continuation.finish(throwing: failure)
+                        var observationFailure: Error = failure
+                        let reportsFailure = !self.cancelledRuns.contains(run)
+                        if reportsFailure {
+                            let safe = (failure as? HanlinHostError) ?? (Task.isCancelled ? .cancelled : .unsupportedProviderCapability)
+                            self.reportRunCompletion(run, outcome: .failed(safe))
+                            do { try self.append(.failed(code: safe), run: run); try await self.persist(model: modelReference) }
+                            catch { observationFailure = error }
+                        }
+                        // End delivery without releasing the real producer, native workers,
+                        // or their ordered receipt CAS. The same Session cannot be reused yet.
+                        continuation.finish(throwing: observationFailure)
+                        if reportsFailure {
+                            await self.diagnostics?.record(.init(kind: .hostFailure, runID: run))
+                        }
+                        _ = await self.dispatcher.cancelAndDrain(runID: run, session: self.identity)
+                        await runControl.waitUntilFinished()
+                        await self.waitForToolExecutions(run)
+                        self.finishRun(run)
                     }
                 }
                 self.producerTask = task
                 continuation.onTermination = { termination in
                     if case .cancelled = termination {
                         task.cancel()
-                        Task { @MainActor in await self.invalidate() }
+                        Task { @MainActor in
+                            // A delayed old consumer cannot revoke a newer run, and an
+                            // explicit stop is reusable rather than terminal invalidation.
+                            guard self.activeRun == run, !self.cancelledRuns.contains(run) else { return }
+                            await self.invalidate()
+                        }
                     }
                 }
             }
         } catch {
             timeoutTask?.cancel()
-            activeRun = nil
+            runControl.cancel()
+            _ = await dispatcher.cancelAndDrain(runID: run, session: identity)
+            await runControl.waitUntilFinished()
+            await waitForToolExecutions(run)
+            finishRun(run)
             if deadline.expired { throw HanlinHostError.deadlineExceeded }
             throw error
+        }
+    }
+
+    /// Stops exactly the current run without discarding the conversation or the
+    /// presentation identity. The shared engine, tool callbacks and original
+    /// native host workers all finish before this method returns. A concurrent
+    /// caller joins the same stop; no newer run can start during reconciliation.
+    public func cancelCurrentRun() async throws -> HanlinAgentRunCancellation? {
+        if let cancellationTask { return try await cancellationTask.task.value }
+        guard let run = activeRun else { return nil }
+        cancelledRuns.insert(run)
+        let control = activeRunControl
+        control?.cancel()
+        producerTask?.cancel()
+        for (id, execution) in toolExecutions where toolExecutionRuns[id] == run { execution.cancel() }
+        revokeInteractions(run: run)
+        let task = Task { @MainActor in
+            defer {
+                if self.cancellationTask?.run == run { self.cancellationTask = nil }
+            }
+            let receipts = await self.dispatcher.cancelAndDrain(runID: run, session: self.identity)
+            if self.activeRun == run {
+                await withCheckedContinuation { self.runWaiters[run, default: []].append($0) }
+            }
+            await control?.waitUntilFinished()
+            await self.waitForToolExecutions(run)
+            try await self.persistenceTail?.value
+            if self.transcriptRun == run, let model = self.record?.model {
+                for event in receipts {
+                    // Preserve the actual original reservation/result identity. Never
+                    // infer a native effect or manufacture a successful cancellation.
+                    let existing = self.entries.contains { entry in
+                        guard entry.runID == run, case .toolResult(let id, let result) = entry.payload else { return false }
+                        return id == event.call.providerCallID && result == event.result.metadataReceipt()
+                    }
+                    if !existing {
+                        try self.append(.hostResultIdentity(resultID: event.resultID, call: event.call),
+                                        run: run, stepOverride: event.call.step)
+                        try self.append(.toolResult(providerCallID: event.call.providerCallID, result: event.result.metadataReceipt()),
+                                        run: run, stepOverride: event.call.step)
+                    }
+                }
+                try self.append(.cancelled, run: run)
+                try await self.persist(model: model)
+            }
+            let outcome = HanlinAgentRunCancellation(session: self.identity, runID: run,
+                requiresReconciliation: self.hasUnresolvedInvocations)
+            self.reportRunCompletion(run, outcome: .cancelled)
+            return outcome
+        }
+        cancellationTask = (run, task)
+        return try await task.value
+    }
+
+    private var hasUnresolvedInvocations: Bool {
+        var pending = Set<String>()
+        for entry in entries {
+            switch entry.payload {
+            case .toolCall(let id, _, _): pending.insert(entry.runID.uuidString + id)
+            case .toolResult(let id, let result):
+                if result.effectState != .uncertain { pending.remove(entry.runID.uuidString + id) }
+            default: break
+            }
+        }
+        return !pending.isEmpty
+    }
+
+    private func reportRunCompletion(_ run: UUID, outcome: HanlinAgentRunCompletion.Outcome) {
+        guard reportedRunCompletions.insert(run).inserted else { return }
+        onRunCompletion?(.init(session: identity, runID: run, outcome: outcome))
+    }
+
+    private func finishRun(_ run: UUID) {
+        guard activeRun == run else { return }
+        activeRun = nil
+        if terminatedObservationRun == run { terminatedObservationRun = nil }
+        producerTask = nil
+        activeRunControl = nil
+        for waiter in runWaiters.removeValue(forKey: run) ?? [] { waiter.resume() }
+    }
+
+    private func waitForToolExecutions(_ run: UUID) async {
+        // Keep the current original Task owners through their metadata CAS.
+        // The donor's per-run counter is not a replacement for these actual writers.
+        while true {
+            let tasks = toolExecutions.compactMap { id, task in
+                toolExecutionRuns[id] == run ? task : nil
+            }
+            guard !tasks.isEmpty else { return }
+            for task in tasks { _ = await task.result }
         }
     }
 
@@ -351,6 +506,7 @@ public final class HanlinAgentSession {
         interactionOrigins.removeAll()
         observedInteractionOrigins.removeAll()
         completedLiveRuns.removeAll()
+        activeRunControl?.cancel()
         producerTask?.cancel()
         for execution in toolExecutions.values { execution.cancel() }
         if firstInvalidation { onSessionInvalidated?(identity) }
@@ -368,6 +524,8 @@ public final class HanlinAgentSession {
         // Cancellation requests cleanup; only these actual completions join Host return
         // and the original Session's ordered CAS. Never replay the effect to obtain a receipt.
         for execution in executions { _ = await execution.result }
+        // A reusable Stop may still own its final canonical cancellation write.
+        _ = try await cancellationTask?.task.value
         try await writer?.value
         try await persistenceTail?.value
         // A preparation/inline writer, absent receipt or uncertain effect still blocks admission.
@@ -435,8 +593,8 @@ public final class HanlinAgentSession {
         guard pending.isEmpty else { throw HanlinHostError.unresolvedWrite }
         guard presentationReference.map({ !$0.isEmpty && $0.utf8.count <= 4096 }) ?? true else { throw HanlinHostError.invalidArguments }
         let run = UUID()
-        activeRun = run; step = 0; preparationError = nil; persistenceTail = nil
-        defer { if activeRun == run { activeRun = nil } }
+        activeRun = run; transcriptRun = run; step = 0; preparationError = nil; persistenceTail = nil
+        defer { finishRun(run) }
         do {
             try await requireCurrent(run: run)
             let catalog = try await host.catalog(for: identity.context)
@@ -453,14 +611,19 @@ public final class HanlinAgentSession {
             // The bridge has normalized JSON. Preserve the original input guard;
             // do not manufacture a provider-original provenance assertion.
             let result = try await definition.execute(argumentsJSON, request.requestID.uuidString)
+            _ = await dispatcher.drainOriginalWorkers(runID: run, session: identity)
             try await requireCurrent(run: run)
-            activeRun = nil
+            finishRun(run)
             onRunCompletion?(.init(session: identity, runID: run, outcome: .completed))
             return result
         } catch {
+            _ = await dispatcher.cancelAndDrain(runID: run, session: identity)
+            await waitForToolExecutions(run)
             let safe = (error as? HanlinHostError) ?? (Task.isCancelled ? .cancelled : .denied)
-            onRunCompletion?(.init(session: identity, runID: run, outcome: .failed(safe)))
-            if !invalidated { try append(.failed(code: safe), run: run); try await persist(model: model) }
+            if !cancelledRuns.contains(run) {
+                onRunCompletion?(.init(session: identity, runID: run, outcome: .failed(safe)))
+                if !invalidated { try append(.failed(code: safe), run: run); try await persist(model: model) }
+            }
             throw error
         }
     }
@@ -469,7 +632,7 @@ public final class HanlinAgentSession {
     /// Called only by the trusted presentation adapter after official tool-Surface admission.
     /// Historical metadata, forged outcomes and another invocation cannot authorize a control.
     public func admitHostResultInteraction(_ event: HanlinHostResultEvent, messageID: UUID) throws -> HanlinHostInteractionOrigin {
-        guard !invalidated, event.call.session == identity,
+        guard !invalidated, !cancelledRuns.contains(event.call.runID), event.call.session == identity,
               event.result.context == identity.context,
               event.result.effectState == .confirmedCommitted || event.result.effectState == .confirmedNoEffect,
               case .completed = event.result.result.outcome,
@@ -531,7 +694,7 @@ public final class HanlinAgentSession {
         guard !invalidated, !isRunning else { throw HanlinHostError.staleContext }
         let run = UUID(), providerCallID = "workflow:" + invocationID.uuidString.lowercased()
         activeRun = run
-        defer { if activeRun == run { activeRun = nil } }
+        defer { finishRun(run) }
         return try await HanlinAgentProfileContext.$current.withValue(profile) {
             do {
                 try await requireCurrent(run: run)
@@ -557,6 +720,7 @@ public final class HanlinAgentSession {
                 }
                 guard pending.isEmpty, entries.last?.sequence != UInt64.max else { throw HanlinHostError.unresolvedWrite }
                 sequence = entries.last.map { $0.sequence + 1 } ?? 0
+                transcriptRun = run
                 step = 0; preparationError = nil; persistenceTail = nil; associatedInvocations = [:]
                 let catalog = try await host.catalog(for: identity.context)
                 try await requireCurrent(run: run); try catalog.validate()
@@ -573,10 +737,12 @@ public final class HanlinAgentSession {
                     try append(.presentationReference(version: 1, opaqueReference: presentationReference), run: run)
                 }
                 try await persist(model: profile.model)
+                try await requireCurrent(run: run)
                 try onStarted?(.init(session: identity, interactionOrigin: nil, runID: run,
                     step: 0, sequence: sequence, event: .runStarted))
                 let data = try arguments.canonicalJSONData()
                 let output = try await definition.execute(String(decoding: data, as: UTF8.self), providerCallID)
+                _ = await dispatcher.drainOriginalWorkers(runID: run, session: identity)
                 try await requireCurrent(run: run)
                 guard let receipt = operationReceipt(run: run, providerCallID: providerCallID) else { throw HanlinHostError.invalidRecord }
                 guard !output.isError else {
@@ -590,9 +756,12 @@ public final class HanlinAgentSession {
                     session: identity, runID: run, output: try protectOutput?(outputValue) ?? outputValue, effectState: receipt.effectState)), run: run)
                 try append(.finished(reason: "hostOperation"), run: run)
                 try await persist(model: profile.model)
+                try await requireCurrent(run: run)
                 onRunCompletion?(.init(session: identity, runID: run, outcome: .completed))
                 return .init(session: identity, runID: run, output: output, receipt: receipt)
             } catch {
+                _ = await dispatcher.cancelAndDrain(runID: run, session: identity)
+                await waitForToolExecutions(run)
                 let receipt = operationReceipt(run: run, providerCallID: providerCallID)
                 let entered = entries.contains {
                     if case .toolCall(let callID, _, _) = $0.payload { return $0.runID == run && callID == providerCallID }
@@ -600,7 +769,9 @@ public final class HanlinAgentSession {
                 }
                 let state = receipt?.effectState ?? (entered ? .uncertain : .notDispatched)
                 let safe = (error as? HanlinHostError) ?? (Task.isCancelled ? .cancelled : .denied)
-                onRunCompletion?(.init(session: identity, runID: run, outcome: .failed(safe)))
+                if !cancelledRuns.contains(run) {
+                    onRunCompletion?(.init(session: identity, runID: run, outcome: .failed(safe)))
+                }
                 throw HanlinAgentHostOperationFailure(session: identity, runID: run, message: error.localizedDescription,
                     effectState: state, receipt: receipt)
             }
@@ -675,7 +846,10 @@ public final class HanlinAgentSession {
                     try self.requireActive(run: run)
                     let executionID = UUID()
                     let task = Task<HanlinAISDKToolExecutionOutput, Error> { @MainActor in
-                        defer { self.toolExecutions.removeValue(forKey: executionID) }
+                        defer {
+                            self.toolExecutions.removeValue(forKey: executionID)
+                            self.toolExecutionRuns.removeValue(forKey: executionID)
+                        }
                         try self.requireActive(run: run)
                         // Invalid/unsupported input is rejected before pending entry or host effect.
                         // Never persist raw arguments; original input remains transient.
@@ -695,7 +869,7 @@ public final class HanlinAgentSession {
                                                                step: invocationStep, logicalToolID: tool.route.logicalToolID)
                                 })
                         } catch {
-                            guard self.invalidated || Task.isCancelled,
+                            guard self.invalidated || self.cancelledRuns.contains(run) || Task.isCancelled,
                                   let retained = try await self.dispatcher.retainedResultEvent(
                                     alias: tool.route.alias, argumentsJSON: arguments, providerCallID: providerID,
                                     runID: run, step: invocationStep, session: self.identity,
@@ -742,6 +916,7 @@ public final class HanlinAgentSession {
                         }
                     }
                     self.toolExecutions[executionID] = task
+                    self.toolExecutionRuns[executionID] = run
                     return try await withTaskCancellationHandler {
                         try await task.value
                     } onCancel: {
@@ -769,7 +944,8 @@ public final class HanlinAgentSession {
 
     private func requireActive(run: UUID) throws {
         try Task.checkCancellation()
-        guard !invalidated, activeRun == run else { throw HanlinHostError.cancelled }
+        guard !invalidated, activeRun == run, terminatedObservationRun != run,
+              !cancelledRuns.contains(run) else { throw HanlinHostError.cancelled }
     }
 
     /// MainActor invalidation/run replacement may occur while the host returns an old context.

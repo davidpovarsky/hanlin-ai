@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/manifest-run04-9018-runner.py", line 66, in <module>
+    phase("update-original-project",[sys.executable,str(S/"Scripts/SDK/update_project.py")],180)
+  File "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/manifest-run04-9018-runner.py", line 36, in phase
+    assert code==0,name+" failed "+str(code)
+           ^^^^^^^
+AssertionError: update-original-project failed 1

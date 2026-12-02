@@ -198,7 +198,13 @@ actor MCPRemoteHTTPTransport: MCPManagedTransport {
         defer { pendingSends -= 1 }
         let owner = epoch
         let token: String
-        do { token = try await credentials.accessToken(for: endpoint) }
+        do {
+            token = try await MCPRemoteToolConsentContext.$isToolCallSubmission.withValue(
+                envelope.method == "tools/call"
+            ) {
+                try await credentials.accessToken(for: endpoint)
+            }
+        }
         catch {
             if owner == epoch, connected, !closed { failConnection(.unauthenticated) }
             throw MCPRemoteTransportError.unauthenticated

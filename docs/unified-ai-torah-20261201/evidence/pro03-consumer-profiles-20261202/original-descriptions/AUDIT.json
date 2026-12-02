@@ -1,0 +1,36 @@
+{
+  "schema": "pro03.original-profile-description-custody/1",
+  "state": "ORIGINAL_SELECTED16_DESCRIPTION_AND_SELECTED14_GRAPH_DESCRIPTION_PASS",
+  "sourceSHA": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+  "sourceTree": "9d9b3bc1cde493b20d1c629c6896090c493a4325",
+  "publicEquivalentSHA": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "publicEquivalentTree": "72d1e61ebb884a468171e88eae4ccd8f37fb8e02",
+  "sourceProof": "Existing unchanged 763-file selected16/DEFAULT source custody and e104f669 independent acceptance; no repeat763 source join",
+  "bindings": {
+    "14": {
+      "bindingPath": "evidence-run03/selected14-binding.json",
+      "sha256": "74009951a51a75ecbfee917a1d578a178677494f381f03cbf8552948a33bd78b",
+      "bytes": 207042
+    },
+    "16": {
+      "bindingPath": "evidence-run03/selected16-binding.json",
+      "sha256": "6df600de0ad5b8fbbab95392cccdc2931d2233cb0605f960b00c6cb47e5a2c82",
+      "bytes": 207696
+    }
+  },
+  "phasesExitCodes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "scope": "Genuine original SwiftPM root dump only for selected16; original unchanged selected14 generator+check and root dump. Original pure install/native helper outputs. Full AI_Hanlin target equality,10 locks unchanged, no resolver/native preparation/build/tests/installer invocation. Prospective Maktabah541e profile, not d2 installation.",
+  "preservedFailures": [
+    "run01 launcher SyntaxError: no Swift phase dispatched",
+    "run02 observer falsely classified own frontend child as foreign, interrupted only own dump; no source/compiler failure. Exact result/logs retained."
+  ],
+  "actualPeakOwnedGrowthBytes": 14794752,
+  "resultSHA256": "cbc7ee7d6781578659a2b368087245a197a51b75a40a8d9170ef1d78a7a61e21",
+  "nativeAcceptance": "NOT_RUN",
+  "at": "2026-12-02T09:21:45.656523+00:00"
+}

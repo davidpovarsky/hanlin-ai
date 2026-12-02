@@ -1,0 +1,147 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+warning: 'zipfoundation': /Users/m1/builds/hanlin-h6-components-7a3fe96d773d/cache/components/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+21 |     name: "ZIPFoundation",
+22 |     platforms: [
+23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+   |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+24 |     ],
+25 |     products: [
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+warning: 'opentelemetry-swift-core': /Users/m1/builds/hanlin-h6-components-7a3fe96d773d/cache/components/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite HanlinAgentWorkflowTests started.
+◇ Suite AgentSessionTests started.
+◇ Suite "Original local text host adapter" started.
+◇ Suite HanlinAgentRuntimeSettingsTests started.
+◇ Suite HostDrainScopeTests started.
+◇ Test hostOnlySessionRequiresNoModelEngineAndPreservesOriginalPresentationReference() started.
+◇ Test localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles() started.
+◇ Test cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns() started.
+◇ Test actualCommittedReceiptSurvivesDeliveryLossAndReopenWithoutReplay() started.
+◇ Test changedHostLeaseRefusesLateLocalOutputAndStillDrains() started.
+◇ Test deadlineIncludesPreparationWithoutInventingItsCompletion() started.
+◇ Test primaryDeadlineCancelsTheProviderAndRejectsItsLateTool() started.
+◇ Test originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation() started.
+◇ Test completingARunCancelsItsDeadlineBeforeTheNextRun() started.
+◇ Test deterministicOperationUsesOriginalHostAndRejectsDuplicateInvocation() started.
+◇ Test deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays() started.
+◇ Test drainCacheUsesFullSessionInEitherCallOrder(changeContext:mismatchedFirst:) started.
+◇ Test uncooperativeProviderKeepsNoAuthorityAfterDeadline() started.
+◇ Test mismatchedStopCannotCancelOrFenceOriginalRun(changeContext:) started.
+◇ Test stopWaiterJoinsOnlyItsExactOriginalSession() started.
+◇ Test revokedOriginalSessionRetainsItsOwnReceipt() started.
+◇ Test invalidationDrainPropagatesTheOriginalFinalPersistenceFailure() started.
+◇ Test structuredChannelPreservesInterleavingAndDeduplicatesExactReplay() started.
+◇ Test emptyDrainDoesNotCacheFutureAdmission() started.
+◇ Test originalInjectedEngineInitializerRemainsANamedCallable() started.
+◇ Test stopDoesNotConvertUncertainReceiptIntoPermissionToRetry() started.
+◇ Test modelSelectionCannotReviveARevokedAccountSession() started.
+◇ Test invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt() started.
+◇ Test hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity() started.
+◇ Test originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt() started.
+◇ Test modelSelectionRefusesAnOriginalProducerUntilItHasDrained() started.
+◇ Test nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity() started.
+◇ Test providerMustAdvertiseStructuredChannelAndProseCannotEnterIt() started.
+◇ Test stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation() started.
+◇ Test unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect() started.
+◇ Test concurrentStartIsReservedBeforeInitialContextAwait() started.
+◇ Test stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates() started.
+◇ Test generalMutationDuplicateAndChangedArgumentsCannotRedispatch() started.
+◇ Test invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt() started.
+◇ Test failedAssociationSaveNeverStartsExternalEffect() started.
+◇ Test generalMutationProgressAndReceiptKeepOriginalContextAndStep() started.
+◇ Test hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection() started.
+◇ Test cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay() started.
+◇ Test inlinePresentationFailedDurableAssociationPreventsHostEffect() started.
+◇ Test stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun(stopAtEOF:) started.
+◇ Test modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript() started.
+◇ Test interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission() started.
+◇ Test inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority() started.
+◇ Test stopWaitsForOriginalNativeWorkerAndKeepsAccountFence(changeAccount:) started.
+◇ Test case passing 1 argument changeContext → false to mismatchedStopCannotCancelOrFenceOriginalRun(changeContext:) started.
+◇ Test existingEngineRunsHostToolOnceAndPersistsCorrelation() started.
+◇ Test case passing 1 argument changeContext → true to mismatchedStopCannotCancelOrFenceOriginalRun(changeContext:) started.
+◇ Test invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite() started.
+◇ Test generalMutationPolicyDenialAndPostDispatchUncertaintyStayDistinct() started.
+◇ Test interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority() started.
+◇ Test invalidationDuringCapturedEventContextSuppressesDelivery() started.
+◇ Test retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord(mutation:) started.
+◇ Test duplicateReceiptRetainsIdentityAndNewRunSeparatesProviderCallID() started.
+◇ Test invalidationDrainCannotInventCompletionForAnUnjoinedPreparation() started.
+◇ Test case passing 2 arguments changeContext → false, mismatchedFirst → true to drainCacheUsesFullSessionInEitherCallOrder(changeContext:mismatchedFirst:) started.
+◇ Test case passing 2 arguments changeContext → false, mismatchedFirst → false to drainCacheUsesFullSessionInEitherCallOrder(changeContext:mismatchedFirst:) started.
+◇ Test invalidationDuringInteractionPreparationRejectsCapturedAdmission() started.
+◇ Test retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite(reply:) started.
+◇ Test case passing 2 arguments changeContext → true, mismatchedFirst → false to drainCacheUsesFullSessionInEitherCallOrder(changeContext:mismatchedFirst:) started.
+◇ Test case passing 2 arguments changeContext → true, mismatchedFirst → true to drainCacheUsesFullSessionInEitherCallOrder(changeContext:mismatchedFirst:) started.
+◇ Test case passing 1 argument stopAtEOF → true to stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun(stopAtEOF:) started.
+◇ Test case passing 1 argument stopAtEOF → false to stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun(stopAtEOF:) started.
+◇ Test case passing 1 argument changeAccount → false to stopWaitsForOriginalNativeWorkerAndKeepsAccountFence(changeAccount:) started.
+◇ Test case passing 1 argument changeAccount → true to stopWaitsForOriginalNativeWorkerAndKeepsAccountFence(changeAccount:) started.
+◇ Test case passing 1 argument mutation → .conflictingRevision to retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord(mutation:) started.
+◇ Test case passing 1 argument mutation → .deletedRecord to retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord(mutation:) started.
+◇ Test case passing 1 argument reply → .uncertain to retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite(reply:) started.
+◇ Test case passing 1 argument reply → .thrown to retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite(reply:) started.
+◇ Test case passing 1 argument reply → .wrongInvocation to retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite(reply:) started.
+◇ Test case passing 1 argument reply → .wrongTool to retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite(reply:) started.
+◇ Test case passing 1 argument reply → .wrongContext to retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite(reply:) started.
+◇ Test case passing 1 argument reply → .oversized to retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite(reply:) started.
+✔ Test generalMutationProgressAndReceiptKeepOriginalContextAndStep() passed after 0.005 seconds.
+✔ Test generalMutationDuplicateAndChangedArgumentsCannotRedispatch() passed after 0.005 seconds.
+✔ Test emptyDrainDoesNotCacheFutureAdmission() passed after 0.005 seconds.
+✔ Test generalMutationPolicyDenialAndPostDispatchUncertaintyStayDistinct() passed after 0.005 seconds.
+✔ Test drainCacheUsesFullSessionInEitherCallOrder(changeContext:mismatchedFirst:) with 4 test cases passed after 0.006 seconds.
+✔ Test revokedOriginalSessionRetainsItsOwnReceipt() passed after 0.006 seconds.
+✔ Test mismatchedStopCannotCancelOrFenceOriginalRun(changeContext:) with 2 test cases passed after 0.006 seconds.
+✔ Test stopWaiterJoinsOnlyItsExactOriginalSession() passed after 0.006 seconds.
+✔ Suite HostDrainScopeTests passed after 0.006 seconds.
+✔ Test localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles() passed after 0.009 seconds.
+✔ Test originalInjectedEngineInitializerRemainsANamedCallable() passed after 0.012 seconds.
+✔ Test modelSelectionCannotReviveARevokedAccountSession() passed after 0.315 seconds.
+✔ Test changedHostLeaseRefusesLateLocalOutputAndStillDrains() passed after 0.316 seconds.
+✔ Test duplicateReceiptRetainsIdentityAndNewRunSeparatesProviderCallID() passed after 0.382 seconds.
+✔ Test concurrentStartIsReservedBeforeInitialContextAwait() passed after 0.383 seconds.
+✔ Test invalidationDrainCannotInventCompletionForAnUnjoinedPreparation() passed after 0.407 seconds.
+✔ Test providerMustAdvertiseStructuredChannelAndProseCannotEnterIt() passed after 0.408 seconds.
+streamText error: providerError(AISDKProvider.JSONValue.string("Synthetic interruption"))
+✘ Test modelSelectionRefusesAnOriginalProducerUntilItHasDrained() recorded an issue at AgentSessionTests.swift:1414:6: Caught error: .incompleteProviderResponse(reason: "stop")
+✘ Test modelSelectionRefusesAnOriginalProducerUntilItHasDrained() failed after 0.419 seconds with 1 issue.
+✔ Test interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission() passed after 0.427 seconds.
+✔ Test hostOnlySessionRequiresNoModelEngineAndPreservesOriginalPresentationReference() passed after 0.428 seconds.
+✔ Test invalidationDrainPropagatesTheOriginalFinalPersistenceFailure() passed after 0.428 seconds.
+✔ Test invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite() passed after 0.438 seconds.
+✔ Test nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity() passed after 0.441 seconds.
+✔ Test deterministicOperationUsesOriginalHostAndRejectsDuplicateInvocation() passed after 0.441 seconds.
+✔ Test invalidationDuringCapturedEventContextSuppressesDelivery() passed after 0.440 seconds.
+✔ Test invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt() passed after 0.441 seconds.
+✔ Test invalidationDuringInteractionPreparationRejectsCapturedAdmission() passed after 0.453 seconds.
+✔ Test stopDoesNotConvertUncertainReceiptIntoPermissionToRetry() passed after 0.456 seconds.
+✔ Test structuredChannelPreservesInterleavingAndDeduplicatesExactReplay() passed after 0.457 seconds.
+✔ Test existingEngineRunsHostToolOnceAndPersistsCorrelation() passed after 0.466 seconds.
+✔ Test inlinePresentationFailedDurableAssociationPreventsHostEffect() passed after 0.470 seconds.
+✔ Test modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript() passed after 0.471 seconds.
+✔ Test invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt() passed after 0.473 seconds.
+✔ Test stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation() passed after 0.473 seconds.
+✔ Test stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates() passed after 0.473 seconds.
+✔ Test failedAssociationSaveNeverStartsExternalEffect() passed after 0.473 seconds.
+✔ Test hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection() passed after 0.476 seconds.
+✔ Test interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority() passed after 0.477 seconds.
+✔ Test stopWaitsForOriginalNativeWorkerAndKeepsAccountFence(changeAccount:) with 2 test cases passed after 0.479 seconds.
+✔ Test hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity() passed after 0.480 seconds.
+✔ Test inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority() passed after 0.479 seconds.
+✔ Test originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation() passed after 0.482 seconds.
+✔ Test stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun(stopAtEOF:) with 2 test cases passed after 0.482 seconds.
+✔ Test unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect() passed after 0.484 seconds.
+✔ Test actualCommittedReceiptSurvivesDeliveryLossAndReopenWithoutReplay() passed after 0.495 seconds.
+✔ Suite HanlinAgentWorkflowTests passed after 0

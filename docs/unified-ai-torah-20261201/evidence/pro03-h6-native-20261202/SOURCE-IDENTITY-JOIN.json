@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "nativeSourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "programSourceSHA": "9018d5dbee4b91debd4665e694b3baf971819a5e",
+  "state": "EXACT_COMPONENT_PATH_MODE_BLOB_IDENTITY",
+  "sourceInputManifest": {
+    "path": "sdk12-3f84/source-inputs.json",
+    "sha256": "71cd183f62c7735bba566816579e64b6c36eaaa906529f0aec1f5808951e7bb3"
+  },
+  "comparison": {
+    "3f84bb30383b1882b890b1a10031a68527a73c1c": {
+      "tree": "d8bf501b079ddb1e3ccdcdbdb4dfa0ab872de1b2",
+      "componentEntries": 737,
+      "orderedGitEntriesSHA256": "ec930fb1efba9b818f0c1895d82ae1c46398e775db492ada69df5947ec6807f2",
+      "componentTrees": {
+        "Packages/HanlinAgentSDK": "9c67872ec1800dbc10ffa0e149dca3d4967e422f",
+        "Packages/HanlinPlatform": "2241c02a1bc69e01ae0e346d4e78f969e22922ab",
+        "Packages/HanlinExternalBridge": "314f8f96b0f1f8e2091b078c6b1747395b8518c5",
+        "Packages/HanlinTorahTools": "d26be9bcc951a2168bb0cf2f998706612e08c2f7"
+      }
+    },
+    "5410256f88b68ee61a4015b3dd7c0a571a952c48": {
+      "tree": "8ea95b842abb93777d43506ade830e6e0f8ae294",
+      "componentEntries": 737,
+      "orderedGitEntriesSHA256": "ec930fb1efba9b818f0c1895d82ae1c46398e775db492ada69df5947ec6807f2",
+      "componentTrees": {
+        "Packages/HanlinAgentSDK": "9c67872ec1800dbc10ffa0e149dca3d4967e422f",
+        "Packages/HanlinPlatform": "2241c02a1bc69e01ae0e346d4e78f969e22922ab",
+        "Packages/HanlinExternalBridge": "314f8f96b0f1f8e2091b078c6b1747395b8518c5",
+        "Packages/HanlinTorahTools": "d26be9bcc951a2168bb0cf2f998706612e08c2f7"
+      }
+    },
+    "9018d5dbee4b91debd4665e694b3baf971819a5e": {
+      "tree": "75c94dc8dcb8ae57c82e24532ed9dc231b06ccef",
+      "componentEntries": 737,
+      "orderedGitEntriesSHA256": "ec930fb1efba9b818f0c1895d82ae1c46398e775db492ada69df5947ec6807f2",
+      "componentTrees": {
+        "Packages/HanlinAgentSDK": "9c67872ec1800dbc10ffa0e149dca3d4967e422f",
+        "Packages/HanlinPlatform": "2241c02a1bc69e01ae0e346d4e78f969e22922ab",
+        "Packages/HanlinExternalBridge": "314f8f96b0f1f8e2091b078c6b1747395b8518c5",
+        "Packages/HanlinTorahTools": "d26be9bcc951a2168bb0cf2f998706612e08c2f7"
+      }
+    }
+  },
+  "qualification": "This joins only the four original package roots. Generated root package/app graph, simulator, account/OAuth deployment, physical-device and release gates remain separate."
+}

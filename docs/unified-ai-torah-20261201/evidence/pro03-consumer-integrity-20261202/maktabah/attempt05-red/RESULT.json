@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python3",
+    "Scripts/CI/test_hanlin_application_source.py",
+    "ApplicationSourceTests.test_paired_prepared_resource_and_mutable_receipt_edit_is_denied",
+    "ApplicationSourceTests.test_skip_worktree_selected_blob_cannot_be_replaced_by_a_directory"
+  ],
+  "cwd": "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202",
+  "originalProductionCommit": "01c71d86a06833dfcdc7d0919586e202194f8f6b",
+  "exitCode": 1,
+  "expected": "RED: both new negative controls must fail on the original candidate before correction",
+  "durationSeconds": 1.905150542006595,
+  "at": "2026-12-02T09:40:20.575503+00:00",
+  "source": {
+    "Scripts/CI/hanlin_application_source.py": "0201aab18ee6c6b39cbe09f0eb46b012948a14b87e7bb6df64bec62146cf9aaa",
+    "Scripts/CI/test_hanlin_application_source.py": "276164f55a16b1dc7a597ef6c455b7eb0578c8bbe1ac8862ce9fdc5e2cf3b3db",
+    "Scripts/CI/hanlin-application-source.inputs.json": "9d3ce01e09127c31967b168f2cf6619cc7436a1781c1ba12355e178bf487feea"
+  },
+  "stderrSHA256": "96728466e783477ae3f73386c64e53a4be7ff592dbed8e3f676706339b0f29cc",
+  "scope": "Google real Git/filesystem fixtures with delegate mocked; no installer/native/altered source executed"
+}

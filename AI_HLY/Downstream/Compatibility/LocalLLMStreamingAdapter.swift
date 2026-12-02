@@ -68,3 +68,135 @@ enum LocalLLMStreamingAdapter {
         driver.setUpdate { _ in }
     }
 }
+
+
+/// The original LocalLLM text/reasoning/stop-marker projection. Both application
+/// entrypoints use this same state machine; it grants no tool-call authority.
+struct HanlinLocalOutputProjection {
+    private(set) var accumulatedOutput = ""
+    private let reasoningFlag = "</think>"
+    private var isReasoning: Bool
+    private var prefixStripped = false
+    private var buffer = ""
+    init(supportsReasoning: Bool) { isReasoning = supportsReasoning }
+
+    mutating func consume(_ delta: String, onText: (String) -> Void,
+                          onReasoning: (String) -> Void) -> Bool {
+        accumulatedOutput += delta
+        
+        if isReasoning {
+            onReasoning(delta)
+            if accumulatedOutput.contains(reasoningFlag) {
+                isReasoning = false
+                let afterClose = accumulatedOutput.components(separatedBy: "</think>").last ?? ""
+                onText(afterClose)
+            }
+        } else {
+            if !prefixStripped {
+                let deltaContent = delta.trimmingCharacters(in: .whitespacesAndNewlines)
+                if buffer.isEmpty && !deltaContent.contains("<") && !deltaContent.isEmpty {
+                    prefixStripped = true
+                    onText(delta)
+                } else {
+                    buffer += deltaContent
+                    if buffer.contains("/>") {
+                        prefixStripped = true
+                        buffer = ""
+                    }
+                }
+            } else {
+                onText(delta)
+            }
+        }
+        
+        // 检测累积输出中是否出现停止标记
+        if accumulatedOutput.contains("im_end") {
+            // 检测到停止标记后调用停止方法，让底层模型尽快结束生成
+            return false
+        }
+        if accumulatedOutput.contains("im_start") {
+            // 检测到停止标记后调用停止方法，让底层模型尽快结束生成
+            return false
+        }
+        return true
+    }
+}
+
+import HanlinAgentCore
+import HanlinChatCore
+import HanlinHostContracts
+
+/// Uses the same LLM initializer, chatML template, original stream driver and
+/// output projection as the application. It owns one generation, not a chat
+/// runtime, store, model catalog or host tool dispatcher.
+@MainActor
+final class HanlinApplicationLocalTextBackend: HanlinLocalTextBackend {
+    private let modelURL: URL
+    private let supportsReasoning: Bool
+    private let requireCurrent: @MainActor @Sendable () throws -> Void
+    private var driver: LocalLLMStreamDriver?
+
+    init(modelURL: URL, supportsReasoning: Bool,
+         requireCurrent: @escaping @MainActor @Sendable () throws -> Void) {
+        self.modelURL = modelURL; self.supportsReasoning = supportsReasoning
+        self.requireCurrent = requireCurrent
+    }
+
+    func stop() { driver?.stop() }
+
+    func generate(_ request: HanlinLocalTextRequest,
+                  onDelta: @escaping @MainActor (HanlinLocalTextDelta) throws -> Void) async throws {
+        try Task.checkCancellation()
+        try requireCurrent()
+        guard driver == nil else { throw HanlinHostError.duplicateInvocation }
+        // Preserve the original local fallback settings. This adapter never
+        // fabricates provider usage or a successful response when loading fails.
+        let temperature = (request.temperature ?? 0) > 0 ? request.temperature! : 0.8
+        let topP = (request.topP ?? 0) > 0 ? request.topP! : 0.9
+        let maxTokens = (request.maxOutputTokens ?? 0) > 0 ? request.maxOutputTokens! : 1024
+        guard temperature.isFinite, topP.isFinite, let tokenCount = Int32(exactly: maxTokens) else {
+            throw HanlinHostError.invalidArguments
+        }
+        let history: [Chat] = request.history.map { message in
+            (message.role == .user ? .user : .bot, message.text)
+        }
+        guard let llm = LLM(from: modelURL, template: .chatML(request.systemPrompt), history: history,
+                            topP: Float(topP), temp: Float(temperature), maxTokenCount: tokenCount) else {
+            throw HanlinHostError.unsupportedProviderCapability
+        }
+        try Task.checkCancellation()
+        try requireCurrent()
+        let current = LocalLLMStreamDriver(llm)
+        driver = current
+        defer { driver = nil }
+        var projection = HanlinLocalOutputProjection(supportsReasoning: supportsReasoning)
+        var failure: (any Error)?
+        await withTaskCancellationHandler {
+            await LocalLLMStreamingAdapter.consume(driver: current, prompt: request.input) { delta in
+                do {
+                    try Task.checkCancellation()
+                    try requireCurrent()
+                    var deliveryFailure: (any Error)?
+                    let keepGoing = projection.consume(delta,
+                        onText: { text in
+                            guard deliveryFailure == nil else { return }
+                            do { try onDelta(.text(text)) } catch { deliveryFailure = error }
+                        },
+                        onReasoning: { text in
+                            guard deliveryFailure == nil else { return }
+                            do { try onDelta(.reasoning(text)) } catch { deliveryFailure = error }
+                        })
+                    if let deliveryFailure { throw deliveryFailure }
+                    return keepGoing
+                } catch { failure = error; return false }
+            }
+        } onCancel: {
+            // stop is a request. The original consume still awaits respond;
+            // the session's providerDrain cannot complete before it returns.
+            Task { @MainActor in current.stop() }
+        }
+        if let failure { throw failure }
+        try Task.checkCancellation()
+        try requireCurrent()
+    }
+}

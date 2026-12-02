@@ -1,0 +1,1089 @@
+{
+  "state": "CLEAR_NO_CREDENTIAL_PATTERN_MATCHES",
+  "at": "2026-12-02T09:33:41.964352+00:00",
+  "sourceBase": "9e08909c6d72491bbdc264f3929ee548ff3bf81b",
+  "scope": "Exact closed evidence packet files and every decompressed nested tar member; not a source or runtime test. No secret values are printed.",
+  "rules": [
+    "private-key",
+    "github-pat",
+    "aws-access-key",
+    "google-api-key",
+    "google-oauth-token",
+    "slack-token",
+    "openai-key",
+    "jwt",
+    "credential-assignment",
+    "authorization-bearer"
+  ],
+  "physicalFiles": 91,
+  "scannedArchiveMembers": 84,
+  "totalScannedRecords": 175,
+  "scannedLogicalBytes": 4560200,
+  "matches": [],
+  "scanned": [
+    {
+      "path": "original-descriptions/.storage-pin",
+      "bytes": 79,
+      "sha256": "77b698c603e5c496bc4f5f63a61b518516d19bacb8f4eecf0eff458c4887f38a",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/AUDIT.json",
+      "bytes": 1797,
+      "sha256": "3b801dc21c581fcb1997a1c56d5db56618b60f920481e377f40696005ec94ca6",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/GOOGLE-TRANSFER.json",
+      "bytes": 179,
+      "sha256": "55c63f1b9d3d92bfaa41078327769f462936d77aa6c17c2fff38bfc1fcd7f7c7",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/OWNER.json",
+      "bytes": 314,
+      "sha256": "fe1dd2d2a3f234f350b4fb04fee6c8bbbf092295916850931f6a91dbc7363782",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence/failure.log",
+      "bytes": 1161,
+      "sha256": "335bff2ed4ecd1273306c98114240c61d74826bb35f8414829bbee39fe490e4f",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence/result.json",
+      "bytes": 6228,
+      "sha256": "caa2aa26b75fc05649c049958df6aa3e82c1ed60a0070057899fce69261ffbfa",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence/selected16-root-dump.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence/selected16-root-dump.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence-run03/check-selected14.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence-run03/check-selected14.stdout",
+      "bytes": 3331,
+      "sha256": "a73a64acd2c9dd111b8ff78763efeb2a63e4e710e1374d4393812ab7d3d9c5eb",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence-run03/generate-selected14.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence-run03/generate-selected14.stdout",
+      "bytes": 3331,
+      "sha256": "a73a64acd2c9dd111b8ff78763efeb2a63e4e710e1374d4393812ab7d3d9c5eb",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence-run03/result.json",
+      "bytes": 63886,
+      "sha256": "cbc7ee7d6781578659a2b368087245a197a51b75a40a8d9170ef1d78a7a61e21",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence-run03/selected14-binding.json",
+      "bytes": 207042,
+      "sha256": "74009951a51a75ecbfee917a1d578a178677494f381f03cbf8552948a33bd78b",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence-run03/selected14-root-dump.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence-run03/selected14-root-dump.stdout",
+      "bytes": 152768,
+      "sha256": "372b171e79c1703f98571619622763fc05124e9e90b89a0c82bd1d541198b9c6",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence-run03/selected16-binding.json",
+      "bytes": 207696,
+      "sha256": "6df600de0ad5b8fbbab95392cccdc2931d2233cb0605f960b00c6cb47e5a2c82",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence-run03/selected16-root-dump.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/evidence-run03/selected16-root-dump.stdout",
+      "bytes": 153246,
+      "sha256": "3a468da6c4d268c7a7c75de7f86df6c5fdd5df890239f6c6972476ad5f65981e",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/generated/selected14/Package.swift",
+      "bytes": 83645,
+      "sha256": "53b02d8e4a1d1dae37106f07e342fdd34e79bd5177f0da2aa5855fe77e4f125d",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/generated/selected14/docs/agent-sdk/unified-package-manifest.json",
+      "bytes": 3563,
+      "sha256": "74005b2bc02a2d462bd5daccb5c025f7257654d5fd96b17998a57270d4811923",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/generated/selected16/Package.swift",
+      "bytes": 83845,
+      "sha256": "c9c7e587d40e72059eef9d0ffd759b47186cd1f4a1ce4b516bd44e580bb38cf2",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/generated/selected16/docs/agent-sdk/unified-package-manifest.json",
+      "bytes": 3709,
+      "sha256": "594d3444b9c624f359853a2096efe24e61e417875cb01e5ca44459f95681d891",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz",
+      "bytes": 217952,
+      "sha256": "4a81b292966ad0717086d335e19044cc49da7db282efecd599ec6c89a1a4eea7",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::.storage-pin",
+      "bytes": 79,
+      "sha256": "77b698c603e5c496bc4f5f63a61b518516d19bacb8f4eecf0eff458c4887f38a",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::AUDIT.json",
+      "bytes": 1797,
+      "sha256": "3b801dc21c581fcb1997a1c56d5db56618b60f920481e377f40696005ec94ca6",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::OWNER.json",
+      "bytes": 314,
+      "sha256": "fe1dd2d2a3f234f350b4fb04fee6c8bbbf092295916850931f6a91dbc7363782",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence/failure.log",
+      "bytes": 1161,
+      "sha256": "335bff2ed4ecd1273306c98114240c61d74826bb35f8414829bbee39fe490e4f",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence/result.json",
+      "bytes": 6228,
+      "sha256": "caa2aa26b75fc05649c049958df6aa3e82c1ed60a0070057899fce69261ffbfa",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence/selected16-root-dump.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence/selected16-root-dump.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence-run03/check-selected14.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence-run03/check-selected14.stdout",
+      "bytes": 3331,
+      "sha256": "a73a64acd2c9dd111b8ff78763efeb2a63e4e710e1374d4393812ab7d3d9c5eb",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence-run03/generate-selected14.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence-run03/generate-selected14.stdout",
+      "bytes": 3331,
+      "sha256": "a73a64acd2c9dd111b8ff78763efeb2a63e4e710e1374d4393812ab7d3d9c5eb",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence-run03/result.json",
+      "bytes": 63886,
+      "sha256": "cbc7ee7d6781578659a2b368087245a197a51b75a40a8d9170ef1d78a7a61e21",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence-run03/selected14-binding.json",
+      "bytes": 207042,
+      "sha256": "74009951a51a75ecbfee917a1d578a178677494f381f03cbf8552948a33bd78b",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence-run03/selected14-root-dump.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence-run03/selected14-root-dump.stdout",
+      "bytes": 152768,
+      "sha256": "372b171e79c1703f98571619622763fc05124e9e90b89a0c82bd1d541198b9c6",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence-run03/selected16-binding.json",
+      "bytes": 207696,
+      "sha256": "6df600de0ad5b8fbbab95392cccdc2931d2233cb0605f960b00c6cb47e5a2c82",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence-run03/selected16-root-dump.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::evidence-run03/selected16-root-dump.stdout",
+      "bytes": 153246,
+      "sha256": "3a468da6c4d268c7a7c75de7f86df6c5fdd5df890239f6c6972476ad5f65981e",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::generated/selected14/Package.swift",
+      "bytes": 83645,
+      "sha256": "53b02d8e4a1d1dae37106f07e342fdd34e79bd5177f0da2aa5855fe77e4f125d",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::generated/selected14/docs/agent-sdk/unified-package-manifest.json",
+      "bytes": 3563,
+      "sha256": "74005b2bc02a2d462bd5daccb5c025f7257654d5fd96b17998a57270d4811923",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::generated/selected16/Package.swift",
+      "bytes": 83845,
+      "sha256": "c9c7e587d40e72059eef9d0ffd759b47186cd1f4a1ce4b516bd44e580bb38cf2",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::generated/selected16/docs/agent-sdk/unified-package-manifest.json",
+      "bytes": 3709,
+      "sha256": "594d3444b9c624f359853a2096efe24e61e417875cb01e5ca44459f95681d891",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::helper-source/INDEPENDENT-ACCEPTANCE.json",
+      "bytes": 8123,
+      "sha256": "e104f66918198c5e7b864f979645d06a0f40be5dd511e9012b61c9aa5f53e687",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::helper-source/Scripts/SDK/install.py",
+      "bytes": 20736,
+      "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::helper-source/Scripts/SDK/native_artifacts.py",
+      "bytes": 50426,
+      "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::helper-source/docs/native-artifacts.json",
+      "bytes": 29920,
+      "sha256": "da5eaca19ca815eea02a232593d5ab2201864577fbf36dd1ae1617a37c3ad4cb",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::helper-source-run03/INDEPENDENT-ACCEPTANCE.json",
+      "bytes": 8123,
+      "sha256": "e104f66918198c5e7b864f979645d06a0f40be5dd511e9012b61c9aa5f53e687",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::helper-source-run03/Scripts/SDK/install.py",
+      "bytes": 20736,
+      "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::helper-source-run03/Scripts/SDK/native_artifacts.py",
+      "bytes": 50426,
+      "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::helper-source-run03/docs/native-artifacts.json",
+      "bytes": 29920,
+      "sha256": "da5eaca19ca815eea02a232593d5ab2201864577fbf36dd1ae1617a37c3ad4cb",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::launch-failure-run01.json",
+      "bytes": 442,
+      "sha256": "59b562f60a363161f3153e4a112ae934276cea5f4d4e466a83e46d78979d8986",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::observer-correction-run03.json",
+      "bytes": 502,
+      "sha256": "9d84753d3c781d07999be17f9c34f8a9ba3d6cd0e3c34de88ade34e449c4f812",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::runner-v2.py",
+      "bytes": 16362,
+      "sha256": "34630d4835481950c48d01f3d4ccdc198edfec5163e5d9326cb4db73b03c9885",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::runner-v2.stdout.log",
+      "bytes": 471,
+      "sha256": "0d01f7a688c6715b9ce12dd5f20393dbc5bcab633ebfd04c34ece6945cd3afb8",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::runner-v3.py",
+      "bytes": 17453,
+      "sha256": "312fcfe89b3190cc75f67d08042775ea4f361782650368038d5249e3fbdd0da9",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::runner-v3.stdout.log",
+      "bytes": 1552,
+      "sha256": "9c7da853e36233308f9019a5ad29d7d1e5f8e73a274ad19f626bac576fa0e943",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::runner.py",
+      "bytes": 16361,
+      "sha256": "b1f989b0c5d89141845ec2496f2be76825a990cace7e2d8952c8f2992a1db1e6",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::runner.stdout.log",
+      "bytes": 757,
+      "sha256": "cd7efaacd60fb4694b41ad0f671da96862d7c6734aee01bcec5e7736e0429ceb",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::source-copy-qualified.json",
+      "bytes": 242022,
+      "sha256": "a886af65ae4782a4d185aa1154e98035c74fffed99ed594b5cb193def1ae2670",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz::terminal-members.json",
+      "bytes": 8801,
+      "sha256": "d35a4f2ae9c40ae15c0591fd2a343effd89afe17a25bbf12bc0f26b602f353eb",
+      "archiveMember": true
+    },
+    {
+      "path": "original-descriptions/helper-source/INDEPENDENT-ACCEPTANCE.json",
+      "bytes": 8123,
+      "sha256": "e104f66918198c5e7b864f979645d06a0f40be5dd511e9012b61c9aa5f53e687",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/helper-source/Scripts/SDK/install.py",
+      "bytes": 20736,
+      "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/helper-source/Scripts/SDK/native_artifacts.py",
+      "bytes": 50426,
+      "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/helper-source/docs/native-artifacts.json",
+      "bytes": 29920,
+      "sha256": "da5eaca19ca815eea02a232593d5ab2201864577fbf36dd1ae1617a37c3ad4cb",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/helper-source-run03/INDEPENDENT-ACCEPTANCE.json",
+      "bytes": 8123,
+      "sha256": "e104f66918198c5e7b864f979645d06a0f40be5dd511e9012b61c9aa5f53e687",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/helper-source-run03/Scripts/SDK/install.py",
+      "bytes": 20736,
+      "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py",
+      "bytes": 50426,
+      "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/helper-source-run03/docs/native-artifacts.json",
+      "bytes": 29920,
+      "sha256": "da5eaca19ca815eea02a232593d5ab2201864577fbf36dd1ae1617a37c3ad4cb",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/launch-failure-run01.json",
+      "bytes": 442,
+      "sha256": "59b562f60a363161f3153e4a112ae934276cea5f4d4e466a83e46d78979d8986",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/observer-correction-run03.json",
+      "bytes": 502,
+      "sha256": "9d84753d3c781d07999be17f9c34f8a9ba3d6cd0e3c34de88ade34e449c4f812",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/runner-v2.py",
+      "bytes": 16362,
+      "sha256": "34630d4835481950c48d01f3d4ccdc198edfec5163e5d9326cb4db73b03c9885",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/runner-v2.stdout.log",
+      "bytes": 471,
+      "sha256": "0d01f7a688c6715b9ce12dd5f20393dbc5bcab633ebfd04c34ece6945cd3afb8",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/runner-v3.py",
+      "bytes": 17453,
+      "sha256": "312fcfe89b3190cc75f67d08042775ea4f361782650368038d5249e3fbdd0da9",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/runner-v3.stdout.log",
+      "bytes": 1552,
+      "sha256": "9c7da853e36233308f9019a5ad29d7d1e5f8e73a274ad19f626bac576fa0e943",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/runner.py",
+      "bytes": 16361,
+      "sha256": "b1f989b0c5d89141845ec2496f2be76825a990cace7e2d8952c8f2992a1db1e6",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/runner.stdout.log",
+      "bytes": 757,
+      "sha256": "cd7efaacd60fb4694b41ad0f671da96862d7c6734aee01bcec5e7736e0429ceb",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/source-copy-qualified.json",
+      "bytes": 242022,
+      "sha256": "a886af65ae4782a4d185aa1154e98035c74fffed99ed594b5cb193def1ae2670",
+      "archiveMember": false
+    },
+    {
+      "path": "original-descriptions/terminal-members.json",
+      "bytes": 8801,
+      "sha256": "d35a4f2ae9c40ae15c0591fd2a343effd89afe17a25bbf12bc0f26b602f353eb",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/ARCHIVE-FAILURE.json",
+      "bytes": 1333,
+      "sha256": "257ba5165dd57180418fd55feb16621f01d22566e3d69d4ac77a6043ef2e5e9a",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/CUSTODY-REFUSAL.json",
+      "bytes": 6840,
+      "sha256": "f421c948aa150defece4e911f6bc38daa181deaf598cb77c735730325e362611",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/MANIFEST.json",
+      "bytes": 4204,
+      "sha256": "ce06b1157dd03d6bb02c8c1d864716cf76afe91fac811176ca7a989b8c0247c7",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-attempt01/archive-input.json",
+      "bytes": 293,
+      "sha256": "245b10561068d04b4b6ceb4bcfc2ec9ea9a0cc9de0942c276a6e95ed65c9e503",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-attempt01/archive-members.json",
+      "bytes": 8801,
+      "sha256": "d35a4f2ae9c40ae15c0591fd2a343effd89afe17a25bbf12bc0f26b602f353eb",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-attempt01/archive-put.stderr.log",
+      "bytes": 4818,
+      "sha256": "b2f37d8f44c9d70dfa30c066389fcd697f9aafe962534a6f0d6f3e93e5de0414",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-attempt01/archive-put.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-attempt01/archive-runner.py",
+      "bytes": 3983,
+      "sha256": "9ca0414ca389df5bd5e8b4008ad940fb3c0979441b018f9ac2bd968a0f243466",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-attempt01/archive-status.json",
+      "bytes": 437,
+      "sha256": "31bd175d0f4e841dc2a0d4fa7179ddb488c07c94c4af05f4109bbf7997f93d3d",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-attempt01/failure.log",
+      "bytes": 845,
+      "sha256": "af04bf759768d9be967a20fd667d83918ba372b2a35ef4f77dadb29e5c0e575a",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-attempt01/helper-status.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-attempt01/helper-status.stdout.log",
+      "bytes": 228,
+      "sha256": "8cb9c0ee2cd9892dce33d18e005cc4386897d5618d28e36653fc2b11fe1a91ce",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-attempt01/runner.stdout.log",
+      "bytes": 373,
+      "sha256": "3c1abd9f28a5484d78cffc1e4df086add2dcc0fea60ffb522e1909f8895ef104",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-attempt01/transfer.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-attempt01/transfer.stdout.log",
+      "bytes": 315,
+      "sha256": "3b52cd91507f393d7a4c751395498840bc54a3dd5eafabdbf110f21a990fc575",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz",
+      "bytes": 83481,
+      "sha256": "84f8c0c0b69af260bf6f08ac595b5969fad81222a3325625b9e36dfbb9f42733",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::ARCHIVE-FAILURE.json",
+      "bytes": 1333,
+      "sha256": "257ba5165dd57180418fd55feb16621f01d22566e3d69d4ac77a6043ef2e5e9a",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::CUSTODY-REFUSAL.json",
+      "bytes": 6840,
+      "sha256": "f421c948aa150defece4e911f6bc38daa181deaf598cb77c735730325e362611",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::archive-attempt01/archive-input.json",
+      "bytes": 293,
+      "sha256": "245b10561068d04b4b6ceb4bcfc2ec9ea9a0cc9de0942c276a6e95ed65c9e503",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::archive-attempt01/archive-members.json",
+      "bytes": 8801,
+      "sha256": "d35a4f2ae9c40ae15c0591fd2a343effd89afe17a25bbf12bc0f26b602f353eb",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::archive-attempt01/archive-put.stderr.log",
+      "bytes": 4818,
+      "sha256": "b2f37d8f44c9d70dfa30c066389fcd697f9aafe962534a6f0d6f3e93e5de0414",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::archive-attempt01/archive-put.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::archive-attempt01/archive-runner.py",
+      "bytes": 3983,
+      "sha256": "9ca0414ca389df5bd5e8b4008ad940fb3c0979441b018f9ac2bd968a0f243466",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::archive-attempt01/archive-status.json",
+      "bytes": 437,
+      "sha256": "31bd175d0f4e841dc2a0d4fa7179ddb488c07c94c4af05f4109bbf7997f93d3d",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::archive-attempt01/failure.log",
+      "bytes": 845,
+      "sha256": "af04bf759768d9be967a20fd667d83918ba372b2a35ef4f77dadb29e5c0e575a",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::archive-attempt01/helper-status.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::archive-attempt01/helper-status.stdout.log",
+      "bytes": 228,
+      "sha256": "8cb9c0ee2cd9892dce33d18e005cc4386897d5618d28e36653fc2b11fe1a91ce",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::archive-attempt01/runner.stdout.log",
+      "bytes": 373,
+      "sha256": "3c1abd9f28a5484d78cffc1e4df086add2dcc0fea60ffb522e1909f8895ef104",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::archive-attempt01/transfer.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::archive-attempt01/transfer.stdout.log",
+      "bytes": 315,
+      "sha256": "3b52cd91507f393d7a4c751395498840bc54a3dd5eafabdbf110f21a990fc575",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::df.txt",
+      "bytes": 188,
+      "sha256": "651547f02202f063810d4cb98c74f2c380a9c0ce0306bc0351cae2ed1fa26f05",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::queue/0-ROOT-CUSTODY-ADMISSION.json",
+      "bytes": 4856,
+      "sha256": "750d941f96f3ad322eb29990cee953b3fe4cf96363e9e46f7d86611b9d684094",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::queue/1-EXECUTION-ADMISSION.json",
+      "bytes": 8994,
+      "sha256": "b9b7d13c23fcb1639e84a4a81a15fce3dff4aec302b5c865c4aa0c80b0e22832",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::queue/2-BUILD-QUEUE.md",
+      "bytes": 83063,
+      "sha256": "4515890bf7d0e852fbdd35b07afb1efc1116108e077841b7ad80254d42ebb91b",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::queue/3-OTZ-PRO-03-STATUS.json",
+      "bytes": 103513,
+      "sha256": "51cf50b5f0d8cdd62a12a92e38eac73b1aef39bb17e43ed69da799e5a235ad39",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/archive-failure-custody-refusal.tar.gz::MANIFEST.json",
+      "bytes": 4204,
+      "sha256": "ce06b1157dd03d6bb02c8c1d864716cf76afe91fac811176ca7a989b8c0247c7",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/df.txt",
+      "bytes": 188,
+      "sha256": "651547f02202f063810d4cb98c74f2c380a9c0ce0306bc0351cae2ed1fa26f05",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/heartbeat.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/heartbeat.stdout.log",
+      "bytes": 632,
+      "sha256": "7dd6a7f266e0cd37e6bd3024124f0387d51ec8f7b502a3376503d561ae063610",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/queue/0-ROOT-CUSTODY-ADMISSION.json",
+      "bytes": 4856,
+      "sha256": "750d941f96f3ad322eb29990cee953b3fe4cf96363e9e46f7d86611b9d684094",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/queue/1-EXECUTION-ADMISSION.json",
+      "bytes": 8994,
+      "sha256": "b9b7d13c23fcb1639e84a4a81a15fce3dff4aec302b5c865c4aa0c80b0e22832",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/queue/2-BUILD-QUEUE.md",
+      "bytes": 83063,
+      "sha256": "4515890bf7d0e852fbdd35b07afb1efc1116108e077841b7ad80254d42ebb91b",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-attempt01-and-custody-refusal/queue/3-OTZ-PRO-03-STATUS.json",
+      "bytes": 103513,
+      "sha256": "51cf50b5f0d8cdd62a12a92e38eac73b1aef39bb17e43ed69da799e5a235ad39",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/ARCHIVE-RECEIPT.json",
+      "bytes": 2250,
+      "sha256": "fe55685cb92f49f8bbb6b6179a9d6746a57e6b0f7d760f671bcb9721c95880be",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/MEMBERS.json",
+      "bytes": 3869,
+      "sha256": "4ec56d4af9a563ec51dbee05e959ab3a981e6f631e0166ce2df61c2917fe3a83",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/archive-get.stderr.log",
+      "bytes": 263,
+      "sha256": "0fd764a998e3c2c4d06fb7ed7590d12bd742b389620b784e4e7d3e49064a6a63",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/archive-get.stdout.log",
+      "bytes": 631,
+      "sha256": "fb6ad46a57283291fd5d2acc8c54f69dcfcbb1fd3943a6aaf570b6a2c3b54cc3",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/archive-put.stderr.log",
+      "bytes": 2562,
+      "sha256": "c56035ff621acc608d9b4bb8ff505f92556a6ba9eec3db2f180700f0332c8509",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/archive-put.stdout.log",
+      "bytes": 628,
+      "sha256": "39a385c7ec9478c4e8670dff687d2f208de9ab195b26c4f2cb8a588b5a15aabe",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz",
+      "bytes": 80348,
+      "sha256": "ff2e75b5a7f350c53152e669c64c45489a643d3c4d7fde8a760cdcd5334b3b3e",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::ARCHIVE-RECEIPT.json",
+      "bytes": 2250,
+      "sha256": "fe55685cb92f49f8bbb6b6179a9d6746a57e6b0f7d760f671bcb9721c95880be",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::archive-get.stderr.log",
+      "bytes": 263,
+      "sha256": "0fd764a998e3c2c4d06fb7ed7590d12bd742b389620b784e4e7d3e49064a6a63",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::archive-get.stdout.log",
+      "bytes": 631,
+      "sha256": "fb6ad46a57283291fd5d2acc8c54f69dcfcbb1fd3943a6aaf570b6a2c3b54cc3",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::archive-put.stderr.log",
+      "bytes": 2562,
+      "sha256": "c56035ff621acc608d9b4bb8ff505f92556a6ba9eec3db2f180700f0332c8509",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::archive-put.stdout.log",
+      "bytes": 628,
+      "sha256": "39a385c7ec9478c4e8670dff687d2f208de9ab195b26c4f2cb8a588b5a15aabe",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::helper-status.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::helper-status.stdout.log",
+      "bytes": 228,
+      "sha256": "74f8aed2328113bc3cad6367686b769f4bf7cb06b6f6a291e02908844c11fb59",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::remote-state-before.stderr.log",
+      "bytes": 329,
+      "sha256": "fe4b1ed2ff8021aa77e4bdd983daa07182443ad168c8312fe799aec5877ea569",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::remote-state-before.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::runner.py",
+      "bytes": 5544,
+      "sha256": "4162de258d244293721e6790b99ac86bb66e48750fad57b3982f9d47b62353af",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::runner.stdout.log",
+      "bytes": 4081,
+      "sha256": "afa7e2d75d8c7a8e09b1e25f3eb8f1e42a2b84026b71aadc557441be82ba628f",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::status.json",
+      "bytes": 4615,
+      "sha256": "a8fd2518c1ab13047e570aac771b790b14e611fcc7e7b4e971bf963bf79d3cbf",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::terminal-proof/CLOSURE.json",
+      "bytes": 872,
+      "sha256": "3accf367da5955d359177215565cac5514263e1a51ace9ce7393b9a918f9d46c",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::terminal-proof/FIT-AND-PEERS.json",
+      "bytes": 6176,
+      "sha256": "974bdffd218f3d9a486b46e4326c5bf5dfef4c99a227ad0f548c7c34dc9bb0ba",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::terminal-proof/df.txt",
+      "bytes": 188,
+      "sha256": "5e9cf8627cbfec93a457393371717883dcaf5ce53f65249370d49c95976d83db",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::terminal-proof/queue/0-BUILD-QUEUE.md",
+      "bytes": 83063,
+      "sha256": "4515890bf7d0e852fbdd35b07afb1efc1116108e077841b7ad80254d42ebb91b",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::terminal-proof/queue/1-EXECUTION-ADMISSION.json",
+      "bytes": 8994,
+      "sha256": "b9b7d13c23fcb1639e84a4a81a15fce3dff4aec302b5c865c4aa0c80b0e22832",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::terminal-proof/queue/2-OTZ-PRO-03-STATUS.json",
+      "bytes": 103513,
+      "sha256": "51cf50b5f0d8cdd62a12a92e38eac73b1aef39bb17e43ed69da799e5a235ad39",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/archive-retry02-closure.tar.gz::MEMBERS.json",
+      "bytes": 3869,
+      "sha256": "4ec56d4af9a563ec51dbee05e959ab3a981e6f631e0166ce2df61c2917fe3a83",
+      "archiveMember": true
+    },
+    {
+      "path": "archive-retry02-closure/heartbeat.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/heartbeat.stdout.log",
+      "bytes": 626,
+      "sha256": "811703c35947bcefcb725bb8f88639eb1cb2a637ed451aeb559bcf15f7f10248",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/helper-status.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/helper-status.stdout.log",
+      "bytes": 228,
+      "sha256": "74f8aed2328113bc3cad6367686b769f4bf7cb06b6f6a291e02908844c11fb59",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/remote-state-before.stderr.log",
+      "bytes": 329,
+      "sha256": "fe4b1ed2ff8021aa77e4bdd983daa07182443ad168c8312fe799aec5877ea569",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/remote-state-before.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/runner.py",
+      "bytes": 5544,
+      "sha256": "4162de258d244293721e6790b99ac86bb66e48750fad57b3982f9d47b62353af",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/runner.stdout.log",
+      "bytes": 4081,
+      "sha256": "afa7e2d75d8c7a8e09b1e25f3eb8f1e42a2b84026b71aadc557441be82ba628f",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/status.json",
+      "bytes": 4615,
+      "sha256": "a8fd2518c1ab13047e570aac771b790b14e611fcc7e7b4e971bf963bf79d3cbf",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/terminal-proof/CLOSURE.json",
+      "bytes": 872,
+      "sha256": "3accf367da5955d359177215565cac5514263e1a51ace9ce7393b9a918f9d46c",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/terminal-proof/FIT-AND-PEERS.json",
+      "bytes": 6176,
+      "sha256": "974bdffd218f3d9a486b46e4326c5bf5dfef4c99a227ad0f548c7c34dc9bb0ba",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/terminal-proof/df.txt",
+      "bytes": 188,
+      "sha256": "5e9cf8627cbfec93a457393371717883dcaf5ce53f65249370d49c95976d83db",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/terminal-proof/queue/0-BUILD-QUEUE.md",
+      "bytes": 83063,
+      "sha256": "4515890bf7d0e852fbdd35b07afb1efc1116108e077841b7ad80254d42ebb91b",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/terminal-proof/queue/1-EXECUTION-ADMISSION.json",
+      "bytes": 8994,
+      "sha256": "b9b7d13c23fcb1639e84a4a81a15fce3dff4aec302b5c865c4aa0c80b0e22832",
+      "archiveMember": false
+    },
+    {
+      "path": "archive-retry02-closure/terminal-proof/queue/2-OTZ-PRO-03-STATUS.json",
+      "bytes": 103513,
+      "sha256": "51cf50b5f0d8cdd62a12a92e38eac73b1aef39bb17e43ed69da799e5a235ad39",
+      "archiveMember": false
+    },
+    {
+      "path": "pinkha-review-78a9c523/README.md",
+      "bytes": 2976,
+      "sha256": "834a1894a80664361036f78e9057f2e58908566206602ff866caf148c0708234",
+      "archiveMember": false
+    },
+    {
+      "path": "pinkha-review-78a9c523/REVIEW.json",
+      "bytes": 34913,
+      "sha256": "b75e7cbef88597366fff36a02472817c7236f1a9d845749a9d1794fc3b4ab795",
+      "archiveMember": false
+    },
+    {
+      "path": "original-widget-archive/HanlinExpoWidgetRuntimeSupport.zip",
+      "bytes": 40472,
+      "sha256": "7bff4329c53727687d7025f4c2badc64670ffabcca8ca00199b9b9d750e0f578",
+      "archiveMember": false
+    },
+    {
+      "path": "original-widget-archive/ORIGINAL-WIDGET-ARCHIVE-QUALIFICATION.json",
+      "bytes": 6332,
+      "sha256": "00836c46486e0aad42d4235387f8f5d3b0d1cef3d0f2ceb6d985cde059711b51",
+      "archiveMember": false
+    },
+    {
+      "path": "original-widget-archive/HanlinExpoWidgetRuntimeSupport.zip::HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle",
+      "bytes": 166326,
+      "sha256": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed",
+      "archiveMember": true
+    },
+    {
+      "path": "original-widget-archive/HanlinExpoWidgetRuntimeSupport.zip::HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json",
+      "bytes": 20,
+      "sha256": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5",
+      "archiveMember": true
+    },
+    {
+      "path": "original-widget-archive/HanlinExpoWidgetRuntimeSupport.zip::HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist",
+      "bytes": 364,
+      "sha256": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b",
+      "archiveMember": true
+    },
+    {
+      "path": "original-widget-archive/HanlinExpoWidgetRuntimeSupport.zip::HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt",
+      "bytes": 166,
+      "sha256": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06",
+      "archiveMember": true
+    },
+    {
+      "path": "original-widget-archive/HanlinExpoWidgetRuntimeSupport.zip::HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json",
+      "bytes": 6085,
+      "sha256": "930fa2685c39e238da2ff557a6653bc7530a5a64edc9166b63dd720b410c01d0",
+      "archiveMember": true
+    }
+  ],
+  "limitations": "Pattern scan plus exact selected packet review; not a proof against every possible secret representation. Artifact hashes, private host paths, process identifiers, account/public project identifiers, and encrypted logical archive paths are operational provenance, not credentials.",
+  "updatedAt": "2026-12-02T09:42:21.478178+00:00",
+  "successorAddendum": {
+    "parentEvidenceCommit": "8183293bf11bde5151c708ab979cdfdcda996654",
+    "parentPublicationReviewSHA256": "60251a622e9c76091aadb97fc36ff84133242774c67c997c0fc8df57dfb7e520",
+    "old168RecordsReusedUnchanged": true,
+    "newPhysicalFiles": 2,
+    "newZipRegularFilesScanned": 5,
+    "zipEntriesReviewed": 6,
+    "zipDirectories": 1,
+    "readMethod": "zipfile metadata and regular member bytes in memory; no filesystem extraction or code execution",
+    "wholeNativeBinaryQualification": false,
+    "priorRootWrapperFailure": "Preserved in exact qualification JSON as LOCAL_WRAPPER_SYNTAX_FAILURE_ZERO_EXECUTION"
+  }
+}

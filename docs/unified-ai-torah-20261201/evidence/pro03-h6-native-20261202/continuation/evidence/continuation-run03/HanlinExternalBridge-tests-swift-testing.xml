@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="0.000109917"/>
+    <testsuite name="TestResults" errors="0" tests="17" failures="0" skipped="0" time="0.021629625">
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="externalWriteOptInDoesNotBypassConsent()" time="0.01045875"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="originalDispatcherUsedForEmbeddedAndExternal()" time="0.010395875"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="contextChangeSuppressesPrivateResult()" time="0.0104305"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="uncertainCommitIsNeverRepeated()" time="0.010548833"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="replayReturnsSameReceiptAndSingleCommit()" time="0.01051"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="originalArgumentBytesPreserved()" time="0.010582708"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="sameKeyChangedArgumentsConflicts()" time="0.010658667"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="staleScopedCleanupLeavesSuccessorActive()" time="0.011696833"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="cachedResultRequiresCurrentContext()" time="0.010862625"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="concurrentConflictingRequestCannotEnterOriginalHostTwice()" time="0.012643833"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="oldSuspensionCannotEraseSuccessorReservation()" time="0.012805417"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="cachedResultRequiresCurrentCatalog()" time="0.011052125"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="byteDifferentCanonicallyEquivalentArgumentsConflict()" time="0.010668083"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt()" time="0.011899375"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="cancellationDuringCachedDeliveryDoesNotReleasePayload()" time="0.012685208"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalBridgeClientTests" name="invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(_:)" time="0.018557833"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalBridgeClientTests" name="failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation()" time="0.021274"/>
+    </testsuite>
+</testsuites>

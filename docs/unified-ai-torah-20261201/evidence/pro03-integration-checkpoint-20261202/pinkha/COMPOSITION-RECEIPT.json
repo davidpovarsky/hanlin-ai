@@ -1,0 +1,1102 @@
+{
+  "startedUTC": "2026-12-02T10:11:14.525724+00:00",
+  "authorization": "Root explicitly admitted one normal no-ff source composition of exact public cead +02c in this new isolated worktree only",
+  "branch": "pro03/pinkha-integrated-20261202",
+  "worktree": "/mnt/development/projects/agent-workspaces/pinkha-pro03-integrated-20261202",
+  "left": "cead433aaa3529492ca9f972593efdfe89fc14dc",
+  "right": "02c9fc7474bb720f95502daf85d458288dc16090",
+  "expectedTree": "f52cce24c5aae6f3ee323a88c455cc3eceebd4d5",
+  "nativeStatus": "NOT_RUN",
+  "sourceOnly": true,
+  "originalOwnerBefore": [
+    {
+      "path": "/mnt/development/projects/agent-workspaces/pinkha-pro03-coherent-hanlin-contract-20261202",
+      "owner": "sentinelx",
+      "head": "8e29e812bda065ee87548448b9c27e518bd13344",
+      "branch": "codex/chatgpt-wave15-pro03-hanlin-contract-20261202",
+      "status": ""
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/pinkha-pro02-external-owner-20261202",
+      "owner": "ubuntu",
+      "head": "78a9c52383823453c90c6f44e23e72e711cd7bfb",
+      "branch": "pro02/pinkha-external-owner-20261202",
+      "status": ""
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "owner": "sentinelx",
+      "head": "2aaed58689048e2725481eb103a2a956af96847d",
+      "branch": "pro02/pinkha-integration-20261202",
+      "status": ""
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/pinkha-pro02-source-candidate-20261202",
+      "owner": "sentinelx",
+      "head": "099dc2844227e790fc6967953972cf306b90ee6e",
+      "branch": "pro02/pinkha-source-candidate-20261202",
+      "status": ""
+    }
+  ],
+  "originalRefsBefore": {
+    "refs/heads/checkpoint/pro02-editor-mode-swift-20261201-995d6a9": "995d6a9255e34bcb511d0a522fbbf7ba09258e87",
+    "refs/heads/checkpoint/pro02-macos-source-probe-20261201-27d5c16": "27d5c169803bd3f570304ea0e682694c763c5a07",
+    "refs/heads/checkpoint/pro02-macos-source-probe-20261201-462797f": "462797fd3948a68b404106ea19fcf3e1dac27b44",
+    "refs/heads/checkpoint/pro02-managed-structural-native-20261201-088f1f6": "088f1f67c064cd0218b6490150ad098628f802ce",
+    "refs/heads/checkpoint/pro02-managed-structural-profile-20261202-5ea3efc": "5ea3efcbf8d0668e3f2ef8cd15ca7cee7077c2a9",
+    "refs/heads/checkpoint/pro02-mode-host-evidence-20261201-a2e6a28": "a2e6a288adfde835964cb5489292f69fe6ff3945",
+    "refs/heads/checkpoint/pro02-native-editor-mode-20261201-c2897c1": "c2897c1db0dc2bcfd643f76e5e19a5c915fbfe92",
+    "refs/heads/checkpoint/pro02-native-failure-retention-20261201-01834d6": "01834d6bfa2dd6b01478497144a7a03a5dc39675",
+    "refs/heads/checkpoint/pro02-native-migration-retention-20261202-e6fdd64": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232",
+    "refs/heads/checkpoint/pro02-native-process-reopen-20261202-3df6d77": "3df6d773b9e96dce6dd08da6bbaeb807bcd2a34f",
+    "refs/heads/checkpoint/pro02-native-structural-freeze-v2-20261202-bcf9042": "bcf9042a437944af1233fddec4507dc320562099",
+    "refs/heads/checkpoint/pro02-native-structural-v2-20261202-5807ad5": "5807ad5d23e7c842bb4c92e58dbee44f4823f2d7",
+    "refs/heads/checkpoint/pro02-native-style-evidence-20261202-10d0338": "10d0338113b89eb744df36468814040e8e7a9997",
+    "refs/heads/checkpoint/pro02-native061-source5-20261201-4ca2703": "4ca27034ee85096a867a4dc94785798fe88adb2e",
+    "refs/heads/checkpoint/pro02-original-code-hook-20261201-4d13c3a": "4d13c3aeea18edf25b5ade6227e587b05e134475",
+    "refs/heads/checkpoint/pro02-original-direction-20261202-842734d": "842734ddb05df1d83ba91c84eb2bd20a5ae9b5a1",
+    "refs/heads/checkpoint/pro02-original-framework-cxx-20261201-4ae3c3e": "4ae3c3ee52add0f11979af4c1df7f5bdedfed01a",
+    "refs/heads/checkpoint/pro02-original-media-source-20261201-a84df5b": "a84df5bc09938b053ccb06463cd7bc6c27110d19",
+    "refs/heads/checkpoint/pro02-original-native-journey-20261202-18af81d": "18af81dc57b2b7e59f605b1069034b511158a86c",
+    "refs/heads/checkpoint/pro02-original-native-journey-r9-20261202-ed2d295": "ed2d2955ce3d0eab85ab6eaf37446664558ab4d9",
+    "refs/heads/checkpoint/pro02-original-probe-signing-20261202-5ddf5c2": "5ddf5c2d160011174b3df4ef207b39a9d437458a",
+    "refs/heads/checkpoint/pro02-original-r11-r4-evidence-20261202-848491a": "848491a146742cbc33d1dcc1f7137b9f85d262f2",
+    "refs/heads/checkpoint/pro02-original-r8-evidence-20261202-c23017b": "c23017bbeff5515c6dfc9c0f35ec04d19fe9133b",
+    "refs/heads/checkpoint/pro02-original-renderer-cxx-20261201-2d5a27a": "2d5a27a5a8e1317caa91801a02365d3ecf33f11a",
+    "refs/heads/checkpoint/pro02-original-renderer-r7-20261201-c09f80d": "c09f80da9a8b6c24b653f5935ab3099612f83e8d",
+    "refs/heads/checkpoint/pro02-original-renderer-r8-20261201-7bc6013": "7bc60135a038c16cf786a9c29dc7b7e11c12dfd2",
+    "refs/heads/checkpoint/pro02-original-renderer-source-20261201-3254551": "3254551d600d767570d9710750da13fc45a3ce51",
+    "refs/heads/checkpoint/pro02-original-renderer-source-20261201-4efd708": "4efd708ebedf8b72861dc9cd3abd9d5443bdcec7",
+    "refs/heads/checkpoint/pro02-original-renderer-source-20261201-55f42a9": "55f42a9575205174ea71124ec572648c2e09d4ef",
+    "refs/heads/checkpoint/pro02-original-renderer-source-20261201-7e8e898": "7e8e8982a1810eb7ed05d89be267ec1e343e1329",
+    "refs/heads/checkpoint/pro02-original-rtl-host-20261202-17801ff": "17801ff59cb2b7a7979378de6439265ccbac9d8f",
+    "refs/heads/checkpoint/pro02-original-structural-generator-20261202-6e4af28": "6e4af2811a320f50ccdb362ff8d14886b86db659",
+    "refs/heads/checkpoint/pro02-original-structural-projection-20261202-cf1b43e": "cf1b43ee6c6f6d768407ce16d482fbbe432a40ec",
+    "refs/heads/checkpoint/pro02-renderer-profiles-20261201-f0706ae": "f0706ae8483f1847edee3f66684aae25a25f85dc",
+    "refs/heads/checkpoint/pro02-sdk-mode-observation-20261202-caca0ea": "caca0ea4c7cb00fbd3dfaf80bb447e52c0e248c0",
+    "refs/heads/checkpoint/pro02-structural-document-lifetime-20261202-66cebc3": "66cebc3ac384ee821170c62fe84df02ec4583047",
+    "refs/heads/checkpoint/pro02-structural-drain-fixture-20261201-3d8c57a": "3d8c57a0b38f0b0cf2589d0739e605acc6ae9011",
+    "refs/heads/checkpoint/pro02-structural-drain-host-20261201-3787c3f": "3787c3f2641e76be4d5fd1ea90e07c9210f79a0b",
+    "refs/heads/checkpoint/pro02-structural-host-scope-20261201-8b1f9e6": "8b1f9e68c911bfefac38cafb729dee2066f33b43",
+    "refs/heads/checkpoint/pro02-structural-native-freeze-20261201-787502b": "787502b4f9633318c551756f1f029066eb42f80e",
+    "refs/heads/checkpoint/pro02-structural-peer-evidence-20261202-0ff3d46": "0ff3d46f6ca820bf41c4a9ead48765a031f3ec04",
+    "refs/heads/checkpoint/pro02-structural-provider-bindings-20261202-baeb2c6": "baeb2c68df5bc76452249936cf60def91a2d673f",
+    "refs/heads/checkpoint/pro02-structural-style-host-20261202-be156f4": "be156f4144d41abda9602de7fdc23f4046cda530",
+    "refs/heads/checkpoint/pro02-swift-observation-evidence-20261202-976d3ee": "976d3eef0ca5fade38475b8d01a6f50a9386eac1",
+    "refs/heads/codex/chatgpt-wave15-pro03-hanlin-contract-20261202": "8e29e812bda065ee87548448b9c27e518bd13344",
+    "refs/heads/codex/chatgpt-wave15-pro03-hanlin-integrity-20261202": "8e29e812bda065ee87548448b9c27e518bd13344",
+    "refs/heads/docs/pro03-unified-documents-20261201": "a08f285788e55c3bf7ed4334e8f4442e986eac3f",
+    "refs/heads/experiment/managed-logical-recovery-product-20261201": "a1076ca71809806d6f7982ae4ac8cc35ca221416",
+    "refs/heads/experiment/managed-notebook-interoperability-20261201": "c94c5db54b8582e91c681d555d23ba899fbb2921",
+    "refs/heads/experiment/p1-managed-assets-pinkha-20261201": "e70476dac8e712b4070801bc0675174e60da5fa0",
+    "refs/heads/experiment/pro02-editor-mode-sdk-20261201": "995d6a9255e34bcb511d0a522fbbf7ba09258e87",
+    "refs/heads/experiment/pro02-hosted-sdk011-input-20261201": "6af1fb672ff4fac9717d7514325b9fe771fafa20",
+    "refs/heads/experiment/pro02-macos-process-native-20261201": "dda92e1fba4a2214386d6e8fd6971aa62ee05777",
+    "refs/heads/experiment/pro02-macos-source-native-20261201": "462797fd3948a68b404106ea19fcf3e1dac27b44",
+    "refs/heads/experiment/pro02-managed-bootstrap-helper-evidence-20261202": "f23738bf39f7244910c0f220baf085d6e935b3d8",
+    "refs/heads/experiment/pro02-managed-host-20261201": "81fa9f967e91ecf0a6c0bb6e8da48f8c3c323c6a",
+    "refs/heads/experiment/pro02-managed-identity-20261201": "36555943ecf604c8f74e791e3a1dcb18bec194a4",
+    "refs/heads/experiment/pro02-managed-identity-sharing-20261201": "7332911d7b03b04e893fe0c1e39f2e65860d2b4f",
+    "refs/heads/experiment/pro02-managed-migration-20261201": "b96d3fddc96895cb28872ea56570d30c6f3b55ca",
+    "refs/heads/experiment/pro02-managed-network-bootstrap-20261202": "1aca7e40b6ed01cefdaf3501d921ed407c32f46b",
+    "refs/heads/experiment/pro02-managed-network-fixture-contract-20261202": "d698e76d4b3091a07349b267aee9a98ff362e398",
+    "refs/heads/experiment/pro02-managed-network-infra-plan-20261202": "376bf1ebe419e58c7d1f4c4753a164d41b8983c6",
+    "refs/heads/experiment/pro02-managed-network-readiness-evidence-20261202": "1b2ff8951aa4cf67aa1e0a00bc4bbc41edcc6e46",
+    "refs/heads/experiment/pro02-managed-network-swift-20261202": "7af892605d412cdd12d34e4a440ae080e93eee3c",
+    "refs/heads/experiment/pro02-managed-structural-acceptance-20261202": "0857131b477e118ede4cb105587236f2cf083083",
+    "refs/heads/experiment/pro02-managed-structural-freeze-20261201": "787502b4f9633318c551756f1f029066eb42f80e",
+    "refs/heads/experiment/pro02-managed-structural-freeze-v2-20261202": "bcf9042a437944af1233fddec4507dc320562099",
+    "refs/heads/experiment/pro02-managed-structural-native-intake-20261202": "0dfc6f488e38ccb6d58072dc8d0deadea17aea1d",
+    "refs/heads/experiment/pro02-managed-structural-native-xctest-20261202": "a7e0dc53e71f657dc9aa7aaaf5690d81c048e6c8",
+    "refs/heads/experiment/pro02-managed-structural-profile-20261201": "fe0896f04136ae280b2ee1843a1070ee9974495d",
+    "refs/heads/experiment/pro02-migration-failure-retention-20261202": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232",
+    "refs/heads/experiment/pro02-native-editor-20261201": "fab3f66c778a72e8c3a5264ecc7b899468c02859",
+    "refs/heads/experiment/pro02-native-migration-hosted-20261202": "af39001b58f3cc9ff75b94b857f441be9364a75d",
+    "refs/heads/experiment/pro02-original-code-body-20261201": "dffbe480b19f61f4ec99be6695a763cacff3b55b",
+    "refs/heads/experiment/pro02-original-code-hook-20261201": "4d13c3aeea18edf25b5ade6227e587b05e134475",
+    "refs/heads/experiment/pro02-original-direction-20261202": "842734ddb05df1d83ba91c84eb2bd20a5ae9b5a1",
+    "refs/heads/experiment/pro02-original-editor-noop-20261201": "7fbc3fecf80b678eb7cf01cf4e83912f121fc1f2",
+    "refs/heads/experiment/pro02-original-editor-projection-20261201": "0394ad3ac5e8eaf04b3c6e1fb390d2b372dfea73",
+    "refs/heads/experiment/pro02-original-inline-fixture-20261202": "208e219b5b9bc416f6100752732b43fed83b27d3",
+    "refs/heads/experiment/pro02-original-media-presentation-20261201": "a84df5bc09938b053ccb06463cd7bc6c27110d19",
+    "refs/heads/experiment/pro02-original-native-journey-20261201": "18af81dc57b2b7e59f605b1069034b511158a86c",
+    "refs/heads/experiment/pro02-original-native-journey-integrated-20261202": "17801ff59cb2b7a7979378de6439265ccbac9d8f",
+    "refs/heads/experiment/pro02-original-probe-signing-20261202": "5ddf5c2d160011174b3df4ef207b39a9d437458a",
+    "refs/heads/experiment/pro02-original-r14-r15-custody-20261202": "36d400e01f9c4fd832c63b395ce5244de10f2edd",
+    "refs/heads/experiment/pro02-original-renderer-20261201": "cce57998fadaca430058ca7662b0bc2c1545b58b",
+    "refs/heads/experiment/pro02-original-renderer-cxx-20261201": "7bc60135a038c16cf786a9c29dc7b7e11c12dfd2",
+    "refs/heads/experiment/pro02-original-renderer-packaging-20261201": "4ae3c3ee52add0f11979af4c1df7f5bdedfed01a",
+    "refs/heads/experiment/pro02-original-scene-host-20261202": "ef9eeb6cb97eb833d20fcc1ea1c0361e57993400",
+    "refs/heads/experiment/pro02-original-structural-data-20261202": "d3f71e4a607f5b11eae39903633780745a51bff4",
+    "refs/heads/experiment/pro02-original-structural-data-r14-20261202": "c629be50c471258497f9f166a47d159beaf99486",
+    "refs/heads/experiment/pro02-original-structural-document-20261202": "f68bc755581801ec551dfc19da62ab771e4a39bc",
+    "refs/heads/experiment/pro02-original-structural-fixture-20261202": "c629be50c471258497f9f166a47d159beaf99486",
+    "refs/heads/experiment/pro02-original-structural-generator-20261202": "6e4af2811a320f50ccdb362ff8d14886b86db659",
+    "refs/heads/experiment/pro02-original-structural-intake-20261202": "d3f71e4a607f5b11eae39903633780745a51bff4",
+    "refs/heads/experiment/pro02-original-structural-preview-20261202": "8c93ad0127623320c79d60eab8cba9a10263dd76",
+    "refs/heads/experiment/pro02-original-structural-projection-20261201": "cf1b43ee6c6f6d768407ce16d482fbbe432a40ec",
+    "refs/heads/experiment/pro02-original-structural-provider-20261202": "94d475412d33ccb74c60583b97cca9b7ff1f5ac8",
+    "refs/heads/experiment/pro02-sdk-awaited-observation-20261201": "1ceac293e7d31ff7275a869426038bb1bf43978a",
+    "refs/heads/experiment/pro02-sdk-mode-observation-20261202": "caca0ea4c7cb00fbd3dfaf80bb447e52c0e248c0",
+    "refs/heads/experiment/pro02-sdk-opaque-workspace-20261201": "0f96b487130516eaca43c254b1a6a6d074eece04",
+    "refs/heads/experiment/pro02-sdk-source-queue-20261201": "4e34b07468762484d9bb4e3a62df56501d0ae727",
+    "refs/heads/experiment/pro02-sdk-targeted-queue-20261201": "fc23328172ab601eac0f2ce838c980044d1a46bf",
+    "refs/heads/experiment/pro02-source-binding-host-20261201": "b4e913992a24a5874a85631fa8912807019e3ad7",
+    "refs/heads/experiment/pro02-structural-document-lifetime-20261202": "66cebc3ac384ee821170c62fe84df02ec4583047",
+    "refs/heads/experiment/pro02-structural-drain-host-20261201": "3787c3f2641e76be4d5fd1ea90e07c9210f79a0b",
+    "refs/heads/experiment/pro02-structural-host-scope-20261201": "8b1f9e68c911bfefac38cafb729dee2066f33b43",
+    "refs/heads/experiment/pro02-structural-native-hosted-20261202": "d8214daac8d47b3f81fae4f521241c04a1aa2d05",
+    "refs/heads/experiment/pro02-structural-provider-bindings-20261202": "baeb2c68df5bc76452249936cf60def91a2d673f",
+    "refs/heads/experiment/pro02-structural-style-host-20261201": "be156f4144d41abda9602de7fdc23f4046cda530",
+    "refs/heads/experiment/pro02-torah-atomic-swift-20261202": "8fc15844eae1a2e1bcc2fb15ef591165f5fb3661",
+    "refs/heads/experiment/pro02-torah-atomic-swift-components-20261202": "b52798514458e719101e4b55402c782aedc6a84a",
+    "refs/heads/experiment/pro02-torah-swift-foundation-plan-20261202": "b52798514458e719101e4b55402c782aedc6a84a",
+    "refs/heads/experiment/pro02-unified-documents-sdk-20261201": "5244188391d65fa95f35b9512d836fa61e261677",
+    "refs/heads/pro02/durable-notes-20261202": "c69b4cf3573280a0dca15a8b3b9d1c239a700614",
+    "refs/heads/pro02/notes-test-try-20261202": "0f8c8b6fd350af32fbf11ff6877bc1604f91b453",
+    "refs/heads/pro02/pinkha-domain-tools-20261202": "865bbcad8a9a73f7a0e34f352c92c47da892799d",
+    "refs/heads/pro02/pinkha-external-owner-20261202": "78a9c52383823453c90c6f44e23e72e711cd7bfb",
+    "refs/heads/pro02/pinkha-integration-20261202": "2aaed58689048e2725481eb103a2a956af96847d",
+    "refs/heads/pro02/pinkha-source-candidate-20261202": "099dc2844227e790fc6967953972cf306b90ee6e",
+    "refs/heads/pro02/pinkha-torah-20261202": "a1afd5441cf4909d2dcca452529190cf9f212017",
+    "refs/heads/pro02/pinkha-unified-search-20261202": "1f3b3a5c9ae32c9ae7263d357b93964087964988",
+    "refs/heads/pro02/sefaria-search-20261202": "aa26b4b0bb54404c1ba23a4ce1809bce43a03b30",
+    "refs/pro02/native-structural-intake-20261201T230813Z": "088f1f67c064cd0218b6490150ad098628f802ce",
+    "refs/pro02/publication-mode-c2897c1": "c2897c1db0dc2bcfd643f76e5e19a5c915fbfe92",
+    "refs/pro02/publication/20261202-original-network-readiness-r1": "172e977bdf08adfcfa0cffb9fdb04b0e4d19c610",
+    "refs/pro02/publication/20261202-original-network-readiness-r2": "1b2ff8951aa4cf67aa1e0a00bc4bbc41edcc6e46",
+    "refs/pro02/publication/20261202-sdk-bootstrap-compile-r1/bootstrap": "1aca7e40b6ed01cefdaf3501d921ed407c32f46b",
+    "refs/pro02/publication/20261202-sdk-bootstrap-compile-r1/helper-evidence": "f23738bf39f7244910c0f220baf085d6e935b3d8",
+    "refs/pro02/publication/20261202-sdk-bootstrap-compile-r1/swift": "7af892605d412cdd12d34e4a440ae080e93eee3c",
+    "refs/pro02/publication/20261202-strict-fixture-contract-r2": "d698e76d4b3091a07349b267aee9a98ff362e398",
+    "refs/pro02/publication/native-transport-bfaf070-20261202": "bfaf070352695bcda07fa43daf0f730f2ce4dad9",
+    "refs/remotes/origin/experiment/managed-logical-recovery-product-20261201": "a1076ca71809806d6f7982ae4ac8cc35ca221416",
+    "refs/remotes/origin/pro02/pinkha-torah-20261202": "aaade3aa0c28d722c91f4bd89739448de610c204",
+    "refs/remotes/pro02-api/pinkha-external78": "4ac70d5abf11fb090f62a05d20205cd00c5ef79c",
+    "refs/remotes/pro02-api/pinkha-source-candidate": "773305353b9c523c1d30afd32aa39823c0a3d772",
+    "refs/remotes/pro02-api/pinkha-source-try-fix": "02c9fc7474bb720f95502daf85d458288dc16090",
+    "refs/remotes/pro02-api/sefaria-search": "d8b8c71b5365209d99a590725470a26934e0a5f9"
+  },
+  "freeBytesBefore": 13383229440,
+  "perCommandIdentityReusedFrom": "8e29e812bda065ee87548448b9c27e518bd13344",
+  "identity": [
+    "ChatGPT Assistant",
+    "assistant@localhost"
+  ],
+  "worktreeAdd": {
+    "startedOrCapturedUTC": "2026-12-02T10:11:15.659261+00:00",
+    "argv": [
+      "sudo",
+      "-n",
+      "-u",
+      "sentinelx",
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "GIT_TERMINAL_PROMPT=0",
+      "git",
+      "-C",
+      "/mnt/development/projects/agent-workspaces/pinkha-pro03-coherent-hanlin-contract-20261202",
+      "worktree",
+      "add",
+      "-b",
+      "pro03/pinkha-integrated-20261202",
+      "/mnt/development/projects/agent-workspaces/pinkha-pro03-integrated-20261202",
+      "cead433aaa3529492ca9f972593efdfe89fc14dc"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at cead433aaa Harden original Hanlin application source integrity for Pinkha\n",
+    "stderr": "Preparing worktree (new branch 'pro03/pinkha-integrated-20261202')\n"
+  },
+  "merge": {
+    "startedOrCapturedUTC": "2026-12-02T10:11:16.190810+00:00",
+    "argv": [
+      "sudo",
+      "-n",
+      "-u",
+      "sentinelx",
+      "env",
+      "GIT_OPTIONAL_LOCKS=0",
+      "GIT_TERMINAL_PROMPT=0",
+      "git",
+      "-C",
+      "/mnt/development/projects/agent-workspaces/pinkha-pro03-integrated-20261202",
+      "-c",
+      "user.name=ChatGPT Assistant",
+      "-c",
+      "user.email=assistant@localhost",
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "-m",
+      "Merge original Pinkha source candidate with verified Hanlin application contract",
+      "02c9fc7474bb720f95502daf85d458288dc16090"
+    ],
+    "exit": 0,
+    "stdout": "Merge made by the 'ort' strategy.\n .../ApplicationCoordinatorView.swift               |  16 +-\n .../Bridge/PinkhaHanlinBridgeConfiguration.swift   | 173 ++++++\n .../AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift  | 438 +++++++++++++++\n .../Bridge/PinkhaHanlinExternalReadSession.swift   | 117 ++++\n .../Sources/Pinkha/AI/PinkhaHanlinFactory.swift    |   6 +-\n .../Pinkha/AI/PinkhaHanlinNativeAccess.swift       |  32 +-\n .../Pinkha/AI/PinkhaHanlinReadConsent.swift        |  19 +-\n .../AI/Write/PinkhaHanlinReadWriteHost.swift       |  42 +-\n .../Pinkha/Torah/UI/AnytypeTorahNotesService.swift | 222 ++++++--\n .../Pinkha/Torah/UI/TorahEditorHostModifier.swift  |  11 +-\n .../Torah/UI/TorahEditorNativeHanlinOwner.swift    |  45 +-\n .../Pinkha/Torah/UI/TorahEditorSession.swift       |  62 ++-\n .../EditorPageFlow/EditorPageCoordinatorView.swift |   2 +\n .../Flows/SpaceHub/SpaceHubCoordinatorView.swift   |  30 +-\n .../PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md   |  51 ++\n Modules/PinkhaAnyHanlin/Package.swift              |   4 +\n .../PinkhaHanlinAccountOwner.swift                 | 131 ++++-\n .../PinkhaHanlinExternalSceneOwner.swift           | 181 +++++++\n .../PinkhaHanlinExternalSessionOwner.swift         | 280 ++++++++++\n .../PinkhaHanlinExternalOwnershipTests.swift       | 590 +++++++++++++++++++++\n Modules/PinkhaKit/SEFARIA_SEARCH_20261202.md       | 184 +++++++\n .../PinkhaKit/SEFARIA_SEARCH_SOURCE_INVENTORY.json |  49 ++\n Modules/PinkhaKit/SHARED_SEARCH_ADOPTION.md        |  45 ++\n .../PinkhaKit/Torah/Providers/SefariaClient.swift  |  37 ++\n .../Torah/Providers/SefariaSearchProvider.swift    | 386 ++++++++++++++\n .../Torah/Providers/SefariaTextProvider.swift      |  59 ++-\n .../Torah/TorahInspectorRepositoryFactory.swift    |  12 +-\n .../PinkhaKit/Torah/TorahNoteSourceIdentity.swift  | 221 ++++++++\n .../PinkhaSefariaRegistration.swift                |  34 +-\n .../PinkhaSharedTorahService.swift                 |  27 +-\n .../Torah/SefariaSearchProviderTests.swift         | 321 +++++++++++\n .../Torah/TorahNoteSourceIdentityTests.swift       | 189 +++++++\n .../SefariaSharedSearchRegistrationTests.swift     | 163 ++++++\n .../TorahEditorSession.swift                       |  66 ++-\n .../pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md |  74 +++\n docs/pro02/DURABLE_NOTE_SOURCE_INVENTORY.json      |  45 ++\n docs/pro02/P2_SOURCE_CANDIDATE_20261202.md         |  33 ++\n 37 files changed, 4279 insertions(+), 118 deletions(-)\n create mode 100644 Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift\n create mode 100644 Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift\n create mode 100644 Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift\n create mode 100644 Modules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md\n create mode 100644 Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift\n create mode 100644 Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift\n create mode 100644 Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift\n create mode 100644 Modules/PinkhaKit/SEFARIA_SEARCH_20261202.md\n create mode 100644 Modules/PinkhaKit/SEFARIA_SEARCH_SOURCE_INVENTORY.json\n create mode 100644 Modules/PinkhaKit/SHARED_SEARCH_ADOPTION.md\n create mode 100644 Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaSearchProvider.swift\n create mode 100644 Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift\n create mode 100644 Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaSearchProviderTests.swift\n create mode 100644 Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift\n create mode 100644 Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SefariaSharedSearchRegistrationTests.swift\n create mode 100644 docs/pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md\n create mode 100644 docs/pro02/DURABLE_NOTE_SOURCE_INVENTORY.json\n create mode 100644 docs/pro02/P2_SOURCE_CANDIDATE_20261202.md\n",
+    "stderr": ""
+  },
+  "commit": "3dbb2be2b3f7e4585721861eeb1071503cd6f66f",
+  "tree": "f52cce24c5aae6f3ee323a88c455cc3eceebd4d5",
+  "parents": [
+    "cead433aaa3529492ca9f972593efdfe89fc14dc",
+    "02c9fc7474bb720f95502daf85d458288dc16090"
+  ],
+  "clean": true,
+  "exactChangedPaths": [
+    "Anytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift",
+    "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+    "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+    "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift",
+    "Anytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+    "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+    "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+    "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+    "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+    "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+    "Anytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+    "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+    "Anytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+    "Anytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+    "Modules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md",
+    "Modules/PinkhaAnyHanlin/Package.swift",
+    "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+    "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift",
+    "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift",
+    "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift",
+    "Modules/PinkhaKit/SEFARIA_SEARCH_20261202.md",
+    "Modules/PinkhaKit/SEFARIA_SEARCH_SOURCE_INVENTORY.json",
+    "Modules/PinkhaKit/SHARED_SEARCH_ADOPTION.md",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaClient.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaSearchProvider.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaTextProvider.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahInspectorRepositoryFactory.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift",
+    "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift",
+    "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaSearchProviderTests.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift",
+    "Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SefariaSharedSearchRegistrationTests.swift",
+    "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+    "Tools/Hanlin/APPLICATION_INTEGRITY.md",
+    "Tools/Hanlin/application-source.json",
+    "Tools/Hanlin/application_source.py",
+    "Tools/Hanlin/test_application_source_integrity.py",
+    "docs/pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md",
+    "docs/pro02/DURABLE_NOTE_SOURCE_INVENTORY.json",
+    "docs/pro02/P2_SOURCE_CANDIDATE_20261202.md"
+  ],
+  "originalPathIdentityJoin": [
+    {
+      "path": "Anytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b54f1ecf69bcc40b2ded0adc8ca888e819db702b"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b54f1ecf69bcc40b2ded0adc8ca888e819db702b"
+      },
+      "equal": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9aa85aab4b343abd27562593f93484272fe19545"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9aa85aab4b343abd27562593f93484272fe19545"
+      },
+      "equal": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "92ab88f2a8f795832411c59d108c3abe67d30f6d"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "92ab88f2a8f795832411c59d108c3abe67d30f6d"
+      },
+      "equal": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "208138d28b0316a944fc67a3d1e25cd4afe1a0d3"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "208138d28b0316a944fc67a3d1e25cd4afe1a0d3"
+      },
+      "equal": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3bcdab805ed5da3219554ad126b73d308505795c"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3bcdab805ed5da3219554ad126b73d308505795c"
+      },
+      "equal": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e5346f8d3637ff93981ccb6397f25b4ea0d2236c"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e5346f8d3637ff93981ccb6397f25b4ea0d2236c"
+      },
+      "equal": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "500e7748a135859c44372037e22c4043a0860480"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "500e7748a135859c44372037e22c4043a0860480"
+      },
+      "equal": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5a131df466cd4b4a1910ebad2087bf769fa2983b"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5a131df466cd4b4a1910ebad2087bf769fa2983b"
+      },
+      "equal": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4875ad8daac67140740b9009fae00a65c62f1cd9"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4875ad8daac67140740b9009fae00a65c62f1cd9"
+      },
+      "equal": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "eb5bab72213b01a3357584256e3e514cbc2e7794"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "eb5bab72213b01a3357584256e3e514cbc2e7794"
+      },
+      "equal": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "368dc334a6ba5db110135117120d76b2bc93abfa"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "368dc334a6ba5db110135117120d76b2bc93abfa"
+      },
+      "equal": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "248097149da5b2639549ad196d593ff90a5450c1"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "248097149da5b2639549ad196d593ff90a5450c1"
+      },
+      "equal": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "20fcdcac6496867ee5259d488e9932673ebff78c"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "20fcdcac6496867ee5259d488e9932673ebff78c"
+      },
+      "equal": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fa4ee7f978b7e007a4b4937db1231b55a1867f57"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fa4ee7f978b7e007a4b4937db1231b55a1867f57"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3d0c4e4346075b009e7c02718fd16e9d173fbea3"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3d0c4e4346075b009e7c02718fd16e9d173fbea3"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Package.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f730af781f3af5117fd1902fabc6b597d8a15c10"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f730af781f3af5117fd1902fabc6b597d8a15c10"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f2edd9df6d93554d04fc350be5b586b184b03492"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f2edd9df6d93554d04fc350be5b586b184b03492"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "88add30206beb77eda09681f7cdc50b5ad9aea97"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "88add30206beb77eda09681f7cdc50b5ad9aea97"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "467ec01f9700f15b215928440c401b21772f1441"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "467ec01f9700f15b215928440c401b21772f1441"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "70c0ed773de36595fe1a31f5813e9644e006f5ae"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "70c0ed773de36595fe1a31f5813e9644e006f5ae"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaKit/SEFARIA_SEARCH_20261202.md",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cfbda01780126ed563cd763376a16b5f31186775"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cfbda01780126ed563cd763376a16b5f31186775"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaKit/SEFARIA_SEARCH_SOURCE_INVENTORY.json",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0fc38ca2613136506ac0f37d95363475be414e33"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0fc38ca2613136506ac0f37d95363475be414e33"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaKit/SHARED_SEARCH_ADOPTION.md",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "28122d91f6069e6bf5a8debaaccdcb3a391069ee"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "28122d91f6069e6bf5a8debaaccdcb3a391069ee"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaClient.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "645198610a8acc30f2fababe7062f10db2b0fa3f"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "645198610a8acc30f2fababe7062f10db2b0fa3f"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaSearchProvider.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7ec329aacfeee0ace5e070b382e8baff5a53f229"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7ec329aacfeee0ace5e070b382e8baff5a53f229"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaTextProvider.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1f9c93f6e2b348d241fabeb1222678760091459f"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1f9c93f6e2b348d241fabeb1222678760091459f"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahInspectorRepositoryFactory.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f6aa02c2013823c5c82a85e3317377dd456b6523"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f6aa02c2013823c5c82a85e3317377dd456b6523"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fa325c4164232be80a00bf02729b042cd20a3fee"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fa325c4164232be80a00bf02729b042cd20a3fee"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9fb255fb7b68dd0cb553d1cbe7eef7418a88e4c0"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9fb255fb7b68dd0cb553d1cbe7eef7418a88e4c0"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ae2e1e34373b1ee0225d1b1c0a0b5a1dd39fde6a"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ae2e1e34373b1ee0225d1b1c0a0b5a1dd39fde6a"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaSearchProviderTests.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8409106221541902aeca44df65f65793afb5e806"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8409106221541902aeca44df65f65793afb5e806"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0bffe3aa17e0304c87f9a448758ebe7cf1297481"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0bffe3aa17e0304c87f9a448758ebe7cf1297481"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SefariaSharedSearchRegistrationTests.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "632cdb49c01ce4d1b8abbb6adc1f71e94a98a3c6"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "632cdb49c01ce4d1b8abbb6adc1f71e94a98a3c6"
+      },
+      "equal": true
+    },
+    {
+      "path": "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c23aa84b1c7bcbe7e5a2a7f86c80a69f33c5591c"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c23aa84b1c7bcbe7e5a2a7f86c80a69f33c5591c"
+      },
+      "equal": true
+    },
+    {
+      "path": "Tools/Hanlin/APPLICATION_INTEGRITY.md",
+      "source": "cead433aaa3529492ca9f972593efdfe89fc14dc",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "06f68b3fb197a90b77d37ca8cfca2ed1e4bb150c"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "06f68b3fb197a90b77d37ca8cfca2ed1e4bb150c"
+      },
+      "equal": true
+    },
+    {
+      "path": "Tools/Hanlin/application-source.json",
+      "source": "cead433aaa3529492ca9f972593efdfe89fc14dc",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "94c8f8a27a8cf9abb8b10940f9d681a82182ef0a"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "94c8f8a27a8cf9abb8b10940f9d681a82182ef0a"
+      },
+      "equal": true
+    },
+    {
+      "path": "Tools/Hanlin/application_source.py",
+      "source": "cead433aaa3529492ca9f972593efdfe89fc14dc",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "24ad427a5b7eb3b6af63aba998e215fdf2d3761c"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "24ad427a5b7eb3b6af63aba998e215fdf2d3761c"
+      },
+      "equal": true
+    },
+    {
+      "path": "Tools/Hanlin/test_application_source_integrity.py",
+      "source": "cead433aaa3529492ca9f972593efdfe89fc14dc",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b48cac69ed3d5f86f0453b6b310c7dc777f94d96"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b48cac69ed3d5f86f0453b6b310c7dc777f94d96"
+      },
+      "equal": true
+    },
+    {
+      "path": "docs/pro02/DURABLE_NOTE_SOURCE_IDENTITY_20261202.md",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5a8bab5ac2ee470722497f0f19cc53832752b5b3"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5a8bab5ac2ee470722497f0f19cc53832752b5b3"
+      },
+      "equal": true
+    },
+    {
+      "path": "docs/pro02/DURABLE_NOTE_SOURCE_INVENTORY.json",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a20bf0dfac87f46c34f0bd1180c893e8c94f4233"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a20bf0dfac87f46c34f0bd1180c893e8c94f4233"
+      },
+      "equal": true
+    },
+    {
+      "path": "docs/pro02/P2_SOURCE_CANDIDATE_20261202.md",
+      "source": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fe14e82834b6430daab205ea4e111db856e366a8"
+      },
+      "merged": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fe14e82834b6430daab205ea4e111db856e366a8"
+      },
+      "equal": true
+    }
+  ],
+  "all41OriginalBlobModesPreserved": true,
+  "pathUnionExact": true,
+  "lockFilesInDelta": [],
+  "workflowSubtree": "57e0cb562e646a8fd803513e401e01cb784bec00",
+  "originalOwnerAfter": [
+    {
+      "path": "/mnt/development/projects/agent-workspaces/pinkha-pro03-coherent-hanlin-contract-20261202",
+      "owner": "sentinelx",
+      "head": "8e29e812bda065ee87548448b9c27e518bd13344",
+      "branch": "codex/chatgpt-wave15-pro03-hanlin-contract-20261202",
+      "status": ""
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/pinkha-pro02-external-owner-20261202",
+      "owner": "ubuntu",
+      "head": "78a9c52383823453c90c6f44e23e72e711cd7bfb",
+      "branch": "pro02/pinkha-external-owner-20261202",
+      "status": ""
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "owner": "sentinelx",
+      "head": "2aaed58689048e2725481eb103a2a956af96847d",
+      "branch": "pro02/pinkha-integration-20261202",
+      "status": ""
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/pinkha-pro02-source-candidate-20261202",
+      "owner": "sentinelx",
+      "head": "099dc2844227e790fc6967953972cf306b90ee6e",
+      "branch": "pro02/pinkha-source-candidate-20261202",
+      "status": ""
+    }
+  ],
+  "originalRefsAfter": {
+    "refs/heads/checkpoint/pro02-editor-mode-swift-20261201-995d6a9": "995d6a9255e34bcb511d0a522fbbf7ba09258e87",
+    "refs/heads/checkpoint/pro02-macos-source-probe-20261201-27d5c16": "27d5c169803bd3f570304ea0e682694c763c5a07",
+    "refs/heads/checkpoint/pro02-macos-source-probe-20261201-462797f": "462797fd3948a68b404106ea19fcf3e1dac27b44",
+    "refs/heads/checkpoint/pro02-managed-structural-native-20261201-088f1f6": "088f1f67c064cd0218b6490150ad098628f802ce",
+    "refs/heads/checkpoint/pro02-managed-structural-profile-20261202-5ea3efc": "5ea3efcbf8d0668e3f2ef8cd15ca7cee7077c2a9",
+    "refs/heads/checkpoint/pro02-mode-host-evidence-20261201-a2e6a28": "a2e6a288adfde835964cb5489292f69fe6ff3945",
+    "refs/heads/checkpoint/pro02-native-editor-mode-20261201-c2897c1": "c2897c1db0dc2bcfd643f76e5e19a5c915fbfe92",
+    "refs/heads/checkpoint/pro02-native-failure-retention-20261201-01834d6": "01834d6bfa2dd6b01478497144a7a03a5dc39675",
+    "refs/heads/checkpoint/pro02-native-migration-retention-20261202-e6fdd64": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232",
+    "refs/heads/checkpoint/pro02-native-process-reopen-20261202-3df6d77": "3df6d773b9e96dce6dd08da6bbaeb807bcd2a34f",
+    "refs/heads/checkpoint/pro02-native-structural-freeze-v2-20261202-bcf9042": "bcf9042a437944af1233fddec4507dc320562099",
+    "refs/heads/checkpoint/pro02-native-structural-v2-20261202-5807ad5": "5807ad5d23e7c842bb4c92e58dbee44f4823f2d7",
+    "refs/heads/checkpoint/pro02-native-style-evidence-20261202-10d0338": "10d0338113b89eb744df36468814040e8e7a9997",
+    "refs/heads/checkpoint/pro02-native061-source5-20261201-4ca2703": "4ca27034ee85096a867a4dc94785798fe88adb2e",
+    "refs/heads/checkpoint/pro02-original-code-hook-20261201-4d13c3a": "4d13c3aeea18edf25b5ade6227e587b05e134475",
+    "refs/heads/checkpoint/pro02-original-direction-20261202-842734d": "842734ddb05df1d83ba91c84eb2bd20a5ae9b5a1",
+    "refs/heads/checkpoint/pro02-original-framework-cxx-20261201-4ae3c3e": "4ae3c3ee52add0f11979af4c1df7f5bdedfed01a",
+    "refs/heads/checkpoint/pro02-original-media-source-20261201-a84df5b": "a84df5bc09938b053ccb06463cd7bc6c27110d19",
+    "refs/heads/checkpoint/pro02-original-native-journey-20261202-18af81d": "18af81dc57b2b7e59f605b1069034b511158a86c",
+    "refs/heads/checkpoint/pro02-original-native-journey-r9-20261202-ed2d295": "ed2d2955ce3d0eab85ab6eaf37446664558ab4d9",
+    "refs/heads/checkpoint/pro02-original-probe-signing-20261202-5ddf5c2": "5ddf5c2d160011174b3df4ef207b39a9d437458a",
+    "refs/heads/checkpoint/pro02-original-r11-r4-evidence-20261202-848491a": "848491a146742cbc33d1dcc1f7137b9f85d262f2",
+    "refs/heads/checkpoint/pro02-original-r8-evidence-20261202-c23017b": "c23017bbeff5515c6dfc9c0f35ec04d19fe9133b",
+    "refs/heads/checkpoint/pro02-original-renderer-cxx-20261201-2d5a27a": "2d5a27a5a8e1317caa91801a02365d3ecf33f11a",
+    "refs/heads/checkpoint/pro02-original-renderer-r7-20261201-c09f80d": "c09f80da9a8b6c24b653f5935ab3099612f83e8d",
+    "refs/heads/checkpoint/pro02-original-renderer-r8-20261201-7bc6013": "7bc60135a038c16cf786a9c29dc7b7e11c12dfd2",
+    "refs/heads/checkpoint/pro02-original-renderer-source-20261201-3254551": "3254551d600d767570d9710750da13fc45a3ce51",
+    "refs/heads/checkpoint/pro02-original-renderer-source-20261201-4efd708": "4efd708ebedf8b72861dc9cd3abd9d5443bdcec7",
+    "refs/heads/checkpoint/pro02-original-renderer-source-20261201-55f42a9": "55f42a9575205174ea71124ec572648c2e09d4ef",
+    "refs/heads/checkpoint/pro02-original-renderer-source-20261201-7e8e898": "7e8e8982a1810eb7ed05d89be267ec1e343e1329",
+    "refs/heads/checkpoint/pro02-original-rtl-host-20261202-17801ff": "17801ff59cb2b7a7979378de6439265ccbac9d8f",
+    "refs/heads/checkpoint/pro02-original-structural-generator-20261202-6e4af28": "6e4af2811a320f50ccdb362ff8d14886b86db659",
+    "refs/heads/checkpoint/pro02-original-structural-projection-20261202-cf1b43e": "cf1b43ee6c6f6d768407ce16d482fbbe432a40ec",
+    "refs/heads/checkpoint/pro02-renderer-profiles-20261201-f0706ae": "f0706ae8483f1847edee3f66684aae25a25f85dc",
+    "refs/heads/checkpoint/pro02-sdk-mode-observation-20261202-caca0ea": "caca0ea4c7cb00fbd3dfaf80bb447e52c0e248c0",
+    "refs/heads/checkpoint/pro02-structural-document-lifetime-20261202-66cebc3": "66cebc3ac384ee821170c62fe84df02ec4583047",
+    "refs/heads/checkpoint/pro02-structural-drain-fixture-20261201-3d8c57a": "3d8c57a0b38f0b0cf2589d0739e605acc6ae9011",
+    "refs/heads/checkpoint/pro02-structural-drain-host-20261201-3787c3f": "3787c3f2641e76be4d5fd1ea90e07c9210f79a0b",
+    "refs/heads/checkpoint/pro02-structural-host-scope-20261201-8b1f9e6": "8b1f9e68c911bfefac38cafb729dee2066f33b43",
+    "refs/heads/checkpoint/pro02-structural-native-freeze-20261201-787502b": "787502b4f9633318c551756f1f029066eb42f80e",
+    "refs/heads/checkpoint/pro02-structural-peer-evidence-20261202-0ff3d46": "0ff3d46f6ca820bf41c4a9ead48765a031f3ec04",
+    "refs/heads/checkpoint/pro02-structural-provider-bindings-20261202-baeb2c6": "baeb2c68df5bc76452249936cf60def91a2d673f",
+    "refs/heads/checkpoint/pro02-structural-style-host-20261202-be156f4": "be156f4144d41abda9602de7fdc23f4046cda530",
+    "refs/heads/checkpoint/pro02-swift-observation-evidence-20261202-976d3ee": "976d3eef0ca5fade38475b8d01a6f50a9386eac1",
+    "refs/heads/codex/chatgpt-wave15-pro03-hanlin-contract-20261202": "8e29e812bda065ee87548448b9c27e518bd13344",
+    "refs/heads/codex/chatgpt-wave15-pro03-hanlin-integrity-20261202": "8e29e812bda065ee87548448b9c27e518bd13344",
+    "refs/heads/docs/pro03-unified-documents-20261201": "a08f285788e55c3bf7ed4334e8f4442e986eac3f",
+    "refs/heads/experiment/managed-logical-recovery-product-20261201": "a1076ca71809806d6f7982ae4ac8cc35ca221416",
+    "refs/heads/experiment/managed-notebook-interoperability-20261201": "c94c5db54b8582e91c681d555d23ba899fbb2921",
+    "refs/heads/experiment/p1-managed-assets-pinkha-20261201": "e70476dac8e712b4070801bc0675174e60da5fa0",
+    "refs/heads/experiment/pro02-editor-mode-sdk-20261201": "995d6a9255e34bcb511d0a522fbbf7ba09258e87",
+    "refs/heads/experiment/pro02-hosted-sdk011-input-20261201": "6af1fb672ff4fac9717d7514325b9fe771fafa20",
+    "refs/heads/experiment/pro02-macos-process-native-20261201": "dda92e1fba4a2214386d6e8fd6971aa62ee05777",
+    "refs/heads/experiment/pro02-macos-source-native-20261201": "462797fd3948a68b404106ea19fcf3e1dac27b44",
+    "refs/heads/experiment/pro02-managed-bootstrap-helper-evidence-20261202": "f23738bf39f7244910c0f220baf085d6e935b3d8",
+    "refs/heads/experiment/pro02-managed-host-20261201": "81fa9f967e91ecf0a6c0bb6e8da48f8c3c323c6a",
+    "refs/heads/experiment/pro02-managed-identity-20261201": "36555943ecf604c8f74e791e3a1dcb18bec194a4",
+    "refs/heads/experiment/pro02-managed-identity-sharing-20261201": "7332911d7b03b04e893fe0c1e39f2e65860d2b4f",
+    "refs/heads/experiment/pro02-managed-migration-20261201": "b96d3fddc96895cb28872ea56570d30c6f3b55ca",
+    "refs/heads/experiment/pro02-managed-network-bootstrap-20261202": "1aca7e40b6ed01cefdaf3501d921ed407c32f46b",
+    "refs/heads/experiment/pro02-managed-network-fixture-contract-20261202": "d698e76d4b3091a07349b267aee9a98ff362e398",
+    "refs/heads/experiment/pro02-managed-network-infra-plan-20261202": "376bf1ebe419e58c7d1f4c4753a164d41b8983c6",
+    "refs/heads/experiment/pro02-managed-network-readiness-evidence-20261202": "1b2ff8951aa4cf67aa1e0a00bc4bbc41edcc6e46",
+    "refs/heads/experiment/pro02-managed-network-swift-20261202": "7af892605d412cdd12d34e4a440ae080e93eee3c",
+    "refs/heads/experiment/pro02-managed-structural-acceptance-20261202": "0857131b477e118ede4cb105587236f2cf083083",
+    "refs/heads/experiment/pro02-managed-structural-freeze-20261201": "787502b4f9633318c551756f1f029066eb42f80e",
+    "refs/heads/experiment/pro02-managed-structural-freeze-v2-20261202": "bcf9042a437944af1233fddec4507dc320562099",
+    "refs/heads/experiment/pro02-managed-structural-native-intake-20261202": "0dfc6f488e38ccb6d58072dc8d0deadea17aea1d",
+    "refs/heads/experiment/pro02-managed-structural-native-xctest-20261202": "a7e0dc53e71f657dc9aa7aaaf5690d81c048e6c8",
+    "refs/heads/experiment/pro02-managed-structural-profile-20261201": "fe0896f04136ae280b2ee1843a1070ee9974495d",
+    "refs/heads/experiment/pro02-migration-failure-retention-20261202": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232",
+    "refs/heads/experiment/pro02-native-editor-20261201": "fab3f66c778a72e8c3a5264ecc7b899468c02859",
+    "refs/heads/experiment/pro02-native-migration-hosted-20261202": "af39001b58f3cc9ff75b94b857f441be9364a75d",
+    "refs/heads/experiment/pro02-original-code-body-20261201": "dffbe480b19f61f4ec99be6695a763cacff3b55b",
+    "refs/heads/experiment/pro02-original-code-hook-20261201": "4d13c3aeea18edf25b5ade6227e587b05e134475",
+    "refs/heads/experiment/pro02-original-direction-20261202": "842734ddb05df1d83ba91c84eb2bd20a5ae9b5a1",
+    "refs/heads/experiment/pro02-original-editor-noop-20261201": "7fbc3fecf80b678eb7cf01cf4e83912f121fc1f2",
+    "refs/heads/experiment/pro02-original-editor-projection-20261201": "0394ad3ac5e8eaf04b3c6e1fb390d2b372dfea73",
+    "refs/heads/experiment/pro02-original-inline-fixture-20261202": "208e219b5b9bc416f6100752732b43fed83b27d3",
+    "refs/heads/experiment/pro02-original-media-presentation-20261201": "a84df5bc09938b053ccb06463cd7bc6c27110d19",
+    "refs/heads/experiment/pro02-original-native-journey-20261201": "18af81dc57b2b7e59f605b1069034b511158a86c",
+    "refs/heads/experiment/pro02-original-native-journey-integrated-20261202": "17801ff59cb2b7a7979378de6439265ccbac9d8f",
+    "refs/heads/experiment/pro02-original-probe-signing-20261202": "5ddf5c2d160011174b3df4ef207b39a9d437458a",
+    "refs/heads/experiment/pro02-original-r14-r15-custody-20261202": "36d400e01f9c4fd832c63b395ce5244de10f2edd",
+    "refs/heads/experiment/pro02-original-renderer-20261201": "cce57998fadaca430058ca7662b0bc2c1545b58b",
+    "refs/heads/experiment/pro02-original-renderer-cxx-20261201": "7bc60135a038c16cf786a9c29dc7b7e11c12dfd2",
+    "refs/heads/experiment/pro02-original-renderer-packaging-20261201": "4ae3c3ee52add0f11979af4c1df7f5bdedfed01a",
+    "refs/heads/experiment/pro02-original-scene-host-20261202": "ef9eeb6cb97eb833d20fcc1ea1c0361e57993400",
+    "refs/heads/experiment/pro02-original-structural-data-20261202": "d3f71e4a607f5b11eae39903633780745a51bff4",
+    "refs/heads/experiment/pro02-original-structural-data-r14-20261202": "c629be50c471258497f9f166a47d159beaf99486",
+    "refs/heads/experiment/pro02-original-structural-document-20261202": "f68bc755581801ec551dfc19da62ab771e4a39bc",
+    "refs/heads/experiment/pro02-original-structural-fixture-20261202": "c629be50c471258497f9f166a47d159beaf99486",
+    "refs/heads/experiment/pro02-original-structural-generator-20261202": "6e4af2811a320f50ccdb362ff8d14886b86db659",
+    "refs/heads/experiment/pro02-original-structural-intake-20261202": "d3f71e4a607f5b11eae39903633780745a51bff4",
+    "refs/heads/experiment/pro02-original-structural-preview-20261202": "8c93ad0127623320c79d60eab8cba9a10263dd76",
+    "refs/heads/experiment/pro02-original-structural-projection-20261201": "cf1b43ee6c6f6d768407ce16d482fbbe432a40ec",
+    "refs/heads/experiment/pro02-original-structural-provider-20261202": "94d475412d33ccb74c60583b97cca9b7ff1f5ac8",
+    "refs/heads/experiment/pro02-sdk-awaited-observation-20261201": "1ceac293e7d31ff7275a869426038bb1bf43978a",
+    "refs/heads/experiment/pro02-sdk-mode-observation-20261202": "caca0ea4c7cb00fbd3dfaf80bb447e52c0e248c0",
+    "refs/heads/experiment/pro02-sdk-opaque-workspace-20261201": "0f96b487130516eaca43c254b1a6a6d074eece04",
+    "refs/heads/experiment/pro02-sdk-source-queue-20261201": "4e34b07468762484d9bb4e3a62df56501d0ae727",
+    "refs/heads/experiment/pro02-sdk-targeted-queue-20261201": "fc23328172ab601eac0f2ce838c980044d1a46bf",
+    "refs/heads/experiment/pro02-source-binding-host-20261201": "b4e913992a24a5874a85631fa8912807019e3ad7",
+    "refs/heads/experiment/pro02-structural-document-lifetime-20261202": "66cebc3ac384ee821170c62fe84df02ec4583047",
+    "refs/heads/experiment/pro02-structural-drain-host-20261201": "3787c3f2641e76be4d5fd1ea90e07c9210f79a0b",
+    "refs/heads/experiment/pro02-structural-host-scope-20261201": "8b1f9e68c911bfefac38cafb729dee2066f33b43",
+    "refs/heads/experiment/pro02-structural-native-hosted-20261202": "d8214daac8d47b3f81fae4f521241c04a1aa2d05",
+    "refs/heads/experiment/pro02-structural-provider-bindings-20261202": "baeb2c68df5bc76452249936cf60def91a2d673f",
+    "refs/heads/experiment/pro02-structural-style-host-20261201": "be156f4144d41abda9602de7fdc23f4046cda530",
+    "refs/heads/experiment/pro02-torah-atomic-swift-20261202": "8fc15844eae1a2e1bcc2fb15ef591165f5fb3661",
+    "refs/heads/experiment/pro02-torah-atomic-swift-components-20261202": "b52798514458e719101e4b55402c782aedc6a84a",
+    "refs/heads/experiment/pro02-torah-swift-foundation-plan-20261202": "b52798514458e719101e4b55402c782aedc6a84a",
+    "refs/heads/experiment/pro02-unified-documents-sdk-20261201": "5244188391d65fa95f35b9512d836fa61e261677",
+    "refs/heads/pro02/durable-notes-20261202": "c69b4cf3573280a0dca15a8b3b9d1c239a700614",
+    "refs/heads/pro02/notes-test-try-20261202": "0f8c8b6fd350af32fbf11ff6877bc1604f91b453",
+    "refs/heads/pro02/pinkha-domain-tools-20261202": "865bbcad8a9a73f7a0e34f352c92c47da892799d",
+    "refs/heads/pro02/pinkha-external-owner-20261202": "78a9c52383823453c90c6f44e23e72e711cd7bfb",
+    "refs/heads/pro02/pinkha-integration-20261202": "2aaed58689048e2725481eb103a2a956af96847d",
+    "refs/heads/pro02/pinkha-source-candidate-20261202": "099dc2844227e790fc6967953972cf306b90ee6e",
+    "refs/heads/pro02/pinkha-torah-20261202": "a1afd5441cf4909d2dcca452529190cf9f212017",
+    "refs/heads/pro02/pinkha-unified-search-20261202": "1f3b3a5c9ae32c9ae7263d357b93964087964988",
+    "refs/heads/pro02/sefaria-search-20261202": "aa26b4b0bb54404c1ba23a4ce1809bce43a03b30",
+    "refs/heads/pro03/pinkha-integrated-20261202": "3dbb2be2b3f7e4585721861eeb1071503cd6f66f",
+    "refs/pro02/native-structural-intake-20261201T230813Z": "088f1f67c064cd0218b6490150ad098628f802ce",
+    "refs/pro02/publication-mode-c2897c1": "c2897c1db0dc2bcfd643f76e5e19a5c915fbfe92",
+    "refs/pro02/publication/20261202-original-network-readiness-r1": "172e977bdf08adfcfa0cffb9fdb04b0e4d19c610",
+    "refs/pro02/publication/20261202-original-network-readiness-r2": "1b2ff8951aa4cf67aa1e0a00bc4bbc41edcc6e46",
+    "refs/pro02/publication/20261202-sdk-bootstrap-compile-r1/bootstrap": "1aca7e40b6ed01cefdaf3501d921ed407c32f46b",
+    "refs/pro02/publication/20261202-sdk-bootstrap-compile-r1/helper-evidence": "f23738bf39f7244910c0f220baf085d6e935b3d8",
+    "refs/pro02/publication/20261202-sdk-bootstrap-compile-r1/swift": "7af892605d412cdd12d34e4a440ae080e93eee3c",
+    "refs/pro02/publication/20261202-strict-fixture-contract-r2": "d698e76d4b3091a07349b267aee9a98ff362e398",
+    "refs/pro02/publication/native-transport-bfaf070-20261202": "bfaf070352695bcda07fa43daf0f730f2ce4dad9",
+    "refs/remotes/origin/experiment/managed-logical-recovery-product-20261201": "a1076ca71809806d6f7982ae4ac8cc35ca221416",
+    "refs/remotes/origin/pro02/pinkha-torah-20261202": "aaade3aa0c28d722c91f4bd89739448de610c204",
+    "refs/remotes/pro02-api/pinkha-external78": "4ac70d5abf11fb090f62a05d20205cd00c5ef79c",
+    "refs/remotes/pro02-api/pinkha-source-candidate": "773305353b9c523c1d30afd32aa39823c0a3d772",
+    "refs/remotes/pro02-api/pinkha-source-try-fix": "02c9fc7474bb720f95502daf85d458288dc16090",
+    "refs/remotes/pro02-api/sefaria-search": "d8b8c71b5365209d99a590725470a26934e0a5f9"
+  },
+  "originalOwnerUnchanged": true,
+  "allOtherRefsUnchanged": true,
+  "onlyNewRef": {
+    "ref": "refs/heads/pro03/pinkha-integrated-20261202",
+    "commit": "3dbb2be2b3f7e4585721861eeb1071503cd6f66f"
+  },
+  "freeBytesAfter": 13363548160,
+  "workflowProofReference": {
+    "path": "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/pinkha-contract-foreground-feasibility-8e29-78a9/PUBLIC-AGGREGATE-FEASIBILITY.json",
+    "sha256": "d78fadf34e023302020571ce0fe8e46ed9cdcdb398f4e11d8570fe5e5585f27c",
+    "matchingPushEventsForBranch": 0,
+    "separatePRMacJobsStillPossible": true
+  },
+  "reviewQualification": {
+    "reviewed17ForegroundPaths": "Retained exact original blobs; reviewed source scope only",
+    "reviewed4ContractPaths": "Retained exact original blobs; reviewed source scope only",
+    "other20AggregatePaths": "Retain original owner handoff; acceptance not asserted",
+    "nativeControls13": "NOT_RUN",
+    "aggregate18Methods30Cases": "NOT_RUN in this unit",
+    "wholePinkhaAcceptance": "NOT_CLAIMED"
+  },
+  "result": "EXACT_SOURCE_COMPOSITION_PASS; NATIVE_NOT_RUN",
+  "endedUTC": "2026-12-02T10:11:16.973000+00:00"
+}

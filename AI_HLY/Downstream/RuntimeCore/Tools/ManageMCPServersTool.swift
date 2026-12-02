@@ -341,6 +341,10 @@ struct ManageMCPServersTool: NativeTool {
             case "enable", "disable":
                 let targetEnable = (action == "enable")
                 if serverQuery == nil || serverQuery?.isEmpty == true || serverQuery?.lowercased() == "global" {
+                    if MCPRemoteToolConsentContext.requiresBoundRemoteConsent,
+                       provider.servers.contains(where: { $0.remoteConfiguration != nil }) {
+                        throw MCPRemoteServerError.authorizationChanged
+                    }
                     await provider.setEnabled(targetEnable)
                     if let session = context.capabilitySession {
                         await refreshSessionMCPCatalog(
@@ -365,6 +369,7 @@ struct ManageMCPServersTool: NativeTool {
                 guard var target = resolveServer(query: serverQuery, in: provider.servers) else {
                     return serverNotFoundFailure(query: serverQuery, route: "mcp.\(action)", servers: provider.servers)
                 }
+                try Self.requireScopedManagementTarget(target)
                 if targetEnable && !provider.configuration.isEnabled {
                     await provider.setEnabled(true)
                 }
@@ -402,6 +407,7 @@ struct ManageMCPServersTool: NativeTool {
                 guard let target = resolveServer(query: serverQuery, in: provider.servers) else {
                     return serverNotFoundFailure(query: serverQuery, route: "mcp.\(action)", servers: provider.servers)
                 }
+                try Self.requireScopedManagementTarget(target)
                 let select = (action == "select_for_chat")
                 if let chatUUID {
                     var selectedIDs = await provider.selection(chatID: chatUUID, temporary: isTemporary)
@@ -446,6 +452,7 @@ struct ManageMCPServersTool: NativeTool {
                 guard let target = resolveServer(query: serverQuery, in: provider.servers) else {
                     return serverNotFoundFailure(query: serverQuery, route: "mcp.\(action)", servers: provider.servers)
                 }
+                try Self.requireScopedManagementTarget(target)
                 if action == "start" {
                     if !provider.configuration.isEnabled {
                         await provider.setEnabled(true)
@@ -486,6 +493,7 @@ struct ManageMCPServersTool: NativeTool {
                 guard let target = resolveServer(query: serverQuery, in: provider.servers) else {
                     return serverNotFoundFailure(query: serverQuery, route: "mcp.list_tools", servers: provider.servers)
                 }
+                try Self.requireScopedManagementTarget(target)
                 if provider.statuses[target.id]?.state != .running, provider.configuration.isEnabled, target.isGloballyEnabled {
                     await provider.start(target)
                 }
@@ -520,6 +528,7 @@ struct ManageMCPServersTool: NativeTool {
                 guard let target = resolveServer(query: serverQuery, in: provider.servers) else {
                     return serverNotFoundFailure(query: serverQuery, route: "mcp.call_tool", servers: provider.servers)
                 }
+                try Self.requireScopedManagementTarget(target)
                 guard let rawQuery = toolNameQuery, !rawQuery.isEmpty else {
                     return makeFailure(
                         route: "mcp.call_tool",
@@ -561,6 +570,7 @@ struct ManageMCPServersTool: NativeTool {
                 guard let target = resolveServer(query: serverQuery, in: provider.servers) else {
                     return serverNotFoundFailure(query: serverQuery, route: "mcp.uninstall", servers: provider.servers)
                 }
+                try Self.requireScopedManagementTarget(target)
                 let removedName = target.displayName
                 let removedSlug = target.slug
                 await provider.uninstall(target)
@@ -596,6 +606,13 @@ struct ManageMCPServersTool: NativeTool {
                 message: error.localizedDescription
             )
         }
+    }
+
+    /// This native wrapper manages installed local packages. A scoped host tool
+    /// approval cannot be promoted into another remote principal's administration.
+    static func requireScopedManagementTarget(_ server: MCPServerDescriptor) throws {
+        if MCPRemoteToolConsentContext.requiresBoundRemoteConsent,
+           server.remoteConfiguration != nil { throw MCPRemoteServerError.authorizationChanged }
     }
 
     private func makeSuccess(
@@ -673,18 +690,22 @@ struct ManageMCPServersTool: NativeTool {
         chatUUID: UUID?,
         temporary: Bool
     ) async -> String {
+        let visibleServers = provider.servers.filter {
+            !MCPRemoteToolConsentContext.requiresBoundRemoteConsent || $0.remoteConfiguration == nil
+        }
+        let visibleIDs = Set(visibleServers.map(\.id))
         let selectedIDs: Set<UUID>
         if let chatUUID {
-            selectedIDs = await provider.selection(chatID: chatUUID, temporary: temporary)
+            selectedIDs = await provider.selection(chatID: chatUUID, temporary: temporary).intersection(visibleIDs)
         } else {
             selectedIDs = []
         }
         let effectiveNewChatIDs = Set(
-            provider.servers.filter { $0.isGloballyEnabled && $0.isEnabledForNewChats }.map(\.id)
+            visibleServers.filter { $0.isGloballyEnabled && $0.isEnabledForNewChats }.map(\.id)
         )
 
-        let anyServerInstalled = !provider.servers.isEmpty
-        let anyServerEnabled = provider.servers.contains(where: \.isGloballyEnabled)
+        let anyServerInstalled = !visibleServers.isEmpty
+        let anyServerEnabled = visibleServers.contains(where: \.isGloballyEnabled)
         let anySelectedForChat = !selectedIDs.isEmpty
         let anyWorkerRunning = provider.runtimeSnapshot.activeWorkerCount > 0
         let selectedForCurrentChatSummary = chatUUID != nil
@@ -696,7 +717,7 @@ struct ManageMCPServersTool: NativeTool {
             "- global_mcp_enabled: \(provider.configuration.isEnabled)",
             "- Node Host State: \(provider.runtimeSnapshot.state.rawValue)",
             "- worker_running: \(anyWorkerRunning) (\(provider.runtimeSnapshot.activeWorkerCount))",
-            "- server_installed: \(anyServerInstalled) (\(provider.servers.count))",
+            "- server_installed: \(anyServerInstalled) (\(visibleServers.count))",
             "- server_enabled: \(anyServerEnabled)",
             "- selected_for_current_chat: \(selectedForCurrentChatSummary)",
             "- effective_for_new_chats: \(!effectiveNewChatIDs.isEmpty) (\(effectiveNewChatIDs.count))"
@@ -704,11 +725,11 @@ struct ManageMCPServersTool: NativeTool {
         if let lastError = provider.lastError, !lastError.isEmpty {
             lines.append("- Last Error: \(lastError)")
         }
-        if provider.servers.isEmpty {
+        if visibleServers.isEmpty {
             lines.append("\nNo MCP servers are currently installed. You can preview or install an npm MCP server using `manage_mcp_servers(action: \"install\", package_spec: \"<npm-package>\")`.")
         } else {
             lines.append("\n#### Installed Servers:")
-            for server in provider.servers {
+            for server in visibleServers {
                 let status = provider.statuses[server.id]
                 let runtimeState = status?.state.rawValue ?? "stopped"
                 let isWorkerRunning = status?.state == .running

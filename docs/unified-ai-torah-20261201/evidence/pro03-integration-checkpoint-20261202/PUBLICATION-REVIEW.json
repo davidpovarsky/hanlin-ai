@@ -1,0 +1,526 @@
+{
+  "archive": {
+    "existingArchiveBytes": 88036,
+    "fileMembersIncludingOriginalIndex": 9,
+    "noExtractionExecutionOrNewTransfer": true,
+    "payloadCount": 8,
+    "sha256": "85d69cee7353bea3b583e7ca622ef00f64e54c55a86699f2ef0c2be848f39bd5"
+  },
+  "baseCommit": "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b",
+  "exactCopies": 22,
+  "exactCopyProof": [
+    {
+      "exactOriginalBytes": true,
+      "path": "native-fit/ASSESSMENT.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "native-fit/MAC-SNAPSHOT.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "native-fit/ORIGINAL-A674-CONTROL.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "native-fit/QUEUE-IDENTITIES.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "native-fit/MEMBERS.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "native-fit/read-only-current-fit.tar.gz"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "pinkha/GIT-COMMANDS.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "pinkha/COMPOSITION-RECEIPT.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "pinkha/ROOT-PUBLICATION-REVIEW.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "pinkha/PUBLICATION-9e189f22.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "native-fit/ROOT-CUSTODY-UNSTARTED-CLOSURE.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "hanlin/PUBLICATION-69bf172a.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "integrity-packet/INDEPENDENT-REVIEW.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "pinkha/PUBLIC-AGGREGATE-FEASIBILITY.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "maktabah/FEASIBILITY-ASSESSMENT.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "maktabah/SOURCE-COMPOSITION.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "maktabah/SEAL.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "maktabah/OPERATIONS.jsonl"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "maktabah/PRECHECK-ATTEMPT01.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "maktabah/PRECHECK-VERIFIED.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "hanlin/ROOT-DOCUMENTATION-WORKFLOW-REVIEW.json"
+    },
+    {
+      "exactOriginalBytes": true,
+      "path": "maktabah/ROOT-INTAKE.json"
+    }
+  ],
+  "executedByThisUnit": {
+    "archiveTransfer": false,
+    "installer": false,
+    "liveMacRead": false,
+    "native": false,
+    "pullRequest": false,
+    "push": false,
+    "queueOrOwnerWorktreeChange": false,
+    "resolver": false,
+    "sourceEdits": false,
+    "tests": false
+  },
+  "gitDiffCheck": {
+    "scope": "Exact staged new directory",
+    "status": "PASS",
+    "stderr": "",
+    "stdout": ""
+  },
+  "gitScope": {
+    "allChangesAddedUnderOwnedDirectory": true,
+    "allNamedRawFilesForceAdded": true,
+    "outsideOwnedDirectoryChanged": false
+  },
+  "historicalEvidenceUnchanged": true,
+  "intendedGitBlobs": 26,
+  "largerExistingPacketsLinkedNotDuplicated": true,
+  "newDocumentationFiles": [
+    "README.md",
+    "CHECKPOINT.json",
+    "COPY-MANIFEST.json",
+    "PUBLICATION-REVIEW.json"
+  ],
+  "ownedDirectory": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202",
+  "packagingObserverNotes": [
+    {
+      "operation": "Initial in-memory template size display",
+      "result": "TextEncoder unavailable after successful template store; no remote operation executed by that display"
+    },
+    {
+      "operation": "Initial staged Markdown link check before review record existed",
+      "result": "Stopped on PUBLICATION-REVIEW.json; all25 content blobs were already staged. Final review-file existence/link validated below."
+    }
+  ],
+  "payloadBlobsExcludingThisReview": [
+    {
+      "bytes": 10139,
+      "gitBlob": "d2d8517c04966d5830b2c819b36ad434821ea6a1",
+      "path": "CHECKPOINT.json",
+      "sha256": "70d1eac10c6690aca07d545854ea95dd06d63859883b95a0ad9380c9f539a370"
+    },
+    {
+      "bytes": 15906,
+      "gitBlob": "e1c0f4ac9f57780b7ee8bdfa87ec9f9d00c53e5c",
+      "path": "COPY-MANIFEST.json",
+      "sha256": "8e2b4381d0765694033358fab77600934e871252b7086f6e949946148dcf2362"
+    },
+    {
+      "bytes": 15792,
+      "gitBlob": "cf4fb77ec36c654394195792dbc25461f8fc3aaf",
+      "path": "README.md",
+      "sha256": "83bd627ad410268b020785c1444398b4f03a445b1fadab58c1358c12a26d56f5"
+    },
+    {
+      "bytes": 3389,
+      "gitBlob": "2549509078e5e9c70f4d53b9f386d51e45e05b72",
+      "path": "hanlin/PUBLICATION-69bf172a.json",
+      "sha256": "93a4656313a9352d1680f2f20ea7e2692b230f833100e788ad7dbf7d5afe3cf1"
+    },
+    {
+      "bytes": 40399,
+      "gitBlob": "61c9aa4fd80b584e35e319f559ea7277e9ccb522",
+      "path": "hanlin/ROOT-DOCUMENTATION-WORKFLOW-REVIEW.json",
+      "sha256": "acc2df5ddb6e1a3b5a26e664850a4fc9f5c02efbc0f7cc9a7eab79ffb6c0b31f"
+    },
+    {
+      "bytes": 182551,
+      "gitBlob": "4965f935712ee4611c700fbb11f87383ab300a9a",
+      "path": "integrity-packet/INDEPENDENT-REVIEW.json",
+      "sha256": "ed8e962a571a5b9bf6a028229608edb4d72c2fa0998471307273f073b00af2e2"
+    },
+    {
+      "bytes": 7306,
+      "gitBlob": "b3f913d91c463846195ffa24aff12999e948e963",
+      "path": "maktabah/FEASIBILITY-ASSESSMENT.json",
+      "sha256": "e35affc61231c1a91542881ea1b83604065bafb511a43d0d52a0a1ceac805be5"
+    },
+    {
+      "bytes": 1640,
+      "gitBlob": "2e3f067e13969bc557777fd4d5d64e3084f6488d",
+      "path": "maktabah/OPERATIONS.jsonl",
+      "sha256": "829a2bf8bccb42d2f2ae13285abc61115af2c042f063608d78e4c286d5c1af6a"
+    },
+    {
+      "bytes": 836,
+      "gitBlob": "61b39cc23e753b83de56872d65fae08c8117edf8",
+      "path": "maktabah/PRECHECK-ATTEMPT01.json",
+      "sha256": "d2ca064065b77004cc04493794c5bd2e57f71209103fcd95c33a9263b4f7521c"
+    },
+    {
+      "bytes": 1868,
+      "gitBlob": "1336e49be24b3168d93a090a00d685644494971f",
+      "path": "maktabah/PRECHECK-VERIFIED.json",
+      "sha256": "996135264ee70b2dab3a5d2a9c41cc74e1242db7286794b6689f609b8d962a18"
+    },
+    {
+      "bytes": 1653,
+      "gitBlob": "79a1dbe3866ddb0195618f0650e7ce209149739d",
+      "path": "maktabah/ROOT-INTAKE.json",
+      "sha256": "2afa1a87370a68b3c59991b0382339b64824cc77be7005f9a4d5ff743391ef63"
+    },
+    {
+      "bytes": 1000,
+      "gitBlob": "feb90e31d088b917a2b4cdf1fb26c7dd14a10144",
+      "path": "maktabah/SEAL.json",
+      "sha256": "dd9bc9690f9a5946f1cb55beee561c176abf75d86be860c7498bd7e1529ba756"
+    },
+    {
+      "bytes": 8282,
+      "gitBlob": "61d7a9f01da0e586da350980691e160ef3106190",
+      "path": "maktabah/SOURCE-COMPOSITION.json",
+      "sha256": "a59832b21fe841ead8249cdae41a5079a96ae87b42a7324c29b6d088f8ed0c19"
+    },
+    {
+      "bytes": 3529,
+      "gitBlob": "da94ad0926df31e3d1aadf7b5a0d31f465d70c41",
+      "path": "native-fit/ASSESSMENT.json",
+      "sha256": "d721c300f12e3a261901a5680c9bfc57a4f0015e917509964f5860e0f0ab02a1"
+    },
+    {
+      "bytes": 40926,
+      "gitBlob": "17825c6a48a5d1e6e0eb0556c90b399cc5c76422",
+      "path": "native-fit/MAC-SNAPSHOT.json",
+      "sha256": "9dd55a914e6e375e5da3dea4ad0dde8bee74aa47a55c5d14cac443d8112520fd"
+    },
+    {
+      "bytes": 1741,
+      "gitBlob": "075554946d054ec94249263efb64f98edbd520c4",
+      "path": "native-fit/MEMBERS.json",
+      "sha256": "101d5ea87d37012e837d803578aa47032beca6fae0608c6138541af7de70eb85"
+    },
+    {
+      "bytes": 10222,
+      "gitBlob": "a09f8038fecfc805c5122f8c9b32e538b6e37d48",
+      "path": "native-fit/ORIGINAL-A674-CONTROL.json",
+      "sha256": "8d129b5cb54377b1fb4868447569070c0759a0c6e859f0f371303a038d313af7"
+    },
+    {
+      "bytes": 1256,
+      "gitBlob": "ec6b8b2c4dc99c3c11802d779e1a5ca12c2b02ef",
+      "path": "native-fit/QUEUE-IDENTITIES.json",
+      "sha256": "6b9ef17a9389019b914facc39fe0feccda9f41cb5a48384543756e0138b82ae0"
+    },
+    {
+      "bytes": 2123,
+      "gitBlob": "3bc662bc6c627c8f9ab385db544abc4210032f1c",
+      "path": "native-fit/ROOT-CUSTODY-UNSTARTED-CLOSURE.json",
+      "sha256": "ae2a0df1734efef1c6d746feca1e44bc4969cde525812d3766a39d5af0cbb760"
+    },
+    {
+      "bytes": 88036,
+      "gitBlob": "02befdf133e7f49eefca0c03066650f73a601d6d",
+      "path": "native-fit/read-only-current-fit.tar.gz",
+      "sha256": "85d69cee7353bea3b583e7ca622ef00f64e54c55a86699f2ef0c2be848f39bd5"
+    },
+    {
+      "bytes": 62615,
+      "gitBlob": "6f3099d32381dd19fbe064869717d5f5de3d36f3",
+      "path": "pinkha/COMPOSITION-RECEIPT.json",
+      "sha256": "0208c00aa1f673ce2bf71a5c6fbe4484d9a616619f52807d94ee179d239290f8"
+    },
+    {
+      "bytes": 73143,
+      "gitBlob": "9fab5f6409c2e7f825f20b8d3a99cab3b9eb5893",
+      "path": "pinkha/GIT-COMMANDS.json",
+      "sha256": "40daf4a36866516651b056671a50b45b7f9050d47341e93d78888a293a6729ee"
+    },
+    {
+      "bytes": 98926,
+      "gitBlob": "ce94ac001aaede5289b4daa4b040343a775fa316",
+      "path": "pinkha/PUBLIC-AGGREGATE-FEASIBILITY.json",
+      "sha256": "d78fadf34e023302020571ce0fe8e46ed9cdcdb398f4e11d8570fe5e5585f27c"
+    },
+    {
+      "bytes": 893,
+      "gitBlob": "ed7317bfbe74e5f9444c763e811be135482bb425",
+      "path": "pinkha/PUBLICATION-9e189f22.json",
+      "sha256": "748931541827f22810f2116affa3dd9cb29568535f548a3b9e334318f0b581f8"
+    },
+    {
+      "bytes": 18548,
+      "gitBlob": "6f92e408decb9002e17aead0fde7f8c5840eb65a",
+      "path": "pinkha/ROOT-PUBLICATION-REVIEW.json",
+      "sha256": "70b2d03c2a372ecf6f5a7fcd14e5929d25c28a5bfc0c68ad44b3c996eb86d0e4"
+    }
+  ],
+  "privateMaterialScan": {
+    "candidateCount": 0,
+    "logicalFiles": 34,
+    "ruleIDs": [
+      "private-key",
+      "github-token",
+      "openai-key",
+      "credential-url",
+      "bearer-value",
+      "aws-access-id",
+      "google-oauth",
+      "jwt"
+    ],
+    "scope": "Bounded patterns over every publication file and original archive text payload; not a general proof of absence",
+    "valuesPrinted": false
+  },
+  "qualification": {
+    "app": "57methods110declaredcases NOT_RUN; Skill3/5 conditional",
+    "custody": "EXPIRED_UNSTARTED; current fit blocked",
+    "h6": "Existing83methods96cases only:65/74 fresh +18/22 reused",
+    "maktabah": "Local156d unpublished/inactive;32 distinct controls are31 prior actual passes plus1 corrected actual pass, not a new all32 passing run",
+    "nativeInstallerRuntimeRelease": "NOT_RUN_BY_THIS_UNIT",
+    "pinkha": "Published source composition only;22 actual source controls",
+    "sharedHistory": "Four production source obligations open"
+  },
+  "relativeLinkCheck": {
+    "count": 39,
+    "links": [
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/COPY-MANIFEST.json",
+        "source": "README.md",
+        "target": "COPY-MANIFEST.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/CHECKPOINT.json",
+        "source": "README.md",
+        "target": "CHECKPOINT.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/PUBLICATION-REVIEW.json",
+        "source": "README.md",
+        "target": "PUBLICATION-REVIEW.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/hanlin/PUBLICATION-69bf172a.json",
+        "source": "README.md",
+        "target": "hanlin/PUBLICATION-69bf172a.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/PUBLICATION-77ca8816.json",
+        "source": "README.md",
+        "target": "../pro03-consumer-integrity-20261202/maktabah/PUBLICATION-77ca8816.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/hanlin/ROOT-DOCUMENTATION-WORKFLOW-REVIEW.json",
+        "source": "README.md",
+        "target": "hanlin/ROOT-DOCUMENTATION-WORKFLOW-REVIEW.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/pinkha/COMPOSITION-RECEIPT.json",
+        "source": "README.md",
+        "target": "pinkha/COMPOSITION-RECEIPT.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/pinkha/ROOT-PUBLICATION-REVIEW.json",
+        "source": "README.md",
+        "target": "pinkha/ROOT-PUBLICATION-REVIEW.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/pinkha/PUBLICATION-9e189f22.json",
+        "source": "README.md",
+        "target": "pinkha/PUBLICATION-9e189f22.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/pinkha/PUBLIC-AGGREGATE-FEASIBILITY.json",
+        "source": "README.md",
+        "target": "pinkha/PUBLIC-AGGREGATE-FEASIBILITY.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/pinkha/GIT-COMMANDS.json",
+        "source": "README.md",
+        "target": "pinkha/GIT-COMMANDS.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/maktabah/SOURCE-COMPOSITION.json",
+        "source": "README.md",
+        "target": "maktabah/SOURCE-COMPOSITION.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/maktabah/ROOT-INTAKE.json",
+        "source": "README.md",
+        "target": "maktabah/ROOT-INTAKE.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/maktabah/SEAL.json",
+        "source": "README.md",
+        "target": "maktabah/SEAL.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/maktabah/OPERATIONS.jsonl",
+        "source": "README.md",
+        "target": "maktabah/OPERATIONS.jsonl"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/maktabah/PRECHECK-ATTEMPT01.json",
+        "source": "README.md",
+        "target": "maktabah/PRECHECK-ATTEMPT01.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/maktabah/PRECHECK-VERIFIED.json",
+        "source": "README.md",
+        "target": "maktabah/PRECHECK-VERIFIED.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/maktabah/FEASIBILITY-ASSESSMENT.json",
+        "source": "README.md",
+        "target": "maktabah/FEASIBILITY-ASSESSMENT.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/README.md",
+        "source": "README.md",
+        "target": "../pro03-consumer-profiles-20261202/README.md"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/evidence-run03/selected16-binding.json",
+        "source": "README.md",
+        "target": "../pro03-consumer-profiles-20261202/original-descriptions/evidence-run03/selected16-binding.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/evidence-run03/selected14-binding.json",
+        "source": "README.md",
+        "target": "../pro03-consumer-profiles-20261202/original-descriptions/evidence-run03/selected14-binding.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-widget-archive/ORIGINAL-WIDGET-ARCHIVE-QUALIFICATION.json",
+        "source": "README.md",
+        "target": "../pro03-consumer-profiles-20261202/original-widget-archive/ORIGINAL-WIDGET-ARCHIVE-QUALIFICATION.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/SOURCE-FREEZE-QUALIFIED.json",
+        "source": "README.md",
+        "target": "../pro03-consumer-integrity-20261202/pinkha/SOURCE-FREEZE-QUALIFIED.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "source": "README.md",
+        "target": "../pro03-consumer-integrity-20261202/README.md"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/ACCEPTED-CONTROLS.json",
+        "source": "README.md",
+        "target": "../pro03-consumer-integrity-20261202/maktabah/ACCEPTED-CONTROLS.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/FROZEN-SOURCE-FINAL.json",
+        "source": "README.md",
+        "target": "../pro03-consumer-integrity-20261202/maktabah/FROZEN-SOURCE-FINAL.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/integrity-packet/INDEPENDENT-REVIEW.json",
+        "source": "README.md",
+        "target": "integrity-packet/INDEPENDENT-REVIEW.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-h6-native-20261202/README.md",
+        "source": "README.md",
+        "target": "../pro03-h6-native-20261202/README.md"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-owner-intake-20261202/app-impact/ORIGINAL-AI_HLY-NATIVE-IMPACT.json",
+        "source": "README.md",
+        "target": "../pro03-owner-intake-20261202/app-impact/ORIGINAL-AI_HLY-NATIVE-IMPACT.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-owner-intake-20261202/app-impact/ROOT-IMPACT-INTAKE.json",
+        "source": "README.md",
+        "target": "../pro03-owner-intake-20261202/app-impact/ROOT-IMPACT-INTAKE.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-owner-intake-20261202/app-impact/REQUIRED-AUTONOMY-ADDENDUM.json",
+        "source": "README.md",
+        "target": "../pro03-owner-intake-20261202/app-impact/REQUIRED-AUTONOMY-ADDENDUM.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/archive-retry02-closure/terminal-proof/CLOSURE.json",
+        "source": "README.md",
+        "target": "../pro03-consumer-profiles-20261202/archive-retry02-closure/terminal-proof/CLOSURE.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/native-fit/ASSESSMENT.json",
+        "source": "README.md",
+        "target": "native-fit/ASSESSMENT.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/native-fit/MAC-SNAPSHOT.json",
+        "source": "README.md",
+        "target": "native-fit/MAC-SNAPSHOT.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/native-fit/ROOT-CUSTODY-UNSTARTED-CLOSURE.json",
+        "source": "README.md",
+        "target": "native-fit/ROOT-CUSTODY-UNSTARTED-CLOSURE.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/native-fit/ORIGINAL-A674-CONTROL.json",
+        "source": "README.md",
+        "target": "native-fit/ORIGINAL-A674-CONTROL.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/native-fit/read-only-current-fit.tar.gz",
+        "source": "README.md",
+        "target": "native-fit/read-only-current-fit.tar.gz"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202/native-fit/MEMBERS.json",
+        "source": "README.md",
+        "target": "native-fit/MEMBERS.json"
+      },
+      {
+        "gitPath": "docs/unified-ai-torah-20261201/evidence/pro03-owner-intake-20261202/shared-history/REQUIREMENTS.json",
+        "source": "README.md",
+        "target": "../pro03-owner-intake-20261202/shared-history/REQUIREMENTS.json"
+      }
+    ],
+    "status": "PASS"
+  },
+  "reviewer": "/root/requirements",
+  "schema": "pro03.integration-checkpoint-publication-review/1",
+  "verificationState": "PASS_BOUNDED_DOCS_PUBLICATION_CHECKS",
+  "verifiedAtUTC": "2026-12-02T10:33:07.874606+00:00"
+}

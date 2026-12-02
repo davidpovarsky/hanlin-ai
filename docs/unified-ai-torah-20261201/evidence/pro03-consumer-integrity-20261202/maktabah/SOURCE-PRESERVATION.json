@@ -1,0 +1,56 @@
+{
+  "base": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+  "baseTree": "3e0a2929f26daff42d37eff4ecf381c4ffff828c",
+  "at": "2026-12-02T09:18:42.584853+00:00",
+  "legacyFunctions": {
+    "command": "EXACT_AST_BODY_AND_CALLABLE",
+    "verify": "EXACT_AST_BODY_AND_CALLABLE",
+    "initialize": "EXACT_AST_BODY_AND_CALLABLE"
+  },
+  "protected": {
+    "Scripts/CI/original_editor_hanlin_equivalence.py": {
+      "bytes": 15493,
+      "sha256": "fb4fc231001d29273fbd97635284a7e5112fc2d6c978d76106a5ac95fdfc71ca",
+      "headAndIndexEqualBase": true,
+      "physicalChecked": true
+    },
+    "Scripts/CI/original_editor_hanlin_source_composition.py": {
+      "bytes": 10834,
+      "sha256": "975abc1a7096651cb3a554189fdd625ebaae79ed74baa3600117a13b8aceade3",
+      "headAndIndexEqualBase": true,
+      "physicalChecked": true
+    },
+    "Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json": {
+      "bytes": 2368,
+      "sha256": "5b06638c30bfd99eb2dd455d6ca9a68b2ddcc6f0173613b7bc1090267c7c5ad5",
+      "headAndIndexEqualBase": true,
+      "physicalChecked": true
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift": {
+      "bytes": 368419,
+      "sha256": "c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae",
+      "headAndIndexEqualBase": true,
+      "physicalChecked": false
+    },
+    "Maktabah.xcodeproj/project.pbxproj": {
+      "bytes": 792300,
+      "sha256": "d503cd905e4f16eb2a2c404ff7d5202d42ddc86c1f50988eb2e4af94f9a73d50",
+      "headAndIndexEqualBase": true,
+      "physicalChecked": false
+    },
+    ".gitignore": {
+      "bytes": 2450,
+      "sha256": "f61986067b91a1e1f25c16cd84b7633340daa66842e9e14f77030651e7849173",
+      "headAndIndexEqualBase": true,
+      "physicalChecked": true
+    },
+    ".gitmodules": {
+      "bytes": 245,
+      "sha256": "59c874c50c37cc6630a473c26ab2662d5381a55b1154d3f2ac0e904f6821f860",
+      "headAndIndexEqualBase": true,
+      "physicalChecked": true
+    }
+  },
+  "gitlink": "160000 commit 9bcdecfc829d446a773a78b249e894e204b1bcaa\tVendor/HanlinSDK",
+  "scope": "Source preservation only; no runtime/installer/native execution"
+}

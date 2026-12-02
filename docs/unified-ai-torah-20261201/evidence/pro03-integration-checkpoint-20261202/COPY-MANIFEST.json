@@ -1,0 +1,329 @@
+{
+  "authorGeneratedFiles": [
+    "README.md",
+    "CHECKPOINT.json",
+    "COPY-MANIFEST.json",
+    "PUBLICATION-REVIEW.json"
+  ],
+  "baseCommit": "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b",
+  "baseTree": "6970799d218fb6786af12eba17d70b1b7429b4bc",
+  "copies": [
+    {
+      "bytes": 3529,
+      "destination": "native-fit/ASSESSMENT.json",
+      "encoding": "identity",
+      "scope": "Existing read-only fit packet; no new Mac observation",
+      "sha256": "d721c300f12e3a261901a5680c9bfc57a4f0015e917509964f5860e0f0ab02a1",
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/app-readiness-a0d8f3b4ce55/read-only-fit-20261202T094819Z/ASSESSMENT.json",
+      "sourceMode": "0o644",
+      "storedBytes": 3529,
+      "storedSHA256": "d721c300f12e3a261901a5680c9bfc57a4f0015e917509964f5860e0f0ab02a1"
+    },
+    {
+      "bytes": 40926,
+      "destination": "native-fit/MAC-SNAPSHOT.json",
+      "encoding": "identity",
+      "scope": "Existing read-only fit packet; no new Mac observation",
+      "sha256": "9dd55a914e6e375e5da3dea4ad0dde8bee74aa47a55c5d14cac443d8112520fd",
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/app-readiness-a0d8f3b4ce55/read-only-fit-20261202T094819Z/MAC-SNAPSHOT.json",
+      "sourceMode": "0o644",
+      "storedBytes": 40926,
+      "storedSHA256": "9dd55a914e6e375e5da3dea4ad0dde8bee74aa47a55c5d14cac443d8112520fd"
+    },
+    {
+      "bytes": 10222,
+      "destination": "native-fit/ORIGINAL-A674-CONTROL.json",
+      "encoding": "identity",
+      "scope": "Existing read-only fit packet; no new Mac observation",
+      "sha256": "8d129b5cb54377b1fb4868447569070c0759a0c6e859f0f371303a038d313af7",
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/app-readiness-a0d8f3b4ce55/read-only-fit-20261202T094819Z/ORIGINAL-A674-CONTROL.json",
+      "sourceMode": "0o644",
+      "storedBytes": 10222,
+      "storedSHA256": "8d129b5cb54377b1fb4868447569070c0759a0c6e859f0f371303a038d313af7"
+    },
+    {
+      "bytes": 1256,
+      "destination": "native-fit/QUEUE-IDENTITIES.json",
+      "encoding": "identity",
+      "scope": "Existing read-only fit packet; no new Mac observation",
+      "sha256": "6b9ef17a9389019b914facc39fe0feccda9f41cb5a48384543756e0138b82ae0",
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/app-readiness-a0d8f3b4ce55/read-only-fit-20261202T094819Z/QUEUE-IDENTITIES.json",
+      "sourceMode": "0o644",
+      "storedBytes": 1256,
+      "storedSHA256": "6b9ef17a9389019b914facc39fe0feccda9f41cb5a48384543756e0138b82ae0"
+    },
+    {
+      "bytes": 1741,
+      "destination": "native-fit/MEMBERS.json",
+      "encoding": "identity",
+      "scope": "Existing read-only fit packet; no new Mac observation",
+      "sha256": "101d5ea87d37012e837d803578aa47032beca6fae0608c6138541af7de70eb85",
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/app-readiness-a0d8f3b4ce55/read-only-fit-20261202T094819Z/MEMBERS.json",
+      "sourceMode": "0o644",
+      "storedBytes": 1741,
+      "storedSHA256": "101d5ea87d37012e837d803578aa47032beca6fae0608c6138541af7de70eb85"
+    },
+    {
+      "bytes": 88036,
+      "destination": "native-fit/read-only-current-fit.tar.gz",
+      "encoding": "identity",
+      "scope": "Existing read-only fit packet; no new Mac observation",
+      "sha256": "85d69cee7353bea3b583e7ca622ef00f64e54c55a86699f2ef0c2be848f39bd5",
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/app-readiness-a0d8f3b4ce55/read-only-fit-20261202T094819Z/read-only-current-fit.tar.gz",
+      "sourceMode": "0o644",
+      "storedBytes": 88036,
+      "storedSHA256": "85d69cee7353bea3b583e7ca622ef00f64e54c55a86699f2ef0c2be848f39bd5"
+    },
+    {
+      "bytes": 73143,
+      "destination": "pinkha/GIT-COMMANDS.json",
+      "encoding": "identity",
+      "scope": "Existing source composition/publication proof; no native acceptance",
+      "sha256": "40daf4a36866516651b056671a50b45b7f9050d47341e93d78888a293a6729ee",
+      "source": "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/pinkha-integrated-cead-02c9/GIT-COMMANDS.json",
+      "sourceMode": "0o644",
+      "storedBytes": 73143,
+      "storedSHA256": "40daf4a36866516651b056671a50b45b7f9050d47341e93d78888a293a6729ee"
+    },
+    {
+      "bytes": 62615,
+      "destination": "pinkha/COMPOSITION-RECEIPT.json",
+      "encoding": "identity",
+      "scope": "Existing source composition/publication proof; no native acceptance",
+      "sha256": "0208c00aa1f673ce2bf71a5c6fbe4484d9a616619f52807d94ee179d239290f8",
+      "source": "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/pinkha-integrated-cead-02c9/COMPOSITION-RECEIPT.json",
+      "sourceMode": "0o644",
+      "storedBytes": 62615,
+      "storedSHA256": "0208c00aa1f673ce2bf71a5c6fbe4484d9a616619f52807d94ee179d239290f8"
+    },
+    {
+      "bytes": 18548,
+      "destination": "pinkha/ROOT-PUBLICATION-REVIEW.json",
+      "encoding": "identity",
+      "scope": "Existing source composition/publication proof; no native acceptance",
+      "sha256": "70b2d03c2a372ecf6f5a7fcd14e5929d25c28a5bfc0c68ad44b3c996eb86d0e4",
+      "source": "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/pinkha-integrated-cead-02c9/ROOT-PUBLICATION-REVIEW.json",
+      "sourceMode": "0o644",
+      "storedBytes": 18548,
+      "storedSHA256": "70b2d03c2a372ecf6f5a7fcd14e5929d25c28a5bfc0c68ad44b3c996eb86d0e4"
+    },
+    {
+      "bytes": 893,
+      "destination": "pinkha/PUBLICATION-9e189f22.json",
+      "encoding": "identity",
+      "scope": "Existing source composition/publication proof; no native acceptance",
+      "sha256": "748931541827f22810f2116affa3dd9cb29568535f548a3b9e334318f0b581f8",
+      "source": "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/pinkha-integrated-cead-02c9/PUBLICATION-9e189f22.json",
+      "sourceMode": "0o644",
+      "storedBytes": 893,
+      "storedSHA256": "748931541827f22810f2116affa3dd9cb29568535f548a3b9e334318f0b581f8"
+    },
+    {
+      "bytes": 2123,
+      "destination": "native-fit/ROOT-CUSTODY-UNSTARTED-CLOSURE.json",
+      "encoding": "identity",
+      "scope": "Expired unstarted root decision, preserved literally",
+      "sha256": "ae2a0df1734efef1c6d746feca1e44bc4969cde525812d3766a39d5af0cbb760",
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/app-readiness-a0d8f3b4ce55/same-path-sequential-proposal/ROOT-CUSTODY-UNSTARTED-CLOSURE.json",
+      "sourceMode": "0o644",
+      "storedBytes": 2123,
+      "storedSHA256": "ae2a0df1734efef1c6d746feca1e44bc4969cde525812d3766a39d5af0cbb760"
+    },
+    {
+      "bytes": 3389,
+      "destination": "hanlin/PUBLICATION-69bf172a.json",
+      "encoding": "identity",
+      "scope": "Last supplied historical Hanlin documentation publication; stable SDK source remains99",
+      "sha256": "93a4656313a9352d1680f2f20ea7e2692b230f833100e788ad7dbf7d5afe3cf1",
+      "source": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/selected16-pinkha-publication/PUBLICATION-69bf172a.json",
+      "sourceMode": "0o664",
+      "storedBytes": 3389,
+      "storedSHA256": "93a4656313a9352d1680f2f20ea7e2692b230f833100e788ad7dbf7d5afe3cf1"
+    },
+    {
+      "bytes": 182551,
+      "destination": "integrity-packet/INDEPENDENT-REVIEW.json",
+      "encoding": "identity",
+      "scope": "Independent review of exact prior70 copies/73 Git blobs; no source/test/native execution",
+      "sha256": "ed8e962a571a5b9bf6a028229608edb4d72c2fa0998471307273f073b00af2e2",
+      "source": "/mnt/development/projects/evidence/hanlin-pro03-consumer-integrity-independent-20261202/source-88ded59016ab/INDEPENDENT-REVIEW.json",
+      "sourceMode": "0o644",
+      "storedBytes": 182551,
+      "storedSHA256": "ed8e962a571a5b9bf6a028229608edb4d72c2fa0998471307273f073b00af2e2"
+    },
+    {
+      "bytes": 98926,
+      "destination": "pinkha/PUBLIC-AGGREGATE-FEASIBILITY.json",
+      "encoding": "identity",
+      "scope": "Existing object/workflow feasibility referenced by final composition receipt",
+      "sha256": "d78fadf34e023302020571ce0fe8e46ed9cdcdb398f4e11d8570fe5e5585f27c",
+      "source": "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/pinkha-contract-foreground-feasibility-8e29-78a9/PUBLIC-AGGREGATE-FEASIBILITY.json",
+      "sourceMode": "0o644",
+      "storedBytes": 98926,
+      "storedSHA256": "d78fadf34e023302020571ce0fe8e46ed9cdcdb398f4e11d8570fe5e5585f27c"
+    },
+    {
+      "bytes": 7306,
+      "destination": "maktabah/FEASIBILITY-ASSESSMENT.json",
+      "encoding": "identity",
+      "scope": "Existing read-only object feasibility; original P2/Kit/admission decisions remain held",
+      "sha256": "e35affc61231c1a91542881ea1b83604065bafb511a43d0d52a0a1ceac805be5",
+      "source": "/mnt/development/projects/evidence/maktabah-future-contract-integration-20261202/gateway-8783-77ca/FEASIBILITY-ASSESSMENT.json",
+      "sourceMode": "0o664",
+      "storedBytes": 7306,
+      "storedSHA256": "e35affc61231c1a91542881ea1b83604065bafb511a43d0d52a0a1ceac805be5"
+    },
+    {
+      "bytes": 8282,
+      "destination": "maktabah/SOURCE-COMPOSITION.json",
+      "encoding": "identity",
+      "scope": "Frozen local inactive normal merge only; no external publication, installer or native work",
+      "sha256": "a59832b21fe841ead8249cdae41a5079a96ae87b42a7324c29b6d088f8ed0c19",
+      "source": "/mnt/development/projects/evidence/maktabah-future-contract-integration-20261202/gateway-8783-77ca/SOURCE-COMPOSITION.json",
+      "sourceMode": "0o664",
+      "storedBytes": 8282,
+      "storedSHA256": "a59832b21fe841ead8249cdae41a5079a96ae87b42a7324c29b6d088f8ed0c19"
+    },
+    {
+      "bytes": 1000,
+      "destination": "maktabah/SEAL.json",
+      "encoding": "identity",
+      "scope": "Exact independent worker seal for existing source/feasibility evidence",
+      "sha256": "dd9bc9690f9a5946f1cb55beee561c176abf75d86be860c7498bd7e1529ba756",
+      "source": "/mnt/development/projects/evidence/maktabah-future-contract-integration-20261202/gateway-8783-77ca/SEAL.json",
+      "sourceMode": "0o664",
+      "storedBytes": 1000,
+      "storedSHA256": "dd9bc9690f9a5946f1cb55beee561c176abf75d86be860c7498bd7e1529ba756"
+    },
+    {
+      "bytes": 1640,
+      "destination": "maktabah/OPERATIONS.jsonl",
+      "encoding": "identity",
+      "scope": "Original bounded local composition operations",
+      "sha256": "829a2bf8bccb42d2f2ae13285abc61115af2c042f063608d78e4c286d5c1af6a",
+      "source": "/mnt/development/projects/evidence/maktabah-future-contract-integration-20261202/gateway-8783-77ca/OPERATIONS.jsonl",
+      "sourceMode": "0o664",
+      "storedBytes": 1640,
+      "storedSHA256": "829a2bf8bccb42d2f2ae13285abc61115af2c042f063608d78e4c286d5c1af6a"
+    },
+    {
+      "bytes": 836,
+      "destination": "maktabah/PRECHECK-ATTEMPT01.json",
+      "encoding": "identity",
+      "scope": "Retained original read-only preflight guard error; no rewritten success",
+      "sha256": "d2ca064065b77004cc04493794c5bd2e57f71209103fcd95c33a9263b4f7521c",
+      "source": "/mnt/development/projects/evidence/maktabah-future-contract-integration-20261202/gateway-8783-77ca/PRECHECK-ATTEMPT01.json",
+      "sourceMode": "0o664",
+      "storedBytes": 836,
+      "storedSHA256": "d2ca064065b77004cc04493794c5bd2e57f71209103fcd95c33a9263b4f7521c"
+    },
+    {
+      "bytes": 1868,
+      "destination": "maktabah/PRECHECK-VERIFIED.json",
+      "encoding": "identity",
+      "scope": "Original corrected preflight identity check",
+      "sha256": "996135264ee70b2dab3a5d2a9c41cc74e1242db7286794b6689f609b8d962a18",
+      "source": "/mnt/development/projects/evidence/maktabah-future-contract-integration-20261202/gateway-8783-77ca/PRECHECK-VERIFIED.json",
+      "sourceMode": "0o664",
+      "storedBytes": 1868,
+      "storedSHA256": "996135264ee70b2dab3a5d2a9c41cc74e1242db7286794b6689f609b8d962a18"
+    },
+    {
+      "bytes": 40399,
+      "destination": "hanlin/ROOT-DOCUMENTATION-WORKFLOW-REVIEW.json",
+      "encoding": "identity",
+      "scope": "Independent current root documentation/workflow review; its Maktabah wording correction is reflected in this checkpoint",
+      "sha256": "acc2df5ddb6e1a3b5a26e664850a4fc9f5c02efbc0f7cc9a7eab79ffb6c0b31f",
+      "source": "/mnt/development/projects/evidence/hanlin-pro03-root-doc-review-20261202/source-88ded59016ab/REVIEW.json",
+      "sourceMode": "0o644",
+      "storedBytes": 40399,
+      "storedSHA256": "acc2df5ddb6e1a3b5a26e664850a4fc9f5c02efbc0f7cc9a7eab79ffb6c0b31f"
+    },
+    {
+      "bytes": 1653,
+      "destination": "maktabah/ROOT-INTAKE.json",
+      "encoding": "identity",
+      "scope": "Independent root acceptance of local inactive composition; no app/native/publication acceptance",
+      "sha256": "2afa1a87370a68b3c59991b0382339b64824cc77be7005f9a4d5ff743391ef63",
+      "source": "/mnt/development/projects/evidence/maktabah-future-contract-integration-20261202/gateway-8783-77ca/ROOT-INTAKE.json",
+      "sourceMode": "0o644",
+      "storedBytes": 1653,
+      "storedSHA256": "2afa1a87370a68b3c59991b0382339b64824cc77be7005f9a4d5ff743391ef63"
+    }
+  ],
+  "copyCount": 22,
+  "existingArchive": {
+    "fileMemberCount": 9,
+    "members": [
+      {
+        "bytes": 3529,
+        "mode": "0o644",
+        "path": "ASSESSMENT.json",
+        "sha256": "d721c300f12e3a261901a5680c9bfc57a4f0015e917509964f5860e0f0ab02a1"
+      },
+      {
+        "bytes": 40926,
+        "mode": "0o644",
+        "path": "MAC-SNAPSHOT.json",
+        "sha256": "9dd55a914e6e375e5da3dea4ad0dde8bee74aa47a55c5d14cac443d8112520fd"
+      },
+      {
+        "bytes": 10222,
+        "mode": "0o644",
+        "path": "ORIGINAL-A674-CONTROL.json",
+        "sha256": "8d129b5cb54377b1fb4868447569070c0759a0c6e859f0f371303a038d313af7"
+      },
+      {
+        "bytes": 1256,
+        "mode": "0o644",
+        "path": "QUEUE-IDENTITIES.json",
+        "sha256": "6b9ef17a9389019b914facc39fe0feccda9f41cb5a48384543756e0138b82ae0"
+      },
+      {
+        "bytes": 87068,
+        "mode": "0o644",
+        "path": "queue/0-BUILD-QUEUE.md",
+        "sha256": "6f1f75a816a36ad676e46e7d3b5e2423b022f09c26c034d37a796727e450fe9b"
+      },
+      {
+        "bytes": 8994,
+        "mode": "0o644",
+        "path": "queue/1-EXECUTION-ADMISSION.json",
+        "sha256": "b9b7d13c23fcb1639e84a4a81a15fce3dff4aec302b5c865c4aa0c80b0e22832"
+      },
+      {
+        "bytes": 108658,
+        "mode": "0o644",
+        "path": "queue/2-OTZ-PRO-03-STATUS.json",
+        "sha256": "d14c5c8308c3b4fb2387bc089e8dce4e228d4e1277145cc2950cc0972985af34"
+      },
+      {
+        "bytes": 2123,
+        "mode": "0o644",
+        "path": "queue/3-ROOT-CUSTODY-UNSTARTED-CLOSURE.json",
+        "sha256": "ae2a0df1734efef1c6d746feca1e44bc4969cde525812d3766a39d5af0cbb760"
+      },
+      {
+        "bytes": 1741,
+        "mode": "0o644",
+        "path": "MEMBERS.json",
+        "sha256": "101d5ea87d37012e837d803578aa47032beca6fae0608c6138541af7de70eb85"
+      }
+    ],
+    "path": "native-fit/read-only-current-fit.tar.gz",
+    "payloadCount": 8,
+    "qualification": "Original archive copied byte-exact; eight payload hashes independently compared with original MEMBERS.json. No new archive transfer, extraction or execution."
+  },
+  "historicalRecordsPreserved": true,
+  "largerExistingPackets": {
+    "h6": "../pro03-h6-native-20261202/README.md",
+    "integrity": "../pro03-consumer-integrity-20261202/README.md",
+    "ownerIntake": "../pro03-owner-intake-20261202/README.md",
+    "profiles": "../pro03-consumer-profiles-20261202/README.md"
+  },
+  "originalBytes": 650882,
+  "ownedDirectory": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202",
+  "schema": "pro03.integration-checkpoint-copy-manifest/1",
+  "sourceTestsNativeOrPublicationExecutedByThisUnit": false,
+  "storedBytes": 650882
+}

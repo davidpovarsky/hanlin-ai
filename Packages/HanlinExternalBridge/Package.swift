@@ -20,7 +20,7 @@ let package = Package(
             .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
         ]),
         .target(name: "HanlinExternalBridgeUI", dependencies: ["HanlinExternalBridge"], resources: [.process("Resources")]),
-        .testTarget(name: "HanlinExternalBridgeTests", dependencies: ["HanlinExternalBridge"]),
+        .testTarget(name: "HanlinExternalBridgeTests", dependencies: ["HanlinExternalBridge", "HanlinExternalBridgeUI"]),
         .testTarget(name: "HanlinExternalBridgeUITests", dependencies: ["HanlinExternalBridgeUI"])
     ],
     swiftLanguageModes: [.v6]

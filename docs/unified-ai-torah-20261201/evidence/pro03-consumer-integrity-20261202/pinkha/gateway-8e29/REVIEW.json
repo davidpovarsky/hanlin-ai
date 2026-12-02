@@ -1,0 +1,89 @@
+{
+  "state": "CLEAR_SOURCE_ONLY",
+  "sourceCommit": "8e29e812bda065ee87548448b9c27e518bd13344",
+  "sourceTree": "2bc27cb49f19f4fe1e87644ed60fa2ea7d8afe63",
+  "base": "51e8da74d7571a592756dcc70bbdca82de83a5c2",
+  "files": {
+    "Tools/Hanlin/APPLICATION_INTEGRITY.md": {
+      "bytes": 10758,
+      "sha256": "f413148e116be3b2b8e91982c0c737fe47cf069703809b35fe0c7ba0466ff23b",
+      "gitBlob": "06f68b3fb197a90b77d37ca8cfca2ed1e4bb150c"
+    },
+    "Tools/Hanlin/application-source.json": {
+      "bytes": 189631,
+      "sha256": "7e0b16a2b3c064fbae778e6007a780a82847432a3176b53ecb8d05434d66506e",
+      "gitBlob": "94c8f8a27a8cf9abb8b10940f9d681a82182ef0a"
+    },
+    "Tools/Hanlin/application_source.py": {
+      "bytes": 35130,
+      "sha256": "5e987c598d36bacd38e5eba880c2cd82c1fb7a5cf0a63244130d864bf03d1c21",
+      "gitBlob": "24ad427a5b7eb3b6af63aba998e215fdf2d3761c"
+    },
+    "Tools/Hanlin/test_application_source_integrity.py": {
+      "bytes": 27908,
+      "sha256": "8a87ff6d1bd4aeae54d2524605e3952e90136dd4c118349bec535e8dfef85b87",
+      "gitBlob": "b48cac69ed3d5f86f0453b6b310c7dc777f94d96"
+    }
+  },
+  "preservedOriginalSignatures": [
+    "digest",
+    "file_ref",
+    "git",
+    "git_blob",
+    "identity",
+    "inspect_application",
+    "installed_inventory",
+    "invoke_original",
+    "materialize_application",
+    "read_contract",
+    "regular_bytes",
+    "require",
+    "safe_relative",
+    "verify_blob",
+    "verify_bootstrap",
+    "verify_manifest_inputs",
+    "verify_repository"
+  ],
+  "closedFindings": [
+    {
+      "id": "PINKHA-PRECHECK-EXECUTION-01",
+      "resolution": "Complete original body/index/selected-coverage proof now precedes original delegate; App Intents generator hidden-edit control proves zero delegation; post-check physical/index/receipt fences retained"
+    },
+    {
+      "id": "PAIRED-NATIVE-RESOURCE-RECEIPT",
+      "resolution": "Helper-recognized resources must equal exact5 map from checksum-verified original published archive00836c46; local receipt cannot redefine the map; paired-edit control retained"
+    },
+    {
+      "id": "TRACKED-BLOB-TO-DIRECTORY",
+      "resolution": "Every materialized tracked row must be file/symlink before original body check, including unselected materialized files; source control covers selected and unselected substitutions"
+    }
+  ],
+  "dataJoins": {
+    "originalSelected16Binding": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/profile-descriptions-a0d8f3b4ce55/closed-original-descriptions/evidence-run03/selected16-binding.json",
+    "originalSelected16BindingSHA256": "6df600de0ad5b8fbbab95392cccdc2931d2233cb0605f960b00c6cb47e5a2c82",
+    "descriptionCanonicalSHA256": "460bb3666004fa4e2189f91563d5bce53d658c99e3cb7ceec820f58a710e9668",
+    "qualifiedGeneratedOutputs": {
+      "Package.swift": "c9c7e587d40e72059eef9d0ffd759b47186cd1f4a1ce4b516bd44e580bb38cf2",
+      "docs/agent-sdk/unified-package-manifest.json": "594d3444b9c624f359853a2096efe24e61e417875cb01e5ca44459f95681d891"
+    },
+    "originalWidgetQualificationSHA256": "00836c46486e0aad42d4235387f8f5d3b0d1cef3d0f2ceb6d985cde059711b51",
+    "widgetArchiveSHA256": "7bff4329c53727687d7025f4c2badc64670ffabcca8ca00199b9b9d750e0f578",
+    "nativePreparedFiles": 5
+  },
+  "qualification": {
+    "writerFrozenSourceEvidence": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/SOURCE-FREEZE-QUALIFIED.json",
+    "writerFrozenSourceEvidenceSHA256": "2daa91f1a7bf3a796bd53c53a851e9ff87a54826adcfae19dceaa30cd0e18c27",
+    "writerReportedFixtureMethodsPassed": 22,
+    "reviewerExecutedTests": false,
+    "installerExecuted": false,
+    "nativeExecuted": false,
+    "applicationActivation": false
+  },
+  "reviewNotes": [
+    "Original independent .git-directory policy remains; no Maktabah submodule ownership is imported.",
+    "Original signature set and old wrapper/installer entry remain unchanged.",
+    "Raw staging description and public source-equivalence provenance remain literal; semantic source paths are derived for the actual installation destination.",
+    "Existing package pins, source/admission carriers, account ownership and runtime gates are outside this source review."
+  ],
+  "at": "2026-12-02T09:50:13.764507+00:00"
+}

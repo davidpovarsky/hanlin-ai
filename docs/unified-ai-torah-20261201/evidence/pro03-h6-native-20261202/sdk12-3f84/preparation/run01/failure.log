@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/run-sdk12-3f84-01.py", line 149, in <module>
+    lock=LOCK.open("a");fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);admit()
+                                                                      ^^^^^^^
+  File "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/run-sdk12-3f84-01.py", line 45, in admit
+    assert a["availableBytes"]>2*1024**3+3*1024**3+conditional+5*1024**3+peerbytes,"Measured scope no longer fits"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Measured scope no longer fits
