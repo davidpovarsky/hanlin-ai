@@ -137,7 +137,7 @@ Optional typed host surfaces define semantic colors/background/material/insets a
 
 The exact original 12-parameter `HanlinChatAppearance` initializer and 7-parameter `HostPresentationDescriptor` initializer remain as forwarding overloads. This preserves named/typed constructor references, not just ordinary defaulted call sites. Expanded initializers require an explicit new argument to avoid ambiguity.
 
-All six roles are consumed by the original components: Markdown body/headings/code, source labels, tool metadata, the native message composer and search field. A per-view UIFont resolver applies Dynamic Type and retains the original Markdown configuration transform as the final hook. Nil retains the exact old fonts. Active marked-text composition defers font changes; completion or cancellation applies the pending font without replacing the draft, selection or first responder.
+All six roles are consumed by the original components: Markdown body/headings/code, source labels, tool metadata, the native message composer and search field. A per-view UIFont resolver applies Dynamic Type and retains the original Markdown configuration transform as the final hook. SwiftUI explicit appearance fonts override merged SwiftUI roles; UIKit consumers resolve typed descriptors directly, so an opaque SwiftUI Font does not override a UIFont consumer. Nil retains the exact old fonts. Active marked-text composition defers font changes; completion or cancellation applies the pending font without replacing the draft, selection or first responder.
 
 No new catalog provider, shell permission, downloaded UI executable or tool authority is introduced. See `HanlinSharedHostSurfaceV1.md` for the exact typed surface API and component-consumption map.
 
@@ -153,11 +153,11 @@ Evidence root on Google:
 | Multiple processes | Four distinct OS processes committed 80 messages without loss. |
 | Crash recovery | The test observed an acquired write lock, killed the owned writer with SIGKILL, verified zero partial committed messages and continued from a fresh process. |
 | Large history | One measured 3,000-history fixture: 50-row SQLite page about 3.81 ms; legacy full decode about 28.83 ms; main-actor roundtrip about 0.109 ms. This is a recorded local comparison, not a universal performance guarantee. |
-| Presentation | Combined retained native evidence covers 52 unique declarations / 73 expanded cases, including actual UIKit mounts, all six typography roles, IME cancellation and exact old constructor-reference tests. Failed intermediate attempts remain in evidence; this is not one full-suite rerun. |
-| Original history/application | Ten route, eight real SwiftData export and four installation cases are authored. The distinct original-application native owner is qualifying the immutable source; use the acceptance ledger for its current executed result. |
+| Presentation | Combined retained native evidence covers 52 unique declarations / 73 expanded cases, including actual UIKit mounts, all six typography roles and exact old constructor-reference tests. Separate focused editor and search unchanged-content composition followups each passed 1/1; they extend existing declarations and do not add unique counts. Failed intermediate attempts remain in evidence; this is not one full-suite rerun. |
+| Original history/application | 29/29 passed in the actual original AI_HLY app at `1c4c01d70daed0dbc470c4294e7ee3475a693bbf`: ten route, eight real SwiftData export, four installation and seven affected original model-import cases. Structured xcresult: zero failures/skips/expected failures; exact source-inventory match. Later search-field changes have separate focused UIKit evidence. |
 | Physical acceptance | Real cross-app kill/relaunch, device layouts/accessibility and installed common-group provisioning remain PRO-03 acceptance gates. No physical-device or TestFlight success is claimed. |
 
-The original runtime/AgentSession/A2UI/OpenUI regression evidence remains owned by its existing lanes. This delivery does not relabel unrelated historical results as tests of a new tree.
+The full source/receipt mapping, retained failures and archive states are in [the native evidence index](Evidence/HanlinSharedConversationsNative-20261202.json) and [acceptance ledger](HanlinSharedConversationAcceptance.md). Original runtime/AgentSession/A2UI/OpenUI regression evidence remains owned by its existing lanes. This delivery does not relabel unrelated historical results as tests of a new tree.
 
 ## Source intake
 
