@@ -82,6 +82,7 @@ private struct HanlinAppHistoryContent: View {
                 }
             }
             .listRowBackground(Color.clear)
+            .listRowInsets(surface.contentInsets)
 
             if model.rows.isEmpty {
                 emptyState
@@ -96,7 +97,8 @@ private struct HanlinAppHistoryContent: View {
                                     applicationTitle: application.title)
                             }
                             .buttonStyle(.plain)
-                            .listRowBackground(surface.surface ?? Color.clear)
+                            .listRowBackground(rowBackground)
+                            .listRowInsets(surface.contentInsets)
                             .accessibilityIdentifier("hanlin-app-history-row-\(row.conversationID.uuidString)")
                         }
                     } header: {
@@ -124,6 +126,7 @@ private struct HanlinAppHistoryContent: View {
         .background(surface.background ?? Color(uiColor: .systemBackground))
         .foregroundStyle(surface.foreground ?? .primary)
         .font(surface.font(for: .body) ?? .body)
+        .tint(surface.accent)
         .navigationTitle(surface.title ?? application.title)
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $query,
@@ -165,6 +168,16 @@ private struct HanlinAppHistoryContent: View {
             model.clear()
         }
         .accessibilityIdentifier("hanlin-app-history-\(application.id)")
+    }
+
+    @ViewBuilder
+    private var rowBackground: some View {
+        if let material = surface.material {
+            Rectangle().fill(material)
+                .background(surface.surface ?? Color.clear)
+        } else {
+            surface.surface ?? Color.clear
+        }
     }
 
     private func reload() async {
