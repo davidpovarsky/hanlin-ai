@@ -25,7 +25,7 @@ actor MCPClientSession {
 
     let server: MCPServerDescriptor
     private let client: Client
-    private let transport: EmbeddedNodeMCPTransport
+    private let transport: any MCPManagedTransport
     private let toolListChangeContinuation: AsyncStream<Void>.Continuation
     private(set) var tools: [MCPToolDescriptor] = []
     private var serverIcons: [MCP.Icon]?
@@ -35,7 +35,7 @@ actor MCPClientSession {
     private var toolLoadInvalidated = false
     private var disconnected = false
 
-    init(server: MCPServerDescriptor, transport: EmbeddedNodeMCPTransport) {
+    init(server: MCPServerDescriptor, transport: any MCPManagedTransport) {
         self.server = server
         self.transport = transport
         var continuation: AsyncStream<Void>.Continuation!
@@ -53,6 +53,7 @@ actor MCPClientSession {
             await self?.invalidateTools()
         }
         let initialization = try await client.connect(transport: transport)
+        try await transport.didNegotiateProtocolVersion(initialization.protocolVersion)
         serverIcons = initialization.serverInfo.icons.map { Array($0.prefix(8)) }
         serverCapabilities = initialization.capabilities
         return try await loadTools()
@@ -110,7 +111,7 @@ actor MCPClientSession {
 
     /// Keep the complete pinned SDK result and join the original context even
     /// when cancellation arrives before its nested registration task executes.
-    private func cancellableRequest<M: Method>(_ request: Request<M>) async throws -> M.Result {
+    private func cancellableRequest<M: MCP.Method>(_ request: Request<M>) async throws -> M.Result {
         let owner = RuntimeUserOperation.current
         let ticket = MCPRequestCancellation(requestID: request.id, client: client, transport: transport)
         return try await withTaskCancellationHandler {

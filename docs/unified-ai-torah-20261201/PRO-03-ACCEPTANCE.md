@@ -85,3 +85,14 @@ No P3 child is marked complete merely because source code or package tests exist
 6. **Release authority.** Unified Documents PRO-03 retains Notebook/Pinkha/Maktabah publication; OTZ-PRO-03 retains the combined Debug candidate; the existing Hanlin release lane retains its product queue. New unified PRO-03 coordinates the final composition. No competing candidate or TestFlight upload was started.
 
 See [the integration/operator guide](PRO-03-INTEGRATION.md) for actual public API usage, callbacks, source inventory and the smallest real-client acceptance sequence.
+
+
+## Main Hanlin HTTPS consumer successor
+
+The original main-app consumer's embedded-Node-only gap is addressed by the separate stacked [PR25](https://github.com/davidpovarsky/hanlin-ai/pull/25). Combined source is 5f957c5f3afe4300ff51f7effa003950722e5876; the complete canonical graph is intaken at 143d1539358201b384d170525e701eedf6f75990.
+
+Actual bounded Mac gates: 24 changed Swift files plus the exact revised Session passed syntax parsing; original complete generator and --check exited 0. The generated graph has 127 targets and 621 application Swift sources. All 701 staged inputs were reconciled to the integrated source and all 10 original locks remain unchanged. Closed evidence was encrypted, read back, restored, and all 23 members verified. These are syntax/graph/source-integrity gates, not application typechecking or execution.
+
+Four new original-application suites contain 29 methods / 66 declared cases, all NOT_RUN. Original MCP 14 methods / 27 cases and required original transport/tool-result/store-renderer membership remain with the coordinated native owner. No mandatory product acceptance row above is closed by source parsing.
+
+See [the exact consumer contract and evidence](PRO-03-HANLIN-CONSUMER.md) and [verified PRO-01/PRO-02 intake](PRO-03-VERIFIED-INTAKE-20261202.md). PRO-02's 65 component native passes are reusable; PRO-01 store evidence is source-specific across retained runs and presentation acceptance remains qualified. Actual account/Session activation, shared signed profiles, physical iPad, installed corpus, four-app/ChatGPT E2E and TestFlight remain open.

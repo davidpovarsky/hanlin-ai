@@ -1,4 +1,5 @@
 import Foundation
+import HanlinExternalBridge
 import MCP
 
 /// Public access to the same MCP provider, registry, Keychain writer, installer
@@ -46,6 +47,52 @@ public final class HanlinApplicationMCP {
     public func setDebugLoggingEnabled(_ enabled: Bool) async throws {
         try await load()
         try await provider.configureReporting(debugLogging: enabled)
+    }
+
+    /// Install the current-account resolver supplied by the host's trusted
+    /// identity integration. Passing nil retires its remote sessions. The host
+    /// must call this on account/trust changes; no issuer is invented by Hanlin.
+    public func setRemoteCredentialResolver(_ resolver: MCPRemoteCredentialResolver?) async {
+        await provider.setRemoteCredentialResolver(resolver)
+    }
+
+    public var isRemoteAccountLinkingAvailable: Bool { provider.isRemoteAccountLinkingAvailable }
+
+    /// Saves only public routing metadata in the original registry. This does
+    /// not authorize an account, start Node, or add the server to existing chats.
+    @discardableResult
+    public func registerRemoteServer(
+        configuration: MCPRemoteServerConfiguration, displayName: String,
+        isGloballyEnabled: Bool = true, isEnabledForNewChats: Bool = false,
+        autoStart: Bool = false
+    ) async throws -> MCPServerDescriptor {
+        try await load()
+        return try await provider.registerRemoteServerReporting(
+            configuration: configuration, displayName: displayName,
+            isGloballyEnabled: isGloballyEnabled,
+            isEnabledForNewChats: isEnabledForNewChats, autoStart: autoStart)
+    }
+
+    @discardableResult
+    public func updateRemoteServer(
+        _ serverID: UUID, settings: MCPRemoteServerSettings
+    ) async throws -> MCPServerDescriptor {
+        try await load()
+        return try await provider.updateRemoteServerReporting(serverID, settings: settings)
+    }
+
+    /// Explicitly presents the host's scene-owned OAuth UI, then starts the
+    /// original MCP session for the same verified issuer, subject and resource.
+    public func authorizeRemoteServer(
+        _ serverID: UUID, using authorizationSession: @escaping HanlinBridgeOAuthAuthorizationSession
+    ) async throws {
+        try await load()
+        try await provider.authorizeRemoteServerReporting(serverID, using: authorizationSession)
+    }
+
+    public func revokeRemoteServer(_ serverID: UUID) async throws {
+        try await load()
+        try await provider.revokeRemoteServerReporting(serverID)
     }
 
     public func preview(_ spec: MCPPackageSpec) async throws -> MCPPackageManifestPreview {

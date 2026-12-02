@@ -256,3 +256,10 @@ These package results were executed on exact source. The full mandatory product 
 Native final evidence: [native-run04/result.json](evidence/native-run04/result.json). Historical initial evidence remains /mnt/development/projects/evidence/hanlin-external-bridge-20261202/native/run01/result.json. Source SHA and toolchain are recorded there; the guide author did not rerun it. P1 evidence root: /mnt/development/projects/evidence/hanlin-unified-p1-20261202. P2 evidence root: /mnt/development/projects/evidence/torah-pro02-20261202.
 
 Before final pins, reconcile source handoffs by immutable commit/tree and preserve the original components and execution namespaces. Before TestFlight, the existing application release owners need the final source mapping, genuine device/client acceptance, signed App Group evidence and original native mutation/history/corpus receipts. Compilation, source transfer, synthetic boundary tests and real product acceptance remain separately recorded.
+
+
+## Original main-Hanlin remote consumer candidate
+
+[PR25](https://github.com/davidpovarsky/hanlin-ai/pull/25) adds authenticated HTTPS to the original HanlinApplicationMCP registry/selection/session route. Its host resolver, scene-native OAuth adapter, exact resource identity, lifecycle/catalog fences, complete generated graph and pending native membership are specified in [PRO-03-HANLIN-CONSUMER.md](PRO-03-HANLIN-CONSUMER.md). The source-owner handoff is [1221080217919299](https://app.asana.com/0/0/1221080217919299).
+
+The real trusted resolver and current-account Session integration are required before account linking. The same original host integration/dispatcher remains authoritative for internal and external tools. The existing independently verified bridge package evidence remains scoped to its original input trees; new application source is not covered by those 54 tests.
