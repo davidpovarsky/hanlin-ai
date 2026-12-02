@@ -5,3 +5,7 @@ body { color: CanvasText; }
 .torah-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
 blockquote { margin-inline: 0; padding-inline-start: .8rem; border-inline-start: 2px solid currentColor; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; } }
+
+html[dir="rtl"] .openui-switch-item-thumb[data-state="checked"] {
+    transform: translateY(-50%) translateX(-8px);
+}
