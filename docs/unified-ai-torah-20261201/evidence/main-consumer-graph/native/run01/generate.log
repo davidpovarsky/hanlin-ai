@@ -1,0 +1,11 @@
+ARGV ["/Applications/Xcode.app/Contents/Developer/usr/bin/python3", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/Scripts/SDK/generate_manifest.py"]
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/Scripts/SDK/generate_manifest.py", line 13, in <module>
+    from project_graph import parse_project
+  File "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/Scripts/CI/IntegrationValidation/project_graph.py", line 9, in <module>
+    from extension_inventory import EXTENSIONS, MINIAPPS_EXTENSIONS, NEW_EXTENSION_KEYS, SIGNING_TARGETS
+  File "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/Scripts/ProductSplit/extension_inventory.py", line 10, in <module>
+    class ExtensionSpec:
+  File "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/Scripts/ProductSplit/extension_inventory.py", line 12, in ExtensionSpec
+    ai_target: str | None
+TypeError: unsupported operand type(s) for |: 'type' and 'NoneType'

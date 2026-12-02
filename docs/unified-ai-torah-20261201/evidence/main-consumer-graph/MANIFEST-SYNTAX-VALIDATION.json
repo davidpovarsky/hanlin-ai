@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "scope": "Original complete graph generation/check and Swift frontend syntax parsing only. No typecheck, target build, test execution, dependency resolution, simulator, signing or release acceptance.",
+  "sourceSHA": "c05fef87c0da752e2b950f3fa88140b62531ed6d",
+  "syntaxDeltaSHA": "5f957c5f3afe4300ff51f7effa003950722e5876",
+  "declaredGeneratorInputsEquivalentToDelta": true,
+  "inputFiles": 701,
+  "inputArchive": {
+    "name": "source-c05fef87c0da.tar.gz",
+    "bytes": 2336881,
+    "sha256": "6d583d2cf579209e1cca0869c72df738a21f5dcf338e46700f940777cd636b53"
+  },
+  "sourceInputManifestSHA256": "0dceeb1967f7d827aacf5d50859507c365cd380b2562c4d09e0b10bb99da798a",
+  "generatedOutputs": [
+    {
+      "originalPath": "Package.swift",
+      "exportName": "Package.swift",
+      "bytes": 96722,
+      "sha256": "3e0a640c3e6d6a601c159f443883793eb5353190e0bcb68b1f7a6a7b653bff93"
+    },
+    {
+      "originalPath": "docs/agent-sdk/unified-package-manifest.json",
+      "exportName": "unified-package-manifest.json",
+      "bytes": 4258,
+      "sha256": "11e5ebe1a8096be2c034579add08bd709c5d52c8892a768c28c3577b02d17919"
+    }
+  ],
+  "generatorExitCode": 0,
+  "checkExitCode": 0,
+  "syntaxFileCount": 24,
+  "syntaxPassed": 24,
+  "syntaxDeltaExitCode": 0,
+  "originalLocksUnchanged": true,
+  "originalLocks": {
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "854985a7f1265156a4b6693e3ad7124bae22914ffce9f0d930ec9fcfb01e49d9",
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinCoreAI/Package.resolved": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+    "Packages/HanlinParityMiniApp/Package.resolved": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+    "Packages/HanlinSefariaMiniApp/Package.resolved": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+    "Packages/HanlinSkillFormat/Package.resolved": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+    "Packages/HanlinSwiftUIBridgeGenerator/Package.resolved": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+    "Packages/HanlinTextStudioMiniApp/Package.resolved": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+    "Packages/HanlinWikipediaMiniApp/Package.resolved": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f"
+  },
+  "failedAttemptPreserved": "native/run01/generate.log; system Python3.9 could not import original Python3.10+ annotation; no Swift manifest evaluated. Retry used existing Python3.12.16 unchanged source.",
+  "run01ResultSHA256": "d31778fe427e73961705629adddeaf851e30b104038e62ef39776b62d3789c9f",
+  "run02ResultSHA256": "1751f795baf9d80fe4d7008b6dba4f8ab959e653fab3fae2fb30f6a3e4bce86c",
+  "verifiedAt": "2026-12-02T03:31:56.394058+00:00",
+  "macWorkspace": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202",
+  "googleEvidenceDirectory": "/mnt/development/projects/evidence/hanlin-external-consumer-20261202/manifest-c05fef87c0da"
+}

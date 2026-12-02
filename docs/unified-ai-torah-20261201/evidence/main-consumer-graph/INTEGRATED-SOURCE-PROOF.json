@@ -1,0 +1,182 @@
+{
+  "status": "SOURCE_AND_GRAPH_MATCH_VERIFIED_EVIDENCE",
+  "sourceSHA": "143d1539358201b384d170525e701eedf6f75990",
+  "sourceTree": "e2f64c817795f70c381b2abbaa7498c9c56ef321",
+  "baseSHA": "a6852616e5b7bb0f127bd422913561bf405f7e0c",
+  "verifiedAt": "2026-12-02T03:41:01.470452+00:00",
+  "stagedInputsMatched": 701,
+  "intentionalSourceSuccessors": {
+    "Package.swift": "3e0a640c3e6d6a601c159f443883793eb5353190e0bcb68b1f7a6a7b653bff93",
+    "docs/agent-sdk/unified-package-manifest.json": "11e5ebe1a8096be2c034579add08bd709c5d52c8892a768c28c3577b02d17919",
+    "AI_HLY/Downstream/MCP/Runtime/MCPClientSession.swift": "422ebf4cc5baafc5b61c49a81c64bf22b9e57e55318b1d7cab9261ebb03a182b"
+  },
+  "locksMatched": {
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "854985a7f1265156a4b6693e3ad7124bae22914ffce9f0d930ec9fcfb01e49d9",
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinCoreAI/Package.resolved": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+    "Packages/HanlinParityMiniApp/Package.resolved": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+    "Packages/HanlinSefariaMiniApp/Package.resolved": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+    "Packages/HanlinSkillFormat/Package.resolved": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+    "Packages/HanlinSwiftUIBridgeGenerator/Package.resolved": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+    "Packages/HanlinTextStudioMiniApp/Package.resolved": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+    "Packages/HanlinWikipediaMiniApp/Package.resolved": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f"
+  },
+  "originalTestBlobsUnchanged": {
+    "AI_HLYTests/HanlinMCPEmbeddingTests.swift": "2774f4a60882be0a8eec456f8e6e75ede049981c58f412931311c1db509f6592",
+    "AI_HLYTests/MCPOriginalSchemaCaptureTests.swift": "6094354e14b0c6ec97b4bc7df140cf290f2375e0b26edfd5b13778e0e15121fd",
+    "AI_HLYTests/MCPPackageGenerationTests.swift": "e833bdaf1fc51d29cba14c0e37563dad1201f09fdb6e00584446527a46b683e7",
+    "AI_HLYTests/MCPResourcePromptTests.swift": "4e9c71a1454f21120e3a69b7546612130f19506d3075850e09d60583be0b0796"
+  },
+  "changedSourceFiles": [
+    {
+      "path": "AI_HLY/Downstream/MCP/Core/MCPRemoteAuthorizationBinding.swift",
+      "bytes": 2731,
+      "sha256": "455d99cc059a172e8f60e3e7501956fcf374669b754cca7d95bd4fba68c9cc9b"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/Core/MCPRemoteServerConfiguration.swift",
+      "bytes": 5885,
+      "sha256": "a5ffdc95798872c232d8c086343329996ab33aba4362f936c01b3f5c8504b501"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/Core/MCPServerConfiguration.swift",
+      "bytes": 1900,
+      "sha256": "c161dc1433dabbf8dbf64b4c036edebe56812c5fd5edff48dcead8d862aa4312"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/Core/MCPServerDescriptor.swift",
+      "bytes": 12011,
+      "sha256": "78762083e2c6ebc46e4e7ffc4a3b4e37d20177bc1970d22d4957dc79f85782d5"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/Core/MCPServerSettings.swift",
+      "bytes": 3297,
+      "sha256": "65a95ddb099453784921a3038f51e6e82fd04ccdea339a810190afe588252ef7"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/Persistence/MCPServerRegistryStore.swift",
+      "bytes": 13133,
+      "sha256": "f10286894a5769f89bed8af62da2b42f4ab720b89b24f4128ef2f56dbbec1088"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/Runtime/EmbeddedNodeMCPTransport.swift",
+      "bytes": 29001,
+      "sha256": "94ebbf0299c889465bf7c1f9f8f48aad2a15fd4674034db90d9caee0c03f4ba6"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/Runtime/MCPClientSession.swift",
+      "bytes": 14382,
+      "sha256": "422ebf4cc5baafc5b61c49a81c64bf22b9e57e55318b1d7cab9261ebb03a182b"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/Runtime/MCPManagedTransport.swift",
+      "bytes": 950,
+      "sha256": "fbdaaa11a604bdd564ba4f8fe38dd24ab1e2d3a2d6da80c42c77208ff8f866be"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/Runtime/MCPRemoteHTTPExchange.swift",
+      "bytes": 5627,
+      "sha256": "da1f83d0f4d1913de1004cc9c97621b4e960e286d50f60f180bccf89ad65b19b"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/Runtime/MCPRemoteHTTPFraming.swift",
+      "bytes": 3721,
+      "sha256": "8955f638d06bcaceb8f429c9fde0a308c2dfb683ad74f3cf5b053a975e83fb54"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/Runtime/MCPRemoteHTTPTransport.swift",
+      "bytes": 19346,
+      "sha256": "35d71c93cb9ab9f5ff54c879e057992cf5f8b167748f87d8deca85ec0da95c45"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/Runtime/MCPRuntimeController.swift",
+      "bytes": 62690,
+      "sha256": "977f7a598e2e6a43f81ef03c1620013b363561821062050bde369b24fbfa706f"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/Runtime/MCPRuntimeProvider.swift",
+      "bytes": 47089,
+      "sha256": "2da3b8dcfeac41548055da529e22fcbcc10f04069dc809a74e7a02021b668745"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/Runtime/MCPServerLifecycleSlot.swift",
+      "bytes": 899,
+      "sha256": "fcf7daa0f77054f2a8cb9fc40b32980d065c748d7bca2cf8b4a1717bdcae917b"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/ToolIntegration/MCPToolCatalog.swift",
+      "bytes": 2675,
+      "sha256": "e2f63aac0587c2ef7e2016da32d0d3522b0c6a03d7103bca442cd5f3d032d679"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/UI/Settings/HanlinMCPWebAuthentication.swift",
+      "bytes": 1762,
+      "sha256": "0957af165a56d1878c8e9ded3cbb4c3964f14d606c1d4b8f48f5270da815ed43"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/UI/Settings/MCPRemoteServerSettingsView.swift",
+      "bytes": 9460,
+      "sha256": "bdab56c6d9c5025519b9de012891585c65a4044b16c3ad6618e7e4029feaeb15"
+    },
+    {
+      "path": "AI_HLY/Downstream/MCP/UI/Settings/MCPServersSettingsView.swift",
+      "bytes": 5778,
+      "sha256": "7a153049435b2db565df7b742f2721b0e13c9e8fceb5bfdbb6c02c124df3e233"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationMCP.swift",
+      "bytes": 11239,
+      "sha256": "ac7fb41c131fd911978f4184bc5aea1e1cb2b14718c56dc4970e13f2107483c4"
+    },
+    {
+      "path": "AI_HLYTests/MCPRemoteCatalogOrderingTests.swift",
+      "bytes": 4784,
+      "sha256": "7fc7184dee091076687fb7a1534a29babf3ef6f3990521c53889be1c2237c737"
+    },
+    {
+      "path": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+      "bytes": 22785,
+      "sha256": "8bdf3db223b7c0a3772626ceab9a3ac5fd2fd37420e8a368dd1160fe4b24286c"
+    },
+    {
+      "path": "AI_HLYTests/MCPRemoteControllerAuthorizationTests.swift",
+      "bytes": 15038,
+      "sha256": "d621362435acbb774461bf30588d583c6eece67890d7f2f3ef4377b8db669541"
+    },
+    {
+      "path": "AI_HLYTests/MCPRemoteHTTPTransportTests.swift",
+      "bytes": 18600,
+      "sha256": "673ffc7ccad1ef8f26cf85fe104584716e4c41fdadc2ffba3633f6068eb0da3e"
+    },
+    {
+      "path": "Package.swift",
+      "bytes": 96722,
+      "sha256": "3e0a640c3e6d6a601c159f443883793eb5353190e0bcb68b1f7a6a7b653bff93"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MCPLocalizable.xcstrings",
+      "bytes": 53302,
+      "sha256": "386386f2336ffdedc9cb818967d980bba0cee90cea6435be9a3400f2c2c73845"
+    },
+    {
+      "path": "Scripts/SDK/application_products.json",
+      "bytes": 4684,
+      "sha256": "06c9bf35c293c2300fba49eb29e33833535b07aa3015220f1be7f4fef865e309"
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "bytes": 4258,
+      "sha256": "11e5ebe1a8096be2c034579add08bd709c5d52c8892a768c28c3577b02d17919"
+    }
+  ],
+  "newTests": {
+    "methods": 29,
+    "declaredCases": 66,
+    "execution": "NOT_RUN"
+  },
+  "applicationTypecheck": "NOT_RUN",
+  "applicationBuild": "NOT_RUN",
+  "physicalDeviceAndChatGPT": "NOT_RUN",
+  "release": "NOT_ADMITTED"
+}

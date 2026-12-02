@@ -1,0 +1,248 @@
+{
+  "sourceSHA": "c05fef87c0da752e2b950f3fa88140b62531ed6d",
+  "scope": "Manifest generation/check and Swift frontend syntax parsing ONLY; no typecheck, target build, tests, dependency resolution, simulator or signing.",
+  "executor": "/root/native_readiness",
+  "startedAt": "2026-12-02T03:27:53.830704+00:00",
+  "phases": [
+    {
+      "name": "generate",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/Scripts/SDK/generate_manifest.py"
+      ],
+      "exitCode": 1,
+      "seconds": 0.084,
+      "log": "generate.log",
+      "logSHA256": "427019613b47f10591b6863b043d1d640211bad6747059a4df8f5012a7d04d28"
+    },
+    {
+      "name": "session-delta-syntax",
+      "argv": [
+        "/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax",
+        "-swift-version",
+        "6",
+        "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/session-delta-5f957.swift"
+      ],
+      "exitCode": 0,
+      "seconds": 0.048,
+      "log": "session-delta-syntax.log",
+      "logSHA256": "14cae96934a9a853ca835a88ef5bba058388f2f14d9f2305d41fc931ded9c9b0"
+    }
+  ],
+  "inputFileCount": 701,
+  "originalLocks": {
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "854985a7f1265156a4b6693e3ad7124bae22914ffce9f0d930ec9fcfb01e49d9",
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinCoreAI/Package.resolved": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+    "Packages/HanlinParityMiniApp/Package.resolved": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+    "Packages/HanlinSefariaMiniApp/Package.resolved": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+    "Packages/HanlinSkillFormat/Package.resolved": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+    "Packages/HanlinSwiftUIBridgeGenerator/Package.resolved": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+    "Packages/HanlinTextStudioMiniApp/Package.resolved": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+    "Packages/HanlinWikipediaMiniApp/Package.resolved": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f"
+  },
+  "sourceVerifiedBefore": true,
+  "availableBytesBefore": 32223268864,
+  "xcodeVersion": "Xcode 27.0\nBuild version 27A266a",
+  "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "syntaxSDK": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+  "swiftLauncherSHA256": "ad14b57036e0e18087428e1fac3a525535d50a607dc9387191c2a3b8d5e274c6",
+  "syntax": {
+    "scope": "Swift frontend parse only",
+    "files": [
+      {
+        "path": "AI_HLY/Downstream/MCP/Core/MCPRemoteAuthorizationBinding.swift",
+        "sha256": "455d99cc059a172e8f60e3e7501956fcf374669b754cca7d95bd4fba68c9cc9b",
+        "exitCode": 0,
+        "seconds": 0.057
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Core/MCPRemoteServerConfiguration.swift",
+        "sha256": "a5ffdc95798872c232d8c086343329996ab33aba4362f936c01b3f5c8504b501",
+        "exitCode": 0,
+        "seconds": 0.041
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Core/MCPServerConfiguration.swift",
+        "sha256": "c161dc1433dabbf8dbf64b4c036edebe56812c5fd5edff48dcead8d862aa4312",
+        "exitCode": 0,
+        "seconds": 0.04
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Core/MCPServerDescriptor.swift",
+        "sha256": "78762083e2c6ebc46e4e7ffc4a3b4e37d20177bc1970d22d4957dc79f85782d5",
+        "exitCode": 0,
+        "seconds": 0.042
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Core/MCPServerSettings.swift",
+        "sha256": "65a95ddb099453784921a3038f51e6e82fd04ccdea339a810190afe588252ef7",
+        "exitCode": 0,
+        "seconds": 0.041
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Persistence/MCPServerRegistryStore.swift",
+        "sha256": "f10286894a5769f89bed8af62da2b42f4ab720b89b24f4128ef2f56dbbec1088",
+        "exitCode": 0,
+        "seconds": 0.04
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Runtime/EmbeddedNodeMCPTransport.swift",
+        "sha256": "94ebbf0299c889465bf7c1f9f8f48aad2a15fd4674034db90d9caee0c03f4ba6",
+        "exitCode": 0,
+        "seconds": 0.042
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Runtime/MCPClientSession.swift",
+        "sha256": "02fcfeea3d08f637eee0953b54b3a4ab1dc2b3b8a5d1c0755551dd06b478a1a7",
+        "exitCode": 0,
+        "seconds": 0.041
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Runtime/MCPManagedTransport.swift",
+        "sha256": "fbdaaa11a604bdd564ba4f8fe38dd24ab1e2d3a2d6da80c42c77208ff8f866be",
+        "exitCode": 0,
+        "seconds": 0.044
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Runtime/MCPRemoteHTTPExchange.swift",
+        "sha256": "da1f83d0f4d1913de1004cc9c97621b4e960e286d50f60f180bccf89ad65b19b",
+        "exitCode": 0,
+        "seconds": 0.045
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Runtime/MCPRemoteHTTPFraming.swift",
+        "sha256": "8955f638d06bcaceb8f429c9fde0a308c2dfb683ad74f3cf5b053a975e83fb54",
+        "exitCode": 0,
+        "seconds": 0.043
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Runtime/MCPRemoteHTTPTransport.swift",
+        "sha256": "35d71c93cb9ab9f5ff54c879e057992cf5f8b167748f87d8deca85ec0da95c45",
+        "exitCode": 0,
+        "seconds": 0.052
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Runtime/MCPRuntimeController.swift",
+        "sha256": "977f7a598e2e6a43f81ef03c1620013b363561821062050bde369b24fbfa706f",
+        "exitCode": 0,
+        "seconds": 0.054
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Runtime/MCPRuntimeProvider.swift",
+        "sha256": "2da3b8dcfeac41548055da529e22fcbcc10f04069dc809a74e7a02021b668745",
+        "exitCode": 0,
+        "seconds": 0.056
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/Runtime/MCPServerLifecycleSlot.swift",
+        "sha256": "fcf7daa0f77054f2a8cb9fc40b32980d065c748d7bca2cf8b4a1717bdcae917b",
+        "exitCode": 0,
+        "seconds": 0.043
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/ToolIntegration/MCPToolCatalog.swift",
+        "sha256": "e2f63aac0587c2ef7e2016da32d0d3522b0c6a03d7103bca442cd5f3d032d679",
+        "exitCode": 0,
+        "seconds": 0.042
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/UI/Settings/HanlinMCPWebAuthentication.swift",
+        "sha256": "0957af165a56d1878c8e9ded3cbb4c3964f14d606c1d4b8f48f5270da815ed43",
+        "exitCode": 0,
+        "seconds": 0.041
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/UI/Settings/MCPRemoteServerSettingsView.swift",
+        "sha256": "bdab56c6d9c5025519b9de012891585c65a4044b16c3ad6618e7e4029feaeb15",
+        "exitCode": 0,
+        "seconds": 0.052
+      },
+      {
+        "path": "AI_HLY/Downstream/MCP/UI/Settings/MCPServersSettingsView.swift",
+        "sha256": "7a153049435b2db565df7b742f2721b0e13c9e8fceb5bfdbb6c02c124df3e233",
+        "exitCode": 0,
+        "seconds": 0.043
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationMCP.swift",
+        "sha256": "ac7fb41c131fd911978f4184bc5aea1e1cb2b14718c56dc4970e13f2107483c4",
+        "exitCode": 0,
+        "seconds": 0.041
+      },
+      {
+        "path": "AI_HLYTests/MCPRemoteCatalogOrderingTests.swift",
+        "sha256": "7fc7184dee091076687fb7a1534a29babf3ef6f3990521c53889be1c2237c737",
+        "exitCode": 0,
+        "seconds": 0.044
+      },
+      {
+        "path": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+        "sha256": "8bdf3db223b7c0a3772626ceab9a3ac5fd2fd37420e8a368dd1160fe4b24286c",
+        "exitCode": 0,
+        "seconds": 0.044
+      },
+      {
+        "path": "AI_HLYTests/MCPRemoteControllerAuthorizationTests.swift",
+        "sha256": "d621362435acbb774461bf30588d583c6eece67890d7f2f3ef4377b8db669541",
+        "exitCode": 0,
+        "seconds": 0.044
+      },
+      {
+        "path": "AI_HLYTests/MCPRemoteHTTPTransportTests.swift",
+        "sha256": "673ffc7ccad1ef8f26cf85fe104584716e4c41fdadc2ffba3633f6068eb0da3e",
+        "exitCode": 0,
+        "seconds": 0.044
+      }
+    ],
+    "fileCount": 24,
+    "passed": 24,
+    "log": "syntax.log",
+    "logSHA256": "ab9ae99554588f7cd1767fb3462845cc923fb541adea80407289844ebcbe408c"
+  },
+  "sessionDelta": {
+    "sourceSHA": "5f957c5f3afe4300ff51f7effa003950722e5876",
+    "baseSHA": "c05fef87c0da752e2b950f3fa88140b62531ed6d",
+    "originalPath": "AI_HLY/Downstream/MCP/Runtime/MCPClientSession.swift",
+    "sha256": "422ebf4cc5baafc5b61c49a81c64bf22b9e57e55318b1d7cab9261ebb03a182b",
+    "gitBlob": "093fa05a9e5481fe143817b0f9ea5486d19a5092",
+    "bytes": 14382,
+    "diffNameStatus": [
+      "M\tAI_HLY/Downstream/MCP/Runtime/MCPClientSession.swift"
+    ],
+    "declaredGeneratorInputsEquivalent": true,
+    "equivalenceReason": "Only contents of existing MCPClientSession.swift changed; generator reads app Swift paths/count, not contents. Module manifests, product mapping, project graph, locks and all paths byte-identical.",
+    "exitCode": 0,
+    "scope": "Only exact revised original Session source parsed; no typechecking; graph inputs unchanged."
+  },
+  "unexpectedInputChanges": [],
+  "locksAfter": {
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "854985a7f1265156a4b6693e3ad7124bae22914ffce9f0d930ec9fcfb01e49d9",
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinCoreAI/Package.resolved": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+    "Packages/HanlinParityMiniApp/Package.resolved": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+    "Packages/HanlinSefariaMiniApp/Package.resolved": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+    "Packages/HanlinSkillFormat/Package.resolved": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+    "Packages/HanlinSwiftUIBridgeGenerator/Package.resolved": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+    "Packages/HanlinTextStudioMiniApp/Package.resolved": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+    "Packages/HanlinWikipediaMiniApp/Package.resolved": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f"
+  },
+  "originalLocksUnchanged": true,
+  "generatedOutputs": [],
+  "generatorExitCode": 1,
+  "checkExitCode": null,
+  "sourceVerifiedAfter": true,
+  "status": "FAILED",
+  "availableBytesAfter": 32205582336,
+  "finishedAt": "2026-12-02T03:27:55.524188+00:00"
+}
