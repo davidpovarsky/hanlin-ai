@@ -75,7 +75,8 @@ struct HanlinAppleHealthNativeValueTests {
         let start = Date(timeIntervalSince1970: 1_000.125)
         let sample = HKQuantitySample(type: HKQuantityType(.stepCount), quantity: HKQuantity(unit: .count(), doubleValue: 0),
             start: start, end: start.addingTimeInterval(60))
-        let value = try #require(HanlinAppleHealthUnits.value(sample.quantity, in: .count()))
+        let convertedValue = try HanlinAppleHealthUnits.value(sample.quantity, in: .count())
+        let value = try #require(convertedValue)
         #expect(value.value == 0 && value.unit == "count")
         #expect(sample.count == 1)
         #expect(HanlinHealthInstant(sample.startDate).timestampSecondsSince1970 == start.timeIntervalSince1970)
