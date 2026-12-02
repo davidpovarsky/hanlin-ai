@@ -48,7 +48,10 @@ struct ChatShimmerModifier: ViewModifier {
     let startedAt: Date?
     let stoppedAt: Date?
 
+    @State private var hasAppeared = false
+
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.chatMotion) private var motion
@@ -66,7 +69,8 @@ struct ChatShimmerModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .overlay(alignment: .leading) {
-                if isActive && branchIsVisible && !reduceMotion && !voiceOver
+                if hasAppeared && isActive && branchIsVisible
+                    && !reduceMotion && !reduceTransparency && !voiceOver
                     && scenePhase == .active && motion.showsShimmer {
                     GeometryReader { geometry in
                         TimelineView(.animation(minimumInterval: 1.0 / 24.0, paused: stoppedAt != nil)) { timeline in
@@ -102,6 +106,8 @@ struct ChatShimmerModifier: ViewModifier {
                     .accessibilityHidden(true)
                 }
             }
+            .onAppear { hasAppeared = true }
+            .onDisappear { hasAppeared = false }
     }
 }
 
