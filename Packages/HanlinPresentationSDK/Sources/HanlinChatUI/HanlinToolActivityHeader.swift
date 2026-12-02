@@ -132,7 +132,7 @@ public struct HanlinToolActivityHeader: View {
     private var compactTitle: some View {
         HStack(spacing: 8) {
             toolIcon(color: iconColor, width: 20)
-            HanlinActivityTitle(title, font: HanlinTypography.subheadline,
+            HanlinActivityTitle(title, font: appearance.headlineFont ?? HanlinTypography.subheadline,
                 baseColor: Color.primary.opacity(0.71),
                 isActive: active && shimmerActive && !Self.supportsLiveSurface(family))
                 .fixedSize(horizontal: false, vertical: true)
@@ -155,7 +155,7 @@ public struct HanlinToolActivityHeader: View {
                         .foregroundStyle(Color.secondary.opacity(0.70))
                         .accessibilityHidden(true)
                 }
-                Text(status).font(HanlinTypography.caption.weight(.medium))
+                Text(status).font(appearance.metadataFont ?? HanlinTypography.caption.weight(.medium))
                     .foregroundStyle(isFailure
                         ? Color(red: 0.60, green: 0.39, blue: 0.31) : Color.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -223,7 +223,7 @@ public struct HanlinToolActivityHeader: View {
         HStack(spacing: 8) {
             toolIcon(color: blue, width: 19)
             HanlinActivityTitle(title,
-                font: HanlinTypography.fixed(size: liveFontSize, weight: .medium),
+                font: appearance.headlineFont ?? HanlinTypography.fixed(size: liveFontSize, weight: .medium),
                 baseColor: Color(red: 0.25, green: 0.37, blue: 0.54),
                 isActive: active && shimmerActive, startedAt: startedAt, stoppedAt: stoppedAt)
                 .fixedSize(horizontal: false, vertical: true)
@@ -259,7 +259,7 @@ public struct HanlinToolActivityHeader: View {
 
     private var sourceCount: some View {
         Text("\(sources.count)", bundle: HanlinLocalization.bundle)
-            .font(HanlinTypography.caption.weight(.semibold).monospacedDigit())
+            .font(appearance.metadataFont ?? HanlinTypography.caption.weight(.semibold).monospacedDigit())
             .foregroundStyle(active ? blue : .secondary)
             .fixedSize(horizontal: true, vertical: false)
             .layoutPriority(2)

@@ -34,14 +34,14 @@ public struct HanlinSearchField: UIViewRepresentable {
         field.adjustsFontForContentSizeCategory = true
         field.setContentHuggingPriority(.defaultLow, for: .horizontal)
         field.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-        configure(field)
+        configure(field, environment: context.environment)
         field.text = text
         return field
     }
 
     public func updateUIView(_ field: UISearchTextField, context: Context) {
         context.coordinator.text = $text
-        configure(field)
+        configure(field, environment: context.environment)
         // Never replace marked text while a multi-stage input method composes.
         if field.markedTextRange == nil, (field.text ?? "") != text {
             field.text = text
@@ -59,11 +59,15 @@ public struct HanlinSearchField: UIViewRepresentable {
         field.delegate = nil
     }
 
-    private func configure(_ field: UISearchTextField) {
+    private func configure(_ field: UISearchTextField, environment: EnvironmentValues) {
         field.placeholder = prompt
         field.accessibilityLabel = prompt
         field.accessibilityIdentifier = identifier
-        field.font = HanlinTypography.uiFont(.body)
+        if field.markedTextRange == nil {
+            let font = environment.hanlinHostSurface.uiFont(for: .body,
+                dynamicTypeSize: environment.dynamicTypeSize) ?? HanlinTypography.uiFont(.body)
+            if field.font != font { field.font = font }
+        }
         field.tintColor = UIColor(tint)
     }
 

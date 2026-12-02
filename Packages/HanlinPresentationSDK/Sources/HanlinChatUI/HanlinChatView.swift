@@ -37,6 +37,9 @@ public struct HanlinChatView<Transcript: View, Composer: View>: View {
                     .zIndex(0)
                 }
                 composer
+                    .transformEnvironment(\.font) { font in
+                        if let composerFont = appearance.composerFont { font = composerFont }
+                    }
             }
         }
         .environment(\.hanlinPresentationShell, shell)

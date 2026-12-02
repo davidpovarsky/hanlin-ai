@@ -343,7 +343,8 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
     public func makeUIView(context: Context) -> MultilineInnerTextView {
         let textView = MultilineInnerTextView()
         textView.delegate = context.coordinator
-        textView.font = HanlinTypography.uiFont(.body)
+        textView.font = context.environment.hanlinHostSurface.uiFont(for: .composer,
+            dynamicTypeSize: context.environment.dynamicTypeSize) ?? HanlinTypography.uiFont(.body)
         textView.adjustsFontForContentSizeCategory = true
         textView.backgroundColor = .clear
         textView.textContainerInset = UIEdgeInsets(top: 8, left: 4, bottom: 8, right: 4)
@@ -382,6 +383,12 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         uiView.onSendMessage = onSendMessage
 
         guard uiView.markedTextRange == nil else { return }
+
+        // Change the existing editor's font without replacing its text, focus,
+        // selection or IME composition. Measurement already keys on the font.
+        let font = context.environment.hanlinHostSurface.uiFont(for: .composer,
+            dynamicTypeSize: context.environment.dynamicTypeSize) ?? HanlinTypography.uiFont(.body)
+        if uiView.font != font { uiView.font = font }
 
         context.coordinator.synchronizeText(in: uiView)
         context.coordinator.applySelectionRequest(in: uiView)

@@ -73,6 +73,36 @@ public struct HanlinHostSurface: Sendable {
         return Self.isFontAvailable(font)
     }
 
+#if canImport(UIKit)
+    /// Resolves the same typed token for Hanlin's original UIKit consumers.
+    /// A custom face is scaled once from its unscaled local font, using the
+    /// token's semantic text style. SwiftUI.Font is never inspected or rescaled.
+    @MainActor public func uiFont(for role: HostTypographyRole,
+                                 compatibleWith traits: UITraitCollection? = nil) -> UIFont? {
+        guard let token = resolution.typography[role] else { return nil }
+        func weighted(_ descriptor: UIFontDescriptor) -> UIFontDescriptor {
+            var traits = descriptor.object(forKey: .traits) as? [UIFontDescriptor.TraitKey: Any] ?? [:]
+            traits[.weight] = token.weight.uiKit.rawValue
+            return descriptor.addingAttributes([.traits: traits])
+        }
+        if let installed = token.installedFont, installed.isValid,
+           let local = UIFont(name: installed.postScriptName, size: installed.basePointSize) {
+            let unscaled = UIFont(descriptor: weighted(local.fontDescriptor), size: installed.basePointSize)
+            return UIFontMetrics(forTextStyle: token.textStyle.uiKit)
+                .scaledFont(for: unscaled, compatibleWith: traits)
+        }
+        let preferred = UIFont.preferredFont(forTextStyle: token.textStyle.uiKit, compatibleWith: traits)
+        let designed = preferred.fontDescriptor.withDesign(token.design.uiKit) ?? preferred.fontDescriptor
+        return UIFont(descriptor: weighted(designed), size: preferred.pointSize)
+    }
+
+    /// Explicitly carries a SwiftUI Dynamic Type override into UIKit. UIKit's
+    /// automatic content-size adjustment remains available for OS trait changes.
+    @MainActor public func uiFont(for role: HostTypographyRole, dynamicTypeSize: DynamicTypeSize) -> UIFont? {
+        uiFont(for: role, compatibleWith: UITraitCollection(preferredContentSizeCategory: dynamicTypeSize.uiKit))
+    }
+#endif
+
     @MainActor var chatAppearance: HanlinChatAppearance {
         .init(composerAccent: accent, capabilityAccent: accent, toolAccent: accent,
               toolInk: foreground, toolSurface: surface, activeTitle: accent,
@@ -178,4 +208,64 @@ private extension HostFontWeight {
         }
     }
 }
+
+#if canImport(UIKit)
+private extension HostTextStyle {
+    var uiKit: UIFont.TextStyle {
+        switch self {
+        case .body: .body
+        case .headline: .headline
+        case .subheadline: .subheadline
+        case .title2: .title2
+        case .title3: .title3
+        case .callout: .callout
+        case .footnote: .footnote
+        case .caption: .caption1
+        case .caption2: .caption2
+        }
+    }
+}
+
+private extension HostFontDesign {
+    var uiKit: UIFontDescriptor.SystemDesign {
+        switch self {
+        case .standard: .default
+        case .serif: .serif
+        case .rounded: .rounded
+        case .monospaced: .monospaced
+        }
+    }
+}
+
+private extension HostFontWeight {
+    var uiKit: UIFont.Weight {
+        switch self {
+        case .regular: .regular
+        case .medium: .medium
+        case .semibold: .semibold
+        case .bold: .bold
+        }
+    }
+}
+
+private extension DynamicTypeSize {
+    var uiKit: UIContentSizeCategory {
+        switch self {
+        case .xSmall: .extraSmall
+        case .small: .small
+        case .medium: .medium
+        case .large: .large
+        case .xLarge: .extraLarge
+        case .xxLarge: .extraExtraLarge
+        case .xxxLarge: .extraExtraExtraLarge
+        case .accessibility1: .accessibilityMedium
+        case .accessibility2: .accessibilityLarge
+        case .accessibility3: .accessibilityExtraLarge
+        case .accessibility4: .accessibilityExtraExtraLarge
+        case .accessibility5: .accessibilityExtraExtraExtraLarge
+        default: .large
+        }
+    }
+}
+#endif
 #endif

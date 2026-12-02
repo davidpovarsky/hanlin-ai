@@ -75,10 +75,27 @@ the current host provides colors and typography. Unsupported renderers retain
 the original fail-closed behavior. Existing trusted SwiftUI slots and bounded
 component catalogs remain the only extension mechanisms.
 
-The canonical `HanlinChatView` consumes the optional background for its existing
-composer backdrop and the optional body font for inherited SwiftUI text. More
-specific typography remains available as roles to the original component and
-Markdown configuration APIs; this layer does not replace those renderers.
+The original consumers use the same six roles:
+
+| Role | Original consumers |
+| --- | --- |
+| body | Inherited SwiftUI text, Markdown paragraphs/lists/quotes/tables/links, native search field |
+| headline | Markdown headings and tool activity titles |
+| source | Markdown citations, source button title and source list rows |
+| code | Markdown fenced and inline code |
+| metadata | Code-block chrome, source counts and tool activity status |
+| composer | The canonical chat's SwiftUI composer slot and original native multiline editor |
+
+`HanlinChatView` also consumes the optional background for its existing composer
+backdrop. UIKit consumers resolve `HanlinHostSurface.uiFont(for:dynamicTypeSize:)`
+directly from the typed descriptor; they do not introspect or rescale an opaque
+SwiftUI `Font`. Registered custom faces are scaled once with `UIFontMetrics`
+using the requested semantic style and current Dynamic Type category. Missing
+local faces use the semantic system design. The original Markdown configuration
+transform runs last, preserving explicit renderer overrides. Absent roles keep
+the exact original per-component fonts, including the original heading hierarchy.
+The native editor changes its existing font in place only outside marked-text
+composition; draft ownership, selection, focus and callbacks remain unchanged.
 
 ## Verification contract
 
@@ -94,6 +111,12 @@ The mounted surface reads the actual system accessibility setting. OS-level
 Reduce Motion/Reduce Transparency toggling is not simulated: those SwiftUI
 environment values are read-only in Xcode 27. These native tests require an actual
 host scene; a missing scene is a setup failure, never a passing skip.
+
+`HanlinHostTypographyConsumptionTests` exercises the typed UIKit bridge and the
+actual Markdown configuration hook, native editor/search field, SwiftUI composer
+environment, and rendered source/activity dimensions. It verifies all six roles,
+custom-face family and Dynamic Type behavior, nil fallback, renderer override
+precedence, and retained native editing state across host changes.
 
 Source authored 2026-12-02. Execution results belong to the exact native evidence
 receipt for this topic; source presence alone is not native or physical-device
