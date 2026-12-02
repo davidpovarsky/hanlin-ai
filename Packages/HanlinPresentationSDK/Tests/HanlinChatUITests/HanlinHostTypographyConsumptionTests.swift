@@ -153,6 +153,29 @@ struct HanlinHostTypographyConsumptionTests {
             editor.delegate?.textViewDidChange?(editor)
             try await eventually { editor.font == HanlinHostSurface(control.surface).uiFont(for: .composer, dynamicTypeSize: .accessibility3) }
             #expect(record.editor === editor && editor.isFirstResponder)
+
+            // Cancel an IME composition back to the exact original bytes. The
+            // actual UITextInput end path must apply the pending font without
+            // relying on a changed Binding, forced redraw or simulated delegate.
+            let beforeCancellation = control.draft
+            let writesBeforeCancellation = control.draftWrites
+            let cancellationSelection = NSRange(location: 1, length: 0)
+            editor.selectedRange = cancellationSelection
+            editor.setMarkedText("試", selectedRange: NSRange(location: 1, length: 0))
+            try #require(editor.markedTextRange != nil)
+            let beforeCancellationFont = editor.font
+            control.surface = .init(title: "Cancel", typography: .init(composer: .init(.footnote, design: .rounded, weight: .medium)))
+            try await eventually { record.title == "Cancel" }
+            #expect(editor.font == beforeCancellationFont && editor.markedTextRange != nil)
+            editor.setMarkedText("", selectedRange: NSRange(location: 0, length: 0))
+            editor.unmarkText()
+            try #require(editor.markedTextRange == nil)
+            #expect(editor.font == HanlinHostSurface(control.surface).uiFont(for: .composer, dynamicTypeSize: .accessibility3))
+            #expect(control.draftWrites == writesBeforeCancellation)
+            #expect(control.draft.utf8.elementsEqual(beforeCancellation.utf8))
+            #expect((editor.text ?? "").utf8.elementsEqual(beforeCancellation.utf8))
+            #expect(editor.selectedRange == cancellationSelection && record.editor === editor && editor.isFirstResponder)
+
             let committedDraft = control.draft
             let committedSelection = editor.selectedRange
             control.surface = nil
@@ -262,6 +285,7 @@ struct HanlinHostTypographyConsumptionTests {
         var direction = LayoutDirection.leftToRight
         var scheme = ColorScheme.light
         var draft = "שלום e\u{301} retained draft"
+        var draftWrites = 0
         var height: CGFloat = 38
         var explicitComposerFont: Font?
         var useFinalOverride = false
@@ -300,7 +324,7 @@ struct HanlinHostTypographyConsumptionTests {
         @Bindable var control: Control
         let record: EditorRecord
         var body: some View {
-            NativeMultilineTextEditor(text: $control.draft, textHeight: $control.height,
+            NativeMultilineTextEditor(text: Binding(get: { control.draft }, set: { control.draft = $0; control.draftWrites += 1 }), textHeight: $control.height,
                 onLifecycleEvent: { view, event in
                     if case .attached = event { record.editor = view; record.title = control.surface?.title }
                 })
