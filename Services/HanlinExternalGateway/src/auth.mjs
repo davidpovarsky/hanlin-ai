@@ -14,13 +14,16 @@ export function createIntrospectionVerifier({ issuer, resource, introspectionURL
   secureURL(issuer, allowLoopback); secureURL(resource, allowLoopback);
   const endpoint = secureURL(introspectionURL, allowLoopback);
   if (!clientID || !clientSecret) throw new Error('OAuth introspection client configuration required');
+  // RFC 6749 section 2.3.1 applies form encoding to each credential separately.
+  const formValue = value => new URLSearchParams([['', value]]).toString().slice(1);
+  const authorization = 'Basic ' + Buffer.from(formValue(clientID) + ':' + formValue(clientSecret)).toString('base64');
   return async token => {
     if (typeof token !== 'string' || !token.length || token.length > 8192) fail('invalid_token', 401);
     let response;
     try {
       response = await fetchImpl(endpoint, {
         method: 'POST', redirect: 'error', signal: AbortSignal.timeout(timeoutMs),
-        headers: { authorization: 'Basic ' + Buffer.from(encodeURIComponent(clientID) + ':' + encodeURIComponent(clientSecret)).toString('base64'), 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' },
+        headers: { authorization, 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' },
         body: new URLSearchParams({ token, token_type_hint: 'access_token' })
       });
     } catch { fail('authorization_unavailable', 503); }
