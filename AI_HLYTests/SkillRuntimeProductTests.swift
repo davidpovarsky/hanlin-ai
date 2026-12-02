@@ -274,7 +274,7 @@ struct SkillRuntimeProductTests {
         export default result;
         """
         let execution = try await core.node.executeJavaScript(.init(source: setup, workspace: root), moduleKind: "esm")
-        #expect(execution.exitCode == 0, execution.stderr)
+        #expect(execution.exitCode == 0, "\(execution.stderr)")
         struct Observations: Decodable {
             let before: NodePackageRequirementObservation
             let staged: NodePackageRequirementObservation
@@ -322,7 +322,7 @@ struct SkillRuntimeProductTests {
             export default await manager.inspectGlobalPackageRequirements({root,requirements:[{name}]});
             """
             let result = try await core.node.executeJavaScript(.init(source: script, workspace: root), moduleKind: "esm")
-            #expect(result.exitCode == 0, result.stderr)
+            #expect(result.exitCode == 0, "\(result.stderr)")
             return try JSONDecoder().decode(NodePackageRequirementObservation.self,
                 from: JSONEncoder().encode(try #require(result.value)))
         }

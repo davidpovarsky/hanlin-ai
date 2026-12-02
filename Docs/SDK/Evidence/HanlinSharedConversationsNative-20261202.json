@@ -1,0 +1,914 @@
+{
+  "schema": 2,
+  "at": "2026-12-02T04:19:12.529979+00:00",
+  "canonicalBase": "f2e6b256ae7b94a0da938f30bd2998d1003fe71c",
+  "sourceAtIndex": "7fbbe95a2094ac4b1a1dd4b1874a071b56cdfb41",
+  "appNativeSource": "1c4c01d70daed0dbc470c4294e7ee3475a693bbf",
+  "codeFileSHA256": {
+    "AI_HLY.xcodeproj/project.pbxproj": "922597a5cb1e31c77689f99fe41938fcfbb552deef931ddb40e121d49dcaed20",
+    "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinCompactChatWorkspace.swift": "d19baa55b8db632893a3b05cfd24595d05ad0a8de6d1ea1e85f34306c121c556",
+    "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinCompactConversationLibrary.swift": "fcead1feaa81248242c253060980b4f9273e5fd40acfee8aef0365d29e95cdb7",
+    "AI_HLY/Downstream/MCP/Runtime/MCPClientSession.swift": "303a81f46364abfe66026bd5caec0a9920d2217681655cfc93238ed43c7d701b",
+    "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift": "ff33933c0ba3d0762748854b44fe9c1811a61ca549e22b2e4e1f1c29037673e5",
+    "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift": "0ef68f09a3cfa5afd55c71b6f9abf3817ab619256a3696cef8a4bed6f126fe9d",
+    "AI_HLY/Downstream/SharedConversations/HanlinAppHistoryView.swift": "5eb21c6f56f6887ab1be9e3c9a7905a843b0cbae17bdf4ca7f446b87c816f1f9",
+    "AI_HLY/Downstream/SharedConversations/HanlinLegacyConversationExport.swift": "3ee359c4607a4e8367550e6e31d3d0c8b1b8185c1dd41c08974bc8771a76fe72",
+    "AI_HLY/Downstream/SharedConversations/HanlinSharedHistoryCoordinator.swift": "61918ed1b1ae7729e20d70b533e3800b4948a3fa0d4b9b039cab6a3e3df56a7d",
+    "AI_HLY/Downstream/SharedConversations/HanlinSharedHistoryInstallation.swift": "fab651ada6b6b3802e3b055262892e512aebbfffc224222e9e178ca030693044",
+    "AI_HLY/ListView.swift": "f22c2f2e1d78b7dbe958059853ef75d5ad821b23ca1b3696cc59ebd79868bb0a",
+    "AI_HLYTests/HanlinA2UIAgentPresentationTests.swift": "d81405920fdf537335d0d9aef6e10d00a3203bd1fd877975ab3d76d7a20c8ea7",
+    "AI_HLYTests/HanlinAppHistoryRouteTests.swift": "86fc18265e7354db23ffbf8119f0c4395eed2038647ef2f1c3dec448e40acc15",
+    "AI_HLYTests/HanlinCoreAIModelImportStateTests.swift": "7c007e257bbb3f7bc9560d41d8768d23d4b759be2a8b7c4bc90f44c54c971283",
+    "AI_HLYTests/HanlinLegacyConversationExportTests.swift": "d8fd110eccddaeb757f44ebe719765eac912f5268c02068e66ffdab52aef2674",
+    "AI_HLYTests/HanlinSharedHistoryInstallationTests.swift": "7a43a396fef9cd2c5ae9748bd05ed1a74053fd575808ac877256c597541b618b",
+    "AI_HLYTests/MCPResourcePromptTests.swift": "bf683609c7d84527424f399d4e9365886b3ae0539e3a02253673aca38b24ad33",
+    "AI_HLYTests/ProductionSystemSkillsTests.swift": "a79d8600c7f43c92f3d32eb9f8ef91657438ef4cc75d3f60b07b63103a7638ce",
+    "AI_HLYTests/SkillRuntimeProductTests.swift": "231a5f9646e0e6a6ad1229d2dffbf9567867e9be8ba636997946156f3d62635c",
+    "AI_HLYUITests/HanlinAgentTestingPresentationUITests.swift": "483ba957888e3f75944629d6b3be0672e40efd25daead61ad7072755cbd3f1b1",
+    "Package.swift": "f4ad2651582fa9605354fab1bd9c764078e8b416f4f48f66ad17b8eecec00f7b",
+    "Packages/HanlinAgentSDK/Package.swift": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
+    "Packages/HanlinAgentSDK/Sources/CSQLite/module.modulemap": "bbfe59a972a3e8e09e347c04bc22c0eacd2544881af8a4b6068bfc30b38466e8",
+    "Packages/HanlinAgentSDK/Sources/CSQLite/shim.h": "b052d8e561e942f97b503033ecd2eaa2b35213bdbf374983efe9e68eabdfc024",
+    "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinSharedConversation.swift": "f622475356d29baaaace0b2875795e83a1c21996a1d72eeac18194d7eeeb2cd0",
+    "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinSharedConversationStore.swift": "a55006a9f4754e555aa73c422a008aecd2ac2a766bf8d9f48f7625392939912f",
+    "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSQLiteConversationStore+Migration.swift": "55d3cf4d8a69b26a75def776104c9d14b8c74f9f0d52d0ce1549e09eb77855a2",
+    "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSQLiteConversationStore+Records.swift": "80ed6b538eb73fc71f8a244b2baf1cdc1ae696fd6d882b2be6f8d0e27e122190",
+    "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSQLiteConversationStore.swift": "2b05707def29f21b99cf2bc46f6313a3eabbd50314f5618b2144cea6c1f09b3f",
+    "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedConversationAccess.swift": "a7392e376b6f58c0f23e8668f811bdfb8b14cc0b7301af5b6848892e876aa212",
+    "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedExecutionConversationStore.swift": "e9a38f9cccd2eb2d667fe8f6009fb8f35f6e4d68bdd2b1dc2f29ff358eec7d94",
+    "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedSQLiteConnection.swift": "d249b15c61c6edcf83b5a466b5b34be5502358e72c85ea85d38adcbcf91cb6c2",
+    "Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinSharedConversationNativeTests.swift": "fe9bfe3c4309724b5594a03e67e2950a7a75f88c8eb93db9a34f39049666b6b9",
+    "Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinSharedConversationStoreTests.swift": "f5521d09a3c748ffb82c9c3255169c5fbc3aa98e9eafc7aad2af2b0105a05e8a",
+    "Packages/HanlinAgentSDK/Tests/SharedStoreProcessProof/HanlinSharedStoreProcessProof.swift": "96cac9c965c654983b31fecdf5b2eee90b7f8c30aa5f624d11fe828004053969",
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthService+Operations.swift": "1ab0508894ec950218bb51a94dcefe5d73d391f8af4522e40e4609e9d3da5b77",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/NativeMultilineTextEditor.swift": "d5377c245909f5e199cacede5b11ba4c0b6a3713545f734226f0413eacbd96f4",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinChatAppearance.swift": "5094d0e7e1c458c29b9ee868f650901bc186fc202c2bd7bce83ddca135677311",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinChatView.swift": "9ea9d80bccecb5e76ed159b024ee4057933e0a5241e6fa6873f9348969f9a597",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinHostSurfaceStyle.swift": "be556eb8fcb0321f5492dbe7897ed913e2c2b817367dc516c111d10bb889dda7",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMarkdownView.swift": "56bbdf4fa0a1e723911f0c74f72eca6c1cc582bdd091134ba491af6193aa937e",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinSearchField.swift": "edf6edef9b62bcdaa23326473880ee31a7f26526fa515b1d56dee73591aab822",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinSources.swift": "9d168c574f38bcc7386debe19cf4fd9e40e5404c8890884ff8ee0eb5b88caf3b",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinToolActivityHeader.swift": "8f1b19c7d59450c3b62c3bb5b301cfb2bf386e50533231f5aa4ee63056667fd2",
+    "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/en.lproj/SharedHistory.strings": "bed9c7c9967763afdc8c959908502b035e768bd27b1a75705787682620b3f100",
+    "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/he.lproj/SharedHistory.strings": "d9ce1165e5ce7a9aa78ddecdcec0aff57c0b258c764d1c065389a2bfe81194bd",
+    "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HostSurfaceDescriptor.swift": "bc9ca63ca64c7508c9b0855ffd6d976027efc50ef4b26fd25edb2436e183cfed",
+    "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinHostSurfaceStyleTests.swift": "fa2721e47aa488cc4d7adca0eb7a154244d4b33588586b283a23ed8e1a6df692",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinHostTypographyConsumptionTests.swift": "d23e8d00f286672aa5a49626871aa595c867d1911a4f0f2c354635edd65d0973",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinPresentationProfileStyleTests.swift": "2609ae7b9862ca752fd5e798cbc33feabc41a7a5aea68240472e42aad89d9a74",
+    "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift": "14e5867688e86df3136973613ad1243c3899dfbb016b52adb48fe5290faa2d66",
+    "Scripts/SDK/generate_manifest.py": "53fae3393b11b34fe4a0e4efb35617c4d646af001cda5694b244a95d1cf73068",
+    "docs/agent-sdk/unified-package-manifest.json": "f8d793f169f981bb0f365327aeb464f50c57628ebc08323389e0aa0ef126f802"
+  },
+  "dependencyLockSHA256": {
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "854985a7f1265156a4b6693e3ad7124bae22914ffce9f0d930ec9fcfb01e49d9",
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinCoreAI/Package.resolved": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+    "Packages/HanlinParityMiniApp/Package.resolved": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+    "Packages/HanlinSefariaMiniApp/Package.resolved": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+    "Packages/HanlinSkillFormat/Package.resolved": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+    "Packages/HanlinSwiftUIBridgeGenerator/Package.resolved": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+    "Packages/HanlinTextStudioMiniApp/Package.resolved": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+    "Packages/HanlinWikipediaMiniApp/Package.resolved": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f"
+  },
+  "dependencyLocksUnchangedFromBase": true,
+  "toolchain": {
+    "xcode": "27.0 / 27A266a",
+    "swift": "6.4 / swiftlang-6.4.0.34.1",
+    "storePlatform": "arm64-macos27",
+    "uiPlatform": "arm64 iOS27.2 Simulator",
+    "fullSwiftStdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "swiftDriverStderr": "swift-driver version: 1.168.6 ",
+    "xcodeVersion": "Xcode 27.0\nBuild version 27A266a\n",
+    "actualUISimulator": "arm64 iPhone SE (3rd generation), iOS27.2 build24B8117"
+  },
+  "store": {
+    "ownerSource": "56860a2315ba7d7cc76a8019bca5e7f32bd6f746",
+    "verifiedUniqueNewDeclarations": 24,
+    "affectedExistingDeclarationsPassed": 5,
+    "aggregation": "Retained runs03/04/05; focused changed-case reruns, not one all24 rerun",
+    "compiledSourceFilesMatchedToIntegratedRoot": 64,
+    "sourceManifestSHA256": "6800325a6a711e2bbc1e1909e53c3a68c561cfd3e8bd4f9ce95c46dac77ca17b",
+    "receipts": {
+      "native-03.json": {
+        "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/store/native-final-56860a23/unpacked/evidence/native-03.json",
+        "sha256": "5eddd6319f0a4d12e3c5b1d55bf492fbc6baa01ca0954001cf4a05d9174c7415"
+      },
+      "native-04.json": {
+        "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/store/native-final-56860a23/unpacked/evidence/native-04.json",
+        "sha256": "6dadc9795649c0cbac6dd897fc9ae76175223c4ac3f17fbb118a44ff7f2b1d6f"
+      },
+      "native-05.json": {
+        "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/store/native-final-56860a23/unpacked/evidence/native-05.json",
+        "sha256": "de7fcd3dcd5ad999a324eaba0da0159ef87351015c94535a491b20202131bfe7"
+      }
+    },
+    "archive": {
+      "remote": "dev_archive_crypt:evidence/HanlinAI/unified-p1-20261202-c54c8f9f/store/hanlin-unified-p1-store-native-56860a23.tar.gz",
+      "bytes": 177672,
+      "sha256": "16065031d1e04a8291c0900b769d094864fb6816120e6bdd9b870b964125ae61",
+      "explicitRestore": {
+        "schema": 1,
+        "at": "2026-12-02T02:53:34.439645+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_RESTORE_OK",
+        "remote": "dev_archive_crypt:evidence/HanlinAI/unified-p1-20261202-c54c8f9f/store/hanlin-unified-p1-store-native-56860a23.tar.gz",
+        "destination": "/Users/m1/builds/hanlin-unified-p1-store-4d8777a0-20261202/restore-proof/hanlin-unified-p1-store-native-56860a23.tar.gz",
+        "bytes": 177672,
+        "sha256": "16065031d1e04a8291c0900b769d094864fb6816120e6bdd9b870b964125ae61"
+      }
+    },
+    "processEvidence": {
+      "distinctWriterProcesses": 4,
+      "committedMessages": 80,
+      "crash": "Acquired write lock witnessed; SIGKILL9;0partial committed messages; fresh-process continuation passed"
+    },
+    "measuredFixture": {
+      "histories": 3000,
+      "pageRows": 50,
+      "pageSeconds": 0.003810042,
+      "legacyFullDecodeSeconds": 0.028834917,
+      "mainActorRoundtripSeconds": 0.000108916,
+      "scope": "One local component fixture, not a mounted product benchmark"
+    },
+    "finalRootSourceJoin": {
+      "source": "7fbbe95a2094ac4b1a1dd4b1874a071b56cdfb41",
+      "fileCount": 64,
+      "mismatches": [],
+      "files": {
+        "Packages/HanlinAgentSDK/Sources/CSQLite/module.modulemap": "bbfe59a972a3e8e09e347c04bc22c0eacd2544881af8a4b6068bfc30b38466e8",
+        "Packages/HanlinAgentSDK/Sources/CSQLite/shim.h": "b052d8e561e942f97b503033ecd2eaa2b35213bdbf374983efe9e68eabdfc024",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentAuthoring.swift": "ec5034a8eca3446cf26ebc374d720e8dc6575e507ae1f8bbbfcf08c137f23a59",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentProfile.swift": "360c64d9176bd9bb4f687c59c261a00ffc7a3020f673fa696ae5ec6610e6ff0b",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentProfileHistory.swift": "073feb0a946c4c1d63a2bb392fa56cf1d6788bb8083b2ccdbacc3d03b15dc3b5",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentRunLineage.swift": "ba744969e443ae671af1ea085df3175e490ded62211d393f3b88169e896c7d1d",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentTeam.swift": "b1d46dc155266c73fc955dc12fbdee7da9b6f6994092fc34ec5d3ea287cbdea8",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentToolScope.swift": "596f7a106cd42a47ec9665b990ccc1d5be46e5dd991bd0ea58f75b4adeb36eb3",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentTrigger.swift": "6e81c88b902cffe86b7685754abfb9d7e59e357a135e10c0d902e8ace36397ba",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentWorkflow.swift": "b65cd8e2abb5e12c2cedf7f0f4a99027e4345e6bad680248c6a251a5fb4a084f",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinConversationStore.swift": "e38647178fa879541ececc82d91e4219d9ffe016e820e0b3e58b2810e784149f",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostContext.swift": "fd308d1d583a0205fb1305677b87878d6e82396b21eb20082ddd335981be2f6f",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostEvents.swift": "1bd20a915332012ea2156260f062b138d519c1ecd6eabe0a7338587f6e8eba2b",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift": "5058e0e331612aa8d9eba2372f77530947719156efc7c8c40c0bee98144df7bf",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostInteraction.swift": "067a6e3e0a8099e14345d2d67ca24b706bd352f4e28ce84aea6caa8360f627c5",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostNavigationTransition.swift": "4800f100ff21fd3ea3a4b8f6dde016f5e17eb7a07b328cf689d39ca9a86e2ea3",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinSharedConversation.swift": "f622475356d29baaaace0b2875795e83a1c21996a1d72eeac18194d7eeeb2cd0",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinSharedConversationStore.swift": "a55006a9f4754e555aa73c422a008aecd2ac2a766bf8d9f48f7625392939912f",
+        "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinInMemoryConversationStore.swift": "0c3f501fc503bb448e594da824a57b3052e72c294f800c363198e03eab7e7c49",
+        "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinPrivateConversationStore.swift": "8de2b1fe7fb6007e7837d944cb4aaae6559e10805b8300ee0cfc0a309bf3d45b",
+        "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSQLiteConversationStore+Migration.swift": "55d3cf4d8a69b26a75def776104c9d14b8c74f9f0d52d0ce1549e09eb77855a2",
+        "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSQLiteConversationStore+Records.swift": "80ed6b538eb73fc71f8a244b2baf1cdc1ae696fd6d882b2be6f8d0e27e122190",
+        "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSQLiteConversationStore.swift": "2b05707def29f21b99cf2bc46f6313a3eabbd50314f5618b2144cea6c1f09b3f",
+        "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedConversationAccess.swift": "a7392e376b6f58c0f23e8668f811bdfb8b14cc0b7301af5b6848892e876aa212",
+        "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedExecutionConversationStore.swift": "e9a38f9cccd2eb2d667fe8f6009fb8f35f6e4d68bdd2b1dc2f29ff358eec7d94",
+        "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedSQLiteConnection.swift": "d249b15c61c6edcf83b5a466b5b34be5502358e72c85ea85d38adcbcf91cb6c2",
+        "Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinSharedConversationNativeTests.swift": "fe9bfe3c4309724b5594a03e67e2950a7a75f88c8eb93db9a34f39049666b6b9",
+        "Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinSharedConversationStoreTests.swift": "f5521d09a3c748ffb82c9c3255169c5fbc3aa98e9eafc7aad2af2b0105a05e8a",
+        "Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/StoreSystemPathTests.swift": "f1845f620bfa10c020ac1b580972acb6070ea9a5a48f418b0a8b0453b9395238",
+        "Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/StoreTests.swift": "68005e8f7205083569d42c30554a56b2b9f01a38901387519c03459499702a1d",
+        "Packages/HanlinAgentSDK/Tests/SharedStoreProcessProof/HanlinSharedStoreProcessProof.swift": "96cac9c965c654983b31fecdf5b2eee90b7f8c30aa5f624d11fe828004053969",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAgentWorkspaceIdentity.swift": "d99ec0e6a0e6370a56a05b7c8ea5eb99995aba68a1caada9d3060e5306526d2d",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift": "eced270fa6b134eb082125550af2518f59d43b72ff99fe75ec05b7150aa8b6ab",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift": "eb8ec5975b912c87f973064fef9ce000051894b27e9c58fdeec7f4aee23a531b",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCatalogContracts.swift": "757478b238a1fc3144ef51c70275539502f959dd2aca9e67dbbf2449b24f7473",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinChatStructuredPart.swift": "07479b91a7ce77a8fdf5d53f3cb16939d9d46b0287efbd50b8b20b446c8ea2fa",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerTemporalValue.swift": "d3fa4305e79ebdb72a440d3fc3931ec159dcf9d31b875190be0151182690f576",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinContractError.swift": "ad59a698345d7c218b3787c721b93fc6104ae462f7f11000d9204b1dd03e8518",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift": "6ddfa1da79db8f84f26c5cd1894043c2f9a8b5626fabbe674ac8541c3456d2bb",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinExposureContracts.swift": "a975c82c8584d3f46e06150efc1222c4688283c62b5cb767b777fbafaf08ed64",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift": "02d34beb9cd36bc236e0326427e800d369c50cab0d052b773c2e8c19bb0c6f8c",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift": "d763b95edd959241d4c6931892802eb20f1bf90bd21037ed6371c4d68a5e661a",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestJSONValue.swift": "ebf50ac1114b9f7c3d2264ab2ef86dadb7b3b720c5e4201901a7cbcc30a64e72",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestSchema.swift": "c1dd837d01913bc58b72d62cf47a9a21ef4bf1f23a1b3ccdaf93858e987c4d23",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift": "ef40e7b0ee39954a7d704a121adb03a13b1cd02db0cba8c28e47fb0af49a7a33",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift": "eb880c3c00a789bcd21d8e0cbc353018e32b4e7d7f781415809781751515ae63",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPackagePath.swift": "ab230354fd913397dfb2cb776bdde629fe0cf603b17729a7b9dc7cd9aab98c76",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPermissionContracts.swift": "f0911d44d578d35f2714b30e4aa925a953475d54fb4f9ee2da39cf0f8590fed3",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift": "e7e6dcb882b853a086c8ea33023de3a3f6889eefd6ed7c7075ba26d1ba511134",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPresentationContracts.swift": "2e6c055d35355a88b2ba92ea88ddc07fe932cb00bc006dfe9b241d43f1f07548",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift": "43bffad1d4245d9a00924aab08ffd498a622d32321b5165ff036f0e425140262",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinScriptContracts.swift": "a4977c18a612674e935f2068005b759de4890dc088764b86b4eaf616c3e1932c",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSessionContracts.swift": "03493cb4f2f414088282d97b2b4c0a01a918c0df1db78451974400bbfcba7386",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutProgress.swift": "da618582dbed4d29b36fe512fe566c1dfc3382156ba4e2f5e88076dc77f90d00",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift": "633f70697d883b7c2b0e5a70bba016d6341ca55cc25038c2c87ba4edfbf5d605",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSkillContracts.swift": "cb8910c6d12ac4cc0f8546e89a0a514151fc9d3cd53d30aacd8abc479f2af99f",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift": "ee87c52bc778c1a3848c37e125a709378f69e032ca91f80cc58f250a3c81a3f5",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolApprovalDescriptor.swift": "f091f9d83f629f5ba94b4fd30c6775255226f13a671eb047a1dc40f3c3a30ca7",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolContracts.swift": "8ce9c0771689e43f24b42fb16b0f1bf2a545628e99f972b625af57314257156d",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinVersions.swift": "014a9f0d5d078b84cda43d805e8b95b89203cabd834254f4e30030805e8dad0f",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinWireProtocol.swift": "13fc4ffbffef08ac7d439f6e9f961b4b94b05d6d0e45ba3cec6522709b7870d7",
+        "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01"
+      }
+    }
+  },
+  "presentation": {
+    "ownerSource": "57a46572de69fbb0051a182b0818b4757f577f5c",
+    "verifiedUniqueDeclarations": 52,
+    "verifiedExpandedCases": 73,
+    "aggregation": "Retained corrected runs03/04/05/07/09/10; diagnostic08 excluded; not one all52 rerun",
+    "sourceReceiptSHA256": "21ae6350f1472da1fb758e00818b10a6d7eb03103caf0b0cac0ea20f01a08d06",
+    "nativeIndexSHA256": "50c3b87cfcbe520edb85fce0998379c4b3d44a4c4839284bf07427c854a487f0",
+    "nativeIndexPath": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/native-final-57a46572/NATIVE-EVIDENCE-INDEX.json",
+    "archive": {
+      "remote": "dev_archive_crypt:evidence/hanlin-unified-p1-presentation/57a46572de69fbb0051a182b0818b4757f577f5c/hanlin-presentation-native-57a46572.zip",
+      "bytes": 72796746,
+      "sha256": "639444ccef7875b6664200105ff8ddd460e0f8796b67f65b4ad74adaf603e20d",
+      "putReceiptSHA256": "0c303cee9057f5bd0be5674670b5955d6421950bef6c0960806a5a085334d708",
+      "explicitRestoreReceiptSHA256": "759191acc8a06dff871cbead62dd3bd4d813025b26eac37a971b76c816da2970",
+      "restoredPayloadFiles": 1839
+    },
+    "retainedSnapshotSourceJoin": {
+      "source": "7fbbe95a2094ac4b1a1dd4b1874a071b56cdfb41",
+      "unchangedTopicFiles": 11,
+      "supersededTopicFiles": [
+        "Docs/SDK/HanlinSharedHostSurfaceV1.md",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinHostSurfaceStyle.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinSearchField.swift",
+        "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinHostTypographyConsumptionTests.swift"
+      ],
+      "retainedSnapshotHashes": {
+        "Docs/SDK/HanlinSharedHostSurfaceV1.md": "2ed6e4279836bf91b98231f90a5b3ba1fb838f225bfe352d72acf240f3c0ed3a",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/NativeMultilineTextEditor.swift": "d5377c245909f5e199cacede5b11ba4c0b6a3713545f734226f0413eacbd96f4",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinChatAppearance.swift": "5094d0e7e1c458c29b9ee868f650901bc186fc202c2bd7bce83ddca135677311",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinChatView.swift": "9ea9d80bccecb5e76ed159b024ee4057933e0a5241e6fa6873f9348969f9a597",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinHostSurfaceStyle.swift": "f5658eaf9691a0155d1b03494bb9b4cafc3a00a451bd1aa49b7b3aeff2442692",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMarkdownView.swift": "56bbdf4fa0a1e723911f0c74f72eca6c1cc582bdd091134ba491af6193aa937e",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinSearchField.swift": "2626453fd88a4e18c82fed0ba95d4e6b4379254eeb4842baf7d2c4a5c29f319f",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinSources.swift": "9d168c574f38bcc7386debe19cf4fd9e40e5404c8890884ff8ee0eb5b88caf3b",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinToolActivityHeader.swift": "8f1b19c7d59450c3b62c3bb5b301cfb2bf386e50533231f5aa4ee63056667fd2",
+        "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HostSurfaceDescriptor.swift": "bc9ca63ca64c7508c9b0855ffd6d976027efc50ef4b26fd25edb2436e183cfed",
+        "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4",
+        "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinHostSurfaceStyleTests.swift": "fa2721e47aa488cc4d7adca0eb7a154244d4b33588586b283a23ed8e1a6df692",
+        "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinHostTypographyConsumptionTests.swift": "b5b506925ccc912e02d335605badcc5a03aa163024e0309f40619fe137e68681",
+        "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinPresentationProfileStyleTests.swift": "2609ae7b9862ca752fd5e798cbc33feabc41a7a5aea68240472e42aad89d9a74",
+        "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift": "14e5867688e86df3136973613ad1243c3899dfbb016b52adb48fe5290faa2d66"
+      }
+    },
+    "finalSearchFollowup": {
+      "status": "PASS",
+      "ownerSource": "e914bc376a2d3eb281d2bc2cf182e4794432b839",
+      "productionSource": "8673488c39518118e84f0f63ddba3f249a4efd3a",
+      "integratedSource": "7fbbe95a2094ac4b1a1dd4b1874a071b56cdfb41",
+      "sourceReceipt": {
+        "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/SEARCH-FINAL-SOURCE-e914bc37.json",
+        "sha256": "403722738e2c404f71e62c4faf378953847d929389c6a90f2e515c34022035e1"
+      },
+      "sourceJoin": {
+        "commit": "7fbbe95a2094ac4b1a1dd4b1874a071b56cdfb41",
+        "exactMatchingFiles": {
+          "Docs/SDK/HanlinSharedHostSurfaceV1.md": "e2e8dc2505d689d123d8512668466891bb5e7b0978dd244aa882535057b50317",
+          "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinHostSurfaceStyle.swift": "be556eb8fcb0321f5492dbe7897ed913e2c2b817367dc516c111d10bb889dda7",
+          "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinSearchField.swift": "edf6edef9b62bcdaa23326473880ee31a7f26526fa515b1d56dee73591aab822",
+          "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinHostTypographyConsumptionTests.swift": "d23e8d00f286672aa5a49626871aa595c867d1911a4f0f2c354635edd65d0973"
+        }
+      },
+      "native": {
+        "state": "PASS",
+        "attempt": 12,
+        "sourceSHA": "e914bc376a2d3eb281d2bc2cf182e4794432b839",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "exit": 0,
+        "selectedMethod": "HanlinHostTypographyConsumptionTests/nativeSearchUsesBodyFontWithoutReplacingSearchTextOrView()",
+        "receipt": "NATIVE-RUN12.json",
+        "scope": "Real UIKit public UITextInput unchanged-content composition; no physical keyboard IME or full app/suite rerun"
+      },
+      "runReceipt": {
+        "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/NATIVE-RUN12.json",
+        "sha256": "2c127662cf61b710b3a458cef633321aceb7b763062a8ba7e9a739fa0d2fcc79",
+        "bytes": 2168
+      },
+      "structuredSummary": {
+        "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/attempt12-summary.json",
+        "sha256": "c177dc895eddb267dbc11bb8c1e3677ee8df9e4ed121090702ad8940fef64484",
+        "bytes": 1045
+      },
+      "environmentReceipt": {
+        "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/NATIVE-ENVIRONMENT11.json",
+        "sha256": "d29196075a1af423706774f7cd81dc3def4372f8321a99ba48e87e790460004b",
+        "bytes": 1183
+      },
+      "countingRule": "Existing method extended; adds zero unique declarations and zero unique expanded cases. Not a full suite, full app or physical keyboard/IME rerun. Attempt11 assertion failure retained.",
+      "closedHandoff": {
+        "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/SEARCH-FINAL-HANDOFF.json",
+        "sha256": "d70cefa093e2aa9fa2b1d6bc0d658df951102c277604a31374e479a163a47293"
+      },
+      "closedEvidence": {
+        "state": "FINAL_SEARCH_PROOF_COMPLETE",
+        "sourceSHA": "e914bc376a2d3eb281d2bc2cf182e4794432b839",
+        "productionSHA": "8673488c39518118e84f0f63ddba3f249a4efd3a",
+        "rootExactFourFileJoinSHA": "7fbbe95a2094ac4b1a1dd4b1874a071b56cdfb41",
+        "native": {
+          "scheme": "HostSurfaceNative",
+          "testTarget": "HostSurfaceNativeTests",
+          "test": "HanlinHostTypographyConsumptionTests/nativeSearchUsesBodyFontWithoutReplacingSearchTextOrView()",
+          "passed": 1,
+          "total": 1,
+          "failed": 0,
+          "skipped": 0,
+          "exit": 0,
+          "scope": "Real UIKit, public UITextInput unchanged-content composition; no physical keyboard IME claim; existing52/73 union unchanged"
+        },
+        "packet": {
+          "state": "MIRRORED_SHA_VERIFIED",
+          "at": "2026-12-02T04:18:17.075112+00:00",
+          "sourceSHA": "e914bc376a2d3eb281d2bc2cf182e4794432b839",
+          "productionSHA": "8673488c39518118e84f0f63ddba3f249a4efd3a",
+          "rootExactFourFileJoinSHA": "7fbbe95a2094ac4b1a1dd4b1874a071b56cdfb41",
+          "packet": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/hanlin-presentation-search-e914bc37.zip",
+          "sha256": "53e4dd159ca23b35458b9ff3d3e76e3c6124e82353edeff02f87eaf59e6a4003",
+          "bytes": 547691,
+          "payloadEntriesVerified": 98,
+          "rawEvidence": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37",
+          "archiveState": "FAILED_RETAINED",
+          "archiveReceipt": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/SEARCH-ARCHIVE-PUT.json",
+          "archiveReceiptSHA256": "9140ea6dc1399802a82ff2f877404d1c19b713885d6761014a307eddab4422c9",
+          "archiveFailure": "Drive403 RATE_LIMIT_EXCEEDED; one bounded attempt, no retry, local Mac and Google copies retained",
+          "metadataNote": "Sealed ditto archive preserves original Mac xattrs. Raw extracted files are for inspection; per-file payload hashes and sizes verified. Initial recursive SCP timed out after40s after transferring complete ZIP; partial directory retained separately, sealed ZIP extracted and verified."
+        },
+        "files": {
+          "INDEX.json": {
+            "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/INDEX.json",
+            "sha256": "02b4b9d95e703a95e50f8e4793f6ea23e09eff150b53ec6111da72a94e2ddde8",
+            "bytes": 3081
+          },
+          "MANIFEST.json": {
+            "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/MANIFEST.json",
+            "sha256": "d26b70c7b7a33be8e64039720a7b27e600f896217a0e8e17bfb0c213952e3282",
+            "bytes": 27252
+          },
+          "NATIVE-RUN12.json": {
+            "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/NATIVE-RUN12.json",
+            "sha256": "2c127662cf61b710b3a458cef633321aceb7b763062a8ba7e9a739fa0d2fcc79",
+            "bytes": 2168
+          },
+          "native-attempt12.log": {
+            "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/native-attempt12.log",
+            "sha256": "04d62241e155f82b0eee6aade1480a6216e9f467674edfdf90f1572a884d1293",
+            "bytes": 170999
+          },
+          "attempt12-summary.json": {
+            "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/attempt12-summary.json",
+            "sha256": "c177dc895eddb267dbc11bb8c1e3677ee8df9e4ed121090702ad8940fef64484",
+            "bytes": 1045
+          },
+          "NATIVE-ENVIRONMENT11.json": {
+            "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/NATIVE-ENVIRONMENT11.json",
+            "sha256": "d29196075a1af423706774f7cd81dc3def4372f8321a99ba48e87e790460004b",
+            "bytes": 1183
+          },
+          "SOURCE-VERIFIED12-FINAL.json": {
+            "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/SOURCE-VERIFIED12-FINAL.json",
+            "sha256": "a125dd7a8e4151b9a40dfe0a941882fe3b2baf8eac0439e9e885324cd11d43cd",
+            "bytes": 105237
+          },
+          "SEARCH-FINAL-SOURCE-e914bc37.json": {
+            "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/SEARCH-FINAL-SOURCE-e914bc37.json",
+            "sha256": "403722738e2c404f71e62c4faf378953847d929389c6a90f2e515c34022035e1",
+            "bytes": 2610
+          },
+          "SEARCH-FOLLOWUP-FINAL-e914bc37.patch": {
+            "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/SEARCH-FOLLOWUP-FINAL-e914bc37.patch",
+            "sha256": "92083d1e64ab4299e05cbb8b183a63917b9c6efd3413f2611ee8f1e4f70d7097",
+            "bytes": 12858
+          },
+          "NATIVE-RUN11.json": {
+            "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/NATIVE-RUN11.json",
+            "sha256": "46914e6cccab794324fce37c28946ca5c7885e8b74bd2895b2673effbec57bbd",
+            "bytes": 2087
+          },
+          "native-attempt11.log": {
+            "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/native-attempt11.log",
+            "sha256": "d7b8b465a856347cbf1931b49e243730da0269543cd23f1fa3a61a0aca2f71e3",
+            "bytes": 1751691
+          },
+          "attempt11-summary.json": {
+            "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/attempt11-summary.json",
+            "sha256": "5ae42a27cd9e25054518bdd6a6b19a4733d112071dc1f65378fffc3149bed0da",
+            "bytes": 1648
+          }
+        }
+      },
+      "correctedSourceReceipt": {
+        "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/presentation/search-final-e914bc37/search-followup-e914bc37/SOURCE-VERIFIED12-FINAL.json",
+        "sha256": "a125dd7a8e4151b9a40dfe0a941882fe3b2baf8eac0439e9e885324cd11d43cd",
+        "bytes": 105237
+      },
+      "sourceMetadataNote": "Raw SOURCE-VERIFIED12 retains an inherited outer parent-SHA field. The explicit FINAL receipt corrects that metadata, preserves the original raw receipt and rehashes all575 actual native inputs. Native test source/e914 delta hashes were already correct; no rerun or source change is inferred from the correction.",
+      "archive": {
+        "state": "FAILED_RETAINED",
+        "at": "2026-12-02T04:17:08.903136+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "/Users/m1/.local/bin/archive-object.py",
+          "put",
+          "--category",
+          "evidence",
+          "--subpath",
+          "hanlin-unified-p1-presentation/e914bc376a2d3eb281d2bc2cf182e4794432b839-search",
+          "--source",
+          "/Users/m1/builds/hanlin-unified-p1-presentation-1d0dc93d/hanlin-presentation-search-e914bc37.zip"
+        ],
+        "packetSHA256": "53e4dd159ca23b35458b9ff3d3e76e3c6124e82353edeff02f87eaf59e6a4003",
+        "packetBytes": 547691,
+        "attempts": 1,
+        "localCopiesRetained": true,
+        "finished": "2026-12-02T04:17:12.201146+00:00",
+        "exit": 2,
+        "timedOut": false,
+        "stdout": "search-archive-put.stdout.txt",
+        "stderr": "search-archive-put.stderr.txt",
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "724a4fd874782c3853a94ca2a9d1fafecd19badee6ea63c03d7a408aab499583",
+        "noRetry": true,
+        "error": "Google Drive HTTP403 RATE_LIMIT_EXCEEDED while resolving Development Archive root; remote offload failed, no remote restore attempted."
+      },
+      "publishedattempt12-summary": {
+        "path": "Search-Native12-Summary.json",
+        "sha256": "c177dc895eddb267dbc11bb8c1e3677ee8df9e4ed121090702ad8940fef64484"
+      },
+      "publishedNATIVE-ENVIRONMENT11": {
+        "path": "Native-Toolchain.json",
+        "sha256": "d29196075a1af423706774f7cd81dc3def4372f8321a99ba48e87e790460004b"
+      }
+    }
+  },
+  "application": {
+    "schema": "hanlin.pro01.native-delivery.v1",
+    "created_at": "2026-12-02T04:05:16.899398+00:00",
+    "lane": "/root/history_ui",
+    "native_status": "PASS",
+    "source_pin": "1c4c01d70daed0dbc470c4294e7ee3475a693bbf",
+    "source_workspace_frozen": true,
+    "source_tracked_clean": true,
+    "attempt": 10,
+    "exit": 0,
+    "scheme": "AI_HLY",
+    "unit_target": "AI_HLYTests",
+    "device": {
+      "architecture": "arm64",
+      "deviceId": "C45B04EC-B606-4FF6-9D81-D54F0BC22702",
+      "deviceName": "Hanlin PRO01 Shared History 36d7b502",
+      "modelName": "iPhone SE (3rd generation)",
+      "osBuildNumber": "24B8117",
+      "osVersion": "27.2",
+      "platform": "iOS Simulator"
+    },
+    "test_summary": {
+      "total": 29,
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "pro01_cases": 22,
+      "existing_fixture_cases": 7,
+      "suite_counts": {
+        "HanlinAppHistoryRouteTests": 10,
+        "HanlinLegacyConversationExportTests": 8,
+        "HanlinSharedHistoryInstallationTests": 4,
+        "HanlinCoreAIModelImportStateTests": 7
+      }
+    },
+    "executed_cases": [
+      {
+        "identifier": "HanlinAppHistoryRouteTests/compactRoutesPreserveCanonicalIdentityAndIsolateTheOriginalComposer()",
+        "name": "compactRoutesPreserveCanonicalIdentityAndIsolateTheOriginalComposer()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinAppHistoryRouteTests/bookmarkRestoresWithinTheExactHostAccountAndWorkspace()",
+        "name": "bookmarkRestoresWithinTheExactHostAccountAndWorkspace()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinAppHistoryRouteTests/bookmarkRejectsUnknownVersionOversizeAndUnicodeAlias()",
+        "name": "bookmarkRejectsUnknownVersionOversizeAndUnicodeAlias()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinAppHistoryRouteTests/lateSearchResponseCannotReplaceTheCurrentSearch()",
+        "name": "lateSearchResponseCannotReplaceTheCurrentSearch()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinAppHistoryRouteTests/clearingOrCancellingARequestCannotRepopulateHiddenHistory()",
+        "name": "clearingOrCancellingARequestCannotRepopulateHiddenHistory()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinAppHistoryRouteTests/paginationRetainsScopeRetriesAndUsesTheNewestRevisionOfOneID()",
+        "name": "paginationRetainsScopeRetriesAndUsesTheNewestRevisionOfOneID()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinAppHistoryRouteTests/failedInitialLoadCanRecoverWithoutStaleRows()",
+        "name": "failedInitialLoadCanRecoverWithoutStaleRows()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinAppHistoryRouteTests/openingAndTrustedSourceNavigationNeverCreateMembership()",
+        "name": "openingAndTrustedSourceNavigationNeverCreateMembership()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinAppHistoryRouteTests/unavailableSourcePresentationDoesNotBlockAuthorizedHistory()",
+        "name": "unavailableSourcePresentationDoesNotBlockAuthorizedHistory()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinAppHistoryRouteTests/groupingPreservesStoreOrderForEverySort()",
+        "name": "groupingPreservesStoreOrderForEverySort()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinCoreAIModelImportStateTests/explicitStartRetainsInputsAndRejectsOverlap()",
+        "name": "Only explicit start invokes the original operation, with the original URL and context",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinCoreAIModelImportStateTests/fullProgressStillWaitsForCommit()",
+        "name": "Loader progress at 100 percent does not publish an imported model",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinCoreAIModelImportStateTests/cancellationWaitsForOperationAndRejectsProgress()",
+        "name": "Cancellation joins the suspended operation instead of declaring immediate cleanup",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinCoreAIModelImportStateTests/committedReturnWinsCancellationRace()",
+        "name": "A returned committed row wins a last-moment cancellation request",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinCoreAIModelImportStateTests/retiredCompletionAndOldProgressStayRetired()",
+        "name": "A retired import cannot repopulate a view or overwrite the next request",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinCoreAIModelImportStateTests/failureKeepsOriginalDescriptionAndAllowsRetry()",
+        "name": "The original failure stays visible and a later explicit retry can succeed",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinCoreAIModelImportStateTests/progressIsFiniteBoundedAndSeparateFromSuccess()",
+        "name": "Nonfinite progress is ignored and bounded progress never signals a commit",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinLegacyConversationExportTests/richOriginalRowsPreserveRawBytesIDsTimestampsAndHistoricalChildren()",
+        "name": "richOriginalRowsPreserveRawBytesIDsTimestampsAndHistoricalChildren()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinLegacyConversationExportTests/repeatedImportReadbackAndRollbackKeepTheActualSwiftDataSource()",
+        "name": "repeatedImportReadbackAndRollbackKeepTheActualSwiftDataSource()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinLegacyConversationExportTests/changedSavedSourceConflictsWithoutReplacingImportedHistory()",
+        "name": "changedSavedSourceConflictsWithoutReplacingImportedHistory()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinLegacyConversationExportTests/unsavedDirtyMissingIdentityAndTemporarySourcesAreRejectedWithoutSaving()",
+        "name": "unsavedDirtyMissingIdentityAndTemporarySourcesAreRejectedWithoutSaving()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinLegacyConversationExportTests/countAndByteLimitsIncludeEmptyHistoryAndTheCompleteMigrationEnvelope()",
+        "name": "countAndByteLimitsIncludeEmptyHistoryAndTheCompleteMigrationEnvelope()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinLegacyConversationExportTests/malformedOpaquePayloadsRemainReadableAndRetainExactOriginalBytes()",
+        "name": "malformedOpaquePayloadsRemainReadableAndRetainExactOriginalBytes()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinLegacyConversationExportTests/futureRecordVersionsStayInertButCannotBypassOriginalIdentity()",
+        "name": "futureRecordVersionsStayInertButCannotBypassOriginalIdentity()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinLegacyConversationExportTests/emptyInlineMediaAndNullableMetadataKeepExactInertSource()",
+        "name": "emptyInlineMediaAndNullableMetadataKeepExactInertSource()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinSharedHistoryInstallationTests/invalidationRevokesDatabaseAccessBeforeHidingTheInstallation()",
+        "name": "invalidationRevokesDatabaseAccessBeforeHidingTheInstallation()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinSharedHistoryInstallationTests/installationRejectsAnotherLeaseAndSceneOrAccountScope()",
+        "name": "installationRejectsAnotherLeaseAndSceneOrAccountScope()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinSharedHistoryInstallationTests/releasingAnUnusedInstallationRevokesItsLease()",
+        "name": "releasingAnUnusedInstallationRevokesItsLease()",
+        "result": "Passed"
+      },
+      {
+        "identifier": "HanlinSharedHistoryInstallationTests/inheritedInstallationCannotCrossAnEmbeddedHostScope()",
+        "name": "inheritedInstallationCannotCrossAnEmbeddedHostScope()",
+        "result": "Passed"
+      }
+    ],
+    "final_handoff": {
+      "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/history/native-final-1c4c/native-app-final-handoff.json",
+      "bytes": 21835,
+      "sha256": "90b4c4bca1ba0be22eac2b3e62d860c05e2ecb68e95f5128ab6163beb8586449"
+    },
+    "transfer_receipt": {
+      "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/history/native-final-1c4c/transfer.json",
+      "bytes": 6473,
+      "sha256": "1aae539b9190803c53e2d773a674ed4f982d8aa127a15e51b39449ac300499a9"
+    },
+    "structured_result_summary": {
+      "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/history/native-final-1c4c/native-app-attempt10-xcresult-summary.json",
+      "bytes": 1222,
+      "sha256": "8d1a4ac864feaf98455aea88bb0edc4c7a91e4c3aab5db26c3e50ffae2c693d5"
+    },
+    "actual_test_names": {
+      "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/history/native-final-1c4c/native-app-attempt10-xcresult-tests.json",
+      "bytes": 20053,
+      "sha256": "ba11e08f89c8a0b765dc4bad38c5e5ccb97a5f717519df24a6086bf45746b3f4"
+    },
+    "native_raw_log": {
+      "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/history/native-final-1c4c/native-app-attempt10.log",
+      "bytes": 806200,
+      "sha256": "737e18c6bb2420373145577106ac06a3210e8f294b3adecc2138ec75541f53d1"
+    },
+    "native_run_status": {
+      "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/history/native-final-1c4c/native-app-attempt10-status.json",
+      "bytes": 2251,
+      "sha256": "09a03b96c5b98249eedf4fa5a4e3f26797fe79a6cce27b65f86da28547549a38"
+    },
+    "closed_successful_bundle": {
+      "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/history/native-final-1c4c/native-app-attempt10-1c4c01d.tar.gz",
+      "bytes": 219790,
+      "sha256": "dc5cabe3da12a21e42c8bec4ee0c89b23aa1e88f059dae5aee894d876c14d3b8",
+      "tar_members": 113,
+      "contains_complete_xcresult": true
+    },
+    "earlier_attempts": [
+      {
+        "attempt": "01",
+        "source": "57c9452e6613beb3b510b10bb86ff467f7165757",
+        "exit": 65,
+        "elapsed_seconds": 218.83,
+        "executed_cases": 0,
+        "failure_phase": "package_plugin_validation",
+        "resolution": "Existing headless CI flags restored",
+        "status_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt01-status.json",
+        "status_sha256": "1895132f8a4866c7746b734929a1d84e6e4cb59897e911fc82da4fc2a6d2c59b",
+        "log_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt01.log",
+        "log_sha256": "78414376fb40ee4f9b2a94b4b591f0ac46e1ff7990014d9d789698650f2b717a"
+      },
+      {
+        "attempt": "02",
+        "source": "57c9452e6613beb3b510b10bb86ff467f7165757",
+        "exit": 65,
+        "elapsed_seconds": 39.12,
+        "executed_cases": 0,
+        "failure_phase": "native_library_payload",
+        "resolution": "Absent Libffi archives copied from exact original verified donor",
+        "status_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt02-status.json",
+        "status_sha256": "1c2f14dc7a790714e980e68794bec7fa3b2ce340f460a93cba317971fbe06671",
+        "log_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt02.log",
+        "log_sha256": "728c761f8bd1d7818bcba0298abdc466c65437ab52f684d1874a335ddc369fdf"
+      },
+      {
+        "attempt": "03",
+        "source": "57c9452e6613beb3b510b10bb86ff467f7165757",
+        "exit": 65,
+        "elapsed_seconds": 233.89,
+        "executed_cases": 0,
+        "failure_phase": "production_compile",
+        "resolution": "Swift6 throwing boolean condition fixed in original health source",
+        "status_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt03-status.json",
+        "status_sha256": "0d63519f832e979f4f10bcb162bf1de2f80c22b849b308db559b1807d7b47039",
+        "log_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt03.log",
+        "log_sha256": "b4bfee24dcd98eee091efb184c48c10430cbbfd2212eabc44176ed6d61e6eff4"
+      },
+      {
+        "attempt": "04",
+        "source": "50a8f25138be9b12a34d667f82a1cd1257d728b8",
+        "exit": 65,
+        "elapsed_seconds": 72.33,
+        "executed_cases": 0,
+        "failure_phase": "original_schema_generation",
+        "resolution": "Exact pinned original A2UI producer stage restored",
+        "status_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt04-status.json",
+        "status_sha256": "a90c293974ec562f4da4c58d1391de74a4a8a8fe5c8068be028f2cda16d109a0",
+        "log_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt04.log",
+        "log_sha256": "d9c557f139ef162ce99fb534cffc4c21902f6c57da29909cdeef3e490595ca1c"
+      },
+      {
+        "attempt": "05",
+        "source": "50a8f25138be9b12a34d667f82a1cd1257d728b8",
+        "exit": 65,
+        "elapsed_seconds": 94.54,
+        "executed_cases": 0,
+        "failure_phase": "production_compile",
+        "resolution": "MCP.Method qualified against Objective-C Method collision",
+        "status_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt05-status.json",
+        "status_sha256": "ed5387db33f255c1332108e67afd5323aa181f6345bb29699fe4fea2444e1acb",
+        "log_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt05.log",
+        "log_sha256": "b01d1635a7b9e291ed4db08deb59039c55d313f27b71db616780a8a74a4439bd"
+      },
+      {
+        "attempt": "06",
+        "source": "66d7b7a82b2c9ae2bfdd092c8dcf6f2e6229455e",
+        "exit": 65,
+        "elapsed_seconds": 145.05,
+        "executed_cases": 0,
+        "failure_phase": "original_ui_test_compile",
+        "resolution": "Original screenshot attachment code inlined in synchronous teardown",
+        "status_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt06-status.json",
+        "status_sha256": "15315e61fc2a10cf8e6182315797f22d80a4c89586ce0c7e4ea6f64a991ff0a6",
+        "log_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt06.log",
+        "log_sha256": "77f4006b4c144c843f2dc8008c33bc38ee89b21afabe330905951205bb1b4cf0"
+      },
+      {
+        "attempt": "07",
+        "source": "386701ce3de5f7d3b887cf7b96ea50121d37e9ba",
+        "exit": 65,
+        "elapsed_seconds": 72.48,
+        "executed_cases": 0,
+        "failure_phase": "original_unit_test_compile",
+        "resolution": "Progress callback alias, dynamic Testing.Comment and throwing macro inference fixed",
+        "status_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt07-status.json",
+        "status_sha256": "f3507c9b911583c0b0753698648eb18a21a40a8cc1788d10abd94b01e1ad47ed",
+        "log_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt07.log",
+        "log_sha256": "36af389673d613fc86fc1fd88fd026ab5475285400c00ea4076d39408a6d6708"
+      },
+      {
+        "attempt": "08",
+        "source": "eb4a9c59e306edc49653ee3781cec12f5f126c48",
+        "exit": 65,
+        "elapsed_seconds": 93.24,
+        "executed_cases": 0,
+        "failure_phase": "original_unit_test_compile",
+        "resolution": "Resource argument label and remaining stderr comment corrected",
+        "status_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt08-status.json",
+        "status_sha256": "2145f8b29db4152cd387b1e232700498951c21317f66cb9ae3690fb47936de7b",
+        "log_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt08.log",
+        "log_sha256": "1895b37e1abfddf6d2c76af886412b9b5f3dd0b7590ceb46365b2f63d9e26d27"
+      },
+      {
+        "attempt": "09",
+        "source": "959132f505996f0ae67935aa4758224e3c6be51f",
+        "exit": 65,
+        "elapsed_seconds": 113.6,
+        "executed_cases": 0,
+        "failure_phase": "original_unit_test_compile",
+        "resolution": "Actor-bound SwiftData row retained locally with Void continuation wake-up",
+        "status_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt09-status.json",
+        "status_sha256": "2aae40db94752caafbf456fb11cac326ee2d1a2d7dbb4abdecaeef3246091f08",
+        "log_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/native-app-attempt09.log",
+        "log_sha256": "20876b6c09b64f1c36c5c191108f634a5859f2d71d8922ee35b215d93ff29530"
+      }
+    ],
+    "earlier_archive_lineage": [
+      {
+        "attempts": "01-03",
+        "artifact": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/native-app-attempt01-03-57c9452.tar.gz",
+        "bytes": 1201081,
+        "sha256": "7e8b693b7d4fc753173949669174b6ce9f7a97adde88823ae20a98f3c6c13d8f",
+        "remote": "dev_archive_crypt:evidence/hanlin-ai/pro01/shared-history/2026-12-02/native-app-attempt01-03-57c9452.tar.gz/native-app-attempt01-03-57c9452.tar.gz",
+        "offload": "VERIFIED_OFFLOAD_OK",
+        "restore": "VERIFIED_RESTORE_OK",
+        "restored_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/restored-evidence/native-app-attempt01-03-57c9452.tar.gz",
+        "raw_receipt": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/archive-attempt01-03.log"
+      },
+      {
+        "attempts": "04-05",
+        "artifact": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/native-app-attempt04-05-50a8f25.tar.gz",
+        "bytes": 1104686,
+        "sha256": "cef993fe152b106108e544de703902acec83a235bcc8c8f289a4355a05f5df47",
+        "remote": "dev_archive_crypt:evidence/hanlin-ai/pro01/shared-history/2026-12-02/native-app-attempt04-05-50a8f25.tar.gz/native-app-attempt04-05-50a8f25.tar.gz",
+        "offload": "VERIFIED_OFFLOAD_OK",
+        "restore": "VERIFIED_RESTORE_OK",
+        "restored_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/restored-evidence/native-app-attempt04-05-50a8f25.tar.gz",
+        "raw_receipt": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/archive-attempt04-05-retry01.log"
+      },
+      {
+        "attempts": "06-09",
+        "artifact": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/native-app-attempt06-09-959132f.tar.gz",
+        "bytes": 1185079,
+        "sha256": "663a723dea3a2779a1a679884fda9ad89e64a051f67ed03bcda85ef8e1aec5ab",
+        "remote": "dev_archive_crypt:evidence/hanlin-ai/pro01/shared-history/2026-12-02/native-app-attempt06-09-959132f.tar.gz/native-app-attempt06-09-959132f.tar.gz",
+        "offload": "VERIFIED_OFFLOAD_OK",
+        "restore": "VERIFIED_RESTORE_OK",
+        "restored_path": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/restored-evidence/native-app-attempt06-09-959132f.tar.gz",
+        "raw_receipt": "/Users/m1/builds/hanlin-unified-p1-history-36d7b502/evidence/archive-attempt06-09-retry01.log"
+      }
+    ],
+    "prior_archives_verified_on_google": [
+      {
+        "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/history/native-attempt01-03/native-app-attempt01-03-57c9452.tar.gz",
+        "bytes": 1201081,
+        "sha256": "7e8b693b7d4fc753173949669174b6ce9f7a97adde88823ae20a98f3c6c13d8f"
+      },
+      {
+        "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/history/native-attempt04-05/native-app-attempt04-05-50a8f25.tar.gz",
+        "bytes": 1104686,
+        "sha256": "cef993fe152b106108e544de703902acec83a235bcc8c8f289a4355a05f5df47"
+      },
+      {
+        "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/history/native-final-1c4c/native-app-attempt06-09-959132f.tar.gz",
+        "bytes": 1185079,
+        "sha256": "663a723dea3a2779a1a679884fda9ad89e64a051f67ed03bcda85ef8e1aec5ab"
+      }
+    ],
+    "successful_archive": {
+      "offload": "BLOCKED",
+      "restore": "NOT_RUN",
+      "helper_invocations": 1,
+      "helper_exit": 2,
+      "error": {
+        "provider": "Google Drive",
+        "http_status": 403,
+        "reason": "RATE_LIMIT_EXCEEDED",
+        "quota_metric": "drive.googleapis.com/default",
+        "quota_limit": "defaultPerMinutePerProject",
+        "consumer_project": "202264815644",
+        "stage": "Resolve Development Archive root before upload",
+        "retry_interval_provided_in_helper_output": false
+      },
+      "raw_status": {
+        "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/history/native-final-1c4c/archive-attempt10-status.json",
+        "bytes": 1818,
+        "sha256": "44edd764ceca4e7e314e5137d6a951f93ccc82b2734278abc9510ac085cca26a"
+      },
+      "raw_error": {
+        "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/history/native-final-1c4c/archive-attempt10.log",
+        "bytes": 2195,
+        "sha256": "9cee60252f8546cee2c8cc2f27afb0d861462481fd70c794cecc4b9b1d8de333"
+      },
+      "retry_scheduled": false,
+      "mac_original_retained": true,
+      "google_mirror_verified": true,
+      "credentials_or_configuration_changed": false,
+      "cleanup_performed": false
+    },
+    "boundaries": [
+      "Actual unsigned iOS Simulator original app and test target; physical device and cross-product kill/relaunch are separate PRO-03 gates.",
+      "Trusted production account/workspace/app mapping and durable original-writer fence are product cutover prerequisites.",
+      "This completed app workspace remains frozen at1c4c; later private search-field followups use their owner’s separate focused Native evidence."
+    ],
+    "subsequent_component_change": "Parent-owned search-field IME followup is a separately verified component change after this exact 1c4c app pin; this app workspace is not modified or rerun.",
+    "deliveryIndexReceipt": {
+      "path": "/mnt/development/projects/evidence/hanlin-unified-p1-20261202/history/native-final-1c4c/native-app-delivery-index.json",
+      "sha256": "e11740664c578f909440879383f24427fa0ac531caa2468dc06ba607de97258e"
+    },
+    "publishedStructuredSummary": {
+      "path": "OriginalApp-Native29-Summary.json",
+      "sha256": "8d1a4ac864feaf98455aea88bb0edc4c7a91e4c3aab5db26c3e50ffae2c693d5"
+    },
+    "publishedActualTestTree": {
+      "path": "OriginalApp-Native29-Tests.json",
+      "sha256": "ba11e08f89c8a0b765dc4bad38c5e5ccb97a5f717519df24a6086bf45746b3f4"
+    },
+    "laterCodeDelta": {
+      "source": "7fbbe95a2094ac4b1a1dd4b1874a071b56cdfb41",
+      "paths": [
+        "Docs/SDK/HanlinSharedHostSurfaceV1.md",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinHostSurfaceStyle.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinSearchField.swift",
+        "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinHostTypographyConsumptionTests.swift"
+      ],
+      "scope": "Only search production implementation, style documentation, existing typography test and surface guide. Store/history/exporter/installation and original app tests remain byte-identical to tested1c4c. This is joined scoped evidence, not a final whole-product rerun."
+    },
+    "unchangedSelectedSourceSHA256": {
+      "AI_HLYTests/HanlinAppHistoryRouteTests.swift": "86fc18265e7354db23ffbf8119f0c4395eed2038647ef2f1c3dec448e40acc15",
+      "AI_HLYTests/HanlinLegacyConversationExportTests.swift": "d8fd110eccddaeb757f44ebe719765eac912f5268c02068e66ffdab52aef2674",
+      "AI_HLYTests/HanlinSharedHistoryInstallationTests.swift": "7a43a396fef9cd2c5ae9748bd05ed1a74053fd575808ac877256c597541b618b",
+      "AI_HLYTests/HanlinCoreAIModelImportStateTests.swift": "7c007e257bbb3f7bc9560d41d8768d23d4b759be2a8b7c4bc90f44c54c971283",
+      "AI_HLY/Downstream/SharedConversations/HanlinLegacyConversationExport.swift": "3ee359c4607a4e8367550e6e31d3d0c8b1b8185c1dd41c08974bc8771a76fe72"
+    }
+  },
+  "productAcceptance": "OPEN",
+  "remainingOwners": {
+    "trustedFactoryAndDurableWriterCutover": "original Hanlin P02 Session owner",
+    "finalCompositionPinsPhysicalAcceptanceAndRelease": "PRO-03"
+  },
+  "notExecuted": [
+    "Physical A10 app1-Hanlin-app1 kill/relaunch",
+    "Installed common AppGroup/profile acceptance",
+    "Whole-product A09 accessibility/keyboard/narrow iPad",
+    "Mounted large-history responsiveness",
+    "OS ReduceMotion/ReduceTransparency toggles",
+    "Final consumer-composed regression/signing/TestFlight"
+  ],
+  "sourceIdentityRule": "sourceAtIndex is the last source-code commit. The containing publication adds documentation/receipt files; codeFileSHA256 gives exact final code bytes. Native results remain attributed to their actual separate tested sources.",
+  "integrationHandoff": "https://app.asana.com/0/0/1221080523101007",
+  "releaseAuthority": "PRO-03 only; this topic is a source/evidence handoff, not main integration, installed cross-app acceptance or distribution."
+}

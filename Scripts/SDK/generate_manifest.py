@@ -123,6 +123,8 @@ def target(value, folder, local_products):
     deps=[d for item in value["dependencies"] for d in dependency(item,local_products)]
     if deps: args.append("dependencies: "+array(deps))
     args.append("path: "+quoted(path))
+    if kind == "system" and value.get("pkgConfig"):
+        args.append("pkgConfig: " + quoted(value["pkgConfig"]))
     if value["exclude"]: args.append("exclude: "+array(quoted(x) for x in value["exclude"]))
     if value.get("sources") is not None: args.append("sources: "+array(quoted(x) for x in value["sources"]))
     if value["resources"]:
