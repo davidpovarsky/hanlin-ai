@@ -1,0 +1,50 @@
+{
+  "schema": "pro03.pinkha-contract-publication/1",
+  "publicCommit": "4c78c5933eddef9f37554cec46c91f50ae021003",
+  "publicTree": "0aadcdc5455e80a24f9aadea9b9baebcddf9c46b",
+  "googleCommit": "51e8da74d7571a592756dcc70bbdca82de83a5c2",
+  "googleTree": "0aadcdc5455e80a24f9aadea9b9baebcddf9c46b",
+  "publicBase": "aaade3aa0c28d722c91f4bd89739448de610c204",
+  "googleBase": "2aaed58689048e2725481eb103a2a956af96847d",
+  "baseTree": "6944003f5e71a5e2cf0b592bef2629e553133366",
+  "branch": "codex/chatgpt-wave15-pro03-hanlin-contract-20261202",
+  "repository": "davidpovarsky/anytype-swift",
+  "compareURL": "https://github.com/davidpovarsky/anytype-swift/compare/aaade3aa0c28d722c91f4bd89739448de610c204...4c78c5933eddef9f37554cec46c91f50ae021003",
+  "source": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "finalContractReceiptSHA256": "d8f90b554ab8dfcef54055ad6b846da117ead8537392dbad7183ed8f00ad478a",
+  "files": [
+    {
+      "path": "Tools/Hanlin/application-source.json",
+      "gitBlob": "01a73540cc6664c59f135fa2b1b5720312cf34e1",
+      "sha256": "b0d034255c6685611d9e7ceb42ed4ad0225523a6527e28361b44acb527e3fd33",
+      "mode": "100644"
+    },
+    {
+      "path": "Tools/Hanlin/application_source.py",
+      "gitBlob": "26afa5216809a7ed81c3e0a8b09f0cd734b94ff9",
+      "sha256": "e685913a118e12371bbb928f7c03fd04f66e469aa808ecfb68ef5fd2adaa5878",
+      "mode": "100644"
+    }
+  ],
+  "runtimeAcceptance": false,
+  "pr": {
+    "created": false,
+    "reason": "Existing original pull_request workflows include automatic hosted macos-26 Build & Test. Public branch and exact two-file compare are the review handoff; no uncoordinated new Apple lane is triggered."
+  },
+  "qualification": "Source/profile/identity only; original installation, resolution, app/native and release gates remain separate.",
+  "verifiedAtUTC": "2026-12-02T08:33:44.208152+00:00",
+  "state": "PUBLIC_BRANCH_AND_COMPLETE_TREE_READBACK_VERIFIED",
+  "googleFetchBack": {
+    "exitCode": 0,
+    "args": [
+      "fetch",
+      "--no-tags",
+      "--no-write-fetch-head",
+      "--no-recurse-submodules",
+      "origin",
+      "4c78c5933eddef9f37554cec46c91f50ae021003"
+    ],
+    "sourceHeadUnchanged": true,
+    "workingTreeClean": true
+  }
+}

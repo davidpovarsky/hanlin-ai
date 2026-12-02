@@ -2,9 +2,10 @@
 
 The production and generated-graph freeze in this revision is Google `a0d8f3b4ce558a4b27412710d48b38dde8812753`, tree `9d9b3bc1cde493b20d1c629c6896090c493a4325`. It contains canonical W2 `097b7816`, the original shared executor/remote-consent closure, the corrected original Session drain, MAIN mounting and the complete DEFAULT graph generated from `9018d5dbee4b91debd4665e694b3baf971819a5e`. Later changes in this revision are documentation and immutable evidence only.
 
-[PR26](https://github.com/davidpovarsky/hanlin-ai/pull/26) is the review branch. Its publication receipt and PR description bind the public commit to the exact complete Google tree; public and local commit metadata may differ. The prior public `668fed5e` was the earlier `d2c8f580` tree and does not qualify the later changes by itself.
+[PR26](https://github.com/davidpovarsky/hanlin-ai/pull/26) is the review branch. The coherent producer contract is pinned to public `99cee455f07354153d12e5213e0be68b5bfc37ca`, complete tree `72d1e61ebb884a468171e88eae4ccd8f37fb8e02`, exactly equal to Google `2c865c0c80a3332008ab52ac557f03883ca550ca`. API/ref readback and actual Google fetch verified that identity. Later documentation publication preserves this producer pin and the production/generated freeze above.
 
 The scoped H6 component result is **83 unique methods / 96 cases: 65 fresh methods / 74 cases plus 18 source-qualified reused methods / 22 cases**. The complete original graph passes. The affected original-application gate, real four-app behavior, shared-history activation, production OAuth/ChatGPT, physical iPad, signing and TestFlight retain separate open gates.
+
 ## Exact source composition
 
 | Contribution | Original source and integration |
@@ -59,6 +60,22 @@ The first updater attempt failed before writing because minimal staging omitted 
 [The complete graph packet](evidence/pro03-original-graph-20261202/README.md) includes 21 original payloads, the original 169,586-byte archive `049c6a296ec5f78869bc803dc42c8aea2d5494860c1b75b407845e4275c168fe`, and encrypted offload/fresh-restore evidence for all 22 archive members. It also records 15 existing original simulator-artifact payload hashes, eight URL artifact records and equality of all 17 original bootstrap recipe inputs to the accepted MCP29 source. No replacement binary was manufactured or downloaded.
 
 The previous 706-input / 625-source graph remains historical evidence. **This new gate is graph and provenance validation, not application compilation or execution.**
+
+## Selected consumer profile and published Pinkha contract
+
+The [selected16 and Pinkha packet](evidence/pro03-selected16-and-pinkha-20261202/README.md) contains43 exact original artifacts plus its README/copy manifest. Root verified every copied byte and Git blob before its documentation-only integration. No application/native result is added.
+
+| Boundary | Verified result |
+| --- | --- |
+| Original selected-products generator/check | Exit0 in7.381s and3.123s;16products,87targets,643application Swift sources,22manifest inputs,zero local package edges |
+| Complete application preservation | Entire43,732-byte AI_Hanlin target byte-identical to actual Git DEFAULT, including dependencies/resources/settings; SHA256 `9b41126209723428c076378912c9b2718a4ab5122eb159067a0f666b6fb332ee` |
+| Independent source/profile intake |763Git input records,10locks,26declared identities,22inputs match; acceptance `e104f66918198c5e7b864f979645d06a0f40be5dd511e9012b61c9aa5f53e687` |
+| Existing custody |183,128-byte archive74a46933;11payloads/12members; encrypted put/fresh restore74f423bd verified |
+| Pinkha contract |[Public4c78](https://github.com/davidpovarsky/anytype-swift/commit/4c78c5933eddef9f37554cec46c91f50ae021003) equals Google51e8da74, fulltree `0aadcdc5455e80a24f9aadea9b9baebcddf9c46b`; branch/fetch-back receipt retained |
+
+The two-file contract binds actual public99,16 original products,22/21 input cardinalities and unchanged original bootstrap/HostModel/Session identities. `runtimeAcceptance:false` remains explicit. Original contract functions checked all26 declared identities. This is source/profile qualification, not an original installation or application run. The additional integrity finding below remains a prerequisite to installation acceptance.
+
+Original install.py always emits a nonempty explicit products profile; DEFAULT/null is not an installer mode. Maktabah's actual P2 product set has14 entries including HanlinRichUI, which selected16 does not export. Its own original14 generator/check is required. Notebook can use its existing verified-root seam. The old MCP29 root has reusable original artifacts but is still source1eeee, so it cannot be presented as the public99 source root.
 
 ## Actual original application MCP gate — PASS
 
@@ -136,14 +153,22 @@ The original host-scene/strip/settings glue `db6780fa` and fixture correction `6
 
 Hanlin MAIN's actual `AI_HLY.swift` → `HanlinApplicationScene(context:)` → receiving-window root mounts the original scene/chrome. One retained owner per real window revokes synchronously, joins throwing native retirement, rejects obsolete/reentrant replacements and keeps failed drainage blocking. The default is unavailable setup; local namespaces are never remote identities. MAIN7/9 is authored and included in the pending original-app gate.
 
-The [actual consumer graph audit](evidence/pro03-owner-intake-20261202/consumer-materializer/AUDIT.json) verifies a **single flattened HanlinSDK root** in each real app graph:
+The [actual consumer graph audit](evidence/pro03-owner-intake-20261202/consumer-materializer/AUDIT.json) verifies a **single flattened HanlinSDK root** in its actual P2 consumer snapshots. These intended compositions are distinct from the original frozen execution carriers:
 
-- **Notebook:** actual replacement fix `d05a7099` is independently source-reviewed. Its four new lifecycle cases remain NOT_RUN. The root/factory configuration generation is explicit; old workspace or source completions cannot reactivate the scene.
-- **Maktabah:** the original owner supplied the reserved Composition extension separately. Twenty original Google source controls passed only in their declared scope; they are not a whole Composition/app/native result. The consumer root-retirement successor `d6f73b37` is independently source-reviewed CLEAR; the old reserved Composition and SDK9bc remain unchanged in that consumer delta.
-- **Pinkha:** the sole original consumer writer owns concrete authenticated external-read factory, account/window ownership and checked replacement. The actual root must pass that factory instead of the previous default `nil`. Its two-file existing `application-v1` materializer contract is separately being advanced to the coherent original graph, 22 exact inputs/21 package manifests and required bridge/Torah products, preserving source/bootstrap/API/native guards.
+- **Notebook:** source replacementd05a7099 is independently reviewed; its four new lifecycle methods remain NOT_RUN. Actual integration takes one root through NOTEBOOK_HANLIN_SDK_ROOT, otherwise NOTEBOOK_UNIFIED_DOCUMENTS_ROOT/Dependencies/Hanlin. Its six production/test products exist in the coherent producer. Root-path presence alone is not an immutable identity or installation receipt. Explicit configuration generation continues to fence old workspace/source completions.
+- **Maktabah:** root-retirement successord6f73b37 is independently source-reviewed CLEAR; three new controls remain NOT_RUN. The P2 aggregate541e has14 Hanlin products, including HanlinRichUI, from one Vendor/HanlinSDK root. Original future carrierd2a67f still has the historical four nested roots/10product edges and9bc gitlink; it already contains the accepted368,419-byte reserved Compositionc5a21167. Root allocated one writer for an additive full-application source contract/preparer from this original future carrier. Historical9bc/9565 contracts/equality, reserved Composition, gitlinks and locks remain untouched. Final P2 composition,14profile, original provider/App admission and actual exported API/native checks remain separate. Earlier20 Google Composition source controls are only their declared source scope.
+- **Pinkha:** the [892e649d review](evidence/pro03-selected16-and-pinkha-20261202/pinkha-owner/REVIEW.json) covers actual AppCoordinator/Home/SpaceHub/native-window construction, original read router and retained account/configuration drainage. Eleven methods remain NOT_RUN. The later foreground/onAppear gap in P2 story1221085280535833 remains open: unchanged-source return to active must invoke original setAvailability(.visible) with stale-resume fencing. The same original consumer writer owns that successor. Separate source contract4c78 and selected16 proof do not establish lifecycle, installation or runtime acceptance.
 - **All consumers:** a coherent source pin and a visible root do not establish actual authentication, original native consent, account changes, multiwindow behavior, installed corpus or four-app acceptance. No second nested Hanlin package identity is introduced.
 
 For Pinkha, the typed configuration's gateway is the HTTPS origin; its exact OAuth resource is that origin plus `/mcp`. A real issuer subject must be verified and linked to the current native account. The current original account witness, process-owned credential slot and original OAuth client are shared appropriately, while each actual external connection receives a fresh original Host/Session after checked predecessor retirement. No production issuer/verifier/account mapping has been validated yet; absent configuration remains unavailable.
+
+### Installation-integrity successor
+
+Further exact read-only review of the [original installer at99](https://github.com/davidpovarsky/hanlin-ai/blob/99cee455f07354153d12e5213e0be68b5bfc37ca/Scripts/SDK/install.py) and [Pinkha4c78 helper](https://github.com/davidpovarsky/anytype-swift/blob/4c78c5933eddef9f37554cec46c91f50ae021003/Tools/Hanlin/application_source.py) found mutable-receipt acceptance gaps. Generated hashes are checked against the receipt; native verification is conditional on its managed-target list. Observed inventory alone does not independently prove every selected tracked body/mode and required-file coverage against immutable HEAD. No exploit or installation was executed.
+
+[Owner discussion1221086182100096](https://app.asana.com/0/0/1221075583825090) records the new prerequisite. One writer owns the bounded Pinkha integrity successor; another owns the Maktabah explicit route. Required bindings are the actual qualified generated outputs, independently derived selected-source/binary/managed-native closure and selected tracked-body/mode equality, including omitted files and index concealment. Only exact original generated/native-managed exceptions may use their genuine validators. The original installers/runtime/historical contracts are retained.
+
+The closed selected16 packet did not retain a root swift package dump-package description. Its original generator/check PASS is unaffected. The sole native executor is assigned a bounded genuine description capture and separate14 generator/check/description, using the original pure source-path/native helpers. No description is synthesized by parsing Swift; no installation, resolver, app/native test or artifact preparation is authorized by this graph-only step. Pending outputs cannot qualify either materializer.
 
 ## Four shared-history source obligations remain open
 
@@ -157,6 +182,12 @@ The original shared store, history installation seam, export/import verification
 | Durable old-writer fence and cutover | Export/import verification does not itself stop writers. Admission stop, all-writer drain, clean save, durable fence, verified import/readback, writer switch and crash/recovery behavior must be connected before publishing migrated UUIDs. Process-local leases are insufficient. |
 
 The existing P1/original SDK/cutover owners have received explicit path/allocation requests. No duplicate source writer was started in those paths. [Exact source obligations](evidence/pro03-owner-intake-20261202/shared-history/REQUIREMENTS.json), SHA-256 `9ad75bca153f1ddd2a8c1ad4bd2159680f3e7a359b81eaf007a24c13e2f199f1`.
+
+## Native resource admission
+
+Exactly24 obsolete compiler/index leaves were retired under existing locks, with protected source/Products/binaries/pins/evidence unchanged. The08:28 observed shared-volume free-space change was18,313,441,280→21,093,994,496bytes; it is not exclusive APFS reclaim or a current admission figure. The13-payload/14-member archive has encrypted offload and fresh restore. [Original queue handback1221086117342931](https://app.asana.com/0/0/1221082216929607) records audit `eca3be08`, archive `12ec4c40`, restore `52f7e5cb` and closure `adb6d141`.
+
+The isolated11GiB forecast remains recorded. Same-absolute-path MCP29 analysis yields a distinct8GiB execution forecast from affected Products/intermediates, reinstall, temporary/index and evidence allowances. Unique old Products require verified preservation/fresh restore before overwrite. Shared10GiB margin stays unchanged; every new phase needs fresh actual process/reservation/capacity admission. No affected-app job was launched by cleanup or planning.
 
 ## Production and release admission
 
