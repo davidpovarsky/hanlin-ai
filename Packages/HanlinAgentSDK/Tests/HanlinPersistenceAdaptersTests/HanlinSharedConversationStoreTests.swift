@@ -88,13 +88,13 @@ struct HanlinSharedConversationStoreTests {
         #expect(try await f.store.messages(id, after: nil, limit: 20).messages == source.messages + [fresh])
     }
 
-    @Test func accountWorkspaceSpaceAndByteExactIdentityAreIsolated() async throws {
+    @Test func accountWorkspaceAndByteExactIdentityAreIsolated() async throws {
         let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
         let f = try fixture(path, account: "é"), id = UUID()
         _ = try await f.store.createConversation(id: id, title: "private account data", createdAt: .now)
         for other in [
             try fixture(path, account: "e\u{301}"), try fixture(path, account: "other"),
-            try fixture(path, account: "é", workspace: "other"), try fixture(path, account: "é", space: "other")
+            try fixture(path, account: "é", workspace: "other")
         ] {
             #expect(try await other.store.conversation(id) == nil)
             #expect(try await other.store.history(.init()).conversations.isEmpty)
@@ -128,10 +128,15 @@ struct HanlinSharedConversationStoreTests {
         let read = try #require(await hanlin.store.conversation(id))
         #expect(read.origin == origin.namespace && read.memberships.count == 1 && read.revision == 0)
         #expect(try await hanlin.store.history(.init(memberApp: "hanlin")).conversations.isEmpty)
+        let freshSpace = try fixture(path, app: "hanlin", space: "fresh-scene-space")
+        #expect(try await freshSpace.store.conversation(id)?.conversationID == id)
+        #expect(try await freshSpace.store.conversation(id)?.memberships.count == 1)
         let operation = UUID()
         let continued = try await hanlin.store.continueConversation(id, replacing: 0, operationID: operation)
         #expect(continued.conversationID == id && continued.origin == origin.namespace && continued.revision == 1)
         #expect(continued.memberships.count == 2)
+        let sameHost = try await freshSpace.store.continueConversation(id, replacing: continued.revision, operationID: UUID())
+        #expect(sameHost.memberships.count == 2 && sameHost.revision == continued.revision)
         #expect(try await hanlin.store.continueConversation(id, replacing: 0, operationID: operation) == continued)
         let reloaded = try fixture(path, app: "hanlin")
         #expect(try await reloaded.store.history(.init(memberApp: "hanlin")).conversations.map(\.id) == [id])
@@ -217,6 +222,10 @@ struct HanlinSharedConversationStoreTests {
         try await origin.store.revokeMembership(id, namespace: hanlin.namespace, replacing: 2)
         await expectError(.denied) { _ = try await hanlin.store.conversation(id) }
         await expectError(.denied) { _ = try await hanlin.store.continueConversation(id, replacing: 3, operationID: UUID()) }
+        let changedSpace = try fixture(path, app: "hanlin", space: "cannot-bypass-revocation")
+        await expectError(.denied) { _ = try await changedSpace.store.conversation(id) }
+        await expectError(.denied) { _ = try await changedSpace.store.continueConversation(id, replacing: 3, operationID: UUID()) }
+        #expect(try await changedSpace.store.history(.init()).conversations.isEmpty)
         #expect(try await hanlin.store.history(.init(originApp: "otzaria")).conversations.isEmpty)
         let operation = UUID()
         try await origin.store.deleteConversation(id, replacing: 3, operationID: operation)

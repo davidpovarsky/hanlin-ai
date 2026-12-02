@@ -9,7 +9,10 @@ extension HanlinSQLiteConversationStore {
         [namespace.app, namespace.account, namespace.workspace, namespace.space].map(component).joined(separator: ".")
     }
     static func scope(_ namespace: HanlinConversationNamespace) -> String {
-        [namespace.account, namespace.workspace, namespace.space].map(component).joined(separator: ".")
+        [namespace.account, namespace.workspace].map(component).joined(separator: ".")
+    }
+    static func hostKey(_ namespace: HanlinConversationNamespace) -> String {
+        [namespace.app, namespace.account, namespace.workspace].map(component).joined(separator: ".")
     }
     static func digest(_ data: Data) -> String { SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() }
     static func encode<Value: Encodable>(_ value: Value) throws -> Data {
@@ -49,7 +52,7 @@ extension HanlinSQLiteConversationStore {
             case -1: state = .revoked; default: throw HanlinHostError.invalidRecord }
             return .init(namespace: namespace, joinedAt: Date(timeIntervalSince1970: try row[1].number), state: state)
         }
-        guard !memberships.contains(where: { $0.namespace == context.namespace && $0.state == .revoked }) else {
+        guard !memberships.contains(where: { $0.matchesHost(context.namespace) && $0.state == .revoked }) else {
             throw HanlinHostError.denied
         }
         let origin = try JSONDecoder().decode(HanlinConversationNamespace.self, from: row[0].data)
@@ -75,7 +78,7 @@ extension HanlinSQLiteConversationStore {
     func setMembership(_ id: UUID, namespace: HanlinConversationNamespace, joinedAt: Date,
                        state: HanlinSharedConversationMembership.State) throws {
         guard Self.scope(namespace) == scopeKey else { throw HanlinHostError.invalidContext }
-        let key = Self.key(namespace), data = try Self.encode(namespace)
+        let key = Self.hostKey(namespace), data = try Self.encode(namespace)
         let old = try database.rows("SELECT state FROM memberships WHERE conversation_id=? AND namespace_key=?",
             [.text(Self.id(id)), .text(key)]).first
         if old == nil { try reserveBytes(Int64(data.count + 256)) }
@@ -100,14 +103,14 @@ extension HanlinSQLiteConversationStore {
         try database.execute("UPDATE scope_usage SET used_bytes=? WHERE scope_key=?", [.integer(next), .text(scopeKey)])
     }
     func operationFingerprint(_ kind: String, revision: UInt64) throws -> String {
-        kind + ":" + Self.digest(try Self.encode([namespaceKey, String(revision)]))
+        kind + ":" + Self.digest(try Self.encode([membershipKey, String(revision)]))
     }
     func replay(_ id: UUID, operationID: UUID, fingerprint: String, allowTombstone: Bool = false) throws -> Bool {
         guard let conversation = try database.rows("SELECT scope_key,tombstone FROM conversations WHERE id=?",
             [.text(Self.id(id))]).first else { return false }
         guard try conversation[0].string == scopeKey else { throw HanlinHostError.denied }
         if let member = try database.rows("SELECT state FROM memberships WHERE conversation_id=? AND namespace_key=?",
-            [.text(Self.id(id)), .text(namespaceKey)]).first, try member[0].int == -1 { throw HanlinHostError.denied }
+            [.text(Self.id(id)), .text(membershipKey)]).first, try member[0].int == -1 { throw HanlinHostError.denied }
         guard try allowTombstone || conversation[1].int == 0 else { throw HanlinHostError.invalidRecord }
         guard let row = try database.rows("SELECT fingerprint FROM operations WHERE conversation_id=? AND operation_id=?",
             [.text(Self.id(id)), .text(Self.id(operationID))]).first else { return false }

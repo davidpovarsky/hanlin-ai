@@ -35,6 +35,12 @@ public struct HanlinSharedConversationMembership: Codable, Hashable, Sendable {
     public let joinedAt: Date
     public let state: State
     public var isActive: Bool { state == .active }
+    /// Membership belongs to a host/account/workspace, independently of execution Space/scene.
+    public func matchesHost(_ other: HanlinConversationNamespace) -> Bool {
+        namespace.app.utf8.elementsEqual(other.app.utf8) &&
+        namespace.account.utf8.elementsEqual(other.account.utf8) &&
+        namespace.workspace.utf8.elementsEqual(other.workspace.utf8)
+    }
     public init(namespace: HanlinConversationNamespace, joinedAt: Date, state: State = .active) {
         self.namespace = namespace; self.joinedAt = joinedAt; self.state = state
     }

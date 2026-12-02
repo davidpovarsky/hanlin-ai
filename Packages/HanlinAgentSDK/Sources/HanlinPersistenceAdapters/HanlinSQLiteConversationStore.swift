@@ -11,6 +11,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
     let limits: HanlinSharedConversationLimits
     let scopeKey: String
     let namespaceKey: String
+    let membershipKey: String
     typealias SQLValue = HanlinSharedSQLiteConnection.Value
 
     public init(directory: URL, access: HanlinSharedConversationAccess,
@@ -19,6 +20,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
         self.context = access.context; self.access = access; self.limits = limits
         self.scopeKey = Self.scope(access.context.namespace)
         self.namespaceKey = Self.key(access.context.namespace)
+        self.membershipKey = Self.hostKey(access.context.namespace)
         self.database = try access.withAccess { try HanlinSharedSQLiteConnection(directory: directory) }
     }
 
@@ -49,7 +51,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
                       [query.originApp, query.memberApp].compactMap({ $0 }).allSatisfy({ !$0.isEmpty && $0.utf8.count <= 128 }) else {
                     throw HanlinHostError.invalidArguments
                 }
-                let binding = HistoryBinding(scope: scopeKey, namespace: namespaceKey,
+                let binding = HistoryBinding(scope: scopeKey, namespace: membershipKey,
                     origin: query.originApp, member: query.memberApp, search: query.search, sort: query.sort)
                 let fingerprint = Self.digest(try Self.encode(binding))
                 var sql = """
@@ -58,7 +60,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
                     (SELECT 1 FROM memberships denied WHERE denied.conversation_id=c.id
                       AND denied.namespace_key=? AND denied.state=-1)
                     """
-                var values: [SQLValue] = [.text(scopeKey), .text(namespaceKey)]
+                var values: [SQLValue] = [.text(scopeKey), .text(membershipKey)]
                 if let app = query.originApp { sql += " AND c.origin_app=?"; values.append(.text(Self.component(app))) }
                 if let app = query.memberApp {
                     sql += " AND EXISTS(SELECT 1 FROM memberships m WHERE m.conversation_id=c.id AND m.app_key=? AND m.state=1)"
@@ -138,7 +140,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
                 let fingerprint = try operationFingerprint("continue", revision: revision)
                 if try replay(id, operationID: operationID, fingerprint: fingerprint) { return try requireSummary(id) }
                 let old = try requireSummary(id, revision: revision)
-                if !old.memberships.contains(where: { $0.namespace == context.namespace && $0.isActive }) {
+                if !old.memberships.contains(where: { $0.matchesHost(context.namespace) && $0.isActive }) {
                     try setMembership(id, namespace: context.namespace, joinedAt: .now, state: .active)
                     try advance(old)
                 }
@@ -159,8 +161,8 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
             try database.transaction(write: true) {
                 if try replay(id, operationID: operationID, fingerprint: fingerprint) { return try requireSummary(id) }
                 let old = try requireSummary(id, revision: revision)
-                guard messages.allSatisfy({ $0.namespace == context.namespace }) else { throw HanlinHostError.invalidContext }
-                let member = old.memberships.first { $0.namespace == context.namespace }
+                guard messages.allSatisfy({ $0.matchesHost(context.namespace) }) else { throw HanlinHostError.invalidContext }
+                let member = old.memberships.first { $0.matchesHost(context.namespace) }
                 guard member?.state != .revoked else { throw HanlinHostError.denied }
                 if member?.isActive != true {
                     guard joinMembership, messages.contains(where: { $0.role == .user }) else { throw HanlinHostError.denied }
@@ -182,7 +184,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
                 let fingerprint = try operationFingerprint("removeMembership", revision: revision)
                 if try replay(id, operationID: operationID, fingerprint: fingerprint) { return try requireSummary(id) }
                 let old = try requireSummary(id, revision: revision)
-                if let member = old.memberships.first(where: { $0.namespace == context.namespace }), member.isActive {
+                if let member = old.memberships.first(where: { $0.matchesHost(context.namespace) }), member.isActive {
                     try setMembership(id, namespace: context.namespace, joinedAt: member.joinedAt, state: .removed)
                     try advance(old)
                 }
@@ -198,8 +200,8 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
         try access.withAccess {
             try database.transaction(write: true) {
                 let old = try requireSummary(id, revision: revision)
-                guard old.origin == context.namespace, Self.scope(namespace) == scopeKey,
-                      namespace != old.origin else { throw HanlinHostError.denied }
+                guard Self.hostKey(old.origin) == membershipKey, Self.scope(namespace) == scopeKey,
+                      Self.hostKey(namespace) != Self.hostKey(old.origin) else { throw HanlinHostError.denied }
                 try setMembership(id, namespace: namespace, joinedAt: .now, state: .revoked)
                 try advance(old)
             }
@@ -212,7 +214,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
                 let fingerprint = try operationFingerprint("delete", revision: revision)
                 if try replay(id, operationID: operationID, fingerprint: fingerprint, allowTombstone: true) { return }
                 let old = try requireSummary(id, revision: revision)
-                guard old.memberships.contains(where: { $0.namespace == context.namespace && $0.isActive }) else {
+                guard old.memberships.contains(where: { $0.matchesHost(context.namespace) && $0.isActive }) else {
                     throw HanlinHostError.denied
                 }
                 try advance(old)
@@ -266,7 +268,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
         try access.withAccess {
             try database.transaction(write: true) {
                 let old = try requireSummary(record.conversationID)
-                guard old.memberships.contains(where: { $0.namespace == context.namespace && $0.isActive }) else {
+                guard old.memberships.contains(where: { $0.matchesHost(context.namespace) && $0.isActive }) else {
                     throw HanlinHostError.denied
                 }
                 let rows = try database.rows("""
@@ -300,7 +302,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
         try access.withAccess {
             try database.transaction(write: true) {
                 let old = try requireSummary(id)
-                guard old.memberships.contains(where: { $0.namespace == context.namespace && $0.isActive }),
+                guard old.memberships.contains(where: { $0.matchesHost(context.namespace) && $0.isActive }),
                       let record = try executionRecord(id, namespace: context.namespace),
                       record.revision == revision else { throw HanlinHostError.storeConflict }
                 // Retain immutable historical bytes for referenced message display/recovery.
