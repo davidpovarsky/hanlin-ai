@@ -1,0 +1,321 @@
+{
+  "atUTC": "2026-12-02T10:06:55.156824+00:00",
+  "baseCommit": "9dfc357e446bf1df39c9b6006d0272aff568f852",
+  "changesRestrictedToAllocatedDirectory": true,
+  "copiedPayloadGitBlobsVerified": 70,
+  "copiedSourceSnapshots": "Inert immutable evidence; final test snapshot uses .py.txt; no test/source execution",
+  "copyCount": 70,
+  "copyManifestSHA256": "64627146976d41cb1e53fa3ec701d91fe108f5fb2e9e6d08fb71a492c579ab61",
+  "credentialPatternScan": {
+    "potentialMatches": 0,
+    "rules": [
+      "private_key",
+      "github_token",
+      "openai_token",
+      "credential_url",
+      "bearer_header",
+      "aws_access_key",
+      "google_oauth",
+      "jwt_value"
+    ],
+    "scope": "Bounded high-confidence credential/private-key patterns over all original decoded copy bytes; no claim of universal secret detection",
+    "valuesPrinted": false
+  },
+  "decision": "CLEAR_BOUNDED_DOCUMENTATION_PUBLICATION",
+  "exactCopiedBytes": "PASS",
+  "gzipDecompressionEquality": "PASS",
+  "installerNativeOriginalApplicationAdmission": "NOT_RUN",
+  "intentionalEncodedCopy": "pinkha/source-controls/run04-widget-type-red/stderr.log.gz",
+  "maktabahFinalCoverage": "31 verified reused actual passes + 1 actual corrected pass; no new all32 final-suite claim",
+  "originalFailuresPreserved": true,
+  "ownedDirectory": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202",
+  "pushOrPRPerformed": false,
+  "relativeLinks": {
+    "count": 46,
+    "entries": [
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/COPY-MANIFEST.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "COPY-MANIFEST.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run04-widget-type-red/stderr.log.gz",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "pinkha/source-controls/run04-widget-type-red/stderr.log.gz",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/PUBLICATION-REVIEW.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "PUBLICATION-REVIEW.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run01/RESULT.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "pinkha/source-controls/run01/RESULT.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run02-precheck-red/RESULT.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "pinkha/source-controls/run02-precheck-red/RESULT.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run03-qualified16/RESULT.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "pinkha/source-controls/run03-qualified16/RESULT.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run04-widget-type-red/RESULT.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "pinkha/source-controls/run04-widget-type-red/RESULT.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run05-independent-widget/RESULT.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "pinkha/source-controls/run05-independent-widget/RESULT.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run05-independent-widget/stderr.log",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "pinkha/source-controls/run05-independent-widget/stderr.log",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/SOURCE-FREEZE-QUALIFIED.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "pinkha/SOURCE-FREEZE-QUALIFIED.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/gateway-8e29/REVIEW.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "pinkha/gateway-8e29/REVIEW.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/ROOT-REVIEW-8e29.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "pinkha/ROOT-REVIEW-8e29.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/published-4c78c593/GAPS.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "pinkha/published-4c78c593/GAPS.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/SOURCE-FREEZE-PENDING.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "pinkha/SOURCE-FREEZE-PENDING.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/gateway-0e13/REVIEW.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "pinkha/gateway-0e13/REVIEW.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/PUBLICATION-cead433a.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "pinkha/PUBLICATION-cead433a.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/ACCEPTED-CONTROLS.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/ACCEPTED-CONTROLS.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt06/RESULT.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/attempt06/RESULT.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt06/stderr.log",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/attempt06/stderr.log",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt07-corrected-method/RESULT.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/attempt07-corrected-method/RESULT.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt07-corrected-method/stderr.log",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/attempt07-corrected-method/stderr.log",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/FIXTURE-CORRECTION-REUSE.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/FIXTURE-CORRECTION-REUSE.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt06/source-test-file.py",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/attempt06/source-test-file.py",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/source-identities/test_hanlin_application_source-7989703c.py.txt",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/source-identities/test_hanlin_application_source-7989703c.py.txt",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt05-red/RESULT.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/attempt05-red/RESULT.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt05-red/stderr.log",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/attempt05-red/stderr.log",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt01/RESULT.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/attempt01/RESULT.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt02/RESULT.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/attempt02/RESULT.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt03/RESULT.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/attempt03/RESULT.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt04/RESULT.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/attempt04/RESULT.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/FROZEN-SOURCE-FINAL.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/FROZEN-SOURCE-FINAL.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/independent-review/REVIEW.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/independent-review/REVIEW.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/independent-review/SEAL.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/independent-review/SEAL.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/ROOT-REVIEW-7989703c.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/ROOT-REVIEW-7989703c.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/SOURCE-PRESERVATION.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/SOURCE-PRESERVATION.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/PUBLICATION-77ca8816.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/PUBLICATION-77ca8816.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/WORKFLOW-EVENT-ASSESSMENT.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/WORKFLOW-EVENT-ASSESSMENT.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/WORKFLOW-EVENT-SCOPE-d2.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "maktabah/WORKFLOW-EVENT-SCOPE-d2.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/README.md",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "../pro03-consumer-profiles-20261202/README.md",
+        "verifiedIn": "base Git tree"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/evidence-run03/selected16-binding.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "../pro03-consumer-profiles-20261202/original-descriptions/evidence-run03/selected16-binding.json",
+        "verifiedIn": "base Git tree"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/evidence-run03/selected14-binding.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "../pro03-consumer-profiles-20261202/original-descriptions/evidence-run03/selected14-binding.json",
+        "verifiedIn": "base Git tree"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-widget-archive/ORIGINAL-WIDGET-ARCHIVE-QUALIFICATION.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "../pro03-consumer-profiles-20261202/original-widget-archive/ORIGINAL-WIDGET-ARCHIVE-QUALIFICATION.json",
+        "verifiedIn": "base Git tree"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-widget-archive/HanlinExpoWidgetRuntimeSupport.zip",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "../pro03-consumer-profiles-20261202/original-widget-archive/HanlinExpoWidgetRuntimeSupport.zip",
+        "verifiedIn": "base Git tree"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/archive-retry02-closure/terminal-proof/CLOSURE.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "target": "../pro03-consumer-profiles-20261202/archive-retry02-closure/terminal-proof/CLOSURE.json",
+        "verifiedIn": "base Git tree"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/independent-review/REVIEW.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/independent-review/README.md",
+        "target": "REVIEW.json",
+        "verifiedIn": "packet index"
+      },
+      {
+        "resolvedGitPath": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/published-4c78c593/GAPS.json",
+        "source": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/published-4c78c593/README.md",
+        "target": "GAPS.json",
+        "verifiedIn": "packet index"
+      }
+    ],
+    "status": "PASS"
+  },
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "sourceBytesChecked": 248787,
+  "sourceOrTestChanges": false,
+  "stagedDiffCheck": "PASS",
+  "testCommandsExecuted": false
+}

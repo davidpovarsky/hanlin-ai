@@ -1,5 +1,7 @@
 # PRO-03 — Verified program intake (2026-12-02)
 
+This is the retained historical P1/P2 intake. For the later H6 closure, original DEFAULT/selected16/selected14 graph qualification, current consumer contracts/composition and open release gates, use the [current integration checkpoint](evidence/pro03-integration-checkpoint-20261202/README.md) and [acceptance ledger](PRO-03-ACCEPTANCE.md). Its historical method counts are not additive whole-product acceptance.
+
 This ledger records source-specific native results independently checked against original raw logs, structured receipts, Git objects and input hashes. It supersedes the earlier pending P1 app/search and P2 reader statements. Reusing an unchanged result does not turn it into a run of the final combined tree.
 
 ## PRO-01: shared history, persistence and presentation
@@ -81,6 +83,8 @@ The reader phase used Swift6.4 arm64 macOS27, one job, exit0 and39.236457708seco
 Use the original HanlinTorahToolContributor/registry through the existing Host/Dispatcher. An atomic native quote plus source-association receipt requires actual original editor/storage support; a draft or void UI callback is insufficient. The original binary provenance and current installed shared corpus/search are separate gates. P2 archive quota failures retain their actual failed/retained status.
 
 ## Changed-path native impact and ownership
+
+The87/100 count below is the earlier source-impact inventory. The later source-qualified H6 result is83/96 and the current affected original-app selection is57/110 NOT_RUN, with separate Skill3/5 still awaiting original-owner coordination; their exact boundaries are recorded in the current checkpoint.
 
 The H6 integration changes original Session/Dispatcher/engine execution paths. Exact selectors and source fingerprints identify25 new methods/31 declared cases plus38 affected original methods/44 cases,17 bridge methods/18 cases and7 P2 dispatcher methods/7 cases: **87 methods/100 declared cases require native qualification** at that frozen source. The other37 bridge methods and six direct P2 contributor/schema paths retain their earlier scoped evidence. Later source additions need their own incremental impact assessment.
 

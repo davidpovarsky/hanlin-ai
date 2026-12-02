@@ -1,0 +1,19 @@
+test_hidden_original_app_intents_generator_is_rejected_before_any_delegate (test_application_source_integrity.ApplicationSourceIntegrityTests.test_hidden_original_app_intents_generator_is_rejected_before_any_delegate) ... FAIL
+
+======================================================================
+FAIL: test_hidden_original_app_intents_generator_is_rejected_before_any_delegate (test_application_source_integrity.ApplicationSourceIntegrityTests.test_hidden_original_app_intents_generator_is_rejected_before_any_delegate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/agent-workspaces/pinkha-pro03-hanlin-integrity-20261202/Tools/Hanlin/test_application_source_integrity.py", line 355, in test_hidden_original_app_intents_generator_is_rejected_before_any_delegate
+    self.denied(before_delegate=True)
+  File "/mnt/development/projects/agent-workspaces/pinkha-pro03-hanlin-integrity-20261202/Tools/Hanlin/test_application_source_integrity.py", line 177, in denied
+    delegate.assert_not_called()
+  File "/usr/lib/python3.12/unittest/mock.py", line 905, in assert_not_called
+    raise AssertionError(msg)
+AssertionError: Expected 'invoke_original' to not have been called. Called 1 times.
+Calls: [call(PosixPath('unused-fixture-installer'), PosixPath('/tmp/pinkha-source-integrity-control-ctdiewk9'), PosixPath('unused-fixture-lock'), None, check=True)].
+
+----------------------------------------------------------------------
+Ran 1 test in 0.742s
+
+FAILED (failures=1)

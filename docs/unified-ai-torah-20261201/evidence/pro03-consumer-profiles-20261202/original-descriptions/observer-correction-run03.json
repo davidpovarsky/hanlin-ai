@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-02T09:13:47.346066+00:00",
+  "priorResultSHA256": "caa2aa26b75fc05649c049958df6aa3e82c1ed60a0070057899fce69261ffbfa",
+  "priorPIDs": [
+    35489,
+    35507,
+    35513
+  ],
+  "allAbsent": true,
+  "directOwnedParentChild": {
+    "parent": 35507,
+    "child": 35513
+  },
+  "correction": "Join current ancestry and recorded PID start identities, including SwiftPM separate child groups. Margins/cap/source/commands unchanged; preserve failed attempt.",
+  "nativeTargetBuildOrTests": 0
+}

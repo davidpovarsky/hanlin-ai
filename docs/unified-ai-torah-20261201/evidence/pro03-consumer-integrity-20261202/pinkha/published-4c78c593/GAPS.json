@@ -1,0 +1,106 @@
+{
+  "schema": "pro03.published-pinkha-integrity-source-review/1",
+  "recordedAtUTC": "2026-12-02T08:55:34.710357+00:00",
+  "reviewer": "/root/requirements",
+  "scope": "Read-only source proof of existing acceptance guard gaps; no exploit, fixture, installer, materializer, generator, resolver or native execution",
+  "source": {
+    "repository": "davidpovarsky/anytype-swift",
+    "publicCommit": "4c78c5933eddef9f37554cec46c91f50ae021003",
+    "localEquivalent": "51e8da74d7571a592756dcc70bbdca82de83a5c2",
+    "tree": "0aadcdc5455e80a24f9aadea9b9baebcddf9c46b",
+    "files": {
+      "Tools/Hanlin/application_source.py": {
+        "bytes": 16705,
+        "sha256": "e685913a118e12371bbb928f7c03fd04f66e469aa808ecfb68ef5fd2adaa5878"
+      },
+      "Tools/Hanlin/application-source.json": {
+        "bytes": 5047,
+        "sha256": "b0d034255c6685611d9e7ceb42ed4ad0225523a6527e28361b44acb527e3fd33"
+      }
+    }
+  },
+  "originalHanlin": {
+    "revision": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "files": {
+      "Scripts/SDK/install.py": {
+        "bytes": 20736,
+        "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463"
+      },
+      "Scripts/SDK/native_artifacts.py": {
+        "bytes": 50426,
+        "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334"
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "state": "SOURCE_PROVEN",
+      "title": "Generated profile is compared only with mutable installation receipt",
+      "trace": [
+        "install.py check() compares generated_hashes(root) with receipt.generatedSHA256",
+        "application_source.py inspect_application() then checks selectedProducts, input metadata, positive application count and selected API identities",
+        "The source contract contains no qualified generated output hashes; changing generated Package.swift and corresponding receipt field is not independently rejected by these checks"
+      ],
+      "minimumCorrection": "Bind both exact previously qualified selected16 output hashes in the immutable source contract and require them before original --check"
+    },
+    {
+      "id": "F2",
+      "state": "SOURCE_PROVEN",
+      "title": "Mutable native-target list controls whether original native checks run",
+      "trace": [
+        "install.py check() calls native verify-source and checks native paths only if receipt.managedNativeTargets is truthy",
+        "inspect_application() records the native installation receipt only under the same receipt-controlled condition",
+        "Neither derives exact binary or managed-native target membership independently"
+      ],
+      "minimumCorrection": "Derive exact selected binary/managed-native and canonical support closure independently; compare receipt target sets before original --check and require actual original native proof for the selected targets"
+    },
+    {
+      "id": "F3",
+      "state": "SOURCE_PROVEN",
+      "title": "Inventory records tracked index identity without comparing original bodies or selected coverage",
+      "trace": [
+        "installed_inventory() reads ls-files --stage into {mode,gitBlob} metadata",
+        "Physical regular files receive SHA256 and optional originalSource metadata but no equality check against HEAD blob bytes/mode",
+        "No assertion requires every original selected tracked path to appear physically; sparse/index flags can hide status-only changes",
+        "materialize_application() compares inventory with a local mutable marker; it is not an immutable source authority"
+      ],
+      "minimumCorrection": "Independently derive selected source paths through authenticated original pure helpers; compare required materialized tracked bodies/modes to immutable HEAD, preserve legitimate sparse exclusions and only exact original generated/native-managed exceptions"
+    }
+  ],
+  "checkoutPolicy": {
+    "pinkhaOriginal": "Independent canonical checkout with .git directory; retain this rule and existing callable signatures",
+    "maktabahDistinct": "Original preparer creates a legitimate managed .git-file submodule; its new mode requires a separate explicit ownership policy",
+    "newIssueClaimedForGitFilePolicy": false
+  },
+  "qualifiedSelected16": {
+    "sourceCodeAndGenerator": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+    "publicWholeTreeSuccessor": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "Package.swift": {
+      "bytes": 83845,
+      "sha256": "c9c7e587d40e72059eef9d0ffd759b47186cd1f4a1ce4b516bd44e580bb38cf2"
+    },
+    "docs/agent-sdk/unified-package-manifest.json": {
+      "bytes": 3709,
+      "sha256": "594d3444b9c624f359853a2096efe24e61e417875cb01e5ca44459f95681d891"
+    },
+    "sourceAndRecordedCustodyPreviouslyAccepted": true,
+    "rerunByThisAudit": false
+  },
+  "historicalQualification": {
+    "previousTwoFileReview": "Cardinality/input-map/source-contract review only; not installation or runtime acceptance",
+    "runtimeAcceptance": false,
+    "nativeAcceptance": false,
+    "newSourceFixAuthorizedSeparatelyByRoot": true
+  },
+  "operations": {
+    "sourceEdits": 0,
+    "tests": 0,
+    "installerRuns": 0,
+    "materializerRuns": 0,
+    "generatorRuns": 0,
+    "resolverRuns": 0,
+    "nativeRuns": 0,
+    "downloads": 0
+  }
+}

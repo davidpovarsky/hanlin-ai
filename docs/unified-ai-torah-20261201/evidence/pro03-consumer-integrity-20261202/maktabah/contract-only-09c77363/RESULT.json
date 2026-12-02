@@ -1,0 +1,26 @@
+{
+  "command": [
+    "python3",
+    "Scripts/CI/prepare-hanlin-sdk.py",
+    "--mode",
+    "application-v1",
+    "--contract-only",
+    "--sha",
+    "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "--source-repository",
+    "/mnt/development/projects/agent-workspaces/hanlin-unified-program-integration-20261202",
+    "--output",
+    "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/contract-only-09c77363/SOURCE-CONTRACT.json"
+  ],
+  "cwd": "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202",
+  "sourceCommit": "09c77363cf83c400b7da58149afe1f3632c546a2",
+  "sourceTree": "105307ed0cbf7e5b5614bba40d03b1af45c621f7",
+  "exitCode": 0,
+  "durationSeconds": 0.529059958003927,
+  "finished": "2026-12-02T09:21:02.148191+00:00",
+  "stdoutSHA256": "c5d7ad59b2710b614c7aff5da0fd7b23600282358803cd3f6bbf3a391c8215ac",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "installerExecuted": false,
+  "nativeExecuted": false,
+  "proofSHA256": "e2085d391f17f3578273017094e142070f02b392b5107aa2b02f9a0b795ae138"
+}

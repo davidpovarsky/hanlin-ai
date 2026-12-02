@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/archive/archive-runner.py", line 23, in <module>
+    put=invoke("archive-put",["put","--category","evidence","--subpath",meta["subpath"],"--source",str(bundle)])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/archive/archive-runner.py", line 16, in invoke
+    if r.returncode!=0:raise RuntimeError(label+" returned "+str(r.returncode)+"; exact owned logs retained")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: archive-put returned 2; exact owned logs retained

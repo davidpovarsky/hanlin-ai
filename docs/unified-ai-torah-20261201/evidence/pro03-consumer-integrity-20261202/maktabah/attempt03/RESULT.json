@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python3",
+    "Scripts/CI/test_hanlin_application_source.py"
+  ],
+  "cwd": "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202",
+  "started": "2026-12-02T09:30:01.780022+00:00",
+  "source": {
+    "Scripts/CI/prepare-hanlin-sdk.py": "fc445d744f3b085fd87c5c998bed2440c6f5b8f02947a8d00508e98016dd79b2",
+    "Scripts/CI/hanlin_application_source.py": "0455431ebaa2c548879628f1073a123d6c755d994883e6808c8281104eb60744",
+    "Scripts/CI/hanlin-application-source.inputs.json": "9d3ce01e09127c31967b168f2cf6619cc7436a1781c1ba12355e178bf487feea",
+    "Scripts/CI/test_hanlin_application_source.py": "1b8ae92b5ea163e566e3b11b036f3b2c44dc66d531e6073db80287811cb2a3de"
+  },
+  "executionScope": "Google Python/Git fixture controls only; original external installer boundary mocked, no Swift/native/materialization",
+  "reason": "Root-approved original native-managed resource compatibility and genuine14 profile binding; four additional resource-scope controls",
+  "exitCode": 0,
+  "durationSeconds": 16.360866633011028,
+  "finished": "2026-12-02T09:30:18.151522+00:00",
+  "stdoutSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+  "stderrSHA256": "6c7854e3aeb8225b721053836a920959c5eaaa1e363f0101d1234a93333235cd"
+}

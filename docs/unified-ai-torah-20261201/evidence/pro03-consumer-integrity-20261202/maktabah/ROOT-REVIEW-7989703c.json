@@ -1,0 +1,130 @@
+{
+  "acceptedControls": {
+    "acceptedMethodCount": 32,
+    "acceptedMethods": [
+      "test_altered_native_prepared_resource_is_denied_before_original_check",
+      "test_contract_tampering_is_not_an_application_admission",
+      "test_exact_original_native_prepared_resources_are_admitted",
+      "test_existing_managed_checkout_uses_only_original_check",
+      "test_forged_native_support_receipt_is_rejected",
+      "test_hidden_source_edit_is_caught_by_actual_blob",
+      "test_legacy_gitlink_is_preserved_and_refused",
+      "test_legacy_verify_and_initialize_callables_stay_on_original_route",
+      "test_missing_ignore_rule_is_not_added",
+      "test_missing_or_wrong_native_archive_qualification_blocks_fresh_installation",
+      "test_missing_skip_worktree_source_is_caught",
+      "test_native_empty_set_cannot_disable_original_validation",
+      "test_native_member_change_breaks_retained_inventory",
+      "test_native_mutation_during_original_check_is_rejected",
+      "test_native_prepared_receipt_cannot_admit_an_arbitrary_tracked_source",
+      "test_native_prepared_resources_require_the_selected_original_support_owner",
+      "test_original_failure_propagates_without_rewriting_marker",
+      "test_paired_prepared_resource_and_mutable_receipt_edit_is_denied",
+      "test_partial_original_install_is_retained_without_completion_marker",
+      "test_pending_profile_blocks_before_destination_or_execution",
+      "test_real_git_file_is_authenticated_without_conversion",
+      "test_real_public_contract_source_closure_without_execution",
+      "test_self_consistent_generated_receipt_forgery_is_rejected",
+      "test_skip_worktree_selected_blob_cannot_be_replaced_by_a_directory",
+      "test_source_executable_mode_is_checked_independently",
+      "test_source_paths_cannot_be_shortened_in_receipt",
+      "test_staged_gitlink_is_refused_without_rewriting",
+      "test_staged_source_blob_cannot_be_hidden_by_matching_worktree",
+      "test_tracked_gitlink_with_committed_ignore_is_admitted",
+      "test_unmanaged_destination_is_never_relabelled",
+      "test_untracked_source_and_escaping_symlink_are_rejected",
+      "test_wrong_origin_and_parent_repository_are_rejected"
+    ],
+    "correctedMethod": {
+      "actualPass": true,
+      "method": "test_forged_native_support_receipt_is_rejected",
+      "path": "attempt07-corrected-method/RESULT.json",
+      "sha256": "38bf404710b0d826e2a14ff16bd90161c58d68e755520d34ae0ecb357caef51e",
+      "unittestSeconds": 1.454
+    },
+    "fullAttempt": {
+      "fixtureAssertionFailures": 1,
+      "newFullSuitePassClaim": false,
+      "passMethods": 31,
+      "path": "attempt06/RESULT.json",
+      "sourceTestSHA256": "ac8a7e286f1c7114981736ef2aea3071e53cab21779e1c81810431d9816dbedc"
+    },
+    "installerExecuted": false,
+    "nativeAcceptance": false,
+    "originalAppAdmission": false,
+    "productionAndFixtureSource": {
+      "Scripts/CI/hanlin-application-source.inputs.json": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
+      "Scripts/CI/hanlin_application_source.py": "23214f3c2d36e52d3ef10780f89bb6c017bc20ac6dfb49c28da354dc5289da52",
+      "Scripts/CI/prepare-hanlin-sdk.py": "fc445d744f3b085fd87c5c998bed2440c6f5b8f02947a8d00508e98016dd79b2",
+      "Scripts/CI/test_hanlin_application_source.py": "478207a352940cfc26932ea7fd23a8c23927f420ae982c52e02e98b012ad55c9"
+    },
+    "retainedRed": {
+      "expectedFailures": 2,
+      "path": "attempt05-red/RESULT.json",
+      "productionCandidate": "01c71d86a06833dfcdc7d0919586e202194f8f6b"
+    },
+    "reuseProof": {
+      "path": "FIXTURE-CORRECTION-REUSE.json",
+      "sha256": "42e726b66c60463ba39b6f4ce6383c46c8992c77ba0ae8734cb903e2d30d79f7",
+      "sharedFixtureAndOther31BodiesUnchanged": true
+    },
+    "sourceCommit": "7989703c9d8a40fb0aa9f01b95f161d939a38f9a",
+    "sourceTree": "b1ae800a9f8523d44423f5e4c9c0001f1595507a",
+    "state": "32_DISTINCT_SOURCE_CONTROLS_ACCEPTED_WITH_EXACT_31_PLUS_1_JOIN"
+  },
+  "atUTC": "2026-12-02T09:59:32.082144+00:00",
+  "baseTree": "3e0a2929f26daff42d37eff4ecf381c4ffff828c",
+  "decision": "CLEAR_BOUNDED_SOURCE_INTEGRITY_AND_PROFILE_FOR_PUBLICATION",
+  "fileCount": 5,
+  "legacyFunctionASTsIdentical": [
+    "command",
+    "verify",
+    "initialize"
+  ],
+  "localCandidate": "7989703c9d8a40fb0aa9f01b95f161d939a38f9a",
+  "notPerformed": [
+    "installer",
+    "materializer",
+    "resolver",
+    "Swift/native app",
+    "realOAuth/ChatGPT",
+    "signing/release"
+  ],
+  "otherOriginalSourcePathsUnchanged": true,
+  "peerReview": {
+    "path": "/mnt/development/projects/evidence/hanlin-maktabah-integrity-review-20261202/final-7989703c9d8a/REVIEW.json",
+    "sha256": "e2d0d33e69c1b6cdb9ed02d8dd69c9279c8f9ac2f9ae446ff8c205180df92ca1"
+  },
+  "publicParent": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+  "publicationPending": true,
+  "rootReviewed": "Complete prior inventory/delegation architecture and final immutable Widget/type corrective delta; genuine14/22inputs/full643source and shared5hashproof; actualcorrectedraw1pass plus31+1acceptedjoin and independentfullsource/reuse review",
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "tree": "b1ae800a9f8523d44423f5e4c9c0001f1595507a",
+  "workflowAssessment": {
+    "branch": "pro03/maktabah-coherent-hanlin-contract-20261202",
+    "changedPaths": [
+      "Scripts/CI/prepare-hanlin-sdk.py",
+      "Scripts/CI/hanlin-application-source.inputs.json",
+      "Scripts/CI/hanlin_application_source.py",
+      "Scripts/CI/test_hanlin_application_source.py",
+      "docs/pro02/HANLIN_APPLICATION_SOURCE_CONTRACT.md"
+    ],
+    "conclusion": "No source-declared workflow matches this exact branch push and five-file delta; no tag, PR or dispatch is authorized by this review.",
+    "createWorkflows": [],
+    "inventorySHA256": "9836e6bdfb95f1c82b8957d8112a20871ead2fb857b4e6dcddb84f06a954d895",
+    "matchingPushWorkflows": [],
+    "prCaveat": "otzaria-search-gates.yml pull_request paths include Scripts/CI/** and declare existing self-hosted macOS jobs; pr-build.yml separately declares a conditional hosted macos-latest job for main PRs",
+    "source": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+    "unrestrictedBranchPushFilters": [
+      {
+        "path": ".github/workflows/zayit-search-gates.yml",
+        "paths": [
+          "Vendor/ZayitSearchPort/**",
+          ".github/workflows/zayit-search-gates.yml"
+        ]
+      }
+    ]
+  },
+  "worktreeClean": true
+}

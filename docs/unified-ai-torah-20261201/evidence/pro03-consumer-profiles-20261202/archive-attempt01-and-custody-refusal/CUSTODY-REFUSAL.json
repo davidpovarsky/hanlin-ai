@@ -1,0 +1,117 @@
+{
+  "schema": "pro03.custody-preflight-refusal/1",
+  "state": "NOT_STARTED_CAPACITY_AND_ARCHIVE_PREREQUISITE_BLOCKED",
+  "at": "2026-12-02T09:24:46.751464+00:00",
+  "authoritySHA256": "750d941f96f3ad322eb29990cee953b3fe4cf96363e9e46f7d86611b9d684094",
+  "actualFreeBytes": 14435799040,
+  "custodyOwnCapBytes": 5905580032,
+  "sharedMarginBytes": 10737418240,
+  "minimumBeforePeersBytes": 16642998272,
+  "fitsEvenBeforePeers": false,
+  "validOriginalPreparationGrantSHA256": "b9b7d13c23fcb1639e84a4a81a15fce3dff4aec302b5c865c4aa0c80b0e22832",
+  "validPreparationReservedBytes": 1073741824,
+  "validPreparationExpiresUTC": "2026-12-02T09:36:16.798418+00:00",
+  "requiredIncludingThatGrantBeforeOtherPeersBytes": 17716740096,
+  "actualProcesses": [
+    {
+      "pid": 37583,
+      "ppid": 1,
+      "pgid": 37583,
+      "started": "Wed Dec 2 10:18:18 2026",
+      "command": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/lorvex-rich-native-20261129/full28-c76522e8-owner-ssh-prepared-v4/full28-owner-ssh-tracker.py ipad-he"
+    },
+    {
+      "pid": 37584,
+      "ppid": 37583,
+      "pgid": 37584,
+      "started": "Wed Dec 2 10:18:18 2026",
+      "command": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/lorvex-rich-native-20261129/supervise-native-rich-ui-serial-triplet-first-retained-events-c76522e8-v4.py --profile ipad-he --attempt v4"
+    },
+    {
+      "pid": 37610,
+      "ppid": 37584,
+      "pgid": 37610,
+      "started": "Wed Dec 2 10:18:28 2026",
+      "command": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/lorvex-rich-native-20261129/run-native-rich-ui-serial-triplet-first-retained-events-630c3532-v2.py --source-sha c76522e8dc497be714ad67a4c3ab91277e60d88d --build-receipt /Users/m1/builds/lorvex-rich-native-20261129/native-build-c76522e8-v1/build-receipt.json --output /Users/m1/builds/lorvex-rich-native-20261129/native-ui-c76522e8-ipad-he-triplet-first-events-v4 --cases ipad-he --mode profile"
+    },
+    {
+      "pid": 38335,
+      "ppid": 37610,
+      "pgid": 38335,
+      "started": "Wed Dec 2 10:19:42 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/builds/lorvex-rich-native-20261129/DerivedData/Build/Products/LorvexMobileUITests_iphonesimulator27.0-arm64.workspace-he-native-ui-c76522e8-ipad-he-triplet-first-events-v4.xctestrun -destination platform=iOS Simulator,id=D25DCACB-0026-4160-AC2A-E8328E71B861 -destination-timeout 90 -jobs 2 -parallel-testing-enabled NO -collect-test-diagnostics never -testLanguage he -testRegion IL -resultBundlePath /Users/m1/builds/lorvex-rich-native-20261129/native-ui-c76522e8-ipad-he-triplet-first-events-v4/ipad-he/result.xcresult -only-testing:LorvexMobileUITests/TaskWorkspaceIntegrationTests/testVisualTaskCompletionSurvivesRelaunch test-without-building"
+    }
+  ],
+  "LorvexV4RemainingGrowth": "UNKNOWN; actual live owner phase observed, no release inferred from previous v3 terminal",
+  "privateOTZStatus": "Original current status records private_backup.resource_reservation_closed=true; no duplicated old hold asserted. Exact raw status retained.",
+  "queueRecords": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/app-readiness-a0d8f3b4ce55/same-path-sequential-proposal/ROOT-CUSTODY-ADMISSION.json",
+      "bytes": 4856,
+      "sha256": "750d941f96f3ad322eb29990cee953b3fe4cf96363e9e46f7d86611b9d684094",
+      "localRelativePath": "queue/0-ROOT-CUSTODY-ADMISSION.json"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/PRO-03/bft11-a674-root-execution-admission-v2-20261202/EXECUTION-ADMISSION.json",
+      "bytes": 8994,
+      "sha256": "b9b7d13c23fcb1639e84a4a81a15fce3dff4aec302b5c865c4aa0c80b0e22832",
+      "localRelativePath": "queue/1-EXECUTION-ADMISSION.json"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/BUILD-QUEUE.md",
+      "bytes": 83063,
+      "sha256": "4515890bf7d0e852fbdd35b07afb1efc1116108e077841b7ad80254d42ebb91b",
+      "localRelativePath": "queue/2-BUILD-QUEUE.md"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/otz-pro-coordination-20261201/OTZ-PRO-03-STATUS.json",
+      "bytes": 103513,
+      "sha256": "51cf50b5f0d8cdd62a12a92e38eac73b1aef39bb17e43ed69da799e5a235ad39",
+      "localRelativePath": "queue/3-OTZ-PRO-03-STATUS.json"
+    }
+  ],
+  "originalSource": {
+    "HEAD": "1eeee5528a1107b862daa79a899ca2faf826066b",
+    "tree": "ee66f0b61a4dbbaf82af092a03255cb3ddb957db",
+    "trackedStatus": ""
+  },
+  "originalProductsRootIdentity": {
+    "path": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products",
+    "realpath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products",
+    "device": 16777232,
+    "inode": 103788551,
+    "uid": 501,
+    "gid": 20,
+    "mode": 493,
+    "type": 16384,
+    "mtime_ns": 1796179406310282245,
+    "symlink": false
+  },
+  "oldFinishedLeaseSHA256": "8f3850c92bf0ebce3c31f811cf16045e3e354a2075e3ab5647804a4d5c75096a",
+  "oldFinishedLease": {
+    "state": "finished",
+    "pid": 52027,
+    "started": "2026-12-02T05:07:40.742892+00:00",
+    "job_key": "7447c9525e6fb3acf4dba8de",
+    "workspace": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1",
+    "workspace_lock_key": "71c0c9582fb40b444ee3393b.workspace.lock",
+    "project": "hanlin-ai",
+    "profile": "unified-mcp29-ios27.2-debug",
+    "scope": "Actual original AI_HLY app/test compile and four new MCP suites; no other cohort selected",
+    "derived": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData",
+    "sources": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/SourcePackages",
+    "packages": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/Packages",
+    "estimate_incremental_bytes": 15032385536,
+    "before_bytes": 24011878400,
+    "manualEquivalentReason": "Installed wrapper unconditionally runs global maintenance; this exact xcodebuild command preserves isolated ownership without cleanup.",
+    "child_pid": 52035,
+    "finished": "2026-12-02T05:10:21.215344+00:00",
+    "exit_code": 0,
+    "after_bytes": 21407563776
+  },
+  "proposedCustodyWorkspaceExists": false,
+  "newImagesCreated": false,
+  "newCustodyLeaseRegistered": false,
+  "sourceProductForeignMutationPerformed": false,
+  "nextAction": "Only fresh measured admission within exact grant window could start custody; original five-leaf retirement/source advance/app build remain unauthorized. No automatic retry of failed archive or Products phase."
+}

@@ -1,0 +1,36 @@
+{
+  "activeOrForwardReservationHeldByThisUnit": false,
+  "atUTC": "2026-12-02T09:44:35.269641+00:00",
+  "createdCustodyImages": 0,
+  "createdCustodyLeases": 0,
+  "createdCustodyWorkspaces": 0,
+  "decision": "CONDITIONAL_CUSTODY_GRANT_EXPIRED_UNSTARTED",
+  "dispatchedCustodyJobs": 0,
+  "grantPath": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/app-readiness-a0d8f3b4ce55/same-path-sequential-proposal/ROOT-CUSTODY-ADMISSION.json",
+  "grantSHA256": "750d941f96f3ad322eb29990cee953b3fe4cf96363e9e46f7d86611b9d684094",
+  "graphArchiveClosure": {
+    "path": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/profile-descriptions-a0d8f3b4ce55/archive-retry02-closure/terminal-proof/CLOSURE.json",
+    "sha256": "3accf367da5955d359177215565cac5514263e1a51ace9ce7393b9a918f9d46c",
+    "status": "CLOSED_PUT_AND_FRESH_RESTORE"
+  },
+  "lastNewStartUTC": "2026-12-02T09:37:15.126267+00:00",
+  "latestObservedFit": {
+    "actualFreeBytes": 14205431808,
+    "minimumBeforePeers": 16642998272,
+    "ownCustodyBytes": 5905580032,
+    "path": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/profile-descriptions-a0d8f3b4ce55/archive-retry02-closure/terminal-proof/FIT-AND-PEERS.json",
+    "scope": "Historical terminal09:28snapshot; no new Mac probe by root",
+    "sha256": "974bdffd218f3d9a486b46e4326c5bf5dfef4c99a227ad0f548c7c34dc9bb0ba",
+    "sharedMarginBytes": 10737418240
+  },
+  "nextAdmission": "Fresh measured capacity/actual peers and explicit new finite root grant required; no automatic queued compiler or custody work",
+  "notAuthorizedByThisClosure": [
+    "originalProducts5leafretirement",
+    "sourceadvancement",
+    "appbuildenumerationortests",
+    "signingorrelease"
+  ],
+  "priorControllerFailure": "First sentinelx write correctly failedPermissionError on root-owned grant directory; nofile created, no chmod/chown/config/source/peer changes. Existing root route used only for this root decision.",
+  "schemaVersion": 1,
+  "source": "Original1eeee source/Products retained in last native terminalproof; no later source advance or mutation dispatched"
+}

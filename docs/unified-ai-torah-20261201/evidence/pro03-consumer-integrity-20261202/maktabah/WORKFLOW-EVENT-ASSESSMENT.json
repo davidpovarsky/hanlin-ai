@@ -1,0 +1,25 @@
+{
+  "source": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+  "inventorySHA256": "9836e6bdfb95f1c82b8957d8112a20871ead2fb857b4e6dcddb84f06a954d895",
+  "branch": "pro03/maktabah-coherent-hanlin-contract-20261202",
+  "changedPaths": [
+    "Scripts/CI/prepare-hanlin-sdk.py",
+    "Scripts/CI/hanlin-application-source.inputs.json",
+    "Scripts/CI/hanlin_application_source.py",
+    "Scripts/CI/test_hanlin_application_source.py",
+    "docs/pro02/HANLIN_APPLICATION_SOURCE_CONTRACT.md"
+  ],
+  "matchingPushWorkflows": [],
+  "createWorkflows": [],
+  "unrestrictedBranchPushFilters": [
+    {
+      "path": ".github/workflows/zayit-search-gates.yml",
+      "paths": [
+        "Vendor/ZayitSearchPort/**",
+        ".github/workflows/zayit-search-gates.yml"
+      ]
+    }
+  ],
+  "conclusion": "No source-declared workflow matches this exact branch push and five-file delta; no tag, PR or dispatch is authorized by this review.",
+  "prCaveat": "otzaria-search-gates.yml pull_request paths include Scripts/CI/** and declare existing self-hosted macOS jobs; pr-build.yml separately declares a conditional hosted macos-latest job for main PRs"
+}

@@ -1,0 +1,111 @@
+{
+  "atUTC": "2026-12-02T09:44:25.114710+00:00",
+  "baseCommit": "51e8da74d7571a592756dcc70bbdca82de83a5c2",
+  "branch": "codex/chatgpt-wave15-pro03-hanlin-integrity-20261202",
+  "clean": true,
+  "commit": "8e29e812bda065ee87548448b9c27e518bd13344",
+  "diffCheck": "PASS",
+  "files": {
+    "Tools/Hanlin/APPLICATION_INTEGRITY.md": {
+      "bytes": 10758,
+      "gitBlob": "06f68b3fb197a90b77d37ca8cfca2ed1e4bb150c",
+      "sha256": "f413148e116be3b2b8e91982c0c737fe47cf069703809b35fe0c7ba0466ff23b"
+    },
+    "Tools/Hanlin/application-source.json": {
+      "bytes": 189631,
+      "gitBlob": "94c8f8a27a8cf9abb8b10940f9d681a82182ef0a",
+      "sha256": "7e0b16a2b3c064fbae778e6007a780a82847432a3176b53ecb8d05434d66506e"
+    },
+    "Tools/Hanlin/application_source.py": {
+      "bytes": 35130,
+      "gitBlob": "24ad427a5b7eb3b6af63aba998e215fdf2d3761c",
+      "sha256": "5e987c598d36bacd38e5eba880c2cd82c1fb7a5cf0a63244130d864bf03d1c21"
+    },
+    "Tools/Hanlin/test_application_source_integrity.py": {
+      "bytes": 27908,
+      "gitBlob": "b48cac69ed3d5f86f0453b6b310c7dc777f94d96",
+      "sha256": "8a87ff6d1bd4aeae54d2524605e3952e90136dd4c118349bec535e8dfef85b87"
+    }
+  },
+  "genuineSelected16Binding": {
+    "bytes": 207696,
+    "path": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/profile-descriptions-a0d8f3b4ce55/closed-original-descriptions/evidence-run03/selected16-binding.json",
+    "sha256": "6df600de0ad5b8fbbab95392cccdc2931d2233cb0605f960b00c6cb47e5a2c82"
+  },
+  "independentWidgetArchiveBinding": {
+    "bytes": 6332,
+    "path": "/mnt/development/projects/evidence/hanlin-widget-artifact-qualification-20261202/ORIGINAL-WIDGET-ARCHIVE-QUALIFICATION.json",
+    "sha256": "00836c46486e0aad42d4235387f8f5d3b0d1cef3d0f2ceb6d985cde059711b51"
+  },
+  "nativeInstallerResolverAppSigningRelease": "NOT_RUN",
+  "notes": [
+    "One docs result paragraph added after successful controls; production and test bytes unchanged.",
+    "Prior ordering and widget/type failures retained, not rewritten.",
+    "Mac root is retained provenance; independent actual destination is supported by genuine-description source control.",
+    "Original installer/native helpers and old package mode remain unchanged."
+  ],
+  "parentCommit": "0e13a30721aa13fb627518173fd750df6ed50fe3",
+  "publicFunctionSignaturesPreserved": [
+    "require",
+    "digest",
+    "git_blob",
+    "git",
+    "safe_relative",
+    "identity",
+    "regular_bytes",
+    "file_ref",
+    "verify_blob",
+    "read_contract",
+    "verify_bootstrap",
+    "verify_manifest_inputs",
+    "verify_repository",
+    "installed_inventory",
+    "invoke_original",
+    "inspect_application",
+    "materialize_application"
+  ],
+  "retainedAttempts": [
+    {
+      "bytes": 951,
+      "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run01/RESULT.json",
+      "sha256": "924c3fc4f28f982c0ba960be88d82502470668b47a037007a1903f93c451c4df"
+    },
+    {
+      "bytes": 1682,
+      "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run02-precheck-red/RESULT.json",
+      "sha256": "ecbdb77787637e1d022e12b0e4d1cfe4dd47c6e2ad1f5b4bed7d9416c3185c59"
+    },
+    {
+      "bytes": 1526,
+      "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run03-qualified16/RESULT.json",
+      "sha256": "7ef105c6e54a604b0e8989db77b6e63774687c416fc18f9ecdcef69390498ac3"
+    },
+    {
+      "bytes": 1809,
+      "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run04-widget-type-red/RESULT.json",
+      "sha256": "e073b30a6d4464abd0389673383eb38b4f8f568d69d9313a9694ad4233a0714f"
+    }
+  ],
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "scope": "Four-file source integrity successor; independent source review required before root publication",
+  "sourceControls": {
+    "methods": 22,
+    "processSeconds": 5.233787565986859,
+    "result": {
+      "bytes": 1687,
+      "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run05-independent-widget/RESULT.json",
+      "sha256": "3b50a22295dcb4d80700f5fb165478fb007cbf78cc7923e4481cfe9f0a5aecf1"
+    },
+    "stderr": {
+      "bytes": 4613,
+      "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run05-independent-widget/stderr.log",
+      "sha256": "d867b67e27d47028553cdf9f88609f55a4da14ff1f8c1cf3bbf0c7a640e12a7a"
+    },
+    "unittestSeconds": 5.007
+  },
+  "sourceRevision": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "trackedByteReadback": "PASS",
+  "tree": "2bc27cb49f19f4fe1e87644ed60fa2ea7d8afe63",
+  "worktree": "/mnt/development/projects/agent-workspaces/pinkha-pro03-hanlin-integrity-20261202"
+}
