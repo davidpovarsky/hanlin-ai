@@ -9,9 +9,19 @@ import TorahLibraryKit
 @MainActor
 public struct HanlinApplicationScene: Scene {
     private let context: HanlinApplicationContext
+    private let sharedConversations: HanlinSharedHistoryInstallationFactory?
 
     public init(context: HanlinApplicationContext) {
         self.context = context
+        self.sharedConversations = nil
+    }
+
+    /// Mount authenticated shared history in each actual receiving window.
+    /// Nil/default preserves the original private Hanlin installation.
+    public init(context: HanlinApplicationContext,
+                sharedConversations: @escaping HanlinSharedHistoryInstallationFactory) {
+        self.context = context
+        self.sharedConversations = sharedConversations
     }
     @State private var deepLinkTarget: String? = nil
     @Environment(\.scenePhase) private var scenePhase
@@ -23,6 +33,8 @@ public struct HanlinApplicationScene: Scene {
                 MiniAppRepairCoordinator.shared.release(window: windowID)
             }) { receivingWindowID in
             MainTabView(deepLinkTarget: $deepLinkTarget)
+                .modifier(HanlinSharedHistoryInstallationModifier(application: context,
+                    sceneID: receivingWindowID, factory: sharedConversations))
                 .modelContainer(context.modelContainer)
                 .task {
                     await context.prepareApplication()
