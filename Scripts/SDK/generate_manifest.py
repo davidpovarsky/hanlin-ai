@@ -2,7 +2,7 @@
 """Derive one public package graph from canonical Hanlin module manifests.
 
 No implementation is copied: targets retain their original source directories.
-Nested local-package product edges become target edges in the published graph.
+Top-level module packages are flattened; nested dynamic packages keep product edges.
 Run after changing any module manifest; --check detects stale generation.
 """
 from pathlib import Path
@@ -13,6 +13,81 @@ sys.path.insert(0, str(ROOT / "Scripts/CI/IntegrationValidation"))
 from project_graph import parse_project
 
 APPLICATION_PRODUCTS = ROOT / "Scripts/SDK/application_products.json"
+NODE_BRIDGE_PACKAGE = "AI_HLY/Downstream/RuntimeCore/Node/Native"
+
+
+def read_manifest(path):
+    run = subprocess.run(["swift", "package", "--package-path", str(path), "dump-package"],
+                         capture_output=True, text=True, check=True)
+    return json.loads(run.stdout)
+
+
+def filesystem_dependency(value, folder, root=None):
+    """Keep the declared resolution name, not a generic Sources/Native basename."""
+    root = (ROOT if root is None else Path(root)).resolve()
+    item = value["fileSystem"][0]
+    path = Path(item["path"])
+    if not path.is_absolute():
+        path = root / folder / path
+    lexical = Path(os.path.abspath(path))
+    resolved = path.resolve()
+    if resolved != lexical or not resolved.is_relative_to(root) or resolved == root:
+        raise ValueError("Filesystem package escapes canonical source ownership: " + str(path))
+    if not (resolved / "Package.swift").is_file():
+        raise ValueError("Missing canonical package manifest: " + str(resolved))
+    identity = item["identity"].lower()
+    name = item.get("nameForTargetDependencyResolutionOnly") or item["identity"]
+    return {"name": name, "identity": identity, "path": resolved.relative_to(root).as_posix()}
+
+
+def add_filesystem_dependency(packages, value):
+    key = value["name"].lower()
+    existing = packages.get(key)
+    if existing and existing != value:
+        raise ValueError("Conflicting filesystem package name: " + value["name"])
+    for other in packages.values():
+        if other["identity"] == value["identity"] and other["path"] != value["path"]:
+            raise ValueError("Ambiguous filesystem package identity: " + value["identity"])
+        if other["path"] == value["path"] and other["name"].lower() != key:
+            raise ValueError("Ambiguous filesystem package alias: " + value["path"])
+    packages[key] = value
+
+
+def retained_package_manifests(packages, root_targets):
+    """Record the real declared nested graph without flattening its modules."""
+    pending = list(packages.values())
+    visited, identities, owners, result = {}, {}, {name: "." for name in root_targets}, []
+    edge_count = len(pending)
+    while pending:
+        item = pending.pop(0)
+        folder = item["path"]
+        if folder in visited:
+            if visited[folder] != item["identity"]:
+                raise ValueError("Conflicting retained package identity: " + folder)
+            continue
+        prior = identities.get(item["identity"])
+        if prior and prior != folder:
+            raise ValueError("Duplicate retained package identity: " + item["identity"])
+        identities[item["identity"]] = folder
+        visited[folder] = item["identity"]
+        manifest = read_manifest(ROOT / folder)
+        for target in manifest["targets"]:
+            name = target["name"]
+            if name in owners:
+                raise ValueError("Duplicate module across package boundary: " + name)
+            owners[name] = folder
+        children = {}
+        for dependency in manifest["dependencies"]:
+            if "fileSystem" in dependency:
+                child = filesystem_dependency(dependency, folder)
+                add_filesystem_dependency(children, child)
+        edge_count += len(children)
+        pending.extend(children.values())
+        result.append({**item, "packageName": manifest["name"],
+                       "manifestSHA256": hashlib.sha256((ROOT / folder / "Package.swift").read_bytes()).hexdigest(),
+                       "targets": [target["name"] for target in manifest["targets"]],
+                       "dependencies": list(children.values())})
+    return sorted(result, key=lambda item: item["path"]), edge_count
 
 def quoted(value):
     # Absolute package-directory arguments are evaluated at consumer location.
@@ -38,9 +113,7 @@ def get_manifests():
     paths=sorted((ROOT/"Packages").glob("*/Package.swift"))
     paths=[p for p in paths if p.parent.name!="HanlinSwiftUIBridgeGenerator"]
     def read(path):
-        run=subprocess.run(["swift","package","--package-path",str(path.parent),"dump-package"],
-                           capture_output=True,text=True,check=True)
-        return path.parent.relative_to(ROOT).as_posix(),json.loads(run.stdout)
+        return path.parent.relative_to(ROOT).as_posix(),read_manifest(path.parent)
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         return list(pool.map(read,paths))
 
@@ -162,6 +235,8 @@ def application_external_packages():
 def generate(selected_products=None):
     manifests=get_manifests()
     products={};local_products={};targets=[];deps={};product_targets={};target_edges={};target_remote={}
+    filesystem = {}
+    flattened_folders = {folder for folder, _ in manifests}
     for folder,manifest in manifests:
         local_products[manifest["name"].lower()]={p["name"]:p["targets"] for p in manifest["products"]}
         for p in manifest["products"]:
@@ -177,6 +252,14 @@ def generate(selected_products=None):
                 existing=deps.get(identity)
                 if existing and existing[1]!=rule: raise ValueError("Conflicting dependency requirements: "+identity)
                 deps[identity]=(url,rule)
+            elif "fileSystem" in dep:
+                item = filesystem_dependency(dep, folder)
+                if item["path"] not in flattened_folders:
+                    add_filesystem_dependency(filesystem, item)
+    add_filesystem_dependency(filesystem, {"name": "HanlinNodeBridge", "identity": "native",
+                                          "path": NODE_BRIDGE_PACKAGE})
+    if set(filesystem) & set(deps):
+        raise ValueError("Filesystem package name conflicts with remote package")
     for identity, url, rule in application_external_packages():
         existing = deps.get(identity)
         if existing and existing != (url, rule):
@@ -212,12 +295,15 @@ def generate(selected_products=None):
             target_remote[t["name"]]=remote
             targets.append(target(t,folder,local_products))
     app_deps=application_dependencies(local_products, deps)
-    app_deps.extend([quoted("HanlinNodeBridge"),quoted("HanlinPythonBridge"),quoted("HanlinA2UI"),quoted("HanlinLocalization"),
+    app_deps.append('.product(name: "HanlinNodeBridge", package: "HanlinNodeBridge")')
+    app_deps.extend([quoted("HanlinPythonBridge"),quoted("HanlinA2UI"),quoted("HanlinLocalization"),
                      quoted("HanlinAgentActivityCore"),quoted("HanlinAgentActivityUI"),quoted("HanlinExtensionContracts"),quoted("HanlinWidgetUI"),quoted("HanlinMiniAppsUI"),quoted("HanlinMiniAppsBridge"),quoted("HanlinMiniAppsPicker")])
     # Every original application Swift file remains a single authoritative
     # implementation. The executable only owns its tiny @main declaration.
     app_sources=sorted(p.relative_to(ROOT/"AI_HLY").as_posix()
-                       for p in (ROOT/"AI_HLY").rglob("*.swift") if p.name!="AI_HLY.swift")
+                       for p in (ROOT/"AI_HLY").rglob("*.swift")
+                       if p.name!="AI_HLY.swift" and
+                       p.relative_to(ROOT).as_posix()!=NODE_BRIDGE_PACKAGE+"/Package.swift")
     # Shared resources use the same original files; no runtime or UI replicas.
     app_resources=[
         '.copy("RuntimeHostResources.zip")'
@@ -232,9 +318,7 @@ def generate(selected_products=None):
         if file.is_file():
             app_resources.append('.copy('+quoted(file.relative_to(ROOT/"AI_HLY").as_posix())+')')
     targets.extend([
-        '.binaryTarget(name: "NodeMobile", path: "Vendor/NodeMobile/NodeMobile.xcframework")',
         '.binaryTarget(name: "Python", path: "Vendor/Python/Python.xcframework")',
-        '.target(name: "HanlinNodeBridge", dependencies: ["NodeMobile"], path: "AI_HLY/Downstream/RuntimeCore/Node/Native", exclude: ["NodeRuntimeBridge.swift"], publicHeadersPath: ".", linkerSettings: [.linkedFramework("Foundation")])',
         '.target(name: "HanlinPythonBridge", dependencies: ["Python"], path: "AI_HLY/Downstream/RuntimeCore/Python/Native", publicHeadersPath: ".", linkerSettings: [.linkedFramework("Foundation")])',
         '.target(name: "AI_Hanlin", dependencies: '+array(list(dict.fromkeys(app_deps)))+',\n'
         '            path: "AI_HLY", exclude: ["AI_HLY.swift", "AI_HLY.entitlements", "Assets.xcassets", "Base.lproj", "mul.lproj"],\n'
@@ -245,9 +329,8 @@ def generate(selected_products=None):
     ])
     products["HanlinApplication"]='.library(name: "HanlinApplication", targets: ["AI_Hanlin"])'
     product_targets["HanlinApplication"]=["AI_Hanlin"]
-    target_edges["HanlinNodeBridge"]=["NodeMobile"]
     target_edges["HanlinPythonBridge"]=["Python"]
-    target_edges["NodeMobile"]=[];target_edges["Python"]=[]
+    target_edges["Python"]=[]
     target_edges["AI_Hanlin"]=[json.loads(x) for x in app_deps if x.startswith('"')]
     import re
     target_remote["AI_Hanlin"]={re.search(r'package: "([^"]+)"',x)[1].lower()
@@ -269,7 +352,11 @@ def generate(selected_products=None):
                  if re.search(r'name: "([^"]+)"',value)[1] in chosen_targets]
         remote=set().union(*(target_remote.get(name,set()) for name in chosen_targets))
         deps={name:value for name,value in deps.items() if name.lower() in remote}
+        filesystem={name:value for name,value in filesystem.items() if name in remote}
+    retained, local_edges = retained_package_manifests(filesystem, chosen_targets)
     dependency_text=[".package(url: "+quoted(url)+", "+rule+")" for _,(url,rule) in sorted(deps.items())]
+    dependency_text += [".package(name: " + quoted(value["name"]) + ", path: " + quoted(value["path"]) + ")"
+                        for _, value in sorted(filesystem.items())]
     text="// swift-tools-version: 6.2\n// Generated by Scripts/SDK/generate_manifest.py. Source implementations are never copied.\nimport PackageDescription\n\n"
     text+='let package = Package(\n    name: "HanlinSDK",\n    defaultLocalization: "zh-Hans",\n    platforms: [.iOS("27.0"), .macOS(.v26)],\n'
     text+="    products: [\n        "+",\n        ".join(products.values())+"\n    ],\n"
@@ -281,8 +368,11 @@ def generate(selected_products=None):
              "applicationSourceCount":len(app_sources) if "AI_Hanlin" in chosen_targets else 0,
              "selectedProducts":list(selected_products) if selected_products else None,
              "products":list(products),"targets":len(targets),
-             "localPackageEdgesRemaining":0,
+             "localPackageEdgesRemaining":len(filesystem),
+             "localPackageEdgesInClosure":local_edges,
+             "retainedPackages":retained,
              "inputs":{**{folder+"/Package.swift":hashlib.sha256((ROOT/folder/"Package.swift").read_bytes()).hexdigest() for folder,_ in manifests},
+                       **{item["path"]+"/Package.swift":item["manifestSHA256"] for item in retained},
                        APPLICATION_PRODUCTS.relative_to(ROOT).as_posix(): hashlib.sha256(APPLICATION_PRODUCTS.read_bytes()).hexdigest()}}
     return text,receipt
 

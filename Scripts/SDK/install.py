@@ -23,7 +23,12 @@ APP_INTENTS_HOST_RESOURCES = "Packages/HanlinWidgetSDK/HostResources"
 BOOTSTRAP_PATTERNS = (
     "/.gitignore", "/.gitattributes", "/Package.swift",
     "/Scripts/SDK/", "/Scripts/CI/IntegrationValidation/project_graph.py",
+    "/Scripts/ProductSplit/extension_inventory.py",
     "/Packages/*/Package.swift", "/AI_HLY.xcodeproj/project.pbxproj",
+    "/Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+    "/Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
+    "/AI_HLY/Downstream/RuntimeCore/Node/Native/Package.swift",
+    "/Vendor/NodeMobile/Package.swift",
     "/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
     "/docs/agent-sdk/unified-package-manifest.json", "/docs/native-artifacts.json",
 )
@@ -184,33 +189,167 @@ def sparse_checkout(root: Path, patterns: list[str] | tuple[str, ...], *, materi
         path.write_text("\n".join(patterns) + "\n")
 
 
-def selected_source_paths(root: Path, description: dict) -> list[str]:
-    paths = set()
-    for target in description["targets"]:
-        if target["type"] == "binary":
-            continue
-        default = ("Tests/" if target["type"] == "test" else "Sources/") + target["name"]
-        path = target.get("path") or default
-        resolved = (root / path).resolve()
-        if not resolved.is_relative_to(root.resolve()) or resolved == root.resolve():
-            raise ValueError(f"Unsupported canonical target path: {path}")
-        paths.add(resolved.relative_to(root.resolve()).as_posix())
-        # SwiftPM permits relative header directories outside the target root.
-        for setting in target.get("settings", []):
-            relative = setting.get("kind", {}).get("headerSearchPath", {}).get("_0")
-            if relative:
-                header = (resolved / relative).resolve()
-                if not header.is_relative_to(root.resolve()) or header == root.resolve():
-                    raise ValueError(f"Header search path escapes the selected SDK sources: {relative}")
-                paths.add(header.relative_to(root.resolve()).as_posix())
-    if any(target["name"] in {"TNSWidgets", "NSCWinterTC"} for target in description["targets"]):
+def package_description(root: Path) -> dict:
+    return json.loads(run(["swift", "package", "--package-path", str(root), "dump-package"]))
+
+
+def canonical_source_path(root: Path, path: Path) -> Path:
+    resolved = path.resolve()
+    if (resolved != Path(os.path.abspath(path)) or not resolved.is_relative_to(root)
+            or resolved == root):
+        raise ValueError(f"Path escapes canonical SDK source ownership: {path}")
+    return resolved
+
+
+def selected_package_graph(root: Path, description: dict) -> dict:
+    """Follow selected product edges into pinned filesystem packages only.
+
+    Remote dependencies are resolved by SwiftPM. A retained local package is
+    materialized from this same immutable checkout, never copied into a module.
+    Its unselected products and binary payloads are not sparse source paths.
+    """
+    root = root.resolve()
+    descriptions = {".": description}
+    packages, identities, owners, paths, binaries = {}, {}, {}, set(), {}
+    visited, active = set(), set()
+
+    def dependencies(folder):
+        result = {}
+        for value in descriptions[folder].get("dependencies", []):
+            if "fileSystem" in value:
+                item = value["fileSystem"][0]
+                raw = Path(item["path"])
+                path = canonical_source_path(root, raw if raw.is_absolute() else root / folder / raw)
+                record = {"path": path.relative_to(root).as_posix(),
+                          "identity": item["identity"].lower(),
+                          "name": item.get("nameForTargetDependencyResolutionOnly") or item["identity"]}
+            elif "sourceControl" in value:
+                item = value["sourceControl"][0]
+                record = {"identity": item["identity"].lower(),
+                          "name": item.get("nameForTargetDependencyResolutionOnly") or item["identity"]}
+            else:
+                raise ValueError("Unsupported package dependency in selected SDK graph")
+            key = record["name"].lower()
+            if key in result and result[key] != record:
+                raise ValueError(f"Ambiguous package dependency: {record['name']}")
+            result[key] = record
+        return result
+
+    def targets(folder):
+        items = descriptions[folder]["targets"]
+        result = {item["name"]: item for item in items}
+        if len(result) != len(items):
+            raise ValueError(f"Duplicate target in package: {folder}")
+        return result
+
+    def include_product(parent, name, owner):
+        dep = dependencies(parent).get(owner.lower()) if owner else None
+        if dep is None:
+            raise ValueError(f"Undeclared package dependency for product {name}: {owner}")
+        if "path" not in dep:
+            return
+        folder = dep["path"]
+        prior = identities.get(dep["identity"])
+        if prior and prior != folder:
+            raise ValueError(f"Ambiguous filesystem package identity: {dep['identity']}")
+        identities[dep["identity"]] = folder
+        if folder not in descriptions:
+            manifest = root / folder / "Package.swift"
+            canonical_source_path(root, manifest)
+            if not manifest.is_file():
+                raise ValueError(f"Missing selected package manifest: {manifest}")
+            descriptions[folder] = package_description(manifest.parent)
+            packages[folder] = {**dep, "packageName": descriptions[folder]["name"],
+                                "manifestSHA256": sha256(manifest), "products": set(), "targets": set()}
+            paths.add(manifest.relative_to(root).as_posix())
+        elif folder == "." or packages[folder]["identity"] != dep["identity"]:
+            raise ValueError(f"Conflicting filesystem package identity: {folder}")
+        matches = [item for item in descriptions[folder]["products"] if item["name"] == name]
+        if len(matches) != 1:
+            raise ValueError(f"Missing or ambiguous product {name} in {folder}")
+        packages[folder]["products"].add(name)
+        for child in matches[0]["targets"]:
+            include_target(folder, child)
+
+    def include_target(folder, name):
+        key = (folder, name)
+        if key in active:
+            raise ValueError(f"Cyclic target/product dependency: {folder}:{name}")
+        if key in visited:
+            return
+        value = targets(folder).get(name)
+        if value is None:
+            raise ValueError(f"Missing canonical target: {folder}:{name}")
+        prior = owners.get(name)
+        if prior and prior["packagePath"] != folder:
+            raise ValueError(f"Duplicate module across package boundary: {name}")
+        active.add(key)
+        if folder != ".":
+            packages[folder]["targets"].add(name)
+        default = ("Tests/" if value["type"] == "test" else "Sources/") + name
+        path = value.get("path") or default
+        resolved = (None if value["type"] == "binary" and value.get("url") else
+                    canonical_source_path(root, root / folder / path))
+        owners[name] = {"packagePath": folder,
+                        "targetPath": resolved.relative_to(root).as_posix() if resolved else None}
+        if value["type"] == "binary":
+            binaries[name] = value
+        else:
+            paths.add(resolved.relative_to(root).as_posix())
+            # Preserve the original complete source/resource tree and relative
+            # header roots, including headers outside an individual target.
+            for setting in value.get("settings", []):
+                relative = setting.get("kind", {}).get("headerSearchPath", {}).get("_0")
+                if relative:
+                    header = canonical_source_path(root, resolved / relative)
+                    paths.add(header.relative_to(root).as_posix())
+        for dependency in value.get("dependencies", []):
+            if "product" in dependency:
+                product, owner = dependency["product"][:2]
+                include_product(folder, product, owner)
+            else:
+                child = next(iter(dependency.values()))[0]
+                if child in targets(folder):
+                    include_target(folder, child)
+                elif child.lower() in dependencies(folder):
+                    include_product(folder, child, child)
+                else:
+                    raise ValueError(f"Missing canonical target dependency: {folder}:{child}")
+        active.remove(key)
+        visited.add(key)
+
+    # generate_profile already reduced the root graph to the locked products.
+    # Nested packages can declare additional products; follow only used edges.
+    for value in description["targets"]:
+        include_target(".", value["name"])
+    if {"TNSWidgets", "NSCWinterTC"} & owners.keys():
         # The original packaged metadata launcher imports these canonical helpers.
         paths.update(("Scripts/NativeScript/metadata_public_headers.py",
                       "Scripts/NativeScript/build-metadata-tool.py"))
-    if any(target["name"] == "HanlinScriptingWidgets" for target in description["targets"]):
+    if "HanlinScriptingWidgets" in owners:
         # AppIntents indexes this canonical table in the host main bundle.
         paths.add(APP_INTENTS_HOST_RESOURCES)
-    return sorted(paths)
+    records = [{**item, "products": sorted(item["products"]), "targets": sorted(item["targets"])}
+               for _, item in sorted(packages.items())]
+    return {"sourcePaths": sorted(paths), "filesystemPackages": records,
+            "targetOwners": dict(sorted(owners.items())), "binaryTargets": list(binaries.values())}
+
+
+def selected_source_paths(root: Path, description: dict) -> list[str]:
+    return selected_package_graph(root, description)["sourcePaths"]
+
+
+def verify_package_closure(root: Path, receipt: dict) -> None:
+    """Check materialization/provenance without evaluating manifests or downloading."""
+    root = root.resolve()
+    for relative in receipt.get("sourcePaths", []):
+        path = canonical_source_path(root, root / relative)
+        if not path.exists():
+            raise ValueError(f"Selected SDK source path is missing: {relative}")
+    for package in receipt.get("filesystemPackages", []):
+        manifest = canonical_source_path(root, root / package["path"] / "Package.swift")
+        if not manifest.is_file() or sha256(manifest) != package["manifestSHA256"]:
+            raise ValueError(f"Retained package manifest differs from installed closure: {package['path']}")
 
 
 def source_patterns(paths: list[str]) -> list[str]:
@@ -218,7 +357,7 @@ def source_patterns(paths: list[str]) -> list[str]:
     patterns = list(BOOTSTRAP_PATTERNS)
     for path in paths:
         escaped = "".join(chr(92) + character if character in "\\*?[]" else character for character in path)
-        patterns.append("/" + escaped + ("" if path.endswith(".py") else "/"))
+        patterns.append("/" + escaped + ("" if path.endswith((".py", "/Package.swift")) else "/"))
     return list(dict.fromkeys(patterns))
 
 
@@ -299,21 +438,27 @@ def install(host: Path, lock_path: Path, destination: str, cache: Path,
     receipt["generatedSHA256"] = generated_hashes(root)
     receipt["state"] = "profile-generated"
     write_json(root / RECEIPT, receipt)
-    paths = selected_source_paths(root, description)
+    graph = selected_package_graph(root, description)
+    paths = graph["sourcePaths"]
     patterns = source_patterns(paths)
     sparse_checkout(root, patterns, materialize=True)
     if any(target["name"] == "AI_Hanlin" for target in description["targets"]):
         # The full application manifest inventories its original Swift/resource
         # files. Regenerate only after this selected source tree is materialized.
         description = generate_profile(root, lock["products"])
+        regenerated_graph = selected_package_graph(root, description)
+        if regenerated_graph != graph:
+            raise ValueError("Selected package closure changed after source materialization")
     if APP_INTENTS_HOST_RESOURCES in paths:
         run([sys.executable, str(root / "Scripts/SDK/generate_app_intents_resources.py"), "--check"], cwd=root)
     receipt["checkoutMode"] = "sparse"
     receipt["sourcePaths"] = paths
+    receipt["filesystemPackages"] = graph["filesystemPackages"]
+    receipt["targetOwners"] = graph["targetOwners"]
     receipt["sparsePatterns"] = patterns
     receipt["generatedSHA256"] = generated_hashes(root)
     receipt["state"] = "profile-ready"
-    binary_targets = [item for item in description["targets"] if item["type"] == "binary"]
+    binary_targets = graph["binaryTargets"]
     receipt["binaryTargets"] = [item["name"] for item in binary_targets]
     write_json(root / RECEIPT, receipt)
     managed_targets = []
@@ -346,6 +491,7 @@ def check(host: Path, lock_path: Path, relative: str) -> dict:
             or receipt["products"] != lock["products"] or git(root, "rev-parse", "HEAD") != lock["revision"]
             or generated_hashes(root) != receipt["generatedSHA256"]):
         raise ValueError("SDK installation does not match the host lock and generated profile")
+    verify_package_closure(root, receipt)
     if APP_INTENTS_HOST_RESOURCES in receipt.get("sourcePaths", []):
         run([sys.executable, str(root / "Scripts/SDK/generate_app_intents_resources.py"), "--check"], cwd=root)
     # Check that managed native installation paths still exist without a download.

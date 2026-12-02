@@ -232,6 +232,76 @@ class SDKInstallTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inside the host"):
             installer.destination_path(self.host, "../another-project")
 
+    def test_nested_source_closure_materializes_pinned_files_and_calls_original_native_target_interface(self):
+        # The Git checkout, sparse materialization and installer are real. Only
+        # Swift manifest evaluation and native payload installation use fixtures;
+        # this does not claim an original Apple/SDK consumer run.
+        from test_dynamic_package_boundaries import target, product, edge, local, CORE, LIBFFI, NODE, NODE_BINARY
+        manifests = {
+            CORE: {"name": "HanlinExpoNativeCore", "products": [product("NativeCore", ["OriginalNative"])],
+                   "dependencies": [local("NativeBinary", "artifacts", "../Artifacts")],
+                   "targets": [target("OriginalNative", "OriginalNative", [edge("Libffi", "NativeBinary")]),
+                               target("UnselectedNative", "UnselectedNative")]},
+            LIBFFI: {"name": "NativeBinary", "products": [product("Libffi", ["Libffi"])],
+                     "dependencies": [], "targets": [target("Libffi", "Libffi.xcframework", kind="binary")]},
+            NODE: {"name": "HanlinNodeBridge", "products": [product("HanlinNodeBridge", ["HanlinNodeBridge"])],
+                   "dependencies": [local("NodeBinary", "nodemobile", "../../../../../Vendor/NodeMobile")],
+                   "targets": [target("HanlinNodeBridge", ".", [edge("NodeMobile", "NodeBinary")])]},
+            NODE_BINARY: {"name": "NodeBinary", "products": [product("NodeMobile", ["NodeMobile"])],
+                          "dependencies": [], "targets": [target("NodeMobile", "NodeMobile.xcframework", kind="binary")]}}
+        for folder, manifest in manifests.items():
+            path = self.repository / folder / "Package.swift"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("// fixture metadata for " + manifest["name"] + "\n")
+        native = self.repository / CORE / "OriginalNative/Original.mm"
+        native.parent.mkdir(parents=True)
+        native.write_bytes(b"// exact pinned native fixture\n")
+        unused = self.repository / CORE / "UnselectedNative/large.dat"
+        unused.parent.mkdir(parents=True)
+        unused.write_bytes(b"unselected native payload" * 1024)
+        (self.repository / NODE / "NodeRunner.mm").write_text("// pinned Node fixture\n")
+        (self.repository / "docs/native-artifacts.json").write_text(json.dumps({
+            "state": "published", "requiredTargets": ["Libffi", "NodeMobile"]}))
+        (self.repository / "Scripts/SDK/native_artifacts.py").write_text(
+            'import json,sys\nfrom pathlib import Path\n'
+            'assert sys.argv[1] == "install"\n'
+            'targets=sys.argv[sys.argv.index("--targets")+1:]\n'
+            'Path(".hanlin-sdk/observed-targets.json").write_text(json.dumps(targets))\n')
+        self.git("add", ".")
+        self.git("add", "--force", str(self.repository / NODE_BINARY / "Package.swift"))
+        self.git("commit", "-m", "Pinned nested package and binary source fixtures")
+        self.revision = self.git("rev-parse", "HEAD")
+        self.lock_products(["HanlinAgentCore"])
+        description = {"name": "HanlinSDK", "products": [product("HanlinAgentCore", ["CanonicalCore"])],
+                       "dependencies": [local("NativeCore", "sources", CORE), local("HanlinNodeBridge", "native", NODE)],
+                       "targets": [target("CanonicalCore", "Sources/CanonicalCore",
+                                          [edge("NativeCore", "NativeCore"), edge("HanlinNodeBridge", "HanlinNodeBridge")])]}
+
+        def generate(root, products):
+            self.assertFalse((root / CORE / "UnselectedNative/large.dat").exists())
+            (root / "Package.swift").write_text("// generated selected fixture graph\n")
+            (root / "docs/agent-sdk/unified-package-manifest.json").write_text(json.dumps({"products": products}))
+            return description
+
+        def describe(path):
+            return manifests[path.relative_to(self.host / "Vendor/HanlinSDK").as_posix()]
+
+        with mock.patch.object(installer, "generate_profile", side_effect=generate), \
+             mock.patch.object(installer, "package_description", side_effect=describe):
+            receipt = self.install()
+        sdk = self.host / "Vendor/HanlinSDK"
+        self.assertEqual((sdk / CORE / "OriginalNative/Original.mm").read_bytes(), native.read_bytes())
+        self.assertFalse((sdk / CORE / "UnselectedNative/large.dat").exists())
+        self.assertEqual(set(receipt["managedNativeTargets"]), {"Libffi", "NodeMobile"})
+        self.assertEqual(set(json.loads((sdk / ".hanlin-sdk/observed-targets.json").read_text())),
+                         {"Libffi", "NodeMobile"})
+        self.assertEqual({item["path"] for item in receipt["filesystemPackages"]}, set(manifests))
+        installer.verify_package_closure(sdk, receipt)
+        manifest = sdk / LIBFFI / "Package.swift"
+        manifest.write_text("// external source edit\n")
+        with self.assertRaisesRegex(ValueError, "actual source edit"):
+            installer.verify_owned_changes(sdk, receipt)
+
 
 if __name__ == "__main__":
     unittest.main()
