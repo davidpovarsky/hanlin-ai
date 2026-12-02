@@ -30,8 +30,23 @@ public struct HanlinChatAppearance: Sendable {
                 toolInk: Color? = nil, toolSurface: Color? = nil,
                 activeTitle: Color? = nil, shimmerColors: [Color]? = nil,
                 userMessageBackground: Color? = nil, userMessageForeground: Color? = nil,
+                temporaryMessageBackground: Color? = nil, temporaryMessageForeground: Color? = nil) {
+        self.init(composerAccent: composerAccent, composerHighlight: composerHighlight,
+            capabilityAccent: capabilityAccent, toolAccent: toolAccent, toolInk: toolInk,
+            toolSurface: toolSurface, activeTitle: activeTitle, shimmerColors: shimmerColors,
+            userMessageBackground: userMessageBackground, userMessageForeground: userMessageForeground,
+            temporaryMessageBackground: temporaryMessageBackground, temporaryMessageForeground: temporaryMessageForeground,
+            conversationBackground: nil)
+    }
+
+    /// Explicit new token argument keeps the original initializer reference unambiguous.
+    public init(composerAccent: Color? = nil, composerHighlight: Color? = nil,
+                capabilityAccent: Color? = nil, toolAccent: Color? = nil,
+                toolInk: Color? = nil, toolSurface: Color? = nil,
+                activeTitle: Color? = nil, shimmerColors: [Color]? = nil,
+                userMessageBackground: Color? = nil, userMessageForeground: Color? = nil,
                 temporaryMessageBackground: Color? = nil, temporaryMessageForeground: Color? = nil,
-                conversationBackground: Color? = nil, bodyFont: Font? = nil, headlineFont: Font? = nil,
+                conversationBackground: Color?, bodyFont: Font? = nil, headlineFont: Font? = nil,
                 sourceFont: Font? = nil, codeFont: Font? = nil, metadataFont: Font? = nil,
                 composerFont: Font? = nil) {
         self.composerAccent = composerAccent; self.composerHighlight = composerHighlight

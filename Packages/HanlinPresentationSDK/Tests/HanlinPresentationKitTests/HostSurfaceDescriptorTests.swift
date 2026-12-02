@@ -83,6 +83,21 @@ struct HostSurfaceDescriptorTests {
         #expect(result.profile.reference == original.defaultProfile)
     }
 
+    @Test func originalHostInitializerReferencesKeepExactSourceSignature() {
+        typealias OriginalInitializer = (String, PresentationReference, [PresentationProfile],
+            [ComponentCatalogDescriptor], [ShellDescriptor], Set<String>, Set<OpenUIRenderTarget>) -> HostPresentationDescriptor
+        let named: OriginalInitializer = HostPresentationDescriptor.init(appID:defaultProfile:availableProfiles:
+            catalogProviders:shells:hostCapabilities:renderTargets:)
+        let inferred: OriginalInitializer = HostPresentationDescriptor.init
+        let original = host()
+        for make in [named, inferred] {
+            let value = make(original.appID, original.defaultProfile, original.availableProfiles,
+                original.catalogProviders, original.shells, original.hostCapabilities, original.renderTargets)
+            #expect(value == original)
+            #expect(value.surface == nil && value.contentProfiles == nil)
+        }
+    }
+
     @Test func contentDefaultPrecedencePreservesExplicitConversationProfile() throws {
         let host = host(bindings: [.init(.torah, profile: .init("torah"))])
         let id = UUID()

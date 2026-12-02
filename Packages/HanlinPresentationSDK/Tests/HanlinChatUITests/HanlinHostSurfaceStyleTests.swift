@@ -23,6 +23,28 @@ struct HanlinHostSurfaceStyleTests {
         #expect(original.chatAppearance.bodyFont == nil && original.chatAppearance.composerFont == nil)
     }
 
+    @Test func originalAppearanceInitializerReferencesKeepExactSourceSignature() {
+        typealias OriginalInitializer = (Color?, Color?, Color?, Color?, Color?, Color?,
+            Color?, [Color]?, Color?, Color?, Color?, Color?) -> HanlinChatAppearance
+        let named: OriginalInitializer = HanlinChatAppearance.init(composerAccent:composerHighlight:
+            capabilityAccent:toolAccent:toolInk:toolSurface:activeTitle:shimmerColors:
+            userMessageBackground:userMessageForeground:temporaryMessageBackground:temporaryMessageForeground:)
+        let inferred: OriginalInitializer = HanlinChatAppearance.init
+        for make in [named, inferred] {
+            let value = make(.red, .orange, .yellow, .green, .blue, .indigo,
+                .purple, [.red, .blue], .black, .white, .gray, .mint)
+            #expect(value.composerAccent == .red && value.composerHighlight == .orange)
+            #expect(value.capabilityAccent == .yellow && value.toolAccent == .green)
+            #expect(value.toolInk == .blue && value.toolSurface == .indigo)
+            #expect(value.activeTitle == .purple && value.shimmerColors == [.red, .blue])
+            #expect(value.userMessageBackground == .black && value.userMessageForeground == .white)
+            #expect(value.temporaryMessageBackground == .gray && value.temporaryMessageForeground == .mint)
+            #expect(value.conversationBackground == nil && value.bodyFont == nil && value.headlineFont == nil)
+            #expect(value.sourceFont == nil && value.codeFont == nil && value.metadataFont == nil && value.composerFont == nil)
+        }
+        #expect(HanlinChatAppearance().conversationBackground == nil)
+    }
+
     @Test func missingLocalFontAndIconUseNativeFallbackWithoutLoadingResources() {
         let descriptor = HostSurfaceDescriptor(title: "Host", systemImageName: "hanlin.nonexistent.symbol.987654321",
             typography: .init(body: .init(.body, design: .serif,
@@ -35,7 +57,7 @@ struct HanlinHostSurfaceStyleTests {
 
     @Test func explicitAppearanceFieldsWinAndUnspecifiedFieldsInheritHost() {
         let surface = HanlinHostSurface(descriptor("Host", accent: red))
-        let appearance = HanlinChatAppearance(composerAccent: .green, bodyFont: .headline)
+        let appearance = HanlinChatAppearance(composerAccent: .green, conversationBackground: nil, bodyFont: .headline)
             .fillingMissing(with: surface.chatAppearance)
         #expect(appearance.composerAccent == .green)
         #expect(appearance.bodyFont == .headline)

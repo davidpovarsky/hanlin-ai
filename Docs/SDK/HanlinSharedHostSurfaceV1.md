@@ -28,6 +28,13 @@ Text(conversation.title)
     .font(hostSurface.font(for: .headline) ?? .headline)
 ```
 
+The original twelve-parameter `HanlinChatAppearance` initializer and
+seven-parameter `HostPresentationDescriptor` initializer retain their exact
+declarations, including defaults and named/typed initializer references. They
+forward to expanded overloads with absent new tokens. Expanded overloads require
+an explicit `conversationBackground:` or `surface:` argument (which may be `nil`)
+so existing calls remain unambiguous.
+
 ## Defaults, accessibility and lifecycle
 
 - Every absent color/font is an override absence, preserving the original value.

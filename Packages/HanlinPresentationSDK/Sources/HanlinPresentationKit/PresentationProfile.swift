@@ -161,8 +161,18 @@ public struct HostPresentationDescriptor: Codable, Hashable, Sendable {
     public init(appID: String, defaultProfile: PresentationReference,
                 availableProfiles: [PresentationProfile], catalogProviders: [ComponentCatalogDescriptor],
                 shells: [ShellDescriptor], hostCapabilities: Set<String>,
+                renderTargets: Set<OpenUIRenderTarget> = [.react, .swiftui]) {
+        self.init(appID: appID, defaultProfile: defaultProfile, availableProfiles: availableProfiles,
+            catalogProviders: catalogProviders, shells: shells, hostCapabilities: hostCapabilities,
+            renderTargets: renderTargets, surface: nil)
+    }
+
+    /// Current-host tokens are explicit so the original seven-parameter reference remains valid.
+    public init(appID: String, defaultProfile: PresentationReference,
+                availableProfiles: [PresentationProfile], catalogProviders: [ComponentCatalogDescriptor],
+                shells: [ShellDescriptor], hostCapabilities: Set<String>,
                 renderTargets: Set<OpenUIRenderTarget> = [.react, .swiftui],
-                surface: HostSurfaceDescriptor? = nil, contentProfiles: [HostContentProfileBinding]? = nil) {
+                surface: HostSurfaceDescriptor?, contentProfiles: [HostContentProfileBinding]? = nil) {
         self.appID = appID; self.defaultProfile = defaultProfile; self.availableProfiles = availableProfiles
         self.catalogProviders = catalogProviders; self.shells = shells
         self.hostCapabilities = hostCapabilities; self.renderTargets = renderTargets
