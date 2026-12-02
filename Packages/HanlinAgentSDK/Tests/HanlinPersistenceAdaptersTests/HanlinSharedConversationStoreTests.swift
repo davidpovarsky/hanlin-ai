@@ -105,6 +105,11 @@ struct HanlinSharedConversationStoreTests {
     @Test func temporaryPrivateAndRevokedAccountLeaseAreRejected() async throws {
         let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
         let f = try fixture(path), id = UUID()
+        let sameContextDifferentLease = try HanlinSharedConversationAccess(verifiedContext: f.store.context,
+            isTemporary: false, isPrivate: false)
+        #expect(f.store.isBound(to: f.access))
+        #expect(!f.store.isBound(to: sameContextDifferentLease))
+        sameContextDifferentLease.revoke()
         for values in [(true, false), (false, true), (true, true)] {
             do {
                 _ = try HanlinSharedConversationAccess(verifiedContext: f.store.context,

@@ -24,6 +24,12 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
         self.database = try access.withAccess { try HanlinSharedSQLiteConnection(directory: directory) }
     }
 
+    /// Checks the actual revocation lease identity, not merely an equal copied host context.
+    /// The composing installation must retain and revoke this exact lease.
+    public nonisolated func isBound(to access: HanlinSharedConversationAccess) -> Bool {
+        self.access === access
+    }
+
     public func createConversation(id: UUID, title: String, createdAt: Date) throws -> HanlinSharedConversationSummary {
         try access.withAccess {
             try database.transaction(write: true) {
