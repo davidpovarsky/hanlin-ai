@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Explicitly accept the reviewed three-file W1 integration transition after the immutable V2 and all three previous amendments. This does not retroactively pass the original failed source guard or prove native behavior.",
+  "baseContractPath": "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+  "baseContractSHA256": "169e270d596fa000ce9cb043fa55f765cda62fd6043df49eb3bad8e2e160e6e3",
+  "previousAmendmentPath": "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json",
+  "previousAmendmentSHA256": "3091c78bfc4f6868a4bdb59d9e7846dc759e86398d4f9e64da116f2506ddd7c6",
+  "sourceBaseCommit": "8afb193e3ee67492ca4e6b8b750bf76efe4ded0c",
+  "acceptedSourceCommit": "8dc4401633ab5427a4ed3c7ca18e807177ec7741",
+  "approvedSourcePatchSHA256": "175889f3c004060c4a57b9d812aa257f2b9812458a6763fe8b58f7302e7c5223",
+  "approvalEvidence": {
+    "independentRootSourceReviewSHA256": "6491f13569abef04f01a82e61e8cfffa1eb50477eb7373a244d33a4debddf650",
+    "reviewPacket": "PRO-03/w1-source-preservation-current-audit/ROOT-THREE-PATH-SOURCE-REVIEW.json",
+    "authorization": "User authorized restoration, integration and release of approved Hanlin/SDK development; PRO-03 is sole integration owner.",
+    "scope": "Complete exact three production diffs independently reviewed; preserved original request/lifecycle/write guards, original shared chat owners and delegated UI identifiers.",
+    "nativeAcceptance": "Original failed8dc source guard and all other native results remain immutable; original3 source-preservation methods must run against the new source candidate."
+  },
+  "transitions": [
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/ChatMarkdownView.swift",
+      "from": {
+        "normalizedBytes": 9587,
+        "normalizedSHA256": "ae38210d8943e7a76aab9695d3b545666349f45a47d0e6c2ec1e90ad4f0cf99c"
+      },
+      "to": {
+        "normalizedBytes": 15236,
+        "normalizedSHA256": "53d825c90beb61790cfb396e3896f754785d8c2a18647404a90ed0e6947b1016"
+      }
+    },
+    {
+      "path": "AI_HLY/Services/ChatServices/APIManager.swift",
+      "from": {
+        "normalizedBytes": 232119,
+        "normalizedSHA256": "6830f2541fb965402b0f86ddbd9ce278591151a184314fcfcdd66a4010541d84"
+      },
+      "to": {
+        "normalizedBytes": 288024,
+        "normalizedSHA256": "fc5950b411c026fafec5177ec380f05e3f33b1fe83eea8e485c766b22df1d8cf"
+      }
+    },
+    {
+      "path": "AI_HLY/Views/Components/ChatViewComponents.swift",
+      "from": {
+        "normalizedBytes": 216385,
+        "normalizedSHA256": "15875a20addac6bc43ada66e7c3b929118a0f8ad19159d91ace9a8274e9448c9"
+      },
+      "to": {
+        "normalizedBytes": 213810,
+        "normalizedSHA256": "70a0d9faad5188b7bd5afece8b8a733c9ea92ec1171ff498242043f5f7bd19b3"
+      }
+    }
+  ]
+}

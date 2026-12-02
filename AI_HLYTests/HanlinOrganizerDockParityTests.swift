@@ -1939,6 +1939,87 @@ struct OriginalSourceNonRegressionTests {
         )
     }
 
+    // The W1 integration is a separate, exact three-file authority. All earlier
+    // single-file amendment validators remain unchanged and must run first.
+    private static let approvedIntegrationDocumentPath =
+        "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_8dc44016.json"
+    private static let approvedIntegrationDocumentSHA256 =
+        "28a7b74ca02940a8146d8a92122d3766666fe2c3dbb8432292d58262026da3c4"
+    private static let approvedIntegrationTransitions: [SourcePreservationAmendment.Transition] = [
+        .init(
+            path: "AI_HLY/Downstream/ChatPresentation/ChatMarkdownView.swift",
+            from: .init(normalizedBytes: 9587,
+                        normalizedSHA256: "ae38210d8943e7a76aab9695d3b545666349f45a47d0e6c2ec1e90ad4f0cf99c"),
+            to: .init(normalizedBytes: 15236,
+                      normalizedSHA256: "53d825c90beb61790cfb396e3896f754785d8c2a18647404a90ed0e6947b1016")
+        ),
+        .init(
+            path: "AI_HLY/Services/ChatServices/APIManager.swift",
+            from: .init(normalizedBytes: 232119,
+                        normalizedSHA256: "6830f2541fb965402b0f86ddbd9ce278591151a184314fcfcdd66a4010541d84"),
+            to: .init(normalizedBytes: 288024,
+                      normalizedSHA256: "fc5950b411c026fafec5177ec380f05e3f33b1fe83eea8e485c766b22df1d8cf")
+        ),
+        .init(
+            path: "AI_HLY/Views/Components/ChatViewComponents.swift",
+            from: .init(normalizedBytes: 216385,
+                        normalizedSHA256: "15875a20addac6bc43ada66e7c3b929118a0f8ad19159d91ace9a8274e9448c9"),
+            to: .init(normalizedBytes: 213810,
+                      normalizedSHA256: "70a0d9faad5188b7bd5afece8b8a733c9ea92ec1171ff498242043f5f7bd19b3")
+        )
+    ]
+
+    private func applyingApprovedIntegrationAmendment(
+        _ data: Data, to contract: SourcePreservationContract
+    ) throws -> SourcePreservationContract {
+        let amendment = try JSONDecoder().decode(SourcePreservationAmendment.self, from: data)
+        guard amendment.schemaVersion == 1,
+              amendment.baseContractPath == "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+              amendment.baseContractSHA256 == "169e270d596fa000ce9cb043fa55f765cda62fd6043df49eb3bad8e2e160e6e3",
+              amendment.acceptedSourceCommit == "8dc4401633ab5427a4ed3c7ca18e807177ec7741",
+              amendment.approvedSourcePatchSHA256 == "175889f3c004060c4a57b9d812aa257f2b9812458a6763fe8b58f7302e7c5223" else {
+            throw SourcePreservationAmendmentError.invalidAuthority
+        }
+        guard amendment.transitions.count == Self.approvedIntegrationTransitions.count else {
+            throw SourcePreservationAmendmentError.invalidTransitionCount
+        }
+        let paths = amendment.transitions.map(\.path)
+        let approvedPaths = Set(Self.approvedIntegrationTransitions.map(\.path))
+        guard Set(paths).count == paths.count, Set(paths) == approvedPaths else {
+            throw SourcePreservationAmendmentError.invalidPath
+        }
+        for authority in Self.approvedIntegrationTransitions {
+            guard let original = contract.files[authority.path],
+                  let transition = amendment.transitions.first(where: { $0.path == authority.path }) else {
+                throw SourcePreservationAmendmentError.invalidPath
+            }
+            guard original.normalizedBytes == authority.from.normalizedBytes,
+                  original.normalizedSHA256 == authority.from.normalizedSHA256,
+                  transition.from.normalizedBytes == original.normalizedBytes,
+                  transition.from.normalizedSHA256 == original.normalizedSHA256 else {
+                throw SourcePreservationAmendmentError.invalidPreimage
+            }
+            guard transition.to.normalizedBytes == authority.to.normalizedBytes,
+                  transition.to.normalizedSHA256 == authority.to.normalizedSHA256 else {
+                throw SourcePreservationAmendmentError.invalidApprovedSource
+            }
+        }
+        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        guard digest == Self.approvedIntegrationDocumentSHA256 else {
+            throw SourcePreservationAmendmentError.digestMismatch
+        }
+        var files = contract.files
+        for transition in amendment.transitions {
+            files[transition.path] = transition.to
+        }
+        return SourcePreservationContract(
+            schemaVersion: contract.schemaVersion,
+            files: files,
+            identifierOwners: contract.identifierOwners,
+            appDelegations: contract.appDelegations
+        )
+    }
+
     private func preservationContract(repoRoot: URL) throws -> SourcePreservationContract {
         let raw = try Data(contentsOf: repoRoot.appendingPathComponent(
             "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json"
@@ -1961,6 +2042,10 @@ struct OriginalSourceNonRegressionTests {
             let followupData = try Data(contentsOf: repoRoot.appendingPathComponent(authority.documentPath))
             current = try applyingApprovedFollowupAmendment(followupData, to: current, authority: authority)
         }
+        let integrationData = try Data(contentsOf: repoRoot.appendingPathComponent(
+            Self.approvedIntegrationDocumentPath
+        ))
+        current = try applyingApprovedIntegrationAmendment(integrationData, to: current)
         return current
     }
 
@@ -2139,6 +2224,96 @@ struct OriginalSourceNonRegressionTests {
             }
             approvedCurrent = accepted
         }
+
+        // The integrated baseline cannot add paths, skip its predecessor, replay
+        // itself or change any unapproved source or approval-metadata bytes.
+        let integrationData = try Data(contentsOf: repoRoot.appendingPathComponent(
+            Self.approvedIntegrationDocumentPath
+        ))
+        let integrationText = String(decoding: integrationData, as: UTF8.self)
+        let integrated = try applyingApprovedIntegrationAmendment(
+            integrationData, to: approvedCurrent)
+
+        let wrongIntegrationAuthority = Data(integrationText.replacingOccurrences(
+            of: "8dc4401633ab5427a4ed3c7ca18e807177ec7741",
+            with: String(repeating: "0", count: 40)).utf8)
+        #expect(throws: SourcePreservationAmendmentError.invalidAuthority) {
+            _ = try applyingApprovedIntegrationAmendment(
+                wrongIntegrationAuthority, to: approvedCurrent)
+        }
+        for authority in Self.approvedIntegrationTransitions {
+            let wrongIntegrationPreimage = Data(integrationText.replacingOccurrences(
+                of: authority.from.normalizedSHA256,
+                with: String(repeating: "0", count: 64)).utf8)
+            #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+                _ = try applyingApprovedIntegrationAmendment(
+                    wrongIntegrationPreimage, to: approvedCurrent)
+            }
+            let wrongIntegrationPostimage = Data(integrationText.replacingOccurrences(
+                of: authority.to.normalizedSHA256,
+                with: String(repeating: "0", count: 64)).utf8)
+            #expect(throws: SourcePreservationAmendmentError.invalidApprovedSource) {
+                _ = try applyingApprovedIntegrationAmendment(
+                    wrongIntegrationPostimage, to: approvedCurrent)
+            }
+            let wrongIntegrationPath = Data(integrationText.replacingOccurrences(
+                of: authority.path,
+                with: "AI_HLY/Views/Components/ChatandFile.swift").utf8)
+            #expect(throws: SourcePreservationAmendmentError.invalidPath) {
+                _ = try applyingApprovedIntegrationAmendment(
+                    wrongIntegrationPath, to: approvedCurrent)
+            }
+        }
+
+        var integrationDocument = try #require(
+            JSONSerialization.jsonObject(with: integrationData) as? [String: Any])
+        let integrationTransitions = try #require(
+            integrationDocument["transitions"] as? [[String: Any]])
+        integrationDocument["transitions"] = integrationTransitions + integrationTransitions
+        let extraIntegrationEntry = try JSONSerialization.data(
+            withJSONObject: integrationDocument, options: [.sortedKeys])
+        #expect(throws: SourcePreservationAmendmentError.invalidTransitionCount) {
+            _ = try applyingApprovedIntegrationAmendment(
+                extraIntegrationEntry, to: approvedCurrent)
+        }
+        integrationDocument["transitions"] = Array(integrationTransitions.dropLast())
+        let missingIntegrationEntry = try JSONSerialization.data(
+            withJSONObject: integrationDocument, options: [.sortedKeys])
+        #expect(throws: SourcePreservationAmendmentError.invalidTransitionCount) {
+            _ = try applyingApprovedIntegrationAmendment(
+                missingIntegrationEntry, to: approvedCurrent)
+        }
+        var duplicatedPaths = integrationTransitions
+        duplicatedPaths[1] = duplicatedPaths[0]
+        integrationDocument["transitions"] = duplicatedPaths
+        let duplicateIntegrationPath = try JSONSerialization.data(
+            withJSONObject: integrationDocument, options: [.sortedKeys])
+        #expect(throws: SourcePreservationAmendmentError.invalidPath) {
+            _ = try applyingApprovedIntegrationAmendment(
+                duplicateIntegrationPath, to: approvedCurrent)
+        }
+        var changedIntegrationBytes = integrationData
+        changedIntegrationBytes.append(0x0A)
+        #expect(throws: SourcePreservationAmendmentError.digestMismatch) {
+            _ = try applyingApprovedIntegrationAmendment(
+                changedIntegrationBytes, to: approvedCurrent)
+        }
+        #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+            _ = try applyingApprovedIntegrationAmendment(integrationData, to: original)
+        }
+        #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+            _ = try applyingApprovedIntegrationAmendment(integrationData, to: integrated)
+        }
+        #expect(integrated.schemaVersion == approvedCurrent.schemaVersion)
+        #expect(integrated.files.count == approvedCurrent.files.count)
+        #expect(integrated.identifierOwners == approvedCurrent.identifierOwners)
+        #expect(integrated.appDelegations == approvedCurrent.appDelegations)
+        let approvedIntegrationPaths = Set(Self.approvedIntegrationTransitions.map(\.path))
+        for (path, previous) in approvedCurrent.files where !approvedIntegrationPaths.contains(path) {
+            #expect(integrated.files[path]?.normalizedBytes == previous.normalizedBytes)
+            #expect(integrated.files[path]?.normalizedSHA256 == previous.normalizedSHA256)
+        }
+
     }
 }
 
