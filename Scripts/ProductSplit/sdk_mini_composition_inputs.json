@@ -17717,7 +17717,7 @@
       "qualifierParent": "5e78c697d77ef5cea5104abd0dc4d46635b2adf3"
     },
     "control": {
-      "relationship": "exact direct child of d16; five modified control paths only",
+      "relationship": "exact direct child of actual4cec; immutable d16 payload; five modified control paths only",
       "paths": [
         ".github/workflows/validate-app-split.yml",
         "Scripts/ProductSplit/sdk_mini_composition.py",
@@ -17725,7 +17725,9 @@
         "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
         "Scripts/Runtime/current_preparation_reuse.py"
       ],
-      "externalIdentity": "metadata_resource_control_sha must equal actual GITHUB_SHA; no source relabeling"
+      "externalIdentity": "metadata_resource_control_sha must equal actual GITHUB_SHA; no source relabeling",
+      "parentCommit": "4cec3413e16f19c551cefb64bdd6b4e38fab4111",
+      "parentTree": "dfb90877c4e8b885887049f243f0778e84641fd5"
     },
     "payloadQualificationFiles": {
       "Scripts/ProductSplit/sdk06_metadata_resources_v1.py": {
@@ -18258,6 +18260,7 @@
     ],
     "limits": {
       "directOwnerCap": 80,
+      "aggregateOwnerAndGuardCap": 82,
       "activeSeconds": 12480,
       "jobMinutes": 210,
       "cumulativeDescendants": 2048,
@@ -18268,13 +18271,13 @@
       "transportSeconds": 600,
       "pairedSeconds": 9000,
       "qualificationGitCommands": 6,
-      "hostAdmissionChildCommands": 11,
+      "hostAdmissionChildCommands": 13,
       "companionIdentityGitCommands": 1
     },
     "commandAccounting": {
       "maximumDirectOwnerCalls": 62,
-      "additionalQualifiedGuardChildren": 18,
-      "maximumAccountedCalls": 80,
+      "additionalQualifiedGuardChildren": 20,
+      "maximumAccountedCalls": 82,
       "groups": [
         {
           "role": "controlIdentityDeltaAndClean",
@@ -18389,7 +18392,7 @@
           "maximumCalls": 1
         }
       ],
-      "nestedOriginalTools": "Unchanged npm/preparer/exporter/installer/publisher/resolver/paired descendants keep original monitored2048 cumulative/512 unclosed bounds; no unobserved closure is claimed. The new qualifier6, Host reader11 and companion1 children are also charged against80.",
+      "nestedOriginalTools": "Unchanged npm/preparer/exporter/installer/publisher/resolver/paired descendants keep original monitored2048 cumulative/512 unclosed bounds; no unobserved closure is claimed. The new qualifier6, Host reader13 and companion1 children are also charged against explicit aggregate82; the original underlying direct Owner cap80 is unchanged.",
       "workflowOutsideOwner": "The original clock date, checkout/setup/cache/artifact actions remain within the same210-minute job/12480-second active clock. They are not represented as owner subprocess calls."
     },
     "qualification": {
@@ -18416,6 +18419,7 @@
       "physicalDevice": "NOT_RUN",
       "signingOrAppRelease": "NOT_RUN",
       "sourceAuthoringIsNativeExecution": false
-    }
+    },
+    "accountingRevision": "hanlin-sdk06-host13-aggregate82-v1"
   }
 }

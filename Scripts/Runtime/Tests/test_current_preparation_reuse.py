@@ -50,33 +50,38 @@ class MetadataResourceActivationV1Tests(unittest.TestCase):
         from Scripts.Runtime import current_preparation_reuse as module
         self.module = module
         self.head = "c" * 40
-        self.values = [self.head, "d" * 40, module.METADATA_V1_PAYLOAD,
+        self.values = [self.head, "d" * 40, module.METADATA_V1_CONTROL_BASE,
             module.METADATA_V1_PAYLOAD_TREE, "5e78c697d77ef5cea5104abd0dc4d46635b2adf3",
-            "a1299db2cf317e5b0c112301e5a5e4c04075015f", "f9e7c11a8557dfa1e2caefafd77752c9f66452ed"]
+            "a1299db2cf317e5b0c112301e5a5e4c04075015f", "f9e7c11a8557dfa1e2caefafd77752c9f66452ed",
+            module.METADATA_V1_CONTROL_BASE_TREE, module.METADATA_V1_PAYLOAD, module.METADATA_V1_DONOR]
         self.changes = ["M\t" + path for path in module.METADATA_V1_CONTROL_PATHS]
 
     def test_exact_control_preserves_payload_and_donor_roles(self):
         prior = copy.deepcopy((self.values, self.changes))
         result = self.module.metadata_v1_identity(self.values, self.changes, self.head)
         self.assertEqual(result["commit"], self.head)
-        self.assertEqual(result["parent"], result["payloadCommit"])
+        self.assertEqual(result["parent"], self.module.METADATA_V1_CONTROL_BASE)
+        self.assertNotEqual(result["parent"], result["payloadCommit"])
+        self.assertEqual(result["controlBaseParent"], result["payloadCommit"])
         self.assertNotEqual(result["commit"], result["payloadCommit"])
         self.assertNotEqual(result["payloadCommit"], result["donorCommit"])
         self.assertEqual((self.values, self.changes), prior)
 
     def test_control_cannot_impersonate_payload_or_another_approved_head(self):
         for head in ("", "main", "A" * 40, self.module.METADATA_V1_PAYLOAD,
-                     self.module.METADATA_V1_DONOR, "e" * 40):
+                     self.module.METADATA_V1_DONOR, self.module.METADATA_V1_CONTROL_BASE, "e" * 40):
             with self.subTest(head=head), self.assertRaises(ValueError):
                 self.module.metadata_v1_identity(self.values, self.changes, head)
 
     def test_every_lineage_join_and_direct_parent_are_required(self):
-        for index in (0, 2, 3, 4, 5, 6):
+        for index in (0, 2, 3, 4, 5, 6, 7, 8, 9):
             changed = list(self.values); changed[index] = "0" * 40
             with self.subTest(index=index), self.assertRaises(ValueError):
                 self.module.metadata_v1_identity(changed, self.changes, self.head)
         with self.assertRaises(ValueError):
             self.module.metadata_v1_identity(self.values[:-1], self.changes, self.head)
+        with self.assertRaises(ValueError):
+            self.module.metadata_v1_identity(self.values + ["e" * 40], self.changes, self.head)
         changed = list(self.values); changed[1] = "invalid-tree"
         with self.assertRaises(ValueError):
             self.module.metadata_v1_identity(changed, self.changes, self.head)
@@ -89,14 +94,16 @@ class MetadataResourceActivationV1Tests(unittest.TestCase):
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 self.module.metadata_v1_identity(self.values, changed, self.head)
 
-    def test_new_guard_children_are_charged_at_original_eighty_boundary(self):
-        self.assertEqual(self.module.metadata_v1_budget(61, 17, 2), 80)
+    def test_all_original_guard_children_are_charged_at_explicit_eighty_two_boundary(self):
+        self.assertEqual(self.module.metadata_v1_budget(61, 19, 2), 82)
+        self.assertEqual(self.module.metadata_v1_budget(62, 20, 0), 82)
         self.assertEqual(self.module.metadata_v1_budget(62, 18, 0), 80)
-        for values in ((62, 18, 1), (63, 17, 1), (0, -1, 1), (True, 0, 1), (0, 0, 0.5)):
+        for values in ((61, 20, 2), (62, 20, 1), (62, 19, 1), (63, 0, 0),
+                       (0, 21, 0), (0, -1, 1), (True, 0, 1), (0, 0, 0.5)):
             with self.subTest(values=values), self.assertRaises(ValueError):
                 self.module.metadata_v1_budget(*values)
 
-    def test_no_native_budget_can_be_raised_by_configuration(self):
+    def test_only_reviewed_aggregate_revision_keeps_other_native_bounds(self):
         from pathlib import Path
         value = json.loads((Path(__file__).resolve().parents[3] /
             "Scripts/ProductSplit/sdk_mini_composition_inputs.json").read_text())
@@ -182,7 +189,8 @@ class MetadataResourceActivationV1Tests(unittest.TestCase):
         for index, field, value in ((1, "sourceCommit", self.head), (1, "state", "prepared"),
                 (1, "releaseTag", "another"), (0, "scope", "selected-targets"),
                 (0, "missingTargets", ["TNSWidgets"]), (0, "artifacts", []),
-                (2, "parent", self.head)):
+                (2, "parent", self.head), (2, "parent", self.module.METADATA_V1_PAYLOAD),
+                (2, "controlBaseParent", self.head), (2, "accountingRevision", "unreviewed")):
             values = list(self.catalogs_fixture()); values[index][field] = value
             with self.subTest(field=field), self.assertRaises(ValueError):
                 self.module.metadata_v1_catalog_roles(*values)
@@ -313,6 +321,167 @@ class MetadataResourceActivationV1Tests(unittest.TestCase):
                     Path(folder) / "different.json", 1, lambda command: False)
             self.assertEqual(json.loads((Path(folder) / "different.json").read_text())["actualStartedChildren"], 0)
 
+
+
+class MetadataHost13AccountingTests(unittest.TestCase):
+    """Synthetic control guards only; the original native failure remains literal."""
+    def setUp(self):
+        from Scripts.Runtime import current_preparation_reuse as module
+        self.module = module
+        self.head = "c" * 40
+
+    def test_reviewed_allocations_and_revision_cannot_drift(self):
+        from pathlib import Path
+        cfg = json.loads((Path(__file__).resolve().parents[3] /
+            "Scripts/ProductSplit/sdk_mini_composition_inputs.json").read_text())["metadataResourceActivationV1"]
+        self.assertEqual(self.module.metadata_v1_accounting(cfg)["maximumAccountedCalls"], 82)
+        self.assertEqual(cfg["limits"]["directOwnerCap"], 80)
+        self.assertEqual(cfg["limits"]["aggregateOwnerAndGuardCap"], 82)
+        self.assertEqual(sum(row["maximumCalls"] for row in cfg["commandAccounting"]["groups"]), 62)
+        self.assertEqual(len(cfg["commandAccounting"]["groups"]), 28)
+        for mutation in ("revision", "parent", "parentTree", "direct", "guard", "aggregate",
+                         "groupTotal", "groupType", "duplicateRole"):
+            changed = copy.deepcopy(cfg)
+            if mutation == "revision": changed["accountingRevision"] = "unreviewed"
+            elif mutation == "parent": changed["control"]["parentCommit"] = self.module.METADATA_V1_PAYLOAD
+            elif mutation == "parentTree": changed["control"]["parentTree"] = "0" * 40
+            elif mutation == "direct": changed["commandAccounting"]["maximumDirectOwnerCalls"] = 63
+            elif mutation == "guard": changed["commandAccounting"]["additionalQualifiedGuardChildren"] = 19
+            elif mutation == "aggregate": changed["commandAccounting"]["maximumAccountedCalls"] = 83
+            elif mutation == "groupTotal": changed["commandAccounting"]["groups"][0]["maximumCalls"] += 1
+            elif mutation == "groupType": changed["commandAccounting"]["groups"][0]["maximumCalls"] = True
+            else: changed["commandAccounting"]["groups"][1]["role"] = changed["commandAccounting"]["groups"][0]["role"]
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                self.module.metadata_v1_accounting(changed)
+
+    def test_exact_host13_fixture_forwards_every_original_argv_and_environment(self):
+        import os, subprocess, tempfile, time
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        expected = self.module.metadata_v1_host_commands(self.head)
+        fingerprint = ["node", str(self.module.ROOT / "Scripts/MiniApps/stage-sdk.mjs"), "--fingerprint"]
+        self.assertEqual(len(expected), 13)
+        self.assertEqual(expected[-2:], [fingerprint, fingerprint])
+        self.assertEqual(expected[1][3], self.head)
+        calls = []
+        def start(argv, *args, **kwargs):
+            calls.append((list(argv), args, kwargs))
+            return SimpleNamespace(pid=1000 + len(calls), poll=lambda: 0)
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ,
+                {"COMPOSITION_ROUTE_STARTED_UNIX": str(time.time())}), patch.object(
+                subprocess, "Popen", side_effect=start) as launch:
+            environment = {"CONTROL_FIXTURE": "unchanged"}
+            def action():
+                for argv in expected:
+                    subprocess.Popen(argv, cwd=folder, env=environment, stdin=subprocess.PIPE)
+                return {"synthetic": True}
+            result, reference, audit = self.module.metadata_v1_observe_host_children(
+                action, Path(folder) / "audit.json", self.head)
+            self.assertEqual(result, {"synthetic": True})
+            self.assertEqual([row["argv"] for row in audit["commands"]], expected)
+            self.assertEqual(audit["actualStartedChildren"], 13)
+            self.assertTrue(audit["allStartedChildrenClosed"])
+            self.assertEqual(json.loads(Path(reference["path"]).read_text()), audit)
+            self.assertEqual([row[0] for row in calls], expected)
+            self.assertTrue(all(row[1] == () and row[2] == {
+                "cwd": folder, "env": environment, "stdin": subprocess.PIPE} for row in calls))
+            self.assertIs(subprocess.Popen, launch)
+
+    def test_wrong_missing_reordered_or_fourteenth_host_child_is_rejected(self):
+        import os, subprocess, tempfile, time
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        expected = self.module.metadata_v1_host_commands(self.head)
+        cases = []
+        for index in range(13):
+            changed = copy.deepcopy(expected); changed[index].append("--unexpected")
+            cases.append(("argv-" + str(index), changed, index))
+        for fingerprint in (["node", "Scripts/MiniApps/stage-sdk.mjs", "--fingerprint"],
+                ["node", str(self.module.ROOT / "Scripts/MiniApps/stage-sdk.mjs"), "--stage"],
+                ["node", str(self.module.ROOT / "Scripts/MiniApps/stage-sdk.mjs") + ".other", "--fingerprint"]):
+            cases.append(("fingerprint", expected[:11] + [fingerprint] + expected[12:], 11))
+        cases.append(("missing-fingerprint", expected[:-1], 12))
+        cases.append(("third-fingerprint", expected + [expected[-1]], 13))
+        reordered = copy.deepcopy(expected); reordered[6], reordered[7] = reordered[7], reordered[6]
+        cases.append(("reordered-runtime", reordered, 6))
+        for label, commands, started in cases:
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as folder, patch.dict(os.environ,
+                    {"COMPOSITION_ROUTE_STARTED_UNIX": str(time.time())}), patch.object(subprocess, "Popen",
+                    side_effect=lambda *args, **kwargs: SimpleNamespace(pid=1234, poll=lambda: 0)) as launch:
+                def action():
+                    for argv in commands:
+                        subprocess.Popen(argv)
+                path = Path(folder) / "audit.json"
+                with self.assertRaises(ValueError):
+                    self.module.metadata_v1_observe_host_children(action, path, self.head)
+                audit = json.loads(path.read_text())
+                self.assertEqual(launch.call_count, started)
+                self.assertEqual(audit["actualStartedChildren"], started)
+                self.assertEqual(audit["commandInvocationCount"], started)
+                self.assertTrue(audit["allStartedChildrenClosed"])
+                self.assertIs(subprocess.Popen, launch)
+        with self.assertRaises(ValueError):
+            self.module.metadata_v1_host_commands("unbound")
+
+    def test_host_failure_retains_partial_closed_audit_and_original_popen(self):
+        import os, subprocess, tempfile, time
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        expected = self.module.metadata_v1_host_commands(self.head)
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ,
+                {"COMPOSITION_ROUTE_STARTED_UNIX": str(time.time())}), patch.object(
+                subprocess, "Popen", return_value=SimpleNamespace(pid=1234, poll=lambda: 7)) as launch:
+            def action():
+                subprocess.Popen(expected[0])
+                raise subprocess.CalledProcessError(7, expected[0])
+            path = Path(folder) / "audit.json"
+            with self.assertRaises(subprocess.CalledProcessError):
+                self.module.metadata_v1_observe_host_children(action, path, self.head)
+            audit = json.loads(path.read_text())
+            self.assertEqual(audit["operation"], "RAISED")
+            self.assertEqual(audit["actualStartedChildren"], 1)
+            self.assertEqual(audit["commands"][0]["returncode"], 7)
+            self.assertTrue(audit["allStartedChildrenClosed"])
+            self.assertIs(subprocess.Popen, launch)
+
+    def test_real_thirteen_child_recorder_preserves_stdin_stdout_cwd_and_environment(self):
+        import os, subprocess, sys, tempfile, time
+        from pathlib import Path
+        from unittest.mock import patch
+        original = subprocess.Popen
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ,
+                {"COMPOSITION_ROUTE_STARTED_UNIX": str(time.time())}):
+            environment = dict(os.environ, HANLIN_CONTROL_FIXTURE="source-fixture")
+            argv = [sys.executable, "-c",
+                "import os,sys;sys.stdout.buffer.write(sys.stdin.buffer.read()+os.environ['HANLIN_CONTROL_FIXTURE'].encode())"]
+            def action():
+                return [subprocess.check_output(argv, input=b"original-", cwd=folder,
+                    env=environment, timeout=3) for _ in range(13)]
+            result, reference, audit = self.module.metadata_v1_observe_python_children(
+                action, Path(folder) / "real13.json", 13, lambda command: command == argv)
+            self.assertEqual(result, [b"original-source-fixture"] * 13)
+            self.assertEqual(audit["commandInvocationCount"], 13)
+            self.assertEqual(audit["actualStartedChildren"], 13)
+            self.assertTrue(all(row["pid"] > 0 and row["returncode"] == 0 and row["closed"]
+                and row["cwd"] == folder and row["argv"] == argv for row in audit["commands"]))
+            self.assertIs(subprocess.Popen, original)
+            self.assertEqual(json.loads(Path(reference["path"]).read_text()), audit)
+
+    def test_host_observation_cannot_raise_its_thirteen_child_limit(self):
+        import tempfile
+        from pathlib import Path
+        calls = []
+        with tempfile.TemporaryDirectory() as folder:
+            for maximum in (0, 14, True, 13.0):
+                with self.subTest(maximum=maximum), self.assertRaises(ValueError):
+                    self.module.metadata_v1_observe_python_children(
+                        lambda: calls.append("called"), Path(folder) / "absent.json",
+                        maximum, lambda argv: True)
+            self.assertEqual(calls, [])
+            self.assertFalse((Path(folder) / "absent.json").exists())
 
 
 if __name__ == "__main__":

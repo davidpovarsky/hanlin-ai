@@ -2658,7 +2658,7 @@ def main():
 
 # Versioned activation. Historical phases above are deliberately left intact.
 class MetadataV1Owner:
-    """One original owner; 6+11 guard reads and one companion read are charged."""
+    """One original owner; 13+6 guard reads and one companion read are charged."""
     def __init__(self, original, value, evidence, started):
         self.original, self.value, self.evidence = original, value, evidence
         self.raw = observed_owner(original, value, evidence, "composition-metadata-v1", started)
@@ -2866,7 +2866,7 @@ def metadata_v1_reuse_five(original, value, owner, evidence, source, census, hos
 def metadata_v1_execute(original, value, owner, evidence):
     helper = original.module(ROOT / PREPARATION_REUSE_HELPER, "metadata_v1_execution_helpers")
     cfg = value["metadataResourceActivationV1"]
-    helper.metadata_v1_limits(cfg["limits"])
+    helper.metadata_v1_accounting(cfg)
     inputs = json.loads(os.environ.get("SDK06_ORIGINAL_INPUTS", "{}"))
     require(inputs.get("metadata_resource_requalification_v1") is True
             and inputs.get("paired_product_acceptance") is True
@@ -2881,6 +2881,7 @@ def metadata_v1_execute(original, value, owner, evidence):
             and os.environ.get("DEVELOPER_DIR") == "/Applications/Xcode_27.2.app/Contents/Developer"
             and os.environ.get("SDK06_METADATA_RESOURCES_V1") == "1"
             and os.environ.get("SDK06_METADATA_CONTROL_SHA") == os.environ["GITHUB_SHA"]
+            and os.environ.get("SDK06_METADATA_ACCOUNTING_REVISION") == helper.METADATA_V1_ACCOUNTING_REVISION
             and os.environ.get("PAIRED_TEST_SCOPE") == "cross_product"
             and os.environ.get("HANLIN_RUN_LONG_JOBS") == "1"
             and os.environ.get("HOST_PROOF_MODE") == "host441-completed-reuse-v1"
@@ -2890,11 +2891,13 @@ def metadata_v1_execute(original, value, owner, evidence):
             "Only the explicitly selected original compatible runtime/control is admitted")
     require(shutil.disk_usage(ROOT).free >= cfg["limits"]["admissionBytes"],
             "Original 35,582,036,122-byte admission is unavailable")
-    initial = owner.run(["git", "rev-parse", "HEAD", "HEAD^{tree}", "HEAD^1",
-        helper.METADATA_V1_PAYLOAD + "^{tree}", helper.METADATA_V1_PAYLOAD + "^1",
-        "5e78c697d77ef5cea5104abd0dc4d46635b2adf3^{tree}", helper.METADATA_V1_DONOR + "^{tree}"],
+    initial = owner.run(["git", "rev-parse", "HEAD", "HEAD^{tree}", "HEAD^@",
+        helper.METADATA_V1_PAYLOAD + "^{tree}", helper.METADATA_V1_PAYLOAD + "^@",
+        "5e78c697d77ef5cea5104abd0dc4d46635b2adf3^{tree}", helper.METADATA_V1_DONOR + "^{tree}",
+        helper.METADATA_V1_CONTROL_BASE + "^{tree}", helper.METADATA_V1_CONTROL_BASE + "^@",
+        "5e78c697d77ef5cea5104abd0dc4d46635b2adf3^@"],
         "control-source-identity", 30).read_text().splitlines()
-    changes = owner.run(["git", "diff", "--no-renames", "--name-status", helper.METADATA_V1_PAYLOAD, "HEAD"],
+    changes = owner.run(["git", "diff", "--no-renames", "--name-status", helper.METADATA_V1_CONTROL_BASE, "HEAD"],
                         "control-source-delta", 30).read_text().splitlines()
     source = helper.metadata_v1_identity(initial, changes, os.environ["SDK06_METADATA_CONTROL_SHA"])
     source.update(sourceBaseCommit=value["sourceBaseCommit"], sourceBaseTree=value["sourceBaseTree"])
@@ -2957,9 +2960,9 @@ def metadata_v1_execute(original, value, owner, evidence):
     metadata_v1_stage_host(original, value, owner, roots, custody_root)
     original.json_put(evidence / "metadata-v1-host-context.json", {"source": source, "custody": custody})
     host_log = owner.run(["python3", "-B", PREPARATION_REUSE_HELPER, "metadata-v1-host-admit"],
-                        "original-host151-sdk404-admission", 600, child_debit=11)
+                        "original-host151-sdk404-admission", 600, child_debit=13)
     host_admission = json.loads(host_log.read_text())
-    require(len(host_admission["actualChildCommands"]) == 11, "Original Host admission accounting absent")
+    require(len(host_admission["actualChildCommands"]) == 13, "Original Host admission accounting absent")
     host = host_admission["host"]
     original.json_put(evidence / "metadata-v1-current-host-admission.json", host_admission)
     swift = owner.run(["/usr/bin/swiftc", "--version"], "original-current-swift-version", 30)
@@ -3205,11 +3208,12 @@ def metadata_v1_main():
               "physicalDevice": "NOT_RUN", "signingOrAppRelease": "NOT_RUN"}
     try:
         result["completed"] = metadata_v1_execute(original, value, owner, evidence)
-        require(len(owner.guard_audits) == 3 and all(row["observedAudit"] is not None
+        require(len(owner.guard_audits) == 3 and owner.guard_children == 20
+            and all(row["observedAudit"] is not None
             and row["observedAudit"]["value"]["commandInvocationCount"] == row["reservedChildren"]
             and row["observedAudit"]["value"]["actualStartedChildren"] == row["reservedChildren"]
             and row["observedAudit"]["value"]["allStartedChildrenClosed"] for row in owner.guard_audits),
-            "All eighteen actual guard children must be positively recorded before success")
+            "All twenty actual guard children must be positively recorded before success")
         result["status"] = "PASS_ORIGINAL_PAIRED3_AND_QUALIFIED_PAYLOAD"
     except BaseException as error:
         result["status"] = "FAIL"
@@ -3221,7 +3225,9 @@ def metadata_v1_main():
                 for row in owner.guard_audits if row["observedAudit"] is not None),
             guardAccountingComplete=all(row["observedAudit"] is not None for row in owner.guard_audits),
             maximumChargedCalls=len(owner.rows) + owner.guard_children,
-            originalPerOwnerCallCap=80, allKnownGroupsClosed=all(row["closed"] for row in owner.rows),
+            originalPerOwnerCallCap=80, reviewedAggregateCallCap=82,
+            accountingRevision=owner.helper.METADATA_V1_ACCOUNTING_REVISION,
+            maximumDirectOwnerCalls=62, allKnownGroupsClosed=all(row["closed"] for row in owner.rows),
             witnessedDescendantsClosed=all(row.get("descendantClosure", {}).get("closed") is True
                 and row["descendantClosure"]["failures"] == [] for row in owner.rows),
             unobservedDescendantClosureClaimed=False, freeAfter=shutil.disk_usage(ROOT).free)

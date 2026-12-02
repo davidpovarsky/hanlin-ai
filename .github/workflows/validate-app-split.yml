@@ -1363,6 +1363,7 @@ jobs:
       SPLIT_NATIVE_TEST_SCOPE: baseline
       HANLIN_RUN_LONG_JOBS: '1'
       SDK06_METADATA_RESOURCES_V1: '1'
+      SDK06_METADATA_ACCOUNTING_REVISION: hanlin-sdk06-host13-aggregate82-v1
       SDK06_METADATA_CONTROL_SHA: ${{ inputs.metadata_resource_control_sha }}
       SDK06_ORIGINAL_INPUTS: ${{ toJSON(inputs) }}
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
@@ -1372,8 +1373,8 @@ jobs:
         run: echo "COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7.0.1
         with:
-          # The exact control -> d16 -> 5e78 -> bfdf chain; no history fallback.
-          fetch-depth: 4
+          # The exact successor -> 4cec -> d16 -> 5e78 -> bfdf chain; no history fallback.
+          fetch-depth: 5
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '24.5.0'

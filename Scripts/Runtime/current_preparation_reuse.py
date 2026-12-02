@@ -2043,6 +2043,9 @@ def main():
 # Explicit successor control for the immutable d16 read-only qualification payload.
 # Every earlier definition remains byte-for-byte above this versioned section.
 METADATA_V1_SCHEMA = "hanlin-sdk06-metadata-resources-activation-v1"
+METADATA_V1_ACCOUNTING_REVISION = "hanlin-sdk06-host13-aggregate82-v1"
+METADATA_V1_CONTROL_BASE = "4cec3413e16f19c551cefb64bdd6b4e38fab4111"
+METADATA_V1_CONTROL_BASE_TREE = "dfb90877c4e8b885887049f243f0778e84641fd5"
 METADATA_V1_PAYLOAD = "d16f72d173aad01b0ec25baa340d6edcd84e332e"
 METADATA_V1_PAYLOAD_TREE = "5f2977243473b0254e5656cc44e912d1b3b6dc41"
 METADATA_V1_DONOR = "bfdfb6b0c077b38950d0a85827907ce42cb27792"
@@ -2056,41 +2059,65 @@ METADATA_V1_CONTROL_PATHS = frozenset((
 
 
 def metadata_v1_identity(values, changes, expected_head):
-    """The new control is exactly one five-path child; d16 stays the payload."""
+    """Bind the Host13 successor to actual4cec; immutable d16 stays the payload."""
     require(re.fullmatch(r"[0-9a-f]{40}", expected_head or "") is not None,
             "An externally bound control SHA is required")
-    require(len(values) == 7 and values[0] == expected_head
-            and expected_head not in (METADATA_V1_PAYLOAD, METADATA_V1_DONOR)
+    require(len(values) == 10 and values[0] == expected_head
+            and expected_head not in (METADATA_V1_CONTROL_BASE, METADATA_V1_PAYLOAD, METADATA_V1_DONOR)
             and re.fullmatch(r"[0-9a-f]{40}", values[1]) is not None
-            and values[2] == METADATA_V1_PAYLOAD
+            and values[2] == METADATA_V1_CONTROL_BASE
             and values[3] == METADATA_V1_PAYLOAD_TREE
             and values[4] == "5e78c697d77ef5cea5104abd0dc4d46635b2adf3"
             and values[5] == "a1299db2cf317e5b0c112301e5a5e4c04075015f"
-            and values[6] == "f9e7c11a8557dfa1e2caefafd77752c9f66452ed",
-            "Control, d16 payload, 5e78 repair and bfdf donor identities differ")
+            and values[6] == "f9e7c11a8557dfa1e2caefafd77752c9f66452ed"
+            and values[7] == METADATA_V1_CONTROL_BASE_TREE
+            and values[8] == METADATA_V1_PAYLOAD and values[9] == METADATA_V1_DONOR,
+            "Successor, actual4cec control, d16 payload, 5e78 repair and bfdf donor identities differ")
     require(sorted(changes) == sorted("M\t" + name for name in METADATA_V1_CONTROL_PATHS),
-            "Only the five reviewed activation paths may differ from immutable d16")
+            "Only the five reviewed control paths may differ from actual4cec")
     return {"commit": values[0], "tree": values[1], "parent": values[2],
+            "controlBaseTree": values[7], "controlBaseParent": values[8],
             "payloadCommit": METADATA_V1_PAYLOAD, "payloadTree": METADATA_V1_PAYLOAD_TREE,
-            "donorCommit": METADATA_V1_DONOR, "schema": METADATA_V1_SCHEMA}
+            "donorCommit": METADATA_V1_DONOR, "schema": METADATA_V1_SCHEMA,
+            "accountingRevision": METADATA_V1_ACCOUNTING_REVISION}
 
 
 def metadata_v1_limits(limits):
-    expected = {"directOwnerCap": 80, "activeSeconds": 12480, "jobMinutes": 210,
+    expected = {"directOwnerCap": 80, "aggregateOwnerAndGuardCap": 82,
+        "activeSeconds": 12480, "jobMinutes": 210,
         "cumulativeDescendants": 2048, "unclosedDescendants": 512,
         "logCapBytes": 128 * 1024**2, "admissionBytes": 35582036122,
         "liveFloorBytes": 1024**3, "transportSeconds": 600,
         "pairedSeconds": 9000, "qualificationGitCommands": 6,
-        "hostAdmissionChildCommands": 11, "companionIdentityGitCommands": 1}
-    require(limits == expected, "Versioned activation cannot raise original execution limits")
+        "hostAdmissionChildCommands": 13, "companionIdentityGitCommands": 1}
+    require(limits == expected, "Only the explicit Host13 aggregate82 revision is admitted")
     return expected
+
+
+def metadata_v1_accounting(cfg):
+    metadata_v1_limits(cfg["limits"])
+    accounting = cfg["commandAccounting"]
+    groups = accounting["groups"]
+    require(cfg["accountingRevision"] == METADATA_V1_ACCOUNTING_REVISION
+            and cfg["control"]["parentCommit"] == METADATA_V1_CONTROL_BASE
+            and cfg["control"]["parentTree"] == METADATA_V1_CONTROL_BASE_TREE
+            and accounting["maximumDirectOwnerCalls"] == 62
+            and accounting["additionalQualifiedGuardChildren"] == 20
+            and accounting["maximumAccountedCalls"] == 82
+            and len(groups) == len({row["role"] for row in groups}) == 28
+            and all(type(row["maximumCalls"]) is int and row["maximumCalls"] > 0 for row in groups)
+            and sum(row["maximumCalls"] for row in groups) == 62,
+            "Reviewed accounting must remain 62 direct + 13 Host + 6 qualifier + 1 companion")
+    return accounting
 
 
 def metadata_v1_budget(direct, guard_children, requested=1):
     require(all(type(n) is int and n >= 0 for n in (direct, guard_children, requested)),
             "Command accounting must contain actual nonnegative integer counts")
-    require(direct + guard_children + requested <= 80,
-            "The original 80-call allowance, including the new guard reads, is exhausted")
+    require(direct <= 62 and guard_children <= 20 and (requested == 0 or direct < 62),
+            "The unchanged 62 direct calls and explicit20 guard allocation are finite")
+    require(direct + guard_children + requested <= 82,
+            "The reviewed aggregate82 allowance, including all original guard reads, is exhausted")
     return direct + guard_children + requested
 
 
@@ -2220,7 +2247,9 @@ def metadata_v1_tool_ready(root, policy, original_members, qualifier, xcode):
 
 
 def metadata_v1_catalog_roles(prepared, published, source):
-    require(source["parent"] == source["payloadCommit"] == METADATA_V1_PAYLOAD
+    require(source["parent"] == METADATA_V1_CONTROL_BASE
+            and source["controlBaseParent"] == source["payloadCommit"] == METADATA_V1_PAYLOAD
+            and source["accountingRevision"] == METADATA_V1_ACCOUNTING_REVISION
             and source["commit"] != METADATA_V1_PAYLOAD
             and prepared["sourceCommit"] == published["sourceCommit"] == METADATA_V1_PAYLOAD
             and prepared["state"] == "prepared" and published["state"] == "published"
@@ -2234,8 +2263,50 @@ def metadata_v1_catalog_roles(prepared, published, source):
             "releaseTag": published["releaseTag"], "sourceAttributionRewritten": False}
 
 
+def metadata_v1_host_commands(head):
+    """Exact original Host source/runtime reads, then both real SDK fingerprints."""
+    require(re.fullmatch(r"[0-9a-f]{40}", head or "") is not None,
+            "Actual Host source head is required")
+    host = "AI_HLY/Downstream/RuntimeCore/Node/Host"
+    fingerprint = ["node", str(ROOT / "Scripts/MiniApps/stage-sdk.mjs"), "--fingerprint"]
+    return [
+        ["git", "rev-parse", "HEAD"],
+        ["git", "ls-tree", "-rz", head, "--", host,
+         "AI_HLYTests/Fixtures/RuntimeNetworkFixtures.bundle",
+         "Scripts/MiniApps/miniapp.mjs", "Scripts/MiniApps/native-presentations.d.ts",
+         "Scripts/MiniApps/system-surfaces/package.json", "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+         "Scripts/MiniApps/assistant-tools.d.ts", "Scripts/MiniApps/assistant-tools.schema.json",
+         "Scripts/Runtime/HostGrammarTools/package.json", "Scripts/Runtime/HostGrammarTools/package-lock.json",
+         "Scripts/Runtime/generate-yarn-unicode-patch.mjs", "Scripts/Runtime/generate-yarn-multiline-patch.mjs",
+         "Scripts/Runtime/runtime_host_archive.py"],
+        ["git", "cat-file", "--batch"],
+        ["git", "ls-files", "--others", "--exclude-standard", "--", host],
+        ["git", "rev-parse", "HEAD"], ["git", "rev-parse", "HEAD^{tree}"],
+        ["sw_vers"], ["uname", "-m"], ["xcodebuild", "-version"],
+        ["node", "-p", "JSON.stringify({versions:process.versions,platform:process.platform,arch:process.arch})"],
+        ["python3", "--version"], list(fingerprint), list(fingerprint),
+    ]
+
+
+def metadata_v1_observe_host_children(action, audit_path, head):
+    expected = metadata_v1_host_commands(head)
+    next_index = 0
+    def admit(argv):
+        nonlocal next_index
+        if next_index >= len(expected) or argv != expected[next_index]:
+            return False
+        next_index += 1
+        return True
+    result, reference, audit = metadata_v1_observe_python_children(action, audit_path, 13, admit)
+    require([row["argv"] for row in audit["commands"]] == expected
+            and all(row["started"] and row["closed"] and row["returncode"] == 0
+                    for row in audit["commands"]),
+            "All13 original ordered Host children, including both SDK fingerprints, are required")
+    return result, reference, audit
+
+
 def metadata_v1_host_admit():
-    """Run unchanged Host151/SDK404 admission and retain its actual eleven children."""
+    """Run unchanged Host151/SDK404 admission and retain its actual thirteen children."""
     import subprocess
     streams = {}
     check_output = subprocess.check_output
@@ -2254,21 +2325,18 @@ def metadata_v1_host_admit():
     context = json.loads(checked(ROOT / "build/app-split-evidence/metadata-v1-host-context.json",
         ref(ROOT / "build/app-split-evidence/metadata-v1-host-context.json")))
     source = context["source"]
-    require(source["schema"] == METADATA_V1_SCHEMA and source["parent"] == METADATA_V1_PAYLOAD
+    require(source["schema"] == METADATA_V1_SCHEMA and source["parent"] == METADATA_V1_CONTROL_BASE
+            and source["controlBaseParent"] == source["payloadCommit"] == METADATA_V1_PAYLOAD
+            and source["accountingRevision"] == METADATA_V1_ACCOUNTING_REVISION
             and source["commit"] == os.environ["GITHUB_SHA"], "Actual control source context differs")
     subprocess.check_output = observed_output
     try:
-        host, audit_ref, audit = metadata_v1_observe_python_children(
+        host, audit_ref, audit = metadata_v1_observe_host_children(
             lambda: completed_host_admission(value, cfg, source, write=False),
-            ROOT / "build/app-split-evidence/metadata-v1-host-command-audit.json", 11,
-            lambda argv: Path(argv[0]).name in ("git", "sw_vers", "uname", "xcodebuild", "node", "python3"))
+            ROOT / "build/app-split-evidence/metadata-v1-host-command-audit.json", source["commit"])
     finally:
         subprocess.check_output = check_output
     rows = audit["commands"]
-    expected = ["git"] * 6 + ["sw_vers", "uname", "xcodebuild", "node", "python3"]
-    require([Path(row["argv"][0]).name for row in rows] == expected
-            and all(row["started"] and row["closed"] and row["returncode"] == 0 for row in rows),
-            "The six original Git reads and five runtime commands were not accounted exactly")
     require(set(streams) == {"sw_vers", "xcodebuild"}, "Both actual runtime streams are required")
     return {"schema": METADATA_V1_SCHEMA, "host": host, "actualChildCommands": rows,
             "childAudit": audit_ref, "originalRuntimeStreams": streams,
@@ -2526,7 +2594,7 @@ def metadata_v1_observe_python_children(action, audit_path, maximum, admit):
     return value is rewritten. The original owner still supervises descendants.
     """
     import subprocess
-    require(type(maximum) is int and 0 < maximum <= 11, "Finite original guard child limit required")
+    require(type(maximum) is int and 0 < maximum <= 13, "Finite original guard child limit required")
     original_popen, processes, rows = subprocess.Popen, [], []
     outcome = "RAISED"
     def observed(*args, **kwargs):
