@@ -441,4 +441,230 @@ final class MotionUITests: XCTestCase {
         add(attachment)
     }
 
+
+    private struct DefaultToggleAction: Decodable {
+        let sequence: Int
+        let expanded: Bool
+        let uptime: TimeInterval
+    }
+
+    private struct DefaultToggleRenderSample: Decodable {
+        let sequence: Int
+        let expanded: Bool
+        let animationIsNil: Bool
+        let matchesExpected: Bool
+        let matchesOpening: Bool
+        let matchesClosing: Bool
+        let disablesAnimations: Bool
+        let configuredDuration: Double
+        let environmentReduceMotion: Bool
+        let systemReduceMotion: Bool
+        let animationDescription: String
+    }
+
+    private struct DefaultToggleReceipt: Decodable {
+        let identity: String
+        let expanded: Bool
+        let chunk: Int
+        let storedID: String?
+        let environmentReduceMotion: Bool
+        let systemReduceMotion: Bool
+        let openingDuration: Double
+        let closingDuration: Double
+        let actions: [DefaultToggleAction]
+        let renderSamples: [DefaultToggleRenderSample]
+    }
+
+    private func launchDefaultToggleProof() {
+        app.terminate()
+        app.launchArguments.append("--default-toggle-proof")
+        app.launch()
+        XCTAssertTrue(app.buttons["default-toggle-button"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["default-toggle-transaction-receipt"].waitForExistence(timeout: 5))
+    }
+
+    private func defaultToggleReceipt(_ name: String) throws -> DefaultToggleReceipt {
+        let snapshot = try app.staticTexts["default-toggle-transaction-receipt"].snapshot()
+        let raw = try XCTUnwrap(snapshot.value as? String)
+        let receipt = try JSONDecoder().decode(DefaultToggleReceipt.self, from: Data(raw.utf8))
+        XCTAssertEqual(snapshot.label, "actions=\(receipt.actions.count);expanded=\(receipt.expanded);systemReduceMotion=\(receipt.systemReduceMotion);environmentReduceMotion=\(receipt.environmentReduceMotion)")
+        let attachment = XCTAttachment(string: raw)
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        return receipt
+    }
+
+    private func waitForDefaultToggle(actions: Int, expanded: Bool) {
+        let receipt = app.staticTexts["default-toggle-transaction-receipt"]
+        let expected = "actions=\(actions);expanded=\(expanded);"
+        let expectation = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label BEGINSWITH %@", expected), object: receipt)
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: 5), .completed)
+    }
+
+    private func waitForDefaultSystemReduceMotion(_ enabled: Bool) {
+        let receipt = app.staticTexts["default-toggle-transaction-receipt"]
+        let value = enabled ? "true" : "false"
+        let expectation = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label ENDSWITH %@",
+                "systemReduceMotion=\(value);environmentReduceMotion=\(value)"),
+            object: receipt)
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: 5), .completed)
+    }
+
+    private func assertDefaultToggleSample(
+        _ sample: DefaultToggleRenderSample, sequence: Int, expanded: Bool,
+        duration: Double, reduceMotion: Bool, file: StaticString = #filePath, line: UInt = #line
+    ) {
+        XCTAssertEqual(sample.sequence, sequence, file: file, line: line)
+        XCTAssertEqual(sample.expanded, expanded, file: file, line: line)
+        XCTAssertEqual(sample.configuredDuration, duration, accuracy: 0.000_001, file: file, line: line)
+        XCTAssertEqual(sample.animationIsNil, duration == 0, file: file, line: line)
+        XCTAssertTrue(sample.matchesExpected, sample.animationDescription, file: file, line: line)
+        XCTAssertEqual(sample.environmentReduceMotion, reduceMotion, file: file, line: line)
+        XCTAssertEqual(sample.systemReduceMotion, reduceMotion, file: file, line: line)
+        if duration > 0 {
+            XCTAssertFalse(sample.disablesAnimations, file: file, line: line)
+            XCTAssertEqual(sample.matchesOpening, expanded, file: file, line: line)
+            XCTAssertEqual(sample.matchesClosing, !expanded, file: file, line: line)
+        }
+    }
+
+    func testEDefaultToggleSavedNoneUsesNilActionTransaction() throws {
+        launchDefaultToggleProof()
+        setSystemReduceMotion(false)
+        waitForDefaultSystemReduceMotion(false)
+        selectPreset("No animations", id: "v1.none")
+        let baseline = try defaultToggleReceipt("default-none-baseline")
+        XCTAssertTrue(baseline.actions.isEmpty)
+        XCTAssertTrue(baseline.renderSamples.isEmpty)
+        XCTAssertEqual(baseline.storedID, "v1.none")
+        let collapsedFooterY = app.staticTexts["default-toggle-footer"].frame.minY
+
+        app.buttons["default-toggle-button"].tap()
+        waitForDefaultToggle(actions: 1, expanded: true)
+        XCTAssertTrue(app.buttons["default-toggle-content-action"].isHittable)
+        let expanded = try defaultToggleReceipt("default-none-expanded")
+        XCTAssertEqual(app.staticTexts["default-toggle-footer"].frame.minY - collapsedFooterY, 150, accuracy: 2)
+        XCTAssertEqual(expanded.renderSamples.count, 1)
+        assertDefaultToggleSample(try XCTUnwrap(expanded.renderSamples.last),
+                                  sequence: 1, expanded: true, duration: 0, reduceMotion: false)
+        app.buttons["default-toggle-button"].tap()
+        waitForDefaultToggle(actions: 2, expanded: false)
+        XCTAssertFalse(app.buttons["default-toggle-content-action"].exists)
+        let collapsed = try defaultToggleReceipt("default-none-collapsed")
+        XCTAssertEqual(app.staticTexts["default-toggle-footer"].frame.minY, collapsedFooterY, accuracy: 2)
+        XCTAssertEqual(collapsed.renderSamples.count, 2)
+        assertDefaultToggleSample(try XCTUnwrap(collapsed.renderSamples.last),
+                                  sequence: 2, expanded: false, duration: 0, reduceMotion: false)
+        XCTAssertEqual(collapsed.identity, baseline.identity)
+        XCTAssertEqual(collapsed.storedID, "v1.none")
+        attach("default-none-final")
+    }
+
+    func testFDefaultToggleUsesOpeningAndClosingMotionDuringUpdates() throws {
+        launchDefaultToggleProof()
+        setSystemReduceMotion(false)
+        waitForDefaultSystemReduceMotion(false)
+        selectPreset("Smooth and relaxed", id: "v1.relaxed")
+        let baseline = try defaultToggleReceipt("default-relaxed-baseline")
+        let collapsedFooterY = app.staticTexts["default-toggle-footer"].frame.minY
+        let toggle = app.buttons["default-toggle-button"]
+
+        toggle.tap()
+        waitForDefaultToggle(actions: 1, expanded: true)
+        let opening = try defaultToggleReceipt("default-relaxed-opening")
+        XCTAssertEqual(app.staticTexts["default-toggle-footer"].frame.minY - collapsedFooterY, 150, accuracy: 2)
+        assertDefaultToggleSample(try XCTUnwrap(opening.renderSamples.last),
+                                  sequence: 1, expanded: true, duration: 0.410, reduceMotion: false)
+        let contentIdentity = app.staticTexts["default-toggle-content-identity"].label
+        XCTAssertFalse(contentIdentity.isEmpty)
+        app.buttons["default-toggle-content-action"].tap()
+        XCTAssertEqual(app.buttons["default-toggle-content-action"].label, "Content action 1")
+        app.buttons["default-toggle-append"].tap()
+        XCTAssertTrue(app.staticTexts["default-toggle-content"].label.contains("Stream chunk 1"))
+        let streamed = try defaultToggleReceipt("default-relaxed-stream-update")
+        XCTAssertEqual(streamed.chunk, 1)
+        XCTAssertEqual(streamed.actions.count, 1)
+        XCTAssertEqual(streamed.renderSamples.count, 1,
+                       "A text update must not be reported as another disclosure action")
+        XCTAssertEqual(app.staticTexts["default-toggle-content-identity"].label, contentIdentity)
+
+        toggle.tap()
+        waitForDefaultToggle(actions: 2, expanded: false)
+        let closing = try defaultToggleReceipt("default-relaxed-closing")
+        XCTAssertEqual(app.staticTexts["default-toggle-footer"].frame.minY, collapsedFooterY, accuracy: 2)
+        assertDefaultToggleSample(try XCTUnwrap(closing.renderSamples.last),
+                                  sequence: 2, expanded: false, duration: 0.300, reduceMotion: false)
+        XCTAssertFalse(app.buttons["default-toggle-content-action"].exists)
+        toggle.tap()
+        waitForDefaultToggle(actions: 3, expanded: true)
+        XCTAssertEqual(app.staticTexts["default-toggle-content-identity"].label, contentIdentity)
+        XCTAssertEqual(app.buttons["default-toggle-content-action"].label, "Content action 1")
+
+        toggle.tap(withNumberOfTaps: 3, numberOfTouches: 1)
+        waitForDefaultToggle(actions: 6, expanded: false)
+        let rapid = try defaultToggleReceipt("default-relaxed-rapid-actions")
+        let burst = Array(rapid.actions.suffix(3))
+        XCTAssertEqual(burst.map(\.sequence), [4, 5, 6])
+        XCTAssertEqual(burst.map(\.expanded), [false, true, false])
+        let gaps = zip(burst.dropFirst(), burst).map { $0.0.uptime - $0.1.uptime }
+        XCTAssertEqual(gaps.count, 2)
+        XCTAssertTrue(gaps.allSatisfy { $0 >= 0 && $0 < 0.5 },
+                      "Retain actual action gaps; slow coordinate delivery is not a rapid burst: \(gaps)")
+        // SwiftUI may coalesce rapid render updates. The action receipt above is
+        // complete; it must not be confused with one render sample for every tap.
+        XCTAssertTrue(rapid.renderSamples.allSatisfy(\.matchesExpected))
+        XCTAssertEqual(rapid.identity, baseline.identity)
+        toggle.tap()
+        waitForDefaultToggle(actions: 7, expanded: true)
+        XCTAssertEqual(app.staticTexts["default-toggle-content-identity"].label, contentIdentity)
+        XCTAssertEqual(app.buttons["default-toggle-content-action"].label, "Content action 1")
+        XCTAssertTrue(app.staticTexts["default-toggle-content"].label.contains("Stream chunk 1"))
+        attach("default-relaxed-state-after-rapid-updates")
+    }
+
+    func testGDefaultToggleFollowsLiveSystemReduceMotion() throws {
+        launchDefaultToggleProof()
+        setSystemReduceMotion(false)
+        waitForDefaultSystemReduceMotion(false)
+        selectPreset("Height reveal", id: "v1.height-reveal")
+        let baseline = try defaultToggleReceipt("default-system-baseline")
+        let toggle = app.buttons["default-toggle-button"]
+        toggle.tap()
+        waitForDefaultToggle(actions: 1, expanded: true)
+        let animated = try defaultToggleReceipt("default-system-initial-opening")
+        assertDefaultToggleSample(try XCTUnwrap(animated.renderSamples.last),
+                                  sequence: 1, expanded: true, duration: 0.450, reduceMotion: false)
+        let contentIdentity = app.staticTexts["default-toggle-content-identity"].label
+
+        // The app remains mounted while the original helper operates the real
+        // Settings switch. tearDown restores its observed original value.
+        setSystemReduceMotion(true)
+        waitForDefaultSystemReduceMotion(true)
+        toggle.tap()
+        waitForDefaultToggle(actions: 2, expanded: false)
+        let reducedClosing = try defaultToggleReceipt("default-system-reduced-closing")
+        assertDefaultToggleSample(try XCTUnwrap(reducedClosing.renderSamples.last),
+                                  sequence: 2, expanded: false, duration: 0, reduceMotion: true)
+        XCTAssertEqual(reducedClosing.storedID, "v1.height-reveal")
+        toggle.tap()
+        waitForDefaultToggle(actions: 3, expanded: true)
+        let reducedOpening = try defaultToggleReceipt("default-system-reduced-opening")
+        assertDefaultToggleSample(try XCTUnwrap(reducedOpening.renderSamples.last),
+                                  sequence: 3, expanded: true, duration: 0, reduceMotion: true)
+        XCTAssertEqual(app.staticTexts["default-toggle-content-identity"].label, contentIdentity)
+
+        setSystemReduceMotion(false)
+        waitForDefaultSystemReduceMotion(false)
+        toggle.tap()
+        waitForDefaultToggle(actions: 4, expanded: false)
+        let restored = try defaultToggleReceipt("default-system-restored-closing")
+        assertDefaultToggleSample(try XCTUnwrap(restored.renderSamples.last),
+                                  sequence: 4, expanded: false, duration: 0.330, reduceMotion: false)
+        XCTAssertEqual(restored.identity, baseline.identity)
+        XCTAssertEqual(restored.storedID, "v1.height-reveal")
+        attach("default-system-motion-restored")
+    }
 }

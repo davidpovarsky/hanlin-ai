@@ -46,7 +46,7 @@ public struct HanlinActivityToggleButton: View {
     public var body: some View {
         Button(action: {
             if usesAnimatedDisclosure { isExpanded.toggle() }
-            else { withAnimation { isExpanded.toggle() } }
+            else { withAnimation(motion.disclosureAnimation(expanding: !isExpanded)) { isExpanded.toggle() } }
         }) {
             HStack {
                 if isActive {
