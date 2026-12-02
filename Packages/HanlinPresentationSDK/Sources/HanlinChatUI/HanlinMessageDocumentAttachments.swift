@@ -45,7 +45,7 @@ public struct HanlinMessageDocumentAttachments: View {
                             }
                         }
                         .padding(8)
-                        .frame(width: 180, alignment: .leading)
+                        .frame(minWidth: 0, idealWidth: 180, maxWidth: 180, alignment: .leading)
                         .background(Color(.systemBackground).opacity(0.9))
                         .cornerRadius(14)
                     }
