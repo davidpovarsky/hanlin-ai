@@ -144,13 +144,15 @@ struct HanlinBridgeHostSceneTests {
         let first = HanlinBridgeHostScene(appDisplayName: "Pinkha", deviceDisplayName: "Window A",
             makeInstallation: { fixture.installation })
         await first.setAvailability(.visible)
-        do { try await #require(first.settingsActions.connect)() }
+        let firstConnect = try #require(first.settingsActions.connect)
+        do { try await firstConnect() }
         catch { #expect(error as? HanlinExternalBridgeError == .denied) }
         let priorInvalidations = state.invalidations
         let second = HanlinBridgeHostScene(appDisplayName: "Pinkha", deviceDisplayName: "Window B",
             makeInstallation: { fixture.installation })
         await second.setAvailability(.visible)
-        do { try await #require(second.settingsActions.connect)(); Issue.record("Client owner was shared") }
+        let secondConnect = try #require(second.settingsActions.connect)
+        do { try await secondConnect(); Issue.record("Client owner was shared") }
         catch { #expect(error as? HanlinExternalBridgeError == .invalidConfiguration) }
         #expect(first.isConfigured)
         #expect(!second.isConfigured)
@@ -165,7 +167,8 @@ struct HanlinBridgeHostSceneTests {
         let scene = HanlinBridgeHostScene(appDisplayName: "Pinkha", deviceDisplayName: "iPad",
             makeInstallation: { fixture.installation })
         await scene.setAvailability(.visible)
-        do { try await #require(scene.settingsActions.connect)() }
+        let connect = try #require(scene.settingsActions.connect)
+        do { try await connect() }
         catch { #expect(error as? HanlinExternalBridgeError == .denied) }
         #expect(!scene.snapshot.hasLiveLease())
         let selection = try #require(scene.settingsActions.requestSelectionAccess)
