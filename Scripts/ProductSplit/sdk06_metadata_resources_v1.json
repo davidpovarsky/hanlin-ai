@@ -1,0 +1,121 @@
+{
+  "schema": "hanlin-sdk06-metadata-resources-v1",
+  "execution": "READ_ONLY",
+  "originalSource": {
+    "commit": "bfdfb6b0c077b38950d0a85827907ce42cb27792",
+    "tree": "f9e7c11a8557dfa1e2caefafd77752c9f66452ed"
+  },
+  "repairSource": {
+    "commit": "5e78c697d77ef5cea5104abd0dc4d46635b2adf3",
+    "tree": "a1299db2cf317e5b0c112301e5a5e4c04075015f"
+  },
+  "qualificationSourcePaths": [
+    "Scripts/ProductSplit/sdk06_metadata_resources_v1.py",
+    "Scripts/ProductSplit/sdk06_metadata_resources_v1.json",
+    "Scripts/ProductSplit/Tests/test_sdk06_metadata_resources_v1.py"
+  ],
+  "repairFiles": {
+    "Scripts/NativeScript/build-step-metadata-generator-wrapper.py": {
+      "beforeSHA256": "9e45c0aa8d951a6a59afa1eb4dbcad6e524fc1f408d2406d6c8e5a9efcdd7f8c",
+      "afterSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c"
+    },
+    "Scripts/CI/Tests/test_nativescript_metadata_wrapper.py": {
+      "beforeSHA256": "a15bef4c3db22813538a684859034c4d18f90f407f71df70591f9bd6519cebeb",
+      "afterSHA256": "0784d1b6215fa5e325853fa0ae41bc3a2b9a7f66dcbd1d2e31b4e3380797ca96"
+    }
+  },
+  "nativeInputs": {
+    "RuntimeDependencies.lock.json": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+    "Scripts/Expo/babel.config.cjs": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+    "Scripts/Expo/build-original-expo-source.mjs": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+    "Scripts/Expo/build-original-widget-runtime.mjs": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+    "Scripts/Expo/dependency-lock.json": "c0f45be81e5e16a0877e967b273484cac25eb5de5c7679a5922f14aaf12e65ff",
+    "Scripts/Expo/package-lock.json": "b4f10e5109d8f6c59a0a3f04d07f960b8377c2d90c1332b362821f66cec9f948",
+    "Scripts/Expo/prepare-ios-dependencies.mjs": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+    "Scripts/ExpoNativeAPI/dependency-lock.json": "eeb81efba1009177fcea2282a4a6a30bcf1fd3ca72a9dc8db066982cf6663baf",
+    "Scripts/ExpoNativeAPI/multiscene-patch.mjs": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+    "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs": "950a2eb6e8713bdd1a395eee6df1779d91f63864af95c33658efa6d090676f66",
+    "Scripts/NativeScript/build-metadata-tool.py": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+    "Scripts/NativeScript/build-step-metadata-generator-wrapper.py": "9e45c0aa8d951a6a59afa1eb4dbcad6e524fc1f408d2406d6c8e5a9efcdd7f8c",
+    "Scripts/NativeScript/dependency-lock.json": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+    "Scripts/NativeScript/package-lock.json": "16f569f4bfa6f8806cfe72449866a0dc9a9331f33d2c67170d5292455c48b60b",
+    "Scripts/NativeScript/prepare-ios-dependencies.mjs": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+    "Scripts/Runtime/prepare-runtime-core.sh": "c9f656c46db49769b8e5fb34e5ae3b81e07d3e3718e9736d97039aadadbecd25"
+  },
+  "unchangedSource": {
+    "Scripts/SDK/native_artifacts.py": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065",
+    "Scripts/ProductSplit/sdk_mini_composition.py": "e768985df9acec2155d169d63645dc29145f5daa2b6e5d50f31b12cdfe0803eb",
+    "Scripts/ProductSplit/sdk_mini_composition_inputs.json": "05f6f3e97ab43d650b291986f7652b44749d3825eecb72b73094b9e5b56e19b0",
+    "Scripts/Runtime/current_preparation_reuse.py": "4025459cd9d270cff3f234e532917fe758e0b0464831661b4fff322bd60f896b",
+    "Scripts/NativeScript/prepare-ios-dependencies.mjs": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+    "Scripts/NativeScript/build-metadata-tool.py": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+    "Scripts/MiniApps/install-tooling.mjs": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120",
+    ".github/workflows/validate-app-split.yml": "a29e113242b0743b0e6b16fe1a53083e5734137b370367cee0350c2c977fa0fb",
+    ".github/workflows/publish-sdk-native-artifacts.yml": "11e560f7ae2333360ca334907e162f45815e65a7a07b5c7eea011da84496aae5",
+    "AI_HLY.xcodeproj/project.pbxproj": "bf962fea4eed5120c12366fb4db4eeb8e5db009f564737f33fa65b5c3255faa5"
+  },
+  "originalCatalog": {
+    "state": "published",
+    "bytes": 29918,
+    "sha256": "95895b3862349900ff27cfe56c60773d65168f2468a60fcdcb2a32463f619905",
+    "releaseTag": "sdk-native-v1-a88e22434c3c27d72f1df69e7e5c6e629dba69d992af92e642ad346be61fc16d",
+    "releaseID": 465500503,
+    "assetID": 819422445
+  },
+  "support": {
+    "target": "HanlinNativeScriptHostSupport",
+    "bytes": 12837976,
+    "sha256": "ba72f71a6b5f61c78e26857bad5155b6c119ac3234073417ff4d9de771aa9da4",
+    "members": 238,
+    "regularFiles": 228,
+    "decodedBytes": 48097536,
+    "newDecodedBytes": 48098322,
+    "resourceFiles": 222,
+    "newWrapperBytes": 13106,
+    "newWrapperSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+    "changedMember": "HanlinNativeScriptHostSupport/Scripts/NativeScript/node_modules/@nativescript/ios/framework/internal/metadata-generator-arm64/bin/build-step-metadata-generator.py",
+    "maximumCompressedGrowthBytes": 65536,
+    "installPaths": [
+      "Packages/HanlinNativeScriptRuntime/Artifacts/native-api-usage.json",
+      "Packages/HanlinNativeScriptRuntime/Artifacts/dependency-closure.json",
+      "build/nativescript-metadata-tool/bin",
+      "build/nativescript-metadata-tool/provenance.json",
+      "Scripts/NativeScript/node_modules/@nativescript/ios/framework/internal/metadata-generator-arm64/bin/build-step-metadata-generator.py",
+      "Scripts/NativeScript/node_modules/@nativescript/ios/framework/internal/metadata-generator-arm64/bin/build-step-metadata-generator-upstream.py"
+    ],
+    "metadataTool": {
+      "architecture": "arm64",
+      "boundary": "Build tool only. No NativeScript/Node/Python engine or app rebuilt; no VM pass.",
+      "cmakeSHA256": {
+        "metadata-generator/CMakeLists.txt": "0d64383530493f13d1bce04d367984bb6081e665814d893693f4b065fd1bcf51",
+        "metadata-generator/src/CMakeLists.txt": "0f0a48c60391e75c62db3387639de62088cb688e2d004a7576db36e02f18788b"
+      },
+      "cmakeSourceCommit": "8856ee520a44641dfed313a71cfc01dd47e0352b",
+      "generatorSHA256": "ca40f0190fa0f10fc8b6da42ce5956b48698718f20778f09919f9e22d3860ae8",
+      "llvmArchiveSHA256": "4d2eade1e9fb7a5fae1a502d0e5d935d20190007477743a1379d81838d87b832",
+      "patchSourceSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+      "schemaVersion": 1,
+      "sourceArchiveSHA256": "fad3c54f5d321148e39c46eae6d9cbc8e2891afb414064eb3a10f64ba25d3f8b",
+      "sourceCommit": "5d4569c197810cdd4c1e02e7c16d42a01a77d5c0",
+      "xcode": "Xcode 27.2\nBuild version 27B52"
+    }
+  },
+  "scope": [
+    "The old guard/exporter/installer remain unchanged and mandatory in future original integration.",
+    "This version does not activate the original workflow or alter its source admission.",
+    "Only a full original prepared catalog and one whole support-member change can qualify.",
+    "This read-only relation does not establish native build, UI, physical device, signing or TestFlight success."
+  ],
+  "activation": "NOT_AUTHORIZED_OR_IMPLEMENTED_BY_THIS_READ_ONLY_RUNNER",
+  "originalLimits": {
+    "directOwnerCap": 80,
+    "activeSeconds": 12480,
+    "jobMinutes": 210,
+    "cumulativeDescendants": 2048,
+    "unclosedDescendants": 512,
+    "logCapBytes": 134217728,
+    "admissionBytes": 35582036122,
+    "liveFloorBytes": 1073741824
+  },
+  "accounting": "CLI source inspection records six actual read-only Git commands. The prior native80 proposal is not validated or activated by this module; integration must separately account every actual command."
+}
