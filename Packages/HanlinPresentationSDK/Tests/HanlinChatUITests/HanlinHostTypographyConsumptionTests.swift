@@ -234,18 +234,20 @@ struct HanlinHostTypographyConsumptionTests {
             #expect((search.text ?? "").utf8.elementsEqual(text.utf8) && control.draft.utf8.elementsEqual(text.utf8))
             #expect(search === find(UISearchTextField.self, in: host.view) && search.isFirstResponder)
 
-            // Cancel inserted marked text while the host returns to nil. Only
-            // real UITextInput calls end composition; no delegate simulation,
-            // Binding write, root-view replacement or forced layout follows.
-            let cancellationSelection = NSRange(location: 1, length: 0)
-            try select(cancellationSelection)
-            search.setMarkedText("試", selectedRange: NSRange(location: 1, length: 0))
+            // Cancel a marked replacement that retained the original characters.
+            // Restoring that original marked text cannot legitimately change the
+            // Binding. Native callbacks stay attached; no delegate simulation,
+            // root-view replacement or forced layout follows composition end.
+            let originalCharacters = (text as NSString).substring(with: originalRange)
+            try select(originalRange)
+            search.setMarkedText(originalCharacters, selectedRange: NSRange(location: 1, length: 0))
             try #require(search.markedTextRange != nil)
+            let cancellationSelection = try selection()
             let changedFont = search.font
             control.surface = nil
             try await eventually { record.surface == nil }
             #expect(search.font == changedFont && search.markedTextRange != nil)
-            search.setMarkedText("", selectedRange: NSRange(location: 0, length: 0))
+            search.setMarkedText(originalCharacters, selectedRange: NSRange(location: 1, length: 0))
             search.unmarkText()
             #expect(search.markedTextRange == nil)
             #expect(search.font == HanlinTypography.uiFont(.body))
