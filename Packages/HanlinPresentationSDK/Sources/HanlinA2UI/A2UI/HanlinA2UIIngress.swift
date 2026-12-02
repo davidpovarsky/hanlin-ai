@@ -76,6 +76,17 @@ public enum HanlinA2UIIngress {
     /// Accepts one complete UTF-8 message. The official SDK owns all component/schema validation.
     /// Framing of a network stream and transport routing deliberately remain with the caller.
     public static func inspect(_ data: Data) throws -> Frame {
+        try inspect(data, allowedCatalogIDs: [catalogID, mediaCatalogID])
+    }
+
+    #if canImport(SwiftUI)
+    /// The host supplies a validated immutable configuration; wire content cannot expand it.
+    public static func inspect(_ data: Data, catalogs: HanlinA2UICatalogConfiguration) throws -> Frame {
+        try inspect(data, allowedCatalogIDs: Set(catalogs.catalogIDs))
+    }
+    #endif
+
+    private static func inspect(_ data: Data, allowedCatalogIDs: Set<String>) throws -> Frame {
         guard data.count <= maximumMessageBytes else { throw Rejection(.messageTooLarge) }
         guard String(data: data, encoding: .utf8) != nil,
               let envelope = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
@@ -99,7 +110,7 @@ public enum HanlinA2UIIngress {
         // The shared ingress accepts the original negotiated catalogs; it does not add RPC authority.
         if operation == .createSurface {
             guard let requested = payload["catalogId"] as? String,
-                  [catalogID, mediaCatalogID].contains(requested) else { throw Rejection(.unsupportedCatalog) }
+                  allowedCatalogIDs.contains(requested) else { throw Rejection(.unsupportedCatalog) }
         }
         if let components = payload["components"] as? [Any],
            components.count > maximumComponentsPerMessage {
