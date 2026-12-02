@@ -781,11 +781,23 @@ jobs:
 
           python3 Scripts/CI/plan_affected_validation.py "${args[@]}" --json-output "$GITHUB_WORKSPACE/ci-validation-plan.json"
 
+      - name: Test simulator acceptance runner boundaries
+        if: ${{ steps.plan.outputs.run_ci_router == 'true' || steps.plan.outputs.run_full_validation == 'true' }}
+        run: |
+          set -euo pipefail
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover \
+            -s Scripts/CI/SimulatorAcceptance \
+            -p 'test_*.py' \
+            -v 2>&1 | tee simulator-acceptance-python-tests.log
+
       - name: Upload validation plan artifact
+        if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: ci-validation-plan
-          path: ci-validation-plan.json
+          path: |
+            ci-validation-plan.json
+            simulator-acceptance-python-tests.log
           if-no-files-found: warn
           retention-days: 14
 
