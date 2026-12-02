@@ -108,8 +108,8 @@ Each factory invocation receives the actual scene UUID. The host supplies its ow
 ```swift
 let access = try HanlinSharedConversationAccess(
     verifiedContext: verifiedContext,
-    isTemporary: false,
-    isPrivate: false
+    isTemporary: originalProducerIsTemporary,
+    isPrivate: originalProducerIsPrivate
 )
 let store = try HanlinSQLiteConversationStore(
     directory: entitledConversationDirectory,
@@ -125,7 +125,7 @@ let installation = try HanlinSharedHistoryInstallation(
 )
 ```
 
-The values in this example are host-owned inputs, not substitute identities. The access object must be the exact instance passed to the SQLite store, not another lease with equal context fields. The renderer callback is `@MainActor (HanlinSharedConversationSummary) -> AnyView`; source navigation is optional `@MainActor (HanlinSharedConversationSummary) async throws -> Void`. The renderer receives the canonical UUID; continuation still obtains the original fresh execution context/Session separately.
+The values in this example are host-owned inputs, not substitute identities. Pass the actual producer privacy flags; temporary or private sources are rejected. The access object must be the exact instance passed to the SQLite store, not another lease with equal context fields. The renderer callback is `@MainActor (HanlinSharedConversationSummary) -> AnyView`; source navigation is optional `@MainActor (HanlinSharedConversationSummary) async throws -> Void`. The renderer receives the canonical UUID; continuation still obtains the original fresh execution context/Session separately.
 
 Call `invalidate()` before actual account/workspace replacement or sign-out. `refresh()` reloads authorized history. `updateMigratedConversationIDs(_:)` publishes only completed, durably fenced migrations. A callback does not make an unavailable source application available and must not treat an opaque legacy URL as trusted navigation.
 
