@@ -59,10 +59,18 @@ struct HanlinSharedHistoryBookmark: Codable {
         guard !value.isEmpty, value.utf8.count <= 4096,
               let data = value.data(using: .utf8),
               let bookmark = try? JSONDecoder().decode(Self.self, from: data),
-              bookmark.version == 1, bookmark.namespace == namespace,
+              bookmark.version == 1, sameHostScope(bookmark.namespace, namespace),
               registeredAppIDs.contains(where: { $0.utf8.elementsEqual(bookmark.route.appID.utf8) })
         else { return nil }
         return bookmark.route
+    }
+
+    // A source object's space belongs to its immutable execution context. The
+    // shared history boundary is the current app/account/workspace instead.
+    private static func sameHostScope(_ lhs: HanlinConversationNamespace,
+                                      _ rhs: HanlinConversationNamespace) -> Bool {
+        zip([lhs.app, lhs.account, lhs.workspace], [rhs.app, rhs.account, rhs.workspace])
+            .allSatisfy { $0.utf8.elementsEqual($1.utf8) }
     }
 }
 

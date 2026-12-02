@@ -21,7 +21,7 @@ struct HanlinAppHistoryRouteTests {
         #expect(HanlinCompactChatWorkspace.activeComposerKey(for: [.chat(id)]) == id.uuidString)
     }
 
-    @Test func bookmarkRestoresOnlyWithinTheExactAccountWorkspaceAndSpace() throws {
+    @Test func bookmarkRestoresWithinTheExactHostAccountAndWorkspace() throws {
         let namespace = try namespace()
         let route = HanlinSharedHistoryRoute.conversation(UUID(), originApp: "lorvex")
         let value = try #require(HanlinSharedHistoryBookmark.encode(route, namespace: namespace))
@@ -30,12 +30,14 @@ struct HanlinAppHistoryRouteTests {
         for other in [
             try self.namespace(app: "other"),
             try self.namespace(account: "other"),
-            try self.namespace(workspace: "other"),
-            try self.namespace(space: "other")
+            try self.namespace(workspace: "other")
         ] {
             #expect(HanlinSharedHistoryBookmark.decode(value, namespace: other,
                 registeredAppIDs: ["lorvex"]) == nil)
         }
+        #expect(HanlinSharedHistoryBookmark.decode(value, namespace: try self.namespace(space: "fresh-space"),
+            registeredAppIDs: ["lorvex"]) == route,
+            "Fresh source context cannot split the canonical conversation identity")
         #expect(HanlinSharedHistoryBookmark.decode(value, namespace: namespace,
             registeredAppIDs: ["gsd"]) == nil)
     }
