@@ -121,6 +121,8 @@ struct OpenUINativeBooleanGroupTests {
                 first.click();
                 """, arguments: ["selector": selector], in: nil, contentWorld: .page)
             try await eventually { groupValue(fixture.state) == .object(editedValues) }
+            #expect(fixture.state.values["booleans"]?.object?["preferences"] ==
+                    .object(["componentType": .null, "value": .object(editedValues)]))
             try await eventuallyJavaScript(in: web, """
                 const controls = [...document.querySelectorAll(selector)];
                 return controls.length === 6 && controls[0].getAttribute('aria-checked') === 'false' &&
@@ -337,7 +339,12 @@ struct OpenUINativeBooleanGroupTests {
         #expect(event["type"] == .string("continue_conversation"))
         #expect(event["humanFriendlyMessage"] == .string("Boolean groups submitted"))
         #expect(event["params"]?.object?["context"]?.object?["source"] == .string("boolean-groups"))
-        #expect(event["formState"]?.object?["booleans"]?.object?["preferences"] == wrapped(type, expected))
+        if case .openUI(_, .react) = fixture.part.payload {
+            #expect(event["formState"]?.object?["booleans"]?.object?["preferences"] ==
+                    .object(["value": .object(expected)]))
+        } else {
+            #expect(event["formState"]?.object?["booleans"]?.object?["preferences"] == wrapped(type, expected))
+        }
         #expect(groupValue(fixture.state) == .object(expected))
     }
 
