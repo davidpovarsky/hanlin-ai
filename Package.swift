@@ -55,6 +55,7 @@ let package = Package(
         .library(name: "HanlinSefariaMiniApp", targets: ["HanlinSefariaMiniApp"]),
         .library(name: "HanlinSkillFormat", targets: ["HanlinSkillFormat"]),
         .library(name: "HanlinTextStudioMiniApp", targets: ["HanlinTextStudioMiniApp"]),
+        .library(name: "HanlinTorahTools", targets: ["HanlinTorahTools"]),
         .library(name: "HanlinWidgetUI", targets: ["HanlinWidgetUI"]),
         .library(name: "HanlinWikipediaMiniApp", targets: ["HanlinWikipediaMiniApp"]),
         .library(name: "IOSSystemLite", targets: ["IOSSystemLite"]),
@@ -79,6 +80,7 @@ let package = Package(
         .package(url: "https://github.com/tree-sitter/swift-tree-sitter", revision: "08ef81eb8620617b55b08868126707ad72bf754f"),
         .package(url: "https://github.com/scinfu/SwiftSoup", revision: "bba848db50462894e7fc0891d018dfecad4ef11e"),
         .package(url: "https://github.com/SwiftyJSON/SwiftyJSON.git", exact: "5.0.1"),
+        .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git", revision: "968893c1eb902b7a78e227cb6df9aa26980f96f2"),
         .package(url: "https://github.com/tree-sitter/tree-sitter", revision: "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"),
         .package(url: "https://github.com/tree-sitter/tree-sitter-bash", revision: "a06c2e4415e9bc0346c6b86d401879ffb44058f7"),
         .package(url: "https://github.com/jpsim/Yams.git", exact: "6.2.2"),
@@ -476,6 +478,7 @@ let package = Package(
         ),
         .target(
             name: "HanlinPresentationKit",
+            dependencies: [.target(name: "HanlinPlatformContracts")],
             path: "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit"
         ),
         .target(
@@ -587,6 +590,16 @@ let package = Package(
             name: "HanlinTextStudioMiniAppTests",
             dependencies: [.target(name: "HanlinTextStudioMiniApp")],
             path: "Packages/HanlinTextStudioMiniApp/Tests/HanlinTextStudioMiniAppTests"
+        ),
+        .target(
+            name: "HanlinTorahTools",
+            dependencies: [.target(name: "HanlinAgentCore"), .target(name: "HanlinHostContracts"), .target(name: "HanlinPlatformContracts"), .product(name: "TorahInspectorCore", package: "TorahInspectorKit")],
+            path: "Packages/HanlinTorahTools/Sources/HanlinTorahTools"
+        ),
+        .testTarget(
+            name: "HanlinTorahToolsTests",
+            dependencies: [.target(name: "HanlinTorahTools"), .target(name: "HanlinAgentCore"), .target(name: "HanlinHostContracts"), .target(name: "HanlinPlatformContracts"), .product(name: "TorahInspectorCore", package: "TorahInspectorKit")],
+            path: "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests"
         ),
         .target(
             name: "HanlinWidgetUI",
