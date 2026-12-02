@@ -135,6 +135,7 @@ public struct HanlinRichDocumentEditor: View {
     private let actions: [HanlinRichDocumentAction]
     private let perform: @MainActor (PresentationAction) async throws -> PresentationValue
     private let suppliedController: HanlinRichDocumentController?
+    private let onTrace: HanlinPresentationTraceHandler?
     @State private var ownedController = HanlinRichDocumentController()
     @State private var insertion: HanlinRichDocumentTemplate?
     @State private var editingText = false
@@ -147,9 +148,11 @@ public struct HanlinRichDocumentEditor: View {
 
     public init(document: Binding<HanlinRichDocument>, controller: HanlinRichDocumentController? = nil,
                 actions: [HanlinRichDocumentAction] = [],
+                onTrace: HanlinPresentationTraceHandler? = nil,
                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
         _document = document; self.actions = actions; self.perform = perform
         self.suppliedController = controller
+        self.onTrace = onTrace
     }
 
     public var body: some View {
@@ -198,11 +201,16 @@ public struct HanlinRichDocumentEditor: View {
             if let error { localized(error).font(.callout).foregroundStyle(.red).accessibilityIdentifier("hanlin-rich-editor-error") }
         }
         .sheet(item: $insertion) { template in
-            HanlinRichDocumentInsertion(template: template, actions: actions) { input in
+            HanlinRichDocumentInsertion(template: template, actions: actions, onTrace: onTrace) { input in
+                onTrace?("commit.begin", ["template": template.rawValue])
                 try await controller.commitPendingChanges()
+                onTrace?("commit.return", ["template": template.rawValue])
                 let next = try HanlinRichDocumentAuthoring.appending(template, input: input, to: document)
+                onTrace?("append.return", ["template": template.rawValue])
                 document = next
+                onTrace?("draft.assigned", ["template": template.rawValue])
                 try controller.replaceDocument(next)
+                onTrace?("replace.return", ["template": template.rawValue])
             }
         }
         .sheet(isPresented: $editingText) { textEditorSheet }
@@ -345,6 +353,7 @@ private struct HanlinRichDocumentInsertion: View {
     private struct Row: Identifiable { let id: Int; var label = ""; var value = "" }
     let template: HanlinRichDocumentTemplate
     let actions: [HanlinRichDocumentAction]
+    let onTrace: HanlinPresentationTraceHandler?
     let insert: @MainActor (HanlinRichDocumentTemplateInput) async throws -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var title = ""
@@ -423,7 +432,9 @@ private struct HanlinRichDocumentInsertion: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
+                        onTrace?("confirm.enter", ["template": template.rawValue])
                         Task { @MainActor in
+                          onTrace?("task.enter", ["template": template.rawValue])
                           isSaving = true
                           defer { isSaving = false }
                           do {
@@ -438,8 +449,17 @@ private struct HanlinRichDocumentInsertion: View {
                             try await insert(.init(title: heading, content: body,
                                 action: actions.first { $0.id == actionID },
                                 editLabel: String(localized: "Edit content", bundle: HanlinLocalization.bundle)))
+                            onTrace?("dismiss.call", ["template": template.rawValue])
                             dismiss()
-                          } catch { self.error = error.localizedDescription }
+                          } catch {
+                            self.error = error.localizedDescription
+                            onTrace?("caught.error", [
+                                "template": template.rawValue,
+                                "errorType": String(reflecting: type(of: error)),
+                                "errorDomain": (error as NSError).domain,
+                                "errorCode": (error as NSError).code
+                            ])
+                          }
                         }
                     } label: { localized("Add") }
                     .disabled(isSaving)
