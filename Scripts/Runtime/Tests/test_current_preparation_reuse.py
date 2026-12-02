@@ -53,8 +53,9 @@ class MetadataResourceActivationV1Tests(unittest.TestCase):
         self.values = [self.head, "d" * 40, module.METADATA_V1_CONTROL_BASE,
             module.METADATA_V1_PAYLOAD_TREE, "5e78c697d77ef5cea5104abd0dc4d46635b2adf3",
             "a1299db2cf317e5b0c112301e5a5e4c04075015f", "f9e7c11a8557dfa1e2caefafd77752c9f66452ed",
-            module.METADATA_V1_CONTROL_BASE_TREE, module.METADATA_V1_ACTIVATION_BASE, module.METADATA_V1_DONOR,
-            module.METADATA_V1_ACTIVATION_BASE_TREE, module.METADATA_V1_PAYLOAD]
+            module.METADATA_V1_CONTROL_BASE_TREE, module.METADATA_V1_ACCOUNTING_BASE, module.METADATA_V1_DONOR,
+            module.METADATA_V1_ACTIVATION_BASE_TREE, module.METADATA_V1_PAYLOAD,
+            module.METADATA_V1_ACCOUNTING_BASE_TREE, module.METADATA_V1_ACTIVATION_BASE]
         self.changes = ["M\t" + path for path in module.METADATA_V1_CONTROL_PATHS]
 
     def test_exact_control_preserves_payload_and_donor_roles(self):
@@ -63,7 +64,8 @@ class MetadataResourceActivationV1Tests(unittest.TestCase):
         self.assertEqual(result["commit"], self.head)
         self.assertEqual(result["parent"], self.module.METADATA_V1_CONTROL_BASE)
         self.assertNotEqual(result["parent"], result["payloadCommit"])
-        self.assertEqual(result["controlBaseParent"], self.module.METADATA_V1_ACTIVATION_BASE)
+        self.assertEqual(result["controlBaseParent"], self.module.METADATA_V1_ACCOUNTING_BASE)
+        self.assertEqual(result["accountingBaseParent"], self.module.METADATA_V1_ACTIVATION_BASE)
         self.assertEqual(result["activationBaseParent"], result["payloadCommit"])
         self.assertNotEqual(result["commit"], result["payloadCommit"])
         self.assertNotEqual(result["payloadCommit"], result["donorCommit"])
@@ -72,12 +74,12 @@ class MetadataResourceActivationV1Tests(unittest.TestCase):
     def test_control_cannot_impersonate_payload_or_another_approved_head(self):
         for head in ("", "main", "A" * 40, self.module.METADATA_V1_PAYLOAD,
                      self.module.METADATA_V1_DONOR, self.module.METADATA_V1_CONTROL_BASE,
-                     self.module.METADATA_V1_ACTIVATION_BASE, "e" * 40):
+                     self.module.METADATA_V1_ACCOUNTING_BASE, self.module.METADATA_V1_ACTIVATION_BASE, "e" * 40):
             with self.subTest(head=head), self.assertRaises(ValueError):
                 self.module.metadata_v1_identity(self.values, self.changes, head)
 
     def test_every_lineage_join_and_direct_parent_are_required(self):
-        for index in (0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11):
+        for index in (0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13):
             changed = list(self.values); changed[index] = "0" * 40
             with self.subTest(index=index), self.assertRaises(ValueError):
                 self.module.metadata_v1_identity(changed, self.changes, self.head)
@@ -635,6 +637,413 @@ class MetadataPreparedExportContextTests(unittest.TestCase):
         context["sourceFilePins"]["Scripts/SDK/native_artifacts.py"] = pin
         self.host["currentSourceBinding"]["sourceCommit"] = "e" * 40
         with self.assertRaisesRegex(ValueError, "genuine current Host"): self.checked()
+
+
+class MetadataPairedHistoryTests(unittest.TestCase):
+    """Portable witness fixtures only; no Darwin API, process or native work."""
+    def setUp(self):
+        import os
+        from pathlib import Path
+        from Scripts.Runtime import current_preparation_reuse as helper
+        from Scripts.ProductSplit.LifetimeDiagnostic import darwin_owned_processes as monitor
+        self.helper, self.monitor = helper, monitor
+        self.uid = os.getuid()
+        self.cfg = json.loads((Path(__file__).resolve().parents[3] /
+            "Scripts/ProductSplit/sdk_mini_composition_inputs.json").read_text())["metadataResourceActivationV1"]
+
+    def identity(self, pid, parent=900, group=None):
+        return {"pid": pid, "ppid": parent, "pgid": group or pid,
+                "uid": self.uid, "ruid": self.uid, "gid": self.uid,
+                "startSeconds": 1000, "startMicroseconds": pid,
+                "executable": "/fixture/compiler", "status": 2}
+
+    def make_monitor(self, folder, policy=None):
+        from pathlib import Path
+        from unittest import mock
+        case = self
+        class WitnessAPI:
+            def __init__(self):
+                self.self_identity = case.identity(900)
+                self.states = {1001: case.identity(1001, 900),
+                               1002: case.identity(1002, 1001)}
+                self.snapshots, self.enumerations = [], []
+                self.children_by_parent = {1001: [1002, 9000]}
+            def snapshot(self, pid):
+                self.snapshots.append(pid)
+                return copy.deepcopy(self.states.get(pid))
+            def children(self, pid):
+                self.enumerations.append(pid)
+                return list(self.children_by_parent.get(pid, []))
+            def positively_absent(self, pid):
+                return pid not in self.states
+            def absence_observation(self, pid):
+                value = copy.deepcopy(self.states.get(pid))
+                return {"pid": pid, "bsd": value,
+                        "positiveAbsence": value is None, "kill0": "FIXTURE_ONLY"}
+        api = WitnessAPI()
+        with mock.patch.object(self.monitor, "DarwinProcessIdentity", return_value=api):
+            monitor = self.monitor.DescendantMonitor(Path(folder) / "trace.jsonl", history_policy=policy)
+        class ReapedRoot:
+            pid, returncode = 1001, -15
+            def poll(self): return self.returncode
+        monitor.process, monitor.root_pid = ReapedRoot(), 1001
+        for pid in (1001, 1002):
+            self.add_witness(monitor, api.states[pid], depth=0 if pid == 1001 else 1)
+        return monitor, api
+
+    def add_witness(self, monitor, value, *, depth=1, closed=False):
+        pid = value["pid"]
+        monitor.rows[pid] = {"first": copy.deepcopy(value), "latest": copy.deepcopy(value),
+            "parentWitness": self.identity(value["ppid"]),
+            "parentWitnessAfter": self.identity(value["ppid"]),
+            "depth": depth, "closed": closed, "signals": [], "firstObservedMonotonic": 0}
+        monitor.observed_order.append(pid)
+        monitor.observed_groups.add(value["pgid"])
+
+    def close_with_fixture_signals(self, monitor, api, allowed):
+        import errno
+        import signal
+        from unittest import mock
+        signals, clock = [], [0.0]
+        def kill(pid, sig):
+            self.assertIn(pid, allowed)
+            self.assertIn(sig, (signal.SIGTERM, signal.SIGKILL))
+            signals.append((pid, sig));api.states.pop(pid, None)
+        def killpg(pgid, sig):
+            self.assertEqual(sig, 0)  # Observation only; no group signal authority.
+            if not any(value["pgid"] == pgid for value in api.states.values()):
+                raise ProcessLookupError(errno.ESRCH, "fixture absent")
+        def monotonic():
+            clock[0] += 0.25
+            return clock[0]
+        api.states.pop(1001, None)  # Original owner already reaped this fixture root.
+        with mock.patch.object(self.monitor.os, "kill", side_effect=kill), \
+             mock.patch.object(self.monitor.os, "killpg", side_effect=killpg), \
+             mock.patch.object(self.monitor.time, "monotonic", side_effect=monotonic), \
+             mock.patch.object(self.monitor.time, "sleep", return_value=None):
+            result = monitor.finalize(original_direct_group_closed=True)
+        return result, signals
+
+    def test_defaults_and_both_finite_history_boundaries_remain_real(self):
+        import os
+        import tempfile
+        paired = self.helper.metadata_v1_paired_history(self.cfg)
+        self.assertEqual(self.monitor.history_limits(), {
+            "revision": "darwin-history-default2048-v1", "cumulativeProcessRecords": 2048,
+            "events": 8192, "traceBytes": 8 * 1024**2})
+        for policy, boundary in ((None, 2048), (paired, 32768)):
+            with self.subTest(boundary=boundary), tempfile.TemporaryDirectory() as folder:
+                monitor, _ = self.make_monitor(folder, policy)
+                try:
+                    monitor.rows = {n: {"closed": True} for n in range(boundary - 1)}
+                    monitor._require_process_capacity()
+                    monitor.rows[boundary] = {"closed": True}
+                    with self.assertRaisesRegex(ValueError, "Cumulative process record"):
+                        monitor._require_process_capacity()
+                    monitor.rows = {n: {"closed": False} for n in range(512)}
+                    with self.assertRaisesRegex(ValueError, "Unclosed owned"):
+                        monitor._require_process_capacity()
+                    self.assertEqual(len(monitor.rows), 512)
+                finally:
+                    os.close(monitor.fd)
+
+    def test_policy_rejects_unreviewed_history_and_source_pins(self):
+        policy = self.helper.metadata_v1_paired_history(self.cfg)
+        for key in ("cumulativeProcessRecords", "events", "traceBytes"):
+            changed = dict(policy);changed[key] += 1
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.monitor.history_limits(changed)
+        changed = dict(policy, extra=True)
+        with self.assertRaises(ValueError): self.monitor.history_limits(changed)
+        for field in ("bytes", "sha256"):
+            cfg = copy.deepcopy(self.cfg)
+            cfg["pairedHistoryPolicy"]["monitor"][field] = 1 if field == "bytes" else "0" * 64
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.helper.metadata_v1_paired_history(cfg)
+
+    def test_extended_history_is_exclusive_to_exact_original_paired_command(self):
+        before = copy.deepcopy(self.cfg)
+        argv = ["python3", "Scripts/ProductSplit/run_paired_acceptance.py"]
+        policy = self.helper.metadata_v1_command_history(self.cfg, argv, "original-current-cross-product3", 9000)
+        self.assertEqual(policy, self.monitor.PAIRED_HISTORY_POLICY)
+        self.assertIsNone(self.helper.metadata_v1_command_history(self.cfg, ["git", "rev-parse", "HEAD"], "control-source-identity", 30))
+        for command, label, seconds in ((argv, "other-owner", 9000),
+                (argv + ["--changed"], "original-current-cross-product3", 9000),
+                (argv, "original-current-cross-product3", 9001)):
+            with self.subTest(command=command, label=label, seconds=seconds), self.assertRaises(ValueError):
+                self.helper.metadata_v1_command_history(self.cfg, command, label, seconds)
+        self.assertEqual(self.cfg, before)
+
+    def test_history_overflow_still_closes_known_witnesses_without_new_adoption(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            monitor, api = self.make_monitor(folder)
+            for n in range(2046):
+                self.add_witness(monitor, self.identity(10000 + n, 1001, 1001), closed=True)
+            monitor.before_cleanup()  # Genuine poll seam hits capacity before unknown9000 admission.
+            self.assertTrue(monitor.cleanup_known_only)
+            self.assertIn("Cumulative process record", monitor.errors[0]["message"])
+            self.assertNotIn(9000, api.snapshots)
+            self.assertNotIn(9000, monitor.rows)
+            enumerations = list(api.enumerations)
+            root_reads = api.snapshots.count(1001)
+            result, signals = self.close_with_fixture_signals(monitor, api, {1002})
+            self.assertEqual(api.enumerations, enumerations)
+            self.assertEqual(api.snapshots.count(1001), root_reads)
+            self.assertEqual([pid for pid, _ in signals], [1002])
+            self.assertEqual(result["processRecordAccounting"]["retainedTotal"], 2048)
+            self.assertEqual(result["processRecordAccounting"]["unclosedTotal"], 0)
+            self.assertFalse(result["closed"])
+            self.assertTrue(result["traceDescriptorClosed"])
+            self.assertFalse(result["unobservedDescendantClosureClaimed"])
+            self.assertEqual(result["firstUnadmittedCapacityObservation"]["childPID"], 9000)
+            self.assertFalse(result["firstUnadmittedCapacityObservation"]["snapshotAcquired"])
+            self.assertFalse(result["firstUnadmittedCapacityObservation"]["signalAuthority"])
+
+    def test_one_reused_pid_cannot_block_cleanup_of_another_known_identity(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            monitor, api = self.make_monitor(folder)
+            api.children_by_parent = {}
+            api.states[1003] = self.identity(1003, 1001)
+            self.add_witness(monitor, api.states[1003])
+            api.states[1002]["startMicroseconds"] += 1
+            monitor.before_cleanup()
+            result, signals = self.close_with_fixture_signals(monitor, api, {1003})
+            self.assertEqual([pid for pid, _ in signals], [1003])
+            self.assertFalse(monitor.rows[1002]["closed"])
+            self.assertTrue(monitor.rows[1003]["closed"])
+            self.assertFalse(result["closed"])
+            self.assertTrue(any("reused" in row["message"] for row in result["failures"]))
+
+    def test_provisional_pid_never_receives_signal_authority_in_fallback(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            monitor, api = self.make_monitor(folder)
+            api.states[3001] = self.identity(3001, 777)
+            monitor.unadmitted[3001] = {"observed": None, "parentBefore": self.identity(1001),
+                "parentAfter": None, "reason": "FIXTURE_UNCONFIRMED_PARENT", "positiveAbsence": False,
+                "signalAuthority": False, "firstObservedMonotonic": 0}
+            monitor._failure(ValueError("original observation failure retained"))
+            monitor.before_cleanup()
+            result, signals = self.close_with_fixture_signals(monitor, api, {1002})
+            self.assertEqual([pid for pid, _ in signals], [1002])
+            self.assertNotIn(3001, monitor.rows)
+            self.assertFalse(result["closed"])
+            self.assertEqual(result["processRecordAccounting"]["unresolvedProvisional"], 1)
+            self.assertFalse(result["unadmittedObservations"][0]["signalAuthority"])
+
+    def test_full_trace_or_event_budget_retains_failure_and_allows_known_cleanup(self):
+        import tempfile
+        policy = self.helper.metadata_v1_paired_history(self.cfg)
+        for budget in ("events", "traceBytes"):
+            with self.subTest(budget=budget), tempfile.TemporaryDirectory() as folder:
+                monitor, api = self.make_monitor(folder, policy)
+                if budget == "events": monitor.events = policy[budget]
+                else: monitor.bytes_written = policy[budget]
+                with self.assertRaises(ValueError) as failure:
+                    monitor._event("one-event-too-many")
+                monitor._failure(failure.exception)
+                monitor.before_cleanup()
+                result, signals = self.close_with_fixture_signals(monitor, api, {1002})
+                self.assertEqual([pid for pid, _ in signals], [1002])
+                self.assertEqual(result["processRecordAccounting"]["unclosedTotal"], 0)
+                self.assertIsNotNone(result["cleanupTraceFailure"])
+                self.assertFalse(result["closed"])
+                self.assertLessEqual(result["events"], policy["events"])
+                self.assertLessEqual(result["traceBytes"], policy["traceBytes"])
+
+    def test_final_trace_failure_cannot_leave_a_successful_closure_receipt(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            monitor, api = self.make_monitor(folder)
+            monitor.rows[1002]["closed"] = True;api.states.pop(1002)
+            monitor.events = self.monitor.MAX_EVENTS - 1
+            result, signals = self.close_with_fixture_signals(monitor, api, set())
+            self.assertFalse(signals)
+            self.assertEqual(result["processRecordAccounting"]["unclosedTotal"], 0)
+            self.assertFalse(result["closed"])
+            self.assertTrue(result["failures"])
+            self.assertIsNotNone(result["cleanupTraceFailure"])
+
+    def test_trace_failure_inside_growth_poll_stops_before_child_enumeration(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            monitor, api = self.make_monitor(folder)
+            api.states[1001]["ppid"] = 777  # Same lifetime/user; a witnessed transition emits an event.
+            monitor.events = self.monitor.MAX_EVENTS
+            monitor.before_cleanup()
+            self.assertTrue(monitor.cleanup_known_only)
+            self.assertFalse(api.enumerations)
+            self.assertNotIn(9000, api.snapshots)
+            result, signals = self.close_with_fixture_signals(monitor, api, {1002})
+            self.assertEqual([pid for pid, _ in signals], [1002])
+            self.assertEqual(result["processRecordAccounting"]["unclosedTotal"], 0)
+            self.assertFalse(result["closed"])
+            self.assertTrue(result["cleanupTraceFailure"])
+
+
+class MetadataFull20ReuseTests(unittest.TestCase):
+    """Portable adoption guards, using explicit fixtures; no native acceptance."""
+    def setUp(self):
+        from pathlib import Path
+        from Scripts.Runtime import current_preparation_reuse as helper
+        self.helper = helper
+        self.cfg = json.loads((Path(__file__).resolve().parents[3] /
+            "Scripts/ProductSplit/sdk_mini_composition_inputs.json").read_text())["metadataResourceActivationV1"]
+        self.reuse = copy.deepcopy(self.cfg["full20Reuse"])
+
+    def test_whole_policy_rejects_origin_assets_claims_and_unplanned_calls(self):
+        self.assertEqual(self.helper.metadata_v1_full20_policy(self.cfg), self.reuse)
+        mutations = [lambda p: p["origin"].update(sourceCommit="e" * 40),
+            lambda p: p["publication"]["assets"][0].update(sha256="0" * 64),
+            lambda p: p["claims"].update(originalOverall="PASS"),
+            lambda p: p["accounting"]["orderedDirectLabels"].append("original-nativescript-preparer")]
+        for mutate in mutations:
+            changed = copy.deepcopy(self.cfg); mutate(changed["full20Reuse"])
+            with self.subTest(mutation=mutate), self.assertRaisesRegex(ValueError, "complete original"):
+                self.helper.metadata_v1_full20_policy(changed)
+
+    def metadata(self):
+        o, p = self.reuse["origin"], self.reuse["artifact"]
+        run = {"id": o["runID"], "run_attempt": o["runAttempt"], "workflow_id": o["workflowID"],
+               "head_sha": o["sourceCommit"], "status": "completed", "conclusion": "failure"}
+        job = {"id": o["jobID"], "run_id": o["runID"], "head_sha": o["sourceCommit"],
+               "status": "completed", "conclusion": "failure"}
+        artifact = {"id": p["id"], "name": p["name"], "size_in_bytes": p["bytes"], "expired": False,
+                    "digest": "sha256:" + p["sha256"], "workflow_run": {
+                        "id": o["runID"], "head_sha": o["sourceCommit"]}}
+        return run, job, artifact
+
+    def test_literal_failed_run_and_whole_artifact_identity_are_mandatory(self):
+        self.helper.metadata_v1_full20_metadata(*self.metadata(), self.reuse)
+        for index, key, bad in ((0, "conclusion", "success"), (0, "run_attempt", 2),
+                (1, "head_sha", "e" * 40), (2, "expired", True), (2, "digest", "sha256:" + "0" * 64)):
+            values = self.metadata(); values[index][key] = bad
+            with self.subTest(index=index, key=key), self.assertRaisesRegex(ValueError, "Literal failed"):
+                self.helper.metadata_v1_full20_metadata(*values, self.reuse)
+
+    def release_catalog(self):
+        p = self.reuse["publication"]
+        release = {"id": p["releaseID"], "tag_name": p["releaseTag"],
+            "target_commitish": p["targetCommit"], "draft": False,
+            "assets": [{"id": r["id"], "name": r["name"], "size": r["bytes"], "digest": "sha256:" + r["sha256"]}
+                       for r in p["assets"]]}
+        rows = [{"archive": r["name"], "bytes": r["bytes"], "checksum": r["sha256"]}
+                for r in p["assets"] if r["name"] != "native-artifacts.json"]
+        # These are metadata-join fixtures. Original load_catalog/verify still
+        # validate real target kinds, install paths, ZIPs and native slices.
+        catalog = {"state": "published", "sourceCommit": p["targetCommit"], "scope": "full",
+                   "releaseTag": p["releaseTag"], "missingTargets": [],
+                   "artifacts": rows[:15], "supportArtifacts": rows[15:]}
+        return release, catalog
+
+    def test_all_twenty_one_live_asset_identities_and_full_catalog_are_bound(self):
+        self.helper.metadata_v1_full20_release(*self.release_catalog(), self.reuse)
+        changes = [lambda r, c: r["assets"][0].update(id=1),
+            lambda r, c: r["assets"][0].update(digest="sha256:" + "0" * 64),
+            lambda r, c: c.update(sourceCommit=self.helper.METADATA_V1_CONTROL_BASE),
+            lambda r, c: c["supportArtifacts"].pop(),
+            lambda r, c: c["artifacts"][0].update(checksum="0" * 64)]
+        for mutate in changes:
+            release, catalog = self.release_catalog(); mutate(release, catalog)
+            with self.subTest(mutation=mutate), self.assertRaises(ValueError):
+                self.helper.metadata_v1_full20_release(release, catalog, self.reuse)
+
+    def test_failed_or_unclosed_preparation_cannot_be_adopted_from_overall_failure(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        closed = {"exitCode": 0, "closed": True, "signals": [],
+                  "descendantClosure": {"closed": True, "failures": []}}
+        activation = {"status": "FAIL", "directOwnerCalls": 60,
+            "commands": [copy.deepcopy(closed) for _ in range(60)],
+            "failure": {"type": "ValueError",
+                "message": "The genuine paired owner must close before post-build source readback"}}
+        for change in (lambda a: a.update(status="PASS"),
+                       lambda a: a["commands"][41].update(exitCode=65),
+                       lambda a: a["commands"][42]["descendantClosure"].update(closed=False)):
+            bad = copy.deepcopy(activation); change(bad)
+            def read(path, pin, maximum):
+                self.assertEqual(Path(path).name, "metadata-v1-activation.receipt.json")
+                return json.dumps(bad).encode()
+            with self.subTest(change=change), patch.object(self.helper, "checked", side_effect=read), \
+                 self.assertRaises(ValueError):
+                self.helper.metadata_v1_full20_originals(Path("/portable-fixture"), self.reuse)
+
+    def test_complete559_and28_payload_sources_plus_fresh_runtime_remain_required(self):
+        from unittest.mock import patch
+        MetadataPreparedExportContextTests.setUp(self)
+        context = MetadataPreparedExportContextTests.checked(self)
+        self.host.update(runtime={"fixture": "original27.2-arm64"}, origin={"run": "original199"},
+                         counts={"host": 191, "lifecycle": 7, "relocatedCLI": 1},
+                         sdkInputSHA256=context["sdkInputSHA256"])
+        files = [{"path": name, "bytes": row["payload"]["bytes"], "sha256": row["payload"]["sha256"]}
+                 for name, row in sorted(context["files"].items())[:28]]
+        previous = {"context": copy.deepcopy(context), "host": copy.deepcopy(self.host),
+            "qualification": {"sourceProof": {"files": files}},
+            "published": {"inputSHA256": copy.deepcopy(context["nativeInputSHA256"])}}
+        def run(current=context, host=None):
+            return self.helper.metadata_v1_full20_source_join(current, previous,
+                self.roots["payload"], host or self.host, self.value)
+        with patch.object(self.helper, "live", return_value=None):
+            self.assertEqual(run()["exportInputFiles"], 559)
+            changed = copy.deepcopy(context)
+            changed["files"]["sdk/input-384"]["prepared"]["sha256"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "export source identity"): run(changed)
+            host = copy.deepcopy(self.host); host["runtime"] = {"fixture": "different-runtime"}
+            with self.assertRaisesRegex(ValueError, "actual runtime"): run(host=host)
+            path = self.roots["payload"] / files[0]["path"]; original = path.read_bytes()
+            path.write_bytes(original + b"unreviewed")
+            with self.assertRaises(ValueError): run()
+
+    def test_current_generated_fixture_and_product_changes_reject_without_binary_reuse(self):
+        row = {"bytes": 1, "sha256": "1" * 64, "gitBlob": "2" * 40, "mode": "100644"}
+        old = {"rows": {"product/original.swift": dict(row), "fixtures/original.json": dict(row)},
+               "count": 2, "generatedInputIdentities": {"fixtures/original.json": dict(row)}}
+        self.assertFalse(self.helper.metadata_v1_full20_prepared_join(copy.deepcopy(old), old)["miniAppBinaryReused"])
+        for key, name in (("rows", "product/original.swift"),
+                          ("generatedInputIdentities", "fixtures/original.json")):
+            changed = copy.deepcopy(old); changed[key][name]["sha256"] = "0" * 64
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.helper.metadata_v1_full20_prepared_join(changed, old)
+
+    def test_new_owner_rejects_unplanned_producer_and_wrong_guard_children_before_execution(self):
+        from Scripts.ProductSplit import sdk_mini_composition as controller
+        owner = controller.MetadataV1Owner.__new__(controller.MetadataV1Owner)
+        owner.reuse_policy = self.reuse
+        owner.rows = []
+        with self.assertRaisesRegex(ValueError, "ordered38"):
+            owner.run(["node", "Scripts/NativeScript/prepare-ios-dependencies.mjs"],
+                      "original-nativescript-preparer", 3600)
+        owner.rows = [None] * 11
+        with self.assertRaisesRegex(ValueError, "ordered38"):
+            owner.run(["python3", "original-reader"], "original-host151-sdk404-admission", 600, child_debit=12)
+        owner.rows = [None] * 38
+        with self.assertRaisesRegex(ValueError, "ordered38"):
+            owner.run(["git", "status"], "unplanned-extra-call", 30)
+
+    def test_original_guard_reference_cannot_be_misrepresented_as_its_missing_body(self):
+        reference = {"path": "/Users/runner/work/_temp/hanlin-sdk06-metadata-v1-46833284586-1/donor/build/app-split-evidence/host-refresh/native-launcher-admission.json",
+            "bytes": 6760, "sha256": "53f5b7034e46c9cc40b5d7c1f532f0f851e6f6f8723fb59db46ad0f0e77722d6"}
+        result = self.helper.metadata_v1_full20_guard_reference(reference, copy.deepcopy(reference))
+        self.assertTrue(result["referenceEnvelopeRecovered"])
+        self.assertFalse(result["referencedBodyRecovered"])
+        wrong = dict(reference, bytes=252)
+        with self.assertRaisesRegex(ValueError, "reference envelope"):
+            self.helper.metadata_v1_full20_guard_reference(reference, wrong)
+        with self.assertRaisesRegex(ValueError, "reference envelope"):
+            self.helper.metadata_v1_full20_guard_reference(wrong, wrong)
+
+    def test_wrong_whole_artifact_rejects_before_any_custody_directory(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder, patch.object(self.helper, "live", return_value=None):
+            root = Path(folder).resolve(); archive = root / "wrong.zip"; archive.write_bytes(b"wrong-original")
+            destination = root / "absent-custody"
+            with self.assertRaisesRegex(ValueError, "Whole original d2d"):
+                self.helper.metadata_v1_extract_full20(archive, destination, self.reuse)
+            self.assertFalse(destination.exists())
 
 
 if __name__ == "__main__":

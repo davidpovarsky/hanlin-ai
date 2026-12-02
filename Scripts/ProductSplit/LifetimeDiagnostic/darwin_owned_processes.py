@@ -28,11 +28,28 @@ MAX_DEPTH = 32
 MAX_EVENTS = 8192
 TRACE_BYTES = 8 * 1024 * 1024
 POLL_SECONDS = 0.05
+PAIRED_HISTORY_POLICY = {
+    "revision": "hanlin-sdk06-paired-history32768-v1",
+    "cumulativeProcessRecords": 32768,
+    "events": 98304,
+    "traceBytes": 64 * 1024 * 1024,
+}
 
 
 def require(value, message):
     if not value:
         raise ValueError(message)
+
+
+def history_limits(policy=None):
+    """Select one reviewed finite history; the tracked-live limit stays 512."""
+    if policy is None:
+        return {"revision": "darwin-history-default2048-v1",
+                "cumulativeProcessRecords": MAX_PROCESS_RECORDS,
+                "events": MAX_EVENTS, "traceBytes": TRACE_BYTES}
+    require(type(policy) is dict and policy == PAIRED_HISTORY_POLICY,
+            "Only the exact explicit paired history policy is supported")
+    return dict(policy)
 
 
 class IdentityRace(RuntimeError):
@@ -198,7 +215,8 @@ class DescendantMonitor:
     An optional checkpoint receives this monitor from its observer thread. It
     may run one separately-owned bounded sample; it never acquires ownership.
     """
-    def __init__(self, trace_path, *, checkpoint=None, live=None):
+    def __init__(self, trace_path, *, checkpoint=None, live=None, history_policy=None):
+        self.history_policy = history_limits(history_policy)
         self.api = DarwinProcessIdentity()
         self.controller = self.api.self_identity
         self.trace_path = Path(trace_path)
@@ -221,26 +239,45 @@ class DescendantMonitor:
         self.events, self.bytes_written = 0, 0
         self.errors = []
         self.cleanup_started = False
+        self.cleanup_known_only = False
+        self.cleanup_trace_failure = None
+        self.first_capacity_rejection = None
         self.final = None
         self.started_monotonic = time.monotonic()
         self._event("observer-created", actualSelf=self.controller,
                     limits={"processes": MAX_PROCESSES,
                             "processCountMeaning": "UNCLOSED_OWNED_PLUS_UNRESOLVED_PROVISIONAL",
-                            "cumulativeProcessRecords": MAX_PROCESS_RECORDS,
+                            "cumulativeProcessRecords": self.history_policy["cumulativeProcessRecords"],
                             "childrenPerParent": MAX_CHILDREN,
-                            "depth": MAX_DEPTH, "events": MAX_EVENTS, "traceBytes": TRACE_BYTES,
+                            "depth": MAX_DEPTH, "events": self.history_policy["events"],
+                            "traceBytes": self.history_policy["traceBytes"],
+                            "historyPolicyRevision": self.history_policy["revision"],
                             "pollSeconds": POLL_SECONDS})
 
     def _event(self, kind, **fields):
         with self.guard:
-            require(self.events < MAX_EVENTS, "Descendant event bound exceeded")
-            raw = (json.dumps({"event": kind, "monotonic": time.monotonic(),
-                               **fields}, sort_keys=True, separators=(",", ":")) + "\n").encode()
-            require(len(raw) <= 32768 and self.bytes_written + len(raw) <= TRACE_BYTES,
-                    "Descendant trace byte bound exceeded")
-            require(os.write(self.fd, raw) == len(raw), "Short descendant trace write")
-            self.events += 1
-            self.bytes_written += len(raw)
+            if self.cleanup_trace_failure is not None:
+                return  # Retained FAIL; never extend a full or failed trace.
+            try:
+                require(self.events < self.history_policy["events"], "Descendant event bound exceeded")
+                raw = (json.dumps({"event": kind, "monotonic": time.monotonic(),
+                                   **fields}, sort_keys=True, separators=(",", ":")) + "\n").encode()
+                require(len(raw) <= 32768 and self.bytes_written + len(raw) <= self.history_policy["traceBytes"],
+                        "Descendant trace byte bound exceeded")
+                written = os.write(self.fd, raw)
+                self.bytes_written += written
+                require(written == len(raw), "Short descendant trace write")
+                self.events += 1
+            except BaseException as error:
+                if not self.cleanup_started:
+                    raise
+                # A finite evidence limit must not suppress already-witnessed
+                # cleanup. Signals remain identity-checked and retained in rows.
+                failure = {"type": type(error).__name__, "message": str(error)}
+                if failure not in self.errors:
+                    self.errors.append(failure)
+                self.cleanup_trace_failure = failure
+                self.cleanup_known_only = True
 
     def _failure(self, error):
         value = {"type": type(error).__name__, "message": str(error)}
@@ -325,7 +362,7 @@ class DescendantMonitor:
         # All scans are in-memory; this admission never probes or signals a PID.
         counts = self._process_record_counts()
         detail = json.dumps(counts, sort_keys=True, separators=(",", ":"))
-        require(counts["retainedTotal"] < MAX_PROCESS_RECORDS,
+        require(counts["retainedTotal"] < self.history_policy["cumulativeProcessRecords"],
                 "Cumulative process record bound exceeded: " + detail)
         require(counts["unclosedTotal"] < MAX_PROCESSES,
                 "Unclosed owned and provisional process bound exceeded: " + detail)
@@ -379,9 +416,15 @@ class DescendantMonitor:
 
     def poll(self):
         with self.guard:
+            if self.cleanup_known_only:
+                self._refresh_known_only()
+                return
             self._refresh_unadmitted()
             queue = [pid for pid in self.observed_order if not self.rows[pid]["closed"]]
             for parent_pid in queue:
+                if self.cleanup_known_only:
+                    self._refresh_known_only()
+                    return
                 try:
                     parent_before = self._refresh(parent_pid)
                 except IdentityRace as error:
@@ -389,14 +432,30 @@ class DescendantMonitor:
                     continue
                 if parent_before is None:
                     continue
+                if self.cleanup_known_only:
+                    self._refresh_known_only()
+                    return
                 for child_pid in self.api.children(parent_pid):
+                    if self.cleanup_known_only:
+                        self._refresh_known_only()
+                        return
                     if child_pid in self.unadmitted:
                         require(not self.unadmitted[child_pid]["positiveAbsence"],
                                 "A previously absent provisional PID was enumerated again; no signal authority")
                         continue  # It may only acquire positive absence, never signal authority.
                     if child_pid in self.rows:
                         continue
-                    self._require_process_capacity()
+                    try:
+                        self._require_process_capacity()
+                    except BaseException as error:
+                        if self.first_capacity_rejection is None:
+                            # One bounded diagnostic only: this enumeration
+                            # grants no identity, observation or signal authority.
+                            self.first_capacity_rejection = {
+                                "childPID": child_pid, "parentWitness": parent_before,
+                                "snapshotAcquired": False, "signalAuthority": False,
+                                "failure": str(error)}
+                        raise
                     depth = self.rows[parent_pid]["depth"] + 1
                     require(depth <= MAX_DEPTH, "Owned descendant depth exceeded")
                     try:
@@ -419,6 +478,9 @@ class DescendantMonitor:
                         continue
                     if parent_after is None:
                         self._event("parent-ended-before-child-admission", parent=parent_before, child=child)
+                        if self.cleanup_known_only:
+                            self._refresh_known_only()
+                            return
                         # No signal authority is inferred. At closure this exact
                         # observed PID must have positive absence, or closure fails.
                         self._retain_unadmitted(child_pid, parent_before=parent_before,
@@ -454,6 +516,34 @@ class DescendantMonitor:
                 self._failure(error)
             self.stop.wait(POLL_SECONDS)
 
+    def _refresh_known_only(self):
+        """Refresh retained witnesses; never enumerate or adopt another PID."""
+        with self.guard:
+            try:
+                self._refresh_unadmitted()
+            except BaseException as error:
+                self._failure(error)
+            for pid in self.observed_order:
+                if self.rows[pid]["closed"]:
+                    continue
+                try:
+                    self._refresh(pid)
+                except BaseException as error:
+                    self._failure(error)
+
+    def _cleanup_poll(self):
+        # A failed growth observation is permanent evidence, not permission to
+        # acquire new identities during cleanup or to claim global closure.
+        with self.guard:
+            if not self.cleanup_known_only and not self.errors:
+                try:
+                    self.poll()
+                    return
+                except BaseException as error:
+                    self._failure(error)
+            self.cleanup_known_only = True
+            self._refresh_known_only()
+
     def before_cleanup(self):
         self.cleanup_started = True
         # Finish observation before the original owner can establish ESRCH.
@@ -466,7 +556,7 @@ class DescendantMonitor:
                 self._failure(ValueError("Observer/checkpoint did not stop before original cleanup"))
                 return
         try:
-            self.poll()
+            self._cleanup_poll()
             self._event("original-direct-group-cleanup-begins", rootPID=self.root_pid)
         except BaseException as error:
             self._failure(error)
@@ -514,7 +604,7 @@ class DescendantMonitor:
             self._event("original-direct-closure-consumed", rootPID=self.root_pid,
                         originalExitCode=self.process.returncode, additionalRootPIDOrGroupProbe=False)
         try:
-            self.poll()
+            self._cleanup_poll()
             for sig, seconds in ((signal.SIGTERM, 10), (signal.SIGKILL, 5)):
                 for pid in sorted(self.rows, key=lambda key: self.rows[key]["depth"], reverse=True):
                     if pid == self.root_pid or self.rows[pid]["closed"]:
@@ -525,13 +615,13 @@ class DescendantMonitor:
                         self._failure(error)
                 until = time.monotonic() + seconds
                 while time.monotonic() < until:
-                    self.poll()
+                    self._cleanup_poll()
                     if self._all_observed_absent():
                         break
                     time.sleep(POLL_SECONDS)
                 if self._all_observed_absent():
                     break
-            self.poll()
+            self._cleanup_poll()
         except BaseException as error:
             self._failure(error)
         unadmitted = [{**value, "pid": pid, "signalAuthority": False}
@@ -573,8 +663,12 @@ class DescendantMonitor:
                 "processes": [self.rows[pid] for pid in self.observed_order],
                 "unadmittedObservations": unadmitted, "observedGroups": groups,
                 "processRecordAccounting": {**self._process_record_counts(),
-                    "unclosedLimit": MAX_PROCESSES, "cumulativeLimit": MAX_PROCESS_RECORDS,
+                    "unclosedLimit": MAX_PROCESSES,
+                    "cumulativeLimit": self.history_policy["cumulativeProcessRecords"],
                     "closedRecordsEvicted": False, "closedPIDsReprobedForAccounting": False},
+                "historyPolicy": dict(self.history_policy),
+                "cleanupKnownIdentitiesOnly": self.cleanup_known_only,
+                "firstUnadmittedCapacityObservation": self.first_capacity_rejection,
                 "failures": list(self.errors), "tracePath": str(self.trace_path),
                 "events": self.events, "traceBytes": self.bytes_written,
             }
@@ -590,4 +684,7 @@ class DescendantMonitor:
                 self.final["traceDescriptorClosed"] = stopped
                 self.final["events"] = self.events
                 self.final["traceBytes"] = self.bytes_written
+                self.final["cleanupTraceFailure"] = self.cleanup_trace_failure
+                self.final["failures"] = list(self.errors)
+                self.final["closed"] = self.final["closed"] and not self.errors
             return self.final

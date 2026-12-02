@@ -2044,21 +2044,282 @@ def main():
 # Every earlier definition remains byte-for-byte above this versioned section.
 METADATA_V1_SCHEMA = "hanlin-sdk06-metadata-resources-activation-v1"
 METADATA_V1_ACCOUNTING_REVISION = "hanlin-sdk06-host13-aggregate82-v1"
-METADATA_V1_CONTROL_BASE = "07d3f73dd371489fe5059fd8b0da34d9e950ada1"
-METADATA_V1_CONTROL_BASE_TREE = "e4df59eeb2b24904377b4a6cd1968c6ef5ab1024"
+METADATA_V1_CONTROL_BASE = "d2d93752f372cc64cafd601f95c58d1fcfca328e"
+METADATA_V1_CONTROL_BASE_TREE = "46b31e41e8e5fcd168456a7992662a449d8414e0"
+METADATA_V1_ACCOUNTING_BASE = "07d3f73dd371489fe5059fd8b0da34d9e950ada1"
+METADATA_V1_ACCOUNTING_BASE_TREE = "e4df59eeb2b24904377b4a6cd1968c6ef5ab1024"
 METADATA_V1_ACTIVATION_BASE = "4cec3413e16f19c551cefb64bdd6b4e38fab4111"
 METADATA_V1_ACTIVATION_BASE_TREE = "dfb90877c4e8b885887049f243f0778e84641fd5"
 METADATA_V1_EXPORT_CONTEXT_REVISION = "hanlin-sdk06-prepared-export-context-v1"
 METADATA_V1_PAYLOAD = "d16f72d173aad01b0ec25baa340d6edcd84e332e"
 METADATA_V1_PAYLOAD_TREE = "5f2977243473b0254e5656cc44e912d1b3b6dc41"
 METADATA_V1_DONOR = "bfdfb6b0c077b38950d0a85827907ce42cb27792"
+METADATA_V1_HISTORY_REVISION = "hanlin-sdk06-paired-history32768-v1"
+METADATA_V1_HISTORY_MONITOR = {"bytes": 35739, "sha256": "443d4ad4535ec7666f41f108811f2fc2fa2133ddc4970dfddaff2f261de297c6"}
 METADATA_V1_CONTROL_PATHS = frozenset((
     ".github/workflows/validate-app-split.yml",
+    "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py",
     "Scripts/ProductSplit/sdk_mini_composition.py",
     "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
     "Scripts/Runtime/current_preparation_reuse.py",
     "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
 ))
+
+
+METADATA_V1_FULL20_REUSE = "hanlin-sdk06-d2d-full20-reuse-v1"
+METADATA_V1_FULL20_POLICY_SHA256 = "abc169e2df4d2750904353b08e3c51bdf3606e178a6fd10f810b8d4aa84c8999"
+
+
+def metadata_v1_full20_policy(cfg):
+    """Only the whole reviewed original d2d publication may replace production."""
+    selected = cfg["full20Reuse"]
+    body = json.dumps(selected, sort_keys=True, separators=(",", ":")).encode()
+    require(hashlib.sha256(body).hexdigest() == METADATA_V1_FULL20_POLICY_SHA256
+            and selected["schema"] == METADATA_V1_FULL20_REUSE
+            and selected["origin"]["sourceCommit"] == METADATA_V1_CONTROL_BASE,
+            "The complete original failed d2d reuse policy differs")
+    return selected
+
+
+def metadata_v1_full20_metadata(run, job, artifact, reuse):
+    origin, pin = reuse["origin"], reuse["artifact"]
+    require(run["id"] == origin["runID"] and run["run_attempt"] == origin["runAttempt"]
+            and run["workflow_id"] == origin["workflowID"]
+            and run["head_sha"] == origin["sourceCommit"]
+            and run["status"] == "completed" and run["conclusion"] == "failure"
+            and job["id"] == origin["jobID"] and job["run_id"] == run["id"]
+            and job["head_sha"] == run["head_sha"] and job["status"] == "completed"
+            and job["conclusion"] == "failure"
+            and artifact["id"] == pin["id"] and artifact["name"] == pin["name"]
+            and artifact["size_in_bytes"] == pin["bytes"] and artifact["expired"] is False
+            and artifact["digest"] == "sha256:" + pin["sha256"]
+            and artifact["workflow_run"]["id"] == run["id"]
+            and artifact["workflow_run"]["head_sha"] == run["head_sha"],
+            "Literal failed d2d run/job and whole original artifact must remain exact")
+
+
+def metadata_v1_full20_release(release, catalog, reuse):
+    expected = reuse["publication"]
+    actual = [{"id": row["id"], "name": row["name"], "bytes": row["size"],
+               "sha256": row.get("digest", "").removeprefix("sha256:")}
+              for row in release["assets"]]
+    require(release["id"] == expected["releaseID"]
+            and release["tag_name"] == expected["releaseTag"]
+            and release["target_commitish"] == expected["targetCommit"] == METADATA_V1_PAYLOAD
+            and release["draft"] is False
+            and len(actual) == len({row["name"] for row in actual}) == 21
+            and sorted(actual, key=lambda row: row["name"]) == expected["assets"],
+            "Every immutable d2d publication asset must retain its actual identity")
+    records = catalog["artifacts"] + catalog["supportArtifacts"]
+    require(catalog["sourceCommit"] == METADATA_V1_PAYLOAD
+            and catalog["scope"] == "full" and catalog["state"] == "published"
+            and catalog["releaseTag"] == expected["releaseTag"]
+            and not catalog["missingTargets"] and len(catalog["artifacts"]) == 15
+            and len(catalog["supportArtifacts"]) == 5
+            and len({row["archive"] for row in records}) == 20
+            and sum(row["bytes"] for row in records) == expected["archiveBytes"],
+            "The original complete published15+5 payload must remain intact")
+    assets = {row["name"]: row for row in actual}
+    require(assets["native-artifacts.json"] == {"id": expected["catalogAssetID"],
+            "name": "native-artifacts.json", "bytes": expected["catalogBytes"],
+            "sha256": expected["catalogSHA256"]}, "Published catalog identity differs")
+    for row in records:
+        require(Path(row["archive"]).name == row["archive"]
+                and assets[row["archive"]]["bytes"] == row["bytes"]
+                and assets[row["archive"]]["sha256"] == row["checksum"],
+                "A native catalog archive differs from its immutable release asset")
+
+
+def metadata_v1_extract_full20(archive_path, destination, reuse):
+    """Retain one whole failed-run artifact and its finite40 original members."""
+    pin = reuse["artifact"]
+    before = ref(archive_path, pin["bytes"])
+    require({key: before[key] for key in ("bytes", "sha256")} ==
+            {key: pin[key] for key in ("bytes", "sha256")}, "Whole original d2d artifact differs")
+    destination = physical(destination)
+    require(not destination.exists(), "Original d2d custody destination must be absent")
+    selected = {row["member"]: row for row in reuse["retainedMembers"]}
+    require(len(selected) == len(reuse["retainedMembers"]) == 40
+            and sum(row["bytes"] for row in selected.values()) == reuse["retainedDecodedBytes"],
+            "Only the exact finite d2d proof and full20 archive set may be retained")
+    destination.mkdir(mode=0o700)
+    retained = {}
+    with zipfile.ZipFile(archive_path) as packed:
+        infos = packed.infolist()
+        require(len(infos) == len({item.filename for item in infos}) == pin["members"] == 400
+                and sum(item.file_size for item in infos) == pin["decodedBytes"] == 517651402,
+                "Complete original d2d archive inventory differs")
+        for item in infos:
+            name = item.filename.rstrip("/") if item.is_dir() else item.filename
+            path = PurePosixPath(name)
+            require(not path.is_absolute() and str(path) == name and "\\" not in name
+                    and all(part not in ("", ".", "..") for part in path.parts)
+                    and not item.flag_bits & 1
+                    and stat.S_IFMT(item.external_attr >> 16) in (0, stat.S_IFREG, stat.S_IFDIR),
+                    "Original d2d member is aliased, encrypted or nonregular")
+            if item.filename not in selected:
+                continue
+            wanted = selected[item.filename]
+            require(not item.is_dir() and item.file_size == wanted["bytes"]
+                    and item.CRC == int(wanted["crc32"], 16), "Original d2d member metadata differs")
+            target = physical(destination / name)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            digest, count = hashlib.sha256(), 0
+            with packed.open(item) as source, target.open("xb") as output:
+                while part := source.read(1024**2):
+                    live(); count += len(part)
+                    require(count <= wanted["bytes"], "Original d2d member exceeded its bound")
+                    digest.update(part); output.write(part)
+                output.flush(); os.fsync(output.fileno())
+            require(count == wanted["bytes"] and digest.hexdigest() == wanted["sha256"],
+                    "Whole original d2d member CRC/SHA256 differs")
+            retained[item.filename] = ref(target, max(count, 1))
+    require(set(retained) == set(selected) and ref(archive_path, pin["bytes"]) == before,
+            "Original d2d custody is incomplete or changed during extraction")
+    return {"schema": METADATA_V1_FULL20_REUSE, "archive": before, "members": retained,
+            "origin": reuse["origin"], "originalOverall": "FAIL",
+            "historicalEvidenceRewritten": False, "currentNativeAcceptance": "NOT_RUN"}
+
+
+def metadata_v1_full20_guard_reference(reference, envelope):
+    """The artifact retains the original reference, not its donor-private body."""
+    require(reference == envelope and set(envelope) == {"path", "bytes", "sha256"}
+            and envelope["bytes"] == 6760
+            and envelope["sha256"] == "53f5b7034e46c9cc40b5d7c1f532f0f851e6f6f8723fb59db46ad0f0e77722d6",
+            "The literal old guard reference envelope differs from the original publication")
+    return {"originalReference": envelope, "referenceEnvelopeRecovered": True,
+            "referencedBodyRecovered": False}
+
+
+def metadata_v1_full20_originals(root, reuse):
+    pins = {row["member"]: row for row in reuse["retainedMembers"]}
+    def read(name):
+        member = "app-split-evidence/" + name
+        return checked(physical(root) / member, pins[member], max(pins[member]["bytes"], 1))
+    def value(name):
+        return json.loads(read(name))
+    def joined(reference, name):
+        body = read(name)
+        require({key: reference[key] for key in ("bytes", "sha256")} ==
+                {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()},
+                "An original completed phase reference does not join its retained bytes")
+    activation = value("metadata-v1-activation.receipt.json")
+    require(activation["status"] == "FAIL" and activation["directOwnerCalls"] == 60
+            and len(activation["commands"]) == 60
+            and activation["failure"] == {"type": "ValueError",
+                "message": "The genuine paired owner must close before post-build source readback"},
+            "The original overall failure cannot be relabelled successful")
+    for command in activation["commands"][:59]:
+        require(command["exitCode"] == 0 and command["closed"] is True
+                and command["signals"] == [] and command["descendantClosure"]["closed"] is True
+                and command["descendantClosure"]["failures"] == [],
+                "Only the original fully closed preparation/publication prefix may be reused")
+    failed = activation["commands"][59]
+    require(failed["argv"] == ["python3", "Scripts/ProductSplit/run_paired_acceptance.py"]
+            and failed["timeoutSeconds"] == 9000 and failed["closed"] is True
+            and failed["signals"] == [15] and failed["descendantClosure"]["closed"] is False
+            and "Cumulative process record bound exceeded" in failed["failure"]["message"],
+            "The literal failed original paired owner must remain separate")
+    publication = value("metadata-v1-current-native-publication.json")
+    require(publication["status"] == "QUALIFIED_FULL20_PUBLISHED_AND_INSTALLED"
+            and publication["source"]["commit"] == reuse["origin"]["sourceCommit"]
+            and publication["source"]["tree"] == reuse["origin"]["sourceTree"]
+            and publication["roles"]["payloadSource"] == METADATA_V1_PAYLOAD
+            and publication["roles"]["consumerSource"] == reuse["origin"]["sourceCommit"]
+            and publication["roles"]["sourceAttributionRewritten"] is False,
+            "The actual full20 publication must retain its d16 payload and d2d consumer roles")
+    for field, name in (("preparedCatalog", "metadata-v1-catalog.prepared.original.json"),
+            ("publishedCatalog", "metadata-v1-prepared-native/native-artifacts.json"),
+            ("qualification", "composition-metadata-v1-immutable-d16-full-catalog-qualification.log"),
+            ("signatures", "metadata-v1-original-signatures.json")):
+        joined(publication[field], name)
+    old_guard = metadata_v1_full20_guard_reference(publication["literalOldGuard"],
+        value("metadata-v1-literal-original-wrapper-guard.json"))
+    for phase in ("before", "after"):
+        joined(publication["exportSourceContext"][phase], "metadata-v1-export-source." + phase + ".json")
+    require(read("metadata-v1-export-source.before.json") == read("metadata-v1-export-source.after.json"),
+            "The genuine original whole export domain changed during production")
+    qualification = value("composition-metadata-v1-immutable-d16-full-catalog-qualification.log")
+    require(qualification["status"] == "PREPARED_RELATIONS_VERIFIED_NOT_NATIVE_ACCEPTANCE"
+            and qualification["actualReadOnlyGitCommands"] == 6
+            and qualification["sourceProof"]["source"] == {"commit": METADATA_V1_PAYLOAD,
+                "tree": METADATA_V1_PAYLOAD_TREE, "parent": "5e78c697d77ef5cea5104abd0dc4d46635b2adf3"}
+            and qualification["catalog"]["unchangedWholeArchives"] == 19
+            and qualification["catalog"]["changedArchiveTargets"] == ["HanlinNativeScriptHostSupport"]
+            and qualification["support"]["unchangedRegularFiles"] == 227
+            and len(qualification["support"]["changedMembers"]) == 1,
+            "The exact completed whole-wrapper/resource/full20 qualification is required")
+    return {"publication": publication, "qualification": qualification,
+            "prepared": value("metadata-v1-catalog.prepared.original.json"),
+            "published": value("metadata-v1-prepared-native/native-artifacts.json"),
+            "context": value("metadata-v1-export-source.before.json"),
+            "host": value("metadata-v1-current-host-admission.json")["host"],
+            "beforePaired": value("composition-before-paired-whole-source.json"),
+            "literalOldGuard": old_guard,
+            "prefixClosedCommands": 59, "originalOverall": "FAIL"}
+
+
+def metadata_v1_full20_source_join(current, originals, payload_root, host, value):
+    previous = originals["context"]
+    require(current["schema"] == previous["schema"] == METADATA_V1_EXPORT_CONTEXT_REVISION
+            and current["expectedPayloadCommit"] == previous["expectedPayloadCommit"] == METADATA_V1_PAYLOAD
+            and current["expectedPayloadTree"] == previous["expectedPayloadTree"] == METADATA_V1_PAYLOAD_TREE
+            and len(current["files"]) == len(previous["files"]) == 559
+            and set(current["files"]) == set(previous["files"])
+            and current["exactPreparedDocumentDifferences"] == previous["exactPreparedDocumentDifferences"]
+            and current["sdkInputSHA256"] == previous["sdkInputSHA256"]
+            and current["nativeInputSHA256"] == previous["nativeInputSHA256"]
+                == originals["published"]["inputSHA256"],
+            "The complete current559 source domain must equal the genuine qualified export")
+    for name, row in current["files"].items():
+        for role in ("payload", "prepared"):
+            require({key: row[role][key] for key in IDENTITY_KEYS} ==
+                    {key: previous["files"][name][role][key] for key in IDENTITY_KEYS},
+                    "A complete export source identity changed: " + name)
+    require({key: current["hostArchive"][key] for key in ("bytes", "sha256")} ==
+            {key: previous["hostArchive"][key] for key in ("bytes", "sha256")},
+            "The whole genuine Host archive changed")
+    source_files = originals["qualification"]["sourceProof"]["files"]
+    require(len(source_files) == len({row["path"] for row in source_files}) == 28,
+            "All28 original immutable qualifier input files are required")
+    for row in source_files:
+        name = PurePosixPath(row["path"])
+        require(not name.is_absolute() and str(name) == row["path"]
+                and all(part not in ("", ".", "..") for part in name.parts),
+                "Qualifier source path is outside its immutable payload")
+        checked(physical(payload_root) / row["path"], row, max(row["bytes"], 1))
+    old_host = originals["host"]
+    require(host["status"] == old_host["status"] == "REUSED_VERIFIED_COMPLETED_HOST441_PASS"
+            and host["runtime"] == old_host["runtime"]
+            and host["currentSourceBinding"]["sourceInputs"] == old_host["currentSourceBinding"]["sourceInputs"]
+            and host["sdkInputSHA256"] == old_host["sdkInputSHA256"] == current["sdkInputSHA256"]
+            and host["origin"] == old_host["origin"] and host["counts"] == old_host["counts"],
+            "Fresh Host151/SDK404, actual runtime and original199-test provenance must remain exact")
+    return {"schema": METADATA_V1_FULL20_REUSE, "exportInputFiles": 559,
+            "immutableQualifierFiles": 28, "freshRuntimeEqual": True,
+            "freshHostInputs": 151, "freshSDKInputs": 404,
+            "producerExecutedHere": False, "qualifierExecutedHere": False,
+            "originalQualifierReadOnlyGitCommandsReused": 6, "nativeTestsExecutedHere": 0}
+
+
+def metadata_v1_full20_prepared_join(current, previous):
+    require(set(current["rows"]) == set(previous["rows"])
+            and current["count"] == previous["count"] == len(current["rows"]),
+            "The original complete paired source inventory changed")
+    for name, row in current["rows"].items():
+        if name not in METADATA_V1_CONTROL_PATHS:
+            require({key: row[key] for key in IDENTITY_KEYS} ==
+                    {key: previous["rows"][name][key] for key in IDENTITY_KEYS},
+                    "A paired product/SDK input changed beyond the reviewed controls: " + name)
+    require(set(current["generatedInputIdentities"]) == set(previous["generatedInputIdentities"]),
+            "Original generated/native/fixture membership changed")
+    for name, row in current["generatedInputIdentities"].items():
+        require({key: row[key] for key in IDENTITY_KEYS} ==
+                {key: previous["generatedInputIdentities"][name][key] for key in IDENTITY_KEYS},
+                "A genuine original generated/native/fixture input changed: " + name)
+    return {"sourceRows": len(current["rows"]),
+            "generatedInputs": len(current["generatedInputIdentities"]),
+            "miniAppBinaryReused": False, "newNativeAcceptance": "NOT_RUN"}
 
 
 def metadata_v1_identity_arguments():
@@ -2068,15 +2329,16 @@ def metadata_v1_identity_arguments():
         "5e78c697d77ef5cea5104abd0dc4d46635b2adf3^{tree}", METADATA_V1_DONOR + "^{tree}",
         METADATA_V1_CONTROL_BASE + "^{tree}", METADATA_V1_CONTROL_BASE + "^@",
         "5e78c697d77ef5cea5104abd0dc4d46635b2adf3^@",
-        METADATA_V1_ACTIVATION_BASE + "^{tree}", METADATA_V1_ACTIVATION_BASE + "^@"]
+        METADATA_V1_ACTIVATION_BASE + "^{tree}", METADATA_V1_ACTIVATION_BASE + "^@",
+        METADATA_V1_ACCOUNTING_BASE + "^{tree}", METADATA_V1_ACCOUNTING_BASE + "^@"]
 
 
 def metadata_v1_identity(values, changes, expected_head):
-    """Keep the actual07d3 -> 4cec -> d16 -> 5e78 -> bfdf lineage truthful."""
+    """Keep the actual d2d -> 07d3 -> 4cec -> d16 -> 5e78 -> bfdf lineage truthful."""
     require(re.fullmatch(r"[0-9a-f]{40}", expected_head or "") is not None,
             "An externally bound control SHA is required")
-    require(len(values) == 12 and values[0] == expected_head
-            and expected_head not in (METADATA_V1_CONTROL_BASE, METADATA_V1_ACTIVATION_BASE,
+    require(len(values) == 14 and values[0] == expected_head
+            and expected_head not in (METADATA_V1_CONTROL_BASE, METADATA_V1_ACCOUNTING_BASE, METADATA_V1_ACTIVATION_BASE,
                                       METADATA_V1_PAYLOAD, METADATA_V1_DONOR)
             and re.fullmatch(r"[0-9a-f]{40}", values[1]) is not None
             and values[2] == METADATA_V1_CONTROL_BASE
@@ -2085,17 +2347,48 @@ def metadata_v1_identity(values, changes, expected_head):
             and values[5] == "a1299db2cf317e5b0c112301e5a5e4c04075015f"
             and values[6] == "f9e7c11a8557dfa1e2caefafd77752c9f66452ed"
             and values[7] == METADATA_V1_CONTROL_BASE_TREE
-            and values[8] == METADATA_V1_ACTIVATION_BASE and values[9] == METADATA_V1_DONOR
-            and values[10] == METADATA_V1_ACTIVATION_BASE_TREE and values[11] == METADATA_V1_PAYLOAD,
-            "Successor, actual07d3/4cec controls, d16 payload, 5e78 repair and bfdf donor identities differ")
+            and values[8] == METADATA_V1_ACCOUNTING_BASE and values[9] == METADATA_V1_DONOR
+            and values[10] == METADATA_V1_ACTIVATION_BASE_TREE and values[11] == METADATA_V1_PAYLOAD
+            and values[12] == METADATA_V1_ACCOUNTING_BASE_TREE and values[13] == METADATA_V1_ACTIVATION_BASE,
+            "Successor, actual d2d/07d3/4cec controls, d16 payload, 5e78 repair and bfdf donor identities differ")
     require(sorted(changes) == sorted("M\t" + name for name in METADATA_V1_CONTROL_PATHS),
-            "Only the five reviewed control paths may differ from actual07d3")
+            "Only the six reviewed control paths may differ from actual d2d")
     return {"commit": values[0], "tree": values[1], "parent": values[2],
             "controlBaseTree": values[7], "controlBaseParent": values[8],
             "activationBaseTree": values[10], "activationBaseParent": values[11],
+            "accountingBaseTree": values[12], "accountingBaseParent": values[13],
             "payloadCommit": METADATA_V1_PAYLOAD, "payloadTree": METADATA_V1_PAYLOAD_TREE,
             "donorCommit": METADATA_V1_DONOR, "schema": METADATA_V1_SCHEMA,
-            "accountingRevision": METADATA_V1_ACCOUNTING_REVISION}
+            "accountingRevision": METADATA_V1_ACCOUNTING_REVISION,
+            "historyRevision": METADATA_V1_HISTORY_REVISION,
+            "full20ReuseRevision": METADATA_V1_FULL20_REUSE}
+
+
+def metadata_v1_paired_history(cfg):
+    """Bind the whole monitor and only the unchanged original paired command."""
+    expected = {"revision": METADATA_V1_HISTORY_REVISION,
+        "monitor": {"path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py",
+                    **METADATA_V1_HISTORY_MONITOR},
+        "command": {"label": "original-current-cross-product3",
+                    "argv": ["python3", "Scripts/ProductSplit/run_paired_acceptance.py"],
+                    "timeoutSeconds": 9000},
+        "limits": {"revision": METADATA_V1_HISTORY_REVISION,
+                   "cumulativeProcessRecords": 32768, "events": 98304,
+                   "traceBytes": 64 * 1024**2}}
+    require(cfg["pairedHistoryPolicy"] == expected,
+            "Only the source-pinned paired history policy is admitted")
+    return dict(expected["limits"])
+
+
+def metadata_v1_command_history(cfg, argv, label, seconds):
+    policy = metadata_v1_paired_history(cfg)
+    original = cfg["pairedHistoryPolicy"]["command"]
+    if label == original["label"] or argv == original["argv"]:
+        require(label == original["label"] and argv == original["argv"]
+                and seconds == original["timeoutSeconds"],
+                "Extended history belongs only to the exact original paired command")
+        return policy
+    return None  # Every other command retains 2048/8192/8MiB defaults.
 
 
 def metadata_v1_limits(limits):
@@ -2112,11 +2405,15 @@ def metadata_v1_limits(limits):
 
 def metadata_v1_accounting(cfg):
     metadata_v1_limits(cfg["limits"])
+    metadata_v1_paired_history(cfg)
+    metadata_v1_full20_policy(cfg)
     accounting = cfg["commandAccounting"]
     groups = accounting["groups"]
     require(cfg["accountingRevision"] == METADATA_V1_ACCOUNTING_REVISION
             and cfg["control"]["parentCommit"] == METADATA_V1_CONTROL_BASE
             and cfg["control"]["parentTree"] == METADATA_V1_CONTROL_BASE_TREE
+            and cfg["control"]["accountingBaseCommit"] == METADATA_V1_ACCOUNTING_BASE
+            and cfg["control"]["accountingBaseTree"] == METADATA_V1_ACCOUNTING_BASE_TREE
             and cfg["control"]["activationBaseCommit"] == METADATA_V1_ACTIVATION_BASE
             and cfg["control"]["activationBaseTree"] == METADATA_V1_ACTIVATION_BASE_TREE
             and accounting["maximumDirectOwnerCalls"] == 62
@@ -2266,10 +2563,14 @@ def metadata_v1_tool_ready(root, policy, original_members, qualifier, xcode):
 
 def metadata_v1_catalog_roles(prepared, published, source):
     require(source["parent"] == METADATA_V1_CONTROL_BASE
-            and source["controlBaseParent"] == METADATA_V1_ACTIVATION_BASE
+            and source["controlBaseParent"] == METADATA_V1_ACCOUNTING_BASE
+            and source["accountingBaseTree"] == METADATA_V1_ACCOUNTING_BASE_TREE
+            and source["accountingBaseParent"] == METADATA_V1_ACTIVATION_BASE
             and source["activationBaseTree"] == METADATA_V1_ACTIVATION_BASE_TREE
             and source["activationBaseParent"] == source["payloadCommit"] == METADATA_V1_PAYLOAD
             and source["accountingRevision"] == METADATA_V1_ACCOUNTING_REVISION
+            and source["historyRevision"] == METADATA_V1_HISTORY_REVISION
+            and source["full20ReuseRevision"] == METADATA_V1_FULL20_REUSE
             and source["commit"] != METADATA_V1_PAYLOAD
             and prepared["sourceCommit"] == published["sourceCommit"] == METADATA_V1_PAYLOAD
             and prepared["state"] == "prepared" and published["state"] == "published"
@@ -2346,10 +2647,13 @@ def metadata_v1_host_admit():
         ref(ROOT / "build/app-split-evidence/metadata-v1-host-context.json")))
     source = context["source"]
     require(source["schema"] == METADATA_V1_SCHEMA and source["parent"] == METADATA_V1_CONTROL_BASE
-            and source["controlBaseParent"] == METADATA_V1_ACTIVATION_BASE
+            and source["controlBaseParent"] == METADATA_V1_ACCOUNTING_BASE
+            and source["accountingBaseTree"] == METADATA_V1_ACCOUNTING_BASE_TREE
+            and source["accountingBaseParent"] == METADATA_V1_ACTIVATION_BASE
             and source["activationBaseTree"] == METADATA_V1_ACTIVATION_BASE_TREE
             and source["activationBaseParent"] == source["payloadCommit"] == METADATA_V1_PAYLOAD
             and source["accountingRevision"] == METADATA_V1_ACCOUNTING_REVISION
+            and source["historyRevision"] == METADATA_V1_HISTORY_REVISION
             and source["commit"] == os.environ["GITHUB_SHA"], "Actual control source context differs")
     subprocess.check_output = observed_output
     try:
@@ -2409,8 +2713,17 @@ def metadata_v1_paired_export_origin(binding_path):
             "Actual consumer HEAD changed after the frozen activation admission")
     qualification = json.loads(checked(binding["nativeQualification"]["path"], binding["nativeQualification"]))
     require(qualification["schema"] == METADATA_V1_SCHEMA
-            and qualification["status"] == "QUALIFIED_FULL20_PUBLISHED_AND_INSTALLED"
+            and qualification["status"] == "QUALIFIED_FULL20_REUSED_AND_INSTALLED"
             and qualification["source"] == source, "The current final installer/qualification is absent")
+    reuse_policy = metadata_v1_full20_policy(value["metadataResourceActivationV1"])
+    reuse = json.loads(checked(qualification["full20Reuse"]["path"], qualification["full20Reuse"]))
+    require(reuse["schema"] == METADATA_V1_FULL20_REUSE
+            and reuse["status"] == "REUSED_COMPLETED_D2D_FULL20_CURRENT_INSTALL_VERIFIED"
+            and reuse["currentConsumerSource"] == source and reuse["origin"] == reuse_policy["origin"]
+            and reuse["originalOverall"] == "FAIL"
+            and all(reuse[key] is False for key in ("producerExecutedHere", "metadataGeneratorExecutedHere",
+                "qualifierExecutedHere", "assetPublicationExecutedHere", "miniAppBinaryReused")),
+            "Companion must bind the explicit completed d2d artifact adoption")
     prepared = json.loads(checked(qualification["preparedCatalog"]["path"], qualification["preparedCatalog"]))
     published = json.loads(checked(qualification["publishedCatalog"]["path"], qualification["publishedCatalog"]))
     require(metadata_v1_catalog_roles(prepared, published, source) == qualification["roles"],

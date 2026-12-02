@@ -17717,19 +17717,22 @@
       "qualifierParent": "5e78c697d77ef5cea5104abd0dc4d46635b2adf3"
     },
     "control": {
-      "relationship": "exact direct child of actual07d3 -> actual4cec -> immutable d16 -> 5e78 -> bfdf; five modified control paths only",
+      "relationship": "exact direct child of actual d2d -> actual07d3 -> actual4cec -> immutable d16 -> 5e78 -> bfdf; six modified control paths only",
       "paths": [
         ".github/workflows/validate-app-split.yml",
+        "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py",
         "Scripts/ProductSplit/sdk_mini_composition.py",
         "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
         "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
         "Scripts/Runtime/current_preparation_reuse.py"
       ],
       "externalIdentity": "metadata_resource_control_sha must equal actual GITHUB_SHA; no source relabeling",
-      "parentCommit": "07d3f73dd371489fe5059fd8b0da34d9e950ada1",
-      "parentTree": "e4df59eeb2b24904377b4a6cd1968c6ef5ab1024",
+      "parentCommit": "d2d93752f372cc64cafd601f95c58d1fcfca328e",
+      "parentTree": "46b31e41e8e5fcd168456a7992662a449d8414e0",
       "activationBaseCommit": "4cec3413e16f19c551cefb64bdd6b4e38fab4111",
-      "activationBaseTree": "dfb90877c4e8b885887049f243f0778e84641fd5"
+      "activationBaseTree": "dfb90877c4e8b885887049f243f0778e84641fd5",
+      "accountingBaseCommit": "07d3f73dd371489fe5059fd8b0da34d9e950ada1",
+      "accountingBaseTree": "e4df59eeb2b24904377b4a6cd1968c6ef5ab1024"
     },
     "payloadQualificationFiles": {
       "Scripts/ProductSplit/sdk06_metadata_resources_v1.py": {
@@ -18552,6 +18555,505 @@
           "bytes": 51056,
           "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065"
         }
+      }
+    },
+    "pairedHistoryPolicy": {
+      "revision": "hanlin-sdk06-paired-history32768-v1",
+      "monitor": {
+        "path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py",
+        "bytes": 35739,
+        "sha256": "443d4ad4535ec7666f41f108811f2fc2fa2133ddc4970dfddaff2f261de297c6"
+      },
+      "command": {
+        "label": "original-current-cross-product3",
+        "argv": [
+          "python3",
+          "Scripts/ProductSplit/run_paired_acceptance.py"
+        ],
+        "timeoutSeconds": 9000
+      },
+      "limits": {
+        "revision": "hanlin-sdk06-paired-history32768-v1",
+        "cumulativeProcessRecords": 32768,
+        "events": 98304,
+        "traceBytes": 67108864
+      }
+    },
+    "full20Reuse": {
+      "schema": "hanlin-sdk06-d2d-full20-reuse-v1",
+      "origin": {
+        "runID": 46833284586,
+        "runAttempt": 1,
+        "jobID": 143295416820,
+        "workflowID": 419196373,
+        "sourceCommit": "d2d93752f372cc64cafd601f95c58d1fcfca328e",
+        "sourceTree": "46b31e41e8e5fcd168456a7992662a449d8414e0",
+        "conclusion": "failure",
+        "firstCommandsCompleted": 59,
+        "failedPairedCommand": 60
+      },
+      "artifact": {
+        "id": 15584906909,
+        "name": "app-split-46833284586",
+        "bytes": 451075396,
+        "sha256": "5960e2744f9717569ffe77a42feb35b46462c08b0071f18c432cda271db33ee9",
+        "members": 400,
+        "decodedBytes": 517651402
+      },
+      "publication": {
+        "releaseID": 465961092,
+        "releaseTag": "sdk-native-v1-fcdc1a96c05bff5d715a57dac702200fa88bbb4b45fd12f810fc8f622aa7dab6",
+        "targetCommit": "d16f72d173aad01b0ec25baa340d6edcd84e332e",
+        "catalogAssetID": 821170037,
+        "catalogBytes": 29918,
+        "catalogSHA256": "9f5d6a4a6ccedf178b5f8d19344474735af5d35d5b36a34dbfa71e1f14d2d6ba",
+        "archiveBytes": 289297439,
+        "assets": [
+          {
+            "id": 821167393,
+            "name": "ExpoAsset.xcframework.zip",
+            "bytes": 238766,
+            "sha256": "ead98510be173df8af69067e2547cfc98ac1a90751b095dbb9e65fda58febaad"
+          },
+          {
+            "id": 821167455,
+            "name": "ExpoBrownfield.xcframework.zip",
+            "bytes": 1177659,
+            "sha256": "209a945056f2babfb9bba0e32a37f7d23d1596a397396fcab5bfa4080b8f91bf"
+          },
+          {
+            "id": 821166748,
+            "name": "ExpoModulesCore.xcframework.zip",
+            "bytes": 14704802,
+            "sha256": "9d63a9b3fa0a0f0b329183c30b635f40ed156c5eccb4a210a3d300ad6f3384e4"
+          },
+          {
+            "id": 821166294,
+            "name": "ExpoModulesJSI.xcframework.zip",
+            "bytes": 7976973,
+            "sha256": "6518b112d348578b5309172cbb5208b59bb1990aa812f253c90bc3027cc30466"
+          },
+          {
+            "id": 821167023,
+            "name": "ExpoModulesWorklets.xcframework.zip",
+            "bytes": 1061345,
+            "sha256": "08c59265490cf7e8ece5e6715a3354bb40f2119b7bc9f1672eeb727ed4ac50ad"
+          },
+          {
+            "id": 821167195,
+            "name": "ExpoUI.xcframework.zip",
+            "bytes": 20202553,
+            "sha256": "e90687894ff12ff8f8106f2a616386ae75e974df73cfe57acefda636cae8d9f5"
+          },
+          {
+            "id": 821168323,
+            "name": "HanlinExpoHeaderSupport.zip",
+            "bytes": 10675681,
+            "sha256": "90b3af259a3347adffb021f56e66ff82e926ea1e8668d5774b1d384650394c45"
+          },
+          {
+            "id": 821168442,
+            "name": "HanlinExpoWidgetRuntimeSupport.zip",
+            "bytes": 40501,
+            "sha256": "f2bcb87711febc6d3bdaf8c6f99b7c8330115b465cce1c950c34c9933b203f1d"
+          },
+          {
+            "id": 821168538,
+            "name": "HanlinNativeScriptHostSupport.zip",
+            "bytes": 12838209,
+            "sha256": "2d9914f46f58016e2277dcf00621c188761e1978ec535b5563f39fe36ed5d2e9"
+          },
+          {
+            "id": 821168721,
+            "name": "HanlinNodeHostSupport.zip",
+            "bytes": 76399164,
+            "sha256": "abe616dbdd460a33c10ce56191a589cc602523699ef74f5eb40296c2a3add08f"
+          },
+          {
+            "id": 821169069,
+            "name": "HanlinPythonHostSupport.zip",
+            "bytes": 360,
+            "sha256": "9a69b3ab8a633dfa68df54bc94a780593372eec8305ca6df6962d4ff0aae89a8"
+          },
+          {
+            "id": 821167583,
+            "name": "Libffi.xcframework.zip",
+            "bytes": 52120,
+            "sha256": "6a50e1bc7fb52c15372278b54e721e4f22887a50ba7bdd9bf93bb6c3507795cf"
+          },
+          {
+            "id": 821167781,
+            "name": "NSCWinterTC.xcframework.zip",
+            "bytes": 2843711,
+            "sha256": "2399fcd150e44cf6fff99beb2d3ddc483c6c527830d176293852f44378e83190"
+          },
+          {
+            "id": 821167862,
+            "name": "NodeMobile.xcframework.zip",
+            "bytes": 62632862,
+            "sha256": "4961d30c9f061d04f6ba7ab02e16505b4e6100a4aedc43a3f27d57fb29ff5597"
+          },
+          {
+            "id": 821168078,
+            "name": "Python.xcframework.zip",
+            "bytes": 38395469,
+            "sha256": "cd0978e95d2b68ac234cf2bad7d8ac83e4ed3afd6266bee402141e3ed9eb2d13"
+          },
+          {
+            "id": 821165784,
+            "name": "React.xcframework.zip",
+            "bytes": 21788218,
+            "sha256": "1dbe7763a2f14aebe5c4e0e6917d711a44604c7c30b3b677b7f7432621f4e7af"
+          },
+          {
+            "id": 821165986,
+            "name": "ReactNativeDependencies.xcframework.zip",
+            "bytes": 4839522,
+            "sha256": "91148bf7d3a0efc2e0737272f02eac89c7ad091a027ff4904e119658e86e08fc"
+          },
+          {
+            "id": 821165687,
+            "name": "ReactNativeHeaders.xcframework.zip",
+            "bytes": 2220184,
+            "sha256": "813426d03e3fbce37346923554ee3abb169d0afe3adbc263e68de4e2386304b7"
+          },
+          {
+            "id": 821167664,
+            "name": "TNSWidgets.xcframework.zip",
+            "bytes": 5898178,
+            "sha256": "861178adca25cb37cbc9372566da3ab7bbb09ee81a552a667c78025b257f214e"
+          },
+          {
+            "id": 821166125,
+            "name": "hermesvm.xcframework.zip",
+            "bytes": 5311162,
+            "sha256": "b36a8f69aaba55d9cc295fe8b881b845030e22183e010bb405f93c582c1fa08d"
+          },
+          {
+            "id": 821170037,
+            "name": "native-artifacts.json",
+            "bytes": 29918,
+            "sha256": "9f5d6a4a6ccedf178b5f8d19344474735af5d35d5b36a34dbfa71e1f14d2d6ba"
+          }
+        ]
+      },
+      "retainedMembers": [
+        {
+          "member": "app-split-evidence/composition-before-paired-whole-source.json",
+          "bytes": 1065979,
+          "sha256": "632fd2fc641c2e5b2e7704c8bd3eca7aefc8c425ed31df7ffb7e70ff88f0e4c9",
+          "crc32": "7d2a6792"
+        },
+        {
+          "member": "app-split-evidence/composition-metadata-v1-immutable-d16-full-catalog-qualification.log",
+          "bytes": 224850,
+          "sha256": "3fcea49eb1b50c0bcc867965fd82f72087b2f624a81ab4792702ae2c4464c1da",
+          "crc32": "e934bfae"
+        },
+        {
+          "member": "app-split-evidence/composition-metadata-v1-original-current-swift-version.log",
+          "bytes": 128,
+          "sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06",
+          "crc32": "37288892"
+        },
+        {
+          "member": "app-split-evidence/host-sdk-producer.json",
+          "bytes": 72836,
+          "sha256": "d80d9af5f645e45876c1aaf6bbc0f39d629c174db44a30d02cbe43d24ba15bb5",
+          "crc32": "a984465e"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-activation.receipt.json",
+          "bytes": 7736625,
+          "sha256": "0d9e96f63640e21e681e51c1c174dd4bdb048d0bd5f659ccd28e44267018c4c4",
+          "crc32": "29b5802a"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-catalog.prepared.original.json",
+          "bytes": 29917,
+          "sha256": "d1f6ee10dcef35bb1b3bba5b43ffa297b5097c5c050ca748c69f55186c634fb7",
+          "crc32": "92e3d3fe"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-current-host-admission.json",
+          "bytes": 76780,
+          "sha256": "fd48b165505301f10c420bb28de20074108c0d11bd05987626a9f55739e07824",
+          "crc32": "cfcdbb9e"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-current-native-publication.json",
+          "bytes": 53951,
+          "sha256": "52c932950d7e542b646fb8ede7b3fe85217a52eb63c5979f0f7091bb8fb891ef",
+          "crc32": "df519837"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-current-sw_vers.log",
+          "bytes": 66,
+          "sha256": "4ef10a0fc370704ea84699cf3851e51488598c5f1ab35cb572eb6b96278a8e5c",
+          "crc32": "ac820be6"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-current-xcodebuild.log",
+          "bytes": 31,
+          "sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+          "crc32": "ff4998b5"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-export-source.after.json",
+          "bytes": 627399,
+          "sha256": "0b50bfb54a117308bcc5397e69e9092b98a949e6be16a31c14bf50522c2de88f",
+          "crc32": "1fdf344a"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-export-source.before.json",
+          "bytes": 627399,
+          "sha256": "0b50bfb54a117308bcc5397e69e9092b98a949e6be16a31c14bf50522c2de88f",
+          "crc32": "1fdf344a"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-host-command-audit.json",
+          "bytes": 4378,
+          "sha256": "1019d4b7fbfedbf4b1ae49094db48f21eb5f2e15e0e433b10308355faf415d8f",
+          "crc32": "c099cb28"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-literal-original-wrapper-guard.json",
+          "bytes": 252,
+          "sha256": "1995548d5f6fc2699f0bcfad251c0384d9620df6495815cbd6f735fef4bfc212",
+          "crc32": "572219ea"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-original-signatures.json",
+          "bytes": 11918,
+          "sha256": "9d9cdd187b6579d5fdde9d43d123cce984648a1b87370d2c6f82aeaafe8b77d0",
+          "crc32": "89c37679"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-original-support.zip",
+          "bytes": 12837976,
+          "sha256": "ba72f71a6b5f61c78e26857bad5155b6c119ac3234073417ff4d9de771aa9da4",
+          "crc32": "d77da55c"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/ExpoAsset.xcframework.zip",
+          "bytes": 238766,
+          "sha256": "ead98510be173df8af69067e2547cfc98ac1a90751b095dbb9e65fda58febaad",
+          "crc32": "2df1c584"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/ExpoBrownfield.xcframework.zip",
+          "bytes": 1177659,
+          "sha256": "209a945056f2babfb9bba0e32a37f7d23d1596a397396fcab5bfa4080b8f91bf",
+          "crc32": "76dd3d5e"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/ExpoModulesCore.xcframework.zip",
+          "bytes": 14704802,
+          "sha256": "9d63a9b3fa0a0f0b329183c30b635f40ed156c5eccb4a210a3d300ad6f3384e4",
+          "crc32": "c879eee2"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/ExpoModulesJSI.xcframework.zip",
+          "bytes": 7976973,
+          "sha256": "6518b112d348578b5309172cbb5208b59bb1990aa812f253c90bc3027cc30466",
+          "crc32": "94052a29"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/ExpoModulesWorklets.xcframework.zip",
+          "bytes": 1061345,
+          "sha256": "08c59265490cf7e8ece5e6715a3354bb40f2119b7bc9f1672eeb727ed4ac50ad",
+          "crc32": "9d7a84cc"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/ExpoUI.xcframework.zip",
+          "bytes": 20202553,
+          "sha256": "e90687894ff12ff8f8106f2a616386ae75e974df73cfe57acefda636cae8d9f5",
+          "crc32": "d83a4931"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/HanlinExpoHeaderSupport.zip",
+          "bytes": 10675681,
+          "sha256": "90b3af259a3347adffb021f56e66ff82e926ea1e8668d5774b1d384650394c45",
+          "crc32": "a43ef74b"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/HanlinExpoWidgetRuntimeSupport.zip",
+          "bytes": 40501,
+          "sha256": "f2bcb87711febc6d3bdaf8c6f99b7c8330115b465cce1c950c34c9933b203f1d",
+          "crc32": "98ca68fd"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/HanlinNativeScriptHostSupport.zip",
+          "bytes": 12838209,
+          "sha256": "2d9914f46f58016e2277dcf00621c188761e1978ec535b5563f39fe36ed5d2e9",
+          "crc32": "19ff21cc"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/HanlinNodeHostSupport.zip",
+          "bytes": 76399164,
+          "sha256": "abe616dbdd460a33c10ce56191a589cc602523699ef74f5eb40296c2a3add08f",
+          "crc32": "0604e37e"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/HanlinPythonHostSupport.zip",
+          "bytes": 360,
+          "sha256": "9a69b3ab8a633dfa68df54bc94a780593372eec8305ca6df6962d4ff0aae89a8",
+          "crc32": "069ab142"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/Libffi.xcframework.zip",
+          "bytes": 52120,
+          "sha256": "6a50e1bc7fb52c15372278b54e721e4f22887a50ba7bdd9bf93bb6c3507795cf",
+          "crc32": "df579cf8"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/NSCWinterTC.xcframework.zip",
+          "bytes": 2843711,
+          "sha256": "2399fcd150e44cf6fff99beb2d3ddc483c6c527830d176293852f44378e83190",
+          "crc32": "5ce7a314"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/NodeMobile.xcframework.zip",
+          "bytes": 62632862,
+          "sha256": "4961d30c9f061d04f6ba7ab02e16505b4e6100a4aedc43a3f27d57fb29ff5597",
+          "crc32": "bd9dfcda"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/Python.xcframework.zip",
+          "bytes": 38395469,
+          "sha256": "cd0978e95d2b68ac234cf2bad7d8ac83e4ed3afd6266bee402141e3ed9eb2d13",
+          "crc32": "ad02ecc7"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/React.xcframework.zip",
+          "bytes": 21788218,
+          "sha256": "1dbe7763a2f14aebe5c4e0e6917d711a44604c7c30b3b677b7f7432621f4e7af",
+          "crc32": "1dfa2b0a"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/ReactNativeDependencies.xcframework.zip",
+          "bytes": 4839522,
+          "sha256": "91148bf7d3a0efc2e0737272f02eac89c7ad091a027ff4904e119658e86e08fc",
+          "crc32": "3e0c2186"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/ReactNativeHeaders.xcframework.zip",
+          "bytes": 2220184,
+          "sha256": "813426d03e3fbce37346923554ee3abb169d0afe3adbc263e68de4e2386304b7",
+          "crc32": "ad9053c1"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/TNSWidgets.xcframework.zip",
+          "bytes": 5898178,
+          "sha256": "861178adca25cb37cbc9372566da3ab7bbb09ee81a552a667c78025b257f214e",
+          "crc32": "c9343007"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/hermesvm.xcframework.zip",
+          "bytes": 5311162,
+          "sha256": "b36a8f69aaba55d9cc295fe8b881b845030e22183e010bb405f93c582c1fa08d",
+          "crc32": "6b874488"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-prepared-native/native-artifacts.json",
+          "bytes": 29918,
+          "sha256": "9f5d6a4a6ccedf178b5f8d19344474735af5d35d5b36a34dbfa71e1f14d2d6ba",
+          "crc32": "0ab4a96b"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-qualifier-command-audit.json",
+          "bytes": 3661,
+          "sha256": "155d4dc998b0d9b848ced9c1185b8e97c61a6fadcfb075e3d27c522c9ede8641",
+          "crc32": "a4f96480"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-source-roles.json",
+          "bytes": 1615,
+          "sha256": "1a0266b47ca84571719bd7d193397eea2d7e21fdb574ae97b2eb7967ed3116bb",
+          "crc32": "bc32548d"
+        },
+        {
+          "member": "app-split-evidence/metadata-v1-tool-ready.json",
+          "bytes": 50708,
+          "sha256": "962497040c527bd7ab1d92bb31a1bd1df7fc008300ea351b5e426f174b60b9bb",
+          "crc32": "6a39183f"
+        }
+      ],
+      "retainedDecodedBytes": 312753826,
+      "sourceDomain": {
+        "hostFiles": 151,
+        "sdkFiles": 404,
+        "completeExportFiles": 559,
+        "immutableQualifierFiles": 28,
+        "nativeInputs": 16,
+        "wrapperSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+        "resourceFiles": 222,
+        "originalQualifierReadOnlyGitCommands": 6
+      },
+      "accounting": {
+        "orderedDirectLabels": [
+          "control-source-identity",
+          "control-source-delta",
+          "control-source-clean",
+          "metadata-v1-initial-git-source-tree",
+          "create-payload-worktree",
+          "create-prepared-worktree",
+          "create-donor-worktree",
+          "bfdf-run-original",
+          "bfdf-job-original",
+          "bfdf-artifact-original",
+          "bfdf-artifact-zip",
+          "original-host151-sdk404-admission",
+          "original-current-swift-version",
+          "d2d-run-original",
+          "d2d-job-original",
+          "d2d-artifact-original",
+          "d2d-artifact-zip",
+          "d2d-full20-release-current",
+          "d2d-full20-catalog-readback",
+          "tracked-native-original-tree",
+          "original-full20-final-consumer-install",
+          "original-final-consumer-source-verify",
+          "metadata-v1-original-signatures-ReactNativeHeaders",
+          "metadata-v1-original-signatures-React",
+          "metadata-v1-original-signatures-ReactNativeDependencies",
+          "metadata-v1-original-signatures-hermesvm",
+          "metadata-v1-original-signatures-ExpoModulesJSI",
+          "metadata-v1-original-signatures-ExpoModulesCore",
+          "metadata-v1-original-signatures-ExpoModulesWorklets",
+          "metadata-v1-original-signatures-ExpoUI",
+          "metadata-v1-original-signatures-ExpoAsset",
+          "metadata-v1-original-signatures-ExpoBrownfield",
+          "original-current-widget-fixture-generation",
+          "original-xcode-package-resolution",
+          "composition-before-paired-git-source-tree",
+          "original-current-cross-product3",
+          "composition-after-paired-git-source-tree",
+          "original-companion-export"
+        ],
+        "maximumDirectCalls": 38,
+        "maximumFreshGuardChildren": 14,
+        "maximumFreshChargedCalls": 52,
+        "guardChildren": {
+          "original-host151-sdk404-admission": 13,
+          "original-companion-export": 1
+        },
+        "originalDirectCapUnchanged": 80,
+        "originalAggregateCapUnchanged": 82,
+        "reusedQualifierGitCommandsNotStarted": 6
+      },
+      "claims": {
+        "originalOverall": "FAIL",
+        "originalPairedAcceptance": "NOT_ESTABLISHED",
+        "originalCompanion": "NOT_RUN",
+        "producerExecutedHere": false,
+        "metadataGeneratorExecutedHere": false,
+        "qualifierExecutedHere": false,
+        "assetPublicationExecutedHere": false,
+        "hostTestsExecutedHere": false,
+        "miniAppBinaryReused": false,
+        "freshPaired3Required": true,
+        "freshCompanion1025Required": true
       }
     }
   }

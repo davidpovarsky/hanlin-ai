@@ -2658,13 +2658,19 @@ def main():
 
 # Versioned activation. Historical phases above are deliberately left intact.
 class MetadataV1Owner:
-    """One original owner; 13+6 guard reads and one companion read are charged."""
+    """Fresh13+1 guard reads; the original direct80/aggregate82 ceilings stay."""
     def __init__(self, original, value, evidence, started):
-        self.original, self.value, self.evidence = original, value, evidence
-        self.raw = observed_owner(original, value, evidence, "composition-metadata-v1", started)
+        self.helper = original.module(ROOT / PREPARATION_REUSE_HELPER, "metadata_v1_owner_helpers")
+        self.helper.metadata_v1_paired_history(value["metadataResourceActivationV1"])
+        self.reuse_policy = self.helper.metadata_v1_full20_policy(value["metadataResourceActivationV1"])
+        # The immutable historical policy stays intact. Only this versioned
+        # owner selects the whole reviewed successor monitor source.
+        selected = dict(value, fixedSources=dict(value["fixedSources"]))
+        selected["fixedSources"][DESCENDANT_MONITOR] = dict(self.helper.METADATA_V1_HISTORY_MONITOR)
+        self.original, self.value, self.evidence = original, selected, evidence
+        self.raw = observed_owner(original, selected, evidence, "composition-metadata-v1", started)
         self.rows, self.guard_children, self.labels = self.raw.rows, 0, set()
         self.guard_audits = []
-        self.helper = original.module(ROOT / PREPARATION_REUSE_HELPER, "metadata_v1_owner_helpers")
 
     def live(self):
         self.raw.live()
@@ -2678,6 +2684,11 @@ class MetadataV1Owner:
         self.raw.diagnostic_descendants = value
 
     def run(self, argv, label, seconds, *, child_debit=0, **kwargs):
+        route = self.reuse_policy["accounting"]
+        require(len(self.rows) < route["maximumDirectCalls"]
+                and label == route["orderedDirectLabels"][len(self.rows)]
+                and child_debit == route["guardChildren"].get(label, 0),
+                "Only the ordered38 original/adoption calls and fresh13+1 guard reads are admitted")
         self.helper.metadata_v1_budget(len(self.rows), self.guard_children, 1 + child_debit)
         require(label not in self.labels, "No command may be silently retried in this route")
         self.labels.add(label)
@@ -2688,12 +2699,16 @@ class MetadataV1Owner:
             self.guard_audits.append(guard_row)
         expected = self.value["fixedSources"][DESCENDANT_MONITOR]
         require({k: self.original.record(ROOT / DESCENDANT_MONITOR)[k] for k in ("bytes", "sha256")} == expected,
-                "The original descendant monitor changed")
+                "The source-pinned versioned descendant monitor changed")
         own_monitor = self.diagnostic_descendants is None
+        history = self.helper.metadata_v1_command_history(
+            self.value["metadataResourceActivationV1"], argv, label, seconds)
+        require(history is None or own_monitor, "The original paired command must own its finite monitor")
         if own_monitor:
             monitor = self.original.module(ROOT / DESCENDANT_MONITOR, "metadata_v1_descendants_" + str(len(self.rows)))
             self.raw.diagnostic_descendants = monitor.DescendantMonitor(
-                self.evidence / ("metadata-v1-" + label + ".descendants.jsonl"), live=self.live)
+                self.evidence / ("metadata-v1-" + label + ".descendants.jsonl"),
+                live=self.live, history_policy=history)
         try:
             return self.raw.run(argv, label, seconds, **kwargs)
         finally:
@@ -2963,6 +2978,84 @@ def metadata_v1_export_context(original, value, owner, roots, host, native, *, e
     return proof
 
 
+def metadata_v1_adopt_full20(original, value, owner, evidence, private, roots, source, host, native):
+    """Adopt the actual completed d2d payload; never replay its producer."""
+    helper = original.module(ROOT / PREPARATION_REUSE_HELPER, "metadata_v1_full20_reuse_helpers")
+    reuse = helper.metadata_v1_full20_policy(value["metadataResourceActivationV1"])
+    origin, pin, published = reuse["origin"], reuse["artifact"], reuse["publication"]
+    api = "repos/davidpovarsky/hanlin-ai/"
+    run_path = owner.run(["gh", "api", api + "actions/runs/46833284586/attempts/1"],
+                         "d2d-run-original", 60)
+    job_path = owner.run(["gh", "api", api + "actions/jobs/143295416820"], "d2d-job-original", 60)
+    artifact_path = owner.run(["gh", "api", api + "actions/artifacts/15584906909"],
+                              "d2d-artifact-original", 60)
+    run, job, artifact = [json.loads(path.read_text()) for path in (run_path, job_path, artifact_path)]
+    helper.metadata_v1_full20_metadata(run, job, artifact, reuse)
+    archive = private / "app-split-46833284586.original.zip"
+    owner.run(["gh", "api", api + "actions/artifacts/15584906909/zip"],
+              "d2d-artifact-zip", 600, binary=archive, maximum=pin["bytes"])
+    custody_root = evidence / "metadata-v1-d2d-originals"
+    custody = helper.metadata_v1_extract_full20(archive, custody_root, reuse)
+    custody_ref = original.json_put(evidence / "metadata-v1-full20-reuse-custody.json", custody)
+    originals = helper.metadata_v1_full20_originals(custody_root, reuse)
+    held = custody_root / "app-split-evidence"
+    new_assets = held / "metadata-v1-prepared-native"
+    new_catalog_path = new_assets / "native-artifacts.json"
+    published_catalog = native.load_catalog(new_catalog_path)
+    release_path = owner.run(["gh", "api", api + "releases/465961092"],
+                             "d2d-full20-release-current", 60)
+    require(release_path.stat().st_size <= 1024**2, "Bounded existing publication metadata required")
+    release = json.loads(release_path.read_text())
+    helper.metadata_v1_full20_release(release, published_catalog, reuse)
+    readback = evidence / "metadata-v1-full20-catalog-readback.original.json"
+    owner.run(["gh", "api", "-H", "Accept: application/octet-stream",
+               api + "releases/assets/821170037"], "d2d-full20-catalog-readback", 600,
+              binary=readback, maximum=published["catalogBytes"])
+    require(helper.checked(readback, {"bytes": published["catalogBytes"],
+                "sha256": published["catalogSHA256"]}) == new_catalog_path.read_bytes(),
+            "Fresh published catalog bytes must equal the complete original artifact member")
+    native.verify(published_catalog, new_assets)
+    prepared_copy = evidence / "metadata-v1-catalog.prepared.original.json"
+    copy_original_file(original, owner, held / "metadata-v1-catalog.prepared.original.json",
+                       prepared_copy, 1024**2)
+    prepared_catalog = native.load_catalog(prepared_copy)
+    roles = helper.metadata_v1_catalog_roles(prepared_catalog, published_catalog, source)
+    # Fresh physical source verification uses the exact admitted Host and four
+    # document overlays. No generator/exporter is invoked in this source role.
+    metadata_v1_copy_tree(roots["prepared"] / "build/runtime-host/RuntimeHostResources.zip",
+                         roots["prepared"] / "AI_HLY/RuntimeHostResources.zip", owner)
+    context = metadata_v1_export_context(original, value, owner, roots, host, native)
+    context_before = original.json_put(evidence / "metadata-v1-reuse-source.before.json", context)
+    source_join = helper.metadata_v1_full20_source_join(context, originals, roots["payload"], host, value)
+    after = metadata_v1_export_context(original, value, owner, roots, host, native, expected=context)
+    context_after = original.json_put(evidence / "metadata-v1-reuse-source.after.json", after)
+    cache = private / "reused-full20-native-cache"
+    require(not cache.exists() and not cache.is_symlink(), "Fresh isolated full20 cache required")
+    cache.mkdir(mode=0o700)
+    for row in published_catalog["artifacts"] + published_catalog["supportArtifacts"]:
+        os.link(new_assets / row["archive"], cache / (row["checksum"] + "-" + row["archive"]))
+    qualification_log = held / "composition-metadata-v1-immutable-d16-full-catalog-qualification.log"
+    return {"assets": new_assets, "catalogPath": new_catalog_path, "preparedCopy": prepared_copy,
+        "catalog": published_catalog, "qualified": originals["qualification"], "roles": roles,
+        "qualificationLog": qualification_log, "cache": cache,
+        "oldGuard": originals["literalOldGuard"]["originalReference"],
+        "contextReferences": {"before": context_before, "after": context_after},
+        "originalBeforePaired": originals["beforePaired"],
+        "adoption": {"schema": helper.METADATA_V1_FULL20_REUSE,
+            "status": "REUSED_COMPLETED_D2D_FULL20_PENDING_CURRENT_INSTALL",
+            "currentConsumerSource": source, "origin": origin, "originalOverall": "FAIL",
+            "originalPublication": original.record(held / "metadata-v1-current-native-publication.json"),
+            "originalQualification": original.record(qualification_log), "originalCustody": custody_ref,
+            "literalOldGuardReferenceEnvelope": original.record(held / "metadata-v1-literal-original-wrapper-guard.json"),
+            "literalOldGuardBodyRecovered": False,
+            "freshRelease": original.record(release_path), "freshCatalogReadback": original.record(readback),
+            "currentWholeSourceJoin": source_join, "sourceContexts": {"before": context_before, "after": context_after},
+            "producerExecutedHere": False, "metadataGeneratorExecutedHere": False,
+            "qualifierExecutedHere": False, "assetPublicationExecutedHere": False,
+            "reusedQualifierGitCommandsNotStarted": 6, "miniAppBinaryReused": False,
+            "currentPaired3": "NOT_RUN", "currentCompanion1025": "NOT_RUN"}}
+
+
 def metadata_v1_execute(original, value, owner, evidence):
     helper = original.module(ROOT / PREPARATION_REUSE_HELPER, "metadata_v1_execution_helpers")
     cfg = value["metadataResourceActivationV1"]
@@ -2983,6 +3076,8 @@ def metadata_v1_execute(original, value, owner, evidence):
             and os.environ.get("SDK06_METADATA_CONTROL_SHA") == os.environ["GITHUB_SHA"]
             and os.environ.get("SDK06_METADATA_ACCOUNTING_REVISION") == helper.METADATA_V1_ACCOUNTING_REVISION
             and os.environ.get("SDK06_METADATA_EXPORT_CONTEXT_REVISION") == helper.METADATA_V1_EXPORT_CONTEXT_REVISION
+            and os.environ.get("SDK06_DESCENDANT_HISTORY_REVISION") == helper.METADATA_V1_HISTORY_REVISION
+            and os.environ.get("SDK06_FULL20_REUSE_REVISION") == helper.METADATA_V1_FULL20_REUSE
             and os.environ.get("PAIRED_TEST_SCOPE") == "cross_product"
             and os.environ.get("HANLIN_RUN_LONG_JOBS") == "1"
             and os.environ.get("HOST_PROOF_MODE") == "host441-completed-reuse-v1"
@@ -3064,125 +3159,10 @@ def metadata_v1_execute(original, value, owner, evidence):
     original.json_put(evidence / "metadata-v1-current-host-admission.json", host_admission)
     swift = owner.run(["/usr/bin/swiftc", "--version"], "original-current-swift-version", 30)
     native = original.module(ROOT / "Scripts/SDK/native_artifacts.py", "metadata_v1_original_native_exporter")
-    catalog_path = evidence / "metadata-v1-donor-catalog.original.json"
-    catalog_source = held("host-refresh/native-catalog.published.original.json")
-    helper.checked(catalog_source, policy["originalCatalog"], 1024**2)
-    copy_original_file(original, owner, catalog_source, catalog_path, 1024**2)
-    donor_catalog = native.load_catalog(catalog_path)
-    release_path = owner.run(["gh", "api", api + "releases/465500503"], "bfdf-full-native-release", 60)
-    release = json.loads(release_path.read_text())
-    require(release["id"] == 465500503 and release["tag_name"] == policy["originalCatalog"]["releaseTag"]
-            and release["target_commitish"] == source["donorCommit"] and release["draft"] is False,
-            "Only the genuine published full bfdf catalog can donate native assets")
-    by_name = {row["name"]: row for row in release["assets"]}
-    require(len(by_name) == len(release["assets"]) == 21
-            and by_name["native-artifacts.json"]["id"] == 819422445
-            and by_name["native-artifacts.json"]["size"] == policy["originalCatalog"]["bytes"]
-            and by_name["native-artifacts.json"]["digest"] == "sha256:" + policy["originalCatalog"]["sha256"],
-            "The original release must retain all twenty archives and its catalog")
-    assets = private / "donor-assets"; assets.mkdir(mode=0o700)
-    cache = private / "current-native-cache"; cache.mkdir(mode=0o700)
-    records = donor_catalog["artifacts"] + donor_catalog["supportArtifacts"]
-    require(len(records) == 20 and sum(row["bytes"] for row in records) == 289297206,
-            "The exact complete bfdf asset set is required")
-    for index, row in enumerate(records):
-        remote = by_name[row["archive"]]
-        require(Path(row["archive"]).name == row["archive"] and remote["size"] == row["bytes"]
-                and remote["digest"] == "sha256:" + row["checksum"], "Donor asset metadata differs")
-        archive = assets / row["archive"]
-        owner.run(["gh", "api", "-H", "Accept: application/octet-stream",
-                   api + "releases/assets/" + str(remote["id"])], "bfdf-native-asset-" + str(index),
-                  600, binary=archive, maximum=row["bytes"])
-        require(original.record(archive)["sha256"] == row["checksum"]
-                and archive.stat().st_size == row["bytes"], "Donor whole archive differs")
-        os.link(archive, cache / (row["checksum"] + "-" + row["archive"]))
-    native.verify(donor_catalog, assets)
-    donor_original = original.module(roots["donor"] / "Scripts/ProductSplit/query_isolation_route.py", "metadata_v1_donor_owner")
-    donor_controller = original.module(roots["donor"] / "Scripts/ProductSplit/sdk_mini_composition.py", "metadata_v1_donor_controller")
-    donor_native = original.module(roots["donor"] / "Scripts/SDK/native_artifacts.py", "metadata_v1_donor_native")
-    donor_evidence = roots["donor"] / "build/app-split-evidence"
-    tracked_donor = donor_original.TrackedNativeInputs(owner.scoped(roots["donor"], "donor"),
-        donor_evidence, donor_catalog, assets, donor_native)
-    for path in tracked_donor.roots:
-        tracked_donor.preserve(path)
-    donor_controller.preserve_generated_support(donor_original, owner, donor_evidence, donor_catalog,
-                                                 root=roots["donor"])
-    owner.run(["python3", str(roots["donor"] / "Scripts/SDK/native_artifacts.py"), "install",
-        "--catalog", str(catalog_path), "--root", str(roots["donor"]), "--cache", str(cache)],
-        "original-full20-donor-install", 1200, cwd=roots["donor"])
-    tracked_donor.installed()
-    old_guard = donor_controller.retain_original_nativescript_wrapper(
-        donor_original, donor_native, owner, donor_evidence, donor_catalog, assets)
-    original.json_put(evidence / "metadata-v1-literal-original-wrapper-guard.json", old_guard)
-    prepared_root = roots["prepared"]
-    prepared_original = original.module(prepared_root / "Scripts/ProductSplit/query_isolation_route.py", "metadata_v1_prepared_owner")
-    prepared_evidence = prepared_root / "build/app-split-evidence"
-    tracked_prepared = prepared_original.TrackedNativeInputs(owner.scoped(prepared_root, "prepared"),
-        prepared_evidence, donor_catalog, assets, native)
-    for path in tracked_prepared.roots:
-        tracked_prepared.preserve(path)
-    # Actual original npm graph/integrity receipt, before replacing its launcher.
-    owner.run(["node", "Scripts/MiniApps/install-tooling.mjs", "--engine=nativescript"],
-              "original-nativescript-tooling", 600, cwd=prepared_root)
-    preserve_generated_support(original, owner, prepared_evidence, donor_catalog, root=prepared_root)
-    installed_paths = [row["installPath"] for row in donor_catalog["artifacts"]]
-    installed_paths += [name for row in donor_catalog["supportArtifacts"] for name in row["installPaths"]]
-    require(len(installed_paths) == len(set(installed_paths)) == 26, "Exact managed donor path inventory required")
-    for name in installed_paths:
-        metadata_v1_copy_tree(roots["donor"] / name, prepared_root / name, owner)
-    support_path = assets / "HanlinNativeScriptHostSupport.zip"
-    support_raw = support_path.read_bytes()
-    old_members = qualifier.support_inventory(support_raw, policy["support"]["members"], policy["support"]["decodedBytes"])
-    streams = host_admission["originalRuntimeStreams"]
-    tool_ready = helper.metadata_v1_tool_ready(prepared_root, policy, old_members, qualifier,
-        helper.checked(streams["xcodebuild"]["path"], streams["xcodebuild"]).decode())
-    original.json_put(evidence / "metadata-v1-tool-ready.json", tool_ready)
-    owner.run(["node", "Scripts/NativeScript/prepare-ios-dependencies.mjs"],
-              "original-nativescript-preparer", 3600, cwd=prepared_root)
-    export_context = metadata_v1_export_context(original, value, owner, roots, host, native)
-    original.json_put(evidence / "metadata-v1-export-source.before.json", export_context)
-    new_assets = evidence / "metadata-v1-prepared-native"
-    owner.run(["python3", str(roots["payload"] / "Scripts/SDK/native_artifacts.py"), "export",
-        "--root", str(prepared_root), "--prepared-root", str(prepared_root), "--output", str(new_assets)],
-        "original-full20-payload-export", 1200)
-    export_after = metadata_v1_export_context(original, value, owner, roots, host, native, expected=export_context)
-    original.json_put(evidence / "metadata-v1-export-source.after.json", export_after)
-    new_catalog_path = new_assets / "native-artifacts.json"
-    prepared_catalog = native.load_catalog(new_catalog_path)
-    require(prepared_catalog["sourceCommit"] == helper.METADATA_V1_PAYLOAD
-            and prepared_catalog["inputSHA256"] == export_context["nativeInputSHA256"],
-            "Original catalog must bind the complete unchanged d16 native input set")
-    prepared_copy = evidence / "metadata-v1-catalog.prepared.original.json"
-    copy_original_file(original, owner, new_catalog_path, prepared_copy, 1024**2)
-    owner.run(["python3", "Scripts/SDK/native_artifacts.py", "verify", "--catalog", str(new_catalog_path),
-               "--assets", str(new_assets)], "original-full20-export-verify", 600)
-    # The literal old guard retains its one cache hardlink. v1 reads a separate,
-    # verified single-link original copy, never a modified or synthesized donor.
-    single_support = evidence / "metadata-v1-original-support.zip"
-    original.put(single_support, support_raw)
-    qualification_log = owner.run(["python3", "-B", str(ROOT / PREPARATION_REUSE_HELPER), "metadata-v1-qualifier",
-        str(roots["payload"] / "Scripts/ProductSplit/sdk06_metadata_resources_v1.py"),
-        "qualify-prepared", "--root", str(roots["payload"]), "--expected-head", helper.METADATA_V1_PAYLOAD,
-        "--original-catalog", str(catalog_path), "--prepared-catalog", str(prepared_copy),
-        "--original-support", str(single_support), "--prepared-assets", str(new_assets)],
-        "immutable-d16-full-catalog-qualification", 600, cwd=roots["payload"], child_debit=6)
-    qualified = json.loads(qualification_log.read_text())
-    require(qualified["status"] == "PREPARED_RELATIONS_VERIFIED_NOT_NATIVE_ACCEPTANCE"
-            and qualified["actualReadOnlyGitCommands"] == 6
-            and qualified["sourceProof"]["source"]["commit"] == helper.METADATA_V1_PAYLOAD,
-            "Only the actual clean d16 qualifier may authorize publication")
-    qualifier.verify_installed_support(prepared_root, qualified["support"], policy)
-    owner.run(["python3", "Scripts/SDK/native_artifacts.py", "publish", "--catalog", str(new_catalog_path),
-               "--assets", str(new_assets)], "original-full20-immutable-publication", 1200)
-    published_catalog = native.load_catalog(new_catalog_path)
-    roles = helper.metadata_v1_catalog_roles(prepared_catalog, published_catalog, source)
-    for row in published_catalog["artifacts"] + published_catalog["supportArtifacts"]:
-        target = cache / (row["checksum"] + "-" + row["archive"])
-        if target.exists():
-            require(original.record(target)["sha256"] == row["checksum"] and target.stat().st_size == row["bytes"],
-                    "An already qualified cache entry differs")
-        else:
-            os.link(new_assets / row["archive"], target)
+    reused = metadata_v1_adopt_full20(original, value, owner, evidence, private, roots, source, host, native)
+    new_assets, new_catalog_path, prepared_copy = reused["assets"], reused["catalogPath"], reused["preparedCopy"]
+    published_catalog, qualified, roles = reused["catalog"], reused["qualified"], reused["roles"]
+    cache, qualification_log, old_guard = reused["cache"], reused["qualificationLog"], reused["oldGuard"]
     # The early actual Host proof used a byte-identical temporary shipping copy.
     # Preserve it so the unchanged installer sees a genuinely unmanaged-absent target.
     shipping = ROOT / "AI_HLY/RuntimeHostResources.zip"
@@ -3228,13 +3208,18 @@ def metadata_v1_execute(original, value, owner, evidence):
     before_paired = metadata_v1_census(original, projected, owner, "composition-before-paired", generated, lock)
     metadata_v1_current_host_sources(host, value, owner)
     lifetime_ref = metadata_v1_reuse_five(original, value, owner, evidence, source, before_paired, host_admission, swift)
+    prepared_join = helper.metadata_v1_full20_prepared_join(
+        json.loads(Path(before_paired["path"]).read_text()), reused["originalBeforePaired"])
+    reuse_proof = original.json_put(evidence / "metadata-v1-full20-reuse.json",
+        {**reused["adoption"], "status": "REUSED_COMPLETED_D2D_FULL20_CURRENT_INSTALL_VERIFIED",
+         "preparedSourceJoin": prepared_join, "currentBeforePaired": before_paired,
+         "freshInstalledSupport": installed_support, "freshSignatures": signatures})
     native_proof = original.json_put(evidence / "metadata-v1-current-native-publication.json",
-        {"schema": helper.METADATA_V1_SCHEMA, "status": "QUALIFIED_FULL20_PUBLISHED_AND_INSTALLED",
+        {"schema": helper.METADATA_V1_SCHEMA, "status": "QUALIFIED_FULL20_REUSED_AND_INSTALLED",
          "source": source, "roles": roles, "preparedCatalog": original.record(prepared_copy),
          "publishedCatalog": original.record(new_catalog_path), "qualification": original.record(qualification_log),
          "literalOldGuard": old_guard, "installedSupport": installed_support,
-         "exportSourceContext": {phase: original.record(evidence / ("metadata-v1-export-source." + phase + ".json"))
-                                 for phase in ("before", "after")},
+         "exportSourceContext": reused["contextReferences"], "full20Reuse": reuse_proof,
          "signatures": signatures, "originalDonor": adoption["origin"],
          "nativeTestsExecutedByPreparation": 0, "pairedAcceptance": "NOT_RUN"})
     original.json_put(evidence / "host-sdk-producer.json", {"schemaVersion": 1,
@@ -3314,13 +3299,13 @@ def metadata_v1_main():
               "physicalDevice": "NOT_RUN", "signingOrAppRelease": "NOT_RUN"}
     try:
         result["completed"] = metadata_v1_execute(original, value, owner, evidence)
-        require(len(owner.guard_audits) == 3 and owner.guard_children == 20
+        require(len(owner.rows) == 38 and len(owner.guard_audits) == 2 and owner.guard_children == 14
             and all(row["observedAudit"] is not None
             and row["observedAudit"]["value"]["commandInvocationCount"] == row["reservedChildren"]
             and row["observedAudit"]["value"]["actualStartedChildren"] == row["reservedChildren"]
             and row["observedAudit"]["value"]["allStartedChildrenClosed"] for row in owner.guard_audits),
-            "All twenty actual guard children must be positively recorded before success")
-        result["status"] = "PASS_ORIGINAL_PAIRED3_AND_QUALIFIED_PAYLOAD"
+            "All38 actual calls and fresh13+1 guard children must close before success")
+        result["status"] = "PASS_ORIGINAL_PAIRED3_AND_REUSED_FULL20_PAYLOAD"
     except BaseException as error:
         result["status"] = "FAIL"
         result["failure"] = {"type": type(error).__name__, "message": str(error)}
@@ -3333,7 +3318,10 @@ def metadata_v1_main():
             maximumChargedCalls=len(owner.rows) + owner.guard_children,
             originalPerOwnerCallCap=80, reviewedAggregateCallCap=82,
             accountingRevision=owner.helper.METADATA_V1_ACCOUNTING_REVISION,
-            maximumDirectOwnerCalls=62, allKnownGroupsClosed=all(row["closed"] for row in owner.rows),
+            historyRevision=owner.helper.METADATA_V1_HISTORY_REVISION,
+            full20ReuseRevision=owner.helper.METADATA_V1_FULL20_REUSE,
+            reusedQualifierGitCommandsNotStarted=6,
+            maximumDirectOwnerCalls=38, maximumFreshGuardChildren=14, maximumFreshChargedCalls=52, allKnownGroupsClosed=all(row["closed"] for row in owner.rows),
             witnessedDescendantsClosed=all(row.get("descendantClosure", {}).get("closed") is True
                 and row["descendantClosure"]["failures"] == [] for row in owner.rows),
             unobservedDescendantClosureClaimed=False, freeAfter=shutil.disk_usage(ROOT).free)
