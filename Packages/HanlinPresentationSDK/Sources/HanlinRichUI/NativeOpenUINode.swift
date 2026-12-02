@@ -151,19 +151,7 @@ struct NativeOpenUINode: View {
                         .accessibilityLabel(Text("\(text("label", fallback: text("name"))) upper value", bundle: HanlinLocalization.bundle)).disabled(!enabled)
                 }
             }
-        case "CheckBoxGroup", "SwitchGroup":
-            VStack(alignment: .leading) {
-                ForEach(Array(array("items").enumerated()), id: \.offset) { _, item in
-                    let p = item.object?["props"]?.object ?? [:]
-                    let name = p["name"]?.string ?? ""
-                    Toggle(p["label"]?.string ?? name, isOn: Binding(get: {
-                        (props["currentValue"]?.object?[name] ?? p["defaultChecked"]) == .bool(true)
-                    }, set: { next in
-                        var values = props["currentValue"]?.object ?? [:]
-                        values[name] = .bool(next); runtime.field(id, value: .object(values))
-                    })).disabled(!enabled)
-                }
-            }
+        case "CheckBoxGroup", "SwitchGroup": booleanGroupControl
         case "Chips", "OptionCards": selectionControl
         case "Button":
             Button(text("label"), role: text("type") == "destructive" ? .destructive : nil) { runtime.action(id) }
@@ -172,6 +160,61 @@ struct NativeOpenUINode: View {
         }
     }
 
+
+    @ViewBuilder private var booleanGroupControl: some View {
+        let items = array("items")
+        // Build the declared defaults once per render. Repeated names have the
+        // same last-declaration default as the original React aggregate.
+        let defaults = Self.booleanGroupValues(items: items, current: nil)
+        VStack(alignment: .leading) {
+            ForEach(Array(items.enumerated()), id: \.offset) { index, item in
+                let itemProps = item.object?["props"]?.object ?? [:]
+                let name = itemProps["name"]?.string ?? ""
+                Toggle(isOn: Binding(get: {
+                    // Keep the existing synchronous pending-value read: two
+                    // native edits may arrive before the next tree is rendered.
+                    Self.booleanGroupValue(props["currentValue"]?.object?[name],
+                                           fallback: defaults[name] ?? .bool(false)) == .bool(true)
+                }, set: { next in
+                    guard enabled else { return }
+                    var values = Self.booleanGroupValues(items: array("items"),
+                                                         current: props["currentValue"])
+                    values[name] = .bool(next)
+                    runtime.field(id, value: .object(values))
+                })) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(itemProps["label"]?.string ?? name)
+                        if let description = itemProps["description"]?.string, !description.isEmpty {
+                            Text(description).font(HanlinTypography.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                .disabled(!enabled)
+                .accessibilityIdentifier("openui-native-\(type)-\(id)-item-\(index)")
+            }
+        }
+    }
+
+    /// Original CheckBoxGroup/SwitchGroup getAggregate semantics. Only declared
+    /// names survive an edit; untouched defaults are display values, not writes.
+    static func booleanGroupValues(items: [PresentationValue],
+                                   current: PresentationValue?) -> [String: PresentationValue] {
+        let stored = current?.object ?? [:]
+        var result: [String: PresentationValue] = [:]
+        for item in items {
+            let properties = item.object?["props"]?.object ?? [:]
+            let name = properties["name"]?.string ?? ""
+            let fallback = booleanGroupValue(properties["defaultChecked"], fallback: .bool(false))
+            result[name] = booleanGroupValue(stored[name], fallback: fallback)
+        }
+        return result
+    }
+
+    private static func booleanGroupValue(_ value: PresentationValue?,
+                                          fallback: PresentationValue) -> PresentationValue {
+        guard let value, value != .null else { return fallback }
+        return value
+    }
 
     @ViewBuilder private var selectionControl: some View {
         let selected = Self.selectionValues(current: props["currentValue"],
