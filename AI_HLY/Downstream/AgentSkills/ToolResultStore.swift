@@ -521,8 +521,14 @@ public final class ToolResultStore: @unchecked Sendable {
     private func retainedFileURL(_ file: NativeUIFileReference, context: HanlinHostCallContext) async throws -> URL {
         guard let owner = workspaceIdentity, context.agentWorkspace?.isSameWorkspace(as: owner) == true,
               file.agentWorkspace?.isSameWorkspace(as: owner) == true,
-              file.scope == .agent, case .agent = context.storageScope,
-              let area = HanlinMiniAppDataArea(rawValue: file.area.rawValue) else { throw HanlinHostError.denied }
+              file.scope == .agent, case .agent = context.storageScope else { throw HanlinHostError.denied }
+        let area: HanlinMiniAppDataArea
+        switch file.area {
+        case .data: area = .data
+        case .documents: area = .documents
+        case .state: area = .state
+        case .cache: area = .cache
+        }
         try await HanlinHostServicesBroker.shared.requireCapability("files", context: context)
         return try await HanlinFileService.physicalURL(for: file.virtualPath, area: area, scope: .agent, context: context)
     }
