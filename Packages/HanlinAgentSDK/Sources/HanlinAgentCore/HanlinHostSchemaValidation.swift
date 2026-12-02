@@ -202,11 +202,91 @@ public struct HanlinHostSchemaValidation: Sendable {
     /// The existing provider schema API uses Double and String dictionaries. Check its actual
     /// encode/decode projection before publishing any schema to the model. Unsupported fidelity
     /// fails closed rather than advertising a weakened assertion. Returned bytes remain original.
-    public static func providerSchema(_ originalJSON: Data) throws -> Data {
-        _ = try parse(originalJSON)
-        let projected = try JSONDecoder().decode(AISDKProvider.JSONValue.self, from: originalJSON)
-        try requireSameValue(originalJSON: originalJSON, projectedJSON: JSONEncoder().encode(projected))
-        return originalJSON
+    public static func providerSchema(
+        _ originalJSON: Data,
+        publicationContext: @autoclosure () -> [String: String] = [:]
+    ) throws -> Data {
+        var projectedJSON: Data?
+        do {
+            _ = try parse(originalJSON)
+            let projected = try JSONDecoder().decode(AISDKProvider.JSONValue.self, from: originalJSON)
+            let encoded = try JSONEncoder().encode(projected)
+            projectedJSON = encoded
+            try requireSameValue(originalJSON: originalJSON, projectedJSON: encoded)
+            return originalJSON
+        } catch {
+            recordPublicationFailure(error, originalJSON: originalJSON, projectedJSON: projectedJSON,
+                                     context: publicationContext())
+            throw error
+        }
+    }
+
+    /// Opt-in, app-private evidence for the first rejected publication in an owned diagnostic run.
+    /// The original error and validation remain authoritative. No capture exists without an explicit
+    /// UUID, schemas are never sent to a provider or UI, and an evidence-write failure cannot replace
+    /// the publication error. Actual producer bytes are retained, rather than decoded and reconstructed.
+    public static func recordPublicationFailure(
+        _ error: any Error, originalJSON: Data, projectedJSON: Data?,
+        context: @autoclosure () -> [String: String]
+    ) {
+        guard !Task.isCancelled, !(error is CancellationError),
+              let value = ProcessInfo.processInfo.environment["HANLIN_SCHEMA_CAPTURE_ID"],
+              let captureID = UUID(uuidString: value),
+              let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
+        else { return }
+
+        let details = context()
+        guard let boundary = details["boundary"],
+              boundary == "HanlinAISDKToolAdapter.makeCanonicalDefinition"
+                || boundary == "HanlinAgentSession.makeDefinitions.providerSchema",
+              details.count <= 16, details.keys.allSatisfy({ $0.utf8.count <= 128 }) else { return }
+        let boundedDetails = details.mapValues { diagnosticPrefix($0, maximumBytes: 65_536) }
+        let originalCaptured = originalJSON.count <= maximumBytes
+        let projectedCaptured = projectedJSON.map { $0.count <= maximumBytes } ?? false
+        let originalError = error as NSError
+        var record: [String: Any] = [
+            "format": "hanlin-schema-publication-failure-v1",
+            "captureID": captureID.uuidString,
+            "timestampUnix": Date().timeIntervalSince1970,
+            "context": boundedDetails,
+            "truncatedContextFields": details.filter { $0.value.utf8.count > 65_536 }.map { $0.key }.sorted(),
+            "errorType": diagnosticPrefix(String(reflecting: type(of: error)), maximumBytes: 4_096),
+            "errorDescription": diagnosticPrefix(String(describing: error), maximumBytes: 4_096),
+            "errorDomain": diagnosticPrefix(originalError.domain, maximumBytes: 4_096),
+            "errorCode": originalError.code,
+            "originalByteCount": originalJSON.count,
+            "originalBytesCaptured": originalCaptured,
+            "projectedBytesCaptured": projectedCaptured,
+            "maximumBytesPerSchema": maximumBytes
+        ]
+        if let failure = error as? Failure { record["validationFailure"] = String(describing: failure) }
+        if originalCaptured { record["originalJSONBase64"] = originalJSON.base64EncodedString() }
+        if let projectedJSON {
+            record["projectedByteCount"] = projectedJSON.count
+            if projectedCaptured { record["projectedJSONBase64"] = projectedJSON.base64EncodedString() }
+        }
+
+        do {
+            let data = try JSONSerialization.data(withJSONObject: record, options: [.sortedKeys])
+            guard data.count <= 4 * maximumBytes else { return }
+            let directory = caches.appendingPathComponent("HanlinSchemaPublicationDiagnostics", isDirectory: true)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try data.write(to: directory.appendingPathComponent(captureID.uuidString + ".json"),
+                           options: .withoutOverwriting)
+        } catch {
+            // Diagnostics must not change the original failure, cancellation, or retry semantics.
+        }
+    }
+
+    private static func diagnosticPrefix(_ text: String, maximumBytes: Int) -> String {
+        let bytes = text.utf8
+        guard bytes.count > maximumBytes else { return text }
+        var end = bytes.index(bytes.startIndex, offsetBy: maximumBytes)
+        // Exclude a partial scalar instead of inserting a larger replacement character.
+        while end != bytes.startIndex, (bytes[end] & 0xC0) == 0x80 {
+            end = bytes.index(before: end)
+        }
+        return String(decoding: bytes[..<end], as: UTF8.self)
     }
 
     /// Deterministic exact JSON bytes for DTO fingerprints. Uses the already approved bounded

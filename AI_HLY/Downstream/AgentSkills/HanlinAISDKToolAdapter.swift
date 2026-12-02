@@ -759,8 +759,24 @@ final class HanlinAISDKToolAdapter {
         if let original = preparedTools.authority.originalInputSchemasByAlias[alias] {
             // Host metadata is appended at the existing decorator boundary. The original
             // business schema must survive that projection exactly before it can execute.
-            try HanlinHostSchemaValidation.requireSameValue(originalJSON: original,
-                projectedJSON: JSONSerialization.data(withJSONObject: (preparedTools.authority.schemasByAlias[alias]?["function"] as? [String: Any])?["parameters"] ?? parameters, options: [.sortedKeys]))
+            var projectedJSON: Data?
+            do {
+                let encoded = try JSONSerialization.data(withJSONObject: (preparedTools.authority.schemasByAlias[alias]?["function"] as? [String: Any])?["parameters"] ?? parameters, options: [.sortedKeys])
+                projectedJSON = encoded
+                try HanlinHostSchemaValidation.requireSameValue(originalJSON: original, projectedJSON: encoded)
+            } catch {
+                HanlinHostSchemaValidation.recordPublicationFailure(error, originalJSON: original,
+                    projectedJSON: projectedJSON, context: [
+                        "boundary": "HanlinAISDKToolAdapter.makeCanonicalDefinition",
+                        "alias": alias,
+                        "catalogGeneration": catalogGeneration.uuidString,
+                        "catalogCount": String(preparedTools.authority.schemasByAlias.count),
+                        "catalogAliases": preparedTools.authority.schemasByAlias.keys.sorted().joined(separator: "\n"),
+                        "progressSummaryRequired": String(progressSummaryRequired),
+                        "supportsReportProgress": String(supportsReportProgress)
+                    ])
+                throw error
+            }
             inputSchemaData = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys])
         } else { inputSchemaData = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys]) }
 

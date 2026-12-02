@@ -728,7 +728,17 @@ public final class HanlinAgentSession {
             return HanlinAISDKToolDefinition(name: tool.route.alias,
                 description: tool.descriptor.summary.preferredValue(forLocale: identity.context.localeIdentifier),
                 inputSchemaData: try HanlinHostSchemaValidation.providerSchema(
-                    tool.originalInputSchemaJSON ?? tool.descriptor.inputSchema.canonicalJSONData()),
+                    tool.originalInputSchemaJSON ?? tool.descriptor.inputSchema.canonicalJSONData(),
+                    publicationContext: [
+                        "boundary": "HanlinAgentSession.makeDefinitions.providerSchema",
+                        "alias": tool.route.alias,
+                        "providerInstanceID": tool.route.logicalToolID.providerInstanceID.rawValue,
+                        "localToolID": tool.route.logicalToolID.localToolID.rawValue,
+                        "catalogRevision": String(catalog.revision.rawValue),
+                        "catalogCount": String(catalog.tools.count),
+                        "catalogAliases": catalog.tools.map { $0.route.alias }.sorted().joined(separator: "\n"),
+                        "runID": run.uuidString
+                    ]),
                 execute: { arguments, id in try await execution(arguments, id, .normalized) },
                 executeWithInputProvenance: execution)
         }
