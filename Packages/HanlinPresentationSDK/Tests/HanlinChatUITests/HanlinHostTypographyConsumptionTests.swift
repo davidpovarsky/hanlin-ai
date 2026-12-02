@@ -36,7 +36,14 @@ struct HanlinHostTypographyConsumptionTests {
         let small = try #require(surface.uiFont(for: .code, dynamicTypeSize: .large))
         let large = try #require(surface.uiFont(for: .code, dynamicTypeSize: .accessibility5))
         #expect(!surface.usesInstalledFont(for: .code))
-        #expect(small.fontDescriptor.symbolicTraits.contains(.traitMonoSpace))
+        // UIKit's semantic SF Mono descriptor does not report traitMonoSpace
+        // on iOS 27. Verify actual glyph advances, including accessibility size.
+        for font in [small, large] {
+            let narrow = ("iiii" as NSString).size(withAttributes: [.font: font]).width
+            let wide = ("WWWW" as NSString).size(withAttributes: [.font: font]).width
+            let digits = ("0123" as NSString).size(withAttributes: [.font: font]).width
+            #expect(narrow > 0 && abs(narrow - wide) < 0.01 && abs(digits - wide) < 0.01)
+        }
         #expect(small.fontDescriptor.symbolicTraits.contains(.traitBold))
         #expect(large.pointSize > small.pointSize)
         #expect(small.pointSize == UIFont.preferredFont(forTextStyle: .callout,
@@ -107,7 +114,7 @@ struct HanlinHostTypographyConsumptionTests {
         let record = MarkdownRecord()
         control.useFinalOverride = true
         try await withHosted(MarkdownFixture(control: control, record: record).fixedSize()) { host in
-            try await eventually { record.config != nil }
+            try await eventually { record.config != nil && record.renderedCount > 0 }
             let initial = host.sizeThatFits(in: CGSize(width: 800, height: 1_000))
             // A final hook override changes the real Markdown renderer's height,
             // after it receives the host's body font. No alternate renderer runs.
@@ -265,13 +272,14 @@ struct HanlinHostTypographyConsumptionTests {
     @MainActor private final class MarkdownRecord {
         var config: MarkdownRenderConfig?
         var seenTitle: String?
+        var renderedCount = 0
     }
     private struct MarkdownFixture: View {
         let control: Control
         let record: MarkdownRecord
         var body: some View {
             let override = control.useFinalOverride, size = control.overrideSize
-            HanlinMarkdownView(text: "Original Markdown text")
+            HanlinMarkdownView(text: "Original Markdown text", onRendered: { record.renderedCount += 1 })
                 .hanlinMarkdownConfiguration { config in
                     record.config = config
                     record.seenTitle = HanlinHostSurface(control.surface).title
