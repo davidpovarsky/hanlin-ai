@@ -1,0 +1,42 @@
+
+> @hanlin/external-gateway@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ OAuth resource metadata and missing auth challenge expose no native content (159.336873ms)
+✔ trusted introspection rejects revoked, expired, wrong-audience, wrong-issuer and missing account claims (171.062015ms)
+✔ real legacy initialize and modern discover share one native registry (266.983622ms)
+✔ MCP protocol/header disagreement, untrusted Host and Origin are rejected before native dispatch (43.074776ms)
+✔ device binding, scene replacement, UInt64 capability revision and selection opt-in fail closed (59.795335ms)
+✔ tenant and account isolation hides routes and refuses foreign revocation/results (53.830467ms)
+✔ native read traverses actual HTTP poll/result and preserves full authoritative receipt (99.546554ms)
+✔ write opt-in and OAuth write scope both restrict catalog; stale revision never reaches native (90.723056ms)
+✔ delivered write is never replayed, changed input conflicts, and receipt lookup is metadata only (248.329045ms)
+✔ disconnect after delivery reports uncertain; late receipt reconciles without reviving output or route (132.63441ms)
+✔ deadline after delivery returns uncertainty and enqueues cancellation exactly once (332.793302ms)
+✔ lease expiry becomes offline with no phantom connected route (46.541797ms)
+✔ wrong-scope native result is rejected and client revocation suppresses pending private output (106.625737ms)
+✖ duplicate keys, deep/oversized input, external schema references and undeclared args are rejected (6059.440228ms)
+✔ exact original numeric argument bytes survive the MCP adapter (80.459506ms)
+✔ schema internal references retain native scope inside wrapper (86.247167ms)
+✔ rate limits are bounded and production verifier cannot use HTTP or missing credentials (55.095966ms)
+✔ durable reservation survives restart and records interrupted writes without payloads (39.019704ms)
+✔ raw argument extraction rejects escaped duplicate names and retains nested JSON exactly (0.522571ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8567.865445
+
+✖ failing tests:
+
+test at test/gateway.test.mjs:258:1
+✖ duplicate keys, deep/oversized input, external schema references and undeclared args are rejected (6059.440228ms)
+  Error: read ECONNRESET
+      at TCP.onStreamRead (node:internal/stream_base_commons:221:20) {
+    errno: -104,
+    code: 'ECONNRESET',
+    syscall: 'read'
+  }

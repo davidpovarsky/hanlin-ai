@@ -118,6 +118,75 @@ struct HanlinA2UICompleteBatchValidatorTests {
         }
     }
     #endif
+    @Test func configuredBatchAndOriginalProcessorAgreeWithoutDefaultRetry() throws {
+        let configuration = try A2UICatalogConfigurationFixture.configuration()
+        let parts = try A2UICatalogConfigurationFixture.parts()
+        try Validator.validate(parts, catalogs: configuration)
+        #expect(throws: Validator.Failure.invalidFrame) { try Validator.validate(parts) }
+
+        let session = HanlinA2UISession(catalogs: configuration, onEvent: { _ in })
+        defer { session.close() }
+        var lifetime = HanlinA2UIFrameLifetime()
+        for json in A2UICatalogConfigurationFixture.frames {
+            try lifetime.receive(json, in: session).get()
+        }
+        try session.validateCompleteGraphs()
+        #expect(session.surface(A2UICatalogConfigurationFixture.surfaceID)?.rootNode?.type
+            == A2UICatalogConfigurationFixture.componentName)
+
+        let invalid = try replacing(parts, at: 2, json: #"{"version":"1.0","updateComponents":{"surfaceId":"host-form","components":[{"id":"root","component":"HostCatalogField","label":"Wrong schema","value":42}]}}"#)
+        #expect(throws: Validator.Failure.invalidFrame) {
+            try Validator.validate(invalid, catalogs: configuration)
+        }
+        #expect(throws: Validator.Failure.incompleteGraph) {
+            try Validator.validate([parts[0]], catalogs: configuration)
+        }
+        let deleted = try HanlinChatStructuredPart(messageID: parts[0].messageID, partID: parts[0].partID,
+            sequence: 3, payload: .a2uiMessage(protocolVersion: "1.0",
+                json: Data(#"{"version":"1.0","deleteSurface":{"surfaceId":"host-form"}}"#.utf8)))
+        let recreated = try HanlinChatStructuredPart(messageID: parts[0].messageID, partID: parts[0].partID,
+            sequence: 4, payload: parts[0].payload)
+        #expect(throws: Validator.Failure.invalidFrame) {
+            try Validator.validate(parts + [deleted, recreated], catalogs: configuration)
+        }
+        #expect(throws: Validator.Failure.resourceLimit) {
+            try Validator.validate(Array(repeating: parts[0], count: HanlinA2UIContentLimits.maximumFrames + 1),
+                                   catalogs: configuration)
+        }
+    }
+
+    #if DEBUG
+    @Test func configuredScratchDisposesOnEveryGraphOutcomeAndDoesNotInstallRPC() throws {
+        let configuration = try A2UICatalogConfigurationFixture.configuration()
+        let parts = try A2UICatalogConfigurationFixture.parts()
+        var retained: [HanlinA2UISession] = []
+        let probe: (HanlinA2UISession) -> Void = { session in
+            #expect(session.catalogConfiguration.extensionReferences == configuration.extensionReferences)
+            #expect(session.sdkProcessorForLifecycleTests.outboundListener == nil)
+            retained.append(session)
+        }
+        try Validator.validateForLifecycleTests(parts, catalogs: configuration, onDisposing: probe)
+        #expect(throws: Validator.Failure.incompleteGraph) {
+            try Validator.validateForLifecycleTests([parts[0]], catalogs: configuration, onDisposing: probe)
+        }
+        let invalid = try replacing(parts, at: 2, json: #"{"version":"1.0","updateComponents":{"surfaceId":"host-form","components":[{"id":"root","component":"HostCatalogField","label":"Wrong schema","value":42}]}}"#)
+        #expect(throws: Validator.Failure.invalidFrame) {
+            try Validator.validateForLifecycleTests(invalid, catalogs: configuration, onDisposing: probe)
+        }
+        #expect(retained.count == 3)
+        for session in retained {
+            #expect(session.isClosed && session.isInputSealed && session.surfaceIDs.isEmpty)
+            #expect(session.sdkProcessorForLifecycleTests.surfaceGroupModel.surfacesMap.isEmpty)
+            #expect(session.sdkProcessorForLifecycleTests.outboundListener == nil)
+        }
+        let count = retained.count
+        #expect(throws: Validator.Failure.invalidFrame) {
+            try Validator.validateForLifecycleTests(parts, onDisposing: probe)
+        }
+        #expect(retained.count == count, "Uninstalled catalogs fail framing before scratch construction.")
+    }
+    #endif
+
 }
 
 private func originalA2UIValidatorFixtureURL() throws -> URL {

@@ -1,0 +1,31 @@
+
+> @hanlin/external-gateway@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ OAuth resource metadata and missing auth challenge expose no native content (86.718219ms)
+✔ trusted introspection rejects revoked, expired, wrong-audience, wrong-issuer and missing account claims (121.256035ms)
+✔ real legacy initialize and modern discover share one native registry (238.228406ms)
+✔ MCP protocol/header disagreement, untrusted Host and Origin are rejected before native dispatch (57.676928ms)
+✔ device binding, scene replacement, UInt64 capability revision and selection opt-in fail closed (52.74154ms)
+✔ tenant and account isolation hides routes and refuses foreign revocation/results (55.708473ms)
+✔ native read traverses actual HTTP poll/result and preserves full authoritative receipt (96.277048ms)
+✔ write opt-in and OAuth write scope both restrict catalog; stale revision never reaches native (104.778689ms)
+✔ delivered write is never replayed, changed input conflicts, and receipt lookup is metadata only (251.662995ms)
+✔ disconnect after delivery reports uncertain; late receipt reconciles without reviving output or route (104.173273ms)
+✔ deadline after delivery returns uncertainty and enqueues cancellation exactly once (320.467812ms)
+✔ lease expiry becomes offline with no phantom connected route (40.863728ms)
+✔ wrong-scope native result is rejected and client revocation suppresses pending private output (83.068895ms)
+✔ duplicate keys, deep/oversized input, external schema references and undeclared args are rejected (68.976376ms)
+✔ exact original numeric argument bytes survive the MCP adapter (73.49832ms)
+✔ schema internal references retain native scope inside wrapper (84.359027ms)
+✔ rate limits are bounded and production verifier cannot use HTTP or missing credentials (42.521173ms)
+✔ durable reservation survives restart and records interrupted writes without payloads (32.515793ms)
+✔ raw argument extraction rejects escaped duplicate names and retains nested JSON exactly (0.769144ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2298.53572

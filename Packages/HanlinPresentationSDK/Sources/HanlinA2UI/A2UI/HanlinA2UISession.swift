@@ -12,6 +12,7 @@ import Observation
 public final class HanlinA2UISession {
     public enum Presentation: Equatable, Sendable { case live, history }
     private let presentation: Presentation
+    let catalogConfiguration: HanlinA2UICatalogConfiguration
     private let processor: MessageProcessor
     private let eventRelay: HanlinA2UIEventRelay
     private var acceptedBytes = 0
@@ -27,12 +28,19 @@ public final class HanlinA2UISession {
 
     /// Only resolved user events and renderer errors leave this session. RPC stays disabled by the
     /// SDK's absent-listener policy; installing an outboundListener would enable agent calls.
-    public init(presentation: Presentation = .live, onEvent: @escaping @Sendable (RendererToAgentMessage) -> Void) {
+    public convenience init(presentation: Presentation = .live,
+                            onEvent: @escaping @Sendable (RendererToAgentMessage) -> Void) {
+        self.init(presentation: presentation, catalogs: .standard, onEvent: onEvent)
+    }
+
+    public init(presentation: Presentation = .live, catalogs: HanlinA2UICatalogConfiguration,
+                onEvent: @escaping @Sendable (RendererToAgentMessage) -> Void) {
         self.presentation = presentation
+        catalogConfiguration = catalogs
         let relay = HanlinA2UIEventRelay(onEvent: onEvent)
         eventRelay = relay
         processor = MessageProcessor(
-            catalogs: [BasicCatalog.makeCatalog(version: .v10), HanlinMediaCatalog.makeCatalog()],
+            catalogs: catalogs.schemaCatalogs,
             actionHandler: relay,
             validationConfig: ValidationConfig(
                 allowOrphanComponents: true,
@@ -44,6 +52,17 @@ public final class HanlinA2UISession {
         )
         relay.processor = processor
         // Deliberately leave outboundListener nil, including on every created surface.
+    }
+
+    func inspect(_ data: Data) throws -> HanlinA2UIIngress.Frame {
+        try HanlinA2UIIngress.inspect(data, catalogs: catalogConfiguration)
+    }
+
+    func rendererCapabilitiesJSON(includeInlineCatalogs: Bool) throws -> Data {
+        let value = try processor.getRendererCapabilities(options: .init(
+            protocolVersion: .v10, includeInlineCatalogs: includeInlineCatalogs
+        ))
+        return try JSONEncoder().encode(value)
     }
 
     public func surface(_ id: String) -> SurfaceViewModel? {
@@ -79,7 +98,7 @@ public final class HanlinA2UISession {
         let data = Data(json.utf8)
         var frame: HanlinA2UIIngress.Frame?
         do {
-            let inspected = try HanlinA2UIIngress.inspect(data)
+            let inspected = try inspect(data)
             frame = inspected
             guard acceptedBytes <= Self.maximumSessionBytes - data.count else {
                 throw HanlinA2UIIngress.Rejection(.sessionBudget)

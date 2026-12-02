@@ -244,6 +244,154 @@ struct HanlinA2UIPublicConsumerTests {
         }
     }
 
+    @Test
+    func configuredPublicRunAndReplayUseTheInstalledOriginalCatalog() async throws {
+        let configuration = try A2UICatalogConfigurationFixture.configuration()
+        try await withFixture(frames: A2UICatalogConfigurationFixture.frames) { fixture in
+            let (stream, completion) = try await fixture.bufferedStream()
+            try fixture.consumer.bindCatalogs(configuration, forRun: completion.runID)
+            #expect(throws: HanlinA2UICatalogConfigurationError.configurationAlreadyBound) {
+                try fixture.consumer.bindCatalogs(.standard, forRun: completion.runID)
+            }
+            for try await event in stream { _ = try fixture.consumer.receive(event) }
+            #expect(fixture.consumer.producerStreamDrained(runID: completion.runID))
+            let projection = try fixture.projection(completion.runID)
+            let root = try #require(projection.surface(A2UICatalogConfigurationFixture.surfaceID)?.rootNode)
+            #expect(root.type == A2UICatalogConfigurationFixture.componentName)
+            #expect(projection.key.origin == .model(messageID: fixture.messageID))
+            A2UITextField(node: root).valueBinding.wrappedValue = "Local original binding"
+            #expect(root.string(for: "value") == "Local original binding")
+
+            let stored = try await fixture.persistence.load(fixture.session.identity.conversationID,
+                namespace: fixture.session.identity.context.namespace)
+            let saved = try #require(stored)
+            let history = PublicConsumer(readOnly: fixture.session.identity)
+            let unconfigured = PublicConsumer(readOnly: fixture.session.identity)
+            defer {
+                history.invalidate(history.identity)
+                unconfigured.invalidate(unconfigured.identity)
+            }
+            // The host supplies the same historical snapshot; the consumer never selects current
+            // profiles or infers a catalog from record.model or model-authored catalog IDs.
+            try history.bindCatalogs(configuration, forRun: completion.runID)
+            try history.replay(saved, runID: completion.runID, messageID: fixture.messageID)
+            let message = try #require(history.source?.projection(
+                runID: completion.runID, messageID: fixture.messageID, text: "BeforeAfter"
+            ))
+            let restored = try #require(message.surface(for: message.parts[1]))
+            #expect(restored.isReadOnly && !history.isCurrent(restored.key))
+            #expect(restored.surface(A2UICatalogConfigurationFixture.surfaceID)?.rootNode?.type
+                == A2UICatalogConfigurationFixture.componentName)
+            #expect(restored.surface(A2UICatalogConfigurationFixture.surfaceID)?.rootNode?.string(for: "value")
+                == "Initial", "Local editing must not overwrite the canonical persisted frames.")
+            #expect(throws: HanlinA2UICatalogConfigurationError.configurationAlreadyBound) {
+                try history.bindCatalogs(.standard, forRun: completion.runID)
+            }
+            try unconfigured.replay(saved, runID: completion.runID, messageID: fixture.messageID)
+            let unavailable = try #require(unconfigured.source?.projection(
+                runID: completion.runID, messageID: fixture.messageID, text: "BeforeAfter"
+            ))
+            #expect(unavailable.surface(for: unavailable.parts[1]) == nil)
+            #expect(await fixture.host.prepared == 0)
+            #expect(await fixture.host.executed == 0)
+            let unchanged = try await fixture.persistence.load(fixture.session.identity.conversationID,
+                namespace: fixture.session.identity.context.namespace)
+            #expect(unchanged == saved)
+        }
+    }
+
+    @Test
+    func firstLegacyTextPartFreezesStandardBeforeA2UIArrival() async throws {
+        let configuration = try A2UICatalogConfigurationFixture.configuration()
+        try await withFixture { fixture in
+            let (stream, completion) = try await fixture.bufferedStream()
+            var iterator = stream.makeAsyncIterator()
+            var first: HanlinAgentEvent?
+            while let event = try await iterator.next() {
+                let admitted = try fixture.consumer.receive(event)
+                if admitted { first = event; break }
+            }
+            let event = try #require(first)
+            guard case .structuredPart(let part) = event.event, case .textDelta("Before") = part.payload else {
+                Issue.record("The original public fixture did not begin with its text part."); return
+            }
+            #expect(throws: HanlinA2UICatalogConfigurationError.configurationAlreadyBound) {
+                try fixture.consumer.bindCatalogs(configuration, forRun: event.runID)
+            }
+            while let event = try await iterator.next() { _ = try fixture.consumer.receive(event) }
+            #expect(fixture.consumer.producerStreamDrained(runID: completion.runID))
+            let projection = try fixture.projection(completion.runID)
+            #expect(projection.surface("form-a")?.rootNode != nil)
+            #expect(!projection.isReadOnly && fixture.consumer.isCurrent(projection.key))
+        }
+    }
+
+    @Test
+    func unusedPublicBindingsShareTheOriginalRunBudgetAndInvalidationBoundary() async throws {
+        try await withFixture { fixture in
+            let history = PublicConsumer(readOnly: fixture.session.identity)
+            defer { history.invalidate(history.identity) }
+            for _ in 0..<HanlinA2UIContentLimits.maximumRuns {
+                try history.bindCatalogs(.standard, forRun: UUID())
+            }
+            #expect(history.source == nil, "A catalog binding must not fabricate a content publication.")
+            do {
+                try history.bindCatalogs(.standard, forRun: UUID())
+                Issue.record("Bound but unused runs escaped the original run limit.")
+            } catch { /* The original adapter's resource-limit error remains finite and unchanged. */ }
+            do {
+                try history.bindCatalogs(.standard, forRun: UUID())
+                Issue.record("A resource-invalidated consumer regained admission.")
+            } catch {}
+            #expect(fixture.callbacks.completions == 0)
+            #expect(await fixture.host.prepared == 0)
+            #expect(await fixture.host.executed == 0)
+            let saved = try await fixture.persistence.load(fixture.session.identity.conversationID,
+                namespace: fixture.session.identity.context.namespace)
+            #expect(saved == nil)
+        }
+    }
+
+    @Test
+    func configuredPublicCompleteCallbackKeepsTheOldNamedCallbackAndNoEffects() async throws {
+        let configuration = try A2UICatalogConfigurationFixture.configuration()
+        let custom = try A2UICatalogConfigurationFixture.parts()
+        try await withFixture { fixture in
+            let original: @MainActor @Sendable ([HanlinChatStructuredPart]) throws -> Void =
+                PublicConsumer.validateCompleteParts(_:)
+            let configured: @MainActor @Sendable ([HanlinChatStructuredPart]) throws -> Void = { parts in
+                try PublicConsumer.validateCompleteParts(parts, catalogs: configuration)
+            }
+            let response = HanlinNativeStructuredResponse(
+                messageID: custom[0].messageID, validateCompleteParts: configured
+            )
+            #expect(response.messageID == custom[0].messageID)
+            try configured(custom)
+            try original(fixture.canonical)
+            do {
+                try original(custom)
+                Issue.record("The original standard callback admitted an uninstalled custom catalog.")
+            } catch {}
+            #expect(fixture.consumer.source == nil)
+            #expect(fixture.callbacks.completions == 0)
+            #expect(await fixture.host.prepared == 0)
+            #expect(await fixture.host.executed == 0)
+        }
+    }
+
+    private func withFixture(
+        frames: [String], _ body: @MainActor (PublicPresentationFixture) async throws -> Void
+    ) async throws {
+        let fixture = try PublicPresentationFixture(frames: frames)
+        do {
+            try await body(fixture)
+            await fixture.close()
+        } catch {
+            await fixture.close()
+            throw error
+        }
+    }
+
     private func withFixture(
         _ body: @MainActor (PublicPresentationFixture) async throws -> Void
     ) async throws {
@@ -328,12 +476,17 @@ private final class PublicPresentationFixture {
     let completions: AsyncStream<HanlinAgentRunCompletion>
     let actions: AsyncStream<PublicPresentationAction>
 
-    init() throws {
+    init(frames suppliedFrames: [String]? = nil) throws {
         let messageID = UUID(), partID = UUID()
         self.messageID = messageID
         self.surfacePartID = partID
-        let frames = try String(contentsOf: publicA2UIFormFixtureURL(), encoding: .utf8)
-            .split(whereSeparator: \.isNewline).map(String.init)
+        let frames: [String]
+        if let suppliedFrames {
+            frames = suppliedFrames
+        } else {
+            frames = try String(contentsOf: publicA2UIFormFixtureURL(), encoding: .utf8)
+                .split(whereSeparator: \.isNewline).map(String.init)
+        }
         var parts = [try HanlinChatStructuredPart(
             messageID: messageID, partID: UUID(), sequence: 0, payload: .textDelta("Before")
         )]

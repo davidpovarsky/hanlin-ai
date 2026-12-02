@@ -1,0 +1,78 @@
+{
+  "recordedAt": "2026-12-02T02:10:04.787577+00:00",
+  "branch": "hanlin/unified-external-bridge-20261202",
+  "sourceBase": "f2e6b256ae7b94a0da938f30bd2998d1003fe71c",
+  "scope": "Services/HanlinExternalGateway only",
+  "runtime": {
+    "node": "v24.22.0",
+    "npm": "11.19.1"
+  },
+  "testCommand": "npm test",
+  "finalAttempt": "integration-test-04.txt",
+  "sourceHashes": "integration-test-04-sources.json",
+  "tests": {
+    "executed": 24,
+    "passed": 24,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 4733.784572
+  },
+  "previousAttempts": [
+    {
+      "log": "test-attempt-01.txt",
+      "passed": 18,
+      "failed": 1,
+      "cause": "Oversized upload disconnected before HTTP 413; bounded unread-upload draining fixed."
+    },
+    {
+      "log": "test-attempt-02.txt",
+      "passed": 19,
+      "failed": 0
+    },
+    {
+      "log": "test-attempt-03.txt",
+      "passed": 22,
+      "failed": 0
+    }
+  ],
+  "dependencyAudit": {
+    "exit": 0,
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 4,
+        "dev": 0,
+        "optional": 0,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 3
+      }
+    },
+    "error": null,
+    "advisories": []
+  },
+  "unconfiguredProductionStartup": {
+    "exit": 1,
+    "expectedMissingConfig": true,
+    "listenerStarted": false
+  },
+  "evidenceBoundary": "Real loopback HTTP and official MCP SDK with controlled issuer/device fixtures. No installed-app, physical-device or real-ChatGPT acceptance inferred.",
+  "notRun": [
+    "Production OAuth issuer/PKCE and account linking",
+    "Public HTTPS deployment and real revocation authority",
+    "Actual ChatGPT connector",
+    "Actual native SDK and four installed apps",
+    "Physical iPad windows, lock, termination and reconnection",
+    "Apple signing, App Groups and TestFlight"
+  ],
+  "publicDeploymentPerformed": false,
+  "integrationFix": "Explicit metadata-only native delivery failure; sanitized unknown outcome; late actual receipt reconciliation; aligned wire-v1 bounds."
+}

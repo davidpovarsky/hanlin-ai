@@ -1,0 +1,34 @@
+
+> @hanlin/external-gateway@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ OAuth resource metadata and missing auth challenge expose no native content (85.693156ms)
+✔ trusted introspection rejects revoked, expired, wrong-audience, wrong-issuer and missing account claims (110.818383ms)
+✔ real legacy initialize and modern discover share one native registry (246.622465ms)
+✔ MCP protocol/header disagreement, untrusted Host and Origin are rejected before native dispatch (50.574801ms)
+✔ device binding, scene replacement, UInt64 capability revision and selection opt-in fail closed (57.659505ms)
+✔ tenant and account isolation hides routes and refuses foreign revocation/results (51.283018ms)
+✔ native read traverses actual HTTP poll/result and preserves full authoritative receipt (112.770951ms)
+✔ write opt-in and OAuth write scope both restrict catalog; stale revision never reaches native (96.286364ms)
+✔ delivered write is never replayed, changed input conflicts, and receipt lookup is metadata only (245.934887ms)
+✔ disconnect after delivery reports uncertain; late receipt reconciles without reviving output or route (106.677299ms)
+✔ deadline after delivery returns uncertainty and enqueues cancellation exactly once (319.229023ms)
+✔ lease expiry becomes offline with no phantom connected route (49.503211ms)
+✔ wrong-scope native result is rejected and client revocation suppresses pending private output (112.37133ms)
+✔ duplicate keys, deep/oversized input, external schema references and undeclared args are rejected (86.069889ms)
+✔ exact original numeric argument bytes survive the MCP adapter (76.449705ms)
+✔ schema internal references retain native scope inside wrapper (88.650398ms)
+✔ rate limits are bounded and production verifier cannot use HTTP or missing credentials (45.447901ms)
+✔ durable reservation survives restart and records interrupted writes without payloads (40.286952ms)
+✔ raw argument extraction rejects escaped duplicate names and retains nested JSON exactly (0.699512ms)
+✔ UUID casing interoperates with Foundation and two live scenes require the chosen route (93.869902ms)
+✔ native uncertain outcome cannot be rendered as successful or replayed (82.690176ms)
+✔ exclusive ledger admission prevents a second process from rewriting active delivery (1032.117665ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3613.277018

@@ -22,7 +22,7 @@ public struct HanlinA2UIResultView: View {
                 if session.failures[id] != nil {
                     fallback
                 } else if let surface = session.surface(id) {
-                    HanlinA2UISurfaceView(model: surface)
+                    HanlinA2UISurfaceView(model: surface, catalogs: session.catalogConfiguration)
                         .environment(\.hanlinA2UIHistoryMediaEnabled,
                             session.allowsLocalHistoryMedia ? hostEnabled : nil)
                 }
@@ -46,20 +46,11 @@ public struct HanlinA2UIResultView: View {
 @MainActor
 private struct HanlinA2UISurfaceView: View {
     @ObservedObject var model: SurfaceViewModel
+    let catalogs: HanlinA2UICatalogConfiguration
     @Environment(\.locale) private var locale
 
     var body: some View {
-        #if os(iOS)
-        Surface(viewModel: model, catalogs: [
-            HanlinMediaCatalogImplementation.basicCatalog(locale: locale),
-            HanlinMediaCatalogImplementation.makeCatalog(locale: locale)
-        ])
-        #else
-        Surface(
-            viewModel: model,
-            catalog: BasicCatalogImplementation.makeCatalog(version: .v10, locale: locale)
-        )
-        #endif
+        Surface(viewModel: model, catalogs: catalogs.nativeCatalogs(locale: locale))
     }
 }
 #endif
