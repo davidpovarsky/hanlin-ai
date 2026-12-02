@@ -9,10 +9,16 @@ The descriptor carries a display title, native symbol, optional semantic sRGB
 colors, native material, directional insets and six typography roles: body,
 headline, source, code, metadata and composer. A host supplies its real existing
 colors and font choices. The native `hanlinHostSurface` environment exposes these
-tokens to history rows and trusted host slots. `HanlinChatAppearance` remains the
-component override API, with explicit fields taking precedence over surface
-defaults. Original bubble geometry, composer behavior, activity, animation,
-selection, renderer implementation and effect handlers are retained.
+tokens to history rows and trusted host slots. SwiftUI consumers read the merged
+`HanlinChatAppearance`, where explicit fields take precedence over surface
+defaults. The original Markdown renderer, native multiline editor and native
+search field resolve their `UIFont` values separately from the typed host
+descriptor. Opaque SwiftUI `Font` fields such as `bodyFont`, `composerFont` and
+`codeFont` do not override those UIKit fonts. The existing original
+`hanlinMarkdownConfiguration` transform runs after typed host fonts and remains
+the final Markdown configuration override. Original bubble geometry, composer
+behavior, activity, animation, selection, renderer implementation and effect
+handlers are retained.
 
 ```swift
 historyOrOriginalChat

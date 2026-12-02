@@ -164,8 +164,12 @@ private struct HanlinHostSurfaceStyleModifier: ViewModifier {
 
 public extension View {
     /// Applies the same trusted host tokens to history and the original chat.
-    /// Explicit HanlinChatAppearance fields win; nil and unsupported descriptors
-    /// preserve original values. The modifier identity is stable across switches.
+    /// Explicit HanlinChatAppearance fields win for SwiftUI consumers of the
+    /// merged appearance. UIKit Markdown, editor and search fonts resolve the
+    /// typed host descriptor; opaque SwiftUI Font fields do not override them.
+    /// The original Markdown configuration transform remains the final renderer
+    /// override. Nil and unsupported descriptors preserve original values.
+    /// The modifier identity is stable across switches.
     func hanlinHostSurfaceStyle(_ descriptor: HostSurfaceDescriptor?) -> some View {
         modifier(HanlinHostSurfaceStyleModifier(descriptor: descriptor))
     }

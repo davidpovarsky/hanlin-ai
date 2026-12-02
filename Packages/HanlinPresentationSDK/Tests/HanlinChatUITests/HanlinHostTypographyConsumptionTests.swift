@@ -188,17 +188,72 @@ struct HanlinHostTypographyConsumptionTests {
 
     @Test func nativeSearchUsesBodyFontWithoutReplacingSearchTextOrView() async throws {
         let control = Control(surface: try allRoles())
-        try await withHosted(SearchFixture(control: control)) { host in
+        let record = SearchRecord()
+        try await withHosted(SearchFixture(control: control, record: record)) { host in
             try await eventually { find(UISearchTextField.self, in: host.view) != nil }
             let search = try #require(find(UISearchTextField.self, in: host.view))
             #expect(search.font == HanlinHostSurface(control.surface).uiFont(for: .body, dynamicTypeSize: .large))
-            let text = search.text
+            let text = try #require(search.text)
             control.dynamicType = .accessibility2
             try await eventually { search.font == HanlinHostSurface(control.surface).uiFont(for: .body, dynamicTypeSize: .accessibility2) }
             #expect(search === find(UISearchTextField.self, in: host.view) && search.text == text)
+            #expect(search.becomeFirstResponder())
+
+            func select(_ range: NSRange) throws {
+                let start = try #require(search.position(from: search.beginningOfDocument, offset: range.location))
+                let end = try #require(search.position(from: start, offset: range.length))
+                search.selectedTextRange = try #require(search.textRange(from: start, to: end))
+            }
+            func selection() throws -> NSRange {
+                let range = try #require(search.selectedTextRange)
+                return NSRange(location: search.offset(from: search.beginningOfDocument, to: range.start),
+                    length: search.offset(from: range.start, to: range.end))
+            }
+
+            // Commit the same selected characters: no Binding mutation can
+            // provide a later updateUIView that conceals a deferred-font bug.
+            let writes = control.draftWrites
+            let originalRange = NSRange(location: 1, length: 1)
+            try select(originalRange)
+            search.setMarkedText((text as NSString).substring(with: originalRange),
+                selectedRange: NSRange(location: 1, length: 0))
+            try #require(search.markedTextRange != nil)
+            let originalFont = search.font
+            let changedHost = HostSurfaceDescriptor(title: "Changed search host",
+                typography: .init(body: .init(.title2, design: .serif, weight: .medium)))
+            control.surface = changedHost
+            try await eventually { record.surface == changedHost }
+            #expect(search.font == originalFont && search.markedTextRange != nil)
+            let beforeCompletion = try selection()
+            search.unmarkText()
+            #expect(search.markedTextRange == nil)
+            #expect(search.font == HanlinHostSurface(changedHost).uiFont(for: .body, dynamicTypeSize: .accessibility2))
+            let afterCompletion = try selection()
+            #expect(afterCompletion == beforeCompletion)
+            #expect(control.draftWrites == writes)
+            #expect((search.text ?? "").utf8.elementsEqual(text.utf8) && control.draft.utf8.elementsEqual(text.utf8))
+            #expect(search === find(UISearchTextField.self, in: host.view) && search.isFirstResponder)
+
+            // Cancel inserted marked text while the host returns to nil. Only
+            // real UITextInput calls end composition; no delegate simulation,
+            // Binding write, root-view replacement or forced layout follows.
+            let cancellationSelection = NSRange(location: 1, length: 0)
+            try select(cancellationSelection)
+            search.setMarkedText("試", selectedRange: NSRange(location: 1, length: 0))
+            try #require(search.markedTextRange != nil)
+            let changedFont = search.font
             control.surface = nil
-            try await eventually { search.font == HanlinTypography.uiFont(.body) }
-            #expect(search.text == text && control.draft == text)
+            try await eventually { record.surface == nil }
+            #expect(search.font == changedFont && search.markedTextRange != nil)
+            search.setMarkedText("", selectedRange: NSRange(location: 0, length: 0))
+            search.unmarkText()
+            #expect(search.markedTextRange == nil)
+            #expect(search.font == HanlinTypography.uiFont(.body))
+            let afterCancellation = try selection()
+            #expect(afterCancellation == cancellationSelection)
+            #expect(control.draftWrites == writes)
+            #expect((search.text ?? "").utf8.elementsEqual(text.utf8) && control.draft.utf8.elementsEqual(text.utf8))
+            #expect(search === find(UISearchTextField.self, in: host.view) && search.isFirstResponder)
         }
     }
 
@@ -335,11 +390,23 @@ struct HanlinHostTypographyConsumptionTests {
     }
     private struct SearchFixture: View {
         @Bindable var control: Control
+        let record: SearchRecord
         var body: some View {
-            HanlinSearchField(text: $control.draft, prompt: "Search", accessibilityIdentifier: "native-search-typography")
+            HanlinSearchField(text: Binding(get: { control.draft }, set: { control.draft = $0; control.draftWrites += 1 }),
+                prompt: "Search", accessibilityIdentifier: "native-search-typography")
                 .frame(width: 320)
+                .background(SearchSurfaceProbe(record: record))
                 .hanlinHostSurfaceStyle(control.surface)
                 .environment(\.dynamicTypeSize, control.dynamicType)
+        }
+    }
+    @MainActor private final class SearchRecord { var surface: HostSurfaceDescriptor? }
+    private struct SearchSurfaceProbe: View {
+        let record: SearchRecord
+        @Environment(\.hanlinHostSurface) private var surface
+        var body: some View {
+            let _ = { record.surface = surface.resolution.descriptor }()
+            Color.clear.frame(width: 0, height: 0)
         }
     }
     @MainActor private final class FontRecord { var value: Font? }
