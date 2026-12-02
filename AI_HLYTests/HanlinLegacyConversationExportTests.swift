@@ -369,6 +369,47 @@ struct HanlinLegacyConversationExportTests {
         #expect(data(try metadata(profiled), "originalRecord") == profiledRootBytes)
         #expect(data(try metadata(profiled), "originalChildRecords") == profiledChildBytes)
         #expect(profiled.migration.messages.first?.text == f.rows[0].text)
+
+        var futureWorkflow = HanlinAgentWorkflowDefinition(title: "Future workflow")
+        futureWorkflow.schemaVersion = 999
+        let currentProfile = HanlinAgentProfile(name: "Current parent",
+            model: .init(provider: "fixture", modelID: "model"))
+        let knownChild = HanlinAgentProfile(name: "Known child",
+            model: .init(provider: "fixture", modelID: "model"))
+        var futureTeam = HanlinAgentTeamDefinition(title: "Future team", goal: "Retained source",
+            members: [.init(title: "Child", task: .literal(.string("task")), dynamicProfile: knownChild)])
+        futureTeam.schemaVersion = 999
+        var nestedTeam = futureTeam
+        nestedTeam.schemaVersion = HanlinAgentTeamDefinition.currentSchemaVersion
+        nestedTeam.members[0].dynamicProfile = futureProfile
+        var workflowProfile = currentProfile; workflowProfile.workflows = [futureWorkflow]
+        var teamProfile = currentProfile; teamProfile.teams = [futureTeam]
+        var nestedProfile = currentProfile; nestedProfile.teams = [nestedTeam]
+        let workflowContext = HanlinHostContext(namespace: f.namespace, sceneID: UUID(), generation: UUID())
+        let workflow = HanlinAgentWorkflowRun(id: id, definition: futureWorkflow, profile: currentProfile,
+            parentSession: .init(conversationID: id, context: workflowContext), parentRunID: UUID(), inputs: .object([:]))
+        var unsupportedRecords = [workflowProfile, teamProfile, nestedProfile].map { profile in
+            HanlinConversationRecord(namespace: f.namespace, conversationID: id, revision: 2,
+                agentProfileSnapshots: [profile.id: profile])
+        }
+        unsupportedRecords.append(.init(namespace: f.namespace, conversationID: id, revision: 2, workflowRun: workflow))
+        for unsupported in unsupportedRecords {
+            let bytes = try JSONEncoder().encode(unsupported)
+            f.original.agentSDKRecordData = bytes
+            try f.container.mainContext.save()
+            let result = try await HanlinLegacyConversationExporter.export(f.original, namespace: f.namespace)
+            #expect(result.migration.executionRecords.isEmpty && result.migration.historicalChildRecords.isEmpty)
+            #expect(data(try metadata(result), "originalRecord") == bytes)
+            #expect(result.migration.messages.first?.text == f.rows[0].text)
+        }
+        var foreignWorkflow = workflow; foreignWorkflow.id = UUID()
+        f.original.agentSDKRecordData = try JSONEncoder().encode(HanlinConversationRecord(
+            namespace: f.namespace, conversationID: id, revision: 2, workflowRun: foreignWorkflow))
+        try f.container.mainContext.save()
+        await expectFailure(.invalidRecord) {
+            _ = try await HanlinLegacyConversationExporter.export(f.original, namespace: f.namespace)
+        }
+
         let foreignProfiled = HanlinConversationRecord(namespace: f.namespace, conversationID: UUID(), revision: 2,
             agentProfileSnapshots: [futureProfile.id: futureProfile])
         f.original.agentSDKRecordData = try JSONEncoder().encode(foreignProfiled)
