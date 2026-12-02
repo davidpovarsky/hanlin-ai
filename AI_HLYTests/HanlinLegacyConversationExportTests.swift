@@ -359,4 +359,39 @@ struct HanlinLegacyConversationExportTests {
         }
         #expect(f.original.agentSDKRecordData == foreignBytes && !f.container.mainContext.hasChanges)
     }
+    @Test
+    func emptyInlineMediaAndNullableMetadataKeepExactInertSource() async throws {
+        let f = try fixture(messageCount: 1), row = f.rows[0], path = directory()
+        defer { try? FileManager.default.removeItem(at: path) }
+        f.original.name = nil
+        f.original.input = nil
+        let images = try JSONEncoder().encode([Data()])
+        let audio = try JSONEncoder().encode([AudioAsset(data: Data(), fileName: "empty.m4a",
+            fileType: "m4a", modelName: "original-voice", duration: nil)])
+        row.images = images; row.audioData = audio
+        try f.container.mainContext.save()
+        let value = try await HanlinLegacyConversationExporter.export(f.original, namespace: f.namespace)
+        #expect(value.attachments.isEmpty && value.migration.messages[0].attachments.isEmpty)
+        #expect(value.migration.title.isEmpty)
+        let original = try metadata(value), fields = try envelope(value.migration.messages[0])
+        #expect(original["title"] as? String == "" && original["draft"] as? String == "")
+        #expect(original["originalTitle"] == nil && original["originalDraft"] == nil)
+        #expect(try JSONDecoder().decode(Data?.self, from: #require(fields["images"])) == images)
+        #expect(fields["audioData"] == audio)
+        let shared = try store(path, namespace: f.namespace)
+        _ = try await value.importAndVerify(into: shared)
+        #expect(try await shared.messages(value.migration.conversationID, after: nil, limit: 10).messages == value.migration.messages)
+        #expect(f.original.name == nil && f.original.input == nil && !f.container.mainContext.hasChanges)
+
+        f.original.name = ""; f.original.input = ""
+        try f.container.mainContext.save()
+        let explicitEmpty = try await HanlinLegacyConversationExporter.export(f.original, namespace: f.namespace)
+        let emptyMetadata = try metadata(explicitEmpty)
+        #expect(emptyMetadata["originalTitle"] as? String == "")
+        #expect(emptyMetadata["originalDraft"] as? String == "")
+        #expect(explicitEmpty.migration.title == value.migration.title)
+        #expect(explicitEmpty.migration.sourceFingerprint != value.migration.sourceFingerprint)
+        #expect(!f.container.mainContext.hasChanges)
+    }
+
 }
