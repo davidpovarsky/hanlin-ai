@@ -458,7 +458,7 @@ struct ProductionSystemSkillsTests {
     func installedDiscoveryIsReadOnlyAndResetRemovesDescriptors() throws {
         let catalog = HanlinSkillCatalog()
         let descriptor = try HanlinSkillDescriptor(id: HanlinSkillID(validating: "compiled-discovery"),
-            title: "Compiled discovery", summary: "Metadata only", instructions: .resource("not-loaded.md"))
+            title: "Compiled discovery", summary: "Metadata only", instructions: .resource(path: "not-loaded.md"))
         catalog.register(skill: descriptor, tier: .compiledMiniApp,
             sourceIdentity: .init(kind: .compiledMiniApp, identifier: "fixture.compiled"),
             instructionLoader: {
