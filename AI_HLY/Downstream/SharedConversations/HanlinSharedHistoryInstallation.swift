@@ -84,7 +84,17 @@ struct HanlinSharedHistoryInstallationModifier: ViewModifier {
         let retry: UUID
     }
 
+    @ViewBuilder
     func body(content: Content) -> some View {
+        if factory == nil {
+            // An ordinary embedded component preserves the parent's installation.
+            content
+        } else {
+            installedContent(content)
+        }
+    }
+
+    private func installedContent(_ content: Content) -> some View {
         content
             .hanlinSharedHistoryCoordinator(installation?.coordinator)
             .safeAreaInset(edge: .top, spacing: 0) {

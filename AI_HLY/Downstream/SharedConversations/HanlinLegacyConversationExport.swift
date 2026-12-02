@@ -113,7 +113,8 @@ enum HanlinLegacyConversationExporter {
                 documents: row.documents, audioExpanded: row.audioExpanded, showCanvas: row.showCanvas))
         }
         let metadata = HanlinLegacyConversationMetadata(
-            id: conversationID, title: original.name ?? "", lastEdited: original.lastEdited,
+            id: conversationID, title: original.name ?? "", originalTitle: original.name,
+            originalDraft: original.input, lastEdited: original.lastEdited,
             isPinned: original.isPinned, draft: original.input ?? "",
             selectedModelID: original.selectedModelID, legacyModelIndex: original.useModel,
             temperature: original.temperature, topP: original.topP, maxTokens: original.maxTokens,
@@ -143,6 +144,8 @@ enum HanlinLegacyConversationExporter {
 private struct HanlinLegacyConversationMetadata: Codable, Sendable {
     let id: UUID
     let title: String
+    let originalTitle: String?
+    let originalDraft: String?
     let lastEdited: Date
     let isPinned: Bool
     let draft: String
@@ -270,12 +273,12 @@ private enum HanlinLegacyExportBuilder {
             var references: [HanlinSharedAttachment] = []
             // Malformed old inline JSON remains in the inert envelope rather
             // than discarding the complete message or inventing replacement data.
-            for (index, data) in ((try? snapshot.decodedImageData()) ?? []).enumerated() {
+            for (index, data) in ((try? snapshot.decodedImageData()) ?? []).enumerated() where !data.isEmpty {
                 let reference = attachment(messageID: snapshot.id, kind: "image", index: index,
                     data: data, name: "image-\(index + 1)", mediaType: "application/octet-stream")
                 references.append(reference); blobs.append(.init(reference: reference, data: data))
             }
-            for (index, audio) in snapshot.audio.enumerated() {
+            for (index, audio) in snapshot.audio.enumerated() where !audio.data.isEmpty {
                 let reference = attachment(messageID: snapshot.id, kind: "audio", index: index,
                     data: audio.data, name: audio.fileName, mediaType: "application/octet-stream")
                 references.append(reference); blobs.append(.init(reference: reference, data: audio.data))
