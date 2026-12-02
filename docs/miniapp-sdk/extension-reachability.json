@@ -1,10 +1,8 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "37ae1316d34cba85cd38f190f4ff07a14249c161",
+  "sourceCommit": "66afb802106e2011ccd7ed31815be0c280cd1eb2",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
-  "uncommittedSourcePaths": [
-    "AI_HLY.xcodeproj/project.pbxproj"
-  ],
+  "uncommittedSourcePaths": [],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
   "sdkAuthority": "source-inventory.json",
   "sdkSources": [
@@ -42,7 +40,7 @@
     },
     {
       "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
-      "sha256": "3220e2110f2f791fd5c539cdfaa22d4dccd0c18739b453c41969197b0ff8c27d"
+      "sha256": "12c473f85519e71f424960a1032a49f5db99405b839c5ce6c5a29592e2410486"
     },
     {
       "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
@@ -78,7 +76,7 @@
     },
     {
       "path": "Package.swift",
-      "sha256": "8390aef0c541b53a004308a9c699e54b4bd2488270697c3b89722049cf42935a"
+      "sha256": "de8c294166375db33725a6a90b921d86e966c190b4d645166da178544edf4603"
     },
     {
       "path": "Packages/HanlinExpoNativeAPI/Package.swift",
@@ -715,13 +713,13 @@
       "file": "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
       "line": 193,
       "anchor": "try await importShareEvents()",
-      "sha256": "6cfd8539feabf536dc783f5802be4bab84e9bd9c03d54600f142a6de80516f98"
+      "sha256": "eac98d0c38f7f3b18d25f6285b703cdddfd0b2c078b1e59d269a30781c501e06"
     },
     "agentShareObserver": {
       "file": "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
       "line": 493,
       "anchor": "let scan = try await ChavrusaShareInbox.shared.pendingBatches()",
-      "sha256": "6cfd8539feabf536dc783f5802be4bab84e9bd9c03d54600f142a6de80516f98"
+      "sha256": "eac98d0c38f7f3b18d25f6285b703cdddfd0b2c078b1e59d269a30781c501e06"
     },
     "agentShareQueue": {
       "file": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentTrigger.swift",
@@ -733,25 +731,25 @@
       "file": "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
       "line": 94,
       "anchor": "try row.saveAgentTriggerQueue(safe, replacing: row.agentTriggerQueueJSON,",
-      "sha256": "6cfd8539feabf536dc783f5802be4bab84e9bd9c03d54600f142a6de80516f98"
+      "sha256": "eac98d0c38f7f3b18d25f6285b703cdddfd0b2c078b1e59d269a30781c501e06"
     },
     "agentShareAdmission": {
       "file": "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
       "line": 272,
       "anchor": "private func launch(_ id: UUID, ownerID: UUID, userInitiated: Bool) throws",
-      "sha256": "6cfd8539feabf536dc783f5802be4bab84e9bd9c03d54600f142a6de80516f98"
+      "sha256": "eac98d0c38f7f3b18d25f6285b703cdddfd0b2c078b1e59d269a30781c501e06"
     },
     "agentShareWorkflow": {
       "file": "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
       "line": 361,
       "anchor": "stream = try controller.sendWorkflow(",
-      "sha256": "6cfd8539feabf536dc783f5802be4bab84e9bd9c03d54600f142a6de80516f98"
+      "sha256": "eac98d0c38f7f3b18d25f6285b703cdddfd0b2c078b1e59d269a30781c501e06"
     },
     "agentShareConversation": {
       "file": "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
       "line": 367,
       "anchor": "stream = try controller.send(.init(text: task,",
-      "sha256": "6cfd8539feabf536dc783f5802be4bab84e9bd9c03d54600f142a6de80516f98"
+      "sha256": "eac98d0c38f7f3b18d25f6285b703cdddfd0b2c078b1e59d269a30781c501e06"
     },
     "shareSelection": {
       "file": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareActionTarget.swift",
@@ -947,9 +945,9 @@
     },
     "notificationHostDelegate": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
-      "line": 13,
+      "line": 14,
       "anchor": "public final class HanlinNotificationApplicationDelegate",
-      "sha256": "957738863dfed211c7797fd060194c04f0ee94c2304378b26241b4cc7422aa0b"
+      "sha256": "c35de120b19cf611ae68dbf2422485fe9d6b1daa5a7284385535c767921f56cd"
     },
     "notificationForeground": {
       "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
@@ -1037,9 +1035,9 @@
     },
     "projectTargets": {
       "file": "AI_HLY.xcodeproj/project.pbxproj",
-      "line": 3129,
+      "line": 3130,
       "anchor": "/* Begin PBXNativeTarget section */",
-      "sha256": "990543676f51a36ff7b4921954969902855f0b46b7ae21fe70b4a955cffea67c"
+      "sha256": "ed7c41ef1cef07b96d053c33835cea9e220169159cc434dc144ee44e0badb0a1"
     },
     "audit": {
       "file": "Scripts/Audit/audit_miniapp_reachability.py",
