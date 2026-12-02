@@ -22,6 +22,10 @@ public extension View {
 }
 
 private struct HanlinBridgeHostChrome: ViewModifier {
+    private struct AvailabilityObservation: Hashable {
+        let scene: ObjectIdentifier
+        let active: Bool
+    }
     @Environment(\.scenePhase) private var phase
     @Environment(\.locale) private var locale
     @State private var presentsSettings = false
@@ -70,8 +74,8 @@ private struct HanlinBridgeHostChrome: ViewModifier {
                         }
                 }
             }
-            .task { await scene.observe() }
-            .task(id: phase) {
+            .task(id: ObjectIdentifier(scene)) { await scene.observe() }
+            .task(id: AvailabilityObservation(scene: ObjectIdentifier(scene), active: phase == .active)) {
                 // Generic inactive does not prove the scene remains visibly authorized.
                 await scene.setAvailability(phase == .active ? .visible : .background)
             }

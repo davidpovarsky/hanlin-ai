@@ -114,6 +114,12 @@ That option places the SAME original settings button in normal safe-area layout,
 including when the original disabled strip is absent. Both placements share one
 settings state and one original settings Form; consumers must choose one.
 
+Observation and availability tasks are keyed by the original scene object's
+identity. After a successful checked retirement, the native owner can install a
+fresh scene for a later explicit connection without resetting its reader/editor
+subtree. A still-active window therefore observes and activates the new scene;
+neither task silently remains bound to the previously retired owner.
+
 Observation never connects or opens OAuth. A nil factory has no connect, retry or
 grant callbacks and uses P3's disabled state. It is not a fake offline/connected
 snapshot. Setup-unavailable and cleanup-uncertain notices are localized in English
