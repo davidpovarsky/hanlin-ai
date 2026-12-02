@@ -274,7 +274,7 @@ struct SkillRuntimeProductTests {
         export default result;
         """
         let execution = try await core.node.executeJavaScript(.init(source: setup, workspace: root), moduleKind: "esm")
-        #expect(execution.exitCode == 0, execution.stderr)
+        #expect(execution.exitCode == 0, "\(execution.stderr)")
         struct Observations: Decodable {
             let before: NodePackageRequirementObservation
             let staged: NodePackageRequirementObservation
