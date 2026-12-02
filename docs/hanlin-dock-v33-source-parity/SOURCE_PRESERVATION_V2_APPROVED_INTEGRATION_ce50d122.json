@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Explicit root authority for the single original Document40 frame transition after immutable V2, three historical transitions, W1 8dc and W2 b67. This preserves the original nineteen-source contract and all prior native evidence; it does not establish layout or product behavior.",
+  "baseContractPath": "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+  "baseContractSHA256": "169e270d596fa000ce9cb043fa55f765cda62fd6043df49eb3bad8e2e160e6e3",
+  "previousAmendmentPath": "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_b67ce020.json",
+  "previousAmendmentSHA256": "3822f59d4e0917a50e9587c11edab31636dc0e78ee6a552b4f4b6328f9bc5f2f",
+  "sourceBaseCommit": "2a6944467985d01068f727931630619a288a99e3",
+  "acceptedSourceCommit": "a77d4d94de155e21396bec3047b6df25e985299b",
+  "approvedSourcePatchSHA256": "51525fc7f09db0d997736f42c018683ccc991fa6a60b9cc5fcbba644f47fab2b",
+  "approvalEvidence": {
+    "rootAuthority": "PRO-03/w2-document40-root-authority-20261202/ROOT-AUTHORITY.json",
+    "rootAuthoritySHA256": "f1910224a4b3bdde5ab42a4e9f09614908bb227c4e84988f1251df5d96161c0a",
+    "independentReview": "PRO-03/handoff-audit/w2-document40-intake-20261202/REVIEW.json",
+    "independentReviewSHA256": "cdbdc4570f8f569171ac4855e4effc41647bfb0e5692bae8672ef545c9e22fe0",
+    "originalAuthorGrantSHA256": "cdeb54cfc7933b84a6a1280c949a26d2e135e32a5a8c3f93f3f0536634c72f36",
+    "originalPeerReviewSHA256": "b7f2a91e0dd9c4509034852055b52cd2f9af576e4044a4b6824ea89c255032f1",
+    "originalP01Commits": [
+      "80974d114bbaff2648bfa63ade9f96f6b06d8297",
+      "ce50d1221da175c153aae90d52c4b479f299a335"
+    ],
+    "isolatedIntegrationCommits": [
+      "eb1c94879809d0aba9816e030c229832d3d01bf8",
+      "a77d4d94de155e21396bec3047b6df25e985299b"
+    ],
+    "completeTwoPathSourcePatchSHA256": "30f39bcc95b0c2f5d087f936d285c510ce66078b42488346bb751c1f102aeb7f",
+    "scope": "Only the document card frame changes from width180 to minWidth0/idealWidth180/maxWidth180. Its exact inverse recovers every original production byte. The original app caller, callbacks, URLs/order/identity, labels/icons/colors, truncation, padding, corners and temporary styling are unchanged.",
+    "preserved": "All older documents/validators, nineteen protected paths, eighteen other current file expectations, seven identifier owners and three app delegations remain.",
+    "nativeAcceptance": "NOT_RUN. The source-bound final fixture must establish genuine original narrow-layout failures followed by final geometry, with Apple compile/discovery, original app actions/visuals and physical evidence separately recorded."
+  },
+  "transitions": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessageDocumentAttachments.swift",
+      "from": {
+        "normalizedBytes": 4378,
+        "normalizedSHA256": "02c3a8a8f3560afd95c6638a12ab07e6a05e028b5c0c962df06a2e82367ce733"
+      },
+      "to": {
+        "normalizedBytes": 4411,
+        "normalizedSHA256": "2a43941439a510070cf555efd3e0e1791421bee39b239520f98684e31c73c3fc"
+      }
+    }
+  ]
+}

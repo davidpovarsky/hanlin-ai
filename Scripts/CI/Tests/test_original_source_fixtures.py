@@ -49,7 +49,10 @@ class OriginalSourceFixtureTests(unittest.TestCase):
         self.assertEqual(len(expected - {"docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_8dc44016.json"}), 26)
         expected.add("docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_b67ce020.json")
         self.assertEqual(len(expected), 28)
-        self.assertEqual(fixtures.input_paths()[-1], "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_b67ce020.json")
+        self.assertEqual(fixtures.input_paths()[-2], "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_b67ce020.json")
+        expected.add("docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_ce50d122.json")
+        self.assertEqual(len(expected), 29)
+        self.assertEqual(fixtures.input_paths()[-1], "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_ce50d122.json")
         self.assertEqual(set(fixtures.input_paths()), expected)
 
     def test_snapshot_copies_current_bytes_and_records_the_exact_inputs(self):
@@ -84,6 +87,7 @@ class OriginalSourceFixtureTests(unittest.TestCase):
             "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_TRANSITION_8afb193e.json",
             "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_8dc44016.json",
             "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_b67ce020.json",
+            "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_ce50d122.json",
         ):
             self.assertEqual((self.output / followup).read_bytes(), self.source_bytes[followup])
 
@@ -174,7 +178,7 @@ class OriginalSourceFixtureTests(unittest.TestCase):
         declared = phase["outputPaths"]
         self.assertEqual(len(declared), len(set(declared)))
         self.assertEqual(set(declared), actual)
-        self.assertEqual(len([path for path in self.output.rglob("*") if path.is_file()]), 29)
+        self.assertEqual(len([path for path in self.output.rglob("*") if path.is_file()]), 30)
         self.assertIn(output_root + "/AI_HLY", declared)
         self.assertIn(output_root + "/manifest.json", declared)
 
