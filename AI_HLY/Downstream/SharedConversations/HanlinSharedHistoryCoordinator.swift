@@ -5,13 +5,13 @@ import HanlinHostContracts
 import HanlinPresentationKit
 
 /// A trusted, installed host descriptor. Display registration does not grant access.
-struct HanlinSharedHistoryApplication: Identifiable {
-    let id: String
-    let title: String
-    let systemImageName: String
-    let presentation: HostPresentationDescriptor?
+public struct HanlinSharedHistoryApplication: Identifiable {
+    public let id: String
+    public let title: String
+    public let systemImageName: String
+    public let presentation: HostPresentationDescriptor?
 
-    init(id: String, title: String, systemImageName: String = "app",
+    public init(id: String, title: String, systemImageName: String = "app",
          presentation: HostPresentationDescriptor? = nil) throws {
         guard !id.isEmpty, id.utf8.count <= 128,
               !title.isEmpty, title.utf8.count <= 256,
