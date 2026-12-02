@@ -26,6 +26,7 @@ extension MutableCollection {
 
 class AppDataManager: ObservableObject {
     let modelContainer: ModelContainer
+    private var didAttemptRuntimeAcceptanceBootstrap = false
     
     /// Canonical model identities stay in the AI_Hanlin module so existing stores migrate unchanged.
     static var modelTypes: [any PersistentModel.Type] {
@@ -70,6 +71,12 @@ class AppDataManager: ObservableObject {
 
     // 异步预加载所有数据
     @MainActor func preloadDataIfNeeded() {
+        if AgentRuntimeUIAcceptanceProvider.isEnabled {
+            guard !didAttemptRuntimeAcceptanceBootstrap else { return }
+            // Claim this context's fixture bootstrap before any reentrant work.
+            // Later SDK/lifecycle callers must not reset rows already in use.
+            didAttemptRuntimeAcceptanceBootstrap = true
+        }
         let context = modelContainer.mainContext
         if HanlinNativeA2UIAcceptanceProvider.isEnabled {
             do { try HanlinNativeA2UIAcceptanceProvider.configureIfRequested(context: context) }

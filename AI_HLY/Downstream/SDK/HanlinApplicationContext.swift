@@ -31,6 +31,11 @@ public final class HanlinApplicationContext {
         self.dataManager = AppDataManager(modelContainer: container)
         try HanlinApplicationContextRegistry.register(self)
         HanlinApplicationCredentialRegistry.shared.register(container, credentials: configuration.credentials)
+        // Opt-in simulator fixtures must finish their original reset/seed
+        // before this context can be mounted by a scene or embedded SDK view.
+        if AgentRuntimeUIAcceptanceProvider.isEnabled {
+            dataManager.preloadDataIfNeeded()
+        }
     }
 
     /// The unchanged original SwiftData model types remain in module AI_Hanlin.
