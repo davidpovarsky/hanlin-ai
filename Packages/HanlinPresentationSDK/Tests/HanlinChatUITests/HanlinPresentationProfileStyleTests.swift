@@ -52,12 +52,18 @@ import UIKit
 
 /// These tests mount the actual SDK modifiers and original picker. The probe
 /// only reads their resulting environment. No standard defaults are changed.
-/// A native test host/window is required; absence is a setup failure, not a pass.
+/// A native foreground test host/window is required; absence is a setup failure.
+/// The runner must select standard or reduce-motion and actually configure that
+/// OS setting. No accessibility environment value or OS setting is changed here.
+/// Supplied-profile markers record fixture input only; actual motion is read from
+/// the original SDK. Under Reduce Motion, equal .none outputs cannot establish
+/// that the latest profile was consumed; a same-host OS-off transition is separate.
 @MainActor
 @Suite(.serialized)
 struct HanlinPresentationProfileStyleEnvironmentTests {
     @Test
     func firstAppearanceAndOriginalPickerDoNotInventSavedPreference() async throws {
+        _ = try requiredSystemScenario(standardOnly: true)
         let domain = isolatedDomain()
         defer { domain.defaults.removePersistentDomain(forName: domain.name) }
         domain.defaults.set("keep", forKey: "unrelated")
@@ -78,6 +84,7 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
 
     @Test
     func actualSavedValueWinsAndRemovingItRevealsProfileWhileMounted() async throws {
+        _ = try requiredSystemScenario(standardOnly: true)
         let domain = isolatedDomain()
         defer { domain.defaults.removePersistentDomain(forName: domain.name) }
         domain.defaults.set(ChatMotionPreset.heightReveal.rawValue, forKey: ChatMotionPreset.storageKey)
@@ -98,6 +105,7 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
 
     @Test
     func savedRelaxedRemainsAnExplicitChoice() async throws {
+        _ = try requiredSystemScenario(standardOnly: true)
         let domain = isolatedDomain()
         defer { domain.defaults.removePersistentDomain(forName: domain.name) }
         domain.defaults.set(ChatMotionPreset.relaxed.rawValue, forKey: ChatMotionPreset.storageKey)
@@ -112,6 +120,7 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
 
     @Test
     func explicitHostOverrideWinsWithoutRewritingSavedLegacyValue() async throws {
+        _ = try requiredSystemScenario(standardOnly: true)
         let domain = isolatedDomain()
         defer { domain.defaults.removePersistentDomain(forName: domain.name) }
         domain.defaults.set("quietFade", forKey: ChatMotionPreset.storageKey)
@@ -130,6 +139,7 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
 
     @Test
     func profileChangesPreserveMountedStateAndHostAppearance() async throws {
+        let scenario = try requiredSystemScenario()
         let domain = isolatedDomain()
         defer { domain.defaults.removePersistentDomain(forName: domain.name) }
         let control = Control(profile: profile(.quietFade))
@@ -140,19 +150,26 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
             .hanlinChatAppearance(appearance)
             .defaultAppStorage(domain.defaults)
         try await withHosted(content) {
-            try await requireEventually { recorder.last?.motion == .forPreset(.quietFade) }
+            try await requireEventually {
+                recorder.last?.suppliedProfileMotionID == ChatMotionPreset.quietFade.rawValue
+                    && recorder.last?.motion == scenario.expectedMotion(for: .quietFade)
+            }
             let original = try #require(recorder.last)
             let binding = try #require(recorder.draft)
             binding.wrappedValue = "שלום draft $5"
             try await requireEventually { recorder.last?.draft == "שלום draft $5" }
             control.profile = profile(.heightReveal)
-            try await requireEventually { recorder.last?.motion == .forPreset(.heightReveal) }
+            try await requireEventually {
+                recorder.last?.suppliedProfileMotionID == ChatMotionPreset.heightReveal.rawValue
+                    && recorder.last?.motion == scenario.expectedMotion(for: .heightReveal)
+            }
             #expect(recorder.last?.identity == original.identity)
             #expect(recorder.last?.draft == "שלום draft $5")
             #expect(recorder.last?.composerAccent == .purple)
             #expect(recorder.last?.toolAccent == .green)
             #expect(recorder.last?.userBackground == .orange)
             #expect(recorder.last?.hostOverride == nil)
+
             // The native Reduce Motion environment is read-only. Preserve its
             // semantic checks through the same public resolver the modifier uses.
             let reduced = ChatMotionConfiguration.forPreset(.heightReveal, reduceMotion: true)
@@ -160,16 +177,43 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
             #expect(recorder.last?.identity == original.identity)
             #expect(reduced.showsShimmer == false)
             #expect(reduced.numericCounts == false)
-            control.profile = nil
-            try await requireEventually { recorder.last?.motion == .forPreset(.relaxed) }
+
+            // This changes real profile metadata, never the OS setting. The
+            // input marker forces a fresh fixture observation but is not a
+            // production acknowledgement that the SDK consumed that profile.
+            control.profile = profile(.none)
+            try await requireEventually {
+                recorder.last?.suppliedProfileMotionID == ChatMotionPreset.none.rawValue
+                    && recorder.last?.motion == .forPreset(.none)
+            }
             #expect(recorder.last?.identity == original.identity)
             #expect(recorder.last?.draft == "שלום draft $5")
+            #expect(recorder.last?.motion.showsShimmer == false)
+            #expect(recorder.last?.motion.numericCounts == false)
+            #expect(recorder.last?.composerAccent == .purple)
+            #expect(recorder.last?.toolAccent == .green)
+            #expect(recorder.last?.userBackground == .orange)
+            #expect(recorder.last?.hostOverride == nil)
+
+            control.profile = nil
+            try await requireEventually {
+                recorder.last?.suppliedProfileMotionID == nil
+                    && recorder.last?.motion == scenario.expectedMotion(for: .relaxed)
+            }
+            #expect(recorder.last?.identity == original.identity)
+            #expect(recorder.last?.draft == "שלום draft $5")
+            #expect(recorder.last?.composerAccent == .purple)
+            #expect(recorder.last?.toolAccent == .green)
+            #expect(recorder.last?.userBackground == .orange)
+            #expect(recorder.last?.hostOverride == nil)
             #expect(domain.defaults.object(forKey: ChatMotionPreset.storageKey) == nil)
+            try scenario.requireActualSetting()
         }
     }
 
     @Test
     func reduceMotionResolutionIsAuthoritativeOverExplicitHostAndSavedChoice() async throws {
+        let scenario = try requiredSystemScenario()
         let domain = isolatedDomain()
         defer { domain.defaults.removePersistentDomain(forName: domain.name) }
         domain.defaults.set(ChatMotionPreset.heightReveal.rawValue, forKey: ChatMotionPreset.storageKey)
@@ -179,18 +223,24 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
             .hanlinChatMotion(.gentleSqueeze)
             .defaultAppStorage(domain.defaults)) {
             try await requireEventually {
-                recorder.last?.motion == .forPreset(.gentleSqueeze,
-                    reduceMotion: UIAccessibility.isReduceMotionEnabled)
+                recorder.last?.motion == scenario.expectedMotion(for: .gentleSqueeze)
+                    && recorder.last?.motion == .forPreset(.gentleSqueeze,
+                        reduceMotion: UIAccessibility.isReduceMotionEnabled)
+                    && recorder.last?.hostOverride == .gentleSqueeze
             }
             #expect(recorder.last?.hostOverride == .gentleSqueeze)
             let selected = try #require(recorder.last?.hostOverride)
             #expect(ChatMotionConfiguration.forPreset(selected, reduceMotion: true) == .forPreset(.none))
+            #expect(recorder.last?.motion.showsShimmer == !scenario.expectsReduceMotion)
+            #expect(recorder.last?.motion.numericCounts == !scenario.expectsReduceMotion)
             #expect(domain.defaults.string(forKey: ChatMotionPreset.storageKey) == ChatMotionPreset.heightReveal.rawValue)
+            try scenario.requireActualSetting()
         }
     }
 
     @Test
     func siblingEmbedsKeepIndependentDefaultsProfilesAndAppearance() async throws {
+        _ = try requiredSystemScenario(standardOnly: true)
         let first = isolatedDomain(), second = isolatedDomain()
         defer {
             first.defaults.removePersistentDomain(forName: first.name)
@@ -224,6 +274,7 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
 
     @Test(arguments: ["quietFade", "corrupt-saved-value"])
     func oldNoArgumentAPIKeepsExistingSavedMigration(_ saved: String) async throws {
+        _ = try requiredSystemScenario(standardOnly: true)
         let domain = isolatedDomain()
         defer { domain.defaults.removePersistentDomain(forName: domain.name) }
         domain.defaults.set(saved, forKey: ChatMotionPreset.storageKey)
@@ -241,6 +292,7 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
 
     @Test
     func oldNoArgumentAPIAndUnsupportedProfileLeaveAbsentStorageAbsent() async throws {
+        _ = try requiredSystemScenario(standardOnly: true)
         let first = isolatedDomain(), second = isolatedDomain()
         defer {
             first.defaults.removePersistentDomain(forName: first.name)
@@ -262,6 +314,36 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
         }
     }
 
+    private enum SystemScenario: String {
+        case standard
+        case reduceMotion = "reduce-motion"
+
+        var expectsReduceMotion: Bool { self == .reduceMotion }
+
+        func expectedMotion(for preset: ChatMotionPreset) -> ChatMotionConfiguration {
+            .forPreset(expectsReduceMotion ? .none : preset)
+        }
+
+        @MainActor func requireActualSetting() throws {
+            let actual = UIAccessibility.isReduceMotionEnabled
+            try #require(actual == expectsReduceMotion,
+                "Runner scenario \(rawValue) requires actual Reduce Motion \(expectsReduceMotion); observed \(actual)")
+        }
+    }
+
+    private func requiredSystemScenario(standardOnly: Bool = false) throws -> SystemScenario {
+        let name = try #require(ProcessInfo.processInfo.environment["HANLIN_PROFILE_STYLE_SYSTEM_SCENARIO"],
+            "The native runner must explicitly select and configure standard or reduce-motion")
+        let scenario = try #require(SystemScenario(rawValue: name),
+            "Supported profile-style scenarios: standard, reduce-motion")
+        if standardOnly {
+            try #require(scenario == .standard,
+                "This unrelated native test is selected only in the standard Reduce-Motion-off lane")
+        }
+        try scenario.requireActualSetting()
+        return scenario
+    }
+
     private func profile(_ preset: ChatMotionPreset) -> PresentationProfile {
         HanlinPresentationProfileStyleTests.profile(preset.rawValue)
     }
@@ -272,18 +354,23 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
     }
 
     private func requireEventually(_ condition: @MainActor () -> Bool) async throws {
+        let scenario = try requiredSystemScenario()
         let clock = ContinuousClock()
         let deadline = clock.now.advanced(by: .seconds(3))
         while !condition(), clock.now < deadline {
+            try scenario.requireActualSetting()
             try await Task.sleep(for: .milliseconds(20))
         }
+        try scenario.requireActualSetting()
         try #require(condition(), "The actual mounted SDK environment did not reach its expected state")
     }
 
     private func withHosted<Content: View>(_ content: Content,
         operation: @MainActor () async throws -> Void) async throws {
-        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first,
-            "An actual native test host scene is required")
+        let scenario = try requiredSystemScenario()
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive },
+            "An actual foreground native test host scene is required")
         let previousKeyWindow = scene.windows.first { $0.isKeyWindow }
         let window = UIWindow(windowScene: scene)
         let host = UIHostingController(rootView: content)
@@ -298,6 +385,7 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
             previousKeyWindow?.makeKey()
         }
         try await operation()
+        try scenario.requireActualSetting()
     }
 
     @MainActor @Observable
@@ -310,7 +398,7 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
         let control: Control
         let recorder: Recorder
         var body: some View {
-            Probe(recorder: recorder)
+            Probe(recorder: recorder, suppliedProfileMotionID: control.profile?.motionPresetID)
                 .hanlinPresentationProfileStyle(control.profile)
         }
     }
@@ -319,6 +407,8 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
     private final class Recorder {
         struct Sample {
             let motion: ChatMotionConfiguration
+            // Fixture input only; it is not an SDK consumption acknowledgement.
+            let suppliedProfileMotionID: String?
             let hostOverride: ChatMotionPreset?
             let composerAccent: Color?
             let toolAccent: Color?
@@ -332,6 +422,13 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
 
     private struct Probe: View {
         let recorder: Recorder
+        let suppliedProfileMotionID: String?
+
+        init(recorder: Recorder, suppliedProfileMotionID: String? = nil) {
+            self.recorder = recorder
+            self.suppliedProfileMotionID = suppliedProfileMotionID
+        }
+
         @Environment(\.chatMotion) private var motion
         @Environment(\.hanlinChatMotionPresetOverride) private var hostOverride
         @Environment(\.hanlinChatAppearance) private var appearance
@@ -345,7 +442,8 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
         }
 
         private func record() {
-            recorder.last = .init(motion: motion, hostOverride: hostOverride,
+            recorder.last = .init(motion: motion, suppliedProfileMotionID: suppliedProfileMotionID,
+                hostOverride: hostOverride,
                 composerAccent: appearance.composerAccent, toolAccent: appearance.toolAccent,
                 userBackground: appearance.userMessageBackground, identity: identity, draft: draft)
             recorder.draft = $draft
