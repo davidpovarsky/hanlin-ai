@@ -322,7 +322,10 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
                       revision.map({ $0 < UInt64(Int64.max) && record.revision == $0 + 1 }) ?? (record.revision == 0),
                       try existing.map({ try $0[2].int == 0 }) ?? true else { throw HanlinHostError.storeConflict }
                 if let prior = try executionRecord(record.conversationID, namespace: record.namespace) {
-                    guard record.entries.starts(with: prior.entries) else { throw HanlinHostError.invalidRecord }
+                    guard record.entries.count >= prior.entries.count,
+                          try Self.encode(Array(record.entries.prefix(prior.entries.count))) == Self.encode(prior.entries) else {
+                        throw HanlinHostError.invalidRecord
+                    }
                 }
                 let oldBytes = try existing.map { try $0[1].int } ?? 0
                 try reserveBytes(Int64(data.count) - oldBytes + (existing == nil ? Int64(try Self.encode(record.namespace).count + 128) : 0))

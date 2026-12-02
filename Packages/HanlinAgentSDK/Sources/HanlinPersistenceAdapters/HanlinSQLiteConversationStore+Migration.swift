@@ -46,9 +46,11 @@ extension HanlinSQLiteConversationStore {
                     checkpoint = try previous[0].data
                     let original = try JSONDecoder().decode(HanlinSharedConversationMigration.self, from: checkpoint)
                     let receipt = try JSONDecoder().decode(HanlinSharedConversationMigrationReceipt.self, from: previous[1].data)
-                    // UUID-keyed dictionaries can encode in a different order. The immutable checkpoint
-                    // retains the first actual bytes; semantic replay must still match every source value.
-                    guard original.origin == owner, original == migration, receipt.contentSHA256 == Self.digest(checkpoint),
+                    // Keep the first actual checkpoint bytes, but compare the complete retry through
+                    // a byte-sensitive projection whose only reordering is known unordered UUID maps.
+                    guard original.origin == owner,
+                          try migrationReplayDigest(original) == migrationReplayDigest(migration),
+                          receipt.contentSHA256 == Self.digest(checkpoint),
                           receipt.sourceFingerprint.utf8.elementsEqual(migration.sourceFingerprint.utf8) else {
                         throw HanlinHostError.idempotencyConflict
                     }
@@ -249,4 +251,71 @@ extension HanlinSQLiteConversationStore {
         return output
     }
 
+    /// Byte-sensitive replay identity. Only the two known unordered UUID maps are sorted;
+    /// original strings, Data, transcript/message order and persisted checkpoint bytes stay intact.
+    func migrationReplayDigest(_ value: HanlinSharedConversationMigration) throws -> String {
+        let data = try Self.encode(HanlinMigrationReplayPayload(value: value))
+        guard data.count <= limits.maximumMigrationBytes else { throw HanlinHostError.storageLimitExceeded }
+        return Self.digest(data)
+    }
+
+}
+
+/// Explicit current-format projection: preserve every migration field and record field, with
+/// the same Codable wire shape. Update this list with any future supported typed format.
+private struct HanlinMigrationReplayPayload: Encodable {
+    let value: HanlinSharedConversationMigration
+    private enum CodingKeys: String, CodingKey {
+        case version, migrationID, sourceFingerprint, conversationID, origin, title, createdAt, updatedAt
+        case messages, executionRecords, historicalChildRecords, legacyPayload
+    }
+    func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(value.version, forKey: .version)
+        try c.encode(value.migrationID, forKey: .migrationID)
+        try c.encode(value.sourceFingerprint, forKey: .sourceFingerprint)
+        try c.encode(value.conversationID, forKey: .conversationID)
+        try c.encode(value.origin, forKey: .origin)
+        try c.encode(value.title, forKey: .title)
+        try c.encode(value.createdAt, forKey: .createdAt)
+        try c.encode(value.updatedAt, forKey: .updatedAt)
+        try c.encode(value.messages, forKey: .messages)
+        try c.encode(value.executionRecords.map { HanlinMigrationReplayRecord(value: $0) }, forKey: .executionRecords)
+        try c.encode(value.historicalChildRecords.map { HanlinMigrationReplayRecord(value: $0) }, forKey: .historicalChildRecords)
+        try c.encodeIfPresent(value.legacyPayload, forKey: .legacyPayload)
+    }
+}
+
+private struct HanlinMigrationReplayRecord: Encodable {
+    let value: HanlinConversationRecord
+    private enum CodingKeys: String, CodingKey {
+        case formatVersion, namespace, conversationID, revision, model, draft, entries
+        case agentProfileSnapshots, agentRunLineage, workflowRun
+    }
+    func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(value.formatVersion, forKey: .formatVersion)
+        try c.encode(value.namespace, forKey: .namespace)
+        try c.encode(value.conversationID, forKey: .conversationID)
+        try c.encode(value.revision, forKey: .revision)
+        try c.encodeIfPresent(value.model, forKey: .model)
+        try c.encode(value.draft, forKey: .draft)
+        try c.encode(value.entries, forKey: .entries)
+        try c.encodeIfPresent(value.agentProfileSnapshots.map { HanlinMigrationSortedUUIDMap(values: $0) },
+            forKey: .agentProfileSnapshots)
+        try c.encodeIfPresent(value.agentRunLineage.map { HanlinMigrationSortedUUIDMap(values: $0) },
+            forKey: .agentRunLineage)
+        try c.encodeIfPresent(value.workflowRun, forKey: .workflowRun)
+    }
+}
+
+private struct HanlinMigrationSortedUUIDMap<Value: Encodable>: Encodable {
+    let values: [UUID: Value]
+    func encode(to encoder: any Encoder) throws {
+        // Dictionary<UUID, Value> uses an alternating key/value array in the original encoding.
+        var pairs = encoder.unkeyedContainer()
+        for (key, value) in values.sorted(by: { $0.key.uuidString < $1.key.uuidString }) {
+            try pairs.encode(key); try pairs.encode(value)
+        }
+    }
 }

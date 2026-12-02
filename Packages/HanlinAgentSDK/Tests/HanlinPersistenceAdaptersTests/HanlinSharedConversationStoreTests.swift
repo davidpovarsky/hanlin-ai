@@ -411,4 +411,151 @@ struct HanlinSharedConversationStoreTests {
         #expect(try await freshOriginSpace.store.migrate(untouched).state == .applied)
     }
 
+    func replacingMigration(_ source: HanlinSharedConversationMigration, title: String? = nil,
+                            messages: [HanlinSharedConversationMessage]? = nil,
+                            records: [HanlinConversationRecord]? = nil,
+                            children: [HanlinConversationRecord]? = nil) -> HanlinSharedConversationMigration {
+        .init(version: source.version, migrationID: source.migrationID, sourceFingerprint: source.sourceFingerprint,
+            conversationID: source.conversationID, origin: source.origin, title: title ?? source.title,
+            createdAt: source.createdAt, updatedAt: source.updatedAt, messages: messages ?? source.messages,
+            executionRecords: records ?? source.executionRecords,
+            historicalChildRecords: children ?? source.historicalChildRecords, legacyPayload: source.legacyPayload)
+    }
+
+    @Test func migrationRetryRejectsByteDistinctUnicodeAcrossEveryNestedContentKind() async throws {
+        let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
+        let f = try fixture(path), id = UUID(), date = Date(timeIntervalSince1970: 1_700_000_000)
+        let composed = "é", decomposed = "e\u{301}", messageID = UUID(), runID = UUID()
+        #expect(composed == decomposed && Data(composed.utf8) != Data(decomposed.utf8))
+        let profile = HanlinAgentProfile(name: composed, model: .init(provider: "fixture", modelID: "model"))
+        let lineage = HanlinAgentRunLineage(parentSessionID: UUID(), parentRunID: runID,
+            delegationID: UUID(), role: composed, ancestorAgentIDs: [profile.id])
+        let entry = HanlinTranscriptEntry(runID: runID, step: 0, sequence: 0, timestamp: date, payload: .text(composed))
+        var workflow = HanlinAgentWorkflowRun(id: id,
+            definition: .init(title: composed), profile: profile,
+            parentSession: .init(conversationID: id, context: f.store.context), parentRunID: runID,
+            inputs: .object([:]))
+        workflow.createdAt = date; workflow.updatedAt = date
+        let record = HanlinConversationRecord(namespace: f.namespace, conversationID: id, revision: 7,
+            model: .init(provider: "fixture", modelID: "model"), draft: composed, entries: [entry],
+            agentProfileSnapshots: [profile.id: profile], agentRunLineage: [runID: lineage], workflowRun: workflow)
+        func originalMessage(text: String? = nil, reasoning: String? = nil,
+                             citationTitle: String? = nil, citationReference: String? = nil) -> HanlinSharedConversationMessage {
+            .init(id: messageID, namespace: f.namespace, role: .assistant, createdAt: date,
+                text: text ?? composed, reasoning: reasoning ?? composed,
+                citations: [.init(title: citationTitle ?? composed, reference: citationReference ?? composed)],
+                legacyPayload: Data([0, 255, 19]), legacyMediaType: "application/x-original")
+        }
+        func originalRecord(draft: String? = nil, entry: HanlinTranscriptEntry? = nil,
+                            changedProfile: HanlinAgentProfile? = nil, changedLineage: HanlinAgentRunLineage? = nil,
+                            changedWorkflow: HanlinAgentWorkflowRun? = nil) -> HanlinConversationRecord {
+            .init(formatVersion: record.formatVersion, namespace: record.namespace, conversationID: record.conversationID,
+                revision: record.revision, model: record.model, draft: draft ?? record.draft, entries: entry.map { [$0] } ?? record.entries,
+                agentProfileSnapshots: [profile.id: changedProfile ?? profile],
+                agentRunLineage: [runID: changedLineage ?? lineage], workflowRun: changedWorkflow ?? workflow)
+        }
+        let source = HanlinSharedConversationMigration(migrationID: "byte-exact-retry",
+            sourceFingerprint: fingerprint("same-caller-supplied-fingerprint"), conversationID: id,
+            origin: f.namespace, title: composed, createdAt: date, updatedAt: date,
+            messages: [originalMessage()], executionRecords: [record], legacyPayload: Data([0, 254, 7]))
+        let receipt = try await f.store.migrate(source)
+        let checkpoint = try #require(await f.store.migrationCheckpoint(source.migrationID))
+        var changedProfile = profile; changedProfile.name = decomposed
+        let changedLineage = HanlinAgentRunLineage(parentSessionID: lineage.parentSessionID,
+            parentRunID: lineage.parentRunID, delegationID: lineage.delegationID, role: decomposed,
+            ancestorAgentIDs: lineage.ancestorAgentIDs, team: lineage.team)
+        var changedWorkflow = workflow; changedWorkflow.definition.title = decomposed
+        let changedEntry = HanlinTranscriptEntry(runID: runID, step: 0, sequence: 0,
+            timestamp: date, payload: .text(decomposed))
+        let variants = [
+            replacingMigration(source, title: decomposed),
+            replacingMigration(source, messages: [originalMessage(text: decomposed)]),
+            replacingMigration(source, messages: [originalMessage(reasoning: decomposed)]),
+            replacingMigration(source, messages: [originalMessage(citationTitle: decomposed)]),
+            replacingMigration(source, messages: [originalMessage(citationReference: decomposed)]),
+            replacingMigration(source, records: [originalRecord(draft: decomposed)]),
+            replacingMigration(source, records: [originalRecord(entry: changedEntry)]),
+            replacingMigration(source, records: [originalRecord(changedProfile: changedProfile)]),
+            replacingMigration(source, records: [originalRecord(changedLineage: changedLineage)]),
+            replacingMigration(source, records: [originalRecord(changedWorkflow: changedWorkflow)])
+        ]
+        for changed in variants {
+            #expect(changed.sourceFingerprint == source.sourceFingerprint)
+            await expectError(.idempotencyConflict) { _ = try await f.store.migrate(changed) }
+        }
+        #expect(try await f.store.migrate(source) == receipt)
+        #expect(try await f.store.migrationCheckpoint(source.migrationID) == checkpoint)
+        let stored = try await f.store.messages(id, after: nil, limit: 10)
+        #expect(stored.messages.first.map { Data($0.text.utf8) } == Data(composed.utf8))
+    }
+
+    @Test func migrationRetrySortsOnlyUUIDMapsAndKeepsOrderedHistory() async throws {
+        let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
+        let f = try fixture(path), id = UUID(), date = Date(timeIntervalSince1970: 1_700_000_000), runID = UUID()
+        let profiles = (0..<8).map { HanlinAgentProfile(name: "Profile \($0)",
+            model: .init(provider: "fixture", modelID: "model")) }
+        var forward: [UUID: HanlinAgentProfile] = [:], backward: [UUID: HanlinAgentProfile] = [:]
+        var lineageForward: [UUID: HanlinAgentRunLineage] = [:], lineageBackward: [UUID: HanlinAgentRunLineage] = [:]
+        for profile in profiles {
+            forward[profile.id] = profile
+            lineageForward[profile.id] = .init(parentSessionID: UUID(), parentRunID: runID,
+                delegationID: UUID(), role: profile.name, ancestorAgentIDs: [profile.id])
+        }
+        for profile in profiles.reversed() {
+            backward[profile.id] = profile; lineageBackward[profile.id] = lineageForward[profile.id]
+        }
+        let entries = [
+            HanlinTranscriptEntry(runID: runID, step: 0, sequence: 0, timestamp: date, payload: .text("first")),
+            HanlinTranscriptEntry(runID: runID, step: 0, sequence: 1, timestamp: date, payload: .text("second"))
+        ]
+        let record = HanlinConversationRecord(namespace: f.namespace, conversationID: id, revision: 2, entries: entries,
+            agentProfileSnapshots: forward, agentRunLineage: lineageForward)
+        let reorderedMaps = HanlinConversationRecord(namespace: f.namespace, conversationID: id, revision: 2, entries: entries,
+            agentProfileSnapshots: backward, agentRunLineage: lineageBackward)
+        let children = try (0..<2).map { index -> HanlinConversationRecord in
+            let namespace = try HanlinConversationNamespace(app: f.namespace.app, account: f.namespace.account,
+                workspace: f.namespace.workspace, space: "historical-child-\(index)")
+            return .init(namespace: namespace, conversationID: UUID(), revision: 0)
+        }
+        let source = HanlinSharedConversationMigration(migrationID: "unordered-maps-only",
+            sourceFingerprint: fingerprint("same-original-source"), conversationID: id, origin: f.namespace,
+            title: "", createdAt: date, updatedAt: date, messages: [message(f.namespace, text: "first"), message(f.namespace, text: "second")],
+            executionRecords: [record], historicalChildRecords: children)
+        let receipt = try await f.store.migrate(source)
+        let checkpoint = try #require(await f.store.migrationCheckpoint(source.migrationID))
+        #expect(try await f.store.migrate(replacingMigration(source, records: [reorderedMaps])) == receipt)
+        #expect(try await f.store.migrationCheckpoint(source.migrationID) == checkpoint)
+        let reversedEntries = HanlinConversationRecord(namespace: f.namespace, conversationID: id, revision: 2,
+            entries: Array(entries.reversed()), agentProfileSnapshots: forward, agentRunLineage: lineageForward)
+        for changed in [
+            replacingMigration(source, messages: Array(source.messages.reversed())),
+            replacingMigration(source, records: [reversedEntries]),
+            replacingMigration(source, children: Array(children.reversed()))
+        ] {
+            await expectError(.idempotencyConflict) { _ = try await f.store.migrate(changed) }
+        }
+        #expect(try await f.store.migrationReceipt(source.migrationID) == receipt)
+    }
+
+    @Test func immutableExecutionPrefixRejectsCanonicalEquivalentTextRewrite() async throws {
+        let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
+        let f = try fixture(path), id = UUID(), runID = UUID(), date = Date(timeIntervalSince1970: 1_700_000_000)
+        _ = try await f.store.createConversation(id: id, title: "", createdAt: date)
+        let originalEntry = HanlinTranscriptEntry(runID: runID, step: 0, sequence: 0, timestamp: date, payload: .text("é"))
+        let original = HanlinConversationRecord(namespace: f.namespace, conversationID: id, revision: 0, entries: [originalEntry])
+        try await f.store.saveExecutionRecord(original, replacing: nil)
+        let rewrittenEntry = HanlinTranscriptEntry(runID: runID, step: 0, sequence: 0,
+            timestamp: date, payload: .text("e\u{301}"))
+        let rewritten = HanlinConversationRecord(namespace: f.namespace, conversationID: id, revision: 1, entries: [rewrittenEntry])
+        await expectError(.invalidRecord) { try await f.store.saveExecutionRecord(rewritten, replacing: 0) }
+        let stored = try #require(await f.store.loadExecutionRecord(id))
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+        #expect(try encoder.encode(stored.entries) == encoder.encode(original.entries))
+        let next = HanlinTranscriptEntry(runID: runID, step: 0, sequence: 1, timestamp: date, payload: .text("continued"))
+        let appended = HanlinConversationRecord(namespace: f.namespace, conversationID: id, revision: 1,
+            entries: [originalEntry, next])
+        try await f.store.saveExecutionRecord(appended, replacing: 0)
+        #expect(try await f.store.loadExecutionRecord(id) == appended)
+    }
+
 }
