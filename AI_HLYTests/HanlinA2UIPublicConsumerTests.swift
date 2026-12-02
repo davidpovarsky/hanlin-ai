@@ -1,6 +1,7 @@
 #if HANLIN_A2UI_POC
 import AI_Hanlin
 import A2UICore
+import A2UISwiftUI
 import AISDKProvider
 import BasicCatalogSwiftUI
 import Foundation
@@ -10,8 +11,71 @@ import HanlinChatCore
 import HanlinHostContracts
 import HanlinPersistenceAdapters
 import HanlinPlatformContracts
+import HanlinPresentationKit
 import Observation
+import SwiftUI
 import Testing
+
+/// Literal test data and an original ComponentImplementation, not an alternate processor or form
+/// store. The public-consumer tests feed these same frames through their existing engine fixture.
+@MainActor
+enum A2UICatalogConfigurationFixture {
+    static let reference = PresentationReference("test.host-fields", version: 1)
+    static let catalogID = "https://example.test/a2ui/host-fields/v1"
+    static let componentName = "HostCatalogField"
+    static let surfaceID = "host-form"
+
+    static func component(
+        named name: String = componentName,
+        onBuild: @escaping @MainActor (Node) -> Void = { _ in }
+    ) throws -> ComponentImplementation {
+        let quotedName = String(decoding: try JSONEncoder().encode(name), as: UTF8.self)
+        let api = AnyComponentAPI(name: name, schema: try .init(instance: """
+        {
+          "type":"object",
+          "properties":{
+            "id":{"type":"string","maxLength":128},
+            "component":{"const":\(quotedName)},
+            "label":{"type":"string"},
+            "value":{"anyOf":[
+              {"type":"string"},
+              {"type":"object","properties":{"@path":{"type":"string"}},
+               "required":["@path"],"additionalProperties":false}
+            ]}
+          },
+          "required":["component","label","value"],
+          "additionalProperties":false
+        }
+        """))
+        return ComponentImplementation(api: api) { node in
+            onBuild(node)
+            return A2UITextField(node: node)
+        }
+    }
+
+    static func configuration(
+        onBuild: @escaping @MainActor (Node) -> Void = { _ in }
+    ) throws -> HanlinA2UICatalogConfiguration {
+        let implementation = try component(onBuild: onBuild)
+        let installed = try HanlinA2UICatalogExtension(
+            reference: reference, catalogID: catalogID, components: [implementation]
+        )
+        return try HanlinA2UICatalogConfiguration(extensions: [installed])
+    }
+
+    static let frames = [
+        #"{"version":"1.0","createSurface":{"surfaceId":"host-form","catalogId":"https://example.test/a2ui/host-fields/v1"}}"#,
+        #"{"version":"1.0","updateDataModel":{"surfaceId":"host-form","path":"/","value":{"name":"Initial"}}}"#,
+        #"{"version":"1.0","updateComponents":{"surfaceId":"host-form","components":[{"id":"root","component":"HostCatalogField","label":"Host field","value":{"@path":"/name"}}]}}"#
+    ]
+
+    static func parts(message: UUID = UUID(), part: UUID = UUID()) throws -> [HanlinChatStructuredPart] {
+        try frames.enumerated().map { index, json in
+            try .init(messageID: message, partID: part, sequence: UInt64(index),
+                      payload: .a2uiMessage(protocolVersion: "1.0", json: Data(json.utf8)))
+        }
+    }
+}
 
 // This file deliberately uses normal imports and qualified public facade/projection
 // types. It can be compiled as a consumer without @testable access to AI_Hanlin.
