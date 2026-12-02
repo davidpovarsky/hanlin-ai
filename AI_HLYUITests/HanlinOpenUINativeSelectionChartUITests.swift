@@ -92,6 +92,7 @@ final class HanlinOpenUINativeSelectionChartUITests: XCTestCase {
         XCTAssertFalse(locked.isEnabled, "An original disabled item must remain disabled.")
         XCTAssertGreaterThanOrEqual(red.frame.height, 44)
         XCTAssertFalse(item("hanlin-openui-unsupported-component").exists)
+        assertPreviewDraftRemainsAbsent(message: "Mounting the original preview must not create a draft.")
 
         // Deliver actual rapid native events through two original buttons,
         // without per-event waits or direct calls to a view/helper/bridge.
@@ -102,14 +103,12 @@ final class HanlinOpenUINativeSelectionChartUITests: XCTestCase {
         red.doubleTap()
         assertValue(red, equals: language.selected)
         assertValue(blue, equals: language.unselected)
-        assertRemainsValue(previewDraft(), equals: "",
-                           message: "Rapid selection changes must not invoke the draft action.")
+        assertPreviewDraftRemainsAbsent(message: "Rapid selection changes must not invoke the draft action.")
 
         let submit = app.buttons["Use native choices"].firstMatch
         reveal(submit, in: "hanlin-agent-home-preview-screen")
         tap(submit)
-        assertRemainsValue(previewDraft(), equals: "",
-                           message: "Original required OptionCards must reject the empty form.")
+        assertPreviewDraftRemainsAbsent(message: "Original required OptionCards must reject the empty form.")
 
         reveal(blue, in: "hanlin-agent-home-preview-screen")
         tap(blue)
@@ -133,8 +132,7 @@ final class HanlinOpenUINativeSelectionChartUITests: XCTestCase {
         assertValue(defaultFirst, equals: language.selected)
         reveal(submit, in: "hanlin-agent-home-preview-screen")
         tap(submit)
-        assertRemainsValue(previewDraft(), equals: "",
-                           message: "A cleared required single selection must still block the action.")
+        assertPreviewDraftRemainsAbsent(message: "A cleared required single selection must still block the action.")
         reveal(second, in: "hanlin-agent-home-preview-screen")
         tap(second)
         reveal(submit, in: "hanlin-agent-home-preview-screen")
@@ -244,11 +242,24 @@ final class HanlinOpenUINativeSelectionChartUITests: XCTestCase {
         return textView.exists ? textView : textField
     }
 
-    private func assertRemainsValue(_ field: XCUIElement, equals expected: String, message: String) {
-        assertValue(field, equals: expected)
-        let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value != %@", expected), object: field)
+    private func assertPreviewDraftRemainsAbsent(message: String,
+                                                file: StaticString = #filePath, line: UInt = #line) {
+        // The original editor mounts this field only for a nonempty draft.
+        // Require the real preview to stay mounted so a missing screen cannot
+        // satisfy this negative assertion. A later valid action must create the
+        // same identified field with the exact marker, using previewDraft().
+        let screen = item("hanlin-agent-home-preview-screen")
+        let home = item("hanlin-agent-home")
+        let draft = item("hanlin-agent-home-preview-draft")
+        XCTAssertTrue(screen.exists, "The original preview must be mounted.", file: file, line: line)
+        XCTAssertTrue(home.exists, "The original Home must be mounted.", file: file, line: line)
+        XCTAssertFalse(draft.exists, message, file: file, line: line)
+        let changed = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            draft.exists || !screen.exists || !home.exists
+        }, object: app)
         changed.isInverted = true
-        XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 1), .completed, message)
+        XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 1), .completed,
+                       message, file: file, line: line)
     }
 
     private func waitForLandscape() -> Bool {
