@@ -61,9 +61,10 @@ public struct HanlinMessageImageAttachments: View {
                     }
                 }
                 .frame(
-                    width: CGFloat(min(Double(images.count), 2.5) * 126 - 6),
-                    height: 120
+                    idealWidth: CGFloat(min(Double(images.count), 2.5) * 126 - 6),
+                    maxWidth: CGFloat(min(Double(images.count), 2.5) * 126 - 6)
                 )
+                .frame(height: 120)
                 .cornerRadius(14)
             }
         }
@@ -91,9 +92,10 @@ public struct HanlinMessageImageAttachments: View {
                     }
                 }
                 .frame(
-                    width: CGFloat(min(Double(images.count), 2.5) * 206 - 6),
-                    height: 200
+                    idealWidth: CGFloat(min(Double(images.count), 2.5) * 206 - 6),
+                    maxWidth: CGFloat(min(Double(images.count), 2.5) * 206 - 6)
                 )
+                .frame(height: 200)
                 .cornerRadius(14)
             }
         }
