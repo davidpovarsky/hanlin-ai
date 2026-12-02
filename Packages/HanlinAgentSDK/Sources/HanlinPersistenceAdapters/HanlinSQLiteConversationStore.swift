@@ -161,7 +161,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
             try database.transaction(write: true) {
                 if try replay(id, operationID: operationID, fingerprint: fingerprint) { return try requireSummary(id) }
                 let old = try requireSummary(id, revision: revision)
-                guard messages.allSatisfy({ $0.matchesHost(context.namespace) }) else { throw HanlinHostError.invalidContext }
+                guard messages.allSatisfy({ $0.namespace == context.namespace }) else { throw HanlinHostError.invalidContext }
                 let member = old.memberships.first { $0.matchesHost(context.namespace) }
                 guard member?.state != .revoked else { throw HanlinHostError.denied }
                 if member?.isActive != true {
