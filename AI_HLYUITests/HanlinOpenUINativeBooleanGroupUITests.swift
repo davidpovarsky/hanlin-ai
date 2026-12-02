@@ -1,3 +1,4 @@
+import Foundation
 import UIKit
 import XCTest
 
@@ -39,13 +40,17 @@ final class HanlinOpenUINativeBooleanGroupUITests: XCTestCase {
                 XCUIDevice.shared.orientation = orientation
             }
         }
-        for category in [UIContentSizeCategory.large, .accessibilityExtraExtraExtraLarge] {
+        for (category, swiftUICategory) in [
+            (UIContentSizeCategory.large, "large"),
+            (.accessibilityExtraExtraExtraLarge, "accessibility5")
+        ] {
             app.terminate()
-            try exerciseSize(language: language, category: category)
+            try exerciseSize(language: language, category: category, swiftUICategory: swiftUICategory)
         }
     }
 
-    private func exerciseSize(language: Language, category: UIContentSizeCategory) throws {
+    private func exerciseSize(language: Language, category: UIContentSizeCategory,
+                              swiftUICategory: String) throws {
         XCUIDevice.shared.orientation = .portrait
         let fixtureID = UUID()
         let marker = "NATIVE_BOOLEANS_" + String(fixtureID.uuidString.prefix(8))
@@ -85,6 +90,8 @@ final class HanlinOpenUINativeBooleanGroupUITests: XCTestCase {
         editor.typeText(source)
         assertValue(editor, equals: source)
         openPreview(language: language)
+        try assertObservedDynamicType(category, swiftUICategory: swiftUICategory, isLandscape: false,
+                                      name: language.code + "-" + swiftUICategory + "-native-boolean-mounted")
 
         for (type, nodeID, description) in [
             ("CheckBoxGroup", checkGroupID, "Checkbox first description"),
@@ -163,6 +170,8 @@ final class HanlinOpenUINativeBooleanGroupUITests: XCTestCase {
         reveal(emptyName, in: "hanlin-agent-home-preview-screen")
         assertValue(emptyName, equals: "0")
         assertValue(previewDraft(), equals: expected)
+        try assertObservedDynamicType(category, swiftUICategory: swiftUICategory, isLandscape: true,
+                                      name: language.code + "-" + swiftUICategory + "-native-boolean-landscape")
         screenshot(language.code + "-" + category.rawValue + "-native-boolean-landscape")
         XCUIDevice.shared.orientation = .portrait
         XCTAssertTrue(waitForPortrait())
@@ -182,6 +191,8 @@ final class HanlinOpenUINativeBooleanGroupUITests: XCTestCase {
         reveal(emptyName, in: "hanlin-agent-home-preview-screen")
         assertValue(emptyName, equals: "1")
         assertValue(previewDraft(), equals: expected + " טיוטה")
+        try assertObservedDynamicType(category, swiftUICategory: swiftUICategory, isLandscape: false,
+                                      name: language.code + "-" + swiftUICategory + "-native-boolean-reopened")
         screenshot(language.code + "-" + category.rawValue + "-native-boolean-reopened-defaults")
         leavePreview(language: language)
         tap(item("hanlin-agent-configuration-done"))
@@ -198,6 +209,7 @@ final class HanlinOpenUINativeBooleanGroupUITests: XCTestCase {
                                "-UIPreferredContentSizeCategoryName", category.rawValue]
         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
         app.launchEnvironment["HANLIN_AGENT_PRESENTATION_PREVIEW_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_DYNAMIC_TYPE_ACCEPTANCE_PROBE"] = "1"
         app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = fixtureID.uuidString
         app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "0"
         app.launchEnvironment["HANLIN_AGENT_SKILLS_EMBEDDED_ACCEPTANCE"] = "0"
@@ -220,6 +232,85 @@ final class HanlinOpenUINativeBooleanGroupUITests: XCTestCase {
         XCTAssertEqual(back.count, 1)
         tap(back.firstMatch)
         XCTAssertTrue(item("hanlin-agent-home-preview-screen").waitForNonExistence(timeout: 10))
+    }
+
+    private struct DynamicTypeReadback: Decodable {
+        let schema: Int
+        let status: String
+        let swiftUICategory: String
+        let windowCategory: String
+        let windowFrame: DynamicTypeWindowFrame
+    }
+
+    private struct DynamicTypeWindowFrame: Decodable {
+        let x: Double
+        let y: Double
+        let width: Double
+        let height: Double
+
+        var rect: CGRect { CGRect(x: x, y: y, width: width, height: height) }
+        var isValid: Bool {
+            [x, y, width, height].allSatisfy(\.isFinite) && width > 0 && height > 0
+        }
+    }
+
+    private func assertObservedDynamicType(
+        _ category: UIContentSizeCategory, swiftUICategory: String,
+        isLandscape: Bool, name: String
+    ) throws {
+        let screen = item("hanlin-agent-home-preview-screen")
+        let home = item("hanlin-agent-home")
+        let probes = app.descendants(matching: .any).matching(identifier: "hanlin-dynamic-type-runtime")
+        var matchedRaw: String?
+        var lastRaw: String?
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            guard screen.exists, home.exists, probes.count == 1,
+                  let snapshot = try? probes.element(boundBy: 0).snapshot(),
+                  let raw = snapshot.value as? String else { return false }
+            lastRaw = raw
+            guard let runtime = try? JSONDecoder().decode(DynamicTypeReadback.self, from: Data(raw.utf8)),
+                  runtime.schema == 1, runtime.status == "ready",
+                  runtime.windowCategory == category.rawValue,
+                  runtime.swiftUICategory == swiftUICategory,
+                  runtime.windowFrame.isValid else { return false }
+            let window = runtime.windowFrame.rect
+            let preview = screen.frame
+            guard [preview.minX, preview.minY, preview.width, preview.height].allSatisfy(\.isFinite),
+                  preview.width > 0, preview.height > 0,
+                  window.insetBy(dx: -2, dy: -2).contains(preview),
+                  isLandscape ? window.width > window.height : window.height > window.width,
+                  screen.exists, home.exists else { return false }
+            // Keep the actual fresh read, never a requested-category constant
+            // or a snapshot captured before the original preview was presented.
+            matchedRaw = raw
+            return true
+        }, object: app)
+        let outcome = XCTWaiter.wait(for: [ready], timeout: 15)
+        if outcome != .completed {
+            if let lastRaw { attachDynamicTypeJSON(lastRaw, name: name + "-last-unmatched-runtime") }
+            for index in 0..<min(probes.count, 4) {
+                if let snapshot = try? probes.element(boundBy: index).snapshot(),
+                   let raw = snapshot.value as? String {
+                    attachDynamicTypeJSON(raw, name: name + "-unmatched-probe-\(index)")
+                }
+            }
+            let hierarchy = XCTAttachment(string: app.debugDescription)
+            hierarchy.name = name + "-missing-or-unmatched-runtime-hierarchy"
+            hierarchy.lifetime = .keepAlways
+            add(hierarchy)
+        }
+        XCTAssertEqual(outcome, .completed,
+                       "The mounted preview requires one actual probe with matching window and SwiftUI categories; launch arguments alone are not evidence.")
+        let raw = try XCTUnwrap(matchedRaw,
+                               "Missing, ambiguous, unmounted or mismatched Dynamic Type readback must fail.")
+        attachDynamicTypeJSON(raw, name: name + "-runtime")
+    }
+
+    private func attachDynamicTypeJSON(_ raw: String, name: String) {
+        let attachment = XCTAttachment(string: raw)
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 
     private func assertNoPreviewDraft() {
