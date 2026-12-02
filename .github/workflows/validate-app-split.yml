@@ -3,6 +3,16 @@ name: Validate standalone MiniApps target
 on:
   workflow_call:
     inputs:
+      metadata_resource_requalification_v1:
+        description: Explicit versioned SDK06 metadata qualification and original paired3 route
+        type: boolean
+        default: false
+        required: false
+      metadata_resource_control_sha:
+        description: Exact admitted later control SHA; immutable payload remains d16
+        type: string
+        default: ''
+        required: false
       prepare_miniapps_registration:
         description: Register the original MiniApps bundle using the existing Apple account and read back declared capabilities
         type: boolean
@@ -58,6 +68,16 @@ on:
         default: cross_product
   workflow_dispatch:
     inputs:
+      metadata_resource_requalification_v1:
+        description: Explicit versioned SDK06 metadata qualification and original paired3 route
+        type: boolean
+        default: false
+        required: false
+      metadata_resource_control_sha:
+        description: Exact admitted later control SHA; immutable payload remains d16
+        type: string
+        default: ''
+        required: false
       prepare_miniapps_registration:
         description: Register the original MiniApps bundle using the existing Apple account and read back declared capabilities
         type: boolean
@@ -129,7 +149,7 @@ permissions:
 
 jobs:
   register-original-product:
-    if: ${{ inputs.prepare_miniapps_registration }}
+    if: ${{ inputs.prepare_miniapps_registration && !inputs.metadata_resource_requalification_v1 }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -155,7 +175,7 @@ jobs:
           retention-days: 14
 
   release-resource-audit:
-    if: ${{ inputs.audit_release_resources && !inputs.prepare_miniapps_registration }}
+    if: ${{ inputs.audit_release_resources && !inputs.prepare_miniapps_registration && !inputs.metadata_resource_requalification_v1 }}
     runs-on: xcode-27
     timeout-minutes: 10
     steps:
@@ -192,7 +212,7 @@ jobs:
 
   miniapp-contracts:
     name: Verify MiniApp import contracts
-    if: ${{ !inputs.audit_release_resources && !inputs.prepare_miniapps_registration && inputs.paired_product_acceptance && inputs.paired_test_scope == 'miniapp_contracts' }}
+    if: ${{ !inputs.audit_release_resources && !inputs.prepare_miniapps_registration && inputs.paired_product_acceptance && inputs.paired_test_scope == 'miniapp_contracts' && !inputs.metadata_resource_requalification_v1 }}
     uses: ./.github/workflows/validate-scripting-runtime.yml
     with:
       runtime_job_foundation_only: false
@@ -202,7 +222,7 @@ jobs:
 
   miniapp-lifecycle:
     name: Verify MiniApp store lifecycle
-    if: ${{ !inputs.audit_release_resources && !inputs.prepare_miniapps_registration && inputs.paired_product_acceptance && inputs.paired_test_scope == 'miniapp_lifecycle' }}
+    if: ${{ !inputs.audit_release_resources && !inputs.prepare_miniapps_registration && inputs.paired_product_acceptance && inputs.paired_test_scope == 'miniapp_lifecycle' && !inputs.metadata_resource_requalification_v1 }}
     uses: ./.github/workflows/validate-scripting-runtime.yml
     with:
       runtime_job_foundation_only: false
@@ -212,7 +232,7 @@ jobs:
 
   miniapp-scriptwidget:
     name: Verify original ScriptWidget adapter semantics
-    if: ${{ !inputs.audit_release_resources && !inputs.prepare_miniapps_registration && inputs.paired_product_acceptance && inputs.paired_test_scope == 'miniapp_scriptwidget' }}
+    if: ${{ !inputs.audit_release_resources && !inputs.prepare_miniapps_registration && inputs.paired_product_acceptance && inputs.paired_test_scope == 'miniapp_scriptwidget' && !inputs.metadata_resource_requalification_v1 }}
     uses: ./.github/workflows/validate-scripting-runtime.yml
     with:
       runtime_job_foundation_only: false
@@ -221,7 +241,7 @@ jobs:
     secrets: inherit
 
   miniapps:
-    if: ${{ !inputs.audit_release_resources && !inputs.prepare_miniapps_registration && inputs.paired_test_scope != 'query_isolation_cross_product' && inputs.paired_test_scope != 'sdk_mini_composition_cross_product' && !(inputs.paired_product_acceptance && (inputs.paired_test_scope == 'miniapp_contracts' || inputs.paired_test_scope == 'miniapp_lifecycle' || inputs.paired_test_scope == 'miniapp_scriptwidget')) }}
+    if: ${{ !inputs.audit_release_resources && !inputs.prepare_miniapps_registration && inputs.paired_test_scope != 'query_isolation_cross_product' && inputs.paired_test_scope != 'sdk_mini_composition_cross_product' && !(inputs.paired_product_acceptance && (inputs.paired_test_scope == 'miniapp_contracts' || inputs.paired_test_scope == 'miniapp_lifecycle' || inputs.paired_test_scope == 'miniapp_scriptwidget')) && !inputs.metadata_resource_requalification_v1 }}
     runs-on: xcode-27
     # Paired: observed ~23 min prep + 60/30 min builds + 20/35 min tests + 6 min generator;
     # the remaining 36 min cover simulator setup, metadata and evidence/cache uploads.
@@ -819,7 +839,7 @@ jobs:
 
   query-isolation:
     name: Query isolation and original paired3
-    if: ${{ inputs.paired_product_acceptance && inputs.paired_test_scope == 'query_isolation_cross_product' && !inputs.prepare_miniapps_registration && !inputs.audit_release_resources && !inputs.signing_preflight_only && !inputs.signed_release_archives && !inputs.unsigned_release_archives }}
+    if: ${{ inputs.paired_product_acceptance && inputs.paired_test_scope == 'query_isolation_cross_product' && !inputs.prepare_miniapps_registration && !inputs.audit_release_resources && !inputs.signing_preflight_only && !inputs.signed_release_archives && !inputs.unsigned_release_archives && !inputs.metadata_resource_requalification_v1 }}
     runs-on: xcode-27
     timeout-minutes: 210
     permissions:
@@ -1058,7 +1078,7 @@ jobs:
 
   sdk-mini-composition:
     name: Completed original Host, qualified five and genuine companion export
-    if: ${{ inputs.paired_product_acceptance && inputs.paired_test_scope == 'sdk_mini_composition_cross_product' && !inputs.prepare_miniapps_registration && !inputs.audit_release_resources && !inputs.signing_preflight_only && !inputs.signed_release_archives && !inputs.unsigned_release_archives }}
+    if: ${{ inputs.paired_product_acceptance && inputs.paired_test_scope == 'sdk_mini_composition_cross_product' && !inputs.prepare_miniapps_registration && !inputs.audit_release_resources && !inputs.signing_preflight_only && !inputs.signed_release_archives && !inputs.unsigned_release_archives && !inputs.metadata_resource_requalification_v1 }}
     runs-on: xcode-27
     timeout-minutes: 210
     permissions:
@@ -1322,3 +1342,63 @@ jobs:
         with:
           path: build/SourcePackages
           key: ${{ steps.split-sourcepackages.outputs.cache-primary-key }}
+
+  sdk-mini-composition-metadata-v1:
+    name: Qualify immutable SDK06 metadata payload and run original paired3
+    if: ${{ inputs.metadata_resource_requalification_v1 }}
+    runs-on: xcode-27
+    timeout-minutes: 210
+    permissions:
+      actions: read
+      contents: write
+    env:
+      SPLIT_EVIDENCE: ${{ github.workspace }}/build/app-split-evidence
+      GH_TOKEN: ${{ github.token }}
+      HOST_PROOF_RUN_ID: ''
+      HOST_PROOF_MODE: host441-completed-reuse-v1
+      FOREGROUND_PROOF_RUN_ID: ''
+      PAIRED_PROOF_REUSE_REQUIRED: 'false'
+      PAIRED_TEST_SCOPE: cross_product
+      SPLIT_DERIVED_DATA: ${{ github.workspace }}/build/SDK06MetadataV1DerivedData
+      SPLIT_NATIVE_TEST_SCOPE: baseline
+      HANLIN_RUN_LONG_JOBS: '1'
+      SDK06_METADATA_RESOURCES_V1: '1'
+      SDK06_METADATA_CONTROL_SHA: ${{ inputs.metadata_resource_control_sha }}
+      SDK06_ORIGINAL_INPUTS: ${{ toJSON(inputs) }}
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - name: Start the unchanged finite original job clock
+        shell: bash
+        run: echo "COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7.0.1
+        with:
+          # The exact control -> d16 -> 5e78 -> bfdf chain; no history fallback.
+          fetch-depth: 4
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24.5.0'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12.10'
+      - name: Restore only compatible original source packages
+        continue-on-error: true
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: build/SourcePackages
+          key: ios-sourcepackages-v3-${{ runner.os }}-arm64-27B52-${{ hashFiles('AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'RuntimeDependencies.lock.json') }}
+          # No fallback to another Xcode identity; the original41/six-pin resolver
+          # joins remain mandatory. Native preparation and DerivedData are fresh.
+      - name: Execute explicit donor, original producer, qualification and consumer route
+        id: metadata-v1
+        shell: bash
+        run: python3 -B Scripts/ProductSplit/sdk_mini_composition.py metadata-resources-v1
+      - name: Upload original terminal evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: app-split-${{ github.run_id }}
+          path: |
+            build/app-split-evidence
+            build/runtime-host/host-metadata.json
+          if-no-files-found: error
+          retention-days: 14

@@ -17707,5 +17707,715 @@
       "sha256": "ee9bf340684fff239faee4802160a9d2363c699b40b5534c519d5ce9ab71ee4d",
       "gitBlob": "361b0f5caf289226248332a438096500d02d33c8"
     }
+  },
+  "metadataResourceActivationV1": {
+    "schema": "hanlin-sdk06-metadata-resources-activation-v1",
+    "status": "SOURCE_REVIEW_CANDIDATE_NO_EXECUTION",
+    "payload": {
+      "commit": "d16f72d173aad01b0ec25baa340d6edcd84e332e",
+      "tree": "5f2977243473b0254e5656cc44e912d1b3b6dc41",
+      "qualifierParent": "5e78c697d77ef5cea5104abd0dc4d46635b2adf3"
+    },
+    "control": {
+      "relationship": "exact direct child of d16; five modified control paths only",
+      "paths": [
+        ".github/workflows/validate-app-split.yml",
+        "Scripts/ProductSplit/sdk_mini_composition.py",
+        "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+        "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
+        "Scripts/Runtime/current_preparation_reuse.py"
+      ],
+      "externalIdentity": "metadata_resource_control_sha must equal actual GITHUB_SHA; no source relabeling"
+    },
+    "payloadQualificationFiles": {
+      "Scripts/ProductSplit/sdk06_metadata_resources_v1.py": {
+        "bytes": 26003,
+        "sha256": "33bc47a34806eba12ee3f87f019a8ba1a46785a317685cb835158acfb2d36671"
+      },
+      "Scripts/ProductSplit/sdk06_metadata_resources_v1.json": {
+        "bytes": 7757,
+        "sha256": "1b5604375e0a1b6065b2d6833a6bd7722ceb8a85c00b618648b88910b2dc1753"
+      },
+      "Scripts/ProductSplit/Tests/test_sdk06_metadata_resources_v1.py": {
+        "bytes": 14741,
+        "sha256": "205d3ba3a14d04d4d6ccbdd6463bc370b168e049b5cc14cc0a454bfe09374a8c"
+      }
+    },
+    "artifact": {
+      "id": 15547028031,
+      "name": "app-split-46748436404",
+      "bytes": 322409887,
+      "sha256": "ca20ad35372b3f60e37d36e2a147402daabdfbcc4c1a7ffc32a32112b45a1ab8",
+      "members": 681,
+      "decodedBytes": 416681624
+    },
+    "retainedMembers": [
+      {
+        "member": "app-split-evidence/composition-lifetime.receipt.json",
+        "bytes": 670649,
+        "sha256": "3c0ec0a87ffefc57d338e7b659db82381349e46a7f220713f44599e0ef42a01f",
+        "crc32": "05480de3"
+      },
+      {
+        "member": "app-split-evidence/composition-restore.receipt.json",
+        "bytes": 873228,
+        "sha256": "dcece33a9fc36c41be2529b2f397d480d67fe0e675bb54edb71fa3cc5eeae930",
+        "crc32": "569e348d"
+      },
+      {
+        "member": "app-split-evidence/host-refresh/native-catalog.published.original.json",
+        "bytes": 29918,
+        "sha256": "95895b3862349900ff27cfe56c60773d65168f2468a60fcdcb2a32463f619905",
+        "crc32": "bba5b49f"
+      },
+      {
+        "member": "app-split-evidence/host-sdk-producer.json",
+        "bytes": 77302,
+        "sha256": "0051837a60d8c18625e885d87644f5ba36434f09be8ec84c19d2432afd45c528",
+        "crc32": "44522132"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/artifact.original.json",
+        "bytes": 744,
+        "sha256": "5a090c198b430c5534f9daee636c50b4d52ca298c3b300163ea306ea4d614b0d",
+        "crc32": "c8a8faef"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/jobs.original.json",
+        "bytes": 11726,
+        "sha256": "7c2ced4a99c0e36ac8004985de6ef82829247b662d3665846a56ceea403247d8",
+        "crc32": "7e2d7868"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/miniapp-sdk.original.json",
+        "bytes": 5272393,
+        "sha256": "56e34517fd250045f9115aa01e21699e7e96e2a0bf08a5c171a7a64b2c43b045",
+        "crc32": "9bf39750"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/originals/app-split-evidence/composition-restore-current-original-host191.command.json",
+        "bytes": 194545,
+        "sha256": "2b19d63d2011e513f6371dee095c09117bc3b0114eb2afaa5894bf1479cc4fdd",
+        "crc32": "fd343002"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/originals/app-split-evidence/composition-restore-current-original-host191.log",
+        "bytes": 27000,
+        "sha256": "1aaad67200f382d269d2d71bf35d357d4054f5095c80019f0b9fc4cbcc13954d",
+        "crc32": "e3d831fb"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/originals/app-split-evidence/composition-restore-original-host-refreshed-complete-native-export.command.json",
+        "bytes": 1121,
+        "sha256": "5368eae10226f2ec244f61737b2b7daf82a16f493c6fbe5a822e79e304ef7659",
+        "crc32": "14993bac"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/originals/app-split-evidence/composition-restore-current-original-host191.descendants.jsonl",
+        "bytes": 118938,
+        "sha256": "26635ba30da89c77229939970051969038742007afdc084436e1d51256861d09",
+        "crc32": "f1b490c7"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/originals/app-split-evidence/composition-restore-original-host-refreshed-complete-native-export.log",
+        "bytes": 90,
+        "sha256": "d1cd3548fd2428713a2946bd5f3aec50f384effa54d39653a6038e365d1ddffe",
+        "crc32": "2c3339c6"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/originals/app-split-evidence/composition-restore.receipt.json",
+        "bytes": 332426,
+        "sha256": "746f0fe736544357fca7930e4a3d46f1fb7cdb8b8e446c87adbce3a3152b8605",
+        "crc32": "17add123"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/originals/app-split-evidence/host-test-evidence.json",
+        "bytes": 52481,
+        "sha256": "ad25349c567cb1ec5259009fb0f8e32957db81a9f81c769cd0b627f5074326b8",
+        "crc32": "37aebcbf"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/originals/app-split-evidence/host-tests-current.log",
+        "bytes": 19392,
+        "sha256": "1cf562a91670459f7660587daa4d44312434aaccf8955f9ec2dcfa016aec0382",
+        "crc32": "df075825"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/originals/app-split-evidence/miniapp-cli-relocation.log",
+        "bytes": 222,
+        "sha256": "ce7964298faf116950ad7aff07d282f73892a1bda4a9fa848a8b84fe80def4a6",
+        "crc32": "54609c45"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/originals/app-split-evidence/package-lifecycle.log",
+        "bytes": 895,
+        "sha256": "ec17105e8794631dd35d7989f2d41f214586e8c68484c4b7c40a90b4709852a3",
+        "crc32": "a7374ebd"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/originals/app-split-evidence/sdk-mini-composition-workflow-outcomes.json",
+        "bytes": 2923,
+        "sha256": "bf14227a83d22845d437af1e91c2996648a022cfbbf972c37fd667a1f5d6acd7",
+        "crc32": "ea4e7771"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/originals/runtime-host/RuntimeHostResources.zip",
+        "bytes": 81951109,
+        "sha256": "a443719925fc6089eb9b81b5d338d3d2cbb07e21b688032b41d7a1eb4a214cf7",
+        "crc32": "8fe2f00f"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/originals/runtime-host/host-metadata.json",
+        "bytes": 584,
+        "sha256": "4eecb262cfebf0b12a145139ac80b0cc3ee8e9d01daddc9bc2ad25727231bdde",
+        "crc32": "8bfea43f"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/originals/runtime-host/runtime-host.sha256",
+        "bytes": 91,
+        "sha256": "193f7b455279d4c6014378a16e71c35e5c73d36864be982bf421304aeb7b471d",
+        "crc32": "6db8d187"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/run.original.json",
+        "bytes": 13671,
+        "sha256": "ee9929068fdc8c86ed077fa5b31a96593a312dc995298d67fcc94250a5a6718d",
+        "crc32": "a55e711d"
+      },
+      {
+        "member": "app-split-evidence/host441-original-46464161362-2/transport.receipt.json",
+        "bytes": 214401,
+        "sha256": "7a477dd9d8d93fdf9f9e7608f016938d9ae7faae76c3f24e179aa0146871c404",
+        "crc32": "5e7708b2"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/Package.resolved.after-resolve.original",
+        "bytes": 1771,
+        "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+        "crc32": "dc7628ce"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/Package.resolved.before.original",
+        "bytes": 1771,
+        "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+        "crc32": "dc7628ce"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/checkout-01-origin.original.json",
+        "bytes": 3749,
+        "sha256": "baac9d6b5a9e38e9788b33bc165a1e79c71325527310326dc3bb43453c985496",
+        "crc32": "37778dcd"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/checkout-02-origin.original.json",
+        "bytes": 3780,
+        "sha256": "974c1e393c5d8947a8f3d19ba3e6a1514637088e72cea8aa204432eea58332ad",
+        "crc32": "d4e4bfb6"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/checkout-03-origin.original.json",
+        "bytes": 3907,
+        "sha256": "837b2c9a38b703262ef0d32f3940dd9814b4e072c1b7d29fbead7c46110e18bd",
+        "crc32": "41507acf"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/checkout-04-origin.original.json",
+        "bytes": 3774,
+        "sha256": "b90fa31d52b33bc1d490589caedcb34cf9ce6c65e07ef7b3acb572ee255ea4c4",
+        "crc32": "ceec06c2"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/checkout-06-origin.original.json",
+        "bytes": 3777,
+        "sha256": "c61dcfe74ff8dfab07f4cfa8d05a4835008407c8be5e7155bf375b61abf61805",
+        "crc32": "dba50f25"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/compiled-inputs.original.json",
+        "bytes": 60,
+        "sha256": "4279d82d9e6e772c066d5e579b207baf88486e9e55b7aab76f9ff11aad576654",
+        "crc32": "46ef2ed6"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/checkout-05-origin.original.json",
+        "bytes": 3861,
+        "sha256": "d48ee03612eaa3e46bda799f91f54505e8f7f6bceb432b5ad1554e97435336c7",
+        "crc32": "36207c53"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-01-clean.command.json",
+        "bytes": 850,
+        "sha256": "b9d550691722ad5315d9323a1e29c404897aab1031aa10fcbdf7339278b368d9",
+        "crc32": "6b3c09d9"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-01-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": "00000000"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-01-revision.command.json",
+        "bytes": 773,
+        "sha256": "8cf4f7f66d41250f3224431d458fe8dbb99827f92c955761b1be6f1db694bb33",
+        "crc32": "62f9c402"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-01-revision.log",
+        "bytes": 41,
+        "sha256": "94098fe59679476facf34875e5540582a31c5685612df691eb2e69f715642ba7",
+        "crc32": "905fd7dd"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-02-clean.command.json",
+        "bytes": 853,
+        "sha256": "1c95930f3375b32869fae1a7abb4432cd8eb8319d32f4d0d4dd15ad6408f796c",
+        "crc32": "fc06b69a"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-02-revision.command.json",
+        "bytes": 775,
+        "sha256": "58e09ec9917e2b770030ca5ba78d9fb4c29b599eae55745182f3c3d65f98e6c0",
+        "crc32": "4d0bb075"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-02-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": "00000000"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-02-revision.log",
+        "bytes": 41,
+        "sha256": "b83937f7c636d6b112be5835b7bed033720c19a4ced445cd5a123092e789adef",
+        "crc32": "fce80e84"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-03-clean.command.json",
+        "bytes": 864,
+        "sha256": "b0aa3d4149450a0eb4e4d26c795d6c565a6e5d0a282c30c5e686f90b20cbb288",
+        "crc32": "f3d0a812"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-03-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": "00000000"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-03-revision.command.json",
+        "bytes": 786,
+        "sha256": "e024399fabaf2c74117578477100729e33cf7d8a9328807d5c3d2626d61ea70d",
+        "crc32": "a80d218d"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-03-revision.log",
+        "bytes": 41,
+        "sha256": "ba0bc27ce6aab5fb38ab786d41f4111a5cb35e4997395ce9a78ba96b08582970",
+        "crc32": "9e4fc69e"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-04-clean.command.json",
+        "bytes": 852,
+        "sha256": "d6b0aa5cfe3eddc3ef9519d46155694601cfd65fe5d47b8673a1fd66a51cfa8c",
+        "crc32": "b7470c3f"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-04-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": "00000000"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-04-revision.command.json",
+        "bytes": 775,
+        "sha256": "01edaa91fb830f84b57f9cc671f3d42baceaeb28a36cb272d068dbfb532eca66",
+        "crc32": "916d92ec"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-04-revision.log",
+        "bytes": 41,
+        "sha256": "786842a3aaee62ed5c424ee998390befe9ead041b8dc1d8cd1c7ac63dfbaf8e9",
+        "crc32": "60238dde"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-05-clean.command.json",
+        "bytes": 860,
+        "sha256": "7afec10da68635b12815633a63066b1054763c1178803b3d496e984ba47b9936",
+        "crc32": "9f1b7c76"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-05-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": "00000000"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-05-revision.command.json",
+        "bytes": 782,
+        "sha256": "33b0ba086a73f493d190869d92779e7a905fa135ab8db3ce05b8b79de9356893",
+        "crc32": "e8b8ed00"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-05-revision.log",
+        "bytes": 41,
+        "sha256": "e4d48bdff95b926ec32413e4db790336071d2802027f30fd56fc433c4b1da53d",
+        "crc32": "3803451f"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-06-clean.command.json",
+        "bytes": 852,
+        "sha256": "965de107e0d379b2716470bea8fde7800c0fc475828fce31952f59159c257d40",
+        "crc32": "cfaec2dd"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-06-clean.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": "00000000"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-06-revision.command.json",
+        "bytes": 775,
+        "sha256": "a49ca25da201e63cd11865c22755e6b15b1c7569866671695aa77f25c6805dff",
+        "crc32": "e772816e"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-macos-version.command.json",
+        "bytes": 634,
+        "sha256": "0d1f3ca666d0fc588172caeb9fc7529988c8f189033ce008b351b22155b64e36",
+        "crc32": "adf06ebe"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-checkout-06-revision.log",
+        "bytes": 41,
+        "sha256": "8e8693c70e5a1d5d0852f235224dffb1430483d7737c5b787bda0ebe3748748d",
+        "crc32": "a40c9bc0"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-macos-version.log",
+        "bytes": 66,
+        "sha256": "4ef10a0fc370704ea84699cf3851e51488598c5f1ab35cb572eb6b96278a8e5c",
+        "crc32": "ac820be6"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-original-current-lifetime-five.command.json",
+        "bytes": 1380467,
+        "sha256": "c2e0ea313b00b5acd90209b4864a0690ad36fd9f07ab0e8ed16dc37f9b7f5227",
+        "crc32": "2b2d8d8a"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-original-current-lifetime-five.log",
+        "bytes": 36502,
+        "sha256": "29496c71622fc64bb5619fc553e3d63765eba99db61fba7e9ecb091741b4ccc7",
+        "crc32": "715e3161"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-original-six-pin-resolve.command.json",
+        "bytes": 262683,
+        "sha256": "4183004d22896d506618b54feb946ad5335f78e9f939ce9da0abbf6e407d03f6",
+        "crc32": "f25ff1c9"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-original-six-pin-resolve.log",
+        "bytes": 5091,
+        "sha256": "81cceef80369c73122cc7de5a534b4ce8ee7d8611369d4e7bbed23672f08e9ac",
+        "crc32": "4fd24e91"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-platform-tree-before.log",
+        "bytes": 57359,
+        "sha256": "0e57dd4e3ff2ef8bf302941303d09f2e8cec7231e05d93b20abbf049eeb13722",
+        "crc32": "140bd547"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-source-lineage.command.json",
+        "bytes": 715,
+        "sha256": "ea4b764470650ac8dd6970ea3a025b76c74497184a720ddcfa8093ccf9c84866",
+        "crc32": "45dd14f9"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-platform-tree-before.command.json",
+        "bytes": 726,
+        "sha256": "62b6458299e9d1ade52ce656d325028fe1faf5cf9134d25d92efea83ce529f7e",
+        "crc32": "252f13ff"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-source-lineage.log",
+        "bytes": 246,
+        "sha256": "7f152ad89ea815cb08ffc6ca8c7f98fb3561c788d1a11f6b359f8479979b5ee5",
+        "crc32": "9b344349"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-source-scope.command.json",
+        "bytes": 734,
+        "sha256": "3118c7ed32fded7624ea1e9e8f883263646c9660845780d2584842dac88d5164",
+        "crc32": "15358e20"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-source-scope.log",
+        "bytes": 336,
+        "sha256": "b78c8bf14424ace3ca468502f720f99f24a1f1d59e6ca0fe5ca6a4488356b642",
+        "crc32": "2edf3a81"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-swift-version.command.json",
+        "bytes": 652,
+        "sha256": "8d77681b1f59ca8c9ddf0faec4db26940dd6c760d3ee5db0693262dc03b67467",
+        "crc32": "6a673ab4"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-swift-version.log",
+        "bytes": 128,
+        "sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06",
+        "crc32": "37288892"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-xcode-version.command.json",
+        "bytes": 645,
+        "sha256": "a572667a8df0daeeafb3b8e92062bad08a5afabb07ff777ad2ceb239f0b6a8ed",
+        "crc32": "8e64774c"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/diagnostic-xcode-version.log",
+        "bytes": 31,
+        "sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+        "crc32": "ff4998b5"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/receipt.original.json",
+        "bytes": 1883336,
+        "sha256": "d9d6f453e07e54be8a22a1e5421719fce4e450ca1215ea62aba0aca1f090ad60",
+        "crc32": "08e3dfb8"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/resolve-descendants.original.jsonl",
+        "bytes": 176241,
+        "sha256": "94178f646eadec461c6b0cb0badc2b843c1f1cafc4c3b845a4d42ed0a73cae97",
+        "crc32": "5d5c2d85"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/six-checkouts.original.json",
+        "bytes": 8890,
+        "sha256": "8e64fc8548a87174bc6396a6273f9d5372565aaa478dd56c32e9a8fadc40e006",
+        "crc32": "3520f728"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/source-after-test.original.json",
+        "bytes": 121284,
+        "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+        "crc32": "65b86773"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/source-before-test.original.json",
+        "bytes": 121284,
+        "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+        "crc32": "65b86773"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/source-before.original.json",
+        "bytes": 121284,
+        "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+        "crc32": "65b86773"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/source-restored.original.json",
+        "bytes": 121284,
+        "sha256": "be2ea4935c4a3ff35e4882848504056cd54e18d0cfe97d8385866ccc64f723bc",
+        "crc32": "65b86773"
+      },
+      {
+        "member": "app-split-evidence/unmodified-five-originals/test-descendants.original.jsonl",
+        "bytes": 873307,
+        "sha256": "8df9c5465f1227f9cb55976ea30ef1bcb71d19ffd849333ec89b4fbdde0585db",
+        "crc32": "4fd03d28"
+      },
+      {
+        "member": "runtime-host/RuntimeHostResources.zip",
+        "bytes": 81951109,
+        "sha256": "a443719925fc6089eb9b81b5d338d3d2cbb07e21b688032b41d7a1eb4a214cf7",
+        "crc32": "8fe2f00f"
+      },
+      {
+        "member": "runtime-host/host-metadata.json",
+        "bytes": 584,
+        "sha256": "4eecb262cfebf0b12a145139ac80b0cc3ee8e9d01daddc9bc2ad25727231bdde",
+        "crc32": "8bfea43f"
+      }
+    ],
+    "retainedDecodedBytes": 177027960,
+    "signedTargets": [
+      "ExpoAsset",
+      "ExpoBrownfield",
+      "ExpoModulesCore",
+      "ExpoModulesJSI",
+      "ExpoModulesWorklets",
+      "ExpoUI",
+      "React",
+      "ReactNativeDependencies",
+      "ReactNativeHeaders",
+      "hermesvm"
+    ],
+    "limits": {
+      "directOwnerCap": 80,
+      "activeSeconds": 12480,
+      "jobMinutes": 210,
+      "cumulativeDescendants": 2048,
+      "unclosedDescendants": 512,
+      "logCapBytes": 134217728,
+      "admissionBytes": 35582036122,
+      "liveFloorBytes": 1073741824,
+      "transportSeconds": 600,
+      "pairedSeconds": 9000,
+      "qualificationGitCommands": 6,
+      "hostAdmissionChildCommands": 11,
+      "companionIdentityGitCommands": 1
+    },
+    "commandAccounting": {
+      "maximumDirectOwnerCalls": 62,
+      "additionalQualifiedGuardChildren": 18,
+      "maximumAccountedCalls": 80,
+      "groups": [
+        {
+          "role": "controlIdentityDeltaAndClean",
+          "maximumCalls": 3
+        },
+        {
+          "role": "initialCompleteSourceCensus",
+          "maximumCalls": 1
+        },
+        {
+          "role": "threeIsolatedWorktrees",
+          "maximumCalls": 3
+        },
+        {
+          "role": "bfdfRunJobArtifactMetadata",
+          "maximumCalls": 3
+        },
+        {
+          "role": "wholeOriginalArtifact",
+          "maximumCalls": 1
+        },
+        {
+          "role": "originalHostAdmission",
+          "maximumCalls": 1
+        },
+        {
+          "role": "originalSwiftVersion",
+          "maximumCalls": 1
+        },
+        {
+          "role": "fullOriginalReleaseMetadata",
+          "maximumCalls": 1
+        },
+        {
+          "role": "twentyOriginalNativeAssets",
+          "maximumCalls": 20
+        },
+        {
+          "role": "donorTrackedPreflight",
+          "maximumCalls": 1
+        },
+        {
+          "role": "originalDonorFullInstall",
+          "maximumCalls": 1
+        },
+        {
+          "role": "preparedTrackedPreflight",
+          "maximumCalls": 1
+        },
+        {
+          "role": "originalPinnedNpmTooling",
+          "maximumCalls": 1
+        },
+        {
+          "role": "originalNativeScriptPreparer",
+          "maximumCalls": 1
+        },
+        {
+          "role": "originalFullTwentyExport",
+          "maximumCalls": 1
+        },
+        {
+          "role": "originalFullTwentyVerify",
+          "maximumCalls": 1
+        },
+        {
+          "role": "immutableD16Qualifier",
+          "maximumCalls": 1
+        },
+        {
+          "role": "originalImmutablePublication",
+          "maximumCalls": 1
+        },
+        {
+          "role": "consumerTrackedPreflight",
+          "maximumCalls": 1
+        },
+        {
+          "role": "originalConsumerFullInstall",
+          "maximumCalls": 1
+        },
+        {
+          "role": "originalConsumerSourceVerify",
+          "maximumCalls": 1
+        },
+        {
+          "role": "originalTenSignatures",
+          "maximumCalls": 10
+        },
+        {
+          "role": "originalWidgetFixtures",
+          "maximumCalls": 1
+        },
+        {
+          "role": "originalFortyOnePinResolver",
+          "maximumCalls": 1
+        },
+        {
+          "role": "beforePairedCompleteSourceCensus",
+          "maximumCalls": 1
+        },
+        {
+          "role": "originalPairedThree",
+          "maximumCalls": 1
+        },
+        {
+          "role": "afterPairedCompleteSourceCensus",
+          "maximumCalls": 1
+        },
+        {
+          "role": "originalCompanionExport",
+          "maximumCalls": 1
+        }
+      ],
+      "nestedOriginalTools": "Unchanged npm/preparer/exporter/installer/publisher/resolver/paired descendants keep original monitored2048 cumulative/512 unclosed bounds; no unobserved closure is claimed. The new qualifier6, Host reader11 and companion1 children are also charged against80.",
+      "workflowOutsideOwner": "The original clock date, checkout/setup/cache/artifact actions remain within the same210-minute job/12480-second active clock. They are not represented as owner subprocess calls."
+    },
+    "qualification": {
+      "originalGuard": "Literal bfdf controller wrapper/upstream guard on actual bfdf donor checkout with its original one cache hardlink.",
+      "preparedSource": "Original install-tooling --engine=nativescript, original prepare-ios-dependencies.mjs on separate d16 prepared root; exact original toolReady/full222 resources proven before producer.",
+      "export": "Unchanged full15+5 exporter --root clean d16 --prepared-root separate d16 preparation, then original verify; never a synthesized catalog.",
+      "qualifier": "Unchanged d16 CLI executes from clean d16 only; six actual Git commands, complete238/228-member support relation and19 unchanged ZIPs.",
+      "publication": "Original immutable full20 publisher/readback; only prepared-to-published state may change and sourceCommit remainsd16.",
+      "consumer": "Original installer into actual control HEAD, original source check, full installed support census, original10 signatures, current Host151/SDK404 and Platform384/runtime joins, originalpaired3 and realcompanion export."
+    },
+    "cache": {
+      "sourcePackages": "Original exact arm64/27B52/41-pin cache key, no cross-toolchain fallback; resolver revalidates original41 and six-pin join.",
+      "native": "One private owned cache, original qualified checksums and original donor single hardlink; final changed support uses new qualified checksum.",
+      "derivedData": "New dedicated SDK06MetadataV1DerivedData; no restored compiler products."
+    },
+    "claims": {
+      "originalBfdfOverall": "FAIL",
+      "originalBfdfPaired3": {
+        "executed": 0,
+        "notRun": 3
+      },
+      "host199AndLifetime5": "Only original executed results reused after current complete source/runtime joins; zero replay.",
+      "otherNativeSuites": "NOT_RUN_BY_THIS_ROUTE",
+      "physicalDevice": "NOT_RUN",
+      "signingOrAppRelease": "NOT_RUN",
+      "sourceAuthoringIsNativeExecution": false
+    }
   }
 }

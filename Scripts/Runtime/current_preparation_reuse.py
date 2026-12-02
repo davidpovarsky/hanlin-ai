@@ -2040,6 +2040,573 @@ def main():
         proof = verify(write=args.action == "admit")
         print(json.dumps(proof["host"], sort_keys=True), flush=True)
 
+# Explicit successor control for the immutable d16 read-only qualification payload.
+# Every earlier definition remains byte-for-byte above this versioned section.
+METADATA_V1_SCHEMA = "hanlin-sdk06-metadata-resources-activation-v1"
+METADATA_V1_PAYLOAD = "d16f72d173aad01b0ec25baa340d6edcd84e332e"
+METADATA_V1_PAYLOAD_TREE = "5f2977243473b0254e5656cc44e912d1b3b6dc41"
+METADATA_V1_DONOR = "bfdfb6b0c077b38950d0a85827907ce42cb27792"
+METADATA_V1_CONTROL_PATHS = frozenset((
+    ".github/workflows/validate-app-split.yml",
+    "Scripts/ProductSplit/sdk_mini_composition.py",
+    "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+    "Scripts/Runtime/current_preparation_reuse.py",
+    "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
+))
+
+
+def metadata_v1_identity(values, changes, expected_head):
+    """The new control is exactly one five-path child; d16 stays the payload."""
+    require(re.fullmatch(r"[0-9a-f]{40}", expected_head or "") is not None,
+            "An externally bound control SHA is required")
+    require(len(values) == 7 and values[0] == expected_head
+            and expected_head not in (METADATA_V1_PAYLOAD, METADATA_V1_DONOR)
+            and re.fullmatch(r"[0-9a-f]{40}", values[1]) is not None
+            and values[2] == METADATA_V1_PAYLOAD
+            and values[3] == METADATA_V1_PAYLOAD_TREE
+            and values[4] == "5e78c697d77ef5cea5104abd0dc4d46635b2adf3"
+            and values[5] == "a1299db2cf317e5b0c112301e5a5e4c04075015f"
+            and values[6] == "f9e7c11a8557dfa1e2caefafd77752c9f66452ed",
+            "Control, d16 payload, 5e78 repair and bfdf donor identities differ")
+    require(sorted(changes) == sorted("M\t" + name for name in METADATA_V1_CONTROL_PATHS),
+            "Only the five reviewed activation paths may differ from immutable d16")
+    return {"commit": values[0], "tree": values[1], "parent": values[2],
+            "payloadCommit": METADATA_V1_PAYLOAD, "payloadTree": METADATA_V1_PAYLOAD_TREE,
+            "donorCommit": METADATA_V1_DONOR, "schema": METADATA_V1_SCHEMA}
+
+
+def metadata_v1_limits(limits):
+    expected = {"directOwnerCap": 80, "activeSeconds": 12480, "jobMinutes": 210,
+        "cumulativeDescendants": 2048, "unclosedDescendants": 512,
+        "logCapBytes": 128 * 1024**2, "admissionBytes": 35582036122,
+        "liveFloorBytes": 1024**3, "transportSeconds": 600,
+        "pairedSeconds": 9000, "qualificationGitCommands": 6,
+        "hostAdmissionChildCommands": 11, "companionIdentityGitCommands": 1}
+    require(limits == expected, "Versioned activation cannot raise original execution limits")
+    return expected
+
+
+def metadata_v1_budget(direct, guard_children, requested=1):
+    require(all(type(n) is int and n >= 0 for n in (direct, guard_children, requested)),
+            "Command accounting must contain actual nonnegative integer counts")
+    require(direct + guard_children + requested <= 80,
+            "The original 80-call allowance, including the new guard reads, is exhausted")
+    return direct + guard_children + requested
+
+
+def metadata_v1_paths(roots):
+    require(set(roots) == {"control", "payload", "prepared", "donor"},
+            "All four physical source roles must be explicit")
+    paths = {name: physical(path) for name, path in roots.items()}
+    require(len(set(paths.values())) == 4, "Source roles cannot share a checkout")
+    require(all(not a.is_relative_to(b) and not b.is_relative_to(a)
+                for index, a in enumerate(paths.values())
+                for b in list(paths.values())[index + 1:]),
+            "Source roles cannot overlap or nest")
+    for path in paths.values():
+        item = path.stat()
+        require(stat.S_ISDIR(item.st_mode) and item.st_uid == os.geteuid(),
+                "All source roles must be physical owned directories")
+    require(len({path.stat().st_dev for path in paths.values()}) == 1,
+            "The original same-volume preparation requirement is retained")
+    return paths
+
+
+def metadata_v1_original_preparation(restore, lifetime, producer):
+    require(restore["status"] == "PASS_COMPLETED_HOST441_AND_CURRENT_PREPARATION"
+            and restore["phase"] == "restore" and restore["failure"] is None
+            and restore["directOwnerCalls"] == len(restore["commands"]) == 62
+            and restore["prepared"]["source"]["commit"] == METADATA_V1_DONOR
+            and lifetime["status"] == "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS"
+            and lifetime["directOwnerCalls"] == len(lifetime["commands"]) == 7
+            and lifetime["lifetime"]["source"]["commit"] == METADATA_V1_DONOR
+            and producer["status"] == "VERIFIED_HOST_SDK"
+            and producer["sourceCommit"] == METADATA_V1_DONOR
+            and producer["sourceTree"] == "f9e7c11a8557dfa1e2caefafd77752c9f66452ed"
+            and producer["runID"] == "46748436404" and producer["runAttempt"] == "2",
+            "Only the completed bfdf preparation and lifetime phases may be adopted")
+    for receipt in (restore, lifetime):
+        require(receipt["allKnownGroupsClosed"] is True
+                and receipt["witnessedDescendantsClosed"] is True
+                and receipt["unobservedDescendantClosureClaimed"] is False
+                and all(row["exitCode"] == 0 and row["closed"] is True
+                        and row["signals"] == [] for row in receipt["commands"]),
+                "An incomplete or failed donor phase cannot be reused")
+    return {"origin": {"runID": "46748436404", "runAttempt": "2",
+                "jobID": 143022635395, "sourceCommit": METADATA_V1_DONOR,
+                "overall": "FAIL", "miniBuild": "EXECUTED_FAIL",
+                "paired3": {"executed": 0, "notRun": 3}},
+            "preparation": restore["status"], "lifetime": lifetime["status"],
+            "newHostOrLifetimeTests": 0, "newAppAcceptance": "NOT_RUN"}
+
+
+def metadata_v1_extract(archive_path, destination, cfg):
+    """Retain exact original custody; never rewrite any original run/head/path."""
+    pin = cfg["artifact"]
+    before = ref(archive_path, pin["bytes"])
+    require({key: before[key] for key in ("bytes", "sha256")} ==
+            {key: pin[key] for key in ("bytes", "sha256")}, "Whole bfdf artifact differs")
+    destination = physical(destination)
+    require(not destination.exists(), "Original custody destination must be absent")
+    destination.mkdir(mode=0o700)
+    selected = {row["member"]: row for row in cfg["retainedMembers"]}
+    require(len(selected) == len(cfg["retainedMembers"]) and selected,
+            "Finite unique original member set required")
+    retained = {}
+    with zipfile.ZipFile(archive_path) as packed:
+        infos = packed.infolist()
+        require(len(infos) == pin["members"] == 681
+                and len({item.filename for item in infos}) == len(infos)
+                and sum(item.file_size for item in infos) == pin["decodedBytes"] == 416681624,
+                "Complete original bfdf archive inventory differs")
+        for item in infos:
+            name = item.filename.rstrip("/") if item.is_dir() else item.filename
+            path = PurePosixPath(name)
+            require(not path.is_absolute() and str(path) == name and "\\" not in name
+                    and all(part not in ("", ".", "..") for part in path.parts)
+                    and not item.flag_bits & 1,
+                    "Original artifact member is aliased, encrypted or outside its root")
+            require(stat.S_IFMT(item.external_attr >> 16) in (0, stat.S_IFREG, stat.S_IFDIR),
+                    "Original artifact contains a nonregular member")
+            if item.filename not in selected:
+                continue
+            wanted = selected[item.filename]
+            require(not item.is_dir() and item.file_size == wanted["bytes"]
+                    and item.CRC == int(wanted["crc32"], 16), "Original member metadata differs")
+            target = physical(destination / name)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            digest, count = hashlib.sha256(), 0
+            with packed.open(item) as source, target.open("xb") as output:
+                while part := source.read(1024**2):
+                    live()
+                    count += len(part)
+                    require(count <= wanted["bytes"], "Original member exceeded its admitted bound")
+                    digest.update(part); output.write(part)
+                output.flush(); os.fsync(output.fileno())
+            require(count == wanted["bytes"] and digest.hexdigest() == wanted["sha256"],
+                    "Complete original member CRC/SHA256 differs")
+            retained[item.filename] = ref(target, max(count, 1))
+    require(set(retained) == set(selected) and ref(archive_path, pin["bytes"]) == before,
+            "Original custody is incomplete or changed during extraction")
+    return {"status": "EXACT_BFDF_ORIGINAL_CUSTODY", "archive": before,
+            "members": retained, "historicalEvidenceRewritten": False,
+            "originalOverall": "FAIL", "currentNativeAcceptance": "NOT_RUN"}
+
+
+def metadata_v1_tool_ready(root, policy, original_members, qualifier, xcode):
+    """Reproduce the original preparer's entire toolReady predicate before it runs."""
+    root = physical(root)
+    proof = json.loads(checked(root / "build/nativescript-metadata-tool/provenance.json",
+                              ref(root / "build/nativescript-metadata-tool/provenance.json")))
+    require(proof == policy["support"]["metadataTool"] and proof["architecture"] == "arm64"
+            and xcode.strip() == proof["xcode"] == "Xcode 27.2\nBuild version 27B52",
+            "The actual metadata-tool runtime/provenance must remain original")
+    require(whole(root / "Scripts/NativeScript/build-metadata-tool.py")["sha256"] == proof["patchSourceSHA256"]
+            and whole(root / "build/nativescript-metadata-tool/bin/objc-metadata-generator")["sha256"] ==
+                proof["generatorSHA256"], "A fallback compiler rebuild is outside this route")
+    installed = qualifier.verify_installed_support(root, {"currentMembers": original_members}, policy)
+    resources = physical(root / "build/nativescript-metadata-tool/bin/lib/clang/17")
+    require(resources.is_dir() and not resources.is_symlink(), "Absolute original Clang resource root absent")
+    prefix = "HanlinNativeScriptHostSupport/build/nativescript-metadata-tool/bin/lib/clang/17/"
+    rows = [row for row in original_members if row["member"].startswith(prefix) and not row["directory"]]
+    require(len(rows) == policy["support"]["resourceFiles"] == 222
+            and sum(row["bytes"] for row in rows) == 12383964,
+            "The complete original Clang resource inventory is required")
+    for name in ("stdbool.h", "stddef.h", "stdarg.h"):
+        require((resources / "include" / name).is_file(), "Original builtin header absent: " + name)
+    return {"status": "EXACT_ORIGINAL_TOOL_READY", "resourceDirectory": str(resources),
+            "resourceFiles": len(rows), "installed": installed,
+            "fallbackCompilerBuildAllowed": False, "producerExecuted": False}
+
+
+def metadata_v1_catalog_roles(prepared, published, source):
+    require(source["parent"] == source["payloadCommit"] == METADATA_V1_PAYLOAD
+            and source["commit"] != METADATA_V1_PAYLOAD
+            and prepared["sourceCommit"] == published["sourceCommit"] == METADATA_V1_PAYLOAD
+            and prepared["state"] == "prepared" and published["state"] == "published"
+            and {k: v for k, v in prepared.items() if k != "state"} ==
+                {k: v for k, v in published.items() if k != "state"},
+            "Publication may change only catalog state; payload and consumer identities stay distinct")
+    require(prepared["scope"] == "full" and not prepared["missingTargets"]
+            and len(prepared["artifacts"]) == 15 and len(prepared["supportArtifacts"]) == 5,
+            "Only the full 15+5 original exporter product can reach the consumer")
+    return {"payloadSource": METADATA_V1_PAYLOAD, "consumerSource": source["commit"],
+            "releaseTag": published["releaseTag"], "sourceAttributionRewritten": False}
+
+
+def metadata_v1_host_admit():
+    """Run unchanged Host151/SDK404 admission and retain its actual eleven children."""
+    import subprocess
+    streams = {}
+    check_output = subprocess.check_output
+    def observed_output(argv, *args, **kwargs):
+        raw = check_output(argv, *args, **kwargs)
+        executable = Path(argv[0]).name
+        if executable in ("sw_vers", "xcodebuild"):
+            require(executable not in streams, "Repeated original runtime stream")
+            body = raw.encode() if isinstance(raw, str) else raw
+            require(len(body) <= 4096, "Original runtime stdout exceeded its finite bound")
+            path = ROOT / "build/app-split-evidence" / ("metadata-v1-current-" + executable + ".log")
+            create(path, body)
+            streams[executable] = ref(path)
+        return raw
+    value, cfg = configuration()
+    context = json.loads(checked(ROOT / "build/app-split-evidence/metadata-v1-host-context.json",
+        ref(ROOT / "build/app-split-evidence/metadata-v1-host-context.json")))
+    source = context["source"]
+    require(source["schema"] == METADATA_V1_SCHEMA and source["parent"] == METADATA_V1_PAYLOAD
+            and source["commit"] == os.environ["GITHUB_SHA"], "Actual control source context differs")
+    subprocess.check_output = observed_output
+    try:
+        host, audit_ref, audit = metadata_v1_observe_python_children(
+            lambda: completed_host_admission(value, cfg, source, write=False),
+            ROOT / "build/app-split-evidence/metadata-v1-host-command-audit.json", 11,
+            lambda argv: Path(argv[0]).name in ("git", "sw_vers", "uname", "xcodebuild", "node", "python3"))
+    finally:
+        subprocess.check_output = check_output
+    rows = audit["commands"]
+    expected = ["git"] * 6 + ["sw_vers", "uname", "xcodebuild", "node", "python3"]
+    require([Path(row["argv"][0]).name for row in rows] == expected
+            and all(row["started"] and row["closed"] and row["returncode"] == 0 for row in rows),
+            "The six original Git reads and five runtime commands were not accounted exactly")
+    require(set(streams) == {"sw_vers", "xcodebuild"}, "Both actual runtime streams are required")
+    return {"schema": METADATA_V1_SCHEMA, "host": host, "actualChildCommands": rows,
+            "childAudit": audit_ref, "originalRuntimeStreams": streams,
+            "nativeTestsExecuted": 0, "payloadSource": METADATA_V1_PAYLOAD,
+            "consumerSource": source["commit"]}
+
+
+# The companion exporter calls this public function. Its historical branch stays
+# byte-for-byte above; only this explicit v1 invocation selects the new guard.
+_metadata_v1_original_paired_export_origin = paired_export_origin
+
+
+def paired_export_origin(binding_path):
+    if os.environ.get("SDK06_METADATA_RESOURCES_V1") == "1":
+        return metadata_v1_paired_export_origin(binding_path)
+    return _metadata_v1_original_paired_export_origin(binding_path)
+
+
+
+def metadata_v1_paired_export_origin(binding_path):
+    """Separate control admission; the original full build/1025/paired guards follow."""
+    import subprocess
+    value, cfg = configuration()
+    evidence = physical(ROOT / "build/app-split-evidence")
+    expected_binding = evidence / "composition-companion-export-binding.json"
+    require(physical(binding_path) == expected_binding, "Unexpected paired export binding path")
+    binding_ref = ref(expected_binding, 4 * 1024**2)
+    binding = json.loads(checked(expected_binding, binding_ref, 4 * 1024**2))
+    source = binding["source"]
+    require(os.environ.get("SDK06_METADATA_RESOURCES_V1") == "1"
+            and binding["activationSchema"] == METADATA_V1_SCHEMA
+            and binding["schemaVersion"] == 1 and binding["originKind"] == "paired-product"
+            and binding["runID"] == os.environ["GITHUB_RUN_ID"]
+            and binding["runAttempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
+            and source["commit"] == os.environ["SDK06_METADATA_CONTROL_SHA"] == os.environ["GITHUB_SHA"],
+            "Current companion activation/source/run must be explicitly bound")
+    argv = ["git", "rev-parse", "HEAD", "HEAD^{tree}", "HEAD^1",
+        METADATA_V1_PAYLOAD + "^{tree}", METADATA_V1_PAYLOAD + "^1",
+        "5e78c697d77ef5cea5104abd0dc4d46635b2adf3^{tree}", METADATA_V1_DONOR + "^{tree}"]
+    raw, child_audit_ref, child_audit = metadata_v1_observe_python_children(
+        lambda: subprocess.check_output(argv, cwd=ROOT, timeout=30),
+        evidence / "metadata-v1-companion-command-audit.json", 1, lambda command: command == argv)
+    require(child_audit["actualStartedChildren"] == 1
+            and child_audit["commands"][0]["returncode"] == 0, "Actual companion Git identity read failed")
+    observed = metadata_v1_identity(raw.decode().splitlines(),
+        ["M\t" + name for name in METADATA_V1_CONTROL_PATHS], os.environ["SDK06_METADATA_CONTROL_SHA"])
+    require(all(source[key] == val for key, val in observed.items())
+            and source["sourceBaseCommit"] == value["sourceBaseCommit"]
+            and source["sourceBaseTree"] == value["sourceBaseTree"],
+            "Actual consumer HEAD changed after the frozen activation admission")
+    qualification = json.loads(checked(binding["nativeQualification"]["path"], binding["nativeQualification"]))
+    require(qualification["schema"] == METADATA_V1_SCHEMA
+            and qualification["status"] == "QUALIFIED_FULL20_PUBLISHED_AND_INSTALLED"
+            and qualification["source"] == source, "The current final installer/qualification is absent")
+    prepared = json.loads(checked(qualification["preparedCatalog"]["path"], qualification["preparedCatalog"]))
+    published = json.loads(checked(qualification["publishedCatalog"]["path"], qualification["publishedCatalog"]))
+    require(metadata_v1_catalog_roles(prepared, published, source) == qualification["roles"],
+            "Actual companion payload/consumer relationship changed")
+    dump(evidence / "metadata-v1-companion-git-read.json",
+         {"argv": argv, "cwd": str(ROOT), "stdoutSHA256": hashlib.sha256(raw).hexdigest(),
+          "values": raw.decode().splitlines(), "actualReadOnlyGitCommands": 1})
+    snapshots = []
+    for key, name in (("sourceBefore", "composition-before-paired-whole-source.json"),
+                      ("sourceAfter", "composition-after-paired-whole-source.json")):
+        pin = binding[key]
+        require(physical(pin["path"]) == evidence / name, "Unexpected paired source snapshot")
+        snapshot = json.loads(checked(pin["path"], pin, 4 * 1024**2))
+        require(snapshot["head"] == source["commit"]
+                and snapshot["sourceBaseCommit"] == source["sourceBaseCommit"]
+                and snapshot["sourceBaseTree"] == source["sourceBaseTree"]
+                and snapshot["count"] == len(snapshot["rows"])
+                and snapshot["resolvedXcodeLock"] == binding["resolvedLock"],
+                "Paired source snapshot identity differs")
+        snapshots.append(snapshot)
+    before, after = snapshots
+    require(set(before["rows"]) == set(after["rows"])
+            and before["generatedOverrides"] == after["generatedOverrides"]
+            and before["generatedInputIdentities"] == after["generatedInputIdentities"],
+            "Compiled source membership or generated-source provenance changed")
+    for name, row in before["rows"].items():
+        require({key: row[key] for key in IDENTITY_KEYS} ==
+                {key: after["rows"][name][key] for key in IDENTITY_KEYS},
+                "A compiled source input changed during paired execution: " + name)
+    sdk_paths = sorted(row["path"] for row in value["sharedSourceRows"])
+    require(len(sdk_paths) == len(set(sdk_paths)) == 1025, "Complete SDK input set is required")
+    original = value["companionExport"]["consumerSDKOriginal"]
+    raw = original["body"].encode("utf-8")
+    require(len(raw) == original["bytes"] == 181326
+            and hashlib.sha256(raw).hexdigest() == original["sha256"] ==
+                "8bfa9f1bb98b3611a7f3ea74568e216c9e6a6c6c22c7fb53e54d6fdbdb82f42b"
+            and hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() ==
+                original["gitBlob"] == "39a3f7a0cd314a45e3e85d617052da751cee4d3d",
+            "Whole original actually imported SDK record differs")
+    imported = json.loads(raw)
+    require(imported["revision"] == "2aeabcff4035ae1c2b2171a884e977faea7005c5"
+            and imported["files"] == 1025
+            and imported["markerSHA256"] ==
+                "e37fdae17371773f0238f4e4bcd6975ad49b9e8410c5c265a07674cd2dc9bb90"
+            and sorted(imported["fileSHA256"]) == sdk_paths,
+            "Complete imported SDK membership or original marker differs")
+    repository_join = fixture_source_selection(value)
+    fixture = {**cfg["fixtureStartupCorrection"]["fixture"],
+               "after": cfg["fixtureFamilyCorrection"]["fixture"]["after"]}
+    require(imported["fileSHA256"][fixture["path"]] == fixture["before"]["sha256"],
+            "The actual imported SDK test is not the preserved whole beforeimage")
+    sdk_rows = {name: {key: before["rows"][name][key] for key in IDENTITY_KEYS}
+                for name in sdk_paths}
+    differences = [name for name in sdk_paths
+                   if sdk_rows[name]["sha256"] != imported["fileSHA256"][name]]
+    platform_lock = "Packages/HanlinPlatform/Package.resolved"
+    require(fixture["path"] in differences
+            and set(differences).issubset({platform_lock, fixture["path"]})
+            and sdk_rows[fixture["path"]] == {**fixture["after"], "mode": fixture["mode"]},
+            "Compiled SDK inputs differ beyond the exact test and genuine focused lock")
+    focused_path = evidence / "composition-lifetime.receipt.json"
+    focused_ref = ref(focused_path, 4 * 1024**2)
+    focused = json.loads(checked(focused_path, focused_ref, 4 * 1024**2))
+    require(focused["status"] == "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS"
+            and focused["lifetime"]["status"] == focused["status"]
+            and focused["lifetime"]["origin"] == value["unmodifiedFiveReuse"]["origin"]
+            and focused["lifetime"]["testsExecutedHere"] == 0
+            and focused["lifetime"]["focusedResolverExecutedHere"] is False
+            and focused["allKnownGroupsClosed"] is True
+            and focused["lifetime"]["source"] == source,
+            "Current admission of the actual unmodified focused result is missing")
+    lock_pin = focused["lifetime"]["packageLockAfter"]
+    require(sdk_rows[platform_lock]["sha256"] == lock_pin["sha256"]
+            and sdk_rows[platform_lock]["bytes"] == lock_pin["bytes"],
+            "Compiled Platform lock does not match the genuine focused resolver")
+    lock = json.loads(checked(lock_pin["path"], lock_pin, 1024**2))
+    require(len(lock["pins"]) == len(value["lifetimePackage"]["resolvedPins"]) == 6
+            and {row["identity"]: row for row in lock["pins"]} ==
+                {row["identity"]: row for row in value["lifetimePackage"]["resolvedPins"]},
+            "Compiled SDK dependency closure changed")
+    for name, row in sdk_rows.items():
+        require(whole(ROOT / name, 8 * 1024**2) ==
+                {key: row[key] for key in ("bytes", "sha256")},
+                "A compiled SDK input changed before export: " + name)
+    paired = evidence / "paired-product"
+    require(physical(os.environ["SPLIT_EVIDENCE"]) == paired,
+            "Paired export must retain the original paired evidence directory")
+    receipt_path = paired / "acceptance.json"
+    receipt_ref = ref(receipt_path, 4 * 1024**2)
+    receipt = json.loads(checked(receipt_path, receipt_ref, 4 * 1024**2))
+    require(receipt["sha"] == source["commit"]
+            and receipt["test_scope"] == "cross_product"
+            and receipt["mini_build"] == "EXECUTED_PASS"
+            and receipt["build_commands"]["mini_build"] == {
+                "log": "mini-build.log",
+                "command_id": receipt["build_commands"]["mini_build"]["command_id"],
+                "status": "completed", "completion_recorded": True,
+                "exit": 0, "observed_returncode": 0},
+            "The actual original MiniApps build did not complete successfully")
+    owner_pin = binding["pairedOwnerCommand"]
+    require(physical(owner_pin["path"]) ==
+            evidence / "composition-metadata-v1-original-current-cross-product3.command.json",
+            "Unexpected paired owner command")
+    owned = json.loads(checked(owner_pin["path"], owner_pin, 1024**2))
+    require(owned["closed"] is True and owned["signals"] == []
+            and owned["argv"] == ["python3", "Scripts/ProductSplit/run_paired_acceptance.py"]
+            and owned.get("exitCode") in (0, 1),
+            "The original paired process group is not positively closed")
+    if owned["exitCode"] == 0:
+        require(receipt["status"] == "EXECUTED_PASS" and receipt["ui"] == "EXECUTED_PASS"
+                and receipt["summary"]["passedTests"] == 3
+                and receipt["summary"].get("failedTests", 0) == 0
+                and receipt["summary"].get("skippedTests", 0) == 0,
+                "A successful paired owner needs its exact three actual passes")
+    else:
+        require(receipt["status"] != "EXECUTED_PASS",
+                "A failed paired command cannot acquire aggregate success")
+    commands_path = paired / "commands.jsonl"
+    commands_ref = ref(commands_path, 4 * 1024**2)
+    commands = [json.loads(line) for line in
+                checked(commands_path, commands_ref, 4 * 1024**2).decode().splitlines()]
+    build = [row for row in commands if row.get("log") == "mini-build.log"]
+    require(len(build) == 1 and build[0]["exit"] == 0, "Original MiniApps build command is ambiguous")
+    build = build[0]
+    expected = ["xcodebuild", "-project", "AI_HLY.xcodeproj",
+        "-destination", "platform=iOS Simulator,id=" + receipt["simulator"],
+        "-parallel-testing-enabled", "NO", "-derivedDataPath", os.environ["SPLIT_DERIVED_DATA"],
+        "-clonedSourcePackagesDirPath", str(ROOT / "build/SourcePackages"),
+        "-skipPackagePluginValidation", "-skipMacroValidation",
+        "CODE_SIGNING_ALLOWED=YES", "CODE_SIGNING_REQUIRED=YES", "CODE_SIGN_IDENTITY=-",
+        "-scheme", "HanlinMiniApps", "build",
+        "-resultBundlePath", str(paired / "MiniBuild.xcresult")]
+    require(build["argv"] == expected, "Original paired MiniApps compiler argv changed")
+    build_log = paired / "mini-build.log"
+    build_ref = ref(build_log)
+    require(build["sha256"] == build_ref["sha256"], "Original successful build log changed")
+    events_path = paired / "command-events.jsonl"
+    events_ref = ref(events_path, 16 * 1024**2)
+    events = [json.loads(line) for line in
+              checked(events_path, events_ref, 16 * 1024**2).decode().splitlines()]
+    terminal = [row for row in events if row.get("log") == "mini-build.log"
+                and row.get("completion_recorded") is True]
+    require(len(terminal) == 1 and terminal[0]["command_id"] ==
+                receipt["build_commands"]["mini_build"]["command_id"]
+            and terminal[0]["argv"] == expected and terminal[0]["status"] == "completed"
+            and terminal[0]["exit"] == terminal[0]["observed_returncode"] == 0,
+            "The actual compiler terminal event is missing or inconsistent")
+    runtimes = [row for row in commands if row.get("log") == "runtimes.json"]
+    require(len(runtimes) == 1 and runtimes[0]["exit"] == 0
+            and runtimes[0]["argv"] == ["xcrun", "simctl", "list", "runtimes", "-j"],
+            "Actual simulator runtime observation is missing")
+    runtimes_path = paired / "runtimes.json"
+    runtimes_ref = ref(runtimes_path, 4 * 1024**2)
+    require(runtimes_ref["sha256"] == runtimes[0]["sha256"], "Runtime observation changed")
+    selected = [row for row in json.loads(checked(runtimes_path, runtimes_ref, 4 * 1024**2))["runtimes"]
+                if row["identifier"] == receipt["runtime"]]
+    require(len(selected) == 1 and "arm64" in selected[0]["supportedArchitectures"]
+            and selected[0]["version"] == receipt["simulator_runtime_selection"]["runtime_version"],
+            "The actual selected runtime does not support the emitted native architecture")
+    identity = {"commit": source["commit"], "tree": source["tree"],
+        "originKind": "paired-product", "physicalScope": before["physicalScope"],
+        "tracked_file_sha256": {name: row["sha256"] for name, row in before["rows"].items()},
+        "sourceBefore": binding["sourceBefore"], "sourceAfter": binding["sourceAfter"],
+        "generatedOverrides": before["generatedOverrides"],
+        "generatedInputIdentities": before["generatedInputIdentities"],
+        "resolvedXcodeLock": binding["resolvedLock"],
+        "completeSDK": {"files": 1025, "rows": sdk_rows,
+            "logicalBytes": sum(row["bytes"] for row in sdk_rows.values()),
+            "consumerOriginal": {key: original[key] for key in ("repository", "gitBlob", "bytes", "sha256")},
+            "consumerRevision": imported["revision"], "consumerMarkerSHA256": imported["markerSHA256"],
+            "differencePaths": differences,
+            "onlyPermittedDifferences": sorted([platform_lock, fixture["path"]]),
+            "repositorySourceComparison": repository_join,
+            "testFixtureDifference": {"path": fixture["path"], "before": fixture["before"],
+                                      "after": fixture["after"], "mode": fixture["mode"]},
+            "physicalRowsEqualToImported": 1025 - len(differences),
+            "physicalRowsDifferentFromImported": len(differences),
+            "full1025EqualityClaimed": False,
+            "genuineFocusedLock": lock_pin, "focusedReceipt": focused_ref,
+            "focusedAcceptanceOrigin": focused["lifetime"]["origin"],
+            "originalFocusedResolvedLock": focused["lifetime"]["acceptedOriginalResolvedLock"],
+            "focusedTestsExecutedHere": 0, "focusedResolverExecutedHere": False,
+            "productionAndResourceDifferences": []}}
+    return {"identity": identity, "sourceCommit": source["commit"], "buildLog": build_ref,
+        "sdk": selected[0]["version"], "runtime": runtimes_ref,
+        "origin": {"kind": "paired-product", "standaloneNativeReceiptSynthesized": False,
+            "binding": binding_ref, "pairedReceipt": receipt_ref,
+            "pairedOwnerCommand": owner_pin, "commands": commands_ref, "commandEvents": events_ref,
+            "miniBuild": build, "miniBuildTerminal": terminal[0],
+            "pairedAggregateStatus": receipt["status"], "pairedUIStatus": receipt["ui"],
+            "pairedSummary": receipt.get("summary"), "sourceBefore": binding["sourceBefore"],
+            "sourceAfter": binding["sourceAfter"]}}
+
+
+
+def metadata_v1_observe_python_children(action, audit_path, maximum, admit):
+    """Record actual Popen children, including a rejected/partially completed guard.
+
+    The original Popen receives exactly the original positional/keyword arguments
+    and returns its real process object. No command, stdin, cwd, environment or
+    return value is rewritten. The original owner still supervises descendants.
+    """
+    import subprocess
+    require(type(maximum) is int and 0 < maximum <= 11, "Finite original guard child limit required")
+    original_popen, processes, rows = subprocess.Popen, [], []
+    outcome = "RAISED"
+    def observed(*args, **kwargs):
+        argv = args[0] if args else kwargs.get("args")
+        require(isinstance(argv, (list, tuple)) and argv and all(isinstance(x, str) for x in argv),
+                "Guard child requires a literal argv vector")
+        require(len(rows) < maximum and admit(list(argv)), "Unexpected or excess guard child command")
+        row = {"argv": list(argv), "cwd": str(kwargs.get("cwd") or Path.cwd()),
+               "started": False, "pid": None, "returncode": None, "closed": False}
+        rows.append(row)
+        try:
+            process = original_popen(*args, **kwargs)
+        except BaseException as error:
+            row["launchError"] = {"type": type(error).__name__, "message": str(error)}
+            raise
+        row.update(started=True, pid=process.pid)
+        processes.append((process, row))
+        return process
+    subprocess.Popen = observed
+    try:
+        result = action()
+        outcome = "RETURNED"
+    finally:
+        subprocess.Popen = original_popen
+        for process, row in processes:
+            row["returncode"] = process.poll()
+            row["closed"] = row["returncode"] is not None
+        audit = {"schema": METADATA_V1_SCHEMA, "operation": outcome,
+            "maximumChildren": maximum, "commandInvocationCount": len(rows),
+            "actualStartedChildren": sum(row["started"] for row in rows),
+            "allStartedChildrenClosed": all(row["closed"] for row in rows if row["started"]),
+            "commands": rows, "argvOrEnvironmentRewritten": False,
+            "descendantClosureAuthority": "Original owner and original bounded descendant monitor"}
+        reference = dump(audit_path, audit)
+    require(audit["allStartedChildrenClosed"], "An original guard child remains unclosed")
+    return result, reference, audit
+
+
+def metadata_v1_qualification_cli(argv):
+    """Execute the whole immutable CLI entrypoint under a read-only child recorder."""
+    import runpy
+    evidence = physical(ROOT / "build/app-split-evidence")
+    roles = json.loads(checked(evidence / "metadata-v1-source-roles.json", ref(evidence / "metadata-v1-source-roles.json")))
+    payload = physical(roles["roots"]["payload"])
+    script = payload / "Scripts/ProductSplit/sdk06_metadata_resources_v1.py"
+    require(len(argv) >= 2 and argv[0] == str(script) and argv[1] == "qualify-prepared"
+            and roles["source"]["payloadCommit"] == METADATA_V1_PAYLOAD
+            and roles["source"]["commit"] == os.environ["GITHUB_SHA"],
+            "Only the explicitly bound whole d16 CLI may run under this recorder")
+    cfg = json.loads(SPEC.read_text())["metadataResourceActivationV1"]
+    checked(script, cfg["payloadQualificationFiles"]["Scripts/ProductSplit/sdk06_metadata_resources_v1.py"])
+    def execute():
+        prior = list(sys.argv)
+        sys.argv = list(argv)
+        try:
+            try:
+                runpy.run_path(str(script), run_name="__main__")
+            except SystemExit as error:
+                require(type(error.code) is int, "The original qualifier must return its literal integer exit code")
+                return error.code
+            return 0
+        finally:
+            sys.argv = prior
+    prefix = ["git", "-c", "safe.directory=" + str(payload), "-C", str(payload)]
+    code, _, audit = metadata_v1_observe_python_children(execute,
+        evidence / "metadata-v1-qualifier-command-audit.json", 6,
+        lambda command: command[:5] == prefix and command[5] in
+            ("rev-parse", "diff", "status", "cat-file"))
+    if code == 0:
+        require(audit["commandInvocationCount"] == audit["actualStartedChildren"] == 6
+                and all(row["returncode"] == 0 for row in audit["commands"]),
+                "A successful qualifier must retain all six actual closed Git children")
+    return code
+
+
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["metadata-v1-qualifier"]:
+        raise SystemExit(metadata_v1_qualification_cli(sys.argv[2:]))
+    elif sys.argv[1:] == ["metadata-v1-host-admit"]:
+        print(json.dumps(metadata_v1_host_admit(), sort_keys=True))
+    else:
+        main()

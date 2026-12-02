@@ -43,6 +43,277 @@ class CurrentPreparationSourceTests(unittest.TestCase):
             join_prepared_source(current, historical, value, "a" * 40)
         self.assertEqual((current, historical, value), original)
 
+# Only this new class is selected for activation-source verification. The original
+# lineage regression, qualifier15 and wrapper18 retain their existing evidence.
+class MetadataResourceActivationV1Tests(unittest.TestCase):
+    def setUp(self):
+        from Scripts.Runtime import current_preparation_reuse as module
+        self.module = module
+        self.head = "c" * 40
+        self.values = [self.head, "d" * 40, module.METADATA_V1_PAYLOAD,
+            module.METADATA_V1_PAYLOAD_TREE, "5e78c697d77ef5cea5104abd0dc4d46635b2adf3",
+            "a1299db2cf317e5b0c112301e5a5e4c04075015f", "f9e7c11a8557dfa1e2caefafd77752c9f66452ed"]
+        self.changes = ["M\t" + path for path in module.METADATA_V1_CONTROL_PATHS]
+
+    def test_exact_control_preserves_payload_and_donor_roles(self):
+        prior = copy.deepcopy((self.values, self.changes))
+        result = self.module.metadata_v1_identity(self.values, self.changes, self.head)
+        self.assertEqual(result["commit"], self.head)
+        self.assertEqual(result["parent"], result["payloadCommit"])
+        self.assertNotEqual(result["commit"], result["payloadCommit"])
+        self.assertNotEqual(result["payloadCommit"], result["donorCommit"])
+        self.assertEqual((self.values, self.changes), prior)
+
+    def test_control_cannot_impersonate_payload_or_another_approved_head(self):
+        for head in ("", "main", "A" * 40, self.module.METADATA_V1_PAYLOAD,
+                     self.module.METADATA_V1_DONOR, "e" * 40):
+            with self.subTest(head=head), self.assertRaises(ValueError):
+                self.module.metadata_v1_identity(self.values, self.changes, head)
+
+    def test_every_lineage_join_and_direct_parent_are_required(self):
+        for index in (0, 2, 3, 4, 5, 6):
+            changed = list(self.values); changed[index] = "0" * 40
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                self.module.metadata_v1_identity(changed, self.changes, self.head)
+        with self.assertRaises(ValueError):
+            self.module.metadata_v1_identity(self.values[:-1], self.changes, self.head)
+        changed = list(self.values); changed[1] = "invalid-tree"
+        with self.assertRaises(ValueError):
+            self.module.metadata_v1_identity(changed, self.changes, self.head)
+
+    def test_missing_extra_renamed_and_deleted_control_files_reject(self):
+        for changed in (self.changes[:-1], self.changes + [self.changes[0]],
+                        self.changes + ["M\tPackage.swift"],
+                        ["D" + row[1:] for row in self.changes],
+                        ["A" + row[1:] for row in self.changes]):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                self.module.metadata_v1_identity(self.values, changed, self.head)
+
+    def test_new_guard_children_are_charged_at_original_eighty_boundary(self):
+        self.assertEqual(self.module.metadata_v1_budget(61, 17, 2), 80)
+        self.assertEqual(self.module.metadata_v1_budget(62, 18, 0), 80)
+        for values in ((62, 18, 1), (63, 17, 1), (0, -1, 1), (True, 0, 1), (0, 0, 0.5)):
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                self.module.metadata_v1_budget(*values)
+
+    def test_no_native_budget_can_be_raised_by_configuration(self):
+        from pathlib import Path
+        value = json.loads((Path(__file__).resolve().parents[3] /
+            "Scripts/ProductSplit/sdk_mini_composition_inputs.json").read_text())
+        limits = value["metadataResourceActivationV1"]["limits"]
+        self.module.metadata_v1_limits(limits)
+        for key in limits:
+            changed = dict(limits); changed[key] += 1
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.module.metadata_v1_limits(changed)
+
+    def test_four_isolated_physical_roots_are_required(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            roots = {role: Path(folder) / role for role in ("control", "payload", "prepared", "donor")}
+            for path in roots.values():
+                path.mkdir()
+            self.assertEqual(self.module.metadata_v1_paths(roots), roots)
+            for role in ("prepared", "donor"):
+                wrong = dict(roots); wrong[role] = roots["payload"]
+                with self.subTest(role=role), self.assertRaises(ValueError):
+                    self.module.metadata_v1_paths(wrong)
+            nested = roots["control"] / "nested"; nested.mkdir()
+            with self.assertRaises(ValueError):
+                self.module.metadata_v1_paths(dict(roots, prepared=nested))
+            alias = Path(folder) / "alias"; alias.symlink_to(roots["payload"], target_is_directory=True)
+            with self.assertRaises(ValueError):
+                self.module.metadata_v1_paths(dict(roots, payload=alias))
+
+    def donor_fixture(self):
+        command = {"exitCode": 0, "closed": True, "signals": []}
+        restore = {"status": "PASS_COMPLETED_HOST441_AND_CURRENT_PREPARATION", "phase": "restore",
+            "failure": None, "directOwnerCalls": 62, "commands": [dict(command) for _ in range(62)],
+            "prepared": {"source": {"commit": self.module.METADATA_V1_DONOR}},
+            "allKnownGroupsClosed": True, "witnessedDescendantsClosed": True,
+            "unobservedDescendantClosureClaimed": False}
+        lifetime = {"status": "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS", "directOwnerCalls": 7,
+            "commands": [dict(command) for _ in range(7)],
+            "lifetime": {"source": {"commit": self.module.METADATA_V1_DONOR}},
+            "allKnownGroupsClosed": True, "witnessedDescendantsClosed": True,
+            "unobservedDescendantClosureClaimed": False}
+        producer = {"status": "VERIFIED_HOST_SDK", "sourceCommit": self.module.METADATA_V1_DONOR,
+            "sourceTree": "f9e7c11a8557dfa1e2caefafd77752c9f66452ed", "runID": "46748436404", "runAttempt": "2"}
+        return restore, lifetime, producer
+
+    def test_adopting_closed_preparation_never_promotes_failed_original_native(self):
+        values = self.donor_fixture(); before = copy.deepcopy(values)
+        result = self.module.metadata_v1_original_preparation(*values)
+        self.assertEqual(result["origin"]["overall"], "FAIL")
+        self.assertEqual(result["origin"]["paired3"], {"executed": 0, "notRun": 3})
+        self.assertEqual(result["newAppAcceptance"], "NOT_RUN")
+        self.assertEqual(values, before)
+
+    def test_unclosed_failed_or_differently_sourced_donor_cannot_be_adopted(self):
+        for index, field, changed in ((0, "allKnownGroupsClosed", False),
+                (1, "witnessedDescendantsClosed", False), (0, "status", "FAIL"),
+                (1, "unobservedDescendantClosureClaimed", True), (2, "runAttempt", "1"),
+                (2, "sourceCommit", self.head)):
+            values = list(self.donor_fixture()); values[index][field] = changed
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.module.metadata_v1_original_preparation(*values)
+        values = self.donor_fixture(); values[0]["commands"][0]["exitCode"] = 1
+        with self.assertRaises(ValueError):
+            self.module.metadata_v1_original_preparation(*values)
+
+    def catalogs_fixture(self):
+        source = self.module.metadata_v1_identity(self.values, self.changes, self.head)
+        prepared = {"sourceCommit": source["payloadCommit"], "state": "prepared", "scope": "full",
+            "missingTargets": [], "artifacts": [str(n) for n in range(15)],
+            "supportArtifacts": [str(n) for n in range(5)], "releaseTag": "a-finite-fixture"}
+        published = dict(prepared, state="published")
+        return prepared, published, source
+
+    def test_only_state_changes_between_complete_prepared_and_published_catalogs(self):
+        values = self.catalogs_fixture(); before = copy.deepcopy(values)
+        result = self.module.metadata_v1_catalog_roles(*values)
+        self.assertEqual(result["payloadSource"], self.module.METADATA_V1_PAYLOAD)
+        self.assertEqual(result["consumerSource"], self.head)
+        self.assertFalse(result["sourceAttributionRewritten"])
+        self.assertEqual(values, before)
+
+    def test_relabelled_partial_or_modified_published_catalog_rejects(self):
+        for index, field, value in ((1, "sourceCommit", self.head), (1, "state", "prepared"),
+                (1, "releaseTag", "another"), (0, "scope", "selected-targets"),
+                (0, "missingTargets", ["TNSWidgets"]), (0, "artifacts", []),
+                (2, "parent", self.head)):
+            values = list(self.catalogs_fixture()); values[index][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.module.metadata_v1_catalog_roles(*values)
+
+    def tool_fixture(self, root):
+        import hashlib
+        from pathlib import Path
+        proof = {"architecture": "arm64", "xcode": "Xcode 27.2\nBuild version 27B52",
+            "patchSourceSHA256": hashlib.sha256(b"patch").hexdigest(),
+            "generatorSHA256": hashlib.sha256(b"generator").hexdigest()}
+        files = {"Scripts/NativeScript/build-metadata-tool.py": b"patch",
+            "build/nativescript-metadata-tool/bin/objc-metadata-generator": b"generator",
+            "build/nativescript-metadata-tool/provenance.json": json.dumps(proof).encode()}
+        for name in ("stdbool.h", "stddef.h", "stdarg.h"):
+            files["build/nativescript-metadata-tool/bin/lib/clang/17/include/" + name] = b"header"
+        for name, body in files.items():
+            path = root / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(body)
+        prefix = "HanlinNativeScriptHostSupport/build/nativescript-metadata-tool/bin/lib/clang/17/"
+        rows = [{"member": prefix + str(n), "directory": False, "bytes": 1} for n in range(222)]
+        rows[-1]["bytes"] = 12383964 - 221
+        class OriginalInventoryGuard:
+            called = False
+            def verify_installed_support(self, actual_root, support, policy):
+                if actual_root != root or support["currentMembers"] != rows:
+                    raise ValueError("Wrong original whole-inventory guard input")
+                self.called = True
+                return {"status": "FIXTURE_FULL_INVENTORY_DELEGATED"}
+        return {"support": {"metadataTool": proof, "resourceFiles": 222}}, rows, OriginalInventoryGuard()
+
+    def test_tool_preflight_delegates_whole_original_support_and_binds_absolute_resources(self):
+        import os, tempfile, time
+        from pathlib import Path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"COMPOSITION_ROUTE_STARTED_UNIX": str(time.time())}):
+            root = Path(folder); policy, rows, qualifier = self.tool_fixture(root)
+            result = self.module.metadata_v1_tool_ready(root, policy, rows, qualifier, "Xcode 27.2\nBuild version 27B52\n")
+            self.assertTrue(qualifier.called)
+            self.assertTrue(Path(result["resourceDirectory"]).is_absolute())
+            self.assertEqual(result["resourceFiles"], 222)
+            self.assertFalse(result["fallbackCompilerBuildAllowed"])
+
+    def test_wrong_tool_source_runtime_or_missing_builtin_header_stops_before_preparer(self):
+        import os, tempfile, time
+        from pathlib import Path
+        from unittest.mock import patch
+        for mutation in ("xcode", "generator", "source", "header", "inventory"):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as folder, patch.dict(
+                    os.environ, {"COMPOSITION_ROUTE_STARTED_UNIX": str(time.time())}):
+                root = Path(folder); policy, rows, qualifier = self.tool_fixture(root)
+                xcode = "Xcode 27.2\nBuild version 27B52"
+                if mutation == "xcode": xcode = "Xcode 27.0\nBuild version 27A1"
+                elif mutation == "generator": (root / "build/nativescript-metadata-tool/bin/objc-metadata-generator").write_bytes(b"other")
+                elif mutation == "source": (root / "Scripts/NativeScript/build-metadata-tool.py").write_bytes(b"other")
+                elif mutation == "header": (root / "build/nativescript-metadata-tool/bin/lib/clang/17/include/stddef.h").unlink()
+                else: rows.pop()
+                with self.assertRaises(ValueError):
+                    self.module.metadata_v1_tool_ready(root, policy, rows, qualifier, xcode)
+
+    def test_original_companion_entrypoint_remains_selected_without_v1_flag(self):
+        import os
+        from unittest.mock import patch
+        with patch.dict(os.environ, {"SDK06_METADATA_RESOURCES_V1": ""}), patch.object(
+                self.module, "_metadata_v1_original_paired_export_origin", return_value={"legacy": True}) as legacy:
+            self.assertEqual(self.module.paired_export_origin("original-binding"), {"legacy": True})
+            legacy.assert_called_once_with("original-binding")
+
+    def test_v1_entrypoint_requires_explicit_selection_and_keeps_original_separate(self):
+        import os
+        from unittest.mock import patch
+        with patch.dict(os.environ, {"SDK06_METADATA_RESOURCES_V1": "1"}), patch.object(
+                self.module, "metadata_v1_paired_export_origin", return_value={"v1": True}) as current, patch.object(
+                self.module, "_metadata_v1_original_paired_export_origin") as legacy:
+            self.assertEqual(self.module.paired_export_origin("new-binding"), {"v1": True})
+            current.assert_called_once_with("new-binding"); legacy.assert_not_called()
+
+
+    def test_child_recorder_retains_real_pid_returncode_and_unchanged_stdout(self):
+        import os, subprocess, sys, tempfile, time
+        from pathlib import Path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"COMPOSITION_ROUTE_STARTED_UNIX": str(time.time())}):
+            argv = [sys.executable, "-c", "print('source-fixture')"]
+            action = lambda: subprocess.check_output(argv, timeout=3)
+            result, reference, audit = self.module.metadata_v1_observe_python_children(
+                action, Path(folder) / "audit.json", 1, lambda command: command == argv)
+            self.assertEqual(result, b"source-fixture\n")
+            self.assertEqual(audit["commandInvocationCount"], 1)
+            self.assertEqual(audit["actualStartedChildren"], 1)
+            self.assertGreater(audit["commands"][0]["pid"], 0)
+            self.assertEqual(audit["commands"][0]["returncode"], 0)
+            self.assertTrue(audit["allStartedChildrenClosed"])
+            self.assertEqual(json.loads(Path(reference["path"]).read_text()), audit)
+
+    def test_rejected_child_operation_keeps_actual_partial_audit_and_restores_popen(self):
+        import os, subprocess, sys, tempfile, time
+        from pathlib import Path
+        from unittest.mock import patch
+        original = subprocess.Popen
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"COMPOSITION_ROUTE_STARTED_UNIX": str(time.time())}):
+            argv = [sys.executable, "-c", "raise SystemExit(7)"]
+            path = Path(folder) / "failure.json"
+            with self.assertRaises(subprocess.CalledProcessError):
+                self.module.metadata_v1_observe_python_children(
+                    lambda: subprocess.check_output(argv, timeout=3), path, 1, lambda command: command == argv)
+            audit = json.loads(path.read_text())
+            self.assertEqual(audit["operation"], "RAISED")
+            self.assertEqual(audit["commands"][0]["returncode"], 7)
+            self.assertTrue(audit["allStartedChildrenClosed"])
+            self.assertIs(subprocess.Popen, original)
+
+    def test_excess_or_different_child_is_rejected_before_creation(self):
+        import os, subprocess, sys, tempfile, time
+        from pathlib import Path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"COMPOSITION_ROUTE_STARTED_UNIX": str(time.time())}):
+            argv = [sys.executable, "-c", "pass"]
+            def action():
+                subprocess.check_output(argv, timeout=3)
+                subprocess.check_output(argv, timeout=3)
+            with self.assertRaises(ValueError):
+                self.module.metadata_v1_observe_python_children(action, Path(folder) / "bounded.json", 1,
+                    lambda command: command == argv)
+            audit = json.loads((Path(folder) / "bounded.json").read_text())
+            self.assertEqual(audit["commandInvocationCount"], 1)
+            self.assertEqual(audit["actualStartedChildren"], 1)
+            with self.assertRaises(ValueError):
+                self.module.metadata_v1_observe_python_children(lambda: subprocess.check_output(argv, timeout=3),
+                    Path(folder) / "different.json", 1, lambda command: False)
+            self.assertEqual(json.loads((Path(folder) / "different.json").read_text())["actualStartedChildren"], 0)
+
+
 
 if __name__ == "__main__":
     unittest.main()
