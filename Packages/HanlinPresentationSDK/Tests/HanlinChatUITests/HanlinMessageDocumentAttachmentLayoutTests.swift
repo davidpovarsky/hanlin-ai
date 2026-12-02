@@ -112,7 +112,7 @@ struct HanlinMessageDocumentAttachmentLayoutTests {
 
         var body: some View {
             attachment
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                 .background {
                     Color.clear
                         .onGeometryChange(for: CGRect.self) { proxy in
