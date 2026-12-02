@@ -38,7 +38,7 @@ private actor PresentationHost: HanlinHostIntegration, HanlinHostInteractionSour
         .init(revision: .init(1), context: context, tools: [])
     }
     func execute(_ invocation: HanlinHostInvocation,
-                 progress: @escaping @Sendable (HanlinToolProgressEvent) async -> Void) async throws -> HanlinHostExecutionResult {
+                 progress: @escaping HanlinHostProgressHandler) async throws -> HanlinHostExecutionResult {
         throw HanlinHostError.denied
     }
     func cancel(_ invocation: HanlinToolInvocationID) async {}

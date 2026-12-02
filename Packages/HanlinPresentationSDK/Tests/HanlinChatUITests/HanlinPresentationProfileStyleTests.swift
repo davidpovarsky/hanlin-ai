@@ -31,6 +31,14 @@ struct HanlinPresentationProfileStyleTests {
         #expect(unsupported.issues == [.unsupportedTheme("unregistered-theme")])
     }
 
+    @Test(arguments: ChatMotionPreset.allCases)
+    func reducedMotionResolutionSuppressesEveryPreset(_ preset: ChatMotionPreset) {
+        let reduced = ChatMotionConfiguration.forPreset(preset, reduceMotion: true)
+        #expect(reduced == .forPreset(.none))
+        #expect(reduced.showsShimmer == false && reduced.numericCounts == false)
+        #expect(reduced.openingDuration == 0 && reduced.updateDuration == 0)
+    }
+
     static func profile(_ motion: String, theme: String = "system") -> PresentationProfile {
         .init(id: "style-fixture", shellID: "hanlin.standard", catalogIDs: [],
               themeID: theme, motionPresetID: motion)
@@ -121,7 +129,7 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
     }
 
     @Test
-    func reduceMotionAndProfileChangesPreserveMountedStateAndHostAppearance() async throws {
+    func profileChangesPreserveMountedStateAndHostAppearance() async throws {
         let domain = isolatedDomain()
         defer { domain.defaults.removePersistentDomain(forName: domain.name) }
         let control = Control(profile: profile(.quietFade))
@@ -145,12 +153,13 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
             #expect(recorder.last?.toolAccent == .green)
             #expect(recorder.last?.userBackground == .orange)
             #expect(recorder.last?.hostOverride == nil)
-            control.reduceMotion = true
-            try await requireEventually { recorder.last?.motion == .forPreset(.none) }
+            // The native Reduce Motion environment is read-only. Preserve its
+            // semantic checks through the same public resolver the modifier uses.
+            let reduced = ChatMotionConfiguration.forPreset(.heightReveal, reduceMotion: true)
+            #expect(reduced == .forPreset(.none))
             #expect(recorder.last?.identity == original.identity)
-            #expect(recorder.last?.motion.showsShimmer == false)
-            #expect(recorder.last?.motion.numericCounts == false)
-            control.reduceMotion = false
+            #expect(reduced.showsShimmer == false)
+            #expect(reduced.numericCounts == false)
             control.profile = nil
             try await requireEventually { recorder.last?.motion == .forPreset(.relaxed) }
             #expect(recorder.last?.identity == original.identity)
@@ -160,7 +169,7 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
     }
 
     @Test
-    func reduceMotionIsAuthoritativeOverExplicitHostAndSavedChoice() async throws {
+    func reduceMotionResolutionIsAuthoritativeOverExplicitHostAndSavedChoice() async throws {
         let domain = isolatedDomain()
         defer { domain.defaults.removePersistentDomain(forName: domain.name) }
         domain.defaults.set(ChatMotionPreset.heightReveal.rawValue, forKey: ChatMotionPreset.storageKey)
@@ -168,10 +177,14 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
         try await withHosted(Probe(recorder: recorder)
             .hanlinPresentationProfileStyle(profile(.quietFade))
             .hanlinChatMotion(.gentleSqueeze)
-            .environment(\.accessibilityReduceMotion, true)
             .defaultAppStorage(domain.defaults)) {
-            try await requireEventually { recorder.last?.motion == .forPreset(.none) }
+            try await requireEventually {
+                recorder.last?.motion == .forPreset(.gentleSqueeze,
+                    reduceMotion: UIAccessibility.isReduceMotionEnabled)
+            }
             #expect(recorder.last?.hostOverride == .gentleSqueeze)
+            let selected = try #require(recorder.last?.hostOverride)
+            #expect(ChatMotionConfiguration.forPreset(selected, reduceMotion: true) == .forPreset(.none))
             #expect(domain.defaults.string(forKey: ChatMotionPreset.storageKey) == ChatMotionPreset.heightReveal.rawValue)
         }
     }
@@ -288,9 +301,8 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
     }
 
     @MainActor @Observable
-    private final class Control {
+    fileprivate final class Control {
         var profile: PresentationProfile?
-        var reduceMotion = false
         init(profile: PresentationProfile?) { self.profile = profile }
     }
 
@@ -300,7 +312,6 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
         var body: some View {
             Probe(recorder: recorder)
                 .hanlinPresentationProfileStyle(control.profile)
-                .environment(\.accessibilityReduceMotion, control.reduceMotion)
         }
     }
 

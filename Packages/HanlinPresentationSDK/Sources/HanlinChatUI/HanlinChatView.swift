@@ -10,6 +10,7 @@ public struct HanlinChatView<Transcript: View, Composer: View>: View {
     public let showsComposerBackdrop: Bool
     private let transcript: Transcript
     private let composer: Composer
+    @Environment(\.hanlinChatAppearance) private var appearance
 
     public init(shell: ShellDescriptor,
                 showsComposerBackdrop: Bool = true,
@@ -27,7 +28,8 @@ public struct HanlinChatView<Transcript: View, Composer: View>: View {
                 // transcript its own viewport; no overlay obscures its last rows.
                 if showsComposerBackdrop {
                     LinearGradient(
-                        colors: [Color(uiColor: .systemBackground).opacity(0), Color(uiColor: .systemBackground)],
+                        colors: [(appearance.conversationBackground ?? Color(uiColor: .systemBackground)).opacity(0),
+                                 appearance.conversationBackground ?? Color(uiColor: .systemBackground)],
                         startPoint: .top, endPoint: .center
                     )
                     .frame(height: 120)
@@ -35,9 +37,16 @@ public struct HanlinChatView<Transcript: View, Composer: View>: View {
                     .zIndex(0)
                 }
                 composer
+                    .transformEnvironment(\.font) { font in
+                        if let composerFont = appearance.composerFont { font = composerFont }
+                    }
             }
         }
         .environment(\.hanlinPresentationShell, shell)
+        .transformEnvironment(\.font) { font in
+            if let bodyFont = appearance.bodyFont { font = bodyFont }
+        }
+        .background { appearance.conversationBackground }
     }
 }
 

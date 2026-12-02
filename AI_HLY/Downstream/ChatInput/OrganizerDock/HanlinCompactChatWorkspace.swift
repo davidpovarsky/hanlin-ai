@@ -12,6 +12,7 @@ import HanlinLocalization
 //
 
 import HanlinChatUI
+import HanlinHostContracts
 import SwiftUI
 import SwiftData
 import UIKit
@@ -19,6 +20,24 @@ import UIKit
 enum HanlinCompactWorkspaceRoute: Hashable, Sendable {
     case allConversations
     case chat(UUID)
+    case appHistory(String)
+    case sharedConversation(UUID, originApp: String)
+
+    var sharedHistoryRoute: HanlinSharedHistoryRoute? {
+        switch self {
+        case .appHistory(let appID): .appHistory(appID)
+        case .sharedConversation(let id, let appID): .conversation(id, originApp: appID)
+        case .allConversations, .chat: nil
+        }
+    }
+
+    static func path(for route: HanlinSharedHistoryRoute) -> [Self] {
+        switch route {
+        case .appHistory(let appID): [.appHistory(appID)]
+        case .conversation(let id, let appID):
+            [.appHistory(appID), .sharedConversation(id, originApp: appID)]
+        }
+    }
 }
 
 @MainActor
@@ -45,6 +64,7 @@ struct HanlinCompactChatWorkspace: View {
     @State private var showsHistory = false
     @State private var hasInitializedHomeModel = false
     @Query private var apiKeys: [APIKeys]
+    @Environment(\.hanlinSharedHistoryCoordinator) private var sharedHistory
 
     @Namespace private var libraryZoom
     @State private var dockHeight: CGFloat = 176
@@ -95,7 +115,10 @@ struct HanlinCompactChatWorkspace: View {
     }
 
     static func isComposerVisible(for path: [HanlinCompactWorkspaceRoute]) -> Bool {
-        path.last != .allConversations
+        switch path.last {
+        case .allConversations?, .appHistory?, .sharedConversation?: false
+        case .chat?, nil: true
+        }
     }
 
     static func activeComposerKey(for path: [HanlinCompactWorkspaceRoute]) -> String {
@@ -276,6 +299,24 @@ struct HanlinCompactChatWorkspace: View {
                 .navigationTransition(.zoom(sourceID: "all-conversations", in: libraryZoom))
                 .toolbarVisibility(.visible, for: .navigationBar)
 
+        case .appHistory(let appID):
+            if let sharedHistory {
+                HanlinAppHistoryView(coordinator: sharedHistory, appID: appID) { summary in
+                    path.append(.sharedConversation(summary.conversationID, originApp: summary.origin.app))
+                }
+            } else {
+                HanlinSharedHistoryUnavailable()
+            }
+
+        case .sharedConversation(let id, let originApp):
+            if let sharedHistory {
+                HanlinSharedHistoryConversationView(coordinator: sharedHistory,
+                    conversationID: id, originApp: originApp)
+                    .id(id)
+            } else {
+                HanlinSharedHistoryUnavailable()
+            }
+
         case .chat(let id):
             if let record = chatRecords.first(where: { $0.id == id }) {
                 ChatViewWrapper(
@@ -331,8 +372,26 @@ struct HanlinCompactChatWorkspace: View {
             onRefresh: onRefresh,
             isPresented: isPresented,
             selectedConversationID: sessionBridge.expectedActiveSessionID,
-            keyboardOwner: keyboardOwner
+            keyboardOwner: keyboardOwner,
+            selectedSharedAppID: selectedSharedAppID,
+            onSelectSharedApplication: { appID in
+                showsHistory = false
+                path = [.appHistory(appID)]
+            },
+            onSelectSharedConversation: { summary in
+                showsHistory = false
+                path = [.appHistory(summary.origin.app),
+                        .sharedConversation(summary.conversationID, originApp: summary.origin.app)]
+            }
         )
+    }
+
+    private var selectedSharedAppID: String? {
+        switch path.last {
+        case .appHistory(let appID)?: appID
+        case .sharedConversation(_, let appID)?: appID
+        default: nil
+        }
     }
 
     private func sendHomeDraft() {

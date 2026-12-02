@@ -1,0 +1,329 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "C45B04EC-B606-4FF6-9D81-D54F0BC22702",
+      "deviceName" : "Hanlin PRO01 Shared History 36d7b502",
+      "modelName" : "iPhone SE (3rd generation)",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "0,00082s",
+                  "durationInSeconds" : 0.0008211135864257812,
+                  "name" : "compactRoutesPreserveCanonicalIdentityAndIsolateTheOriginalComposer()",
+                  "nodeIdentifier" : "HanlinAppHistoryRouteTests/compactRoutesPreserveCanonicalIdentityAndIsolateTheOriginalComposer()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppHistoryRouteTests/compactRoutesPreserveCanonicalIdentityAndIsolateTheOriginalComposer()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,0075s",
+                  "durationInSeconds" : 0.0075070858001708984,
+                  "name" : "bookmarkRestoresWithinTheExactHostAccountAndWorkspace()",
+                  "nodeIdentifier" : "HanlinAppHistoryRouteTests/bookmarkRestoresWithinTheExactHostAccountAndWorkspace()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppHistoryRouteTests/bookmarkRestoresWithinTheExactHostAccountAndWorkspace()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00055s",
+                  "durationInSeconds" : 0.0005548000335693359,
+                  "name" : "bookmarkRejectsUnknownVersionOversizeAndUnicodeAlias()",
+                  "nodeIdentifier" : "HanlinAppHistoryRouteTests/bookmarkRejectsUnknownVersionOversizeAndUnicodeAlias()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppHistoryRouteTests/bookmarkRejectsUnknownVersionOversizeAndUnicodeAlias()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,0026s",
+                  "durationInSeconds" : 0.002637147903442383,
+                  "name" : "lateSearchResponseCannotReplaceTheCurrentSearch()",
+                  "nodeIdentifier" : "HanlinAppHistoryRouteTests/lateSearchResponseCannotReplaceTheCurrentSearch()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppHistoryRouteTests/lateSearchResponseCannotReplaceTheCurrentSearch()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00053s",
+                  "durationInSeconds" : 0.0005300045013427734,
+                  "name" : "clearingOrCancellingARequestCannotRepopulateHiddenHistory()",
+                  "nodeIdentifier" : "HanlinAppHistoryRouteTests/clearingOrCancellingARequestCannotRepopulateHiddenHistory()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppHistoryRouteTests/clearingOrCancellingARequestCannotRepopulateHiddenHistory()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,0026s",
+                  "durationInSeconds" : 0.0025980472564697266,
+                  "name" : "paginationRetainsScopeRetriesAndUsesTheNewestRevisionOfOneID()",
+                  "nodeIdentifier" : "HanlinAppHistoryRouteTests/paginationRetainsScopeRetriesAndUsesTheNewestRevisionOfOneID()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppHistoryRouteTests/paginationRetainsScopeRetriesAndUsesTheNewestRevisionOfOneID()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00011s",
+                  "durationInSeconds" : 0.00010585784912109375,
+                  "name" : "failedInitialLoadCanRecoverWithoutStaleRows()",
+                  "nodeIdentifier" : "HanlinAppHistoryRouteTests/failedInitialLoadCanRecoverWithoutStaleRows()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppHistoryRouteTests/failedInitialLoadCanRecoverWithoutStaleRows()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00089s",
+                  "durationInSeconds" : 0.0008859634399414062,
+                  "name" : "openingAndTrustedSourceNavigationNeverCreateMembership()",
+                  "nodeIdentifier" : "HanlinAppHistoryRouteTests/openingAndTrustedSourceNavigationNeverCreateMembership()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppHistoryRouteTests/openingAndTrustedSourceNavigationNeverCreateMembership()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00015s",
+                  "durationInSeconds" : 0.0001518726348876953,
+                  "name" : "unavailableSourcePresentationDoesNotBlockAuthorizedHistory()",
+                  "nodeIdentifier" : "HanlinAppHistoryRouteTests/unavailableSourcePresentationDoesNotBlockAuthorizedHistory()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppHistoryRouteTests/unavailableSourcePresentationDoesNotBlockAuthorizedHistory()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,0012s",
+                  "durationInSeconds" : 0.0012309551239013672,
+                  "name" : "groupingPreservesStoreOrderForEverySort()",
+                  "nodeIdentifier" : "HanlinAppHistoryRouteTests/groupingPreservesStoreOrderForEverySort()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppHistoryRouteTests/groupingPreservesStoreOrderForEverySort()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "Shared app history routes and lifecycle",
+              "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinAppHistoryRouteTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0,0034s",
+                  "durationInSeconds" : 0.0033719539642333984,
+                  "name" : "Only explicit start invokes the original operation, with the original URL and context",
+                  "nodeIdentifier" : "HanlinCoreAIModelImportStateTests/explicitStartRetainsInputsAndRejectsOverlap()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinCoreAIModelImportStateTests/explicitStartRetainsInputsAndRejectsOverlap()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,058s",
+                  "durationInSeconds" : 0.058496952056884766,
+                  "name" : "Loader progress at 100 percent does not publish an imported model",
+                  "nodeIdentifier" : "HanlinCoreAIModelImportStateTests/fullProgressStillWaitsForCommit()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinCoreAIModelImportStateTests/fullProgressStillWaitsForCommit()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,054s",
+                  "durationInSeconds" : 0.05417799949645996,
+                  "name" : "Cancellation joins the suspended operation instead of declaring immediate cleanup",
+                  "nodeIdentifier" : "HanlinCoreAIModelImportStateTests/cancellationWaitsForOperationAndRejectsProgress()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinCoreAIModelImportStateTests/cancellationWaitsForOperationAndRejectsProgress()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,002s",
+                  "durationInSeconds" : 0.0020499229431152344,
+                  "name" : "A returned committed row wins a last-moment cancellation request",
+                  "nodeIdentifier" : "HanlinCoreAIModelImportStateTests/committedReturnWinsCancellationRace()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinCoreAIModelImportStateTests/committedReturnWinsCancellationRace()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,057s",
+                  "durationInSeconds" : 0.05728483200073242,
+                  "name" : "A retired import cannot repopulate a view or overwrite the next request",
+                  "nodeIdentifier" : "HanlinCoreAIModelImportStateTests/retiredCompletionAndOldProgressStayRetired()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinCoreAIModelImportStateTests/retiredCompletionAndOldProgressStayRetired()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,0023s",
+                  "durationInSeconds" : 0.0022840499877929688,
+                  "name" : "The original failure stays visible and a later explicit retry can succeed",
+                  "nodeIdentifier" : "HanlinCoreAIModelImportStateTests/failureKeepsOriginalDescriptionAndAllowsRetry()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinCoreAIModelImportStateTests/failureKeepsOriginalDescriptionAndAllowsRetry()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,11s",
+                  "durationInSeconds" : 0.10768914222717285,
+                  "name" : "Nonfinite progress is ignored and bounded progress never signals a commit",
+                  "nodeIdentifier" : "HanlinCoreAIModelImportStateTests/progressIsFiniteBoundedAndSeparateFromSuccess()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinCoreAIModelImportStateTests/progressIsFiniteBoundedAndSeparateFromSuccess()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "Core AI import presentation lifetime",
+              "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinCoreAIModelImportStateTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0,12s",
+                  "durationInSeconds" : 0.11790323257446289,
+                  "name" : "richOriginalRowsPreserveRawBytesIDsTimestampsAndHistoricalChildren()",
+                  "nodeIdentifier" : "HanlinLegacyConversationExportTests/richOriginalRowsPreserveRawBytesIDsTimestampsAndHistoricalChildren()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinLegacyConversationExportTests/richOriginalRowsPreserveRawBytesIDsTimestampsAndHistoricalChildren()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,29s",
+                  "durationInSeconds" : 0.2858552932739258,
+                  "name" : "repeatedImportReadbackAndRollbackKeepTheActualSwiftDataSource()",
+                  "nodeIdentifier" : "HanlinLegacyConversationExportTests/repeatedImportReadbackAndRollbackKeepTheActualSwiftDataSource()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinLegacyConversationExportTests/repeatedImportReadbackAndRollbackKeepTheActualSwiftDataSource()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,09s",
+                  "durationInSeconds" : 0.09042000770568848,
+                  "name" : "changedSavedSourceConflictsWithoutReplacingImportedHistory()",
+                  "nodeIdentifier" : "HanlinLegacyConversationExportTests/changedSavedSourceConflictsWithoutReplacingImportedHistory()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinLegacyConversationExportTests/changedSavedSourceConflictsWithoutReplacingImportedHistory()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,0046s",
+                  "durationInSeconds" : 0.004584789276123047,
+                  "name" : "unsavedDirtyMissingIdentityAndTemporarySourcesAreRejectedWithoutSaving()",
+                  "nodeIdentifier" : "HanlinLegacyConversationExportTests/unsavedDirtyMissingIdentityAndTemporarySourcesAreRejectedWithoutSaving()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinLegacyConversationExportTests/unsavedDirtyMissingIdentityAndTemporarySourcesAreRejectedWithoutSaving()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,038s",
+                  "durationInSeconds" : 0.03843998908996582,
+                  "name" : "countAndByteLimitsIncludeEmptyHistoryAndTheCompleteMigrationEnvelope()",
+                  "nodeIdentifier" : "HanlinLegacyConversationExportTests/countAndByteLimitsIncludeEmptyHistoryAndTheCompleteMigrationEnvelope()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinLegacyConversationExportTests/countAndByteLimitsIncludeEmptyHistoryAndTheCompleteMigrationEnvelope()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,096s",
+                  "durationInSeconds" : 0.09553194046020508,
+                  "name" : "malformedOpaquePayloadsRemainReadableAndRetainExactOriginalBytes()",
+                  "nodeIdentifier" : "HanlinLegacyConversationExportTests/malformedOpaquePayloadsRemainReadableAndRetainExactOriginalBytes()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinLegacyConversationExportTests/malformedOpaquePayloadsRemainReadableAndRetainExactOriginalBytes()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,18s",
+                  "durationInSeconds" : 0.17711520195007324,
+                  "name" : "futureRecordVersionsStayInertButCannotBypassOriginalIdentity()",
+                  "nodeIdentifier" : "HanlinLegacyConversationExportTests/futureRecordVersionsStayInertButCannotBypassOriginalIdentity()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinLegacyConversationExportTests/futureRecordVersionsStayInertButCannotBypassOriginalIdentity()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,12s",
+                  "durationInSeconds" : 0.1157078742980957,
+                  "name" : "emptyInlineMediaAndNullableMetadataKeepExactInertSource()",
+                  "nodeIdentifier" : "HanlinLegacyConversationExportTests/emptyInlineMediaAndNullableMetadataKeepExactInertSource()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinLegacyConversationExportTests/emptyInlineMediaAndNullableMetadataKeepExactInertSource()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "Original SwiftData shared-history export",
+              "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinLegacyConversationExportTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0,046s",
+                  "durationInSeconds" : 0.04621100425720215,
+                  "name" : "invalidationRevokesDatabaseAccessBeforeHidingTheInstallation()",
+                  "nodeIdentifier" : "HanlinSharedHistoryInstallationTests/invalidationRevokesDatabaseAccessBeforeHidingTheInstallation()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinSharedHistoryInstallationTests/invalidationRevokesDatabaseAccessBeforeHidingTheInstallation()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,019s",
+                  "durationInSeconds" : 0.018887758255004883,
+                  "name" : "installationRejectsAnotherLeaseAndSceneOrAccountScope()",
+                  "nodeIdentifier" : "HanlinSharedHistoryInstallationTests/installationRejectsAnotherLeaseAndSceneOrAccountScope()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinSharedHistoryInstallationTests/installationRejectsAnotherLeaseAndSceneOrAccountScope()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,018s",
+                  "durationInSeconds" : 0.0182950496673584,
+                  "name" : "releasingAnUnusedInstallationRevokesItsLease()",
+                  "nodeIdentifier" : "HanlinSharedHistoryInstallationTests/releasingAnUnusedInstallationRevokesItsLease()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinSharedHistoryInstallationTests/releasingAnUnusedInstallationRevokesItsLease()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,028s",
+                  "durationInSeconds" : 0.028474092483520508,
+                  "name" : "inheritedInstallationCannotCrossAnEmbeddedHostScope()",
+                  "nodeIdentifier" : "HanlinSharedHistoryInstallationTests/inheritedInstallationCannotCrossAnEmbeddedHostScope()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinSharedHistoryInstallationTests/inheritedInstallationCannotCrossAnEmbeddedHostScope()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "HanlinSharedHistoryInstallationTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests/HanlinSharedHistoryInstallationTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "AI_HLYTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/AI_HLY/AI_HLYTests",
+          "nodeType" : "Unit test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "AI_HLY",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

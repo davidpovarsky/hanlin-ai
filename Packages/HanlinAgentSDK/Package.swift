@@ -8,7 +8,8 @@ let package = Package(
         .library(name: "HanlinHostContracts", targets: ["HanlinHostContracts"]),
         .library(name: "HanlinAgentCore", targets: ["HanlinAgentCore"]),
         .library(name: "HanlinPersistenceAdapters", targets: ["HanlinPersistenceAdapters"]),
-        .executable(name: "HanlinFixtureHost", targets: ["HanlinFixtureHost"])
+        .executable(name: "HanlinFixtureHost", targets: ["HanlinFixtureHost"]),
+        .executable(name: "HanlinSharedStoreProcessProof", targets: ["HanlinSharedStoreProcessProof"])
     ],
     dependencies: [
         .package(path: "../HanlinPlatform"),
@@ -30,15 +31,17 @@ let package = Package(
             "JSON",
             "HanlinExactJSONSchema"
         ]),
-        .target(name: "HanlinPersistenceAdapters", dependencies: ["HanlinHostContracts"]),
+        .systemLibrary(name: "CSQLite", pkgConfig: "sqlite3"),
+        .target(name: "HanlinPersistenceAdapters", dependencies: ["HanlinHostContracts", "CSQLite"]),
         .target(name: "HanlinSDKTestFixtures", dependencies: ["HanlinHostContracts"], path: "Tests/Fixtures"),
         .executableTarget(name: "HanlinFixtureHost", dependencies: ["HanlinAgentCore", "HanlinPersistenceAdapters", "HanlinSDKTestFixtures"], path: "Examples/FixtureHost"),
         .executableTarget(name: "HanlinSDKPortableProof", dependencies: ["HanlinAgentCore", "HanlinPersistenceAdapters", "HanlinSDKTestFixtures"], path: "Tests/PortableProof"),
+        .executableTarget(name: "HanlinSharedStoreProcessProof", dependencies: ["HanlinHostContracts", "HanlinPersistenceAdapters", .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")], path: "Tests/SharedStoreProcessProof"),
         .testTarget(name: "HanlinHostContractsTests", dependencies: ["HanlinHostContracts"]),
         .testTarget(name: "HanlinHostConcurrencyTests", dependencies: ["HanlinHostContracts", .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")],
                     swiftSettings: [.enableUpcomingFeature("NonisolatedNonsendingByDefault")]),
         .testTarget(name: "HanlinAgentCoreTests", dependencies: ["HanlinAgentCore", "HanlinPersistenceAdapters", "HanlinSDKTestFixtures", .product(name: "AISDKProvider", package: "swift-ai-sdk")]),
-        .testTarget(name: "HanlinPersistenceAdaptersTests", dependencies: ["HanlinPersistenceAdapters"])
+        .testTarget(name: "HanlinPersistenceAdaptersTests", dependencies: ["HanlinPersistenceAdapters", "HanlinHostContracts", "CSQLite", .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")])
     ],
     swiftLanguageModes: [.v6]
 )

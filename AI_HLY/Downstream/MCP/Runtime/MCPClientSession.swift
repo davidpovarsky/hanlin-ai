@@ -110,7 +110,7 @@ actor MCPClientSession {
 
     /// Keep the complete pinned SDK result and join the original context even
     /// when cancellation arrives before its nested registration task executes.
-    private func cancellableRequest<M: Method>(_ request: Request<M>) async throws -> M.Result {
+    private func cancellableRequest<M: MCP.Method>(_ request: Request<M>) async throws -> M.Result {
         let owner = RuntimeUserOperation.current
         let ticket = MCPRequestCancellation(requestID: request.id, client: client, transport: transport)
         return try await withTaskCancellationHandler {

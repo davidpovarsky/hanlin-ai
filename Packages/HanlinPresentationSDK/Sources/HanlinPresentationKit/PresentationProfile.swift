@@ -154,13 +154,29 @@ public struct HostPresentationDescriptor: Codable, Hashable, Sendable {
     public let shells: [ShellDescriptor]
     public let hostCapabilities: Set<String>
     public let renderTargets: Set<OpenUIRenderTarget>
+    /// Current host display tokens; never persisted into historical profile snapshots.
+    public let surface: HostSurfaceDescriptor?
+    /// Optional defaults for newly selected content; explicit conversation profiles win.
+    public let contentProfiles: [HostContentProfileBinding]?
     public init(appID: String, defaultProfile: PresentationReference,
                 availableProfiles: [PresentationProfile], catalogProviders: [ComponentCatalogDescriptor],
                 shells: [ShellDescriptor], hostCapabilities: Set<String>,
                 renderTargets: Set<OpenUIRenderTarget> = [.react, .swiftui]) {
+        self.init(appID: appID, defaultProfile: defaultProfile, availableProfiles: availableProfiles,
+            catalogProviders: catalogProviders, shells: shells, hostCapabilities: hostCapabilities,
+            renderTargets: renderTargets, surface: nil)
+    }
+
+    /// Current-host tokens are explicit so the original seven-parameter reference remains valid.
+    public init(appID: String, defaultProfile: PresentationReference,
+                availableProfiles: [PresentationProfile], catalogProviders: [ComponentCatalogDescriptor],
+                shells: [ShellDescriptor], hostCapabilities: Set<String>,
+                renderTargets: Set<OpenUIRenderTarget> = [.react, .swiftui],
+                surface: HostSurfaceDescriptor?, contentProfiles: [HostContentProfileBinding]? = nil) {
         self.appID = appID; self.defaultProfile = defaultProfile; self.availableProfiles = availableProfiles
         self.catalogProviders = catalogProviders; self.shells = shells
         self.hostCapabilities = hostCapabilities; self.renderTargets = renderTargets
+        self.surface = surface; self.contentProfiles = contentProfiles
     }
 }
 
@@ -217,10 +233,29 @@ public struct ShellRegistry: Sendable {
 public enum ProfileResolver {
     public static func resolve(host: HostPresentationDescriptor, conversationID: UUID,
                                assignment: ConversationPresentationAssignment? = nil) throws -> ResolvedPresentationProfile {
+        try resolve(host: host, conversationID: conversationID, assignment: assignment, contentKind: nil)
+    }
+
+    /// Explicit conversation assignment > matching content default > host default.
+    /// All selected references still pass the original registry/capability checks.
+    public static func resolve(host: HostPresentationDescriptor, conversationID: UUID,
+                               assignment: ConversationPresentationAssignment? = nil,
+                               contentKind: HostPresentationContentKind?) throws -> ResolvedPresentationProfile {
         if let assignment, assignment.conversationID != conversationID {
             throw PresentationResolutionError.conversationMismatch
         }
-        let reference = assignment?.profile ?? host.defaultProfile
+        let reference: PresentationReference
+        if let assignment {
+            reference = assignment.profile
+        } else if let contentKind {
+            let bindings = (host.contentProfiles ?? []).filter { $0.contentKind == contentKind }
+            if Set(bindings.map(\.profile)).count > 1 {
+                throw PresentationResolutionError.duplicateRegistration("content:" + contentKind.rawValue)
+            }
+            reference = bindings.first?.profile ?? host.defaultProfile
+        } else {
+            reference = host.defaultProfile
+        }
         guard let profile = host.availableProfiles.first(where: { $0.reference == reference }) else {
             throw PresentationResolutionError.profileUnavailable
         }

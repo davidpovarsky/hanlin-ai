@@ -250,19 +250,23 @@ struct HanlinCoreAIModelImportStateTests {
 
     @MainActor
     private final class SuspendedImport {
-        private var completion: CheckedContinuation<AllModels, any Error>?
+        private var completion: CheckedContinuation<Void, any Error>?
+        private var completedRow: AllModels?
         private var startedWaiter: CheckedContinuation<Void, Never>?
         private var started = false
         private var progress: HanlinCoreAIModelImportState.ProgressHandler?
 
         func wait(progress: @escaping HanlinCoreAIModelImportState.ProgressHandler) async throws -> AllModels {
             self.progress = progress
-            return try await withCheckedThrowingContinuation { continuation in
+            completedRow = nil
+            defer { completedRow = nil }
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
                 completion = continuation
                 started = true
                 startedWaiter?.resume()
                 startedWaiter = nil
             }
+            return try #require(completedRow, "A successful import retains its original row on MainActor.")
         }
 
         func waitUntilStarted() async {
@@ -272,12 +276,17 @@ struct HanlinCoreAIModelImportStateTests {
 
         func report(_ value: Double) { progress?(value) }
         func succeed(_ row: AllModels) {
-            completion?.resume(returning: row)
-            completion = nil
+            guard let completion else { return }
+            self.completion = nil
+            // Keep the SwiftData row on MainActor; only the wake-up crosses the continuation.
+            completedRow = row
+            completion.resume()
         }
         func fail(_ error: any Error) {
-            completion?.resume(throwing: error)
-            completion = nil
+            guard let completion else { return }
+            self.completion = nil
+            completedRow = nil
+            completion.resume(throwing: error)
         }
         func releaseIfNeeded() { fail(CancellationError()) }
     }
