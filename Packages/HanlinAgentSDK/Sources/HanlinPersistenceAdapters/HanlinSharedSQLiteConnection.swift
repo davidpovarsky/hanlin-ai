@@ -52,10 +52,13 @@ final class HanlinSharedSQLiteConnection {
             try execute("PRAGMA wal_autocheckpoint=1000")
             try transaction(write: true) {
                 let version = try rows("PRAGMA user_version").first?.first?.int ?? 0
-                guard version == 0 || version == 1 else { throw HanlinHostError.unsupportedVersion }
+                guard (0...2).contains(version) else { throw HanlinHostError.unsupportedVersion }
                 if version == 0 {
                     try schema()
-                    try execute("PRAGMA user_version=1")
+                    try execute("PRAGMA user_version=2")
+                } else if version == 1 {
+                    try upgradeMigrationOwners()
+                    try execute("PRAGMA user_version=2")
                 }
             }
             var fileAttributes: [FileAttributeKey: Any] = [.posixPermissions: 0o600]
@@ -197,7 +200,7 @@ final class HanlinSharedSQLiteConnection {
             """,
             """
             CREATE TABLE migrations(scope_key TEXT NOT NULL,migration_id TEXT NOT NULL,conversation_id TEXT NOT NULL,
-              fingerprint TEXT NOT NULL,body BLOB NOT NULL,receipt BLOB NOT NULL,state INTEGER NOT NULL,
+              origin BLOB NOT NULL,fingerprint TEXT NOT NULL,body BLOB NOT NULL,receipt BLOB NOT NULL,state INTEGER NOT NULL,
               PRIMARY KEY(scope_key,migration_id))
             """,
             """
@@ -208,6 +211,25 @@ final class HanlinSharedSQLiteConnection {
             """
         ]
         for statement in statements { try execute(statement) }
+    }
+    /// Producer ownership survives rollback. Extraction stays inside SQLite, without returning
+    /// another host's complete checkpoint to the app that upgrades the database schema.
+    private func upgradeMigrationOwners() throws {
+        try execute("ALTER TABLE migrations ADD COLUMN origin BLOB")
+        try execute("UPDATE migrations SET origin=CAST(json_extract(CAST(body AS TEXT),'$.origin') AS BLOB)")
+        let invalid = try rows("""
+            SELECT 1 FROM migrations WHERE origin IS NULL OR length(origin)>4096
+              OR COALESCE(json_type(CAST(origin AS TEXT),'$.app'),'')!='text'
+              OR COALESCE(json_type(CAST(origin AS TEXT),'$.account'),'')!='text'
+              OR COALESCE(json_type(CAST(origin AS TEXT),'$.workspace'),'')!='text'
+              OR COALESCE(json_type(CAST(origin AS TEXT),'$.space'),'')!='text'
+            LIMIT 1
+            """)
+        guard invalid.isEmpty else { throw HanlinHostError.invalidRecord }
+        try execute("""
+            UPDATE scope_usage SET used_bytes=used_bytes+COALESCE(
+              (SELECT SUM(length(origin)) FROM migrations WHERE migrations.scope_key=scope_usage.scope_key),0)
+            """)
     }
     private static func canonicalDirectory(_ directory: URL) throws -> URL {
         #if canImport(Darwin)

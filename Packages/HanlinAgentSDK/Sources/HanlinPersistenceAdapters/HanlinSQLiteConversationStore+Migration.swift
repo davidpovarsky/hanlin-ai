@@ -3,6 +3,7 @@ import HanlinHostContracts
 
 extension HanlinSQLiteConversationStore {
     public func migrate(_ migration: HanlinSharedConversationMigration) throws -> HanlinSharedConversationMigrationReceipt {
+        guard Self.hostKey(migration.origin) == membershipKey else { throw HanlinHostError.denied }
         guard migration.version == HanlinSharedConversationMigration.currentVersion else { throw HanlinHostError.unsupportedVersion }
         guard !migration.migrationID.isEmpty, migration.migrationID.utf8.count <= 256,
               Self.isDigest(migration.sourceFingerprint), Self.scope(migration.origin) == scopeKey,
@@ -13,11 +14,31 @@ extension HanlinSQLiteConversationStore {
         }
         try validateTitle(migration.title, date: migration.createdAt)
         try validateHistoricalChildren(migration)
+        // Preflight individual payloads before constructing the aggregate checkpoint buffer.
+        var encodedBytes = ((migration.legacyPayload?.count ?? 0) + 2) / 3 * 4
+        for message in migration.messages {
+            try validateMessage(message)
+            let bytes = try Self.encode(message).count
+            guard bytes <= limits.maximumMessageBytes, bytes <= limits.maximumMigrationBytes - encodedBytes else {
+                throw HanlinHostError.storageLimitExceeded
+            }
+            encodedBytes += bytes
+        }
+        for record in migration.executionRecords + migration.historicalChildRecords {
+            let bytes = try Self.encode(record).count
+            guard bytes <= limits.maximumExecutionRecordBytes, bytes <= limits.maximumMigrationBytes - encodedBytes else {
+                throw HanlinHostError.storageLimitExceeded
+            }
+            encodedBytes += bytes
+        }
+        guard encodedBytes <= limits.maximumMigrationBytes else { throw HanlinHostError.storageLimitExceeded }
         let freshData = try Self.encode(migration)
         guard freshData.count <= limits.maximumMigrationBytes else { throw HanlinHostError.storageLimitExceeded }
         return try access.withAccess {
             try database.transaction(write: true) {
-                let previous = try database.rows("""
+                // Admit the producer before reading any receipt/checkpoint BLOB, even on replay.
+                let owner = try ownedMigration(migration.migrationID)
+                let previous = owner == nil ? nil : try database.rows("""
                     SELECT body,receipt,state FROM migrations WHERE scope_key=? AND migration_id=?
                     """, [.text(scopeKey), .text(migration.migrationID)]).first
                 var checkpoint = freshData
@@ -27,7 +48,7 @@ extension HanlinSQLiteConversationStore {
                     let receipt = try JSONDecoder().decode(HanlinSharedConversationMigrationReceipt.self, from: previous[1].data)
                     // UUID-keyed dictionaries can encode in a different order. The immutable checkpoint
                     // retains the first actual bytes; semantic replay must still match every source value.
-                    guard original == migration, receipt.contentSHA256 == Self.digest(checkpoint),
+                    guard original.origin == owner, original == migration, receipt.contentSHA256 == Self.digest(checkpoint),
                           receipt.sourceFingerprint.utf8.elementsEqual(migration.sourceFingerprint.utf8) else {
                         throw HanlinHostError.idempotencyConflict
                     }
@@ -63,12 +84,13 @@ extension HanlinSQLiteConversationStore {
                     try database.execute("UPDATE migrations SET receipt=?,state=1 WHERE scope_key=? AND migration_id=?",
                         [.blob(receiptData), .text(scopeKey), .text(migration.migrationID)])
                 } else {
-                    try reserveBytes(Int64(checkpoint.count + receiptData.count + 256))
+                    let originData = try Self.encode(migration.origin)
+                    try reserveBytes(Int64(checkpoint.count + receiptData.count + originData.count + 256))
                     try database.execute("""
-                        INSERT INTO migrations(scope_key,migration_id,conversation_id,fingerprint,body,receipt,state)
-                        VALUES(?,?,?,?,?,?,1)
+                        INSERT INTO migrations(scope_key,migration_id,conversation_id,origin,fingerprint,body,receipt,state)
+                        VALUES(?,?,?,?,?,?,?,1)
                         """, [.text(scopeKey), .text(migration.migrationID), .text(Self.id(migration.conversationID)),
-                              .text(receipt.contentSHA256), .blob(checkpoint), .blob(receiptData)])
+                              .blob(originData), .text(receipt.contentSHA256), .blob(checkpoint), .blob(receiptData)])
                     for digest in Set(migration.messages.flatMap(\.attachments).map(\.sha256)) {
                         try reserveBytes(64)
                         try database.execute("INSERT INTO migration_blobs(scope_key,migration_id,sha256) VALUES(?,?,?)",
@@ -99,6 +121,7 @@ extension HanlinSQLiteConversationStore {
     public func migrationReceipt(_ migrationID: String) throws -> HanlinSharedConversationMigrationReceipt? {
         try access.withAccess {
             try database.transaction(write: false) {
+                guard try ownedMigration(migrationID) != nil else { return nil }
                 guard let row = try database.rows("SELECT receipt,body FROM migrations WHERE scope_key=? AND migration_id=?",
                     [.text(scopeKey), .text(migrationID)]).first else { return nil }
                 let receipt = try JSONDecoder().decode(HanlinSharedConversationMigrationReceipt.self, from: row[0].data)
@@ -111,6 +134,7 @@ extension HanlinSQLiteConversationStore {
     public func migrationCheckpoint(_ migrationID: String) throws -> Data? {
         try access.withAccess {
             try database.transaction(write: false) {
+                guard try ownedMigration(migrationID) != nil else { return nil }
                 guard let row = try database.rows("SELECT body,fingerprint FROM migrations WHERE scope_key=? AND migration_id=?",
                     [.text(scopeKey), .text(migrationID)]).first else { return nil }
                 let data = try row[0].data
@@ -125,6 +149,7 @@ extension HanlinSQLiteConversationStore {
     public func rollbackMigration(_ migrationID: String, replacing revision: UInt64) throws -> HanlinSharedConversationMigrationReceipt {
         try access.withAccess {
             try database.transaction(write: true) {
+                guard try ownedMigration(migrationID) != nil else { throw HanlinHostError.invalidRecord }
                 guard let row = try database.rows("SELECT receipt,body,state FROM migrations WHERE scope_key=? AND migration_id=?",
                     [.text(scopeKey), .text(migrationID)]).first else { throw HanlinHostError.invalidRecord }
                 let oldData = try row[0].data
@@ -161,6 +186,23 @@ extension HanlinSQLiteConversationStore {
             }
         }
     }
+    /// Migration administration belongs to the original producer, independently of visibility
+    /// or membership. This small origin metadata survives rollback and global tombstones.
+    func ownedMigration(_ migrationID: String) throws -> HanlinConversationNamespace? {
+        guard !migrationID.isEmpty, migrationID.utf8.count <= 256 else { throw HanlinHostError.invalidArguments }
+        guard let sizes = try database.rows("""
+            SELECT length(origin),length(body),length(receipt) FROM migrations WHERE scope_key=? AND migration_id=?
+            """, [.text(scopeKey), .text(migrationID)]).first else { return nil }
+        guard try (1...4096).contains(sizes[0].int) else { throw HanlinHostError.invalidRecord }
+        guard let row = try database.rows("SELECT origin FROM migrations WHERE scope_key=? AND migration_id=?",
+            [.text(scopeKey), .text(migrationID)]).first else { throw HanlinHostError.invalidRecord }
+        let origin = try JSONDecoder().decode(HanlinConversationNamespace.self, from: row[0].data)
+        guard Self.scope(origin) == scopeKey else { throw HanlinHostError.invalidRecord }
+        guard Self.hostKey(origin) == membershipKey else { throw HanlinHostError.denied }
+        guard try (1...Int64(limits.maximumMigrationBytes)).contains(sizes[1].int),
+              try (1...65536).contains(sizes[2].int) else { throw HanlinHostError.storageLimitExceeded }
+        return origin
+    }
     func validateHistoricalChildren(_ migration: HanlinSharedConversationMigration) throws {
         var ids = Set<UUID>()
         for child in migration.historicalChildRecords {
@@ -177,12 +219,26 @@ extension HanlinSQLiteConversationStore {
     }
 
     func historicalChildren(_ conversationID: UUID) throws -> [HanlinConversationRecord] {
-        let rows = try database.rows("SELECT body,fingerprint FROM migrations WHERE scope_key=? AND conversation_id=? AND state=1",
-            [.text(scopeKey), .text(Self.id(conversationID))])
+        // This read follows requireSummary, so it is transcript recovery, not administration.
+        let rows = try database.rows("""
+            SELECT migration_id,length(body),fingerprint FROM migrations
+            WHERE scope_key=? AND conversation_id=? AND state=1 LIMIT 65
+            """, [.text(scopeKey), .text(Self.id(conversationID))])
+        guard rows.count <= 64 else { throw HanlinHostError.storageLimitExceeded }
+        var total = 0
+        for row in rows {
+            let bytes = try row[1].int
+            guard bytes >= 0, bytes <= Int64(limits.maximumMigrationBytes - total) else {
+                throw HanlinHostError.storageLimitExceeded
+            }
+            total += Int(bytes)
+        }
         var output: [HanlinConversationRecord] = []
         for row in rows {
-            let data = try row[0].data
-            guard data.count <= limits.maximumMigrationBytes, Self.digest(data) == (try row[1].string) else {
+            guard let body = try database.rows("SELECT body FROM migrations WHERE scope_key=? AND migration_id=?",
+                [.text(scopeKey), .text(try row[0].string)]).first else { throw HanlinHostError.invalidRecord }
+            let data = try body[0].data
+            guard data.count <= limits.maximumMigrationBytes, Self.digest(data) == (try row[2].string) else {
                 throw HanlinHostError.invalidRecord
             }
             let migration = try JSONDecoder().decode(HanlinSharedConversationMigration.self, from: data)

@@ -120,14 +120,32 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
             try database.transaction(write: false) {
                 guard (1...200).contains(limit), cursor.map({ $0 >= 0 }) ?? true else { throw HanlinHostError.invalidArguments }
                 let current = try requireSummary(id)
+                // Size metadata first: a count-bounded page can still contain hundreds of MiB.
+                // Advance only past the exact prefix actually returned, including byte truncation.
                 let rows = try database.rows("""
-                    SELECT ordinal,body FROM messages WHERE conversation_id=? AND ordinal>?
+                    SELECT ordinal,length(body),message_id FROM messages WHERE conversation_id=? AND ordinal>?
                     ORDER BY ordinal LIMIT ?
                     """, [.text(Self.id(id)), .integer(cursor ?? -1), .integer(Int64(limit + 1))])
-                let selected = Array(rows.prefix(limit))
-                let messages = try selected.map { try decodeMessage($0[1].data) }
+                var selected: [[SQLValue]] = [], total = 0
+                for row in rows.prefix(limit) {
+                    let bytes = try row[1].int
+                    guard bytes >= 0, bytes <= Int64(limits.maximumMessageBytes) else {
+                        throw HanlinHostError.storageLimitExceeded
+                    }
+                    if bytes > Int64(limits.maximumPageBytes - total) { break }
+                    selected.append(row); total += Int(bytes)
+                }
+                guard rows.isEmpty || !selected.isEmpty else { throw HanlinHostError.storageLimitExceeded }
+                let messages = try selected.map { row -> HanlinSharedConversationMessage in
+                    guard let body = try database.rows("""
+                        SELECT body FROM messages WHERE conversation_id=? AND message_id=? AND ordinal=?
+                        """, [.text(Self.id(id)), .text(try row[2].string), .integer(try row[0].int)]).first else {
+                        throw HanlinHostError.invalidRecord
+                    }
+                    return try decodeMessage(body[0].data)
+                }
                 return .init(messages: messages,
-                    nextCursor: rows.count > limit ? try selected.last?[0].int : nil,
+                    nextCursor: rows.count > selected.count ? try selected.last?[0].int : nil,
                     conversationRevision: current.revision)
             }
         }
@@ -154,8 +172,19 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
                                replacing revision: UInt64, operationID: UUID,
                                joinMembership: Bool) throws -> HanlinSharedConversationSummary {
         guard !messages.isEmpty, messages.count <= 200 else { throw HanlinHostError.invalidArguments }
+        // Preflight each item and the batch before allocating the aggregate fingerprint buffer.
+        var total = 0
+        for message in messages {
+            try validateMessage(message)
+            let bytes = try Self.encode(message).count
+            guard bytes <= limits.maximumMessageBytes, bytes <= limits.maximumMigrationBytes - total else {
+                throw HanlinHostError.storageLimitExceeded
+            }
+            total += bytes
+        }
         let data = try Self.encode(AppendFingerprint(namespace: context.namespace, revision: revision,
             joinMembership: joinMembership, messages: messages))
+        guard data.count <= limits.maximumMigrationBytes else { throw HanlinHostError.storageLimitExceeded }
         let fingerprint = "append:" + Self.digest(data)
         return try access.withAccess {
             try database.transaction(write: true) {
@@ -239,21 +268,33 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
             try database.transaction(write: false) {
                 _ = try requireSummary(id)
                 let rows = try database.rows("""
-                    SELECT namespace,body FROM execution_records WHERE conversation_id=?
+                    SELECT namespace_key,namespace,length(body) FROM execution_records WHERE conversation_id=?
                     ORDER BY namespace_key LIMIT 65
                     """, [.text(Self.id(id))])
                 guard rows.count <= 64 else { throw HanlinHostError.storageLimitExceeded }
                 var total = 0
-                let current = try rows.map { row in
-                    let data = try row[1].data; total += data.count
-                    guard total <= limits.maximumMigrationBytes else { throw HanlinHostError.storageLimitExceeded }
-                    let namespace = try JSONDecoder().decode(HanlinConversationNamespace.self, from: row[0].data)
-                    return try decodeRecord(data, id: id, namespace: namespace)
+                for row in rows {
+                    let bytes = try row[2].int
+                    guard bytes >= 0, bytes <= Int64(limits.maximumExecutionRecordBytes),
+                          bytes <= Int64(limits.maximumMigrationBytes - total) else {
+                        throw HanlinHostError.storageLimitExceeded
+                    }
+                    total += Int(bytes)
                 }
+                // Release checkpoint decode buffers before materializing current execution BLOBs.
                 let children = try historicalChildren(id)
                 for child in children { total += try Self.encode(child).count }
-                guard current.count + children.count <= 64, total <= limits.maximumMigrationBytes else {
+                guard rows.count + children.count <= 64, total <= limits.maximumMigrationBytes else {
                     throw HanlinHostError.storageLimitExceeded
+                }
+                let current = try rows.map { row -> HanlinConversationRecord in
+                    guard let body = try database.rows("""
+                        SELECT body FROM execution_records WHERE conversation_id=? AND namespace_key=?
+                        """, [.text(Self.id(id)), .text(try row[0].string)]).first else {
+                        throw HanlinHostError.invalidRecord
+                    }
+                    let namespace = try JSONDecoder().decode(HanlinConversationNamespace.self, from: row[1].data)
+                    return try decodeRecord(body[0].data, id: id, namespace: namespace)
                 }
                 return current + children
             }

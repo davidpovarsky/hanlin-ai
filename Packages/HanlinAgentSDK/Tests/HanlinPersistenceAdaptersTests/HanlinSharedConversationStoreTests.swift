@@ -321,4 +321,94 @@ struct HanlinSharedConversationStoreTests {
         #expect(try await f.store.conversation(invalid.conversationID) == nil)
     }
 
+    @Test func messageByteBudgetPaginatesWithoutSkippingLargeMessages() async throws {
+        let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
+        let limits = HanlinSharedConversationLimits(maximumMessageBytes: 1_048_576, maximumPageBytes: 1_048_576)
+        let f = try fixture(path, limits: limits), id = UUID()
+        _ = try await f.store.createConversation(id: id, title: "Large messages", createdAt: .now)
+        let source = (0..<3).map { index in
+            message(f.namespace, text: String(index) + String(repeating: "x", count: 600 * 1_024))
+        }
+        _ = try await f.store.appendMessages(source, to: id, replacing: 0, operationID: UUID(), joinMembership: false)
+        var cursor: Int64?, actual: [HanlinSharedConversationMessage] = []
+        for index in source.indices {
+            let page = try await f.store.messages(id, after: cursor, limit: 200)
+            #expect(page.messages == [source[index]])
+            #expect(page.conversationRevision == 1)
+            #expect(page.nextCursor == (index == source.count - 1 ? nil : Int64(index)))
+            actual += page.messages; cursor = page.nextCursor
+        }
+        #expect(actual == source && Set(actual.map(\.id)).count == source.count)
+        #expect(try await f.store.messages(id, after: 2, limit: 200).messages.isEmpty)
+        let expandedDefault = HanlinSharedConversationLimits(maximumMessageBytes: 16 * 1_048_576)
+        #expect(expandedDefault.maximumPageBytes >= expandedDefault.maximumMessageBytes)
+    }
+
+    @Test func oversizedAppendBatchIsRejectedBeforeMutation() async throws {
+        let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
+        let f = try fixture(path, limits: .init(maximumMessageBytes: 8_192, maximumMigrationBytes: 10_240))
+        let id = UUID()
+        _ = try await f.store.createConversation(id: id, title: "", createdAt: .now)
+        let source = (0..<5).map { index in message(f.namespace, text: String(index) + String(repeating: "x", count: 4_096)) }
+        await expectError(.storageLimitExceeded) {
+            _ = try await f.store.appendMessages(source, to: id, replacing: 0, operationID: UUID(), joinMembership: false)
+        }
+        #expect(try await f.store.conversation(id)?.revision == 0)
+        #expect(try await f.store.messages(id, after: nil, limit: 200).messages.isEmpty)
+        _ = try await f.store.appendMessages(Array(source.prefix(2)), to: id, replacing: 0, operationID: UUID(), joinMembership: false)
+        #expect(try await f.store.messages(id, after: nil, limit: 200).messages == Array(source.prefix(2)))
+    }
+
+    func expectMigrationOwnerDenied(_ other: Fixture, source: HanlinSharedConversationMigration) async {
+        await expectError(.denied) { _ = try await other.store.migrationReceipt(source.migrationID) }
+        await expectError(.denied) { _ = try await other.store.migrationCheckpoint(source.migrationID) }
+        await expectError(.denied) { _ = try await other.store.rollbackMigration(source.migrationID, replacing: 0) }
+        await expectError(.denied) { _ = try await other.store.migrate(source) }
+        let forged = HanlinSharedConversationMigration(migrationID: source.migrationID,
+            sourceFingerprint: source.sourceFingerprint, conversationID: source.conversationID,
+            origin: other.namespace, title: source.title, createdAt: source.createdAt, updatedAt: source.updatedAt,
+            messages: source.messages)
+        await expectError(.denied) { _ = try await other.store.migrate(forged) }
+    }
+
+    @Test func onlyOriginalProducerCanAdministerMigrationAcrossMembershipAndRollback() async throws {
+        let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
+        let origin = try fixture(path), other = try fixture(path, app: "hanlin")
+        let date = Date(timeIntervalSince1970: 1_700_000_000), id = UUID()
+        let source = HanlinSharedConversationMigration(migrationID: "owner-bound",
+            sourceFingerprint: fingerprint("owner-source"), conversationID: id, origin: origin.namespace,
+            title: "Original", createdAt: date, updatedAt: date, messages: [message(origin.namespace)])
+        let receipt = try await origin.store.migrate(source)
+        // Even a readable conversation and a known migration ID confer no producer authority.
+        #expect(try await other.store.messages(id, after: nil, limit: 10).messages == source.messages)
+        await expectMigrationOwnerDenied(other, source: source)
+        #expect(try await origin.store.conversation(id)?.revision == 0)
+        _ = try await other.store.continueConversation(id, replacing: 0, operationID: UUID())
+        await expectMigrationOwnerDenied(other, source: source)
+        _ = try await other.store.removeMembership(id, replacing: 1, operationID: UUID())
+        await expectMigrationOwnerDenied(other, source: source)
+        try await origin.store.revokeMembership(id, namespace: other.namespace, replacing: 2)
+        let newSpace = try fixture(path, app: "hanlin", space: "fresh-space")
+        await expectError(.denied) { _ = try await newSpace.store.messages(id, after: nil, limit: 10) }
+        await expectMigrationOwnerDenied(newSpace, source: source)
+        #expect(try await origin.store.migrationReceipt(source.migrationID) == receipt)
+        await expectError(.storeConflict) { _ = try await origin.store.rollbackMigration(source.migrationID, replacing: 0) }
+        try await origin.store.deleteConversation(id, replacing: 3, operationID: UUID())
+        #expect(try await origin.store.migrationReceipt(source.migrationID) == receipt)
+        await expectMigrationOwnerDenied(other, source: source)
+
+        let untouched = HanlinSharedConversationMigration(migrationID: "rolled-back-owner",
+            sourceFingerprint: fingerprint("rollback-source"), conversationID: UUID(), origin: origin.namespace,
+            title: "", createdAt: date, updatedAt: date, messages: [])
+        _ = try await origin.store.migrate(untouched)
+        let rollback = try await origin.store.rollbackMigration(untouched.migrationID, replacing: 0)
+        let checkpoint = try #require(await origin.store.migrationCheckpoint(untouched.migrationID))
+        await expectMigrationOwnerDenied(other, source: untouched)
+        let freshOriginSpace = try fixture(path, space: "new-original-scene")
+        #expect(try await freshOriginSpace.store.migrationReceipt(untouched.migrationID) == rollback)
+        #expect(try await freshOriginSpace.store.migrationCheckpoint(untouched.migrationID) == checkpoint)
+        #expect(try await freshOriginSpace.store.rollbackMigration(untouched.migrationID, replacing: 0) == rollback)
+        #expect(try await freshOriginSpace.store.migrate(untouched).state == .applied)
+    }
+
 }

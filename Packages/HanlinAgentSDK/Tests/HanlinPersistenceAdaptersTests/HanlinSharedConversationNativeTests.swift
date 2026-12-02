@@ -78,10 +78,18 @@ extension HanlinSharedConversationStoreTests {
         #expect(job.0.terminationReason == .uncaughtSignal, "\(output)")
         let reopened = try fixture(path)
         let snapshot = try #require(await reopened.store.conversation(id))
-        let page = try await reopened.store.messages(id, after: nil, limit: 200)
+        var cursor: Int64?, messageCount = 0, ids = Set<UUID>()
+        // Traverse the byte budget as well as the row limit when a whole large batch committed.
+        for _ in 0...120 {
+            let page = try await reopened.store.messages(id, after: cursor, limit: 200)
+            messageCount += page.messages.count
+            for message in page.messages { #expect(ids.insert(message.id).inserted) }
+            cursor = page.nextCursor
+            if cursor == nil { break }
+        }
         // A kill can race COMMIT. SQLite must expose the whole generation or none, never a prefix.
         #expect(snapshot.messageCount == 0 || snapshot.messageCount == 120)
-        #expect(page.messages.count == snapshot.messageCount)
+        #expect(cursor == nil && messageCount == snapshot.messageCount)
         #expect(snapshot.revision == (snapshot.messageCount == 0 ? 0 : 1))
         let next = try process(["writer", path.path, id.uuidString, "8", "1"])
         let nextOutput = try await finish(next.0, output: next.1)
@@ -124,5 +132,39 @@ extension HanlinSharedConversationStoreTests {
         print("P1_A11_MEASURED histories=3000 page=50 legacy_json_bytes=\(baselineData.count) legacy_full_decode=\(fullTime) sqlite_page=\(pageTime) main_actor_roundtrip=\(mainTime)")
         // Measured component timing is reported, never promoted to physical-device/UI acceptance.
     }
+    @Test func versionOneMigrationOwnerUpgradePreservesRolledBackCheckpoint() async throws {
+        let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
+        let origin = try fixture(path), date = Date(timeIntervalSince1970: 1_700_000_000)
+        let source = HanlinSharedConversationMigration(migrationID: "version-one-checkpoint",
+            sourceFingerprint: fingerprint("v1-source"), conversationID: UUID(), origin: origin.namespace,
+            title: "Retained source", createdAt: date, updatedAt: date, messages: [message(origin.namespace)])
+        _ = try await origin.store.migrate(source)
+        let receipt = try await origin.store.rollbackMigration(source.migrationID, replacing: 0)
+        let checkpoint = try #require(await origin.store.migrationCheckpoint(source.migrationID))
+        // Recreate the previous schema in this test-owned DB after removing its canonical row.
+        // The upgrader must recover producer identity from the retained immutable checkpoint.
+        var legacy: OpaquePointer?
+        guard sqlite3_open_v2(path.appendingPathComponent("conversations.sqlite3").path, &legacy,
+            SQLITE_OPEN_READWRITE | SQLITE_OPEN_FULLMUTEX, nil) == SQLITE_OK else { throw HanlinHostError.invalidRecord }
+        defer { if let legacy { sqlite3_close_v2(legacy) } }
+        for sql in [
+            "BEGIN IMMEDIATE",
+            "UPDATE scope_usage SET used_bytes=used_bytes-(SELECT COALESCE(SUM(length(origin)),0) FROM migrations WHERE migrations.scope_key=scope_usage.scope_key)",
+            "ALTER TABLE migrations DROP COLUMN origin",
+            "PRAGMA user_version=1",
+            "COMMIT"
+        ] {
+            guard sqlite3_exec(legacy, sql, nil, nil, nil) == SQLITE_OK else { throw HanlinHostError.invalidRecord }
+        }
+        let upgraded = try fixture(path, space: "fresh-owner-scene")
+        #expect(try await upgraded.store.migrationReceipt(source.migrationID) == receipt)
+        #expect(try await upgraded.store.migrationCheckpoint(source.migrationID) == checkpoint)
+        #expect(try await upgraded.store.rollbackMigration(source.migrationID, replacing: 0) == receipt)
+        let other = try fixture(path, app: "hanlin")
+        await expectMigrationOwnerDenied(other, source: source)
+        #expect(try await upgraded.store.migrate(source).state == .applied)
+        #expect(try await upgraded.store.messages(source.conversationID, after: nil, limit: 20).messages == source.messages)
+    }
+
 }
 #endif

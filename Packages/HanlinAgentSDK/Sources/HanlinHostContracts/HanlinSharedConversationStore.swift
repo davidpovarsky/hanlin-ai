@@ -27,6 +27,8 @@ public protocol HanlinSharedConversationWriter: HanlinSharedConversationStore {
 }
 
 /// Explicit reversible import boundary. Original source retirement is the host's separate decision.
+/// Receipt, checkpoint, replay and rollback are restricted to the origin app, account and
+/// workspace, including after rollback or conversation deletion.
 public protocol HanlinSharedConversationMigrationStore: HanlinSharedConversationWriter {
     func importAttachment(_ data: Data, fileName: String, mediaType: String, id: UUID) async throws -> HanlinSharedAttachment
     func migrate(_ migration: HanlinSharedConversationMigration) async throws -> HanlinSharedConversationMigrationReceipt

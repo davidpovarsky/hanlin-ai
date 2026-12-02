@@ -167,10 +167,11 @@ extension HanlinSQLiteConversationStore {
                 guard let record = try executionRecord(conversationID, namespace: message.namespace) else {
                     throw HanlinHostError.invalidRecord
                 }
-                for reference in message.executionReferences {
-                    guard record.entries.contains(where: { $0.runID == reference.runID && $0.sequence == reference.sequence }) else {
-                        throw HanlinHostError.invalidRecord
-                    }
+                let savedReferences = Set(record.entries.map {
+                    HanlinSharedExecutionReference(runID: $0.runID, sequence: $0.sequence)
+                })
+                guard message.executionReferences.allSatisfy(savedReferences.contains) else {
+                    throw HanlinHostError.invalidRecord
                 }
             }
             let search = Self.searchKey(message.text)
