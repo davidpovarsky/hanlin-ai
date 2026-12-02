@@ -1,0 +1,95 @@
+# Shared host surfaces — version 1
+
+`HostPresentationDescriptor.surface` describes the current app's appearance. Apply
+the same `HostSurfaceDescriptor` to an app's conversation history and its original
+Hanlin chat with `hanlinHostSurfaceStyle(_:)`. An absent or unsupported descriptor
+retains the original Hanlin values; no default brand palette is invented.
+
+The descriptor carries a display title, native symbol, optional semantic sRGB
+colors, native material, directional insets and six typography roles: body,
+headline, source, code, metadata and composer. A host supplies its real existing
+colors and font choices. The native `hanlinHostSurface` environment exposes these
+tokens to history rows and trusted host slots. `HanlinChatAppearance` remains the
+component override API, with explicit fields taking precedence over surface
+defaults. Original bubble geometry, composer behavior, activity, animation,
+selection, renderer implementation and effect handlers are retained.
+
+```swift
+historyOrOriginalChat
+    .hanlinHostSurfaceStyle(hostDescriptor.surface)
+```
+
+Inside a history or host-slot view:
+
+```swift
+@Environment(\.hanlinHostSurface) private var hostSurface
+
+Text(conversation.title)
+    .font(hostSurface.font(for: .headline) ?? .headline)
+```
+
+## Defaults, accessibility and lifecycle
+
+- Every absent color/font is an override absence, preserving the original value.
+- Light, dark and increased-contrast palettes are separate. Missing dark colors
+  inherit Hanlin's native dark appearance, never a light-only host palette.
+- Semantic system text styles scale with Dynamic Type. An optional local font
+  uses a PostScript name and a finite base size, scales relative to a semantic
+  text style, and is used only if UIKit/AppKit finds it locally. No font download
+  or registration occurs here. The host owns licensing and prior registration.
+- Leading/trailing spacing preserves the current layout direction. The modifier
+  does not force locale, Dynamic Type size or layout direction.
+- Native materials are suppressed for Reduce Transparency; an explicit opaque
+  background remains available.
+- The per-view modifier has a stable identity when the host changes or becomes
+  unavailable. It neither stores a global appearance nor rewrites a user's draft.
+- Unknown symbols use the native `app` symbol. Unknown descriptor versions or
+  invalid finite spacing/font metadata produce the original surface fallback.
+
+## Profiles and historical messages
+
+`HostPresentationDescriptor.contentProfiles` optionally maps a content kind
+(`generic`, `torah`, `documents`, `research`) to an existing, pinned
+`PresentationReference`. The original `ProfileResolver.resolve` API is retained.
+The new overload with `contentKind:` uses this precedence:
+
+1. Explicit conversation assignment.
+2. The host's matching content binding.
+3. The host's original default profile.
+
+The selected reference still passes the existing profile, shell, catalog,
+render-target and capability intersection checks. Conflicting defaults fail
+with `duplicateRegistration`; an unavailable selected profile remains an error.
+Neither appearance nor profile registration grants permission.
+
+Current host surfaces are not added to `ResolvedPresentationProfile` or message
+snapshots. Historical semantic/catalog versions therefore remain pinned while
+the current host provides colors and typography. Unsupported renderers retain
+the original fail-closed behavior. Existing trusted SwiftUI slots and bounded
+component catalogs remain the only extension mechanisms.
+
+The canonical `HanlinChatView` consumes the optional background for its existing
+composer backdrop and the optional body font for inherited SwiftUI text. More
+specific typography remains available as roles to the original component and
+Markdown configuration APIs; this layer does not replace those renderers.
+
+## Verification contract
+
+`HostSurfaceDescriptorTests` covers old descriptor decoding, optional defaults,
+round trips, invalid metadata, light/dark/contrast resolution, profile precedence,
+registry rejection, capability intersection and historical snapshot preservation.
+`HanlinHostSurfaceStyleTests` mounts the actual SwiftUI modifier and canonical
+chat in a UIKit host to verify independent embeds, draft retention across host
+changes, restored nil defaults, explicit overrides, direction, Dynamic Type,
+contrast and Reduce Transparency. These native tests require an actual host
+scene; a missing scene is a setup failure, never a passing skip.
+
+Source authored 2026-12-02. Execution results belong to the exact native evidence
+receipt for this topic; source presence alone is not native or physical-device
+acceptance. Final cross-app/iPad acceptance remains with PRO-03.
+
+API semantics checked against Apple's documentation for
+[custom font scaling](https://developer.apple.com/documentation/swiftui/applying-custom-fonts-to-text),
+[Font](https://developer.apple.com/documentation/swiftui/font), and
+[environment transforms](https://developer.apple.com/documentation/swiftui/view/transformenvironment(_:transform:)).
+The installed SDK/compiler remains the authority for compilation.
