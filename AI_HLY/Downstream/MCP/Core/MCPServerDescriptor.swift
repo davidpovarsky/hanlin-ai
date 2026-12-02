@@ -17,6 +17,10 @@ public struct MCPEntryPointOption: Codable, Hashable, Sendable, Identifiable {
 
 public struct MCPServerDescriptor: Codable, Hashable, Sendable, Identifiable {
     public internal(set) var id: UUID
+    public internal(set) var remoteConfiguration: MCPRemoteServerConfiguration?
+    public var transportKind: MCPServerTransportKind {
+        remoteConfiguration == nil ? .embeddedNode : .remoteHTTPS
+    }
     public internal(set) var slug: String
     public internal(set) var displayName: String
     public internal(set) var packageName: String
@@ -69,6 +73,7 @@ public struct MCPServerDescriptor: Codable, Hashable, Sendable, Identifiable {
         cachedToolCount: Int = 0
     ) {
         self.id = id
+        self.remoteConfiguration = nil
         self.slug = slug
         self.displayName = displayName
         self.packageName = packageName
@@ -92,8 +97,31 @@ public struct MCPServerDescriptor: Codable, Hashable, Sendable, Identifiable {
         self.cachedToolCount = cachedToolCount
     }
 
+    /// Register an HTTPS resource in the original server registry. Installed-code
+    /// fields are inapplicable and are omitted entirely from this wire variant.
+    public init(
+        remoteConfiguration: MCPRemoteServerConfiguration,
+        displayName: String,
+        id: UUID = UUID(),
+        isGloballyEnabled: Bool = true,
+        isEnabledForNewChats: Bool = false,
+        autoStart: Bool = false
+    ) throws {
+        self.init(
+            id: id, slug: "remote-" + id.uuidString.lowercased(),
+            displayName: try MCPRemoteServerSettings.validateDisplayName(displayName),
+            packageName: "", resolvedVersion: "", entryPoint: "", packageRoot: "",
+            isGloballyEnabled: isGloballyEnabled,
+            isEnabledForNewChats: isEnabledForNewChats,
+            autoStart: autoStart, compatibility: .pendingProbe
+        )
+        self.remoteConfiguration = remoteConfiguration
+    }
+
     private enum CodingKeys: String, CodingKey {
         case id
+        case transportKind
+        case remoteConfiguration
         case slug
         case displayName
         case packageName
@@ -119,6 +147,45 @@ public struct MCPServerDescriptor: Codable, Hashable, Sendable, Identifiable {
 
     public init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
+        let kind = try values.decodeIfPresent(MCPServerTransportKind.self, forKey: .transportKind)
+        if kind == .remoteHTTPS {
+            let installedKeys: [CodingKeys] = [
+                .packageName, .requestedVersion, .resolvedVersion, .entryPoint,
+                .entryPointRelativePath, .binName, .entryPointOptions, .arguments,
+                .environment, .packageRoot, .integrity, .compatibility, .installedSize
+            ]
+            guard !installedKeys.contains(where: values.contains) else {
+                throw DecodingError.dataCorrupted(.init(
+                    codingPath: decoder.codingPath,
+                    debugDescription: "Remote MCP records cannot contain installed code or environment credentials."
+                ))
+            }
+            self = try Self(
+                remoteConfiguration: values.decode(MCPRemoteServerConfiguration.self, forKey: .remoteConfiguration),
+                displayName: values.decode(String.self, forKey: .displayName),
+                id: values.decode(UUID.self, forKey: .id),
+                isGloballyEnabled: values.decodeIfPresent(Bool.self, forKey: .isGloballyEnabled) ?? true,
+                isEnabledForNewChats: values.decodeIfPresent(Bool.self, forKey: .isEnabledForNewChats) ?? false,
+                autoStart: values.decodeIfPresent(Bool.self, forKey: .autoStart) ?? false
+            )
+            if let savedSlug = try values.decodeIfPresent(String.self, forKey: .slug), savedSlug != slug {
+                throw DecodingError.dataCorrupted(.init(
+                    codingPath: decoder.codingPath,
+                    debugDescription: "Remote MCP namespace does not match its server identifier."
+                ))
+            }
+            installedAt = try values.decodeIfPresent(Date.self, forKey: .installedAt) ?? .distantPast
+            updatedAt = try values.decodeIfPresent(Date.self, forKey: .updatedAt) ?? installedAt
+            cachedToolCount = try values.decodeIfPresent(Int.self, forKey: .cachedToolCount) ?? 0
+            return
+        }
+        guard !values.contains(.remoteConfiguration) else {
+            throw DecodingError.dataCorrupted(.init(
+                codingPath: decoder.codingPath,
+                debugDescription: "A remote MCP resource requires its explicit transport kind."
+            ))
+        }
+        remoteConfiguration = nil
 
         // These values identify installed code and must never be fabricated when
         // persisted data is damaged.
@@ -149,5 +216,36 @@ public struct MCPServerDescriptor: Codable, Hashable, Sendable, Identifiable {
         compatibility = try values.decodeIfPresent(MCPCompatibilityReport.self, forKey: .compatibility) ?? .pendingProbe
         installedSize = try values.decodeIfPresent(Int64.self, forKey: .installedSize) ?? 0
         cachedToolCount = try values.decodeIfPresent(Int.self, forKey: .cachedToolCount) ?? 0
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var values = encoder.container(keyedBy: CodingKeys.self)
+        try values.encode(id, forKey: .id)
+        try values.encode(slug, forKey: .slug)
+        try values.encode(displayName, forKey: .displayName)
+        try values.encode(installedAt, forKey: .installedAt)
+        try values.encode(updatedAt, forKey: .updatedAt)
+        try values.encode(isGloballyEnabled, forKey: .isGloballyEnabled)
+        try values.encode(isEnabledForNewChats, forKey: .isEnabledForNewChats)
+        try values.encode(autoStart, forKey: .autoStart)
+        try values.encode(cachedToolCount, forKey: .cachedToolCount)
+        if let remoteConfiguration {
+            try values.encode(MCPServerTransportKind.remoteHTTPS, forKey: .transportKind)
+            try values.encode(remoteConfiguration, forKey: .remoteConfiguration)
+            return
+        }
+        try values.encode(packageName, forKey: .packageName)
+        try values.encodeIfPresent(requestedVersion, forKey: .requestedVersion)
+        try values.encode(resolvedVersion, forKey: .resolvedVersion)
+        try values.encode(entryPoint, forKey: .entryPoint)
+        try values.encodeIfPresent(entryPointRelativePath, forKey: .entryPointRelativePath)
+        try values.encodeIfPresent(binName, forKey: .binName)
+        try values.encodeIfPresent(entryPointOptions, forKey: .entryPointOptions)
+        try values.encode(arguments, forKey: .arguments)
+        try values.encode(environment, forKey: .environment)
+        try values.encode(packageRoot, forKey: .packageRoot)
+        try values.encodeIfPresent(integrity, forKey: .integrity)
+        try values.encode(compatibility, forKey: .compatibility)
+        try values.encode(installedSize, forKey: .installedSize)
     }
 }

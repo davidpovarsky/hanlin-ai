@@ -13,6 +13,9 @@ struct MCPServerConfiguration: Codable, Hashable, Sendable {
         secrets: [String: String] = [:],
         environment: [String: String] = [:]
     ) throws -> MCPServerConfiguration {
+        guard descriptor.remoteConfiguration == nil else {
+            throw MCPRemoteServerError.installedPackageRequired
+        }
         var serverEnvironment: [String: String] = [:]
         var names = Set<String>()
         for variable in descriptor.environment {

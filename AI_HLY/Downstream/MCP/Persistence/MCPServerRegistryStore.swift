@@ -1,7 +1,7 @@
 import Foundation
 
 struct MCPServerRegistryDocument: Codable, Hashable, Sendable {
-    static let currentSchemaVersion = 1
+    static let currentSchemaVersion = 2
 
     var schemaVersion: Int
     var generation: UInt64
@@ -33,6 +33,7 @@ actor MCPServerRegistryStore {
         case missing
         case valid(document: MCPServerRegistryDocument, data: Data)
         case corrupt(String)
+        case unsupported(Int)
     }
 
     private let fileLayout: MCPFileLayout
@@ -103,6 +104,19 @@ actor MCPServerRegistryStore {
         return try save(servers)
     }
 
+    /// Remote rows use the same registry and generation transaction. A stale
+    /// endpoint editor cannot restore an earlier resource/account boundary.
+    func updateRemoteSettings(
+        for id: UUID, settings: MCPRemoteServerSettings
+    ) throws -> [MCPServerDescriptor] {
+        var servers = try load()
+        guard let index = servers.firstIndex(where: { $0.id == id }) else {
+            throw MCPError.serverNotFound
+        }
+        try settings.apply(to: &servers[index])
+        return try save(servers)
+    }
+
     /// Commit only the edited environment, preserving newer descriptor metadata.
     /// The expected environment is checked without suspending this actor.
     func replaceEnvironment(
@@ -114,6 +128,9 @@ actor MCPServerRegistryStore {
         guard let index = servers.firstIndex(where: { $0.id == id }),
               servers[index].environment == expected else {
             throw MCPServerRegistryError.environmentChanged
+        }
+        guard servers[index].remoteConfiguration == nil else {
+            throw MCPRemoteServerError.installedPackageRequired
         }
         servers[index].environment = environment
         servers[index].updatedAt = .now
@@ -133,11 +150,26 @@ actor MCPServerRegistryStore {
                 references.formUnion(document.servers.flatMap(\.environment).compactMap(\.secretReference))
             case .missing:
                 break
+            case .unsupported(let version):
+                throw MCPServerRegistryError.unsupportedSchema(version)
             case .corrupt:
                 throw MCPServerRegistryError.writeVerificationFailed("persisted secret references are unreadable")
             }
         }
         return references
+    }
+
+    /// A stale remote administration request cannot delete an installed row.
+    func removeRemote(id: UUID) throws -> [MCPServerDescriptor] {
+        var servers = try load()
+        guard let index = servers.firstIndex(where: { $0.id == id }) else {
+            throw MCPError.serverNotFound
+        }
+        guard servers[index].remoteConfiguration != nil else {
+            throw MCPRemoteServerError.remoteServerRequired
+        }
+        servers.remove(at: index)
+        return try save(servers)
     }
 
     func remove(id: UUID) throws -> [MCPServerDescriptor] {
@@ -151,7 +183,11 @@ actor MCPServerRegistryStore {
         let primary = readCandidate(at: fileLayout.serverRegistry)
         let backup = readCandidate(at: fileLayout.serverRegistryBackup)
 
+        // A future schema is not corruption. Never "repair" it from an older
+        // readable copy, including after an interrupted newer writer's save.
         switch (primary, backup) {
+        case (.unsupported(let version), _), (_, .unsupported(let version)):
+            throw MCPServerRegistryError.unsupportedSchema(version)
         case (.missing, .missing):
             return MCPServerRegistryDocument(
                 schemaVersion: MCPServerRegistryDocument.currentSchemaVersion,
@@ -185,6 +221,8 @@ actor MCPServerRegistryStore {
                 primary: "copy is missing",
                 backup: error
             )
+        case (.unsupported(let version), _), (_, .unsupported(let version)):
+            throw MCPServerRegistryError.unsupportedSchema(version)
         case (.missing, .missing), (.corrupt, .corrupt):
             preconditionFailure("Handled above")
         }
@@ -200,6 +238,8 @@ actor MCPServerRegistryStore {
         do {
             let data = try Data(contentsOf: url)
             return .valid(document: try decodeDocument(data), data: data)
+        } catch MCPServerRegistryError.unsupportedSchema(let version) {
+            return .unsupported(version)
         } catch {
             // fileExists can return false when directory traversal is denied.
             // Only a proved missing file is empty; every other failure is unknown.
@@ -213,14 +253,28 @@ actor MCPServerRegistryStore {
     }
 
     private func decodeDocument(_ data: Data) throws -> MCPServerRegistryDocument {
-        if let document = try? JSONDecoder.mcp.decode(MCPServerRegistryDocument.self, from: data) {
-            guard document.schemaVersion == MCPServerRegistryDocument.currentSchemaVersion else {
-                throw MCPServerRegistryError.unsupportedSchema(document.schemaVersion)
+        struct Header: Decodable { let schemaVersion: Int }
+        if let header = try? JSONDecoder.mcp.decode(Header.self, from: data) {
+            guard header.schemaVersion == 1
+                    || header.schemaVersion == MCPServerRegistryDocument.currentSchemaVersion else {
+                throw MCPServerRegistryError.unsupportedSchema(header.schemaVersion)
+            }
+            let document = try JSONDecoder.mcp.decode(MCPServerRegistryDocument.self, from: data)
+            if document.schemaVersion == 1,
+               document.servers.contains(where: { $0.remoteConfiguration != nil }) {
+                throw MCPServerRegistryError.writeVerificationFailed(
+                    "Remote MCP records require registry schema version 2."
+                )
             }
             try verifyUniqueServerIDs(document.servers)
             return document
         }
         let legacy = try JSONDecoder.mcp.decode([MCPServerDescriptor].self, from: data)
+        guard legacy.allSatisfy({ $0.remoteConfiguration == nil }) else {
+            throw MCPServerRegistryError.writeVerificationFailed(
+                "Legacy MCP arrays cannot contain remote resources."
+            )
+        }
         try verifyUniqueServerIDs(legacy)
         return MCPServerRegistryDocument(schemaVersion: 0, generation: 0, servers: legacy)
     }
