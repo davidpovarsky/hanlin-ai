@@ -1,0 +1,21 @@
+{
+  "status": "VERIFIED_OFFLOAD_AND_RESTORE_OK",
+  "sourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "startedAt": "2026-12-02T06:31:17.856824+00:00",
+  "phases": [
+    {
+      "name": "helper-status",
+      "exitCode": 0
+    },
+    {
+      "name": "archive-put",
+      "exitCode": 0
+    },
+    {
+      "name": "archive-get",
+      "exitCode": 0
+    }
+  ],
+  "receiptSHA256": "0d04cadf657d0b5db0bdf2c45614439d8359662276ef53f9b5bebe25d0a0597d",
+  "finishedAt": "2026-12-02T06:31:40.300607+00:00"
+}

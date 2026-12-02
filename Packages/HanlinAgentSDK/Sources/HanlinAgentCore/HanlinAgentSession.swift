@@ -76,7 +76,13 @@ public final class HanlinAgentSession {
     private var cancelledRuns = Set<UUID>()
     private var cancellationTask: (run: UUID, task: Task<HanlinAgentRunCancellation, Error>)?
     private var runWaiters: [UUID: [CheckedContinuation<Void, Never>]] = [:]
-    public var currentRunID: UUID? { activeRun }
+    // Observation may terminate while this exact producer still owns native work.
+    // Preparation has no installed observation and keeps its original visible ID.
+    public var currentRunID: UUID? {
+        activeRun == terminatedObservationRun ? nil : activeRun
+    }
+    private var terminatedObservationRun: UUID?
+    private var reportedRunCompletions = Set<UUID>()
     private var profileSnapshots: [UUID: HanlinAgentProfile] = [:]
     private var runLineage: [UUID: HanlinAgentRunLineage] = [:]
     private var record: HanlinConversationRecord?
@@ -332,6 +338,9 @@ public final class HanlinAgentSession {
                                 runID: run, step: streamStep, sequence: eventSequence, event: event))
                             eventSequence += 1
                         }
+                        // Cancellation can end AsyncThrowingStream iteration with nil.
+                        // Observe it before joining an uncooperative original producer.
+                        try self.requireActive(run: run)
                         await runControl.waitUntilFinished()
                         await self.waitForToolExecutions(run)
                         _ = await self.dispatcher.drainOriginalWorkers(runID: run, session: self.identity)
@@ -345,27 +354,34 @@ public final class HanlinAgentSession {
                         } else {
                             self.completedLiveRuns.insert(run)
                         }
-                        self.onRunCompletion?(.init(session: self.identity, runID: run,
-                            outcome: wasCancelled ? .cancelled : .completed))
+                        self.reportRunCompletion(run, outcome: wasCancelled ? .cancelled : .completed)
                         await self.diagnostics?.record(.init(kind: .runFinished, runID: run))
                         continuation.finish()
                     } catch {
                         runControl.cancel()
-                        _ = await self.dispatcher.cancelAndDrain(runID: run, session: self.identity)
-                        await runControl.waitUntilFinished()
-                        await self.waitForToolExecutions(run)
+                        // Close this stream's admission before any failure-persistence await.
+                        if self.activeRun == run { self.terminatedObservationRun = run }
                         self.revokeInteractions(run: run)
                         if let interactionOrigin { self.revokeInteraction(interactionOrigin) }
                         let failure: Error = deadline.expired ? HanlinHostError.deadlineExceeded : error
-                        if !self.cancelledRuns.contains(run) {
+                        var observationFailure: Error = failure
+                        let reportsFailure = !self.cancelledRuns.contains(run)
+                        if reportsFailure {
                             let safe = (failure as? HanlinHostError) ?? (Task.isCancelled ? .cancelled : .unsupportedProviderCapability)
-                            self.onRunCompletion?(.init(session: self.identity, runID: run, outcome: .failed(safe)))
+                            self.reportRunCompletion(run, outcome: .failed(safe))
                             do { try self.append(.failed(code: safe), run: run); try await self.persist(model: modelReference) }
-                            catch { self.finishRun(run); continuation.finish(throwing: error); return }
+                            catch { observationFailure = error }
+                        }
+                        // End delivery without releasing the real producer, native workers,
+                        // or their ordered receipt CAS. The same Session cannot be reused yet.
+                        continuation.finish(throwing: observationFailure)
+                        if reportsFailure {
                             await self.diagnostics?.record(.init(kind: .hostFailure, runID: run))
                         }
+                        _ = await self.dispatcher.cancelAndDrain(runID: run, session: self.identity)
+                        await runControl.waitUntilFinished()
+                        await self.waitForToolExecutions(run)
                         self.finishRun(run)
-                        continuation.finish(throwing: failure)
                     }
                 }
                 self.producerTask = task
@@ -437,7 +453,7 @@ public final class HanlinAgentSession {
             }
             let outcome = HanlinAgentRunCancellation(session: self.identity, runID: run,
                 requiresReconciliation: self.hasUnresolvedInvocations)
-            self.onRunCompletion?(.init(session: self.identity, runID: run, outcome: .cancelled))
+            self.reportRunCompletion(run, outcome: .cancelled)
             return outcome
         }
         cancellationTask = (run, task)
@@ -457,9 +473,15 @@ public final class HanlinAgentSession {
         return !pending.isEmpty
     }
 
+    private func reportRunCompletion(_ run: UUID, outcome: HanlinAgentRunCompletion.Outcome) {
+        guard reportedRunCompletions.insert(run).inserted else { return }
+        onRunCompletion?(.init(session: identity, runID: run, outcome: outcome))
+    }
+
     private func finishRun(_ run: UUID) {
         guard activeRun == run else { return }
         activeRun = nil
+        if terminatedObservationRun == run { terminatedObservationRun = nil }
         producerTask = nil
         activeRunControl = nil
         for waiter in runWaiters.removeValue(forKey: run) ?? [] { waiter.resume() }
@@ -922,7 +944,8 @@ public final class HanlinAgentSession {
 
     private func requireActive(run: UUID) throws {
         try Task.checkCancellation()
-        guard !invalidated, activeRun == run, !cancelledRuns.contains(run) else { throw HanlinHostError.cancelled }
+        guard !invalidated, activeRun == run, terminatedObservationRun != run,
+              !cancelledRuns.contains(run) else { throw HanlinHostError.cancelled }
     }
 
     /// MainActor invalidation/run replacement may occur while the host returns an old context.

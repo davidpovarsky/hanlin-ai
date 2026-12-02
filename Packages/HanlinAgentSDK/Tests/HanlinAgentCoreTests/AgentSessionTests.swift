@@ -455,6 +455,48 @@ private actor EnteredReceiptStore: HanlinConversationStore {
 
 @Suite struct AgentSessionTests {
     @Test(.timeLimit(.minutes(1))) @MainActor
+    func stoppingAfterTerminalObservationKeepsOneCompletionAndOriginalWriter() async throws {
+        let namespace = try HanlinConversationNamespace(app: "terminal-observation", account: "a", workspace: "w", space: "s")
+        let context = HanlinHostContext(namespace: namespace, sceneID: UUID(), generation: UUID())
+        let identity = HanlinHostSession(conversationID: UUID(), context: context)
+        let host = EnteredReceiptHost(context: context)
+        let configuration = HanlinChatModelConfiguration(modelID: "fixture", endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let engine = HanlinAISDKAgentEngine(configuration: configuration, model: .v3(ToolScriptModel()))
+        let session = HanlinAgentSession(identity: identity, host: host, engine: engine, store: HanlinInMemoryConversationStore())
+        var completions: [HanlinAgentRunCompletion] = []
+        var cleanupFired = false
+        session.onRunCompletion = { completions.append($0) }
+        let stream = try await session.stream(messages: [.init(role: .user, text: "One entered original writer")],
+            modelReference: .init(provider: "fixture", modelID: "scripted"))
+        let run = try #require(session.currentRunID)
+        let consumer = Task { @MainActor () -> Bool in
+            do { for try await _ in stream {}; return false } catch { return true }
+        }
+        let cleanup = Task { @MainActor in
+            do { try await Task.sleep(for: .seconds(5)) } catch { return }
+            cleanupFired = true
+            await host.release()
+        }
+        defer { cleanup.cancel(); consumer.cancel(); Task { await host.release() } }
+        await host.waitForExecution()
+        await session.invalidate()
+        #expect(await consumer.value)
+        #expect(!cleanupFired && session.isRunning && session.currentRunID == nil)
+        #expect(completions.count == 1)
+        #expect(completions.first?.session == identity && completions.first?.runID == run)
+        #expect(throws: HanlinHostError.staleContext) { try session.selectModelEngineForNextRun(engine) }
+        let stop = Task { @MainActor in try await session.cancelCurrentRun() }
+        await Task.yield()
+        #expect(session.isRunning)
+        await host.release()
+        let cancellation = try #require(try await stop.value)
+        try await session.invalidateAndDrain()
+        #expect(cancellation.session == identity && cancellation.runID == run)
+        #expect(!session.isRunning && completions.count == 1 && !cleanupFired)
+        #expect(await host.invocations.count == 1)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
     func cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay() async throws {
         let namespace = try HanlinConversationNamespace(app: "entered-drain", account: "a", workspace: "w", space: "s")
         let context = HanlinHostContext(namespace: namespace, sceneID: UUID(), generation: UUID())
@@ -1423,14 +1465,23 @@ extension AgentSessionTests {
         let session = HanlinAgentSession(identity: identity, host: host, engine: runningEngine, store: HanlinInMemoryConversationStore())
         let stream = try await session.stream(messages: [.init(role: .user, text: "Hold")],
             modelReference: .init(provider: "fixture", modelID: "held"))
-        let consumer = Task { @MainActor in for try await _ in stream {} }
+        var completedText = ""
+        let consumer = Task { @MainActor in
+            for try await event in stream {
+                if case .textDelta(let text) = event.event { completedText += text }
+            }
+        }
         defer { consumer.cancel(); Task { await source.finish() } }
         await source.waitUntilInstalled()
         #expect(throws: HanlinHostError.duplicateInvocation) {
             try session.selectModelEngineForNextRun(replacement)
         }
+        // Finish a valid original provider response. An empty .stop is
+        // intentionally rejected by the unchanged incomplete-response guard.
+        await source.emitText("Original producer completed")
         await source.finish()
         try await consumer.value
+        #expect(completedText == "Original producer completed")
         #expect(!session.isRunning)
         try session.selectModelEngineForNextRun(replacement)
         #expect(session.identity == identity)

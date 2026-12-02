@@ -1,0 +1,36 @@
+{
+  "status": "VERIFIED_OFFLOAD_AND_RESTORE_OK",
+  "at": "2026-12-02T07:17:46.015735+00:00",
+  "sourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "scope": "Remaining component53methods56cases actual nativePASS across SDK25/27, Platform4/4, Bridge17/18, Torah7/7. Original collector and resolver/staging refusals retained; native alternate XML and raw cases verified. No app acceptance.",
+  "bytes": 327377,
+  "sha256": "16be7e14e9ae38098372bcfaea510f0ac5538f445bcd7b360b65b87bc114ac2f",
+  "encryptedRemote": "dev_archive_crypt:evidence/hanlin-unified-program/9018d5dbee4b91debd4665e694b3baf971819a5e/h6-remaining53/h6-remaining53-native-9018d5dbee4b.tar.gz",
+  "offloadReceipt": {
+    "schema": 1,
+    "at": "2026-12-02T07:17:42.126084+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/archive-remaining53-9018d5dbee4b/h6-remaining53-native-9018d5dbee4b.tar.gz",
+    "remote": "dev_archive_crypt:evidence/hanlin-unified-program/9018d5dbee4b91debd4665e694b3baf971819a5e/h6-remaining53/h6-remaining53-native-9018d5dbee4b.tar.gz",
+    "bytes": 327377,
+    "sha256": "16be7e14e9ae38098372bcfaea510f0ac5538f445bcd7b360b65b87bc114ac2f",
+    "local_deleted": false
+  },
+  "restoreReceipt": {
+    "schema": 1,
+    "at": "2026-12-02T07:17:45.973813+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_RESTORE_OK",
+    "remote": "dev_archive_crypt:evidence/hanlin-unified-program/9018d5dbee4b91debd4665e694b3baf971819a5e/h6-remaining53/h6-remaining53-native-9018d5dbee4b.tar.gz",
+    "destination": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/archive-remaining53-9018d5dbee4b/restore-verification/h6-remaining53-native-9018d5dbee4b.tar.gz",
+    "bytes": 327377,
+    "sha256": "16be7e14e9ae38098372bcfaea510f0ac5538f445bcd7b360b65b87bc114ac2f"
+  },
+  "verifiedPayloadMembers": 60,
+  "verifiedArchiveMembers": 61,
+  "archiveHelperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "localDeleted": false,
+  "cleanupRequired": false,
+  "retention": "Retain exact3f84 source, all737inputs joined to canonical9018, compatible owned cache, actual native XML/raw results and all prior failures. Component gate closed; original app graph and app/device/release gates remain separate. No cleanup or foreign-owner paths."
+}

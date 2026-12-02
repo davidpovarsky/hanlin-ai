@@ -1,0 +1,21 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Shared Torah tools through original Hanlin host authority" started.
+◇ Test offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine() started.
+◇ Test dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload() started.
+◇ Test dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery() started.
+◇ Test uncertainNativeEffectUsesOriginalDispatcherReplayProtection() started.
+◇ Test successWithoutAnOriginalReceiptIsNotReportedAsCommitted() started.
+◇ Test staleSourceEditionCannotEnterOriginalEditor() started.
+◇ Test exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt() started.
+✔ Test dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery() passed after 6.565 seconds.
+✔ Test offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine() passed after 6.746 seconds.
+✔ Test exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt() passed after 6.785 seconds.
+✔ Test successWithoutAnOriginalReceiptIsNotReportedAsCommitted() passed after 6.802 seconds.
+✔ Test dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload() passed after 6.806 seconds.
+✔ Test uncertainNativeEffectUsesOriginalDispatcherReplayProtection() passed after 6.808 seconds.
+✔ Test staleSourceEditionCannotEnterOriginalEditor() passed after 6.822 seconds.
+✔ Suite "Shared Torah tools through original Hanlin host authority" passed after 6.822 seconds.
+✔ Test run with 7 tests in 1 suite passed after 6.823 seconds.

@@ -1,0 +1,331 @@
+{
+  "schema": "pro03.original-default-graph9018/1",
+  "state": "VERIFIED_ORIGINAL_DEFAULT_GRAPH_AND_PROJECT_PASS",
+  "sourceSHA": "9018d5dbee4b91debd4665e694b3baf971819a5e",
+  "sourceTree": "75c94dc8dcb8ae57c82e24532ed9dc231b06ccef",
+  "sourceInputCount": 763,
+  "sourceMetadataSHA256": "0e7e8ebffd27823bbdda1f6b3021d23e12721c25f3bce99fa3a70bd75c7d7927",
+  "importClosureSupplementSHA256": "1ff847f9ec76b80075aed4908029dd06a6c4f44d65723adffd4c7b052b22f40d",
+  "defaultGeneratorReceipt": {
+    "schemaVersion": 1,
+    "sourceOwnership": "one original source path per target",
+    "applicationModule": "AI_Hanlin",
+    "applicationSourceCount": 643,
+    "selectedProducts": null,
+    "products": [
+      "HanlinHostContracts",
+      "HanlinAgentCore",
+      "HanlinPersistenceAdapters",
+      "HanlinShareExtensionUI",
+      "HanlinNotificationExtension",
+      "HanlinTranslationUI",
+      "HanlinKeyboardUI",
+      "HanlinNotificationContentUI",
+      "HanlinCameraCaptureUI",
+      "HanlinExpoNativeAPI",
+      "HanlinExpoWidgetNative",
+      "HanlinExpoWidgetsOriginal",
+      "HanlinExpoWidgetsExtension",
+      "HanlinExpoRuntime",
+      "HanlinExpoWidgetSubset",
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinNativeScriptRuntime",
+      "HanlinParityMiniApp",
+      "HanlinExtensionContracts",
+      "HanlinPlatformContracts",
+      "HanlinMiniAppCore",
+      "HanlinScriptContracts",
+      "HanlinScriptCompiler",
+      "HanlinScriptStore",
+      "HanlinScriptRuntime",
+      "HanlinScriptingSDK",
+      "HanlinScriptUI",
+      "HanlinScriptServices",
+      "HanlinScriptDeviceServices",
+      "HanlinScriptExtensions",
+      "HanlinChatCore",
+      "HanlinScriptingApplicationRuntime",
+      "HanlinLocalization",
+      "HanlinAgentActivityCore",
+      "HanlinAgentActivityUI",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinChatUI",
+      "HanlinAgentTestingUI",
+      "HanlinChatPresentation",
+      "HanlinA2UI",
+      "HanlinMiniAppsUI",
+      "HanlinProductSplit",
+      "HanlinQuickJS",
+      "HanlinSefariaMiniApp",
+      "HanlinSkillFormat",
+      "HanlinTextStudioMiniApp",
+      "HanlinTorahTools",
+      "HanlinWidgetUI",
+      "HanlinWikipediaMiniApp",
+      "IOSSystemLite",
+      "TorahLibraryKit",
+      "HanlinApplication"
+    ],
+    "targets": 131,
+    "localPackageEdgesRemaining": 0,
+    "inputs": {
+      "Packages/HanlinAgentSDK/Package.swift": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
+      "Packages/HanlinAppExtensionsSDK/Package.swift": "80a359d58e32f583f7423cf96e9cc00b8e0870ab9d9b241f241ae1e6c0fa410a",
+      "Packages/HanlinExpoNativeAPI/Package.swift": "c5fd18fa28a1842be0351053d978cc55b752546dc798c663f0dedabfdbefc28c",
+      "Packages/HanlinExpoRuntime/Package.swift": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+      "Packages/HanlinExpoWidgetSubset/Package.swift": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+      "Packages/HanlinExternalBridge/Package.swift": "32b0070968a3bac9a501152401a545736f9f77e7730bbfbdb1e0a3b1be9330be",
+      "Packages/HanlinMiniAppsBridge/Package.swift": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+      "Packages/HanlinNativeScriptRuntime/Package.swift": "88a4926e884e6804246a7d077efed3837271886a9825585b1e561b4ce1576120",
+      "Packages/HanlinParityMiniApp/Package.swift": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+      "Packages/HanlinPlatform/Package.swift": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "Packages/HanlinPresentationSDK/Package.swift": "db133b158e2ae3e3bae6502c9050eb0ed7fc62ecdc36a822433b8de5d05cea98",
+      "Packages/HanlinProductSplit/Package.swift": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+      "Packages/HanlinQuickJS/Package.swift": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+      "Packages/HanlinSefariaMiniApp/Package.swift": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
+      "Packages/HanlinSkillFormat/Package.swift": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741",
+      "Packages/HanlinTextStudioMiniApp/Package.swift": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+      "Packages/HanlinTorahTools/Package.swift": "68ece5098dd877a8b7159f25583a3baa9807bc5ff7435b407cde89f37cf3eb7d",
+      "Packages/HanlinWidgetSDK/Package.swift": "e904096c9681b865223482549521137854e5da1c9a69cb0e7100760a592f1658",
+      "Packages/HanlinWikipediaMiniApp/Package.swift": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
+      "Packages/IOSSystemLite/Package.swift": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
+      "Packages/TorahLibraryKit/Package.swift": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
+      "Scripts/SDK/application_products.json": "06c9bf35c293c2300fba49eb29e33833535b07aa3015220f1be7f4fef865e309"
+    }
+  },
+  "originalGeneratorPhases": [
+    {
+      "name": "generate-default",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source-9018d5dbee4b/Scripts/SDK/generate_manifest.py"
+      ],
+      "pid": 4026,
+      "pgid": 4026,
+      "startedAt": "2026-12-02T07:23:19.389167+00:00",
+      "deadlineSeconds": 180,
+      "log": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/evidence/run04-9018d5dbee4b/generate-default.log",
+      "exitCode": 0,
+      "seconds": 7.511,
+      "finishedAt": "2026-12-02T07:23:26.898934+00:00",
+      "logSHA256": "95b47e089dcf2920e49a4fdc89b82369f0da95d566c655614622f74e351d2a17",
+      "logBytes": 4227
+    },
+    {
+      "name": "check-default",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source-9018d5dbee4b/Scripts/SDK/generate_manifest.py",
+        "--check"
+      ],
+      "pid": 4518,
+      "pgid": 4518,
+      "startedAt": "2026-12-02T07:23:26.902108+00:00",
+      "deadlineSeconds": 180,
+      "log": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/evidence/run04-9018d5dbee4b/check-default.log",
+      "exitCode": 0,
+      "seconds": 3.121,
+      "finishedAt": "2026-12-02T07:23:30.020483+00:00",
+      "logSHA256": "2274a0f913630b7c3e9ae83aa9868f254ce4c41f83d1ee9929281f99ab1e5b65",
+      "logBytes": 4238
+    }
+  ],
+  "originalProjectPhases": [
+    {
+      "name": "update-original-project",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source-9018d5dbee4b/Scripts/SDK/update_project.py"
+      ],
+      "pid": 6582,
+      "pgid": 6582,
+      "startedAt": "2026-12-02T07:26:44.430739+00:00",
+      "deadlineSeconds": 180,
+      "log": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/evidence/run05-9018d5dbee4b/update-original-project.log",
+      "exitCode": 0,
+      "seconds": 1.822,
+      "finishedAt": "2026-12-02T07:26:46.251682+00:00",
+      "logSHA256": "0406308f9dbf2497d9fbe43871a57034d0f112e6d4d1579b1e59535ca8176fb0",
+      "logBytes": 255
+    },
+    {
+      "name": "check-original-project",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source-9018d5dbee4b/Scripts/SDK/update_project.py",
+        "--check"
+      ],
+      "pid": 6605,
+      "pgid": 6605,
+      "startedAt": "2026-12-02T07:26:46.259610+00:00",
+      "deadlineSeconds": 180,
+      "log": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/evidence/run05-9018d5dbee4b/check-original-project.log",
+      "exitCode": 0,
+      "seconds": 0.779,
+      "finishedAt": "2026-12-02T07:26:47.034069+00:00",
+      "logSHA256": "42654c710df3dc2b46fd504bb6443df52d4ae24e2de9a42aab27cb030a699ccd",
+      "logBytes": 266
+    }
+  ],
+  "all10LocksUnchanged": true,
+  "originalLocks": {
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "e368859fb86b710b57f1ce067ac2c48ae38ad5c659ab029c273ec54c1ab548b6",
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinCoreAI/Package.resolved": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+    "Packages/HanlinParityMiniApp/Package.resolved": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+    "Packages/HanlinSefariaMiniApp/Package.resolved": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+    "Packages/HanlinSkillFormat/Package.resolved": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+    "Packages/HanlinSwiftUIBridgeGenerator/Package.resolved": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+    "Packages/HanlinTextStudioMiniApp/Package.resolved": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+    "Packages/HanlinWikipediaMiniApp/Package.resolved": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f"
+  },
+  "generatedOutputs": [
+    {
+      "originalPath": "Package.swift",
+      "exportName": "Package.swift",
+      "bytes": 99589,
+      "sha256": "7f0a3a090973f678e274efecdd989f6164674d66487c643055e99995ea620bbb"
+    },
+    {
+      "originalPath": "docs/agent-sdk/unified-package-manifest.json",
+      "exportName": "unified-package-manifest.json",
+      "bytes": 4397,
+      "sha256": "ea4448a156a2a963f0444164ab8a627764a84d16627e54c3c00bcb240f69ac4a"
+    },
+    {
+      "originalPath": "AI_HLY.xcodeproj/project.pbxproj",
+      "exportName": "project.pbxproj",
+      "bytes": 281200,
+      "sha256": "0bebe3ef15e6a4888f79198d9015114d19549d52d92b53fa1f789b5ff63fc494"
+    }
+  ],
+  "projectChange": {
+    "onlyObject": "A10000000000000000000030",
+    "onlyField": "membershipExceptions",
+    "actualTarget": "D7B6C3C02D50A55D004E3AD6",
+    "added": [
+      "Downstream/AgentActivity/ToolMetadataKeys.swift",
+      "Downstream/AgentSkills/HanlinInstalledSkillSource.swift",
+      "Downstream/AgentSkills/HanlinSkillToolSource.swift",
+      "Downstream/AgentSkills/SkillResourceExecutor.swift",
+      "Downstream/CanonicalTools/CanonicalToolSearchRecord.swift",
+      "Downstream/ChatInput/HanlinComposerCapabilityError.swift",
+      "Downstream/ChatPresentation/HanlinTypographyBridge.swift",
+      "Downstream/MCP/Core/MCPRemoteToolConsent.swift",
+      "Downstream/RuntimeCore/UI/RuntimeToolsSettingsView.swift",
+      "Downstream/SDK/HanlinAISDKToolAdapter+OriginalExecution.swift",
+      "Downstream/SDK/HanlinApplicationHostModel.swift",
+      "Downstream/SDK/HanlinAssistantConversationHost.swift",
+      "Downstream/SDK/HanlinAssistantServices.swift",
+      "Downstream/SDK/HanlinOriginalToolCatalog.swift",
+      "Downstream/SDK/HanlinOriginalToolExecution.swift",
+      "Downstream/SDK/HanlinOriginalToolResultStorage.swift",
+      "NativeAgentExtensions/ToolRuntime/NativeToolSchema.swift"
+    ],
+    "removed": []
+  },
+  "membershipProof": {
+    "sourceCodeFiles": 652,
+    "sharedImplementationFilesExcludedFromThinWrapper": 651,
+    "missing": [],
+    "originalEntryRetained": "AI_HLY/AI_HLY.swift",
+    "exceptionObject": "A10000000000000000000030",
+    "actualTarget": "D7B6C3C02D50A55D004E3AD6"
+  },
+  "generatorInputsUnchangedAfterPBX": true,
+  "nativeRecipe17Equivalence": {
+    "RuntimeDependencies.lock.json": {
+      "originalMCP29SHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "canonical9018SHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "equal": true
+    },
+    "Scripts/SDK/native_artifacts.py": {
+      "originalMCP29SHA256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+      "canonical9018SHA256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+      "equal": true
+    },
+    "Scripts/Expo/dependency-lock.json": {
+      "originalMCP29SHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+      "canonical9018SHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+      "equal": true
+    },
+    "Scripts/Expo/prepare-ios-dependencies.mjs": {
+      "originalMCP29SHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+      "canonical9018SHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+      "equal": true
+    },
+    "Scripts/Expo/build-original-expo-source.mjs": {
+      "originalMCP29SHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+      "canonical9018SHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+      "equal": true
+    },
+    "Scripts/Expo/build-original-widget-runtime.mjs": {
+      "originalMCP29SHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+      "canonical9018SHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+      "equal": true
+    },
+    "Scripts/Expo/package-lock.json": {
+      "originalMCP29SHA256": "b20d9bf2ff4850269f72f79ef4e5b1b274ab648226a0597f671fe59ebb5dcfce",
+      "canonical9018SHA256": "b20d9bf2ff4850269f72f79ef4e5b1b274ab648226a0597f671fe59ebb5dcfce",
+      "equal": true
+    },
+    "Scripts/Expo/babel.config.cjs": {
+      "originalMCP29SHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+      "canonical9018SHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+      "equal": true
+    },
+    "Scripts/ExpoNativeAPI/dependency-lock.json": {
+      "originalMCP29SHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+      "canonical9018SHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+      "equal": true
+    },
+    "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs": {
+      "originalMCP29SHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+      "canonical9018SHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+      "equal": true
+    },
+    "Scripts/ExpoNativeAPI/multiscene-patch.mjs": {
+      "originalMCP29SHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+      "canonical9018SHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+      "equal": true
+    },
+    "Scripts/NativeScript/dependency-lock.json": {
+      "originalMCP29SHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "canonical9018SHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "equal": true
+    },
+    "Scripts/NativeScript/package-lock.json": {
+      "originalMCP29SHA256": "fccc5039c760759c5a5751b2056300cd23204f897e5d1ce26408c4a108e4de78",
+      "canonical9018SHA256": "fccc5039c760759c5a5751b2056300cd23204f897e5d1ce26408c4a108e4de78",
+      "equal": true
+    },
+    "Scripts/NativeScript/prepare-ios-dependencies.mjs": {
+      "originalMCP29SHA256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+      "canonical9018SHA256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+      "equal": true
+    },
+    "Scripts/NativeScript/build-metadata-tool.py": {
+      "originalMCP29SHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+      "canonical9018SHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+      "equal": true
+    },
+    "Scripts/NativeScript/build-step-metadata-generator-wrapper.py": {
+      "originalMCP29SHA256": "9e45c0aa8d951a6a59afa1eb4dbcad6e524fc1f408d2406d6c8e5a9efcdd7f8c",
+      "canonical9018SHA256": "9e45c0aa8d951a6a59afa1eb4dbcad6e524fc1f408d2406d6c8e5a9efcdd7f8c",
+      "equal": true
+    },
+    "Scripts/Runtime/prepare-runtime-core.sh": {
+      "originalMCP29SHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+      "canonical9018SHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+      "equal": true
+    }
+  },
+  "priorFailure": "run04 original updater omitted its original miniapps_extensions import in minimal staging. Exact9018module added; failed result retained. No production/source or expected output edits.",
+  "scopeLimit": "No target compilation, tests, dependency resolution, simulator, signing, archiveApp or upload. Bootstrap15/URL8 receipt is existing native artifact provenance, not final9018application acceptance.",
+  "at": "2026-12-02T07:29:14.189447+00:00"
+}

@@ -3,6 +3,7 @@ import HanlinPlatformContracts
 import HanlinHostContracts
 
 extension AssistantCapabilitySession {
+    #if !HANLIN_ASSISTANT_CAPABILITIES_SDK
     /// Resolve provider identities once per request and refresh the same snapshot
     /// after a catalog refresh. No tool executes while preparing these selections.
     @MainActor
@@ -20,8 +21,21 @@ extension AssistantCapabilitySession {
                   let parameters = function["parameters"] as? [String: Any] else { return nil }
             return try HanlinJSONValue.decodeCanonicalJSON(JSONSerialization.data(withJSONObject: parameters), limits: .unbounded)
         }
+        try await prepareExplicitSelections(availableAliases: Set(prepared.authority.schemasByAlias.keys),
+            resolveAliases: { self.resolvedAliases(for: $0, using: prepared) },
+            catalog: catalog, store: store,
+            capabilityCatalog: capabilityCatalog ?? prepared.capabilityCatalog)
+    }
+    #endif
+
+    @MainActor
+    func prepareExplicitSelections(availableAliases: Set<String>,
+                                   resolveAliases: @MainActor (HanlinCapabilityAttachment) throws -> [String],
+                                   catalog: HanlinSkillCatalog = .shared,
+                                   store: SkillStore = .shared,
+                                   capabilityCatalog: [HanlinComposerCapabilityDescriptor]? = nil) async throws {
         guard !capabilityAttachments.isEmpty else { return }
-        try HanlinComposerCapabilities.validate(capabilityAttachments, catalog: capabilityCatalog ?? prepared.capabilityCatalog)
+        try HanlinComposerCapabilities.validate(capabilityAttachments, catalog: capabilityCatalog)
         var aliasesByAttachment: [UUID: [String]] = [:]
         for attachment in capabilityAttachments {
             if attachment.reference.kind == .skill {
@@ -37,12 +51,12 @@ extension AssistantCapabilitySession {
                                       preferredToolIDs: skill.preferredToolIDs)
                 }
                 recordExplicitSkill(skill.id)
-                let hints = skill.preferredToolIDs.filter { prepared.authority.schemasByAlias[$0] != nil }
+                let hints = skill.preferredToolIDs.filter { availableAliases.contains($0) }
                 exposeTools(aliases: hints)
                 aliasesByAttachment[attachment.id] = hints
                 continue
             }
-            let aliases = resolvedAliases(for: attachment, using: prepared)
+            let aliases = try resolveAliases(attachment)
             guard !aliases.isEmpty else { throw HanlinComposerCapabilityError.unavailable(attachment.title) }
             aliasesByAttachment[attachment.id] = aliases
         }

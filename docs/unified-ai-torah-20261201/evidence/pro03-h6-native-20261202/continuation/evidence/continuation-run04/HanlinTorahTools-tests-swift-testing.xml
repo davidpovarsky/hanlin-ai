@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="TestResults" errors="0" tests="7" failures="0" skipped="0" time="6.8236045">
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine()" time="6.746346208" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt()" time="6.785369667" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="successWithoutAnOriginalReceiptIsNotReportedAsCommitted()" time="6.802224916" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="staleSourceEditionCannotEnterOriginalEditor()" time="6.822125334" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery()" time="6.565612083" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="uncertainNativeEffectUsesOriginalDispatcherReplayProtection()" time="6.808138584" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload()" time="6.806578291" />
+  </testsuite>
+</testsuites>

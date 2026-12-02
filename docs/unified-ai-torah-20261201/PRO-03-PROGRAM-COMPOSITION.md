@@ -1,12 +1,15 @@
 # PRO-03 — Coherent program source and native qualification
 
-The actual original Hanlin application and shared SDK composition is published in [PR26](https://github.com/davidpovarsky/hanlin-ai/pull/26). Public `447ca3c140c059f7b8c5c31c3fdf3d5d7cc26e73` has the exact complete tree `8c6a811490653af67c995c1367e498518f52897c` of Google `7a3fe96d773d51a5d6339699599942cc658f27e0`, joining the admitted W2, Unified P1, P2 and P3 sources. This is a source and evidence handoff. It does not establish four-app, production OAuth, physical iPad, signing or TestFlight acceptance.
+The production and generated-graph freeze in this revision is Google `a0d8f3b4ce558a4b27412710d48b38dde8812753`, tree `9d9b3bc1cde493b20d1c629c6896090c493a4325`. It contains canonical W2 `097b7816`, the original shared executor/remote-consent closure, the corrected original Session drain, MAIN mounting and the complete DEFAULT graph generated from `9018d5dbee4b91debd4665e694b3baf971819a5e`. Later changes in this revision are documentation and immutable evidence only.
 
+[PR26](https://github.com/davidpovarsky/hanlin-ai/pull/26) is the review branch. Its publication receipt and PR description bind the public commit to the exact complete Google tree; public and local commit metadata may differ. The prior public `668fed5e` was the earlier `d2c8f580` tree and does not qualify the later changes by itself.
+
+The scoped H6 component result is **83 unique methods / 96 cases: 65 fresh methods / 74 cases plus 18 source-qualified reused methods / 22 cases**. The complete original graph passes. The affected original-application gate, real four-app behavior, shared-history activation, production OAuth/ChatGPT, physical iPad, signing and TestFlight retain separate open gates.
 ## Exact source composition
 
 | Contribution | Original source and integration |
 | --- | --- |
-| Current original Hanlin W2 | `2a6944467985d01068f727931630619a288a99e3` |
+| Current original Hanlin W2 | `097b7816ca86c10a5c97a3485f9b56e1d019ccc6`, following the admitted `2a694446` and `6fe` lineage; the five latest donor files are exact original bytes |
 | P3 shared external bridge | [PR24](https://github.com/davidpovarsky/hanlin-ai/pull/24), published `80399bf4c932fe1ed864e93f4a82f6c874f1e530`; package native evidence remains tied to `a5fdf16430697e5e8394bc29c3395797f492fea0` |
 | P3 original main HTTPS MCP consumer | [PR25](https://github.com/davidpovarsky/hanlin-ai/pull/25), published `670f4a2b24b94d2efe0842f61b4fcd51c59e4b4e` = local `cdd3eedecd668577ca8723c313adfd03480536d6`, complete tree `580b94ea56e6a02c62de51b53372ae3dc412d6d9` |
 | P1 store/history/presentation | Original app tested `1c4c01d70daed0dbc470c4294e7ee3475a693bbf`; final source `fa8130db724666b259daaa0b27345af237a46141` = published [390234db](https://github.com/davidpovarsky/hanlin-ai/commit/390234db11e1be15b8e0bd65649bd40b7e798c07), tree `a6f94ca132d0c98dfe377fe873188aa026f56c36` |
@@ -17,33 +20,45 @@ The actual original Hanlin application and shared SDK composition is published i
 | Native module membership repair | `1eeee5528a1107b862daa79a899ca2faf826066b` adds eight original HanlinApp wrapper exceptions; all eight sources already belong to generated AI_Hanlin |
 | H6 original API/cancellation forward integration | `fe1afd942366ebc1738a8d0e7b95f821e617e9b4`, `59e9236d192bb6a1b4dbcf0851edc00fae28cd35`, `e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d`, exact-session correction `356993f9f01b897a6bb5ace17d26bf3311609801` |
 | Combined source before further consumer closure | `dd2fe06689f7b0e02d3164832a76f0970d0b03c1`, tree `c8aa5cd8af91b302554c74b22a5a760b6bb95cbc` |
+| Original Session correction | Fixture-only `55d5ab3e7f9d8377c25f2ecff1777eadd6a03f83`; original observation/producer-drain fix `3f84bb30383b1882b890b1a10031a68527a73c1c` |
+| Original shared executor and consent | Exact 45-path donor `98bb35ee0bac1eb7fd432cd29d57a379baeb3abb`, integrated as `df98541183782b5f2b6357c0e35b9c8636da37eb` |
+| Canonical complete source | `9018d5dbee4b91debd4665e694b3baf971819a5e`, tree `75c94dc8dcb8ae57c82e24532ed9dc231b06ccef` |
+| H6 immutable evidence | `fbde14afcfd2d39facad98839c1fa60cf809068e`, 113 documentation/evidence paths only |
+| Original regenerated package and thin wrapper | `a0d8f3b4ce558a4b27412710d48b38dde8812753`; only the three actual original-generator outputs changed |
 
 The P1 final merge adds only its private search composition fix, existing typography test, accurate surface documentation and evidence. Original P1 app/history/store files remain byte-identical to their admitted source. No old full MCP file is substituted for the current HTTPS consumer.
 
-## Complete original graph gate
+## Complete original graph gate — PASS at canonical9018
 
-On the Mac, the unchanged original default generator and its `--check` both passed against combined source `9e659e5d`. This was the complete default product set, with no narrowed product filter.
+The unchanged original DEFAULT generator and check ran on the Mac against `9018d5dbee4b`. Its original project updater and check then repaired the existing thin-wrapper membership list. No product subset, substitute graph, weakened manifest guard or manual PBX edit was used.
 
-| Observed gate | Result |
+| Observed gate | Actual result |
 | --- | --- |
-| Original generation / check | Exit 0 / exit 0 |
-| Generated targets | 131 |
-| Application Swift files in AI_Hanlin | 625 |
-| Local package edges remaining | 0 |
-| Manifest inputs | 21 package manifests plus application_products.json |
-| Source inputs verified before and after | 706 |
-| Original locks unchanged during this graph gate | 10 |
-| Generation start / finish | 2026-12-02 04:15:09.195327–04:15:22.449700 UTC |
+| Original generation / check | Exit 0 / exit 0; 7.511 / 3.121 seconds |
+| Original project update / check | Exit 0 / exit 0; 1.822 / 0.779 seconds |
+| Generated targets / application Swift sources | 131 / 643 |
+| Selected product filter / local package edges | `null` / 0 |
+| Exact recorded manifest inputs | 21 package manifests plus `application_products.json` |
+| Exact frozen Git inputs independently joined | 763 |
+| Original resolver locks unchanged | 10 |
+| Original shared implementation paths excluded from the thin wrapper | 651; original `AI_HLY.swift` entry point retained |
+| Project change | Only existing exception object `A10000000000000000000030`, for actual HanlinApp target `D7B6C3C02D50A55D004E3AD6`; 17 added paths, none removed |
 
-Generated Package.swift SHA-256: `e0363d83467df2ec2c87a7a41f5a2b7aa9cb21a0e5112aeb37543ad92fcf39a5`.
+The generated package includes the 18 original application source paths missing from its preceding snapshot, and the already-declared BridgeUI dependency of the original bridge tests. All other package changes are accounted for by those original generator outputs.
 
-Generated manifest SHA-256: `8e960d35e2bfbf4c9f6222b5ddb8059ef24f03fe9726f9c0bde9b8cfd2ae6463`.
+| Generated output | SHA-256 |
+| --- | --- |
+| `Package.swift` | `7f0a3a090973f678e274efecdd989f6164674d66487c643055e99995ea620bbb` |
+| `docs/agent-sdk/unified-package-manifest.json` | `ea4448a156a2a963f0444164ab8a627764a84d16627e54c3c00bcb240f69ac4a` |
+| `AI_HLY.xcodeproj/project.pbxproj` | `0bebe3ef15e6a4888f79198d9015114d19549d52d92b53fa1f789b5ff63fc494` |
 
-Root independently joined every input to `1a4777c4`, allowing only the two actual generated output replacements. Proof SHA-256: `f78b4afee0bccef4fe61a02b6c674d18054ebab65f15cf92ca1a26c4e909be56`.
+Root independently verified all 763 input path/mode/blob/byte/hash tuples, the 22 exact manifest inputs, all four successful raw command receipts, the output hashes and the complete PBX change boundary. [Root graph intake](evidence/pro03-original-graph-20261202/ROOT-ORIGINAL-GRAPH-INTAKE.json), SHA-256 `6ff535116f434c5a835aa410af13b81cb0fcc8e67ae47d7ab651974e22e408fb`.
 
-The original closed graph archive is 2,599,220 bytes, SHA-256 `4d2514945e36301e99b13765a732b20e82a54d6c1b77a497fe6c19395891acb1`. Offload and explicit restore succeeded; 14 payload members plus their manifest were verified. The later additive root proof is retained separately and was not inserted into or used to rewrite that sealed archive.
+The first updater attempt failed before writing because minimal staging omitted its original `miniapps_extensions.py` import. That exact frozen helper was added; only updater/check were repeated. The successful generator evaluation was reused and the original failure remains retained.
 
-**This graph result predates the H6 and later consumer additions.** Those additions require a new original complete generator/check result before the final consumer profile is assigned. A passing manifest check is not compilation.
+[The complete graph packet](evidence/pro03-original-graph-20261202/README.md) includes 21 original payloads, the original 169,586-byte archive `049c6a296ec5f78869bc803dc42c8aea2d5494860c1b75b407845e4275c168fe`, and encrypted offload/fresh-restore evidence for all 22 archive members. It also records 15 existing original simulator-artifact payload hashes, eight URL artifact records and equality of all 17 original bootstrap recipe inputs to the accepted MCP29 source. No replacement binary was manufactured or downloaded.
+
+The previous 706-input / 625-source graph remains historical evidence. **This new gate is graph and provenance validation, not application compilation or execution.**
 
 ## Actual original application MCP gate — PASS
 
@@ -77,22 +92,76 @@ The integration retains the current optional engine, scoped catalog, profile sna
 
 Independent review found that the initial cancellation port keyed drain state only by session UUID and run UUID. The correction at `356993f9` keys it by the full captured HanlinHostSession, including conversation and context. Cancellation fences, reservation selection, cached drains, running-call checks and waiter completion use that same identity. Historical drainage remains permitted for the original session after authority is revoked; it grants no renewed execution permission.
 
-Five new methods/nine cases exercise both cache-call orders, context and conversation mismatches, a mismatched Stop while the original call is held, two independently held sessions with the same UUID/run, historical reconciliation after revocation, and an empty drain before later admission. Source review is clear; native qualification is still required.
+Five new methods/nine cases exercise both cache-call orders, context and conversation mismatches, a mismatched Stop while the original call is held, two independently held sessions with the same UUID/run, historical reconciliation after revocation, and an empty drain before later admission. Their execution/reuse qualification is recorded by exact method ID in the final scoped H6 evidence below; it does not establish adoption in every application.
 
 An original Host whose execute returns while a native worker still runs must supply its actual HanlinHostCancellationDrainSource. Protocol conformance and controlled fixtures do not demonstrate adoption in every app. A cancelled task, disconnected route or elapsed timeout cannot prove that native effects have ended.
 
-## Remaining consumer closure and production admission
+## H6 component native qualification — PASS within the exact cohort
 
-Maktabah's actual original ChatSession consumes AssistantServices/AssistantConversationHost and the original shared executor from its9bc SDK pin. The six facade files and the c2e053dd/abea6770 producer closure are being reconciled against current source. Copying only facade declarations would omit real execution dependencies. A separate writer owns that forward integration.
+| Cohort | Unique methods | Expanded cases | Basis |
+| --- | ---: | ---: | --- |
+| Corrected SDK focused cohort | 12 | 18 | Fresh native execution |
+| SDK continuation | 25 | 27 | Fresh native execution |
+| Unchanged SDK observations | 18 | 22 | Exact source/body/call-path-qualified prior evidence |
+| HanlinPlatform | 4 | 4 | Fresh native execution |
+| HanlinExternalBridge | 17 | 18 | Fresh native execution |
+| HanlinTorahTools | 7 | 7 | Fresh native execution |
+| **Total** | **83** | **96** | **65/74 fresh + 18/22 reused** |
 
-P2's original scene/strip/settings glue `db6780fa6badfe27ce488da198ddd602f1a33e5c` and fixture-only compiler correction `64965b65c9be72a03973ff7472d585abeb09b4b4` are integrated. Production uses the same ExternalBridgeUI product. Its checked retirement requires an actual native effects/receipt drain, including for a late factory result. P2 retains the separate eight-method native gate.
+The four component trees and all 737 package input tuples are identical at `3f84bb30`, `5410256f` and `9018d5db`. The graph/evidence commits do not change them. [H6 method coverage, source joins, raw logs and custody](evidence/pro03-h6-native-20261202/README.md) retain each denominator and actual source.
 
-Hanlin MAIN's actual `AI_HLY.swift` → `HanlinApplicationScene(context:)` → receiving-window root now mounts that original scene/chrome. Source commit `ca789617791f81b5918ce524a5cb08284aef2aa7` preserves both existing initializer callables and adds explicit generation/factory overloads. One retained owner per real receiving window synchronously revokes the old scene, joins throwing native retirement, rejects obsolete/reentrant replacements and keeps failed drainage blocking. The default is unavailable setup; local storage namespaces never become remote identities. Seven methods/nine cases are authored, not yet executed. Current local composition including the exact P2 fixture correction is `17731b209617c087ffb80b453c4d969815c65ade`.
+The original `7a` run timed out with exit124: 43 methods/49 cases had individually passed, one failed and ten methods/16 cases were unfinished. It had no final successful suite or run03 XML. Those observations are preserved without promoting the overall run to PASS.
 
-The three consumer roots and Hanlin's main root must all consume the final coherent generated package. Final regeneration follows the remaining original shared-executor closure; the old generated manifest is not presented as complete for these additions.
+The fixture correction now produces a real nonempty result, preserving the original guard. The production correction separates terminated outward observation from the retained original native producer: terminal observation can complete while the actual run, tool producers, ordered CAS writer and model-replacement exclusion remain owned until true drainage. The new regression verifies one completion and the original writer after terminal observation. No timeout or cancelled task is treated as proof of worker completion.
 
-The final product gates still require the actual shared principal and trusted application registry, canonical SQLite renderer/fresh receiving-scene Session factory, durable old-writer cutover, valid issuer/client/resource/redirect metadata, deployed HTTPS gateway, physical iPad, installed shared corpus, common signed App Groups and release-owner acceptance.
+SDK12 and the remaining53 each completed successfully. **XML correction:** the requested unsuffixed filenames were absent, but original SwiftPM `*-tests-swift-testing.xml` files were present in the original terminal archives. Five exact XML method sets and the raw expanded-case results were verified; additive audit records preserve earlier filename-only findings. No XML was synthesized and no test was repeated for this correction.
 
-The current original HanlinConversationView queries SwiftData ChatRecords. A foreign canonical UUID alone does not turn it into a shared-SQLite renderer, and no duplicate writable record is created as a substitute.
+A Bridge resolver attempt changed ZIPFoundation outside the six-pin baseline and stopped before compilation/tests. The accepted continuation used the original supported strict-resolution flags and exact seed. TorahTools used a genuine original targeted resolver result with the same six baseline pin objects plus only the declared Kit `968893c1` seventh pin. All failed staging/resolver/collector attempts remain in the packet.
 
-See [verified P1/P2 intake](PRO-03-VERIFIED-INTAKE-20261202.md) and [the whole-product acceptance matrix](PRO-03-ACCEPTANCE.md). All source and test results retain their actual scope; no TestFlight upload is claimed.
+Root intake of the final53 is `1ebfdc5ec8f1c5b4cf0c864af8bdef7f72160323b6b5cbdbfcf693b69ec74214`. The three complete terminal archives were encrypted, offloaded, freshly restored and member-verified. This is scoped macOS native component evidence; it is not a whole-SDK239, iOS application, device or release result.
+
+## Original shared executor and affected application gate
+
+The six original facades and their complete execution prerequisites are integrated from exact donor `98bb35ee`, including AssistantServices, AssistantConversationHost, original catalog/execution/result storage and the SDK original-execution adapter. The same original runtime, MCP controller/client, registry, grant store, Host dispatcher, schema checks, receipt lineage and ordered CAS writer remain authoritative. Original APIManager bytes are unchanged.
+
+Review corrections require live original remote admission for nested remote calls, compare aliases while ignoring only catalog-owned exposed names, and recheck current original catalog/grant/schema after the final credential suspension. Authenticated cancellation notifications still reach the original operation after business authority is revoked; they do not admit new work or replay an effect.
+
+The next original AI_HLY application selection is **57 methods / 110 declared cases**, including the seven MAIN methods/nine cases and the required original Node → MCP renderer → original result-store test for a payload larger than 8 MiB. Three separate original Skill methods/five JS/Python/TypeScript cases remain pending owner coordination; the combined selection would be **60/115**. Exact Xcode enumeration, source/toolchain/dependency joins, current capacity and actual native execution remain required. **These affected app methods are NOT_RUN.** No entire RuntimeAutonomy suite or capability-subset application is substituted.
+
+The prior MCP29/66 result remains qualified at its actual earlier source. Only the 13/33 unchanged configuration/catalog observations are eligible for source/runtime-bound reuse; the affected 16/33 are in the fresh app selection. See [the frozen app-impact and owner-intake packet](evidence/pro03-owner-intake-20261202/README.md).
+
+## Consumer source and materializer closure
+
+The original host-scene/strip/settings glue `db6780fa` and fixture correction `64965b65` are integrated. Its eight-method native gate has been independently intaken. P2's additional three provider, three picker and four ActionsCore methods have also been source/result-joined. P2's cumulative qualified set is **89 distinct methods** within its original scopes. The separately intaken **Producer3** consists of three constructed native standalone publication/recovery controls, not three more XCTest/Swift Testing methods or a real paired-corpus acceptance result.
+
+Hanlin MAIN's actual `AI_HLY.swift` → `HanlinApplicationScene(context:)` → receiving-window root mounts the original scene/chrome. One retained owner per real window revokes synchronously, joins throwing native retirement, rejects obsolete/reentrant replacements and keeps failed drainage blocking. The default is unavailable setup; local namespaces are never remote identities. MAIN7/9 is authored and included in the pending original-app gate.
+
+The [actual consumer graph audit](evidence/pro03-owner-intake-20261202/consumer-materializer/AUDIT.json) verifies a **single flattened HanlinSDK root** in each real app graph:
+
+- **Notebook:** actual replacement fix `d05a7099` is independently source-reviewed. Its four new lifecycle cases remain NOT_RUN. The root/factory configuration generation is explicit; old workspace or source completions cannot reactivate the scene.
+- **Maktabah:** the original owner supplied the reserved Composition extension separately. Twenty original Google source controls passed only in their declared scope; they are not a whole Composition/app/native result. The consumer root-retirement successor `d6f73b37` is independently source-reviewed CLEAR; the old reserved Composition and SDK9bc remain unchanged in that consumer delta.
+- **Pinkha:** the sole original consumer writer owns concrete authenticated external-read factory, account/window ownership and checked replacement. The actual root must pass that factory instead of the previous default `nil`. Its two-file existing `application-v1` materializer contract is separately being advanced to the coherent original graph, 22 exact inputs/21 package manifests and required bridge/Torah products, preserving source/bootstrap/API/native guards.
+- **All consumers:** a coherent source pin and a visible root do not establish actual authentication, original native consent, account changes, multiwindow behavior, installed corpus or four-app acceptance. No second nested Hanlin package identity is introduced.
+
+For Pinkha, the typed configuration's gateway is the HTTPS origin; its exact OAuth resource is that origin plus `/mcp`. A real issuer subject must be verified and linked to the current native account. The current original account witness, process-owned credential slot and original OAuth client are shared appropriately, while each actual external connection receives a fresh original Host/Session after checked predecessor retirement. No production issuer/verifier/account mapping has been validated yet; absent configuration remains unavailable.
+
+## Four shared-history source obligations remain open
+
+The original shared store, history installation seam, export/import verification, facade and retained original Session drain are available. At canonical9018, four actual production source connections are still missing. Providing credentials or a shared directory alone will not complete them.
+
+| Source obligation | Current concrete gap |
+| --- | --- |
+| Original shared-store renderer | `HanlinResolvedConversationView` and original ChatView still require a local SwiftData `ChatRecords` row. A foreign canonical UUID does not create a shared-SQLite renderer. Rich parts, sources and attachments must render without a duplicate writable row. |
+| Original transcript writer/store selection | The shared execution adapter saves execution state, while the real AppAgentSessionOwner still selects the legacy conversation store. Production shared message append/continuation must join the original transcript writer, namespace, CAS and receipt lineage. |
+| Fresh authenticated receiving scene | The real MAIN scene has no production shared-history installation factory. Assembly must use the actual verified principal, original host/model/session and current account/scene, with checked replacement. |
+| Durable old-writer fence and cutover | Export/import verification does not itself stop writers. Admission stop, all-writer drain, clean save, durable fence, verified import/readback, writer switch and crash/recovery behavior must be connected before publishing migrated UUIDs. Process-local leases are insufficient. |
+
+The existing P1/original SDK/cutover owners have received explicit path/allocation requests. No duplicate source writer was started in those paths. [Exact source obligations](evidence/pro03-owner-intake-20261202/shared-history/REQUIREMENTS.json), SHA-256 `9ad75bca153f1ddd2a8c1ad4bd2159680f3e7a359b81eaf007a24c13e2f199f1`.
+
+## Production and release admission
+
+Remaining whole-product gates include actual shared principal/trusted application registry, the four source obligations above, real issuer/client/resource/redirect metadata and trusted verification, deployed HTTPS gateway and ChatGPT, one installed paired corpus, common signed App Groups, physical iPad lifecycle/multiwindow checks and original release-owner acceptance.
+
+The bridge uses finite local leases and truthful suspension/reconnect state. It does not promise unlimited iPadOS background work. No four-app candidate, signed distribution archive or TestFlight upload is claimed.
+
+See [verified P1/P2 intake](PRO-03-VERIFIED-INTAKE-20261202.md), [the current owner-intake packet](evidence/pro03-owner-intake-20261202/README.md) and [the whole-product acceptance matrix](PRO-03-ACCEPTANCE.md).

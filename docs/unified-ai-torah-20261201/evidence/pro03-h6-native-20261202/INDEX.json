@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "state": "VERIFIED_SCOPED_H6_COMPONENT_RESULTS",
+  "programSourceSHA": "9018d5dbee4b91debd4665e694b3baf971819a5e",
+  "programSourceTree": "75c94dc8dcb8ae57c82e24532ed9dc231b06ccef",
+  "nativeInputSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "nativeInputTree": "d8bf501b079ddb1e3ccdcdbdb4dfa0ab872de1b2",
+  "sourceIdentityJoin": "SOURCE-IDENTITY-JOIN.json",
+  "verifiedComponentEntries": 737,
+  "currentQualifiedCoverage": {
+    "methods": 83,
+    "cases": 96,
+    "freshMethods": 65,
+    "freshCases": 74,
+    "reusedMethods": 18,
+    "reusedCases": 22,
+    "currentFreshFailures": 0,
+    "currentFreshSkipped": 0
+  },
+  "cohorts": [
+    {
+      "id": "sdk-reuse18",
+      "kind": "reused",
+      "package": "Packages/HanlinAgentSDK",
+      "methods": 18,
+      "cases": 22,
+      "evidencePath": "reuse/H6-SDK-REUSE-3f84bb.json"
+    },
+    {
+      "id": "sdk12",
+      "kind": "fresh",
+      "package": "Packages/HanlinAgentSDK",
+      "methods": 12,
+      "cases": 18,
+      "evidencePath": "sdk12-3f84/runtime/AUDIT.json",
+      "rawLogPath": "sdk12-3f84/runtime/SDK12-tests.log",
+      "nativeXMLPath": "sdk12-3f84/runtime/SDK12-tests-swift-testing.xml",
+      "nativeXMLMethodRecords": 12
+    },
+    {
+      "id": "sdk25",
+      "kind": "fresh",
+      "package": "Packages/HanlinAgentSDK",
+      "methods": 25,
+      "cases": 27,
+      "evidencePath": "continuation/evidence/continuation-run01/HanlinAgentSDK-AUDIT.json",
+      "rawLogPath": "continuation/evidence/continuation-run01/HanlinAgentSDK-tests.log",
+      "nativeXMLPath": "continuation/evidence/continuation-run01/HanlinAgentSDK-tests-swift-testing.xml",
+      "nativeXMLMethodRecords": 25
+    },
+    {
+      "id": "platform4",
+      "kind": "fresh",
+      "package": "Packages/HanlinPlatform",
+      "methods": 4,
+      "cases": 4,
+      "evidencePath": "continuation/evidence/continuation-run01/HanlinPlatform-ADDITIVE-AUDIT.json",
+      "rawLogPath": "continuation/evidence/continuation-run01/HanlinPlatform-tests.log",
+      "nativeXMLPath": "continuation/evidence/continuation-run01/HanlinPlatform-tests-swift-testing.xml",
+      "nativeXMLMethodRecords": 4
+    },
+    {
+      "id": "bridge17",
+      "kind": "fresh",
+      "package": "Packages/HanlinExternalBridge",
+      "methods": 17,
+      "cases": 18,
+      "evidencePath": "continuation/evidence/continuation-run03/HanlinExternalBridge-AUDIT.json",
+      "rawLogPath": "continuation/evidence/continuation-run03/HanlinExternalBridge-tests.log",
+      "nativeXMLPath": "continuation/evidence/continuation-run03/HanlinExternalBridge-tests-swift-testing.xml",
+      "nativeXMLMethodRecords": 17
+    },
+    {
+      "id": "torah7",
+      "kind": "fresh",
+      "package": "Packages/HanlinTorahTools",
+      "methods": 7,
+      "cases": 7,
+      "evidencePath": "continuation/evidence/continuation-run04/HanlinTorahTools-AUDIT.json",
+      "rawLogPath": "continuation/evidence/continuation-run04/HanlinTorahTools-tests.log",
+      "nativeXMLPath": "continuation/evidence/continuation-run04/HanlinTorahTools-tests-swift-testing.xml",
+      "nativeXMLMethodRecords": 7
+    }
+  ],
+  "methodCoverage": "METHOD-COVERAGE.json",
+  "failedPredecessor": {
+    "sourceSHA": "7a3fe96d773d51a5d6339699599942cc658f27e0",
+    "state": "FAILED_TIMEOUT_WITH_RUNTIME_ISSUE",
+    "exitCode": 124,
+    "seconds": 600.023,
+    "startedMethods": 54,
+    "declaredCases": 66,
+    "individualPassedMethods": 43,
+    "individualPassedCases": 49,
+    "failedMethods": 1,
+    "unfinishedMethods": 10,
+    "unfinishedCases": 16,
+    "finalSuitePass": false,
+    "finalXMLExists": false,
+    "evidencePath": "failed-7a-run03/runtime/TERMINAL-OBSERVATION.json"
+  },
+  "preservedErrors": [
+    "Old zero-selection/requested XML error",
+    "Old filter-to-discovery guard error",
+    "Actual old model fixture failure and runtime timeout",
+    "SDK12 capacity admission stop before native",
+    "SDK12 collector omitted parameterized method result form",
+    "Continuation Platform collector omitted display-name form",
+    "Unrestricted resolver ZIPFoundation drift stopped before native tests",
+    "Torah source staging parent-directory failure dispatched zero native commands",
+    "Final metadata collector missed short-lived Bridge helper; metadata-only correction"
+  ],
+  "xmlCorrection": {
+    "requestedUnsuffixedPathsAbsent": true,
+    "originalNativeAlternateXMLPresentForAllFreshCohorts": true,
+    "synthesizedXML": false,
+    "nativeProvenancePath": "continuation/evidence/NATIVE-XML-PROVENANCE-ADDENDUM.json",
+    "sdk12RootAddendum": "sdk12-3f84/ROOT-SDK12-XML-ADDENDUM.json",
+    "originalAuditBytesUnmodified": true
+  },
+  "nativeOwner": "/root/native_readiness",
+  "packetAuthor": "/root/gateway",
+  "nativeCommandsByPacketAuthor": 0,
+  "sourceEditsByPacketAuthorInThisPacket": 0,
+  "copyProvenance": "COPY-PROVENANCE.json",
+  "copyAudit": "PUBLICATION-COPY-AUDIT.json",
+  "sourceFixLineage": "SOURCE-FIX-LINEAGE.json",
+  "excluded": [
+    "All 239 SDK methods",
+    "Generated default root/app graph qualification",
+    "Original app MCP/Skill/RuntimeAutonomy gates",
+    "Four application end-to-end acceptance",
+    "Live account/OAuth/ChatGPT deployment",
+    "Simulator and physical-device qualification",
+    "Signing, TestFlight and release"
+  ],
+  "archiveStatus": "All three original terminal archives have verified existing encrypted offload and fresh restore receipts; no publisher upload or deletion.",
+  "createdAtUTC": "2026-12-02T07:22:27.626573+00:00",
+  "archives": [
+    {
+      "path": "failed-7a-run03/closed-packet/h6-terminal-run03-7a3fe96d773d.tar.gz",
+      "sha256": "8c2e65f034aabb82493d9171705dd26f1debb0049b63c6bb0cd3ae0a34a1e738",
+      "bytes": 191320,
+      "verifiedPayloadMembers": 34,
+      "archiveMembers": 35,
+      "receiptPath": "failed-7a-run03/archive/ARCHIVE-RECEIPT.json",
+      "existingOffloadAndFreshRestore": "VERIFIED_OFFLOAD_AND_RESTORE_OK",
+      "uploadedAgainByPublisher": false,
+      "localDeletedByPublisher": false
+    },
+    {
+      "path": "sdk12-3f84/closed-packet/h6-sdk12-native-3f84bb30383b.tar.gz",
+      "sha256": "754db2c4131028eef60e897bf1e77a41c643682721078c33a37ea017631102b3",
+      "bytes": 234406,
+      "verifiedPayloadMembers": 25,
+      "archiveMembers": 26,
+      "receiptPath": "sdk12-3f84/archive/ARCHIVE-RECEIPT.json",
+      "existingOffloadAndFreshRestore": "VERIFIED_OFFLOAD_AND_RESTORE_OK",
+      "uploadedAgainByPublisher": false,
+      "localDeletedByPublisher": false
+    },
+    {
+      "path": "continuation/closed-packet/h6-remaining53-native-9018d5dbee4b.tar.gz",
+      "sha256": "16be7e14e9ae38098372bcfaea510f0ac5538f445bcd7b360b65b87bc114ac2f",
+      "bytes": 327377,
+      "verifiedPayloadMembers": 60,
+      "archiveMembers": 61,
+      "existingOffloadAndFreshRestore": "VERIFIED_OFFLOAD_AND_RESTORE_OK",
+      "uploadedAgainByPublisher": false,
+      "localDeletedByPublisher": false,
+      "receiptPath": "continuation/archive/ARCHIVE-RECEIPT.json",
+      "receiptSHA256": "3a661d368cabc7ed0248d48e9537095f29bd84c5c53023e9da6c187562b5f9d9"
+    }
+  ],
+  "rootFinalIntake": {
+    "path": "continuation/ROOT-FINAL53-INTAKE.json",
+    "sha256": "1ebfdc5ec8f1c5b4cf0c864af8bdef7f72160323b6b5cbdbfcf693b69ec74214"
+  }
+}

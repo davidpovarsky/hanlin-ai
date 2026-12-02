@@ -1,0 +1,425 @@
+{
+  "createdAtUTC": "2026-12-02T07:30:19.848480+00:00",
+  "evidenceCarrier": {
+    "allManifestHashesAndBytesMatched": true,
+    "commit": "d1d52721150438c034ff571a5b0ecb7154a50706",
+    "directory": "docs/unified-ai-torah-20261202/native-producer3",
+    "manifestPayloads": 19,
+    "manifestSHA256": "9f48c29768e9cf475d64e98f5be7b6a5c36f5c1c130b513a9de167b39c273a82",
+    "repository": "davidpovarsky/TorahInspectorKit",
+    "retainedFiles": 21,
+    "tree": "4587e907faca479f24dac0eb7f8cc5cdf48dfca4"
+  },
+  "helperTransform": {
+    "allR1R2R3DerivedHelpersIdentical": true,
+    "compiler_input": "/Users/m1/builds/pro02-torah-20261202/original-producer-native-r3/MigrationPublicationFixture.swift",
+    "compiler_input_sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de",
+    "independentlyByteVerified": true,
+    "only_change": "Remove original helper's single @main annotation; keep entire original fixture implementation and do not call its main.",
+    "original_sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad",
+    "source": "/Users/m1/builds/pro02-torah-20261202/MaktabahProducer/Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift"
+  },
+  "integrationOwner": "/root",
+  "interpretation": {
+    "additionalStandaloneControls": 3,
+    "countType": "standalone compiled control executable; not XCTest/Swift Testing methods",
+    "countsCombinedInto92Methods": false,
+    "fixtureValidator": "Fixture-only validator verifies callback/error routing; not the production full Zayit index validator or native index engine.",
+    "pair": "one original Zayit index directory plus its exact installation manifest",
+    "previousP2MethodsRecounted": false,
+    "previousP2NativeMethods": 89,
+    "testedFunctions": [
+      "ITorahSharedContainer.publishZayitInstallationUnderLock",
+      "ITorahSharedContainer.recoverZayitPublicationUnderLock",
+      "ITorahSharedContainer.migrateLegacyDataIfNeeded",
+      "ITorahStorageLock.withLock"
+    ]
+  },
+  "limitations": [
+    "Constructed pending filesystem states, no actual process crash or power loss.",
+    "No cross-process contention, simultaneous-reader/two-reader update, native index engine, real corpus, signed device, model or full application/distribution acceptance.",
+    "The separate A03 database-plus-index joint-generation contract remains open.",
+    "The executable hash is retained in the original native receipt; no new binary execution or independent Mac job was performed by this audit.",
+    "Local6db full-tree equivalence is reported, not independently reverified after one local Git probe timed out; the exact seven tested public source blobs and public tree are independently verified."
+  ],
+  "native": {
+    "cases": [
+      {
+        "name": "installer_bridge_publishes_exact_pair",
+        "rawLine": 1,
+        "status": "PASS"
+      },
+      {
+        "name": "installer_record_requires_original_installer_authority",
+        "rawLine": 3,
+        "status": "PASS"
+      },
+      {
+        "name": "interrupted_installer_restores_exact_previous_pair",
+        "rawLine": 4,
+        "status": "PASS"
+      }
+    ],
+    "changedInputs": [],
+    "compile": {
+      "exit": 0,
+      "log": "/Users/m1/builds/pro02-torah-20261202/original-producer-native-r3-compile.log",
+      "logEmpty": true,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "phase": "compile-original-producer3",
+      "seconds": 2.174384041,
+      "started": "2026-12-02T06:39:54.001092+00:00"
+    },
+    "compilerJobs": 1,
+    "completedUTC": "2026-12-02T06:39:56.460923+00:00",
+    "controls": {
+      "actual_passed": [
+        "installer_bridge_publishes_exact_pair",
+        "installer_record_requires_original_installer_authority",
+        "interrupted_installer_restores_exact_previous_pair"
+      ],
+      "binary_sha256": "8a68cc0949b555d51bf2e58c3f6a453f376e377e80e975c75459a35e25155405",
+      "command": [
+        "/Users/m1/builds/pro02-torah-20261202/original-producer-native-r3/zayit-publication-controls",
+        "/Users/m1/builds/pro02-torah-20261202/original-producer-native-r3/fixtures"
+      ],
+      "diagnosticLine2": "Expected denial while legacy migration refuses an installer-authority record; followed by the second control PASS.",
+      "exit": 0,
+      "log": "/Users/m1/builds/pro02-torah-20261202/original-producer-native-r3-controls.log",
+      "log_sha256": "adad02ba5be7f6e4ca34e78e98cf481ce9d2fe3ee029e2936c352d604709f415",
+      "passLines": [
+        1,
+        3,
+        4
+      ],
+      "phase": "three-new-constructed-controls",
+      "rawLineCount": 5,
+      "records": [
+        {
+          "case": "installer_bridge_publishes_exact_pair",
+          "status": "PASS"
+        },
+        {
+          "case": "installer_record_requires_original_installer_authority",
+          "status": "PASS"
+        },
+        {
+          "case": "interrupted_installer_restores_exact_previous_pair",
+          "status": "PASS"
+        },
+        {
+          "actual_process_crash": false,
+          "constructed_states": true,
+          "cross_process_contention": false,
+          "failed": 0,
+          "fixture_root": "/Users/m1/builds/pro02-torah-20261202/original-producer-native-r3/fixtures",
+          "native_index_engine": false,
+          "passed": 3,
+          "power_loss": false,
+          "real_corpus": false,
+          "signed_device": false,
+          "skipped": 0,
+          "two_reader_update": false
+        }
+      ],
+      "seconds": 0.27761779200000003,
+      "started": "2026-12-02T06:39:56.175828+00:00",
+      "summaryLine": 5
+    },
+    "links": [
+      "sqlite3"
+    ],
+    "otherNativeProcessesAtAdmission": [],
+    "overallExit": 0,
+    "ownedActiveMarkerRemoved": true,
+    "resourcePlan": {
+      "derived": "/Users/m1/caches/managed/derived/159c46612c06c1e83067ef84",
+      "job_key": "159c46612c06c1e83067ef84",
+      "package_key": "ca62293f68554ad9d482aae7",
+      "packages": "/Users/m1/caches/managed/packages/ca62293f68554ad9d482aae7",
+      "profile": "swiftc-pro02",
+      "project": "OriginalZayitPublication",
+      "sources": "/Users/m1/caches/managed/sources/159c46612c06c1e83067ef84",
+      "workspace": "/Users/m1/builds/pro02-torah-20261202/MaktabahProducer",
+      "workspace_lock_key": "4f23ac310989e2cf72262937.workspace.lock"
+    },
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "sourceInputsUnchanged": true,
+    "startedUTC": "2026-12-02T06:39:53.635449+00:00",
+    "strictConcurrency": "complete",
+    "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "target": "arm64-apple-macos26.0"
+  },
+  "newNativeRuns": 0,
+  "originalOwnerArchive": {
+    "bytes": 26093,
+    "sha256": "9cd94741ba15533d5b278fd2ed35983341b6328523ef0d2622901a0efb420aeb",
+    "status": "Producer-reported archive metadata; this audit rehashes all published raw members rather than downloading/rerunning archive."
+  },
+  "owner": "/root/requirements",
+  "preservedFailedAttempts": [
+    {
+      "controlsExecuted": 0,
+      "exit": 1,
+      "observedOtherNativeProcesses": [
+        "74976 74968       00:51 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+      ],
+      "ownedActiveMarkerRemoved": true,
+      "phases": [],
+      "reason": "AssertionError('Resource/native owner admission failed')",
+      "run": "R1",
+      "source": "74bf3a11499bcc64037c62278aac3e4e065cef94",
+      "sourceInputsUnchanged": true,
+      "tree": "f4c4e3cbbd703ede511b42c43e3b680f2b0c6223"
+    },
+    {
+      "controlsExecuted": 0,
+      "exit": 1,
+      "ownedActiveMarkerRemoved": true,
+      "phases": [
+        {
+          "exit": 1,
+          "log": "/Users/m1/builds/pro02-torah-20261202/original-producer-native-r2-compile.log",
+          "log_sha256": "b5ca373b102864bcca02e5cfb1e0e117c3bd2ecab289a87fbd4f895a2a49ec6d",
+          "phase": "compile-original-producer3",
+          "seconds": 1.8400065409999997,
+          "started": "2026-12-02T06:32:01.136413+00:00"
+        }
+      ],
+      "reason": "Apple Swift6.4 resolved two qualified Darwin.flock calls as a zero-argument type; exact raw compile failure preserved.",
+      "run": "R2",
+      "source": "74bf3a11499bcc64037c62278aac3e4e065cef94",
+      "sourceInputsUnchanged": true,
+      "tree": "f4c4e3cbbd703ede511b42c43e3b680f2b0c6223"
+    }
+  ],
+  "rawRecords": [
+    {
+      "line": 1,
+      "value": {
+        "case": "installer_bridge_publishes_exact_pair",
+        "status": "PASS"
+      }
+    },
+    {
+      "diagnostic": "2026-12-02 07:39:56.418 zayit-publication-controls[90274:45273413] ITorahSharedContainer: Pending migration retained for /Users/m1/builds/pro02-torah-20261202/original-producer-native-r3/fixtures/installer_record_requires_original_installer_authority/shared/Otzaria/Zayit/zayit-search-index: Dataset validation failed: Pending migration: Unknown record authority or unsafe member name",
+      "line": 2
+    },
+    {
+      "line": 3,
+      "value": {
+        "case": "installer_record_requires_original_installer_authority",
+        "status": "PASS"
+      }
+    },
+    {
+      "line": 4,
+      "value": {
+        "case": "interrupted_installer_restores_exact_previous_pair",
+        "status": "PASS"
+      }
+    },
+    {
+      "line": 5,
+      "value": {
+        "actual_process_crash": false,
+        "constructed_states": true,
+        "cross_process_contention": false,
+        "failed": 0,
+        "fixture_root": "/Users/m1/builds/pro02-torah-20261202/original-producer-native-r3/fixtures",
+        "native_index_engine": false,
+        "passed": 3,
+        "power_loss": false,
+        "real_corpus": false,
+        "signed_device": false,
+        "skipped": 0,
+        "two_reader_update": false
+      }
+    }
+  ],
+  "rawSnapshots": [
+    {
+      "bytes": 4902,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/MANIFEST.json",
+      "sha256": "9f48c29768e9cf475d64e98f5be7b6a5c36f5c1c130b513a9de167b39c273a82"
+    },
+    {
+      "bytes": 4834,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/README.md",
+      "sha256": "336799bdde19bc63903aef31ed9dad4f80347f216d50ef646257c28ba1853ca1"
+    },
+    {
+      "bytes": 948,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-native-r1-input.json",
+      "sha256": "f7b2b9b102f8aa8145708ee259cfaa66690aa1a4cba7e7da1416027823776008"
+    },
+    {
+      "bytes": 5043,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-native-r1-result.json",
+      "sha256": "bee39f3de72277ade19d82d176edfd94d45cddb2f8eed2945b88c0081cd74a2a"
+    },
+    {
+      "bytes": 14797,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-native-r1/MigrationPublicationFixture.swift",
+      "sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de"
+    },
+    {
+      "bytes": 1064,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-native-r2-compile.log",
+      "sha256": "b5ca373b102864bcca02e5cfb1e0e117c3bd2ecab289a87fbd4f895a2a49ec6d"
+    },
+    {
+      "bytes": 948,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-native-r2-input.json",
+      "sha256": "f7b2b9b102f8aa8145708ee259cfaa66690aa1a4cba7e7da1416027823776008"
+    },
+    {
+      "bytes": 5807,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-native-r2-launch.json",
+      "sha256": "ea030e21c5a53ed23f567c8cb8a0dad2dad0ed90430de0f8ef8f260c65d6e6d5"
+    },
+    {
+      "bytes": 6378,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-native-r2-result.json",
+      "sha256": "5896a3c5e5c0ee3cebff06b47edba07d210c9f8908d7cf1a5f4cc0c65b8f4747"
+    },
+    {
+      "bytes": 14797,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-native-r2/MigrationPublicationFixture.swift",
+      "sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-native-r3-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 947,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-native-r3-controls.log",
+      "sha256": "adad02ba5be7f6e4ca34e78e98cf481ce9d2fe3ee029e2936c352d604709f415"
+    },
+    {
+      "bytes": 948,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-native-r3-input.json",
+      "sha256": "88cdae5cacef229882a37c4dd04f3b72bed9c776dcd37d1ccc34f05e889356ef"
+    },
+    {
+      "bytes": 5815,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-native-r3-launch.json",
+      "sha256": "9e577ed25c3108f3c76d63fdb9d66ca843a46eeafa880027e6726837eeb63b9b"
+    },
+    {
+      "bytes": 8120,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-native-r3-result.json",
+      "sha256": "e67fa92b9e07c1a2dfbb737eaa51802cf3715a7dc546eb53ec6e6f53bd764da7"
+    },
+    {
+      "bytes": 14797,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-native-r3/MigrationPublicationFixture.swift",
+      "sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de"
+    },
+    {
+      "bytes": 1518,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-source-r1.json",
+      "sha256": "2acc198205b23b796105a96c40694d498e35e0d908cffba091c3960b857a4129"
+    },
+    {
+      "bytes": 221,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/original-producer-source-r3.json",
+      "sha256": "9c80555016328da53387cd066729c21cceeee93a0bee0bb53ae2bcf5e727dc6e"
+    },
+    {
+      "bytes": 8886,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/run-original-producer-native-r1.py",
+      "sha256": "c0fc87e4762e4984e8f84936de9d9ada383942e3fe9173f31fa94e7adbb2bf3e"
+    },
+    {
+      "bytes": 8886,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/run-original-producer-native-r2.py",
+      "sha256": "47333361447186c90ed7e17442ac4f24d2994566660f110ef8a035c91c3ca3d5"
+    },
+    {
+      "bytes": 8886,
+      "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/raw/run-original-producer-native-r3.py",
+      "sha256": "80d303efd50297250cafb7903e9c783bd1867f4590d44232e7e3b275a755ccd8"
+    }
+  ],
+  "reviewedCorrection": {
+    "change": "Exactly two Darwin.flock calls become existing unqualified flock binding; operation flags, errno capture, EINTR retry, errors, descriptor lifetime and ordering unchanged.",
+    "changedProductionPaths": [
+      "Source/Otzaria/Storage/ITorahSharedContainer.swift"
+    ],
+    "commit": "655b5fe42e7c45edda3cdb829ac91db2e8d3b947",
+    "controlSourceUnchangedBetweenR1AndR3": true
+  },
+  "schema": "hanlin-pro03-producer3-existing-native-intake-v1",
+  "sourceEdits": 0,
+  "sourceJoin": {
+    "helperDerivedSHA256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de",
+    "helperOnlyMainAnnotationRemoved": true,
+    "inputs": [
+      {
+        "bytes": 85044,
+        "gitBlobSHA": "2c6ea5a62e36288eacb5bbd2c05178bee5ce3f1f",
+        "matchesNativeReceipt": true,
+        "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+        "sha256": "657290b1e73ded41f0d868193159424382099dee3a3cb0c6c1991222497a9bfa"
+      },
+      {
+        "bytes": 3950,
+        "gitBlobSHA": "ca907a0e58b3674950375c8e523293a833d25bf8",
+        "matchesNativeReceipt": true,
+        "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+        "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+      },
+      {
+        "bytes": 2720,
+        "gitBlobSHA": "eef85d886c5b8f01dac4072b1c0335474af736e3",
+        "matchesNativeReceipt": true,
+        "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+        "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+      },
+      {
+        "bytes": 1897,
+        "gitBlobSHA": "4b350f51d8238fc8ba5dae4e293e56f746a56573",
+        "matchesNativeReceipt": true,
+        "path": "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+        "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+      },
+      {
+        "bytes": 265,
+        "gitBlobSHA": "c0f82ec7d838a43479eb628b30edc50e6f4db863",
+        "matchesNativeReceipt": true,
+        "path": "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+        "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+      },
+      {
+        "bytes": 14803,
+        "gitBlobSHA": "ceb123bd360c2aac4c83f810fdf984cd38b74afe",
+        "matchesNativeReceipt": true,
+        "path": "Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift",
+        "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
+      },
+      {
+        "bytes": 12903,
+        "gitBlobSHA": "eeea01e241206801e4e7d8918f71df948f87ae2f",
+        "matchesNativeReceipt": true,
+        "path": "Tests/HQ/otz-pro02-producer-20261202/ZayitPublicationControls.swift",
+        "sha256": "20383c5575e7a56ac6c775ae9e901ec1c4f475c4cf81a1eb5a5c3d3409ac0732"
+      }
+    ],
+    "matchedInputs": 7,
+    "publicCommit": "655b5fe42e7c45edda3cdb829ac91db2e8d3b947"
+  },
+  "status": "THREE_STANDALONE_CONSTRUCTED_CONTROLS_VERIFIED_FROM_EXISTING_EVIDENCE",
+  "testedSource": {
+    "commit": "655b5fe42e7c45edda3cdb829ac91db2e8d3b947",
+    "localEquivalentCommit": "6db3364022aea195550ea4cd3d463922de93dfa4",
+    "localFullTreeEquivalence": "REPORTED_BY_ORIGINAL_PACKET_AND_PARENT; local Git probe timed out before successful verification; independent public7-input join completed through existing GitHub connector",
+    "parent": "74bf3a11499bcc64037c62278aac3e4e065cef94",
+    "publicGitMetadataIndependentlyRead": true,
+    "publicSourceBlobsMatched": 7,
+    "repository": "davidpovarsky/Maktabah",
+    "tree": "72ea63d67f65729232f3bdb5a8148be3dadf6709"
+  }
+}

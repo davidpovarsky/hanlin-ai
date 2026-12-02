@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/run-components24-9018-02.py", line 200, in <module>
+    pins=pinsproof(path,kit)
+         ^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/run-components24-9018-02.py", line 64, in pinsproof
+    assert {p["identity"]:p for p in resolved["pins"]}==expected,"Unexpected resolved pins: "+path
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unexpected resolved pins: Packages/HanlinExternalBridge

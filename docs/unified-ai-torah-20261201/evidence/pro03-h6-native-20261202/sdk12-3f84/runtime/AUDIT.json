@@ -1,0 +1,235 @@
+{
+  "state": "VERIFIED_SDK12_NATIVE_PASS",
+  "auditedAt": "2026-12-02T06:27:08.812025+00:00",
+  "sourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "sourceTree": "d8bf501b079ddb1e3ccdcdbdb4dfa0ab872de1b2",
+  "packageTree": "9c67872ec1800dbc10ffa0e149dca3d4967e422f",
+  "owner": "/root/native_readiness",
+  "methodCount": 12,
+  "executedCaseCount": 18,
+  "failedCases": 0,
+  "skippedCases": 0,
+  "rawPassRecords": [
+    {
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/modelSelectionRefusesAnOriginalProducerUntilItHasDrained",
+      "method": "modelSelectionRefusesAnOriginalProducerUntilItHasDrained",
+      "executedCasesReported": 1,
+      "seconds": 0.049,
+      "sourceFile": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "sourceSHA256": "6da9ff29b4f0387739f47dacaabf9d92163cdd077ca354a7ea9d39c2e1cb0a82"
+    },
+    {
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stoppingAfterTerminalObservationKeepsOneCompletionAndOriginalWriter",
+      "method": "stoppingAfterTerminalObservationKeepsOneCompletionAndOriginalWriter",
+      "executedCasesReported": 1,
+      "seconds": 0.068,
+      "sourceFile": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "sourceSHA256": "6da9ff29b4f0387739f47dacaabf9d92163cdd077ca354a7ea9d39c2e1cb0a82"
+    },
+    {
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord",
+      "method": "retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord",
+      "executedCasesReported": 2,
+      "seconds": 0.069,
+      "sourceFile": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "sourceSHA256": "6da9ff29b4f0387739f47dacaabf9d92163cdd077ca354a7ea9d39c2e1cb0a82"
+    },
+    {
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite",
+      "method": "retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite",
+      "executedCasesReported": 6,
+      "seconds": 0.074,
+      "sourceFile": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "sourceSHA256": "6da9ff29b4f0387739f47dacaabf9d92163cdd077ca354a7ea9d39c2e1cb0a82"
+    },
+    {
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay",
+      "method": "cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay",
+      "executedCasesReported": 1,
+      "seconds": 0.075,
+      "sourceFile": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "sourceSHA256": "6da9ff29b4f0387739f47dacaabf9d92163cdd077ca354a7ea9d39c2e1cb0a82"
+    },
+    {
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt",
+      "method": "originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt",
+      "executedCasesReported": 1,
+      "seconds": 0.093,
+      "sourceFile": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "sourceSHA256": "6da9ff29b4f0387739f47dacaabf9d92163cdd077ca354a7ea9d39c2e1cb0a82"
+    },
+    {
+      "logicalID": "HanlinAgentCoreTests/HanlinLocalTextProviderTests/cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns",
+      "method": "cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns",
+      "executedCasesReported": 1,
+      "seconds": 0.12,
+      "sourceFile": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+      "sourceSHA256": "260cd9a94e371a0f305b42ed3758928176d938b53faaa8dc40950b205ba85e53"
+    },
+    {
+      "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/uncooperativeProviderKeepsNoAuthorityAfterDeadline",
+      "method": "uncooperativeProviderKeepsNoAuthorityAfterDeadline",
+      "executedCasesReported": 1,
+      "seconds": 1.005,
+      "sourceFile": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+      "sourceSHA256": "b4f0e5b5b8cb7964f9ce6f574d28920113b9e1788345c4cb0a1d24f2be9c65ed"
+    },
+    {
+      "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/deadlineIncludesPreparationWithoutInventingItsCompletion",
+      "method": "deadlineIncludesPreparationWithoutInventingItsCompletion",
+      "executedCasesReported": 1,
+      "seconds": 1.008,
+      "sourceFile": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+      "sourceSHA256": "b4f0e5b5b8cb7964f9ce6f574d28920113b9e1788345c4cb0a1d24f2be9c65ed"
+    },
+    {
+      "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/primaryDeadlineCancelsTheProviderAndRejectsItsLateTool",
+      "method": "primaryDeadlineCancelsTheProviderAndRejectsItsLateTool",
+      "executedCasesReported": 1,
+      "seconds": 1.018,
+      "sourceFile": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+      "sourceSHA256": "b4f0e5b5b8cb7964f9ce6f574d28920113b9e1788345c4cb0a1d24f2be9c65ed"
+    },
+    {
+      "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays",
+      "method": "deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays",
+      "executedCasesReported": 1,
+      "seconds": 1.027,
+      "sourceFile": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+      "sourceSHA256": "b4f0e5b5b8cb7964f9ce6f574d28920113b9e1788345c4cb0a1d24f2be9c65ed"
+    },
+    {
+      "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/completingARunCancelsItsDeadlineBeforeTheNextRun",
+      "method": "completingARunCancelsItsDeadlineBeforeTheNextRun",
+      "executedCasesReported": 1,
+      "seconds": 1.298,
+      "sourceFile": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+      "sourceSHA256": "b4f0e5b5b8cb7964f9ce6f574d28920113b9e1788345c4cb0a1d24f2be9c65ed"
+    }
+  ],
+  "rawFinalSummary": [
+    "12",
+    "3",
+    "1.299"
+  ],
+  "xunit": {
+    "exists": false
+  },
+  "rawLogSHA256": "cfd6c56fa61913b10b8f8c949a109495097d436ed24402fd7b41117ffc69646b",
+  "rawLogBytes": 4008,
+  "discoveryLogSHA256": "1e28d97abdae391449b8f9082208ac90a58e61196759604fbfd6cf3cd8a5680e",
+  "selectionSHA256": "6d576c92fed5317480cec9e14e3df3a8eee9c9eadf95b5bf0c566e20bf718bd5",
+  "originalRunnerResultSHA256": "99e896eeb661d4592b487d37dc1d6dcbf113b004296ee5be5c329a34dac37e4e",
+  "nativePhases": [
+    {
+      "label": "SDK12-discovery",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinAgentSDK",
+        "--cache-path",
+        "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm",
+        "--scratch-path",
+        "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components",
+        "--jobs",
+        "1",
+        "--skip-update",
+        "--force-resolved-versions",
+        "list"
+      ],
+      "pid": 75900,
+      "startedAt": "2026-12-02T06:21:33.177043+00:00",
+      "finishedAt": "2026-12-02T06:24:26.623951+00:00",
+      "elapsedSeconds": 173.447,
+      "exitCode": 0,
+      "logSHA256": "1e28d97abdae391449b8f9082208ac90a58e61196759604fbfd6cf3cd8a5680e",
+      "supervisionEvents": [],
+      "survivingOwnedIdentities": []
+    },
+    {
+      "label": "SDK12-tests",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinAgentSDK",
+        "--cache-path",
+        "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm",
+        "--scratch-path",
+        "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components",
+        "--jobs",
+        "1",
+        "--skip-update",
+        "--force-resolved-versions",
+        "--skip-build",
+        "--filter",
+        "(?:(?:^|[/.])AgentSessionTests[/.]modelSelectionRefusesAnOriginalProducerUntilItHasDrained(?:\\(|/|$)|(?:^|[/.])HanlinLocalTextProviderTests[/.]cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt(?:\\(|/|$)|(?:^|[/.])HanlinAgentRuntimeSettingsTests[/.]primaryDeadlineCancelsTheProviderAndRejectsItsLateTool(?:\\(|/|$)|(?:^|[/.])HanlinAgentRuntimeSettingsTests[/.]uncooperativeProviderKeepsNoAuthorityAfterDeadline(?:\\(|/|$)|(?:^|[/.])HanlinAgentRuntimeSettingsTests[/.]deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays(?:\\(|/|$)|(?:^|[/.])HanlinAgentRuntimeSettingsTests[/.]completingARunCancelsItsDeadlineBeforeTheNextRun(?:\\(|/|$)|(?:^|[/.])HanlinAgentRuntimeSettingsTests[/.]deadlineIncludesPreparationWithoutInventingItsCompletion(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]stoppingAfterTerminalObservationKeepsOneCompletionAndOriginalWriter(?:\\(|/|$))",
+        "--xunit-output",
+        "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/run02/SDK12-tests.xml"
+      ],
+      "pid": 78646,
+      "startedAt": "2026-12-02T06:24:27.458813+00:00",
+      "finishedAt": "2026-12-02T06:24:30.581978+00:00",
+      "elapsedSeconds": 3.123,
+      "exitCode": 0,
+      "logSHA256": "cfd6c56fa61913b10b8f8c949a109495097d436ed24402fd7b41117ffc69646b",
+      "supervisionEvents": [],
+      "survivingOwnedIdentities": []
+    }
+  ],
+  "originalCollectorStatus": {
+    "state": "BLOCKED",
+    "error": "AssertionError: ('Actual named pass set differs', [('modelSelectionRefusesAnOriginalProducerUntilItHasDrained', '0.049'), ('stoppingAfterTerminalObservationKeepsOneCompletionAndOriginalWriter', '0.068'), ('cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay', '0.075'), ('originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt', '0.093'), ('cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns', '0.120'), ('uncooperativeProviderKeepsNoAuthorityAfterDeadline', '1.005'), ('deadlineIncludesPreparationWithoutInventingItsCompletion', '1.008'), ('primaryDeadlineCancelsTheProviderAndRejectsItsLateTool', '1.018'), ('deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays', '1.027'), ('completingARunCancelsItsDeadlineBeforeTheNextRun', '1.298')])",
+    "qualification": "Post-native collector regex omitted literal 'with N test cases' records. Original result preserved unchanged. This additive audit parses the actual original raw method/case records; no native rerun, source, or assertion change."
+  },
+  "originalTrackedLocks": {
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d"
+  },
+  "verifiedSourceCount": 737,
+  "dependencyProof": {
+    "sixDependencies": {
+      "opentelemetry-swift-core": {
+        "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+        "checkout": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/opentelemetry-swift-core",
+        "trackedStatus": ""
+      },
+      "swift-ai-sdk": {
+        "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+        "checkout": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/swift-ai-sdk",
+        "trackedStatus": ""
+      },
+      "swift-argument-parser": {
+        "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "checkout": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/swift-argument-parser",
+        "trackedStatus": ""
+      },
+      "swift-atomics": {
+        "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+        "checkout": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/swift-atomics",
+        "trackedStatus": ""
+      },
+      "swiftyjson": {
+        "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+        "checkout": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/SwiftyJSON",
+        "trackedStatus": ""
+      },
+      "zipfoundation": {
+        "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+        "checkout": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/ZIPFoundation",
+        "trackedStatus": ""
+      }
+    },
+    "localSourceRoots": [
+      "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinPlatform"
+    ]
+  },
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "hostOS": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+  "nativeHelpers": [],
+  "sourceMetadataSHA256": "71cd183f62c7735bba566816579e64b6c36eaaa906529f0aec1f5808951e7bb3",
+  "scopeSHA256": "ea706f3eb3c3a0cd76d16570b68931845f1d7e4dd9ba1fd22cc8225884ae525b",
+  "limits": "Exactly12 original AgentSDK regression methods at3f84. Other SDK reuse remains separately evaluated; Platform4/Bridge17/Torah7/app/simulator/signing NOT_RUN by this phase."
+}

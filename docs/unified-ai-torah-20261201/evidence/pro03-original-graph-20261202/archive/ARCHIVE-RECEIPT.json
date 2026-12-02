@@ -1,0 +1,36 @@
+{
+  "status": "VERIFIED_OFFLOAD_AND_RESTORE_OK",
+  "at": "2026-12-02T07:29:47.161408+00:00",
+  "sourceSHA": "9018d5dbee4b91debd4665e694b3baf971819a5e",
+  "scope": "Original full DEFAULT generator/check and original project updater/check at9018. All763 source inputs/10locks preserved except3 genuine generated outputs; initial missing original import staging failure retained. No application compile, native tests or signing.",
+  "bytes": 169586,
+  "sha256": "049c6a296ec5f78869bc803dc42c8aea2d5494860c1b75b407845e4275c168fe",
+  "encryptedRemote": "dev_archive_crypt:evidence/hanlin-unified-program/9018d5dbee4b91debd4665e694b3baf971819a5e/original-default-graph/hanlin-original-default-graph-9018d5dbee4b.tar.gz",
+  "offloadReceipt": {
+    "schema": 1,
+    "at": "2026-12-02T07:29:43.342639+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/archive-final-graph9018/hanlin-original-default-graph-9018d5dbee4b.tar.gz",
+    "remote": "dev_archive_crypt:evidence/hanlin-unified-program/9018d5dbee4b91debd4665e694b3baf971819a5e/original-default-graph/hanlin-original-default-graph-9018d5dbee4b.tar.gz",
+    "bytes": 169586,
+    "sha256": "049c6a296ec5f78869bc803dc42c8aea2d5494860c1b75b407845e4275c168fe",
+    "local_deleted": false
+  },
+  "restoreReceipt": {
+    "schema": 1,
+    "at": "2026-12-02T07:29:47.136650+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_RESTORE_OK",
+    "remote": "dev_archive_crypt:evidence/hanlin-unified-program/9018d5dbee4b91debd4665e694b3baf971819a5e/original-default-graph/hanlin-original-default-graph-9018d5dbee4b.tar.gz",
+    "destination": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/archive-final-graph9018/restore-verification/hanlin-original-default-graph-9018d5dbee4b.tar.gz",
+    "bytes": 169586,
+    "sha256": "049c6a296ec5f78869bc803dc42c8aea2d5494860c1b75b407845e4275c168fe"
+  },
+  "verifiedPayloadMembers": 21,
+  "verifiedArchiveMembers": 22,
+  "archiveHelperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "localDeleted": false,
+  "cleanupRequired": false,
+  "retention": "Retain frozen9018 graph inputs, genuine3generated outputs, original failed staging result and successful generator/project logs. Existing15local/8URL artifact provenance retained separately. No cleanup; original app and consumer native gates still separate."
+}

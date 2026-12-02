@@ -1,0 +1,1844 @@
+{
+  "assertionScope": [
+    "actual initialize/tools-list/tools-call through original transport/client",
+    "large structured and plain text beyond old8MiB boundary retained",
+    "private root/content metadata and user-only material excluded from model/store payload",
+    "structuredContent user data named _meta preserved",
+    "full original stored result survives reopen with identical SHA256",
+    "original session disconnect and owned package cleanup"
+  ],
+  "auditOwner": "/root/requirements",
+  "counts": {
+    "afterAddition": {
+      "declaredCases": 110,
+      "methods": 57
+    },
+    "beforeAddition": {
+      "declaredCases": 109,
+      "methods": 56
+    },
+    "coordinatedSkillIfAdmitted": {
+      "declaredCases": 5,
+      "methods": 3
+    },
+    "includingCoordinatedSkillIfAdmitted": {
+      "declaredCases": 115,
+      "methods": 60
+    },
+    "requiredAddition": {
+      "declaredCases": 1,
+      "methods": 1
+    }
+  },
+  "createdAtUTC": "2026-12-02T07:22:45.391594+00:00",
+  "evidenceReuse": {
+    "currentByteEqualityProves": "source preservation only, not an unexecuted native result",
+    "inspectedOriginalNativeStatus": "NOT_RUN",
+    "linuxHost5QualifiesThisMethod": false,
+    "priorRemoteMCP29QualifiesThisMethod": false
+  },
+  "excludedWholeSuite": {
+    "declaredCases": 45,
+    "methods": 43,
+    "reason": "Only the named original transport/tool-result/store renderer gate is required by this bounded handoff. Python/TypeScript/npm/shell/long-runtime cases are separate owners/gates."
+  },
+  "frozenManifest": {
+    "bytes": 260260,
+    "modified": false,
+    "path": "/mnt/development/projects/evidence/hanlin-original-app-impact-20261202/source-9018d5dbee4b/ORIGINAL-AI_HLY-NATIVE-IMPACT.json",
+    "sha256": "f0a42d90bb84d5e19a0efcf08deca4ec2ef3bfa4326e9fe0123cff77f5c653fe"
+  },
+  "integrationOwner": "/root",
+  "method": {
+    "bodySlice": {
+      "definition": "Raw source UTF-8 from method opening brace through four-space-indented closing brace, inclusive; no normalization.",
+      "zeroBasedByteEndExclusive": 5000,
+      "zeroBasedByteStart": 329
+    },
+    "bodyUTF8": {
+      "bytes": 4671,
+      "sha256": "b32f608201e264cb522d1e8fe8145e47f07a7118b9345014849fa43cae97cfa4"
+    },
+    "declaration": "    @Test(.timeLimit(.minutes(2)))\n    func actualMCPTransportPreservesLargeStructuredResultsThroughTheOriginalRendererAndStore() async throws {",
+    "declarationUTF8": {
+      "bytes": 144,
+      "sha256": "a86b7ebd24e66b2b8986f77f08f254b682893e2d9061752fbc080801fa373841"
+    },
+    "declaredCaseCount": 1,
+    "fullTestDeclarationAndBody": {
+      "bytes": 4815,
+      "sha256": "cd5dbe787a4e5427c15e6fb00ee9f00716f0aa805dec58f2a6d1f45751bf3515"
+    },
+    "methodCount": 1,
+    "name": "actualMCPTransportPreservesLargeStructuredResultsThroughTheOriginalRendererAndStore",
+    "parameterized": false,
+    "signature": "func actualMCPTransportPreservesLargeStructuredResultsThroughTheOriginalRendererAndStore() async throws",
+    "signatureUTF8": {
+      "bytes": 103,
+      "sha256": "93036473d305f927d88222d2edcbdf2e40cb416086f6ecfc45293463447d4051"
+    },
+    "suite": "RuntimeAutonomyV3Tests",
+    "trait": ".timeLimit(.minutes(2))"
+  },
+  "nativeExecutionOwner": "/root/native_readiness",
+  "originalHandoffs": [
+    {
+      "commit": "c583ab1807347f92537c903f27939a52a27bafbb",
+      "owner": "/root/mcp_skills",
+      "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/PRO-02/mcp-skills/cancellation-registration/HANDOFF.json",
+      "requiredGate": {
+        "additionalRequiredGate": "Existing original RuntimeAutonomyV3Tests real transport/tool-result/store renderer gate",
+        "dispatchOwner": "PRO-02 root / PRO-03",
+        "expandedCases": 27,
+        "methods": 14,
+        "newExpandedCases": 8,
+        "newMethods": 4,
+        "retainedExpandedCases": 19,
+        "retainedMethods": 10,
+        "suite": "MCPResourcePromptTests"
+      },
+      "sha256": "9f9ff0dd1067e2551e3a524ada5ce45658373c277b87b655500d190f631f8957"
+    },
+    {
+      "commit": "a8444f0a943e2806f1778f76f4394c1927b1c226",
+      "owner": "/root/mcp_skills",
+      "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/PRO-02/mcp-skills/cancellation-host-ordering/HANDOFF.json",
+      "requiredGate": {
+        "expandedCases": 27,
+        "methods": 14,
+        "retainExistingGate": "RuntimeAutonomyV3Tests original transport/tool-result/store renderer",
+        "status": "NOT_RUN",
+        "unchangedTestSource": true
+      },
+      "sha256": "b6b7ff11c295a6b06b0333e3ea92fac526a3e6b17811f319080eecc290fec3fa"
+    }
+  ],
+  "originalSource": {
+    "commit": "a8444f0a943e2806f1778f76f4394c1927b1c226",
+    "entireTestFileByteIdentical": true
+  },
+  "runtimePrerequisites": {
+    "doesNotRequire": [
+      "external MCP server or OAuth issuer",
+      "Torah corpus",
+      "App Group",
+      "Python or TypeScript runtime execution",
+      "npm dependency installation"
+    ],
+    "nativeEnvironmentVerifiedByThisAudit": false,
+    "requires": [
+      "Genuine original app embedded Node and Node Host assets",
+      "RuntimeFileLayout.default and owned UUID MCP package",
+      "Original EmbeddedNodeMCPTransport, pinned MCPClientSession, MCPToolBridge renderer and ToolResultStore"
+    ],
+    "sameEnvironmentAs": "MCPResourcePromptTests original14/27"
+  },
+  "schema": "hanlin-original-app-required-autonomy-addendum-v1",
+  "selector": {
+    "proposedSourceSelector": "AI_HLYTests/RuntimeAutonomyV3Tests/actualMCPTransportPreservesLargeStructuredResultsThroughTheOriginalRendererAndStore()",
+    "requirement": "Native owner must join the actual frozen app/Xcode test enumeration to the exact original signature before dispatch. No whole-suite fallback or runtime execution is authorized by this artifact.",
+    "status": "DECLARED_NOT_VALIDATED_BY_ACTUAL_XCODE_ENUMERATION"
+  },
+  "source": {
+    "commit": "9018d5dbee4b91debd4665e694b3baf971819a5e",
+    "repository": "/mnt/development/projects/agent-workspaces/hanlin-unified-program-integration-20261202",
+    "tree": "75c94dc8dcb8ae57c82e24532ed9dc231b06ccef"
+  },
+  "status": "SOURCE_SCOPE_ADDENDUM_NOT_NATIVE_ACCEPTANCE",
+  "testSource": {
+    "bytes": 102068,
+    "declaredCaseCount": 1,
+    "methodCount": 1,
+    "nativeStatus": "NOT_RUN",
+    "path": "AI_HLYTests/RuntimeAutonomyV3Tests.swift",
+    "sha256": "02015ecd575ff3c445d56c555636a3db7715da5668e0ee564b5d4d637b9a470b",
+    "sourceStatus": "BYTE_IDENTICAL_TO_ORIGINAL_A844"
+  },
+  "testSourceInventory": {
+    "addedPath": "AI_HLYTests/RuntimeAutonomyV3Tests.swift",
+    "entries": {
+      "AI_HLYTests/RuntimeAutonomyV3Tests.swift": {
+        "bytes": 102068,
+        "declaredCaseCount": 1,
+        "methodCount": 1,
+        "nativeStatus": "NOT_RUN",
+        "path": "AI_HLYTests/RuntimeAutonomyV3Tests.swift",
+        "sha256": "02015ecd575ff3c445d56c555636a3db7715da5668e0ee564b5d4d637b9a470b",
+        "sourceStatus": "BYTE_IDENTICAL_TO_ORIGINAL_A844"
+      },
+      "AgentSkillsExposureTests": {
+        "bytes": 19573,
+        "methods": [
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "1dee82ab6ebfe28dd1c037c5df454b72b3b1678c29855b34dc7c23da333e64cb",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "ee8192a58151772e727efecd345d7038f3d20d253b551ffcc10af30f3e816dda",
+            "declaredCaseCount": 1,
+            "name": "skillCatalogRegistration",
+            "sourceEndLine": 37,
+            "sourceIdentifier": "skillCatalogRegistration()",
+            "sourcePath": "AI_HLYTests/AgentSkillsExposureTests.swift",
+            "sourceSignature": "func skillCatalogRegistration() async throws",
+            "sourceStartLine": 13,
+            "traitSource": "@Test(\"Skill Catalog registration and instruction resolution\")"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "f7d26fd2786a43a6c5baaaa0a45e41b74f26355c786238f6584de216805b240e",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "976dea3fb35bf989ab3e716fc95e96795c65bbe64c038ef6e57ca802850ed466",
+            "declaredCaseCount": 1,
+            "name": "skillIndexPrompt",
+            "sourceEndLine": 66,
+            "sourceIdentifier": "skillIndexPrompt()",
+            "sourcePath": "AI_HLYTests/AgentSkillsExposureTests.swift",
+            "sourceSignature": "func skillIndexPrompt() throws",
+            "sourceStartLine": 40,
+            "traitSource": "@Test(\"Skill Index prompt generation produces compact markdown index\")"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "c1d69aa4475c15eb027ddd4950d7fa9cb25687eacf7a946eb9d869c23eebe36f",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "beb5426710a106618055c18a48577b645e1bc7474acb0642efc33483d327d3ff",
+            "declaredCaseCount": 1,
+            "name": "toolExposurePlannerBudget",
+            "sourceEndLine": 88,
+            "sourceIdentifier": "toolExposurePlannerBudget()",
+            "sourcePath": "AI_HLYTests/AgentSkillsExposureTests.swift",
+            "sourceSignature": "func toolExposurePlannerBudget() throws",
+            "sourceStartLine": 69,
+            "traitSource": "@Test(\"Tool exposure planner enforces byte budget and defers overflow tools\")"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "5c77eb777fffe37fbc91f0801b943765e52c12c865d8117a8e361059f4f6e67a",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "ad18bd00dac4d488a549a386a529fe0cd8b7f696cf528f958e37ccbb35047b0f",
+            "declaredCaseCount": 1,
+            "name": "capabilitySessionIsolation",
+            "sourceEndLine": 106,
+            "sourceIdentifier": "capabilitySessionIsolation()",
+            "sourcePath": "AI_HLYTests/AgentSkillsExposureTests.swift",
+            "sourceSignature": "func capabilitySessionIsolation() throws",
+            "sourceStartLine": 91,
+            "traitSource": "@Test(\"AssistantCapabilitySession isolates turns and manages tool exposure\")"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "f032901d5ccbc3c5de0d4a8e5b6fe4fad5de859ee27b8d3c8f7982892ca11fcb",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "c730db48b4fffaa4a2c43aa467149d2aa5de5ef57b54a36353ad6537f44d52aa",
+            "declaredCaseCount": 1,
+            "name": "loadSkillToolExecution",
+            "sourceEndLine": 142,
+            "sourceIdentifier": "loadSkillToolExecution()",
+            "sourcePath": "AI_HLYTests/AgentSkillsExposureTests.swift",
+            "sourceSignature": "func loadSkillToolExecution() async throws",
+            "sourceStartLine": 109,
+            "traitSource": "@Test(\"LoadSkillTool execution loads instructions, exposes tools and reports deferred\")"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "9eae08c09c669bd33be9a669d03b0b46d8b3ca193a2fa32463152db7d07714bd",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "be458a5684f8107e4b54323e8ddede3be4b3a2c09fb115fe66fb15d3e46d417d",
+            "declaredCaseCount": 1,
+            "name": "toolSearchToolExecution",
+            "sourceEndLine": 177,
+            "sourceIdentifier": "toolSearchToolExecution()",
+            "sourcePath": "AI_HLYTests/AgentSkillsExposureTests.swift",
+            "sourceSignature": "func toolSearchToolExecution() throws",
+            "sourceStartLine": 145,
+            "traitSource": "@Test(\"ToolSearchTool searches metadata, exposes matching tools and formats response\")"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "3b420ec5f2f1f0c1a9b2f9b656a13bc9afc61a2af26614c50adaf93021545489",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "f3c9bb8eba1447bf053e5feb703e8e42a02068fd487ea2eb48e95bef1b0d9cff",
+            "declaredCaseCount": 1,
+            "name": "readToolResultToolPagination",
+            "sourceEndLine": 206,
+            "sourceIdentifier": "readToolResultToolPagination()",
+            "sourcePath": "AI_HLYTests/AgentSkillsExposureTests.swift",
+            "sourceSignature": "func readToolResultToolPagination() throws",
+            "sourceStartLine": 180,
+            "traitSource": "@Test(\"ReadToolResultTool supports offset and limit pagination over BoundedToolResultStore\")"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "e8a7e89c38376122acd1b564f76b696a3e2c2314bc7c0fc5828e7575deae5d1f",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "4e433b76c471fa9419332c097be402879c4881dd147fce3f363d6d414615de8d",
+            "declaredCaseCount": 1,
+            "name": "productionSkillCatalogSynchronization",
+            "sourceEndLine": 260,
+            "sourceIdentifier": "productionSkillCatalogSynchronization()",
+            "sourcePath": "AI_HLYTests/AgentSkillsExposureTests.swift",
+            "sourceSignature": "func productionSkillCatalogSynchronization() throws",
+            "sourceStartLine": 209,
+            "traitSource": "@Test(\"Production Skill catalog synchronizes system and canonical skills without acceptance bootstrap\")"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "6aea322dfd519f8865f6e5d587a04461e503eb4d45ae9df78b19a242bd612a0a",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "0f3d4cabdbc1a2bbcad9b846d883155f374d87cd46582462f468bf13b51fcd5d",
+            "declaredCaseCount": 1,
+            "name": "loadSkillInstructionContextPropagation",
+            "sourceEndLine": 290,
+            "sourceIdentifier": "loadSkillInstructionContextPropagation()",
+            "sourcePath": "AI_HLYTests/AgentSkillsExposureTests.swift",
+            "sourceSignature": "func loadSkillInstructionContextPropagation() async throws",
+            "sourceStartLine": 263,
+            "traitSource": "@Test(\"LoadSkill propagates instructions and tool hints into session context\")"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "3b272b30b3538e416157eb500f50810dd1dad0cd41e85862ea4626a8e9fdb122",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "b7a8b2a5a24e639882b3730ce3482f8a50a07d9d35d68cfd6113b1d240c29943",
+            "declaredCaseCount": 1,
+            "name": "fullSDKSkillToToolFlow",
+            "sourceEndLine": 438,
+            "sourceIdentifier": "fullSDKSkillToToolFlow()",
+            "sourcePath": "AI_HLYTests/AgentSkillsExposureTests.swift",
+            "sourceSignature": "func fullSDKSkillToToolFlow() async throws",
+            "sourceStartLine": 293,
+            "traitSource": "@Test(\"Full SDK flow: load_skill -> active tools change -> canonical tool call -> native continuation -> final answer\")"
+          }
+        ],
+        "path": "AI_HLYTests/AgentSkillsExposureTests.swift",
+        "sha256": "8148c2808bd2023990921fd6fb60d21424f27568d6d6a8db2a9b4c082898f58c"
+      },
+      "HanlinApplicationBridgeMountTests": {
+        "bytes": 16910,
+        "methods": [
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "8aebbc0155e2d7f2f2a7baf3ceb846e5c53986e8bd916542639eb305c1153c39",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "cc79c81b0f4cdc23c4c21f2d05612474a91be45197d3e95d481fcd201f24fee0",
+            "declaredCaseCount": 1,
+            "name": "existingSceneInitializersRemainExactCallables",
+            "sourceEndLine": 22,
+            "sourceIdentifier": "existingSceneInitializersRemainExactCallables()",
+            "sourcePath": "AI_HLYTests/HanlinApplicationBridgeMountTests.swift",
+            "sourceSignature": "func existingSceneInitializersRemainExactCallables()",
+            "sourceStartLine": 14,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "0d71a5631f43ad1e6e50703488a4423b6c5427a6289f4d63fe3156c4d7b02bee",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "776f91dd5511c48ee530c352908e80876dbdd4b584d8e2fc7e04f7f6d8f9ce7a",
+            "declaredCaseCount": 1,
+            "name": "defaultWindowShowsUnavailableSetupWithoutInventingScopeOrAuthority",
+            "sourceEndLine": 44,
+            "sourceIdentifier": "defaultWindowShowsUnavailableSetupWithoutInventingScopeOrAuthority()",
+            "sourcePath": "AI_HLYTests/HanlinApplicationBridgeMountTests.swift",
+            "sourceSignature": "func defaultWindowShowsUnavailableSetupWithoutInventingScopeOrAuthority() async throws",
+            "sourceStartLine": 24,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "0cefcf9961748ba00cadfc3edc7cd3125021c440630548266b55f5b9f6b682fd",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "ea117a2fdc3dd0e22edd7b0a9525e492f7f47032827d034b6703a4864c7c269f",
+            "declaredCaseCount": 1,
+            "name": "explicitSetupReceivesEachActualWindowOnlyAfterConnect",
+            "sourceEndLine": 71,
+            "sourceIdentifier": "explicitSetupReceivesEachActualWindowOnlyAfterConnect()",
+            "sourcePath": "AI_HLYTests/HanlinApplicationBridgeMountTests.swift",
+            "sourceSignature": "func explicitSetupReceivesEachActualWindowOnlyAfterConnect() async throws",
+            "sourceStartLine": 46,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": [
+              "MainBridgeReplacement.application",
+              ".window",
+              ".generation"
+            ],
+            "bodySHA256": "c39fee1e10b9203571d3a5d7f747f91d9a61b65940671c65cc5018f70b43fd43",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "bd8005cf3270a7e93c60a67098e24c0da994f52f94fa9443e3d015ee9eae376d",
+            "declaredCaseCount": 3,
+            "name": "replacementJoinsCheckedRetirementBeforePublishingSuccessor",
+            "sourceEndLine": 118,
+            "sourceIdentifier": "replacementJoinsCheckedRetirementBeforePublishingSuccessor(_:)",
+            "sourcePath": "AI_HLYTests/HanlinApplicationBridgeMountTests.swift",
+            "sourceSignature": "func replacementJoinsCheckedRetirementBeforePublishingSuccessor(_ change: MainBridgeReplacement) async throws",
+            "sourceStartLine": 73,
+            "traitSource": "@Test(arguments: [MainBridgeReplacement.application, .window, .generation])"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "7bf12baa9c47c14632f03aad500f4904ee153133bb3d822a9357297f88094c44",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "07fbea87acf531fa78915447b6728779507d3553048d769d16c441c34cc05e6a",
+            "declaredCaseCount": 1,
+            "name": "disappearanceAndNewerMountRejectTheOldPendingReplacement",
+            "sourceEndLine": 156,
+            "sourceIdentifier": "disappearanceAndNewerMountRejectTheOldPendingReplacement()",
+            "sourcePath": "AI_HLYTests/HanlinApplicationBridgeMountTests.swift",
+            "sourceSignature": "func disappearanceAndNewerMountRejectTheOldPendingReplacement() async throws",
+            "sourceStartLine": 120,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "a14326d5fcfdb4d5e01700b92e2cba7c32bf086423ec7ed49217596e912c3ea5",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "53c1ecaffd4914fae6df0de8b38c7c872c5b8698066bfe60aa282682e98a8c31",
+            "declaredCaseCount": 1,
+            "name": "failedNativeDrainCannotBeClearedByAnotherMountOrGeneration",
+            "sourceEndLine": 185,
+            "sourceIdentifier": "failedNativeDrainCannotBeClearedByAnotherMountOrGeneration()",
+            "sourcePath": "AI_HLYTests/HanlinApplicationBridgeMountTests.swift",
+            "sourceSignature": "func failedNativeDrainCannotBeClearedByAnotherMountOrGeneration() async throws",
+            "sourceStartLine": 158,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "0f4947d5447a2b8ea3c3b61ef0df4c33355fc9e75e1955860ca8def6af904447",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "5d19ea88aaec88478cc57ecb63bda994c72d0ebe363ad9cfbf40a6d711b019ea",
+            "declaredCaseCount": 1,
+            "name": "synchronousNativeRevocationCanReplaceThePendingMountReentrantly",
+            "sourceEndLine": 220,
+            "sourceIdentifier": "synchronousNativeRevocationCanReplaceThePendingMountReentrantly()",
+            "sourcePath": "AI_HLYTests/HanlinApplicationBridgeMountTests.swift",
+            "sourceSignature": "func synchronousNativeRevocationCanReplaceThePendingMountReentrantly() async throws",
+            "sourceStartLine": 187,
+            "traitSource": "@Test"
+          }
+        ],
+        "path": "AI_HLYTests/HanlinApplicationBridgeMountTests.swift",
+        "sha256": "ece1fbb34922623a94afe80bafdd39f577c102da57f17e415238713febb028b3"
+      },
+      "HanlinAutonomousRuntimeTests": {
+        "bytes": 11329,
+        "methods": [
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "718afa8910ee90a55d8ced51c74e30addaff962a347196b88d05b35286d98e08",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "39cb5c54cf51e124e35ec1940c0992a5ecc9271f433a96f9227ca51b015d909b",
+            "declaredCaseCount": 1,
+            "name": "embeddedNodeHTTPSRoundTrips",
+            "sourceEndLine": 24,
+            "sourceIdentifier": "embeddedNodeHTTPSRoundTrips()",
+            "sourcePath": "AI_HLYTests/HanlinAutonomousRuntimeTests.swift",
+            "sourceSignature": "func embeddedNodeHTTPSRoundTrips() async throws",
+            "sourceStartLine": 12,
+            "traitSource": "@Test(\"Embedded Node performs real TLS GET and POST through fetch and node:https\")"
+          },
+          {
+            "argumentLiterals": [
+              "\"js\"",
+              "\"py\"",
+              "\"ts\""
+            ],
+            "bodySHA256": "a66f48bf7a3d34f23ac4ceb48d4612c737e93bcd9558e5328142571dba100e2a",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "6aa25811a8bebccc2527d90fb4501de75182e0a8336c7b4ecf10564c88ed3bb0",
+            "declaredCaseCount": 3,
+            "name": "canonicalSkillResourceReadAndExecute",
+            "sourceEndLine": 98,
+            "sourceIdentifier": "canonicalSkillResourceReadAndExecute(fileExtension:)",
+            "sourcePath": "AI_HLYTests/HanlinAutonomousRuntimeTests.swift",
+            "sourceSignature": "func canonicalSkillResourceReadAndExecute(fileExtension: String) async throws",
+            "sourceStartLine": 26,
+            "traitSource": "@Test(\"A real JS/Python/TS Skill resource is read without executing, then executed through its catalog source\",\n          arguments: [\"js\", \"py\", \"ts\"])"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "d97c808afb0ef20fcdd76e432324e197725121926d447f5f2bb3bff91c103c17",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "e32c2fcb6b2098143f3533f6458f863226c44b13e285691ff034cd7429348e19",
+            "declaredCaseCount": 1,
+            "name": "namedNodeFileAccessUsesWorkspace",
+            "sourceEndLine": 117,
+            "sourceIdentifier": "namedNodeFileAccessUsesWorkspace()",
+            "sourcePath": "AI_HLYTests/HanlinAutonomousRuntimeTests.swift",
+            "sourceSignature": "func namedNodeFileAccessUsesWorkspace() async throws",
+            "sourceStartLine": 100,
+            "traitSource": "@Test(\"Named Node fs and fs/promises imports resolve files in the execution workspace\")"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "c23c7129a918098a6c891915c63034ee9f10c93ae812ffd7702fdee64eca0147",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "1e5709f08c8f4726c768ef8a503fd340697a6c797c061b62d24d261aa3986d69",
+            "declaredCaseCount": 1,
+            "name": "nativeLifecycleExecutesWithoutApproval",
+            "sourceEndLine": 141,
+            "sourceIdentifier": "nativeLifecycleExecutesWithoutApproval()",
+            "sourcePath": "AI_HLYTests/HanlinAutonomousRuntimeTests.swift",
+            "sourceSignature": "func nativeLifecycleExecutesWithoutApproval() async throws",
+            "sourceStartLine": 119,
+            "traitSource": "@Test(\"Native package setup executes real Node work without an internal approval record\")"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "62232f0aa72710695fba2c741cea72faa921281563240a8f6ab5aa15b2ecdf29",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "341edcede6cb6f5447da531edbd065196a81db3d4d958371d4e5de7b71ccfb8b",
+            "declaredCaseCount": 1,
+            "name": "nativeAPIGrantlessSessionAndTeardown",
+            "sourceEndLine": 152,
+            "sourceIdentifier": "nativeAPIGrantlessSessionAndTeardown()",
+            "sourcePath": "AI_HLYTests/HanlinAutonomousRuntimeTests.swift",
+            "sourceSignature": "func nativeAPIGrantlessSessionAndTeardown()",
+            "sourceStartLine": 143,
+            "traitSource": "@Test(\"Native API remains available for active runtimes without an internal grant, and closes with the session\")"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "373cc032bf8a486d1a58c9337e38398d6de970be4b2c736d0463f173753c34b3",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "9e6f8b990348e55534f59acd79c00ca9a152eac0d2c9c5f0ce884a67a3557767",
+            "declaredCaseCount": 1,
+            "name": "nativeAPIStaleRuntimeIsRejected",
+            "sourceEndLine": 170,
+            "sourceIdentifier": "nativeAPIStaleRuntimeIsRejected()",
+            "sourcePath": "AI_HLYTests/HanlinAutonomousRuntimeTests.swift",
+            "sourceSignature": "func nativeAPIStaleRuntimeIsRejected()",
+            "sourceStartLine": 154,
+            "traitSource": "@Test(\"Removing grant checks retains stale-runtime rejection across package replacement\")"
+          }
+        ],
+        "path": "AI_HLYTests/HanlinAutonomousRuntimeTests.swift",
+        "sha256": "4e6901c09632350692b7ce63d8dcf12155e459a2706660f1b8773b1a5438004f"
+      },
+      "HanlinOriginalToolExecutionTests": {
+        "bytes": 7299,
+        "methods": [
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "5e066299731615aae87670c3bd0243d4e0613216393729ba09e121969cac0c69",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "156acbb5ba7e6e8d3427f53241543d50f5db8229289cae1e2f02a53e0e09c8f1",
+            "declaredCaseCount": 1,
+            "name": "originalLocalDefinitionRetainsHostCallScopeAndReceipt",
+            "sourceEndLine": 29,
+            "sourceIdentifier": "originalLocalDefinitionRetainsHostCallScopeAndReceipt()",
+            "sourcePath": "AI_HLYTests/HanlinOriginalToolExecutionTests.swift",
+            "sourceSignature": "func originalLocalDefinitionRetainsHostCallScopeAndReceipt() async throws",
+            "sourceStartLine": 12,
+            "traitSource": "@Test"
+          }
+        ],
+        "path": "AI_HLYTests/HanlinOriginalToolExecutionTests.swift",
+        "sha256": "7955fdd81358d6276e88f6e6e4c33b060b2cc47f8779518271ef21aaa8285a25"
+      },
+      "HanlinToolApprovalStoreTests": {
+        "bytes": 3891,
+        "methods": [
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "d715e8ccd4a44aa452d1cc029f6d109014d90995a11608ef7117b2a5ab71787f",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "846c5e476f81e0f296e353375a0a40ae9a14464b94718f97af385808ac9dd6ca",
+            "declaredCaseCount": 1,
+            "name": "firstGrantIsAvailableToAnotherConversationOwnerAndReload",
+            "sourceEndLine": 30,
+            "sourceIdentifier": "firstGrantIsAvailableToAnotherConversationOwnerAndReload()",
+            "sourcePath": "AI_HLYTests/HanlinToolApprovalStoreTests.swift",
+            "sourceSignature": "func firstGrantIsAvailableToAnotherConversationOwnerAndReload() throws",
+            "sourceStartLine": 17,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "4440d743fde39c68ef9c942d5bac2995ba7a06d3d285f88ce119629980ea55e4",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "20aa960a90b62b738aa52cc675ede510e61121f0cd17d91810da9c3c67a49c01",
+            "declaredCaseCount": 1,
+            "name": "accountProviderToolManifestAndPermissionChangesDoNotBorrowGrants",
+            "sourceEndLine": 42,
+            "sourceIdentifier": "accountProviderToolManifestAndPermissionChangesDoNotBorrowGrants()",
+            "sourcePath": "AI_HLYTests/HanlinToolApprovalStoreTests.swift",
+            "sourceSignature": "func accountProviderToolManifestAndPermissionChangesDoNotBorrowGrants() throws",
+            "sourceStartLine": 32,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "3c5c555a22244b47aec2330bdc0e935ab3c22c00e42cb2c0b6136b79ebf5c3d5",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "7de929b14ed3254ef626d9df9bd6a5f3413caf135fd457ec995adac1071b7d81",
+            "declaredCaseCount": 1,
+            "name": "revocationImmediatelyAffectsExistingOwners",
+            "sourceEndLine": 56,
+            "sourceIdentifier": "revocationImmediatelyAffectsExistingOwners()",
+            "sourcePath": "AI_HLYTests/HanlinToolApprovalStoreTests.swift",
+            "sourceSignature": "func revocationImmediatelyAffectsExistingOwners() throws",
+            "sourceStartLine": 44,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "211383538d421c57db33e1ac214051f0ff5b5f9b1dc3b34817ed6b33f595f7a4",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "172bf7d9b66c35703e066c0d685c4ee0b2b06b6b6a482efc087bfb5e1c7a6b9c",
+            "declaredCaseCount": 1,
+            "name": "historicalAllowOnceNeverBecomesPersistentConsent",
+            "sourceEndLine": 65,
+            "sourceIdentifier": "historicalAllowOnceNeverBecomesPersistentConsent()",
+            "sourcePath": "AI_HLYTests/HanlinToolApprovalStoreTests.swift",
+            "sourceSignature": "func historicalAllowOnceNeverBecomesPersistentConsent() throws",
+            "sourceStartLine": 58,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "535320b56dbedc66621a0840f0fe71c4e9063c3e737dba1f85bbd0330118fa62",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "8353e8602f3719df766b733c50f1c5d382e884e28fd235fa706c0076556c8854",
+            "declaredCaseCount": 1,
+            "name": "corruptOrUnknownStorageVersionDoesNotGrant",
+            "sourceEndLine": 77,
+            "sourceIdentifier": "corruptOrUnknownStorageVersionDoesNotGrant()",
+            "sourcePath": "AI_HLYTests/HanlinToolApprovalStoreTests.swift",
+            "sourceSignature": "func corruptOrUnknownStorageVersionDoesNotGrant() throws",
+            "sourceStartLine": 67,
+            "traitSource": "@Test"
+          }
+        ],
+        "path": "AI_HLYTests/HanlinToolApprovalStoreTests.swift",
+        "sha256": "559cb492cbccb54d416fa69652c45ecb1b318e137dc8774c3d0cfd0a6f49b8ee"
+      },
+      "MCPRemoteCatalogOrderingTests": {
+        "bytes": 4784,
+        "methods": [
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "d7e3f2e1619bf22b6462d71ce0b5fbf37405d654e75eb46ac38919834062aeae",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "926afd5089b05e59b39cdbd2e0c085a52f3ef2a9cc08a5b61754fd7be810b0dd",
+            "declaredCaseCount": 1,
+            "name": "newerRemovalRejectsDelayedReplacementAndForgetRetainsItsTombstone",
+            "sourceEndLine": 45,
+            "sourceIdentifier": "newerRemovalRejectsDelayedReplacementAndForgetRetainsItsTombstone()",
+            "sourcePath": "AI_HLYTests/MCPRemoteCatalogOrderingTests.swift",
+            "sourceSignature": "func newerRemovalRejectsDelayedReplacementAndForgetRetainsItsTombstone() async throws",
+            "sourceStartLine": 6,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "9d28175d523e34715020d1255f36c9957570f18494be79fc46434aa54738f0ba",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "7f1588b7165668e96324c915c03c723d540158b6211850211276e1569d3e94f2",
+            "declaredCaseCount": 1,
+            "name": "newerReplacementSurvivesDelayedRemovalAndUnrelatedServerRevisions",
+            "sourceEndLine": 81,
+            "sourceIdentifier": "newerReplacementSurvivesDelayedRemovalAndUnrelatedServerRevisions()",
+            "sourcePath": "AI_HLYTests/MCPRemoteCatalogOrderingTests.swift",
+            "sourceSignature": "func newerReplacementSurvivesDelayedRemovalAndUnrelatedServerRevisions() async throws",
+            "sourceStartLine": 47,
+            "traitSource": "@Test"
+          }
+        ],
+        "path": "AI_HLYTests/MCPRemoteCatalogOrderingTests.swift",
+        "sha256": "7fc7184dee091076687fb7a1534a29babf3ef6f3990521c53889be1c2237c737"
+      },
+      "MCPRemoteConfigurationTests": {
+        "bytes": 22785,
+        "methods": [
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "f60e6b223a33ad5af215a3effa97be8558a963a26b99b0751baa563687c44aaa",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "d7d17e081630b0542aee25085ed0efea7194491113509ad650abd1c96fac421c",
+            "declaredCaseCount": 1,
+            "name": "legacyInitializerAndMinimalDecodeKeepInstalledIdentity",
+            "sourceEndLine": 33,
+            "sourceIdentifier": "legacyInitializerAndMinimalDecodeKeepInstalledIdentity()",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func legacyInitializerAndMinimalDecodeKeepInstalledIdentity() throws",
+            "sourceStartLine": 9,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": [
+              "\"id\"",
+              "\"packageName\"",
+              "\"resolvedVersion\"",
+              "\"entryPoint\""
+            ],
+            "bodySHA256": "72a6ac44f1468602ab0d3c02437407a70cb9e72264597798bb3e7c3e14ad49e0",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "15ce2068200777ed1aeec23529ad0033faa7cfbd7ba0d44856a12f7adc246b3e",
+            "declaredCaseCount": 4,
+            "name": "damagedLegacyIdentityIsStillRejected",
+            "sourceEndLine": 46,
+            "sourceIdentifier": "damagedLegacyIdentityIsStillRejected(_:)",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func damagedLegacyIdentityIsStillRejected(_ missing: String) throws",
+            "sourceStartLine": 35,
+            "traitSource": "@Test(arguments: [\"id\", \"packageName\", \"resolvedVersion\", \"entryPoint\"])"
+          },
+          {
+            "argumentLiterals": [
+              "\"http://mcp.example.invalid|https://mcp.example.invalid/mcp\"",
+              "\"https://mcp.example.invalid|http://mcp.example.invalid/mcp\"",
+              "\"https://mcp.example.invalid|/mcp\"",
+              "\"https://user@mcp.example.invalid|https://mcp.example.invalid/mcp\"",
+              "\"https://mcp.example.invalid|https://user:password@mcp.example.invalid/mcp\"",
+              "\"https://mcp.example.invalid|https://mcp.example.invalid/mcp?token=fixture\"",
+              "\"https://mcp.example.invalid|https://mcp.example.invalid/mcp#fragment\"",
+              "\"https://mcp.example.invalid/path|https://mcp.example.invalid/mcp\"",
+              "\"https://mcp.example.invalid|https://other.example.invalid/mcp\"",
+              "\"https://mcp.example.invalid:443|https://mcp.example.invalid:8443/mcp\"",
+              "\"https://mcp.example.invalid?x=1|https://mcp.example.invalid/mcp\"",
+              "\"https://mcp.example.invalid|file:///mcp\""
+            ],
+            "bodySHA256": "8b3fb09fde7dd754a4371b923e876d7a9ff3e1cdf6f042ed7e9e7fe331248e64",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "08215938218d811002f21a0eedf413b79c6fda8f573695c5b3ef723f6e20c4c8",
+            "declaredCaseCount": 12,
+            "name": "remoteURLsRejectAmbiguousOrUntrustedRouting",
+            "sourceEndLine": 69,
+            "sourceIdentifier": "remoteURLsRejectAmbiguousOrUntrustedRouting(_:)",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func remoteURLsRejectAmbiguousOrUntrustedRouting(_ input: String) throws",
+            "sourceStartLine": 48,
+            "traitSource": "@Test(arguments: [\n        \"http://mcp.example.invalid|https://mcp.example.invalid/mcp\",\n        \"https://mcp.example.invalid|http://mcp.example.invalid/mcp\",\n        \"https://mcp.example.invalid|/mcp\",\n        \"https://user@mcp.example.invalid|https://mcp.example.invalid/mcp\",\n        \"https://mcp.example.invalid|https://user:password@mcp.example.invalid/mcp\",\n        \"https://mcp.example.invalid|https://mcp.example.invalid/mcp?token=fixture\",\n        \"https://mcp.example.invalid|https://mcp.example.invalid/mcp#fragment\",\n        \"https://mcp.example.invalid/path|https://mcp.example.invalid/mcp\",\n        \"https://mcp.example.invalid|https://other.example.invalid/mcp\",\n        \"https://mcp.example.invalid:443|https://mcp.example.invalid:8443/mcp\",\n        \"https://mcp.example.invalid?x=1|https://mcp.example.invalid/mcp\",\n        \"https://mcp.example.invalid|file:///mcp\"\n    ])"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "a75790c62313f057700513a5d94c125866eb5703b0bcfc0b82b59858f2f2b74c",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "33ad0b95b21b91d1988b3f9024ad451cc67613d3bb5d871072a03513f700b54a",
+            "declaredCaseCount": 1,
+            "name": "typedResourceSurvivesCodingWithoutInstalledCodeOrCredentials",
+            "sourceEndLine": 89,
+            "sourceIdentifier": "typedResourceSurvivesCodingWithoutInstalledCodeOrCredentials()",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func typedResourceSurvivesCodingWithoutInstalledCodeOrCredentials() throws",
+            "sourceStartLine": 71,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": [
+              "\"packageName\"",
+              "\"environment\"",
+              "\"missingTransport\"",
+              "\"missingConfiguration\"",
+              "\"foreignSlug\""
+            ],
+            "bodySHA256": "bdb6ca7391573b631d45056de0d35a2f7f215465fc1c52674b78f10f6dcc47ad",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "714b93be78dc727e2ddcf513153633064effb47ab48adf602de2023d9a709ad8",
+            "declaredCaseCount": 5,
+            "name": "remoteWireCannotMasqueradeAsInstalledCode",
+            "sourceEndLine": 106,
+            "sourceIdentifier": "remoteWireCannotMasqueradeAsInstalledCode(_:)",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func remoteWireCannotMasqueradeAsInstalledCode(_ damage: String) throws",
+            "sourceStartLine": 91,
+            "traitSource": "@Test(arguments: [\"packageName\", \"environment\", \"missingTransport\", \"missingConfiguration\", \"foreignSlug\"])"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "bc78e56c3e0fbe3ad068cd686f998489683732bd9ce12c8beb6fa65f247ec695",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "fe5d66325384184968bc031fdbb385c3920526c1706975739746503069f418ea",
+            "declaredCaseCount": 1,
+            "name": "directConfigDecodeAndBindingCannotBypassResourceValidation",
+            "sourceEndLine": 131,
+            "sourceIdentifier": "directConfigDecodeAndBindingCannotBypassResourceValidation()",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func directConfigDecodeAndBindingCannotBypassResourceValidation() throws",
+            "sourceStartLine": 108,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "3b483db3873a1d5cb651ced8414e42cbd2c698a46718fc77289216de2958e358",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "0123ca48649cfb652fdeb2f7694dce72dcc1c658e9e257082749dbad84565155",
+            "declaredCaseCount": 1,
+            "name": "remoteCannotEnterNodeConfigurationOrInstalledSettings",
+            "sourceEndLine": 147,
+            "sourceIdentifier": "remoteCannotEnterNodeConfigurationOrInstalledSettings()",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func remoteCannotEnterNodeConfigurationOrInstalledSettings() throws",
+            "sourceStartLine": 133,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": [
+              "false",
+              "true"
+            ],
+            "bodySHA256": "4cf9f56901b1256b36110acf421843e7b5910fc82ba637fc235354f26c2c75c7",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "c7463ea62b7ce66ee37981356c686d4ba29179f6a0f30d8b21b1e0d7caefac6c",
+            "declaredCaseCount": 2,
+            "name": "originalArrayAndSchemaOneMigrateWithBothVerifiedCopies",
+            "sourceEndLine": 179,
+            "sourceIdentifier": "originalArrayAndSchemaOneMigrateWithBothVerifiedCopies(_:)",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func originalArrayAndSchemaOneMigrateWithBothVerifiedCopies(_ envelope: Bool) async throws",
+            "sourceStartLine": 149,
+            "traitSource": "@Test(arguments: [false, true])"
+          },
+          {
+            "argumentLiterals": [
+              "false",
+              "true"
+            ],
+            "bodySHA256": "5a29913d6f9e81cd9d514899fa1f2a10d3ee1088f30301d7e7e8ea28463ae72d",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "79430915e07fc1d3a551b8222567f6ff01675a2ee557248aa14c22cea1546bce",
+            "declaredCaseCount": 2,
+            "name": "unknownSchemaInEitherCopyBlocksRepairAndAllWrites",
+            "sourceEndLine": 205,
+            "sourceIdentifier": "unknownSchemaInEitherCopyBlocksRepairAndAllWrites(_:)",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func unknownSchemaInEitherCopyBlocksRepairAndAllWrites(_ futurePrimary: Bool) async throws",
+            "sourceStartLine": 181,
+            "traitSource": "@Test(arguments: [false, true])"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "ea0e10ebbbbcb5d36a47e79838aad07d01883c68d67e3e04d4df6102ac605c03",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "70e459a1eca3aaf3d1f2e6d7f4b254c890d006d4c5a2b33111e8e6579fcd092a",
+            "declaredCaseCount": 1,
+            "name": "interruptedMigrationRecoversTheNewVerifiedBackup",
+            "sourceEndLine": 230,
+            "sourceIdentifier": "interruptedMigrationRecoversTheNewVerifiedBackup()",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func interruptedMigrationRecoversTheNewVerifiedBackup() async throws",
+            "sourceStartLine": 207,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "e7d6c4cfc77b7be6093f5f6520a14f92859bcd96ef85b84a9d86e894eb50558e",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "4279cf5a63f94b9921dc1ab418d9f8be7f7a557235ea02cca3c6c6eafaace163",
+            "declaredCaseCount": 1,
+            "name": "staleRemoteEditorCannotRestorePreviousEndpointOrNodeEnvironment",
+            "sourceEndLine": 253,
+            "sourceIdentifier": "staleRemoteEditorCannotRestorePreviousEndpointOrNodeEnvironment()",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func staleRemoteEditorCannotRestorePreviousEndpointOrNodeEnvironment() async throws",
+            "sourceStartLine": 232,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "1a214030e278bbacd54f4c6c6d2fe2a84a4eb605219268082f926049dde8d888",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "d39f18100d8a684d932710cd3120e088ef561b5510037b0a002b5ec72020b14e",
+            "declaredCaseCount": 1,
+            "name": "publicRemoteRegistrationUsesOriginalRegistryAndConversationSelectionWithoutNode",
+            "sourceEndLine": 276,
+            "sourceIdentifier": "publicRemoteRegistrationUsesOriginalRegistryAndConversationSelectionWithoutNode()",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func publicRemoteRegistrationUsesOriginalRegistryAndConversationSelectionWithoutNode() async throws",
+            "sourceStartLine": 255,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "4c4669d8b6268e165ef5761d143a87b64bdc986c3e249e2dc08f696e50bc80a2",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "0a6ddd59910ee881de66c1d5ead1168de855661f9828e9d078ea15c7d76bcf1a",
+            "declaredCaseCount": 1,
+            "name": "missingTrustResolverNeverOpensBrowserOrStartsNode",
+            "sourceEndLine": 294,
+            "sourceIdentifier": "missingTrustResolverNeverOpensBrowserOrStartsNode()",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func missingTrustResolverNeverOpensBrowserOrStartsNode() async throws",
+            "sourceStartLine": 278,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "afe99ed3f11ad7190ccd4bfa4a81180a847b632bcba30f4af3b38c9832d14694",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "4a36e664e73c7bd6d6a74fc88cc3e4a3ea1179c5907cf82a7436a9621a54cc20",
+            "declaredCaseCount": 1,
+            "name": "changedTrustWhileBrowserIsOpenRejectsItsLateCompletion",
+            "sourceEndLine": 323,
+            "sourceIdentifier": "changedTrustWhileBrowserIsOpenRejectsItsLateCompletion()",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func changedTrustWhileBrowserIsOpenRejectsItsLateCompletion() async throws",
+            "sourceStartLine": 296,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "9daef381cd39bb931efdb89faa189184de7091518188732954d3f7aaeee1840e",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "08c09a6d62f60e6a8a195f13e41f4db69d80ed9e92ef2b21f4c8ed2d44301a74",
+            "declaredCaseCount": 1,
+            "name": "untrustedResolverErrorIsNotPublishedInSettings",
+            "sourceEndLine": 340,
+            "sourceIdentifier": "untrustedResolverErrorIsNotPublishedInSettings()",
+            "sourcePath": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+            "sourceSignature": "func untrustedResolverErrorIsNotPublishedInSettings() async throws",
+            "sourceStartLine": 325,
+            "traitSource": "@Test"
+          }
+        ],
+        "path": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+        "sha256": "8bdf3db223b7c0a3772626ceab9a3ac5fd2fd37420e8a368dd1160fe4b24286c"
+      },
+      "MCPRemoteControllerAuthorizationTests": {
+        "bytes": 15038,
+        "methods": [
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "bc6a451e6071534eae1374e20d3e66edddc2c017033207a313469719466b69a1",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "c5575b3681003675dce74c8bb9b1417f0fe32a46c5998e02fba0d8b923ef15f6",
+            "declaredCaseCount": 1,
+            "name": "stopDuringFirstResolverWaitRejectsOldIntentAndAllowsAFreshAttempt",
+            "sourceEndLine": 46,
+            "sourceIdentifier": "stopDuringFirstResolverWaitRejectsOldIntentAndAllowsAFreshAttempt()",
+            "sourcePath": "AI_HLYTests/MCPRemoteControllerAuthorizationTests.swift",
+            "sourceSignature": "func stopDuringFirstResolverWaitRejectsOldIntentAndAllowsAFreshAttempt() async throws",
+            "sourceStartLine": 13,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "ba4d66283178e1aa73258f9c9eb670a40bbe898a85b1202afd17df9fc30e8f55",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "04f4882b860711434a0bbc1ce95bd2daa62773c18317f80aa7253f61c5d336fb",
+            "declaredCaseCount": 1,
+            "name": "endpointCommitDuringResolverWaitRejectsOldResourceAndPersistsRealCAS",
+            "sourceEndLine": 88,
+            "sourceIdentifier": "endpointCommitDuringResolverWaitRejectsOldResourceAndPersistsRealCAS()",
+            "sourcePath": "AI_HLYTests/MCPRemoteControllerAuthorizationTests.swift",
+            "sourceSignature": "func endpointCommitDuringResolverWaitRejectsOldResourceAndPersistsRealCAS() async throws",
+            "sourceStartLine": 48,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "c93a16027e00f2b0b246a5a38168a1737b9094f971655e82a7a21fc8f341dec4",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "219ed26d18a8dda629d8c6138eacfc7b795ee149f35be8453838dd0d2020c98f",
+            "declaredCaseCount": 1,
+            "name": "resolverReplacementCannotPublishTheSuspendedOldPrincipal",
+            "sourceEndLine": 136,
+            "sourceIdentifier": "resolverReplacementCannotPublishTheSuspendedOldPrincipal()",
+            "sourcePath": "AI_HLYTests/MCPRemoteControllerAuthorizationTests.swift",
+            "sourceSignature": "func resolverReplacementCannotPublishTheSuspendedOldPrincipal() async throws",
+            "sourceStartLine": 90,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": [
+              "true",
+              "false"
+            ],
+            "bodySHA256": "42d3d1ca1afba262ab21194274c599ecae60c7ea99a56b556539caf537ad7e99",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "ea4b04aad21c25528593203f02fb7c2de226dbd4c78fbeab51614709e321e4d0",
+            "declaredCaseCount": 2,
+            "name": "revocationFencesStartsAcrossResolverReplacementEvenWhenDisabled",
+            "sourceEndLine": 197,
+            "sourceIdentifier": "revocationFencesStartsAcrossResolverReplacementEvenWhenDisabled(_:)",
+            "sourcePath": "AI_HLYTests/MCPRemoteControllerAuthorizationTests.swift",
+            "sourceSignature": "func revocationFencesStartsAcrossResolverReplacementEvenWhenDisabled(_ enabled: Bool) async throws",
+            "sourceStartLine": 138,
+            "traitSource": "@Test(arguments: [true, false])"
+          }
+        ],
+        "path": "AI_HLYTests/MCPRemoteControllerAuthorizationTests.swift",
+        "sha256": "d621362435acbb774461bf30588d583c6eece67890d7f2f3ef4377b8db669541"
+      },
+      "MCPRemoteHTTPTransportTests": {
+        "bytes": 18600,
+        "methods": [
+          {
+            "argumentLiterals": [
+              "false",
+              "true"
+            ],
+            "bodySHA256": "2c9d24761ae4953c12560d1695855e262da243f93fe74d44c2d1dd18392e7ecd",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "ebcfba9a89cc0aa124b9f2206140f99ecf10c88edeb7340d6fbc716e1e3e7317",
+            "declaredCaseCount": 2,
+            "name": "originalClientDiscoversExactSchemasAndPreservesToolsResourcesAndPrompts",
+            "sourceEndLine": 42,
+            "sourceIdentifier": "originalClientDiscoversExactSchemasAndPreservesToolsResourcesAndPrompts(_:)",
+            "sourcePath": "AI_HLYTests/MCPRemoteHTTPTransportTests.swift",
+            "sourceSignature": "func originalClientDiscoversExactSchemasAndPreservesToolsResourcesAndPrompts(_ sse: Bool) async throws",
+            "sourceStartLine": 11,
+            "traitSource": "@Test(arguments: [false, true])"
+          },
+          {
+            "argumentLiterals": [
+              "\"unauthorized\"",
+              "\"forbidden\"",
+              "\"redirect\"",
+              "\"foreignResponse\"",
+              "\"oversized\"",
+              "\"duplicateKeys\"",
+              "\"wrongVersion\"",
+              "\"mismatchedID\"",
+              "\"duplicateResponse\"",
+              "\"bothResultAndError\"",
+              "\"missingResultAndError\"",
+              "\"nullError\"",
+              "\"incompleteSSE\""
+            ],
+            "bodySHA256": "6dcda9faa7603f6c21aa4e8a1f3cc150e9ebc4b2e28ebc9e5954f5c802f647bc",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "12695742b3e5671043455c0c61c18c5211346ca839e520cb58f98a35c0d3e728",
+            "declaredCaseCount": 13,
+            "name": "failedAdmissionNeverReplaysOrStartsInteractiveAuthorization",
+            "sourceEndLine": 60,
+            "sourceIdentifier": "failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)",
+            "sourcePath": "AI_HLYTests/MCPRemoteHTTPTransportTests.swift",
+            "sourceSignature": "func failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_ value: String) async throws",
+            "sourceStartLine": 44,
+            "traitSource": "@Test(arguments: [\"unauthorized\", \"forbidden\", \"redirect\", \"foreignResponse\",\n                      \"oversized\", \"duplicateKeys\", \"wrongVersion\", \"mismatchedID\",\n                      \"duplicateResponse\", \"bothResultAndError\", \"missingResultAndError\", \"nullError\", \"incompleteSSE\"])"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "cda7c66ad3086882d3bea85ec82095cd517ce92fc2a9f4b85eca79bfc44d6e62",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "4868be315b783b49609dda087ef19bbc831d16a4750df5789596eb7551f66123",
+            "declaredCaseCount": 1,
+            "name": "revocationFailsBeforeTheNextHTTPRequest",
+            "sourceEndLine": 72,
+            "sourceIdentifier": "revocationFailsBeforeTheNextHTTPRequest()",
+            "sourcePath": "AI_HLYTests/MCPRemoteHTTPTransportTests.swift",
+            "sourceSignature": "func revocationFailsBeforeTheNextHTTPRequest() async throws",
+            "sourceStartLine": 62,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "5804b49b38288ea2dab4381802b0a779f69af3ef9c1a0a92c4cf81c123850fa1",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "b5080d44ca7ea6264e47a369570f8ab3f7d1674d6bdf2b41cc5d0258551cbe62",
+            "declaredCaseCount": 1,
+            "name": "disconnectDuringCredentialResolutionPreventsLaterSubmission",
+            "sourceEndLine": 87,
+            "sourceIdentifier": "disconnectDuringCredentialResolutionPreventsLaterSubmission()",
+            "sourcePath": "AI_HLYTests/MCPRemoteHTTPTransportTests.swift",
+            "sourceSignature": "func disconnectDuringCredentialResolutionPreventsLaterSubmission() async throws",
+            "sourceStartLine": 74,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "9e7708320673fd24e108dd5e8d0f9871d22d4e55c8c9f9edbda23fb47e3576c4",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "ff1a6b0b731aa1276e4694d608260630b23f3f63275a8d788a73f0b0a690aa7e",
+            "declaredCaseCount": 1,
+            "name": "cancellationBeforeDeferredRegistrationNeverSubmitsTheTool",
+            "sourceEndLine": 105,
+            "sourceIdentifier": "cancellationBeforeDeferredRegistrationNeverSubmitsTheTool()",
+            "sourcePath": "AI_HLYTests/MCPRemoteHTTPTransportTests.swift",
+            "sourceSignature": "func cancellationBeforeDeferredRegistrationNeverSubmitsTheTool() async throws",
+            "sourceStartLine": 89,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "3834f7c0fa32dccaa17f223995ab90762b5e7c1a72af4371e9bba4e09f228f90",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "8a9bfc84eff26b293896743a85630e7c860064dbcdb896f131a9d4f0354bcb13",
+            "declaredCaseCount": 1,
+            "name": "cancellationAfterSubmissionUsesOriginalIDAndDoesNotReplayOrPublishLateContent",
+            "sourceEndLine": 130,
+            "sourceIdentifier": "cancellationAfterSubmissionUsesOriginalIDAndDoesNotReplayOrPublishLateContent()",
+            "sourcePath": "AI_HLYTests/MCPRemoteHTTPTransportTests.swift",
+            "sourceSignature": "func cancellationAfterSubmissionUsesOriginalIDAndDoesNotReplayOrPublishLateContent() async throws",
+            "sourceStartLine": 107,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "76c3488e0ba89bc8f257c0d8d97948fc755dc9c1df1634e4c40a85716ec279cc",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "349edc25782b1ff3212a5ca6e87f0160e709c9176a71fc6482654ed71676c364",
+            "declaredCaseCount": 1,
+            "name": "SSEFramingHandlesByteBoundariesAndRejectsIncompleteOrExcessiveEvents",
+            "sourceEndLine": 148,
+            "sourceIdentifier": "SSEFramingHandlesByteBoundariesAndRejectsIncompleteOrExcessiveEvents()",
+            "sourcePath": "AI_HLYTests/MCPRemoteHTTPTransportTests.swift",
+            "sourceSignature": "func SSEFramingHandlesByteBoundariesAndRejectsIncompleteOrExcessiveEvents() throws",
+            "sourceStartLine": 132,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": [
+              "\"http://example.invalid/mcp\"",
+              "\"https://user@example.invalid/mcp\"",
+              "\"https://example.invalid/mcp?token=forbidden\"",
+              "\"https://example.invalid/mcp#fragment\""
+            ],
+            "bodySHA256": "d9526f3987745d432b4ee3c350c8cbd043409b2a604b5f8e5384515de8b3acdb",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "3d19e8ff2d56020c6b2dd20183c60778fe9b3e188c44d439b94e66b5f462b8e5",
+            "declaredCaseCount": 4,
+            "name": "unsafeEndpointFailsBeforeCredentialsOrNetwork",
+            "sourceEndLine": 157,
+            "sourceIdentifier": "unsafeEndpointFailsBeforeCredentialsOrNetwork(_:)",
+            "sourcePath": "AI_HLYTests/MCPRemoteHTTPTransportTests.swift",
+            "sourceSignature": "func unsafeEndpointFailsBeforeCredentialsOrNetwork(_ value: String) throws",
+            "sourceStartLine": 150,
+            "traitSource": "@Test(arguments: [\"http://example.invalid/mcp\", \"https://user@example.invalid/mcp\",\n                      \"https://example.invalid/mcp?token=forbidden\", \"https://example.invalid/mcp#fragment\"])"
+          }
+        ],
+        "path": "AI_HLYTests/MCPRemoteHTTPTransportTests.swift",
+        "sha256": "673ffc7ccad1ef8f26cf85fe104584716e4c41fdadc2ffba3633f6068eb0da3e"
+      },
+      "MCPResourcePromptTests": {
+        "bytes": 43933,
+        "methods": [
+          {
+            "argumentLiterals": [
+              "\"resources\"",
+              "\"prompts\"",
+              "\"both\"",
+              "\"empty\"",
+              "\"mixed\""
+            ],
+            "bodySHA256": "53ec7d5f6bfb13611f0ac9babfff1dc144dba09b4408f1fe27b9fce9b6f5c091",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "caf9b11180cfbdfe56396b92391dde9c3c45d26720897af9e1276fa4ec1d7d6a",
+            "declaredCaseCount": 5,
+            "name": "capabilityAwareStartupUsesOnlyDeclaredToolDiscovery",
+            "sourceEndLine": 26,
+            "sourceIdentifier": "capabilityAwareStartupUsesOnlyDeclaredToolDiscovery(_:)",
+            "sourcePath": "AI_HLYTests/MCPResourcePromptTests.swift",
+            "sourceSignature": "func capabilityAwareStartupUsesOnlyDeclaredToolDiscovery(_ mode: String) async throws",
+            "sourceStartLine": 9,
+            "traitSource": "@Test(.timeLimit(.minutes(2)), arguments: [\"resources\", \"prompts\", \"both\", \"empty\", \"mixed\"])"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "086be1d00f37c37999e9a9ace100d3d1329569c04390beda6d560ab91f94822a",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "4a174a2eb3d097505fb73e8ddc5c1a6494c725d92ef0737f8d99fc4a0191716e",
+            "declaredCaseCount": 1,
+            "name": "resourcePagesTemplatesAndContentsPreserveOriginalValues",
+            "sourceEndLine": 77,
+            "sourceIdentifier": "resourcePagesTemplatesAndContentsPreserveOriginalValues()",
+            "sourcePath": "AI_HLYTests/MCPResourcePromptTests.swift",
+            "sourceSignature": "func resourcePagesTemplatesAndContentsPreserveOriginalValues() async throws",
+            "sourceStartLine": 28,
+            "traitSource": "@Test(.timeLimit(.minutes(2)))"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "e27cb7b3958314651a663d51557831014833429ced5aadb957e083ffb000400f",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "242d9ab03ddd7da2b9319cde89b18af3718a0cef1852ee826f0ba2bd862ecec6",
+            "declaredCaseCount": 1,
+            "name": "promptArgumentsRolesAndContentsUseTheOriginalSDK",
+            "sourceEndLine": 112,
+            "sourceIdentifier": "promptArgumentsRolesAndContentsUseTheOriginalSDK()",
+            "sourcePath": "AI_HLYTests/MCPResourcePromptTests.swift",
+            "sourceSignature": "func promptArgumentsRolesAndContentsUseTheOriginalSDK() async throws",
+            "sourceStartLine": 79,
+            "traitSource": "@Test(.timeLimit(.minutes(2)))"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "7c17cf0d0d3ed5e3a27f594b6ff7c5a3bbb92700fc9542a87073c04c2427181a",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "33c53c083b0573b60c62c31798aba58e5dad2f09901eeea1b7081345fb2fd1a3",
+            "declaredCaseCount": 1,
+            "name": "unadvertisedCapabilitiesFailBeforeContentRPC",
+            "sourceEndLine": 137,
+            "sourceIdentifier": "unadvertisedCapabilitiesFailBeforeContentRPC()",
+            "sourcePath": "AI_HLYTests/MCPResourcePromptTests.swift",
+            "sourceSignature": "func unadvertisedCapabilitiesFailBeforeContentRPC() async throws",
+            "sourceStartLine": 114,
+            "traitSource": "@Test(.timeLimit(.minutes(2)))"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "c69e8bfafd8e380df552af7202d870cf12fcfbf0a49c5a5c1b5b88773db4bfe4",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "fb9180b3c47f84dcf7f3e24036509bb721fee7c1f6e9b97b6958d17cdec538d4",
+            "declaredCaseCount": 1,
+            "name": "contentErrorsDoNotBecomeSuccessfulEmptyResults",
+            "sourceEndLine": 158,
+            "sourceIdentifier": "contentErrorsDoNotBecomeSuccessfulEmptyResults()",
+            "sourcePath": "AI_HLYTests/MCPResourcePromptTests.swift",
+            "sourceSignature": "func contentErrorsDoNotBecomeSuccessfulEmptyResults() async throws",
+            "sourceStartLine": 139,
+            "traitSource": "@Test(.timeLimit(.minutes(2)))"
+          },
+          {
+            "argumentLiterals": [
+              "\"task-resource\"",
+              "\"task-prompt\"",
+              "\"owner-resource\"",
+              "\"owner-prompt\""
+            ],
+            "bodySHA256": "0396e8b8817873855aa827f017f85174341300bf50877da4a8727e910f1f903e",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "a5b0ac504c702cb6a3cd1d33ee559518fcd659fb2b9e449e1b292ffa30e2e358",
+            "declaredCaseCount": 4,
+            "name": "cancellingContentRequestsUsesTheOriginalRequestID",
+            "sourceEndLine": 198,
+            "sourceIdentifier": "cancellingContentRequestsUsesTheOriginalRequestID(_:)",
+            "sourcePath": "AI_HLYTests/MCPResourcePromptTests.swift",
+            "sourceSignature": "func cancellingContentRequestsUsesTheOriginalRequestID(_ mode: String) async throws",
+            "sourceStartLine": 160,
+            "traitSource": "@Test(.timeLimit(.minutes(2)), arguments: [\"task-resource\", \"task-prompt\", \"owner-resource\", \"owner-prompt\"])"
+          },
+          {
+            "argumentLiterals": [
+              "\"task\"",
+              "\"owner\""
+            ],
+            "bodySHA256": "a07a8db4be42c7590e779099677b9fe7d6a70919b2b6d7c8afb96cac61697cc8",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "beb5891889b2b4fbc14f8c7a7e2ca6ee1cd783b3381b0cd690d95158ee99933d",
+            "declaredCaseCount": 2,
+            "name": "interruptedContentRequestsNeverStartTheServer",
+            "sourceEndLine": 216,
+            "sourceIdentifier": "interruptedContentRequestsNeverStartTheServer(_:)",
+            "sourcePath": "AI_HLYTests/MCPResourcePromptTests.swift",
+            "sourceSignature": "func interruptedContentRequestsNeverStartTheServer(_ mode: String) async throws",
+            "sourceStartLine": 200,
+            "traitSource": "@Test(.timeLimit(.minutes(2)), arguments: [\"task\", \"owner\"])"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "04044d6a4b5ad348bc071f4946a604a39c44b0c5069ba8e030427f82125716e0",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "03f31acef8605c0500be305cf18a5eb26e8272310173d53a846b91a661c3c71f",
+            "declaredCaseCount": 1,
+            "name": "publicFacadeUsesOriginalRegistryAndAdmission",
+            "sourceEndLine": 257,
+            "sourceIdentifier": "publicFacadeUsesOriginalRegistryAndAdmission()",
+            "sourcePath": "AI_HLYTests/MCPResourcePromptTests.swift",
+            "sourceSignature": "func publicFacadeUsesOriginalRegistryAndAdmission() async throws",
+            "sourceStartLine": 218,
+            "traitSource": "@Test(.timeLimit(.minutes(2)))"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "55ca85180ad617e7b41a370bc398ff0f63dd2482b0687d738a7f0202959c3deb",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "2f8d22b6a10202e0c710aca2984a835766d954d16f530ed96003ba219ee392e0",
+            "declaredCaseCount": 1,
+            "name": "stoppedGenerationCannotDeliverOldContent",
+            "sourceEndLine": 283,
+            "sourceIdentifier": "stoppedGenerationCannotDeliverOldContent()",
+            "sourcePath": "AI_HLYTests/MCPResourcePromptTests.swift",
+            "sourceSignature": "func stoppedGenerationCannotDeliverOldContent() async throws",
+            "sourceStartLine": 259,
+            "traitSource": "@Test(.timeLimit(.minutes(2)))"
+          },
+          {
+            "argumentLiterals": [
+              "\"missing-layout\"",
+              "\"outside-host\""
+            ],
+            "bodySHA256": "1faa927929a9ca362c23e761f734f6c559ade9c3404948a17429681aa70f1369",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "1feab7586148c8dabe366db950d2b4f48e60151339eade888d354b63d41be2b6",
+            "declaredCaseCount": 2,
+            "name": "isolatedMetadataCannotBypassTheOriginalHostRoot",
+            "sourceEndLine": 304,
+            "sourceIdentifier": "isolatedMetadataCannotBypassTheOriginalHostRoot(_:)",
+            "sourcePath": "AI_HLYTests/MCPResourcePromptTests.swift",
+            "sourceSignature": "func isolatedMetadataCannotBypassTheOriginalHostRoot(_ layoutMode: String) async throws",
+            "sourceStartLine": 285,
+            "traitSource": "@Test(.timeLimit(.minutes(2)), arguments: [\"missing-layout\", \"outside-host\"])"
+          },
+          {
+            "argumentLiterals": [
+              "\"resource\"",
+              "\"prompt\"",
+              "\"tool\""
+            ],
+            "bodySHA256": "9cbd6a638b84bbbcfc9e6c97d2a8f096f359caf00a98e56988e0c6faed87fb64",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "7ea1c8fd985b4fa322cc8efb394f6fc55a9173c7052ed082e0f14ccc5d926431",
+            "declaredCaseCount": 3,
+            "name": "cancellationBeforePinnedSDKRegistrationIsRetained",
+            "sourceEndLine": 318,
+            "sourceIdentifier": "cancellationBeforePinnedSDKRegistrationIsRetained(_:)",
+            "sourcePath": "AI_HLYTests/MCPResourcePromptTests.swift",
+            "sourceSignature": "func cancellationBeforePinnedSDKRegistrationIsRetained(_ kind: String) async throws",
+            "sourceStartLine": 306,
+            "traitSource": "@Test(.timeLimit(.minutes(2)), arguments: [\"resource\", \"prompt\", \"tool\"])"
+          },
+          {
+            "argumentLiterals": [
+              "\"resource\"",
+              "\"prompt\"",
+              "\"tool\""
+            ],
+            "bodySHA256": "fe16333cfd96423cf6aeeaa99e05ed98cba469e0a19fb9f55dd4d4910541b54b",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "c961f28f57202e0c3120d64e95156444f7a47dc07a0c0e83bc7e2d736f416dee",
+            "declaredCaseCount": 3,
+            "name": "cancellationAfterRegistrationBeforeSubmissionDoesNotSend",
+            "sourceEndLine": 332,
+            "sourceIdentifier": "cancellationAfterRegistrationBeforeSubmissionDoesNotSend(_:)",
+            "sourcePath": "AI_HLYTests/MCPResourcePromptTests.swift",
+            "sourceSignature": "func cancellationAfterRegistrationBeforeSubmissionDoesNotSend(_ kind: String) async throws",
+            "sourceStartLine": 320,
+            "traitSource": "@Test(.timeLimit(.minutes(2)), arguments: [\"resource\", \"prompt\", \"tool\"])"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "d2102c343104cff1c26628c82e51acf8796a8206f740d8831219834140eb12af",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "7e25da61f2fac5b7cea4bfb59ee0b069bce809aedd9619ace61ea598cdc07422",
+            "declaredCaseCount": 1,
+            "name": "cancelledRequestCannotCancelSiblingOrNextRequest",
+            "sourceEndLine": 366,
+            "sourceIdentifier": "cancelledRequestCannotCancelSiblingOrNextRequest()",
+            "sourcePath": "AI_HLYTests/MCPResourcePromptTests.swift",
+            "sourceSignature": "func cancelledRequestCannotCancelSiblingOrNextRequest() async throws",
+            "sourceStartLine": 334,
+            "traitSource": "@Test(.timeLimit(.minutes(2)))"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "3517f415b967b951850db06ea537a0c6c9cf4d08c23b32ad169384a08befd5df",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "885c762bd953f6768c13d3c554a88ae232521cad04f4aef2c8a815beadbc18a8",
+            "declaredCaseCount": 1,
+            "name": "disconnectReleasesManagedSubmissionWaiters",
+            "sourceEndLine": 411,
+            "sourceIdentifier": "disconnectReleasesManagedSubmissionWaiters()",
+            "sourcePath": "AI_HLYTests/MCPResourcePromptTests.swift",
+            "sourceSignature": "func disconnectReleasesManagedSubmissionWaiters() async throws",
+            "sourceStartLine": 368,
+            "traitSource": "@Test(.timeLimit(.minutes(2)))"
+          }
+        ],
+        "path": "AI_HLYTests/MCPResourcePromptTests.swift",
+        "sha256": "bf683609c7d84527424f399d4e9365886b3ae0539e3a02253673aca38b24ad33"
+      },
+      "MCPScopedRemoteConsentTests": {
+        "bytes": 31847,
+        "methods": [
+          {
+            "argumentLiterals": [
+              "\"start\"",
+              "\"list_tools\"",
+              "\"refresh_tools\"",
+              "\"capabilities\"",
+              "\"resources\"",
+              "\"read_resource\"",
+              "\"prompts\"",
+              "\"prompt\"",
+              "\"restart\""
+            ],
+            "bodySHA256": "441b0437734ffd32783d5c384e15ccf9c5095c7a87fc9798231e841d339f968f",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "2f7c3ca2cb958902e2061720361c42f68adaa6197e3deb7955ba6cd688d5520e",
+            "declaredCaseCount": 9,
+            "name": "nestedRemoteDiscoveryAndLifecycleWithoutAdmissionCannotStart",
+            "sourceEndLine": 37,
+            "sourceIdentifier": "nestedRemoteDiscoveryAndLifecycleWithoutAdmissionCannotStart(_:)",
+            "sourcePath": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+            "sourceSignature": "func nestedRemoteDiscoveryAndLifecycleWithoutAdmissionCannotStart(_ action: String) async throws",
+            "sourceStartLine": 13,
+            "traitSource": "@Test(arguments: [\"start\", \"list_tools\", \"refresh_tools\", \"capabilities\",\n                      \"resources\", \"read_resource\", \"prompts\", \"prompt\", \"restart\"])"
+          },
+          {
+            "argumentLiterals": [
+              "false",
+              "true"
+            ],
+            "bodySHA256": "8442f30e8ebbd63c205f56f66ab54c36591952f5758371ca87f6d73799361d37",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "19783a7b6375f70feb23b093d51259eee05d5e17a9c5b8de23850ee003ecaf51",
+            "declaredCaseCount": 2,
+            "name": "nestedRemoteCallWithoutAdmissionCannotSend",
+            "sourceEndLine": 55,
+            "sourceIdentifier": "nestedRemoteCallWithoutAdmissionCannotSend(_:)",
+            "sourcePath": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+            "sourceSignature": "func nestedRemoteCallWithoutAdmissionCannotSend(_ alreadyRunning: Bool) async throws",
+            "sourceStartLine": 39,
+            "traitSource": "@Test(arguments: [false, true])"
+          },
+          {
+            "argumentLiterals": [
+              "\"stop\"",
+              "\"resolver\"",
+              "\"endpoint\""
+            ],
+            "bodySHA256": "f5cba377104c86be03e6a2c5f40d61fe21e16ec02f9070e57116b743e24a6853",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "2e8d31b98abc9745dc400de5dff3f9e99bbfb52a58010c001851364a70a8f311",
+            "declaredCaseCount": 3,
+            "name": "changedAdmissionDuringOriginalDispatchWaitCannotSend",
+            "sourceEndLine": 93,
+            "sourceIdentifier": "changedAdmissionDuringOriginalDispatchWaitCannotSend(_:)",
+            "sourcePath": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+            "sourceSignature": "func changedAdmissionDuringOriginalDispatchWaitCannotSend(_ mutation: String) async throws",
+            "sourceStartLine": 57,
+            "traitSource": "@Test(arguments: [\"stop\", \"resolver\", \"endpoint\"])"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "bcc434535ce199607ac3983acef0fcb25d7a6e54fe278f4188b9c932342ee9b5",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "d3b07a66ffef45be388c0bc9a2c04819e519969be37c3f19d0ac9eb6a85073ec",
+            "declaredCaseCount": 1,
+            "name": "revokedOriginalApprovalIsCheckedAfterControllerWaits",
+            "sourceEndLine": 126,
+            "sourceIdentifier": "revokedOriginalApprovalIsCheckedAfterControllerWaits()",
+            "sourcePath": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+            "sourceSignature": "func revokedOriginalApprovalIsCheckedAfterControllerWaits() async throws",
+            "sourceStartLine": 95,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": [
+              "false",
+              "true"
+            ],
+            "bodySHA256": "29abe5686262417b07c8a803ba279fa2f5e776de60a60c22fc0054759e9a5a9f",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "4523d48691e34c7837baa5e6bacaf96845451837220f75ef9d9705f54e7fc6d0",
+            "declaredCaseCount": 2,
+            "name": "originalApprovalIsRecheckedAfterToolCredentialsReturn",
+            "sourceEndLine": 179,
+            "sourceIdentifier": "originalApprovalIsRecheckedAfterToolCredentialsReturn(_:)",
+            "sourcePath": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+            "sourceSignature": "func originalApprovalIsRecheckedAfterToolCredentialsReturn(_ revoke: Bool) async throws",
+            "sourceStartLine": 128,
+            "traitSource": "@Test(arguments: [false, true])"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "a41046eea1d186c0d3f6ebb485647850cd2c1e26a921ec813b859abb603da8b6",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "872c677bfeb8d7a327f29b04ee8850670e3d97303c89634f5154526b5c1cb0d7",
+            "declaredCaseCount": 1,
+            "name": "revokedBusinessGrantDoesNotSuppressOriginalSubmittedCancellation",
+            "sourceEndLine": 220,
+            "sourceIdentifier": "revokedBusinessGrantDoesNotSuppressOriginalSubmittedCancellation()",
+            "sourcePath": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+            "sourceSignature": "func revokedBusinessGrantDoesNotSuppressOriginalSubmittedCancellation() async throws",
+            "sourceStartLine": 181,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": [
+              "\"foo-bar\"",
+              "\"foo_bar\""
+            ],
+            "bodySHA256": "74effe7c4d3fa43bc07933256f1ad55128a4fcec72286dbb23e6cd318dac2973",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "383df962b41f371a565c62342ad81bd8a6daf65d5c3efb1bedcf16be7168d891",
+            "declaredCaseCount": 2,
+            "name": "originalCatalogCollisionAliasStillDispatchesExactOriginalTool",
+            "sourceEndLine": 240,
+            "sourceIdentifier": "originalCatalogCollisionAliasStillDispatchesExactOriginalTool(_:)",
+            "sourcePath": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+            "sourceSignature": "func originalCatalogCollisionAliasStillDispatchesExactOriginalTool(_ originalName: String) async throws",
+            "sourceStartLine": 222,
+            "traitSource": "@Test(arguments: [\"foo-bar\", \"foo_bar\"])"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "99cafbf3e5e9546f8aa8c5e19d7372150b6c4fe16e1928aaf807926823932548",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "112e29e6aa7edc40b8093f4b3ce1e010ff07cd69781bf67dfe0aeeab992a815f",
+            "declaredCaseCount": 1,
+            "name": "changedOriginalSchemaCannotPassSessionAliasNormalization",
+            "sourceEndLine": 255,
+            "sourceIdentifier": "changedOriginalSchemaCannotPassSessionAliasNormalization()",
+            "sourcePath": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+            "sourceSignature": "func changedOriginalSchemaCannotPassSessionAliasNormalization() async throws",
+            "sourceStartLine": 242,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "91017dd73d9816d2ea8ff80627deb9745c3681ffee208e33954ccef6cc9a62b7",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "8531d7d50ad215416ac942698643e20876e62853a474574a45f71b2661e22467",
+            "declaredCaseCount": 1,
+            "name": "identicalDescriptorAccountAndSessionRotationRequireFreshConsent",
+            "sourceEndLine": 282,
+            "sourceIdentifier": "identicalDescriptorAccountAndSessionRotationRequireFreshConsent()",
+            "sourcePath": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+            "sourceSignature": "func identicalDescriptorAccountAndSessionRotationRequireFreshConsent() async throws",
+            "sourceStartLine": 257,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": [
+              "\"resource\"",
+              "\"origin\"",
+              "\"issuer\"",
+              "\"principal\"",
+              "\"generation\"",
+              "\"authorization_revision\"",
+              "\"intent\"",
+              "\"controller\""
+            ],
+            "bodySHA256": "d0a9f054d5f76685c61094a3efddbe18c83fc7c5043cc21c7c0ad9107b3d82a9",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "edb9fbec778cce6641288b56851c03a7f9ee1d2f2b13913afeecb2c70ac44130",
+            "declaredCaseCount": 8,
+            "name": "rememberedGrantIsBoundToExactRemoteConfigurationAndAdmission",
+            "sourceEndLine": 320,
+            "sourceIdentifier": "rememberedGrantIsBoundToExactRemoteConfigurationAndAdmission(_:)",
+            "sourcePath": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+            "sourceSignature": "func rememberedGrantIsBoundToExactRemoteConfigurationAndAdmission(_ change: String) throws",
+            "sourceStartLine": 284,
+            "traitSource": "@Test(arguments: [\"resource\", \"origin\", \"issuer\", \"principal\", \"generation\",\n                      \"authorization_revision\", \"intent\", \"controller\"])"
+          },
+          {
+            "argumentLiterals": [
+              "false",
+              "true"
+            ],
+            "bodySHA256": "b6f21ce88da0827c966cef288a7ef5fa5abf015e357e676e2b8c5dfa9df7e4e3",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "09d5e194316dd655ed9055f0ff18e5850fa993b617ee884c95b653d14c9647c3",
+            "declaredCaseCount": 2,
+            "name": "nativeManagementPreservesLocalTargetsAndRejectsScopedRemoteTargets",
+            "sourceEndLine": 342,
+            "sourceIdentifier": "nativeManagementPreservesLocalTargetsAndRejectsScopedRemoteTargets(_:)",
+            "sourcePath": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+            "sourceSignature": "func nativeManagementPreservesLocalTargetsAndRejectsScopedRemoteTargets(_ scoped: Bool) throws",
+            "sourceStartLine": 322,
+            "traitSource": "@Test(arguments: [false, true])"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "44170ad3cba189e22007e0d9eb490b3868a0f4891e4d5cb908522eba208f9fa2",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "f8d94c73e3fd659a131bc412ba5812206e230c407dcb31e7b40d478ac6c2c7c9",
+            "declaredCaseCount": 1,
+            "name": "sharedLocalDefinitionCannotEscalateIntoUnboundRemoteDiscovery",
+            "sourceEndLine": 362,
+            "sourceIdentifier": "sharedLocalDefinitionCannotEscalateIntoUnboundRemoteDiscovery()",
+            "sourcePath": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+            "sourceSignature": "func sharedLocalDefinitionCannotEscalateIntoUnboundRemoteDiscovery() async throws",
+            "sourceStartLine": 344,
+            "traitSource": "@Test"
+          }
+        ],
+        "path": "AI_HLYTests/MCPScopedRemoteConsentTests.swift",
+        "sha256": "c7d3760e82f540013e264763ae56d6efdf657ed585a8c428a19a1f685addffec"
+      },
+      "ProviderModelCatalogTests": {
+        "bytes": 9834,
+        "methods": [
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "922d2574fcbd902669762baaceee3941fdb3524ef6e0a6b2ecb370360bb1d4e8",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "dda882ca0404309f2e663175271fee1c47710eab15e2cebdda3409cccac30a53",
+            "declaredCaseCount": 1,
+            "name": "freePaidUnknownAndMalformedPricesNeverUseTheModelName",
+            "sourceEndLine": 17,
+            "sourceIdentifier": "freePaidUnknownAndMalformedPricesNeverUseTheModelName()",
+            "sourcePath": "AI_HLYTests/ProviderModelCatalogTests.swift",
+            "sourceSignature": "func freePaidUnknownAndMalformedPricesNeverUseTheModelName()",
+            "sourceStartLine": 7,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "1267fd78d2145d6214f1d388180e98786d5493717a9907190c0ccb34926a0b68",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "93569770688e4271ed33d9f4a637bb42b2a242dbfeda6ac851b9878d0c8c9c61",
+            "declaredCaseCount": 1,
+            "name": "imageInputDoesNotClaimImageOutputAndExpiredDataIsNotFresh",
+            "sourceEndLine": 25,
+            "sourceIdentifier": "imageInputDoesNotClaimImageOutputAndExpiredDataIsNotFresh()",
+            "sourcePath": "AI_HLYTests/ProviderModelCatalogTests.swift",
+            "sourceSignature": "func imageInputDoesNotClaimImageOutputAndExpiredDataIsNotFresh()",
+            "sourceStartLine": 19,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "57cb342734ba25339144bffb65af8e26a775d5cdb4ac34d4e54bf7edfe240dd5",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "bc5af1f489f63321197dc071ac04ecc72776efbc0e8a4d354e28299e97e1d953",
+            "declaredCaseCount": 1,
+            "name": "originalHostModelAdmissionRefusesAChangedDurableProvider",
+            "sourceEndLine": 59,
+            "sourceIdentifier": "originalHostModelAdmissionRefusesAChangedDurableProvider()",
+            "sourcePath": "AI_HLYTests/ProviderModelCatalogTests.swift",
+            "sourceSignature": "func originalHostModelAdmissionRefusesAChangedDurableProvider() throws",
+            "sourceStartLine": 32,
+            "traitSource": "@Test @MainActor"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "05d861bf0537a8669a7695359d0293491f1765bc0207bcb9f4eab63d1bc2ca06",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "dd01d443b8f568a65c89b85e734e9126edbbcc085ae76438fd07935399915a81",
+            "declaredCaseCount": 1,
+            "name": "originalHostModelAdmissionNeverRelabelsRevokedHostOrChangedModel",
+            "sourceEndLine": 92,
+            "sourceIdentifier": "originalHostModelAdmissionNeverRelabelsRevokedHostOrChangedModel()",
+            "sourcePath": "AI_HLYTests/ProviderModelCatalogTests.swift",
+            "sourceSignature": "func originalHostModelAdmissionNeverRelabelsRevokedHostOrChangedModel() throws",
+            "sourceStartLine": 61,
+            "traitSource": "@Test @MainActor"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "34230e8540db8ebe5eb495b0b0267171582740f99c1e1c6ecf5a8e4aa67fd92f",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "7e2947a9d8379300f9cc938d9f74ab601845b5c1b8adbb038adc3388ce6d5058",
+            "declaredCaseCount": 1,
+            "name": "originalAgentPresetKeepsWireProviderAndRefusesChangedPersonality",
+            "sourceEndLine": 134,
+            "sourceIdentifier": "originalAgentPresetKeepsWireProviderAndRefusesChangedPersonality()",
+            "sourcePath": "AI_HLYTests/ProviderModelCatalogTests.swift",
+            "sourceSignature": "func originalAgentPresetKeepsWireProviderAndRefusesChangedPersonality() throws",
+            "sourceStartLine": 99,
+            "traitSource": "@Test @MainActor"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "4d98bdd7118bb1d9f14976e8e1c687321bf1a9790efaacf0003e436b990bc34d",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "9c897bf0d69293c6ddc57bd686c8cfd05503ac7251d8203bd17614a1515501ca",
+            "declaredCaseCount": 1,
+            "name": "originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules",
+            "sourceEndLine": 152,
+            "sourceIdentifier": "originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules()",
+            "sourcePath": "AI_HLYTests/ProviderModelCatalogTests.swift",
+            "sourceSignature": "func originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules()",
+            "sourceStartLine": 136,
+            "traitSource": "@Test @MainActor"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "0f37626e42d280b0cda1ca28289a1f608ece65585b8ebb956e5ed6287d64927b",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "1c8e7724ac65ebf006bd9b02961f31e5192f149cdc3729a3e4884a08b38cf6c5",
+            "declaredCaseCount": 1,
+            "name": "localFileGenerationChangeDoesNotMasqueradeAsOriginalModel",
+            "sourceEndLine": 169,
+            "sourceIdentifier": "localFileGenerationChangeDoesNotMasqueradeAsOriginalModel()",
+            "sourcePath": "AI_HLYTests/ProviderModelCatalogTests.swift",
+            "sourceSignature": "func localFileGenerationChangeDoesNotMasqueradeAsOriginalModel() throws",
+            "sourceStartLine": 154,
+            "traitSource": "@Test @MainActor"
+          }
+        ],
+        "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+        "sha256": "b06f0a85126b44e0834b773f357c887aacf1fec8d7c4e52a3bd59dcc9cfc9266"
+      },
+      "RuntimeToolContractTests": {
+        "bytes": 18661,
+        "methods": [
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "708ac252be586d36e5351b03372cfe57be2361f3acdb0e2e34f99fabaad6054b",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "53f3a5c9ae23a8c0beb6aab012e8e74e578d7bc0a1ed9b34d22025f2c3543d30",
+            "declaredCaseCount": 1,
+            "name": "preparedSchemasHaveUniqueAliasesRoutesAndValidObjectContracts",
+            "sourceEndLine": 43,
+            "sourceIdentifier": "preparedSchemasHaveUniqueAliasesRoutesAndValidObjectContracts()",
+            "sourcePath": "AI_HLYTests/RuntimeToolContractTests.swift",
+            "sourceSignature": "func preparedSchemasHaveUniqueAliasesRoutesAndValidObjectContracts() async throws",
+            "sourceStartLine": 8,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "1b104d65cd586b39b09229c4c1669507814d2344c70e2732258ce1d5216a8c97",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "b7ee717ac70451853a0521fcf5b72289a0269beccb0841d48dbbb50fa4972640",
+            "declaredCaseCount": 1,
+            "name": "localAndRemotePythonAreUnambiguous",
+            "sourceEndLine": 78,
+            "sourceIdentifier": "localAndRemotePythonAreUnambiguous()",
+            "sourcePath": "AI_HLYTests/RuntimeToolContractTests.swift",
+            "sourceSignature": "func localAndRemotePythonAreUnambiguous() throws",
+            "sourceStartLine": 45,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "e5a3c5d8cf626932cc542391edb09d6df09fc5d7782ae4933e7826c2ddb71e4c",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "52672fdadf434d1c1f5b193a1aa13211f71d8d2833c2f0c363831965964a3510",
+            "declaredCaseCount": 1,
+            "name": "shellSchemaIsStructurallyConstrained",
+            "sourceEndLine": 94,
+            "sourceIdentifier": "shellSchemaIsStructurallyConstrained()",
+            "sourcePath": "AI_HLYTests/RuntimeToolContractTests.swift",
+            "sourceSignature": "func shellSchemaIsStructurallyConstrained() throws",
+            "sourceStartLine": 80,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "1629a97888fcb87dbfe64624449150da7ba754d40af716631632df31b77de60b",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "a41a8198ff2b9793bc6470f7c87ddcea24814a693fe7d451bc9ade0b3f1c9798",
+            "declaredCaseCount": 1,
+            "name": "runtimeSchemasAdvertiseOnlyHandledParameters",
+            "sourceEndLine": 117,
+            "sourceIdentifier": "runtimeSchemasAdvertiseOnlyHandledParameters()",
+            "sourcePath": "AI_HLYTests/RuntimeToolContractTests.swift",
+            "sourceSignature": "func runtimeSchemasAdvertiseOnlyHandledParameters() throws",
+            "sourceStartLine": 96,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "a2f7c6e8d09c02b7d4ca27aa315cf9129e188553ea81ec2df9e2a2a4fa6fe2f8",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "054e97513cd9c750619bcb953647a203e4a80bef02f4f1e80e4c95b7930d80d2",
+            "declaredCaseCount": 1,
+            "name": "runtimeToolsRejectMalformedArgumentsSemantically",
+            "sourceEndLine": 157,
+            "sourceIdentifier": "runtimeToolsRejectMalformedArgumentsSemantically()",
+            "sourcePath": "AI_HLYTests/RuntimeToolContractTests.swift",
+            "sourceSignature": "func runtimeToolsRejectMalformedArgumentsSemantically() async",
+            "sourceStartLine": 119,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "8d96c77f0c66b37800ab9f1e706c777063c3bd35f679440ce3dbeee53537b6f7",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "c968e5ae901ca4f72eca0e4aafa0cd3ff37f44dcd666fdd1001e5ba4baf1e71f",
+            "declaredCaseCount": 1,
+            "name": "strictJSONScalarsDistinguishOneFromTrue",
+            "sourceEndLine": 172,
+            "sourceIdentifier": "strictJSONScalarsDistinguishOneFromTrue()",
+            "sourcePath": "AI_HLYTests/RuntimeToolContractTests.swift",
+            "sourceSignature": "func strictJSONScalarsDistinguishOneFromTrue() throws",
+            "sourceStartLine": 159,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "722c64521b993f1c95c304f91e860bdb24f4085774738383e4038c2893c47aaa",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "c9f589a3ea3b43be2346afc802b98751e9544a039803d90a4dbc865e2c7ac001",
+            "declaredCaseCount": 1,
+            "name": "javaScriptCoreExpressionValueReachesModel",
+            "sourceEndLine": 189,
+            "sourceIdentifier": "javaScriptCoreExpressionValueReachesModel()",
+            "sourcePath": "AI_HLYTests/RuntimeToolContractTests.swift",
+            "sourceSignature": "func javaScriptCoreExpressionValueReachesModel() async",
+            "sourceStartLine": 174,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "2cd5166c5bf6105f4b7012cebdfadb3631f184f971dbb63a7810476a7438d4b9",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "1ef47a7416537e08ea88c97f386eb9628b7940a4a0faaac183c20ff8004ead90",
+            "declaredCaseCount": 1,
+            "name": "diagnosticsCountSemanticFailureInsideCompletedRun",
+            "sourceEndLine": 239,
+            "sourceIdentifier": "diagnosticsCountSemanticFailureInsideCompletedRun()",
+            "sourcePath": "AI_HLYTests/RuntimeToolContractTests.swift",
+            "sourceSignature": "func diagnosticsCountSemanticFailureInsideCompletedRun() async throws",
+            "sourceStartLine": 191,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "8023da4d1446a62efd13679532ae480b7668a6decdf3efd91e70634299420ecc",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "85a329c18c13419ad4a9a983405482078deef4886321a84735530c3123138695",
+            "declaredCaseCount": 1,
+            "name": "diagnosticsTerminalStateIsIdempotent",
+            "sourceEndLine": 274,
+            "sourceIdentifier": "diagnosticsTerminalStateIsIdempotent()",
+            "sourcePath": "AI_HLYTests/RuntimeToolContractTests.swift",
+            "sourceSignature": "func diagnosticsTerminalStateIsIdempotent() async throws",
+            "sourceStartLine": 241,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "4b1acb187129fb7c794ccf2a9b281bace8081bd157d483d16dd8fa41bc934819",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "6912dcc97e9f19109cd9e25af3a2d11392b4115884c176958035c2a5d4bdfdd3",
+            "declaredCaseCount": 1,
+            "name": "diagnosticsRecordsStepMetadataWithoutSecrets",
+            "sourceEndLine": 312,
+            "sourceIdentifier": "diagnosticsRecordsStepMetadataWithoutSecrets()",
+            "sourcePath": "AI_HLYTests/RuntimeToolContractTests.swift",
+            "sourceSignature": "func diagnosticsRecordsStepMetadataWithoutSecrets() async throws",
+            "sourceStartLine": 276,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "6b6d1d0d95b2fbdd02cf67ccc89051b999f6c51cf1d5ee3c99593ed189be7ccb",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "287b7799112fdd63097a2b8c91aca639141f29ce549d26e4ca4ab2e445eb3904",
+            "declaredCaseCount": 1,
+            "name": "skillResourceReadVsExecuteDistinction",
+            "sourceEndLine": 347,
+            "sourceIdentifier": "skillResourceReadVsExecuteDistinction()",
+            "sourcePath": "AI_HLYTests/RuntimeToolContractTests.swift",
+            "sourceSignature": "func skillResourceReadVsExecuteDistinction()",
+            "sourceStartLine": 333,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "322d7b6af19888ce888d206cd05bb3ec50bcf5b78fcb2b75f21cc9ce6dcd00a2",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "4181e9d912cfb6396d5398beb3f59d3838947b1f2e124e62b164eb51394a1fd2",
+            "declaredCaseCount": 1,
+            "name": "executeSkillResourceRequiresLoadedContextAndValidArguments",
+            "sourceEndLine": 370,
+            "sourceIdentifier": "executeSkillResourceRequiresLoadedContextAndValidArguments()",
+            "sourcePath": "AI_HLYTests/RuntimeToolContractTests.swift",
+            "sourceSignature": "func executeSkillResourceRequiresLoadedContextAndValidArguments() async",
+            "sourceStartLine": 349,
+            "traitSource": "@Test"
+          },
+          {
+            "argumentLiterals": null,
+            "bodySHA256": "2d49be1bc300368a527f45bc5bdc3032ea7023f443973f9ce5e3cef13157d600",
+            "countConvention": "Swift Testing declared argument cases; internal loops do not create additional cases",
+            "declarationSHA256": "c0dc171043cdaf03868b929e63b32af0bea80e41442c761350525848d8270eca",
+            "declaredCaseCount": 1,
+            "name": "sevenTorahToolsAreRegisteredWithValidSchemas",
+            "sourceEndLine": 398,
+            "sourceIdentifier": "sevenTorahToolsAreRegisteredWithValidSchemas()",
+            "sourcePath": "AI_HLYTests/RuntimeToolContractTests.swift",
+            "sourceSignature": "func sevenTorahToolsAreRegisteredWithValidSchemas()",
+            "sourceStartLine": 374,
+            "traitSource": "@Test"
+          }
+        ],
+        "path": "AI_HLYTests/RuntimeToolContractTests.swift",
+        "sha256": "ee5062ddf4f386a488014aae5d20f6a74ae45eaf7d02ff076a6fdf91933da8d8"
+      }
+    },
+    "newCount": 14,
+    "previousCount": 13,
+    "previousInventoryUnchanged": true
+  }
+}

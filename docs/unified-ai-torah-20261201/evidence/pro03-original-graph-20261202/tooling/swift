@@ -1,0 +1,8 @@
+#!/usr/bin/python3
+from pathlib import Path
+import os,sys
+base=Path(__file__).resolve().parents[1]
+args=sys.argv[1:]
+if not args or args[0]!='package' or args[-1]!='dump-package':
+ raise SystemExit('This owned launcher permits original manifest dump-package only')
+os.execv('/usr/bin/swift',['/usr/bin/swift','package','--cache-path',str(base/'cache'/'swiftpm'),'--manifest-cache','local',*args[1:]])

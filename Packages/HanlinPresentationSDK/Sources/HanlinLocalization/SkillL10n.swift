@@ -71,6 +71,7 @@ public enum SkillL10n {
     ]
 
     private static let heTranslations: [String: String] = [
+        "Skill Center": "מרכז מיומנויות",
         "Skill requirements": "דרישות ה־Skill",
         "Available": "זמין",
         "Unavailable": "לא זמין",

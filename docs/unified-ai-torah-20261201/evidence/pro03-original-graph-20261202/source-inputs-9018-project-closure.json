@@ -1,0 +1,36 @@
+{
+  "sourceSHA": "9018d5dbee4b91debd4665e694b3baf971819a5e",
+  "sourceTree": "75c94dc8dcb8ae57c82e24532ed9dc231b06ccef",
+  "at": "2026-12-02T07:26:18.027485+00:00",
+  "reason": "Original update_project late import was omitted in minimal initial staging; original module added verbatim. Generator/check already succeeded and are not rerun.",
+  "originalSourceMetadataSHA256": "0e7e8ebffd27823bbdda1f6b3021d23e12721c25f3bce99fa3a70bd75c7d7927",
+  "localImportClosure": {
+    "Scripts/SDK/generate_manifest.py": [
+      "Scripts/CI/IntegrationValidation/project_graph.py"
+    ],
+    "Scripts/CI/IntegrationValidation/project_graph.py": [
+      "Scripts/ProductSplit/extension_inventory.py"
+    ],
+    "Scripts/ProductSplit/extension_inventory.py": [],
+    "Scripts/SDK/update_project.py": [
+      "Scripts/SDK/generate_app_intents_resources.py",
+      "Scripts/ProductSplit/miniapps_extensions.py",
+      "Scripts/CI/IntegrationValidation/project_graph.py"
+    ],
+    "Scripts/ProductSplit/miniapps_extensions.py": [
+      "Scripts/ProductSplit/extension_inventory.py",
+      "Scripts/CI/IntegrationValidation/project_graph.py"
+    ],
+    "Scripts/SDK/generate_app_intents_resources.py": []
+  },
+  "additionalFiles": [
+    {
+      "path": "Scripts/ProductSplit/miniapps_extensions.py",
+      "bytes": 8789,
+      "sha256": "c1221938e89b5a4d3ae944c2678046dcf022d24c5693c11ab5d39f2660004a9b",
+      "gitBlob": "63c48092ca2792b7a68180466115c59c52e83371",
+      "mode": "100644"
+    }
+  ],
+  "totalInputFiles": 763
+}

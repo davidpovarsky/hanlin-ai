@@ -1,0 +1,583 @@
+{
+  "schema": "pro03.original-artifact-provenance/1",
+  "at": "2026-12-02T07:09:54.511481+00:00",
+  "nativeSourceSHA": "1eeee5528a1107b862daa79a899ca2faf826066b",
+  "priorSourceSnapshot": "1a4777c4e9f1922fb39dbaf1d2e64be76c3e6713",
+  "source": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source",
+  "cache": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache",
+  "sourceRecipeMetadata": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source-metadata.json",
+  "sourceRecipeMetadataSHA256": "c96c3bfd2950921043f80cd43a6e5a9a6d84ff991d1562be89a98852a3b72b47",
+  "originalStageReceipt": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/evidence/stage-resume-result.json",
+  "originalStageReceiptSHA256": "da369994d700b670458b0ce9d4e401306f9f52d14c701d705d0ae24378d3371f",
+  "workspaceState": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/SourcePackages/workspace-state.json",
+  "workspaceStateSHA256": "c9bdb56cf743ed714331f9e8ae3f54e74546082f937011a9acbac3f9ae8f7196",
+  "local15": [
+    {
+      "target": "ReactNativeHeaders",
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework/ios-arm64_x86_64-simulator/libReactNativeHeaders-ios-simulator.a",
+      "slice": "ios-arm64_x86_64-simulator",
+      "bytes": 960,
+      "sha256": "dacca1290ec6b34f1f9820068f2e3fa00dfe31e9d57408e970de742a77638920",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework/ios-arm64_x86_64-simulator/libReactNativeHeaders-ios-simulator.a",
+      "currentSHA256": "dacca1290ec6b34f1f9820068f2e3fa00dfe31e9d57408e970de742a77638920"
+    },
+    {
+      "target": "React",
+      "path": "Packages/HanlinExpoRuntime/Artifacts/React.xcframework/ios-arm64_x86_64-simulator/React.framework/React",
+      "slice": "ios-arm64_x86_64-simulator",
+      "bytes": 24340656,
+      "sha256": "e3ee79b0a85696b0bbae810da5fe458f483f7ec401dcadb5e496e6bbe8c29678",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Packages/HanlinExpoRuntime/Artifacts/React.xcframework/ios-arm64_x86_64-simulator/React.framework/React",
+      "currentSHA256": "e3ee79b0a85696b0bbae810da5fe458f483f7ec401dcadb5e496e6bbe8c29678"
+    },
+    {
+      "target": "ReactNativeDependencies",
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/ios-arm64_x86_64-simulator/ReactNativeDependencies.framework/ReactNativeDependencies",
+      "slice": "ios-arm64_x86_64-simulator",
+      "bytes": 2521264,
+      "sha256": "41eb01ffcbcad6ddf93ce5cf4eac65b87e14f18257b1ee0f313f7eceb5843ac7",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/ios-arm64_x86_64-simulator/ReactNativeDependencies.framework/ReactNativeDependencies",
+      "currentSHA256": "41eb01ffcbcad6ddf93ce5cf4eac65b87e14f18257b1ee0f313f7eceb5843ac7"
+    },
+    {
+      "target": "hermesvm",
+      "path": "Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework/ios-arm64_x86_64-simulator/hermesvm.framework/hermesvm",
+      "slice": "ios-arm64_x86_64-simulator",
+      "bytes": 12816832,
+      "sha256": "effde4b7c515ca4b95e8e1f7ee93983d12dbe675281362e147644eec657f947c",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework/ios-arm64_x86_64-simulator/hermesvm.framework/hermesvm",
+      "currentSHA256": "effde4b7c515ca4b95e8e1f7ee93983d12dbe675281362e147644eec657f947c"
+    },
+    {
+      "target": "ExpoModulesJSI",
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesJSI.xcframework/ios-arm64_x86_64-simulator/ExpoModulesJSI.framework/ExpoModulesJSI",
+      "slice": "ios-arm64_x86_64-simulator",
+      "bytes": 2394784,
+      "sha256": "e3f130efa4d5243f907a4140ff9113905c5ba326aad4390fe080c173a42ea690",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Packages/HanlinExpoRuntime/Artifacts/ExpoModulesJSI.xcframework/ios-arm64_x86_64-simulator/ExpoModulesJSI.framework/ExpoModulesJSI",
+      "currentSHA256": "e3f130efa4d5243f907a4140ff9113905c5ba326aad4390fe080c173a42ea690"
+    },
+    {
+      "target": "ExpoModulesCore",
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework/ios-arm64_x86_64-simulator/ExpoModulesCore.framework/ExpoModulesCore",
+      "slice": "ios-arm64_x86_64-simulator",
+      "bytes": 8079600,
+      "sha256": "7825f81ffec8d42676554af4e2e7efbaf171f276a467cffcf9e74a4c8b3ec906",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework/ios-arm64_x86_64-simulator/ExpoModulesCore.framework/ExpoModulesCore",
+      "currentSHA256": "7825f81ffec8d42676554af4e2e7efbaf171f276a467cffcf9e74a4c8b3ec906"
+    },
+    {
+      "target": "ExpoModulesWorklets",
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework/ios-arm64_x86_64-simulator/ExpoModulesWorklets.framework/ExpoModulesWorklets",
+      "slice": "ios-arm64_x86_64-simulator",
+      "bytes": 293680,
+      "sha256": "a0fddc922b70655a68f4d99da9328c77f52f989c444980f87962cc4df55295e1",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework/ios-arm64_x86_64-simulator/ExpoModulesWorklets.framework/ExpoModulesWorklets",
+      "currentSHA256": "a0fddc922b70655a68f4d99da9328c77f52f989c444980f87962cc4df55295e1"
+    },
+    {
+      "target": "ExpoUI",
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/ExpoUI",
+      "slice": "ios-arm64_x86_64-simulator",
+      "bytes": 49009336,
+      "sha256": "006fefc0d2f0929a491430cf1434fe0627fd3e1ee4177714dd460e85bc90199d",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/ExpoUI",
+      "currentSHA256": "006fefc0d2f0929a491430cf1434fe0627fd3e1ee4177714dd460e85bc90199d"
+    },
+    {
+      "target": "ExpoAsset",
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/ExpoAsset",
+      "slice": "ios-arm64_x86_64-simulator",
+      "bytes": 208808,
+      "sha256": "516275213efd8776c9e62fb9eca85f05e5821419677142b4bc4149436c036070",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/ExpoAsset",
+      "currentSHA256": "516275213efd8776c9e62fb9eca85f05e5821419677142b4bc4149436c036070"
+    },
+    {
+      "target": "ExpoBrownfield",
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework/ios-arm64_x86_64-simulator/ExpoBrownfield.framework/ExpoBrownfield",
+      "slice": "ios-arm64_x86_64-simulator",
+      "bytes": 360480,
+      "sha256": "77e6bbb2ce166391c590647655c813b0505e968352f993cf2a28a7034cf33076",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework/ios-arm64_x86_64-simulator/ExpoBrownfield.framework/ExpoBrownfield",
+      "currentSHA256": "77e6bbb2ce166391c590647655c813b0505e968352f993cf2a28a7034cf33076"
+    },
+    {
+      "target": "Libffi",
+      "path": "Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64_x86_64-simulator/libffi.a",
+      "slice": "ios-arm64_x86_64-simulator",
+      "bytes": 97760,
+      "sha256": "bc606b462e39d126c40accc8b87a7fb293b6ddf9e29b038d71c56b5a8df4edb1",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework/ios-arm64_x86_64-simulator/libffi.a",
+      "currentSHA256": "bc606b462e39d126c40accc8b87a7fb293b6ddf9e29b038d71c56b5a8df4edb1"
+    },
+    {
+      "target": "TNSWidgets",
+      "path": "Packages/HanlinNativeScriptRuntime/Artifacts/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/TNSWidgets.framework/TNSWidgets",
+      "slice": "ios-arm64_x86_64-simulator",
+      "bytes": 188992,
+      "sha256": "c9f33af5cd4389d62637e612e734ab3875eff71d0ae0aaaa31309015d69142e9",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Packages/HanlinNativeScriptRuntime/Artifacts/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/TNSWidgets.framework/TNSWidgets",
+      "currentSHA256": "c9f33af5cd4389d62637e612e734ab3875eff71d0ae0aaaa31309015d69142e9"
+    },
+    {
+      "target": "NSCWinterTC",
+      "path": "Packages/HanlinNativeScriptRuntime/Artifacts/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator/NSCWinterTC.framework/NSCWinterTC",
+      "slice": "ios-arm64_x86_64-simulator",
+      "bytes": 145792,
+      "sha256": "70a681e0a9df00a2dfbfe2758993adfab987c59002426b0685c8351ef358481d",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Packages/HanlinNativeScriptRuntime/Artifacts/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator/NSCWinterTC.framework/NSCWinterTC",
+      "currentSHA256": "70a681e0a9df00a2dfbfe2758993adfab987c59002426b0685c8351ef358481d"
+    },
+    {
+      "target": "NodeMobile",
+      "path": "Vendor/NodeMobile/NodeMobile.xcframework/ios-arm64-simulator/NodeMobile.framework/NodeMobile",
+      "slice": "ios-arm64-simulator",
+      "bytes": 99995904,
+      "sha256": "353324c68fe2dc42053477277fdc4cc48147a381b8b507f041e64f1201b293f0",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Vendor/NodeMobile/NodeMobile.xcframework/ios-arm64-simulator/NodeMobile.framework/NodeMobile",
+      "currentSHA256": "353324c68fe2dc42053477277fdc4cc48147a381b8b507f041e64f1201b293f0"
+    },
+    {
+      "target": "Python",
+      "path": "Vendor/Python/Python.xcframework/ios-arm64_x86_64-simulator/Python.framework/Python",
+      "slice": "ios-arm64_x86_64-simulator",
+      "bytes": 11723832,
+      "sha256": "3503ecf5bbf78bfb9aed1918b5ac386ea837917967b9d32b53bf98340ac792bc",
+      "absolutePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/source/Vendor/Python/Python.xcframework/ios-arm64_x86_64-simulator/Python.framework/Python",
+      "currentSHA256": "3503ecf5bbf78bfb9aed1918b5ac386ea837917967b9d32b53bf98340ac792bc"
+    }
+  ],
+  "remote8": [
+    {
+      "target": "text",
+      "path": "/Users/m1/caches/managed/sources/a0dd622433abc547d2b5e61f/artifacts/source/text/text.xcframework",
+      "source": {
+        "checksum": "6fed763c6e941817b2a2af2051871bdfb8a1af4177fad1ab7837f72023dffb79",
+        "type": "remote",
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/text.xcframework.zip"
+      },
+      "InfoSHA256": "e3f5f01ce6b0d36c0ac5cf6d07bf6988f8a26b0f2ed099a167d3ad9b0cde0188",
+      "libraries": [
+        {
+          "BinaryPath": "text.framework/text",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64",
+          "LibraryPath": "text.framework",
+          "SupportedArchitectures": [
+            "arm64"
+          ],
+          "SupportedPlatform": "ios"
+        },
+        {
+          "BinaryPath": "text.framework/text",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64_x86_64-simulator",
+          "LibraryPath": "text.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "simulator"
+        },
+        {
+          "BinaryPath": "text.framework/Versions/A/text",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64_x86_64-maccatalyst",
+          "LibraryPath": "text.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "maccatalyst"
+        }
+      ],
+      "mappedOwnCachePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/SourcePackages/artifacts/source/text/text.xcframework",
+      "mappedOwnCacheExists": true
+    },
+    {
+      "target": "curl_ios",
+      "path": "/Users/m1/caches/managed/sources/a0dd622433abc547d2b5e61f/artifacts/source/curl_ios/curl_ios.xcframework",
+      "source": {
+        "checksum": "d7e2f05c9f2689d103db32f83ab045bfb6ab28ce84e3017e0c23e4b4db7ab169",
+        "type": "remote",
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/curl_ios.xcframework.zip"
+      },
+      "InfoSHA256": "c916ebb2f7c5875d1907dcbde93e42ff0d1cbc5459b74c375bdce824271e0c25",
+      "libraries": [
+        {
+          "BinaryPath": "curl_ios.framework/curl_ios",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64",
+          "LibraryPath": "curl_ios.framework",
+          "SupportedArchitectures": [
+            "arm64"
+          ],
+          "SupportedPlatform": "ios"
+        },
+        {
+          "BinaryPath": "curl_ios.framework/curl_ios",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64_x86_64-simulator",
+          "LibraryPath": "curl_ios.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "simulator"
+        },
+        {
+          "BinaryPath": "curl_ios.framework/Versions/A/curl_ios",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64_x86_64-maccatalyst",
+          "LibraryPath": "curl_ios.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "maccatalyst"
+        }
+      ],
+      "mappedOwnCachePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/SourcePackages/artifacts/source/curl_ios/curl_ios.xcframework",
+      "mappedOwnCacheExists": true
+    },
+    {
+      "target": "files",
+      "path": "/Users/m1/caches/managed/sources/a0dd622433abc547d2b5e61f/artifacts/source/files/files.xcframework",
+      "source": {
+        "checksum": "b0ee1f58c65ba306f178cd559fd6bce79ec8f275280526908c2a992bfcafedd5",
+        "type": "remote",
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/files.xcframework.zip"
+      },
+      "InfoSHA256": "c0734de315b646376bf811ab25b4a5edf38a5b78e5ea083e151a6b487a8fcbac",
+      "libraries": [
+        {
+          "BinaryPath": "files.framework/files",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64_x86_64-simulator",
+          "LibraryPath": "files.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "simulator"
+        },
+        {
+          "BinaryPath": "files.framework/Versions/A/files",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64_x86_64-maccatalyst",
+          "LibraryPath": "files.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "maccatalyst"
+        },
+        {
+          "BinaryPath": "files.framework/files",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64",
+          "LibraryPath": "files.framework",
+          "SupportedArchitectures": [
+            "arm64"
+          ],
+          "SupportedPlatform": "ios"
+        }
+      ],
+      "mappedOwnCachePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/SourcePackages/artifacts/source/files/files.xcframework",
+      "mappedOwnCacheExists": true
+    },
+    {
+      "target": "libssh2",
+      "path": "/Users/m1/caches/managed/sources/a0dd622433abc547d2b5e61f/artifacts/source/libssh2/libssh2.xcframework",
+      "source": {
+        "checksum": "cacfe1789b197b727119f7e32f561eaf9acc27bf38cd19975b74fce107f868a6",
+        "type": "remote",
+        "url": "https://github.com/holzschu/libssh2-apple/releases/download/v1.11.0/libssh2-dynamic.xcframework.zip"
+      },
+      "InfoSHA256": "bbad13cf29ea20770b81a3d1f433858c3cff6db424d36a3cfdd9ebe235dc2f7a",
+      "libraries": [
+        {
+          "LibraryIdentifier": "macos-arm64_x86_64",
+          "LibraryPath": "libssh2.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "macos"
+        },
+        {
+          "LibraryIdentifier": "ios-arm64_x86_64-simulator",
+          "LibraryPath": "libssh2.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "simulator"
+        },
+        {
+          "LibraryIdentifier": "watchos-x86_64-simulator",
+          "LibraryPath": "libssh2.framework",
+          "SupportedArchitectures": [
+            "x86_64"
+          ],
+          "SupportedPlatform": "watchos",
+          "SupportedPlatformVariant": "simulator"
+        },
+        {
+          "LibraryIdentifier": "tvos-x86_64-simulator",
+          "LibraryPath": "libssh2.framework",
+          "SupportedArchitectures": [
+            "x86_64"
+          ],
+          "SupportedPlatform": "tvos",
+          "SupportedPlatformVariant": "simulator"
+        },
+        {
+          "LibraryIdentifier": "tvos-arm64",
+          "LibraryPath": "libssh2.framework",
+          "SupportedArchitectures": [
+            "arm64"
+          ],
+          "SupportedPlatform": "tvos"
+        },
+        {
+          "LibraryIdentifier": "ios-arm64_arm64e",
+          "LibraryPath": "libssh2.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "arm64e"
+          ],
+          "SupportedPlatform": "ios"
+        },
+        {
+          "LibraryIdentifier": "ios-arm64_x86_64-maccatalyst",
+          "LibraryPath": "libssh2.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "maccatalyst"
+        },
+        {
+          "LibraryIdentifier": "watchos-arm64_32",
+          "LibraryPath": "libssh2.framework",
+          "SupportedArchitectures": [
+            "arm64_32"
+          ],
+          "SupportedPlatform": "watchos"
+        }
+      ],
+      "mappedOwnCachePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/SourcePackages/artifacts/source/libssh2/libssh2.xcframework",
+      "mappedOwnCacheExists": true
+    },
+    {
+      "target": "ios_system",
+      "path": "/Users/m1/caches/managed/sources/a0dd622433abc547d2b5e61f/artifacts/source/ios_system/ios_system.xcframework",
+      "source": {
+        "checksum": "d429e68102926f58bedd8e8b7105dcd169478cd6da1cef494a5f468482d1c8f5",
+        "type": "remote",
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/ios_system.xcframework.zip"
+      },
+      "InfoSHA256": "3bab3c7f701370b63592f3fc5b520290f952a52b884873131a86b056cc8c1be2",
+      "libraries": [
+        {
+          "BinaryPath": "ios_system.framework/ios_system",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64_x86_64-simulator",
+          "LibraryPath": "ios_system.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "simulator"
+        },
+        {
+          "BinaryPath": "ios_system.framework/ios_system",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64",
+          "LibraryPath": "ios_system.framework",
+          "SupportedArchitectures": [
+            "arm64"
+          ],
+          "SupportedPlatform": "ios"
+        },
+        {
+          "BinaryPath": "ios_system.framework/Versions/A/ios_system",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64_x86_64-maccatalyst",
+          "LibraryPath": "ios_system.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "maccatalyst"
+        }
+      ],
+      "mappedOwnCachePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/SourcePackages/artifacts/source/ios_system/ios_system.xcframework",
+      "mappedOwnCacheExists": true
+    },
+    {
+      "target": "tar",
+      "path": "/Users/m1/caches/managed/sources/a0dd622433abc547d2b5e61f/artifacts/source/tar/tar.xcframework",
+      "source": {
+        "checksum": "207ab260f8dfb3101938c9e2a949cfd7b76f0e90a000637bbfd6aff47b014a68",
+        "type": "remote",
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/tar.xcframework.zip"
+      },
+      "InfoSHA256": "61160589ef7c10756f4f401f14e5fc453bf37c60f2007dd34ad18ec444451f6c",
+      "libraries": [
+        {
+          "BinaryPath": "tar.framework/tar",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64_x86_64-simulator",
+          "LibraryPath": "tar.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "simulator"
+        },
+        {
+          "BinaryPath": "tar.framework/Versions/A/tar",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64_x86_64-maccatalyst",
+          "LibraryPath": "tar.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "maccatalyst"
+        },
+        {
+          "BinaryPath": "tar.framework/tar",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64",
+          "LibraryPath": "tar.framework",
+          "SupportedArchitectures": [
+            "arm64"
+          ],
+          "SupportedPlatform": "ios"
+        }
+      ],
+      "mappedOwnCachePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/SourcePackages/artifacts/source/tar/tar.xcframework",
+      "mappedOwnCacheExists": true
+    },
+    {
+      "target": "openssl",
+      "path": "/Users/m1/caches/managed/sources/a0dd622433abc547d2b5e61f/artifacts/source/openssl/openssl.xcframework",
+      "source": {
+        "checksum": "329e8317cf9bee8e138da5d032330a7a1bd2473cf44c9c083cb2f0636abb8b80",
+        "type": "remote",
+        "url": "https://github.com/holzschu/openssl-apple/releases/download/v1.1.1w/openssl-dynamic.xcframework.zip"
+      },
+      "InfoSHA256": "ec6925b21a10eaeb1809b8af260313a912de2e65f6abba427ed3b4c41ea2c6ad",
+      "libraries": [
+        {
+          "BinaryPath": "openssl.framework/openssl",
+          "LibraryIdentifier": "ios-arm64_x86_64-simulator",
+          "LibraryPath": "openssl.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "simulator"
+        },
+        {
+          "BinaryPath": "openssl.framework/Versions/A/openssl",
+          "LibraryIdentifier": "ios-arm64_x86_64-maccatalyst",
+          "LibraryPath": "openssl.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "maccatalyst"
+        },
+        {
+          "BinaryPath": "openssl.framework/Versions/A/openssl",
+          "LibraryIdentifier": "macos-arm64_x86_64",
+          "LibraryPath": "openssl.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "macos"
+        },
+        {
+          "BinaryPath": "openssl.framework/openssl",
+          "LibraryIdentifier": "ios-arm64",
+          "LibraryPath": "openssl.framework",
+          "SupportedArchitectures": [
+            "arm64"
+          ],
+          "SupportedPlatform": "ios"
+        }
+      ],
+      "mappedOwnCachePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/SourcePackages/artifacts/source/openssl/openssl.xcframework",
+      "mappedOwnCacheExists": true
+    },
+    {
+      "target": "awk",
+      "path": "/Users/m1/caches/managed/sources/a0dd622433abc547d2b5e61f/artifacts/source/awk/awk.xcframework",
+      "source": {
+        "checksum": "283f368df6c44ed9d49d15651ca4281706cdd86eb2b6ddb81808c8a3b18a4f7d",
+        "type": "remote",
+        "url": "https://github.com/holzschu/ios_system/releases/download/v3.0.5/awk.xcframework.zip"
+      },
+      "InfoSHA256": "e64360cb73a5776c665f81af72ca9136b2d936f305512a11df1605661bbd3e85",
+      "libraries": [
+        {
+          "BinaryPath": "awk.framework/Versions/A/awk",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64_x86_64-maccatalyst",
+          "LibraryPath": "awk.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "maccatalyst"
+        },
+        {
+          "BinaryPath": "awk.framework/awk",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64",
+          "LibraryPath": "awk.framework",
+          "SupportedArchitectures": [
+            "arm64"
+          ],
+          "SupportedPlatform": "ios"
+        },
+        {
+          "BinaryPath": "awk.framework/awk",
+          "DebugSymbolsPath": "dSYMs",
+          "LibraryIdentifier": "ios-arm64_x86_64-simulator",
+          "LibraryPath": "awk.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "SupportedPlatform": "ios",
+          "SupportedPlatformVariant": "simulator"
+        }
+      ],
+      "mappedOwnCachePath": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/SourcePackages/artifacts/source/awk/awk.xcframework",
+      "mappedOwnCacheExists": true
+    }
+  ],
+  "qualification": "Read-only original15 simulator payload hashes plus8URL artifact metadata. No download/bootstrap/build/cleanup performed; no physical-device slice/native qualification inferred."
+}

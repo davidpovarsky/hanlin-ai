@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/run-components53-541-01.py", line 213, in <module>
+    assert len(rawpass)==len(starts)==component["methods"] and {x[0] for x in rawpass}==set(starts)==set(byname),("Actual selected pass records differ",name,rawpass)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('Actual selected pass records differ', 'HanlinPlatform', [])

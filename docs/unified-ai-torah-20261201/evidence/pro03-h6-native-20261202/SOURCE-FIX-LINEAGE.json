@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "fixes": [
+    {
+      "commit": "55d5ab3e7f9d8377c25f2ecff1777eadd6a03f83",
+      "tree": "aad5b4e5e6bcdf44e74a52a3ed33a4cf61c40e83",
+      "parent": "d2c8f580e5437a1d107b22599e739b939013cc5c",
+      "purpose": "Fixture emits original text before finish; existing empty-response rejection remains unchanged.",
+      "changedFiles": [
+        {
+          "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+          "sha256": "25863a549b2e884322b5d6db271dc5fec9daf34053eb418104ce3fcddfe3b512",
+          "bytes": 125249,
+          "blob": "f1a082b470a39cdfca269867ff240160c4f4cdad"
+        }
+      ],
+      "patch": "source-fixes/55d5ab3e7f9d.patch.gz",
+      "patchSHA256": "4013a8d7cabe90de9160952306aa5fae88152122e7c851027548b8029ffead41",
+      "newNativeRunByPublisher": false,
+      "compressedPatchSHA256": "611eb1cc89f40d02db8be6ed0f5de88c9e92ee507b1fd1016d2d4bdfd8ec50e1",
+      "patchFormat": "Deterministic gzip containing exact Git diff bytes; patchSHA256 names decompressed bytes."
+    },
+    {
+      "commit": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+      "tree": "d8bf501b079ddb1e3ccdcdbdb4dfa0ab872de1b2",
+      "parent": "55d5ab3e7f9d8377c25f2ecff1777eadd6a03f83",
+      "purpose": "Terminates outward observation while retaining original producer/worker/run ownership until actual drain; adds one regression.",
+      "changedFiles": [
+        {
+          "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+          "sha256": "f2c25489fb57ed52710b760fcf75eb3ad1a9e6ac3f2badc8c051b5f363a2a4df",
+          "bytes": 61357,
+          "blob": "2218355fea683893cb463630f3451de1d50489cc"
+        },
+        {
+          "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+          "sha256": "6da9ff29b4f0387739f47dacaabf9d92163cdd077ca354a7ea9d39c2e1cb0a82",
+          "bytes": 127865,
+          "blob": "8993606f3f6f8b46aa0f722f740df5e25e9d8976"
+        }
+      ],
+      "patch": "source-fixes/3f84bb30383b.patch.gz",
+      "patchSHA256": "cc23bb96440cc0723f2aa0e98316d734629c9721f9a0c12ad3fccc2bc3f2cffb",
+      "newNativeRunByPublisher": false,
+      "compressedPatchSHA256": "6ece9a4eb869ac4edac0360b6514d38ed00b681fad2f3f1d7c4ff08e7dd07f52",
+      "patchFormat": "Deterministic gzip containing exact Git diff bytes; patchSHA256 names decompressed bytes."
+    }
+  ],
+  "preservedAssertions": "No original deadline, receipt, native-worker-drain, authority, or no-replay assertion was weakened. The 55d fixture correction supplies actual output before a normal stop.",
+  "qualification": "Native results are in source-bound original packets, not inferred from the patch."
+}

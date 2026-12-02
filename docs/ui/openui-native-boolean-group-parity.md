@@ -149,3 +149,53 @@ A passing pure input-owner test establishes that owner's sequence behavior.
 It does not claim that two UI gestures occurred before an acknowledgement.
 Mounted React callback settlement, actual native Toggle interactions and
 complete cross-renderer traces remain native acceptance work.
+
+## Original React metadata contract follow-up — 2026-12-02
+
+The first Google Chromium DOM attempt mounted the unchanged bundled React
+renderer and used a real pointer gesture. The declared Boolean aggregate was
+correct, but the runner incorrectly required the native renderer's string
+`componentType` in the React state wrapper. The actual state contained
+`componentType: null`. That attempt remains **FAILED**; the failed packet and
+its original authoring sources are preserved without modification.
+
+The pinned original React `useStateField` path explicitly passes an undefined
+component type to its field setter. The setter stores
+`{ value, componentType: undefined }`. The existing state encoder maps the
+undefined field to null, whereas the original action's JSON serialization
+omits the undefined property. The native adapter separately records the actual
+component type name. These are renderer-specific metadata shapes around the
+same complete field value:
+
+| Observation after an edit | Exact field wrapper |
+| --- | --- |
+| Original React state received by the Host | `{ "value": aggregate, "componentType": null }` |
+| Original React submitted action | `{ "value": aggregate }`; `componentType` absent |
+| Original native state/action | `{ "value": aggregate, "componentType": groupType }` |
+
+The existing mounted-React SDK method now requires the exact null-bearing
+state wrapper. Its action check requires the exact value-only wrapper. The
+shared assertion selects this expectation from the fixture's actual React
+target; native fixtures retain their original exact typed-wrapper assertion.
+Original test declarations, programs, seeds, aggregate values, native actions,
+identity checks and unrelated assertions remain unchanged. No production
+renderer, serializer, state owner, public API, generated asset or dependency is
+changed for this correction.
+
+The bounded source diagnosis is recorded in
+`PRO-01/openui-google-dom-component-metadata-diagnosis-20261202/` (manifest
+`bb6a6bd2280725923f5e8b04520fa26769e4ea7a426a00a44de35bf7d9b60071`).
+The preserved first attempt's manifest is
+`d618f17b279f84bb4f6bd465e1cbc35335850815db0a7e68a476bc58b6e87e9c`.
+A separate DOM successor packet corrects these same strict expectations and
+adds an explicit state-generation check, preserving all original assets and
+fixtures. Its execution and results are recorded separately by the root.
+A corrected expectation alone is not a passing observation.
+
+The two source-derived mounted-React SDK cases remain **NOT_RUN** until
+PRO-03 supplies actual Apple compilation, discovery and WKWebView results.
+Original native cases and app UI obligations remain separate. The unchanged
+portable Node/aggregate evidence retains its original scope and is not rerun.
+This follow-up establishes no native/React metadata equality, WKWebView parity,
+physical-device acceptance or complete BOOL-04 acceptance; that gate remains
+open pending the original required runtime evidence.

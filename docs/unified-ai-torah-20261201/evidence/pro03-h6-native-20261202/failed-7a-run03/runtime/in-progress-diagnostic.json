@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-02T05:45:58.436842+00:00",
+  "startedMethods": 54,
+  "passLines": 43,
+  "failedLines": [
+    "modelSelectionRefusesAnOriginalProducerUntilItHasDrained"
+  ],
+  "pendingMethods": [
+    "cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns",
+    "cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay",
+    "completingARunCancelsItsDeadlineBeforeTheNextRun",
+    "deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays",
+    "deadlineIncludesPreparationWithoutInventingItsCompletion",
+    "originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt",
+    "primaryDeadlineCancelsTheProviderAndRejectsItsLateTool",
+    "retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord",
+    "retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite",
+    "uncooperativeProviderKeepsNoAuthorityAfterDeadline"
+  ],
+  "ownedProcessTree": [
+    {
+      "pid": 65460,
+      "ppid": 1,
+      "elapsed": "02:12",
+      "cpu": "0.0",
+      "command": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": 65480,
+      "ppid": 65460,
+      "elapsed": "02:12",
+      "cpu": "0.0",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    },
+    {
+      "pid": 65679,
+      "ppid": 65480,
+      "elapsed": "02:08",
+      "cpu": "0.0",
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper"
+    }
+  ],
+  "currentState": "RUNNING"
+}

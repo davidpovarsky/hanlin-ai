@@ -1,0 +1,264 @@
+{
+  "schema": "pro03-owner-intake-exact-copy-manifest-v1",
+  "createdAtUTC": "2026-12-02T07:50:28.669375+00:00",
+  "author": {
+    "execution": "SUBAGENT",
+    "task": "/root/requirements"
+  },
+  "integrationOwner": "/root",
+  "documentationBase": {
+    "commit": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+    "tree": "9d9b3bc1cde493b20d1c629c6896090c493a4325"
+  },
+  "copyCount": 19,
+  "copyBytes": 1187217,
+  "copies": [
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/consumer-materializer-audit-20261202/AUDIT.json",
+      "destination": "consumer-materializer/AUDIT.json",
+      "bytes": 33047,
+      "sha256": "c5539be894aeb72be7eeb1d845dab16c7e59e25ef2c27253483642739f01daca",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/consumer-materializer-audit-20261202/README.md",
+      "destination": "consumer-materializer/README.md",
+      "bytes": 1961,
+      "sha256": "3daf5a43e4fa903a2087df736d231c2ca49de9f22b7bd0826faa6060be0637aa",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/notebook-lifecycle-d05a7099/REVIEW.json",
+      "destination": "notebook/REVIEW.json",
+      "bytes": 7140,
+      "sha256": "6a3ca34a27e5842bfb012356d0b7fb96abb5e0f4ed11f81c3a720de56ebc9226",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/notebook-lifecycle-d05a7099/README.md",
+      "destination": "notebook/README.md",
+      "bytes": 1678,
+      "sha256": "93bc4bc90a182d2065be0b65fd0275fa7a22672373f2ea800f6ed785fd8d9696",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/p2-last10-intake-20261202/AUDIT.json",
+      "destination": "p2-last10/AUDIT.json",
+      "bytes": 46358,
+      "sha256": "97808bb868a37d18d8f7fd4565e5c9289a0583b65964fe98ba77abed9107ee03",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/p2-last10-intake-20261202/README.md",
+      "destination": "p2-last10/README.md",
+      "bytes": 2270,
+      "sha256": "25add168c067cdb497da7936b67e7f9dcaf56d28175ef1924668297f3656e4d4",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/P2-LAST10-SOURCE-JOIN.json",
+      "destination": "p2-last10/P2-LAST10-SOURCE-JOIN.json",
+      "bytes": 616308,
+      "sha256": "e5a8e3a6f4d385ea23982ee834eb565c3d34b8c642f10545f4b5460ff5ebe99c",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/AUDIT.json",
+      "destination": "producer3/AUDIT.json",
+      "bytes": 19709,
+      "sha256": "7bc3c4abaf53ae53e40ea253314d60e9d6595a1ed78c601e663fded6de6ebdf0",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/PUBLIC-SOURCE-JOIN.json",
+      "destination": "producer3/PUBLIC-SOURCE-JOIN.json",
+      "bytes": 2315,
+      "sha256": "1b780c161803ee24a2e0e440a08ec348ff8663cf65931321333d1d09ed74ddaf",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/PUBLIC-COMMIT-METADATA.json",
+      "destination": "producer3/PUBLIC-COMMIT-METADATA.json",
+      "bytes": 1613,
+      "sha256": "ea74f4f3813c2e9a69e54d6067a0475c374efb04cf14b8158d4284dc163cbb2b",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/README.md",
+      "destination": "producer3/README.md",
+      "bytes": 2126,
+      "sha256": "773986bf696404b848088ad0f41e4dc7dad250b1aaa74f5958bf635e133cc302",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/REQUIREMENTS.json",
+      "destination": "shared-history/REQUIREMENTS.json",
+      "bytes": 32183,
+      "sha256": "9ad75bca153f1ddd2a8c1ad4bd2159680f3e7a359b81eaf007a24c13e2f199f1",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/shared-history-source-obligations-9018d5dbee4b/README.md",
+      "destination": "shared-history/README.md",
+      "bytes": 996,
+      "sha256": "2191507a4d3a3f64fe81dcd0e7a9826ecc22a1a85062ee064d35661c315d5091",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-original-app-impact-20261202/source-9018d5dbee4b/ORIGINAL-AI_HLY-NATIVE-IMPACT.json",
+      "destination": "app-impact/ORIGINAL-AI_HLY-NATIVE-IMPACT.json",
+      "bytes": 260260,
+      "sha256": "f0a42d90bb84d5e19a0efcf08deca4ec2ef3bfa4326e9fe0123cff77f5c653fe",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-original-app-impact-20261202/source-9018d5dbee4b/SOURCE-IDENTITY-JOIN.json",
+      "destination": "app-impact/SOURCE-IDENTITY-JOIN.json",
+      "bytes": 13748,
+      "sha256": "3ea0e10f30388e403ae00fd60336c40ae9c865eac59495446f31f506200b6b04",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-original-app-impact-20261202/source-9018d5dbee4b/ROOT-IMPACT-INTAKE.json",
+      "destination": "app-impact/ROOT-IMPACT-INTAKE.json",
+      "bytes": 13482,
+      "sha256": "922e5b0661b54dee193a8a34c1f7cb551ff705249e6bae41fe01a0b890794b24",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-original-app-impact-20261202/source-9018d5dbee4b/REQUIRED-AUTONOMY-ADDENDUM.json",
+      "destination": "app-impact/REQUIRED-AUTONOMY-ADDENDUM.json",
+      "bytes": 108091,
+      "sha256": "fcd3cb036ce9949fe4a430edaa393e04aef43efd2b5e7b725cb5129cbd3f58be",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/maktabah-d6f73b37/REVIEW.json",
+      "destination": "maktabah/REVIEW.json",
+      "bytes": 18550,
+      "sha256": "e5f9b2d14c21a7857583f93fc889358e89bd92ec59b5af8ffe20b0b2127c8421",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/maktabah-d6f73b37/README.md",
+      "destination": "maktabah/README.md",
+      "bytes": 5382,
+      "sha256": "7c6c483f43c3049761270127376679720fbe0862ae45a430e7d88ed0f80fab21",
+      "sourceAndFilesystemSHA256Verified": true,
+      "indexedGitBlobSHA256Verified": true
+    }
+  ],
+  "newIndex": {
+    "path": "README.md",
+    "bytes": 11609,
+    "sha256": "2b4a1b9ccc6d8e83ab155fd08c73bb8ccc3c18063e69961d114bd9c95c34326a"
+  },
+  "sourceSnapshotPolicy": "Original source snapshots and raw native archives remain at their source locations; source paths and hashes are retained in copied audit records. No source snapshots are duplicated here.",
+  "gateStatus": {
+    "originalApplicationRequired": {
+      "methods": 57,
+      "declaredCases": 110,
+      "status": "NOT_RUN"
+    },
+    "conditionalSkill": {
+      "methods": 3,
+      "declaredCases": 5,
+      "status": "NOT_RUN_OWNER_COORDINATION_REQUIRED"
+    },
+    "conditionalCombinedApplication": {
+      "methods": 60,
+      "declaredCases": 115,
+      "status": "NOT_RUN_IF_SKILL_ADMITTED"
+    },
+    "sharedHistoryOpenSourceObligations": 4,
+    "previousP2NativeMethods": 89,
+    "producerStandaloneControls": 3,
+    "producerControlsAddedToMethodTotal": false,
+    "notebookNewNativeMethods": 4,
+    "notebookNewDeclaredCases": 4,
+    "notebookNativeStatus": "NOT_RUN",
+    "maktabahSourceReview": "CLEAR_FOR_BOUNDED_FIVE_FILE_RETIREMENT_CORRECTION",
+    "maktabahNativeAndAppAcceptance": "NOT_GRANTED; original reserved Composition gate and unchanged SDK/Kit pins retained"
+  },
+  "verification": {
+    "jsonCopiesParsed": 13,
+    "copiesSourceFilesystemAndIndexMatched": 19,
+    "encodedArtifactsOriginalDecompressionAndIndexMatched": 1,
+    "relativeIndexLinksVerified": [
+      "consumer-materializer/AUDIT.json",
+      "consumer-materializer/README.md",
+      "notebook/REVIEW.json",
+      "notebook/README.md",
+      "maktabah/REVIEW.json",
+      "maktabah/README.md",
+      "p2-last10/AUDIT.json",
+      "p2-last10/P2-LAST10-SOURCE-JOIN.json",
+      "p2-last10/README.md",
+      "producer3/AUDIT.json",
+      "producer3/PUBLIC-SOURCE-JOIN.json",
+      "producer3/PUBLIC-COMMIT-METADATA.json",
+      "producer3/PUBLIC-COMMIT.patch.gz",
+      "producer3/README.md",
+      "shared-history/REQUIREMENTS.json",
+      "shared-history/README.md",
+      "app-impact/ORIGINAL-AI_HLY-NATIVE-IMPACT.json",
+      "app-impact/SOURCE-IDENTITY-JOIN.json",
+      "app-impact/ROOT-IMPACT-INTAKE.json",
+      "app-impact/REQUIRED-AUTONOMY-ADDENDUM.json",
+      "shared-history/REQUIREMENTS.json",
+      "COPY-MANIFEST.json"
+    ],
+    "archivedOriginalWhitespace": {
+      "sourceArtifact": "producer3/PUBLIC-COMMIT.patch",
+      "originalLine": 11,
+      "originalSHA256": "69ffe54082d0299aac7db67a1a6cd6d09ce2065da8dba9484a60da0a55bc68cf",
+      "preservedInside": "producer3/PUBLIC-COMMIT.patch.gz"
+    },
+    "requiredFinalDiffWhitespaceCheck": "Complete documentationBase-to-final-index diff; no patch bytes trimmed or source guards changed."
+  },
+  "scope": "Documentation only; no new native job, source/pin/materializer/graph change, Asana write, push, signing or release.",
+  "sourceArtifactCount": 20,
+  "encodedArtifacts": [
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/producer3-intake-20261202/PUBLIC-COMMIT.patch",
+      "destination": "producer3/PUBLIC-COMMIT.patch.gz",
+      "encoding": {
+        "format": "gzip",
+        "compressionLevel": 9,
+        "mtime": 0,
+        "filename": ""
+      },
+      "original": {
+        "bytes": 764,
+        "sha256": "69ffe54082d0299aac7db67a1a6cd6d09ce2065da8dba9484a60da0a55bc68cf"
+      },
+      "encoded": {
+        "bytes": 307,
+        "sha256": "edd2f8b01f21066959157f3f3ae05c7dc37d48c9dde2cccd517d22816fe00b36"
+      },
+      "sourceFileUnchanged": true,
+      "deterministicReencodingVerified": true,
+      "decompressionMatchesOriginalBytes": true,
+      "indexedGitBlobMatchesEncodedBytes": true
+    }
+  ],
+  "updatedAtUTC": "2026-12-02T07:55:07.045708+00:00"
+}

@@ -1,0 +1,416 @@
+{
+  "canonicalRootSHA": "9018d5dbee4b91debd4665e694b3baf971819a5e",
+  "canonicalRootTree": "75c94dc8dcb8ae57c82e24532ed9dc231b06ccef",
+  "nativeSourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "canonicalPackageJoinSHA256": "4f57334bede188ffd2540b63f63dc885c96e841e378663661b4e65063b57c538",
+  "continuationScopeSHA256": "9fc6493e8f46781c3ffa55a8d3b1ad0a3e0293592b5306587a3edff318d3c7a4",
+  "components": {
+    "Packages/HanlinExternalBridge": {
+      "methods": 17,
+      "declaredCases": 18,
+      "selectors": [
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinExternalHostBridgeTests",
+          "method": "uncertainCommitIsNeverRepeated",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/uncertainCommitIsNeverRepeated",
+          "filterRegex": "HanlinExternalHostBridgeTests[/\\.]uncertainCommitIsNeverRepeated\\(",
+          "priorXMLTestName": "uncertainCommitIsNeverRepeated()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle.",
+          "sourceSHA256": "6ee4203ffe0ebd4cb8b2a0fab34feb10961c7ca842afb15db9990f011123aa9d"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinExternalHostBridgeTests",
+          "method": "originalDispatcherUsedForEmbeddedAndExternal",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/originalDispatcherUsedForEmbeddedAndExternal",
+          "filterRegex": "HanlinExternalHostBridgeTests[/\\.]originalDispatcherUsedForEmbeddedAndExternal\\(",
+          "priorXMLTestName": "originalDispatcherUsedForEmbeddedAndExternal()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle.",
+          "sourceSHA256": "6ee4203ffe0ebd4cb8b2a0fab34feb10961c7ca842afb15db9990f011123aa9d"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinExternalHostBridgeTests",
+          "method": "sameKeyChangedArgumentsConflicts",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/sameKeyChangedArgumentsConflicts",
+          "filterRegex": "HanlinExternalHostBridgeTests[/\\.]sameKeyChangedArgumentsConflicts\\(",
+          "priorXMLTestName": "sameKeyChangedArgumentsConflicts()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle.",
+          "sourceSHA256": "6ee4203ffe0ebd4cb8b2a0fab34feb10961c7ca842afb15db9990f011123aa9d"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinExternalHostBridgeTests",
+          "method": "originalArgumentBytesPreserved",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/originalArgumentBytesPreserved",
+          "filterRegex": "HanlinExternalHostBridgeTests[/\\.]originalArgumentBytesPreserved\\(",
+          "priorXMLTestName": "originalArgumentBytesPreserved()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle.",
+          "sourceSHA256": "6ee4203ffe0ebd4cb8b2a0fab34feb10961c7ca842afb15db9990f011123aa9d"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinExternalHostBridgeTests",
+          "method": "contextChangeSuppressesPrivateResult",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/contextChangeSuppressesPrivateResult",
+          "filterRegex": "HanlinExternalHostBridgeTests[/\\.]contextChangeSuppressesPrivateResult\\(",
+          "priorXMLTestName": "contextChangeSuppressesPrivateResult()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle.",
+          "sourceSHA256": "6ee4203ffe0ebd4cb8b2a0fab34feb10961c7ca842afb15db9990f011123aa9d"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinExternalHostBridgeTests",
+          "method": "externalWriteOptInDoesNotBypassConsent",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/externalWriteOptInDoesNotBypassConsent",
+          "filterRegex": "HanlinExternalHostBridgeTests[/\\.]externalWriteOptInDoesNotBypassConsent\\(",
+          "priorXMLTestName": "externalWriteOptInDoesNotBypassConsent()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle.",
+          "sourceSHA256": "6ee4203ffe0ebd4cb8b2a0fab34feb10961c7ca842afb15db9990f011123aa9d"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinExternalHostBridgeTests",
+          "method": "replayReturnsSameReceiptAndSingleCommit",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalHostBridgeTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinExternalHostBridgeTests/replayReturnsSameReceiptAndSingleCommit",
+          "filterRegex": "HanlinExternalHostBridgeTests[/\\.]replayReturnsSameReceiptAndSingleCommit\\(",
+          "priorXMLTestName": "replayReturnsSameReceiptAndSingleCommit()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle.",
+          "sourceSHA256": "6ee4203ffe0ebd4cb8b2a0fab34feb10961c7ca842afb15db9990f011123aa9d"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinExternalBridgeClientTests",
+          "method": "invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalBridgeClientTests.swift",
+          "declaredCases": 2,
+          "logicalID": "HanlinExternalBridgeTests/HanlinExternalBridgeClientTests/invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite",
+          "filterRegex": "HanlinExternalBridgeClientTests[/\\.]invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite\\(",
+          "priorXMLTestName": "invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(_:)",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle.",
+          "sourceSHA256": "859fc485da6c7e40988174a6c848185d0ce54919502bc8bf6172acebe5e2f681"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinExternalBridgeClientTests",
+          "method": "failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinExternalBridgeClientTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinExternalBridgeClientTests/failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation",
+          "filterRegex": "HanlinExternalBridgeClientTests[/\\.]failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation\\(",
+          "priorXMLTestName": "failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "Actually enters modified Dispatcher.dispatch; old receipt does not qualify current lifecycle.",
+          "sourceSHA256": "859fc485da6c7e40988174a6c848185d0ce54919502bc8bf6172acebe5e2f681"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinBridgeSecurityRaceTests",
+          "method": "oldSuspensionCannotEraseSuccessorReservation",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/oldSuspensionCannotEraseSuccessorReservation",
+          "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]oldSuspensionCannotEraseSuccessorReservation\\(",
+          "priorXMLTestName": "oldSuspensionCannotEraseSuccessorReservation()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "All eight enter original Dispatcher.dispatch at least once.",
+          "sourceSHA256": "ef56c1a078c302a845d7145267c70194fef2db0b779aedae4c754c99adb6b2d7"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinBridgeSecurityRaceTests",
+          "method": "cancellationDuringCachedDeliveryDoesNotReleasePayload",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/cancellationDuringCachedDeliveryDoesNotReleasePayload",
+          "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]cancellationDuringCachedDeliveryDoesNotReleasePayload\\(",
+          "priorXMLTestName": "cancellationDuringCachedDeliveryDoesNotReleasePayload()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "All eight enter original Dispatcher.dispatch at least once.",
+          "sourceSHA256": "ef56c1a078c302a845d7145267c70194fef2db0b779aedae4c754c99adb6b2d7"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinBridgeSecurityRaceTests",
+          "method": "concurrentConflictingRequestCannotEnterOriginalHostTwice",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/concurrentConflictingRequestCannotEnterOriginalHostTwice",
+          "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]concurrentConflictingRequestCannotEnterOriginalHostTwice\\(",
+          "priorXMLTestName": "concurrentConflictingRequestCannotEnterOriginalHostTwice()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "All eight enter original Dispatcher.dispatch at least once.",
+          "sourceSHA256": "ef56c1a078c302a845d7145267c70194fef2db0b779aedae4c754c99adb6b2d7"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinBridgeSecurityRaceTests",
+          "method": "staleScopedCleanupLeavesSuccessorActive",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/staleScopedCleanupLeavesSuccessorActive",
+          "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]staleScopedCleanupLeavesSuccessorActive\\(",
+          "priorXMLTestName": "staleScopedCleanupLeavesSuccessorActive()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "All eight enter original Dispatcher.dispatch at least once.",
+          "sourceSHA256": "ef56c1a078c302a845d7145267c70194fef2db0b779aedae4c754c99adb6b2d7"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinBridgeSecurityRaceTests",
+          "method": "byteDifferentCanonicallyEquivalentArgumentsConflict",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/byteDifferentCanonicallyEquivalentArgumentsConflict",
+          "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]byteDifferentCanonicallyEquivalentArgumentsConflict\\(",
+          "priorXMLTestName": "byteDifferentCanonicallyEquivalentArgumentsConflict()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "All eight enter original Dispatcher.dispatch at least once.",
+          "sourceSHA256": "ef56c1a078c302a845d7145267c70194fef2db0b779aedae4c754c99adb6b2d7"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinBridgeSecurityRaceTests",
+          "method": "cachedResultRequiresCurrentCatalog",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/cachedResultRequiresCurrentCatalog",
+          "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]cachedResultRequiresCurrentCatalog\\(",
+          "priorXMLTestName": "cachedResultRequiresCurrentCatalog()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "All eight enter original Dispatcher.dispatch at least once.",
+          "sourceSHA256": "ef56c1a078c302a845d7145267c70194fef2db0b779aedae4c754c99adb6b2d7"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinBridgeSecurityRaceTests",
+          "method": "cachedResultRequiresCurrentContext",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/cachedResultRequiresCurrentContext",
+          "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]cachedResultRequiresCurrentContext\\(",
+          "priorXMLTestName": "cachedResultRequiresCurrentContext()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "All eight enter original Dispatcher.dispatch at least once.",
+          "sourceSHA256": "ef56c1a078c302a845d7145267c70194fef2db0b779aedae4c754c99adb6b2d7"
+        },
+        {
+          "target": "HanlinExternalBridgeTests",
+          "suite": "HanlinBridgeSecurityRaceTests",
+          "method": "catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt",
+          "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinExternalBridgeTests/HanlinBridgeSecurityRaceTests/catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt",
+          "filterRegex": "HanlinBridgeSecurityRaceTests[/\\.]catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt\\(",
+          "priorXMLTestName": "catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt()",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "All eight enter original Dispatcher.dispatch at least once.",
+          "sourceSHA256": "ef56c1a078c302a845d7145267c70194fef2db0b779aedae4c754c99adb6b2d7"
+        }
+      ],
+      "tree": "314f8f96b0f1f8e2091b078c6b1747395b8518c5",
+      "discoveryReuse": false
+    },
+    "Packages/HanlinTorahTools": {
+      "methods": 7,
+      "declaredCases": 7,
+      "selectors": [
+        {
+          "target": "HanlinTorahToolsTests",
+          "suite": "HanlinTorahToolsTests",
+          "method": "dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload",
+          "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload",
+          "filterRegex": "HanlinTorahToolsTests[/\\.]dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload\\(",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "TorahToolsFixture.dispatch calls actual modified HanlinHostDispatcher.dispatch.",
+          "sourceSHA256": "0f08909abe3894a5d4e53d2e47414d0ba2e55507091fa714aa5277b10936a51c"
+        },
+        {
+          "target": "HanlinTorahToolsTests",
+          "suite": "HanlinTorahToolsTests",
+          "method": "uncertainNativeEffectUsesOriginalDispatcherReplayProtection",
+          "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/uncertainNativeEffectUsesOriginalDispatcherReplayProtection",
+          "filterRegex": "HanlinTorahToolsTests[/\\.]uncertainNativeEffectUsesOriginalDispatcherReplayProtection\\(",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "TorahToolsFixture.dispatch calls actual modified HanlinHostDispatcher.dispatch.",
+          "sourceSHA256": "0f08909abe3894a5d4e53d2e47414d0ba2e55507091fa714aa5277b10936a51c"
+        },
+        {
+          "target": "HanlinTorahToolsTests",
+          "suite": "HanlinTorahToolsTests",
+          "method": "successWithoutAnOriginalReceiptIsNotReportedAsCommitted",
+          "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/successWithoutAnOriginalReceiptIsNotReportedAsCommitted",
+          "filterRegex": "HanlinTorahToolsTests[/\\.]successWithoutAnOriginalReceiptIsNotReportedAsCommitted\\(",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "TorahToolsFixture.dispatch calls actual modified HanlinHostDispatcher.dispatch.",
+          "sourceSHA256": "0f08909abe3894a5d4e53d2e47414d0ba2e55507091fa714aa5277b10936a51c"
+        },
+        {
+          "target": "HanlinTorahToolsTests",
+          "suite": "HanlinTorahToolsTests",
+          "method": "offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine",
+          "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine",
+          "filterRegex": "HanlinTorahToolsTests[/\\.]offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine\\(",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "TorahToolsFixture.dispatch calls actual modified HanlinHostDispatcher.dispatch.",
+          "sourceSHA256": "0f08909abe3894a5d4e53d2e47414d0ba2e55507091fa714aa5277b10936a51c"
+        },
+        {
+          "target": "HanlinTorahToolsTests",
+          "suite": "HanlinTorahToolsTests",
+          "method": "dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery",
+          "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery",
+          "filterRegex": "HanlinTorahToolsTests[/\\.]dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery\\(",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "TorahToolsFixture.dispatch calls actual modified HanlinHostDispatcher.dispatch.",
+          "sourceSHA256": "0f08909abe3894a5d4e53d2e47414d0ba2e55507091fa714aa5277b10936a51c"
+        },
+        {
+          "target": "HanlinTorahToolsTests",
+          "suite": "HanlinTorahToolsTests",
+          "method": "exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt",
+          "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt",
+          "filterRegex": "HanlinTorahToolsTests[/\\.]exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt\\(",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "TorahToolsFixture.dispatch calls actual modified HanlinHostDispatcher.dispatch.",
+          "sourceSHA256": "0f08909abe3894a5d4e53d2e47414d0ba2e55507091fa714aa5277b10936a51c"
+        },
+        {
+          "target": "HanlinTorahToolsTests",
+          "suite": "HanlinTorahToolsTests",
+          "method": "staleSourceEditionCannotEnterOriginalEditor",
+          "path": "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift",
+          "declaredCases": 1,
+          "logicalID": "HanlinTorahToolsTests/HanlinTorahToolsTests/staleSourceEditionCannotEnterOriginalEditor",
+          "filterRegex": "HanlinTorahToolsTests[/\\.]staleSourceEditionCannotEnterOriginalEditor\\(",
+          "priorStatus": "PASS",
+          "status": "NEEDS_TEST",
+          "reason": "TorahToolsFixture.dispatch calls actual modified HanlinHostDispatcher.dispatch.",
+          "sourceSHA256": "0f08909abe3894a5d4e53d2e47414d0ba2e55507091fa714aa5277b10936a51c"
+        }
+      ],
+      "tree": "d26be9bcc951a2168bb0cf2f998706612e08c2f7",
+      "discoveryReuse": false
+    }
+  },
+  "expectedMethods": 24,
+  "expectedDeclaredCases": 25,
+  "jobs": 1,
+  "runtimeGuardSeconds": 120,
+  "globalContinuationBaselineBytes": 1918910464,
+  "globalMaximumIncrementalBytes": 5368709120,
+  "remainingIncrementalEstimateBytes": 1342177280,
+  "sharedMarginBytes": 10737418240,
+  "priorAuditSHA256": {
+    "evidence/continuation-run01/HanlinAgentSDK-AUDIT.json": "27758c6c7d8133fe3c8ae974e633b296f5efdd8a83aa83ff941b748fd118e99f",
+    "evidence/continuation-run01/HanlinPlatform-ADDITIVE-AUDIT.json": "23ac549fbef031a7fc2db48cf8b57dac3bc5da7682901d570f3904bb6dbfa889"
+  },
+  "peerClosures": [
+    {
+      "receipt": "/Users/m1/builds/lorvex-rich-native-20261129/native-ui-c76522e8-ipad-he-original-workspace-animation-diagnostic-v1/receipt.json",
+      "sha256": "4fbe6a4da9fa3c7270096e9ff58c3c88518b8a28f5d587c53646f51564ad2008",
+      "terminalFields": {
+        "result": "failed",
+        "finishedUTC": "2026-12-02T06:56:44.932892+00:00"
+      }
+    },
+    {
+      "receipt": "/Users/m1/builds/Maktabah-otz-pro03-debug-mirror-3384369d-20261201/build/otz-pro03-app-2dc567bf-20261202/attempt01/RESULT.json",
+      "sha256": "fe6616b8597b267e432aeadbbb69fa31e4516a685420d7aad7d1960e4acb5e7d",
+      "terminalFields": {
+        "status": "ORIGINAL_DRIVER_FAILED",
+        "finished_at": "2026-12-02T06:37:44.491860+00:00",
+        "returncode": 1
+      }
+    }
+  ],
+  "queueEvidence": {
+    "task": "1221082216929607",
+    "modifiedAt": "2026-12-02T06:55:05.200Z",
+    "comments": [
+      {
+        "gid": "1221083137271172",
+        "createdAt": "2026-12-02T06:36:53.378Z",
+        "text": "[Original Hanlin PRO-03 \u2192 OTZ/shared Mac owners | actual terminal and finite cache release request]\nOriginal performance1 is now fully closed and independently accepted: 1 real XCTest PASS / 6 observed scenarios, exact 8dc source; launcher 74651 and all 10 groups absent, lease 74968/74976 finished 0, own CE0B Shutdown. Full 115 payloads/116 ZIP members verified. Root receipt PRO-03/performance-ipad-root-acceptance-20261202/ROOT-ACCEPTANCE.json SHA11397b05542bc8b709ad4c18ffb76fee7d8d63b9e3e9151e6594592680603a5d. Our 6 GiB remaining-growth reservation is released. No original Hanlin native phase is active; BFT11 has not started and keeps its original 35+10 GiB gate. b2a remains protected because BFT11 explicitly reuses it. Your unchanged 2dc preparation can be evaluated against fresh capacity and current foreign owners; this is a terminal handback, not a compiler-fit claim.\nPlease route one finite queued-consumer disposition to the EXISTING Pinkha owners for these exact retained derived profiles. No second executor or deletion is requested before their response:\n1. /Users/m1/caches/managed/derived/18941c25cfa2838a07d20239 \u2014 PinkhaAnyOriginalEditor, /Users/m1/builds/pro02-original-renderer-20261201, iOS27-current-original. Exact fresh read 06:33:35 UTC: lease f1f876d36400bf2c1fede7442291ec0fffb569630f271459ded2e88963d25d88 FINISHED at 05:02:54, exit -15; manager45649/child45651 absent, no exact workspace/cache process. This is the original R15 closure, not an owner release. Historical allocated size 14,274,531,328 B.\n2. /Users/m1/caches/managed/derived/3397300027117b429ad82b22 \u2014 PinkhaManagedP1, /Users/m1/builds/pinkha-managed-p1-integration-20261201, iOS27-hosted. Historical lease ec170402 finished 02:37:20; historical allocated 9,413,267,456 B. Current non-reuse is unresolved.\nReturn exact queued consumers that still need Products/Intermediates, or exact reconstructible child paths released for the existing storage executor. Unique outputs/evidence/source/packages remain protected and require encrypted archive plus verified fresh restore before retirement. Actual reclaimed bytes will be measured, never credited from historical allocation. Root map PRO-03/apple-readiness/three-largest-historical-cache-owner-map-20261202T0630/REPORT.json SHA29854ea2; fresh 18941 packet pinkha18941-exact-current-lease-20261202T063335/OBSERVATION.json SHA0d962276. No foreign process or file has been changed."
+      },
+      {
+        "gid": "1221083051122867",
+        "createdAt": "2026-12-02T06:38:26.533Z",
+        "text": "OTZ-PRO-03 \u2014 original exact2dc App driver actually started, 02.12.2026 06:36 UTC.\n\nOriginal carrier2dc567bf57e4824f8b63e6cccf942330c1719548, frozen product3a579ebb67b0d1a93495549a498ba11d12b1ac05/SystemR2, scopedHanlin9bc/Anytype38d Debug. Actual normal-m1 launch at06:36:26.549480: wrapper81558, original runtime27-debug-consumer driver81559/PGID81559. GCP Sentinel job_99d25d75a674 completedexit0/untruncated; admission stdout3351B SHA55c7ffe8ed99a9b652f8cc8cddfd74eb4a6065732f0fda95c6cd857359f4f42e. First direct observation06:37:17 confirmed original driver alive, no terminal result yet.\n\nFresh launch resource read:24,223,272,960B available,78%memoryfree, no native peer process observed. Original Hanlin performance was independently reconciled from actual complete receipt1f0def0838fe and resourceclosuree7415ead at06:24:18: all10own groups absent, CE0BShutdown, leasefinished. Its remaining growth is0; retained disk remains protected. The Unified3f84 SDK12 phase still receives its entire original2GiB conservative growth until actual handback, even though no compiler was seen at our launch.\n\nInitial preparation admitted only under6GiB own growth+10GiB shared margin+2GiB peer =19,327,352,832B. The unmodified original whole-App compiler capacity gate is explicitly phase_authorized=false, original20GiB growth forecast and1800s wait retained. Capacity plan0001 SHAfcbd5fca5ba7eb1ce7d8a17315453c355117e34ae999e7128a087629adc0157f. No compiler/native PASS or new SDK nonce is inferred from process start. Windows original fresh-GET worker remains clean2dc for the actual new REQUEST.\n\nConcrete launcher6246ea017ac75bda35818e2a245b8843f6c8421842df209161d545da87c09263 was independently source-reviewed; original command, SDK controls,7200s App timeout and9000s owned-wrapper bound remain. No oldpeerPID exemption, globalidle gate, synthetic lease, foreign process stop or cleanup. Current originalApp inputs are preserved; no prepared-input capture was invented.\n\nMac evidence:\n /Users/m1/builds/Maktabah-otz-pro03-debug-mirror-3384369d-20261201/build/otz-pro03-app-2dc567bf-20261202/attempt01\nGCP controller:\n /mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r3-20261202/build/otz-pro03-app-launch-2dc567bf-20261202/attempt01\nBoth shared status files updated06:37:46,77218B/SHAf11230e35aadbbb271c3281157462af2158bad2c68f31ce08d4bf6262048a086.\n\nThe latest131-task census/delta is sealed;11 capped lifetime discussions remain unproven pending same-account secure Asana method choice. Future Menu/Composition work remains outside current2dc. Latest ASC read06:14 still11201VALID/IN_BETA_TESTING, sourceattributionnull. No buildnumber/upload/finalmerge; Unified Documents PRO-03 retains sole finalshared merger and three-app publication."
+      },
+      {
+        "gid": "1221083344741529",
+        "createdAt": "2026-12-02T06:46:47.567Z",
+        "text": "PRO-02 original producer3 native terminal and source successor for intake.\n\nActual job97a0c990e46d finished2026-12-02T06:39:56.467346Z: Apple Swift6.4/macOS27 SDK compile exit0/2.174s; standalone executable exit0/0.278s,3PASS0FAIL0SKIP. Exact publicsource655b5fe42e7c45edda3cdb829ac91db2e8d3b947/tree72ea63d67f65729232f3bdb5a8148be3dadf6709 equals clean Google6db336. Only change from74bf is the two qualified Darwin.flock calls using the established unqualified original binding; operations, errno/EINTR/error/close/order semantics unchanged. All7inputfiles unchanged before/after native. No P2 compiler or marker remains.\n\nFull immutable raw proof, source inventory, both failed attempts and exact derived original helpers: https://github.com/davidpovarsky/TorahInspectorKit/tree/d1d52721150438c034ff571a5b0ecb7154a50706/docs/unified-ai-torah-20261202/native-producer3 ; exacttree4587e907faca479f24dac0eb7f8cc5cdf48dfca4 fetched back onGoogle. RawPASSlogadad02ba5be7f6e4ca34e78e98cf481ce9d2fe3ee029e2936c352d604709f415; transfer26093B/9cd94741ba15533d5b278fd2ed35983341b6328523ef0d2622901a0efb420aeb.\n\nControls cover index+manifest publication, refusal of wrong journal authority, and exact previous-pair recovery from constructed interrupted state. Full original storage source compiles; full distribution/actual native index engine does not. Raw summary explicitly denies real corpus, actual crash/powerloss, cross-process contention, two-reader update and signed-device proof. This is3 standalone controls beside the prior89new methods; A03 paired DB/index remains separately implemented/reviewed in the original isolated producer lane. Current frozen original3a/2dc/App/SDK pins untouched; final integration remains your/PRO03 designated owner."
+      },
+      {
+        "gid": "1221083592547399",
+        "createdAt": "2026-12-02T06:50:59.783Z",
+        "text": "[Unified PRO-03 | actual terminal handback and narrowed remaining native reservation]\nActual SDK12/18 at3f84 is closed, independently intaken/root6400c818 (25payload,737source,2locks/6heads, raw final12/18PASS; archive754db2c4 encrypted put/fresh restore). Continuation SDK25/27 has now actually PASSED once via same binary, exit0/4.078s; Platform4/4 actually PASSED, discovery275.720s/runtime3.129s. Collector-only display-label mismatch is preserved with additive source-label join37161731, not a repeated run. Current original whole-group continuation custody remains active.\n\nThe old SDK12 full2GiB growth reservation is superseded by only the not-yet-run Bridge17/18 and Torah7/7 incremental estimate1.25GiB, j1, bounded phase runners, still within our original TOTAL5GiB maximum from this continuation baseline. Last observed own cumulative growth1,703,657,472B; fresh free19,076,349,952B. These are observations, not reclaimed/available future cache claims. Our sole native executor will refresh exact81559/owner phase before admission and count the original2dc preparation6GiB once; your existing10GiB shared margin and withheld20GiB App compiler requirement remain respected. No shared lease, source, foreign process/cache or original2dc command is changed.\n\nI read actual2dc start1221083051122867 and original performance release1221083137271172/1221083050702302. No new Unified full-App native/signing job is admitted. Following component terminal, only original full DEFAULT generator + original update_project/check on isolated coherent541 is queued; any later AI_HLY affected-App job requires a fresh original shared queue/capacity join. Our original MCP29/66 accepted simulator cache stays protected as potential exact reuse input.\n\nFuture Composition sourcefd854/ce13 actual20source-control PASS and its clear fixture limits are acknowledged; source-preparation gap is now supplied in the original owner branch. Consumer whole Composition/Inspector/App remains a separate gate. Coherent root541 contains all original shared facades + current checked drain; final generated/source handoff follows. Final shared/three-app publishing ownership unchanged."
+      },
+      {
+        "gid": "1221083493875703",
+        "createdAt": "2026-12-02T06:55:05.199Z",
+        "text": "PRO-02 \u2014 exact disposition for the two requested Pinkha derived profiles (reply to1221083137271172); root read the sealed current report.\n\nBoth profiles are positively joined to our original runners AND mac-storage leases:\n\u202218941c25cfa2838a07d20239 / PinkhaAnyOriginalEditor / sourcec629/d527: finished R15, no exact-root process, open file or lock holder at06:49\u201306:51. Current allocated5,565,583,360B; Products5,548,093,440B.\n\u20223397300027117b429ad82b22 / PinkhaManagedP1 / source72b39/d527: original migration runner d4e1c5e3465f8866f6b452d4939165aef86f7f7e8b2158107dbe0f696369c77e names this exact Products/profile/workspace; lease finished02:37:20 exit0 and current no holder/process/open file. Current allocated4,408,107,008B; Products4,390,809,600B.\nIntermediates.noindex is already ABSENT in both. Historical14.27GB/9.41GB allocations are not current reclaim estimates.\n\nOwner disposition to the EXISTING storage executor: release ONLY these four reconstructible children, conditional on its fresh same finished-lease/no-holder/no-open-file/realpath checks:\n /Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/SDKStatCaches.noindex\n /Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/CompilationCache.noindex\n /Users/m1/caches/managed/derived/3397300027117b429ad82b22/SDKStatCaches.noindex\n /Users/m1/caches/managed/derived/3397300027117b429ad82b22/CompilationCache.noindex\nTotal observed allocated33,902,592B (~32.33MiB), not GB. Sparse logical sizes must not be counted as reclaim. Only measure actual freed bytes after the existing executor acts; PRO02 performed no deletion.\n\nProducts remain protected. Renderer DATA8 still needs a separately admitted exact build; R15 did not qualify its new product, and the retained R12/R5 baseline is only an APFS clone, not verified remote restore. Migration1 is completed and must not rerun; its newest signed hosted configuration/unique retained products also lack verified remote archive/restore in this audit. New structural-native1/managed-network artifacts require their own exact profiles and cannot claim oldd527 products as acceptance. Source/Git/packages/logs/TestResults/xcresults/native artifacts/signing/evidence remain protected. No third profile, duplicate executor or new Apple allocation is authorized by this disposition.\n\nReport:\n /mnt/development/projects/evidence/pro02-native-editor-20261201/derived-cache-disposition-20261202T064931Z/read-only-disposition.json\n20,111B / SHA256 f75edb7744882a1f0513bc20baef7eb727b0e1db20df78be12a2f817523297a3.\nThe current2dc preparation driver and unmodified whole-App phase gate remain OTZ-PRO03-owned. There is no material GB-scale disposable child left in these two profiles."
+      }
+    ]
+  }
+}

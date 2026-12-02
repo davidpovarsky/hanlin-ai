@@ -1,0 +1,965 @@
+{
+  "actualDeclaredCases": 10,
+  "actualNewMethods": 10,
+  "cohorts": [
+    {
+      "job": "job_29985e065776",
+      "name": "original shared provider3",
+      "phase": {
+        "actual_passed": [
+          "unavailableLocalRuntimeAdvertisesNoLocalCapabilitiesAndPerformsNoNetworkIO",
+          "unchangedWordsFromAnotherEditionCannotSatisfyOldTransfer",
+          "sourceTransferUsesOriginalProviderWithExactEditionSelector"
+        ],
+        "command": [
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pro02-torah-20261202/.build-notebook",
+          "--cache-path",
+          "/Users/m1/Library/Caches/org.swift.swiftpm",
+          "--jobs",
+          "1",
+          "--filter",
+          "SharedSourceCompositionTests"
+        ],
+        "exit": 0,
+        "expected_methods": [
+          "unavailableLocalRuntimeAdvertisesNoLocalCapabilitiesAndPerformsNoNetworkIO",
+          "sourceTransferUsesOriginalProviderWithExactEditionSelector",
+          "unchangedWordsFromAnotherEditionCannotSatisfyOldTransfer"
+        ],
+        "log": "/Users/m1/builds/pro02-torah-20261202/pinkha-shared-native-r2-shared-provider3.log",
+        "log_sha256": "cde7ab7f3763e6e0fcacb00f8fec72b6ec101c23477c3ddeda981878f4ee32c2",
+        "phase": "shared-provider3",
+        "pins": [
+          {
+            "identity": "zstd",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/facebook/zstd.git",
+            "state": {
+              "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+              "version": "1.5.7"
+            }
+          }
+        ],
+        "resolved_sha256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db",
+        "seconds": 25.43000275,
+        "started": "2026-12-02T06:00:54.353962+00:00"
+      },
+      "source": "d47d78591fe60d189393795c2fd68a3f281c73f8"
+    },
+    {
+      "job": "job_3f2385461b05",
+      "name": "original picker3",
+      "phase": {
+        "actual_passed": [
+          "oldProviderResultCannotResolveOrApplyAfterProviderSwitch",
+          "explicitLocalProviderPreservesItsOpaqueAddressAndPayload",
+          "providerSwitchRetiresAnAlreadySuspendedSearch"
+        ],
+        "command": [
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaTorahPresentation",
+          "--scratch-path",
+          "/Users/m1/builds/pro02-torah-20261202/.build-notebook",
+          "--cache-path",
+          "/Users/m1/Library/Caches/org.swift.swiftpm",
+          "--jobs",
+          "1",
+          "--filter",
+          "SharedProviderSelectionTests"
+        ],
+        "exit": 0,
+        "expected_methods": [
+          "explicitLocalProviderPreservesItsOpaqueAddressAndPayload",
+          "providerSwitchRetiresAnAlreadySuspendedSearch",
+          "oldProviderResultCannotResolveOrApplyAfterProviderSwitch"
+        ],
+        "log": "/Users/m1/builds/pro02-torah-20261202/pinkha-shared-native-r3-provider-picker3.log",
+        "log_sha256": "5111c454e67ea2ab37e9b90a48612f814e3435eed3cf188d243ec2e9d12b2c01",
+        "phase": "provider-picker3",
+        "pins": [
+          {
+            "identity": "zstd",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/facebook/zstd.git",
+            "state": {
+              "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+              "version": "1.5.7"
+            }
+          }
+        ],
+        "resolved_sha256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca",
+        "seconds": 5.927742666,
+        "started": "2026-12-02T06:12:29.464606+00:00"
+      },
+      "source": "aaade3aa0c28d722c91f4bd89739448de610c204"
+    },
+    {
+      "core_tree": "65c2ba136a1d3ee9f436b028231762f7601287ec",
+      "job": "job_189366894b3f",
+      "name": "original Core4",
+      "phase": {
+        "actual_passed": [
+          "testNativeContributionCannotLeakToNestedRequestOrOrdinaryReplay",
+          "testNativeContributionRejectsForeignReferencesAndOversizePayload",
+          "testNativeContributionUsesOriginalWorkPolicyAndActionBudget",
+          "testNativeWorkerHandoffWaitsAfterCancellationReturned"
+        ],
+        "command": [
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pro02-torah-20261202/MaktabahActions/Source/Otzaria/Actions",
+          "--scratch-path",
+          "/Users/m1/builds/pro02-torah-20261202/.build-maktabah-actions",
+          "--cache-path",
+          "/Users/m1/Library/Caches/org.swift.swiftpm",
+          "--jobs",
+          "1",
+          "-Xswiftc",
+          "-strict-concurrency=complete",
+          "--filter",
+          "ReadSectionActionTests/testNative"
+        ],
+        "exit": 0,
+        "log": "/Users/m1/builds/pro02-torah-20261202/original-core-native-r1-tests.log",
+        "log_sha256": "258dd7269f1a801536909f0e653fdc751cd140df865d6fb2d522912028425c3b",
+        "phase": "new-original-core4",
+        "seconds": 30.360382375,
+        "started": "2026-12-02T06:08:49.131769+00:00"
+      },
+      "source": "bbe843cb024a63a52e17bc23b2107bd9c373bcf3"
+    }
+  ],
+  "dependencyResolution": {
+    "actualRemote": {
+      "identity": "zstd",
+      "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+      "version": "1.5.7"
+    },
+    "declaredPresentationLock": {
+      "historicalKitRevision": "414e0d3e95d53509381d233a23fcdd28ef24167a",
+      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b",
+      "status": "Preserved and restored; NOT the actual dependency resolution used by successful phases"
+    },
+    "originalKitRevision": "968893c1eb902b7a78e227cb6df9aa26980f96f2",
+    "originalReaderRevision": "ea148d6551f5068b51070f07a0281affd05fdb92"
+  },
+  "evidenceFiles": [
+    {
+      "bytes": 11756,
+      "gitBlob": "094082078a7a6afa79a35288d327507a5c6ffc1a",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/MANIFEST.json",
+      "sha256": "98bfdab209d1a18c210c22301a524fef553b8eb687d2e8ebe40ff4b58134a334",
+      "snapshot": "raw/MANIFEST.json"
+    },
+    {
+      "bytes": 5113,
+      "gitBlob": "9c14f8c546dc1c4cc1b7031db68897d06f45929c",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/README.md",
+      "sha256": "18e652c37eca1e7d2f3a8219687fbeeaf9c3dde3cfd65e6a3e54f2695be77c2d",
+      "snapshot": "raw/README.md"
+    },
+    {
+      "bytes": 10088,
+      "gitBlob": "687895b7afda85104c3704c91f0cef6d51890f60",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/original-core-native-r1-input.json",
+      "sha256": "3a41d86b235d65edd8fe3e8a29f4673510a824eada2c5c1403351a7065b9360d",
+      "snapshot": "raw/original-core-native-r1-input.json"
+    },
+    {
+      "bytes": 2685,
+      "gitBlob": "d9ba576024cfaa033d55c12f3792193526da5df4",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/original-core-native-r1-launch.json",
+      "sha256": "41a96937998c24113b603575f472a20c750de23b8cb90df758cfcba0dd83815a",
+      "snapshot": "raw/original-core-native-r1-launch.json"
+    },
+    {
+      "bytes": 4064,
+      "gitBlob": "8290c7199f1027bfffd52b176177dd65b48b6eff",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/original-core-native-r1-result.json",
+      "sha256": "5c8674429cc38cb1580ba8744ff9335e56c18919ff151433a8d9a87068b96f97",
+      "snapshot": "raw/original-core-native-r1-result.json"
+    },
+    {
+      "bytes": 3289,
+      "gitBlob": "6a72a98bc02abee4ef1c0371064c1a07041f7ad2",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/original-core-native-r1-tests.log",
+      "sha256": "258dd7269f1a801536909f0e653fdc751cd140df865d6fb2d522912028425c3b",
+      "snapshot": "raw/original-core-native-r1-tests.log"
+    },
+    {
+      "bytes": 206,
+      "gitBlob": "75ef3628b78134f6bed3f8168603d18389623cda",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-native-source-r1.json",
+      "sha256": "79ffb6af79f80e47b8e5c532848f19df13b8d195070f9c91644f9aed2631931f",
+      "snapshot": "raw/pinkha-native-source-r1.json"
+    },
+    {
+      "bytes": 252,
+      "gitBlob": "52d253a4e11ff4e730d1fdad2a1303c07e3130fd",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-native-source-r2.json",
+      "sha256": "7c601653265b0218fe4a042ff14ac5c71ec7934132d2dae12c48ce2561474c14",
+      "snapshot": "raw/pinkha-native-source-r2.json"
+    },
+    {
+      "bytes": 164,
+      "gitBlob": "efd8a1244f476af82d06231bb8c7a7e7f07fed5b",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-native-source-r3.json",
+      "sha256": "d0637989783b76227b88412d795726a117ecd121563eebc6c026ccfed61771ea",
+      "snapshot": "raw/pinkha-native-source-r3.json"
+    },
+    {
+      "bytes": 379,
+      "gitBlob": "14eb0421ce195d1bbb5d7bfd624b9fa4f955b980",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r1-declared-presentation-Package.resolved",
+      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b",
+      "snapshot": "raw/pinkha-shared-native-r1-declared-presentation-Package.resolved"
+    },
+    {
+      "bytes": 379,
+      "gitBlob": "14eb0421ce195d1bbb5d7bfd624b9fa4f955b980",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r1-final-local-Package.resolved",
+      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b",
+      "snapshot": "raw/pinkha-shared-native-r1-final-local-Package.resolved"
+    },
+    {
+      "bytes": 69560,
+      "gitBlob": "48e6f3e6624d7debf9896ed1e40ed79767c880bc",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r1-input.json",
+      "sha256": "dadd82d4896d20a71b6feb5b5a4c8b846e20dddffcf639c7273e90d6c680e387",
+      "snapshot": "raw/pinkha-shared-native-r1-input.json"
+    },
+    {
+      "bytes": 3278,
+      "gitBlob": "bd64bf8901537340b804cce2ddc48e7803d21663",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r1-launch.json",
+      "sha256": "2fd1b4dc5fed9fc1975d7c90c0c85b716482025d6852c2826204560566f513de",
+      "snapshot": "raw/pinkha-shared-native-r1-launch.json"
+    },
+    {
+      "bytes": 4992,
+      "gitBlob": "f52bd0290b6e57448c83c872db947a79f37deb6a",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r1-result.json",
+      "sha256": "310e9520a3df1b9a515d1d59420488895f96fec2de1c8996d667ef0f9da47d42",
+      "snapshot": "raw/pinkha-shared-native-r1-result.json"
+    },
+    {
+      "bytes": 378,
+      "gitBlob": "3172b129320ff767750f6bb983a296e96edd7baa",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r1-shared-provider3-Package.resolved",
+      "sha256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db",
+      "snapshot": "raw/pinkha-shared-native-r1-shared-provider3-Package.resolved"
+    },
+    {
+      "bytes": 16518,
+      "gitBlob": "ff49a385a4a0cdb586e1524c272a870a4d87834e",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r1-shared-provider3.log",
+      "sha256": "edec1edbb9b98e17e88b4cd8cf748c0f9139a121b80acf276de60693073d2e74",
+      "snapshot": "raw/pinkha-shared-native-r1-shared-provider3.log"
+    },
+    {
+      "bytes": 379,
+      "gitBlob": "14eb0421ce195d1bbb5d7bfd624b9fa4f955b980",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-declared-presentation-Package.resolved",
+      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b",
+      "snapshot": "raw/pinkha-shared-native-r2-declared-presentation-Package.resolved"
+    },
+    {
+      "bytes": 378,
+      "gitBlob": "b0147742a30874c4c4416490cfa07c4aa7f88285",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-final-local-Package.resolved",
+      "sha256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca",
+      "snapshot": "raw/pinkha-shared-native-r2-final-local-Package.resolved"
+    },
+    {
+      "bytes": 69560,
+      "gitBlob": "e63d565e39dc6ace4fdceddc08f99cbed22a7a1b",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-input.json",
+      "sha256": "871ea643f44f64903f84929e6cf429c22cee0a1e87739a445211eb30dbdfac5f",
+      "snapshot": "raw/pinkha-shared-native-r2-input.json"
+    },
+    {
+      "bytes": 5344,
+      "gitBlob": "c7fc153d782e8e85d4d2de3ed7289ac8e9459c5e",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-launch.json",
+      "sha256": "a42585b2b14ebe0dd98abcd99821374023c7797153d77e2902ad8e1c84dc60ed",
+      "snapshot": "raw/pinkha-shared-native-r2-launch.json"
+    },
+    {
+      "bytes": 378,
+      "gitBlob": "b0147742a30874c4c4416490cfa07c4aa7f88285",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-provider-picker3-Package.resolved",
+      "sha256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca",
+      "snapshot": "raw/pinkha-shared-native-r2-provider-picker3-Package.resolved"
+    },
+    {
+      "bytes": 12429,
+      "gitBlob": "5764aa818aca7efefa5d477ec1dbb1c40312caec",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-provider-picker3.log",
+      "sha256": "49fd5cdb78f5ea88eff84b1c7381bb343abb9cdc8077f90b3c724ba0843fdcb9",
+      "snapshot": "raw/pinkha-shared-native-r2-provider-picker3.log"
+    },
+    {
+      "bytes": 7046,
+      "gitBlob": "5a8f0af4f4d181893c0a8258fdc4f6cc4a5988ce",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-result.json",
+      "sha256": "813f2a048e5915f2c47393b08cffccc5c4d6895b69c5a833a3e4ebc1ef100aec",
+      "snapshot": "raw/pinkha-shared-native-r2-result.json"
+    },
+    {
+      "bytes": 378,
+      "gitBlob": "3172b129320ff767750f6bb983a296e96edd7baa",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-shared-provider3-Package.resolved",
+      "sha256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db",
+      "snapshot": "raw/pinkha-shared-native-r2-shared-provider3-Package.resolved"
+    },
+    {
+      "bytes": 5927,
+      "gitBlob": "714b5ae4705466341aae2a632d393fcad7bbb707",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-shared-provider3.log",
+      "sha256": "cde7ab7f3763e6e0fcacb00f8fec72b6ec101c23477c3ddeda981878f4ee32c2",
+      "snapshot": "raw/pinkha-shared-native-r2-shared-provider3.log"
+    },
+    {
+      "bytes": 379,
+      "gitBlob": "14eb0421ce195d1bbb5d7bfd624b9fa4f955b980",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-declared-presentation-Package.resolved",
+      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b",
+      "snapshot": "raw/pinkha-shared-native-r3-declared-presentation-Package.resolved"
+    },
+    {
+      "bytes": 378,
+      "gitBlob": "b0147742a30874c4c4416490cfa07c4aa7f88285",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-final-local-Package.resolved",
+      "sha256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca",
+      "snapshot": "raw/pinkha-shared-native-r3-final-local-Package.resolved"
+    },
+    {
+      "bytes": 69560,
+      "gitBlob": "0d1ee4068a3df7d93f369f85b5c31600c0d9e12f",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-input.json",
+      "sha256": "eae10d8a8a574c8666f5612b7e135247f0797be2b5ce9bd9dc3692010834985b",
+      "snapshot": "raw/pinkha-shared-native-r3-input.json"
+    },
+    {
+      "bytes": 3861,
+      "gitBlob": "0ca9c0add22b5c105ebb400f4cd38ab827873383",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-launch.json",
+      "sha256": "5e4efc7fc1d77d3a50d0d4a015cc1dcc2a43b19c1a54c5cb2183477ff9586107",
+      "snapshot": "raw/pinkha-shared-native-r3-launch.json"
+    },
+    {
+      "bytes": 378,
+      "gitBlob": "b0147742a30874c4c4416490cfa07c4aa7f88285",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-provider-picker3-Package.resolved",
+      "sha256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca",
+      "snapshot": "raw/pinkha-shared-native-r3-provider-picker3-Package.resolved"
+    },
+    {
+      "bytes": 1374,
+      "gitBlob": "8c85b3677be8ea9c408f5cddf6f130850253b2fd",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-provider-picker3.log",
+      "sha256": "5111c454e67ea2ab37e9b90a48612f814e3435eed3cf188d243ec2e9d12b2c01",
+      "snapshot": "raw/pinkha-shared-native-r3-provider-picker3.log"
+    },
+    {
+      "bytes": 5757,
+      "gitBlob": "24997d2f087ab955c3e6e8a9d38bfabaf4cd8a16",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-result.json",
+      "sha256": "fd61f7834031fa292e47e68190d71f8757c25ada3c8ea35cef0fa0a688f1dcb2",
+      "snapshot": "raw/pinkha-shared-native-r3-result.json"
+    },
+    {
+      "bytes": 6158,
+      "gitBlob": "2b69fe45b59cd61158e666fef36134a5397fdd8b",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/run-original-core-native-r1.py",
+      "sha256": "773e3fb2e96d7c524e407167d301ab5fa25f59608184540aa4f984948e4ffae0",
+      "snapshot": "raw/run-original-core-native-r1.py"
+    },
+    {
+      "bytes": 8888,
+      "gitBlob": "dc8b100542b0a56ec27aa44a36a17345277e3a5d",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/run-pinkha-shared-native-r1.py",
+      "sha256": "b0d0d1b0fe98bd1a85cd026dcad36bb4d742064c750cbd62bc41b4bc02e5af28",
+      "snapshot": "raw/run-pinkha-shared-native-r1.py"
+    },
+    {
+      "bytes": 9237,
+      "gitBlob": "e5e7307172a217f6e0c08c0b875cb6502f89c997",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/run-pinkha-shared-native-r2.py",
+      "sha256": "fdb1f69b48ba57fcedf4502d2db559b70d1d5800015b83bb4643a4c0e3808e1b",
+      "snapshot": "raw/run-pinkha-shared-native-r2.py"
+    },
+    {
+      "bytes": 9341,
+      "gitBlob": "196e5b1c3769aa1aecbbfa64eb28f73e9927b3ec",
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/run-pinkha-shared-native-r3.py",
+      "sha256": "8a1858047d0a56e99ea34a92c44bbeb4ef4aada2dcd88f1317b68427cddd9eb0",
+      "snapshot": "raw/run-pinkha-shared-native-r3.py"
+    }
+  ],
+  "evidencePath": "docs/unified-ai-torah-20261202/native-consumer6-core4/",
+  "failedAttempts": [
+    "R1 provider compilation failed before affected test execution: ambiguous TorahProviderRegistry. Immutable diff only four fixture type/initializer qualifications; assertions and production unchanged.",
+    "R2 provider phase PASS3, subsequent picker compilation failed before picker execution: missing original notesService fixture. Overall R2 remains exit1.",
+    "R3 only picker3; no provider rerun. Immutable change only injects existing-protocol notes fixture whose every unexpected call records failure and throws."
+  ],
+  "inputComposition": {
+    "betweenR2R3OnlyChangedInput": "Anytype/Modules/PinkhaTorahPresentation/Tests/PinkhaTorahPresentationTests/SharedProviderSelectionTests.swift",
+    "consumer": {
+      "Anytype": 147,
+      "Maktabah": 278,
+      "TorahInspectorKit": 44,
+      "total": 469
+    },
+    "core": 63,
+    "excludedResolvedLocks": "Package.resolved explicitly excluded from 469 source-input map, preserved separately as declared and actual per-phase locks."
+  },
+  "limits": [
+    "No new native job was run by this audit.",
+    "No XML receipt exists or is claimed; consumer raw Swift Testing PASS lines and original Core XCTest output are the terminal evidence.",
+    "Constructed component/source/lifetime fixtures do not establish live network, installed DB/index pair, actual native index engine, full editor/app integration, atomic quote receipts, deployed OAuth, signed App Groups, shared conversation identity/history, physical device or distribution.",
+    "Notebook lifecycle4 and original HostAdapter/application gates remain separate; no credit is inferred for them."
+  ],
+  "localRevision": "ab8ba116ce085a09f1000c5a02112474263b0674",
+  "locksAndBounds": {
+    "consumerUsesBothLocks": "Pinkha workspace lock plus prior original Notebook scratch workspace lock, taken with nonblocking exclusive flock before compilation.",
+    "coreStrictConcurrencyComplete": true,
+    "coreUsesOwnWorkspaceLock": true,
+    "exclusiveOwnedActiveMarkers": true,
+    "otherNativeProcessesAtAdmission": [],
+    "priorNotebookPlanEvidence": {
+      "commit": "ab8ba116ce085a09f1000c5a02112474263b0674",
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/notebook-native-r2-result.json",
+      "readScope": "plan.workspace_lock_key only; earlier cohort was not re-counted",
+      "sha256": "782faebaec418709c0c82de97ba2d7632f1ee7206f9585b8eacc8436e646d395"
+    },
+    "priorNotebookWorkspaceLockKey": "459e4a2b5208ab559d7c5a33.workspace.lock",
+    "recordedSwiftJobs": 1,
+    "terminalOwnMarkerRemoved": true
+  },
+  "logs": [
+    {
+      "bytes": 5927,
+      "lineCount": 88,
+      "path": "pinkha-shared-native-r2-shared-provider3.log",
+      "rawLines": [
+        {
+          "line": 76,
+          "text": "Build complete! (23,60 secs)"
+        },
+        {
+          "line": 77,
+          "text": "◇ Test run started."
+        },
+        {
+          "line": 84,
+          "text": "✔ Test unavailableLocalRuntimeAdvertisesNoLocalCapabilitiesAndPerformsNoNetworkIO() passed after 0.001 seconds."
+        },
+        {
+          "line": 85,
+          "text": "✔ Test unchangedWordsFromAnotherEditionCannotSatisfyOldTransfer() passed after 0.008 seconds."
+        },
+        {
+          "line": 86,
+          "text": "✔ Test sourceTransferUsesOriginalProviderWithExactEditionSelector() passed after 0.008 seconds."
+        },
+        {
+          "line": 87,
+          "text": "✔ Suite \"Original shared source composition\" passed after 0.008 seconds."
+        },
+        {
+          "line": 88,
+          "text": "✔ Test run with 3 tests in 1 suite passed after 0.008 seconds."
+        }
+      ],
+      "sha256": "cde7ab7f3763e6e0fcacb00f8fec72b6ec101c23477c3ddeda981878f4ee32c2"
+    },
+    {
+      "bytes": 1374,
+      "lineCount": 25,
+      "path": "pinkha-shared-native-r3-provider-picker3.log",
+      "rawLines": [
+        {
+          "line": 13,
+          "text": "Build complete! (4,42 secs)"
+        },
+        {
+          "line": 14,
+          "text": "◇ Test run started."
+        },
+        {
+          "line": 21,
+          "text": "✔ Test oldProviderResultCannotResolveOrApplyAfterProviderSwitch() passed after 0.001 seconds."
+        },
+        {
+          "line": 22,
+          "text": "✔ Test explicitLocalProviderPreservesItsOpaqueAddressAndPayload() passed after 0.001 seconds."
+        },
+        {
+          "line": 23,
+          "text": "✔ Test providerSwitchRetiresAnAlreadySuspendedSearch() passed after 0.001 seconds."
+        },
+        {
+          "line": 24,
+          "text": "✔ Suite \"Original provider routing and picker lifetime\" passed after 0.001 seconds."
+        },
+        {
+          "line": 25,
+          "text": "✔ Test run with 3 tests in 1 suite passed after 0.001 seconds."
+        }
+      ],
+      "sha256": "5111c454e67ea2ab37e9b90a48612f814e3435eed3cf188d243ec2e9d12b2c01"
+    },
+    {
+      "bytes": 3289,
+      "lineCount": 75,
+      "path": "original-core-native-r1-tests.log",
+      "rawLines": [
+        {
+          "line": 58,
+          "text": "Build complete! (28,26 secs)"
+        },
+        {
+          "line": 59,
+          "text": "Test Suite 'Selected tests' started at 2026-12-02 07:09:19.098."
+        },
+        {
+          "line": 60,
+          "text": "Test Suite 'OtzariaActionCoreTests.xctest' started at 2026-12-02 07:09:19.098."
+        },
+        {
+          "line": 61,
+          "text": "Test Suite 'ReadSectionActionTests' started at 2026-12-02 07:09:19.098."
+        },
+        {
+          "line": 62,
+          "text": "Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeContributionCannotLeakToNestedRequestOrOrdinaryReplay]' started."
+        },
+        {
+          "line": 63,
+          "text": "Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeContributionCannotLeakToNestedRequestOrOrdinaryReplay]' passed (0.022 seconds)."
+        },
+        {
+          "line": 64,
+          "text": "Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeContributionRejectsForeignReferencesAndOversizePayload]' started."
+        },
+        {
+          "line": 65,
+          "text": "Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeContributionRejectsForeignReferencesAndOversizePayload]' passed (0.016 seconds)."
+        },
+        {
+          "line": 66,
+          "text": "Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeContributionUsesOriginalWorkPolicyAndActionBudget]' started."
+        },
+        {
+          "line": 67,
+          "text": "Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeContributionUsesOriginalWorkPolicyAndActionBudget]' passed (0.016 seconds)."
+        },
+        {
+          "line": 68,
+          "text": "Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeWorkerHandoffWaitsAfterCancellationReturned]' started."
+        },
+        {
+          "line": 69,
+          "text": "Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeWorkerHandoffWaitsAfterCancellationReturned]' passed (0.214 seconds)."
+        },
+        {
+          "line": 70,
+          "text": "Test Suite 'ReadSectionActionTests' passed at 2026-12-02 07:09:19.367."
+        },
+        {
+          "line": 71,
+          "text": "\t Executed 4 tests, with 0 failures (0 unexpected) in 0.268 (0.269) seconds"
+        },
+        {
+          "line": 72,
+          "text": "Test Suite 'OtzariaActionCoreTests.xctest' passed at 2026-12-02 07:09:19.368."
+        },
+        {
+          "line": 73,
+          "text": "\t Executed 4 tests, with 0 failures (0 unexpected) in 0.268 (0.269) seconds"
+        },
+        {
+          "line": 74,
+          "text": "Test Suite 'Selected tests' passed at 2026-12-02 07:09:19.368."
+        },
+        {
+          "line": 75,
+          "text": "\t Executed 4 tests, with 0 failures (0 unexpected) in 0.268 (0.270) seconds"
+        }
+      ],
+      "sha256": "258dd7269f1a801536909f0e653fdc751cd140df865d6fb2d522912028425c3b"
+    },
+    {
+      "bytes": 16518,
+      "lineCount": 84,
+      "path": "pinkha-shared-native-r1-shared-provider3.log",
+      "rawLines": [
+        {
+          "line": 59,
+          "text": "error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/m1/builds/pro02-torah-20261202/Anytype/Modules"
+        },
+        {
+          "line": 61,
+          "text": "/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahInspectorRepositoryBridgeTests.swift:208:76: \u001b[1;31merror: \u001b[1;39m'TorahProviderRegistry' is ambiguous for type lookup in this context\u001b[0;0m"
+        },
+        {
+          "line": 65,
+          "text": "    \u001b[0;36m|\u001b[0;0m                                                                            `- \u001b[1;31merror: \u001b[1;39m'TorahProviderRegistry' is ambiguous for type lookup in this context\u001b[0;0m"
+        },
+        {
+          "line": 83,
+          "text": "error: Build failed"
+        },
+        {
+          "line": 84,
+          "text": "error: fatalError"
+        }
+      ],
+      "sha256": "edec1edbb9b98e17e88b4cd8cf748c0f9139a121b80acf276de60693073d2e74"
+    },
+    {
+      "bytes": 12429,
+      "lineCount": 57,
+      "path": "pinkha-shared-native-r2-provider-picker3.log",
+      "rawLines": [
+        {
+          "line": 39,
+          "text": "error: SwiftCompile normal arm64 /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaTorahPresentation/Tests/PinkhaTorahPresentationTests/SharedProviderSelectionTests.swift failed with a nonzero exit code. Command line:     cd /Users/m1/builds/pro02-torah-20261202/Anytype/Modules"
+        },
+        {
+          "line": 41,
+          "text": "/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaTorahPresentation/Tests/PinkhaTorahPresentationTests/SharedProviderSelectionTests.swift:68:110: \u001b[1;31merror: \u001b[1;39mmissing argument for parameter 'notesService' in call\u001b[0;0m"
+        },
+        {
+          "line": 45,
+          "text": "    \u001b[0;36m|\u001b[0;0m                                                                                                              `- \u001b[1;31merror: \u001b[1;39mmissing argument for parameter 'notesService' in call\u001b[0;0m"
+        },
+        {
+          "line": 56,
+          "text": "error: Build failed"
+        },
+        {
+          "line": 57,
+          "text": "error: fatalError"
+        }
+      ],
+      "sha256": "49fd5cdb78f5ea88eff84b1c7381bb343abb9cdc8077f90b3c724ba0843fdcb9"
+    }
+  ],
+  "publicRevision": "56ec270b8c51bf6092dfbfa9d8fdff96d25eb7e9",
+  "publicTree": "ffdb491a4e7c3226fee4d66c1d35b703281b0262",
+  "rawArtifacts": {
+    "manifestSHA256": "98bfdab209d1a18c210c22301a524fef553b8eb687d2e8ebe40ff4b58134a334",
+    "mismatches": [],
+    "verifiedCount": 34
+  },
+  "repositoryPath": "/mnt/development/projects/worktrees/torah-pro02-inspector-20261202",
+  "results": [
+    {
+      "changedInputs": [],
+      "exit": 1,
+      "markerRemoved": true,
+      "path": "pinkha-shared-native-r1-result.json",
+      "phases": [
+        {
+          "command": [
+            "swift",
+            "test",
+            "--package-path",
+            "/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit",
+            "--scratch-path",
+            "/Users/m1/builds/pro02-torah-20261202/.build-notebook",
+            "--cache-path",
+            "/Users/m1/Library/Caches/org.swift.swiftpm",
+            "--jobs",
+            "1",
+            "--filter",
+            "SharedSourceCompositionTests"
+          ],
+          "exit": 1,
+          "logSHA256": "edec1edbb9b98e17e88b4cd8cf748c0f9139a121b80acf276de60693073d2e74",
+          "name": "shared-provider3",
+          "passed": [],
+          "pins": [
+            {
+              "identity": "zstd",
+              "kind": "remoteSourceControl",
+              "location": "https://github.com/facebook/zstd.git",
+              "state": {
+                "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+                "version": "1.5.7"
+              }
+            }
+          ],
+          "resolvedSHA256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db",
+          "seconds": 23.29412275
+        }
+      ],
+      "source": "670942961c365c78770e8e66647d85ba8139cafe",
+      "sourceInputCount": 469,
+      "sourceInputsUnchanged": true,
+      "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "tree": "6947be0ff2018ddb3a52f9c994f59c8c0d362b3d",
+      "workspaceLockKey": "d007e8a67e0749648cbc1afa.workspace.lock"
+    },
+    {
+      "changedInputs": [],
+      "exit": 1,
+      "markerRemoved": true,
+      "path": "pinkha-shared-native-r2-result.json",
+      "phases": [
+        {
+          "command": [
+            "swift",
+            "test",
+            "--package-path",
+            "/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit",
+            "--scratch-path",
+            "/Users/m1/builds/pro02-torah-20261202/.build-notebook",
+            "--cache-path",
+            "/Users/m1/Library/Caches/org.swift.swiftpm",
+            "--jobs",
+            "1",
+            "--filter",
+            "SharedSourceCompositionTests"
+          ],
+          "exit": 0,
+          "logSHA256": "cde7ab7f3763e6e0fcacb00f8fec72b6ec101c23477c3ddeda981878f4ee32c2",
+          "name": "shared-provider3",
+          "passed": [
+            "unavailableLocalRuntimeAdvertisesNoLocalCapabilitiesAndPerformsNoNetworkIO",
+            "unchangedWordsFromAnotherEditionCannotSatisfyOldTransfer",
+            "sourceTransferUsesOriginalProviderWithExactEditionSelector"
+          ],
+          "pins": [
+            {
+              "identity": "zstd",
+              "kind": "remoteSourceControl",
+              "location": "https://github.com/facebook/zstd.git",
+              "state": {
+                "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+                "version": "1.5.7"
+              }
+            }
+          ],
+          "resolvedSHA256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db",
+          "seconds": 25.43000275
+        },
+        {
+          "command": [
+            "swift",
+            "test",
+            "--package-path",
+            "/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaTorahPresentation",
+            "--scratch-path",
+            "/Users/m1/builds/pro02-torah-20261202/.build-notebook",
+            "--cache-path",
+            "/Users/m1/Library/Caches/org.swift.swiftpm",
+            "--jobs",
+            "1",
+            "--filter",
+            "SharedProviderSelectionTests"
+          ],
+          "exit": 1,
+          "logSHA256": "49fd5cdb78f5ea88eff84b1c7381bb343abb9cdc8077f90b3c724ba0843fdcb9",
+          "name": "provider-picker3",
+          "passed": [],
+          "pins": [
+            {
+              "identity": "zstd",
+              "kind": "remoteSourceControl",
+              "location": "https://github.com/facebook/zstd.git",
+              "state": {
+                "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+                "version": "1.5.7"
+              }
+            }
+          ],
+          "resolvedSHA256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca",
+          "seconds": 25.416078332999998
+        }
+      ],
+      "source": "d47d78591fe60d189393795c2fd68a3f281c73f8",
+      "sourceInputCount": 469,
+      "sourceInputsUnchanged": true,
+      "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "tree": "b3fc855073014b01427c09ebf4da8d3935dcd59d",
+      "workspaceLockKey": "d007e8a67e0749648cbc1afa.workspace.lock"
+    },
+    {
+      "changedInputs": [],
+      "exit": 0,
+      "markerRemoved": true,
+      "path": "pinkha-shared-native-r3-result.json",
+      "phases": [
+        {
+          "command": [
+            "swift",
+            "test",
+            "--package-path",
+            "/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaTorahPresentation",
+            "--scratch-path",
+            "/Users/m1/builds/pro02-torah-20261202/.build-notebook",
+            "--cache-path",
+            "/Users/m1/Library/Caches/org.swift.swiftpm",
+            "--jobs",
+            "1",
+            "--filter",
+            "SharedProviderSelectionTests"
+          ],
+          "exit": 0,
+          "logSHA256": "5111c454e67ea2ab37e9b90a48612f814e3435eed3cf188d243ec2e9d12b2c01",
+          "name": "provider-picker3",
+          "passed": [
+            "oldProviderResultCannotResolveOrApplyAfterProviderSwitch",
+            "explicitLocalProviderPreservesItsOpaqueAddressAndPayload",
+            "providerSwitchRetiresAnAlreadySuspendedSearch"
+          ],
+          "pins": [
+            {
+              "identity": "zstd",
+              "kind": "remoteSourceControl",
+              "location": "https://github.com/facebook/zstd.git",
+              "state": {
+                "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+                "version": "1.5.7"
+              }
+            }
+          ],
+          "resolvedSHA256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca",
+          "seconds": 5.927742666
+        }
+      ],
+      "source": "aaade3aa0c28d722c91f4bd89739448de610c204",
+      "sourceInputCount": 469,
+      "sourceInputsUnchanged": true,
+      "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "tree": "6944003f5e71a5e2cf0b592bef2629e553133366",
+      "workspaceLockKey": "d007e8a67e0749648cbc1afa.workspace.lock"
+    },
+    {
+      "changedInputs": [],
+      "exit": 0,
+      "markerRemoved": true,
+      "path": "original-core-native-r1-result.json",
+      "phases": [
+        {
+          "command": [
+            "swift",
+            "test",
+            "--package-path",
+            "/Users/m1/builds/pro02-torah-20261202/MaktabahActions/Source/Otzaria/Actions",
+            "--scratch-path",
+            "/Users/m1/builds/pro02-torah-20261202/.build-maktabah-actions",
+            "--cache-path",
+            "/Users/m1/Library/Caches/org.swift.swiftpm",
+            "--jobs",
+            "1",
+            "-Xswiftc",
+            "-strict-concurrency=complete",
+            "--filter",
+            "ReadSectionActionTests/testNative"
+          ],
+          "exit": 0,
+          "logSHA256": "258dd7269f1a801536909f0e653fdc751cd140df865d6fb2d522912028425c3b",
+          "name": "new-original-core4",
+          "passed": [
+            "testNativeContributionCannotLeakToNestedRequestOrOrdinaryReplay",
+            "testNativeContributionRejectsForeignReferencesAndOversizePayload",
+            "testNativeContributionUsesOriginalWorkPolicyAndActionBudget",
+            "testNativeWorkerHandoffWaitsAfterCancellationReturned"
+          ],
+          "seconds": 30.360382375
+        }
+      ],
+      "source": "bbe843cb024a63a52e17bc23b2107bd9c373bcf3",
+      "sourceInputCount": 63,
+      "sourceInputsUnchanged": true,
+      "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "tree": "769e25749a417f1939ed03a952382dd316982bfa",
+      "workspaceLockKey": "29611097684483c00aaff186.workspace.lock"
+    }
+  ],
+  "schema": "hanlin.pro02.incremental-last10-intake/1",
+  "scope": "Only new provider3 R2 + picker3 R3 + ActionsCore4 R1. Prior71 and bridge8 remain previously intaken; no re-count or rerun in this audit.",
+  "sourceJoin": {
+    "bytes": 616308,
+    "cohorts": [
+      {
+        "count": 469,
+        "inputManifest": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-input.json",
+        "inputManifestSHA256": "871ea643f44f64903f84929e6cf429c22cee0a1e87739a445211eb30dbdfac5f",
+        "matches": 469,
+        "mismatches": [],
+        "pins": {
+          "Anytype": "d47d78591fe60d189393795c2fd68a3f281c73f8",
+          "Maktabah": "ea148d6551f5068b51070f07a0281affd05fdb92",
+          "TorahInspectorKit": "968893c1eb902b7a78e227cb6df9aa26980f96f2"
+        },
+        "trees": {
+          "Anytype": "b3fc855073014b01427c09ebf4da8d3935dcd59d",
+          "Maktabah": "c38efeea4a02fe4e4777d3f5e9b6e869b872a0ec",
+          "TorahInspectorKit": "649b42380c5f6b8eca50281c8267f09aa911f33a"
+        }
+      },
+      {
+        "count": 469,
+        "inputManifest": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-input.json",
+        "inputManifestSHA256": "eae10d8a8a574c8666f5612b7e135247f0797be2b5ce9bd9dc3692010834985b",
+        "matches": 469,
+        "mismatches": [],
+        "pins": {
+          "Anytype": "aaade3aa0c28d722c91f4bd89739448de610c204",
+          "Maktabah": "ea148d6551f5068b51070f07a0281affd05fdb92",
+          "TorahInspectorKit": "968893c1eb902b7a78e227cb6df9aa26980f96f2"
+        },
+        "trees": {
+          "Anytype": "6944003f5e71a5e2cf0b592bef2629e553133366",
+          "Maktabah": "c38efeea4a02fe4e4777d3f5e9b6e869b872a0ec",
+          "TorahInspectorKit": "649b42380c5f6b8eca50281c8267f09aa911f33a"
+        }
+      },
+      {
+        "count": 63,
+        "inputManifest": "docs/unified-ai-torah-20261202/native-consumer6-core4/original-core-native-r1-input.json",
+        "inputManifestSHA256": "3a41d86b235d65edd8fe3e8a29f4673510a824eada2c5c1403351a7065b9360d",
+        "matches": 63,
+        "mismatches": [],
+        "pins": {
+          "Maktabah": "bbe843cb024a63a52e17bc23b2107bd9c373bcf3"
+        },
+        "trees": {
+          "Maktabah": "769e25749a417f1939ed03a952382dd316982bfa"
+        }
+      }
+    ],
+    "coreTree": "65c2ba136a1d3ee9f436b028231762f7601287ec",
+    "fixtureDiffs": [
+      {
+        "after": "d47d78591fe60d189393795c2fd68a3f281c73f8",
+        "before": "670942961c365c78770e8e66647d85ba8139cafe",
+        "changedPaths": "M\tModules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahInspectorRepositoryBridgeTests.swift\n",
+        "focusedDiff": "diff --git a/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahInspectorRepositoryBridgeTests.swift b/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahInspectorRepositoryBridgeTests.swift\nindex 0a916113fb..aa2d730628 100644\n--- a/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahInspectorRepositoryBridgeTests.swift\n+++ b/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahInspectorRepositoryBridgeTests.swift\n@@ -103,7 +103,7 @@ struct TorahInspectorRepositoryBridgeTests {\n     func registryValidation() throws {\n         let provider = BridgeFixtureProvider(recorder: BridgeFetchRecorder())\n         #expect(throws: TorahProviderRegistryConfigurationError.defaultProviderNotRegistered(\"missing\")) {\n-            _ = try TorahProviderRegistry(\n+            _ = try PinkhaKit.TorahProviderRegistry(\n                 referenceProviders: [provider],\n                 topicProviders: [],\n                 lexicalProviders: [],\n@@ -111,7 +111,7 @@ struct TorahInspectorRepositoryBridgeTests {\n             )\n         }\n         #expect(throws: TorahProviderRegistryConfigurationError.duplicateProviderID(provider.providerID)) {\n-            _ = try TorahProviderRegistry(\n+            _ = try PinkhaKit.TorahProviderRegistry(\n                 referenceProviders: [provider, provider],\n                 topicProviders: [],\n                 lexicalProviders: [],\n@@ -205,8 +205,8 @@ struct TorahInspectorRepositoryBridgeTests {\n         }\n     }\n \n-    private func makeRegistry(_ provider: BridgeFixtureProvider) throws -> TorahProviderRegistry {\n-        try TorahProviderRegistry(\n+    private func makeRegistry(_ provider: BridgeFixtureProvider) throws -> PinkhaKit.TorahProviderRegistry {\n+        try PinkhaKit.TorahProviderRegistry(\n             referenceProviders: [provider],\n             topicProviders: [provider],\n             lexicalProviders: [provider],\n"
+      },
+      {
+        "after": "aaade3aa0c28d722c91f4bd89739448de610c204",
+        "before": "d47d78591fe60d189393795c2fd68a3f281c73f8",
+        "changedPaths": "M\tModules/PinkhaTorahPresentation/Tests/PinkhaTorahPresentationTests/SharedProviderSelectionTests.swift\n",
+        "focusedDiff": "diff --git a/Modules/PinkhaTorahPresentation/Tests/PinkhaTorahPresentationTests/SharedProviderSelectionTests.swift b/Modules/PinkhaTorahPresentation/Tests/PinkhaTorahPresentationTests/SharedProviderSelectionTests.swift\nindex 313f17e9b6..909f79efd9 100644\n--- a/Modules/PinkhaTorahPresentation/Tests/PinkhaTorahPresentationTests/SharedProviderSelectionTests.swift\n+++ b/Modules/PinkhaTorahPresentation/Tests/PinkhaTorahPresentationTests/SharedProviderSelectionTests.swift\n@@ -65,7 +65,8 @@ struct SharedProviderSelectionTests {\n         let registry = try PinkhaKit.TorahProviderRegistry(referenceProviders: [online, local],\n             topicProviders: [], lexicalProviders: [], defaultProviderID: \"sefaria\")\n         return TorahEditorSession(spaceId: \"space\", objectId: \"document\",\n-            workspace: AnytypeTorahWorkspace(registry: registry), associations: SelectionUnusedAssociations())\n+            workspace: AnytypeTorahWorkspace(registry: registry), associations: SelectionUnusedAssociations(),\n+            notesService: SelectionUnusedNotes())\n     }\n }\n \n@@ -122,4 +123,35 @@ private actor SelectionUnusedAssociations: TorahAssociationSnapshotRepository {\n                            authorize: @escaping TorahAssociationWriteAuthorization) async throws { throw CancellationError() }\n     func removeAssociation(associationId: String, target: TorahAssociationTarget, spaceId: String) async throws { throw CancellationError() }\n }\n+/// Required original editor dependency; source-routing tests must never invoke\n+/// note persistence or pretend that a fixture grants a native note capability.\n+@MainActor\n+private final class SelectionUnusedNotes: TorahEditorNotesService {\n+    private func unexpected() throws -> Never {\n+        Issue.record(\"Provider routing unexpectedly invoked the note service\")\n+        throw CancellationError()\n+    }\n+    func notes(for selection: TorahInspectorSelection) async throws -> [TorahInspectorNote] {\n+        try unexpected()\n+    }\n+    func relatedDocuments(for selection: TorahInspectorSelection) async throws -> TorahRelatedDocumentsSnapshot {\n+        try unexpected()\n+    }\n+    func createNote(for selection: TorahInspectorSelection,\n+                    authorize: @escaping TorahAssociationWriteAuthorization) async throws -> T5NoteCreationOutcome {\n+        try unexpected()\n+    }\n+    func noteObjectId(noteId: String, for selection: TorahInspectorSelection) async throws -> String? {\n+        try unexpected()\n+    }\n+    func unlink(noteId: String, for selection: TorahInspectorSelection,\n+                authorize: @escaping TorahAssociationWriteAuthorization) async throws {\n+        try unexpected()\n+    }\n+    func unlink(document: TorahRelatedDocument, for selection: TorahInspectorSelection,\n+                authorize: @escaping TorahAssociationWriteAuthorization) async throws {\n+        try unexpected()\n+    }\n+}\n+\n #endif\n"
+      }
+    ],
+    "path": "/mnt/development/projects/evidence/hanlin-shared-executor-reconcile-20261202/requirements/P2-LAST10-SOURCE-JOIN.json",
+    "sha256": "e5a8e3a6f4d385ea23982ee834eb565c3d34b8c642f10545f4b5460ff5ebe99c"
+  },
+  "status": "VERIFIED_RECORDED_NATIVE_PASS_FOR_10_NEW_METHODS_ONLY",
+  "tree": "ffdb491a4e7c3226fee4d66c1d35b703281b0262"
+}

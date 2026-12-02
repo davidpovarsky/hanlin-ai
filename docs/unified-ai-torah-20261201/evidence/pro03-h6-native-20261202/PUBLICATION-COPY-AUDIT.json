@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "state": "EXACT_RUNTIME_AND_ARCHIVE_COPIES_VERIFIED",
+  "copiedFiles": 102,
+  "copiedBytes": 2411279,
+  "archives": [
+    {
+      "path": "failed-7a-run03/closed-packet/h6-terminal-run03-7a3fe96d773d.tar.gz",
+      "sha256": "8c2e65f034aabb82493d9171705dd26f1debb0049b63c6bb0cd3ae0a34a1e738",
+      "bytes": 191320,
+      "verifiedPayloadMembers": 34,
+      "archiveMembers": 35,
+      "receiptPath": "failed-7a-run03/archive/ARCHIVE-RECEIPT.json",
+      "existingOffloadAndFreshRestore": "VERIFIED_OFFLOAD_AND_RESTORE_OK",
+      "uploadedAgainByPublisher": false,
+      "localDeletedByPublisher": false
+    },
+    {
+      "path": "sdk12-3f84/closed-packet/h6-sdk12-native-3f84bb30383b.tar.gz",
+      "sha256": "754db2c4131028eef60e897bf1e77a41c643682721078c33a37ea017631102b3",
+      "bytes": 234406,
+      "verifiedPayloadMembers": 25,
+      "archiveMembers": 26,
+      "receiptPath": "sdk12-3f84/archive/ARCHIVE-RECEIPT.json",
+      "existingOffloadAndFreshRestore": "VERIFIED_OFFLOAD_AND_RESTORE_OK",
+      "uploadedAgainByPublisher": false,
+      "localDeletedByPublisher": false
+    },
+    {
+      "path": "continuation/closed-packet/h6-remaining53-native-9018d5dbee4b.tar.gz",
+      "sha256": "16be7e14e9ae38098372bcfaea510f0ac5538f445bcd7b360b65b87bc114ac2f",
+      "bytes": 327377,
+      "verifiedPayloadMembers": 60,
+      "archiveMembers": 61,
+      "existingOffloadAndFreshRestore": "VERIFIED_OFFLOAD_AND_RESTORE_OK",
+      "uploadedAgainByPublisher": false,
+      "localDeletedByPublisher": false,
+      "receiptPath": "continuation/archive/ARCHIVE-RECEIPT.json",
+      "receiptSHA256": "3a661d368cabc7ed0248d48e9537095f29bd84c5c53023e9da6c187562b5f9d9"
+    }
+  ],
+  "credentialReview": {
+    "scope": "All final packet files before generated file manifest, including all nested archive and gzip patch payloads; high-confidence key/token patterns plus bounded human review. No general-purpose secret-detection guarantee.",
+    "textPayloadsScanned": 239,
+    "bytesScannedIncludingNestedAndDuplicateCopies": 12083568,
+    "rules": [
+      "private_key",
+      "github_token",
+      "bearer_value",
+      "jwt",
+      "aws_access_key",
+      "google_api_key"
+    ],
+    "matches": []
+  },
+  "mutations": "Owned new documentation path only; no source, native cache, credential, or archive remote changes.",
+  "continuation": {
+    "nativeMethods": 53,
+    "executedCases": 56,
+    "failures": 0,
+    "skipped": 0,
+    "finalAuditSHA256": "11b9a3b87f8f4a79bd24c580a87ff098f7bbbb32c209f150546912f6988e5304"
+  },
+  "rootFinalIntake": "continuation/ROOT-FINAL53-INTAKE.json",
+  "verifiedAtUTC": "2026-12-02T07:29:11.483304+00:00"
+}

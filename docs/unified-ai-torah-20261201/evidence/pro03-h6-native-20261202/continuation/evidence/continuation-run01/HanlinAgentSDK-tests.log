@@ -1,0 +1,82 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+warning: 'zipfoundation': /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+21 |     name: "ZIPFoundation",
+22 |     platforms: [
+23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+   |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+24 |     ],
+25 |     products: [
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+warning: 'opentelemetry-swift-core': /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original local text host adapter" started.
+◇ Suite AgentSessionTests started.
+◇ Test originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation() started.
+◇ Test changedHostLeaseRefusesLateLocalOutputAndStillDrains() started.
+◇ Test stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun(stopAtEOF:) started.
+◇ Test stopWaitsForOriginalNativeWorkerAndKeepsAccountFence(changeAccount:) started.
+◇ Test invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt() started.
+◇ Test modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript() started.
+◇ Test interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority() started.
+◇ Test existingEngineRunsHostToolOnceAndPersistsCorrelation() started.
+◇ Test invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt() started.
+◇ Test inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority() started.
+◇ Test hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity() started.
+◇ Test invalidationDuringCapturedEventContextSuppressesDelivery() started.
+◇ Test inlinePresentationFailedDurableAssociationPreventsHostEffect() started.
+◇ Test nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity() started.
+◇ Test stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation() started.
+◇ Test interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission() started.
+◇ Test unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect() started.
+◇ Test failedAssociationSaveNeverStartsExternalEffect() started.
+◇ Test stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates() started.
+◇ Test hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection() started.
+◇ Test stopDoesNotConvertUncertainReceiptIntoPermissionToRetry() started.
+◇ Test invalidationDuringInteractionPreparationRejectsCapturedAdmission() started.
+◇ Test case passing 1 argument changeAccount → false to stopWaitsForOriginalNativeWorkerAndKeepsAccountFence(changeAccount:) started.
+◇ Test case passing 1 argument changeAccount → true to stopWaitsForOriginalNativeWorkerAndKeepsAccountFence(changeAccount:) started.
+◇ Test structuredChannelPreservesInterleavingAndDeduplicatesExactReplay() started.
+◇ Test case passing 1 argument stopAtEOF → true to stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun(stopAtEOF:) started.
+◇ Test case passing 1 argument stopAtEOF → false to stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun(stopAtEOF:) started.
+◇ Test invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite() started.
+◇ Test invalidationDrainPropagatesTheOriginalFinalPersistenceFailure() started.
+✔ Test changedHostLeaseRefusesLateLocalOutputAndStillDrains() passed after 0.006 seconds.
+streamText error: providerError(AISDKProvider.JSONValue.string("Synthetic interruption"))
+✔ Test interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission() passed after 0.072 seconds.
+✔ Test invalidationDuringCapturedEventContextSuppressesDelivery() passed after 0.073 seconds.
+✔ Test invalidationDrainPropagatesTheOriginalFinalPersistenceFailure() passed after 0.079 seconds.
+✔ Test invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite() passed after 0.084 seconds.
+✔ Test nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity() passed after 0.094 seconds.
+✔ Test invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt() passed after 0.097 seconds.
+✔ Test invalidationDuringInteractionPreparationRejectsCapturedAdmission() passed after 0.108 seconds.
+✔ Test stopDoesNotConvertUncertainReceiptIntoPermissionToRetry() passed after 0.108 seconds.
+✔ Test structuredChannelPreservesInterleavingAndDeduplicatesExactReplay() passed after 0.113 seconds.
+✔ Test existingEngineRunsHostToolOnceAndPersistsCorrelation() passed after 0.120 seconds.
+✔ Test inlinePresentationFailedDurableAssociationPreventsHostEffect() passed after 0.124 seconds.
+✔ Test modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript() passed after 0.124 seconds.
+✔ Test failedAssociationSaveNeverStartsExternalEffect() passed after 0.124 seconds.
+✔ Test invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt() passed after 0.124 seconds.
+✔ Test stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates() passed after 0.127 seconds.
+✔ Test stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation() passed after 0.127 seconds.
+✔ Test interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority() passed after 0.130 seconds.
+✔ Test stopWaitsForOriginalNativeWorkerAndKeepsAccountFence(changeAccount:) with 2 test cases passed after 0.130 seconds.
+✔ Test hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection() passed after 0.130 seconds.
+✔ Test hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity() passed after 0.131 seconds.
+✔ Test inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority() passed after 0.131 seconds.
+✔ Test originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation() passed after 0.134 seconds.
+✔ Suite "Original local text host adapter" passed after 0.134 seconds.
+✔ Test stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun(stopAtEOF:) with 2 test cases passed after 0.135 seconds.
+✔ Test unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect() passed after 0.136 seconds.
+✔ Suite AgentSessionTests passed after 0.136 seconds.
+✔ Test run with 25 tests in 2 suites passed after 0.137 seconds.

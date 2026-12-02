@@ -2108,6 +2108,74 @@ struct OriginalSourceNonRegressionTests {
         )
     }
 
+    // Document40 is a separately approved one-path transition after W2.
+    // Its own preimage was unchanged by W1/W2, so require W2's postimages too.
+    private static let approvedDocumentViewportDocumentPath =
+        "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_ce50d122.json"
+    private static let approvedDocumentViewportDocumentSHA256 =
+        "c2348163d71ccd2f0605f604e7907eba898b39323aaa6ce8aa3deec10890c02d"
+    private static let approvedDocumentViewportTransition = SourcePreservationAmendment.Transition(
+        path: "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessageDocumentAttachments.swift",
+        from: .init(normalizedBytes: 4378,
+                    normalizedSHA256: "02c3a8a8f3560afd95c6638a12ab07e6a05e028b5c0c962df06a2e82367ce733"),
+        to: .init(normalizedBytes: 4411,
+                  normalizedSHA256: "2a43941439a510070cf555efd3e0e1791421bee39b239520f98684e31c73c3fc")
+    )
+
+    private func applyingApprovedDocumentViewportAmendment(
+        _ data: Data, to contract: SourcePreservationContract
+    ) throws -> SourcePreservationContract {
+        let amendment = try JSONDecoder().decode(SourcePreservationWave2Amendment.self, from: data)
+        guard amendment.schemaVersion == 1,
+              amendment.baseContractPath == "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+              amendment.baseContractSHA256 == "169e270d596fa000ce9cb043fa55f765cda62fd6043df49eb3bad8e2e160e6e3",
+              amendment.previousAmendmentPath == Self.approvedWave2DocumentPath,
+              amendment.previousAmendmentSHA256 == Self.approvedWave2DocumentSHA256,
+              amendment.sourceBaseCommit == "2a6944467985d01068f727931630619a288a99e3",
+              amendment.acceptedSourceCommit == "a77d4d94de155e21396bec3047b6df25e985299b",
+              amendment.approvedSourcePatchSHA256 == "51525fc7f09db0d997736f42c018683ccc991fa6a60b9cc5fcbba644f47fab2b" else {
+            throw SourcePreservationAmendmentError.invalidAuthority
+        }
+        guard amendment.transitions.count == 1, let transition = amendment.transitions.first else {
+            throw SourcePreservationAmendmentError.invalidTransitionCount
+        }
+        let authority = Self.approvedDocumentViewportTransition
+        guard transition.path == authority.path,
+              let original = contract.files[authority.path] else {
+            throw SourcePreservationAmendmentError.invalidPath
+        }
+        guard original.normalizedBytes == authority.from.normalizedBytes,
+              original.normalizedSHA256 == authority.from.normalizedSHA256,
+              transition.from.normalizedBytes == original.normalizedBytes,
+              transition.from.normalizedSHA256 == original.normalizedSHA256 else {
+            throw SourcePreservationAmendmentError.invalidPreimage
+        }
+        // Check the already pinned preceding stage without changing its authority.
+        for previous in Self.approvedWave2Transitions {
+            guard let preceding = contract.files[previous.path],
+                  preceding.normalizedBytes == previous.to.normalizedBytes,
+                  preceding.normalizedSHA256 == previous.to.normalizedSHA256 else {
+                throw SourcePreservationAmendmentError.invalidPreimage
+            }
+        }
+        guard transition.to.normalizedBytes == authority.to.normalizedBytes,
+              transition.to.normalizedSHA256 == authority.to.normalizedSHA256 else {
+            throw SourcePreservationAmendmentError.invalidApprovedSource
+        }
+        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        guard digest == Self.approvedDocumentViewportDocumentSHA256 else {
+            throw SourcePreservationAmendmentError.digestMismatch
+        }
+        var files = contract.files
+        files[transition.path] = transition.to
+        return SourcePreservationContract(
+            schemaVersion: contract.schemaVersion,
+            files: files,
+            identifierOwners: contract.identifierOwners,
+            appDelegations: contract.appDelegations
+        )
+    }
+
     private func preservationContract(repoRoot: URL) throws -> SourcePreservationContract {
         let raw = try Data(contentsOf: repoRoot.appendingPathComponent(
             "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json"
@@ -2138,6 +2206,10 @@ struct OriginalSourceNonRegressionTests {
             Self.approvedWave2DocumentPath
         ))
         current = try applyingApprovedWave2Amendment(wave2Data, to: current)
+        let documentViewportData = try Data(contentsOf: repoRoot.appendingPathComponent(
+            Self.approvedDocumentViewportDocumentPath
+        ))
+        current = try applyingApprovedDocumentViewportAmendment(documentViewportData, to: current)
         return current
     }
 
@@ -2534,6 +2606,179 @@ struct OriginalSourceNonRegressionTests {
         for (path, previous) in integrated.files where !approvedWave2Paths.contains(path) {
             #expect(wave2Integrated.files[path]?.normalizedBytes == previous.normalizedBytes)
             #expect(wave2Integrated.files[path]?.normalizedSHA256 == previous.normalizedSHA256)
+        }
+
+        // Document40 may only advance its one approved source after W2; earlier
+        // contracts and every unrelated source/identifier/delegation stay intact.
+        let documentViewportData = try Data(contentsOf: repoRoot.appendingPathComponent(
+            Self.approvedDocumentViewportDocumentPath
+        ))
+        let documentViewportText = String(decoding: documentViewportData, as: UTF8.self)
+        let documentViewportDocument = try #require(
+            JSONSerialization.jsonObject(with: documentViewportData) as? [String: Any])
+        let documentViewportTransitions = try #require(
+            documentViewportDocument["transitions"] as? [[String: Any]])
+        let documentViewportIntegrated = try applyingApprovedDocumentViewportAmendment(
+            documentViewportData, to: wave2Integrated)
+        let documentViewportAuthority = Self.approvedDocumentViewportTransition
+
+        let invalidDocumentViewportAuthorities: [(String, Any)] = [
+            ("schemaVersion", 0),
+            ("baseContractPath", "unapproved/base.json"),
+            ("baseContractSHA256", String(repeating: "0", count: 64)),
+            ("previousAmendmentPath", "unapproved/previous.json"),
+            ("previousAmendmentSHA256", String(repeating: "0", count: 64)),
+            ("sourceBaseCommit", String(repeating: "0", count: 40)),
+            ("acceptedSourceCommit", String(repeating: "0", count: 40)),
+            ("approvedSourcePatchSHA256", String(repeating: "0", count: 64))
+        ]
+        for (field, value) in invalidDocumentViewportAuthorities {
+            var document = documentViewportDocument
+            document[field] = value
+            let wrongAuthority = try JSONSerialization.data(
+                withJSONObject: document, options: [.sortedKeys])
+            #expect(throws: SourcePreservationAmendmentError.invalidAuthority) {
+                _ = try applyingApprovedDocumentViewportAmendment(wrongAuthority, to: wave2Integrated)
+            }
+        }
+
+        func changedDocumentViewportExpectation(
+            side: String, field: String, value: Any
+        ) throws -> Data {
+            var document = documentViewportDocument
+            var transitions = documentViewportTransitions
+            var transition = try #require(transitions.first)
+            var expectation = try #require(transition[side] as? [String: Any])
+            expectation[field] = value
+            transition[side] = expectation
+            transitions[0] = transition
+            document["transitions"] = transitions
+            return try JSONSerialization.data(withJSONObject: document, options: [.sortedKeys])
+        }
+
+        let invalidDocumentViewportPreimages: [(String, Any)] = [
+            ("normalizedBytes", documentViewportAuthority.from.normalizedBytes + 1),
+            ("normalizedSHA256", String(repeating: "0", count: 64))
+        ]
+        for (field, value) in invalidDocumentViewportPreimages {
+            let wrongPreimage = try changedDocumentViewportExpectation(
+                side: "from", field: field, value: value)
+            #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+                _ = try applyingApprovedDocumentViewportAmendment(wrongPreimage, to: wave2Integrated)
+            }
+        }
+        let invalidDocumentViewportPostimages: [(String, Any)] = [
+            ("normalizedBytes", documentViewportAuthority.to.normalizedBytes + 1),
+            ("normalizedSHA256", String(repeating: "0", count: 64))
+        ]
+        for (field, value) in invalidDocumentViewportPostimages {
+            let wrongPostimage = try changedDocumentViewportExpectation(
+                side: "to", field: field, value: value)
+            #expect(throws: SourcePreservationAmendmentError.invalidApprovedSource) {
+                _ = try applyingApprovedDocumentViewportAmendment(wrongPostimage, to: wave2Integrated)
+            }
+        }
+        let wrongDocumentViewportPath = Data(documentViewportText.replacingOccurrences(
+            of: documentViewportAuthority.path,
+            with: "AI_HLY/Views/Components/ChatandFile.swift").utf8)
+        #expect(throws: SourcePreservationAmendmentError.invalidPath) {
+            _ = try applyingApprovedDocumentViewportAmendment(
+                wrongDocumentViewportPath, to: wave2Integrated)
+        }
+
+        var documentViewportMutation = documentViewportDocument
+        documentViewportMutation["transitions"] = documentViewportTransitions + documentViewportTransitions
+        let duplicatedDocumentViewportEntry = try JSONSerialization.data(
+            withJSONObject: documentViewportMutation, options: [.sortedKeys])
+        #expect(throws: SourcePreservationAmendmentError.invalidTransitionCount) {
+            _ = try applyingApprovedDocumentViewportAmendment(
+                duplicatedDocumentViewportEntry, to: wave2Integrated)
+        }
+        documentViewportMutation["transitions"] = Array(documentViewportTransitions.dropLast())
+        let missingDocumentViewportEntry = try JSONSerialization.data(
+            withJSONObject: documentViewportMutation, options: [.sortedKeys])
+        #expect(throws: SourcePreservationAmendmentError.invalidTransitionCount) {
+            _ = try applyingApprovedDocumentViewportAmendment(
+                missingDocumentViewportEntry, to: wave2Integrated)
+        }
+        documentViewportMutation = documentViewportDocument
+        documentViewportMutation["approvalEvidence"] = ["unapproved": true]
+        let changedDocumentViewportApproval = try JSONSerialization.data(
+            withJSONObject: documentViewportMutation, options: [.sortedKeys])
+        #expect(throws: SourcePreservationAmendmentError.digestMismatch) {
+            _ = try applyingApprovedDocumentViewportAmendment(
+                changedDocumentViewportApproval, to: wave2Integrated)
+        }
+        var changedDocumentViewportBytes = documentViewportData
+        changedDocumentViewportBytes.append(0x0A)
+        #expect(throws: SourcePreservationAmendmentError.digestMismatch) {
+            _ = try applyingApprovedDocumentViewportAmendment(
+                changedDocumentViewportBytes, to: wave2Integrated)
+        }
+
+        var missingDocumentViewportFiles = wave2Integrated.files
+        missingDocumentViewportFiles.removeValue(forKey: documentViewportAuthority.path)
+        let missingDocumentViewportContract = SourcePreservationContract(
+            schemaVersion: wave2Integrated.schemaVersion,
+            files: missingDocumentViewportFiles,
+            identifierOwners: wave2Integrated.identifierOwners,
+            appDelegations: wave2Integrated.appDelegations)
+        #expect(throws: SourcePreservationAmendmentError.invalidPath) {
+            _ = try applyingApprovedDocumentViewportAmendment(
+                documentViewportData, to: missingDocumentViewportContract)
+        }
+        let invalidDocumentViewportCurrentFiles: [SourcePreservationContract.File] = [
+            .init(normalizedBytes: documentViewportAuthority.from.normalizedBytes + 1,
+                  normalizedSHA256: documentViewportAuthority.from.normalizedSHA256),
+            .init(normalizedBytes: documentViewportAuthority.from.normalizedBytes,
+                  normalizedSHA256: String(repeating: "0", count: 64))
+        ]
+        for invalidFile in invalidDocumentViewportCurrentFiles {
+            var files = wave2Integrated.files
+            files[documentViewportAuthority.path] = invalidFile
+            let invalidContract = SourcePreservationContract(
+                schemaVersion: wave2Integrated.schemaVersion,
+                files: files,
+                identifierOwners: wave2Integrated.identifierOwners,
+                appDelegations: wave2Integrated.appDelegations)
+            #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+                _ = try applyingApprovedDocumentViewportAmendment(
+                    documentViewportData, to: invalidContract)
+            }
+        }
+        for previous in Self.approvedWave2Transitions {
+            var files = wave2Integrated.files
+            files[previous.path] = previous.from
+            let skippedPredecessor = SourcePreservationContract(
+                schemaVersion: wave2Integrated.schemaVersion,
+                files: files,
+                identifierOwners: wave2Integrated.identifierOwners,
+                appDelegations: wave2Integrated.appDelegations)
+            #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+                _ = try applyingApprovedDocumentViewportAmendment(
+                    documentViewportData, to: skippedPredecessor)
+            }
+        }
+        #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+            _ = try applyingApprovedDocumentViewportAmendment(documentViewportData, to: original)
+        }
+        #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+            _ = try applyingApprovedDocumentViewportAmendment(documentViewportData, to: integrated)
+        }
+        #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+            _ = try applyingApprovedDocumentViewportAmendment(
+                documentViewportData, to: documentViewportIntegrated)
+        }
+        #expect(documentViewportIntegrated.schemaVersion == wave2Integrated.schemaVersion)
+        #expect(documentViewportIntegrated.files.count == wave2Integrated.files.count)
+        #expect(documentViewportIntegrated.identifierOwners == wave2Integrated.identifierOwners)
+        #expect(documentViewportIntegrated.appDelegations == wave2Integrated.appDelegations)
+        #expect(documentViewportIntegrated.files[documentViewportAuthority.path]?.normalizedBytes == 4411)
+        #expect(documentViewportIntegrated.files[documentViewportAuthority.path]?.normalizedSHA256 ==
+                "2a43941439a510070cf555efd3e0e1791421bee39b239520f98684e31c73c3fc")
+        for (path, previous) in wave2Integrated.files where path != documentViewportAuthority.path {
+            #expect(documentViewportIntegrated.files[path]?.normalizedBytes == previous.normalizedBytes)
+            #expect(documentViewportIntegrated.files[path]?.normalizedSHA256 == previous.normalizedSHA256)
         }
 
     }
