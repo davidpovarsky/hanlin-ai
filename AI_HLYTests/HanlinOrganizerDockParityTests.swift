@@ -2020,6 +2020,94 @@ struct OriginalSourceNonRegressionTests {
         )
     }
 
+    // W2 has its own exact two-path authority after the unchanged W1 chain.
+    private struct SourcePreservationWave2Amendment: Decodable {
+        let schemaVersion: Int
+        let baseContractPath: String
+        let baseContractSHA256: String
+        let previousAmendmentPath: String
+        let previousAmendmentSHA256: String
+        let sourceBaseCommit: String
+        let acceptedSourceCommit: String
+        let approvedSourcePatchSHA256: String
+        let transitions: [SourcePreservationAmendment.Transition]
+    }
+
+    private static let approvedWave2DocumentPath =
+        "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_b67ce020.json"
+    private static let approvedWave2DocumentSHA256 =
+        "3822f59d4e0917a50e9587c11edab31636dc0e78ee6a552b4f4b6328f9bc5f2f"
+    private static let approvedWave2Transitions: [SourcePreservationAmendment.Transition] = [
+        .init(
+            path: "AI_HLY/Services/ChatServices/APIManager.swift",
+            from: .init(normalizedBytes: 288024,
+                        normalizedSHA256: "fc5950b411c026fafec5177ec380f05e3f33b1fe83eea8e485c766b22df1d8cf"),
+            to: .init(normalizedBytes: 298237,
+                      normalizedSHA256: "ca9d721d836a981b1ee9e7c2c00c22bd1b3dd9553235eb5f89b1176aafc023e3")
+        ),
+        .init(
+            path: "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessageImageAttachments.swift",
+            from: .init(normalizedBytes: 4536,
+                        normalizedSHA256: "7d89b9d5a6996f9e6ae36b7d0ff43ed48a0160c1f7d3bd0ac69ae7eae82a4e0f"),
+            to: .init(normalizedBytes: 4714,
+                      normalizedSHA256: "57937e1357681156acc2314b787d8223083fd45d5129b4210a6ffc3e56b2e029")
+        )
+    ]
+
+    private func applyingApprovedWave2Amendment(
+        _ data: Data, to contract: SourcePreservationContract
+    ) throws -> SourcePreservationContract {
+        let amendment = try JSONDecoder().decode(SourcePreservationWave2Amendment.self, from: data)
+        guard amendment.schemaVersion == 1,
+              amendment.baseContractPath == "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+              amendment.baseContractSHA256 == "169e270d596fa000ce9cb043fa55f765cda62fd6043df49eb3bad8e2e160e6e3",
+              amendment.previousAmendmentPath == Self.approvedIntegrationDocumentPath,
+              amendment.previousAmendmentSHA256 == Self.approvedIntegrationDocumentSHA256,
+              amendment.sourceBaseCommit == "8dc4401633ab5427a4ed3c7ca18e807177ec7741",
+              amendment.acceptedSourceCommit == "b67ce020add6e11b77ec5291718978547aa033a6",
+              amendment.approvedSourcePatchSHA256 == "b904554211ba794b054927bf623702c2b40ba5a4018639ae8df2bd1197c6069e" else {
+            throw SourcePreservationAmendmentError.invalidAuthority
+        }
+        guard amendment.transitions.count == Self.approvedWave2Transitions.count else {
+            throw SourcePreservationAmendmentError.invalidTransitionCount
+        }
+        let paths = amendment.transitions.map(\.path)
+        let approvedPaths = Set(Self.approvedWave2Transitions.map(\.path))
+        guard Set(paths).count == paths.count, Set(paths) == approvedPaths else {
+            throw SourcePreservationAmendmentError.invalidPath
+        }
+        for authority in Self.approvedWave2Transitions {
+            guard let original = contract.files[authority.path],
+                  let transition = amendment.transitions.first(where: { $0.path == authority.path }) else {
+                throw SourcePreservationAmendmentError.invalidPath
+            }
+            guard original.normalizedBytes == authority.from.normalizedBytes,
+                  original.normalizedSHA256 == authority.from.normalizedSHA256,
+                  transition.from.normalizedBytes == original.normalizedBytes,
+                  transition.from.normalizedSHA256 == original.normalizedSHA256 else {
+                throw SourcePreservationAmendmentError.invalidPreimage
+            }
+            guard transition.to.normalizedBytes == authority.to.normalizedBytes,
+                  transition.to.normalizedSHA256 == authority.to.normalizedSHA256 else {
+                throw SourcePreservationAmendmentError.invalidApprovedSource
+            }
+        }
+        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        guard digest == Self.approvedWave2DocumentSHA256 else {
+            throw SourcePreservationAmendmentError.digestMismatch
+        }
+        var files = contract.files
+        for transition in amendment.transitions {
+            files[transition.path] = transition.to
+        }
+        return SourcePreservationContract(
+            schemaVersion: contract.schemaVersion,
+            files: files,
+            identifierOwners: contract.identifierOwners,
+            appDelegations: contract.appDelegations
+        )
+    }
+
     private func preservationContract(repoRoot: URL) throws -> SourcePreservationContract {
         let raw = try Data(contentsOf: repoRoot.appendingPathComponent(
             "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json"
@@ -2046,6 +2134,10 @@ struct OriginalSourceNonRegressionTests {
             Self.approvedIntegrationDocumentPath
         ))
         current = try applyingApprovedIntegrationAmendment(integrationData, to: current)
+        let wave2Data = try Data(contentsOf: repoRoot.appendingPathComponent(
+            Self.approvedWave2DocumentPath
+        ))
+        current = try applyingApprovedWave2Amendment(wave2Data, to: current)
         return current
     }
 
@@ -2312,6 +2404,136 @@ struct OriginalSourceNonRegressionTests {
         for (path, previous) in approvedCurrent.files where !approvedIntegrationPaths.contains(path) {
             #expect(integrated.files[path]?.normalizedBytes == previous.normalizedBytes)
             #expect(integrated.files[path]?.normalizedSHA256 == previous.normalizedSHA256)
+        }
+
+        // The W2 document cannot borrow or rewrite W1 authority, skip that
+        // predecessor, replay itself, or admit any third source transition.
+        let wave2Data = try Data(contentsOf: repoRoot.appendingPathComponent(
+            Self.approvedWave2DocumentPath
+        ))
+        let wave2Text = String(decoding: wave2Data, as: UTF8.self)
+        let wave2Document = try #require(
+            JSONSerialization.jsonObject(with: wave2Data) as? [String: Any])
+        let wave2Transitions = try #require(
+            wave2Document["transitions"] as? [[String: Any]])
+        let wave2Integrated = try applyingApprovedWave2Amendment(wave2Data, to: integrated)
+
+        let invalidWave2Authorities: [(String, Any)] = [
+            ("schemaVersion", 0),
+            ("baseContractPath", "unapproved/base.json"),
+            ("baseContractSHA256", String(repeating: "0", count: 64)),
+            ("previousAmendmentPath", "unapproved/previous.json"),
+            ("previousAmendmentSHA256", String(repeating: "0", count: 64)),
+            ("sourceBaseCommit", String(repeating: "0", count: 40)),
+            ("acceptedSourceCommit", String(repeating: "0", count: 40)),
+            ("approvedSourcePatchSHA256", String(repeating: "0", count: 64))
+        ]
+        for (field, value) in invalidWave2Authorities {
+            var document = wave2Document
+            document[field] = value
+            let wrongAuthority = try JSONSerialization.data(
+                withJSONObject: document, options: [.sortedKeys])
+            #expect(throws: SourcePreservationAmendmentError.invalidAuthority) {
+                _ = try applyingApprovedWave2Amendment(wrongAuthority, to: integrated)
+            }
+        }
+
+        func changedWave2Expectation(
+            _ index: Int, side: String, field: String, value: Any
+        ) throws -> Data {
+            var document = wave2Document
+            var transitions = wave2Transitions
+            var transition = transitions[index]
+            var expectation = try #require(transition[side] as? [String: Any])
+            expectation[field] = value
+            transition[side] = expectation
+            transitions[index] = transition
+            document["transitions"] = transitions
+            return try JSONSerialization.data(withJSONObject: document, options: [.sortedKeys])
+        }
+
+        for (index, authority) in Self.approvedWave2Transitions.enumerated() {
+            let invalidPreimages: [(String, Any)] = [
+                ("normalizedBytes", authority.from.normalizedBytes + 1),
+                ("normalizedSHA256", String(repeating: "0", count: 64))
+            ]
+            for (field, value) in invalidPreimages {
+                let wrongPreimage = try changedWave2Expectation(
+                    index, side: "from", field: field, value: value)
+                #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+                    _ = try applyingApprovedWave2Amendment(wrongPreimage, to: integrated)
+                }
+            }
+            let invalidPostimages: [(String, Any)] = [
+                ("normalizedBytes", authority.to.normalizedBytes + 1),
+                ("normalizedSHA256", String(repeating: "0", count: 64))
+            ]
+            for (field, value) in invalidPostimages {
+                let wrongPostimage = try changedWave2Expectation(
+                    index, side: "to", field: field, value: value)
+                #expect(throws: SourcePreservationAmendmentError.invalidApprovedSource) {
+                    _ = try applyingApprovedWave2Amendment(wrongPostimage, to: integrated)
+                }
+            }
+            let wrongPath = Data(wave2Text.replacingOccurrences(
+                of: authority.path,
+                with: "AI_HLY/Views/Components/ChatandFile.swift").utf8)
+            #expect(throws: SourcePreservationAmendmentError.invalidPath) {
+                _ = try applyingApprovedWave2Amendment(wrongPath, to: integrated)
+            }
+        }
+
+        var wave2Mutation = wave2Document
+        wave2Mutation["transitions"] = wave2Transitions + wave2Transitions
+        let extraWave2Entry = try JSONSerialization.data(
+            withJSONObject: wave2Mutation, options: [.sortedKeys])
+        #expect(throws: SourcePreservationAmendmentError.invalidTransitionCount) {
+            _ = try applyingApprovedWave2Amendment(extraWave2Entry, to: integrated)
+        }
+        wave2Mutation["transitions"] = Array(wave2Transitions.dropLast())
+        let missingWave2Entry = try JSONSerialization.data(
+            withJSONObject: wave2Mutation, options: [.sortedKeys])
+        #expect(throws: SourcePreservationAmendmentError.invalidTransitionCount) {
+            _ = try applyingApprovedWave2Amendment(missingWave2Entry, to: integrated)
+        }
+        wave2Mutation["transitions"] = [wave2Transitions[0], wave2Transitions[0]]
+        let duplicateWave2Path = try JSONSerialization.data(
+            withJSONObject: wave2Mutation, options: [.sortedKeys])
+        #expect(throws: SourcePreservationAmendmentError.invalidPath) {
+            _ = try applyingApprovedWave2Amendment(duplicateWave2Path, to: integrated)
+        }
+        wave2Mutation["transitions"] = Array(wave2Transitions.reversed())
+        let reorderedWave2Entries = try JSONSerialization.data(
+            withJSONObject: wave2Mutation, options: [.sortedKeys])
+        #expect(throws: SourcePreservationAmendmentError.digestMismatch) {
+            _ = try applyingApprovedWave2Amendment(reorderedWave2Entries, to: integrated)
+        }
+        wave2Mutation = wave2Document
+        wave2Mutation["approvalEvidence"] = ["unapproved": true]
+        let changedWave2Approval = try JSONSerialization.data(
+            withJSONObject: wave2Mutation, options: [.sortedKeys])
+        #expect(throws: SourcePreservationAmendmentError.digestMismatch) {
+            _ = try applyingApprovedWave2Amendment(changedWave2Approval, to: integrated)
+        }
+        var changedWave2Bytes = wave2Data
+        changedWave2Bytes.append(0x0A)
+        #expect(throws: SourcePreservationAmendmentError.digestMismatch) {
+            _ = try applyingApprovedWave2Amendment(changedWave2Bytes, to: integrated)
+        }
+        #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+            _ = try applyingApprovedWave2Amendment(wave2Data, to: approvedCurrent)
+        }
+        #expect(throws: SourcePreservationAmendmentError.invalidPreimage) {
+            _ = try applyingApprovedWave2Amendment(wave2Data, to: wave2Integrated)
+        }
+        #expect(wave2Integrated.schemaVersion == integrated.schemaVersion)
+        #expect(wave2Integrated.files.count == integrated.files.count)
+        #expect(wave2Integrated.identifierOwners == integrated.identifierOwners)
+        #expect(wave2Integrated.appDelegations == integrated.appDelegations)
+        let approvedWave2Paths = Set(Self.approvedWave2Transitions.map(\.path))
+        for (path, previous) in integrated.files where !approvedWave2Paths.contains(path) {
+            #expect(wave2Integrated.files[path]?.normalizedBytes == previous.normalizedBytes)
+            #expect(wave2Integrated.files[path]?.normalizedSHA256 == previous.normalizedSHA256)
         }
 
     }
