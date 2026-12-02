@@ -51,7 +51,7 @@ struct HanlinHostSurfaceStyleTests {
         try await withHosted(HStack {
             Probe(recorder: first).hanlinHostSurfaceStyle(one)
             Probe(recorder: second).hanlinHostSurfaceStyle(two)
-        }) {
+        }) { _ in
             try await eventually { first.last?.title == "Notebook" && second.last?.title == "Otzaria" }
             #expect(first.last?.accent == HanlinHostSurface(one).accent)
             #expect(second.last?.accent == HanlinHostSurface(two).accent)
@@ -66,7 +66,7 @@ struct HanlinHostSurfaceStyleTests {
         let control = Control(surface: descriptor("First", accent: red))
         let recorder = Recorder()
         try await withHosted(ControlledProbe(control: control, recorder: recorder)
-            .hanlinChatAppearance(.init(composerAccent: .green))) {
+            .hanlinChatAppearance(.init(composerAccent: .green))) { _ in
             try await eventually { recorder.last?.title == "First" }
             let identity = try #require(recorder.last?.identity)
             let draft = try #require(recorder.draft)
@@ -93,17 +93,17 @@ struct HanlinHostSurfaceStyleTests {
             contentInsets: .init(top: 4, leading: 20, bottom: 8, trailing: 12), material: .regular)
         let control = Control(surface: host)
         let recorder = Recorder()
-        try await withHosted(ControlledProbe(control: control, recorder: recorder)) {
+        try await withHosted(ControlledProbe(control: control, recorder: recorder)) { host in
             try await eventually { recorder.last?.background == HanlinHostSurface(host).background }
             let identity = try #require(recorder.last?.identity)
             control.colorScheme = .dark
-            control.contrast = .increased
+            host.traitOverrides.accessibilityContrast = .high
             control.dynamicType = .accessibility5
             control.direction = .rightToLeft
             control.reduceTransparency = true
             try await eventually {
                 recorder.last?.background == HanlinHostSurface(host, colorScheme: .dark, contrast: .increased).background
-                    && recorder.last?.dynamicType == .accessibility5
+                    && recorder.last?.contrast == .increased && recorder.last?.dynamicType == .accessibility5
                     && recorder.last?.direction == .rightToLeft && recorder.last?.hasMaterial == false
             }
             #expect(recorder.last?.identity == identity)
@@ -122,7 +122,7 @@ struct HanlinHostSurfaceStyleTests {
                                              palettes: .init(light: .init(accent: red)))
         try await withHosted(Probe(recorder: recorder)
             .hanlinHostSurfaceStyle(invalid)
-            .hanlinChatAppearance(.init(composerAccent: .green, conversationBackground: .orange))) {
+            .hanlinChatAppearance(.init(composerAccent: .green, conversationBackground: .orange))) { _ in
             try await eventually { recorder.last != nil }
             #expect(recorder.last?.title == nil && recorder.last?.accent == nil)
             #expect(recorder.last?.composerAccent == .green)
@@ -143,7 +143,7 @@ struct HanlinHostSurfaceStyleTests {
     }
 
     private func withHosted<Content: View>(_ content: Content,
-        operation: @MainActor () async throws -> Void) async throws {
+        operation: @MainActor (UIHostingController<Content>) async throws -> Void) async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first,
                                  "An actual native host scene is required")
         let previousKeyWindow = scene.windows.first { $0.isKeyWindow }
@@ -159,13 +159,12 @@ struct HanlinHostSurfaceStyleTests {
             window.rootViewController = nil
             previousKeyWindow?.makeKey()
         }
-        try await operation()
+        try await operation(host)
     }
 
     @Observable private final class Control {
         var surface: HostSurfaceDescriptor?
         var colorScheme = ColorScheme.light
-        var contrast = ColorSchemeContrast.standard
         var direction = LayoutDirection.leftToRight
         var dynamicType = DynamicTypeSize.large
         var reduceTransparency = false
@@ -179,7 +178,6 @@ struct HanlinHostSurfaceStyleTests {
             Probe(recorder: recorder)
                 .hanlinHostSurfaceStyle(control.surface)
                 .environment(\.colorScheme, control.colorScheme)
-                .environment(\.colorSchemeContrast, control.contrast)
                 .environment(\.layoutDirection, control.direction)
                 .environment(\.dynamicTypeSize, control.dynamicType)
                 .environment(\.accessibilityReduceTransparency, control.reduceTransparency)
@@ -195,6 +193,7 @@ struct HanlinHostSurfaceStyleTests {
             let composerAccent: Color?
             let bodyFont: Font?
             let hasMaterial: Bool
+            let contrast: ColorSchemeContrast
             let direction: LayoutDirection
             let dynamicType: DynamicTypeSize
             let leading: CGFloat?
@@ -210,6 +209,7 @@ struct HanlinHostSurfaceStyleTests {
         let recorder: Recorder
         @Environment(\.hanlinHostSurface) private var surface
         @Environment(\.hanlinChatAppearance) private var appearance
+        @Environment(\.colorSchemeContrast) private var contrast
         @Environment(\.layoutDirection) private var direction
         @Environment(\.dynamicTypeSize) private var dynamicType
         @State private var identity = UUID()
@@ -228,7 +228,7 @@ struct HanlinHostSurfaceStyleTests {
             recorder.last = .init(title: surface.title, accent: surface.accent, background: surface.background,
                 appearanceBackground: appearance.conversationBackground, composerAccent: appearance.composerAccent,
                 bodyFont: appearance.bodyFont, hasMaterial: surface.material != nil,
-                direction: direction, dynamicType: dynamicType,
+                contrast: contrast, direction: direction, dynamicType: dynamicType,
                 leading: surface.contentInsets?.leading, trailing: surface.contentInsets?.trailing,
                 identity: identity, draft: draft)
             recorder.draft = $draft
