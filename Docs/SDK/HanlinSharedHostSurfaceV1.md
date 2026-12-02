@@ -80,9 +80,13 @@ round trips, invalid metadata, light/dark/contrast resolution, profile precedenc
 registry rejection, capability intersection and historical snapshot preservation.
 `HanlinHostSurfaceStyleTests` mounts the actual SwiftUI modifier and canonical
 chat in a UIKit host to verify independent embeds, draft retention across host
-changes, restored nil defaults, explicit overrides, direction, Dynamic Type,
-contrast and Reduce Transparency. These native tests require an actual host
-scene; a missing scene is a setup failure, never a passing skip.
+changes, restored nil defaults, explicit overrides, direction, Dynamic Type and
+native UIKit contrast traits. The public surface resolver separately verifies
+Reduce Transparency suppresses materials without removing opaque host tokens.
+The mounted surface reads the actual system accessibility setting. OS-level
+Reduce Motion/Reduce Transparency toggling is not simulated: those SwiftUI
+environment values are read-only in Xcode 27. These native tests require an actual
+host scene; a missing scene is a setup failure, never a passing skip.
 
 Source authored 2026-12-02. Execution results belong to the exact native evidence
 receipt for this topic; source presence alone is not native or physical-device

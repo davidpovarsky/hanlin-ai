@@ -44,6 +44,16 @@ struct HanlinHostSurfaceStyleTests {
         #expect(appearance.temporaryMessageBackground == nil)
     }
 
+    @Test func reducedTransparencySuppressesMaterialAndRetainsOpaqueHostTokens() {
+        let host = HostSurfaceDescriptor(title: "Host", palettes: .init(light: .init(background: red)),
+            typography: .init(body: .init(.body)), material: .regular)
+        let standard = HanlinHostSurface(host)
+        let reduced = HanlinHostSurface(host, reducesTransparency: true)
+        #expect(standard.material != nil && reduced.material == nil)
+        #expect(reduced.background == standard.background)
+        #expect(reduced.font(for: .body) == standard.font(for: .body))
+    }
+
     @Test func siblingEmbedsUseSeparateHostEnvironments() async throws {
         let first = Recorder(), second = Recorder()
         let one = descriptor("Notebook", accent: red)
@@ -93,18 +103,18 @@ struct HanlinHostSurfaceStyleTests {
             contentInsets: .init(top: 4, leading: 20, bottom: 8, trailing: 12), material: .regular)
         let control = Control(surface: host)
         let recorder = Recorder()
-        try await withHosted(ControlledProbe(control: control, recorder: recorder)) { host in
+        try await withHosted(ControlledProbe(control: control, recorder: recorder)) { hostingController in
             try await eventually { recorder.last?.background == HanlinHostSurface(host).background }
             let identity = try #require(recorder.last?.identity)
             control.colorScheme = .dark
-            host.traitOverrides.accessibilityContrast = .high
+            hostingController.traitOverrides.accessibilityContrast = .high
             control.dynamicType = .accessibility5
             control.direction = .rightToLeft
-            control.reduceTransparency = true
             try await eventually {
                 recorder.last?.background == HanlinHostSurface(host, colorScheme: .dark, contrast: .increased).background
                     && recorder.last?.contrast == .increased && recorder.last?.dynamicType == .accessibility5
-                    && recorder.last?.direction == .rightToLeft && recorder.last?.hasMaterial == false
+                    && recorder.last?.direction == .rightToLeft
+                    && recorder.last?.hasMaterial == !UIAccessibility.isReduceTransparencyEnabled
             }
             #expect(recorder.last?.identity == identity)
             #expect(recorder.last?.leading == 20 && recorder.last?.trailing == 12)
@@ -167,7 +177,6 @@ struct HanlinHostSurfaceStyleTests {
         var colorScheme = ColorScheme.light
         var direction = LayoutDirection.leftToRight
         var dynamicType = DynamicTypeSize.large
-        var reduceTransparency = false
         init(surface: HostSurfaceDescriptor?) { self.surface = surface }
     }
 
@@ -180,7 +189,6 @@ struct HanlinHostSurfaceStyleTests {
                 .environment(\.colorScheme, control.colorScheme)
                 .environment(\.layoutDirection, control.direction)
                 .environment(\.dynamicTypeSize, control.dynamicType)
-                .environment(\.accessibilityReduceTransparency, control.reduceTransparency)
         }
     }
 
