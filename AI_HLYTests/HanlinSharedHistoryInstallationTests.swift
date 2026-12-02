@@ -54,6 +54,12 @@ struct HanlinSharedHistoryInstallationTests {
             try HanlinSharedHistoryInstallation(store: store, access: foreignAccess,
                 applications: [], conversationView: { _ in AnyView(EmptyView()) })
         }
+        let sameContextDifferentLease = try HanlinSharedConversationAccess(verifiedContext: context,
+            isTemporary: false, isPrivate: false)
+        #expect(throws: HanlinHostError.staleContext) {
+            try HanlinSharedHistoryInstallation(store: store, access: sameContextDifferentLease,
+                applications: [], conversationView: { _ in AnyView(EmptyView()) })
+        }
         let installation = try HanlinSharedHistoryInstallation(store: store, access: access,
             applications: [], conversationView: { _ in AnyView(EmptyView()) })
         #expect(throws: HanlinHostError.staleContext) {

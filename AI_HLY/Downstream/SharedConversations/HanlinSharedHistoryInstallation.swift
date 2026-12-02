@@ -18,13 +18,15 @@ public final class HanlinSharedHistoryInstallation {
     public var context: HanlinHostContext { coordinator.context }
     public var isValid: Bool { coordinator.isValid }
 
-    public init(store: any HanlinSharedConversationStore,
+    public init(store: HanlinSQLiteConversationStore,
                 access: HanlinSharedConversationAccess,
                 applications: [HanlinSharedHistoryApplication],
                 migratedConversationIDs: Set<UUID> = [],
                 conversationView: @escaping @MainActor (HanlinSharedConversationSummary) -> AnyView,
                 openSource: (@MainActor (HanlinSharedConversationSummary) async throws -> Void)? = nil) throws {
-        guard store.context == access.context else { throw HanlinHostError.staleContext }
+        guard store.context == access.context, store.isBound(to: access) else {
+            throw HanlinHostError.staleContext
+        }
         self.access = access
         coordinator = try .init(store: store, applications: applications,
             migratedConversationIDs: migratedConversationIDs,
