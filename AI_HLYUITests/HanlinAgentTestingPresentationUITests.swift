@@ -30,7 +30,10 @@ final class HanlinAgentTestingPresentationUITests: XCTestCase {
     }
 
     override func tearDownWithError() throws {
-        screenshot("final-original-agent-testing-state")
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = "final-original-agent-testing-state"
+        attachment.lifetime = .keepAlways
+        add(attachment)
         // This is the runner's owned fixture simulator, never a user's live account.
         app.terminate()
         if [.portrait, .portraitUpsideDown, .landscapeLeft, .landscapeRight].contains(orientation) {
