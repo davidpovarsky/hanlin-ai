@@ -31,6 +31,12 @@ public final class HanlinA2UIPresentationConsumer {
         adapter = HanlinA2UIAgentPresentationAdapter(readOnly: identity)
     }
 
+    /// Bind the host's installed catalog snapshot once, before this run's first live or replayed
+    /// part. First legacy use freezes standard. This adds no Host or interaction authority.
+    public func bindCatalogs(_ catalogs: HanlinA2UICatalogConfiguration, forRun runID: UUID) throws {
+        try adapter.bindCatalogs(catalogs, forRun: runID)
+    }
+
     public var identity: HanlinHostSession { adapter.identity }
 
     /// Reads the original observable source. No second snapshot/cache is maintained.
@@ -94,6 +100,12 @@ public final class HanlinA2UIPresentationConsumer {
         _ parts: [HanlinChatStructuredPart]
     ) throws {
         try HanlinA2UICompleteBatchValidator.validate(parts)
+    }
+
+    public static func validateCompleteParts(
+        _ parts: [HanlinChatStructuredPart], catalogs: HanlinA2UICatalogConfiguration
+    ) throws {
+        try HanlinA2UICompleteBatchValidator.validate(parts, catalogs: catalogs)
     }
 }
 #endif

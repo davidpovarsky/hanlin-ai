@@ -1,6 +1,7 @@
 #if HANLIN_A2UI_POC
 import A2UICore
 import Foundation
+import HanlinA2UI
 import HanlinAgentCore
 import HanlinHostContracts
 import HanlinPlatformContracts
@@ -33,6 +34,7 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
     @ObservationIgnored private var messages: [Address: Message] = [:]
     @ObservationIgnored private var ordering: [UUID: HanlinChatStructuredPartSequence] = [:]
     @ObservationIgnored private var modes: [UUID: Mode] = [:]
+    @ObservationIgnored private var catalogBindings: [UUID: HanlinA2UICatalogConfiguration] = [:]
     @ObservationIgnored private var finishedRuns: Set<UUID> = []
     @ObservationIgnored private var successfulEOF: Set<UUID> = []
     @ObservationIgnored private var runIDs: Set<UUID> = []
@@ -56,6 +58,19 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
         self.onInteraction = { _, _ in }
     }
 
+    /// Host-only preparation, fixed once before any part in this original run. Bound but unused
+    /// runs share the original reservation limit; binding neither admits actions nor starts work.
+    func bindCatalogs(_ catalogs: HanlinA2UICatalogConfiguration, forRun runID: UUID) throws {
+        guard !resourceExhausted else { throw AdmissionError.resourceLimit }
+        guard !invalidated else { throw AdmissionError.foreignSession }
+        guard !finishedRuns.contains(runID) else { throw AdmissionError.endedRun }
+        guard catalogBindings[runID] == nil, modes[runID] == nil else {
+            throw HanlinA2UICatalogConfigurationError.configurationAlreadyBound
+        }
+        try reserveRun(runID)
+        catalogBindings[runID] = catalogs
+    }
+
     @discardableResult
     func receive(_ event: HanlinAgentEvent) throws -> Bool {
         guard !resourceExhausted else { throw AdmissionError.resourceLimit }
@@ -64,6 +79,7 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
         guard modes[event.runID] != .replay else { throw AdmissionError.mixedReplay }
         guard case .structuredPart(let part) = event.event else { return false }
         try reserveRun(event.runID)
+        if catalogBindings[event.runID] == nil { catalogBindings[event.runID] = .standard }
         modes[event.runID] = .live
         return try consume(part, runID: event.runID, live: true)
     }
@@ -92,6 +108,7 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
         let entries = try record.structuredEntries(runID: runID, messageID: messageID)
         guard !entries.isEmpty else { return }
         try reserveRun(runID)
+        if catalogBindings[runID] == nil { catalogBindings[runID] = .standard }
         modes[runID] = .replay
         for entry in entries {
             if case .structuredPart(let part, _) = entry.payload { _ = try consume(part, runID: runID, live: false) }
@@ -134,6 +151,7 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
         invalidated = true
         for origin in routes.values { session?.revokeInteraction(origin) }
         routes.removeAll()
+        catalogBindings.removeAll()
         store.discardAll()
         publish()
     }
@@ -206,9 +224,10 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
                 }
                 key = stored; sequence = next
             } else {
-                guard let projection = store.registerModelPart(runID: runID, messageID: part.messageID,
+                guard let catalogs = catalogBindings[runID],
+                      let projection = store.registerModelPart(runID: runID, messageID: part.messageID,
                     partID: part.partID, presentation: live ? .live : .history,
-                    sink: self) else { throw AdmissionError.endedRun }
+                    catalogs: catalogs, sink: self) else { throw AdmissionError.endedRun }
                 key = projection.key; sequence = 0
             }
             let result: Result<Void, HanlinA2UIResultAdmissionError>
@@ -259,7 +278,7 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
         }
     }
 
-    /// Include completion-only and rejected runs in the bound. Otherwise a long-lived caller
+    /// Include unused catalog bindings, completion-only and rejected runs in the bound. Otherwise a long-lived caller
     /// could grow EOF/tombstone/mode sets even after the content budget has been exhausted.
     private func reserveRun(_ runID: UUID) throws {
         guard !runIDs.contains(runID) else { return }

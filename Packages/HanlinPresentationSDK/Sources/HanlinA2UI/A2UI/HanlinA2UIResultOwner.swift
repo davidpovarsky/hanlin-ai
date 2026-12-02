@@ -77,11 +77,11 @@ fileprivate final class HanlinA2UIResultOwner {
     private(set) var isReceivingFinished = false
 
     init(key: HanlinA2UIResultKey, sink: any HanlinA2UIResultEventSink, store: HanlinA2UIResultStore,
-         presentation: HanlinA2UISession.Presentation) {
+         presentation: HanlinA2UISession.Presentation, catalogs: HanlinA2UICatalogConfiguration) {
         self.key = key
         let relay = HanlinA2UIResultRelay(sink: sink)
         self.relay = relay
-        session = HanlinA2UISession(presentation: presentation) { [weak relay] event in
+        session = HanlinA2UISession(presentation: presentation, catalogs: catalogs) { [weak relay] event in
             Task { @MainActor [weak relay] in relay?.deliver(event) }
         }
         relay.owner = self
@@ -191,20 +191,38 @@ public final class HanlinA2UIResultStore {
     public func register(runID: UUID, resultID: UUID, callID: String?,
                   presentation: HanlinA2UISession.Presentation = .live,
                   sink: any HanlinA2UIResultEventSink) -> HanlinA2UIResultProjection? {
+        register(runID: runID, resultID: resultID, callID: callID,
+                 presentation: presentation, catalogs: .standard, sink: sink)
+    }
+
+    public func register(runID: UUID, resultID: UUID, callID: String?,
+                         presentation: HanlinA2UISession.Presentation = .live,
+                         catalogs: HanlinA2UICatalogConfiguration,
+                         sink: any HanlinA2UIResultEventSink) -> HanlinA2UIResultProjection? {
         guard let callID, !callID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
-        return register(runID: runID, resultID: resultID, origin: .tool(callID: callID), presentation: presentation, sink: sink)
+        return register(runID: runID, resultID: resultID, origin: .tool(callID: callID),
+                        presentation: presentation, catalogs: catalogs, sink: sink)
     }
 
     /// Model content has a message/part identity, never a fabricated provider tool call.
     public func registerModelPart(runID: UUID, messageID: UUID, partID: UUID,
                            presentation: HanlinA2UISession.Presentation = .live,
                            sink: any HanlinA2UIResultEventSink) -> HanlinA2UIResultProjection? {
+        registerModelPart(runID: runID, messageID: messageID, partID: partID,
+                          presentation: presentation, catalogs: .standard, sink: sink)
+    }
+
+    public func registerModelPart(runID: UUID, messageID: UUID, partID: UUID,
+                                  presentation: HanlinA2UISession.Presentation = .live,
+                                  catalogs: HanlinA2UICatalogConfiguration,
+                                  sink: any HanlinA2UIResultEventSink) -> HanlinA2UIResultProjection? {
         register(runID: runID, resultID: partID, origin: .model(messageID: messageID),
-                 presentation: presentation, sink: sink)
+                 presentation: presentation, catalogs: catalogs, sink: sink)
     }
 
     private func register(runID: UUID, resultID: UUID, origin: HanlinA2UIResultKey.Origin,
-                          presentation: HanlinA2UISession.Presentation = .live,
+                          presentation: HanlinA2UISession.Presentation,
+                          catalogs: HanlinA2UICatalogConfiguration,
                           sink: any HanlinA2UIResultEventSink) -> HanlinA2UIResultProjection? {
         let slot = Slot(runID: runID, resultID: resultID, origin: origin)
         guard !isDiscarded, !endedRuns.contains(runID), !completedProducerRuns.contains(runID),
@@ -214,7 +232,8 @@ public final class HanlinA2UIResultStore {
                       && (existing.modelMessageID == nil) != (slot.modelMessageID == nil)
               }) else { return nil }
         let key = HanlinA2UIResultKey(runID: runID, resultID: resultID, origin: origin, generation: UUID())
-        let owner = HanlinA2UIResultOwner(key: key, sink: sink, store: self, presentation: presentation)
+        let owner = HanlinA2UIResultOwner(key: key, sink: sink, store: self,
+                                        presentation: presentation, catalogs: catalogs)
         owners[slot] = owner
         return HanlinA2UIResultProjection(owner: owner)
     }
@@ -265,8 +284,10 @@ public final class HanlinA2UIResultStore {
               let owner = owned(key), !owner.isReceivingFinished,
               !owner.session.isInputSealed, !owner.session.isClosed,
               !callID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        let catalogs = owner.session.catalogConfiguration
         discard(key)
-        return register(runID: key.runID, resultID: key.resultID, callID: callID, sink: sink)
+        return register(runID: key.runID, resultID: key.resultID, callID: callID,
+                        catalogs: catalogs, sink: sink)
     }
 
     @discardableResult

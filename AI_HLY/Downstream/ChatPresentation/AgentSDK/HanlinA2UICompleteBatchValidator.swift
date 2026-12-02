@@ -1,5 +1,6 @@
 #if HANLIN_A2UI_POC
 import Foundation
+import HanlinA2UI
 import HanlinPlatformContracts
 
 /// The native schema producer invokes this before publishing or persisting any complete batch.
@@ -12,10 +13,16 @@ enum HanlinA2UICompleteBatchValidator {
     private struct Owner: Hashable { let messageID: UUID; let partID: UUID }
 
     static func validate(_ parts: [HanlinChatStructuredPart]) throws {
-        try validate(parts, onDisposing: nil)
+        try validate(parts, catalogs: .standard)
+    }
+
+    static func validate(_ parts: [HanlinChatStructuredPart],
+                         catalogs: HanlinA2UICatalogConfiguration) throws {
+        try validate(parts, catalogs: catalogs, onDisposing: nil)
     }
 
     private static func validate(_ parts: [HanlinChatStructuredPart],
+                                 catalogs: HanlinA2UICatalogConfiguration,
                                  onDisposing: ((HanlinA2UISession) -> Void)?) throws {
         guard !parts.isEmpty else { throw Failure.emptyBatch }
         guard parts.count <= HanlinA2UIContentLimits.maximumFrames else { throw Failure.resourceLimit }
@@ -49,7 +56,7 @@ enum HanlinA2UICompleteBatchValidator {
                 guard version == "1.0" else { throw Failure.unsupportedProtocol }
                 let json: String
                 do {
-                    _ = try HanlinA2UIIngress.inspect(data)
+                    _ = try HanlinA2UIIngress.inspect(data, catalogs: catalogs)
                     guard let value = String(data: data, encoding: .utf8) else { throw Failure.invalidFrame }
                     json = value
                 } catch { throw Failure.invalidFrame }
@@ -61,7 +68,7 @@ enum HanlinA2UICompleteBatchValidator {
         // Owners may reuse wire surface IDs. Keep one official processor alive at a time;
         // both normal return and every thrown error dispose subscriptions/models/pending calls.
         for owner in owners {
-            let scratch = HanlinA2UISession(onEvent: { _ in })
+            let scratch = HanlinA2UISession(catalogs: catalogs, onEvent: { _ in })
             defer { onDisposing?(scratch); scratch.close() }
             var lifetime = HanlinA2UIFrameLifetime()
             for json in frames[owner, default: []] {
@@ -75,7 +82,13 @@ enum HanlinA2UICompleteBatchValidator {
     /// Observation only for disposal/no-effects tests. The production entry point has no hook.
     static func validateForLifecycleTests(_ parts: [HanlinChatStructuredPart],
                                          onDisposing: @escaping (HanlinA2UISession) -> Void) throws {
-        try validate(parts, onDisposing: onDisposing)
+        try validate(parts, catalogs: .standard, onDisposing: onDisposing)
+    }
+
+    static func validateForLifecycleTests(_ parts: [HanlinChatStructuredPart],
+                                         catalogs: HanlinA2UICatalogConfiguration,
+                                         onDisposing: @escaping (HanlinA2UISession) -> Void) throws {
+        try validate(parts, catalogs: catalogs, onDisposing: onDisposing)
     }
     #endif
 }
