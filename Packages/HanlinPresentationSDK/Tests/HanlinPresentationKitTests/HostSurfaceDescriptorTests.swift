@@ -128,7 +128,11 @@ struct HostSurfaceDescriptorTests {
         #expect(next.profile.id == "torah" && restored.profile.id == "standard")
         #expect(next.capabilities == ["read"] && restored.capabilities == ["read"])
         #expect(next.renderTargets == [.swiftui])
-        #expect(try encoder.encode(restored) == stored)
+        // Original profile sets have no serialization order. Verify the complete
+        // historical value and pinned versions without inventing canonical bytes.
+        #expect(restored == old)
+        #expect(try JSONDecoder().decode(ResolvedPresentationProfile.self,
+            from: encoder.encode(restored)) == old)
         #expect(HostSurfaceResolution(nextHost.surface).palette.background == light)
     }
 
