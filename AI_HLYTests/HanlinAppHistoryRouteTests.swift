@@ -39,6 +39,11 @@ struct HanlinAppHistoryRouteTests {
             registeredAppIDs: ["lorvex"]) == route,
             "Fresh source context cannot split the canonical conversation identity")
         #expect(HanlinSharedHistoryBookmark.decode(value, namespace: namespace,
+            registeredAppIDs: ["gsd"]) == route,
+            "Missing source presentation cannot revoke canonical store read access")
+        let appRoute = try #require(HanlinSharedHistoryBookmark.encode(.appHistory("lorvex"),
+            namespace: namespace))
+        #expect(HanlinSharedHistoryBookmark.decode(appRoute, namespace: namespace,
             registeredAppIDs: ["gsd"]) == nil)
     }
 
@@ -193,6 +198,33 @@ struct HanlinAppHistoryRouteTests {
             Issue.record("Unexpected invalidation error: \(error)")
         }
         #expect(await store.readCount == 2)
+        #expect(await store.writeCount == 0)
+    }
+
+    @Test func unavailableSourcePresentationDoesNotBlockAuthorizedHistory() async throws {
+        let row = try summary()
+        let context = HanlinHostContext(namespace: try namespace(), sceneID: UUID(), generation: UUID())
+        let store = RecordingHistoryStore(context: context, row: row)
+        var renderedID: UUID?
+        var sourceOpened = false
+        let coordinator = try HanlinSharedHistoryCoordinator(store: store, applications: [],
+            conversationView: {
+                renderedID = $0.conversationID
+                return AnyView(EmptyView())
+            }, openSource: { _ in sourceOpened = true })
+        let opened = try await coordinator.conversation(row.conversationID, originApp: row.origin.app)
+        _ = coordinator.destination(for: opened)
+        #expect(renderedID == row.conversationID)
+        #expect(opened.origin == row.origin)
+        do {
+            try await coordinator.openSource(for: opened)
+            Issue.record("An unavailable source app was opened without trusted registration")
+        } catch HanlinHostError.denied {
+            // Read access and host navigation availability are separate decisions.
+        } catch {
+            Issue.record("Unexpected source availability error: \(error)")
+        }
+        #expect(!sourceOpened)
         #expect(await store.writeCount == 0)
     }
 

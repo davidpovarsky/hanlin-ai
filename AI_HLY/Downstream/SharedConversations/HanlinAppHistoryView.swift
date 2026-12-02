@@ -431,7 +431,8 @@ struct HanlinSharedHistoryConversationView: View {
                                   systemImage: coordinator.application(originApp)?.systemImageName ?? "app")
                                 .font(.caption)
                             Spacer(minLength: 8)
-                            if coordinator.supportsSourceNavigation {
+                            if coordinator.supportsSourceNavigation,
+                               coordinator.application(originApp) != nil {
                                 Button(HanlinSharedHistoryText.value("open_source", "Open source app")) {
                                     sourceTask?.cancel()
                                     sourceTask = Task {

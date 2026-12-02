@@ -60,8 +60,14 @@ struct HanlinSharedHistoryBookmark: Codable {
               let data = value.data(using: .utf8),
               let bookmark = try? JSONDecoder().decode(Self.self, from: data),
               bookmark.version == 1, sameHostScope(bookmark.namespace, namespace),
-              registeredAppIDs.contains(where: { $0.utf8.elementsEqual(bookmark.route.appID.utf8) })
+              !bookmark.route.appID.isEmpty, bookmark.route.appID.utf8.count <= 128
         else { return nil }
+        if case .appHistory = bookmark.route {
+            guard registeredAppIDs.contains(where: { $0.utf8.elementsEqual(bookmark.route.appID.utf8) })
+            else { return nil }
+        }
+        // A conversation can outlive its original app installation. Restoring
+        // that hint still requires the canonical store's fresh authorization.
         return bookmark.route
     }
 
@@ -139,7 +145,7 @@ final class HanlinSharedHistoryCoordinator {
     }
 
     func conversation(_ id: UUID, originApp: String) async throws -> HanlinSharedConversationSummary {
-        guard isValid, application(originApp) != nil else { throw HanlinHostError.staleContext }
+        guard isValid else { throw HanlinHostError.staleContext }
         guard let summary = try await store.conversation(id) else { throw HanlinHostError.staleContext }
         try Task.checkCancellation()
         guard isValid, summary.conversationID == id,
@@ -150,14 +156,14 @@ final class HanlinSharedHistoryCoordinator {
     }
 
     func destination(for summary: HanlinSharedConversationSummary) -> AnyView {
-        guard isValid, application(summary.origin.app) != nil else {
-            return AnyView(EmptyView())
-        }
+        guard isValid else { return AnyView(EmptyView()) }
         return conversationView(summary)
     }
 
     func openSource(for summary: HanlinSharedConversationSummary) async throws {
-        guard isValid, let sourceAction else { throw HanlinHostError.denied }
+        guard isValid, application(summary.origin.app) != nil, let sourceAction else {
+            throw HanlinHostError.denied
+        }
         // Read fresh authorization; never open a URL or restored grant from the transcript.
         let current = try await conversation(summary.conversationID, originApp: summary.origin.app)
         try Task.checkCancellation()
