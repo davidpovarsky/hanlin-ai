@@ -44,7 +44,8 @@ originalWorkspace.hanlinBridgeHost(
     appearance: HanlinBridgeAppearance(
         tint: originalSemanticAccent,
         secondaryTint: originalSecondaryAccent
-    )
+    ),
+    settingsPlacement: .toolbar // Use .topInset when the original custom root hides toolbars.
 )
 ```
 
@@ -106,6 +107,12 @@ settings Form. Host locale/theme remain inherited; the existing strip implements
 lease expiry, RTL and Reduce Motion behavior. Generic inactive maps conservatively
 to background. A native owner may additionally call `setAvailability(.locked)`
 when its actual protected-data observation requires it.
+
+The default settings placement uses the native toolbar. An original custom
+navigation root that does not display SwiftUI toolbar items selects `.topInset`.
+That option places the SAME original settings button in normal safe-area layout,
+including when the original disabled strip is absent. Both placements share one
+settings state and one original settings Form; consumers must choose one.
 
 Observation never connects or opens OAuth. A nil factory has no connect, retry or
 grant callbacks and uses P3's disabled state. It is not a fake offline/connected

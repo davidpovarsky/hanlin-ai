@@ -1,15 +1,23 @@
 import HanlinExternalBridge
 import SwiftUI
 
+/// Custom native navigation roots may not render SwiftUI toolbar items.
+public enum HanlinBridgeHostSettingsPlacement: Sendable, Equatable {
+    case toolbar
+    case topInset
+}
+
 public extension View {
     /// Mount at the native window/workspace root, above any chat or Inspector
     /// sheet that an exclusive host handoff may close. The host's locale, theme,
     /// navigation environment and content remain inherited normally.
     func hanlinBridgeHost(
         _ scene: HanlinBridgeHostScene,
-        appearance: HanlinBridgeAppearance = .init()
+        appearance: HanlinBridgeAppearance = .init(),
+        settingsPlacement: HanlinBridgeHostSettingsPlacement = .toolbar
     ) -> some View {
-        modifier(HanlinBridgeHostChrome(scene: scene, appearance: appearance))
+        modifier(HanlinBridgeHostChrome(scene: scene, appearance: appearance,
+                                       settingsPlacement: settingsPlacement))
     }
 }
 
@@ -19,16 +27,27 @@ private struct HanlinBridgeHostChrome: ViewModifier {
     @State private var presentsSettings = false
     let scene: HanlinBridgeHostScene
     let appearance: HanlinBridgeAppearance
+    let settingsPlacement: HanlinBridgeHostSettingsPlacement
 
     func body(content: Content) -> some View {
         content
             .safeAreaInset(edge: .top, spacing: 0) {
-                HanlinBridgeStatusStrip(snapshot: scene.snapshot, appearance: appearance,
-                                       openSettings: openSettings)
+                VStack(alignment: .trailing, spacing: 0) {
+                    if settingsPlacement == .topInset {
+                        HanlinBridgeSettingsButton(openSettings: openSettings)
+                            .padding(.horizontal)
+                            .padding(.vertical, 8)
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                    }
+                    HanlinBridgeStatusStrip(snapshot: scene.snapshot, appearance: appearance,
+                                           openSettings: openSettings)
+                }
             }
             .toolbar {
-                ToolbarItem(placement: .automatic) {
-                    HanlinBridgeSettingsButton(openSettings: openSettings)
+                if settingsPlacement == .toolbar {
+                    ToolbarItem(placement: .automatic) {
+                        HanlinBridgeSettingsButton(openSettings: openSettings)
+                    }
                 }
             }
             .sheet(isPresented: $presentsSettings) {
