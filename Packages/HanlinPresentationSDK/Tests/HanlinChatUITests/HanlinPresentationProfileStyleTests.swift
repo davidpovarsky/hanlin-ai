@@ -288,7 +288,7 @@ struct HanlinPresentationProfileStyleEnvironmentTests {
     }
 
     @MainActor @Observable
-    private final class Control {
+    fileprivate final class Control {
         var profile: PresentationProfile?
         var reduceMotion = false
         init(profile: PresentationProfile?) { self.profile = profile }

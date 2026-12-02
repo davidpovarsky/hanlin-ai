@@ -162,7 +162,7 @@ struct HanlinHostSurfaceStyleTests {
         try await operation(host)
     }
 
-    @Observable private final class Control {
+    @Observable fileprivate final class Control {
         var surface: HostSurfaceDescriptor?
         var colorScheme = ColorScheme.light
         var direction = LayoutDirection.leftToRight
