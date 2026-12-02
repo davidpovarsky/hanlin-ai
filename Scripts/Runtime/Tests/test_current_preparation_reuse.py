@@ -1240,5 +1240,323 @@ class MetadataPairedOwnerReceiptTests(unittest.TestCase):
                 self.helper.metadata_v1_paired_owner_receipt(pin, changed)
 
 
+# These tests exercise only the new control predicates. Fixture outputs below are
+# synthetic; they confer no Host, compiler, simulator or release acceptance.
+class MetadataCurrentHostProducerTests(unittest.TestCase):
+    def setUp(self):
+        from Scripts.Runtime import current_preparation_reuse as helper
+        self.helper = helper
+        self.value = json.loads(helper.SPEC.read_text())
+        self.cfg = self.value["metadataResourceActivationV1"]
+        self.policy = self.cfg["currentSDKHostRefreshV1"]
+        self.head = "c" * 40
+        self.values = [self.head, "d" * 40, helper.METADATA_CURRENT_BASE,
+            helper.METADATA_V1_PAYLOAD_TREE, "5e78c697d77ef5cea5104abd0dc4d46635b2adf3",
+            "a1299db2cf317e5b0c112301e5a5e4c04075015f", "f9e7c11a8557dfa1e2caefafd77752c9f66452ed",
+            helper.METADATA_V1_CONTROL_BASE_TREE, helper.METADATA_V1_ACCOUNTING_BASE,
+            helper.METADATA_V1_DONOR, helper.METADATA_V1_ACTIVATION_BASE_TREE,
+            helper.METADATA_V1_PAYLOAD, helper.METADATA_V1_ACCOUNTING_BASE_TREE,
+            helper.METADATA_V1_ACTIVATION_BASE, helper.METADATA_V1_SUCCESSOR_BASE_TREE,
+            helper.METADATA_V1_CONTROL_BASE, helper.METADATA_CURRENT_BASE_TREE,
+            helper.METADATA_V1_SUCCESSOR_BASE]
+        self.delta = ["M\t" + name for name in helper.METADATA_CURRENT_PATHS]
+        self.source = helper.metadata_current_identity(self.values, self.delta, self.head)
+
+    @staticmethod
+    def identity(body):
+        import hashlib
+        return {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+                "gitBlob": hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest(),
+                "mode": "100644"}
+
+    def test_current_parent_and_all_historical_links_remain_distinct(self):
+        self.assertEqual(self.source["parent"], "575d8c4d21e89bdafd332c5a0fcf79e465abc971")
+        self.assertEqual(self.source["payloadCommit"], self.helper.METADATA_V1_PAYLOAD)
+        self.assertEqual(self.source["historicalFull20Revision"], self.helper.METADATA_V1_FULL20_REUSE)
+        for index in [0, *range(2, 18)]:
+            bad = list(self.values); bad[index] = "0" * 40
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                self.helper.metadata_current_identity(bad, self.delta, self.head)
+        for values in (self.values[:16], self.values + ["e" * 40],
+                       [self.values[0], "not-a-tree", *self.values[2:]]):
+            with self.assertRaises(ValueError):
+                self.helper.metadata_current_identity(values, self.delta, self.head)
+        for delta in (self.delta[:-1], self.delta + ["M\tunowned.swift"],
+                      ["D\t" + self.helper.METADATA_CURRENT_PATHS[0], *self.delta[1:]]):
+            with self.assertRaises(ValueError):
+                self.helper.metadata_current_identity(self.values, delta, self.head)
+
+    def test_entire_current_policy_and_real_original_producers_are_bound(self):
+        self.assertEqual(self.helper.metadata_current_policy(self.value), self.policy)
+        mutations = [
+            ("parentCommit", "0" * 40), ("parentTree", "0" * 40),
+            ("controlPaths", self.policy["controlPaths"] + ["unowned.swift"]),
+            ("preparedDocumentationPaths", self.policy["preparedDocumentationPaths"][:-1]),
+            ("originalProducers", {}),
+            ("limits", dict(self.policy["limits"], activeSeconds=12481)),
+            ("accounting", dict(self.policy["accounting"], maximumFreshChargedCalls=82)),
+        ]
+        for key, replacement in mutations:
+            changed = copy.deepcopy(self.value)
+            changed["metadataResourceActivationV1"]["currentSDKHostRefreshV1"][key] = replacement
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.helper.metadata_current_policy(changed)
+
+    def sdk_fixture(self):
+        import hashlib
+        correction = self.cfg["currentConsumerCorrection"]
+        documents = {name: self.identity(("current generated fixture " + name).encode())
+                     for name in self.policy["preparedDocumentationPaths"]}
+        names = [correction["path"], *documents, *["synthetic-source/" + str(i) for i in range(399)]]
+        old = {"sourceInputs": [{"path": name, "sha256": hashlib.sha256(name.encode()).hexdigest()}
+                                for name in sorted(names)]}
+        for row in old["sourceInputs"]:
+            if row["path"] == correction["path"]:
+                row["sha256"] = correction["before"]["sha256"]
+        current = copy.deepcopy(old)
+        for row in current["sourceInputs"]:
+            if row["path"] == correction["path"]:
+                row["sha256"] = correction["after"]["sha256"]
+            elif row["path"] in documents:
+                row["sha256"] = documents[row["path"]]["sha256"]
+        for sdk in (old, current):
+            self.sdk_digest(sdk)
+        return old, current, documents
+
+    @staticmethod
+    def sdk_digest(sdk):
+        import hashlib
+        sdk["inputSHA256"] = hashlib.sha256(json.dumps(sdk["sourceInputs"],
+            ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+    def test_current_sdk404_requires_the_real_adapter_and_four_document_receipts(self):
+        old, current, documents = self.sdk_fixture()
+        frozen = copy.deepcopy((old, current, documents))
+        result = self.helper.metadata_current_sdk_join(old, current, documents, self.cfg)
+        self.assertEqual(result["files"], 404)
+        self.assertEqual(set(result["actualChangedPaths"]),
+                         set(documents) | {self.cfg["currentConsumerCorrection"]["path"]})
+        self.assertNotEqual(result["oldInputSHA256"], result["currentInputSHA256"])
+        self.assertEqual((old, current, documents), frozen)
+        with self.assertRaises(ValueError):
+            self.helper.metadata_current_sdk_join(old, old, documents, self.cfg)
+        changed = copy.deepcopy(documents)
+        changed[next(iter(changed))]["sha256"] = "0" * 64
+        with self.assertRaises(ValueError):
+            self.helper.metadata_current_sdk_join(old, current, changed, self.cfg)
+        with self.assertRaises(ValueError):
+            self.helper.metadata_current_sdk_join(old, current, {}, self.cfg)
+
+    def test_unrelated_sdk404_inputs_duplicate_members_and_false_digests_reject(self):
+        old, current, documents = self.sdk_fixture()
+        for kind in ("unrelated", "duplicate", "missing", "digest", "adapter"):
+            changed = copy.deepcopy(current)
+            if kind == "unrelated":
+                next(row for row in changed["sourceInputs"] if row["path"].startswith("synthetic-source/"))["sha256"] = "0" * 64
+            elif kind == "duplicate":
+                changed["sourceInputs"][-1] = dict(changed["sourceInputs"][-2])
+            elif kind == "missing":
+                changed["sourceInputs"].pop()
+            elif kind == "adapter":
+                next(row for row in changed["sourceInputs"] if row["path"] ==
+                     self.cfg["currentConsumerCorrection"]["path"])["sha256"] = self.cfg["currentConsumerCorrection"]["before"]["sha256"]
+            self.sdk_digest(changed)
+            if kind == "digest":
+                changed["inputSHA256"] = "0" * 64
+            with self.subTest(kind=kind), self.assertRaises(ValueError):
+                self.helper.metadata_current_sdk_join(old, changed, documents, self.cfg)
+
+    def catalog_fixture(self):
+        import hashlib
+        old = self.policy["originalCatalog"]["body"].encode()
+        self.assertEqual(len(old), 29918)
+        self.assertEqual(hashlib.sha256(old).hexdigest(),
+                         "9f5d6a4a6ccedf178b5f8d19344474735af5d35d5b36a34dbfa71e1f14d2d6ba")
+        current = json.loads(old)
+        current.update(state="prepared", sourceCommit=self.head)
+        node = next(row for row in current["supportArtifacts"] if row["target"] == "HanlinNodeHostSupport")
+        node.update(bytes=node["bytes"] + 1, checksum=hashlib.sha256(b"synthetic new Host support").hexdigest())
+        self.catalog_tag(current)
+        return old, current
+
+    @staticmethod
+    def catalog_tag(catalog):
+        import hashlib
+        rows = catalog["artifacts"] + catalog["supportArtifacts"]
+        digest = hashlib.sha256(json.dumps({row["target"]: row["checksum"] for row in rows},
+            sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        catalog.update(contentSHA256=digest, releaseTag="sdk-native-v1-" + digest)
+        for row in rows:
+            row["url"] = "https://github.com/" + catalog["repository"] + "/releases/download/" + \
+                catalog["releaseTag"] + "/" + row["archive"]
+
+    def test_complete_catalog_preserves_nineteen_whole_archives_and_literal_origin(self):
+        old, current = self.catalog_fixture()
+        frozen = copy.deepcopy(current)
+        relation = self.helper.metadata_current_catalog_relation(old, current, self.source, self.policy)
+        self.assertEqual(relation["unchangedWholeArchives"], 19)
+        self.assertEqual(relation["changedArchiveTargets"], ["HanlinNodeHostSupport"])
+        self.assertEqual(len(relation["archiveRows"]), 20)
+        self.assertEqual(current, frozen)
+        self.assertEqual(self.helper.metadata_current_catalog_relation(
+            old, dict(current, state="published"), self.source, self.policy), relation)
+
+    def test_stale_catalog_relabelled_host_and_any_second_changed_archive_reject(self):
+        old, current = self.catalog_fixture()
+        candidates = [json.loads(old), dict(current, sourceCommit=self.helper.METADATA_V1_PAYLOAD),
+                      dict(current, releaseTag=json.loads(old)["releaseTag"])]
+        stale_host = copy.deepcopy(current)
+        old_node = next(row for row in json.loads(old)["supportArtifacts"] if row["target"] == "HanlinNodeHostSupport")
+        next(row for row in stale_host["supportArtifacts"] if row["target"] == "HanlinNodeHostSupport").update(old_node)
+        self.catalog_tag(stale_host); candidates.append(stale_host)
+        second = copy.deepcopy(current)
+        second["artifacts"][0]["checksum"] = "0" * 64
+        self.catalog_tag(second); candidates.append(second)
+        partial = copy.deepcopy(current); partial["supportArtifacts"].pop(); candidates.append(partial)
+        changed_input = copy.deepcopy(current)
+        changed_input["inputSHA256"][next(iter(changed_input["inputSHA256"]))] = "0" * 64
+        candidates.append(changed_input)
+        oversized = copy.deepcopy(current)
+        next(row for row in oversized["supportArtifacts"] if row["target"] == "HanlinNodeHostSupport")["bytes"] = 128 * 1024**2 + 1
+        self.catalog_tag(oversized); candidates.append(oversized)
+        for index, candidate in enumerate(candidates):
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                self.helper.metadata_current_catalog_relation(old, candidate, self.source, self.policy)
+        with self.assertRaises(ValueError):
+            self.helper.metadata_current_catalog_relation(old + b"\n", current, self.source, self.policy)
+
+    def test_prepared_join_keeps_byte_identity_while_retaining_each_host_metadata(self):
+        correction = self.cfg["currentConsumerCorrection"]
+        documents = {name: self.identity(("actual current fixture " + name).encode())
+                     for name in self.policy["preparedDocumentationPaths"]}
+        before_rows = {name: self.identity(("old fixture " + name).encode()) for name in documents}
+        before_rows[correction["path"]] = dict(correction["before"])
+        before_rows["unchanged.swift"] = self.identity(b"unchanged")
+        before_rows["fixture.json"] = self.identity(b"unchanged fixture")
+        before = {"rows": before_rows, "count": len(before_rows), "generatedInputIdentities": {
+            name: dict(before_rows[name], metadata=["old filesystem"])
+            for name in [*documents, "fixture.json"]}}
+        after = copy.deepcopy(before)
+        after["rows"].update(documents)
+        after["rows"][correction["path"]] = dict(correction["after"])
+        after["generatedInputIdentities"] = {name: dict(after["rows"][name], metadata=["new filesystem"])
+                                             for name in before["generatedInputIdentities"]}
+        host = {"preparedDocumentOutputs": documents}
+        self.helper.metadata_current_prepared_join(after, before, self.cfg, host)
+        for name in [correction["path"], "unchanged.swift", "fixture.json", *documents]:
+            changed = copy.deepcopy(after)
+            changed["rows"][name]["sha256"] = "0" * 64
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                self.helper.metadata_current_prepared_join(changed, before, self.cfg, host)
+        changed = copy.deepcopy(after)
+        changed["generatedInputIdentities"]["fixture.json"]["mode"] = "100755"
+        with self.assertRaises(ValueError):
+            self.helper.metadata_current_prepared_join(changed, before, self.cfg, host)
+
+    def test_exact_schedule_charges_46_plus_24_plus_1_with_original_ceilings(self):
+        route = self.policy["accounting"]
+        self.assertEqual(len(route["orderedDirectLabels"]), 46)
+        self.assertEqual(route["guardChildren"], {"current-original-host191-admission": 24,
+                                                "original-companion-export": 1})
+        charges = []
+        for index, label in enumerate(route["orderedDirectLabels"]):
+            charges.append(self.helper.metadata_current_schedule_step(self.policy, index, label,
+                route["timeoutSecondsByLabel"][label], route["guardChildren"].get(label, 0))["chargedCalls"])
+        self.assertEqual(sum(charges), 71)
+        self.assertEqual(self.policy["limits"]["directOwnerCap"], 80)
+        self.assertEqual(self.policy["limits"]["aggregateOwnerAndGuardCap"], 82)
+        self.assertEqual(self.policy["limits"]["activeSeconds"], 12480)
+        self.assertEqual(self.policy["limits"]["jobMinutes"], 210)
+        self.assertEqual(self.helper.metadata_current_budget(45, 24, 2), 71)
+        self.assertEqual(self.helper.metadata_current_budget(23, 24, 1), 48)
+
+    def test_reordered_repeated_extra_or_extended_deadline_call_rejects(self):
+        route = self.policy["accounting"]
+        label = route["orderedDirectLabels"][0]
+        for index, selected, seconds, debit in ((1, label, 30, 0), (46, label, 30, 0),
+                (0, label, 31, 0), (0, label, 30, 1), (0, "unplanned-producer", 30, 0)):
+            with self.subTest(index=index, label=selected, seconds=seconds, debit=debit), self.assertRaises(ValueError):
+                self.helper.metadata_current_schedule_step(self.policy, index, selected, seconds, debit)
+        index = route["orderedDirectLabels"].index("current-original-host191")
+        with self.assertRaises(ValueError):
+            self.helper.metadata_current_schedule_step(self.policy, index, "current-original-host191", 3601, 0)
+        with self.assertRaises(ValueError):
+            self.helper.metadata_current_budget(46, 25, 1)
+
+    def test_old_host_receipt_stops_before_any_current_source_read(self):
+        from unittest.mock import patch
+        with patch.object(self.helper, "metadata_current_policy", return_value=self.policy), \
+             patch.object(self.helper, "whole", side_effect=AssertionError("Stale Host must reject first")):
+            for status, schema, executed in (("REUSED_VERIFIED_COMPLETED_HOST441_PASS", "historical", False),
+                    ("EXECUTED_PASS", self.helper.METADATA_CURRENT_SCHEMA, False)):
+                with self.subTest(status=status), self.assertRaises(ValueError):
+                    self.helper.metadata_current_host_sources(
+                        {"schema": schema, "status": status, "executedCurrentHostTests": executed}, self.value)
+
+    def observe_fixture(self, action, returncode=0):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import subprocess
+        class Process:
+            pid = 70001
+            def poll(self):
+                return returncode
+        launches = []
+        def launch(*args, **kwargs):
+            launches.append((args, kwargs))
+            return Process()
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / "audit.json"
+            with patch.object(subprocess, "Popen", side_effect=launch) as original, \
+                 patch.object(self.helper, "live", return_value=None):
+                try:
+                    result = self.helper.metadata_current_observe_host(action, path, self.head)
+                    failure = None
+                except ValueError as error:
+                    result, failure = None, error
+                self.assertIs(subprocess.Popen, original)
+                audit = json.loads(path.read_text())
+            return result, failure, audit, launches
+
+    def test_host24_recorder_preserves_order_arguments_and_actual_closure(self):
+        import subprocess
+        commands = self.helper.metadata_current_host_commands(self.head)
+        marker = {"FIXTURE_ONLY": "not-native"}
+        def action():
+            for argv in commands:
+                subprocess.Popen(argv, cwd="/fixture-current-source", env=marker)
+            return "fixture-only"
+        result, failure, audit, launches = self.observe_fixture(action)
+        self.assertIsNone(failure)
+        self.assertEqual(result[0], "fixture-only")
+        self.assertEqual(audit["commandInvocationCount"], 24)
+        self.assertEqual(audit["actualStartedChildren"], 24)
+        self.assertTrue(audit["allStartedChildrenClosed"])
+        self.assertTrue(all(row["closed"] and row["returncode"] == 0 for row in audit["commands"]))
+        self.assertEqual([args[0] for args, _ in launches], commands)
+        self.assertTrue(all(kwargs == {"cwd": "/fixture-current-source", "env": marker}
+                            for _, kwargs in launches))
+
+    def test_host24_recorder_rejects_short_extra_wrong_failed_or_unclosed_reads(self):
+        import subprocess
+        commands = self.helper.metadata_current_host_commands(self.head)
+        for name, selected, code in (("short", commands[:-1], 0),
+                ("extra", commands + [commands[0]], 0), ("wrong", [["not-allowed"]], 0),
+                ("failed", commands, 2), ("unclosed", commands, None)):
+            def action(selected=selected):
+                for argv in selected:
+                    subprocess.Popen(argv)
+            result, failure, audit, launches = self.observe_fixture(action, code)
+            with self.subTest(name=name):
+                self.assertIsNone(result)
+                self.assertIsInstance(failure, ValueError)
+                self.assertLessEqual(len(launches), 24)
+                self.assertEqual(audit["maximumChildren"], 24)
+                if name == "unclosed":
+                    self.assertFalse(audit["allStartedChildrenClosed"])
+
+
+
 if __name__ == "__main__":
     unittest.main()

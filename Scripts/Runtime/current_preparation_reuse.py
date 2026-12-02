@@ -2726,6 +2726,8 @@ _metadata_v1_original_paired_export_origin = paired_export_origin
 
 def paired_export_origin(binding_path):
     if os.environ.get("SDK06_METADATA_RESOURCES_V1") == "1":
+        if os.environ.get("SDK06_CURRENT_HOST_REVISION") == METADATA_CURRENT_SCHEMA:
+            return metadata_current_paired_export_origin(binding_path)
         return metadata_v1_paired_export_origin(binding_path)
     return _metadata_v1_original_paired_export_origin(binding_path)
 
@@ -3067,10 +3069,707 @@ def metadata_v1_qualification_cli(argv):
 
 
 
+# Versioned current SDK/Host producer admission. Historical v1 remains intact.
+METADATA_CURRENT_SCHEMA = "hanlin-sdk06-current-sdk-host-v1"
+METADATA_CURRENT_ACCOUNTING = "hanlin-sdk06-current-host-71-v1"
+METADATA_CURRENT_BASE = "575d8c4d21e89bdafd332c5a0fcf79e465abc971"
+METADATA_CURRENT_BASE_TREE = "b069e2ae99c91df987d610e1aac158e949065da5"
+METADATA_CURRENT_POLICY_SHA256 = "d907b3f4ec35838503641eca7c3b800149416c411850f9e82a512eee18496532"
+METADATA_CURRENT_PATHS = (
+    ".github/workflows/validate-app-split.yml",
+    "Scripts/ProductSplit/sdk_mini_composition.py",
+    "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+    "Scripts/Runtime/current_preparation_reuse.py",
+    "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
+)
+
+
+def metadata_current_policy(value):
+    cfg = value["metadataResourceActivationV1"]
+    metadata_v1_full20_policy(cfg)
+    metadata_v1_consumer_correction(cfg)
+    policy = cfg["currentSDKHostRefreshV1"]
+    raw = json.dumps(policy, ensure_ascii=False, sort_keys=True,
+                     separators=(",", ":")).encode()
+    require(hashlib.sha256(raw).hexdigest() == METADATA_CURRENT_POLICY_SHA256,
+            "The complete reviewed current Host producer policy changed")
+    require(policy["schema"] == METADATA_CURRENT_SCHEMA
+            and policy["parentCommit"] == METADATA_CURRENT_BASE
+            and policy["parentTree"] == METADATA_CURRENT_BASE_TREE
+            and set(policy["controlPaths"]) == set(METADATA_CURRENT_PATHS)
+            and len(policy["controlPaths"]) == 5,
+            "Only the exact five-control current producer successor is admitted")
+    for name, pin in policy["originalProducers"].items():
+        body = checked(ROOT / name, pin, 1024**2)
+        require(hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest()
+                == pin["gitBlob"], "Original producer Git body changed: " + name)
+    correction = cfg["currentConsumerCorrection"]
+    require(whole(ROOT / correction["path"], 1024**2) ==
+            {key: correction["after"][key] for key in ("bytes", "sha256")},
+            "The inherited exact consumer import changed")
+    return policy
+
+
+def metadata_current_schedule_step(policy, index, label, seconds, child_debit):
+    route = policy["accounting"]
+    require(type(index) is int and 0 <= index < 46
+            and len(route["orderedDirectLabels"]) == len(set(route["orderedDirectLabels"])) == 46
+            and route["orderedDirectLabels"][index] == label
+            and type(seconds) is int and seconds == route["timeoutSecondsByLabel"][label]
+            and type(child_debit) is int and child_debit == route["guardChildren"].get(label, 0),
+            "Only the exact ordered current call, deadline and guard allocation are admitted")
+    return {"label": label, "timeoutSeconds": seconds, "chargedCalls": 1 + child_debit}
+
+
+def metadata_current_budget(direct, guard_children, requested=1):
+    require(all(type(number) is int and number >= 0 for number in (direct, guard_children, requested))
+            and direct <= 46 and guard_children <= 25 and (requested == 0 or direct < 46)
+            and direct + guard_children + requested <= 71
+            and direct <= 80 and direct + guard_children + requested <= 82,
+            "The current46/25/71 allocation and original80/82 ceilings are finite")
+    return direct + guard_children + requested
+
+
+def metadata_current_identity_arguments():
+    return metadata_v1_identity_arguments() + [
+        METADATA_CURRENT_BASE + "^{tree}", METADATA_CURRENT_BASE + "^@"]
+
+
+def metadata_current_identity(values, changes, expected_head):
+    require(re.fullmatch(r"[0-9a-f]{40}", expected_head or "") is not None
+            and len(values) == 18 and values[0] == expected_head
+            and expected_head not in (METADATA_CURRENT_BASE, METADATA_V1_SUCCESSOR_BASE,
+                METADATA_V1_CONTROL_BASE, METADATA_V1_ACCOUNTING_BASE,
+                METADATA_V1_ACTIVATION_BASE, METADATA_V1_PAYLOAD, METADATA_V1_DONOR)
+            and re.fullmatch(r"[0-9a-f]{40}", values[1]) is not None
+            and values[2] == METADATA_CURRENT_BASE
+            and values[3] == METADATA_V1_PAYLOAD_TREE
+            and values[4] == "5e78c697d77ef5cea5104abd0dc4d46635b2adf3"
+            and values[5] == "a1299db2cf317e5b0c112301e5a5e4c04075015f"
+            and values[6] == "f9e7c11a8557dfa1e2caefafd77752c9f66452ed"
+            and values[7] == METADATA_V1_CONTROL_BASE_TREE
+            and values[8] == METADATA_V1_ACCOUNTING_BASE
+            and values[9] == METADATA_V1_DONOR
+            and values[10] == METADATA_V1_ACTIVATION_BASE_TREE
+            and values[11] == METADATA_V1_PAYLOAD
+            and values[12] == METADATA_V1_ACCOUNTING_BASE_TREE
+            and values[13] == METADATA_V1_ACTIVATION_BASE
+            and values[14] == METADATA_V1_SUCCESSOR_BASE_TREE
+            and values[15] == METADATA_V1_CONTROL_BASE
+            and values[16] == METADATA_CURRENT_BASE_TREE
+            and values[17] == METADATA_V1_SUCCESSOR_BASE,
+            "Actual current/575d/3d6/d2d/07d3/4cec/d16/5e78/bfdf lineage differs")
+    require(sorted(changes) == sorted("M\t" + name for name in METADATA_CURRENT_PATHS),
+            "Only the five current producer controls may change from actual 575d")
+    return {"commit": values[0], "tree": values[1], "parent": values[2],
+            "parentTree": values[16], "parentParent": values[17],
+            "consumerCorrectionBaseTree": values[14],
+            "controlBaseTree": values[7], "controlBaseParent": values[8],
+            "activationBaseTree": values[10], "activationBaseParent": values[11],
+            "accountingBaseTree": values[12], "accountingBaseParent": values[13],
+            "payloadCommit": METADATA_V1_PAYLOAD, "payloadTree": METADATA_V1_PAYLOAD_TREE,
+            "donorCommit": METADATA_V1_DONOR, "schema": METADATA_CURRENT_SCHEMA,
+            "accountingRevision": METADATA_CURRENT_ACCOUNTING,
+            "historyRevision": METADATA_V1_HISTORY_REVISION,
+            "consumerCorrectionRevision": METADATA_V1_CONSUMER_REVISION,
+            "historicalFull20Revision": METADATA_V1_FULL20_REUSE}
+
+
+def metadata_current_sdk_join(old, current, documents, cfg):
+    correction = metadata_v1_consumer_correction(cfg)
+    names = cfg["currentSDKHostRefreshV1"]["preparedDocumentationPaths"]
+    require(set(documents) == set(names) and len(names) == len(set(names)) == 4,
+            "Exactly four real current documentation outputs are required")
+    maps = []
+    for sdk in (old, current):
+        rows = sdk["sourceInputs"]
+        require(len(rows) == 404 and all(set(row) == {"path", "sha256"}
+                and isinstance(row["path"], str)
+                and re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) for row in rows),
+                "Complete original SDK404 source inventory required")
+        selected = {row["path"]: row["sha256"] for row in rows}
+        require(len(selected) == 404
+                and hashlib.sha256(json.dumps(rows, ensure_ascii=False,
+                    separators=(",", ":")).encode()).hexdigest() == sdk["inputSHA256"],
+                "Whole SDK source inventory or its original digest differs")
+        maps.append(selected)
+    before, after = maps
+    require(set(before) == set(after)
+            and set(names).issubset(before)
+            and before[correction["path"]] == correction["before"]["sha256"]
+            and after[correction["path"]] == correction["after"]["sha256"]
+            and old["inputSHA256"] != current["inputSHA256"],
+            "The SDK must bind both exact consumer images and a genuinely new fingerprint")
+    allowed = set(names) | {correction["path"]}
+    for name in before:
+        if name in documents:
+            require(after[name] == documents[name]["sha256"],
+                    "Current SDK document differs from its actual producer output: " + name)
+        elif name not in allowed:
+            require(before[name] == after[name], "An unrelated SDK404 input changed: " + name)
+    return {"files": 404, "oldInputSHA256": old["inputSHA256"],
+            "currentInputSHA256": current["inputSHA256"],
+            "actualChangedPaths": sorted(name for name in before if before[name] != after[name]),
+            "onlyPermittedPaths": sorted(allowed), "currentConsumerCorrection": correction}
+
+
+def metadata_current_catalog_relation(old_raw, current, source, policy):
+    pin = policy["originalCatalog"]
+    require(len(old_raw) == pin["bytes"] and hashlib.sha256(old_raw).hexdigest() == pin["sha256"],
+            "The literal authenticated d2d catalog is required")
+    old = json.loads(old_raw)
+    require(old["state"] == "published" and old["sourceCommit"] == METADATA_V1_PAYLOAD
+            and current["state"] in ("prepared", "published")
+            and source["schema"] == METADATA_CURRENT_SCHEMA
+            and source["parent"] == METADATA_CURRENT_BASE
+            and re.fullmatch(r"[0-9a-f]{40}", source["commit"]) is not None
+            and source["commit"] not in (METADATA_CURRENT_BASE, METADATA_V1_PAYLOAD)
+            and current["sourceCommit"] == source["commit"],
+            "Historical payload and genuine current catalog source must remain distinct")
+    records = current["artifacts"] + current["supportArtifacts"]
+    old_records = old["artifacts"] + old["supportArtifacts"]
+    require(len(current["artifacts"]) == len(old["artifacts"]) == 15
+            and len(current["supportArtifacts"]) == len(old["supportArtifacts"]) == 5
+            and len({row["target"] for row in records}) == 20
+            and {row["target"] for row in records} == {row["target"] for row in old_records},
+            "The full fifteen-native/five-support catalog is required")
+    new_node = next(row for row in records if row["target"] == "HanlinNodeHostSupport")
+    old_node = next(row for row in old_records if row["target"] == "HanlinNodeHostSupport")
+    require(type(new_node["bytes"]) is int and 0 < new_node["bytes"] <= 128 * 1024**2
+            and re.fullmatch(r"[0-9a-f]{64}", new_node["checksum"]) is not None
+            and new_node["checksum"] != old_node["checksum"]
+            and set(new_node) == set(old_node)
+            and {k: v for k, v in new_node.items() if k not in ("bytes", "checksum", "url")} ==
+                {k: v for k, v in old_node.items() if k not in ("bytes", "checksum", "url")},
+            "Only genuinely regenerated Node Host support bytes may change their record")
+    expected = json.loads(old_raw)
+    expected.update(state=current["state"], sourceCommit=source["commit"])
+    all_expected = expected["artifacts"] + expected["supportArtifacts"]
+    node = next(row for row in all_expected if row["target"] == "HanlinNodeHostSupport")
+    node.update(bytes=new_node["bytes"], checksum=new_node["checksum"])
+    identity = hashlib.sha256(json.dumps({row["target"]: row["checksum"] for row in all_expected},
+        sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    expected["contentSHA256"] = identity
+    expected["releaseTag"] = "sdk-native-v1-" + identity
+    for row in all_expected:
+        row["url"] = "https://github.com/" + old["repository"] + "/releases/download/" + \
+            expected["releaseTag"] + "/" + row["archive"]
+    require(current == expected and expected["releaseTag"] != old["releaseTag"]
+            and sum(row["bytes"] for row in records) <= 1024**3,
+            "Current full20 catalog differs beyond the exact nineteen/one relationship")
+    return {"schema": METADATA_CURRENT_SCHEMA, "source": source,
+            "oldCatalogSHA256": pin["sha256"], "currentReleaseTag": current["releaseTag"],
+            "unchangedWholeArchives": 19, "changedArchiveTargets": ["HanlinNodeHostSupport"],
+            "nativeInputSHA256": current["inputSHA256"],
+            "archiveRows": [{"target": row["target"], "bytes": row["bytes"],
+                             "sha256": row["checksum"]} for row in records]}
+
+
+def metadata_current_prepared_join(current, previous, cfg, host):
+    correction = metadata_v1_consumer_correction(cfg)
+    docs = host["preparedDocumentOutputs"]
+    require(set(docs) == set(cfg["currentSDKHostRefreshV1"]["preparedDocumentationPaths"])
+            and set(current["rows"]) == set(previous["rows"])
+            and current["count"] == previous["count"] == len(current["rows"])
+            and set(current["generatedInputIdentities"]) == set(previous["generatedInputIdentities"]),
+            "Complete original prepared-source membership must remain exact")
+    for name, row in current["rows"].items():
+        actual = {key: row[key] for key in IDENTITY_KEYS}
+        old = {key: previous["rows"][name][key] for key in IDENTITY_KEYS}
+        if name == correction["path"]:
+            require(old == correction["before"] and actual == correction["after"],
+                    "Both exact prepared consumer images are required")
+        elif name in docs:
+            require(actual == docs[name], "Prepared documentation differs from the genuine current producer")
+        elif name not in set(METADATA_V1_CONTROL_PATHS) | set(METADATA_CURRENT_PATHS):
+            require(actual == old, "An unrelated prepared product/source changed: " + name)
+    require(correction["path"] in current["rows"], "The actual consumer is missing from the census")
+    for name, row in current["generatedInputIdentities"].items():
+        expected = docs[name] if name in docs else previous["generatedInputIdentities"][name]
+        require({key: row[key] for key in IDENTITY_KEYS} ==
+                {key: expected[key] for key in IDENTITY_KEYS},
+                "An original generated fixture/native leaf changed: " + name)
+    return {"schema": METADATA_CURRENT_SCHEMA, "currentConsumerCorrection": correction,
+            "currentDocumentation": docs, "completePreparedRows": current["count"],
+            "miniAppBinaryReused": False, "newNativeAcceptance": "NOT_RUN"}
+
+
+def metadata_current_host_commands(head):
+    old = metadata_v1_host_commands(head)
+    # Original verify_metadata: binding6 + runtime5; then the original fresh
+    # admission repeats binding6/runtime5 and both real SDK fingerprint reads.
+    return old[:11] + old[:11] + old[11:]
+
+
+def metadata_current_observe_host(action, audit_path, head):
+    import subprocess
+    expected = metadata_current_host_commands(head)
+    require(len(expected) == 24, "Exactly twenty-four original current Host reads are required")
+    original_popen, processes, rows = subprocess.Popen, [], []
+    outcome = "RAISED"
+    def observed(*args, **kwargs):
+        argv = args[0] if args else kwargs.get("args")
+        require(isinstance(argv, (list, tuple)) and len(rows) < 24
+                and list(argv) == expected[len(rows)], "Unexpected or repeated current Host child")
+        row = {"argv": list(argv), "cwd": str(kwargs.get("cwd") or Path.cwd()),
+               "started": False, "pid": None, "returncode": None, "closed": False}
+        rows.append(row)
+        try:
+            process = original_popen(*args, **kwargs)
+        except BaseException as error:
+            row["launchError"] = {"type": type(error).__name__, "message": str(error)}
+            raise
+        row.update(started=True, pid=process.pid)
+        processes.append((process, row))
+        return process
+    subprocess.Popen = observed
+    try:
+        result = action()
+        outcome = "RETURNED"
+    finally:
+        subprocess.Popen = original_popen
+        for process, row in processes:
+            row["returncode"] = process.poll()
+            row["closed"] = row["returncode"] is not None
+        audit = {"schema": METADATA_CURRENT_SCHEMA, "operation": outcome,
+            "maximumChildren": 24, "commandInvocationCount": len(rows),
+            "actualStartedChildren": sum(row["started"] for row in rows),
+            "allStartedChildrenClosed": all(row["closed"] for row in rows if row["started"]),
+            "commands": rows, "argvOrEnvironmentRewritten": False,
+            "descendantClosureAuthority": "Original owner and original bounded descendant monitor"}
+        reference = dump(audit_path, audit)
+    require([row["argv"] for row in rows] == expected
+            and all(row["started"] and row["closed"] and row["returncode"] == 0 for row in rows),
+            "All twenty-four actual ordered current Host reads must complete and close")
+    return result, reference, audit
+
+
+def metadata_current_host_admission(value, context):
+    policy = metadata_current_policy(value)
+    cfg = value["metadataResourceActivationV1"]
+    source = context["source"]
+    evidence = physical(ROOT / "build/app-split-evidence")
+    require(context["schema"] == METADATA_CURRENT_SCHEMA and source["schema"] == METADATA_CURRENT_SCHEMA
+            and source["parent"] == METADATA_CURRENT_BASE
+            and source["parentTree"] == METADATA_CURRENT_BASE_TREE
+            and source["commit"] == os.environ["GITHUB_SHA"] == os.environ["SDK06_METADATA_CONTROL_SHA"],
+            "Actual current Host source context differs")
+    command_path = evidence / "composition-metadata-v1-current-original-host191.command.json"
+    command = json.loads(checked(command_path, ref(command_path, 128 * 1024**2), 128 * 1024**2))
+    require(command["argv"] == ["bash", "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh"]
+            and command["timeoutSeconds"] == 3600 and command["exitCode"] == 0
+            and command["closed"] is True and command["signals"] == []
+            and command["descendantClosure"]["closed"] is True
+            and command["descendantClosure"]["failures"] == []
+            and command["descendantClosure"]["processRecordAccounting"]["cumulativeLimit"] == 2048,
+            "The original fresh Host producer and all witnessed descendants must actually succeed and close")
+    checked(evidence / "composition-metadata-v1-current-original-host191.log", command["original"], 128 * 1024**2)
+    reader = load_module(ROOT / "Scripts/Runtime/host_test_proof_sdk_mini.py", "current_original_host191")
+    metadata_path = ROOT / "build/runtime-host/host-metadata.json"
+    metadata = json.loads(checked(metadata_path, ref(metadata_path), 1024**2))
+    executed_path = evidence / "host-test-evidence.json"
+    executed = json.loads(checked(executed_path, ref(executed_path, 4 * 1024**2), 4 * 1024**2))
+    verification = reader.verify_metadata(metadata_path)
+    binding = reader.current_binding()
+    require(verification["status"] == executed["status"] == metadata["hostTests"] == "EXECUTED_PASS"
+            and executed["executedCurrentHostTests"] is True and executed["cohort"] == "sdk-mini-191-v1"
+            and binding == executed["currentSourceBinding"]
+            and binding["sourceCommit"] == source["commit"] and binding["sourceTree"] == source["tree"]
+            and binding["runID"] == os.environ["GITHUB_RUN_ID"]
+            and binding["runAttempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
+            and len(binding["sourceInputs"]) == 151,
+            "Genuine current Host151 and original fresh199 execution are required")
+    for name, count in (("host", 191), ("lifecycle", 7), ("relocatedCLI", 1)):
+        require(executed["results"][name]["counts"]["tests"] == count,
+                "An original fresh Host cohort changed")
+    runtime = reader.runtime()
+    require(runtime == executed["runtime"] == context["historicalHost"]["runtime"]
+            and binding["sourceInputs"] == context["historicalHost"]["currentSourceBinding"]["sourceInputs"],
+            "Actual original runtime and unchanged Host151 domain must join")
+    archive, shipping = ROOT / "build/runtime-host/RuntimeHostResources.zip", ROOT / "AI_HLY/RuntimeHostResources.zip"
+    archive_ref, shipping_ref = ref(archive, 128 * 1024**2), ref(shipping, 128 * 1024**2)
+    require({k: archive_ref[k] for k in ("bytes", "sha256")} ==
+            {k: shipping_ref[k] for k in ("bytes", "sha256")}
+            and archive_ref["sha256"] == metadata["archiveSha256"]
+            and archive_ref["sha256"] != value["preparationEvidenceReuse"]["completedHostReuse"]["hostArchive"]["sha256"],
+            "The current generated archive must join its metadata and shipping copy, without stale reuse")
+    validator = load_module(ROOT / "Scripts/Runtime/runtime_host_archive.py", "current_original_archive_validator")
+    fingerprint = validator.input_hash(ROOT / reader.HOST, json.dumps(runtime["node"]))
+    require(fingerprint == metadata["sourceInputsHash"]
+            and not validator.validate_archive(archive, ROOT / reader.HOST, check_sources=True),
+            "The unchanged original Host source/archive equality refused the new package")
+    old_pin = value["preparationEvidenceReuse"]["completedHostReuse"]["sdkManifest"]
+    old_raw = checked(context["originalSDKManifest"]["path"], old_pin, 16 * 1024**2)
+    old = json.loads(old_raw)
+    generated = {}
+    with zipfile.ZipFile(archive) as packed:
+        require(len(packed.namelist()) == len(set(packed.namelist())), "Duplicate current Host archive members")
+        body = packed.read("MiniAppSDK/miniapp-sdk.json")
+        require(len(body) <= 16 * 1024**2, "Bounded whole current SDK manifest required")
+        sdk = json.loads(body)
+        for name in policy["preparedDocumentationPaths"]:
+            content = (ROOT / name).read_bytes()
+            require(len(content) <= 8 * 1024**2 and content == packed.read("MiniAppSDK/" + name),
+                    "Current generated document differs from its real packed bytes")
+            generated[name] = {"bytes": len(content), "sha256": hashlib.sha256(content).hexdigest(),
+                "gitBlob": hashlib.sha1(b"blob " + str(len(content)).encode() + b"\0" + content).hexdigest(),
+                "mode": "100755" if (ROOT / name).stat().st_mode & 0o111 else "100644"}
+            require(generated[name]["mode"] ==
+                    value["preparationEvidenceReuse"]["generatedSourceOutputs"][name]["mode"],
+                    "An original generated documentation mode changed")
+        joined = metadata_current_sdk_join(old, sdk, generated, cfg)
+        reader.same_sdk(old, sdk)
+        for row in sdk["sourceInputs"]:
+            require(whole(ROOT / row["path"], 8 * 1024**2)["sha256"] == row["sha256"],
+                    "A current SDK404 source body differs from the actual new package: " + row["path"])
+    require(json.loads((ROOT / "docs/miniapp-sdk/source-inventory.json").read_bytes())["sourceCommit"]
+            == source["commit"], "Current documentation must retain its genuine current source identity")
+    manifest = evidence / "consumer-host-refresh-v1/miniapp-sdk.current.original.json"
+    create(manifest, body)
+    return {"status": "EXECUTED_PASS", "schema": METADATA_CURRENT_SCHEMA,
+        "origin": {"repository": os.environ["GITHUB_REPOSITORY"], "sourceCommit": source["commit"],
+            "sourceTree": source["tree"], "runID": os.environ["GITHUB_RUN_ID"],
+            "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"]},
+        "currentSourceCommit": source["commit"], "currentSourceTree": source["tree"],
+        "currentSourceBinding": binding, "runtime": runtime, "counts": verification["counts"],
+        "executedCurrentHostTests": True, "currentArchive": archive_ref,
+        "sourceInputsHash": fingerprint, "packedArchiveValidation": "EXECUTED_PASS",
+        "packedJitless": "EXECUTED_PASS", "originalCommand": ref(command_path, 128 * 1024**2),
+        "originalLog": ref(evidence / "composition-metadata-v1-current-original-host191.log", 128 * 1024**2),
+        "originalEvidence": ref(executed_path, 4 * 1024**2), "originalMetadata": ref(metadata_path),
+        "originalSDKManifest": ref(manifest, 16 * 1024**2), "sdkInputCount": 404,
+        "sdkInputSHA256": sdk["inputSHA256"], "currentSDKSourceJoin": joined,
+        "preparedDocumentOutputs": generated, "historicalEvidenceRewritten": False,
+        "nativeFrameworkCompilation": False, "currentAppABIOrDeviceAcceptance": "NOT_RUN"}
+
+
+def metadata_current_host_admit():
+    import subprocess
+    value, _ = configuration()
+    evidence = physical(ROOT / "build/app-split-evidence")
+    context_path = evidence / "metadata-current-host-context.json"
+    context = json.loads(checked(context_path, ref(context_path, 4 * 1024**2), 4 * 1024**2))
+    streams, counts = {}, {}
+    original_output = subprocess.check_output
+    def observed_output(argv, *args, **kwargs):
+        raw = original_output(argv, *args, **kwargs)
+        executable = Path(argv[0]).name
+        if executable in ("sw_vers", "xcodebuild"):
+            body = raw.encode() if isinstance(raw, str) else raw
+            require(len(body) <= 4096, "Bounded original runtime observation required")
+            path = evidence / ("metadata-current-" + executable + ".log")
+            counts[executable] = counts.get(executable, 0) + 1
+            require(counts[executable] <= 2, "Unexpected repeated runtime observation")
+            if executable not in streams:
+                create(path, body)
+                streams[executable] = ref(path)
+            else:
+                require(checked(path, streams[executable]) == body, "Runtime changed between original current reads")
+        return raw
+    subprocess.check_output = observed_output
+    try:
+        host, audit_ref, audit = metadata_current_observe_host(
+            lambda: metadata_current_host_admission(value, context),
+            evidence / "metadata-current-host-command-audit.json", context["source"]["commit"])
+    finally:
+        subprocess.check_output = original_output
+    require(counts == {"sw_vers": 2, "xcodebuild": 2}, "Both original runtime observations must be retained twice")
+    return {"schema": METADATA_CURRENT_SCHEMA, "host": host, "actualChildCommands": audit["commands"],
+            "childAudit": audit_ref, "originalRuntimeStreams": streams,
+            "nativeTestsExecuted": 0, "hostTestsExecuted": 199,
+            "historicalPayloadSource": METADATA_V1_PAYLOAD, "consumerSource": context["source"]["commit"]}
+
+
+def metadata_current_host_sources(host, value):
+    metadata_current_policy(value)
+    require(host["schema"] == METADATA_CURRENT_SCHEMA and host["status"] == "EXECUTED_PASS"
+            and host["executedCurrentHostTests"] is True
+            and host["currentSourceCommit"] == os.environ["GITHUB_SHA"],
+            "Current actual Host execution binding is required")
+    for name, pin in host["currentSourceBinding"]["sourceInputs"].items():
+        require(whole(ROOT / name, 8 * 1024**2) == pin, "Current Host151 source changed: " + name)
+    manifest = json.loads(checked(host["originalSDKManifest"]["path"],
+                                host["originalSDKManifest"], 16 * 1024**2))
+    require(len(manifest["sourceInputs"]) == 404 and manifest["inputSHA256"] == host["sdkInputSHA256"],
+            "The actual current SDK manifest changed")
+    for row in manifest["sourceInputs"]:
+        require(whole(ROOT / row["path"], 8 * 1024**2)["sha256"] == row["sha256"],
+                "Current SDK404 source changed: " + row["path"])
+    for name in ("AI_HLY/RuntimeHostResources.zip", "build/runtime-host/RuntimeHostResources.zip"):
+        require(whole(ROOT / name, 128 * 1024**2) ==
+                {k: host["currentArchive"][k] for k in ("bytes", "sha256")},
+                "Current materialized Host changed after its real admission")
+    return manifest
+
+
+def metadata_current_paired_export_origin(binding_path):
+    """Bind actual current Host/catalog proof before the unchanged compiled1025 guards."""
+    import subprocess
+    value, cfg = configuration()
+    policy = metadata_current_policy(value)
+    evidence = physical(ROOT / "build/app-split-evidence")
+    expected_binding = evidence / "composition-companion-export-binding.json"
+    require(physical(binding_path) == expected_binding, "Unexpected paired export binding path")
+    binding_ref = ref(expected_binding, 4 * 1024**2)
+    binding = json.loads(checked(expected_binding, binding_ref, 4 * 1024**2))
+    source = binding["source"]
+    require(os.environ.get("SDK06_METADATA_RESOURCES_V1") == "1"
+            and os.environ.get("SDK06_CURRENT_HOST_REVISION") == METADATA_CURRENT_SCHEMA
+            and binding["activationSchema"] == METADATA_CURRENT_SCHEMA
+            and binding["schemaVersion"] == 1 and binding["originKind"] == "paired-product"
+            and binding["runID"] == os.environ["GITHUB_RUN_ID"]
+            and binding["runAttempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
+            and source["commit"] == os.environ["SDK06_METADATA_CONTROL_SHA"] == os.environ["GITHUB_SHA"],
+            "Current companion activation/source/run must be explicitly bound")
+    argv = metadata_current_identity_arguments()
+    raw, child_audit_ref, child_audit = metadata_v1_observe_python_children(
+        lambda: subprocess.check_output(argv, cwd=ROOT, timeout=30),
+        evidence / "metadata-v1-companion-command-audit.json", 1, lambda command: command == argv)
+    require(child_audit["actualStartedChildren"] == 1
+            and child_audit["commands"][0]["returncode"] == 0, "Actual companion Git identity read failed")
+    observed = metadata_current_identity(raw.decode().splitlines(),
+        ["M\t" + name for name in METADATA_CURRENT_PATHS], os.environ["SDK06_METADATA_CONTROL_SHA"])
+    require(all(source[key] == val for key, val in observed.items())
+            and source["sourceBaseCommit"] == value["sourceBaseCommit"]
+            and source["sourceBaseTree"] == value["sourceBaseTree"],
+            "Actual current consumer HEAD changed after activation admission")
+    qualification = json.loads(checked(binding["nativeQualification"]["path"], binding["nativeQualification"]))
+    require(qualification["schema"] == METADATA_CURRENT_SCHEMA
+            and qualification["status"] == "CURRENT_HOST_FULL20_PUBLISHED_AND_INSTALLED"
+            and qualification["source"] == source and qualification["producerExecutedHere"] is True
+            and qualification["hostTestsExecutedHere"] == 199
+            and qualification["qualifierExecutedHere"] is False
+            and qualification["frameworkConstructionRequested"] is False
+            and qualification["historicalPayloadSource"] == METADATA_V1_PAYLOAD
+            and qualification["oldOverall"] == "FAIL",
+            "The real current producer/final installer and literal historical origin must remain distinct")
+    host_pin = qualification["freshHostAdmission"]
+    admission = json.loads(checked(host_pin["path"], host_pin, 4 * 1024**2))
+    require(admission["schema"] == METADATA_CURRENT_SCHEMA and admission["hostTestsExecuted"] == 199
+            and admission["consumerSource"] == source["commit"]
+            and len(admission["actualChildCommands"]) == 24
+            and all(row["started"] and row["closed"] and row["returncode"] == 0
+                    for row in admission["actualChildCommands"]),
+            "The actual complete fresh Host admission is required")
+    host = admission["host"]
+    metadata_current_host_sources(host, value)
+    old_pin = qualification["historicalCatalog"]
+    old_raw = checked(old_pin["path"], policy["originalCatalog"])
+    prepared_pin, published_pin = qualification["preparedCatalog"], qualification["publishedCatalog"]
+    prepared = json.loads(checked(prepared_pin["path"], prepared_pin))
+    published = json.loads(checked(published_pin["path"], published_pin))
+    require(prepared["state"] == "prepared" and published["state"] == "published"
+            and {k: v for k, v in prepared.items() if k != "state"} ==
+                {k: v for k, v in published.items() if k != "state"}
+            and metadata_current_catalog_relation(old_raw, prepared, source, policy) ==
+                qualification["catalogRelation"],
+            "The current full20 catalog must keep its authentic nineteen/one relationship")
+    contexts = [json.loads(checked(qualification["exportSourceContext"][phase]["path"],
+                                  qualification["exportSourceContext"][phase], 4 * 1024**2))
+                for phase in ("before", "after")]
+    require(contexts[0] == contexts[1] and contexts[0]["source"] == source
+            and contexts[0]["exportInputFiles"] == len(contexts[0]["files"]) == 559
+            and contexts[0]["currentHostArchive"] == host["currentArchive"]
+            and contexts[0]["sdkInputSHA256"] == host["sdkInputSHA256"],
+            "The complete genuine current559 export source context changed")
+    for name, pin in contexts[0]["files"].items():
+        require(whole(ROOT / name, 8 * 1024**2) == {k: pin[k] for k in ("bytes", "sha256")},
+                "A current exporter source changed before compiled export: " + name)
+    dump(evidence / "metadata-v1-companion-git-read.json",
+         {"argv": argv, "cwd": str(ROOT), "stdoutSHA256": hashlib.sha256(raw).hexdigest(),
+          "values": raw.decode().splitlines(), "actualReadOnlyGitCommands": 1})
+    snapshots = []
+    for key, name in (("sourceBefore", "composition-before-paired-whole-source.json"),
+                      ("sourceAfter", "composition-after-paired-whole-source.json")):
+        pin = binding[key]
+        require(physical(pin["path"]) == evidence / name, "Unexpected paired source snapshot")
+        snapshot = json.loads(checked(pin["path"], pin, 4 * 1024**2))
+        require(snapshot["head"] == source["commit"]
+                and snapshot["sourceBaseCommit"] == source["sourceBaseCommit"]
+                and snapshot["sourceBaseTree"] == source["sourceBaseTree"]
+                and snapshot["count"] == len(snapshot["rows"])
+                and snapshot["resolvedXcodeLock"] == binding["resolvedLock"],
+                "Paired source snapshot identity differs")
+        snapshots.append(snapshot)
+    before, after = snapshots
+    require(set(before["rows"]) == set(after["rows"])
+            and before["generatedOverrides"] == after["generatedOverrides"]
+            and before["generatedInputIdentities"] == after["generatedInputIdentities"],
+            "Compiled source membership or generated-source provenance changed")
+    for name, row in before["rows"].items():
+        require({key: row[key] for key in IDENTITY_KEYS} ==
+                {key: after["rows"][name][key] for key in IDENTITY_KEYS},
+                "A compiled source input changed during paired execution: " + name)
+    sdk_paths = sorted(row["path"] for row in value["sharedSourceRows"])
+    require(len(sdk_paths) == len(set(sdk_paths)) == 1025, "Complete SDK input set is required")
+    original = value["companionExport"]["consumerSDKOriginal"]
+    raw = original["body"].encode("utf-8")
+    require(len(raw) == original["bytes"] == 181326
+            and hashlib.sha256(raw).hexdigest() == original["sha256"] ==
+                "8bfa9f1bb98b3611a7f3ea74568e216c9e6a6c6c22c7fb53e54d6fdbdb82f42b"
+            and hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() ==
+                original["gitBlob"] == "39a3f7a0cd314a45e3e85d617052da751cee4d3d",
+            "Whole original actually imported SDK record differs")
+    imported = json.loads(raw)
+    require(imported["revision"] == "2aeabcff4035ae1c2b2171a884e977faea7005c5"
+            and imported["files"] == 1025
+            and imported["markerSHA256"] ==
+                "e37fdae17371773f0238f4e4bcd6975ad49b9e8410c5c265a07674cd2dc9bb90"
+            and sorted(imported["fileSHA256"]) == sdk_paths,
+            "Complete imported SDK membership or original marker differs")
+    repository_join = fixture_source_selection(value)
+    fixture = {**cfg["fixtureStartupCorrection"]["fixture"],
+               "after": cfg["fixtureFamilyCorrection"]["fixture"]["after"]}
+    require(imported["fileSHA256"][fixture["path"]] == fixture["before"]["sha256"],
+            "The actual imported SDK test is not the preserved whole beforeimage")
+    sdk_rows = {name: {key: before["rows"][name][key] for key in IDENTITY_KEYS}
+                for name in sdk_paths}
+    differences = [name for name in sdk_paths
+                   if sdk_rows[name]["sha256"] != imported["fileSHA256"][name]]
+    platform_lock = "Packages/HanlinPlatform/Package.resolved"
+    require(fixture["path"] in differences
+            and set(differences).issubset({platform_lock, fixture["path"]})
+            and sdk_rows[fixture["path"]] == {**fixture["after"], "mode": fixture["mode"]},
+            "Compiled SDK inputs differ beyond the exact test and genuine focused lock")
+    focused_path = evidence / "composition-lifetime.receipt.json"
+    focused_ref = ref(focused_path, 4 * 1024**2)
+    focused = json.loads(checked(focused_path, focused_ref, 4 * 1024**2))
+    require(focused["status"] == "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS"
+            and focused["lifetime"]["status"] == focused["status"]
+            and focused["lifetime"]["origin"] == value["unmodifiedFiveReuse"]["origin"]
+            and focused["lifetime"]["testsExecutedHere"] == 0
+            and focused["lifetime"]["focusedResolverExecutedHere"] is False
+            and focused["allKnownGroupsClosed"] is True
+            and focused["lifetime"]["source"] == source,
+            "Current admission of the actual unmodified focused result is missing")
+    lock_pin = focused["lifetime"]["packageLockAfter"]
+    require(sdk_rows[platform_lock]["sha256"] == lock_pin["sha256"]
+            and sdk_rows[platform_lock]["bytes"] == lock_pin["bytes"],
+            "Compiled Platform lock does not match the genuine focused resolver")
+    lock = json.loads(checked(lock_pin["path"], lock_pin, 1024**2))
+    require(len(lock["pins"]) == len(value["lifetimePackage"]["resolvedPins"]) == 6
+            and {row["identity"]: row for row in lock["pins"]} ==
+                {row["identity"]: row for row in value["lifetimePackage"]["resolvedPins"]},
+            "Compiled SDK dependency closure changed")
+    for name, row in sdk_rows.items():
+        require(whole(ROOT / name, 8 * 1024**2) ==
+                {key: row[key] for key in ("bytes", "sha256")},
+                "A compiled SDK input changed before export: " + name)
+    paired = evidence / "paired-product"
+    require(physical(os.environ["SPLIT_EVIDENCE"]) == paired,
+            "Paired export must retain the original paired evidence directory")
+    receipt_path = paired / "acceptance.json"
+    receipt_ref = ref(receipt_path, 4 * 1024**2)
+    receipt = json.loads(checked(receipt_path, receipt_ref, 4 * 1024**2))
+    require(receipt["sha"] == source["commit"]
+            and receipt["test_scope"] == "cross_product"
+            and receipt["mini_build"] == "EXECUTED_PASS"
+            and receipt["build_commands"]["mini_build"] == {
+                "log": "mini-build.log",
+                "command_id": receipt["build_commands"]["mini_build"]["command_id"],
+                "status": "completed", "completion_recorded": True,
+                "exit": 0, "observed_returncode": 0},
+            "The actual original MiniApps build did not complete successfully")
+    owner_pin = binding["pairedOwnerCommand"]
+    require(physical(owner_pin["path"]) ==
+            evidence / "composition-metadata-v1-original-current-cross-product3.command.json",
+            "Unexpected paired owner command")
+    owned = metadata_v1_paired_owner_receipt(owner_pin, value["metadataResourceActivationV1"])
+    if owned["exitCode"] == 0:
+        require(receipt["status"] == "EXECUTED_PASS" and receipt["ui"] == "EXECUTED_PASS"
+                and receipt["summary"]["passedTests"] == 3
+                and receipt["summary"].get("failedTests", 0) == 0
+                and receipt["summary"].get("skippedTests", 0) == 0,
+                "A successful paired owner needs its exact three actual passes")
+    else:
+        require(receipt["status"] != "EXECUTED_PASS",
+                "A failed paired command cannot acquire aggregate success")
+    commands_path = paired / "commands.jsonl"
+    commands_ref = ref(commands_path, 4 * 1024**2)
+    commands = [json.loads(line) for line in
+                checked(commands_path, commands_ref, 4 * 1024**2).decode().splitlines()]
+    build = [row for row in commands if row.get("log") == "mini-build.log"]
+    require(len(build) == 1 and build[0]["exit"] == 0, "Original MiniApps build command is ambiguous")
+    build = build[0]
+    expected = ["xcodebuild", "-project", "AI_HLY.xcodeproj",
+        "-destination", "platform=iOS Simulator,id=" + receipt["simulator"],
+        "-parallel-testing-enabled", "NO", "-derivedDataPath", os.environ["SPLIT_DERIVED_DATA"],
+        "-clonedSourcePackagesDirPath", str(ROOT / "build/SourcePackages"),
+        "-skipPackagePluginValidation", "-skipMacroValidation",
+        "CODE_SIGNING_ALLOWED=YES", "CODE_SIGNING_REQUIRED=YES", "CODE_SIGN_IDENTITY=-",
+        "-scheme", "HanlinMiniApps", "build",
+        "-resultBundlePath", str(paired / "MiniBuild.xcresult")]
+    require(build["argv"] == expected, "Original paired MiniApps compiler argv changed")
+    build_log = paired / "mini-build.log"
+    build_ref = ref(build_log)
+    require(build["sha256"] == build_ref["sha256"], "Original successful build log changed")
+    events_path = paired / "command-events.jsonl"
+    events_ref = ref(events_path, 16 * 1024**2)
+    events = [json.loads(line) for line in
+              checked(events_path, events_ref, 16 * 1024**2).decode().splitlines()]
+    terminal = [row for row in events if row.get("log") == "mini-build.log"
+                and row.get("completion_recorded") is True]
+    require(len(terminal) == 1 and terminal[0]["command_id"] ==
+                receipt["build_commands"]["mini_build"]["command_id"]
+            and terminal[0]["argv"] == expected and terminal[0]["status"] == "completed"
+            and terminal[0]["exit"] == terminal[0]["observed_returncode"] == 0,
+            "The actual compiler terminal event is missing or inconsistent")
+    runtimes = [row for row in commands if row.get("log") == "runtimes.json"]
+    require(len(runtimes) == 1 and runtimes[0]["exit"] == 0
+            and runtimes[0]["argv"] == ["xcrun", "simctl", "list", "runtimes", "-j"],
+            "Actual simulator runtime observation is missing")
+    runtimes_path = paired / "runtimes.json"
+    runtimes_ref = ref(runtimes_path, 4 * 1024**2)
+    require(runtimes_ref["sha256"] == runtimes[0]["sha256"], "Runtime observation changed")
+    selected = [row for row in json.loads(checked(runtimes_path, runtimes_ref, 4 * 1024**2))["runtimes"]
+                if row["identifier"] == receipt["runtime"]]
+    require(len(selected) == 1 and "arm64" in selected[0]["supportedArchitectures"]
+            and selected[0]["version"] == receipt["simulator_runtime_selection"]["runtime_version"],
+            "The actual selected runtime does not support the emitted native architecture")
+    identity = {"commit": source["commit"], "tree": source["tree"],
+        "originKind": "paired-product", "physicalScope": before["physicalScope"],
+        "tracked_file_sha256": {name: row["sha256"] for name, row in before["rows"].items()},
+        "sourceBefore": binding["sourceBefore"], "sourceAfter": binding["sourceAfter"],
+        "generatedOverrides": before["generatedOverrides"],
+        "generatedInputIdentities": before["generatedInputIdentities"],
+        "resolvedXcodeLock": binding["resolvedLock"],
+        "completeSDK": {"files": 1025, "rows": sdk_rows,
+            "logicalBytes": sum(row["bytes"] for row in sdk_rows.values()),
+            "consumerOriginal": {key: original[key] for key in ("repository", "gitBlob", "bytes", "sha256")},
+            "consumerRevision": imported["revision"], "consumerMarkerSHA256": imported["markerSHA256"],
+            "differencePaths": differences,
+            "onlyPermittedDifferences": sorted([platform_lock, fixture["path"]]),
+            "repositorySourceComparison": repository_join,
+            "testFixtureDifference": {"path": fixture["path"], "before": fixture["before"],
+                                      "after": fixture["after"], "mode": fixture["mode"]},
+            "physicalRowsEqualToImported": 1025 - len(differences),
+            "physicalRowsDifferentFromImported": len(differences),
+            "full1025EqualityClaimed": False,
+            "genuineFocusedLock": lock_pin, "focusedReceipt": focused_ref,
+            "focusedAcceptanceOrigin": focused["lifetime"]["origin"],
+            "originalFocusedResolvedLock": focused["lifetime"]["acceptedOriginalResolvedLock"],
+            "focusedTestsExecutedHere": 0, "focusedResolverExecutedHere": False,
+            "productionAndResourceDifferences": []}}
+    return {"identity": identity, "sourceCommit": source["commit"], "buildLog": build_ref,
+        "sdk": selected[0]["version"], "runtime": runtimes_ref,
+        "origin": {"kind": "paired-product", "standaloneNativeReceiptSynthesized": False,
+            "binding": binding_ref, "pairedReceipt": receipt_ref,
+            "pairedOwnerCommand": owner_pin, "commands": commands_ref, "commandEvents": events_ref,
+            "miniBuild": build, "miniBuildTerminal": terminal[0],
+            "pairedAggregateStatus": receipt["status"], "pairedUIStatus": receipt["ui"],
+            "pairedSummary": receipt.get("summary"), "sourceBefore": binding["sourceBefore"],
+            "sourceAfter": binding["sourceAfter"]}}
+
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["metadata-v1-qualifier"]:
         raise SystemExit(metadata_v1_qualification_cli(sys.argv[2:]))
     elif sys.argv[1:] == ["metadata-v1-host-admit"]:
         print(json.dumps(metadata_v1_host_admit(), sort_keys=True))
+    elif sys.argv[1:] == ["metadata-current-host-admit-v1"]:
+        require(os.environ.get("SDK06_CURRENT_HOST_REVISION") == METADATA_CURRENT_SCHEMA,
+                "The current Host reader requires explicit current-source activation")
+        print(json.dumps(metadata_current_host_admit(), sort_keys=True))
     else:
         main()

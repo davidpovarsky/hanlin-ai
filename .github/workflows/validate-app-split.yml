@@ -1344,7 +1344,7 @@ jobs:
           key: ${{ steps.split-sourcepackages.outputs.cache-primary-key }}
 
   sdk-mini-composition-metadata-v1:
-    name: Qualify immutable SDK06 metadata payload and run original paired3
+    name: Generate current SDK Host, preserve nineteen archives and run original paired3
     if: ${{ inputs.metadata_resource_requalification_v1 }}
     runs-on: xcode-27
     timeout-minutes: 210
@@ -1355,7 +1355,9 @@ jobs:
       SPLIT_EVIDENCE: ${{ github.workspace }}/build/app-split-evidence
       GH_TOKEN: ${{ github.token }}
       HOST_PROOF_RUN_ID: ''
-      HOST_PROOF_MODE: host441-completed-reuse-v1
+      HOST_PROOF_MODE: host191-composition-v1
+      HOST_PREREQUISITES_DEFERRED: 'false'
+      SDK06_CURRENT_HOST_REVISION: hanlin-sdk06-current-sdk-host-v1
       FOREGROUND_PROOF_RUN_ID: ''
       PAIRED_PROOF_REUSE_REQUIRED: 'false'
       PAIRED_TEST_SCOPE: cross_product
@@ -1363,7 +1365,7 @@ jobs:
       SPLIT_NATIVE_TEST_SCOPE: baseline
       HANLIN_RUN_LONG_JOBS: '1'
       SDK06_METADATA_RESOURCES_V1: '1'
-      SDK06_METADATA_ACCOUNTING_REVISION: hanlin-sdk06-host13-aggregate82-v1
+      SDK06_METADATA_ACCOUNTING_REVISION: hanlin-sdk06-current-host-71-v1
       SDK06_METADATA_EXPORT_CONTEXT_REVISION: hanlin-sdk06-prepared-export-context-v1
       SDK06_DESCENDANT_HISTORY_REVISION: hanlin-sdk06-paired-history32768-v1
       SDK06_FULL20_REUSE_REVISION: hanlin-sdk06-d2d-full20-reuse-v1
@@ -1376,8 +1378,8 @@ jobs:
         run: echo "COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7.0.1
         with:
-          # The exact successor -> 3d6 -> d2d -> 07d3 -> 4cec -> d16 -> 5e78 -> bfdf chain; no history fallback.
-          fetch-depth: 8
+          # Exact current -> 575d -> 3d6 -> d2d -> 07d3 -> 4cec -> d16 -> 5e78 -> bfdf; no history fallback.
+          fetch-depth: 9
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '24.5.0'
@@ -1392,7 +1394,7 @@ jobs:
           key: ios-sourcepackages-v3-${{ runner.os }}-arm64-27B52-${{ hashFiles('AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/**/Package.swift', 'Scripts/NativeScript/dependency-lock.json', 'Scripts/Expo/dependency-lock.json', 'RuntimeDependencies.lock.json') }}
           # No fallback to another Xcode identity; the original41/six-pin resolver
           # joins remain mandatory. Native preparation and DerivedData are fresh.
-      - name: Execute explicit donor, original producer, qualification and consumer route
+      - name: Execute original fresh Host and current catalog with preserved component origin
         id: metadata-v1
         shell: bash
         run: python3 -B Scripts/ProductSplit/sdk_mini_composition.py metadata-resources-v1
