@@ -239,12 +239,11 @@ private enum HanlinLegacyExportBuilder {
             guard decoded.conversationID == metadata.id, decoded.namespace == namespace else {
                 throw HanlinHostError.invalidRecord
             }
-            do {
+            if try !hasUnsupportedExecutionSchema(decoded) {
                 try decoded.validate()
                 executions.append(decoded)
-            } catch HanlinHostError.unsupportedVersion {
-                // Retain unknown future records exactly in the inert source envelope.
             }
+            // Future execution schemas remain exact bytes in the inert source envelope.
         }
         var historicalChildren: [HanlinConversationRecord] = []
         if let original = metadata.originalChildRecords,
@@ -256,12 +255,11 @@ private enum HanlinLegacyExportBuilder {
                       record.namespace.workspace.utf8.elementsEqual(namespace.workspace.utf8) else {
                     throw HanlinHostError.invalidRecord
                 }
-                do {
+                if try !hasUnsupportedExecutionSchema(record) {
                     try record.validate()
                     historicalChildren.append(record)
-                } catch HanlinHostError.unsupportedVersion {
-                    // Unknown child formats stay available in originalChildRecords.
                 }
+                // Future child schemas remain exact bytes in originalChildRecords.
             }
         }
         for source in messages {
@@ -309,6 +307,32 @@ private enum HanlinLegacyExportBuilder {
             throw HanlinHostError.storageLimitExceeded
         }
         return .init(migration: migration, attachments: blobs)
+    }
+
+    /// Classify only typed version fields. Unsupported snapshots are opaque data;
+    /// supported snapshots must still pass every original validation rule.
+    private static func hasUnsupportedExecutionSchema(_ record: HanlinConversationRecord) throws -> Bool {
+        if !(1...HanlinConversationRecord.currentFormat).contains(record.formatVersion) { return true }
+        var pending = Array(record.agentProfileSnapshots?.values ?? Dictionary<UUID, HanlinAgentProfile>().values)
+        if let run = record.workflowRun {
+            guard run.id == record.conversationID,
+                  run.parentSession.context.namespace == record.namespace else {
+                throw HanlinHostError.invalidRecord
+            }
+            // The original workflow validator supports schema 1.
+            if run.definition.schemaVersion != 1 { return true }
+            pending.append(run.profile)
+        }
+        while let profile = pending.popLast() {
+            try Task.checkCancellation()
+            if profile.schemaVersion != HanlinAgentProfile.currentSchemaVersion { return true }
+            if profile.workflows.contains(where: { $0.schemaVersion != 1 }) { return true }
+            for team in profile.teams {
+                if team.schemaVersion != HanlinAgentTeamDefinition.currentSchemaVersion { return true }
+                pending.append(contentsOf: team.members.compactMap(\.dynamicProfile))
+            }
+        }
+        return false
     }
 
     private static func attachment(messageID: UUID, kind: String, index: Int, data: Data,
