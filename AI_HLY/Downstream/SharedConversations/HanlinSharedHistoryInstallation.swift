@@ -51,6 +51,17 @@ public final class HanlinSharedHistoryInstallation {
         coordinator.updateMigratedConversationIDs(ids)
     }
 
+    static func inheritedCoordinator(_ candidate: HanlinSharedHistoryCoordinator?,
+                                     for configuration: HanlinApplicationConfiguration)
+        -> HanlinSharedHistoryCoordinator? {
+        guard let candidate, candidate.isValid else { return nil }
+        let namespace = candidate.context.namespace
+        guard namespace.app.utf8.elementsEqual(configuration.appIdentifier.utf8),
+              namespace.account.utf8.elementsEqual(configuration.accountIdentifier.utf8),
+              namespace.workspace.utf8.elementsEqual(configuration.workspaceIdentifier.utf8) else { return nil }
+        return candidate
+    }
+
     func validate(for configuration: HanlinApplicationConfiguration, sceneID: UUID) throws {
         let namespace = context.namespace
         guard isValid, context.sceneID == sceneID,
@@ -74,6 +85,7 @@ struct HanlinSharedHistoryInstallationModifier: ViewModifier {
     let sceneID: UUID
     let factory: HanlinSharedHistoryInstallationFactory?
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.hanlinSharedHistoryCoordinator) private var inheritedCoordinator
     @State private var installation: HanlinSharedHistoryInstallation?
     @State private var retryID = UUID()
     @State private var failed = false
@@ -88,8 +100,10 @@ struct HanlinSharedHistoryInstallationModifier: ViewModifier {
     @ViewBuilder
     func body(content: Content) -> some View {
         if factory == nil {
-            // An ordinary embedded component preserves the parent's installation.
-            content
+            // Inheritance never carries another host/account/workspace into this component.
+            content.hanlinSharedHistoryCoordinator(
+                HanlinSharedHistoryInstallation.inheritedCoordinator(inheritedCoordinator,
+                    for: application.configuration))
         } else {
             installedContent(content)
         }

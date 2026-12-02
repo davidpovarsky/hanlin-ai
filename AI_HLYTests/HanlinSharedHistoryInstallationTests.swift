@@ -93,4 +93,31 @@ struct HanlinSharedHistoryInstallationTests {
             _ = try await store.history(.init())
         }
     }
+    @Test func inheritedInstallationCannotCrossAnEmbeddedHostScope() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let (store, access, _) = try fixture(directory)
+        let installation = try HanlinSharedHistoryInstallation(store: store, access: access,
+            applications: [], conversationView: { _ in AnyView(EmptyView()) })
+        #expect(HanlinSharedHistoryInstallation.inheritedCoordinator(installation.coordinator,
+            for: configuration) === installation.coordinator)
+        for config in [
+            HanlinApplicationConfiguration(appIdentifier: "other", accountIdentifier: "fixture-account",
+                workspaceIdentifier: "fixture-workspace", storage: .inMemory),
+            HanlinApplicationConfiguration(appIdentifier: "hanlin", accountIdentifier: "other",
+                workspaceIdentifier: "fixture-workspace", storage: .inMemory),
+            HanlinApplicationConfiguration(appIdentifier: "hanlin", accountIdentifier: "fixture-account",
+                workspaceIdentifier: "other", storage: .inMemory)
+        ] {
+            #expect(HanlinSharedHistoryInstallation.inheritedCoordinator(installation.coordinator,
+                for: config) == nil)
+        }
+        // Rejecting a child's inherited reference must not revoke its valid parent.
+        #expect(installation.isValid)
+        #expect(try await store.history(.init()).conversations.isEmpty)
+        installation.invalidate()
+        #expect(HanlinSharedHistoryInstallation.inheritedCoordinator(installation.coordinator,
+            for: configuration) == nil)
+    }
+
 }
