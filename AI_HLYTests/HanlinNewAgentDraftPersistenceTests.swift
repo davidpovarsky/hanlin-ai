@@ -7,7 +7,11 @@ import Testing
 @Suite @MainActor struct HanlinNewAgentDraftPersistenceTests {
     private func container() throws -> ModelContainer {
         let schema = Schema([ChatRecords.self, ChatMessages.self, AllModels.self])
-        return try ModelContainer(for: schema, configurations: [ModelConfiguration(isStoredInMemoryOnly: true)])
+        return try ModelContainer(for: schema, configurations: [
+            ModelConfiguration(
+                "HanlinNewAgentDraftPersistence-\(UUID().uuidString)",
+                isStoredInMemoryOnly: true, groupContainer: .none, cloudKitDatabase: .none)
+        ])
     }
 
     private func draft() -> HanlinNewAgentDrafts.Value {
