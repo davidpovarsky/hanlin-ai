@@ -249,8 +249,10 @@ final class HanlinSharedSQLiteConnection {
             do {
                 let attributes = try FileManager.default.attributesOfItem(atPath: path)
                 if attributes[.type] as? FileAttributeType == .typeSymbolicLink { throw HanlinHostError.invalidRecord }
-            } catch let error as NSError where error.domain == NSCocoaErrorDomain && error.code == NSFileNoSuchFileError {
-                // A new store may have missing descendants; existing ancestors are still checked.
+            } catch let error as NSError where error.domain == NSCocoaErrorDomain &&
+                [NSFileNoSuchFileError, NSFileReadNoSuchFileError].contains(error.code) {
+                // attributesOfItem reports 260 on macOS; other FileManager APIs may report 4.
+                // Missing new descendants are allowed, but every existing ancestor is checked.
             }
             let parent = (path as NSString).deletingLastPathComponent
             if parent == path { return }
