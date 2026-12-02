@@ -17717,7 +17717,7 @@
       "qualifierParent": "5e78c697d77ef5cea5104abd0dc4d46635b2adf3"
     },
     "control": {
-      "relationship": "exact direct child of actual4cec; immutable d16 payload; five modified control paths only",
+      "relationship": "exact direct child of actual07d3 -> actual4cec -> immutable d16 -> 5e78 -> bfdf; five modified control paths only",
       "paths": [
         ".github/workflows/validate-app-split.yml",
         "Scripts/ProductSplit/sdk_mini_composition.py",
@@ -17726,8 +17726,10 @@
         "Scripts/Runtime/current_preparation_reuse.py"
       ],
       "externalIdentity": "metadata_resource_control_sha must equal actual GITHUB_SHA; no source relabeling",
-      "parentCommit": "4cec3413e16f19c551cefb64bdd6b4e38fab4111",
-      "parentTree": "dfb90877c4e8b885887049f243f0778e84641fd5"
+      "parentCommit": "07d3f73dd371489fe5059fd8b0da34d9e950ada1",
+      "parentTree": "e4df59eeb2b24904377b4a6cd1968c6ef5ab1024",
+      "activationBaseCommit": "4cec3413e16f19c551cefb64bdd6b4e38fab4111",
+      "activationBaseTree": "dfb90877c4e8b885887049f243f0778e84641fd5"
     },
     "payloadQualificationFiles": {
       "Scripts/ProductSplit/sdk06_metadata_resources_v1.py": {
@@ -18398,7 +18400,7 @@
     "qualification": {
       "originalGuard": "Literal bfdf controller wrapper/upstream guard on actual bfdf donor checkout with its original one cache hardlink.",
       "preparedSource": "Original install-tooling --engine=nativescript, original prepare-ios-dependencies.mjs on separate d16 prepared root; exact original toolReady/full222 resources proven before producer.",
-      "export": "Unchanged full15+5 exporter --root clean d16 --prepared-root separate d16 preparation, then original verify; never a synthesized catalog.",
+      "export": "Unchanged full15+5 exporter, executed from the clean d16 script with --root separate prepared d16 --prepared-root that same prepared d16. Complete559 source binding before/after permits only the original four pinned document overlays; complete16 native inputs and original sourceCommit d16 are mandatory. Clean immutable d16 remains reserved for its unchanged qualifier.",
       "qualifier": "Unchanged d16 CLI executes from clean d16 only; six actual Git commands, complete238/228-member support relation and19 unchanged ZIPs.",
       "publication": "Original immutable full20 publisher/readback; only prepared-to-published state may change and sourceCommit remainsd16.",
       "consumer": "Original installer into actual control HEAD, original source check, full installed support census, original10 signatures, current Host151/SDK404 and Platform384/runtime joins, originalpaired3 and realcompanion export."
@@ -18420,6 +18422,137 @@
       "signingOrAppRelease": "NOT_RUN",
       "sourceAuthoringIsNativeExecution": false
     },
-    "accountingRevision": "hanlin-sdk06-host13-aggregate82-v1"
+    "accountingRevision": "hanlin-sdk06-host13-aggregate82-v1",
+    "exportSourceContext": {
+      "schema": "hanlin-sdk06-prepared-export-context-v1",
+      "rootRole": "prepared",
+      "immutablePayloadRootRole": "payload",
+      "hostSourceFiles": 151,
+      "sdkSourceFiles": 404,
+      "nativeInputFiles": 16,
+      "completeInputFiles": 559,
+      "exactPreparedDocumentDifferences": [
+        "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "docs/miniapp-sdk/extension-reachability.json",
+        "docs/miniapp-sdk/extension-reachability.md",
+        "docs/miniapp-sdk/source-inventory.json"
+      ],
+      "sourceFilePins": {
+        "RuntimeDependencies.lock.json": {
+          "mode": "100644",
+          "gitBlob": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+          "bytes": 7967,
+          "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"
+        },
+        "Scripts/Expo/babel.config.cjs": {
+          "mode": "100644",
+          "gitBlob": "6d1a54a276fa677f3f6cef73d7a2e2dccdfd7886",
+          "bytes": 206,
+          "sha256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba"
+        },
+        "Scripts/Expo/build-original-expo-source.mjs": {
+          "mode": "100644",
+          "gitBlob": "2da5e7edded32c1fc672c675560cfef62fba77aa",
+          "bytes": 9828,
+          "sha256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03"
+        },
+        "Scripts/Expo/build-original-widget-runtime.mjs": {
+          "mode": "100644",
+          "gitBlob": "3530eb4cc4a51f46aacfb6b5543fb72c1ead7f7b",
+          "bytes": 5442,
+          "sha256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549"
+        },
+        "Scripts/Expo/dependency-lock.json": {
+          "mode": "100644",
+          "gitBlob": "c5ae6905b3bd549f62e9e849d0e9c1cffd465238",
+          "bytes": 5374,
+          "sha256": "c0f45be81e5e16a0877e967b273484cac25eb5de5c7679a5922f14aaf12e65ff"
+        },
+        "Scripts/Expo/package-lock.json": {
+          "mode": "100644",
+          "gitBlob": "d8a337f0f03ac71982eaf31624b7274892993f0b",
+          "bytes": 335402,
+          "sha256": "b4f10e5109d8f6c59a0a3f04d07f960b8377c2d90c1332b362821f66cec9f948"
+        },
+        "Scripts/Expo/prepare-ios-dependencies.mjs": {
+          "mode": "100644",
+          "gitBlob": "cd0c940c28d34c1e742284f8131a6bff46bd14cb",
+          "bytes": 66677,
+          "sha256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163"
+        },
+        "Scripts/ExpoNativeAPI/dependency-lock.json": {
+          "mode": "100644",
+          "gitBlob": "6d9ab3c6c81e34b67732bdd8a9687399fb2459d5",
+          "bytes": 1644,
+          "sha256": "eeb81efba1009177fcea2282a4a6a30bcf1fd3ca72a9dc8db066982cf6663baf"
+        },
+        "Scripts/ExpoNativeAPI/multiscene-patch.mjs": {
+          "mode": "100644",
+          "gitBlob": "6458836440c9311566a776b9435a672dd472708b",
+          "bytes": 9142,
+          "sha256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd"
+        },
+        "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs": {
+          "mode": "100644",
+          "gitBlob": "184f4da05670be01362845f308334e0371315165",
+          "bytes": 14641,
+          "sha256": "950a2eb6e8713bdd1a395eee6df1779d91f63864af95c33658efa6d090676f66"
+        },
+        "Scripts/MiniApps/stage-sdk.mjs": {
+          "mode": "100644",
+          "gitBlob": "d57cd1daf46a984d6f43fe0e3b667252c37e6f24",
+          "bytes": 28751,
+          "sha256": "27f3293d62ec9b6e5981618bf361c56a0ca5d5b74c2c1c11333cc47189d4ebae"
+        },
+        "Scripts/NativeScript/build-metadata-tool.py": {
+          "mode": "100644",
+          "gitBlob": "d18df9cc24b68ade2a46f3c851c626edbca96a06",
+          "bytes": 8098,
+          "sha256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5"
+        },
+        "Scripts/NativeScript/build-step-metadata-generator-wrapper.py": {
+          "mode": "100755",
+          "gitBlob": "a84d85e723ab7569e1c2ee7e1de8d04965c1d3c6",
+          "bytes": 13106,
+          "sha256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c"
+        },
+        "Scripts/NativeScript/dependency-lock.json": {
+          "mode": "100644",
+          "gitBlob": "cbc40071262fe0eaf9c7bffde6afff8594e08d0d",
+          "bytes": 1274,
+          "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5"
+        },
+        "Scripts/NativeScript/package-lock.json": {
+          "mode": "100644",
+          "gitBlob": "ee378de53445a7efb50221b8558c7d0562ffe4de",
+          "bytes": 110219,
+          "sha256": "16f569f4bfa6f8806cfe72449866a0dc9a9331f33d2c67170d5292455c48b60b"
+        },
+        "Scripts/NativeScript/prepare-ios-dependencies.mjs": {
+          "mode": "100644",
+          "gitBlob": "245e8695931aa1e8fff780173c144792f1c2eae2",
+          "bytes": 79003,
+          "sha256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75"
+        },
+        "Scripts/Runtime/prepare-runtime-core.sh": {
+          "mode": "100755",
+          "gitBlob": "531b63637eb8330c608ddb1a3f0689fda0d263f3",
+          "bytes": 9284,
+          "sha256": "c9f656c46db49769b8e5fb34e5ae3b81e07d3e3718e9736d97039aadadbecd25"
+        },
+        "Scripts/Runtime/runtime_host_archive.py": {
+          "mode": "100644",
+          "gitBlob": "22e41aecb0e080c6c47af756f33a35b59929d531",
+          "bytes": 11341,
+          "sha256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6"
+        },
+        "Scripts/SDK/native_artifacts.py": {
+          "mode": "100755",
+          "gitBlob": "22f7dd65008f82310aff83d623d51065906cb7f5",
+          "bytes": 51056,
+          "sha256": "7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065"
+        }
+      }
+    }
   }
 }

@@ -2044,8 +2044,11 @@ def main():
 # Every earlier definition remains byte-for-byte above this versioned section.
 METADATA_V1_SCHEMA = "hanlin-sdk06-metadata-resources-activation-v1"
 METADATA_V1_ACCOUNTING_REVISION = "hanlin-sdk06-host13-aggregate82-v1"
-METADATA_V1_CONTROL_BASE = "4cec3413e16f19c551cefb64bdd6b4e38fab4111"
-METADATA_V1_CONTROL_BASE_TREE = "dfb90877c4e8b885887049f243f0778e84641fd5"
+METADATA_V1_CONTROL_BASE = "07d3f73dd371489fe5059fd8b0da34d9e950ada1"
+METADATA_V1_CONTROL_BASE_TREE = "e4df59eeb2b24904377b4a6cd1968c6ef5ab1024"
+METADATA_V1_ACTIVATION_BASE = "4cec3413e16f19c551cefb64bdd6b4e38fab4111"
+METADATA_V1_ACTIVATION_BASE_TREE = "dfb90877c4e8b885887049f243f0778e84641fd5"
+METADATA_V1_EXPORT_CONTEXT_REVISION = "hanlin-sdk06-prepared-export-context-v1"
 METADATA_V1_PAYLOAD = "d16f72d173aad01b0ec25baa340d6edcd84e332e"
 METADATA_V1_PAYLOAD_TREE = "5f2977243473b0254e5656cc44e912d1b3b6dc41"
 METADATA_V1_DONOR = "bfdfb6b0c077b38950d0a85827907ce42cb27792"
@@ -2058,12 +2061,23 @@ METADATA_V1_CONTROL_PATHS = frozenset((
 ))
 
 
+def metadata_v1_identity_arguments():
+    """One complete original Git read for both admission and companion readback."""
+    return ["git", "rev-parse", "HEAD", "HEAD^{tree}", "HEAD^@",
+        METADATA_V1_PAYLOAD + "^{tree}", METADATA_V1_PAYLOAD + "^@",
+        "5e78c697d77ef5cea5104abd0dc4d46635b2adf3^{tree}", METADATA_V1_DONOR + "^{tree}",
+        METADATA_V1_CONTROL_BASE + "^{tree}", METADATA_V1_CONTROL_BASE + "^@",
+        "5e78c697d77ef5cea5104abd0dc4d46635b2adf3^@",
+        METADATA_V1_ACTIVATION_BASE + "^{tree}", METADATA_V1_ACTIVATION_BASE + "^@"]
+
+
 def metadata_v1_identity(values, changes, expected_head):
-    """Bind the Host13 successor to actual4cec; immutable d16 stays the payload."""
+    """Keep the actual07d3 -> 4cec -> d16 -> 5e78 -> bfdf lineage truthful."""
     require(re.fullmatch(r"[0-9a-f]{40}", expected_head or "") is not None,
             "An externally bound control SHA is required")
-    require(len(values) == 10 and values[0] == expected_head
-            and expected_head not in (METADATA_V1_CONTROL_BASE, METADATA_V1_PAYLOAD, METADATA_V1_DONOR)
+    require(len(values) == 12 and values[0] == expected_head
+            and expected_head not in (METADATA_V1_CONTROL_BASE, METADATA_V1_ACTIVATION_BASE,
+                                      METADATA_V1_PAYLOAD, METADATA_V1_DONOR)
             and re.fullmatch(r"[0-9a-f]{40}", values[1]) is not None
             and values[2] == METADATA_V1_CONTROL_BASE
             and values[3] == METADATA_V1_PAYLOAD_TREE
@@ -2071,12 +2085,14 @@ def metadata_v1_identity(values, changes, expected_head):
             and values[5] == "a1299db2cf317e5b0c112301e5a5e4c04075015f"
             and values[6] == "f9e7c11a8557dfa1e2caefafd77752c9f66452ed"
             and values[7] == METADATA_V1_CONTROL_BASE_TREE
-            and values[8] == METADATA_V1_PAYLOAD and values[9] == METADATA_V1_DONOR,
-            "Successor, actual4cec control, d16 payload, 5e78 repair and bfdf donor identities differ")
+            and values[8] == METADATA_V1_ACTIVATION_BASE and values[9] == METADATA_V1_DONOR
+            and values[10] == METADATA_V1_ACTIVATION_BASE_TREE and values[11] == METADATA_V1_PAYLOAD,
+            "Successor, actual07d3/4cec controls, d16 payload, 5e78 repair and bfdf donor identities differ")
     require(sorted(changes) == sorted("M\t" + name for name in METADATA_V1_CONTROL_PATHS),
-            "Only the five reviewed control paths may differ from actual4cec")
+            "Only the five reviewed control paths may differ from actual07d3")
     return {"commit": values[0], "tree": values[1], "parent": values[2],
             "controlBaseTree": values[7], "controlBaseParent": values[8],
+            "activationBaseTree": values[10], "activationBaseParent": values[11],
             "payloadCommit": METADATA_V1_PAYLOAD, "payloadTree": METADATA_V1_PAYLOAD_TREE,
             "donorCommit": METADATA_V1_DONOR, "schema": METADATA_V1_SCHEMA,
             "accountingRevision": METADATA_V1_ACCOUNTING_REVISION}
@@ -2101,6 +2117,8 @@ def metadata_v1_accounting(cfg):
     require(cfg["accountingRevision"] == METADATA_V1_ACCOUNTING_REVISION
             and cfg["control"]["parentCommit"] == METADATA_V1_CONTROL_BASE
             and cfg["control"]["parentTree"] == METADATA_V1_CONTROL_BASE_TREE
+            and cfg["control"]["activationBaseCommit"] == METADATA_V1_ACTIVATION_BASE
+            and cfg["control"]["activationBaseTree"] == METADATA_V1_ACTIVATION_BASE_TREE
             and accounting["maximumDirectOwnerCalls"] == 62
             and accounting["additionalQualifiedGuardChildren"] == 20
             and accounting["maximumAccountedCalls"] == 82
@@ -2248,7 +2266,9 @@ def metadata_v1_tool_ready(root, policy, original_members, qualifier, xcode):
 
 def metadata_v1_catalog_roles(prepared, published, source):
     require(source["parent"] == METADATA_V1_CONTROL_BASE
-            and source["controlBaseParent"] == source["payloadCommit"] == METADATA_V1_PAYLOAD
+            and source["controlBaseParent"] == METADATA_V1_ACTIVATION_BASE
+            and source["activationBaseTree"] == METADATA_V1_ACTIVATION_BASE_TREE
+            and source["activationBaseParent"] == source["payloadCommit"] == METADATA_V1_PAYLOAD
             and source["accountingRevision"] == METADATA_V1_ACCOUNTING_REVISION
             and source["commit"] != METADATA_V1_PAYLOAD
             and prepared["sourceCommit"] == published["sourceCommit"] == METADATA_V1_PAYLOAD
@@ -2326,7 +2346,9 @@ def metadata_v1_host_admit():
         ref(ROOT / "build/app-split-evidence/metadata-v1-host-context.json")))
     source = context["source"]
     require(source["schema"] == METADATA_V1_SCHEMA and source["parent"] == METADATA_V1_CONTROL_BASE
-            and source["controlBaseParent"] == source["payloadCommit"] == METADATA_V1_PAYLOAD
+            and source["controlBaseParent"] == METADATA_V1_ACTIVATION_BASE
+            and source["activationBaseTree"] == METADATA_V1_ACTIVATION_BASE_TREE
+            and source["activationBaseParent"] == source["payloadCommit"] == METADATA_V1_PAYLOAD
             and source["accountingRevision"] == METADATA_V1_ACCOUNTING_REVISION
             and source["commit"] == os.environ["GITHUB_SHA"], "Actual control source context differs")
     subprocess.check_output = observed_output
@@ -2373,9 +2395,7 @@ def metadata_v1_paired_export_origin(binding_path):
             and binding["runAttempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
             and source["commit"] == os.environ["SDK06_METADATA_CONTROL_SHA"] == os.environ["GITHUB_SHA"],
             "Current companion activation/source/run must be explicitly bound")
-    argv = ["git", "rev-parse", "HEAD", "HEAD^{tree}", "HEAD^1",
-        METADATA_V1_PAYLOAD + "^{tree}", METADATA_V1_PAYLOAD + "^1",
-        "5e78c697d77ef5cea5104abd0dc4d46635b2adf3^{tree}", METADATA_V1_DONOR + "^{tree}"]
+    argv = metadata_v1_identity_arguments()
     raw, child_audit_ref, child_audit = metadata_v1_observe_python_children(
         lambda: subprocess.check_output(argv, cwd=ROOT, timeout=30),
         evidence / "metadata-v1-companion-command-audit.json", 1, lambda command: command == argv)

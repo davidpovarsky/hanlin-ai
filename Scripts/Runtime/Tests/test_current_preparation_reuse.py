@@ -53,7 +53,8 @@ class MetadataResourceActivationV1Tests(unittest.TestCase):
         self.values = [self.head, "d" * 40, module.METADATA_V1_CONTROL_BASE,
             module.METADATA_V1_PAYLOAD_TREE, "5e78c697d77ef5cea5104abd0dc4d46635b2adf3",
             "a1299db2cf317e5b0c112301e5a5e4c04075015f", "f9e7c11a8557dfa1e2caefafd77752c9f66452ed",
-            module.METADATA_V1_CONTROL_BASE_TREE, module.METADATA_V1_PAYLOAD, module.METADATA_V1_DONOR]
+            module.METADATA_V1_CONTROL_BASE_TREE, module.METADATA_V1_ACTIVATION_BASE, module.METADATA_V1_DONOR,
+            module.METADATA_V1_ACTIVATION_BASE_TREE, module.METADATA_V1_PAYLOAD]
         self.changes = ["M\t" + path for path in module.METADATA_V1_CONTROL_PATHS]
 
     def test_exact_control_preserves_payload_and_donor_roles(self):
@@ -62,19 +63,21 @@ class MetadataResourceActivationV1Tests(unittest.TestCase):
         self.assertEqual(result["commit"], self.head)
         self.assertEqual(result["parent"], self.module.METADATA_V1_CONTROL_BASE)
         self.assertNotEqual(result["parent"], result["payloadCommit"])
-        self.assertEqual(result["controlBaseParent"], result["payloadCommit"])
+        self.assertEqual(result["controlBaseParent"], self.module.METADATA_V1_ACTIVATION_BASE)
+        self.assertEqual(result["activationBaseParent"], result["payloadCommit"])
         self.assertNotEqual(result["commit"], result["payloadCommit"])
         self.assertNotEqual(result["payloadCommit"], result["donorCommit"])
         self.assertEqual((self.values, self.changes), prior)
 
     def test_control_cannot_impersonate_payload_or_another_approved_head(self):
         for head in ("", "main", "A" * 40, self.module.METADATA_V1_PAYLOAD,
-                     self.module.METADATA_V1_DONOR, self.module.METADATA_V1_CONTROL_BASE, "e" * 40):
+                     self.module.METADATA_V1_DONOR, self.module.METADATA_V1_CONTROL_BASE,
+                     self.module.METADATA_V1_ACTIVATION_BASE, "e" * 40):
             with self.subTest(head=head), self.assertRaises(ValueError):
                 self.module.metadata_v1_identity(self.values, self.changes, head)
 
     def test_every_lineage_join_and_direct_parent_are_required(self):
-        for index in (0, 2, 3, 4, 5, 6, 7, 8, 9):
+        for index in (0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11):
             changed = list(self.values); changed[index] = "0" * 40
             with self.subTest(index=index), self.assertRaises(ValueError):
                 self.module.metadata_v1_identity(changed, self.changes, self.head)
@@ -190,7 +193,8 @@ class MetadataResourceActivationV1Tests(unittest.TestCase):
                 (1, "releaseTag", "another"), (0, "scope", "selected-targets"),
                 (0, "missingTargets", ["TNSWidgets"]), (0, "artifacts", []),
                 (2, "parent", self.head), (2, "parent", self.module.METADATA_V1_PAYLOAD),
-                (2, "controlBaseParent", self.head), (2, "accountingRevision", "unreviewed")):
+                (2, "controlBaseParent", self.head), (2, "activationBaseParent", self.head),
+                (2, "activationBaseTree", "0" * 40), (2, "accountingRevision", "unreviewed")):
             values = list(self.catalogs_fixture()); values[index][field] = value
             with self.subTest(field=field), self.assertRaises(ValueError):
                 self.module.metadata_v1_catalog_roles(*values)
@@ -482,6 +486,155 @@ class MetadataHost13AccountingTests(unittest.TestCase):
                         maximum, lambda argv: True)
             self.assertEqual(calls, [])
             self.assertFalse((Path(folder) / "absent.json").exists())
+
+
+class MetadataPreparedExportContextTests(unittest.TestCase):
+    """Bounded synthetic source guards; no native/catalog acceptance is claimed."""
+    def setUp(self):
+        import hashlib, os, tempfile, zipfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from Scripts.ProductSplit import sdk_mini_composition as controller
+        from Scripts.Runtime import current_preparation_reuse as helper
+        self.controller, self.helper = controller, helper
+        folder = tempfile.TemporaryDirectory(); self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name).resolve()
+        self.roots = {role: self.folder / role for role in ("control", "payload", "prepared", "donor")}
+        for root in self.roots.values(): root.mkdir()
+        patched = patch.object(controller, "ROOT", self.roots["control"])
+        patched.start(); self.addCleanup(patched.stop)
+        environment = patch.dict(os.environ, {"GITHUB_SHA": "c" * 40})
+        environment.start(); self.addCleanup(environment.stop)
+        self.owner = SimpleNamespace(live=lambda: None)
+        self.original = SimpleNamespace(module=lambda *args: helper)
+        documents = {"docs/miniapp-sdk/source-inventory.json", "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+                     "docs/miniapp-sdk/extension-reachability.json", "docs/miniapp-sdk/extension-reachability.md"}
+        native_inputs = tuple("native/input-" + str(i).zfill(3) for i in range(16))
+        entries = {"Scripts/SDK/native_artifacts.py", "Scripts/Runtime/runtime_host_archive.py",
+                   "Scripts/MiniApps/stage-sdk.mjs"}
+        hosts = {"host/input-" + str(i).zfill(3) for i in range(151)}
+        sdks = set(sorted(hosts)[:15]) | documents | {"sdk/input-" + str(i).zfill(3) for i in range(385)}
+        names = hosts | sdks | set(native_inputs) | entries
+        self.assertEqual((len(hosts), len(sdks), len(names)), (151, 404, 559))
+        self.native = SimpleNamespace(INPUTS=native_inputs, PREPARED_SDK_DOCUMENTS=documents)
+        clean, prepared = {}, {}
+        for name in sorted(names):
+            body = ("original:" + name + "\n").encode()
+            for role in ("payload", "prepared"):
+                path = self.roots[role] / name
+                path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(body)
+            clean[name] = controller.file_identity(self.roots["payload"] / name, 8192, self.owner)
+            if name in documents:
+                (self.roots["prepared"] / name).write_bytes(("genuine-fixture:" + name + "\n").encode())
+            prepared[name] = controller.file_identity(self.roots["prepared"] / name, 8192, self.owner)
+        fields = ("bytes", "sha256", "gitBlob", "mode")
+        document_pins = {name: {key: prepared[name][key] for key in fields} for name in documents}
+        inputs = [{"path": name, "sha256": prepared[name]["sha256"]} for name in sorted(sdks)]
+        digest = hashlib.sha256(json.dumps(inputs, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+        self.archive = self.roots["prepared"] / "AI_HLY/RuntimeHostResources.zip"
+        self.archive.parent.mkdir(parents=True)
+        with zipfile.ZipFile(self.archive, "w") as archive:
+            archive.writestr("MiniAppSDK/miniapp-sdk.json", json.dumps({"sourceInputs": inputs, "inputSHA256": digest}))
+        self.value = {"metadataResourceActivationV1": {
+            "payload": {"commit": helper.METADATA_V1_PAYLOAD, "tree": helper.METADATA_V1_PAYLOAD_TREE},
+            "exportSourceContext": {"schema": helper.METADATA_V1_EXPORT_CONTEXT_REVISION,
+                "rootRole": "prepared", "immutablePayloadRootRole": "payload",
+                "hostSourceFiles": 151, "sdkSourceFiles": 404, "nativeInputFiles": 16, "completeInputFiles": 559,
+                "exactPreparedDocumentDifferences": sorted(documents),
+                "sourceFilePins": {name: {key: clean[name][key] for key in fields}
+                                   for name in set(native_inputs) | entries}}},
+            "preparationEvidenceReuse": {"completedHostReuse": {
+                "packedDocumentPins": document_pins, "sdkInputSHA256": digest,
+                "hostArchive": {key: controller.file_identity(self.archive, 1024**2, self.owner)[key]
+                                for key in ("bytes", "sha256")}}},
+            "sharedSourceRows": [{"path": name, **clean[name]} for name in documents], "outsideSourceRows": []}
+        self.host = {"status": "REUSED_VERIFIED_COMPLETED_HOST441_PASS", "currentSourceBinding": {
+            "sourceCommit": "c" * 40, "sourceInputs": {
+                name: {key: clean[name][key] for key in ("bytes", "sha256")} for name in hosts}}}
+
+    def checked(self, **kwargs):
+        return self.controller.metadata_v1_export_context(
+            self.original, self.value, self.owner, self.roots, self.host, self.native, **kwargs)
+
+    def test_complete559_exact_overlay_is_stable_without_a_subprocess(self):
+        import subprocess
+        from unittest.mock import patch
+        with patch.object(subprocess, "Popen", side_effect=AssertionError("No process admitted")):
+            proof = self.checked()
+            self.assertEqual(len(proof["files"]), 559)
+            self.assertEqual(len(proof["exactPreparedDocumentDifferences"]), 4)
+            self.assertEqual(len(proof["nativeInputSHA256"]), 16)
+            self.assertEqual(proof["sourceRole"], "prepared")
+            self.assertEqual(proof["processesStartedByThisGuard"], 0)
+            self.assertTrue(proof["originalCompleteFingerprintStillRequired"])
+            self.assertEqual(self.checked(expected=proof), proof)
+
+    def test_clean_payload_document_context_is_rejected(self):
+        for name in self.value["preparationEvidenceReuse"]["completedHostReuse"]["packedDocumentPins"]:
+            (self.roots["prepared"] / name).write_bytes((self.roots["payload"] / name).read_bytes())
+        with self.assertRaisesRegex(ValueError, "four exact genuine"):
+            self.checked()
+
+    def test_every_non_document_input_class_is_bound(self):
+        names = ["host/input-150", "sdk/input-384", "native/input-015",
+                 "Scripts/SDK/native_artifacts.py", "Scripts/Runtime/runtime_host_archive.py",
+                 "Scripts/MiniApps/stage-sdk.mjs"]
+        for name in names:
+            path = self.roots["prepared"] / name; before = path.read_bytes()
+            path.write_bytes(before + b"unapproved")
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "non-document"):
+                self.checked()
+            path.write_bytes(before)
+
+    def test_equal_wrong_native_bytes_in_both_roles_cannot_pass(self):
+        for role in ("payload", "prepared"):
+            (self.roots[role] / "native/input-015").write_bytes(b"equally wrong")
+        with self.assertRaisesRegex(ValueError, "native input pin differs"):
+            self.checked()
+
+    def test_four_document_mode_and_preimage_are_exact(self):
+        name = "docs/miniapp-sdk/MANIFEST_REFERENCE.md"
+        (self.roots["prepared"] / name).chmod(0o755)
+        with self.assertRaisesRegex(ValueError, "four exact genuine"):
+            self.checked()
+        (self.roots["prepared"] / name).chmod(0o644)
+        (self.roots["payload"] / name).write_bytes(b"unreviewed clean preimage")
+        with self.assertRaisesRegex(ValueError, "four exact genuine"):
+            self.checked()
+
+    def test_source_roles_and_leaf_aliases_reject(self):
+        old = self.roots["prepared"]
+        self.roots["prepared"] = self.roots["payload"]
+        with self.assertRaises(ValueError): self.checked()
+        self.roots["prepared"] = old
+        path = old / "sdk/input-384"; path.unlink()
+        path.symlink_to(self.roots["payload"] / "sdk/input-384")
+        with self.assertRaisesRegex(ValueError, "alias"): self.checked()
+
+    def test_source_context_rewrite_during_export_is_rejected(self):
+        before = self.checked()
+        path = self.roots["prepared"] / "sdk/input-384"
+        # Same bytes with a new inode: source custody still changed during export.
+        body = path.read_bytes(); old = path.with_suffix(".retained")
+        path.rename(old); path.write_bytes(body)
+        with self.assertRaisesRegex(ValueError, "changed during"):
+            self.checked(expected=before)
+
+    def test_missing_source_or_different_whole_host_archive_rejects(self):
+        path = self.roots["prepared"] / "sdk/input-384"; body = path.read_bytes(); path.unlink()
+        with self.assertRaises(FileNotFoundError): self.checked()
+        path.write_bytes(body)
+        with self.archive.open("ab") as output: output.write(b"changed")
+        with self.assertRaisesRegex(ValueError, "whole genuine admitted Host"): self.checked()
+
+    def test_incomplete_source_domain_or_other_host_admission_rejects(self):
+        context = self.value["metadataResourceActivationV1"]["exportSourceContext"]
+        pin = context["sourceFilePins"].pop("Scripts/SDK/native_artifacts.py")
+        with self.assertRaisesRegex(ValueError, "complete reviewed"): self.checked()
+        context["sourceFilePins"]["Scripts/SDK/native_artifacts.py"] = pin
+        self.host["currentSourceBinding"]["sourceCommit"] = "e" * 40
+        with self.assertRaisesRegex(ValueError, "genuine current Host"): self.checked()
 
 
 if __name__ == "__main__":

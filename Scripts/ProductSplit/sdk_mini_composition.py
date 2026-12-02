@@ -2863,6 +2863,106 @@ def metadata_v1_reuse_five(original, value, owner, evidence, source, census, hos
          "historicalSourceIdentitiesRewritten": False})
 
 
+def metadata_v1_export_context(original, value, owner, roots, host, native, *, expected=None):
+    """Bind the whole original export input domain; only four prepared docs differ."""
+    helper = original.module(ROOT / PREPARATION_REUSE_HELPER, "metadata_v1_export_context_helpers")
+    paths = helper.metadata_v1_paths(roots)
+    require(paths["control"] == ROOT, "The original current control role changed")
+    cfg = value["metadataResourceActivationV1"]
+    scope = cfg["exportSourceContext"]
+    completed = value["preparationEvidenceReuse"]["completedHostReuse"]
+    documents = completed["packedDocumentPins"]
+    entrypoints = {"Scripts/SDK/native_artifacts.py", "Scripts/Runtime/runtime_host_archive.py",
+                   "Scripts/MiniApps/stage-sdk.mjs"}
+    require(scope["schema"] == helper.METADATA_V1_EXPORT_CONTEXT_REVISION
+            and scope["rootRole"] == "prepared" and scope["immutablePayloadRootRole"] == "payload"
+            and cfg["payload"]["commit"] == helper.METADATA_V1_PAYLOAD
+            and cfg["payload"]["tree"] == helper.METADATA_V1_PAYLOAD_TREE
+            and scope["hostSourceFiles"] == 151 and scope["sdkSourceFiles"] == 404
+            and scope["nativeInputFiles"] == len(native.INPUTS) == 16
+            and scope["completeInputFiles"] == 559
+            and set(documents) == set(native.PREPARED_SDK_DOCUMENTS)
+            == set(scope["exactPreparedDocumentDifferences"]) and len(documents) == 4
+            and set(scope["sourceFilePins"]) == set(native.INPUTS) | entrypoints,
+            "Only the complete reviewed d16 exporter input domain is admitted")
+    require(host["status"] == "REUSED_VERIFIED_COMPLETED_HOST441_PASS"
+            and host["currentSourceBinding"]["sourceCommit"] == os.environ["GITHUB_SHA"],
+            "The genuine current Host admission is required before export")
+    host_inputs = host["currentSourceBinding"]["sourceInputs"]
+    require(len(host_inputs) == 151, "Complete original Host151 inputs required")
+    archive = paths["prepared"] / "AI_HLY/RuntimeHostResources.zip"
+    require(archive.resolve(strict=True) == archive, "Prepared Host archive alias is forbidden")
+    archive_identity = file_identity(archive, 128 * 1024**2, owner)
+    require({key: archive_identity[key] for key in ("bytes", "sha256")} ==
+            {key: completed["hostArchive"][key] for key in ("bytes", "sha256")},
+            "Prepared archive must be the whole genuine admitted Host")
+    with zipfile.ZipFile(archive) as packed:
+        manifest_info = packed.getinfo("MiniAppSDK/miniapp-sdk.json")
+        require(manifest_info.file_size <= 8 * 1024**2, "Bounded whole original SDK manifest required")
+        sdk = json.loads(packed.read(manifest_info))
+    inputs = sdk["sourceInputs"]
+    require(isinstance(inputs, list) and len(inputs) == 404
+            and all(set(row) == {"path", "sha256"} and isinstance(row["path"], str)
+                    and re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) for row in inputs)
+            and len({row["path"] for row in inputs}) == 404
+            and hashlib.sha256(json.dumps(inputs, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+                == sdk["inputSHA256"] == completed["sdkInputSHA256"],
+            "The complete original SDK404 inventory and digest must remain exact")
+    sdk_inputs = {row["path"]: row["sha256"] for row in inputs}
+    names = set(host_inputs) | set(sdk_inputs) | set(scope["sourceFilePins"])
+    require(len(names) == 559 and set(documents).issubset(sdk_inputs),
+            "The whole exporter source domain must contain exactly 559 files")
+    preimages = {row["path"]: row for group in ("sharedSourceRows", "outsideSourceRows")
+                 for row in value[group] if row["path"] in documents}
+    require(set(preimages) == set(documents), "All four clean d16 document preimages are required")
+    fields = ("bytes", "sha256", "gitBlob", "mode")
+    records, differences = {}, []
+    for name in sorted(names):
+        relative = Path(name)
+        require(not relative.is_absolute() and relative.as_posix() == name
+                and all(part not in ("", ".", "..") for part in relative.parts),
+                "Invalid exporter source path")
+        observed = {}
+        for role in ("payload", "prepared"):
+            path = paths[role] / name
+            require(path.resolve(strict=True) == path, "Exporter source parent alias is forbidden")
+            observed[role] = file_identity(path, 8 * 1024**2, owner)
+        clean, prepared = observed["payload"], observed["prepared"]
+        if name in documents:
+            require({key: clean[key] for key in ("bytes", "gitBlob", "mode")} ==
+                    {key: preimages[name][key] for key in ("bytes", "gitBlob", "mode")}
+                    and {key: prepared[key] for key in fields} ==
+                    {key: documents[name][key] for key in fields},
+                    "Only the four exact genuine document overlays are permitted")
+        else:
+            require(all(clean[key] == prepared[key] for key in fields),
+                    "A non-document exporter input differs from immutable d16: " + name)
+        if any(clean[key] != prepared[key] for key in fields):
+            differences.append(name)
+        if name in sdk_inputs:
+            require(prepared["sha256"] == sdk_inputs[name], "Prepared SDK source input differs: " + name)
+        if name in host_inputs:
+            require({key: prepared[key] for key in ("bytes", "sha256")} == host_inputs[name],
+                    "Prepared Host input differs from the current genuine admission: " + name)
+        if name in scope["sourceFilePins"]:
+            require({key: clean[key] for key in fields} == scope["sourceFilePins"][name],
+                    "Original exporter, validator or native input pin differs: " + name)
+        records[name] = observed
+    require(set(differences) == set(documents), "The source-context delta must be exactly four documents")
+    proof = {"schema": scope["schema"], "sourceRole": "prepared",
+             "immutablePayloadRole": "payload", "expectedPayloadCommit": helper.METADATA_V1_PAYLOAD,
+             "expectedPayloadTree": helper.METADATA_V1_PAYLOAD_TREE,
+             "roots": {role: str(path) for role, path in paths.items()},
+             "hostArchive": archive_identity, "sdkInputSHA256": sdk["inputSHA256"],
+             "exactPreparedDocumentDifferences": sorted(differences), "files": records,
+             "nativeInputSHA256": {name: records[name]["prepared"]["sha256"] for name in native.INPUTS},
+             "processesStartedByThisGuard": 0,
+             "originalCompleteFingerprintStillRequired": True}
+    if expected is not None:
+        require(proof == expected, "Exporter source context changed during the original export")
+    return proof
+
+
 def metadata_v1_execute(original, value, owner, evidence):
     helper = original.module(ROOT / PREPARATION_REUSE_HELPER, "metadata_v1_execution_helpers")
     cfg = value["metadataResourceActivationV1"]
@@ -2882,6 +2982,7 @@ def metadata_v1_execute(original, value, owner, evidence):
             and os.environ.get("SDK06_METADATA_RESOURCES_V1") == "1"
             and os.environ.get("SDK06_METADATA_CONTROL_SHA") == os.environ["GITHUB_SHA"]
             and os.environ.get("SDK06_METADATA_ACCOUNTING_REVISION") == helper.METADATA_V1_ACCOUNTING_REVISION
+            and os.environ.get("SDK06_METADATA_EXPORT_CONTEXT_REVISION") == helper.METADATA_V1_EXPORT_CONTEXT_REVISION
             and os.environ.get("PAIRED_TEST_SCOPE") == "cross_product"
             and os.environ.get("HANLIN_RUN_LONG_JOBS") == "1"
             and os.environ.get("HOST_PROOF_MODE") == "host441-completed-reuse-v1"
@@ -2891,11 +2992,7 @@ def metadata_v1_execute(original, value, owner, evidence):
             "Only the explicitly selected original compatible runtime/control is admitted")
     require(shutil.disk_usage(ROOT).free >= cfg["limits"]["admissionBytes"],
             "Original 35,582,036,122-byte admission is unavailable")
-    initial = owner.run(["git", "rev-parse", "HEAD", "HEAD^{tree}", "HEAD^@",
-        helper.METADATA_V1_PAYLOAD + "^{tree}", helper.METADATA_V1_PAYLOAD + "^@",
-        "5e78c697d77ef5cea5104abd0dc4d46635b2adf3^{tree}", helper.METADATA_V1_DONOR + "^{tree}",
-        helper.METADATA_V1_CONTROL_BASE + "^{tree}", helper.METADATA_V1_CONTROL_BASE + "^@",
-        "5e78c697d77ef5cea5104abd0dc4d46635b2adf3^@"],
+    initial = owner.run(helper.metadata_v1_identity_arguments(),
         "control-source-identity", 30).read_text().splitlines()
     changes = owner.run(["git", "diff", "--no-renames", "--name-status", helper.METADATA_V1_CONTROL_BASE, "HEAD"],
                         "control-source-delta", 30).read_text().splitlines()
@@ -3042,12 +3139,19 @@ def metadata_v1_execute(original, value, owner, evidence):
     original.json_put(evidence / "metadata-v1-tool-ready.json", tool_ready)
     owner.run(["node", "Scripts/NativeScript/prepare-ios-dependencies.mjs"],
               "original-nativescript-preparer", 3600, cwd=prepared_root)
+    export_context = metadata_v1_export_context(original, value, owner, roots, host, native)
+    original.json_put(evidence / "metadata-v1-export-source.before.json", export_context)
     new_assets = evidence / "metadata-v1-prepared-native"
     owner.run(["python3", str(roots["payload"] / "Scripts/SDK/native_artifacts.py"), "export",
-        "--root", str(roots["payload"]), "--prepared-root", str(prepared_root), "--output", str(new_assets)],
+        "--root", str(prepared_root), "--prepared-root", str(prepared_root), "--output", str(new_assets)],
         "original-full20-payload-export", 1200)
+    export_after = metadata_v1_export_context(original, value, owner, roots, host, native, expected=export_context)
+    original.json_put(evidence / "metadata-v1-export-source.after.json", export_after)
     new_catalog_path = new_assets / "native-artifacts.json"
     prepared_catalog = native.load_catalog(new_catalog_path)
+    require(prepared_catalog["sourceCommit"] == helper.METADATA_V1_PAYLOAD
+            and prepared_catalog["inputSHA256"] == export_context["nativeInputSHA256"],
+            "Original catalog must bind the complete unchanged d16 native input set")
     prepared_copy = evidence / "metadata-v1-catalog.prepared.original.json"
     copy_original_file(original, owner, new_catalog_path, prepared_copy, 1024**2)
     owner.run(["python3", "Scripts/SDK/native_artifacts.py", "verify", "--catalog", str(new_catalog_path),
@@ -3129,6 +3233,8 @@ def metadata_v1_execute(original, value, owner, evidence):
          "source": source, "roles": roles, "preparedCatalog": original.record(prepared_copy),
          "publishedCatalog": original.record(new_catalog_path), "qualification": original.record(qualification_log),
          "literalOldGuard": old_guard, "installedSupport": installed_support,
+         "exportSourceContext": {phase: original.record(evidence / ("metadata-v1-export-source." + phase + ".json"))
+                                 for phase in ("before", "after")},
          "signatures": signatures, "originalDonor": adoption["origin"],
          "nativeTestsExecutedByPreparation": 0, "pairedAcceptance": "NOT_RUN"})
     original.json_put(evidence / "host-sdk-producer.json", {"schemaVersion": 1,
