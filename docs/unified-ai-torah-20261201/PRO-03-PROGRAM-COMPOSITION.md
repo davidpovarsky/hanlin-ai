@@ -1,6 +1,6 @@
 # PRO-03 — Coherent program source and native qualification
 
-The integration lane is assembling the actual original Hanlin application and shared SDK from the admitted W2, Unified P1, P2 and P3 sources. This is a source and evidence handoff. It does not establish four-app, production OAuth, physical iPad, signing or TestFlight acceptance.
+The actual original Hanlin application and shared SDK composition is published in [PR26](https://github.com/davidpovarsky/hanlin-ai/pull/26). Public `447ca3c140c059f7b8c5c31c3fdf3d5d7cc26e73` has the exact complete tree `8c6a811490653af67c995c1367e498518f52897c` of Google `7a3fe96d773d51a5d6339699599942cc658f27e0`, joining the admitted W2, Unified P1, P2 and P3 sources. This is a source and evidence handoff. It does not establish four-app, production OAuth, physical iPad, signing or TestFlight acceptance.
 
 ## Exact source composition
 
@@ -45,24 +45,29 @@ The original closed graph archive is 2,599,220 bytes, SHA-256 `4d2514945e36301e9
 
 **This graph result predates the H6 and later consumer additions.** Those additions require a new original complete generator/check result before the final consumer profile is assigned. A passing manifest check is not compilation.
 
-## Actual original application MCP gate
+## Actual original application MCP gate — PASS
 
-The sole executor uses the original AI_HLY project, AI_HLY scheme and AI_HLYTests on a dedicated iOS 27.2 arm64 simulator. Four new suites contain 29 methods / 66 declared cases:
+The original AI_HLY project, AI_HLY scheme and AI_HLYTests ran on the dedicated iOS 27.2 arm64 simulator at exact source `1eeee5528a1107b862daa79a899ca2faf826066b`, tree `ee66f0b61a4dbbaf82af092a03255cb3ddb957db`. Attempt03 exited 0 after 160.223 seconds, from 2026-12-02 05:07:40.745173 to 05:10:20.968351 UTC.
 
-- MCPRemoteConfigurationTests;
-- MCPRemoteControllerAuthorizationTests;
-- MCPRemoteHTTPTransportTests;
-- MCPRemoteCatalogOrderingTests.
+| Original suite | Passed methods | Expanded cases |
+| --- | ---: | ---: |
+| MCPRemoteConfigurationTests | 15 | 35 |
+| MCPRemoteControllerAuthorizationTests | 4 | 5 |
+| MCPRemoteHTTPTransportTests | 8 | 24 |
+| MCPRemoteCatalogOrderingTests | 2 | 2 |
+| **Total** | **29** | **66** |
 
-The run does not select P1's already verified history22/model7 or the separate original MCP14 cohort.
+There were zero failures, skips, expected failures and runtime warnings. The raw Swift Testing terminal reports 29 methods in four suites; the xcresult argument nodes account for all 66 expanded cases. No P1 history22/model7, original MCP14 or H6 cohort was selected.
 
-Attempt01 on `1a4777c4` reached native compilation and failed before tests: the original A2UI plugin had declared a missing generated Swift output. The attempt actually built its original generator executable. Running the two commands declared by the unchanged original plugin produced both expected outputs; all14 generator/plugin/schema inputs remained unchanged. No replacement source was fabricated.
+Root independently rehashed all 261 packet members, joined 706 graph inputs and four test files to the frozen Git source, matched all 29 expected method IDs, checked the actual arm64 simulator app/test Mach-O, and verified all ten locks remained unchanged. See [the original evidence and root intake](evidence/pro03-mcp-native-20261202/README.md).
 
-Resolution added exactly the declared TorahInspectorKit968893 revision to the app's Package.resolved. All41 prior pin objects remained unchanged, and the other nine locks were byte-identical. The actual resolved lock was committed as `9a76a9d2`.
+Attempt01 on `1a4777c4` failed before tests because the original A2UI plugin's generated outputs were missing. The generator binary actually built by that attempt then ran the original two plugin commands successfully with all fourteen generator/plugin/schema inputs unchanged. Resolution added only the already-declared Kit968893 revision; all 41 prior app pin objects and the other nine locks were unchanged. The exact resolved lock was committed as `9a76a9d2`.
 
-Attempt02 on `9a76a9d2` passed the prior generation point but failed before tests. The compiler reported missing MCPTransportTermination and MCPRequestCancellation from new shared transport files being compiled in the HanlinApp wrapper. The original internal types and all eight new shared files belong to AI_Hanlin. The bounded repair `1eeee552` adds those eight paths to the existing wrapper membership exceptions; implementation, test assertions and locks are unchanged. Independent source inspection verified the target identity and exactly-once original-module membership.
+Attempt02 on `9a76a9d2` failed before tests because eight shared MCP files were being compiled in the HanlinApp wrapper, apart from their original internal AI_Hanlin types. The bounded repair `1eeee552` adds those eight files to the existing wrapper membership exceptions. Implementation, test assertions and locks are unchanged. Both failed attempts, their xcresults, source manifests and raw logs remain in the closed packet.
 
-Later attempts must retain their own exact source, command, terminal status and actual discovered test names. Neither failed attempt earns test execution credit.
+The complete evidence archive is 5,744,808 bytes, SHA-256 `293183460d50bafb2f8dfee367470eaa37387e1c9770151b4d5f81fdcc565afd`. Encrypted offload and a fresh restore both succeeded; all 262 archive members were verified. The later root intake is separately retained and does not modify that sealed archive.
+
+**This is a scoped original-app simulator PASS.** Later H6, shared-executor/consent and MAIN mounting changes require their own affected gates. No physical iPad, real issuer, ChatGPT, other application, signing or release result is inferred.
 
 ## Original consumed H6 API and worker lifetime
 
@@ -80,7 +85,11 @@ An original Host whose execute returns while a native worker still runs must sup
 
 Maktabah's actual original ChatSession consumes AssistantServices/AssistantConversationHost and the original shared executor from its9bc SDK pin. The six facade files and the c2e053dd/abea6770 producer closure are being reconciled against current source. Copying only facade declarations would omit real execution dependencies. A separate writer owns that forward integration.
 
-P2's added scene/strip/settings glue uses the original ExternalBridgeUI product. Its checked retirement requires an actual native effects/receipt drain, including for a late factory result. The three consumer roots and Hanlin's main root must all consume the same coherent generated package, with truthful unavailable state until the real factory/configuration exists.
+P2's original scene/strip/settings glue `db6780fa6badfe27ce488da198ddd602f1a33e5c` and fixture-only compiler correction `64965b65c9be72a03973ff7472d585abeb09b4b4` are integrated. Production uses the same ExternalBridgeUI product. Its checked retirement requires an actual native effects/receipt drain, including for a late factory result. P2 retains the separate eight-method native gate.
+
+Hanlin MAIN's actual `AI_HLY.swift` → `HanlinApplicationScene(context:)` → receiving-window root now mounts that original scene/chrome. Source commit `ca789617791f81b5918ce524a5cb08284aef2aa7` preserves both existing initializer callables and adds explicit generation/factory overloads. One retained owner per real receiving window synchronously revokes the old scene, joins throwing native retirement, rejects obsolete/reentrant replacements and keeps failed drainage blocking. The default is unavailable setup; local storage namespaces never become remote identities. Seven methods/nine cases are authored, not yet executed. Current local composition including the exact P2 fixture correction is `17731b209617c087ffb80b453c4d969815c65ade`.
+
+The three consumer roots and Hanlin's main root must all consume the final coherent generated package. Final regeneration follows the remaining original shared-executor closure; the old generated manifest is not presented as complete for these additions.
 
 The final product gates still require the actual shared principal and trusted application registry, canonical SQLite renderer/fresh receiving-scene Session factory, durable old-writer cutover, valid issuer/client/resource/redirect metadata, deployed HTTPS gateway, physical iPad, installed shared corpus, common signed App Groups and release-owner acceptance.
 

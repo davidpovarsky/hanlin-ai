@@ -1,0 +1,87 @@
+{
+  "sourceSHA": "1eeee5528a1107b862daa79a899ca2faf826066b",
+  "at": "2026-12-02T05:12:06.779218+00:00",
+  "binaries": [
+    {
+      "path": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin",
+      "bytes": 40216,
+      "sha256": "1cbd12b1e156a0bd2dffc86f9eae027b4aaf6ff83d57303d496c22d768a9e027",
+      "commands": [
+        {
+          "args": [
+            "/usr/bin/file",
+            "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin"
+          ],
+          "exitCode": 0,
+          "stdout": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin: Mach-O 64-bit executable arm64\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "xcrun",
+            "vtool",
+            "-show-build",
+            "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin"
+          ],
+          "exitCode": 0,
+          "stdout": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin:\nLoad command 11\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform IOSSIMULATOR\n    minos 27.0\n      sdk 27.0\n   ntools 1\n     tool LD\n  version 27037.1\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin.debug.dylib",
+      "bytes": 3530072,
+      "sha256": "cd3e9d8b4558ac1adaf5bfd45aa1979b896ca9e6f402aaff70302d8fb9d12d1d",
+      "commands": [
+        {
+          "args": [
+            "/usr/bin/file",
+            "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin.debug.dylib"
+          ],
+          "exitCode": 0,
+          "stdout": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin.debug.dylib: Mach-O 64-bit dynamically linked shared library arm64\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "xcrun",
+            "vtool",
+            "-show-build",
+            "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin.debug.dylib"
+          ],
+          "exitCode": 0,
+          "stdout": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/AI_Hanlin.debug.dylib:\nLoad command 9\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform IOSSIMULATOR\n    minos 27.0\n      sdk 27.0\n   ntools 1\n     tool LD\n  version 27037.1\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/AI_HLYTests",
+      "bytes": 67277720,
+      "sha256": "94b2678e8ad81e61c49d6b64ce5d45c5171281c4eeb40d5a0659b01ee0c6115d",
+      "commands": [
+        {
+          "args": [
+            "/usr/bin/file",
+            "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/AI_HLYTests"
+          ],
+          "exitCode": 0,
+          "stdout": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/AI_HLYTests: Mach-O 64-bit bundle arm64\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "xcrun",
+            "vtool",
+            "-show-build",
+            "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/AI_HLYTests"
+          ],
+          "exitCode": 0,
+          "stdout": "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/DerivedData/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest/AI_HLYTests:\nLoad command 8\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform IOSSIMULATOR\n    minos 27.0\n      sdk 27.0\n   ntools 1\n     tool LD\n  version 27037.1\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ]
+}

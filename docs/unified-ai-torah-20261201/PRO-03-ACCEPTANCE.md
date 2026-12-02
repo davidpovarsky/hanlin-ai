@@ -4,11 +4,12 @@
 
 The shared external bridge, native OAuth/lifecycle/UI package and authenticated MCP gateway are implemented and published for review. Their focused package gates passed. **The full four-application and release acceptance is BLOCKED.** No production gateway endpoint, real ChatGPT connection, installed four-app candidate or TestFlight delivery is claimed.
 
-Review: [PR 24](https://github.com/davidpovarsky/hanlin-ai/pull/24)  
+Review: [coherent PR26](https://github.com/davidpovarsky/hanlin-ai/pull/26), [original bridge PR24](https://github.com/davidpovarsky/hanlin-ai/pull/24), [HTTPS consumer PR25](https://github.com/davidpovarsky/hanlin-ai/pull/25)
+
 Task: [PRO-03](https://app.asana.com/0/0/1221075810967698)  
 Program: [MASTER](https://app.asana.com/0/0/1221075880840442)
 
-## Source and custody
+## Original bridge source and custody
 
 | Item | Immutable identity |
 |---|---|
@@ -25,7 +26,7 @@ GitHub publication used the connected Git object API because neither Google nor 
 
 Later documentation/evidence commits preserve the three tested package trees. Do not infer additional application qualification from that source equality.
 
-## Executed gates
+## Original bridge executed gates
 
 | Check | Actual result and denominator | Evidence |
 |---|---|---|
@@ -36,7 +37,8 @@ Later documentation/evidence commits preserve the three tested package trees. Do
 | Gateway HTTP/security | PASS, **24 tests**, zero failures/cancellations/skips; official server SDK 2.4.0 over actual loopback HTTP with controlled identity/device fixtures | [Gateway validation](../../Services/HanlinExternalGateway/evidence/VALIDATION.json), [raw log](../../Services/HanlinExternalGateway/evidence/integration-test-04.txt), [tested source hashes](../../Services/HanlinExternalGateway/evidence/integration-test-04-sources.json) |
 | Production dependency audit | Zero vulnerabilities reported by the recorded npm audit; this is a dated dependency report | [Audit receipt](../../Services/HanlinExternalGateway/evidence/dependency-audit.json) |
 | Unconfigured production startup | PASS: missing required configuration exits before a listener starts | [Startup receipt](../../Services/HanlinExternalGateway/evidence/production-startup-check.json) |
-| Encrypted evidence archive | PASS: 41,091 bytes offloaded and restored; all nine bundle member hashes verified; no local retirement | [Custody summary](evidence/native-run04/ARCHIVE-SUMMARY.json) |\n| Source/evidence transfer | Final Mac logs/XML/result/platform proof copied to Google with matching SHA-256 | [Transfer receipt](evidence/native-run04/transfer-receipt.json) |
+| Encrypted evidence archive | PASS: 41,091 bytes offloaded and restored; all nine bundle member hashes verified; no local retirement | [Custody summary](evidence/native-run04/ARCHIVE-SUMMARY.json) |
+| Source/evidence transfer | Final Mac logs/XML/result/platform proof copied to Google with matching SHA-256 | [Transfer receipt](evidence/native-run04/transfer-receipt.json) |
 
 The iOS operation was a compilation. No simulator was booted, and no application, device, signing, archive-for-distribution or upload test is included in that result.
 
@@ -61,14 +63,14 @@ Statuses below describe each **whole acceptance criterion**, not its component-t
 | Criterion | Status | Available evidence | Exact remaining admission |
 |---|---|---|---|
 | A01 Real remote ChatGPT discovery/read | BLOCKED | Authenticated MCP SDK HTTP boundary passes | Verified production issuer/account link, approved HTTPS endpoint and actual supported account/client connection |
-| A02 Real Hanlin main, same host tool/receipt | NOT_RUN | Public original dispatcher/session integration seam exists | Mount in actual Hanlin and demonstrate the real host result/receipt |
+| A02 Real Hanlin main, same host tool/receipt | NOT_RUN | Actual MAIN mount and original HTTPS MCP29/66 simulator gate are implemented/passed; real host authority remains unconfigured | Qualify the new MAIN mount and demonstrate the actual configured host result/receipt |
 | A03 Embedded/external identical registry | NOT_RUN | Original dispatcher is injected; focused internal/external fixture test passes | Verify embedded and external paths in the actual participating hosts |
 | A04 Consented adjacent-UI write/CAS refusal | NOT_RUN | Consent, opt-in, revision and single-execution component tests pass | Actual native editor/UI effect, consent presentation and durable receipt |
 | A05 Denial/cancel/revoke/account/device/space isolation | NOT_RUN | Native and HTTP security regressions pass | Repeat on signed installed apps and real identity/account boundaries |
 | A06 Replay/timeout/reconnect uncertainty | NOT_RUN | Durable gateway replay/restart and native race/client tests pass | Real host journal, lost connection and observed native effect reconciliation |
 | A07 Real iPad side-by-side/multiwindow | BLOCKED | Source has per-scene routes | Physical authorized iPad; real visible windows/context changes |
 | A08 Hidden/lock/termination/network/reconnect | BLOCKED | Client/background/late-response and lease tests pass | Physical iPad lifecycle/network tests; honest offline and fresh authority on resume |
-| A09 Strip/settings/accessibility/layout | NOT_RUN | 11 UI tests and actual iOS target compilation pass | Mount in all hosts; visual safe-area/RTL/narrow/light/dark/VoiceOver/Reduce Motion checks |
+| A09 Strip/settings/accessibility/layout | NOT_RUN | 11 original UI tests/iOS compile pass; same host scene/chrome has actual four-root source mounts, with new MAIN7/9 pending | Mount in all hosts; visual safe-area/RTL/narrow/light/dark/VoiceOver/Reduce Motion checks |
 | A10 P1/P2 conversation/corpus matrix | BLOCKED | Immutable source intake and API gaps documented | Completed owner handoffs; canonical history/migration and one actual shared corpus installation |
 | A11 Complete security acceptance | BLOCKED | 24 HTTP tests, OAuth/native checks, source review, limits and audit evidence | Production TLS/issuer/account linking, actual injection/scope and operational security review |
 | A12 Four signed apps/App Groups/QA/TestFlight | BLOCKED | Mac toolchain/distribution identity inspected | Common signed groups/profiles, four exact candidates, migration/rollback/device QA and release-owner admission |
@@ -80,19 +82,21 @@ No P3 child is marked complete merely because source code or package tests exist
 1. **Identity and deployed gateway.** The inspected existing GSD/Lorvex authorization is bound to those services. No verified shared Hanlin RFC 7662 issuer/account mapping was found. Required protected configuration is documented in the gateway README. Use the existing secret store and authenticated identity source; do not put confidential introspection credentials in apps or chat.
 2. **Actual device and ChatGPT.** Mac device inventory showed no physical iPad attached. The user's actual ChatGPT entitlement/client support has not been exercised. Web setup guidance alone does not prove or disprove installed mobile support. Record the actual client result.
 3. **Shared signing groups.** Installed Notebook/Pinkha profiles did not grant the required common shared group. Resolve App IDs, profiles and signed entitlements through the existing signing owner. A previously cancelled Apple sign-in has not been reopened.
-4. **PRO-01 complete handoff.** The owner repaired initializer-reference compatibility and reports passing presentation evidence. New7ade787a contains the optional installation factory and richer migration source, but the actual store test run exposed initialization failures and fixes are active. Final store/app/history/typography qualification and authenticated product cutover still require the completed owner handoff. Its active work is preserved.
-5. **PRO-02 consumer handoff.** Published Kit968893c1 (tree equal to tested88add2d5) provides corpus/providers and the Inspector AI slot; the owner reports40 new native methods passed. Four actual host adapters, account/session factories, UI mounting and exact consumer pins remain separate open gates.
+4. **PRO-01 product cutover.** Final390234db/fa813 source and actual original-app22+7/search1/1 receipts have been independently intaken. Store24 distinct new and presentation52methods/73cases remain scoped to their actual runs. Actual verified principal/container, canonical SQLite renderer/fresh receiving-scene Session and durable old-writer cutover are still required. The current original conversation view reads local SwiftData rows and is not a shared-store renderer.
+5. **PRO-02 consumers.** Actual71 distinct new component methods are intaken: Kit40, Hanlin13, Notebook12 and original reader/absence6. The real original-iOS binary/corpus case is explicitly skipped. Original host-scene glue, three consumer root mounts and checked native retirement are source-integrated; P2 owns its eight-method focused gate. Original facade/materializer closure, actual account/session factories, coherent final SDK pins and installed paired corpus remain open.
 6. **Release authority.** Unified Documents PRO-03 retains Notebook/Pinkha/Maktabah publication; OTZ-PRO-03 retains the combined Debug candidate; the existing Hanlin release lane retains its product queue. New unified PRO-03 coordinates the final composition. No competing candidate or TestFlight upload was started.
 
 See [the integration/operator guide](PRO-03-INTEGRATION.md) for actual public API usage, callbacks, source inventory and the smallest real-client acceptance sequence.
 
 
-## Main Hanlin HTTPS consumer successor
+## Original main HTTPS MCP and current program successor
 
-The original main-app consumer's embedded-Node-only gap is addressed by the separate stacked [PR25](https://github.com/davidpovarsky/hanlin-ai/pull/25). Combined source is 5f957c5f3afe4300ff51f7effa003950722e5876; the complete canonical graph is intaken at 143d1539358201b384d170525e701eedf6f75990.
+The original application's remote HTTPS consumer is in [PR25](https://github.com/davidpovarsky/hanlin-ai/pull/25). Its actual original-app gate is now **PASS:29 methods/66 expanded cases, zero failures or skips**, at exact1eeee5528a1107b862daa79a899ca2faf826066b. Original Xcode app/test compilation and execution completed successfully on iOS27.2 Simulator; root independently verified all expected IDs,710source/test inputs,261packet members and ten unchanged locks. Full logs/xcresults and both earlier zero-test failures are retained. Encrypted offload plus fresh restore verified all262archive members.
 
-Actual bounded Mac gates: 24 changed Swift files plus the exact revised Session passed syntax parsing; original complete generator and --check exited 0. The generated graph has 127 targets and 621 application Swift sources. All 701 staged inputs were reconciled to the integrated source and all 10 original locks remain unchanged. Closed evidence was encrypted, read back, restored, and all 23 members verified. These are syntax/graph/source-integrity gates, not application typechecking or execution.
+See [the public original evidence index](evidence/pro03-mcp-native-20261202/README.md), [source composition and corrections](PRO-03-PROGRAM-COMPOSITION.md) and [verified P1/P2 intake](PRO-03-VERIFIED-INTAKE-20261202.md).
 
-Four new original-application suites contain 29 methods / 66 declared cases, all NOT_RUN. Original MCP 14 methods / 27 cases and required original transport/tool-result/store-renderer membership remain with the coordinated native owner. No mandatory product acceptance row above is closed by source parsing.
+[PR26](https://github.com/davidpovarsky/hanlin-ai/pull/26) publishes the coherent W2/P1/P2/P3/H6 source. The prior full generator/check131targets/706inputs is independently verified. Later H6, actual MAIN mount and original shared-executor closure need final regeneration and affected native gates. The bounded H6 component plan selects82methods/95declared cases; app catalog5/5 and MAIN7/9 are separate. Earlier unchanged executed paths are reused, not recounted as new runs.
 
-See [the exact consumer contract and evidence](PRO-03-HANLIN-CONSUMER.md) and [verified PRO-01/PRO-02 intake](PRO-03-VERIFIED-INTAKE-20261202.md). PRO-02's 65 component native passes are reusable; PRO-01 store evidence is source-specific across retained runs and presentation acceptance remains qualified. Actual account/Session activation, shared signed profiles, physical iPad, installed corpus, four-app/ChatGPT E2E and TestFlight remain open.
+A concrete remote-consent gap is under correction in the original shared executor/controller: consent must be tied to the admitted verified principal, exact remote configuration and session generation, then rechecked before dispatch. The earlier MCP29 PASS does not qualify this later change.
+
+No whole-product criterion is closed by these component successes. Real identity/Session activation, deployed HTTPS, common signed groups/profiles, physical iPad, installed corpus, four-app/ChatGPT E2E and TestFlight remain open.

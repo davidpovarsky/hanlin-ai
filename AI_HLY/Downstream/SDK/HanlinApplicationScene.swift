@@ -10,10 +10,12 @@ import TorahLibraryKit
 public struct HanlinApplicationScene: Scene {
     private let context: HanlinApplicationContext
     private let sharedConversations: HanlinSharedHistoryInstallationFactory?
+    private let externalBridge: HanlinApplicationBridgeConfiguration?
 
     public init(context: HanlinApplicationContext) {
         self.context = context
         self.sharedConversations = nil
+        self.externalBridge = nil
     }
 
     /// Mount authenticated shared history in each actual receiving window.
@@ -22,7 +24,26 @@ public struct HanlinApplicationScene: Scene {
                 sharedConversations: @escaping HanlinSharedHistoryInstallationFactory) {
         self.context = context
         self.sharedConversations = sharedConversations
+        self.externalBridge = nil
     }
+
+    /// Supplies verified external bridge setup independently of private storage.
+    /// Each actual receiving window gets its own original P3 installation.
+    public init(context: HanlinApplicationContext,
+                externalBridge: HanlinApplicationBridgeConfiguration) {
+        self.context = context
+        self.sharedConversations = nil
+        self.externalBridge = externalBridge
+    }
+
+    public init(context: HanlinApplicationContext,
+                sharedConversations: @escaping HanlinSharedHistoryInstallationFactory,
+                externalBridge: HanlinApplicationBridgeConfiguration) {
+        self.context = context
+        self.sharedConversations = sharedConversations
+        self.externalBridge = externalBridge
+    }
+
     @State private var deepLinkTarget: String? = nil
     @Environment(\.scenePhase) private var scenePhase
 
@@ -35,6 +56,8 @@ public struct HanlinApplicationScene: Scene {
             MainTabView(deepLinkTarget: $deepLinkTarget)
                 .modifier(HanlinSharedHistoryInstallationModifier(application: context,
                     sceneID: receivingWindowID, factory: sharedConversations))
+                .modifier(HanlinApplicationBridgeInstallationModifier(application: context,
+                    receivingWindowID: receivingWindowID, configuration: externalBridge))
                 .modelContainer(context.modelContainer)
                 .task {
                     await context.prepareApplication()

@@ -1,0 +1,70 @@
+{
+  "sourceSHA": "1eeee5528a1107b862daa79a899ca2faf826066b",
+  "sourceTree": "ee66f0b61a4dbbaf82af092a03255cb3ddb957db",
+  "kind": "Declared source inventory; not runtime acceptance",
+  "expectedMethods": 29,
+  "expectedDeclaredExpandedCases": 66,
+  "suites": {
+    "MCPRemoteConfigurationTests": {
+      "path": "AI_HLYTests/MCPRemoteConfigurationTests.swift",
+      "sha256": "8bdf3db223b7c0a3772626ceab9a3ac5fd2fd37420e8a368dd1160fe4b24286c",
+      "selector": "AI_HLYTests/MCPRemoteConfigurationTests",
+      "methods": [
+        "legacyInitializerAndMinimalDecodeKeepInstalledIdentity",
+        "damagedLegacyIdentityIsStillRejected",
+        "remoteURLsRejectAmbiguousOrUntrustedRouting",
+        "typedResourceSurvivesCodingWithoutInstalledCodeOrCredentials",
+        "remoteWireCannotMasqueradeAsInstalledCode",
+        "directConfigDecodeAndBindingCannotBypassResourceValidation",
+        "remoteCannotEnterNodeConfigurationOrInstalledSettings",
+        "originalArrayAndSchemaOneMigrateWithBothVerifiedCopies",
+        "unknownSchemaInEitherCopyBlocksRepairAndAllWrites",
+        "interruptedMigrationRecoversTheNewVerifiedBackup",
+        "staleRemoteEditorCannotRestorePreviousEndpointOrNodeEnvironment",
+        "publicRemoteRegistrationUsesOriginalRegistryAndConversationSelectionWithoutNode",
+        "missingTrustResolverNeverOpensBrowserOrStartsNode",
+        "changedTrustWhileBrowserIsOpenRejectsItsLateCompletion",
+        "untrustedResolverErrorIsNotPublishedInSettings"
+      ],
+      "declaredExpandedCases": 35
+    },
+    "MCPRemoteControllerAuthorizationTests": {
+      "path": "AI_HLYTests/MCPRemoteControllerAuthorizationTests.swift",
+      "sha256": "d621362435acbb774461bf30588d583c6eece67890d7f2f3ef4377b8db669541",
+      "selector": "AI_HLYTests/MCPRemoteControllerAuthorizationTests",
+      "methods": [
+        "stopDuringFirstResolverWaitRejectsOldIntentAndAllowsAFreshAttempt",
+        "endpointCommitDuringResolverWaitRejectsOldResourceAndPersistsRealCAS",
+        "resolverReplacementCannotPublishTheSuspendedOldPrincipal",
+        "revocationFencesStartsAcrossResolverReplacementEvenWhenDisabled"
+      ],
+      "declaredExpandedCases": 5
+    },
+    "MCPRemoteHTTPTransportTests": {
+      "path": "AI_HLYTests/MCPRemoteHTTPTransportTests.swift",
+      "sha256": "673ffc7ccad1ef8f26cf85fe104584716e4c41fdadc2ffba3633f6068eb0da3e",
+      "selector": "AI_HLYTests/MCPRemoteHTTPTransportTests",
+      "methods": [
+        "originalClientDiscoversExactSchemasAndPreservesToolsResourcesAndPrompts",
+        "failedAdmissionNeverReplaysOrStartsInteractiveAuthorization",
+        "revocationFailsBeforeTheNextHTTPRequest",
+        "disconnectDuringCredentialResolutionPreventsLaterSubmission",
+        "cancellationBeforeDeferredRegistrationNeverSubmitsTheTool",
+        "cancellationAfterSubmissionUsesOriginalIDAndDoesNotReplayOrPublishLateContent",
+        "SSEFramingHandlesByteBoundariesAndRejectsIncompleteOrExcessiveEvents",
+        "unsafeEndpointFailsBeforeCredentialsOrNetwork"
+      ],
+      "declaredExpandedCases": 24
+    },
+    "MCPRemoteCatalogOrderingTests": {
+      "path": "AI_HLYTests/MCPRemoteCatalogOrderingTests.swift",
+      "sha256": "7fc7184dee091076687fb7a1534a29babf3ef6f3990521c53889be1c2237c737",
+      "selector": "AI_HLYTests/MCPRemoteCatalogOrderingTests",
+      "methods": [
+        "newerRemovalRejectsDelayedReplacementAndForgetRetainsItsTombstone",
+        "newerReplacementSurvivesDelayedRemovalAndUnrelatedServerRevisions"
+      ],
+      "declaredExpandedCases": 2
+    }
+  }
+}
