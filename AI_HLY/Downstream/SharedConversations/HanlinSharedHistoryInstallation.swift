@@ -49,8 +49,7 @@ public final class HanlinSharedHistoryInstallation {
         coordinator.updateMigratedConversationIDs(ids)
     }
 
-    func validate(for application: HanlinApplicationContext, sceneID: UUID) throws {
-        let configuration = application.configuration
+    func validate(for configuration: HanlinApplicationConfiguration, sceneID: UUID) throws {
         let namespace = context.namespace
         guard isValid, context.sceneID == sceneID,
               namespace.app.utf8.elementsEqual(configuration.appIdentifier.utf8),
@@ -122,7 +121,7 @@ struct HanlinSharedHistoryInstallationModifier: ViewModifier {
                     let candidate = try await factory(sceneID)
                     do {
                         try Task.checkCancellation()
-                        try candidate.validate(for: application, sceneID: sceneID)
+                        try candidate.validate(for: application.configuration, sceneID: sceneID)
                         installation = candidate
                         failed = false
                     } catch {
