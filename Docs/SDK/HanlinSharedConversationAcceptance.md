@@ -13,9 +13,9 @@ The governing specification is `docs/unified-ai-torah-20261201/PRO-01-HANLIN.md`
 | Store baseline native snapshot | Root source head `7ebf6eda31f` recorded in `native-03.json`; root-creation correction SHA-256 `d249b15c61c6edcf83b5a466b5b34be5502358e72c85ea85d38adcbcf91cb6c2` |
 | Byte-exact focused native snapshot | Root `890d7b9b83dddae10c0e2196b8ccc7c6ce390a81`, `native-04.json`, source manifest `SOURCE-03.json` |
 | Final installation source reviewed | Root `57c9452e6613beb3b510b10bb86ff467f7165757`; actual store code corresponds to owner `56860a2315` |
-| Eight original exporter fixtures | Owner `3e756cccf139c116475245fc66babf706a84b4a7`; test-file SHA-256 `e16d6fca2d22e90626cf9793d9f9316bbd6a58448d5bdbbea38c75565c3608a9` |
+| Eight original exporter fixtures | Owner `00eabf6af22de5810628668c7b3d592926f431f6`; test-file SHA-256 `d8fd110eccddaeb757f44ebe719765eac912f5268c02068e66ffdab52aef2674` |
 | Presentation retained native evidence | Owner `57a46572de69fbb0051a182b0818b4757f577f5c`; includes actual six-role typography consumers and the mounted editor cancellation fix |
-| History source and native staging | History owner `1871d9468e2`; actual application source staged at root `a602737e239330dcce5a22834c17802865e4d663`, with later installation/store overlays required |
+| History source and native staging | History owner `1871d9468e2`; original application attempts 01–03 used root `57c9452e6613beb3b510b10bb86ff467f7165757`; next combined source is `50a8f25138be9b12a34d667f82a1cd1257d728b8` |
 | Final release pin | Not assigned by this document. Consume PRO-03's final immutable aggregate and source receipt. |
 
 Google evidence root:
@@ -36,7 +36,7 @@ The store owner did not run a second competing native suite. The root runner com
 | --- | --- | --- |
 | `compile-01.json`, `compile-01.log` | PASS, real store/helper compilation, 42.728 s | Compilation of the selected original SDK components and process helper. |
 | Native attempt 02 logs | Five affected original persistence declarations passed; new-store initialization exposed Foundation missing-path error 260 | The failed attempt remains evidence. Its new-store failures were not relabeled as passing. |
-| `native-03.json`, `native-03.log` | PASS, 21/21 new store tests, no skipped cases; test execution 5.459 s, driver 9.715 s | Root-creation handling was corrected to accept missing-file codes 4 and 260 while preserving ancestor/symlink checks. |
+| `native-03.json`, `native-03-0.log`, `native-03-1.log` | PASS, 21/21 new store tests, no skipped cases; test execution 5.459 s, driver 9.715 s | Root-creation handling was corrected to accept missing-file codes 4 and 260 while preserving ancestor/symlink checks. |
 | `native-04.json`, `native-04.log` | PASS, 5/5 focused declarations; driver 66.849 s including compilation | Three new byte-integrity cases plus the existing original-execution and migration/readback cases were executed against the changed source. |
 | `native-05.json`, `native-05.log` | PASS, 1/1 updated lease/private/revocation declaration; test execution 0.014 s | Verifies exact lease object identity, including an equal-context but different lease; compiled against the final store delta. |
 
@@ -113,9 +113,11 @@ with its owned iPhone SE (3rd generation), iOS 27.2 simulator:
 
 `C45B04EC-B606-4FF6-9D81-D54F0BC22702`.
 
-Initial original-application staging is root `57c9452e6613beb3b510b10bb86ff467f7165757`, using the original AI_HLY scheme/module and original test target. The selection comprises ten history-route declarations, eight original SwiftData exporter declarations and four installation-boundary declarations: 22 selected cases. The future-profile exporter followup requires the next verified overlay.
+Initial original-application staging is root `57c9452e6613beb3b510b10bb86ff467f7165757`, using the original AI_HLY scheme/module and original test target. The selection comprises ten history-route declarations, eight original SwiftData exporter declarations and four installation-boundary declarations: 22 selected cases. The combined source `50a8f25138be9b12a34d667f82a1cd1257d728b8` includes future profile/workflow/team preservation, nested dynamic profiles and original workflow identity rejection; the same eight exporter declarations cover them.
 
-Attempt 01 stopped before compilation at package-plugin trust validation: exit 65, 218.83 s, actual xcresult test count 0. The runner then applied the repository's established native CI package/macro flags. A subsequent pre-test attempt encountered a missing original prebuilt Libffi payload; recovery uses the verified donor artifact. The next attempt is active in original dependency/graph resolution. **The 22 original-application cases remain NOT_RUN at this evidence snapshot.**
+Attempt 01 stopped before compilation at package-plugin trust validation: exit 65, 218.83 s, actual xcresult test count 0. The runner then applied the repository's established native CI package/macro flags. Attempt 02 stopped at missing original Libffi native archives; two absent generated slices were recovered from a hash/recipe-verified original donor, preserving the five tracked files and all sixteen recipe hashes. Attempt 03 reached real original SDK compilation and stopped at the pre-existing Swift 6 throwing `&&` condition in `HanlinAppleHealthService+Operations.swift:124` (exit 65, 233.89 s, zero tests). The isolated source fix `e49e63175a98fb3bdf0cc76962367a352602fde4` uses the equivalent comma-separated conditional, retaining short circuit behavior. The next original-app run uses the combined source above. **The 22 original-application cases remain NOT_RUN at this evidence snapshot.**
+
+Attempts 01–03 are retained in `history/native-attempt01-03/native-app-attempt01-03-57c9452.tar.gz`, 1,201,081 bytes, SHA-256 `7e8b693b7d4fc753173949669174b6ce9f7a97adde88823ae20a98f3c6c13d8f`; the single native owner also verified encrypted offload/readback.
 
 The initial attempt's retained evidence is `evidence/native-app-attempt01.log`, `evidence/native-app-attempt01-status.json` and `evidence/native-app-attempt01.xcresult` under that Mac workspace; later attempts keep their own numbered status/log/xcresult. Dependency recovery is not a test result. Reuse the single owner's actual result; do not duplicate its active queue.
 
@@ -172,7 +174,7 @@ The closed store-native archive reached `VERIFIED_OFFLOAD_OK` at 02:41:36 UTC on
 - Size: 177,672 bytes. SHA-256: `16065031d1e04a8291c0900b769d094864fb6816120e6bdd9b870b964125ae61`.
 - `FINAL-SOURCES.json`: 64 original compiled source-file hashes; manifest SHA-256 `6800325a6a711e2bbc1e1909e53c3a68c561cfd3e8bd4f9ce95c46dac77ca17b`.
 - Toolchain: Swift 6.4, `swiftlang-6.4.0.34.1`, `clang-2100.3.34.1`, target `arm64-macos27`.
-- Local evidence is retained. Explicit restore verification is a separate pending archive step; offload verification alone is not reported as restore success.
+- Local evidence is retained. A separate explicit get to a new Mac restore path succeeded at 02:53:34 UTC with `VERIFIED_RESTORE_OK`, the same byte count and SHA-256. Google `store/native-final-56860a23/EXPLICIT-RESTORE-RECEIPT.json` retains the receipt. `ROOT-SOURCE-MATCH.json` confirms all 64 compiled source hashes match the integrated root with zero mismatches.
 
 The root runner uses the existing development archive workflow. Archive manifests/checksums and the final aggregate source receipt take precedence over transient workspace names. Do not delete active builds, overwrite an active worktree, rerun another owner's native queue, or assign a final production SDK pin from an intermediate snapshot.
 
