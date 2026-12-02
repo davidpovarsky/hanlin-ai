@@ -1257,8 +1257,9 @@ class MetadataCurrentHostProducerTests(unittest.TestCase):
             helper.METADATA_V1_DONOR, helper.METADATA_V1_ACTIVATION_BASE_TREE,
             helper.METADATA_V1_PAYLOAD, helper.METADATA_V1_ACCOUNTING_BASE_TREE,
             helper.METADATA_V1_ACTIVATION_BASE, helper.METADATA_V1_SUCCESSOR_BASE_TREE,
-            helper.METADATA_V1_CONTROL_BASE, helper.METADATA_CURRENT_BASE_TREE,
-            helper.METADATA_V1_SUCCESSOR_BASE]
+            helper.METADATA_V1_CONTROL_BASE, helper.METADATA_CURRENT_PREVIOUS_BASE_TREE,
+            helper.METADATA_V1_SUCCESSOR_BASE, helper.METADATA_CURRENT_BASE_TREE,
+            helper.METADATA_CURRENT_PREVIOUS_BASE]
         self.delta = ["M\t" + name for name in helper.METADATA_CURRENT_PATHS]
         self.source = helper.metadata_current_identity(self.values, self.delta, self.head)
 
@@ -1270,10 +1271,10 @@ class MetadataCurrentHostProducerTests(unittest.TestCase):
                 "mode": "100644"}
 
     def test_current_parent_and_all_historical_links_remain_distinct(self):
-        self.assertEqual(self.source["parent"], "575d8c4d21e89bdafd332c5a0fcf79e465abc971")
+        self.assertEqual(self.source["parent"], "f67b2ad3f237a9a204570c5a06954a41cecb99f5")
         self.assertEqual(self.source["payloadCommit"], self.helper.METADATA_V1_PAYLOAD)
         self.assertEqual(self.source["historicalFull20Revision"], self.helper.METADATA_V1_FULL20_REUSE)
-        for index in [0, *range(2, 18)]:
+        for index in [0, *range(2, 20)]:
             bad = list(self.values); bad[index] = "0" * 40
             with self.subTest(index=index), self.assertRaises(ValueError):
                 self.helper.metadata_current_identity(bad, self.delta, self.head)
@@ -1560,3 +1561,230 @@ class MetadataCurrentHostProducerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MetadataCurrentHostRecoveryTests(unittest.TestCase):
+    """Synthetic file fixtures exercise the observed failure; no native acceptance credit."""
+    def setUp(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        import hashlib
+        from Scripts.ProductSplit import sdk_mini_composition as control
+        from Scripts.Runtime import current_preparation_reuse as helper
+        from Scripts.SDK import native_artifacts as native
+        self.control, self.helper, self.native = control, helper, native
+        self.temporary = TemporaryDirectory(); self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name).resolve()
+        self.addCleanup(patch.stopall)
+        patch.object(control, "ROOT", self.root).start()
+        self.evidence = self.root / "build/app-split-evidence"; self.evidence.mkdir(parents=True)
+        self.cache = self.root / "owned-cache"; self.cache.mkdir()
+        self.assets = self.root / "original-assets"; self.assets.mkdir()
+        def record(path):
+            body = Path(path).read_bytes()
+            return {"path": str(path), "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+        def put(path, body):
+            Path(path).parent.mkdir(parents=True, exist_ok=True); Path(path).write_bytes(body)
+            return record(path)
+        def json_put(path, value):
+            return put(path, (json.dumps(value, sort_keys=True, indent=2) + "\n").encode())
+        self.original = SimpleNamespace(record=record, put=put, json_put=json_put)
+        self.owner = SimpleNamespace(live=lambda: None, helper=helper, rows=[])
+        self.prefix = "Scripts/NativeScript/node_modules/@nativescript/ios/framework/internal/metadata-generator-arm64/bin/"
+        self.names = [self.prefix + n for n in ("build-step-metadata-generator.py", "build-step-metadata-generator-upstream.py")]
+        self.wrapper = b"# synthetic control fixture\n# HANLIN_METADATA_WRAPPER_V1\n"
+        self.upstream = b"# synthetic original npm fixture\nprint('upstream')\n"
+        self.put = put
+        self.wrapper_path = self.root / "Scripts/NativeScript/build-step-metadata-generator-wrapper.py"
+        put(self.wrapper_path, self.wrapper)
+        put(self.root / "Scripts/NativeScript/build-metadata-tool.py", b"synthetic patch source")
+        put(self.root / "build/nativescript-metadata-tool/bin/objc-metadata-generator", b"synthetic generator")
+        provenance = {"architecture": "arm64", "generatorSHA256": hashlib.sha256(b"synthetic generator").hexdigest(),
+                      "patchSourceSHA256": hashlib.sha256(b"synthetic patch source").hexdigest()}
+        json_put(self.root / "build/nativescript-metadata-tool/provenance.json", provenance)
+        for name in ("native-api-usage.json", "dependency-closure.json"):
+            put(self.root / "Packages/HanlinNativeScriptRuntime/Artifacts" / name, b"{}\n")
+        self.provenance = provenance
+        put(self.root / self.names[0], self.upstream)
+        (self.root / self.names[0]).chmod(0o755)
+        self.make_archive()
+
+    def make_archive(self, mode=0o100755, duplicate=False):
+        import hashlib, os, zipfile
+        archive = self.assets / "HanlinNativeScriptHostSupport.zip"
+        if hasattr(self, "link") and self.link.exists(): self.link.unlink()
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as packed:
+            for name, body in zip(self.names, (self.wrapper, self.upstream)):
+                item = zipfile.ZipInfo("HanlinNativeScriptHostSupport/" + name)
+                item.create_system = 3; item.external_attr = mode << 16
+                packed.writestr(item, body)
+            if duplicate:
+                import warnings
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", UserWarning)
+                    packed.writestr(item, self.upstream)
+        body = archive.read_bytes(); digest = hashlib.sha256(body).hexdigest()
+        self.link = self.cache / (digest + "-" + archive.name); os.link(archive, self.link)
+        paths = list(self.native.SUPPORT_GROUPS["HanlinNativeScriptHostSupport"]["paths"]) + self.names
+        row = {"target": "HanlinNativeScriptHostSupport", "archive": archive.name,
+               "root": "HanlinNativeScriptHostSupport", "bytes": len(body), "checksum": digest,
+               "installPaths": paths, "metadataTool": self.provenance}
+        catalog = {"supportArtifacts": [row], "inputSHA256": {
+            "Scripts/NativeScript/build-step-metadata-generator-wrapper.py": hashlib.sha256(self.wrapper).hexdigest()}}
+        raw = json.dumps(catalog); catalog_path = self.assets / "native-artifacts.json"
+        catalog_path.write_text(raw)
+        self.owner.current_policy = {"originalCatalog": {"body": raw}}
+        self.adopted = {"catalog": catalog, "catalogPath": catalog_path, "assets": self.assets}
+        self.archive = archive
+
+    def restore(self):
+        return self.control.metadata_current_restore_launchers(self.original, self.native, self.owner,
+                                                               self.evidence, self.adopted, self.cache)
+
+    def test_real_file_restoration_recovers_both_original_members_after_npm(self):
+        from pathlib import Path
+        before = self.archive.read_bytes()
+        result = self.restore()
+        proof = json.loads(Path(result["path"]).read_text())
+        self.assertEqual((self.root / self.names[0]).read_bytes(), self.wrapper)
+        self.assertEqual((self.root / self.names[1]).read_bytes(), self.upstream)
+        self.assertTrue(all((self.root / name).stat().st_mode & 0o777 == 0o755 for name in self.names))
+        self.assertEqual(self.archive.read_bytes(), before)
+        self.assertEqual(proof["status"], "EXACT_ORIGINAL_D2D_LAUNCHERS_RESTORED_AFTER_NPM")
+        self.assertTrue(proof["originalExporterGuardRetained"])
+        self.assertFalse(proof["upstreamSynthesized"])
+        self.assertEqual(proof["extraOwnerOrGuardCommands"], 0)
+        self.assertEqual(len(proof["rows"]), 2)
+
+    def test_unknown_preimage_rejects_before_replacing_either_launcher(self):
+        self.put(self.root / self.names[0], b"unexpected third-party launcher")
+        with self.assertRaisesRegex(ValueError, "Unknown launcher preimage"):
+            self.restore()
+        self.assertEqual((self.root / self.names[0]).read_bytes(), b"unexpected third-party launcher")
+        self.assertFalse((self.root / self.names[1]).exists())
+        self.assertFalse((self.evidence / "consumer-host-refresh-v1/native-launcher-originals").exists())
+
+    def test_changed_original_archive_is_never_a_restoration_source(self):
+        with self.archive.open("ab") as stream: stream.write(b"changed")
+        with self.assertRaisesRegex(ValueError, "whole identity"):
+            self.restore()
+        self.assertEqual((self.root / self.names[0]).read_bytes(), self.upstream)
+        self.assertFalse((self.root / self.names[1]).exists())
+
+    def test_duplicate_or_nonregular_archive_member_rejects_before_mutation(self):
+        for mode, duplicate in ((0o120755, False), (0o100644, False), (0o100755, True)):
+            self.make_archive(mode, duplicate)
+            reason = "ambiguous" if duplicate else "bounded regular executable"
+            with self.subTest(mode=mode, duplicate=duplicate), self.assertRaisesRegex(ValueError, reason):
+                self.restore()
+            self.assertEqual((self.root / self.names[0]).read_bytes(), self.upstream)
+            self.assertFalse((self.root / self.names[1]).exists())
+
+    def test_alias_destination_is_never_replaced(self):
+        path = self.root / self.names[0]; path.unlink()
+        target = self.root / "outside-launcher"; target.write_bytes(self.upstream)
+        path.symlink_to(target)
+        with self.assertRaisesRegex(ValueError, "aliases"):
+            self.restore()
+        self.assertTrue(path.is_symlink())
+        self.assertEqual(target.read_bytes(), self.upstream)
+
+    def checkpoint_fixture(self):
+        import hashlib
+        from unittest.mock import patch
+        patch.dict("os.environ", {"GITHUB_RUN_ID": "123", "GITHUB_RUN_ATTEMPT": "1"}).start()
+        source = {"commit": "c" * 40, "tree": "d" * 40}
+        archive = self.root / "build/runtime-host/RuntimeHostResources.zip"
+        self.put(archive, b"synthetic producer byte-retention fixture; no native claim")
+        self.original.json_put(self.root / "build/runtime-host/host-metadata.json",
+                               {"archiveSha256": hashlib.sha256(archive.read_bytes()).hexdigest()})
+        logs = {}
+        for name in ("host-tests-current.log", "package-lifecycle.log", "miniapp-cli-relocation.log"):
+            record = self.put(self.evidence / name, ("synthetic " + name + "\n").encode())
+            record["path"] = (self.evidence / name).relative_to(self.root).as_posix(); logs[name] = record
+        self.original.json_put(self.evidence / "host-test-evidence.json", {
+            "status": "EXECUTED_PASS", "executedCurrentHostTests": True,
+            "currentSourceBinding": {"sourceCommit": source["commit"], "sourceTree": source["tree"],
+                                     "runID": "123", "runAttempt": "1"}, "currentLogs": logs})
+        log = self.put(self.evidence / "composition-metadata-v1-current-original-host191.log", b"synthetic closed producer\n")
+        command = {"argv": ["bash", "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh"],
+                   "exitCode": 0, "closed": True, "signals": [], "original": log,
+                   "descendantClosure": {"closed": True, "failures": []}}
+        self.original.json_put(self.evidence / "composition-metadata-v1-current-original-host191.command.json", command)
+        self.owner.rows = [command]
+        return source, archive
+
+    def test_original_bytes_and_receipts_survive_a_later_export_failure(self):
+        from pathlib import Path
+        source, archive = self.checkpoint_fixture()
+        result = self.control.metadata_current_checkpoint_host(self.original, self.owner, self.evidence, source)
+        try:
+            raise ValueError("synthetic later exporter refusal")
+        except ValueError:
+            pass
+        receipt = json.loads(Path(result["path"]).read_text())
+        self.assertEqual(Path(receipt["archive"]["path"]).read_bytes(), archive.read_bytes())
+        self.assertEqual(Path(receipt["originalMetadata"]["path"]).read_bytes(),
+                         (self.root / "build/runtime-host/host-metadata.json").read_bytes())
+        self.assertTrue(receipt["admissionStillRequired"])
+        self.assertEqual(receipt["export"], "NOT_RUN")
+        self.assertEqual(receipt["publication"], "NOT_RUN")
+        self.assertEqual(set(receipt["originalCurrentLogs"]),
+                         {"host-tests-current.log", "package-lifecycle.log", "miniapp-cli-relocation.log"})
+
+    def test_changed_archive_cannot_be_custodied_as_the_producers_package(self):
+        source, archive = self.checkpoint_fixture()
+        archive.write_bytes(b"changed package")
+        with self.assertRaisesRegex(ValueError, "metadata disagree"):
+            self.control.metadata_current_checkpoint_host(self.original, self.owner, self.evidence, source)
+        self.assertFalse((self.evidence / "consumer-host-refresh-v1/Host-for-export.original.zip").exists())
+
+
+class MetadataCurrentHostCLIRoutingTests(unittest.TestCase):
+    def test_actual_main_routes_v2_and_preserves_historical_and_default_cli(self):
+        import os
+        from pathlib import Path
+        import subprocess
+        import sys
+
+        controller = Path(__file__).resolve().parents[2] / "ProductSplit/sdk_mini_composition.py"
+        # Execute the entire real script as __main__. Stop at the selected
+        # producer's call event, before its body can perform native work.
+        harness = r'''
+import json
+import runpy
+import sys
+controller = sys.argv[1]
+route_arguments = sys.argv[2:]
+def observe_entry(frame, event, argument):
+    if (event == "call" and frame.f_code.co_filename == controller
+            and frame.f_code.co_name in {"metadata_current_main", "metadata_v1_main", "main"}):
+        sys.setprofile(None)
+        print(json.dumps({"selected": frame.f_code.co_name, "producerBodyExecuted": False}))
+        raise SystemExit(0)
+sys.argv = [controller, *route_arguments]
+sys.setprofile(observe_entry)
+runpy.run_path(controller, run_name="__main__")
+raise SystemExit("The actual CLI did not select a recognized producer")
+'''
+        cases = (
+            ("hanlin-sdk06-current-sdk-host-v2", ["metadata-resources-v1"], "metadata_current_main"),
+            (None, ["metadata-resources-v1"], "metadata_v1_main"),
+            ("hanlin-sdk06-current-sdk-host-v2", [], "main"),
+            (None, [], "main"),
+        )
+        for revision, arguments, expected in cases:
+            environment = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+            environment.pop("SDK06_CURRENT_HOST_REVISION", None)
+            if revision is not None:
+                environment["SDK06_CURRENT_HOST_REVISION"] = revision
+            with self.subTest(revision=revision, arguments=arguments):
+                process = subprocess.run(
+                    [sys.executable, "-B", "-c", harness, str(controller), *arguments],
+                    cwd=controller.parents[2], env=environment, text=True,
+                    capture_output=True, timeout=15)
+                self.assertEqual(process.returncode, 0, process.stderr)
+                self.assertEqual(json.loads(process.stdout),
+                                 {"selected": expected, "producerBodyExecuted": False})

@@ -19074,10 +19074,10 @@
       }
     },
     "currentSDKHostRefreshV1": {
-      "schema": "hanlin-sdk06-current-sdk-host-v1",
-      "status": "SOURCE_CONTROL_READY_ACTUAL_CURRENT_NATIVE_EXECUTION_NOT_RUN",
-      "parentCommit": "575d8c4d21e89bdafd332c5a0fcf79e465abc971",
-      "parentTree": "b069e2ae99c91df987d610e1aac158e949065da5",
+      "schema": "hanlin-sdk06-current-sdk-host-v2",
+      "status": "CORRECTED_SOURCE_CONTROL_READY_NATIVE_CONTINUATION_NOT_RUN",
+      "parentCommit": "f67b2ad3f237a9a204570c5a06954a41cecb99f5",
+      "parentTree": "03f0040fd6883fbcb0851fd6c30adadc904e0722",
       "controlPaths": [
         ".github/workflows/validate-app-split.yml",
         "Scripts/ProductSplit/sdk_mini_composition.py",
@@ -19168,7 +19168,7 @@
         "signingAndAppRelease": "NOT_RUN"
       },
       "accounting": {
-        "revision": "hanlin-sdk06-current-host-71-v1",
+        "revision": "hanlin-sdk06-current-host-71-v2",
         "orderedDirectLabels": [
           "control-source-identity",
           "control-source-delta",
@@ -19292,7 +19292,7 @@
         "cumulativeDescendants": 2048,
         "unclosedDescendants": 512,
         "logCapBytes": 134217728,
-        "admissionBytes": 36974545050,
+        "admissionBytes": 37112957082,
         "liveFloorBytes": 1073741824,
         "transportSeconds": 600,
         "pairedSeconds": 9000,
@@ -19349,18 +19349,88 @@
           "sdkManifestMaximumBytes": 16777216,
           "totalBytes": 1392508928
         },
-        "proposedConservativeAdmissionBytes": 36974545050,
-        "estimateBasis": "Retain original35.58GB admission and existing2GiBHost staging allowance, add bounded outputs from genuine new producer/catalog without assuming oldduplicates can retire. Root must accept exactbudget in source/native admission; live native free space and concurrent growth must be measured.",
-        "actualCurrentPeak": "NOT_MEASURED_NO_NATIVE_RUN",
-        "actualCurrentOutputSizes": "UNKNOWN_UNTIL_PRODUCER",
+        "proposedConservativeAdmissionBytes": 37112957082,
+        "estimateBasis": "Retain original35.58GB admission and existing2GiBHost staging allowance, add bounded outputs from genuine new producer/catalog without assuming oldduplicates can retire. Root must accept exactbudget in source/native admission; live native free space and concurrent growth must be measured. Add a separate132MiB bounded early-checkpoint reservation; no new native run or measured peak is implied.",
+        "actualCurrentPeak": "NOT_MEASURED_FOR_THIS_SOURCE; previous f67 terminal free bytes are a point observation",
+        "actualCurrentOutputSizes": "Previous f67 sizes recorded separately; successor outputs remain NOT_RUN",
         "GCPRole": "source/evidence only",
         "WindowsRole": "authenticated publication/dispatch only",
         "runtime": "same original arm64 Xcode27.2/27B52, Node24.5.0, Python3.12.10; fresh live route/runtime preflight required",
-        "clocks": "Retain active12480s/job210min; Host3600s and paired9000s are per-command ceilings within one finite deadline, not additive reservations. Stop/close on remaining deadline, never extend silently."
+        "clocks": "Retain active12480s/job210min; Host3600s and paired9000s are per-command ceilings within one finite deadline, not additive reservations. Stop/close on remaining deadline, never extend silently.",
+        "earlyCheckpointReservation": {
+          "checkpointArchiveMaximumBytes": 134217728,
+          "checkpointMetadataMaximumBytes": 1048576,
+          "twoLauncherMembersMaximumBytes": 2097152,
+          "checkpointReceiptsMaximumBytes": 1048576,
+          "totalBytes": 138412032
+        },
+        "previousF67MeasuredOutputs": {
+          "archiveBytes": 81951107,
+          "metadataBytes": 584,
+          "wrapperBytes": 13106,
+          "upstreamBytes": 10234,
+          "terminalFreeBytes": 40979386368,
+          "measuredPeak": false,
+          "newSourceAcceptance": "NOT_RUN"
+        }
       },
       "sourcePlanSHA256": "0a0dc93868c28bda1dcf7bdb07009a3844200605c8ab287eeeabc8a8efd10883",
       "historicalPoliciesRemainLiteral": true,
-      "publicationAndNativeExecutionRequireRootAdmission": true
+      "publicationAndNativeExecutionRequireRootAdmission": true,
+      "originalCurrentProducerBase": {
+        "commit": "575d8c4d21e89bdafd332c5a0fcf79e465abc971",
+        "tree": "b069e2ae99c91df987d610e1aac158e949065da5"
+      },
+      "causalRecovery": {
+        "sourceCommit": "f67b2ad3f237a9a204570c5a06954a41cecb99f5",
+        "runID": 46970590273,
+        "runAttempt": 1,
+        "jobID": 143783809210,
+        "overall": "FAIL",
+        "failingDirectCommand": "original-current-full20-export",
+        "terminalReceipt": {
+          "bytes": 437266,
+          "sha256": "fb7a40506d7c8eb654df4a381a7bd0ca68ca1f674f68d66b6b14924333e859b3"
+        },
+        "failedLog": {
+          "bytes": 90,
+          "sha256": "d1cd3548fd2428713a2946bd5f3aec50f384effa54d39653a6038e365d1ddffe"
+        },
+        "actualFreshHostTests": 199,
+        "actualGuardChildren": 24,
+        "successfulHostPackageCustodied": false,
+        "packageAbsenceProof": {
+          "artifactID": 15655263093,
+          "bytes": 297482646,
+          "sha256": "0257ce5b0bbf5465ab717709ebf7bfddae81234cc501c969f9b3727ea51227aa",
+          "members": 209
+        },
+        "supportArchive": {
+          "bytes": 12838209,
+          "sha256": "2d9914f46f58016e2277dcf00621c188761e1978ec535b5563f39fe36ed5d2e9"
+        },
+        "wrapperMember": {
+          "bytes": 13106,
+          "sha256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+          "mode": "100755"
+        },
+        "upstreamMember": {
+          "bytes": 10234,
+          "sha256": "36f669c1a00ce389ee41843807e684813ea705198ec6023c001763155d603e2a",
+          "mode": "100755"
+        },
+        "order": [
+          "original-npm-and-Host199",
+          "checkpoint-original-package-and-receipts",
+          "original-Host24-admission",
+          "restore-two-authentic-d2d-launchers",
+          "unchanged-full20-export"
+        ],
+        "extraOwnerOrGuardCommands": 0,
+        "previousFailuresRewritten": false,
+        "checkpointBeforeAdmissionAndExport": true,
+        "sourceAllocationSHA256": "15e9702df669a0fd6bd5988840f7ca7be0f00ae75b44913eadebd615078d896c"
+      }
     }
   }
 }

@@ -1344,7 +1344,7 @@ jobs:
           key: ${{ steps.split-sourcepackages.outputs.cache-primary-key }}
 
   sdk-mini-composition-metadata-v1:
-    name: Generate current SDK Host, preserve nineteen archives and run original paired3
+    name: Generate current Host, restore native launchers and retain original evidence
     if: ${{ inputs.metadata_resource_requalification_v1 }}
     runs-on: xcode-27
     timeout-minutes: 210
@@ -1357,7 +1357,7 @@ jobs:
       HOST_PROOF_RUN_ID: ''
       HOST_PROOF_MODE: host191-composition-v1
       HOST_PREREQUISITES_DEFERRED: 'false'
-      SDK06_CURRENT_HOST_REVISION: hanlin-sdk06-current-sdk-host-v1
+      SDK06_CURRENT_HOST_REVISION: hanlin-sdk06-current-sdk-host-v2
       FOREGROUND_PROOF_RUN_ID: ''
       PAIRED_PROOF_REUSE_REQUIRED: 'false'
       PAIRED_TEST_SCOPE: cross_product
@@ -1365,7 +1365,7 @@ jobs:
       SPLIT_NATIVE_TEST_SCOPE: baseline
       HANLIN_RUN_LONG_JOBS: '1'
       SDK06_METADATA_RESOURCES_V1: '1'
-      SDK06_METADATA_ACCOUNTING_REVISION: hanlin-sdk06-current-host-71-v1
+      SDK06_METADATA_ACCOUNTING_REVISION: hanlin-sdk06-current-host-71-v2
       SDK06_METADATA_EXPORT_CONTEXT_REVISION: hanlin-sdk06-prepared-export-context-v1
       SDK06_DESCENDANT_HISTORY_REVISION: hanlin-sdk06-paired-history32768-v1
       SDK06_FULL20_REUSE_REVISION: hanlin-sdk06-d2d-full20-reuse-v1
@@ -1378,8 +1378,8 @@ jobs:
         run: echo "COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7.0.1
         with:
-          # Exact current -> 575d -> 3d6 -> d2d -> 07d3 -> 4cec -> d16 -> 5e78 -> bfdf; no history fallback.
-          fetch-depth: 9
+          # Exact current -> f67 -> 575d -> 3d6 -> d2d -> 07d3 -> 4cec -> d16 -> 5e78 -> bfdf; no history fallback.
+          fetch-depth: 10
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '24.5.0'

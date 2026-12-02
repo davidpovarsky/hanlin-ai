@@ -3070,11 +3070,13 @@ def metadata_v1_qualification_cli(argv):
 
 
 # Versioned current SDK/Host producer admission. Historical v1 remains intact.
-METADATA_CURRENT_SCHEMA = "hanlin-sdk06-current-sdk-host-v1"
-METADATA_CURRENT_ACCOUNTING = "hanlin-sdk06-current-host-71-v1"
-METADATA_CURRENT_BASE = "575d8c4d21e89bdafd332c5a0fcf79e465abc971"
-METADATA_CURRENT_BASE_TREE = "b069e2ae99c91df987d610e1aac158e949065da5"
-METADATA_CURRENT_POLICY_SHA256 = "d907b3f4ec35838503641eca7c3b800149416c411850f9e82a512eee18496532"
+METADATA_CURRENT_SCHEMA = "hanlin-sdk06-current-sdk-host-v2"
+METADATA_CURRENT_ACCOUNTING = "hanlin-sdk06-current-host-71-v2"
+METADATA_CURRENT_BASE = "f67b2ad3f237a9a204570c5a06954a41cecb99f5"
+METADATA_CURRENT_BASE_TREE = "03f0040fd6883fbcb0851fd6c30adadc904e0722"
+METADATA_CURRENT_PREVIOUS_BASE = "575d8c4d21e89bdafd332c5a0fcf79e465abc971"
+METADATA_CURRENT_PREVIOUS_BASE_TREE = "b069e2ae99c91df987d610e1aac158e949065da5"
+METADATA_CURRENT_POLICY_SHA256 = "990d320a3da8f8b0c193baf91ffbbac37f4ef16d2c408c17c3996fcdb858b7ab"
 METADATA_CURRENT_PATHS = (
     ".github/workflows/validate-app-split.yml",
     "Scripts/ProductSplit/sdk_mini_composition.py",
@@ -3132,13 +3134,14 @@ def metadata_current_budget(direct, guard_children, requested=1):
 
 def metadata_current_identity_arguments():
     return metadata_v1_identity_arguments() + [
+        METADATA_CURRENT_PREVIOUS_BASE + "^{tree}", METADATA_CURRENT_PREVIOUS_BASE + "^@",
         METADATA_CURRENT_BASE + "^{tree}", METADATA_CURRENT_BASE + "^@"]
 
 
 def metadata_current_identity(values, changes, expected_head):
     require(re.fullmatch(r"[0-9a-f]{40}", expected_head or "") is not None
-            and len(values) == 18 and values[0] == expected_head
-            and expected_head not in (METADATA_CURRENT_BASE, METADATA_V1_SUCCESSOR_BASE,
+            and len(values) == 20 and values[0] == expected_head
+            and expected_head not in (METADATA_CURRENT_BASE, METADATA_CURRENT_PREVIOUS_BASE, METADATA_V1_SUCCESSOR_BASE,
                 METADATA_V1_CONTROL_BASE, METADATA_V1_ACCOUNTING_BASE,
                 METADATA_V1_ACTIVATION_BASE, METADATA_V1_PAYLOAD, METADATA_V1_DONOR)
             and re.fullmatch(r"[0-9a-f]{40}", values[1]) is not None
@@ -3156,13 +3159,16 @@ def metadata_current_identity(values, changes, expected_head):
             and values[13] == METADATA_V1_ACTIVATION_BASE
             and values[14] == METADATA_V1_SUCCESSOR_BASE_TREE
             and values[15] == METADATA_V1_CONTROL_BASE
-            and values[16] == METADATA_CURRENT_BASE_TREE
-            and values[17] == METADATA_V1_SUCCESSOR_BASE,
-            "Actual current/575d/3d6/d2d/07d3/4cec/d16/5e78/bfdf lineage differs")
+            and values[16] == METADATA_CURRENT_PREVIOUS_BASE_TREE
+            and values[17] == METADATA_V1_SUCCESSOR_BASE
+            and values[18] == METADATA_CURRENT_BASE_TREE
+            and values[19] == METADATA_CURRENT_PREVIOUS_BASE,
+            "Actual current/f67/575d/3d6/d2d/07d3/4cec/d16/5e78/bfdf lineage differs")
     require(sorted(changes) == sorted("M\t" + name for name in METADATA_CURRENT_PATHS),
-            "Only the five current producer controls may change from actual 575d")
+            "Only the five recovery controls may change from actual f67")
     return {"commit": values[0], "tree": values[1], "parent": values[2],
-            "parentTree": values[16], "parentParent": values[17],
+            "parentTree": values[18], "parentParent": values[19],
+            "originalCurrentProducerBaseTree": values[16],
             "consumerCorrectionBaseTree": values[14],
             "controlBaseTree": values[7], "controlBaseParent": values[8],
             "activationBaseTree": values[10], "activationBaseParent": values[11],

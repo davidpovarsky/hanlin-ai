@@ -3481,6 +3481,161 @@ def metadata_current_adopt_components(original, value, owner, evidence, private,
             "catalogReadback": original.record(readback), "originalOverall": "FAIL"}
 
 
+def metadata_current_checkpoint_host(original, owner, evidence, source):
+    """Retain actual producer bytes before admission/export can fail."""
+    command_path = evidence / "composition-metadata-v1-current-original-host191.command.json"
+    command = json.loads(command_path.read_text())
+    require(command == owner.rows[-1]
+            and command["argv"] == ["bash", "Scripts/Runtime/prepare-runtime-host-sdk-mini-composition.sh"]
+            and command["exitCode"] == 0 and command["closed"] is True
+            and command["signals"] == [] and command["descendantClosure"]["closed"] is True
+            and command["descendantClosure"]["failures"] == [],
+            "Only the genuine closed current Host producer may enter its output checkpoint")
+    archive = ROOT / "build/runtime-host/RuntimeHostResources.zip"
+    metadata_path = ROOT / "build/runtime-host/host-metadata.json"
+    metadata_body = owner.helper.checked(metadata_path, owner.helper.ref(metadata_path), 1024**2)
+    metadata_value = json.loads(metadata_body)
+    archive_identity = file_identity(archive, 128 * 1024**2, owner)
+    require(archive_identity["sha256"] == metadata_value["archiveSha256"],
+            "Actual producer archive and its original metadata disagree before checkpoint")
+    executed_path = evidence / "host-test-evidence.json"
+    executed = json.loads(owner.helper.checked(executed_path,
+        owner.helper.ref(executed_path, 4 * 1024**2), 4 * 1024**2))
+    binding = executed["currentSourceBinding"]
+    require(executed["status"] == "EXECUTED_PASS" and executed["executedCurrentHostTests"] is True
+            and binding["sourceCommit"] == source["commit"]
+            and binding["sourceTree"] == source["tree"]
+            and binding["runID"] == os.environ["GITHUB_RUN_ID"]
+            and binding["runAttempt"] == os.environ["GITHUB_RUN_ATTEMPT"],
+            "Checkpoint must preserve the producer's actual source/run identity")
+    retained = evidence / "consumer-host-refresh-v1/Host-for-export.original.zip"
+    copy_proof = copy_original_file(original, owner, archive, retained, 128 * 1024**2)
+    held_metadata = evidence / "consumer-host-refresh-v1/host-metadata.original.json"
+    copy_original_file(original, owner, metadata_path, held_metadata, 1024**2)
+    require(held_metadata.read_bytes() == metadata_body
+            and file_identity(archive, 128 * 1024**2, owner) == archive_identity,
+            "Original Host bytes changed during pre-export custody")
+    logs = {}
+    for name in ("host-tests-current.log", "package-lifecycle.log", "miniapp-cli-relocation.log"):
+        path = evidence / name
+        require(executed["currentLogs"][name]["path"] == path.relative_to(ROOT).as_posix(),
+                "Original current Host log must already lie under always-retained evidence")
+        owner.helper.checked(path, executed["currentLogs"][name], 128 * 1024**2)
+        logs[name] = original.record(path)
+    owner.helper.checked(evidence / "composition-metadata-v1-current-original-host191.log",
+                         command["original"], 128 * 1024**2)
+    value = {"schema": owner.helper.METADATA_CURRENT_SCHEMA,
+        "status": "ORIGINAL_PRODUCER_OUTPUTS_CUSTODIED_BEFORE_ADMISSION_AND_EXPORT",
+        "source": source, "origin": binding,
+        "archive": original.record(retained), "archiveCopy": copy_proof,
+        "originalMetadata": original.record(held_metadata),
+        "originalCommand": original.record(command_path),
+        "originalLog": command["original"], "originalEvidence": original.record(executed_path),
+        "originalCurrentLogs": logs, "admissionStillRequired": True,
+        "export": "NOT_RUN", "publication": "NOT_RUN", "historicalEvidenceRewritten": False}
+    require(len(json.dumps(value).encode()) <= 1024**2, "Bounded producer checkpoint receipt required")
+    return original.json_put(evidence / "metadata-current-host-checkpoint.json", value)
+
+
+def metadata_current_restore_launchers(original, native, owner, evidence, adopted, cache):
+    """Restore only exact d2d launcher members after original npm replaces them."""
+    expected = json.loads(owner.current_policy["originalCatalog"]["body"])
+    require(adopted["catalog"] == expected,
+            "Launcher recovery requires the exact already-admitted original full20 catalog")
+    rows = [row for row in expected["supportArtifacts"]
+            if row["target"] == "HanlinNativeScriptHostSupport"]
+    require(len(rows) == 1 and rows[0]["metadataTool"]["architecture"] == "arm64",
+            "One original arm64 NativeScript support archive required")
+    row = rows[0]
+    archive = adopted["assets"] / row["archive"]
+    archive_stat = archive.lstat()
+    require(stat.S_ISREG(archive_stat.st_mode) and archive_stat.st_uid == os.geteuid()
+            and archive_stat.st_nlink == 2 and 0 < archive_stat.st_size <= 16 * 1024**2
+            and archive.absolute().resolve() == archive.absolute(),
+            "Bounded original archive and exactly one owned cache link required")
+    archive_metadata = metadata(archive_stat)
+    archive_before = original.record(archive)
+    cache_link = cache / (row["checksum"] + "-" + row["archive"])
+    require(archive_before["bytes"] == row["bytes"]
+            and archive_before["sha256"] == row["checksum"]
+            and archive.lstat().st_nlink == 2
+            and metadata(archive.lstat()) == metadata(cache_link.lstat()) == archive_metadata,
+            "Original support and its one owned cache hardlink must retain their whole identity")
+    prefix = "Scripts/NativeScript/node_modules/@nativescript/ios/framework/internal/metadata-generator-arm64/bin/"
+    names = [prefix + leaf for leaf in
+             ("build-step-metadata-generator.py", "build-step-metadata-generator-upstream.py")]
+    require(all(name in row["installPaths"] for name in names),
+            "Both original launcher paths must belong to the unchanged support record")
+    source = ROOT / "Scripts/NativeScript/build-step-metadata-generator-wrapper.py"
+    source_before = file_identity(source, 1024**2, owner)
+    require(source_before["sha256"] == expected["inputSHA256"][source.relative_to(ROOT).as_posix()],
+            "Current checked-in wrapper differs from the authentic catalog input")
+    bodies, members = {}, {}
+    with zipfile.ZipFile(archive) as packed:
+        for name in names:
+            candidates = [item for item in packed.infolist() if item.filename == row["root"] + "/" + name]
+            require(len(candidates) == 1, "Original launcher member is ambiguous")
+            item = candidates[0]
+            mode = item.external_attr >> 16
+            require(not item.is_dir() and not item.flag_bits & 1
+                    and stat.S_IFMT(mode) in (0, stat.S_IFREG) and mode & 0o777 == 0o755
+                    and 0 < item.file_size <= 1024**2,
+                    "Original launcher must be a bounded regular executable")
+            bodies[name] = packed.read(item)
+            members[name] = {"member": item.filename, "crc32": item.CRC,
+                             "externalAttr": item.external_attr}
+    require(bodies[names[0]] == source.read_bytes()
+            and b"HANLIN_METADATA_WRAPPER_V1" in bodies[names[0]]
+            and b"HANLIN_METADATA_WRAPPER_V1" not in bodies[names[1]],
+            "Exact original wrapper and genuine upstream bodies required")
+    preimages = {}
+    for index, name in enumerate(names):
+        path = ROOT / name
+        require(not path.is_symlink() and path.absolute().resolve(strict=False) == path.absolute(),
+                "Launcher recovery refuses aliases")
+        if path.exists():
+            before = file_identity(path, 1024**2, owner)
+            allowed = (bodies[names[0]], bodies[names[1]]) if index == 0 else (bodies[names[1]],)
+            require(path.read_bytes() in allowed, "Unknown launcher preimage cannot be replaced")
+            preimages[name] = before
+        else:
+            require(index == 1, "The original npm launcher is missing; do not synthesize its provenance")
+            preimages[name] = None
+    proof = []
+    for name in names:
+        held = evidence / "consumer-host-refresh-v1/native-launcher-originals" / Path(name).name
+        require(not held.exists() and not held.is_symlink(), "Fresh original launcher custody required")
+        original.put(held, bodies[name]); held.chmod(0o755)
+        desired = file_identity(held, 1024**2, owner)
+        before = preimages[name]
+        changed = before is None or any(before[key] != desired[key]
+                                       for key in ("bytes", "sha256", "gitBlob", "mode"))
+        if changed:
+            copy_original_file(original, owner, held, ROOT / name, 1024**2, replacement=before)
+        after = file_identity(ROOT / name, 1024**2, owner)
+        require(all(after[key] == desired[key] for key in ("bytes", "sha256", "gitBlob", "mode")),
+                "Restored launcher does not equal its original whole member and mode")
+        proof.append({"path": name, **members[name], "before": before, "after": after,
+                      "restored": changed, "retained": original.record(held)})
+    groups, provenance = native.support_paths(ROOT, ["TNSWidgets", "NSCWinterTC"])
+    require(groups["HanlinNativeScriptHostSupport"] == row["installPaths"]
+            and provenance == row["metadataTool"],
+            "Unchanged original exporter guard refused recovered NativeScript support")
+    require(original.record(archive) == archive_before
+            and metadata(archive.lstat()) == metadata(cache_link.lstat()) == archive_metadata
+            and file_identity(source, 1024**2, owner) == source_before,
+            "Original support archive, cache identity or checked-in wrapper changed")
+    value = {"schema": owner.helper.METADATA_CURRENT_SCHEMA,
+        "status": "EXACT_ORIGINAL_D2D_LAUNCHERS_RESTORED_AFTER_NPM",
+        "archive": original.record(archive), "catalog": original.record(adopted["catalogPath"]),
+        "sourceWrapper": original.record(source), "metadataTool": provenance, "rows": proof,
+        "originalExporterGuardRetained": True, "upstreamSynthesized": False,
+        "nativeCompilationRequested": False, "extraOwnerOrGuardCommands": 0}
+    require(len(json.dumps(value).encode()) <= 1024**2, "Bounded launcher recovery receipt required")
+    return original.json_put(evidence / "metadata-current-native-launcher-recovery.json", value)
+
+
+
 def metadata_current_publish_host(original, value, owner, evidence, private, source, native, adopted, roots, custody):
     helper, policy = owner.helper, owner.current_policy
     old, assets, originals = adopted["catalog"], adopted["assets"], adopted["originals"]
@@ -3532,6 +3687,7 @@ def metadata_current_publish_host(original, value, owner, evidence, private, sou
               "current-original-host191", 3600, environment=environment)
     copy_original_file(original, owner, ROOT / "build/runtime-host/RuntimeHostResources.zip",
                        ROOT / "AI_HLY/RuntimeHostResources.zip", 128 * 1024**2)
+    checkpoint = metadata_current_checkpoint_host(original, owner, evidence, source)
     original.json_put(evidence / "metadata-current-host-context.json", {
         "schema": helper.METADATA_CURRENT_SCHEMA, "source": source,
         "historicalHost": originals["host"], "originalSDKManifest": old_sdk_ref,
@@ -3542,6 +3698,11 @@ def metadata_current_publish_host(original, value, owner, evidence, private, sou
     require(len(host_admission["actualChildCommands"]) == 24 and host["executedCurrentHostTests"] is True,
             "Actual original fresh Host24 accounting and199 execution are required")
     host_ref = original.json_put(evidence / "metadata-current-host-admission.json", host_admission)
+    launcher_recovery = metadata_current_restore_launchers(original, native, owner, evidence, adopted, cache)
+    checkpoint_value = json.loads(Path(checkpoint["path"]).read_text())
+    require(helper.whole(checkpoint_value["archive"]["path"], 128 * 1024**2) ==
+            {k: host["currentArchive"][k] for k in ("bytes", "sha256")},
+            "Early actual Host checkpoint differs from original Host24 admission")
     before = metadata_current_source_context(original, value, owner, source, host, originals, native, roots["payload"])
     before_ref = original.json_put(evidence / "metadata-current-export-source.before.json", before)
     current_assets = evidence / "consumer-host-refresh-v1/prepared-native"
@@ -3601,9 +3762,14 @@ def metadata_current_publish_host(original, value, owner, evidence, private, sou
     require(partial_path.read_bytes() == partial_raw, "The nineteen-input partial receipt changed during production")
     shipping = ROOT / "AI_HLY/RuntimeHostResources.zip"
     held = evidence / "consumer-host-refresh-v1/Host-for-export.original.zip"
-    require(not held.exists() and not held.is_symlink() and held.parent.stat().st_dev == shipping.stat().st_dev,
-            "Original generated export copy must be retained on its owned volume")
-    shipping.rename(held)
+    previous_shipping = private / "Host-before-final-install.original.zip"
+    require(held.is_file() and not held.is_symlink()
+            and not previous_shipping.exists() and not previous_shipping.is_symlink()
+            and held.parent.stat().st_dev == shipping.stat().st_dev == private.stat().st_dev,
+            "Early original Host custody and absent owned final-install backup are required")
+    require(helper.whole(shipping, 128 * 1024**2) == helper.whole(held, 128 * 1024**2),
+            "Shipping package differs from its always-retained original checkpoint")
+    shipping.rename(previous_shipping)
     require(helper.whole(held, 128 * 1024**2) == {k: host["currentArchive"][k] for k in ("bytes", "sha256")},
             "Retained actual current Host export copy changed")
     new_cache = cache / (node["checksum"] + "-" + node["archive"])
@@ -3630,6 +3796,7 @@ def metadata_current_publish_host(original, value, owner, evidence, private, sou
     owner.run(["python3", "Scripts/SDK/native_artifacts.py", "verify-source", "--catalog", str(catalog_path),
                "--root", str(ROOT)], "original-final-consumer-source-verify", 120)
     return {"host": host, "hostAdmission": host_admission, "hostAdmissionReference": host_ref,
+        "hostCheckpoint": checkpoint, "nativeLauncherRecovery": launcher_recovery,
         "preparedCatalog": prepared_ref, "publishedCatalog": original.record(catalog_path),
         "catalog": published, "catalogRelation": relation, "sourceContext": {"before": before_ref, "after": after_ref},
         "freshRelease": original.record(release_path), "freshCatalogReadback": original.record(readback),
@@ -3781,6 +3948,7 @@ def metadata_current_execute(original, value, owner, evidence):
     native_proof = original.json_put(evidence / "metadata-current-native-publication.json",
         {"schema": helper.METADATA_CURRENT_SCHEMA, "status": "CURRENT_HOST_FULL20_PUBLISHED_AND_INSTALLED",
          "source": source, "freshHostAdmission": fresh["hostAdmissionReference"],
+         "freshHostCheckpoint": fresh["hostCheckpoint"], "nativeLauncherRecovery": fresh["nativeLauncherRecovery"],
          "preparedCatalog": fresh["preparedCatalog"], "publishedCatalog": fresh["publishedCatalog"],
          "historicalCatalog": fresh["historicalCatalog"], "historicalCustody": fresh["historicalCustody"],
          "catalogRelation": fresh["catalogRelation"], "exportSourceContext": fresh["sourceContext"],
@@ -3903,7 +4071,7 @@ def metadata_current_main():
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["metadata-resources-v1"]:
-        if os.environ.get("SDK06_CURRENT_HOST_REVISION") == "hanlin-sdk06-current-sdk-host-v1":
+        if os.environ.get("SDK06_CURRENT_HOST_REVISION") == "hanlin-sdk06-current-sdk-host-v2":
             metadata_current_main()
         else:
             metadata_v1_main()
