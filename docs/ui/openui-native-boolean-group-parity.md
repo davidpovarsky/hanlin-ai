@@ -90,9 +90,30 @@ uses the original agent editor/Home preview, taps both native group types,
 checks all declared values and descriptions, submits an observable action,
 changes duplicate and empty names, rotates, edits the preview draft, and
 reopens the original preview. Screenshots are retained at the action, landscape,
-and reopened checkpoints. Setting a launch preference is not independent proof
-of the effective Dynamic Type environment; the original Dynamic Type
-qualification remains separate.
+and reopened checkpoints. The existing passive Dynamic Type probe is enabled
+for these same runs. At the mounted preview, landscape, and reopened-preview
+checkpoints, the test requires a fresh raw readback from one unambiguous
+`hanlin-dynamic-type-runtime` element: schema 1, status ready, the actual
+window category matching the requested UIKit category, and the actual SwiftUI
+category `large` or `accessibility5`. The original preview screen and Home must
+remain mounted; the finite window frame must contain the preview and have the
+actual checkpoint orientation. Raw JSON is retained with the screenshot
+evidence. Missing, ambiguous, unmounted, wrong-category or invalid-geometry
+observations fail and preserve the last actual readback plus the accessibility
+hierarchy. A requested launch value or a pre-preview observation cannot pass.
+
+This is an effective-category requirement, not proof of every rendered font,
+layout boundary, or performance property. The original broader Dynamic Type
+qualification remains separate. All of these new native observations remain
+**NOT_RUN** until the actual app run supplies evidence.
+
+The original passive probe is mounted in the MainTab workspace background,
+before the Settings full-screen cover and subsequent model/editor sheets.
+Source inspection cannot establish that its accessibility element remains
+queryable while the original preview is presented. That visibility is an
+explicit native prerequisite. The test must fail if it is unavailable; any
+required placement correction belongs to the original producer owner.
+This unit changes neither the probe, its placement, nor any Dynamic Type trait.
 
 ### Actual conditional preview contract
 
