@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-02T05:06:29.454397+00:00",
+  "base": "e9fbcbbc4447c9d0e1ca6d7be0a688cedd5bbb9d",
+  "fixedSource": "356993f9f01b897a6bb5ace17d26bf3311609801",
+  "fixedTree": "859c7746397a15e5dd8957ec64ee24a624f44f8d",
+  "reviewer": "/root/gateway",
+  "status": "SOURCE_REVIEW_CLEAR",
+  "nativeStatus": "NOT_RUN",
+  "finding": "New cancellation/drain state previously used UUID-only session identity; cached results and cancellation could affect a different conversation/context sharing the UUID.",
+  "correction": [
+    "Full HanlinHostSession +runID RunKey",
+    "Exact captured owner for reservations, executing calls, cancellation fences, cached drain tasks and waiters",
+    "No cache for empty original-reservation lookup",
+    "Original historical receipt remains available after revocation without renewed execution authority"
+  ],
+  "tests": {
+    "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HostDrainScopeTests.swift",
+    "methods": 5,
+    "declaredCases": 9,
+    "sha256": "af8ce3c1563001ac2c73da74bc53a3d5f996b03e24d603c369168e873f012111"
+  },
+  "existingControlsRetained": [
+    "CallKey idempotency/full-session comparison",
+    "Original output-size bounds and receipt correlation",
+    "Both post-await progress fences",
+    "Original current-authority checks for live execution"
+  ]
+}

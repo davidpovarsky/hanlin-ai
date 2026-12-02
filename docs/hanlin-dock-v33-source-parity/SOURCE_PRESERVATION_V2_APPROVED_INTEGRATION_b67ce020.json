@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Explicit W2-only authority for the two reviewed source transitions after the immutable V2, three historical transitions and W1 8dc integration amendment. This preserves historical W1 authority and failed native evidence; it does not prove product behavior.",
+  "baseContractPath": "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
+  "baseContractSHA256": "169e270d596fa000ce9cb043fa55f765cda62fd6043df49eb3bad8e2e160e6e3",
+  "previousAmendmentPath": "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2_APPROVED_INTEGRATION_8dc44016.json",
+  "previousAmendmentSHA256": "28a7b74ca02940a8146d8a92122d3766666fe2c3dbb8432292d58262026da3c4",
+  "sourceBaseCommit": "8dc4401633ab5427a4ed3c7ca18e807177ec7741",
+  "acceptedSourceCommit": "b67ce020add6e11b77ec5291718978547aa033a6",
+  "approvedSourcePatchSHA256": "b904554211ba794b054927bf623702c2b40ba5a4018639ae8df2bd1197c6069e",
+  "approvalEvidence": {
+    "independentRootSourceReviewSHA256": "cc25bc2921bd20bc286efcb5c4a1c6bb676dde767b20682e636a030fb1bf723c",
+    "reviewPacket": "PRO-03/w2-protected-source-transition-root-authorization/ROOT-AUTHORIZATION.json",
+    "proposalSHA256": "20d09328b2ad0a122f93386f20872eaf9c0722d81b75c234d5d812f9f6d66a35",
+    "scope": "Complete exact APIManager and UI37 attachment diffs independently reviewed and joined to actual Git source plus nine original lineage receipts.",
+    "apiManager": "Previously accepted frozen profile settings, original CoreAI/native and remote engine preparation, and original AgentTesting ownership/admission/drain/artifact mapping. Engine merge4721 preserves exactly six original search-resource-snapshot lines from the root while retaining reviewed55 preparation.",
+    "imageAttachments": "Previously accepted UI37 two-frame change uses idealWidth/maxWidth with unchanged120/200heights in the two original attachment scroll views.",
+    "preserved": "All19 protected paths,7 original identifier owners,3 original app delegations, old validators and original source checks remain.",
+    "nativeAcceptance": "NOT_RUN; original three source-preservation methods and affected product behavior require genuine native acceptance. All earlier failed reports stay immutable."
+  },
+  "transitions": [
+    {
+      "path": "AI_HLY/Services/ChatServices/APIManager.swift",
+      "from": {
+        "normalizedBytes": 288024,
+        "normalizedSHA256": "fc5950b411c026fafec5177ec380f05e3f33b1fe83eea8e485c766b22df1d8cf"
+      },
+      "to": {
+        "normalizedBytes": 298237,
+        "normalizedSHA256": "ca9d721d836a981b1ee9e7c2c00c22bd1b3dd9553235eb5f89b1176aafc023e3"
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessageImageAttachments.swift",
+      "from": {
+        "normalizedBytes": 4536,
+        "normalizedSHA256": "7d89b9d5a6996f9e6ae36b7d0ff43ed48a0160c1f7d3bd0ac69ae7eae82a4e0f"
+      },
+      "to": {
+        "normalizedBytes": 4714,
+        "normalizedSHA256": "57937e1357681156acc2314b787d8223083fd45d5129b4210a6ffc3e56b2e029"
+      }
+    }
+  ]
+}

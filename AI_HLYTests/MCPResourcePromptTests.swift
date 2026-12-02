@@ -209,7 +209,8 @@ struct MCPResourcePromptTests {
             }
             if mode == "task" { task.cancel() }
             if case .success = await task.result { Issue.record("An interrupted request succeeded.") }
-            #expect(try requests(fixture).isEmpty)
+            let recordedRequests = try requests(fixture)
+            #expect(recordedRequests.isEmpty)
             #expect(!fixture.api.isPerformingAdministration)
         }
     }

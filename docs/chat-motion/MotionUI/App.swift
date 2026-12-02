@@ -20,7 +20,9 @@ struct MotionProofApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if ProcessInfo.processInfo.arguments.contains("--rapid-input-diagnostic") {
+            if ProcessInfo.processInfo.arguments.contains("--default-toggle-proof") {
+                MotionDefaultToggleProof().chatMotionPreferences()
+            } else if ProcessInfo.processInfo.arguments.contains("--rapid-input-diagnostic") {
                 MotionRapidInputDiagnostic().chatMotionPreferences()
             } else {
                 MotionProofContent().chatMotionPreferences()
@@ -607,5 +609,166 @@ private struct MotionScrollTouchProbe: UIViewRepresentable {
                 self.onConfiguration?(latest)
             }
         }
+    }
+}
+
+// Opt-in coverage for the public default branch. The original A/B/C screen and
+// rapid-input diagnostic above remain unchanged.
+@MainActor
+private struct MotionDefaultToggleProof: View {
+    @AppStorage(ChatMotionPreset.storageKey) private var storedID: String?
+    @Environment(\.chatMotion) private var motion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var expanded = false
+    @State private var chunk = 0
+    @State private var actions: [MotionDefaultToggleAction] = []
+
+    private var observedExpansion: Binding<Bool> {
+        Binding(get: { expanded }, set: { value in
+            actions.append(MotionDefaultToggleAction(
+                sequence: actions.count + 1, expanded: value,
+                uptime: ProcessInfo.processInfo.systemUptime))
+            expanded = value
+        })
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Form { ChatMotionPresetPicker() }.frame(height: 100)
+            Text(storedID ?? "unset").accessibilityIdentifier("proof-persisted-preset")
+            Button("Append stream chunk") { chunk += 1 }
+                .accessibilityIdentifier("default-toggle-append")
+            // Deliberately omit usesAnimatedDisclosure: this is the original
+            // public default used by audio and translation sections in the app.
+            ToggleButton(title: "Default activity", timeText: String(chunk),
+                         isExpanded: observedExpansion)
+                .accessibilityIdentifier("default-toggle-button")
+            MotionDefaultToggleContent(chunk: chunk)
+                .frame(height: expanded ? 150 : 0, alignment: .top)
+                .clipped()
+                .opacity(expanded ? 1 : 0)
+                .allowsHitTesting(expanded)
+                .accessibilityHidden(!expanded)
+            Text("Content after default details")
+                .accessibilityIdentifier("default-toggle-footer")
+            MotionDefaultToggleTransactionReceipt(
+                expanded: expanded, chunk: chunk, actions: actions,
+                storedID: storedID, motion: motion, reduceMotion: reduceMotion)
+                .frame(height: 30)
+            Spacer()
+        }
+        .padding()
+    }
+}
+
+private struct MotionDefaultToggleContent: View {
+    let chunk: Int
+    @State private var identity = UUID().uuidString
+    @State private var contentActions = 0
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Stream chunk \(chunk). Selectable summary. שלום עולם.")
+                .textSelection(.enabled)
+                .accessibilityIdentifier("default-toggle-content")
+            Button("Content action \(contentActions)") { contentActions += 1 }
+                .accessibilityIdentifier("default-toggle-content-action")
+            Text(identity).font(.caption2)
+                .accessibilityIdentifier("default-toggle-content-identity")
+        }
+    }
+}
+
+private struct MotionDefaultToggleAction: Codable {
+    let sequence: Int
+    let expanded: Bool
+    let uptime: TimeInterval
+}
+
+/// Records the system-provided downstream transaction, without setting an
+/// animation, fabricating a transaction, or scheduling a second SwiftUI update.
+@MainActor
+private struct MotionDefaultToggleTransactionReceipt: UIViewRepresentable {
+    let expanded: Bool
+    let chunk: Int
+    let actions: [MotionDefaultToggleAction]
+    let storedID: String?
+    let motion: ChatMotionConfiguration
+    let reduceMotion: Bool
+
+    func makeUIView(context: Context) -> ReceiptView {
+        let view = ReceiptView()
+        view.text = "Default toggle transaction receipt"
+        view.font = .preferredFont(forTextStyle: .caption2)
+        view.isAccessibilityElement = true
+        view.accessibilityIdentifier = "default-toggle-transaction-receipt"
+        view.numberOfLines = 1
+        return view
+    }
+
+    func updateUIView(_ uiView: ReceiptView, context: Context) {
+        let transaction = context.transaction
+        if uiView.lastActionSequence != actions.count {
+            if let action = actions.last {
+                let expected = motion.disclosureAnimation(expanding: action.expanded)
+                uiView.samples.append(Sample(
+                    sequence: action.sequence, expanded: action.expanded,
+                    animationIsNil: transaction.animation == nil,
+                    matchesExpected: transaction.animation == expected,
+                    matchesOpening: transaction.animation == motion.disclosureAnimation(expanding: true),
+                    matchesClosing: transaction.animation == motion.disclosureAnimation(expanding: false),
+                    disablesAnimations: transaction.disablesAnimations,
+                    configuredDuration: action.expanded ? motion.openingDuration : motion.closingDuration,
+                    environmentReduceMotion: reduceMotion,
+                    systemReduceMotion: UIAccessibility.isReduceMotionEnabled,
+                    animationDescription: String(describing: transaction.animation)))
+            }
+            uiView.lastActionSequence = actions.count
+        }
+        let receipt = Receipt(
+            identity: uiView.identity, expanded: expanded, chunk: chunk,
+            storedID: storedID, environmentReduceMotion: reduceMotion,
+            systemReduceMotion: UIAccessibility.isReduceMotionEnabled,
+            openingDuration: motion.openingDuration, closingDuration: motion.closingDuration,
+            actions: actions, renderSamples: uiView.samples)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        if let data = try? encoder.encode(receipt) {
+            uiView.accessibilityValue = String(decoding: data, as: UTF8.self)
+        }
+        uiView.accessibilityLabel = "actions=\(actions.count);expanded=\(expanded);systemReduceMotion=\(receipt.systemReduceMotion);environmentReduceMotion=\(receipt.environmentReduceMotion)"
+    }
+
+    struct Sample: Codable {
+        let sequence: Int
+        let expanded: Bool
+        let animationIsNil: Bool
+        let matchesExpected: Bool
+        let matchesOpening: Bool
+        let matchesClosing: Bool
+        let disablesAnimations: Bool
+        let configuredDuration: Double
+        let environmentReduceMotion: Bool
+        let systemReduceMotion: Bool
+        let animationDescription: String
+    }
+
+    struct Receipt: Codable {
+        let identity: String
+        let expanded: Bool
+        let chunk: Int
+        let storedID: String?
+        let environmentReduceMotion: Bool
+        let systemReduceMotion: Bool
+        let openingDuration: Double
+        let closingDuration: Double
+        let actions: [MotionDefaultToggleAction]
+        let renderSamples: [Sample]
+    }
+
+    final class ReceiptView: UILabel {
+        let identity = UUID().uuidString
+        var lastActionSequence: Int?
+        var samples: [Sample] = []
     }
 }

@@ -7,10 +7,14 @@ import SwiftUI
 @MainActor
 private struct HanlinApplicationHostModifier: ViewModifier {
     let context: HanlinApplicationContext
+    let sharedConversations: HanlinSharedHistoryInstallationFactory?
+    @State private var sharedSceneID = UUID()
     @Environment(\.scenePhase) private var scenePhase
 
     func body(content: Content) -> some View {
         content
+            .modifier(HanlinSharedHistoryInstallationModifier(application: context,
+                sceneID: sharedSceneID, factory: sharedConversations))
             .modelContainer(context.modelContainer)
             .task {
                 await context.prepareApplication()
@@ -28,7 +32,16 @@ public extension View {
     /// this automatically.
     @MainActor
     func hanlinApplicationContext(_ context: HanlinApplicationContext) -> some View {
-        modifier(HanlinApplicationHostModifier(context: context))
+        modifier(HanlinApplicationHostModifier(context: context, sharedConversations: nil))
+    }
+
+    /// Installs shared history with a fresh verified lease for this embedded
+    /// component. The host retains responsibility for its identity and renderer.
+    @MainActor
+    func hanlinApplicationContext(_ context: HanlinApplicationContext,
+                                 sharedConversations: HanlinSharedHistoryInstallationFactory?) -> some View {
+        modifier(HanlinApplicationHostModifier(context: context,
+            sharedConversations: sharedConversations))
     }
 }
 
@@ -36,15 +49,26 @@ public extension View {
 @MainActor
 public struct HanlinWorkspaceView: View {
     private let context: HanlinApplicationContext
+    private let sharedConversations: HanlinSharedHistoryInstallationFactory?
     @Binding private var deepLinkTarget: String?
 
     public init(context: HanlinApplicationContext, deepLinkTarget: Binding<String?> = .constant(nil)) {
         self.context = context
+        self.sharedConversations = nil
+        self._deepLinkTarget = deepLinkTarget
+    }
+
+    public init(context: HanlinApplicationContext,
+                sharedConversations: @escaping HanlinSharedHistoryInstallationFactory,
+                deepLinkTarget: Binding<String?> = .constant(nil)) {
+        self.context = context
+        self.sharedConversations = sharedConversations
         self._deepLinkTarget = deepLinkTarget
     }
 
     public var body: some View {
-        MainTabView(deepLinkTarget: $deepLinkTarget).hanlinApplicationContext(context)
+        MainTabView(deepLinkTarget: $deepLinkTarget)
+            .hanlinApplicationContext(context, sharedConversations: sharedConversations)
     }
 }
 

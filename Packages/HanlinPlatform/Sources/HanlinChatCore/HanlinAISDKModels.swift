@@ -8,6 +8,7 @@ public enum HanlinAISDKProviderKind: String, Codable, Hashable, Sendable {
     case google
     case openAICompatible
     case appleOnDevice
+    case localLLM
 }
 
 public struct HanlinAISDKProviderDescriptor: Codable, Hashable, Sendable {

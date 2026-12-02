@@ -32,9 +32,9 @@ struct NativeOpenUINode: View {
             switch type {
             case "Stack", "Card", "Form", "FormControl", "Buttons", "FollowUps", "Tabs", "Accordion", "Carousel":
                 layout.accessibilityElement(children: .contain)
-            case "Input", "TextArea", "Select", "DatePicker", "Slider", "CheckBoxGroup", "RadioGroup", "SwitchGroup", "Button":
+            case "Input", "TextArea", "Select", "DatePicker", "Slider", "CheckBoxGroup", "RadioGroup", "SwitchGroup", "Chips", "OptionCards", "Button":
                 control
-            case "BarChart", "LineChart", "AreaChart", "HorizontalBarChart", "PieChart", "ScatterChart":
+            case "BarChart", "LineChart", "AreaChart", "HorizontalBarChart", "PieChart", "ScatterChart", "RadarChart", "RadialChart":
                 chart
             case "Table", "EntityList", "ListBlock", "Steps", "ImageGallery", "Comparison", "Sources":
                 collection.accessibilityElement(children: .contain)
@@ -151,24 +151,163 @@ struct NativeOpenUINode: View {
                         .accessibilityLabel(Text("\(text("label", fallback: text("name"))) upper value", bundle: HanlinLocalization.bundle)).disabled(!enabled)
                 }
             }
-        case "CheckBoxGroup", "SwitchGroup":
-            VStack(alignment: .leading) {
-                ForEach(Array(array("items").enumerated()), id: \.offset) { _, item in
-                    let p = item.object?["props"]?.object ?? [:]
-                    let name = p["name"]?.string ?? ""
-                    Toggle(p["label"]?.string ?? name, isOn: Binding(get: {
-                        (props["currentValue"]?.object?[name] ?? p["defaultChecked"]) == .bool(true)
-                    }, set: { next in
-                        var values = props["currentValue"]?.object ?? [:]
-                        values[name] = .bool(next); runtime.field(id, value: .object(values))
-                    })).disabled(!enabled)
-                }
-            }
+        case "CheckBoxGroup", "SwitchGroup": booleanGroupControl
+        case "Chips", "OptionCards": selectionControl
         case "Button":
             Button(text("label"), role: text("type") == "destructive" ? .destructive : nil) { runtime.action(id) }
                 .buttonStyle(.bordered).disabled(!enabled)
         default: EmptyView()
         }
+    }
+
+
+    @ViewBuilder private var booleanGroupControl: some View {
+        let items = array("items")
+        // Build the declared defaults once per render. Repeated names have the
+        // same last-declaration default as the original React aggregate.
+        let defaults = Self.booleanGroupValues(items: items, current: nil)
+        VStack(alignment: .leading) {
+            ForEach(Array(items.enumerated()), id: \.offset) { index, item in
+                let itemProps = item.object?["props"]?.object ?? [:]
+                let name = itemProps["name"]?.string ?? ""
+                Toggle(isOn: Binding(get: {
+                    // Keep the existing synchronous pending-value read: two
+                    // native edits may arrive before the next tree is rendered.
+                    Self.booleanGroupValue(props["currentValue"]?.object?[name],
+                                           fallback: defaults[name] ?? .bool(false)) == .bool(true)
+                }, set: { next in
+                    guard enabled else { return }
+                    var values = Self.booleanGroupValues(items: array("items"),
+                                                         current: props["currentValue"])
+                    values[name] = .bool(next)
+                    runtime.field(id, value: .object(values))
+                })) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(itemProps["label"]?.string ?? name)
+                        if let description = itemProps["description"]?.string, !description.isEmpty {
+                            Text(description).font(HanlinTypography.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                .disabled(!enabled)
+                .accessibilityIdentifier("openui-native-\(type)-\(id)-item-\(index)")
+            }
+        }
+    }
+
+    /// Original CheckBoxGroup/SwitchGroup getAggregate semantics. Only declared
+    /// names survive an edit; untouched defaults are display values, not writes.
+    static func booleanGroupValues(items: [PresentationValue],
+                                   current: PresentationValue?) -> [String: PresentationValue] {
+        let stored = current?.object ?? [:]
+        var result: [String: PresentationValue] = [:]
+        for item in items {
+            let properties = item.object?["props"]?.object ?? [:]
+            let name = properties["name"]?.string ?? ""
+            let fallback = booleanGroupValue(properties["defaultChecked"], fallback: .bool(false))
+            result[name] = booleanGroupValue(stored[name], fallback: fallback)
+        }
+        return result
+    }
+
+    private static func booleanGroupValue(_ value: PresentationValue?,
+                                          fallback: PresentationValue) -> PresentationValue {
+        guard let value, value != .null else { return fallback }
+        return value
+    }
+
+    @ViewBuilder private var selectionControl: some View {
+        let selected = Self.selectionValues(current: props["currentValue"],
+                                            defaultValue: props["defaultValue"],
+                                            multiple: selectionIsMultiple)
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: type == "Chips" ? 110 : 180),
+                                    spacing: HanlinControlMetrics.rowSpacing)],
+                  alignment: .leading, spacing: HanlinControlMetrics.rowSpacing) {
+            ForEach(Array(array("items").enumerated()), id: \.offset) { index, item in
+                let itemProps = item.object?["props"]?.object ?? [:]
+                let itemValue = itemProps["value"]?.string ?? ""
+                if !itemValue.isEmpty {
+                    Button {
+                        guard enabled, itemProps["disabled"] != .bool(true) else { return }
+                        // A second event can arrive before SwiftUI recomputes
+                        // this body. Read the original synchronous pending-value
+                        // overlay now instead of toggling a captured selection.
+                        let latest = Self.selectionValues(
+                            current: runtime.value(for: id, fallback: props["currentValue"]),
+                            defaultValue: props["defaultValue"], multiple: selectionIsMultiple)
+                        runtime.field(id, value: Self.toggledSelection(latest, value: itemValue,
+                                                                     multiple: selectionIsMultiple))
+                    } label: {
+                        selectionLabel(itemProps, selected: selected.contains(itemValue))
+                            .frame(maxWidth: .infinity,
+                                   minHeight: HanlinControlMetrics.minimumHitTarget, alignment: .leading)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(selected.contains(itemValue) ? Color.accentColor : Color.secondary)
+                    .disabled(!enabled || itemProps["disabled"] == .bool(true))
+                    .accessibilityAddTraits(selected.contains(itemValue) ? .isSelected : [])
+                    .accessibilityValue(selected.contains(itemValue)
+                        ? String(localized: "Selected", table: "OpenUINativeComponents",
+                                 bundle: HanlinLocalization.bundle)
+                        : String(localized: "Not selected", table: "OpenUINativeComponents",
+                                 bundle: HanlinLocalization.bundle))
+                    .accessibilityIdentifier("openui-native-\(type)-\(text("name", fallback: id))-option-\(index)")
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+    }
+
+    @ViewBuilder private func selectionLabel(_ item: [String: PresentationValue], selected: Bool) -> some View {
+        if type == "Chips" {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                children(item["icon"])
+                Text(item["label"]?.string ?? "").multilineTextAlignment(.leading)
+                if selected { Image(systemName: "checkmark").accessibilityHidden(true) }
+            }
+        } else {
+            VStack(alignment: .leading, spacing: 6) {
+                // Use the original child renderer: its Image acquisition and
+                // Markdown rules still enforce strict localPreview. Icon is
+                // intentionally still an honest unsupported native component.
+                children(item["topContent"])
+                HStack(alignment: .firstTextBaseline) {
+                    markdown(item["title"]?.string ?? "").font(HanlinTypography.headline)
+                    if selected { Image(systemName: "checkmark").accessibilityHidden(true) }
+                }
+                if let subtitle = item["subtitle"]?.string, !subtitle.isEmpty {
+                    markdown(subtitle).font(HanlinTypography.subheadline).foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private var selectionIsMultiple: Bool {
+        text("type", fallback: type == "Chips" ? "multiple" : "single") == "multiple"
+    }
+
+    /// Same scalar/array display normalization as the pinned original
+    /// selectionFieldUtils. This is view projection, not another form store.
+    static func selectionValues(current: PresentationValue?, defaultValue: PresentationValue?,
+                                multiple: Bool) -> [String] {
+        if multiple {
+            if let values = current?.array { return values.compactMap(\.string) }
+            if let value = current?.string { return value.isEmpty ? [] : [value] }
+            if let values = defaultValue?.array { return values.compactMap(\.string) }
+            if let value = defaultValue?.string { return value.isEmpty ? [] : [value] }
+        } else {
+            if let value = current?.string { return value.isEmpty ? [] : [value] }
+            if let value = current?.array?.first?.string { return value.isEmpty ? [] : [value] }
+            if let value = defaultValue?.string { return value.isEmpty ? [] : [value] }
+            if let value = defaultValue?.array?.first?.string { return value.isEmpty ? [] : [value] }
+        }
+        return []
+    }
+
+    static func toggledSelection(_ selected: [String], value: String, multiple: Bool) -> PresentationValue {
+        if !multiple { return selected.first == value ? .null : .string(value) }
+        let next = selected.contains(value) ? selected.filter { $0 != value } : selected + [value]
+        return .array(next.map(PresentationValue.string))
     }
 
     @ViewBuilder private var textOrMedia: some View {
@@ -270,7 +409,9 @@ struct NativeOpenUINode: View {
     }
 
     @ViewBuilder private var chart: some View {
-        if type == "PieChart" {
+        if type == "RadarChart" || type == "RadialChart" {
+            NativeOpenUIPolarChart(kind: type == "RadarChart" ? .radar : .radial, properties: props)
+        } else if type == "PieChart" {
             let labels = array("labels")
             let values = array("values")
             Chart(Array(values.enumerated()), id: \.offset) { index, value in

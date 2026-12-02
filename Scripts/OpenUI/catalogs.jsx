@@ -8,8 +8,9 @@ export const nativeComponentNames = [
   'Text', 'BoldText', 'Label', 'CodeBlock', 'Separator', 'Image', 'ImageBlock', 'ImageGallery',
   'Form', 'FormControl', 'Input', 'TextArea', 'Select', 'SelectItem', 'DatePicker', 'Slider',
   'CheckBoxGroup', 'CheckBoxItem', 'RadioGroup', 'RadioItem', 'SwitchGroup', 'SwitchItem',
+  'Chips', 'ChipItem', 'OptionCards', 'OptionCard',
   'Button', 'Buttons', 'Table', 'Col', 'BarChart', 'LineChart', 'AreaChart', 'HorizontalBarChart',
-  'Series', 'PieChart', 'ScatterChart', 'ScatterSeries', 'Point',
+  'Series', 'PieChart', 'ScatterChart', 'ScatterSeries', 'Point', 'RadarChart', 'RadialChart',
   'Tabs', 'TabItem', 'Accordion', 'AccordionItem', 'Carousel', 'Steps', 'StepsItem',
   'TagBlock', 'Tag', 'EntityList', 'ListBlock', 'ListItem', 'TextCallout', 'Callout',
 ];
