@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import HanlinAgentCore
 import HanlinPlatformContracts
 import HanlinScriptContracts
 import HanlinScriptStore

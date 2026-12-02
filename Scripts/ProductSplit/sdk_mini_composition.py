@@ -2743,13 +2743,25 @@ class MetadataV1Owner:
         return Scope()
 
 
+
 def metadata_v1_projection(value, policy, original, owner):
     """Select the reviewed finite source delta; never mutate the historical spec."""
     projected = json.loads(json.dumps(value))
     helper = original.module(ROOT / PREPARATION_REUSE_HELPER, "metadata_v1_projection_helpers")
-    changes = set(helper.METADATA_V1_CONTROL_PATHS) | set(policy["repairFiles"])
+    correction = helper.metadata_v1_consumer_correction(value["metadataResourceActivationV1"])
+    consumer = correction["path"]
+    originals = [row for row in value["outsideSourceRows"] if row["path"] == consumer]
+    require(len(originals) == 1
+            and not any(row["path"] == consumer for row in value["sharedSourceRows"])
+            and {key: originals[0][key] for key in helper.IDENTITY_KEYS} == correction["before"],
+            "The historical consumer row must retain its exact original whole source")
+    changes = (set(helper.METADATA_V1_CONTROL_PATHS) | set(helper.METADATA_V1_SUCCESSOR_PATHS)
+               | set(policy["repairFiles"]))
     for name in changes:
         row = file_identity(ROOT / name, 4 * 1024**2, owner)
+        if name == consumer:
+            require({key: row[key] for key in helper.IDENTITY_KEYS} == correction["after"],
+                    "The current consumer must equal its exact corrected whole source")
         if name in policy["repairFiles"]:
             require(row["sha256"] == policy["repairFiles"][name]["afterSHA256"],
                     "The accepted whole 5e78 repair changed")
@@ -3089,7 +3101,7 @@ def metadata_v1_execute(original, value, owner, evidence):
             "Original 35,582,036,122-byte admission is unavailable")
     initial = owner.run(helper.metadata_v1_identity_arguments(),
         "control-source-identity", 30).read_text().splitlines()
-    changes = owner.run(["git", "diff", "--no-renames", "--name-status", helper.METADATA_V1_CONTROL_BASE, "HEAD"],
+    changes = owner.run(["git", "diff", "--no-renames", "--name-status", helper.METADATA_V1_SUCCESSOR_BASE, "HEAD"],
                         "control-source-delta", 30).read_text().splitlines()
     source = helper.metadata_v1_identity(initial, changes, os.environ["SDK06_METADATA_CONTROL_SHA"])
     source.update(sourceBaseCommit=value["sourceBaseCommit"], sourceBaseTree=value["sourceBaseTree"])
@@ -3209,7 +3221,7 @@ def metadata_v1_execute(original, value, owner, evidence):
     metadata_v1_current_host_sources(host, value, owner)
     lifetime_ref = metadata_v1_reuse_five(original, value, owner, evidence, source, before_paired, host_admission, swift)
     prepared_join = helper.metadata_v1_full20_prepared_join(
-        json.loads(Path(before_paired["path"]).read_text()), reused["originalBeforePaired"])
+        json.loads(Path(before_paired["path"]).read_text()), reused["originalBeforePaired"], cfg)
     reuse_proof = original.json_put(evidence / "metadata-v1-full20-reuse.json",
         {**reused["adoption"], "status": "REUSED_COMPLETED_D2D_FULL20_CURRENT_INSTALL_VERIFIED",
          "preparedSourceJoin": prepared_join, "currentBeforePaired": before_paired,

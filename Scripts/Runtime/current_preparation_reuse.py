@@ -2066,8 +2066,34 @@ METADATA_V1_CONTROL_PATHS = frozenset((
 ))
 
 
+# The immediate consumer parent is distinct from the unchanged d2d full20 origin.
+METADATA_V1_SUCCESSOR_BASE = "3d6d0d0cde0c89d3eb0d117d6a89aa6239f71e05"
+METADATA_V1_SUCCESSOR_BASE_TREE = "7441fe1d2dc34940fc3795396918758bcc46c4bf"
+METADATA_V1_CONSUMER_REVISION = "hanlin-sdk06-current-consumer-import-v1"
+METADATA_V1_CONSUMER_PATH = "AI_HLY/Downstream/Scripting/HanlinScriptCanonicalAdapter.swift"
+METADATA_V1_SUCCESSOR_PATHS = (
+    METADATA_V1_CONTROL_PATHS - {"Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py"}
+) | {METADATA_V1_CONSUMER_PATH}
+
 METADATA_V1_FULL20_REUSE = "hanlin-sdk06-d2d-full20-reuse-v1"
 METADATA_V1_FULL20_POLICY_SHA256 = "abc169e2df4d2750904353b08e3c51bdf3606e178a6fd10f810b8d4aa84c8999"
+
+
+def metadata_v1_consumer_correction(cfg):
+    """Only the exact current app import may differ from the historical consumer."""
+    expected = {
+        "schema": METADATA_V1_CONSUMER_REVISION,
+        "parentCommit": METADATA_V1_SUCCESSOR_BASE,
+        "path": METADATA_V1_CONSUMER_PATH,
+        "before": {"bytes": 12227,
+            "sha256": "a32cbddfd97b65f61cf9b741058b71bb4d8ece313aba15f5e74a558e5caf3483",
+            "gitBlob": "c768df08ac0c3ee3c5144f8576683f3b2b25b4ba", "mode": "100644"},
+        "after": {"bytes": 12250,
+            "sha256": "ba5f87a066e53f1e15d1e76bb44feb2f11adc6698ccfd0bdf5b325d67bb06856",
+            "gitBlob": "b16ebbfbf68c964551e031bae64fe34b079ef6ef", "mode": "100644"}}
+    require(cfg.get("currentConsumerCorrection") == expected,
+            "The exact versioned consumer import correction differs")
+    return expected
 
 
 def metadata_v1_full20_policy(cfg):
@@ -2302,12 +2328,19 @@ def metadata_v1_full20_source_join(current, originals, payload_root, host, value
             "originalQualifierReadOnlyGitCommandsReused": 6, "nativeTestsExecutedHere": 0}
 
 
-def metadata_v1_full20_prepared_join(current, previous):
+
+def metadata_v1_full20_prepared_join(current, previous, cfg):
+    correction = metadata_v1_consumer_correction(cfg)
+    consumer = correction["path"]
     require(set(current["rows"]) == set(previous["rows"])
             and current["count"] == previous["count"] == len(current["rows"]),
             "The original complete paired source inventory changed")
+    require(consumer in current["rows"] and consumer in previous["rows"]
+            and {key: previous["rows"][consumer][key] for key in IDENTITY_KEYS} == correction["before"]
+            and {key: current["rows"][consumer][key] for key in IDENTITY_KEYS} == correction["after"],
+            "The paired consumer must bind its exact original and corrected whole source")
     for name, row in current["rows"].items():
-        if name not in METADATA_V1_CONTROL_PATHS:
+        if name not in METADATA_V1_CONTROL_PATHS and name != consumer:
             require({key: row[key] for key in IDENTITY_KEYS} ==
                     {key: previous["rows"][name][key] for key in IDENTITY_KEYS},
                     "A paired product/SDK input changed beyond the reviewed controls: " + name)
@@ -2319,6 +2352,7 @@ def metadata_v1_full20_prepared_join(current, previous):
                 "A genuine original generated/native/fixture input changed: " + name)
     return {"sourceRows": len(current["rows"]),
             "generatedInputs": len(current["generatedInputIdentities"]),
+            "currentConsumerCorrection": correction,
             "miniAppBinaryReused": False, "newNativeAcceptance": "NOT_RUN"}
 
 
@@ -2330,18 +2364,21 @@ def metadata_v1_identity_arguments():
         METADATA_V1_CONTROL_BASE + "^{tree}", METADATA_V1_CONTROL_BASE + "^@",
         "5e78c697d77ef5cea5104abd0dc4d46635b2adf3^@",
         METADATA_V1_ACTIVATION_BASE + "^{tree}", METADATA_V1_ACTIVATION_BASE + "^@",
-        METADATA_V1_ACCOUNTING_BASE + "^{tree}", METADATA_V1_ACCOUNTING_BASE + "^@"]
+        METADATA_V1_ACCOUNTING_BASE + "^{tree}", METADATA_V1_ACCOUNTING_BASE + "^@",
+        METADATA_V1_SUCCESSOR_BASE + "^{tree}", METADATA_V1_SUCCESSOR_BASE + "^@"]
+
 
 
 def metadata_v1_identity(values, changes, expected_head):
-    """Keep the actual d2d -> 07d3 -> 4cec -> d16 -> 5e78 -> bfdf lineage truthful."""
+    """Bind immediate 3d6 separately from d2d full20 and immutable d16 payload."""
     require(re.fullmatch(r"[0-9a-f]{40}", expected_head or "") is not None,
             "An externally bound control SHA is required")
-    require(len(values) == 14 and values[0] == expected_head
-            and expected_head not in (METADATA_V1_CONTROL_BASE, METADATA_V1_ACCOUNTING_BASE, METADATA_V1_ACTIVATION_BASE,
-                                      METADATA_V1_PAYLOAD, METADATA_V1_DONOR)
+    require(len(values) == 16 and values[0] == expected_head
+            and expected_head not in (METADATA_V1_SUCCESSOR_BASE, METADATA_V1_CONTROL_BASE,
+                METADATA_V1_ACCOUNTING_BASE, METADATA_V1_ACTIVATION_BASE,
+                METADATA_V1_PAYLOAD, METADATA_V1_DONOR)
             and re.fullmatch(r"[0-9a-f]{40}", values[1]) is not None
-            and values[2] == METADATA_V1_CONTROL_BASE
+            and values[2] == METADATA_V1_SUCCESSOR_BASE
             and values[3] == METADATA_V1_PAYLOAD_TREE
             and values[4] == "5e78c697d77ef5cea5104abd0dc4d46635b2adf3"
             and values[5] == "a1299db2cf317e5b0c112301e5a5e4c04075015f"
@@ -2349,11 +2386,13 @@ def metadata_v1_identity(values, changes, expected_head):
             and values[7] == METADATA_V1_CONTROL_BASE_TREE
             and values[8] == METADATA_V1_ACCOUNTING_BASE and values[9] == METADATA_V1_DONOR
             and values[10] == METADATA_V1_ACTIVATION_BASE_TREE and values[11] == METADATA_V1_PAYLOAD
-            and values[12] == METADATA_V1_ACCOUNTING_BASE_TREE and values[13] == METADATA_V1_ACTIVATION_BASE,
-            "Successor, actual d2d/07d3/4cec controls, d16 payload, 5e78 repair and bfdf donor identities differ")
-    require(sorted(changes) == sorted("M\t" + name for name in METADATA_V1_CONTROL_PATHS),
-            "Only the six reviewed control paths may differ from actual d2d")
+            and values[12] == METADATA_V1_ACCOUNTING_BASE_TREE and values[13] == METADATA_V1_ACTIVATION_BASE
+            and values[14] == METADATA_V1_SUCCESSOR_BASE_TREE and values[15] == METADATA_V1_CONTROL_BASE,
+            "Successor, actual 3d6/d2d/07d3/4cec controls, d16 payload, 5e78 repair and bfdf donor identities differ")
+    require(sorted(changes) == sorted("M\t" + name for name in METADATA_V1_SUCCESSOR_PATHS),
+            "Only the six reviewed consumer/control paths may differ from actual 3d6")
     return {"commit": values[0], "tree": values[1], "parent": values[2],
+            "parentTree": values[14], "parentParent": values[15],
             "controlBaseTree": values[7], "controlBaseParent": values[8],
             "activationBaseTree": values[10], "activationBaseParent": values[11],
             "accountingBaseTree": values[12], "accountingBaseParent": values[13],
@@ -2361,6 +2400,7 @@ def metadata_v1_identity(values, changes, expected_head):
             "donorCommit": METADATA_V1_DONOR, "schema": METADATA_V1_SCHEMA,
             "accountingRevision": METADATA_V1_ACCOUNTING_REVISION,
             "historyRevision": METADATA_V1_HISTORY_REVISION,
+            "consumerCorrectionRevision": METADATA_V1_CONSUMER_REVISION,
             "full20ReuseRevision": METADATA_V1_FULL20_REUSE}
 
 
@@ -2407,11 +2447,14 @@ def metadata_v1_accounting(cfg):
     metadata_v1_limits(cfg["limits"])
     metadata_v1_paired_history(cfg)
     metadata_v1_full20_policy(cfg)
+    metadata_v1_consumer_correction(cfg)
     accounting = cfg["commandAccounting"]
     groups = accounting["groups"]
     require(cfg["accountingRevision"] == METADATA_V1_ACCOUNTING_REVISION
-            and cfg["control"]["parentCommit"] == METADATA_V1_CONTROL_BASE
-            and cfg["control"]["parentTree"] == METADATA_V1_CONTROL_BASE_TREE
+            and cfg["control"]["parentCommit"] == METADATA_V1_SUCCESSOR_BASE
+            and cfg["control"]["parentTree"] == METADATA_V1_SUCCESSOR_BASE_TREE
+            and len(cfg["control"]["paths"]) == len(METADATA_V1_SUCCESSOR_PATHS)
+            and set(cfg["control"]["paths"]) == METADATA_V1_SUCCESSOR_PATHS
             and cfg["control"]["accountingBaseCommit"] == METADATA_V1_ACCOUNTING_BASE
             and cfg["control"]["accountingBaseTree"] == METADATA_V1_ACCOUNTING_BASE_TREE
             and cfg["control"]["activationBaseCommit"] == METADATA_V1_ACTIVATION_BASE
@@ -2562,7 +2605,10 @@ def metadata_v1_tool_ready(root, policy, original_members, qualifier, xcode):
 
 
 def metadata_v1_catalog_roles(prepared, published, source):
-    require(source["parent"] == METADATA_V1_CONTROL_BASE
+    require(source["parent"] == METADATA_V1_SUCCESSOR_BASE
+            and source["parentTree"] == METADATA_V1_SUCCESSOR_BASE_TREE
+            and source["parentParent"] == METADATA_V1_CONTROL_BASE
+            and source["consumerCorrectionRevision"] == METADATA_V1_CONSUMER_REVISION
             and source["controlBaseParent"] == METADATA_V1_ACCOUNTING_BASE
             and source["accountingBaseTree"] == METADATA_V1_ACCOUNTING_BASE_TREE
             and source["accountingBaseParent"] == METADATA_V1_ACTIVATION_BASE
@@ -2646,7 +2692,10 @@ def metadata_v1_host_admit():
     context = json.loads(checked(ROOT / "build/app-split-evidence/metadata-v1-host-context.json",
         ref(ROOT / "build/app-split-evidence/metadata-v1-host-context.json")))
     source = context["source"]
-    require(source["schema"] == METADATA_V1_SCHEMA and source["parent"] == METADATA_V1_CONTROL_BASE
+    require(source["schema"] == METADATA_V1_SCHEMA and source["parent"] == METADATA_V1_SUCCESSOR_BASE
+            and source["parentTree"] == METADATA_V1_SUCCESSOR_BASE_TREE
+            and source["parentParent"] == METADATA_V1_CONTROL_BASE
+            and source["consumerCorrectionRevision"] == METADATA_V1_CONSUMER_REVISION
             and source["controlBaseParent"] == METADATA_V1_ACCOUNTING_BASE
             and source["accountingBaseTree"] == METADATA_V1_ACCOUNTING_BASE_TREE
             and source["accountingBaseParent"] == METADATA_V1_ACTIVATION_BASE
@@ -2682,6 +2731,24 @@ def paired_export_origin(binding_path):
 
 
 
+def metadata_v1_paired_owner_receipt(owner_pin, cfg):
+    """Read only the exact finite-history paired owner's authenticated receipt."""
+    history = metadata_v1_paired_history(cfg)
+    # The source-pinned 64 MiB trace selects the existing 128 MiB file envelope.
+    # This independent ingestion cap does not promise every max-history record fits.
+    owned = json.loads(checked(owner_pin["path"], owner_pin, 2 * history["traceBytes"]))
+    require(owned["closed"] is True and owned["signals"] == []
+            and owned["argv"] == ["python3", "Scripts/ProductSplit/run_paired_acceptance.py"]
+            and owned.get("exitCode") in (0, 1),
+            "The original paired process group is not positively closed")
+    require(owned["timeoutSeconds"] == cfg["pairedHistoryPolicy"]["command"]["timeoutSeconds"]
+            and owned["descendantClosure"]["historyPolicy"] == history
+            and owned["descendantClosure"]["closed"] is True
+            and owned["descendantClosure"]["failures"] == [],
+            "The paired owner receipt must retain its exact finite history and closure")
+    return owned
+
+
 def metadata_v1_paired_export_origin(binding_path):
     """Separate control admission; the original full build/1025/paired guards follow."""
     import subprocess
@@ -2706,7 +2773,7 @@ def metadata_v1_paired_export_origin(binding_path):
     require(child_audit["actualStartedChildren"] == 1
             and child_audit["commands"][0]["returncode"] == 0, "Actual companion Git identity read failed")
     observed = metadata_v1_identity(raw.decode().splitlines(),
-        ["M\t" + name for name in METADATA_V1_CONTROL_PATHS], os.environ["SDK06_METADATA_CONTROL_SHA"])
+        ["M\t" + name for name in METADATA_V1_SUCCESSOR_PATHS], os.environ["SDK06_METADATA_CONTROL_SHA"])
     require(all(source[key] == val for key, val in observed.items())
             and source["sourceBaseCommit"] == value["sourceBaseCommit"]
             and source["sourceBaseTree"] == value["sourceBaseTree"],
@@ -2827,11 +2894,7 @@ def metadata_v1_paired_export_origin(binding_path):
     require(physical(owner_pin["path"]) ==
             evidence / "composition-metadata-v1-original-current-cross-product3.command.json",
             "Unexpected paired owner command")
-    owned = json.loads(checked(owner_pin["path"], owner_pin, 1024**2))
-    require(owned["closed"] is True and owned["signals"] == []
-            and owned["argv"] == ["python3", "Scripts/ProductSplit/run_paired_acceptance.py"]
-            and owned.get("exitCode") in (0, 1),
-            "The original paired process group is not positively closed")
+    owned = metadata_v1_paired_owner_receipt(owner_pin, value["metadataResourceActivationV1"])
     if owned["exitCode"] == 0:
         require(receipt["status"] == "EXECUTED_PASS" and receipt["ui"] == "EXECUTED_PASS"
                 and receipt["summary"]["passedTests"] == 3

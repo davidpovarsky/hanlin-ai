@@ -17717,18 +17717,18 @@
       "qualifierParent": "5e78c697d77ef5cea5104abd0dc4d46635b2adf3"
     },
     "control": {
-      "relationship": "exact direct child of actual d2d -> actual07d3 -> actual4cec -> immutable d16 -> 5e78 -> bfdf; six modified control paths only",
+      "relationship": "exact direct child of actual 3d6 -> actual d2d -> actual07d3 -> actual4cec -> immutable d16 -> 5e78 -> bfdf; five modified controls and one exact consumer import only",
       "paths": [
         ".github/workflows/validate-app-split.yml",
-        "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py",
+        "AI_HLY/Downstream/Scripting/HanlinScriptCanonicalAdapter.swift",
         "Scripts/ProductSplit/sdk_mini_composition.py",
         "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
         "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
         "Scripts/Runtime/current_preparation_reuse.py"
       ],
       "externalIdentity": "metadata_resource_control_sha must equal actual GITHUB_SHA; no source relabeling",
-      "parentCommit": "d2d93752f372cc64cafd601f95c58d1fcfca328e",
-      "parentTree": "46b31e41e8e5fcd168456a7992662a449d8414e0",
+      "parentCommit": "3d6d0d0cde0c89d3eb0d117d6a89aa6239f71e05",
+      "parentTree": "7441fe1d2dc34940fc3795396918758bcc46c4bf",
       "activationBaseCommit": "4cec3413e16f19c551cefb64bdd6b4e38fab4111",
       "activationBaseTree": "dfb90877c4e8b885887049f243f0778e84641fd5",
       "accountingBaseCommit": "07d3f73dd371489fe5059fd8b0da34d9e950ada1",
@@ -19054,6 +19054,23 @@
         "miniAppBinaryReused": false,
         "freshPaired3Required": true,
         "freshCompanion1025Required": true
+      }
+    },
+    "currentConsumerCorrection": {
+      "schema": "hanlin-sdk06-current-consumer-import-v1",
+      "parentCommit": "3d6d0d0cde0c89d3eb0d117d6a89aa6239f71e05",
+      "path": "AI_HLY/Downstream/Scripting/HanlinScriptCanonicalAdapter.swift",
+      "before": {
+        "bytes": 12227,
+        "sha256": "a32cbddfd97b65f61cf9b741058b71bb4d8ece313aba15f5e74a558e5caf3483",
+        "gitBlob": "c768df08ac0c3ee3c5144f8576683f3b2b25b4ba",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 12250,
+        "sha256": "ba5f87a066e53f1e15d1e76bb44feb2f11adc6698ccfd0bdf5b325d67bb06856",
+        "gitBlob": "b16ebbfbf68c964551e031bae64fe34b079ef6ef",
+        "mode": "100644"
       }
     }
   }

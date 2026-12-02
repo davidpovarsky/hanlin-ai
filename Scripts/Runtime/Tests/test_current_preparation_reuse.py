@@ -50,19 +50,22 @@ class MetadataResourceActivationV1Tests(unittest.TestCase):
         from Scripts.Runtime import current_preparation_reuse as module
         self.module = module
         self.head = "c" * 40
-        self.values = [self.head, "d" * 40, module.METADATA_V1_CONTROL_BASE,
+        self.values = [self.head, "d" * 40, module.METADATA_V1_SUCCESSOR_BASE,
             module.METADATA_V1_PAYLOAD_TREE, "5e78c697d77ef5cea5104abd0dc4d46635b2adf3",
             "a1299db2cf317e5b0c112301e5a5e4c04075015f", "f9e7c11a8557dfa1e2caefafd77752c9f66452ed",
             module.METADATA_V1_CONTROL_BASE_TREE, module.METADATA_V1_ACCOUNTING_BASE, module.METADATA_V1_DONOR,
             module.METADATA_V1_ACTIVATION_BASE_TREE, module.METADATA_V1_PAYLOAD,
-            module.METADATA_V1_ACCOUNTING_BASE_TREE, module.METADATA_V1_ACTIVATION_BASE]
-        self.changes = ["M\t" + path for path in module.METADATA_V1_CONTROL_PATHS]
+            module.METADATA_V1_ACCOUNTING_BASE_TREE, module.METADATA_V1_ACTIVATION_BASE,
+            module.METADATA_V1_SUCCESSOR_BASE_TREE, module.METADATA_V1_CONTROL_BASE]
+        self.changes = ["M\t" + path for path in module.METADATA_V1_SUCCESSOR_PATHS]
 
     def test_exact_control_preserves_payload_and_donor_roles(self):
         prior = copy.deepcopy((self.values, self.changes))
         result = self.module.metadata_v1_identity(self.values, self.changes, self.head)
         self.assertEqual(result["commit"], self.head)
-        self.assertEqual(result["parent"], self.module.METADATA_V1_CONTROL_BASE)
+        self.assertEqual(result["parent"], self.module.METADATA_V1_SUCCESSOR_BASE)
+        self.assertEqual(result["parentTree"], self.module.METADATA_V1_SUCCESSOR_BASE_TREE)
+        self.assertEqual(result["parentParent"], self.module.METADATA_V1_CONTROL_BASE)
         self.assertNotEqual(result["parent"], result["payloadCommit"])
         self.assertEqual(result["controlBaseParent"], self.module.METADATA_V1_ACCOUNTING_BASE)
         self.assertEqual(result["accountingBaseParent"], self.module.METADATA_V1_ACTIVATION_BASE)
@@ -73,13 +76,13 @@ class MetadataResourceActivationV1Tests(unittest.TestCase):
 
     def test_control_cannot_impersonate_payload_or_another_approved_head(self):
         for head in ("", "main", "A" * 40, self.module.METADATA_V1_PAYLOAD,
-                     self.module.METADATA_V1_DONOR, self.module.METADATA_V1_CONTROL_BASE,
+                     self.module.METADATA_V1_DONOR, self.module.METADATA_V1_CONTROL_BASE, self.module.METADATA_V1_SUCCESSOR_BASE,
                      self.module.METADATA_V1_ACCOUNTING_BASE, self.module.METADATA_V1_ACTIVATION_BASE, "e" * 40):
             with self.subTest(head=head), self.assertRaises(ValueError):
                 self.module.metadata_v1_identity(self.values, self.changes, head)
 
     def test_every_lineage_join_and_direct_parent_are_required(self):
-        for index in (0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13):
+        for index in (0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15):
             changed = list(self.values); changed[index] = "0" * 40
             with self.subTest(index=index), self.assertRaises(ValueError):
                 self.module.metadata_v1_identity(changed, self.changes, self.head)
@@ -95,7 +98,8 @@ class MetadataResourceActivationV1Tests(unittest.TestCase):
         for changed in (self.changes[:-1], self.changes + [self.changes[0]],
                         self.changes + ["M\tPackage.swift"],
                         ["D" + row[1:] for row in self.changes],
-                        ["A" + row[1:] for row in self.changes]):
+                        ["A" + row[1:] for row in self.changes],
+                        ["M\t" + path for path in self.module.METADATA_V1_CONTROL_PATHS]):
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 self.module.metadata_v1_identity(self.values, changed, self.head)
 
@@ -998,14 +1002,18 @@ class MetadataFull20ReuseTests(unittest.TestCase):
 
     def test_current_generated_fixture_and_product_changes_reject_without_binary_reuse(self):
         row = {"bytes": 1, "sha256": "1" * 64, "gitBlob": "2" * 40, "mode": "100644"}
-        old = {"rows": {"product/original.swift": dict(row), "fixtures/original.json": dict(row)},
-               "count": 2, "generatedInputIdentities": {"fixtures/original.json": dict(row)}}
-        self.assertFalse(self.helper.metadata_v1_full20_prepared_join(copy.deepcopy(old), old)["miniAppBinaryReused"])
+        correction = self.helper.metadata_v1_consumer_correction(self.cfg)
+        old = {"rows": {"product/original.swift": dict(row), "fixtures/original.json": dict(row),
+                        correction["path"]: dict(correction["before"])},
+               "count": 3, "generatedInputIdentities": {"fixtures/original.json": dict(row)}}
+        current = copy.deepcopy(old)
+        current["rows"][correction["path"]] = dict(correction["after"])
+        self.assertFalse(self.helper.metadata_v1_full20_prepared_join(current, old, self.cfg)["miniAppBinaryReused"])
         for key, name in (("rows", "product/original.swift"),
                           ("generatedInputIdentities", "fixtures/original.json")):
-            changed = copy.deepcopy(old); changed[key][name]["sha256"] = "0" * 64
+            changed = copy.deepcopy(current); changed[key][name]["sha256"] = "0" * 64
             with self.subTest(key=key), self.assertRaises(ValueError):
-                self.helper.metadata_v1_full20_prepared_join(changed, old)
+                self.helper.metadata_v1_full20_prepared_join(changed, old, self.cfg)
 
     def test_new_owner_rejects_unplanned_producer_and_wrong_guard_children_before_execution(self):
         from Scripts.ProductSplit import sdk_mini_composition as controller
@@ -1044,6 +1052,192 @@ class MetadataFull20ReuseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Whole original d2d"):
                 self.helper.metadata_v1_extract_full20(archive, destination, self.reuse)
             self.assertFalse(destination.exists())
+
+
+
+class MetadataConsumerCorrectionTests(unittest.TestCase):
+    """Current source projection only; original native acceptance is not replayed."""
+    def setUp(self):
+        from pathlib import Path
+        from Scripts.Runtime import current_preparation_reuse as helper
+        from Scripts.ProductSplit import sdk_mini_composition as controller
+        self.helper, self.controller = helper, controller
+        self.root = Path(__file__).resolve().parents[3]
+        self.value = json.loads((self.root / "Scripts/ProductSplit/sdk_mini_composition_inputs.json").read_text())
+        self.cfg = self.value["metadataResourceActivationV1"]
+        self.correction = helper.metadata_v1_consumer_correction(self.cfg)
+
+    def project(self, value):
+        from types import SimpleNamespace
+        original = SimpleNamespace(module=lambda *_: self.helper)
+        owner = SimpleNamespace(live=lambda: None)
+        policy = json.loads((self.root / "Scripts/ProductSplit/sdk06_metadata_resources_v1.json").read_text())
+        return self.controller.metadata_v1_projection(value, policy, original, owner)
+
+    def test_projection_preserves_original_row_and_requires_exact_current_bytes(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        original = copy.deepcopy(self.value)
+        projected = self.project(self.value)
+        name = self.correction["path"]
+        old = next(row for row in self.value["outsideSourceRows"] if row["path"] == name)
+        new = next(row for row in projected["outsideSourceRows"] if row["path"] == name)
+        self.assertEqual({key: old[key] for key in self.helper.IDENTITY_KEYS}, self.correction["before"])
+        self.assertEqual({key: new[key] for key in self.helper.IDENTITY_KEYS}, self.correction["after"])
+        self.assertEqual(self.value, original)
+        for mutation in ("old-sha", "duplicate", "shared"):
+            changed = copy.deepcopy(self.value)
+            row = next(row for row in changed["outsideSourceRows"] if row["path"] == name)
+            if mutation == "old-sha": row["sha256"] = "0" * 64
+            elif mutation == "duplicate": changed["outsideSourceRows"].append(copy.deepcopy(row))
+            else: changed["sharedSourceRows"].append(copy.deepcopy(row))
+            with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "historical consumer"):
+                self.project(changed)
+        with tempfile.TemporaryDirectory() as folder:
+            wrong = Path(folder) / "adapter.swift"
+            wrong.write_bytes((self.root / name).read_bytes() + b"\n// Unreviewed change\n")
+            actual_identity = self.controller.file_identity
+            def observe(path, maximum, owner):
+                return actual_identity(wrong if Path(path) == self.root / name else path, maximum, owner)
+            with patch.object(self.controller, "file_identity", side_effect=observe):
+                with self.assertRaisesRegex(ValueError, "corrected whole source"):
+                    self.project(self.value)
+        self.assertEqual(self.value, original)
+
+    def test_full20_join_requires_both_exact_consumer_images(self):
+        name = self.correction["path"]
+        original = {"rows": {name: dict(self.correction["before"])}, "count": 1,
+                    "generatedInputIdentities": {}}
+        current = copy.deepcopy(original)
+        current["rows"][name] = dict(self.correction["after"])
+        joined = self.helper.metadata_v1_full20_prepared_join(current, original, self.cfg)
+        self.assertEqual(joined["currentConsumerCorrection"], self.correction)
+        self.assertFalse(joined["miniAppBinaryReused"])
+        self.assertEqual(joined["newNativeAcceptance"], "NOT_RUN")
+        for role in ("current", "original"):
+            for key in self.helper.IDENTITY_KEYS:
+                changed = copy.deepcopy(current if role == "current" else original)
+                changed["rows"][name][key] = 0 if key == "bytes" else "invalid"
+                with self.subTest(role=role, field=key), self.assertRaisesRegex(ValueError, "exact original"):
+                    self.helper.metadata_v1_full20_prepared_join(
+                        changed if role == "current" else current,
+                        changed if role == "original" else original, self.cfg)
+        for role in ("current", "original"):
+            changed = {"rows": {}, "count": 0, "generatedInputIdentities": {}}
+            with self.subTest(missing=role), self.assertRaises(ValueError):
+                self.helper.metadata_v1_full20_prepared_join(
+                    changed if role == "current" else current,
+                    changed if role == "original" else original, self.cfg)
+
+    def test_correction_policy_and_current_delta_cannot_expand_or_relabel(self):
+        for key in ("schema", "parentCommit", "path", "before", "after"):
+            changed = copy.deepcopy(self.cfg)
+            changed["currentConsumerCorrection"][key] = "unreviewed"
+            with self.subTest(field=key), self.assertRaisesRegex(ValueError, "exact versioned"):
+                self.helper.metadata_v1_consumer_correction(changed)
+        for paths in (list(self.helper.METADATA_V1_CONTROL_PATHS),
+                      self.cfg["control"]["paths"] + [self.cfg["control"]["paths"][0]],
+                      self.cfg["control"]["paths"] + ["Package.swift"]):
+            changed = copy.deepcopy(self.cfg); changed["control"]["paths"] = paths
+            with self.subTest(paths=paths), self.assertRaises(ValueError):
+                self.helper.metadata_v1_accounting(changed)
+        unchanged_origin = copy.deepcopy(self.cfg["full20Reuse"])
+        self.helper.metadata_v1_accounting(self.cfg)
+        self.assertEqual(self.cfg["full20Reuse"], unchanged_origin)
+        self.assertEqual(unchanged_origin["origin"]["sourceCommit"], self.helper.METADATA_V1_CONTROL_BASE)
+        self.assertNotEqual(unchanged_origin["origin"]["sourceCommit"], self.cfg["control"]["parentCommit"])
+
+class MetadataPairedOwnerReceiptTests(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from Scripts.Runtime import current_preparation_reuse as helper
+        self.helper = helper
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.path = Path(self.folder.name).resolve() / "paired-owner.command.json"
+        live = patch.object(helper, "live", return_value=None)
+        live.start()
+        self.addCleanup(live.stop)
+        history = {"revision": helper.METADATA_V1_HISTORY_REVISION,
+                   "cumulativeProcessRecords": 32768, "events": 98304,
+                   "traceBytes": 64 * 1024**2}
+        self.cfg = {"pairedHistoryPolicy": {
+            "revision": helper.METADATA_V1_HISTORY_REVISION,
+            "monitor": {"path": "Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py",
+                        **helper.METADATA_V1_HISTORY_MONITOR},
+            "command": {"label": "original-current-cross-product3",
+                        "argv": ["python3", "Scripts/ProductSplit/run_paired_acceptance.py"],
+                        "timeoutSeconds": 9000},
+            "limits": history}}
+        self.receipt = {
+            "closed": True, "signals": [],
+            "argv": ["python3", "Scripts/ProductSplit/run_paired_acceptance.py"],
+            "exitCode": 1, "timeoutSeconds": 9000,
+            "descendantClosure": {"historyPolicy": history, "closed": True, "failures": []}}
+
+    def write_receipt(self, receipt):
+        import hashlib
+        body = (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode()
+        self.path.write_bytes(body)
+        return {"path": str(self.path), "bytes": len(body),
+                "sha256": hashlib.sha256(body).hexdigest()}
+
+    def test_large_receipt_is_read_without_relabeling_failed_owner(self):
+        receipt = copy.deepcopy(self.receipt)
+        receipt["syntheticRetainedEvidence"] = "x" * (1024**2 + 1)
+        pin = self.write_receipt(receipt)
+        with self.assertRaisesRegex(ValueError, "Bounded owned regular original"):
+            self.helper.checked(self.path, pin, 1024**2)
+        actual = self.helper.metadata_v1_paired_owner_receipt(pin, self.cfg)
+        self.assertEqual(actual, receipt)
+        self.assertEqual(actual["exitCode"], 1)
+        self.assertEqual(self.path.read_bytes(), (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode())
+
+    def test_over_128mib_rejects_before_body_read(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        maximum = 128 * 1024**2
+        with self.path.open("xb") as stream:
+            stream.truncate(maximum + 1)
+        pin = {"path": str(self.path), "bytes": maximum + 1, "sha256": "0" * 64}
+        with patch.object(Path, "read_bytes", side_effect=AssertionError("No oversized body allocation")):
+            with self.assertRaisesRegex(ValueError, "Bounded owned regular original"):
+                self.helper.metadata_v1_paired_owner_receipt(pin, self.cfg)
+
+    def test_wrong_owner_history_deadline_or_closure_rejects(self):
+        changes = [
+            ("argv", ["python3", "unrelated.py"]),
+            ("timeoutSeconds", 9001),
+            ("closed", False), ("signals", [15]), ("exitCode", 2),
+            ("descendantClosure", {"historyPolicy": dict(self.receipt["descendantClosure"]["historyPolicy"],
+                                                        cumulativeProcessRecords=2048),
+                                   "closed": True, "failures": []}),
+            ("descendantClosure", {"historyPolicy": self.receipt["descendantClosure"]["historyPolicy"],
+                                   "closed": False, "failures": []}),
+            ("descendantClosure", {"historyPolicy": self.receipt["descendantClosure"]["historyPolicy"],
+                                   "closed": True, "failures": [{"type": "retainedFailure"}]})]
+        for key, value in changes:
+            changed = copy.deepcopy(self.receipt)
+            changed[key] = value
+            with self.subTest(field=key, value=value):
+                pin = self.write_receipt(changed)
+                with self.assertRaises(ValueError):
+                    self.helper.metadata_v1_paired_owner_receipt(pin, self.cfg)
+
+    def test_changed_pin_and_unreviewed_size_policy_reject(self):
+        from unittest.mock import patch
+        pin = self.write_receipt(self.receipt)
+        for field, value in (("sha256", "0" * 64), ("bytes", pin["bytes"] + 1)):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Whole original differs"):
+                self.helper.metadata_v1_paired_owner_receipt(dict(pin, **{field: value}), self.cfg)
+        changed = copy.deepcopy(self.cfg)
+        changed["pairedHistoryPolicy"]["limits"]["traceBytes"] *= 2
+        with patch.object(self.helper, "checked", side_effect=AssertionError("Reject policy before file read")):
+            with self.assertRaisesRegex(ValueError, "source-pinned paired history"):
+                self.helper.metadata_v1_paired_owner_receipt(pin, changed)
 
 
 if __name__ == "__main__":
