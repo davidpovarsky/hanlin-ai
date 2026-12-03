@@ -94,6 +94,7 @@ struct HanlinCompactChatWorkspace: View {
     @State private var dockHeight: CGFloat = 176
     @State private var workspaceSize: CGSize = .zero
     @State private var keyboardOwner = HanlinCompactKeyboardOwner()
+    @State private var keyboardOverlap: CGFloat = 0
     @State private var isComposerPanelInputFocused = false
     @State private var matchedMessageIDByChat: [UUID: UUID] = [:]
     @FocusState private var isCompactComposerInputActive: Bool
@@ -171,12 +172,13 @@ struct HanlinCompactChatWorkspace: View {
         // NavigationStack receives keyboard insets in its own UIKit content
         // host. The persistent sibling dock needs the same visible viewport;
         // the outer workspace owns keyboard avoidance for both children.
-        HanlinSidebarReveal(isPresented: $showsHistory, reservesBackGesture: !path.isEmpty) {
+        HanlinSidebarReveal(isPresented: $showsHistory, reservesBackGesture: !path.isEmpty,
+                            aboveDockedKeyboard: keyboardOverlap > 0) {
             historySidebar
         } content: {
             workspaceSurface
         }
-        .modifier(HanlinCompactKeyboardAvoidance(owner: keyboardOwner))
+        .modifier(HanlinCompactKeyboardAvoidance(owner: keyboardOwner, keyboardOverlap: $keyboardOverlap))
         .onChange(of: showsHistory) { _, presented in
             keyboardOwner.setHistoryPresented(presented)
             if presented {
@@ -624,7 +626,7 @@ struct HanlinCompactChatWorkspace: View {
 @MainActor
 private struct HanlinCompactKeyboardAvoidance: ViewModifier {
     let owner: HanlinCompactKeyboardOwner
-    @State private var keyboardOverlap: CGFloat = 0
+    @Binding var keyboardOverlap: CGFloat
 
     func body(content: Content) -> some View {
         content
