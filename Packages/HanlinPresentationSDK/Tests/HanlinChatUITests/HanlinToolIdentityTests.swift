@@ -1,5 +1,6 @@
 import Foundation
 import HanlinPlatformContracts
+import HanlinLocalization
 import HanlinPresentationKit
 import SwiftUI
 import Testing
@@ -7,6 +8,22 @@ import Testing
 
 @Suite("Shared tool appearance")
 struct HanlinToolIdentityTests {
+    @MainActor @Test func sdkAssetsKeepHostFallbackAndOtherBundlesStayScoped() {
+        let sdk = HanlinLocalization.bundle
+        let host = Bundle.main
+        let expected = [sdk.bundleURL, host.bundleURL]
+        for identifier in [nil, sdk.bundleIdentifier] {
+            let bundles = HanlinToolIdentityIcon.assetBundles(host: host, declaredID: identifier)
+            #expect(bundles.map { $0.bundleURL } == expected)
+        }
+        let unknown = HanlinToolIdentityIcon.assetBundles(host: host, declaredID: "invalid.fixture.missing")
+        #expect(unknown.isEmpty)
+        if let hostID = host.bundleIdentifier {
+            let scoped = HanlinToolIdentityIcon.assetBundles(host: host, declaredID: hostID)
+            #expect(scoped.map { $0.bundleURL } == [host.bundleURL])
+        }
+    }
+
     @Test func legacyActivityDefaultsRespectSpecificSymbolsAndNamespaces() {
         let knowledge = HanlinToolIdentityKey.tool("search_knowledge_bag")
         #expect(HanlinToolIdentityKey.displaySymbol(for: knowledge, declared: "magnifyingglass") == "backpack")

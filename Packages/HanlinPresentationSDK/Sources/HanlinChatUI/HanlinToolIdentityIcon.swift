@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import HanlinPlatformContracts
+import HanlinLocalization
 import SwiftUI
 #if canImport(UIKit)
 import UIKit
@@ -190,8 +191,7 @@ public struct HanlinToolIdentityIcon: View {
         }
         guard !Task.isCancelled, let icons = request.icons else { return nil }
         if let name = icons.asset {
-            let resourceBundle = icons.bundleID.map { Bundle(identifier: $0) } ?? bundle
-            if let resourceBundle, let image = Self.asset(name, bundle: resourceBundle) { return image }
+            if let image = Self.asset(name, bundle: bundle, declaredID: icons.bundleID) { return image }
         }
         if let file = icons.packageFile, let bytes = try? await HanlinIconThumbnailLoader.importedFile(file),
            let image = Self.image(bytes) { return image }
@@ -203,8 +203,27 @@ public struct HanlinToolIdentityIcon: View {
         return nil
     }
 
-    static func asset(_ name: String, bundle: Bundle) -> Image? {
+    // SwiftPM resource bundles are not reliably discoverable by identifier.
+    // Match Image(hanlinAsset:) while respecting explicitly scoped tool bundles.
+    static func assetBundles(host: Bundle, declaredID: String?) -> [Bundle] {
+        let shared = HanlinLocalization.bundle
+        if let declaredID, declaredID != shared.bundleIdentifier {
+            if declaredID == host.bundleIdentifier { return [host] }
+            return Bundle(identifier: declaredID).map { [$0] } ?? []
+        }
+        if declaredID == nil, host != .main, host != shared { return [host] }
+        return host == shared ? [shared] : [shared, host]
+    }
+
+    static func asset(_ name: String, bundle: Bundle, declaredID: String? = nil) -> Image? {
         guard let name = HanlinToolIconSet.assetName(name) else { return nil }
+        for candidate in assetBundles(host: bundle, declaredID: declaredID) {
+            if let image = bundledImage(name, bundle: candidate) { return image }
+        }
+        return nil
+    }
+
+    private static func bundledImage(_ name: String, bundle: Bundle) -> Image? {
         #if canImport(UIKit)
         return UIImage(named: name, in: bundle, compatibleWith: nil).map { Image(uiImage: $0) }
         #else
