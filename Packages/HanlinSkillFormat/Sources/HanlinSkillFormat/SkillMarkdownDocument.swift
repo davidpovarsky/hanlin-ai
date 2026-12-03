@@ -111,8 +111,8 @@ public struct SkillMarkdownDocument: Hashable, Sendable {
     public let findings: [SkillMetadataFinding]
     public var rawFrontmatter: Data { originalSource.subdata(in: frontmatterRange) }
     public var rawBody: Data { originalSource.subdata(in: bodyRange) }
-    public var body: String { String(decoding: rawBody, as: UTF8.self) }
-    public var instructionBody: String { body.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n").trimmingCharacters(in: .newlines) }
+    public var body: String { String(decoding: originalSource[bodyRange], as: UTF8.self) }
+    public var instructionBody: String { Self.normalizedInstructions(body) }
     public var metadata: SkillMetadataNode? { root["metadata"] }
     public var compatibility: String? { root["compatibility"]?.stringValue }
     public var allowedTools: SkillMetadataNode? { root["allowed-tools"] }
@@ -125,6 +125,57 @@ public struct SkillMarkdownDocument: Hashable, Sendable {
             if let key = entry.key.stringValue, let scalar = entry.value.scalar { result[key] = scalar.text }
         }
         return result
+    }
+
+    static func normalizedInstructions(_ source: String) -> String {
+        let scalars = source.unicodeScalars
+        let newlines = CharacterSet.newlines
+        var lower = scalars.startIndex
+        var upper = scalars.endIndex
+        while lower < upper, newlines.contains(scalars[lower]) {
+            scalars.formIndex(after: &lower)
+        }
+        while lower < upper {
+            let previous = scalars.index(before: upper)
+            guard newlines.contains(scalars[previous]) else { break }
+            upper = previous
+        }
+        guard lower < upper else { return "" }
+
+        // Reuse an already-trimmed String and avoid Foundation replacements that each
+        // scan the entire body. UTF-8 ASCII CR bytes cannot occur inside a Unicode scalar.
+        var trimmed = lower == scalars.startIndex && upper == scalars.endIndex
+            ? source
+            : String(decoding: source.utf8[lower..<upper], as: UTF8.self)
+        return trimmed.withUTF8 { Self.replacingCarriageReturns($0) } ?? trimmed
+    }
+
+    private static func replacingCarriageReturns(_ bytes: UnsafeBufferPointer<UInt8>) -> String? {
+        guard let start = bytes.baseAddress,
+              let first = memchr(start, 13, bytes.count)?.assumingMemoryBound(to: UInt8.self) else {
+            return nil
+        }
+        let end = start + bytes.count
+        // Each CR or CRLF becomes one LF, so the result fits within the original byte count.
+        return String(unsafeUninitializedCapacity: bytes.count) { buffer in
+            let destination = buffer.baseAddress!
+            var input = start
+            var output = destination
+            var nextCarriageReturn: UnsafeMutablePointer<UInt8>? = first
+            while let address = nextCarriageReturn {
+                let carriageReturn = UnsafePointer(address)
+                let count = carriageReturn - input
+                output.initialize(from: input, count: count)
+                output += count
+                output.initialize(to: 10)
+                output += 1
+                input = carriageReturn + 1
+                if input < end, input.pointee == 10 { input += 1 }
+                nextCarriageReturn = memchr(input, 13, end - input)?.assumingMemoryBound(to: UInt8.self)
+            }
+            output.initialize(from: input, count: end - input)
+            return (output - destination) + (end - input)
+        }
     }
 
     let inspection: YAMLSourceInspection
