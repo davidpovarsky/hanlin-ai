@@ -591,6 +591,7 @@ struct HanlinComposerGeneralActionsView: View {
                                 )
                             }
                             .buttonStyle(.plain)
+                            .disabled(item.presentation().content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                             .accessibilityIdentifier("hanlin-drawer-prompt-card-\(index)")
                         }
                     }
@@ -1325,12 +1326,15 @@ struct HanlinComposerToolsRootView: View {
         return Set(SkillStore.shared.disabledSkillIDs().map(\.rawValue))
     }
     private var allSkills: [HanlinSkillDescriptor] {
-        let active = HanlinSkillCatalog.shared.allInstalledSkills()
-        let stored = SkillStore.shared.allCustomSkillDescriptors()
-        var merged: [String: HanlinSkillDescriptor] = [:]
-        for skill in active { merged[skill.id.rawValue] = skill }
-        for skill in stored where merged[skill.id.rawValue] == nil { merged[skill.id.rawValue] = skill }
-        return merged.values.sorted { $0.composerDisplayTitle.localizedStandardCompare($1.composerDisplayTitle) == .orderedAscending }
+        // Use the executable projection for availability. An installed package or
+        // a disabled domain is not necessarily callable. Keep explicitly disabled
+        // skills visible so the user can turn them back on.
+        let catalog = HanlinSkillCatalog.shared
+        let disabled = disabledSkillIDs
+        let additional = catalog.allInstalledSkills().filter { disabled.contains($0.id.rawValue) }
+        return (catalog.allSkills() + additional).sorted {
+            $0.composerDisplayTitle.localizedStandardCompare($1.composerDisplayTitle) == .orderedAscending
+        }
     }
 
     private let compactSize = CGSize(width: 326, height: 396)
@@ -1520,8 +1524,8 @@ struct HanlinComposerToolsRootView: View {
                         coordinator.pushToolsSubroute(.skillsCenter, reduceMotion: reduceMotion)
                     } label: {
                         domainCard(
-                            title: String(localized: "Agent Skills (Skills)", bundle: HanlinLocalization.bundle),
-                            subtitle: String(format: String(localized: "%lld/%lld skills enabled · SKILL.md supported", bundle: HanlinLocalization.bundle), enabledSkillsCount, allSkills.count),
+                            title: String(localized: "Skills", bundle: HanlinLocalization.bundle),
+                            subtitle: String(format: ComposerTemplateCopy.text("skills.count"), enabledSkillsCount, allSkills.count),
                             systemImage: "sparkles.rectangle.stack.fill",
                             tint: accentColor,
                             enabled: enabledCapabilities.contains(.skills)
@@ -1612,13 +1616,8 @@ struct HanlinComposerToolsRootView: View {
                                             NativeToolCatalog.shared.setEnabled(enabled, for: entry)
                                         }
                                     )) {
-                                        VStack(alignment: .leading, spacing: 1) {
-                                            Text(entry.title)
-                                                .font(HanlinTypography.caption.weight(.medium))
-                                            Text(entry.name)
-                                                .font(HanlinTypography.caption2.monospaced())
-                                                .foregroundStyle(.secondary)
-                                        }
+                                        Text(entry.title)
+                                            .font(HanlinTypography.subheadline)
                                     }
                                     .tint(accentColor)
                                     .padding(.leading, 26)
@@ -1784,7 +1783,7 @@ struct HanlinComposerToolsRootView: View {
                             Image(systemName: "server.rack")
                                 .font(HanlinTypography.title3)
                                 .foregroundStyle(.secondary)
-                            Text(String(localized: "No MCP servers installed (server_installed: false)", bundle: HanlinLocalization.bundle))
+                            Text(ComposerTemplateCopy.text("mcp.empty"))
                                 .font(HanlinTypography.caption.weight(.medium))
                                 .foregroundStyle(.secondary)
                             Text(String(localized: "You can ask the assistant to install servers via chat, or configure them in Settings below.", bundle: HanlinLocalization.bundle))
@@ -1822,13 +1821,8 @@ struct HanlinComposerToolsRootView: View {
                                         }
                                     }
                                 )) {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(server.displayName)
-                                            .font(HanlinTypography.subheadline.weight(.semibold))
-                                        Text("\(server.packageName) @ \(server.resolvedVersion)", bundle: HanlinLocalization.bundle)
-                                            .font(HanlinTypography.caption2.monospaced())
-                                            .foregroundStyle(.secondary)
-                                    }
+                                    Text(server.displayName)
+                                        .font(HanlinTypography.subheadline.weight(.semibold))
                                 }
                                 .tint(.hanlinHLTeal)
 
@@ -1909,7 +1903,7 @@ struct HanlinComposerToolsRootView: View {
     }
 
     private var enabledSkillsCount: Int {
-        allSkills.filter { !disabledSkillIDs.contains($0.id.rawValue) }.count
+        HanlinSkillCatalog.shared.allSkills().count
     }
 
     private var filteredSkills: [HanlinSkillDescriptor] {
