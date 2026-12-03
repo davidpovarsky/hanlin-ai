@@ -1,5 +1,7 @@
 # iOS and iPadOS 27 application UI acceptance
 
+For the 149202 hotfix, complete the [P0 product checks](#p0-product-checks) below **and** the existing simulator contract. The counts here describe the automated baseline only. Preserve previous results as history.
+
 This source inventory selects fifteen actual original-app UI methods across four
 iPhone/iPad and English/Hebrew cohorts. It preserves all three original
 HanlinSimulatorAcceptanceUITests selectors. The matrix contains 28 independent
@@ -36,7 +38,7 @@ text.
 | Window behavior | Both-family actual full-screen bounds and original iPadOS Windowed Apps physical corner drags, actual width below/above 700, side geometry and wide-sidebar restoration |
 | Hebrew direction | Original Hebrew panel/launcher assertions and actual right-edge compact iPad history; locale labels alone are insufficient |
 
-Coverage.json binds exact method identities, supported families/locales, complete
+The `coverage.json` file binds exact method identities, supported families/locales, complete
 owner test sources and original fixture/witness files. No required contract tag,
 original assertion, original timeout or original cohort was removed. Existing
 compact-only drag tests are not relabelled as wide-iPad behavior. The DynamicType
@@ -44,7 +46,11 @@ journey is not a general long-conversation/performance test.
 
 ## Execution and evidence
 
-PRO-03's single Mac executor owns native execution. Use the managed production
+Check current Git, ownership and Heartbeat before scheduling. Coordinate existing
+PRO-01/02/03 work. Assign one owner per run, device, mutable cache and worktree.
+Use development-server for integration and both scaleway-mac and scaleway-mac-2
+for independent Apple jobs as capacity permits. Reuse matching evidence. Keep
+one owner for signing and upload. For the contracted suite use the managed production
 profile documented in Scripts/CI/SimulatorAcceptance/README.md; regression
 products compiled with HANLIN_TESTING are a separate qualification. Canonical
 manifest/project membership must include the probe exactly once in AI_Hanlin,
@@ -65,3 +71,127 @@ those gates. Final archive/upload acceptance must bind the actual signed IPA,
 same candidate/build, original complete UI seal and verified App Store Connect
 build identity. Existing-build reuse requires the authentic original successful
 workflow artifact and complete equivalence, not a newly labelled receipt.
+
+## P0 product checks
+
+Applies to the unified successor to 0.7.3 build 149202, including visual identity
+(Asana 1220968704307165, updates 1221145191852678 and 1221145803415791).
+The previous build at `024a5941e213e7992365a7a3ab6950be212b76f9` supplies
+the upgrade fixture and defect references only. Refresh the integration branch
+HEAD and compare the merged fixes with the previously accepted behavior before
+running. These instructions record expectations. Every result starts unverified.
+
+### How to record a result
+
+- Record case, observed result, pass/fail/skipped/blocked, reason, owner and run ID,
+  full Git SHA, source cleanliness, prepared dependencies, build, device or
+  simulator, OS, locale, appearance, actual window dimensions and evidence paths.
+  Distinguish intercepted transport, live provider, simulator and physical device.
+- Exercise iPhone and iPad, Hebrew RTL and English LTR, light and dark, rotation,
+  keyboard, narrow and wide layouts, real iPad Split View and resizing. Document
+  which combinations were actually exercised. Include repeated transitions,
+  fast scrolling and long histories. Check taps and content after each transition.
+- Review screenshots of the actual integrated UI against the owner's numbered
+  photos. Inspect frames during motion. A static endpoint cannot verify Zoom or
+  a partial drag. Photo 6 illustrates behavior only. Retain Hanlin colors, native
+  animations, gestures and Liquid Glass. Protect personal data and credentials.
+- If hardware is absent, complete all feasible simulator cases and list exactly
+  which physical checks remain unverified. Never mark a skipped case passed or
+  erase an earlier failure when retrying.
+
+### Cases to exercise on the integrated candidate
+
+1. **Chat and tools.** Reproduce schema preparation with the original tool set,
+   including apple_media progressIntervalSeconds and apple_photos compressionQuality.
+   Compare the exact decimal values before and after provider projection. Exercise
+   malformed inputs and denied permissions. Keep validation and every eligible
+   tool enabled. The five failed attempts prepared 48 schemas but reached zero
+   model rounds. Capture actual provider, rounds, tool calls and final replies.
+   A different current catalog size is possible. Test real new and existing chats
+   on at least two distinct providers, switch mid-conversation, verify a contextual
+   follow-up, incremental streaming, supported reasoning display, tool plus Skill,
+   consent, cancellation, retry and recovery without duplicate bubbles. Check
+   citations open their sources, rich content renders and internal tool instructions
+   stay out of normal transcript previews (photos 1, 7). Catalog refresh, replay
+   and intercepted publication are separate checks.
+2. **Model picker.** Refresh the expanded OpenRouter catalog including pricing
+   overrides. Select, tap outside, toggle again and use explicit close. Repeat with
+   search, keyboard and resize. Only selection changes the model. Verify persistence,
+   an intact draft, readable Hebrew badges and friendly names in the closed control.
+3. **Routes and drawer (3, 5–8).** From recent chats tap Show All. Observe native
+   matched Zoom into the existing full conversation library. Cancel and complete
+   interactive Back. Open a regular chat directly and through the drawer. No stray
+   Back control there. Real secondary and project routes return to their origins.
+   Confirm independent drafts. Inspect all four corners and safe areas at rest,
+   mid-drag, fully open, scrolling to both ends and resizing. The fixed Hanlin
+   backdrop fills the window in both themes. Fail on white strips, scrolling
+   background, clipped controls, overlapping chrome or stuck gestures.
+4. **Composer and forms (1, 2, 9, 10).** Type and scroll with the keyboard visible.
+   Exercise short and long forms for tools, Skills, MCP, Apple native and MiniApps.
+   One animated bubble fits available space, scrolls long content and keeps compact
+   confirmation or autosave reachable. Reject technical descriptions, clipped
+   actions and oversized controls. Attach several items. Verify icon, short name,
+   selected action and meaningful localized values (e.g. Sefaria five results,
+   Contacts search David, current-location weather three days). Tap to edit, reopen,
+   remove one and send. Compare each summary with saved values and actual arguments.
+   Check optional fields, dates, changed actions and removal. Preserve complete
+   model-facing descriptions and omit raw IDs, ISO strings and unused defaults in UI.
+5. **Skills, prompts and language (2, 7–10).** Persistent enabled Skills come first.
+   Verify per-message choices are distinct and expire correctly. Insert a built-in
+   prompt inside an existing mixed-direction draft at the caret, edit and send.
+   Check surrounding text, cursor, exactly one payload occurrence and absence of
+   any prompt attachment. Repeat with a user template in its original language.
+   Inspect defaults, unknown-model fallback, titles, fields and menus for unintended
+   Chinese or untranslated copy. Preserve user content.
+6. **Bridge (1, 4, 5, 8).** Standalone Hanlin is an AI client. Any host button,
+   blue link, status strip, host settings destination or automatic host installation
+   fails, including after upgrade. Moving the link to Settings also fails. Verify
+   both languages and client MCP access. Exercise an embedded SDK host separately,
+   including Bridge availability, MCP Gateway, OAuth and allowed/denied operations.
+7. **Artifacts.** Verify empty state and a mixed library of actual files, documents,
+   images, code and media. Open, preview, export, share, change version and reopen.
+   Compare bytes/content, permissions and retained versions. Check run history
+   separately. Reject chat rows, UUIDs and technical run entries as library items.
+8. **Unified icons.** For each tool, Skill, agent, MCP and MiniApp editor, change,
+   reopen and reset appearance. Exercise independently colored and multicolor
+   symbols, optional background, Files, Photos, HTTPS, app resources and package
+   assets. Switch light/dark variants while loading. Verify automatic MCP and
+   package artwork, personal overrides, reset, and isolation of same-named tools
+   on two servers. Compare the same capability in picker, @ completion, lists,
+   chips, settings, activity tree, relevant result cards and SDK consumers.
+   Logos retain original colors. Check search cyan, calendar red, multicolor
+   weather, memory purple, code green, distinct Contacts and licensed Sefaria art
+   when available. Reject a generic wrench where specific artwork exists.
+   Scroll rapidly, test warm cache and cold offline launch, missing or invalid
+   images and unsupported URLs. Require responsive scrolling, a local fallback
+   and no stale row image. Compare identity, schemas, consent and execution before
+   and after visual edits, including old chats with no artwork metadata.
+9. **In-place upgrade.** Use an owned disposable installation of 149202 with
+   representative chats, drafts, selected model, preferences, user templates,
+   attachments, artifacts, versions and permissions. Record a privacy-safe inventory.
+   Install over it without erasure or fixture reseeding. Compare after launch,
+   change a model and reopen cold. Verify the same records, values and access.
+   Keep separate evidence for clean installs and migration.
+
+Useful starting points include HanlinNativeCatalogPublicationTests,
+HanlinCompactRoutingUITests, HanlinPost149201NavigationUITests,
+HanlinMorphComposerUITests, HanlinEditablePromptUITests, HanlinArtifactLibraryUITests,
+HanlinToolIdentityTests and AgentRuntimeConversationUITests. Inspect actual assertions
+and fill uncovered behaviors with targeted runs. The automated inventory above
+does not enforce these additional product checks by itself.
+
+### Distribution decision
+
+Keep distribution pending while required product behavior has failed or lacks
+evidence. Report physical limitations explicitly under the owner's simulator
+fallback. Preserve raw xcresults, redacted logs, screenshots and reviewed motion
+evidence. Update Asana and Development Heartbeat at milestones using the existing
+conversation and distinct run IDs. Retain local originals if encrypted Development
+Archive storage or verification fails.
+
+After acceptance, assign an unused build number, bind the tested source and
+prepared inputs to the signed archive and IPA, and upload once. If source changes,
+re-establish acceptance for the actual candidate. Verify the matching build directly
+in App Store Connect has VALID processing, IN_BETA_TESTING and group בדיקה.
+Record the build ID, TestFlight link, SHA and outstanding limitations. Uploaded,
+processing and group availability are separate observations.

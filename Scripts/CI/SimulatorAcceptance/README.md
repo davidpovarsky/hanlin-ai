@@ -5,9 +5,11 @@ This versioned gate requires the actual `AI_Hanlin` Release application and
 asserted post-interaction results, raw xcresults and screenshots. A source review,
 component package, generic renderer, command exit or authored test is insufficient.
 
-PRO-01 owns the original UI test and fixture source. PRO-03 owns
-`docs/qa/simulator27/coverage.json`, this runner, the acceptance policy and
-existing workflow wiring.
+For the 149202 hotfix follow the [current product acceptance instructions](../../../docs/qa/simulator27/ACCEPTANCE.md#p0-product-checks)
+alongside this automated contract. Check current PRO-01/02/03 assignments before
+editing fixtures or runner policy. Distribute independent runs across both Macs
+with isolated devices and writable caches. Preserve one owner per run and one
+upload of the integrated candidate.
 Missing cases, skipped cases, gaps, unknown devices, bad provenance or changed
 inputs block release. Hebrew requires RTL coverage; English validates its LTR
 cohort. The reviewed fifteen methods map to twenty-eight device/locale obligations.
