@@ -36,6 +36,52 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         }
     }
 
+    func testLiveSwitchProviderKeepsConversation() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_LIVE_SWITCH_CASE"] == "1",
+                          "Requires isolated Gemini and loopback inference")
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_LIVE_SWITCH_ACCEPTANCE"] = "1"
+        let store = UUID().uuidString
+        print("HANLIN_SWITCH_STORE=" + store)
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = store
+        app.launch()
+        openChat(in: app)
+        let picker = app.buttons["hanlin-composer-model-picker"].firstMatch
+        let identity = app.staticTexts["hanlin-phase2-chat-id"].firstMatch
+        XCTAssertTrue(identity.waitForExistence(timeout: 15))
+        let conversation = identity.label
+        XCTAssertNotNil(UUID(uuidString: conversation))
+        XCTAssertTrue(picker.label.contains("Gemini"))
+        let nonce = String(UUID().uuidString.prefix(8))
+        func verify(_ prompt: String, _ suffix: String) {
+            sendPrompt(prompt, in: app)
+            let reply = app.descendants(matching: .any).matching(
+                NSPredicate(format: "label CONTAINS %@", nonce + suffix)).firstMatch
+            XCTAssertTrue(reply.waitForExistence(timeout: 180))
+            XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 30))
+            XCTAssertEqual(identity.label, conversation)
+            XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].firstMatch.label, "0")
+            attachScreenshot("live-switch-" + suffix, in: app)
+        }
+        verify("Remember \(nonce). Without tools reply only with that code followed immediately by 73.", "73")
+        tapElement(picker)
+        let all = app.buttons["hanlin-model-picker-all-models-button"].firstMatch
+        if all.waitForExistence(timeout: 3) { tapElement(all) }
+        let option = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "hanlin-model-picker-option-", "Qwen3"
+        )).firstMatch
+        XCTAssertTrue(option.waitForExistence(timeout: 10))
+        tapElement(option)
+        XCTAssertTrue(option.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains("Qwen3"))
+        verify("Without tools repeat the original code from my first message followed immediately by 94 instead.", "94")
+    }
+
     // Pair this UI result with the persisted run for the printed isolated store.
     // A correct number alone does not establish skill or tool execution.
     func testLiveSkillCalculationReply() throws {
