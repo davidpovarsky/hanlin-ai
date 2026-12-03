@@ -7,6 +7,15 @@ import Testing
 
 @Suite("Shared tool appearance")
 struct HanlinToolIdentityTests {
+    @Test func legacyActivityDefaultsRespectSpecificSymbolsAndNamespaces() {
+        let knowledge = HanlinToolIdentityKey.tool("search_knowledge_bag")
+        #expect(HanlinToolIdentityKey.displaySymbol(for: knowledge, declared: "magnifyingglass") == "backpack")
+        #expect(HanlinToolIdentityKey.displaySymbol(for: knowledge, declared: "books.vertical") == "books.vertical")
+        #expect(HanlinToolIdentityKey.displaySymbol(for: "tool:create_canvas", declared: "square.and.pencil") == "pencil.and.outline")
+        #expect(HanlinToolIdentityKey.displaySymbol(for: "tool:fetch_step_details", declared: "sparkles") == "heart")
+        #expect(HanlinToolIdentityKey.displaySymbol(for: "mcp:server/fetch_step_details", declared: "sparkles") == "sparkles")
+    }
+
     @Test func semanticColorsTakePriorityOverRegistryAndServerNames() {
         #expect(HanlinIconStyle.tint(key: "skill:web_research", symbol: "globe") == .cyan)
         #expect(HanlinIconStyle.tint(key: "skill:calendar_and_reminders", symbol: "sparkles") == .red)

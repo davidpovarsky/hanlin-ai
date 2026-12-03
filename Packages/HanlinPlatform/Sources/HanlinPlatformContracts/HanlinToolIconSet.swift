@@ -159,6 +159,23 @@ public enum HanlinToolIdentityKey {
     public static func miniApp(_ id: String) -> String { "miniApp:" + id }
     public static func agent(_ id: String) -> String { "agent:" + (UUID(uuidString: id)?.uuidString.lowercased() ?? id) }
 
+    /// Older transcripts carry generic activity glyphs. Resolve those visual
+    /// defaults at display time without changing the stored execution descriptor.
+    public static func displaySymbol(for key: String, declared: String) -> String {
+        switch (key, declared) {
+        case ("tool:search_knowledge_bag", "magnifyingglass"),
+             ("tool:create_knowledge_document", "square.and.pencil"):
+            return "backpack"
+        case ("tool:create_canvas", "square.and.pencil"), ("tool:edit_canvas", "square.and.pencil"):
+            return "pencil.and.outline"
+        case ("tool:fetch_step_details", "sparkles"), ("tool:fetch_energy_details", "sparkles"),
+             ("tool:fetch_nutrition_details", "sparkles"), ("tool:make_nutrition_data", "square.and.pencil"):
+            return "heart"
+        default:
+            return declared
+        }
+    }
+
     public static func serverFallback(for key: String) -> String? {
         guard key.hasPrefix("mcp:"), let slash = key.firstIndex(of: "/") else { return nil }
         return String(key[..<slash])

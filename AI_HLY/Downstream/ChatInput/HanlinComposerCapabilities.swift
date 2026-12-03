@@ -51,16 +51,17 @@ enum HanlinComposerCapabilities {
             case "map": "map"
             case "weather": "cloud.sun.fill"
             case "search": "magnifyingglass"
-            case "knowledge": "books.vertical"
+            case "knowledge": "backpack"
             case "canvas": "pencil.and.outline"
             case "code": "terminal"
-            case "health": "heart.fill"
+            case "health": "heart"
             default: "wrench.and.screwdriver"
             }
             result.append(.init(reference: .init(kind: .tool,
                 sourceID: LegacyToolCanonicalAdapter.providerInstanceIDString, capabilityID: name),
                 title: source.descriptor.title.preferredValue(), summary: source.descriptor.summary.preferredValue(),
-                systemImage: declared.flatMap { $0.isEmpty || $0 == "wrench.and.screwdriver" ? nil : $0 } ?? fallback,
+                systemImage: HanlinToolIdentityKey.displaySymbol(for: HanlinToolIdentityKey.tool(name),
+                    declared: declared.flatMap { $0.isEmpty || $0 == "wrench.and.screwdriver" ? nil : $0 } ?? fallback),
                 configuration: name == "search_nearby_locations" ? .init(panels: [
                     .init(id: "region", title: RuntimeL10n.string("Nearby search area"), fields: [
                         .init(key: "location", title: RuntimeL10n.string("Nearby search area"), kind: .location, required: true)

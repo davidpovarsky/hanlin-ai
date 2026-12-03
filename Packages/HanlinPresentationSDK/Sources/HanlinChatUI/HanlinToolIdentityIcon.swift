@@ -146,7 +146,8 @@ public struct HanlinToolIdentityIcon: View {
         let current = request
         let style = current.style
         let custom = Self.symbol(style)
-        let glyph = custom ?? (HanlinIconStyle.validSymbol(symbol) ? symbol : "wrench.and.screwdriver")
+        let declared = HanlinToolIdentityKey.displaySymbol(for: key, declared: symbol)
+        let glyph = custom ?? (HanlinIconStyle.validSymbol(declared) ? declared : "wrench.and.screwdriver")
         let background = style?.background.map(Color.init(iconRGB:))
         Group {
             if loaded?.request == current, let image = loaded?.image {
