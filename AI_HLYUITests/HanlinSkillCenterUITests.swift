@@ -534,13 +534,21 @@ final class HanlinSkillCenterUITests: XCTestCase {
         tapElement(cancel)
         tapElement(cancel)
         XCTAssertTrue(cancel.waitForNonExistence(timeout: 5))
-        let search = app.searchFields.firstMatch
+        let search = skillSearchField
         if !search.isHittable { app.descendants(matching: .any)["hanlin-skill-center-list"].firstMatch.swipeDown() }
         tapElement(search)
         search.typeText(markdownFixtureID)
         XCTAssertTrue(app.staticTexts["No skills found"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.descendants(matching: .any)["hanlin-skill-center-skill-row-\(markdownFixtureID)"].exists,
                        "Preview/cancel/retry must not install the unique fixture")
+    }
+
+    // The mounted chat sidebar also exposes a search field behind Settings.
+    private var skillSearchField: XCUIElement {
+        app.searchFields.matching(NSPredicate(
+            format: "label CONTAINS[c] %@ OR placeholderValue CONTAINS[c] %@ OR label CONTAINS %@ OR placeholderValue CONTAINS %@",
+            "Search skills", "Search skills", "חיפוש מיומנויות", "חיפוש מיומנויות"
+        )).firstMatch
     }
 
     private func stageMarkdownFixture() -> XCUIElement {
@@ -1070,7 +1078,7 @@ final class HanlinSkillCenterUITests: XCTestCase {
 
         // Filter the original catalog by the exact newly saved ID. No fixture or
         // direct store mutation supplies the row or the values reopened below.
-        let search = app.searchFields.firstMatch
+        let search = skillSearchField
         if !search.isHittable { center.swipeDown() }
         tapElement(search)
         search.typeText(skillID)
@@ -1109,13 +1117,13 @@ final class HanlinSkillCenterUITests: XCTestCase {
         let delete = app.buttons["hanlin-skill-detail-delete-button"].firstMatch
         revealInSkillList(delete, identifier: "hanlin-skill-detail-list")
         tapElement(delete)
-        let confirmDelete = app.buttons["Delete"].firstMatch
+        let confirmDelete = app.buttons[isHebrew ? "מחיקה" : "Delete"].firstMatch
         XCTAssertTrue(confirmDelete.waitForExistence(timeout: 5))
         tapElement(confirmDelete)
         XCTAssertTrue(center.waitForExistence(timeout: 10))
         XCTAssertEqual(search.value as? String, skillID, "The exact owned-record filter must remain active.")
         XCTAssertTrue(row.waitForNonExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts["No skills found"].firstMatch.waitForExistence(timeout: 5),
+        XCTAssertTrue(app.staticTexts[isHebrew ? "לא נמצאו מיומנויות" : "No skills found"].firstMatch.waitForExistence(timeout: 5),
                       "The original catalog must confirm the owned record was removed.")
     }
 
