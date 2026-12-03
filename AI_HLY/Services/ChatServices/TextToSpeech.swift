@@ -14,6 +14,10 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
     // Every rendered message owns a speech controller. Ordinary chat rendering
     // must never initialize speech services or activate the shared audio session.
     private var synthesizer: AVSpeechSynthesizer?
+    // System voice discovery may synchronously wait for the accessibility voice service.
+    // Keep discovery serial and off the UI thread. Only the current request owns playback.
+    private static let voiceLookup = DispatchQueue(label: "Hanlin.speech.voiceLookup", qos: .userInitiated)
+    private var pendingSpeech: (id: UUID, text: String, work: DispatchWorkItem)?
     @Published var isSpeaking = false
     @Published var isAsking = false
     private var selectedModel: String = "Siri" // 默认值
@@ -29,7 +33,8 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
     }
     
     // 更新消息ID
-    func setMessageId(_ id: UUID) {
+    @MainActor func setMessageId(_ id: UUID) {
+        if messageId != id { cancelPendingSpeech() }
         self.messageId = id
     }
     
@@ -39,12 +44,13 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
     }
     
     // 更新 selectedModel
-    func updateSelectedModel() {
+    @MainActor func updateSelectedModel() {
         let fetchDescriptor = FetchDescriptor<UserInfo>()
         do {
             let results = try context!.fetch(fetchDescriptor)
             if let userInfo = results.first {
                 // 这里假设 textToSpeechModel 可能为空，做个安全解包
+                if selectedModel != userInfo.textToSpeechModel { cancelPendingSpeech() }
                 self.selectedModel = userInfo.textToSpeechModel
             }
         } catch {
@@ -52,20 +58,21 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
         }
     }
     
-    func toggleSpeech(text: String) {
+    @MainActor func toggleSpeech(text: String) {
+        if pendingSpeech != nil {
+            cancelPendingSpeech()
+            return
+        }
         if selectedModel.lowercased() == "siri" {
             // Siri 模式：使用 AVSpeechSynthesizer 内建的暂停/继续功能
-            let synthesizer = self.synthesizer ?? AVSpeechSynthesizer()
-            self.synthesizer = synthesizer
-            synthesizer.delegate = self
-            if synthesizer.isSpeaking {
+            if let synthesizer, synthesizer.isSpeaking {
                 if synthesizer.isPaused {
                     synthesizer.continueSpeaking()
                 } else {
                     synthesizer.pauseSpeaking(at: .immediate)
                 }
             } else {
-                speakSiri(text: text, using: synthesizer)
+                prepareSpeech(text)
             }
         } else {
             // API 模式（如 "4o-mini-tts"）：使用 AVAudioPlayer 播放返回的音频
@@ -90,32 +97,49 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
         }
     }
     
-    private func speakSiri(text: String, using synthesizer: AVSpeechSynthesizer) {
+    @MainActor private func cancelPendingSpeech() {
+        guard let pendingSpeech else { return }
+        pendingSpeech.work.cancel()
+        self.pendingSpeech = nil
+        isAsking = false
+    }
+
+    @MainActor private func prepareSpeech(_ text: String) {
+        let id = UUID()
+        let language = Locale.preferredLanguages.first ?? "zh-CN"
+        let work = DispatchWorkItem { @Sendable [weak self] in
+            let voice = TextToSpeech.preferredVoice(language)
+            DispatchQueue.main.async { [weak self] in
+                guard let self, let request = self.pendingSpeech, request.id == id else { return }
+                self.pendingSpeech = nil
+                self.isAsking = false
+                self.speakSiri(text: request.text, voice: voice)
+            }
+        }
+        pendingSpeech = (id, text, work)
+        isAsking = true
+        Self.voiceLookup.async(execute: work)
+    }
+
+    nonisolated private static func preferredVoice(_ language: String) -> AVSpeechSynthesisVoice? {
+        if language.hasPrefix("zh-Hant") {
+            return AVSpeechSynthesisVoice(language: "zh-TW")
+        }
+        if language.hasPrefix("zh") {
+            return AVSpeechSynthesisVoice(identifier: "com.apple.ttsbundle.siri_male_zh-CN_premium")
+                ?? AVSpeechSynthesisVoice(language: "zh-CN")
+        }
+        return AVSpeechSynthesisVoice(language: language.hasPrefix("en") ? "en-US" : language)
+    }
+
+    @MainActor private func speakSiri(text: String, voice: AVSpeechSynthesisVoice?) {
+        let synthesizer = self.synthesizer ?? AVSpeechSynthesizer()
+        self.synthesizer = synthesizer
+        synthesizer.delegate = self
         try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.interruptSpokenAudioAndMixWithOthers])
         try? AVAudioSession.sharedInstance().setActive(true)
-        
-        DispatchQueue.main.async { self.isSpeaking = true }
-        
         let utterance = AVSpeechUtterance(string: text)
-        
-        // 动态选择语音：根据系统语言选择中文/英文语音
-        let languageCode = Locale.preferredLanguages.first ?? "zh-CN"
-        
-        if languageCode.hasPrefix("zh-Hant") {
-            // 中文繁体
-            utterance.voice = AVSpeechSynthesisVoice(language: "zh-TW")
-        } else if languageCode.hasPrefix("zh") {
-            // 中文简体，优先使用 siri 男声（若可用）
-            utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.ttsbundle.siri_male_zh-CN_premium")
-                ?? AVSpeechSynthesisVoice(language: "zh-CN")
-        } else if languageCode.hasPrefix("en") {
-            // 英文（美国）
-            utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
-        } else {
-            // 默认使用系统语言（若以上都不匹配）
-            utterance.voice = AVSpeechSynthesisVoice(language: languageCode)
-        }
-
+        utterance.voice = voice
         utterance.rate = 0.48
         utterance.pitchMultiplier = 1.1
         utterance.volume = 1.0
@@ -400,7 +424,8 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
         player.play()
     }
 
-    func stopSpeech() {
+    @MainActor func stopSpeech() {
+        cancelPendingSpeech()
         if let synthesizer, synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)
         }
