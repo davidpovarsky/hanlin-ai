@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   admit:
-    if: ${{ github.run_attempt == 1 && github.event.before == 'e09babf7bf11aa4e4c3bd9e1ed92360628ff4059' && github.repository == 'davidpovarsky/hanlin-ai' }}
+    if: ${{ github.run_attempt == 1 && github.event.before == '99e691ea72cf2e203dec23654f93292df0853bdf' && github.repository == 'davidpovarsky/hanlin-ai' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
@@ -52,6 +52,12 @@ jobs:
           PRODUCER_WORKFLOW_PATH = ".github/workflows/build-ios26-unsigned-ipa.yml"
           PUBLISHER_PATH = ".github/workflows/publish-sdk-native-artifacts.yml"
           CONTROL_PATH = ".github/workflows/dispatch-reviewed-sdk-publish-e09babf7.yml"
+          PREVIOUS_CONTROL_SHA = "99e691ea72cf2e203dec23654f93292df0853bdf"
+          PREVIOUS_CONTROL_RUN_ID = 47219066472
+          PREVIOUS_ADMIT_JOB_ID = 144656164730
+          PREVIOUS_PUBLISH_JOB_ID = 144656263436
+          PREVIOUS_FAILURE_CUSTODY_SHA256 = "67273d53b8604f90b87dab14cde19307a263d3e9443b29214d3812a7566ad394"
+          PREDECESSOR_OBSERVATIONS = []
           EXPECTED_SUCCESSFUL_ATTEMPT = 3  # UNBOUND: root must accept the actual successful attempt.
           ROOT_ACCEPTANCE_SHA256 = "f1917fac393f78ad25dc732aa2e7cf54f8a1571207ca56d51ceb9def117ee09b"  # UNBOUND: exact full20/all16/currentHost acceptance receipt.
           INPUTS = {"prepared_run_id": "47184938636", "artifact_name": "hanlin-sdk-native-prepared"}
@@ -61,6 +67,7 @@ jobs:
           START = time.monotonic()
           REQUESTS = []
           CAPACITY = []
+          FAILED_PREDICATE = None
           LIMIT_BYTES = MIB
           resource.setrlimit(resource.RLIMIT_CPU, (12, 12))
           resource.setrlimit(resource.RLIMIT_AS, (512 * MIB, 512 * MIB))
@@ -68,7 +75,9 @@ jobs:
           resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
           
           def require(condition, message):
+              global FAILED_PREDICATE
               if not condition:
+                  FAILED_PREDICATE = message[:180]
                   raise RuntimeError(message)
           
           def expired(signum, frame):
@@ -101,7 +110,8 @@ jobs:
           require(os.environ.get("GITHUB_REF") == "refs/heads/" + CONTROL_BRANCH, "Control branch differs")
           require(os.environ.get("GITHUB_RUN_ATTEMPT") == "1", "This control action cannot be rerun")
           require(os.environ.get("GITHUB_EVENT_NAME") == "push", "Unexpected control event")
-          require(os.environ.get("CONTROL_BEFORE") == SOURCE_SHA, "Control branch is not a direct successor")
+          require(os.environ.get("CONTROL_BEFORE") == PREVIOUS_CONTROL_SHA,
+                  "Control branch is not the exact failed-control successor")
           require(os.environ.get("GITHUB_ACTOR") == "davidpovarsky", "Control actor differs")
           require(os.environ.get("GITHUB_TRIGGERING_ACTOR") == "davidpovarsky", "Triggering actor differs")
           require(os.environ.get("CONTROL_SENDER") == "davidpovarsky", "Push sender differs")
@@ -111,7 +121,8 @@ jobs:
           def api(method, path, payload=None):
               require(path.startswith(ROOT + "/"), "API repository differs")
               require(method == "GET" and payload is None, "Admission is read-only; no POST is permitted")
-              require(len(REQUESTS) < 10, "Ten-request bound exhausted")
+              # The original ten reads plus two exact zero-publication predecessor proofs.
+              require(len(REQUESTS) < 12, "Twelve-request bound exhausted")
               capacity(method + " " + path.split("?")[0])
               request = urllib.request.Request(
                   ORIGIN + path, method=method,
@@ -120,7 +131,8 @@ jobs:
                            "X-GitHub-Api-Version": "2022-11-28",
                            "Content-Type": "application/json",
                            "User-Agent": "hanlin-pro03-reviewed-sdk-publish-e09babf7-admit"})
-              entry = {"method": method, "path": path.split("?")[0]}
+              entry = {"method": method, "path": path.split("?")[0],
+                       "query": path.partition("?")[2][:160]}
               REQUESTS.append(entry)
               try:
                   with opener.open(request, timeout=min(9, max(1, 109 - (time.monotonic() - START)))) as response:
@@ -132,7 +144,18 @@ jobs:
                   raise RuntimeError("GitHub rejected bounded control request with status " + str(error.code)) from None
               require(len(raw) <= LIMIT_BYTES, "Response exceeds one MiB bound")
               require(entry["status"] == 200, "Unexpected API response")
-              return json.loads(raw)
+              result = json.loads(raw)
+              if isinstance(result, dict) and "workflow_runs" in result:
+                  rows = result.get("workflow_runs")
+                  entry["runCollection"] = {
+                      "totalCount": result.get("total_count"),
+                      "returnedCount": len(rows) if isinstance(rows, list) else None,
+                      "rows": [{"id": item.get("id"), "status": item.get("status"),
+                                "path": str(item.get("path"))[:256],
+                                "referencesType": type(item.get("referenced_workflows")).__name__}
+                               for item in rows[:100] if isinstance(item, dict)]
+                              if isinstance(rows, list) else None}
+              return result
 
           def current_source():
               path = ROOT + "/git/ref/heads/" + urllib.parse.quote(SOURCE_BRANCH, safe="/")
@@ -175,6 +198,49 @@ jobs:
                       "Run collection incomplete or exceeds the fixed 100-run bound")
               return result["workflow_runs"]
 
+          def require_failed_predecessor(run, jobs):
+              require(run.get("id") == PREVIOUS_CONTROL_RUN_ID
+                      and run.get("head_sha") == PREVIOUS_CONTROL_SHA
+                      and run.get("head_branch") == CONTROL_BRANCH
+                      and run.get("event") == "push" and run.get("run_attempt") == 1
+                      and run.get("status") == "completed" and run.get("conclusion") == "failure"
+                      and run.get("repository", {}).get("full_name") == REPOSITORY
+                      and run.get("head_repository", {}).get("full_name") == REPOSITORY
+                      and run.get("actor", {}).get("login") == "davidpovarsky"
+                      and run.get("triggering_actor", {}).get("login") == "davidpovarsky"
+                      and run.get("path", "").split("@", 1)[0] == CONTROL_PATH,
+                      "Exact first failed predecessor identity is unproved")
+              refs = run.get("referenced_workflows")
+              require(isinstance(refs, list) and len(refs) == 1
+                      and refs[0].get("sha") == PREVIOUS_CONTROL_SHA
+                      and refs[0].get("path") == REPOSITORY + "/" + PUBLISHER_PATH + "@" + PREVIOUS_CONTROL_SHA,
+                      "Failed predecessor referenced a different publisher")
+              rows = jobs.get("jobs")
+              require(type(jobs.get("total_count")) is int and jobs["total_count"] == 2
+                      and isinstance(rows, list) and len(rows) == 2
+                      and {job.get("id") for job in rows} == {PREVIOUS_ADMIT_JOB_ID, PREVIOUS_PUBLISH_JOB_ID},
+                      "Failed predecessor job inventory is incomplete or differs")
+              require(all(job.get("run_id") == PREVIOUS_CONTROL_RUN_ID
+                          and job.get("run_attempt") == 1 and job.get("head_sha") == PREVIOUS_CONTROL_SHA
+                          and job.get("head_branch") == CONTROL_BRANCH and job.get("status") == "completed"
+                          for job in rows), "Failed predecessor job identity or terminal state differs")
+              admit = next(job for job in rows if job["id"] == PREVIOUS_ADMIT_JOB_ID)
+              publish = next(job for job in rows if job["id"] == PREVIOUS_PUBLISH_JOB_ID)
+              require(admit.get("name") == "admit" and admit.get("conclusion") == "failure"
+                      and any(step.get("number") == 2
+                              and step.get("name") == "Admit the exact successful producer once"
+                              and step.get("conclusion") == "failure" for step in admit.get("steps", [])),
+                      "Predecessor did not fail at the original admission step")
+              require(publish.get("name") == "publish-original" and publish.get("conclusion") == "skipped"
+                      and publish.get("steps") == [] and publish.get("runner_id") in (None, 0)
+                      and publish.get("runner_name") is None,
+                      "Predecessor publisher was invoked or zero-publication is unproved")
+              PREDECESSOR_OBSERVATIONS.append({"runId": run["id"], "attempt": run["run_attempt"],
+                  "headSha": run["head_sha"], "status": run["status"], "conclusion": run["conclusion"],
+                  "admitJobId": admit["id"], "publishJobId": publish["id"],
+                  "publishConclusion": publish["conclusion"], "publishSteps": 0,
+                  "failureCustodySHA256": PREVIOUS_FAILURE_CUSTODY_SHA256})
+
           def is_publisher(run):
               path = run.get("path")
               refs = run.get("referenced_workflows")
@@ -206,8 +272,11 @@ jobs:
                       "Source commit, full tree or parent differs")
               control = api("GET", ROOT + "/git/commits/" + CONTROL_SHA)
               require(control.get("sha") == CONTROL_SHA
-                      and [parent.get("sha") for parent in control.get("parents", [])] == [SOURCE_SHA],
-                      "Control commit is not the direct single-parent successor")
+                      and [parent.get("sha") for parent in control.get("parents", [])] == [PREVIOUS_CONTROL_SHA],
+                      "Control commit is not the direct single-parent failed-control successor")
+              previous = api("GET", ROOT + "/actions/runs/" + str(PREVIOUS_CONTROL_RUN_ID))
+              previous_jobs = api("GET", ROOT + "/actions/runs/" + str(PREVIOUS_CONTROL_RUN_ID) + "/jobs?per_page=100")
+              require_failed_predecessor(previous, previous_jobs)
               producer = api("GET", ROOT + "/actions/runs/" + str(PRODUCER_RUN_ID))
               require_producer(producer, "initial")
               query = urllib.parse.urlencode({"created": ">=" + producer["created_at"], "per_page": 100})
@@ -219,7 +288,7 @@ jobs:
                       and own[0].get("path", "").split("@", 1)[0] == CONTROL_PATH,
                       "Actual first control run is absent or differs")
               for run in history:
-                  if run.get("id") != control_run_id:
+                  if run.get("id") not in (control_run_id, PREVIOUS_CONTROL_RUN_ID):
                       require(not is_publisher(run),
                               "A publisher call already exists since producer creation; no duplicate")
               for state in ("in_progress", "queued", "waiting"):
@@ -245,6 +314,7 @@ jobs:
                                 "producerRunId": PRODUCER_RUN_ID,
                                 "producerAttempt": EXPECTED_SUCCESSFUL_ATTEMPT,
                                 "rootAcceptanceSHA256": ROOT_ACCEPTANCE_SHA256,
+                                "failedPredecessor": PREDECESSOR_OBSERVATIONS,
                                 "producerObservations": PRODUCER_OBSERVATIONS,
                                 "APIWrites": 0, "inputs": INPUTS, "requests": REQUESTS, "capacity": CAPACITY,
                                 "elapsedSeconds": time.monotonic() - START,
@@ -252,6 +322,8 @@ jobs:
                                 "publicationAcceptance": "PENDING_ORIGINAL_REUSABLE_PUBLISHER"}, sort_keys=True))
           except Exception as error:
               print(json.dumps({"status": "CONTROL_FAILED", "errorType": type(error).__name__,
+                                "failedPredicate": FAILED_PREDICATE,
+                                "errorMessage": str(error)[:240] if isinstance(error, RuntimeError) else type(error).__name__,
                                 "sourceSha": SOURCE_SHA, "controlSha": CONTROL_SHA,
                                 "POSTsAttempted": sum(item["method"] == "POST" for item in REQUESTS),
                                 "requests": REQUESTS, "capacity": CAPACITY,
@@ -264,7 +336,7 @@ jobs:
 
   publish-original:
     needs: admit
-    if: ${{ github.run_attempt == 1 && needs.admit.result == 'success' && github.event.before == 'e09babf7bf11aa4e4c3bd9e1ed92360628ff4059' }}
+    if: ${{ github.run_attempt == 1 && needs.admit.result == 'success' && github.event.before == '99e691ea72cf2e203dec23654f93292df0853bdf' }}
     permissions:
       actions: read
       contents: write
