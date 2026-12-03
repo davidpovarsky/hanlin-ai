@@ -11,11 +11,11 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
     let aboveDockedKeyboard: Bool
     let onPrimaryBack: (() -> Void)?
     let sidebar: Sidebar
-    let content: (CGFloat) -> Content
+    let content: (EdgeInsets) -> Content
 
     init(isPresented: Binding<Bool>, reservesBackGesture: Bool, aboveDockedKeyboard: Bool = false,
          onPrimaryBack: (() -> Void)? = nil,
-         @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder content: @escaping (CGFloat) -> Content) {
+         @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder content: @escaping (EdgeInsets) -> Content) {
         _isPresented = isPresented
         self.reservesBackGesture = reservesBackGesture
         self.aboveDockedKeyboard = aboveDockedKeyboard
@@ -42,7 +42,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
             // Its lower edge is then above both keyboard and home indicator.
             // Reapplying the reported bottom inset can collapse the navigation
             // hit region to a few points while the editor has focus.
-            surface(topInset: viewport.safeAreaInsets.top,
+            surface(insets: viewport.safeAreaInsets,
                     bottomInset: aboveDockedKeyboard ? 0 : viewport.safeAreaInsets.bottom)
                 .ignoresSafeArea(.container, edges: aboveDockedKeyboard ? [.top, .horizontal] : .all)
         }
@@ -50,7 +50,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
         .accessibilityIdentifier("hanlin-sidebar-reveal")
     }
 
-    private func surface(topInset: CGFloat, bottomInset: CGFloat) -> some View {
+    private func surface(insets: EdgeInsets, bottomInset: CGFloat) -> some View {
         GeometryReader { geometry in
             let width = max(1, geometry.size.width)
             let sidebarWidth = min(310, width * 0.78)
@@ -82,7 +82,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 }
 
                 ZStack {
-                    content(topInset)
+                    content(insets)
                         .padding(.bottom, bottomInset)
                         .environment(\.layoutDirection, contentDirection)
                         // Keep the original subtree mounted while preventing a
