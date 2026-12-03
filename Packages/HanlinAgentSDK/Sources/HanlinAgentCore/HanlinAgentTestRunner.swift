@@ -32,6 +32,7 @@ public struct HanlinAgentTestPreparedSession: Sendable {
     /// Release the admitted original owner only after its writer and receipt inspection drain.
     /// Never called for a mismatched or otherwise unadmitted Session.
     public let finish: @MainActor @Sendable () async -> Void
+    public let finishAndDrain: @MainActor @Sendable () async throws -> Void
 
     public init(session: HanlinAgentSession, store: any HanlinConversationStore,
                 configuredModel: HanlinModelReference, configurationID: String,
@@ -41,11 +42,26 @@ public struct HanlinAgentTestPreparedSession: Sendable {
                 receiveEvent: @escaping @MainActor @Sendable (HanlinAgentEvent) throws -> Void = { _ in },
                 finish: @escaping @MainActor @Sendable () async -> Void = {},
                 inspectArtifacts: @escaping @MainActor @Sendable (UUID) async throws -> [HanlinAgentTestArtifactObservation] = { _ in [] }) {
+        self.init(session: session, store: store, configuredModel: configuredModel,
+            configurationID: configurationID, evidence: evidence, fixtureMessages: fixtureMessages,
+            presentationReference: presentationReference, receiveEvent: receiveEvent,
+            finishAndDrain: finish, inspectArtifacts: inspectArtifacts)
+    }
+
+    public init(session: HanlinAgentSession, store: any HanlinConversationStore,
+                configuredModel: HanlinModelReference, configurationID: String,
+                evidence: HanlinAgentTestExecutionEvidence,
+                fixtureMessages: [HanlinAISDKMessage] = [],
+                presentationReference: String? = nil,
+                receiveEvent: @escaping @MainActor @Sendable (HanlinAgentEvent) throws -> Void = { _ in },
+                finishAndDrain: @escaping @MainActor @Sendable () async throws -> Void,
+                inspectArtifacts: @escaping @MainActor @Sendable (UUID) async throws -> [HanlinAgentTestArtifactObservation] = { _ in [] }) {
         self.session = session; self.store = store; self.configuredModel = configuredModel
         self.configurationID = configurationID; self.evidence = evidence
         self.fixtureMessages = fixtureMessages; self.inspectArtifacts = inspectArtifacts
         self.presentationReference = presentationReference; self.receiveEvent = receiveEvent
-        self.finish = finish
+        self.finishAndDrain = finishAndDrain
+        self.finish = { _ = try? await finishAndDrain() }
     }
 }
 
@@ -411,8 +427,9 @@ public final class HanlinAgentTestRunner {
         }
         // This callback only belongs to the admitted Session and runs even after caller
         // cancellation. It cannot authorize a new run or substitute a different store.
-        let cleanup = Task { @MainActor in await prepared.finish() }
-        await cleanup.value
+        let cleanup = Task { @MainActor in try await prepared.finishAndDrain() }
+        do { try await cleanup.value }
+        catch { if drainError == nil { drainError = error } }
         result.elapsedSeconds = Self.seconds(start.duration(to: clock.now))
         if let drainError {
             result.status = .failed

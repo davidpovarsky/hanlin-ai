@@ -14,6 +14,14 @@ public struct HanlinLegacyConversationExport: Sendable {
     public let migration: HanlinSharedConversationMigration
     public let attachments: [Attachment]
 
+    /// One immutable import operation per original writer generation. Generation zero keeps
+    /// the original published ID; later generations may contain newly edited source data.
+    public static func migrationID(for conversationID: UUID, generation: Int64) throws -> String {
+        guard generation >= 0 else { throw HanlinHostError.invalidArguments }
+        let original = "hanlin.swiftdata.v1." + conversationID.uuidString.lowercased()
+        return generation == 0 ? original : original + ".generation." + String(generation)
+    }
+
     /// The caller must drain and fence the original writer before importing,
     /// then switch that host to the shared writer only after verified readback.
     /// This method never deletes or mutates the original SwiftData source.
@@ -73,9 +81,22 @@ public extension HanlinApplicationContext {
         maximumMessages: Int = 10_000,
         maximumInlineBytes: Int = 64 * 1024 * 1024
     ) async throws -> HanlinLegacyConversationExport {
+        try await exportSharedConversation(conversationID,
+            migrationID: HanlinLegacyConversationExport.migrationID(for: conversationID, generation: 0),
+            maximumMessages: maximumMessages, maximumInlineBytes: maximumInlineBytes)
+    }
+
+    /// Supply the prepared operation ID again when re-exporting a restored source for
+    /// rollback verification. Only the operation ID changes, never conversation provenance.
+    func exportSharedConversation(
+        _ conversationID: UUID,
+        migrationID: String,
+        maximumMessages: Int = 10_000,
+        maximumInlineBytes: Int = 64 * 1024 * 1024
+    ) async throws -> HanlinLegacyConversationExport {
         let original = try record(conversationID)
         let namespace = try configuration.namespace(conversationID: conversationID, temporary: false)
-        return try await HanlinLegacyConversationExporter.export(original, namespace: namespace,
+        return try await HanlinLegacyConversationExporter.export(original, namespace: namespace, migrationID: migrationID,
             maximumMessages: maximumMessages, maximumInlineBytes: maximumInlineBytes)
     }
 }
@@ -83,7 +104,7 @@ public extension HanlinApplicationContext {
 @MainActor
 enum HanlinLegacyConversationExporter {
     static func export(_ original: ChatRecords, namespace: HanlinConversationNamespace,
-                       maximumMessages: Int = 10_000,
+                       migrationID: String? = nil, maximumMessages: Int = 10_000,
                        maximumInlineBytes: Int = 64 * 1024 * 1024) async throws -> HanlinLegacyConversationExport {
         guard (1...100_000).contains(maximumMessages), maximumInlineBytes > 0,
               maximumInlineBytes <= 256 * 1024 * 1024 else {
@@ -92,6 +113,8 @@ enum HanlinLegacyConversationExporter {
         guard let conversationID = original.id, let sourceContext = original.modelContext,
               !sourceContext.hasChanges, !original.isDeleted,
               namespace.space == conversationID.uuidString else { throw HanlinHostError.invalidContext }
+        let operationID = try migrationID ?? HanlinLegacyConversationExport.migrationID(for: conversationID, generation: 0)
+        guard !operationID.isEmpty, operationID.utf8.count <= 256 else { throw HanlinHostError.invalidArguments }
         let originalMessages = original.messages ?? []
         guard originalMessages.count <= maximumMessages else { throw HanlinHostError.storageLimitExceeded }
         let rows = originalMessages.sorted {
@@ -131,7 +154,7 @@ enum HanlinLegacyConversationExporter {
             agentChildStorageGeneration: original.agentChildStorageGeneration)
         let task = Task.detached(priority: .utility) {
             try HanlinLegacyExportBuilder.build(metadata: metadata, messages: messages,
-                namespace: namespace, maximumInlineBytes: maximumInlineBytes)
+                namespace: namespace, migrationID: operationID, maximumInlineBytes: maximumInlineBytes)
         }
         return try await withTaskCancellationHandler {
             try await task.value
@@ -224,7 +247,7 @@ private struct HanlinLegacyMessageEnvelope: Encodable {
 private enum HanlinLegacyExportBuilder {
     static func build(metadata: HanlinLegacyConversationMetadata,
                       messages: [HanlinLegacyMessageSource],
-                      namespace: HanlinConversationNamespace,
+                      namespace: HanlinConversationNamespace, migrationID: String,
                       maximumInlineBytes: Int) throws -> HanlinLegacyConversationExport {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
@@ -297,7 +320,7 @@ private enum HanlinLegacyExportBuilder {
             metadata: metadataBytes, messages: output))
         let fingerprint = HanlinLegacyConversationExport.sha256(stableSource)
         let migration = HanlinSharedConversationMigration(
-            migrationID: "hanlin.swiftdata.v1." + metadata.id.uuidString.lowercased(),
+            migrationID: migrationID,
             sourceFingerprint: fingerprint, conversationID: metadata.id, origin: namespace,
             title: metadata.title, createdAt: messages.first?.snapshot.timestamp ?? metadata.lastEdited,
             updatedAt: max(metadata.lastEdited, messages.last?.snapshot.timestamp ?? metadata.lastEdited),

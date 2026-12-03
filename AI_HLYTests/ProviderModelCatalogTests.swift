@@ -137,13 +137,16 @@ extension ProviderModelCatalogTests {
     func originalLocalOutputProjectionKeepsReasoningPrefixAndStopRules() {
         var reasoning = HanlinLocalOutputProjection(supportsReasoning: true)
         var text = "", thought = ""
-        #expect(reasoning.consume("<think>reason", onText: { text += $0 }, onReasoning: { thought += $0 }))
-        #expect(reasoning.consume("</think>Answer", onText: { text += $0 }, onReasoning: { thought += $0 }))
+        let consumedReasoning = reasoning.consume("<think>reason", onText: { text += $0 }, onReasoning: { thought += $0 })
+        #expect(consumedReasoning)
+        let consumedAnswer = reasoning.consume("</think>Answer", onText: { text += $0 }, onReasoning: { thought += $0 })
+        #expect(consumedAnswer)
         #expect(text == "Answer" && thought == "<think>reason</think>Answer")
         var plain = HanlinLocalOutputProjection(supportsReasoning: false)
         var projected = ""
         for chunk in ["<prefix", "/>", "שלום", " world"] {
-            #expect(plain.consume(chunk, onText: { projected += $0 }, onReasoning: { _ in Issue.record("Unexpected reasoning") }))
+            let consumedChunk = plain.consume(chunk, onText: { projected += $0 }, onReasoning: { _ in Issue.record("Unexpected reasoning") })
+            #expect(consumedChunk)
         }
         #expect(projected == "שלום world")
         let keepGoing = plain.consume("im_end", onText: { projected += $0 }, onReasoning: { _ in })

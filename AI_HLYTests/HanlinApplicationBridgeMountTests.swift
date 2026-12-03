@@ -14,7 +14,7 @@ struct HanlinApplicationBridgeMountTests {
     @Test func existingSceneInitializersRemainExactCallables() {
         let original: @MainActor (HanlinApplicationContext) -> HanlinApplicationScene =
             HanlinApplicationScene.init(context:)
-        let shared: @MainActor (HanlinApplicationContext, HanlinSharedHistoryInstallationFactory)
+        let shared: @MainActor (HanlinApplicationContext, @escaping HanlinSharedHistoryInstallationFactory)
             -> HanlinApplicationScene = HanlinApplicationScene.init(context:sharedConversations:)
         let configured: @MainActor (HanlinApplicationContext, HanlinApplicationBridgeConfiguration)
             -> HanlinApplicationScene = HanlinApplicationScene.init(context:externalBridge:)
