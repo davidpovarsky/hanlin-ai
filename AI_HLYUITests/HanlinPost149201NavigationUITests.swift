@@ -234,30 +234,53 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         control.tap()
     }
 
-    private func resizeOSWindow(to corner: CGPoint, compact: Bool, name: String) {
+    private func prepareWideWindow(_ name: String) -> CGRect {
+        // iPadOS preserves the previous size across languages and failed runs.
+        // Use the physical display in points, never a simulated container width.
+        let display = UIScreen.main.bounds
+        if app.windows.firstMatch.frame.width < display.width - 3 {
+            resizeOSWindow(to: CGPoint(x: display.maxX, y: display.maxY),
+                           compact: false, name: name, minimumWidth: display.width - 3)
+        }
+        return app.windows.firstMatch.frame
+    }
+
+    private func resizeOSWindow(to corner: CGPoint, compact: Bool, name: String,
+                                minimumWidth: CGFloat = 700) {
         let window = app.windows.firstMatch
-        let frame = window.frame
         attachWindowState(name + "-before-corner-drag")
-        XCTAssertGreaterThan(frame.width, 100)
-        XCTAssertGreaterThan(frame.height, 100)
-        let origin = window.coordinate(withNormalizedOffset: .zero)
-        let start = origin.withOffset(CGVector(dx: frame.width - 6, dy: frame.height - 6))
-        let end = origin.withOffset(CGVector(
-            dx: corner.x - frame.minX - 6, dy: corner.y - frame.minY - 6))
-        let geometry = XCTAttachment(string:
-            "Original window: \(frame)\nRequested physical corner: \(corner)\n"
-            + "Gesture begins 6 points inside the measured bottom-right corner.")
-        geometry.name = name + "-physical-drag-geometry"
-        geometry.lifetime = .keepAlways
-        add(geometry)
-        start.press(forDuration: 0.2, thenDragTo: end)
-        let resized = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+        // After a drag iPadOS can snap and recenter the window. For example,
+        // a 375pt window at x=230 reaches only 645pt at the screen edge.
+        // Continue from the new physical handle until the requested width is real.
+        for attempt in 1...4 {
+            let frame = window.frame
+            XCTAssertGreaterThan(frame.width, 100)
+            XCTAssertGreaterThan(frame.height, 100)
+            let origin = window.coordinate(withNormalizedOffset: .zero)
+            let start = origin.withOffset(CGVector(dx: frame.width - 6, dy: frame.height - 6))
+            let end = origin.withOffset(CGVector(
+                dx: corner.x - frame.minX - 6, dy: corner.y - frame.minY - 6))
+            let geometry = XCTAttachment(string:
+                "Original window: \(frame)\nRequested physical corner: \(corner)\n"
+                + "Gesture begins 6 points inside the measured bottom-right corner.")
+            geometry.name = name + "-physical-drag-geometry-\(attempt)"
+            geometry.lifetime = .keepAlways
+            add(geometry)
+            start.press(forDuration: 0.2, thenDragTo: end)
+            let moved = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                let width = window.frame.width
+                return width > 0 && (compact ? width < 700 : width > frame.width + 1)
+            }, object: nil)
+            let result = XCTWaiter.wait(for: [moved], timeout: 15)
             let width = window.frame.width
-            return width > 0 && (compact ? width < 700 : width >= 700)
-        }, object: nil)
-        let result = XCTWaiter.wait(for: [resized], timeout: 15)
-        attachWindowState(name + "-after-corner-drag")
-        XCTAssertEqual(result, .completed, "The OS must resize the actual app window")
+            if width > 0 && (compact ? width < 700 : width >= max(700, minimumWidth)) {
+                attachWindowState(name + "-after-corner-drag")
+                return
+            }
+            attachWindowState(name + "-intermediate-\(attempt)")
+            if result != .completed { break }
+        }
+        XCTFail("The OS must resize the actual app window. Measured \(window.frame)")
     }
 
     private func exerciseDestinations(hebrew: Bool, temporary: Bool = false) {
@@ -340,7 +363,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         settings.terminate()
 
         launch(hebrew: true)
-        let originalFrame = app.windows.firstMatch.frame
+        let originalFrame = prepareWideWindow("ipad-hebrew-initial-wide")
         XCTAssertGreaterThanOrEqual(originalFrame.width, 700)
         let reveal = app.descendants(matching: .any)["hanlin-sidebar-reveal"].firstMatch
         XCTAssertFalse(reveal.exists, "The initial wide iPad must use native split navigation")
@@ -399,7 +422,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         settings.terminate()
 
         launch(hebrew: false)
-        let originalFrame = app.windows.firstMatch.frame
+        let originalFrame = prepareWideWindow("ipad-english-initial-wide")
         XCTAssertGreaterThanOrEqual(originalFrame.width, 700)
         let reveal = app.descendants(matching: .any)["hanlin-sidebar-reveal"].firstMatch
         XCTAssertFalse(reveal.exists, "The initial wide iPad must use native split navigation")
