@@ -535,11 +535,11 @@ private final class PublicationMountedDocument {
     let host: UIHostingController<PublicationDocumentRoot>
 
     init(fixture: PresentationFixture, runID: UUID, selectionEnabled: Bool) throws {
-        let previous = try #require(UIApplication.shared.connectedScenes
+        let activeWindow = UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }
             .filter { $0.activationState == .foregroundActive }
-            .flatMap(\.windows).first(where: \.isKeyWindow),
-            "The original native test app must provide an active key window")
+            .flatMap(\.windows).first(where: \.isKeyWindow)
+        let previous = try #require(activeWindow, "The original native test app must provide an active key window")
         let scene = try #require(previous.windowScene)
         previousWindow = previous
         host = UIHostingController(rootView: PublicationDocumentRoot(
