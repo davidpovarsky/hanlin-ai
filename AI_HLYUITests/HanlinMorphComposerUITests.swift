@@ -72,21 +72,30 @@ final class HanlinMorphComposerUITests: XCTestCase {
         XCTAssertTrue(model.waitForExistence(timeout: 5))
         let originalLabel = model.label
         XCTAssertFalse(originalLabel.isEmpty)
-        model.tap()
         let picker = app.descendants(matching: .any)["hanlin-model-picker-popover"].firstMatch
-        XCTAssertTrue(picker.waitForExistence(timeout: 10))
-        // The native popover exposes its dismissal region while its source
-        // button is absent from AX. Cancel outside the current picker bounds.
-        let dismissal = app.otherElements["PopoverDismissRegion"].firstMatch
-        XCTAssertTrue(dismissal.exists)
-        let point = CGPoint(x: dismissal.frame.maxX - 12, y: picker.frame.midY)
-        XCTAssertFalse(picker.frame.contains(point))
-        dismissal.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(
-            dx: point.x - dismissal.frame.minX, dy: point.y - dismissal.frame.minY
-        )).tap()
-        XCTAssertTrue(picker.waitForNonExistence(timeout: 5))
-        XCTAssertEqual(model.label, originalLabel)
-        XCTAssertEqual(input.value as? String, draft)
+        // Repeat the same edge tap across two native presentations. A stale
+        // dismissal handler must neither reopen the picker nor close its successor.
+        for cycle in 0..<2 {
+            model.tap()
+            XCTAssertTrue(picker.waitForExistence(timeout: 10))
+            // The native popover exposes its dismissal region while its source
+            // button is absent from AX. Cancel outside the current picker bounds.
+            let dismissal = app.otherElements["PopoverDismissRegion"].firstMatch
+            XCTAssertTrue(dismissal.exists)
+            let point = CGPoint(x: dismissal.frame.maxX - 12, y: picker.frame.midY)
+            XCTAssertFalse(picker.frame.contains(point))
+            let evidence = XCTAttachment(screenshot: app.screenshot())
+            evidence.name = "picker-before-outside-tap-\(cycle)"
+            evidence.lifetime = .keepAlways
+            add(evidence)
+            dismissal.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(
+                dx: point.x - dismissal.frame.minX, dy: point.y - dismissal.frame.minY
+            )).tap()
+            XCTAssertTrue(picker.waitForNonExistence(timeout: 5))
+            XCTAssertEqual(model.label, originalLabel)
+            XCTAssertEqual(input.value as? String, draft)
+            XCTAssertTrue(model.isHittable)
+        }
 
         // The native morph removes the source from accessibility while open.
         // Tap its original screen position and verify it does not reopen.
