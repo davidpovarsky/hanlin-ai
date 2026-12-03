@@ -114,6 +114,14 @@ running. These instructions record expectations. Every result starts unverified.
    citations open their sources, rich content renders and internal tool instructions
    stay out of normal transcript previews (photos 1, 7). Catalog refresh, replay
    and intercepted publication are separate checks.
+   Run testLiveSwitchProviderKeepsConversation with the two isolated accounts.
+   Record which provider is local. Verify both completed records in the same
+   store, the first random code recalled without resending it in the second
+   prompt, and disappearance of Stop. For testLiveSkillCalculationReply inspect
+   both load_skill and quick_calculate receipts. Preserve stream and final frames
+   separately. Check finalized quotation links after the response has ended.
+   If dispatch stalls, capture the last preparation stage, process sample and
+   persisted run before retrying. A pending answer or a correct number alone fails.
 2. **Model picker.** Refresh the expanded OpenRouter catalog including pricing
    overrides. Select, tap outside, toggle again and use explicit close. Repeat with
    search, keyboard and resize. Only selection changes the model. Verify persistence,
@@ -133,7 +141,17 @@ running. These instructions record expectations. Every result starts unverified.
    points of the actual editor visible beside the drawer. Record measured frames.
    Each tap must only close history. Verify the unchanged draft, subsequent
    editing and the keyboard-to-dock spacing. Neither case substitutes for the other.
+   Include the contiguous system prediction row in keyboard bounds when present.
+   Verify the launcher stays a button-sized target after dismissing the keyboard.
+   Check the same point opens the palette with the drawer closed. From the full
+   library, open a chat and physically exercise History and Back after animation.
 4. **Composer and forms (1, 2, 9, 10).** Type and scroll with the keyboard visible.
+   Enter a draft to reveal Expand. Measure the original editor growing inline,
+   type into it, collapse using the same control and verify the edited draft
+   and attachment. Remove obsolete expectations for a separate editor sheet.
+   Repeat in a compact window, at large text sizes and in a wide workspace.
+   In the map form replace the selected radius, confirm and reopen. Compare the
+   exact radius and coordinates with the saved values and inspect field clipping.
    Exercise short and long forms for tools, Skills, MCP, Apple native and MiniApps.
    One animated bubble fits available space, scrolls long content and keeps compact
    confirmation or autosave reachable. Reject technical descriptions, clipped
@@ -155,10 +173,16 @@ running. These instructions record expectations. Every result starts unverified.
    fails, including after upgrade. Moving the link to Settings also fails. Verify
    both languages and client MCP access. Exercise an embedded SDK host separately,
    including Bridge availability, MCP Gateway, OAuth and allowed/denied operations.
+   In a disposable store run testUI08ConversationalMCPLifecycleAndSecondTurnReuse.
+   Confirm installation, discover the new tool within the same turn, verify its
+   own consent, and check both actual echo results without reinstalling. Check
+   deselection, uninstall, unrelated dormant selections and restricted profiles.
 7. **Artifacts.** Verify empty state and a mixed library of actual files, documents,
    images, code and media. Open, preview, export, share, change version and reopen.
    Compare bytes/content, permissions and retained versions. Check run history
    separately. Reject chat rows, UUIDs and technical run entries as library items.
+   On iPad scroll the native detail list below the preview. Execute Export and
+   inspect the completed file receipt and its contents in each language.
 8. **Unified icons.** For each tool, Skill, agent, MCP and MiniApp editor, change,
    reopen and reset appearance. Exercise independently colored and multicolor
    symbols, optional background, Files, Photos, HTTPS, app resources and package
@@ -173,6 +197,9 @@ running. These instructions record expectations. Every result starts unverified.
    images and unsupported URLs. Require responsive scrolling, a local fallback
    and no stale row image. Compare identity, schemas, consent and execution before
    and after visual edits, including old chats with no artwork metadata.
+   Compare editor swatches against the saved card. For legacy SDK asset names
+   check SDK artwork first and host artwork when absent. An explicitly scoped
+   external package must stay isolated even when another bundle has the same name.
 9. **In-place upgrade.** Use an owned disposable installation of 149202 with
    representative chats, drafts, selected model, preferences, user templates,
    attachments, artifacts, versions and permissions. Record a privacy-safe inventory.
