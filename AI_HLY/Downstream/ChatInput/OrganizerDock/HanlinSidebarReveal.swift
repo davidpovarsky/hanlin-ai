@@ -8,13 +8,15 @@ import UIKit
 struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
     @Binding var isPresented: Bool
     let reservesBackGesture: Bool
+    let aboveDockedKeyboard: Bool
     let sidebar: Sidebar
     let content: Content
 
-    init(isPresented: Binding<Bool>, reservesBackGesture: Bool,
+    init(isPresented: Binding<Bool>, reservesBackGesture: Bool, aboveDockedKeyboard: Bool = false,
          @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder content: () -> Content) {
         _isPresented = isPresented
         self.reservesBackGesture = reservesBackGesture
+        self.aboveDockedKeyboard = aboveDockedKeyboard
         self.sidebar = sidebar()
         self.content = content()
     }
@@ -33,8 +35,12 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
         // The foreground composer is a sibling of the navigation controller
         // and cannot rely on that controller to protect its bottom controls.
         GeometryReader { viewport in
-            surface(bottomInset: viewport.safeAreaInsets.bottom)
-                .ignoresSafeArea(.container)
+            // The workspace has already removed the docked keyboard overlap.
+            // Its lower edge is then above both keyboard and home indicator.
+            // Reapplying the reported bottom inset can collapse the navigation
+            // hit region to a few points while the editor has focus.
+            surface(bottomInset: aboveDockedKeyboard ? 0 : viewport.safeAreaInsets.bottom)
+                .ignoresSafeArea(.container, edges: aboveDockedKeyboard ? [.top, .horizontal] : .all)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-sidebar-reveal")
