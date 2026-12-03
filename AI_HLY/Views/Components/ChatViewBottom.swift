@@ -326,6 +326,8 @@ struct ChatViewBottom: View {
     var capabilityDraft: HanlinComposerDraft? = nil
     var composerCapabilities: [HanlinComposerCapabilityDescriptor] = []
 
+    @Environment(\.hanlinHostSurface) private var hostSurface
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.hanlinCapabilityCustomPanelProvider) private var capabilityCustomPanels
@@ -866,7 +868,9 @@ struct ChatViewBottom: View {
             naturalEditorHeight: compactEditorHeight,
             toolbarHeight: measuredMorphToolbarHeight,
             isPanelExpanded: morphExpanded.wrappedValue,
-            isEditorExpanded: inputExpanded
+            isEditorExpanded: inputExpanded,
+            minimumLineHeight: NativeMultilineTextEditor.minimumLineHeight(
+                surface: hostSurface, dynamicTypeSize: dynamicTypeSize)
         )
     }
 
@@ -906,6 +910,7 @@ struct ChatViewBottom: View {
                 availableHeight: availableHeight,
                 accessoryHeight: layout.hostOverhead,
                 inputHeight: layout.inputHeight,
+                inputSpacingScale: layout.inputSpacingScale,
                 title: { page in
                     switch page {
                     case nil: return String(localized: "Action Center", bundle: HanlinLocalization.bundle)
@@ -1501,7 +1506,7 @@ struct ChatViewBottom: View {
         let editorMinimum = inputExpanded ? layout.editorHeight : HanlinMorphStyle.editorMinimumHeight
         let editorMaximum = inputExpanded ? layout.editorHeight : layout.editorMaximumHeight
         let showsExpansionControl = !message.isEmpty
-        return VStack(spacing: HanlinMorphStyle.inputControlsSpacing) {
+        return VStack(spacing: HanlinMorphStyle.inputControlsSpacing * layout.inputSpacingScale) {
             NativeMultilineTextEditor(
                 text: $message,
                 textHeight: $textEditorHeight,
@@ -1552,7 +1557,7 @@ struct ChatViewBottom: View {
             // The corner button never intercepts the native selection/caret area.
             .padding(.trailing, showsExpansionControl ? HanlinMorphStyle.inputControlHitSize : 0)
             .padding(.horizontal, 11)
-            .padding(.top, HanlinMorphStyle.inputTopInset)
+            .padding(.top, HanlinMorphStyle.inputTopInset * layout.inputSpacingScale)
             .overlay(alignment: .topTrailing) {
                 if showsExpansionControl {
                     composerExpandEditorControl
@@ -1580,7 +1585,7 @@ struct ChatViewBottom: View {
                 debounceWorkItem = work
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: work)
             }
-            composerInputControls
+            composerInputControls(spacingScale: layout.inputSpacingScale)
         }
         .frame(minHeight: HanlinMorphStyle.launcherSize)
         .accessibilityElement(children: .contain)
@@ -1592,7 +1597,7 @@ struct ChatViewBottom: View {
     // compresses first; no width, font or keyboard change creates another row.
     private var composerActionSize: CGFloat { HanlinMorphStyle.sendButtonSize }
 
-    private var composerInputControls: some View {
+    private func composerInputControls(spacingScale: CGFloat) -> some View {
         HStack(spacing: HanlinMorphStyle.inputControlsSpacing) {
             composerModelControl
                 .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
@@ -1608,7 +1613,7 @@ struct ChatViewBottom: View {
         .frame(minWidth: 0, maxWidth: .infinity)
         .frame(height: HanlinMorphStyle.inputControlHitSize)
         .padding(.horizontal, HanlinMorphStyle.inputControlsInset)
-        .padding(.bottom, HanlinMorphStyle.inputControlsInset)
+        .padding(.bottom, HanlinMorphStyle.inputControlsInset * spacingScale)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-composer-quick-bar")
         .accessibilityHidden(isWorkspaceObscured)

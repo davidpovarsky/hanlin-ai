@@ -170,6 +170,17 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         fittingHeight > maxHeight
     }
 
+    private static let editorInsets = UIEdgeInsets(top: 8, left: 4, bottom: 8, right: 4)
+
+    @MainActor private static func editorFont(surface: HanlinHostSurface, dynamicTypeSize: DynamicTypeSize) -> UIFont {
+        surface.uiFont(for: .composer, dynamicTypeSize: dynamicTypeSize) ?? HanlinTypography.uiFont(.body)
+    }
+
+    @MainActor public static func minimumLineHeight(surface: HanlinHostSurface, dynamicTypeSize: DynamicTypeSize) -> CGFloat {
+        let font = editorFont(surface: surface, dynamicTypeSize: dynamicTypeSize)
+        return ceil(font.lineHeight + editorInsets.top + editorInsets.bottom)
+    }
+
     public static func automaticHeightBounds(for textView: UITextView, isEmpty: Bool, availableHeight: CGFloat) -> (min: CGFloat, max: CGFloat) {
         let font = textView.font ?? HanlinTypography.uiFont(.body)
         let insets = textView.textContainerInset.top + textView.textContainerInset.bottom
@@ -379,14 +390,14 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
     public func makeUIView(context: Context) -> MultilineInnerTextView {
         let textView = MultilineInnerTextView()
         textView.delegate = context.coordinator
-        context.coordinator.updatePreferredFont(context.environment.hanlinHostSurface.uiFont(for: .composer,
-            dynamicTypeSize: context.environment.dynamicTypeSize) ?? HanlinTypography.uiFont(.body), in: textView)
+        context.coordinator.updatePreferredFont(Self.editorFont(surface: context.environment.hanlinHostSurface,
+            dynamicTypeSize: context.environment.dynamicTypeSize), in: textView)
         textView.onCompositionEnded = { [weak coordinator = context.coordinator] view in
             coordinator?.compositionEnded(in: view)
         }
         textView.adjustsFontForContentSizeCategory = true
         textView.backgroundColor = .clear
-        textView.textContainerInset = UIEdgeInsets(top: 8, left: 4, bottom: 8, right: 4)
+        textView.textContainerInset = Self.editorInsets
         textView.textContainer.lineFragmentPadding = 0
         textView.tintColor = UIColor.tintColor
         textView.isScrollEnabled = false
@@ -423,8 +434,8 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
 
         // Remember the latest font even while an IME owns marked text. A real
         // composition end applies it even when cancellation makes no Binding write.
-        context.coordinator.updatePreferredFont(context.environment.hanlinHostSurface.uiFont(for: .composer,
-            dynamicTypeSize: context.environment.dynamicTypeSize) ?? HanlinTypography.uiFont(.body), in: uiView)
+        context.coordinator.updatePreferredFont(Self.editorFont(surface: context.environment.hanlinHostSurface,
+            dynamicTypeSize: context.environment.dynamicTypeSize), in: uiView)
 
         guard uiView.markedTextRange == nil else { return }
 

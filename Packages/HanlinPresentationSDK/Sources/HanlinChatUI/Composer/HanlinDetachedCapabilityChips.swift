@@ -89,7 +89,15 @@ public struct HanlinDetachedCapabilityChips: View {
                             Image(systemName: capability.symbol)
                                 .font(HanlinTypography.fixed(size: 13, weight: .medium))
                             if !compact {
-                                Text(capability.title).font(HanlinTypography.caption2.weight(.medium)).lineLimit(1)
+                                // Keep the original compact icon and accessible label
+                                // when a full-size title cannot fit the capsule.
+                                ViewThatFits(in: .vertical) {
+                                    Text(capability.title)
+                                        .font(HanlinTypography.caption2.weight(.medium))
+                                        .lineLimit(1)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    Color.clear.frame(width: 0, height: 0)
+                                }
                             }
                         }
                         .foregroundStyle(blue)
