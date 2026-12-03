@@ -14,7 +14,7 @@ struct AgentSkillsExposureTests {
     func managedMCPSelectionRefresh() throws {
         let chat = UUID(), installed = UUID(), unrelated = UUID()
         let session = AssistantCapabilitySession(chatID: chat.uuidString)
-        let initial = AssistantToolRequestScope(chatID: chat, mcpServerIDs: [], mcpGloballyEnabled: false)
+        let initial = AssistantToolRequestScope(chatID: chat, mcpServerIDs: [unrelated], mcpGloballyEnabled: false)
         session.boundToolScope = initial
         var live = AssistantToolRequestScope(chatID: chat, mcpServerIDs: [installed, unrelated], mcpGloballyEnabled: true)
         session.reconcileManagedMCPSelection(installed, from: live)

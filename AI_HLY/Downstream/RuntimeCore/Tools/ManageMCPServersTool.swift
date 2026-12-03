@@ -582,6 +582,7 @@ struct ManageMCPServersTool: NativeTool {
                         provider: provider,
                         chatUUID: chatUUID,
                         temporary: isTemporary,
+                        changedSelection: target.id,
                         allowAutoStart: false
                     )
                 }
