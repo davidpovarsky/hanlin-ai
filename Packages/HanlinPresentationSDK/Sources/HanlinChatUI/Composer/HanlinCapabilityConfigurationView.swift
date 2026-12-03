@@ -203,7 +203,7 @@ private struct HanlinCapabilityFieldView: View {
                         .accessibilityIdentifier("hanlin-capability-input-\(field.key)")
                 }
             case .toggle:
-                Toggle(field.composerLabel, isOn: Binding(
+                switchRow(field.composerLabel, isOn: Binding(
                     get: { if case let .bool(flag)? = value { flag } else { false } },
                     set: { setValue(.bool($0)) }))
             case .number:
@@ -248,7 +248,7 @@ private struct HanlinCapabilityFieldView: View {
     }
 
     private func selectionToggle(_ option: HanlinComposerOption) -> some View {
-        Toggle(option.title, isOn: Binding(
+        switchRow(option.title, isOn: Binding(
             get: {
                 guard case let .array(items)? = value else { return false }
                 return items.contains(.string(option.id))
@@ -261,10 +261,30 @@ private struct HanlinCapabilityFieldView: View {
                 setValue(.array(items))
             }
         ))
-        .toggleStyle(.switch)
-        .frame(minHeight: 44)
-        .contentShape(Rectangle())
         .accessibilityIdentifier("hanlin-capability-option-\(field.key)-\(option.id)")
+    }
+
+    // On iPad the native switch exposes the full row to accessibility, but
+    // taps between its title and thumb can miss both. Keep the two touch
+    // targets disjoint and expose a single native switch to VoiceOver.
+    private func switchRow(_ title: String, isOn: Binding<Bool>) -> some View {
+        HStack(spacing: 0) {
+            Button {
+                isOn.wrappedValue.toggle()
+            } label: {
+                Text(title)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            Toggle(title, isOn: isOn)
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .fixedSize()
+        }
+        .accessibilityRepresentation {
+            Toggle(title, isOn: isOn).toggleStyle(.switch)
+        }
     }
 }
 
