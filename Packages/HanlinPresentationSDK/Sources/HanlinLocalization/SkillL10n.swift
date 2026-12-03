@@ -12,6 +12,7 @@ public enum SkillL10n {
         "Suggested installation": "建议安装",
         "Installer suggestions do not install anything automatically. Use a package manager available for the selected runtime.": "安装建议不会自动安装任何内容。请使用所选运行时可用的包管理器。",
         "Skill Center": "技能中心",
+        "Model instructions": "模型指令",
         "Skills": "技能",
         "All": "全部",
         "Custom": "自定义",
@@ -71,6 +72,7 @@ public enum SkillL10n {
     ]
 
     private static let heTranslations: [String: String] = [
+        "Model instructions": "הנחיות למודל",
         "Skills": "מיומנויות",
         "All": "הכול",
         "Custom": "מותאמות אישית",

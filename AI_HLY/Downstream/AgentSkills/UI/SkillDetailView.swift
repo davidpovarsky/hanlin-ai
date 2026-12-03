@@ -17,6 +17,7 @@ struct SkillDetailView: View {
     @State private var isCustomOrImported: Bool = false
     @State private var resources: [SkillResourceFile] = []
 
+    @State private var showsModelInstructions = false
     @State private var showEditor: Bool = false
     @State private var showDeleteConfirm: Bool = false
     @State private var resourceToDelete: String? = nil
@@ -38,9 +39,26 @@ struct SkillDetailView: View {
             headerSection
             statusSection
             SkillExecutionPlanSection(skillID: skillID, resources: resources)
-            summarySection
-            instructionsSection
+            if isCustomOrImported || isOverride {
+                summarySection
+                instructionsSection
+            }
             preferredToolsSection
+            if !isCustomOrImported && !isOverride {
+                Section {
+                    DisclosureGroup(isExpanded: $showsModelInstructions) {
+                        if showsModelInstructions {
+                            Text(descriptor?.summary.preferredValue() ?? "")
+                                .font(HanlinTypography.subheadline)
+                                .accessibilityIdentifier("hanlin-skill-detail-description")
+                            instructionBody
+                        }
+                    } label: {
+                        Text(SkillL10n.string("Model instructions"))
+                    }
+                    .accessibilityIdentifier("hanlin-skill-model-instructions")
+                }
+            }
             resourcesSection
             sourceMetadataSection
             actionsSection
@@ -165,16 +183,20 @@ struct SkillDetailView: View {
 
     private var instructionsSection: some View {
         Section(header: Text(SkillL10n.string("Instructions"))) {
-            if instructionsText.isEmpty {
-                Text("No instructions provided.", bundle: HanlinLocalization.bundle)
-                    .font(HanlinTypography.footnote)
-                    .foregroundColor(.secondary)
-            } else {
-                Text(instructionsText)
-                    .font(HanlinTypography.footnote.monospaced())
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityIdentifier("hanlin-skill-detail-instructions")
-            }
+            instructionBody
+        }
+    }
+
+    @ViewBuilder private var instructionBody: some View {
+        if instructionsText.isEmpty {
+            Text("No instructions provided.", bundle: HanlinLocalization.bundle)
+                .font(HanlinTypography.footnote)
+                .foregroundColor(.secondary)
+        } else {
+            Text(instructionsText)
+                .font(HanlinTypography.footnote.monospaced())
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier("hanlin-skill-detail-instructions")
         }
     }
 

@@ -53,7 +53,14 @@ final class HanlinSkillCenterUITests: XCTestCase {
         let backButton = app.navigationBars.buttons.firstMatch
         XCTAssertTrue(backButton.waitForExistence(timeout: 5))
         tapElement(backButton)
+        let center = app.descendants(matching: .any)["hanlin-skill-center-list"].firstMatch
+        XCTAssertTrue(center.waitForExistence(timeout: 10))
+        for _ in 0..<8 {
+            if filterPicker.exists && filterPicker.isHittable { break }
+            center.swipeDown()
+        }
         XCTAssertTrue(filterPicker.waitForExistence(timeout: 10))
+        XCTAssertTrue(filterPicker.isHittable)
     }
 
     private func replaceText(in element: XCUIElement, with newText: String) {
@@ -799,6 +806,10 @@ final class HanlinSkillCenterUITests: XCTestCase {
         XCTAssertEqual(status.value as? String, "DISABLED",
                        "Inspection must not confer readiness or start an engine.")
 
+        let disclosure = app.descendants(matching: .any)["hanlin-skill-model-instructions"].firstMatch
+        revealInSkillList(disclosure, identifier: "hanlin-skill-detail-list")
+        XCTAssertFalse(app.staticTexts["hanlin-skill-detail-instructions"].firstMatch.exists)
+        tapElement(disclosure)
         let description = app.staticTexts["hanlin-skill-detail-description"].firstMatch
         revealInSkillList(description, identifier: "hanlin-skill-detail-list")
         XCTAssertEqual(description.label,
