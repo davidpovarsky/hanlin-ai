@@ -36,6 +36,36 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         }
     }
 
+    // Pair this UI result with the persisted run for the printed isolated store.
+    // A correct number alone does not establish skill or tool execution.
+    func testLiveSkillCalculationReply() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_LIVE_PROVIDER_CASE"] == "1",
+                          "Needs an isolated live account")
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        let store = UUID().uuidString
+        print("HANLIN_LIVE_CALC_STORE=" + store)
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        let local = ProcessInfo.processInfo.environment["HANLIN_LIVE_LOCAL_CASE"] == "1"
+        app.launchEnvironment[local ? "HANLIN_LIVE_LOCAL_ACCEPTANCE" : "HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = store
+        app.launch()
+        openChat(in: app)
+        let n = Int.random(in: 101...499)
+        sendPrompt("Use load_skill with skill_id code, then call quick_calculate with expression "
+            + String(n) + "*673. Use tool_search if necessary. Do not run scripts. "
+            + "After receiving the tool result reply with CALC followed immediately by the digits without separators.", in: app)
+        let expected = "CALC" + String(n * 673)
+        let reply = app.descendants(matching: .any).matching(
+            NSPredicate(format: "label CONTAINS %@", expected)).firstMatch
+        XCTAssertTrue(reply.waitForExistence(timeout: 180))
+        XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 30))
+        XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].firstMatch.label, "0")
+        attachScreenshot("live-skill-calculation", in: app)
+    }
+
     func testLiveGeminiPythonConsentAndColdReopen() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_LIVE_PROVIDER_CASE"] == "1",
             "Live provider acceptance requires its explicitly staged, owner-authorized account; ordinary fixture suites do not provide credentials")
