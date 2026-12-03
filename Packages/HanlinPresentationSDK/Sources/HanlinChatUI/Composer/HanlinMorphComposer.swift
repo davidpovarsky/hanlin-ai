@@ -222,28 +222,36 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                         ))
                 }
                 HStack(alignment: .bottom, spacing: HanlinMorphStyle.launcherInputSpacing) {
-                    Button {
-                        let opening = !isExpanded
-                        withAnimation(reduceMotion ? nil : .spring(response: 0.48, dampingFraction: 0.79)) {
-                            isExpanded.toggle()
-                            if !isExpanded { activePage = nil; swipeOffset = 0 }
-                        }
-                        if opening { onOpen() }
-                    } label: {
+                    Button(action: toggleLauncher) {
                         Image(systemName: "plus")
                             .font(HanlinTypography.fixed(size: 21, weight: .semibold))
                             .rotationEffect(.degrees(isExpanded ? 45 : 0))
                             .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
                             .contentShape(Circle())
-                            .accessibilityIdentifier("composer-plus")
                     }
                     .buttonStyle(.plain)
-                    .disabled(!isEnabled)
                     .glassEffect(.regular.interactive(), in: Circle())
                     .glassEffectID("composer-launcher", in: glassNamespace)
                     .overlay { Circle().strokeBorder(blue.opacity(0.30), lineWidth: 0.8).allowsHitTesting(false) }
-                    .accessibilityLabel(isExpanded ? String(localized: "Close action center", bundle: HanlinLocalization.bundle) : String(localized: "Open action center", bundle: HanlinLocalization.bundle))
-                    .accessibilityIdentifier("hanlin-composer-general-menu")
+                    // After a keyboard/drawer transition, the merged glass
+                    // can expose the entire composer as the launcher's frame.
+                    // Scope VoiceOver to this circle and the same button action.
+                    .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
+                    .accessibilityRepresentation {
+                        Button(action: toggleLauncher) {
+                            // AX measures the rendered label, so a padded SF
+                            // Symbol exposes just its glyph. This nonvisual
+                            // representation fills the actual circular target.
+                            Circle().fill(.primary)
+                                .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(isExpanded
+                            ? String(localized: "Close action center", bundle: HanlinLocalization.bundle)
+                            : String(localized: "Open action center", bundle: HanlinLocalization.bundle))
+                        .accessibilityIdentifier("hanlin-composer-general-menu")
+                    }
+                    .disabled(!isEnabled)
 
                     // The host supplies the actual editor and send/stop controls.
                     input()
@@ -272,6 +280,15 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         .padding(.horizontal, HanlinMorphStyle.horizontalInset)
         .padding(.top, HanlinMorphStyle.topInset * spacingScale)
         .padding(.bottom, HanlinMorphStyle.bottomInset * spacingScale)
+    }
+
+    private func toggleLauncher() {
+        let opening = !isExpanded
+        withAnimation(reduceMotion ? nil : .spring(response: 0.48, dampingFraction: 0.79)) {
+            isExpanded.toggle()
+            if !isExpanded { activePage = nil; swipeOffset = 0 }
+        }
+        if opening { onOpen() }
     }
 
     private var panelGlassExtension: CGFloat {

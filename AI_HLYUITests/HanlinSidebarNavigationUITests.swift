@@ -245,31 +245,98 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         // A duplicated keyboard inset previously placed the editor over the
         // navigation bar, leaving a keyboard-sized blank area below the dock.
         XCTAssertGreaterThan(editor.frame.minY, history.frame.maxY)
-        XCTAssertLessThanOrEqual(plus.frame.maxY, keyboard.frame.minY + 1)
-        XCTAssertLessThan(keyboard.frame.minY - plus.frame.maxY, plus.frame.height)
         attach("narrow-keyboard-and-history")
+        // On iOS 27, XCUI reports the keys and the system prediction strip
+        // as separate siblings. Measure the visible keyboard's top edge.
+        let focusedLauncher = plus.frame
+        XCTAssertGreaterThanOrEqual(focusedLauncher.width, 44)
+        XCTAssertEqual(focusedLauncher.width, 52, accuracy: 1)
+        XCTAssertEqual(focusedLauncher.height, focusedLauncher.width, accuracy: 1)
+        let keys = keyboard.frame
+        var top = keys.minY
+        let predictions = app.otherElements["Typing Predictions"].firstMatch
+        if predictions.exists {
+            let strip = predictions.frame
+            XCTAssertGreaterThan(strip.height, 0)
+            XCTAssertEqual(strip.maxY, keys.minY, accuracy: 1)
+            XCTAssertTrue(strip.minX <= plus.frame.midX && strip.maxX >= plus.frame.midX)
+            top = strip.minY
+            print("Keyboard predictions \(strip), keys \(keys), launcher \(plus.frame)")
+        }
+        XCTAssertLessThanOrEqual(plus.frame.maxY, top + 1)
+        XCTAssertLessThan(top - plus.frame.maxY, plus.frame.height)
         history.tap()
         assertOpen()
         XCTAssertTrue(keyboard.waitForNonExistence(timeout: 10))
+        // Opening history dismisses the keyboard. Measure this same draft's
+        // launcher in its settled keyboard-down layout before translating it.
+        // Its accessible bounds must stay on the circle after glass recomposes.
+        tap("hanlin-history-done")
+        assertClosed()
+        XCTAssertFalse(keyboard.exists)
+        XCTAssertEqual(editor.value as? String, draft)
+        waitUntilHittable(plus)
+        let closedWindow = window.frame
+        let closedLauncher = plus.frame
+        XCTAssertTrue(closedWindow.contains(closedLauncher))
+        XCTAssertEqual(closedLauncher.width, focusedLauncher.width, accuracy: 1)
+        XCTAssertEqual(closedLauncher.height, focusedLauncher.height, accuracy: 1)
+        attach("narrow-launcher-before-reveal")
+
+        history.tap()
+        assertOpen()
         XCTAssertTrue(plus.exists)
         XCTAssertFalse(plus.isEnabled)
-        let point = CGPoint(x: plus.frame.midX, y: plus.frame.midY)
-        XCTAssertTrue(window.frame.contains(point))
-        XCTAssertGreaterThan(point.x, library.frame.maxX)
+        let bounds = window.frame
+        XCTAssertEqual(bounds, closedWindow)
+        let drawer = library.frame
+        let displacement = drawer.maxX - bounds.minX
+        XCTAssertGreaterThan(displacement, 0)
+        let strip = CGRect(x: drawer.maxX, y: bounds.minY,
+                           width: bounds.maxX - drawer.maxX, height: bounds.height)
+        let projected = closedLauncher.offsetBy(dx: displacement, dy: 0)
+        let disabledLauncher = plus.frame
+        XCTAssertEqual(disabledLauncher.minX, projected.minX, accuracy: 1)
+        XCTAssertEqual(disabledLauncher.minY, projected.minY, accuracy: 1)
+        XCTAssertEqual(disabledLauncher.width, projected.width, accuracy: 1)
+        XCTAssertEqual(disabledLauncher.height, projected.height, accuracy: 1)
+        let visible = projected.intersection(strip).intersection(bounds)
+        let geometry = XCTAttachment(string:
+            "window=\(bounds) drawer=\(drawer) closedLauncher=\(closedLauncher)"
+            + " disabledAX=\(plus.frame) projected=\(projected) visible=\(visible)")
+        geometry.name = "narrow-launcher-measured-geometry"
+        geometry.lifetime = .keepAlways
+        add(geometry)
         attach("narrow-exposed-launcher")
+        guard !visible.isNull, visible.width > 4, visible.height > 4 else {
+            XCTFail("The physical strip must expose a measurable part of the launcher.")
+            return
+        }
+        let point = CGPoint(x: visible.midX, y: visible.midY)
+        XCTAssertTrue(bounds.contains(point))
+        XCTAssertGreaterThan(point.x, drawer.maxX)
+        XCTAssertTrue(projected.contains(point))
+        let localPoint = CGPoint(x: point.x - displacement, y: point.y)
+        XCTAssertTrue(closedLauncher.contains(localPoint))
         window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(
-            dx: point.x - window.frame.minX, dy: point.y - window.frame.minY
+            dx: point.x - bounds.minX, dy: point.y - bounds.minY
         )).tap()
         assertClosed()
+        waitUntilHittable(plus)
+        XCTAssertTrue(plus.frame.contains(localPoint))
         XCTAssertFalse(panel.exists)
         XCTAssertFalse(keyboard.exists)
         XCTAssertFalse(app.buttons["hanlin-chat-stop"].firstMatch.exists)
         XCTAssertTrue(app.buttons["hanlin-compact-view-all-button"].firstMatch.exists)
         XCTAssertEqual(editor.value as? String, draft)
 
-        // The same launcher must still work with the drawer closed.
-        plus.tap()
+        // Positive control at the identical physical position on the launcher,
+        // with only the measured drawer displacement removed.
+        window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(
+            dx: localPoint.x - bounds.minX, dy: localPoint.y - bounds.minY
+        )).tap()
         XCTAssertTrue(panel.waitForExistence(timeout: 10))
+        attach("narrow-launcher-positive-control")
         plus.tap()
         XCTAssertTrue(panel.waitForNonExistence(timeout: 10))
         editor.tap()

@@ -36,6 +36,52 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         }
     }
 
+    func testLiveSwitchProviderKeepsConversation() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_LIVE_SWITCH_CASE"] == "1",
+                          "Requires isolated Gemini and loopback inference")
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_LIVE_SWITCH_ACCEPTANCE"] = "1"
+        let store = UUID().uuidString
+        print("HANLIN_SWITCH_STORE=" + store)
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = store
+        app.launch()
+        openChat(in: app)
+        let picker = app.buttons["hanlin-composer-model-picker"].firstMatch
+        let identity = app.staticTexts["hanlin-phase2-chat-id"].firstMatch
+        XCTAssertTrue(identity.waitForExistence(timeout: 15))
+        let conversation = identity.label
+        XCTAssertNotNil(UUID(uuidString: conversation))
+        XCTAssertTrue(picker.label.contains("Gemini"))
+        let nonce = String(UUID().uuidString.prefix(8))
+        func verify(_ prompt: String, _ suffix: String) {
+            sendPrompt(prompt, in: app)
+            let reply = app.descendants(matching: .any).matching(
+                NSPredicate(format: "label CONTAINS %@", nonce + suffix)).firstMatch
+            XCTAssertTrue(reply.waitForExistence(timeout: 180))
+            XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 30))
+            XCTAssertEqual(identity.label, conversation)
+            XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].firstMatch.label, "0")
+            attachScreenshot("live-switch-" + suffix, in: app)
+        }
+        verify("Remember \(nonce). Without tools reply only with that code followed immediately by 73.", "73")
+        tapElement(picker)
+        let all = app.buttons["hanlin-model-picker-all-models-button"].firstMatch
+        if all.waitForExistence(timeout: 3) { tapElement(all) }
+        let option = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "hanlin-model-picker-option-", "Qwen3"
+        )).firstMatch
+        XCTAssertTrue(option.waitForExistence(timeout: 10))
+        tapElement(option)
+        XCTAssertTrue(option.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains("Qwen3"))
+        verify("Without tools repeat the original code from my first message followed immediately by 94 instead.", "94")
+    }
+
     // Pair this UI result with the persisted run for the printed isolated store.
     // A correct number alone does not establish skill or tool execution.
     func testLiveSkillCalculationReply() throws {
@@ -1076,6 +1122,14 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             NSPredicate(format: "label CONTAINS 'UI03_SEARCH_COMPLETE'")
         ).firstMatch
         XCTAssertTrue(finalAnswer.waitForExistence(timeout: 45), "UI03 search final answer did not render")
+        // The marker can arrive while the Host is still streaming. Unpunctuated
+        // quotations are projected only after the original answer is complete.
+        let stop = app.buttons["hanlin-chat-stop"].firstMatch
+        if stop.exists { attachScreenshot(screenshotPrefix + "_BeforeCompletion", in: app) }
+        XCTAssertTrue(stop.waitForNonExistence(timeout: 45),
+                      "The original response must finish before checking its final citations")
+        XCTAssertTrue(finalAnswer.exists, "Finalization must preserve the original answer")
+        attachScreenshot(screenshotPrefix + "_AfterCompletion", in: app)
 
         let searchBubbles = app.descendants(matching: .any).matching(identifier: "hanlin-search-bubble")
         XCTAssertTrue(searchBubbles.firstMatch.waitForExistence(timeout: 10), "Classic role==search bubble did not render")
@@ -1888,7 +1942,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         continueAfterFailure = false
         let app = launchAcceptanceApp(isolatedStore: true)
         let store = try XCTUnwrap(app.launchEnvironment["HANLIN_PHASE2_STORE_ID"])
-        openChat(in: app)
+        // Review permissions from the launch sidebar. This helper returns
+        // through Settings and opens the verified seeded chat before sending.
         revokeRememberedToolPermissions(in: app)
 
         // Turn 1: Install local .tgz MCP server via manage_mcp_servers and call mcp__hanlin_echo_mcp__echo_ping in the same turn
@@ -2170,8 +2225,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(composer.exists, "Closing the palette must preserve the same input")
     }
 
-    // Keep the existing test selector used by acceptance scripts. The approved
-    // Morph uses automatic native line growth and a sheet, not an input handle.
+    // The current composer grows automatically and expands its existing editor in place.
     func testDrawerHandleDragCloseOpenAndComposerResize() throws {
         let app = launchDockAcceptanceApp()
         openChat(in: app)
@@ -2180,7 +2234,6 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         let composerShell = app.descendants(matching: .any)["hanlin-composer-surface"].firstMatch
         let generalBtn = app.buttons["hanlin-composer-general-menu"].firstMatch
         let panel = app.descendants(matching: .any)["morphing-action-panel"].firstMatch
-        XCTAssertTrue(expand.waitForExistence(timeout: 10), "The native expanded editor action must remain reachable")
         XCTAssertTrue(composerShell.waitForExistence(timeout: 10))
         XCTAssertTrue(generalBtn.exists && generalBtn.isHittable)
 
@@ -2212,23 +2265,30 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertEqual(input.value as? String, draft)
         attachScreenshot("7B-05b_AutomaticComposerGrowth", in: app)
 
+        // The expand action becomes available when the draft has text.
+        XCTAssertTrue(expand.waitForExistence(timeout: 10))
+        let compactHeight = input.frame.height
         expand.tap()
-        let expandedSheet = app.descendants(matching: .any)["hanlin-expanded-editor-sheet"].firstMatch
-        XCTAssertTrue(expandedSheet.waitForExistence(timeout: 5))
-        let expandedText = expandedSheet.textViews.firstMatch
-        XCTAssertTrue(expandedText.waitForExistence(timeout: 5))
-        XCTAssertEqual(expandedText.value as? String, draft)
-        expandedText.tap()
-        let suffix = " — edited in the native sheet"
-        expandedText.typeText(suffix)
-        let editedDraft = (expandedText.value as? String) ?? ""
-        XCTAssertTrue(editedDraft.contains(suffix), "The expanded native editor must accept typing")
-        let sheetClose = app.buttons["hanlin-expanded-editor-close"].firstMatch
-        XCTAssertTrue(sheetClose.waitForExistence(timeout: 5))
-        sheetClose.tap()
-        XCTAssertTrue(expandedSheet.waitForNonExistence(timeout: 5))
-        XCTAssertEqual(input.value as? String, editedDraft,
-                       "Closing the expanded editor must preserve the same draft owner")
+        let expanded = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            input.frame.height > compactHeight + 5 && input.isHittable
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [expanded], timeout: 10), .completed)
+        XCTAssertEqual(input.value as? String, draft)
+        attachScreenshot("7B-05c_ExpandedInlineEditor", in: app)
+        let expandedHeight = input.frame.height
+        input.tap()
+        let suffix = " edited"
+        input.typeText(suffix)
+        let editedDraft = (input.value as? String) ?? ""
+        XCTAssertTrue(editedDraft.contains(suffix))
+        XCTAssertEqual(editedDraft.replacingOccurrences(of: suffix, with: ""), draft)
+        expand.tap()
+        let collapsed = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            input.frame.height < expandedHeight - 5 && input.isHittable
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [collapsed], timeout: 10), .completed)
+        XCTAssertEqual(input.value as? String, editedDraft)
+        attachScreenshot("7B-05d_CollapsedInlineEditor", in: app)
     }
 
     func testDirectToolsOneTapAndRealState() throws {

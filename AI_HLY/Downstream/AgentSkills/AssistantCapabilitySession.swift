@@ -228,6 +228,28 @@ public final class AssistantCapabilitySession {
         }
     }
 
+    /// Apply only the server changed by an approved management action. The adapter
+    /// rebuilds from this bound snapshot and reapplies message attachments. Never
+    /// import unrelated chat selections into a request or widen an agent profile.
+    func reconcileManagedMCPSelection(_ serverID: UUID, from current: AssistantToolRequestScope) {
+        guard var bound = boundToolScope,
+              let conversation = chatID.flatMap(UUID.init(uuidString:)),
+              current.chatID == conversation, bound.chatID == conversation,
+              current.isTemporaryChat == isTemporaryChat, bound.isTemporaryChat == isTemporaryChat else { return }
+        // Disabled snapshots can still contain dormant preferences. Enabling
+        // one server must never reactivate those or retain a removed selection.
+        if !bound.mcpGloballyEnabled { bound.mcpServerIDs.removeAll() }
+        bound.mcpServerIDs.formIntersection(current.mcpServerIDs)
+        if !current.mcpGloballyEnabled {
+            bound.mcpGloballyEnabled = false
+            bound.mcpServerIDs.removeAll()
+        } else if agentProfile == nil && current.mcpServerIDs.contains(serverID) {
+            bound.mcpGloballyEnabled = true
+            bound.mcpServerIDs.insert(serverID)
+        }
+        boundToolScope = bound
+    }
+
     /// Synchronize exposed MCP tool aliases (`mcp__*`) with the currently active MCP catalog.
     public func syncMCPTools(activeMCPAliases: [String]) {
         let activeSet = Set(activeMCPAliases)

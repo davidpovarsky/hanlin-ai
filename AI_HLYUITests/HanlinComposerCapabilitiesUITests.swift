@@ -78,9 +78,12 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         let suggestion = app.buttons["hanlin-capability-suggestion-" + calculatorReference].firstMatch
         XCTAssertTrue(suggestion.waitForExistence(timeout: 5),
                       "@ suggestions must follow the actual caret before an existing suffix")
+        XCTAssertTrue(suggestion.label.contains("מחשבון מהיר"), suggestion.label)
         suggestion.tap()
         expectValue(prefix + suffix, in: input)
         XCTAssertTrue(editChip(reference: calculatorReference).waitForExistence(timeout: 5))
+        let calculator = editChip(reference: calculatorReference)
+        XCTAssertTrue(calculator.label.contains("מחשבון מהיר"), calculator.label)
         // Do not tap the editor: UIKit must have retained focus and the requested
         // insertion point after replacing the selected token.
         input.typeText("כאן")
@@ -136,7 +139,12 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         let selectedLatitude = try XCTUnwrap(latitude.value as? String)
         let radius = app.textFields["hanlin-capability-input-location.radiusMeters"].firstMatch
         revealInBubble(radius)
-        replace(radius, with: "1500")
+        XCTAssertEqual(radius.value as? String, "1000")
+        // This trailing-aligned field can put its caret before the first
+        // digit when tapped in the empty center. Select the actual number
+        // with UIKit's word gesture and replace the selection in one edit.
+        radius.coordinate(withNormalizedOffset: CGVector(dx: 0.88, dy: 0.5)).doubleTap()
+        radius.typeText("1500")
         expectValue("1500", in: radius)
         XCTAssertTrue(configurationDone.isHittable, "Confirmation must remain visible while editing the last field")
         let mapScreenshot = XCTAttachment(screenshot: app.screenshot())
@@ -272,13 +280,13 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         input.typeText(XCUIKeyboardKey.delete.rawValue)
     }
 
-    private func replace(_ input: XCUIElement, with text: String) {
-        clear(input)
-        input.typeText(text)
-    }
-
     private func expectValue(_ value: String, in input: XCUIElement) {
         let expected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", value), object: input)
-        XCTAssertEqual(XCTWaiter.wait(for: [expected], timeout: 5), .completed)
+        // One accessibility snapshot on a busy iPad can take the full five
+        // seconds. Wait for exact equality and report invisible spacing on failure.
+        let result = XCTWaiter.wait(for: [expected], timeout: 15)
+        let actual = input.value as? String
+        XCTAssertEqual(result, .completed, "Expected UTF-16 \(Array(value.utf16)), observed \(Array((actual ?? "").utf16))")
+        XCTAssertEqual(actual, value)
     }
 }

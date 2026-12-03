@@ -506,18 +506,21 @@ enum AgentRuntimeUIAcceptanceProvider {
             fatalError("Live acceptance requires its own store and cannot enable an HTTP fixture")
         }
         do {
+            func addLocalModel(position: Int) {
+                context.insert(AllModels(name: "Qwen3-4B", displayName: "Qwen3 4B", position: position,
+                    company: "LOCAL_QWEN", supportsTextGen: true, supportsMultimodal: false,
+                    supportsReasoning: true, supportReasoningChange: false, supportsToolUse: true))
+                context.insert(APIKeys(name: "Local inference", company: "LOCAL_QWEN", key: "local-test",
+                    requestURL: "http://127.0.0.1:18473/v1/chat/completions", isHidden: false,
+                    apiType: .openAI, autoProbeCapabilities: false))
+            }
             // Reopen the same real conversation without reseeding its account or history.
             if try !context.fetch(FetchDescriptor<ChatRecords>()).isEmpty { return }
             if ProcessInfo.processInfo.environment["HANLIN_LIVE_LOCAL_ACCEPTANCE"] == "1" {
                 precondition(ProcessInfo.processInfo.environment["HANLIN_LIVE_GEMINI_ACCEPTANCE"] != "1")
                 // Fixed simulator loopback only. No owner credentials or intercepted responses.
                 context.insert(UserInfo())
-                context.insert(AllModels(name: "Qwen3-4B", displayName: "Qwen3 4B", position: 0,
-                    company: "LOCAL_QWEN", supportsTextGen: true, supportsMultimodal: false,
-                    supportsReasoning: true, supportReasoningChange: false, supportsToolUse: true))
-                context.insert(APIKeys(name: "Local inference", company: "LOCAL_QWEN", key: "local-test",
-                    requestURL: "http://127.0.0.1:18473/v1/chat/completions", isHidden: false,
-                    apiType: .openAI, autoProbeCapabilities: false))
+                addLocalModel(position: 0)
                 context.insert(ChatRecords(name: chatName, type: "chat", useModel: 0, maxTokens: 4096,
                     systemMessage: "", useSystemMessage: false))
                 try context.save()
@@ -549,6 +552,9 @@ enum AgentRuntimeUIAcceptanceProvider {
             context.insert(APIKeys(name: "Google live acceptance", company: "GOOGLE", key: key,
                 requestURL: "https://generativelanguage.googleapis.com/v1beta",
                 isHidden: false, apiType: .gemini, autoProbeCapabilities: false))
+            if ProcessInfo.processInfo.environment["HANLIN_LIVE_SWITCH_ACCEPTANCE"] == "1" {
+                addLocalModel(position: 1)
+            }
             context.insert(ChatRecords(name: chatName, type: "chat", useModel: 0,
                 maxTokens: 4096, systemMessage: "Use the requested original tool with exactly the supplied arguments. Do not use remote execution, network, files, or other tools except tool_search to discover the requested tool. After its result, return the requested stdout verbatim.",
                 useSystemMessage: false))

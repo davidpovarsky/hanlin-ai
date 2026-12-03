@@ -3319,7 +3319,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     }
                     if depth == 0 {
                         try userOperation?.markSucceeded()
-                        await self.agentDiagnosticsRecorder?.complete(status: "completed")
+                        await self.agentDiagnosticsRecorder?.complete(status: "completed", waitForJournal: false)
                     }
                     // 流完成
                     RuntimeUserOperation.finishStream(continuation)
@@ -4074,12 +4074,12 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             try requireRequestAdmission(epoch: admissionEpoch, ownerAdmission: ownerAdmission,
                                     lifecycleAdmission: lifecycleAdmission)
         } catch {
-            await recorder?.complete(status: "cancelled")
+            await recorder?.complete(status: "cancelled", waitForJournal: false)
             throw error
         }
         guard !isCancelled, !Task.isCancelled,
               self.runLifecycle.attachRecorder(recorder, for: runID) else {
-            await recorder?.complete(status: "cancelled")
+            await recorder?.complete(status: "cancelled", waitForJournal: false)
             throw HanlinChatError.cancelled
         }
         agentDiagnosticsRecorder = recorder
@@ -5040,7 +5040,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             if Task.isCancelled || !self.runLifecycle.isCurrentRun(runID) {
                 await agentSessionOwner.invalidate(uiRunID: runID)
                 RuntimeUserOperation.finishStream(continuation)
-                await self.agentDiagnosticsRecorder?.complete(status: "cancelled")
+                await self.agentDiagnosticsRecorder?.complete(status: "cancelled", waitForJournal: false)
                 return
             }
 
@@ -5303,11 +5303,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             case .finished(let reason, let usage):
                 guard visibleFinalCharacters > 0 || hasCompletedToolAction || hasStructuredContent else {
                     let error = HanlinAISDKError.incompleteProviderResponse(reason: reason)
-                    await self.agentDiagnosticsRecorder?.complete(status: "failed", error: error.localizedDescription)
+                    await self.agentDiagnosticsRecorder?.complete(status: "failed", error: error.localizedDescription, waitForJournal: false)
                     throw error
                 }
                 if reason == "other" || reason == "error" || reason == "failed" || reason == "unknown" || reason.isEmpty {
-                    await self.agentDiagnosticsRecorder?.complete(status: "failed", error: "Stream ended unexpectedly without terminal event: \(reason)")
+                    await self.agentDiagnosticsRecorder?.complete(status: "failed", error: "Stream ended unexpectedly without terminal event: \(reason)", waitForJournal: false)
                     let error = HanlinChatError.networkFailure("Stream ended unexpectedly without terminal event")
                     throw error
                 }
@@ -5315,7 +5315,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
 
             case .cancelled:
                 await agentSessionOwner.invalidate(uiRunID: runID)
-                await self.agentDiagnosticsRecorder?.complete(status: "cancelled")
+                await self.agentDiagnosticsRecorder?.complete(status: "cancelled", waitForJournal: false)
                 RuntimeUserOperation.finishStream(continuation)
                 return
             }
@@ -5324,12 +5324,13 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         if let terminalReason {
             try agentSessionOwner.producerStreamDrained(uiRunID: runID)
             try RuntimeUserOperation.current?.markSucceeded()
-            await self.agentDiagnosticsRecorder?.complete(status: "completed")
+            // A validated terminal response can finish while the ordered diagnostic journal drains.
+            await self.agentDiagnosticsRecorder?.complete(status: "completed", waitForJournal: false)
             if terminalReason == "length" { continuation.yield(StreamData(errorInfo: "length")) }
             RuntimeUserOperation.finishStream(continuation)
             return
         }
-        await self.agentDiagnosticsRecorder?.complete(status: "failed", error: "Stream ended unexpectedly without terminal event")
+        await self.agentDiagnosticsRecorder?.complete(status: "failed", error: "Stream ended unexpectedly without terminal event", waitForJournal: false)
         let error = HanlinChatError.networkFailure("Stream ended unexpectedly without terminal event")
         throw error
         } catch {

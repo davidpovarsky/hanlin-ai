@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import HanlinPlatformContracts
+import HanlinLocalization
 import SwiftUI
 #if canImport(UIKit)
 import UIKit
@@ -155,16 +156,8 @@ public struct HanlinToolIdentityIcon: View {
             } else if custom == nil, let fallback {
                 fallback
             } else {
-                // Apple's multicolor cloud is white and disappears on light surfaces.
-                let image = Image(systemName: glyph).font(.system(size: size * 0.78, weight: .medium))
-                if glyph.hasPrefix("cloud.sun"), style?.multicolor != false {
-                    image.symbolRenderingMode(.palette)
-                        .foregroundStyle(scheme == .light ? Color.blue : Color.white, Color.orange)
-                } else {
-                    image.symbolRenderingMode(style?.multicolor == true ? .multicolor : .monochrome)
-                        .foregroundStyle(style?.foreground.map(Color.init(iconRGB:))
-                                         ?? HanlinIconStyle.tint(key: key, symbol: glyph))
-                }
+                HanlinIdentitySymbol(key: key, glyph: glyph, style: style, scheme: scheme)
+                    .font(.system(size: size * 0.78, weight: .medium))
             }
         }
         .padding(background == nil ? 0 : size * 0.1)
@@ -198,8 +191,7 @@ public struct HanlinToolIdentityIcon: View {
         }
         guard !Task.isCancelled, let icons = request.icons else { return nil }
         if let name = icons.asset {
-            let resourceBundle = icons.bundleID.map { Bundle(identifier: $0) } ?? bundle
-            if let resourceBundle, let image = Self.asset(name, bundle: resourceBundle) { return image }
+            if let image = Self.asset(name, bundle: bundle, declaredID: icons.bundleID) { return image }
         }
         if let file = icons.packageFile, let bytes = try? await HanlinIconThumbnailLoader.importedFile(file),
            let image = Self.image(bytes) { return image }
@@ -211,8 +203,27 @@ public struct HanlinToolIdentityIcon: View {
         return nil
     }
 
-    static func asset(_ name: String, bundle: Bundle) -> Image? {
+    // SwiftPM resource bundles are not reliably discoverable by identifier.
+    // Match Image(hanlinAsset:) while respecting explicitly scoped tool bundles.
+    static func assetBundles(host: Bundle, declaredID: String?) -> [Bundle] {
+        let shared = HanlinLocalization.bundle
+        if let declaredID, declaredID != shared.bundleIdentifier {
+            if declaredID == host.bundleIdentifier { return [host] }
+            return Bundle(identifier: declaredID).map { [$0] } ?? []
+        }
+        if declaredID == nil, host != .main, host != shared { return [host] }
+        return host == shared ? [shared] : [shared, host]
+    }
+
+    static func asset(_ name: String, bundle: Bundle, declaredID: String? = nil) -> Image? {
         guard let name = HanlinToolIconSet.assetName(name) else { return nil }
+        for candidate in assetBundles(host: bundle, declaredID: declaredID) {
+            if let image = bundledImage(name, bundle: candidate) { return image }
+        }
+        return nil
+    }
+
+    private static func bundledImage(_ name: String, bundle: Bundle) -> Image? {
         #if canImport(UIKit)
         return UIImage(named: name, in: bundle, compatibleWith: nil).map { Image(uiImage: $0) }
         #else
@@ -238,4 +249,25 @@ public struct HanlinToolIdentityOverride<Content: View>: View {
     }
 
     public var body: some View { icon }
+}
+
+/// Preview the same symbol layers and colors in the editor and every consumer.
+struct HanlinIdentitySymbol: View {
+    let key: String
+    let glyph: String
+    let style: HanlinIconStyle?
+    let scheme: ColorScheme
+
+    var body: some View {
+        let image = Image(systemName: glyph)
+        // Apple's white multicolor cloud disappears on light surfaces.
+        if glyph.hasPrefix("cloud.sun"), style?.multicolor != false {
+            image.symbolRenderingMode(.palette)
+                .foregroundStyle(scheme == .light ? Color.blue : Color.white, Color.orange)
+        } else {
+            image.symbolRenderingMode(style?.multicolor == true ? .multicolor : .monochrome)
+                .foregroundStyle(style?.foreground.map(Color.init(iconRGB:))
+                                 ?? HanlinIconStyle.tint(key: key, symbol: glyph))
+        }
+    }
 }

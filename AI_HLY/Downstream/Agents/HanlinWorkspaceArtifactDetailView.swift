@@ -103,6 +103,7 @@ struct HanlinWorkspaceArtifactDetailView: View {
             }
 
         }
+        .accessibilityIdentifier("hanlin-artifact-detail-list")
         .refreshable { center.refresh() }
     }
 }

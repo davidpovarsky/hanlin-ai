@@ -79,16 +79,24 @@ final class AgentDiagnosticsJournal: @unchecked Sendable {
     }
 
     func checkpoint(status: String) async {
+        enqueueCheckpoint(status: status)
+        await drain()
+    }
+
+    // Always queue the checkpoint behind accepted events, even when the normal
+    // byte budget is exhausted. The queue retains the journal until it finishes.
+    func enqueueCheckpoint(status: String) {
+        queue.async {
+            self.initialize()
+            if status == "completed" || status == "failed" || status == "cancelled" { self.terminalStatus = status }
+            self.event("checkpoint", fields: ["status": status])
+            self.manifest(status: status)
+        }
+    }
+
+    func drain() async {
         await withCheckedContinuation { continuation in
-            // The serial barrier drains all accepted events, including when the
-            // normal queue budget is exhausted, before a terminal snapshot.
-            queue.async {
-                self.initialize()
-                if status == "completed" || status == "failed" || status == "cancelled" { self.terminalStatus = status }
-                self.event("checkpoint", fields: ["status": status])
-                self.manifest(status: status)
-                continuation.resume()
-            }
+            queue.async { continuation.resume() }
         }
     }
 

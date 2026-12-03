@@ -13,7 +13,7 @@ import UIKit
 /// both compiled Swift and NativeScript Mini Apps with identical geometry.
 struct MiniAppCardView: View {
     let descriptor: HanlinAppDescriptor
-    let identityKey: String
+    let icon: HanlinToolIdentityIcon
     let isEditing: Bool
 
     private var title: String {
@@ -22,45 +22,6 @@ struct MiniAppCardView: View {
 
     private var subtitle: String {
         descriptor.summary.preferredValue(forLocale: Locale.current.identifier)
-    }
-
-    @ViewBuilder
-    private var iconView: some View {
-        switch descriptor.icon {
-        case let .systemSymbol(name):
-            Image(systemName: name)
-                .font(HanlinTypography.fixed(size: 27, weight: .semibold))
-        case let .asset(name):
-            Image(hanlinAsset: name)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 27, height: 27)
-        case let .packageResource(path):
-            #if canImport(UIKit)
-            let imageURL: URL? = {
-                switch descriptor.implementation {
-                case let .nativeScript(pkgID), let .script(pkgID), let .hybrid(_, pkgID):
-                    return HanlinScriptingPlatform.shared.resolveResourceURL(packageID: pkgID, relativePath: path)
-                case .native:
-                    return nil
-                }
-            }()
-            let uiImage = imageURL.flatMap { UIImage(contentsOfFile: $0.path(percentEncoded: false)) }
-                ?? UIImage(contentsOfFile: path)
-            if let uiImage {
-                Image(uiImage: uiImage)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 27, height: 27)
-            } else {
-                Image(systemName: "app.dashed")
-                    .font(HanlinTypography.fixed(size: 27, weight: .semibold))
-            }
-            #else
-            Image(systemName: "app.dashed")
-                .font(HanlinTypography.fixed(size: 27, weight: .semibold))
-            #endif
-        }
     }
 
     private var accent: Color {
@@ -89,7 +50,9 @@ struct MiniAppCardView: View {
                             .background(.white.opacity(0.2), in: Capsule())
                     }
                     Spacer()
-                    HanlinToolIdentityOverride(key: identityKey, size: 27) { iconView }
+                    icon
+                        .padding(3)
+                        .background(.background, in: RoundedRectangle(cornerRadius: 9))
                 }
 
                 Spacer(minLength: 8)
