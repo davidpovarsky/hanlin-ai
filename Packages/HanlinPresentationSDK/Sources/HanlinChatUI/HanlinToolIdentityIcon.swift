@@ -144,11 +144,16 @@ public struct HanlinToolIdentityIcon: View {
             } else if custom == nil, let fallback {
                 fallback
             } else {
-                Image(systemName: glyph)
-                    .symbolRenderingMode(style?.multicolor == false ? .monochrome : .multicolor)
-                    .font(.system(size: size * 0.78, weight: .medium))
-                    .foregroundStyle(style?.foreground.map(Color.init(iconRGB:))
-                                     ?? HanlinIconStyle.tint(key: key, symbol: glyph))
+                // Apple's multicolor cloud is white and disappears on light surfaces.
+                let image = Image(systemName: glyph).font(.system(size: size * 0.78, weight: .medium))
+                if glyph.hasPrefix("cloud.sun"), style?.multicolor != false {
+                    image.symbolRenderingMode(.palette)
+                        .foregroundStyle(scheme == .light ? Color.blue : Color.white, Color.orange)
+                } else {
+                    image.symbolRenderingMode(style?.multicolor == false ? .monochrome : .multicolor)
+                        .foregroundStyle(style?.foreground.map(Color.init(iconRGB:))
+                                         ?? HanlinIconStyle.tint(key: key, symbol: glyph))
+                }
             }
         }
         .padding(background == nil ? 0 : size * 0.1)
