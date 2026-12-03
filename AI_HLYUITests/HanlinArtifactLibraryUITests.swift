@@ -61,8 +61,30 @@ final class HanlinArtifactLibraryUITests: XCTestCase {
         capture("library")
         tap(item)
         XCTAssertTrue(app.staticTexts["Original document content"].firstMatch.waitForExistence(timeout: 15))
-        XCTAssertTrue(app.buttons[hebrew ? "ייצוא קובץ" : "Export file"].firstMatch.exists)
         capture("original-content")
+        let list = all["hanlin-artifact-detail-list"].firstMatch
+        XCTAssertTrue(list.waitForExistence(timeout: 10))
+        let export = app.buttons[hebrew ? "ייצוא קובץ" : "Export file"].firstMatch
+        // The iPad sheet virtualizes rows below the preview. Scroll the actual
+        // detail list and require a reachable action and a completed receipt.
+        for _ in 0..<4 {
+            if export.exists && export.isHittable { break }
+            list.swipeUp()
+        }
+        XCTAssertTrue(export.exists && export.isHittable)
+        tap(export)
+        let confirm = app.navigationBars.buttons[hebrew ? "ייצוא" : "Export"].firstMatch
+        tap(confirm)
+        XCTAssertTrue(confirm.waitForNonExistence(timeout: 15))
+        let receipt = app.staticTexts.matching(NSPredicate(format: "label ==[c] %@",
+            hebrew ? "ייצואי קבצים שהושלמו" : "Completed file exports")).firstMatch
+        for _ in 0..<4 {
+            if receipt.exists && receipt.frame.intersects(list.frame) { break }
+            list.swipeUp()
+        }
+        XCTAssertTrue(receipt.waitForExistence(timeout: 10))
+        XCTAssertTrue(receipt.frame.intersects(list.frame))
+        capture("completed-export")
     }
 
     private func selectChat() {
