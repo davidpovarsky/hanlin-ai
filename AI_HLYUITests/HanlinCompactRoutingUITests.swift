@@ -52,7 +52,21 @@ final class HanlinCompactRoutingUITests: XCTestCase {
         tap(chat)
         XCTAssertTrue(transcript.waitForExistence(timeout: 10))
         XCTAssertTrue(done.waitForNonExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["hanlin-history-open"].firstMatch.isHittable)
+        // The disappearing drawer and incoming navigation bar complete
+        // separate transitions. Require a real hit target before swiping.
+        let history = app.buttons["hanlin-history-open"].firstMatch
+        let ready = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == YES AND hittable == YES"), object: history)
+        let result = XCTWaiter.wait(for: [ready], timeout: 10)
+        if result != .completed {
+            capture("primary-history-unavailable")
+            let hierarchy = XCTAttachment(string: app.debugDescription)
+            hierarchy.name = "primary-history-hierarchy"
+            hierarchy.lifetime = .keepAlways
+            add(hierarchy)
+        }
+        XCTAssertEqual(result, .completed)
+        XCTAssertTrue(history.isHittable)
         XCTAssertFalse(back.exists)
         capture("primary-chat")
         let start = window.coordinate(withNormalizedOffset: .init(dx: hebrew ? 0.99 : 0.01, dy: 0.45))
