@@ -105,6 +105,7 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                     "schema": 1,
                     "status": "ready",
                     "swiftUICategory": swiftUICategory,
+                    "interfaceOrientation": window.windowScene?.effectiveGeometry.interfaceOrientation.rawValue ?? UIInterfaceOrientation.unknown.rawValue,
                     "windowCategory": window.traitCollection.preferredContentSizeCategory.rawValue,
                     "windowFrame": rectangle(screenFrame(of: window, in: window)),
                     "editors": editors

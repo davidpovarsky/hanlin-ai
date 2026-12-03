@@ -18,15 +18,14 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         continueAfterFailure = false
         savedArguments = app.launchArguments
         savedEnvironment = app.launchEnvironment
-        savedOrientation = XCUIDevice.shared.orientation
-        XCTAssertTrue([UIDeviceOrientation.portrait, .portraitUpsideDown, .landscapeLeft, .landscapeRight]
-            .contains(savedOrientation), "The runner must expose the device's original orientation.")
     }
 
     @MainActor
     override func tearDown() async throws {
-        capture("Final Dynamic Type application screen")
-        attachRawRuntime(name: "Final actual Dynamic Type readback")
+        if app.state == .runningForeground {
+            capture("Final Dynamic Type application screen")
+            attachRawRuntime(name: "Final actual Dynamic Type readback")
+        }
         // Normal completion restores the draft before each relaunch. If a UI
         // assertion failed, attempt the same original editing route before closing
         // this test's app; do not mutate the database to manufacture restoration.
@@ -77,7 +76,6 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
                               language: String, locale: String, fixtureID: String,
                               draft: String) throws -> EditorReadback {
         app.terminate()
-        XCUIDevice.shared.orientation = .portrait
         app.launchArguments = argumentsWithoutOwnedPreferences() + [
             "-AppleLanguages", "(\(language))", "-AppleLocale", locale,
             "-UIPreferredContentSizeCategoryName", category.rawValue
@@ -95,6 +93,25 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         app.launch()
 
         let input = HanlinSidebarAcceptanceNavigation(app: app).openSeededConversation()
+        // A fresh simulator can report unknown before the first scene mounts.
+        // Preserve the actual starting direction before requesting any rotation.
+        if savedOrientation == .unknown {
+            let device = XCUIDevice.shared.orientation
+            if device.isPortrait || device.isLandscape {
+                savedOrientation = device
+            } else {
+                let start = try observed(input, category: category, swiftUICategory: swiftUICategory)
+                attach(start.runtime, name: "Original mounted scene orientation")
+                switch UIInterfaceOrientation(rawValue: start.runtime.interfaceOrientation) {
+                case .portrait: savedOrientation = .portrait
+                case .portraitUpsideDown: savedOrientation = .portraitUpsideDown
+                case .landscapeLeft: savedOrientation = .landscapeRight
+                case .landscapeRight: savedOrientation = .landscapeLeft
+                default: throw NSError(domain: "HanlinDynamicTypeAcceptance", code: 1, userInfo: [NSLocalizedDescriptionKey: "Neither device nor mounted scene reported its starting orientation"])
+                }
+            }
+        }
+        XCUIDevice.shared.orientation = .portrait
         let initial = try observed(input, category: category, swiftUICategory: swiftUICategory)
         let originalDraft = initial.editor.isPlaceholder ? "" : try XCTUnwrap(input.value as? String)
         draftToRestore = originalDraft
@@ -337,6 +354,7 @@ private struct RuntimeReadback: Codable {
     let schema: Int
     let status: String
     let swiftUICategory: String
+    let interfaceOrientation: Int
     let windowCategory: String
     let windowFrame: FrameReadback
     let editors: [EditorReadback]
