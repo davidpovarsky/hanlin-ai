@@ -343,13 +343,16 @@ struct HanlinCapabilityNumberField: View {
     let title: String
     @Binding var value: HanlinJSONValue?
     var accessibilityID: String = ""
+    let usesRemainingWidth: Bool
     @State private var input: HanlinCapabilityNumberInputState
     @FocusState private var inputIsFocused: Bool
 
-    init(title: String, value: Binding<HanlinJSONValue?>, accessibilityID: String = "") {
+    init(title: String, value: Binding<HanlinJSONValue?>, accessibilityID: String = "",
+         usesRemainingWidth: Bool = false) {
         self.title = title
         _value = value
         self.accessibilityID = accessibilityID
+        self.usesRemainingWidth = usesRemainingWidth
         _input = State(initialValue: HanlinCapabilityNumberInputState(value: value.wrappedValue))
     }
 
@@ -363,9 +366,12 @@ struct HanlinCapabilityNumberField: View {
     var body: some View {
         // Keep the accessibility frame on the actual editor. In wide forms
         // LabeledContent combined the entire row into one off-target text field.
+        // Give precise map coordinates the available row width. Keep the
+        // original editor binding and raw digits even when the field loses focus.
         HStack {
             Text(title)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: usesRemainingWidth ? nil : .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
                 .contentShape(Rectangle())
                 .onTapGesture { inputIsFocused = true }
                 .accessibilityHidden(true)
@@ -375,7 +381,7 @@ struct HanlinCapabilityNumberField: View {
                 .focused($inputIsFocused)
                 .hanlinComposerFieldFocus(inputIsFocused)
                 .multilineTextAlignment(.trailing)
-                .frame(minWidth: 80, idealWidth: 100, maxWidth: 150)
+                .frame(minWidth: 80, idealWidth: 100, maxWidth: usesRemainingWidth ? .infinity : 150)
                 .accessibilityIdentifier(accessibilityID)
                 #if canImport(UIKit)
                 .keyboardType(.numbersAndPunctuation)
