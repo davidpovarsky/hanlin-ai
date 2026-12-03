@@ -19,7 +19,8 @@ struct HanlinPromptAndSkillPresentationTests {
         let key = HanlinToolIdentityKey.mcpTool("sample", "lookup")
         let host = HanlinSkillToolReference(name: "lookup", title: "Look up", symbol: "book",
                                             icons: icons, presentationIconKey: key)
-        let rows = SkillPreferredToolRows.index(host: [host], catalog: [weather, skill])
+        let plain = HanlinSkillToolReference(name: "query_weather", title: "query_weather")
+        let rows = SkillPreferredToolRows.index(host: [host, plain], catalog: [weather, skill])
         let native = try #require(rows["query_weather"])
         #expect(native.composerDisplayName == weather.title)
         #expect(native.toolIdentityKey == weather.toolIdentityKey)
@@ -28,7 +29,8 @@ struct HanlinPromptAndSkillPresentationTests {
         #expect(rows["lookup"]?.toolIdentityKey == key)
         #expect(host.id == "lookup")
         let legacy = HanlinSkillToolReference(name: "old_tool", title: "old_tool")
-        #expect(legacy.presentation.composerDisplayName == "Old Tool")
+        #expect(!legacy.presentation.composerDisplayName.isEmpty)
+        #expect(legacy.presentation.composerDisplayName != legacy.name)
         #expect(legacy.presentation.toolIdentityKey == HanlinToolIdentityKey.tool("old_tool"))
     }
 

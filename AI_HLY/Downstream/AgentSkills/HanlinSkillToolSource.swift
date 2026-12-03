@@ -20,7 +20,7 @@ public struct HanlinSkillToolReference: Identifiable, Sendable {
         self.name = name
         self.title = title
         self.presentation = .init(reference: .init(kind: .tool, sourceID: "host", capabilityID: name),
-                                  title: title, systemImage: symbol, presentationIcons: icons,
+                                  title: title == name ? "" : title, systemImage: symbol, presentationIcons: icons,
                                   presentationIconKey: presentationIconKey)
     }
 }
@@ -78,13 +78,15 @@ struct SkillPreferredToolRows: View {
         for tool in catalog where tool.reference.kind == .tool {
             result[tool.reference.capabilityID] = tool
         }
-        for tool in host { result[tool.name] = tool.presentation }
+        // The picker owns its declared artwork. Embedded hosts supply their own
+        // descriptors, and standalone can still display hidden native entries.
+        for tool in host where result[tool.name] == nil { result[tool.name] = tool.presentation }
         return result
     }
 
     var body: some View {
         ForEach(names, id: \.self) { name in
-            SkillToolLabel(tool: tools?[name] ?? HanlinSkillToolReference(name: name, title: name).presentation)
+            SkillToolLabel(tool: tools?[name] ?? HanlinSkillToolReference(name: name, title: "").presentation)
                 .onAppear {
                     guard tools == nil else { return }
                     #if HANLIN_ASSISTANT_CAPABILITIES_SDK
