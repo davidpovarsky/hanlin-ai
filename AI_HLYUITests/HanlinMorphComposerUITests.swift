@@ -450,6 +450,14 @@ final class HanlinMorphComposerUITests: XCTestCase {
         XCTAssertGreaterThanOrEqual(input.frame.minX, window.frame.minX - 1)
         XCTAssertLessThanOrEqual(input.frame.maxX, window.frame.maxX + 1)
         XCTAssertLessThanOrEqual(input.frame.maxY, window.frame.maxY + 1)
+        capture("compact-panel-with-image", in: app)
+        let remove = app.buttons["hanlin-remove-image-attachment"].firstMatch
+        XCTAssertTrue(remove.isHittable, "Attachment removal must remain reachable above the expanded panel")
+        let statusBar = app.statusBars.firstMatch
+        if statusBar.exists {
+            XCTAssertGreaterThanOrEqual(remove.frame.minY, statusBar.frame.maxY - 1,
+                                        "Attachment removal overlaps the status bar")
+        }
         let prompts = app.buttons["hanlin-general-prompts-button"].firstMatch
         tapInComposer(prompts, in: app)
         let back = app.buttons["hanlin-general-subpage-back"].firstMatch
