@@ -1,3 +1,4 @@
+import HanlinChatUI
 import HanlinLocalization
 import HanlinMiniAppCore
 import HanlinPlatformContracts
@@ -112,7 +113,7 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                 )
             }
             .sheet(item: $informationItem) { item in
-                MiniAppDescriptorDetailView(item: item)
+                MiniAppDescriptorDetailView(item: item, package: installedPackage(for: item))
             }
             .sheet(isPresented: Binding(
                 get: { scriptingPackageID != nil },
@@ -169,7 +170,9 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
         let appName = item.descriptor.name.preferredValue(forLocale: Locale.current.identifier)
         return ZStack(alignment: .topLeading) {
             Button { onLaunch(item) } label: {
-                MiniAppCardView(descriptor: item.descriptor, isEditing: isEditingApps)
+                MiniAppCardView(descriptor: item.descriptor,
+                                identityKey: HanlinToolIdentityKey.miniApp(installedPackage(for: item)?.record.installedPackageID.rawValue ?? item.id.rawValue),
+                                isEditing: isEditingApps)
             }
             .buttonStyle(.plain)
             .disabled(isEditingApps)
@@ -201,10 +204,16 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
         }
     }
 
+    private func installedPackage(for item: HanlinMiniAppCatalogItem) -> HanlinStoredPackageSnapshot? {
+        scriptingPlatform.installedPackages.first {
+            $0.appID == item.id || $0.record.packageID.rawValue == item.id.rawValue
+        }
+    }
+
     @ViewBuilder
     private func commonActions(for item: HanlinMiniAppCatalogItem) -> some View {
         Button { onLaunch(item) } label: { Label(hanlin: "Open", systemImage: "play.fill") }
-        if let pkg = scriptingPlatform.installedPackages.first(where: { $0.appID == item.id || $0.record.packageID.rawValue == item.id.rawValue }) {
+        if let pkg = installedPackage(for: item) {
             Button { scriptingPackageID = pkg.record.installedPackageID } label: {
                 Label(hanlin: "Package Information", systemImage: "info.circle")
             }
@@ -220,12 +229,29 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
 
 private struct MiniAppDescriptorDetailView: View {
     let item: HanlinMiniAppCatalogItem
+    let package: HanlinStoredPackageSnapshot?
+
+    private var symbol: String {
+        if case let .systemSymbol(name) = item.descriptor.icon { return name }
+        return "square.grid.2x2"
+    }
+
+    private var icons: HanlinToolIconSet? {
+        if let package { return HanlinMiniAppAssistantToolExports.presentationIcons(for: package) }
+        if case let .asset(name) = item.descriptor.icon {
+            return .declared(url: nil, asset: name, bundleID: HanlinLocalization.bundle.bundleIdentifier)
+        }
+        return nil
+    }
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             List {
                 Section(hanlin: "Mini App") {
+                    HanlinToolIdentityEditor(
+                        key: HanlinToolIdentityKey.miniApp(package?.record.installedPackageID.rawValue ?? item.id.rawValue),
+                        symbol: symbol, icons: icons)
                     LabeledContent(hanlin: "Name", value: item.descriptor.name.preferredValue(forLocale: Locale.current.identifier))
                     LabeledContent(hanlin: "ID", value: item.id.rawValue)
                     LabeledContent(hanlin: "Engine", value: item.engine.displayName)

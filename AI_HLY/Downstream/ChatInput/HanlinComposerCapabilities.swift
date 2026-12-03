@@ -91,6 +91,22 @@ enum HanlinComposerCapabilities {
     static func catalog() -> [HanlinComposerCapabilityDescriptor] { assistantCatalog() }
     #endif
 
+    nonisolated static func skillSymbol(_ id: String) -> String {
+        switch id {
+        case "code": "apple.terminal"
+        case "memory": "archivebox"
+        case "calendar": "calendar"
+        case "maps_location": "map"
+        case "web_research": "magnifyingglass"
+        case "knowledge": "backpack"
+        case "canvas": "pencil.and.outline"
+        case "weather": "cloud.sun"
+        case "health": "heart"
+        case "mcp_servers": "server.rack"
+        default: "sparkles.rectangle.stack"
+        }
+    }
+
     /// Original Skills and MCP metadata; no runtime or tool is started here.
     static func assistantCatalog() -> [HanlinComposerCapabilityDescriptor] {
         var result: [HanlinComposerCapabilityDescriptor] = []
@@ -105,14 +121,15 @@ enum HanlinComposerCapabilities {
             let revision = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
             result.append(.init(reference: .init(kind: .skill, sourceID: "hanlin.skills",
                 capabilityID: skill.id.rawValue, revision: revision), title: skill.composerDisplayTitle,
-                summary: skill.summary.preferredValue(), systemImage: "sparkles"))
+                summary: skill.summary.preferredValue(), systemImage: skillSymbol(skill.id.rawValue)))
         }
         let mcp = MCPRuntimeProvider.shared
         if mcp.configuration.isEnabled {
             for server in mcp.servers where server.isGloballyEnabled {
                 result.append(.init(reference: .init(kind: .mcp, sourceID: server.id.uuidString.lowercased(),
                     capabilityID: "*"), title: server.displayName, summary: server.packageName,
-                    systemImage: "server.rack"))
+                    systemImage: server.remoteConfiguration == nil ? "server.rack" : "network",
+                    presentationIcons: mcp.presentationIcons(for: server.id)))
             }
         }
         return result.sorted {

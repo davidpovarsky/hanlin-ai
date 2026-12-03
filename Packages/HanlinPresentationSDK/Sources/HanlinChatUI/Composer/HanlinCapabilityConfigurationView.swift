@@ -93,7 +93,8 @@ public struct HanlinCapabilityConfigurationView<CustomPanel: View>: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Label(capability.composerDisplayName, systemImage: capability.systemImage)
+                HanlinToolIdentityIcon(capability: capability)
+                Text(capability.composerDisplayName)
                     .font(.subheadline.weight(.semibold))
                 Spacer(minLength: 4)
                 if !pinnedConfirmation {
@@ -101,6 +102,7 @@ public struct HanlinCapabilityConfigurationView<CustomPanel: View>: View {
                         isEnabled: issues.isEmpty && !hasUnsupportedPanel, action: onDone)
                 }
             }
+            HanlinToolIdentityEditor(capability: capability)
             if !capability.actions.isEmpty {
                 Picker(String(localized: "hanlin.composer.capabilities.action", bundle: HanlinLocalization.bundle),
                        selection: $attachment.actionID) {

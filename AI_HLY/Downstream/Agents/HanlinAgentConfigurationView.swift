@@ -24,7 +24,6 @@ struct HanlinAgentConfigurationView: View {
     @State private var invalidFields: Set<String> = []
     @State private var editGeneration = UUID()
     @State private var previewPrompt = ""
-    @State private var choosingIcon = false
     @State private var showsAgentTesting = false
     @State private var importing = false
     @State private var exporting = false
@@ -45,9 +44,9 @@ struct HanlinAgentConfigurationView: View {
             Section {
                 TextField(text("Summary"), text: $profile.summary, axis: .vertical)
                 HanlinAgentLineListField(title: HanlinTeamText.value("roles"), values: $profile.roles)
-                Button { choosingIcon = true } label: {
-                    Label(text("Choose icon"), systemImage: profile.icon.isEmpty ? "person.crop.circle" : profile.icon)
-                }
+                HanlinToolIdentityEditor(key: HanlinToolIdentityKey.agent(profile.id.uuidString.lowercased()),
+                                         symbol: profile.icon.isEmpty ? "person.crop.circle" : profile.icon,
+                                         onSymbolChange: { profile.icon = $0 })
                 Menu {
                     ForEach(templates) { model in
                         Button(model.presentationName) {
@@ -169,9 +168,6 @@ struct HanlinAgentConfigurationView: View {
                 profile: profile,
                 savedProfiles: existingModel?.agentProfileHistory ?? [])
         }
-        .sheet(isPresented: $choosingIcon) {
-            IconSelectionView(icons: getIconList(), selectedIcon: $profile.icon)
-        }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json], allowsMultipleSelection: false) { result in
             do {
                 guard let url = try result.get().first else { return }
@@ -213,9 +209,16 @@ struct HanlinAgentConfigurationView: View {
             ForEach($profile.tools) { $selection in
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
-                        Text(selection.attachment.title).font(.headline)
-                        Spacer()
-                        if let action = selection.attachment.actionID { Text(action).font(.caption).foregroundStyle(.secondary) }
+                        if let descriptor = capabilities.first(where: { $0.id == selection.attachment.reference.id }) {
+                            HanlinToolIdentityIcon(capability: descriptor)
+                            Text(descriptor.title).font(.headline)
+                            Spacer()
+                            if let action = descriptor.actions.first(where: { $0.id == selection.attachment.actionID }) {
+                                Text(action.title).font(.caption).foregroundStyle(.secondary)
+                            }
+                        } else {
+                            Text(selection.attachment.title).font(.headline)
+                        }
                     }
                     Picker(text("Exposure"), selection: $selection.exposure) {
                         ForEach(HanlinAgentToolExposure.allCases, id: \.self) {

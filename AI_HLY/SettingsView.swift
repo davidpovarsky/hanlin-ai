@@ -1,3 +1,6 @@
+import HanlinPlatformContracts
+import HanlinChatUI
+import HanlinPresentationKit
 import HanlinLocalization
 //
 //  SettingsView.swift
@@ -162,7 +165,11 @@ struct SettingsView: View {
                                 .onDisappear { isPushed = false }
                                 .toolbar(.hidden, for: .tabBar)
                         } label: {
-                            Label(group.title, systemImage: group.systemImage)
+                            Label {
+                                Text(group.title)
+                            } icon: {
+                                HanlinToolIdentityIcon(key: HanlinToolIdentityKey.miniApp(group.id), symbol: group.systemImage)
+                            }
                         }
                     }
                 }

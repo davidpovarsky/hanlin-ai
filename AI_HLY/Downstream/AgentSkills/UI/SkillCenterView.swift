@@ -1,3 +1,5 @@
+import HanlinChatUI
+import HanlinPresentationKit
 import HanlinLocalization
 import Foundation
 import Observation
@@ -287,7 +289,7 @@ struct SkillCenterView: View {
             descriptor: descriptor,
             isEnabled: SkillStore.shared.isSkillEnabled(id: skillID),
             isOverride: SkillStore.shared.hasOverride(for: skillID),
-            iconName: iconName(for: skillID.rawValue),
+            iconName: HanlinComposerCapabilities.skillSymbol(skillID.rawValue),
             refreshID: compatibilityRefreshID
         ) { newValue in
             SkillStore.shared.setSkillEnabled(id: skillID, enabled: newValue)
@@ -340,21 +342,6 @@ struct SkillCenterView: View {
         }
     }
 
-    private func iconName(for id: String) -> String {
-        switch id {
-        case "code": return "apple.terminal"
-        case "memory": return "archivebox"
-        case "calendar": return "calendar"
-        case "maps_location": return "map"
-        case "web_research": return "magnifyingglass"
-        case "knowledge": return "backpack"
-        case "canvas": return "pencil.and.outline"
-        case "weather": return "cloud.sun"
-        case "health": return "heart"
-        default: return "sparkles.rectangle.stack"
-        }
-    }
-
     private func reloadData() {
         let store = SkillStore.shared
         customRecords = store.allStoredRecords()
@@ -386,9 +373,8 @@ private struct SkillCenterSkillRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: iconName)
-                .font(HanlinTypography.title2)
-                .foregroundColor(.accentColor)
+            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.skill(skillID.rawValue),
+                                   symbol: iconName, size: 26)
                 .frame(width: 32)
 
             NavigationLink(destination: SkillDetailView(skillID: skillID)) {

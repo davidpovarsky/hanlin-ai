@@ -1,3 +1,6 @@
+import HanlinPlatformContracts
+import HanlinChatUI
+import HanlinPresentationKit
 import HanlinLocalization
 import SwiftUI
 
@@ -17,23 +20,8 @@ struct NativeAssistantToolGroupSettingsView: View {
             if let group {
                 Form {
                     Section {
-                        VStack(alignment: .center, spacing: 10) {
-                            Image(systemName: group.systemImage)
-                                .font(HanlinTypography.largeTitle)
-                                .fontWeight(.bold)
-                                .foregroundColor(.hanlinHLBluefont)
-                                .padding(.top)
-
-                            Text(group.title)
-                                .font(HanlinTypography.title2.bold())
-
-                            Text(group.summary)
-                                .font(HanlinTypography.footnote)
-                                .foregroundStyle(.secondary)
-                                .multilineTextAlignment(.center)
-                                .padding(.bottom)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .center)
+                        HanlinToolIdentityEditor(key: HanlinToolIdentityKey.miniApp(group.id),
+                                                 symbol: group.systemImage)
                     }
 
                     Section {
@@ -51,21 +39,21 @@ struct NativeAssistantToolGroupSettingsView: View {
 
                     Section(String(localized: "Functions", bundle: HanlinLocalization.bundle)) {
                         ForEach(group.toolEntries) { entry in
-                            Toggle(isOn: toolEnabledBinding(for: entry)) {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(entry.title)
-                                    Text(entry.summary)
-                                        .font(HanlinTypography.caption)
-                                        .foregroundStyle(.secondary)
-                                    if entry.isSensitive {
-                                        Label(String(localized: "Sensitive", bundle: HanlinLocalization.bundle), systemImage: "hand.raised.fill")
-                                            .font(HanlinTypography.caption2)
-                                            .foregroundStyle(.orange)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Toggle(isOn: toolEnabledBinding(for: entry)) {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(entry.title)
+                                        if entry.isSensitive {
+                                            Label(String(localized: "Sensitive", bundle: HanlinLocalization.bundle), systemImage: "hand.raised.fill")
+                                                .font(HanlinTypography.caption2)
+                                                .foregroundStyle(.orange)
+                                        }
                                     }
                                 }
+                                .disabled(!isGroupEnabled)
+                                HanlinToolIdentityEditor(key: HanlinToolIdentityKey.tool(entry.name),
+                                                         symbol: entry.systemImage)
                             }
-                            .disabled(!isGroupEnabled)
-                            .accessibilityHint(entry.summary)
                         }
                     }
                 }
