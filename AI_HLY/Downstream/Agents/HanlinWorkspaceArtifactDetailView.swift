@@ -80,7 +80,7 @@ struct HanlinWorkspaceArtifactDetailView: View {
                     .disabled(center.pendingExports.contains(reference))
                     if center.pendingExports.contains(reference) { ProgressView(text("workspace.exporting")) }
                     Button(role: .destructive) {
-                        do { try center.forget(artifact) } catch { self.error = error.localizedDescription }
+                        do { try center.forget(artifact) } catch { self.error = HanlinWorkspaceArtifactPresentation.failureMessage(error) }
                     } label: { Label(text("workspace.forgetVersion"), systemImage: "trash") }
                     .accessibilityIdentifier("hanlin-artifact-forget-" + artifact.referenceID)
                 } footer: { Text(text("workspace.forgetFooter")) }
@@ -222,7 +222,7 @@ private struct HanlinWorkspaceArtifactExportView: View {
                             _ = try await center.export(artifact, fileName: selectedName)
                             if presentationID == originalPresentation { dismiss() }
                         } catch {
-                            if presentationID == originalPresentation { self.error = error.localizedDescription }
+                            if presentationID == originalPresentation { self.error = HanlinWorkspaceArtifactPresentation.failureMessage(error) }
                         }
                     }
                 }.disabled(exporting || !HanlinWorkspaceArtifactPresentation.validFileName(fileName))
@@ -308,7 +308,7 @@ struct HanlinWorkspaceArtifactReadView: View {
                 guard requestID == id else { return }
                 slice = actual
             } catch is CancellationError { }
-            catch { if requestID == id { self.error = error.localizedDescription } }
+            catch { if requestID == id { self.error = HanlinWorkspaceArtifactPresentation.failureMessage(error) } }
         }
     }
 }

@@ -64,6 +64,20 @@ private struct HanlinWorkspaceLibrary: View {
         var id: String { shelf.id + "/" + group.id.uuidString }
     }
 
+    private struct WarningRow: Identifiable {
+        let shelf: HanlinWorkspaceShelf
+        let receipt: HanlinAgentArtifactFileReceipt
+        var id: String { shelf.id + "/" + receipt.file.virtualPath }
+    }
+
+    private var warningRows: [WarningRow] {
+        center.shelves.flatMap { shelf in
+            HanlinWorkspaceArtifactPresentation.exceptionalReceipts(
+                imports: shelf.center.imports, exports: shelf.center.exports
+            ).map { WarningRow(shelf: shelf, receipt: $0) }
+        }
+    }
+
     private var items: [Item] {
         center.shelves.flatMap { shelf in
             HanlinWorkspaceArtifactPresentation.visibleGroups(shelf.center.artifacts,
@@ -81,14 +95,16 @@ private struct HanlinWorkspaceLibrary: View {
 
     var body: some View {
         let visible = items
+        let receipts = warningRows
         List {
             if center.error != nil || !center.warnings.isEmpty {
                 Label(text("workspace.partial"), systemImage: "exclamationmark.triangle")
                     .foregroundStyle(.secondary)
             }
-            if visible.isEmpty && center.error == nil && center.warnings.isEmpty {
+            if visible.isEmpty && receipts.isEmpty && center.error == nil && center.warnings.isEmpty {
                 ContentUnavailableView(text(search.isEmpty ? "workspace.empty" : "workspace.noArtifacts"),
                     systemImage: "folder")
+                    .accessibilityIdentifier("hanlin-artifacts-empty")
             }
             ForEach(visible) { item in
                 Section {
@@ -102,14 +118,8 @@ private struct HanlinWorkspaceLibrary: View {
                     }
                 }
             }
-            // Keep completed file writes accessible even if indexing the publication failed.
-            ForEach(center.shelves) { shelf in
-                ForEach(shelf.center.imports.filter { $0.registrationError != nil }, id: \.file.virtualPath) {
-                    HanlinWorkspaceFileReceiptView(receipt: $0, handle: shelf.center.handle)
-                }
-                ForEach(shelf.center.exports.filter { $0.receipt.registrationError != nil }) {
-                    HanlinWorkspaceFileReceiptView(receipt: $0.receipt, handle: shelf.center.handle)
-                }
+            ForEach(receipts) { row in
+                HanlinWorkspaceFileReceiptView(receipt: row.receipt, handle: row.shelf.center.handle)
             }
         }
         .searchable(text: $search, prompt: text("workspace.search"))
@@ -185,8 +195,7 @@ struct HanlinWorkspaceFileReceiptView: View {
     let handle: HanlinAgentWorkspaceAccess
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            NativeRetainedFileRow(reference: receipt.file, onLaunchRequest: nil, showsMetadata: false)
-                .environment(\.nativeUIRetainedFileAccess, .workspace(handle))
+            Label(HanlinWorkspaceArtifactPresentation.receiptTitle(receipt), systemImage: "doc")
             if receipt.publicationDurable == false {
                 Text(HanlinWorkspaceText.value("workspace.exportDurabilityNote"))
                     .font(.callout).foregroundStyle(.secondary)
@@ -195,6 +204,8 @@ struct HanlinWorkspaceFileReceiptView: View {
                 Text(HanlinWorkspaceText.value("workspace.fileIndexWarning"))
                     .font(.callout).foregroundStyle(.secondary)
             }
+            NativeRetainedFileRow(reference: receipt.file, onLaunchRequest: nil, showsMetadata: false)
+                .environment(\.nativeUIRetainedFileAccess, .workspace(handle))
         }
     }
 }
