@@ -536,6 +536,11 @@ let package = Package(
             path: "Packages/HanlinPresentationSDK/Sources/HanlinA2UI"
         ),
         .testTarget(
+            name: "HanlinAgentActivityCoreTests",
+            dependencies: [.target(name: "HanlinAgentActivityCore"), .target(name: "HanlinPresentationKit")],
+            path: "Packages/HanlinPresentationSDK/Tests/HanlinAgentActivityCoreTests"
+        ),
+        .testTarget(
             name: "HanlinLocalizationTests",
             dependencies: [.target(name: "HanlinLocalization")],
             path: "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests"

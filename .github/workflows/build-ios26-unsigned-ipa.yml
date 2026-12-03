@@ -536,6 +536,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Test exact presentation source without application dependencies
+        env:
+          HANLIN_PRESENTATION_TEST_FILTER: ${{ inputs.scripting_package_test_filter }}
         run: bash Scripts/CI/IntegrationValidation/run_presentation_sdk.sh
       - name: Retain presentation compilation and test evidence
         if: always()
