@@ -51,6 +51,34 @@ private actor WorkflowBarrier {
         for continuation in pending { continuation.resume() }
     }
 }
+private struct WorkflowBarrierStore: HanlinConversationStore {
+    enum Operation: Sendable {
+        case load(UUID)
+        case save(HanlinAgentWorkflowRun.State, fail: Bool)
+    }
+
+    let underlying: HanlinInMemoryConversationStore
+    let operation: Operation
+    let barrier: WorkflowBarrier
+
+    func load(_ id: UUID, namespace: HanlinConversationNamespace) async throws -> HanlinConversationRecord? {
+        if case .load(let blockedID) = operation, id == blockedID { await barrier.enter() }
+        return await underlying.load(id, namespace: namespace)
+    }
+
+    func save(_ record: HanlinConversationRecord, replacing revision: UInt64?) async throws {
+        if case .save(let state, let fail) = operation, record.workflowRun?.state == state {
+            await barrier.enter()
+            if fail { throw HanlinHostError.storeConflict }
+        }
+        try await underlying.save(record, replacing: revision)
+    }
+
+    func delete(_ id: UUID, namespace: HanlinConversationNamespace, replacing revision: UInt64) async throws {
+        try await underlying.delete(id, namespace: namespace, replacing: revision)
+    }
+}
+
 private enum WorkflowFixtureFailure: Error { case deliveryLost }
 
 @MainActor private final class WorkflowActualHostHarness {
@@ -290,6 +318,95 @@ private enum WorkflowFixtureFailure: Error { case deliveryLost }
     }
 
     @Test(.timeLimit(.minutes(1))) @MainActor
+    func cancellationWhileResumeLoadsPreventsAnyHostDispatch() async throws {
+        let parent = try parent(), store = HanlinInMemoryConversationStore(), barrier = WorkflowBarrier()
+        let namespace = parent.context.namespace
+        let definition = HanlinAgentWorkflowDefinition(title: "Cancel during load", steps: [write("create")])
+        let run = HanlinAgentWorkflowRun(definition: definition, profile: profile(), parentSession: parent,
+            parentRunID: UUID(), inputs: .object([:]))
+        let entry = HanlinTranscriptEntry(runID: run.id, step: 0, sequence: 0, payload: .workflowEvent(.state(.queued)))
+        try await store.save(.init(namespace: namespace, conversationID: run.id, revision: 0,
+                                   entries: [entry], workflowRun: run), replacing: nil)
+        let delayedStore = WorkflowBarrierStore(underlying: store, operation: .load(run.id), barrier: barrier)
+        let harness = WorkflowActualHostHarness(parent: parent, store: store)
+        let resumed = coordinator(parent: parent, store: delayedStore, harness: harness)
+        let pending = Task { @MainActor in try await resumed.resume(run.id) }
+        defer { pending.cancel(); Task { await barrier.release() } }
+
+        await barrier.waitForArrivals(1)
+        do { try await resumed.cancel() }
+        catch { Issue.record("Cancellation during load failed: \(error)") }
+        await barrier.release()
+
+        let result = try await pending.value
+        let record = try #require(await store.load(run.id, namespace: namespace))
+        let states = record.entries.compactMap { entry -> HanlinAgentWorkflowRun.State? in
+            if case .workflowEvent(.state(let state)) = entry.payload { return state }
+            return nil
+        }
+        #expect(result.state == .cancelled && result.checkpoints.isEmpty)
+        #expect(record.workflowRun == result)
+        #expect(states == [.queued, .cancelled])
+        #expect(await harness.writeCount() == 0)
+        #expect(harness.sessions.isEmpty)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func repeatedCancellationReportsFailedTerminalPersistence() async throws {
+        let parent = try parent(), store = HanlinInMemoryConversationStore(), barrier = WorkflowBarrier()
+        let namespace = parent.context.namespace
+        let definition = HanlinAgentWorkflowDefinition(title: "Failed cancellation save", steps: [write("create")])
+        let run = HanlinAgentWorkflowRun(definition: definition, profile: profile(), parentSession: parent,
+            parentRunID: UUID(), inputs: .object([:]))
+        let original = HanlinConversationRecord(namespace: namespace, conversationID: run.id, revision: 0, workflowRun: run)
+        try await store.save(original, replacing: nil)
+        let failingStore = WorkflowBarrierStore(underlying: store, operation: .save(.cancelled, fail: true), barrier: barrier)
+        let harness = WorkflowActualHostHarness(parent: parent, store: store)
+        let coordinator = coordinator(parent: parent, store: failingStore, harness: harness)
+        _ = try await coordinator.inspect(run.id)
+        let first = Task { @MainActor in try await coordinator.cancel() }
+        defer { first.cancel(); Task { await barrier.release() } }
+
+        await barrier.waitForArrivals(1)
+        #expect(await store.load(run.id, namespace: namespace) == original)
+        await barrier.release()
+        do { try await first.value; Issue.record("The failed cancellation save succeeded.") }
+        catch { #expect(error as? HanlinHostError == .storeConflict) }
+        do { try await coordinator.cancel(); Issue.record("Repeated cancellation hid the persistence failure.") }
+        catch { #expect(error as? HanlinHostError == .storeConflict) }
+        #expect(await store.load(run.id, namespace: namespace) == original)
+        #expect(harness.sessions.isEmpty)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func cancellationDuringFailedStepRepairReportsAnActiveOperation() async throws {
+        let parent = try parent(), store = HanlinInMemoryConversationStore(), barrier = WorkflowBarrier()
+        let namespace = parent.context.namespace
+        let definition = HanlinAgentWorkflowDefinition(title: "Cancel during repair", steps: [
+            write("create", text: .reference("/variables/unavailable"))
+        ])
+        let run = HanlinAgentWorkflowRun(definition: definition, profile: profile(), parentSession: parent,
+            parentRunID: UUID(), inputs: .object([:]))
+        let delayedStore = WorkflowBarrierStore(underlying: store, operation: .save(.paused, fail: false), barrier: barrier)
+        let harness = WorkflowActualHostHarness(parent: parent, store: store)
+        let coordinator = coordinator(parent: parent, store: delayedStore, harness: harness)
+        do { _ = try await coordinator.start(run); Issue.record("A step with missing arguments ran.") } catch {}
+        try #require(coordinator.snapshot?.state == .failed)
+        try #require(coordinator.snapshot?.checkpoints["create"]?.receipt?.effectState == .notDispatched)
+
+        let repair = Task { @MainActor in try await coordinator.retryFailed(path: "create") }
+        defer { repair.cancel(); Task { await barrier.release() } }
+        await barrier.waitForArrivals(1)
+        #expect(await store.load(run.id, namespace: namespace)?.workflowRun?.state == .failed)
+        do { try await coordinator.cancel(); Issue.record("Cancellation appeared to succeed during repair.") }
+        catch { #expect(error as? HanlinHostError == .duplicateInvocation) }
+        await barrier.release()
+        try await repair.value
+        #expect(await store.load(run.id, namespace: namespace)?.workflowRun?.state == .paused)
+        #expect(harness.sessions.isEmpty)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
     func completedBranchAndLoopResumeWithoutRepeatingTheirActualHostWrites() async throws {
         let parent = try parent(), store = HanlinInMemoryConversationStore()
         let harness = WorkflowActualHostHarness(parent: parent, store: store)
@@ -313,6 +430,9 @@ private enum WorkflowFixtureFailure: Error { case deliveryLost }
         #expect(await harness.writeCount() == 2)
         #expect(await harness.probe.calls == 0)
         let record = try #require(await store.load(run.id, namespace: parent.context.namespace))
+        try await reopened.cancel()
+        #expect(reopened.snapshot == finished)
+        #expect(await store.load(run.id, namespace: parent.context.namespace) == record)
         let entered = record.entries.filter {
             if case .workflowEvent(.checkpoint(let value)) = $0.payload { return value.state == .running }
             return false
@@ -344,6 +464,10 @@ private enum WorkflowFixtureFailure: Error { case deliveryLost }
         do { _ = try await reopened.resume(run.id); Issue.record("An uncertain external effect was automatically retried.") }
         catch { #expect(error as? HanlinHostError == .unresolvedWrite) }
         #expect(await harness.writeCount() == 1)
+        let uncertain = try #require(await reopenedStore.load(run.id, namespace: parent.context.namespace))
+        try await reopened.cancel()
+        #expect(reopened.snapshot?.state == .needsReconciliation)
+        #expect(try await reopenedStore.load(run.id, namespace: parent.context.namespace) == uncertain)
         try await reopened.reconcile(path: "create") { try await harness.recover($0, from: reopenedStore) }
         let completed = try await reopened.resume(run.id)
         #expect(completed.state == .completed)

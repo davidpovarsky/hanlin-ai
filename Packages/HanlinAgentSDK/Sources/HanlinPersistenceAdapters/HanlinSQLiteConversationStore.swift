@@ -33,6 +33,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
     public func createConversation(id: UUID, title: String, createdAt: Date) throws -> HanlinSharedConversationSummary {
         try access.withAccess {
             try database.transaction(write: true) {
+                try requireCanonicalWrite(id)
                 try validateTitle(title, date: createdAt)
                 if let old = try summary(id) {
                     guard old.origin == context.namespace, old.title.utf8.elementsEqual(title.utf8),
@@ -161,6 +162,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
                                      operationID: UUID) throws -> HanlinSharedConversationSummary {
         try access.withAccess {
             try database.transaction(write: true) {
+                try requireCanonicalWrite(id)
                 let fingerprint = try operationFingerprint("continue", revision: revision)
                 if try replay(id, operationID: operationID, fingerprint: fingerprint) { return try requireSummary(id) }
                 let old = try requireSummary(id, revision: revision)
@@ -194,6 +196,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
         let fingerprint = "append:" + Self.digest(data)
         return try access.withAccess {
             try database.transaction(write: true) {
+                try requireCanonicalWrite(id)
                 if try replay(id, operationID: operationID, fingerprint: fingerprint) { return try requireSummary(id) }
                 let old = try requireSummary(id, revision: revision)
                 guard messages.allSatisfy({ $0.namespace == context.namespace }) else { throw HanlinHostError.invalidContext }
@@ -216,6 +219,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
                                  operationID: UUID) throws -> HanlinSharedConversationSummary {
         try access.withAccess {
             try database.transaction(write: true) {
+                try requireCanonicalWrite(id)
                 let fingerprint = try operationFingerprint("removeMembership", revision: revision)
                 if try replay(id, operationID: operationID, fingerprint: fingerprint) { return try requireSummary(id) }
                 let old = try requireSummary(id, revision: revision)
@@ -234,6 +238,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
                                  replacing revision: UInt64) throws {
         try access.withAccess {
             try database.transaction(write: true) {
+                try requireCanonicalWrite(id)
                 let old = try requireSummary(id, revision: revision)
                 guard Self.hostKey(old.origin) == membershipKey, Self.scope(namespace) == scopeKey,
                       Self.hostKey(namespace) != Self.hostKey(old.origin) else { throw HanlinHostError.denied }
@@ -246,6 +251,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
     public func deleteConversation(_ id: UUID, replacing revision: UInt64, operationID: UUID) throws {
         try access.withAccess {
             try database.transaction(write: true) {
+                try requireCanonicalWrite(id)
                 let fingerprint = try operationFingerprint("delete", revision: revision)
                 if try replay(id, operationID: operationID, fingerprint: fingerprint, allowTombstone: true) { return }
                 let old = try requireSummary(id, revision: revision)
@@ -314,6 +320,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
         guard data.count <= limits.maximumExecutionRecordBytes else { throw HanlinHostError.storageLimitExceeded }
         try access.withAccess {
             try database.transaction(write: true) {
+                try requireCanonicalWrite(record.conversationID)
                 let old = try requireSummary(record.conversationID)
                 guard old.memberships.contains(where: { $0.matchesHost(context.namespace) && $0.isActive }) else {
                     throw HanlinHostError.denied
@@ -351,6 +358,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
     public func deleteExecutionRecord(_ id: UUID, replacing revision: UInt64) throws {
         try access.withAccess {
             try database.transaction(write: true) {
+                try requireCanonicalWrite(id)
                 let old = try requireSummary(id)
                 guard old.memberships.contains(where: { $0.matchesHost(context.namespace) && $0.isActive }),
                       let record = try executionRecord(id, namespace: context.namespace),
@@ -371,6 +379,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
         let sha = Self.digest(data)
         return try access.withAccess {
             try database.transaction(write: true) {
+                try requireCurrentImportScope()
                 if let old = try database.rows("SELECT body FROM blobs WHERE scope_key=? AND sha256=?",
                     [.text(scopeKey), .text(sha)]).first {
                     guard try old[0].data == data else { throw HanlinHostError.invalidRecord }

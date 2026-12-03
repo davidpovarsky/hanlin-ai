@@ -94,6 +94,40 @@ struct SkillDocumentTests {
         #expect(edited.rawBody == Data("\r\nnew\r\nשלום\r\n\r\n".utf8))
     }
 
+    @Test(arguments: ["", "\r\n", "\u{0085}\u{2028}\u{2029}", "\u{000B}\u{000C}\r"])
+    func instructionNormalizationRetainsUnicodeAndOriginalBytes(boundary: String) throws {
+        let rawBody = boundary + "e\u{301}😀\r\nשלום\r# Heading\n\u{2028}still here" + boundary
+        let parsed = try document("name: mixed-newlines\ndescription: Description", body: rawBody)
+        let normalized = "e\u{301}😀\nשלום\n# Heading\n\u{2028}still here"
+        #expect(Data(parsed.instructionBody.utf8) == Data(normalized.utf8))
+        let unchanged = try parsed.updating(name: parsed.name, title: nil, description: parsed.description,
+                                           instructionBody: boundary + normalized + boundary)
+        #expect(unchanged.originalSource == parsed.originalSource)
+        #expect(unchanged.rawBody == Data(rawBody.utf8))
+    }
+
+    @Test func largeInstructionBodyRetainsItsBytesDuringHeaderEdits() throws {
+        let line = "שלום 👩🏽‍💻 e\u{301} # Instructions"
+        let rawBody = "\r\n" + String(repeating: line + "\r\n" + line + "\r", count: 16_384)
+        let header = "\u{FEFF}---\r\nname: large-body\r\ndescription: Original\r\nunknown: &keep !vendor {value: 9007199254740993}\r\nalias: *keep\r\n---\r\n"
+        let parsed = try SkillDocumentParser.parse(header + rawBody)
+        let normalized = String(repeating: line + "\n" + line + "\n", count: 16_384).dropLast()
+        #expect(Data(parsed.instructionBody.utf8) == Data(normalized.utf8))
+        let edited = try parsed.updating(name: parsed.name, title: nil, description: "Edited",
+                                        instructionBody: String(normalized))
+        #expect(edited.originalSource == Data((header.replacingOccurrences(of: "Original", with: "\"Edited\"") + rawBody).utf8))
+        #expect(edited.rawBody == parsed.rawBody)
+        #expect(edited.root["unknown"] == edited.root["alias"])
+    }
+
+    @Test func instructionEditPreservesCanonicallyDistinctBytes() throws {
+        let parsed = try document("name: unicode-instructions\ndescription: Description", body: "\r\ne\u{301}\r\n")
+        let edited = try parsed.updating(name: parsed.name, title: nil, description: parsed.description,
+                                        instructionBody: "é")
+        #expect(edited.rawBody == Data("\r\né\r\n".utf8))
+        #expect(Data(edited.instructionBody.utf8) == Data("é".utf8))
+    }
+
     @Test func importedFenceAtEOFCanGainInstructionsWithoutHeaderRewrite() throws {
         let source = Data("\u{FEFF}---\r\nname: empty-body\r\ndescription: Description\r\nunknown: {keep: true}\r\n---".utf8)
         let parsed = try SkillDocumentParser.parse(source)
