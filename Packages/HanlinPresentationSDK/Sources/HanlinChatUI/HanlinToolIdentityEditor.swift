@@ -68,6 +68,11 @@ public struct HanlinToolIdentityEditor: View {
         return selected ?? .init()
     }
 
+    private var selectedGlyph: String {
+        if case .symbol(let name) = style.source { return name }
+        return HanlinToolIdentityKey.displaySymbol(for: key, declared: symbol)
+    }
+
     nonisolated private func copy(_ key: String.LocalizationValue) -> String {
         String(localized: key, table: "ToolIdentity", bundle: HanlinLocalization.bundle)
     }
@@ -87,7 +92,11 @@ public struct HanlinToolIdentityEditor: View {
                         ForEach(Array(Set([symbol] + Self.symbols)).sorted(), id: \.self) { name in
                             if HanlinIconStyle.validSymbol(name) {
                                 Button { select(.symbol(name)) } label: {
-                                    Image(systemName: name).frame(width: 40, height: 40)
+                                    HanlinIdentitySymbol(key: key, glyph: name, style: style, scheme: scheme)
+                                        .frame(width: 40, height: 40)
+                                        .background(style.background.map(Color.init(iconRGB:)) ?? .clear,
+                                                    in: RoundedRectangle(cornerRadius: 9))
+                                        .environment(\.colorScheme, scheme)
                                 }
                                 .accessibilityAddTraits(style.source == .symbol(name) ? .isSelected : [])
                                 .accessibilityIdentifier("hanlin-icon-symbol-" + name)
@@ -122,7 +131,7 @@ public struct HanlinToolIdentityEditor: View {
                     Button { choosingFile = true } label: { Label(copy("File"), systemImage: "folder") }
                     if pending != nil { ProgressView().controlSize(.small) }
                 }
-                ColorPicker(copy("Symbol color"), selection: color(\.foreground, default: .blue), supportsOpacity: false)
+                ColorPicker(copy("Symbol color"), selection: color(\.foreground, default: HanlinIconStyle.tint(key: key, symbol: selectedGlyph)), supportsOpacity: false)
                 Toggle(copy("Multicolor"), isOn: Binding(get: { style.multicolor }, set: { value in
                     change { $0.multicolor = value }
                 }))

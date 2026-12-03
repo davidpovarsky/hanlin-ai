@@ -155,16 +155,8 @@ public struct HanlinToolIdentityIcon: View {
             } else if custom == nil, let fallback {
                 fallback
             } else {
-                // Apple's multicolor cloud is white and disappears on light surfaces.
-                let image = Image(systemName: glyph).font(.system(size: size * 0.78, weight: .medium))
-                if glyph.hasPrefix("cloud.sun"), style?.multicolor != false {
-                    image.symbolRenderingMode(.palette)
-                        .foregroundStyle(scheme == .light ? Color.blue : Color.white, Color.orange)
-                } else {
-                    image.symbolRenderingMode(style?.multicolor == true ? .multicolor : .monochrome)
-                        .foregroundStyle(style?.foreground.map(Color.init(iconRGB:))
-                                         ?? HanlinIconStyle.tint(key: key, symbol: glyph))
-                }
+                HanlinIdentitySymbol(key: key, glyph: glyph, style: style, scheme: scheme)
+                    .font(.system(size: size * 0.78, weight: .medium))
             }
         }
         .padding(background == nil ? 0 : size * 0.1)
@@ -238,4 +230,25 @@ public struct HanlinToolIdentityOverride<Content: View>: View {
     }
 
     public var body: some View { icon }
+}
+
+/// Preview the same symbol layers and colors in the editor and every consumer.
+struct HanlinIdentitySymbol: View {
+    let key: String
+    let glyph: String
+    let style: HanlinIconStyle?
+    let scheme: ColorScheme
+
+    var body: some View {
+        let image = Image(systemName: glyph)
+        // Apple's white multicolor cloud disappears on light surfaces.
+        if glyph.hasPrefix("cloud.sun"), style?.multicolor != false {
+            image.symbolRenderingMode(.palette)
+                .foregroundStyle(scheme == .light ? Color.blue : Color.white, Color.orange)
+        } else {
+            image.symbolRenderingMode(style?.multicolor == true ? .multicolor : .monochrome)
+                .foregroundStyle(style?.foreground.map(Color.init(iconRGB:))
+                                 ?? HanlinIconStyle.tint(key: key, symbol: glyph))
+        }
+    }
 }
