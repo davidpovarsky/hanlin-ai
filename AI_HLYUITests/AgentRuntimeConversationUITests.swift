@@ -94,6 +94,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         print("HANLIN_LIVE_CALC_STORE=" + store)
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_COMPOSER_EDIT_DIAGNOSTICS"] = "1"
+        app.launchEnvironment["HANLIN_COMPACT_KEYBOARD_WITNESS"] = "1"
         let local = ProcessInfo.processInfo.environment["HANLIN_LIVE_LOCAL_CASE"] == "1"
         app.launchEnvironment[local ? "HANLIN_LIVE_LOCAL_ACCEPTANCE" : "HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "1"
         app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = store
@@ -2830,6 +2832,16 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(input.isHittable, "The original editor must be reachable", file: file, line: line)
         guard input.isHittable else { return }
         input.tap()
+        // A visible caret can precede keyboard ownership. The original tap
+        // must focus this exact editor, including with a hardware keyboard.
+        let focus = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "hasKeyboardFocus == YES"), object: input)
+        guard XCTWaiter.wait(for: [focus], timeout: 10) == .completed else {
+            attachScreenshot("prompt-editor-focus-failure", in: app)
+            XCTFail("The selected chat editor did not retain keyboard focus after one tap",
+                    file: file, line: line)
+            return
+        }
         input.typeText(text)
         XCTAssertEqual(input.value as? String, text,
                        "Native editing must preserve the complete prompt before submission", file: file, line: line)
