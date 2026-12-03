@@ -32,7 +32,9 @@ struct HanlinApplePhotosHostTests {
         let json = try await HanlinSystemServicesBroker().invokeApple(
             operation: "apple.catalog", payloadJSON: #"{"family":"photos"}"#,
             context: .forAgent(isFreeCode: true))
-        let entries = try JSONDecoder().decode([HanlinAppleCapabilityDescriptor].self, from: Data(json.utf8))
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        let entries = try decoder.decode([HanlinAppleCapabilityDescriptor].self, from: Data(json.utf8))
         #expect(Set(entries.map(\.operationID)) == Set(HanlinPhotosOperation.allCases.map { "photos." + $0.rawValue }))
         for entry in entries {
             #expect(entry.toolIDs == ["apple_photos"])
