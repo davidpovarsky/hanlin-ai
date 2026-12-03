@@ -1950,39 +1950,44 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testUI10ModelPickerSearchSelectionAndPersistence() throws {
-        let app = launchAcceptanceApp()
+        continueAfterFailure = false
+        // Only the dock fixture installs the second model. Keep the same store
+        // across launches so a reseed cannot masquerade as persistence.
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_DOCK_ACCEPTANCE_FIXTURES"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
+        app.launch()
+        defer { app.terminate() }
         openChat(in: app)
 
-        let modelPicker = app.descendants(matching: .any)["hanlin-composer-model-picker"].firstMatch
-        XCTAssertTrue(modelPicker.waitForExistence(timeout: 5), "Compact model picker capsule must exist")
-        tapElement(modelPicker)
-
-        let modelPopover = app.descendants(matching: .any)["hanlin-model-picker-popover"].firstMatch
-        XCTAssertTrue(modelPopover.waitForExistence(timeout: 5), "Model picker popover must appear")
-
-        let allModelsButton = app.buttons["hanlin-model-picker-all-models-button"].firstMatch
-        XCTAssertTrue(allModelsButton.waitForExistence(timeout: 5), "All Models button must exist")
-        tapElement(allModelsButton)
-
-        let searchField = app.textFields["hanlin-model-picker-search"].firstMatch
-        XCTAssertTrue(searchField.waitForExistence(timeout: 5), "Search field must exist")
-        tapElement(searchField)
-        searchField.typeText("GPT")
-
-        let firstOption = app.descendants(matching: .any).matching(
-            NSPredicate(format: "identifier BEGINSWITH 'hanlin-model-picker-option-'")
-        ).firstMatch
-        if firstOption.waitForExistence(timeout: 5) {
-            tapElement(firstOption)
-            _ = modelPopover.waitForNonExistence(timeout: 5)
-        } else {
-            let backBtn = app.buttons["hanlin-model-picker-back-button"].firstMatch
-            if backBtn.waitForExistence(timeout: 5) {
-                tapElement(backBtn)
-                tapElement(modelPicker)
-            }
-        }
-
+        let picker = app.buttons["hanlin-composer-model-picker"].firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains("Agent Acceptance"))
+        tapElement(picker)
+        let popover = app.descendants(matching: .any)["hanlin-model-picker-popover"].firstMatch
+        XCTAssertTrue(popover.waitForExistence(timeout: 10))
+        tapElement(app.buttons["hanlin-model-picker-all-models-button"].firstMatch)
+        let search = app.textFields["hanlin-model-picker-search"].firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 10))
+        tapElement(search)
+        search.typeText("GPT")
+        let target = "GPT-4o Acceptance"
+        let option = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "hanlin-model-picker-option-", target
+        )).firstMatch
+        XCTAssertTrue(option.waitForExistence(timeout: 10))
+        attachScreenshot("UI-10_FilteredModel", in: app)
+        tapElement(option)
+        XCTAssertTrue(popover.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains(target))
+        app.terminate()
+        app.launch()
+        openChat(in: app)
+        XCTAssertTrue(picker.waitForExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains(target), "Selected model must survive a cold reopen")
         attachScreenshot("UI-10_ModelPickerSearchSelectionAndPersistence", in: app)
     }
 
