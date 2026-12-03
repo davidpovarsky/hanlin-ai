@@ -89,6 +89,7 @@ public struct HanlinToolIdentityEditor: View {
                                 Button { select(.symbol(name)) } label: {
                                     Image(systemName: name).frame(width: 40, height: 40)
                                 }
+                                .accessibilityAddTraits(style.source == .symbol(name) ? .isSelected : [])
                                 .accessibilityIdentifier("hanlin-icon-symbol-" + name)
                             }
                         }

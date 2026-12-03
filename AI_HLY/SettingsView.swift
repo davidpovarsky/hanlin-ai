@@ -161,6 +161,7 @@ struct SettingsView: View {
                             HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("query_weather"), symbol: "cloud.sun")
                         }
                     }
+                    .accessibilityIdentifier("hanlin-weather-settings")
                     NavigationLink(destination: CalendarSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
                         Label { Text(String(localized: "日历提醒", bundle: HanlinLocalization.bundle)) } icon: {
                             HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("search_calendar_and_reminders"), symbol: "calendar")

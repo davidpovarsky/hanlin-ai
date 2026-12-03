@@ -98,6 +98,45 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         assertNoHostControls()
     }
 
+    func testEnglishIconPreference() { verifyIconPreference(hebrew: false) }
+    func testHebrewIconPreference() { verifyIconPreference(hebrew: true) }
+
+    private func verifyIconPreference(hebrew: Bool) {
+        let language = hebrew ? "he" : "en"
+        func openEditor() {
+            launch(hebrew: hebrew)
+            openSidebar()
+            tap("hanlin-settings-tab")
+            let list = app.descendants(matching: .any)["hanlin-settings-list"].firstMatch
+            XCTAssertTrue(list.waitForExistence(timeout: 10))
+            let weather = app.buttons["hanlin-weather-settings"].firstMatch
+            for _ in 0..<8 {
+                if weather.isHittable { break }
+                list.swipeUp()
+            }
+            XCTAssertTrue(weather.isHittable)
+            if hebrew { XCTAssertTrue(weather.label.contains("אוויר"), weather.label) }
+            attach("settings-icons-" + language)
+            weather.tap()
+            let disclosure = app.buttons[hebrew ? "סמל" : "Icon"].firstMatch
+            XCTAssertTrue(disclosure.waitForExistence(timeout: 10))
+            disclosure.tap()
+        }
+        openEditor()
+        let choice = app.buttons["hanlin-icon-symbol-book.closed.fill"].firstMatch
+        XCTAssertTrue(choice.waitForExistence(timeout: 10))
+        XCTAssertFalse(choice.isSelected)
+        choice.tap()
+        XCTAssertTrue(choice.isSelected)
+        attach("icon-editor-" + language)
+        app.terminate()
+        openEditor()
+        XCTAssertTrue(choice.waitForExistence(timeout: 10))
+        XCTAssertTrue(choice.isSelected)
+        tap("hanlin-icon-reset")
+        XCTAssertFalse(choice.isSelected)
+    }
+
     private func openSidebar() {
         let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
         if profile.exists && profile.isHittable { return }
