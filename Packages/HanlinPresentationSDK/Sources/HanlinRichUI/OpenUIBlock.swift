@@ -220,8 +220,19 @@ private struct OpenUIWebRuntime {
     @Environment(\.locale) private var locale
 
     func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
+    private func applySchedulingPolicy(to preferences: WKPreferences) {
+        if #available(iOS 17.0, macOS 14.0, macCatalyst 17.0, *) {
+            // Native controls need their interpreter during view attachment and transitions.
+            // React keeps WebKit's default when an existing view changes render target.
+            let policy: WKPreferences.InactiveSchedulingPolicy = target == .swiftui ? .none : .suspend
+            if preferences.inactiveSchedulingPolicy != policy {
+                preferences.inactiveSchedulingPolicy = policy
+            }
+        }
+    }
     func makeWebView(coordinator: Coordinator) -> WKWebView {
         let configuration = WKWebViewConfiguration()
+        applySchedulingPolicy(to: configuration.preferences)
         configuration.websiteDataStore = .nonPersistent()
         configuration.userContentController.addScriptMessageHandler(coordinator, contentWorld: .page, name: "hanlinOpenUI")
         let view = WKWebView(frame: .zero, configuration: configuration)
@@ -240,6 +251,7 @@ private struct OpenUIWebRuntime {
         return view
     }
     func updateWebView(_ view: WKWebView, coordinator: Coordinator) {
+        applySchedulingPolicy(to: view.configuration.preferences)
         coordinator.parent = self
         runtime.attach(commitScope, part: part)
         coordinator.update(view)
