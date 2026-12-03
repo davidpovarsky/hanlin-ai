@@ -186,15 +186,7 @@ struct SkillDetailView: View {
                     .font(HanlinTypography.footnote)
                     .foregroundColor(.secondary)
             } else {
-                ForEach(tools, id: \.self) { tool in
-                    HStack {
-                        Image(systemName: "wrench.and.screwdriver")
-                            .font(HanlinTypography.caption)
-                            .foregroundColor(.secondary)
-                        Text(tool)
-                            .font(HanlinTypography.subheadline.monospaced())
-                    }
-                }
+                SkillPreferredToolRows(names: tools)
             }
         }
     }

@@ -32,9 +32,8 @@ enum HanlinComposerCapabilities {
             + String(decoding: projection, as: UTF8.self)
     }
 
-    static func catalog() -> [HanlinComposerCapabilityDescriptor] {
-        let native = NativeToolCatalog.shared
-        let entries = native.allEntries().filter(\.isVisibleInSettings)
+    static func toolCatalog() -> [HanlinComposerCapabilityDescriptor] {
+        let entries = NativeToolCatalog.shared.allEntries().filter(\.isVisibleInSettings)
         var result = entries.compactMap { entry -> HanlinComposerCapabilityDescriptor? in
             guard let provider = try? NativeToolCanonicalShadowAdapter.providerInstanceID(for: entry) else { return nil }
             return .init(reference: .init(kind: .tool, sourceID: provider.rawValue, capabilityID: entry.name),
@@ -68,7 +67,12 @@ enum HanlinComposerCapabilities {
                     ])
                 ]) : nil))
         }
-        for group in native.settingsGroups() {
+        return result
+    }
+
+    static func catalog() -> [HanlinComposerCapabilityDescriptor] {
+        var result = toolCatalog()
+        for group in NativeToolCatalog.shared.settingsGroups() {
             result.append(.init(reference: .init(kind: .miniApp, sourceID: group.id, capabilityID: "assistantTools"),
                 title: group.title, summary: group.summary, systemImage: group.systemImage,
                 actions: group.toolEntries.map { .init(id: $0.name, title: $0.title, summary: $0.summary) },
