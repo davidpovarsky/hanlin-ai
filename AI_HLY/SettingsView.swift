@@ -54,7 +54,9 @@ struct SettingsView: View {
                         Label(String(localized: "提示词库", bundle: HanlinLocalization.bundle), systemImage: "tray.full")
                     }
                     NavigationLink(destination: MemoryArchiveView().onAppear { isPushed = true }.onDisappear { isPushed = false}.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "记忆档案", bundle: HanlinLocalization.bundle), systemImage: "archivebox")
+                        Label { Text(String(localized: "记忆档案", bundle: HanlinLocalization.bundle)) } icon: {
+                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("retrieve_memory"), symbol: "brain.head.profile")
+                        }
                     }
                     NavigationLink(destination: TranslationDicView().onAppear { isPushed = true }.onDisappear { isPushed = false}.toolbar(.hidden, for: .tabBar)) {
                         Label(String(localized: "翻译词典", bundle: HanlinLocalization.bundle), systemImage: "character.book.closed")
@@ -135,28 +137,44 @@ struct SettingsView: View {
                     }
                     .accessibilityIdentifier("hanlin-transfer-link")
                     NavigationLink(destination: SearchSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "联网搜索", bundle: HanlinLocalization.bundle), systemImage: "magnifyingglass")
+                        Label { Text(String(localized: "联网搜索", bundle: HanlinLocalization.bundle)) } icon: {
+                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("search_online"), symbol: "magnifyingglass")
+                        }
                     }
                     NavigationLink(destination: KnowledgeSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "知识背包", bundle: HanlinLocalization.bundle), systemImage: "backpack")
+                        Label { Text(String(localized: "知识背包", bundle: HanlinLocalization.bundle)) } icon: {
+                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("search_knowledge_bag"), symbol: "backpack")
+                        }
                     }
                     NavigationLink(destination: CanvasSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "信息画布", bundle: HanlinLocalization.bundle), systemImage: "pencil.and.outline")
+                        Label { Text(String(localized: "信息画布", bundle: HanlinLocalization.bundle)) } icon: {
+                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("create_canvas"), symbol: "pencil.and.outline")
+                        }
                     }
                     NavigationLink(destination: MapSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "地图规划", bundle: HanlinLocalization.bundle), systemImage: "map")
+                        Label { Text(String(localized: "地图规划", bundle: HanlinLocalization.bundle)) } icon: {
+                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("query_location"), symbol: "map")
+                        }
                     }
                     NavigationLink(destination: WeatherSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "天气查询", bundle: HanlinLocalization.bundle), systemImage: "cloud.sun")
+                        Label { Text(String(localized: "天气查询", bundle: HanlinLocalization.bundle)) } icon: {
+                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("query_weather"), symbol: "cloud.sun")
+                        }
                     }
                     NavigationLink(destination: CalendarSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "日历提醒", bundle: HanlinLocalization.bundle), systemImage: "calendar")
+                        Label { Text(String(localized: "日历提醒", bundle: HanlinLocalization.bundle)) } icon: {
+                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("search_calendar_and_reminders"), symbol: "calendar")
+                        }
                     }
                     NavigationLink(destination: HealthSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "健康生活", bundle: HanlinLocalization.bundle), systemImage: "heart")
+                        Label { Text(String(localized: "健康生活", bundle: HanlinLocalization.bundle)) } icon: {
+                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("fetch_step_details"), symbol: "heart")
+                        }
                     }
                     NavigationLink(destination: CodeSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "代码执行", bundle: HanlinLocalization.bundle), systemImage: "apple.terminal")
+                        Label { Text(String(localized: "代码执行", bundle: HanlinLocalization.bundle)) } icon: {
+                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("execute_python_code"), symbol: "terminal")
+                        }
                     }
                     ForEach(nativeAssistantToolGroups) { group in
                         NavigationLink {
