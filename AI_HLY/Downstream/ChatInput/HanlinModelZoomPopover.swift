@@ -186,6 +186,46 @@ final class HanlinModelSizingHost<Content: View>: UIHostingController<HanlinMode
     }
 }
 
+/// The system dismissal region can receive an edge tap without dismissing
+/// the bar-item morph. Observe just the presented backdrop, alongside UIKit.
+/// Never install a hit-test overlay or forward the event to the composer.
+@MainActor
+private final class HanlinModelBackdropTap: NSObject, UIGestureRecognizerDelegate {
+    private weak var host: UIViewController?
+    private let close: () -> Void
+    private lazy var tap = UITapGestureRecognizer(target: self, action: #selector(tapped))
+
+    init(host: UIViewController, container: UIView, close: @escaping () -> Void) {
+        self.host = host
+        self.close = close
+        super.init()
+        tap.delegate = self
+        tap.cancelsTouchesInView = false
+        tap.delaysTouchesEnded = false
+        container.addGestureRecognizer(tap)
+    }
+
+    func detach() {
+        tap.view?.removeGestureRecognizer(tap)
+    }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+        guard let host, host.presentedViewController == nil, !host.isBeingDismissed,
+              let content = host.viewIfLoaded, content.window === touch.window else { return false }
+        return !content.bounds.contains(touch.location(in: content))
+    }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                           shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+        true
+    }
+
+    @objc private func tapped() {
+        guard let host, !host.isBeingDismissed, host.presentedViewController == nil else { return }
+        close()
+    }
+}
+
 @MainActor
 final class HanlinModelPopoverController<Source: View, Content: View>: UIViewController,
     UIPopoverPresentationControllerDelegate {
@@ -196,6 +236,7 @@ final class HanlinModelPopoverController<Source: View, Content: View>: UIViewCon
     private var content: HanlinModelHostedView<Content>
     private var contentSize: CGSize
     private var popupHost: HanlinModelSizingHost<Content>?
+    private var backdropTap: HanlinModelBackdropTap?
     private var onResizeCompleted: (@MainActor (Int, CGSize) -> Void)?
     private let keyboardOwnershipID = UUID()
     private var onPresentationChange: (@MainActor (UUID, Bool) -> Void)?
@@ -373,6 +414,11 @@ final class HanlinModelPopoverController<Source: View, Content: View>: UIViewCon
                 if !host.isBeingDismissed { host.dismiss(animated: false) }
                 return
             }
+            if let container = host.presentationController?.containerView {
+                self.backdropTap = HanlinModelBackdropTap(host: host, container: container) { [weak presentation] in
+                    presentation?.modelDidDismiss(presentationID: generation)
+                }
+            }
             self.reconcilePresentation()
         }
     }
@@ -386,6 +432,8 @@ final class HanlinModelPopoverController<Source: View, Content: View>: UIViewCon
 
     private func didDismiss(_ host: HanlinModelSizingHost<Content>) {
         guard popupHost === host else { return }
+        backdropTap?.detach()
+        backdropTap = nil
         let owner = presentedOwner
         let generation = presentedID
         popupHost = nil
@@ -396,6 +444,8 @@ final class HanlinModelPopoverController<Source: View, Content: View>: UIViewCon
     }
 
     func shutdown() {
+        backdropTap?.detach()
+        backdropTap = nil
         presentation = nil
         presentedOwner = nil
         onPresentationChange?(keyboardOwnershipID, false)
