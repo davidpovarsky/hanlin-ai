@@ -650,6 +650,7 @@ private struct HanlinPrimaryChatEdgePop: UIViewControllerRepresentable {
 
     func updateUIViewController(_ controller: Controller, context: Context) {
         controller.enabled = enabled
+        controller.installIfVisible()
     }
 
     static func dismantleUIViewController(_ controller: Controller, coordinator: Void) {
@@ -662,32 +663,62 @@ private struct HanlinPrimaryChatEdgePop: UIViewControllerRepresentable {
         private weak var previous: (any UIGestureRecognizerDelegate)?
         private weak var destination: UIViewController?
 
+        private var appeared = false
+        private var reenabledEdge = false
+
         override func viewDidAppear(_ animated: Bool) {
             super.viewDidAppear(animated)
-            guard let stack = navigationController, let top = stack.topViewController,
-                  let recognizer = stack.interactivePopGestureRecognizer,
-                  recognizer.delegate !== self else { return }
-            restore()
-            destination = top
-            edge = recognizer
-            previous = recognizer.delegate
-            recognizer.delegate = self
+            appeared = true
+            installIfVisible()
+        }
+
+        override func viewDidLayoutSubviews() {
+            super.viewDidLayoutSubviews()
+            installIfVisible()
+        }
+
+        func installIfVisible() {
+            // SwiftUI may reconfigure the navigation item after appearance,
+            // especially when closing the drawer and pushing in one transaction.
+            guard appeared, enabled, viewIfLoaded?.window != nil,
+                  let stack = navigationController, let top = stack.topViewController,
+                  view.isDescendant(of: top.view),
+                  let recognizer = stack.interactivePopGestureRecognizer else { return }
+            if edge !== recognizer || recognizer.delegate !== self {
+                restore()
+                destination = top
+                edge = recognizer
+                previous = recognizer.delegate
+                recognizer.delegate = self
+            }
+            if !recognizer.isEnabled {
+                reenabledEdge = true
+                recognizer.isEnabled = true
+            }
         }
 
         override func viewDidDisappear(_ animated: Bool) {
             super.viewDidDisappear(animated)
+            appeared = false
             restore()
         }
 
         func restore() {
-            if edge?.delegate === self { edge?.delegate = previous }
+            if let edge, edge.delegate === self {
+                edge.delegate = previous
+                if reenabledEdge && navigationController?.topViewController === destination {
+                    edge.isEnabled = false
+                }
+            }
+            reenabledEdge = false
             edge = nil
             previous = nil
             destination = nil
         }
 
-        // Leave native arbitration with scroll, selection and other gestures
-        // in place. Only admission of the hidden-button edge pop changes.
+        // The transcript owns a scroll pan and a simultaneous drag for keyboard
+        // dismissal. Give the system edge recognizer first refusal inside that
+        // destination. Away from the edge it fails immediately.
         func gestureRecognizer(_ gesture: UIGestureRecognizer,
                                shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
             previous?.gestureRecognizer?(gesture, shouldRecognizeSimultaneouslyWith: other) ?? false
@@ -700,7 +731,11 @@ private struct HanlinPrimaryChatEdgePop: UIViewControllerRepresentable {
 
         func gestureRecognizer(_ gesture: UIGestureRecognizer,
                                shouldBeRequiredToFailBy other: UIGestureRecognizer) -> Bool {
-            previous?.gestureRecognizer?(gesture, shouldBeRequiredToFailBy: other) ?? false
+            if enabled, gesture === edge, other is UIPanGestureRecognizer,
+               let content = destination?.viewIfLoaded, other.view?.isDescendant(of: content) == true {
+                return true
+            }
+            return previous?.gestureRecognizer?(gesture, shouldBeRequiredToFailBy: other) ?? false
         }
 
         func gestureRecognizer(_ gesture: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
