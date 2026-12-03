@@ -68,6 +68,21 @@ final class HanlinSharedSQLiteConnection: @unchecked Sendable {
                         """)
                     try execute("PRAGMA user_version=3")
                 }
+                // This additive field is readable by existing v3 clients. Even a
+                // connection opened before the upgrade assigns a fresh identity on INSERT.
+                // Stamp existing rows once in the same transaction as the trigger, so
+                // the empty column default never becomes an observable committed identity.
+                if try rows("""
+                    SELECT 1 FROM sqlite_master WHERE type='trigger' AND name='stamp_conversation_publication'
+                    """).isEmpty {
+                    try execute("ALTER TABLE conversations ADD COLUMN publication BLOB NOT NULL DEFAULT X''")
+                    try execute("UPDATE conversations SET publication=randomblob(16)")
+                    try execute("""
+                        CREATE TRIGGER stamp_conversation_publication AFTER INSERT ON conversations BEGIN
+                          UPDATE conversations SET publication=randomblob(16) WHERE id=NEW.id;
+                        END
+                        """)
+                }
             }
             var fileAttributes: [FileAttributeKey: Any] = [.posixPermissions: 0o600]
             #if os(iOS)

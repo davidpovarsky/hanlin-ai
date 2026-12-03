@@ -12,6 +12,7 @@ import SwiftUI
 public final class HanlinSharedHistoryInstallation {
     let coordinator: HanlinSharedHistoryCoordinator
     private let access: HanlinSharedConversationAccess
+    private let store: HanlinSQLiteConversationStore
 
     deinit { access.revoke() }
 
@@ -28,6 +29,7 @@ public final class HanlinSharedHistoryInstallation {
             throw HanlinHostError.staleContext
         }
         self.access = access
+        self.store = store
         coordinator = try .init(store: store, applications: applications,
             migratedConversationIDs: migratedConversationIDs,
             conversationView: conversationView, openSource: openSource)
@@ -168,7 +170,7 @@ public struct HanlinSharedTranscriptCursor {
     fileprivate weak var installation: HanlinSharedHistoryInstallation?
     fileprivate let conversationID: UUID
     fileprivate let originApp: String
-    fileprivate let revision: UInt64
+    fileprivate let version: HanlinPublishedTranscriptVersion
     fileprivate let ordinal: Int64
 }
 
@@ -192,7 +194,7 @@ public struct HanlinSharedTranscriptPage {
 public extension HanlinSharedHistoryInstallation {
     /// Reads one page without joining a membership, restoring a Session or fetching a blob.
     /// Supply a displayed summary's revision when opening it. Subsequent cursors always
-    /// carry their observed revision; a conflict requires reloading from the beginning.
+    /// carry their publication identity and revision. A conflict requires reloading from the beginning.
     func transcriptPage(conversationID: UUID, originApp: String,
                         after cursor: HanlinSharedTranscriptCursor? = nil,
                         expectedRevision: UInt64? = nil, limit: Int = 50) async throws -> HanlinSharedTranscriptPage {
@@ -201,22 +203,21 @@ public extension HanlinSharedHistoryInstallation {
             guard cursor.installation === self, cursor.conversationID == conversationID,
                   cursor.originApp.utf8.elementsEqual(originApp.utf8) else { throw HanlinHostError.staleContext }
         }
-        let summary = try await coordinator.conversation(conversationID, originApp: originApp)
-        if let expectedRevision, expectedRevision != summary.revision { throw HanlinHostError.storeConflict }
-        if let cursor, cursor.revision != summary.revision { throw HanlinHostError.storeConflict }
-        let page = try await coordinator.store.messages(conversationID, after: cursor?.ordinal, limit: limit)
+        guard isValid else { throw HanlinHostError.staleContext }
+        let (page, version) = try await store.publishedMessages(conversationID, originApp: originApp,
+            after: cursor?.ordinal, limit: limit, expecting: cursor?.version, expectedRevision: expectedRevision)
         try Task.checkCancellation()
         guard isValid else { throw HanlinHostError.staleContext }
-        guard page.conversationRevision == summary.revision else { throw HanlinHostError.storeConflict }
         let rows = try await projectTranscript(page.messages, receiving: context.namespace)
-        // Revocation or a newer commit may arrive while a large native payload is decoding.
-        let current = try await coordinator.conversation(conversationID, originApp: originApp)
-        guard current.revision == page.conversationRevision else { throw HanlinHostError.storeConflict }
+        // A republished UUID can reuse revision zero while the native envelope is decoding.
+        try await store.validatePublishedTranscript(version, originApp: originApp)
+        try Task.checkCancellation()
+        guard isValid else { throw HanlinHostError.staleContext }
         let next = page.nextCursor.map {
             HanlinSharedTranscriptCursor(installation: self, conversationID: conversationID, originApp: originApp,
-                revision: page.conversationRevision, ordinal: $0)
+                version: version, ordinal: $0)
         }
-        return .init(rows: rows, revision: page.conversationRevision, nextCursor: next)
+        return .init(rows: rows, revision: version.revision, nextCursor: next)
     }
 }
 

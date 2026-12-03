@@ -288,7 +288,7 @@ private final class ControlledHistoryPages {
     }
 }
 
-private actor RecordingHistoryStore: HanlinSharedConversationStore {
+private actor RecordingHistoryStore: HanlinSharedConversationStore, HanlinPublishedHistoryReading {
     nonisolated let context: HanlinHostContext
     let row: HanlinSharedConversationSummary
     private(set) var readCount = 0
@@ -297,6 +297,14 @@ private actor RecordingHistoryStore: HanlinSharedConversationStore {
     init(context: HanlinHostContext, row: HanlinSharedConversationSummary) {
         self.context = context
         self.row = row
+    }
+
+    func publishedHistory(_ query: HanlinSharedConversationQuery) async throws -> HanlinSharedConversationPage {
+        try await history(query)
+    }
+
+    func publishedConversation(_ id: UUID) async throws -> HanlinSharedConversationSummary? {
+        try await conversation(id)
     }
 
     func history(_ query: HanlinSharedConversationQuery) async throws -> HanlinSharedConversationPage {
