@@ -1942,7 +1942,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         continueAfterFailure = false
         let app = launchAcceptanceApp(isolatedStore: true)
         let store = try XCTUnwrap(app.launchEnvironment["HANLIN_PHASE2_STORE_ID"])
-        openChat(in: app)
+        // Review permissions from the launch sidebar. This helper returns
+        // through Settings and opens the verified seeded chat before sending.
         revokeRememberedToolPermissions(in: app)
 
         // Turn 1: Install local .tgz MCP server via manage_mcp_servers and call mcp__hanlin_echo_mcp__echo_ping in the same turn
