@@ -98,7 +98,16 @@ final class HanlinSkillCenterUITests: XCTestCase {
     }
 
     private func tapToggle(_ element: XCUIElement) {
-        tapElement(element)
+        guard element.identifier.hasPrefix("hanlin-skill-center-toggle-") else {
+            tapElement(element)
+            return
+        }
+        // XCTest on iOS 27 picked (310, 508) for the 61 x 28 switch at
+        // (309, 507), outside its rounded track. Tap the actual control center.
+        revealInSkillList(element, identifier: "hanlin-skill-center-list")
+        XCTAssertTrue(element.isEnabled)
+        XCTAssertFalse(element.frame.isEmpty)
+        element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
     }
 
     @discardableResult
