@@ -1,3 +1,4 @@
+import HanlinLocalization
 import SwiftUI
 import UIKit
 
@@ -45,7 +46,6 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                     sidebar
                         .environment(\.layoutDirection, contentDirection)
                         .frame(width: sidebarWidth, height: geometry.size.height)
-                        .background(Color(uiColor: .secondarySystemGroupedBackground))
                         .accessibilityElement(children: .contain)
                         .contentShape(Rectangle())
                         .scaleEffect(reduceMotion ? 1 : 0.86 + 0.14 * progress,
@@ -80,7 +80,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 // share its explicit front-to-back interaction boundary.
                 .accessibilityElement(children: .contain)
                 .contentShape(Rectangle())
-                .clipShape(RoundedRectangle(cornerRadius: reduceMotion ? 0 : 20 * progress))
+                .clipShape(RoundedRectangle(cornerRadius: 20 * progress, style: .continuous))
                 .shadow(color: .black.opacity(reduceMotion ? 0 : 0.13 * progress),
                         radius: 18, x: -4 * direction)
                 .offset(x: direction * sidebarWidth * progress)
@@ -118,7 +118,10 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
             }
             .onChange(of: isPresented) { _, _ in translation = 0 }
         }
-        .ignoresSafeArea(.container, edges: .vertical)
+        // The window owns the backdrop. Neither list scrolling nor the sidebar's
+        // scale, translation and fade can uncover a different color at a corner.
+        .background(Color.hanlinHLSidebarBackground.ignoresSafeArea(.container))
+        .ignoresSafeArea(.container)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-sidebar-reveal")
     }
