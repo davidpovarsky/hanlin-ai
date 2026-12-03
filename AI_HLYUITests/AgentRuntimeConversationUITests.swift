@@ -61,7 +61,11 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         print("HANLIN_LIVE_PROVIDER_CHALLENGE=" + nonce)
         XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].label, "0")
         let source = "import sys\nprint('LIVE_HANLIN_" + nonce + ":' + sys.version.split()[0] + ':' + str(129 * 673))"
-        let arguments: [String: Any] = ["source": source, "arguments": [String](), "timeout_seconds": 15]
+        // The published tool schema also requires this display-only field.
+        // Pin it along with the executable inputs before granting consent.
+        let summary = "Run the requested local calculation."
+        let arguments: [String: Any] = ["source": source, "arguments": [String](), "timeout_seconds": 15,
+                                       "progress_summary": summary]
         let encoded = String(decoding: try JSONSerialization.data(withJSONObject: arguments, options: [.sortedKeys]), as: UTF8.self)
         sendPrompt("Call execute_local_python_code exactly once with exactly this JSON: " + encoded
             + ". You may use tool_search only if discovery is necessary. Wait for the actual result and then reply only with its stdout. Do not compute or invent a result.", in: app)
@@ -74,7 +78,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         // Approve only the bounded, known harmless script, even though the tool
         // arguments arrived from a live model. Extra code cannot get consent.
         XCTAssertEqual(submitted["source"] as? String, source)
-        let unexpected = Set(submitted.keys).subtracting(["source", "arguments", "timeout_seconds"])
+        XCTAssertEqual(submitted["progress_summary"] as? String, summary)
+        let unexpected = Set(submitted.keys).subtracting(arguments.keys)
         XCTAssertTrue(unexpected.isEmpty, "Unexpected tool fields: "+unexpected.sorted().joined(separator: ", "))
         XCTAssertEqual(submitted["arguments"] as? [String], [])
         XCTAssertEqual(submitted["timeout_seconds"] as? Int, 15)
