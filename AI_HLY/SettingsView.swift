@@ -1,4 +1,3 @@
-import HanlinExternalBridgeUI
 import HanlinLocalization
 //
 //  SettingsView.swift
@@ -105,7 +104,6 @@ struct SettingsView: View {
                     }
                 }
                 Section(header: Text(String(localized: "工具", bundle: HanlinLocalization.bundle))) {
-                    HanlinBridgeHostSettingsLink()
                     NavigationLink(destination: MCPServersSettingsView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
                         Label(MCPL10n.string("MCP Servers"), systemImage: "server.rack")
                     }
