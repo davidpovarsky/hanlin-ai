@@ -504,8 +504,9 @@ actor AgentDiagnosticsRecorder {
         session.isComplete
     }
 
-    func complete(status: String, error: String? = nil) async {
+    func complete(status: String, error: String? = nil, waitForJournal: Bool = true) async {
         guard !session.isComplete else {
+            if waitForJournal { await journal.drain() }
             return
         }
         let normalizedStatus: String
@@ -539,7 +540,8 @@ actor AgentDiagnosticsRecorder {
         default: eventName = "AgentRun\(normalizedStatus.capitalized)"
         }
         trace(eventName)
-        await journal.checkpoint(status: normalizedStatus)
+        journal.enqueueCheckpoint(status: normalizedStatus)
+        if waitForJournal { await journal.drain() }
     }
 
     func fileURLs() -> (json: URL, text: URL) { (jsonURL, textURL) }
