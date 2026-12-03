@@ -1594,8 +1594,7 @@ struct HanlinComposerToolsRootView: View {
                                 }
                             )) {
                                 HStack(spacing: HanlinControlMetrics.rowSpacing) {
-                                    Image(systemName: group.systemImage)
-                                        .foregroundStyle(accentColor)
+                                    HanlinToolIdentityIcon(key: HanlinToolIdentityKey.miniApp(group.id), symbol: group.systemImage)
                                         .frame(width: 22)
                                     VStack(alignment: .leading, spacing: 1) {
                                         Text(group.title)
@@ -1616,8 +1615,12 @@ struct HanlinComposerToolsRootView: View {
                                             NativeToolCatalog.shared.setEnabled(enabled, for: entry)
                                         }
                                     )) {
-                                        Text(entry.title)
-                                            .font(HanlinTypography.subheadline)
+                                        Label {
+                                            Text(entry.title).font(HanlinTypography.subheadline)
+                                        } icon: {
+                                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool(entry.name),
+                                                                   symbol: entry.systemImage)
+                                        }
                                     }
                                     .tint(accentColor)
                                     .padding(.leading, 26)
@@ -1656,9 +1659,14 @@ struct HanlinComposerToolsRootView: View {
                     get: { SkillStore.shared.isSkillEnabled(id: skill.id) },
                     set: { SkillStore.shared.setSkillEnabled(id: skill.id, enabled: $0) }
                 )) {
-                    Label(skill.composerDisplayTitle, systemImage: "sparkles")
-                        .font(HanlinTypography.subheadline)
-                        .lineLimit(2)
+                    Label {
+                        Text(skill.composerDisplayTitle)
+                            .font(HanlinTypography.subheadline)
+                            .lineLimit(2)
+                    } icon: {
+                        HanlinToolIdentityIcon(key: HanlinToolIdentityKey.skill(skill.id.rawValue),
+                                               symbol: HanlinComposerCapabilities.skillSymbol(skill.id.rawValue))
+                    }
                 }
                 .tint(accentColor)
                 .frame(minHeight: 44)
@@ -1821,8 +1829,13 @@ struct HanlinComposerToolsRootView: View {
                                         }
                                     }
                                 )) {
-                                    Text(server.displayName)
-                                        .font(HanlinTypography.subheadline.weight(.semibold))
+                                    Label {
+                                        Text(server.displayName).font(HanlinTypography.subheadline.weight(.semibold))
+                                    } icon: {
+                                        HanlinToolIdentityIcon(key: HanlinToolIdentityKey.mcp(server.id.uuidString.lowercased()),
+                                                               symbol: server.remoteConfiguration == nil ? "server.rack" : "network",
+                                                               icons: mcpProvider.presentationIcons(for: server.id))
+                                    }
                                 }
                                 .tint(.hanlinHLTeal)
 

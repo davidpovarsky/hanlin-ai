@@ -1,3 +1,6 @@
+import HanlinPlatformContracts
+import HanlinChatUI
+import HanlinPresentationKit
 import HanlinLocalization
 //
 //  ModelSync.swift
@@ -412,22 +415,8 @@ struct ModelRowView: View {
                         .frame(width: size_30, height: size_30)
                 }
             } else {
-                Image(systemName: model.icon ?? "circle.dotted.circle")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: size_30, height: size_30)
-                    .clipShape(Circle())
-                    .overlay(
-                        Group {
-                            gradient(for: 0)
-                            .mask(
-                                Image(systemName: model.icon ?? "circle.dotted.circle")
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: size_30, height: size_30)
-                            )
-                        }
-                    )
+                HanlinToolIdentityIcon(key: HanlinToolIdentityKey.agent(model.id.uuidString.lowercased()),
+                                       symbol: model.icon ?? "circle.dotted.circle", size: size_30)
             }
 
             VStack(alignment: .leading) {

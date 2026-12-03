@@ -1,3 +1,6 @@
+import HanlinPlatformContracts
+import HanlinChatUI
+import HanlinPresentationKit
 import SwiftUI
 
 struct MCPServerToolsView: View {
@@ -19,16 +22,13 @@ struct MCPServerToolsView: View {
             } else {
                 ForEach(tools) { tool in
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(tool.title ?? tool.originalName)
+                        Text(tool.title ?? tool.originalName.replacingOccurrences(of: "_", with: " ").capitalized)
                             .font(HanlinTypography.headline)
-                        Text(tool.exposedName)
-                            .font(HanlinTypography.caption.monospaced())
-                            .foregroundStyle(.secondary)
-                        if let summary = tool.summary, !summary.isEmpty {
-                            Text(summary).font(HanlinTypography.callout)
-                        }
+                        HanlinToolIdentityEditor(
+                            key: HanlinToolIdentityKey.mcpTool(server.id.uuidString.lowercased(), tool.originalName),
+                            symbol: "wrench.and.screwdriver",
+                            icons: tool.presentationIcons ?? provider.presentationIcons(for: server.id))
                     }
-                    .accessibilityElement(children: .combine)
                 }
             }
         }

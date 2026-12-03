@@ -8,6 +8,23 @@ import UIKit
 
 @MainActor
 struct HanlinPromptAndSkillPresentationTests {
+    @Test func skillArtworkTracksStableIdentityAcrossTranslationsAndRevisions() {
+        for skill in SystemSkillsProvider.systemSkills() {
+            let id = skill.id.rawValue
+            let symbol = HanlinComposerCapabilities.skillSymbol(id)
+            #expect(UIImage(systemName: symbol) != nil)
+            for language in ["he", "en"] {
+                let descriptor = HanlinComposerCapabilityDescriptor(
+                    reference: .init(kind: .skill, sourceID: "hanlin.skills", capabilityID: id, revision: UUID().uuidString),
+                    title: ComposerTemplateCopy.text("skill." + id, language: language), systemImage: symbol)
+                #expect(descriptor.toolIdentityKey == HanlinToolIdentityKey.skill(id))
+                #expect(descriptor.toolIdentityKey != HanlinToolIdentityKey.tool(id))
+            }
+        }
+        #expect(HanlinComposerCapabilities.skillSymbol("weather") == "cloud.sun")
+        #expect(HanlinComposerCapabilities.skillSymbol("custom-skill") == "sparkles.rectangle.stack")
+    }
+
     @Test func originalTemplatesResolveInBothLanguagesWithoutRewritingStorage() {
         for template in PromptRepo.builtInTemplates {
             let prompt = PromptRepo(name: template.name, content: template.content)

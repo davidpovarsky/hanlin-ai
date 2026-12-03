@@ -1,3 +1,4 @@
+import HanlinChatUI
 import HanlinPresentationKit
 import HanlinLocalization
 import HanlinPlatformContracts
@@ -12,6 +13,7 @@ import UIKit
 /// both compiled Swift and NativeScript Mini Apps with identical geometry.
 struct MiniAppCardView: View {
     let descriptor: HanlinAppDescriptor
+    let identityKey: String
     let isEditing: Bool
 
     private var title: String {
@@ -87,7 +89,7 @@ struct MiniAppCardView: View {
                             .background(.white.opacity(0.2), in: Capsule())
                     }
                     Spacer()
-                    iconView
+                    HanlinToolIdentityOverride(key: identityKey, size: 27) { iconView }
                 }
 
                 Spacer(minLength: 8)

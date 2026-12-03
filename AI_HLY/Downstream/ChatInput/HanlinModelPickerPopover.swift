@@ -1,3 +1,6 @@
+import HanlinPlatformContracts
+import HanlinChatUI
+import HanlinPresentationKit
 import HanlinLocalization
 //
 //  HanlinModelPickerPopover.swift
@@ -446,11 +449,8 @@ struct HanlinModelPickerPopover: View {
                     .frame(width: 22, height: 22)
             }
         } else {
-            Image(systemName: model.icon ?? "circle.dotted.circle")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 20, height: 20)
-                .foregroundStyle(accentColor)
+            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.agent(model.id.uuidString.lowercased()),
+                                   symbol: model.icon ?? "circle.dotted.circle", size: 20)
         }
     }
 
