@@ -61,6 +61,158 @@ class ProfileGraphTests(unittest.TestCase):
                 subject.validate_graph(graph)
 
 
+
+class DynamicProfileBoundaryTests(unittest.TestCase):
+    """Real contained paths with fixture metadata; no native linkage acceptance."""
+    def setUp(self):
+        from test_dynamic_package_boundaries import target, product, edge, local
+        self.edge = edge
+        temporary = tempfile.TemporaryDirectory(prefix="hanlin-coreai-boundary-control-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.core = "Packages/HanlinExpoNativeAPI/Sources"
+        self.libffi = "Packages/HanlinExpoNativeAPI/Artifacts"
+        self.node = "AI_HLY/Downstream/RuntimeCore/Node/Native"
+        self.binary = "Vendor/NodeMobile"
+        self.manifests = {
+            self.core: {
+                "name": "HanlinExpoNativeCore",
+                "products": [product("HanlinExpoNativeCore", ["HanlinExpoNativeAPICore", "HanlinExpoWorklets"], True)],
+                "dependencies": [local("HanlinExpoLibffi", "artifacts", "../Artifacts")],
+                "targets": [
+                    target("HanlinExpoWorklets", "HanlinExpoWorklets"),
+                    target("HanlinExpoNativeAPICore", "HanlinExpoNativeAPICore",
+                           [{"byName": ["HanlinExpoWorklets", None]}, edge("HanlinExpoLibffi", "HanlinExpoLibffi")])]},
+            self.libffi: {
+                "name": "HanlinExpoLibffi",
+                "products": [product("HanlinExpoLibffi", ["Libffi"])], "dependencies": [],
+                "targets": [target("Libffi", "Libffi.xcframework", kind="binary")]},
+            self.node: {
+                "name": "HanlinNodeBridge",
+                "products": [product("HanlinNodeBridge", ["HanlinNodeBridge"], True)],
+                "dependencies": [local("HanlinNodeMobileBinary", "nodemobile", "../../../../../Vendor/NodeMobile")],
+                "targets": [target("HanlinNodeBridge", ".", [edge("NodeMobile", "HanlinNodeMobileBinary")])]},
+            self.binary: {
+                "name": "HanlinNodeMobileBinary",
+                "products": [product("NodeMobile", ["NodeMobile"])], "dependencies": [],
+                "targets": [target("NodeMobile", "NodeMobile.xcframework", kind="binary")]}}
+        self.description = ProfileGraphTests().graph()
+        self.description["dependencies"] += [
+            local("HanlinExpoNativeCore", "sources", self.root / self.core),
+            local("HanlinNodeBridge", "native", self.root / self.node)]
+        self.description["targets"][0]["dependencies"].append(edge("HanlinNodeBridge", "HanlinNodeBridge"))
+        self.description["targets"].append(target("HanlinExpoNativeAPI", "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI",
+                                                 [edge("HanlinExpoNativeCore", "HanlinExpoNativeCore")]))
+        for folder in self.manifests:
+            manifest = self.root / folder / "Package.swift"
+            manifest.parent.mkdir(parents=True, exist_ok=True)
+            manifest.write_text("// original retained package fixture\n")
+
+    def describe(self, arguments, *, cwd=None):
+        self.assertEqual(arguments[:3], ["swift", "package", "--package-path"])
+        self.assertEqual(arguments[-1], "dump-package")
+        folder = Path(arguments[3]).relative_to(self.root).as_posix()
+        return json.dumps(self.manifests[folder]).encode()
+
+    def validate(self, description=None):
+        with mock.patch.object(subject, "ROOT", self.root), \
+             mock.patch.object(subject, "run", side_effect=self.describe) as metadata:
+            subject.validate_graph(self.description if description is None else description)
+            return metadata
+
+    def test_exact_dynamic_profile_is_admitted_from_source_manifests(self):
+        metadata = self.validate()
+        self.assertEqual(metadata.call_count, 4)
+        self.assertEqual({Path(call.args[0][3]).relative_to(self.root).as_posix()
+                          for call in metadata.call_args_list}, set(self.manifests))
+
+    def test_root_alias_identity_path_and_extra_boundary_reject(self):
+        mutations = [
+            ("nameForTargetDependencyResolutionOnly", "UnownedCore"),
+            ("identity", "unowned"),
+            ("path", str(self.root.parent / "outside"))]
+        for key, value in mutations:
+            graph = copy.deepcopy(self.description)
+            graph["dependencies"][1]["fileSystem"][0][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.validate(graph)
+        for change in ("missing", "duplicate", "unknown"):
+            graph = copy.deepcopy(self.description)
+            if change == "missing":
+                graph["dependencies"].pop()
+            else:
+                extra = copy.deepcopy(graph["dependencies"][1])
+                if change == "unknown":
+                    extra["fileSystem"][0]["nameForTargetDependencyResolutionOnly"] = "Other"
+                graph["dependencies"].append(extra)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.validate(graph)
+
+    def test_symlinked_source_directory_and_manifest_reject(self):
+        original = self.root / self.core
+        moved = original.with_name("RetainedElsewhere")
+        original.rename(moved)
+        original.symlink_to(moved, target_is_directory=True)
+        try:
+            with self.assertRaises(ValueError):
+                self.validate()
+        finally:
+            original.unlink()
+            moved.rename(original)
+        manifest = original / "Package.swift"
+        other = original / "Other.swift"
+        manifest.rename(other)
+        manifest.symlink_to(other)
+        with self.assertRaises(ValueError):
+            self.validate()
+
+    def test_dynamic_product_type_owner_and_target_source_reject(self):
+        originals = copy.deepcopy(self.manifests)
+        mutations = [
+            lambda: self.manifests[self.core]["products"][0]["type"].update(library=["automatic"]),
+            lambda: self.manifests[self.node]["products"][0].update(name="DifferentBridge"),
+            lambda: self.manifests[self.core]["targets"].append({"name": "HanlinAgentCore", "type": "regular", "path": "."}),
+            lambda: self.manifests[self.core]["targets"][0].update(path="../../Unowned")]
+        for index, mutation in enumerate(mutations):
+            self.manifests = copy.deepcopy(originals)
+            mutation()
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                self.validate()
+
+    def test_retained_transitive_identity_missing_manifest_and_cycle_reject(self):
+        originals = copy.deepcopy(self.manifests)
+        mutations = [
+            lambda: self.manifests[self.node]["dependencies"][0]["fileSystem"][0].update(identity="unknown"),
+            lambda: self.manifests[self.libffi]["dependencies"].append(
+                {"fileSystem": [{"nameForTargetDependencyResolutionOnly": "HanlinExpoNativeCore",
+                                 "identity": "sources", "path": "../Sources"}]}),
+            lambda: self.manifests[self.binary]["targets"][0].update(url="https://example.invalid/unowned.zip"),
+            lambda: self.manifests[self.core]["targets"][1]["dependencies"].clear()]
+        for index, mutation in enumerate(mutations):
+            self.manifests = copy.deepcopy(originals)
+            mutation()
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                self.validate()
+        self.manifests = originals
+        (self.root / self.libffi / "Package.swift").unlink()
+        with self.assertRaises(ValueError):
+            self.validate()
+
+    def test_static_root_bypass_and_wrong_dynamic_product_edge_reject(self):
+        mutations = [
+            lambda graph: graph["targets"].append({"name": "HanlinNodeBridge"}),
+            lambda graph: graph["targets"][0]["dependencies"].append({"byName": ["HanlinExpoWorklets", None]}),
+            lambda graph: graph["targets"][0]["dependencies"].pop(),
+            lambda graph: graph["targets"][-1]["dependencies"].__setitem__(
+                0, self.edge("HanlinExpoNativeCore", "UnownedCore")),
+            lambda graph: graph["targets"][0]["dependencies"].append(
+                self.edge("NodeMobile", "HanlinNodeMobileBinary"))]
+        for index, mutation in enumerate(mutations):
+            graph = copy.deepcopy(self.description)
+            mutation(graph)
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                self.validate(graph)
+
 class SourceAdmissionTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

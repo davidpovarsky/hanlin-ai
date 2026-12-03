@@ -130,12 +130,24 @@ class HostLinkOwnershipTests(unittest.TestCase):
                              if "library" in p["type"]}
         expected_products.add("HanlinApplication")
         expected_targets = {t["name"] for source in canonical for t in source["targets"]}
-        expected_targets.update({"NodeMobile", "Python", "HanlinNodeBridge",
-                                 "HanlinPythonBridge", "AI_Hanlin"})
+        expected_targets.update({"Python", "HanlinPythonBridge", "AI_Hanlin"})
         self.assertEqual({p["name"] for p in manifest["products"]}, expected_products)
         target_names = {target["name"] for target in manifest["targets"]}
         self.assertEqual(target_names, expected_targets)
         self.assertEqual(len(target_names), len(manifest["targets"]))
+        retained_dependencies = {}
+        for value in manifest["dependencies"]:
+            if "fileSystem" in value:
+                item = generate_manifest.filesystem_dependency(value, ".")
+                generate_manifest.add_filesystem_dependency(retained_dependencies, item)
+        retained, edge_count = generate_manifest.retained_package_manifests(retained_dependencies, target_names)
+        self.assertEqual(set(retained_dependencies), {"hanlinexponativecore", "hanlinnodebridge"})
+        self.assertEqual(edge_count, 4)
+        nested_targets = [name for package in retained for name in package["targets"]]
+        self.assertEqual(set(nested_targets), {"HanlinExpoNativeAPICore", "HanlinExpoWorklets",
+                                               "Libffi", "HanlinNodeBridge", "NodeMobile"})
+        self.assertEqual(len(nested_targets), len(set(nested_targets)))
+        self.assertFalse(target_names & set(nested_targets))
         self.assertIn("AI_Hanlin", target_names)
         self.assertIn("ExpoAsset", target_names)
         self.assertNotIn("HanlinApp", target_names)
@@ -148,6 +160,10 @@ class HostLinkOwnershipTests(unittest.TestCase):
         app_packages = {item["url"].rstrip("/").removesuffix(".git").rsplit("/", 1)[-1].lower()
                         for item in definition.get("externalPackages", [])}
         app_target = next(target for target in manifest["targets"] if target["name"] == "AI_Hanlin")
+        self.assertIn({"product": ["HanlinNodeBridge", "HanlinNodeBridge", None, None]},
+                      app_target["dependencies"])
+        self.assertNotIn("Downstream/RuntimeCore/Node/Native/Package.swift", app_target["sources"])
+        self.assertIn("Downstream/RuntimeCore/Node/Native/NodeRuntimeBridge.swift", app_target["sources"])
         for entry in definition["products"]:
             if entry["package"].lower() in app_packages:
                 # New app-owned libraries are linked by the canonical SDK target,
@@ -162,7 +178,8 @@ class HostLinkOwnershipTests(unittest.TestCase):
                        and obj["productName"] == entry["product"]
                        and (entry["package"] == "HanlinSDK"
                             or objects[obj["package"]].get("repositoryURL", "").rstrip("/").removesuffix(".git").rsplit("/", 1)[-1] == entry["package"])]
-            if entry["product"] in {"HanlinChatPresentation", "HanlinAgentTestingUI"}:
+            if entry["product"] in {"HanlinChatPresentation", "HanlinAgentTestingUI",
+                                    "HanlinExternalBridge", "HanlinExternalBridgeUI"}:
                 # Internal SDK dependencies are owned directly by AI_Hanlin.
                 # Neither product acquires a second link edge in the thin hosts.
                 self.assertEqual(entry["package"], "HanlinSDK")
@@ -186,6 +203,21 @@ class HostLinkOwnershipTests(unittest.TestCase):
         self.assertIn("HanlinExpoWidgetsOriginal", closure[0])
         self.assertIn("HanlinCameraCaptureUI", closure[0])
         self.assertTrue({"HanlinMiniAppsBridge", "HanlinMiniAppsPicker"} <= target_names)
+
+    def test_nested_node_manifest_is_excluded_from_the_actual_synchronized_app_target(self):
+        objects = self.project["objects"]
+        app = objects["D7B6C3C02D50A55D004E3AD6"]
+        self.assertIn("D7B6C3C32D50A55D004E3AD6", app["fileSystemSynchronizedGroups"])
+        group = objects["D7B6C3C32D50A55D004E3AD6"]
+        self.assertEqual(group["path"], "AI_HLY")
+        excluded = set()
+        for key in group["exceptions"]:
+            value = objects[key]
+            if value.get("target") == "D7B6C3C02D50A55D004E3AD6":
+                excluded.update(value.get("membershipExceptions", []))
+        self.assertIn("Downstream/RuntimeCore/Node/Native/Package.swift", excluded)
+        self.assertIn("Downstream/RuntimeCore/Node/Native/NodeRuntimeBridge.swift", excluded)
+        self.assertNotIn("AI_HLY.swift", excluded)
 
 
     def test_unknown_independent_host_product_is_preserved_in_both_link_surfaces(self):

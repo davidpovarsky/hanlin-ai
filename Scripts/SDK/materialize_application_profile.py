@@ -172,7 +172,131 @@ def source_inventory(root, revision, generated=None):
             "originalGeneratedSHA256": original_outputs}
 
 
-def validate_graph(description):
+# These are the two reviewed dynamic boundaries and their complete native leaves.
+# Source inventory still binds every manifest byte to the selected immutable tree.
+RETAINED_NATIVE_PACKAGES = {
+    "Packages/HanlinExpoNativeAPI/Sources": {
+        "name": "HanlinExpoNativeCore", "identity": "sources",
+        "product": "HanlinExpoNativeCore", "linkage": "dynamic",
+        "productTargets": ["HanlinExpoNativeAPICore", "HanlinExpoWorklets"],
+        "dependencies": ["Packages/HanlinExpoNativeAPI/Artifacts"],
+        "targets": {
+            "HanlinExpoWorklets": ("regular", "HanlinExpoWorklets", []),
+            "HanlinExpoNativeAPICore": ("regular", "HanlinExpoNativeAPICore",
+                [("target", "HanlinExpoWorklets"), ("product", "HanlinExpoLibffi", "HanlinExpoLibffi")])}},
+    "Packages/HanlinExpoNativeAPI/Artifacts": {
+        "name": "HanlinExpoLibffi", "identity": "artifacts",
+        "product": "HanlinExpoLibffi", "linkage": "automatic", "productTargets": ["Libffi"],
+        "dependencies": [], "targets": {"Libffi": ("binary", "Libffi.xcframework", [])}},
+    "AI_HLY/Downstream/RuntimeCore/Node/Native": {
+        "name": "HanlinNodeBridge", "identity": "native",
+        "product": "HanlinNodeBridge", "linkage": "dynamic", "productTargets": ["HanlinNodeBridge"],
+        "dependencies": ["Vendor/NodeMobile"],
+        "targets": {"HanlinNodeBridge": ("regular", ".",
+            [("product", "NodeMobile", "HanlinNodeMobileBinary")])}},
+    "Vendor/NodeMobile": {
+        "name": "HanlinNodeMobileBinary", "identity": "nodemobile",
+        "product": "NodeMobile", "linkage": "automatic", "productTargets": ["NodeMobile"],
+        "dependencies": [], "targets": {"NodeMobile": ("binary", "NodeMobile.xcframework", [])}},
+}
+ROOT_NATIVE_PACKAGES = (
+    "Packages/HanlinExpoNativeAPI/Sources",
+    "AI_HLY/Downstream/RuntimeCore/Node/Native",
+)
+
+
+def validate_retained_native_boundaries(description, root):
+    """Read actual source manifests; a declared receipt cannot grant a boundary."""
+    root = Path(root).resolve(strict=True)
+
+    def package_edges(dependencies, parent, expected):
+        if len(dependencies) != len(expected):
+            raise ValueError("Unexpected retained package dependency closure")
+        seen = set()
+        for dependency in dependencies:
+            if set(dependency) != {"fileSystem"} or len(dependency["fileSystem"]) != 1:
+                raise ValueError("Unexpected retained package dependency kind")
+            item = dependency["fileSystem"][0]
+            raw = Path(item["path"])
+            path = raw if raw.is_absolute() else root / parent / raw
+            lexical, resolved = Path(os.path.abspath(path)), path.resolve()
+            if resolved != lexical or not resolved.is_relative_to(root) or resolved == root:
+                raise ValueError("Retained package path escapes canonical source ownership")
+            folder = resolved.relative_to(root).as_posix()
+            if folder not in expected or folder in seen:
+                raise ValueError("Unexpected or duplicate retained package path")
+            spec = RETAINED_NATIVE_PACKAGES[folder]
+            if (item.get("nameForTargetDependencyResolutionOnly") != spec["name"]
+                    or item.get("identity") != spec["identity"]):
+                raise ValueError("Retained package alias or identity differs from its original boundary")
+            manifest = resolved / "Package.swift"
+            if manifest.is_symlink() or not manifest.is_file():
+                raise ValueError("Retained package manifest is missing or is a symbolic link")
+            seen.add(folder)
+        if seen != set(expected):
+            raise ValueError("Missing original retained package boundary")
+
+    def target_edge(value):
+        if set(value) == {"product"}:
+            parts = value["product"]
+            if len(parts) == 4 and parts[2:] == [None, None]:
+                return ("product", parts[0], parts[1])
+        elif len(value) == 1:
+            kind, parts = next(iter(value.items()))
+            if kind in {"target", "byName"} and len(parts) == 2 and parts[1] is None:
+                return ("target", parts[0])
+        raise ValueError("Unexpected retained target dependency")
+
+    package_edges([value for value in description["dependencies"] if "fileSystem" in value],
+                  ".", ROOT_NATIVE_PACKAGES)
+    nested_names = {name for spec in RETAINED_NATIVE_PACKAGES.values() for name in spec["targets"]}
+    root_names = {value["name"] for value in description["targets"]}
+    if root_names & nested_names:
+        raise ValueError("A retained native module has a duplicate static root owner")
+    expected_consumers = {
+        ("AI_Hanlin", "HanlinNodeBridge", "HanlinNodeBridge"),
+        ("HanlinExpoNativeAPI", "HanlinExpoNativeCore", "HanlinExpoNativeCore"),
+    }
+    native_aliases = {spec["name"] for spec in RETAINED_NATIVE_PACKAGES.values()}
+    native_products = {spec["product"] for spec in RETAINED_NATIVE_PACKAGES.values()}
+    consumers = []
+    for target in description["targets"]:
+        for dependency in target.get("dependencies", []):
+            if "product" in dependency:
+                product, owner = dependency["product"][:2]
+                if product in native_products or owner in native_aliases:
+                    edge = target_edge(dependency)
+                    consumers.append((target["name"], edge[1], edge[2]))
+            else:
+                for kind, parts in dependency.items():
+                    if kind in {"target", "byName"} and parts[0] in nested_names:
+                        raise ValueError("A static root dependency bypasses its native product boundary")
+    if len(consumers) != 2 or set(consumers) != expected_consumers:
+        raise ValueError("The original application native product edges changed")
+
+    for folder, spec in RETAINED_NATIVE_PACKAGES.items():
+        manifest = json.loads(run(["swift", "package", "--package-path", str(root / folder), "dump-package"]))
+        if manifest["name"] != spec["name"]:
+            raise ValueError("Retained manifest package name differs from its source boundary")
+        products = [(value["name"], value["targets"], value["type"]) for value in manifest["products"]]
+        if products != [(spec["product"], spec["productTargets"], {"library": [spec["linkage"]]})]:
+            raise ValueError("Retained package product or dynamic linkage changed")
+        package_edges(manifest["dependencies"], folder, spec["dependencies"])
+        targets = {value["name"]: value for value in manifest["targets"]}
+        if len(targets) != len(manifest["targets"]) or set(targets) != set(spec["targets"]):
+            raise ValueError("Retained package target ownership changed")
+        for name, (kind, relative, edges) in spec["targets"].items():
+            value = targets[name]
+            if value["type"] != kind or value.get("path") != relative or value.get("url"):
+                raise ValueError("Retained target source path or binary origin changed")
+            path = root / folder / relative
+            if path.resolve() != Path(os.path.abspath(path)) or not path.resolve().is_relative_to(root / folder):
+                raise ValueError("Retained target source escapes its package boundary")
+            if [target_edge(edge) for edge in value.get("dependencies", [])] != edges:
+                raise ValueError("Retained target dependency closure changed")
+
+
+def validate_graph(description, *, root=None):
     names = [target["name"] for target in description["targets"]]
     if len(names) != len(set(names)):
         raise ValueError("The optional graph has duplicate target ownership")
@@ -191,14 +315,17 @@ def validate_graph(description):
     if platforms.get("ios") != "27.0" or platforms.get("macos") != "27.0":
         raise ValueError("The optional application graph requires iOS27/macOS27")
     matches = []
+    local_packages = []
     for dependency in description["dependencies"]:
         if "fileSystem" in dependency:
-            raise ValueError("A local package escaped the canonical flattened graph")
+            local_packages.append(dependency)
         for source in dependency.get("sourceControl", []):
             if source["identity"] == "coreai-models":
                 matches.append((source["location"]["remote"][0]["urlString"], source["requirement"]))
     if matches != [(COREAI_URL, {"revision": [COREAI_REVISION]})]:
         raise ValueError("The optional graph does not retain the exact official CoreAILM dependency")
+    if local_packages:
+        validate_retained_native_boundaries(description, ROOT if root is None else root)
 
 
 def generated_hashes(root):
@@ -289,7 +416,7 @@ def materialize(source, revision, destination, receipt_path, *, profile=PROFILE)
     command = [sys.executable, str(destination / GENERATOR), "--profile", profile]
     output = run(command, cwd=destination)
     description = json.loads(run(["swift", "package", "--package-path", destination, "dump-package"]))
-    validate_graph(description)
+    validate_graph(description, root=destination)
     outputs = generated_hashes(destination)
     if source_inventory(destination, revision, outputs) != inventory:
         raise ValueError("Profile generation changed an original source input")
