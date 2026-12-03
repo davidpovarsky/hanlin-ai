@@ -15,27 +15,19 @@ final class HanlinSkillCenterUITests: XCTestCase {
     }
 
     func testSettingsContainsSkillCenter() throws {
-        XCTAssertTrue(selectSettingsTab(), "Failed to navigate to Settings tab")
-        let skillCenterLink = app.descendants(matching: .any)["hanlin-skill-center-link"].firstMatch
-        if !skillCenterLink.waitForExistence(timeout: 5) {
-            app.swipeUp()
-        }
-        XCTAssertTrue(skillCenterLink.waitForExistence(timeout: 10), "Skill Center link not found in Settings")
+        XCTAssertTrue(settingsSkillLink().isHittable, "Skill Center link must be reachable in Settings")
     }
 
     func testSkillCenterNavigationAndInteraction() throws {
         openSkillCenter()
 
-        let navBar = app.navigationBars.matching(NSPredicate(format: "identifier == 'Skill Center' OR identifier == '技能中心' OR title == 'Skill Center' OR title == '技能中心'")).firstMatch
+        XCTAssertTrue(app.navigationBars["Skill Center"].firstMatch.waitForExistence(timeout: 10))
         let filterPicker = app.segmentedControls["hanlin-skill-center-filter-picker"].firstMatch
-        XCTAssertTrue(navBar.waitForExistence(timeout: 10) || filterPicker.waitForExistence(timeout: 10), "Skill Center navigation bar or filter picker not found")
-
-        if filterPicker.waitForExistence(timeout: 5) {
-            let systemButton = filterPicker.buttons.matching(NSPredicate(format: "label CONTAINS 'System' OR label CONTAINS '系统'")).firstMatch
-            if systemButton.exists { systemButton.tap() }
-
-            let allButton = filterPicker.buttons.matching(NSPredicate(format: "label CONTAINS 'All' OR label CONTAINS '全部'")).firstMatch
-            if allButton.exists { allButton.tap() }
+        XCTAssertTrue(filterPicker.waitForExistence(timeout: 10))
+        for title in ["System", "All"] {
+            let segment = filterPicker.buttons[title].firstMatch
+            tapElement(segment)
+            XCTAssertTrue(segment.isSelected)
         }
 
         let importButton = app.buttons["hanlin-skill-center-import-button"].firstMatch
@@ -44,18 +36,24 @@ final class HanlinSkillCenterUITests: XCTestCase {
         XCTAssertTrue(createButton.exists, "Create button not found in toolbar")
 
         let codeRow = app.descendants(matching: .any)["hanlin-skill-center-skill-row-code"].firstMatch
-        if !codeRow.waitForExistence(timeout: 5) {
-            app.swipeUp()
-        }
+        revealInSkillList(codeRow, identifier: "hanlin-skill-center-list")
         XCTAssertTrue(codeRow.waitForExistence(timeout: 5), "System skill must be present; do not silently skip detail acceptance")
         tapElement(codeRow)
         assertUnknownCompatibility(scope: "detail")
         let enableToggle = skillDetailToggle()
         XCTAssertTrue(enableToggle.waitForExistence(timeout: 10), "Enable toggle not found in SkillDetailView")
 
+        // Check the exact localized picker title in the real preferred-tools list.
+        // Keep the surrounding rows visible so review can compare colors and artwork.
+        let calculator = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Quick Calculator")).firstMatch
+        revealInSkillList(calculator, identifier: "hanlin-skill-detail-list")
+        XCTAssertFalse(app.staticTexts["quick_calculate"].firstMatch.exists)
+        attachSkillValidationScreenshot("en-code-preferred-tool-artwork")
+
         let backButton = app.navigationBars.buttons.firstMatch
         XCTAssertTrue(backButton.waitForExistence(timeout: 5))
         tapElement(backButton)
+        XCTAssertTrue(filterPicker.waitForExistence(timeout: 10))
     }
 
     private func replaceText(in element: XCUIElement, with newText: String) {
@@ -108,10 +106,13 @@ final class HanlinSkillCenterUITests: XCTestCase {
 
     private func assertUnknownCompatibility(scope: String, expectedStatus: String = "Unknown", file: StaticString = #filePath, line: UInt = #line) {
         let status = app.descendants(matching: .any)["hanlin-skill-\(scope)-compatibility-status"].firstMatch
+        let listID = scope == "import" ? "hanlin-skill-import-preview-list" : "hanlin-skill-detail-list"
+        revealInSkillList(status, identifier: listID, file: file, line: line)
         XCTAssertTrue(status.waitForExistence(timeout: 5), file: file, line: line)
         let unknown = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", expectedStatus), object: status)
         XCTAssertEqual(XCTWaiter.wait(for: [unknown], timeout: 5), .completed, file: file, line: line)
         let lastTested = app.descendants(matching: .any)["hanlin-skill-\(scope)-compatibility-last-tested"].firstMatch
+        revealInSkillList(lastTested, identifier: listID, file: file, line: line)
         XCTAssertTrue(lastTested.waitForExistence(timeout: 5), file: file, line: line)
         XCTAssertEqual(lastTested.value as? String, "Not recorded", file: file, line: line)
     }
@@ -153,7 +154,7 @@ final class HanlinSkillCenterUITests: XCTestCase {
 
         // 1. Verify row exists in list
         let createdRow = app.descendants(matching: .any)["hanlin-skill-center-skill-row-test-ui-skill"].firstMatch
-        if !createdRow.waitForExistence(timeout: 5) { app.swipeUp() }
+        revealInSkillList(createdRow, identifier: "hanlin-skill-center-list")
         XCTAssertTrue(createdRow.waitForExistence(timeout: 10), "Created skill row not found in list")
 
         // 2. Open detail
@@ -173,6 +174,7 @@ final class HanlinSkillCenterUITests: XCTestCase {
         XCTAssertTrue(backButton.waitForExistence(timeout: 5), "Back button not found")
         tapElement(backButton)
 
+        revealInSkillList(createdRow, identifier: "hanlin-skill-center-list")
         XCTAssertTrue(createdRow.waitForExistence(timeout: 10), "Created skill row not found after navigating back")
         tapElement(createdRow)
 
@@ -188,6 +190,7 @@ final class HanlinSkillCenterUITests: XCTestCase {
 
         // 6. Edit
         let editButton = app.buttons["hanlin-skill-detail-edit-button"].firstMatch
+        revealInSkillList(editButton, identifier: "hanlin-skill-detail-list")
         XCTAssertTrue(editButton.waitForExistence(timeout: 5), "Edit button not found in detail view")
         tapElement(editButton)
 
@@ -208,6 +211,7 @@ final class HanlinSkillCenterUITests: XCTestCase {
         XCTAssertTrue(backAfterEdit.waitForExistence(timeout: 5), "Back button not found after edit")
         tapElement(backAfterEdit)
 
+        revealInSkillList(createdRow, identifier: "hanlin-skill-center-list")
         XCTAssertTrue(createdRow.waitForExistence(timeout: 10), "Skill row not found after editing")
         tapElement(createdRow)
 
@@ -220,9 +224,7 @@ final class HanlinSkillCenterUITests: XCTestCase {
 
         // 8. Delete
         let deleteButton = app.buttons["hanlin-skill-detail-delete-button"].firstMatch
-        if !deleteButton.waitForExistence(timeout: 3) {
-            app.swipeUp()
-        }
+        revealInSkillList(deleteButton, identifier: "hanlin-skill-detail-list")
         XCTAssertTrue(deleteButton.waitForExistence(timeout: 5), "Delete button not found in detail view")
         tapElement(deleteButton)
 
@@ -357,16 +359,18 @@ final class HanlinSkillCenterUITests: XCTestCase {
         assertUnknownCompatibility(scope: "import")
 
         let originSHA = app.descendants(matching: .any)["hanlin-skill-import-sha256"].firstMatch
+        revealInSkillList(originSHA, identifier: "hanlin-skill-import-preview-list")
         XCTAssertTrue(originSHA.waitForExistence(timeout: 5), "SHA-256 not found in preview")
 
         let installButton = app.buttons["hanlin-skill-import-install-button"].firstMatch
+        revealInSkillList(installButton, identifier: "hanlin-skill-import-preview-list")
         XCTAssertTrue(installButton.waitForExistence(timeout: 5), "Install button not found in preview")
         XCTAssertTrue(installButton.isEnabled, "Unknown compatibility must not block installing instructions/resources")
         tapElement(installButton)
 
         // Verify imported skill appears in skill center list
         let importedRow = app.descendants(matching: .any)["hanlin-skill-center-skill-row-ui-import-skill"].firstMatch
-        if !importedRow.waitForExistence(timeout: 5) { app.swipeUp() }
+        revealInSkillList(importedRow, identifier: "hanlin-skill-center-list")
         XCTAssertTrue(importedRow.waitForExistence(timeout: 10), "Imported skill row not found in catalog")
         tapElement(importedRow)
         assertUnknownCompatibility(scope: "detail", expectedStatus: "PARSE_ONLY")
@@ -620,9 +624,8 @@ final class HanlinSkillCenterUITests: XCTestCase {
         XCTAssertTrue(saveButton.waitForExistence(timeout: 5), "Save button not found")
         tapElement(saveButton)
 
-        // Switch to Chat tab and ask the Agent to use the new skill
-        openChat()
-        let input = chatInputElement()
+        // Leave the real Settings sheet and return to the seeded conversation.
+        let input = openChat()
         XCTAssertTrue(input.waitForExistence(timeout: 20), "Chat input did not appear")
         tapElement(input)
         input.typeText("Execute ui-next-turn-skill and show its marker.")
@@ -778,8 +781,8 @@ final class HanlinSkillCenterUITests: XCTestCase {
         tapElement(row)
         let detailTitle = app.staticTexts["hanlin-skill-detail-title"].firstMatch
         XCTAssertTrue(detailTitle.waitForExistence(timeout: 5))
-        XCTAssertEqual(detailTitle.label, "Code Execution & Runtime Tools",
-                       "Disabled built-ins must retain their canonical installed title.")
+        XCTAssertEqual(detailTitle.label, "Code and runtime tools",
+                       "Disabled built-ins must retain their localized display title.")
         let detailToggle = skillDetailToggle()
         XCTAssertTrue(waitForToggle(detailToggle, toBe: false),
                       "Opening details must not enable the Skill.")
@@ -1134,63 +1137,28 @@ final class HanlinSkillCenterUITests: XCTestCase {
 
     // MARK: - Navigation Helpers
 
+    private func settingsSkillLink() -> XCUIElement {
+        HanlinSidebarAcceptanceNavigation(app: app).openSettings()
+        let link = app.descendants(matching: .any)["hanlin-skill-center-link"].firstMatch
+        revealInSkillList(link, identifier: "hanlin-settings-list")
+        return link
+    }
+
     private func openSkillCenter() {
-        XCTAssertTrue(selectSettingsTab(), "Failed to navigate to Settings tab")
-        let skillCenterLink = app.descendants(matching: .any)["hanlin-skill-center-link"].firstMatch
+        tapElement(settingsSkillLink())
+        XCTAssertTrue(app.descendants(matching: .any)["hanlin-skill-center-list"].firstMatch
+            .waitForExistence(timeout: 10))
+    }
+
+    private func openChat() -> XCUIElement {
+        let navigation = HanlinSidebarAcceptanceNavigation(app: app)
         let settings = app.descendants(matching: .any)["hanlin-settings-list"].firstMatch
-        for attempt in 0..<2 {
-            if skillCenterLink.waitForExistence(timeout: 5) && skillCenterLink.isHittable {
-                tapElement(skillCenterLink)
-                return
-            }
-            if settings.exists && settings.isHittable { settings.swipeUp() }
-            if skillCenterLink.exists && skillCenterLink.isHittable {
-                tapElement(skillCenterLink)
-                return
-            }
-            if attempt == 0 {
-                // Native TabView can still expose the outgoing tab's AX snapshot
-                // during a transition. Revisit the actual tabs, never tap an
-                // offscreen Settings link through that stale snapshot.
-                XCTAssertTrue(selectTab(identifier: "hanlin-home-tab", labels: ["List", "Chats"]))
-                XCTAssertTrue(selectSettingsTab())
-            }
-        }
-        XCTAssertTrue(skillCenterLink.waitForExistence(timeout: 10), "Skill Center link not found in Settings")
-        tapElement(skillCenterLink)
-    }
-
-    private func navigateBackToSettingsRoot() {
-        while !app.navigationBars["Settings"].exists && !app.navigationBars["设置"].exists && app.navigationBars.buttons.count > 0 {
-            let backButton = app.navigationBars.buttons.element(boundBy: 0)
-            if backButton.waitForExistence(timeout: 2) && backButton.isHittable {
-                backButton.tap()
-            } else {
-                break
-            }
-        }
-    }
-
-    private func chatInputElement() -> XCUIElement {
-        let tf = app.textFields["hanlin-chat-input"].firstMatch
-        if tf.exists { return tf }
-        let tv = app.textViews["hanlin-chat-input"].firstMatch
-        if tv.exists { return tv }
-        return app.descendants(matching: .any)["hanlin-chat-input"].firstMatch
-    }
-
-    private func openChat() {
-        navigateBackToSettingsRoot()
-        _ = selectTab(identifier: "hanlin-home-tab", labels: ["Chats", "Messages", "Home", "列表"])
-
-        let input = chatInputElement()
-        if !input.waitForExistence(timeout: 5) {
-            let chatPredicate = NSPredicate(format: "label CONTAINS 'Agent Acceptance Chat' OR identifier CONTAINS 'Agent Acceptance Chat'")
-            let seededChat = app.descendants(matching: .any).matching(chatPredicate).firstMatch
-            if seededChat.waitForExistence(timeout: 15) {
-                tapElement(seededChat)
-            }
-        }
+        let center = app.descendants(matching: .any)["hanlin-skill-center-list"].firstMatch
+        XCTAssertTrue(center.waitForExistence(timeout: 10))
+        tapElement(app.navigationBars.buttons.firstMatch)
+        XCTAssertTrue(settings.waitForExistence(timeout: 10))
+        navigation.dismissSettings()
+        return navigation.openSeededConversation()
     }
 
     private func tapElement(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
@@ -1201,7 +1169,7 @@ final class HanlinSkillCenterUITests: XCTestCase {
                 element.tap()
                 return
             }
-            let containers = ["hanlin-skill-detail-list", "hanlin-skill-center-list", "hanlin-skill-import-preview-list", "hanlin-settings-list"]
+            let containers = ["hanlin-skill-editor-form", "hanlin-skill-detail-list", "hanlin-skill-center-list", "hanlin-skill-import-preview-list", "hanlin-settings-list"]
             guard let list = containers.map({ app.descendants(matching: .any)[$0].firstMatch })
                 .first(where: { $0.exists && !$0.frame.isEmpty }),
                 scrollToward(element, in: list, searchUp: attempt >= 3) else { break }
@@ -1245,67 +1213,5 @@ final class HanlinSkillCenterUITests: XCTestCase {
         let end = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: above ? high : low))
         start.press(forDuration: 0.1, thenDragTo: end)
         return true
-    }
-
-    private func selectTab(identifier: String, labels: [String] = []) -> Bool {
-        // Profile is the owner's approved native sheet. Return through its
-        // real Done control before selecting a primary destination beneath it.
-        if identifier == "hanlin-home-tab" || identifier == "hanlin-library-tab" {
-            let done = app.buttons["hanlin-profile-done"].firstMatch
-            if done.exists {
-                XCTAssertTrue(done.isHittable, "The original Profile close control must be usable")
-                guard done.isHittable else { return false }
-                done.tap()
-                XCTAssertTrue(done.waitForNonExistence(timeout: 5), "Profile must actually dismiss before primary navigation")
-                guard !done.exists else { return false }
-            }
-        }
-        var candidates: [XCUIElement] = [
-            app.tabBars.buttons[identifier].firstMatch,
-            app.buttons[identifier].firstMatch,
-            app.tabs[identifier].firstMatch
-        ]
-        for label in labels {
-            candidates.append(app.tabBars.buttons[label].firstMatch)
-            candidates.append(app.buttons[label].firstMatch)
-            candidates.append(app.tabs[label].firstMatch)
-        }
-
-        func findCandidate() -> Bool {
-            for candidate in candidates {
-                if candidate.waitForExistence(timeout: 2) && candidate.isHittable {
-                    candidate.tap()
-                    return true
-                }
-            }
-            return false
-        }
-
-        if findCandidate() { return true }
-
-        let prevPage = app.buttons["Previous Page"].firstMatch
-        if prevPage.waitForExistence(timeout: 2) && prevPage.isHittable {
-            prevPage.tap()
-            if findCandidate() { return true }
-        }
-
-        let nextPage = app.buttons["Next Page"].firstMatch
-        if nextPage.waitForExistence(timeout: 2) && nextPage.isHittable {
-            nextPage.tap()
-            if findCandidate() { return true }
-        }
-
-        let labelClauses = labels.map { "label CONTAINS '\($0)'" }
-        let format = (["identifier == '\(identifier)'"] + labelClauses).joined(separator: " OR ")
-        let fallback = app.descendants(matching: .any).matching(NSPredicate(format: format)).firstMatch
-        if fallback.waitForExistence(timeout: 5) && fallback.isHittable {
-            tapElement(fallback)
-            return true
-        }
-        return false
-    }
-
-    private func selectSettingsTab() -> Bool {
-        selectTab(identifier: "hanlin-settings-tab", labels: ["Settings", "设置"])
     }
 }
