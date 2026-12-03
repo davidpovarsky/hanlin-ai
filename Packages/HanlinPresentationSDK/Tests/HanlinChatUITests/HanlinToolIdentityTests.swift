@@ -1,0 +1,68 @@
+import Foundation
+import HanlinPlatformContracts
+import HanlinPresentationKit
+import SwiftUI
+import Testing
+@testable import HanlinChatUI
+
+@Suite("Shared tool appearance")
+struct HanlinToolIdentityTests {
+    @Test func legacyAttachmentsAndExecutionStayIndependentOfArtwork() throws {
+        var descriptor = HanlinComposerCapabilityDescriptor(
+            reference: .init(kind: .tool, sourceID: "native", capabilityID: "lookup"), title: "Lookup")
+        let encoder = JSONEncoder()
+        let legacy = try JSONDecoder().decode(HanlinCapabilityAttachment.self,
+                                              from: encoder.encode(descriptor.makeAttachment()))
+        #expect(legacy.presentationIconKey == nil)
+        descriptor.presentationIconKey = HanlinToolIdentityKey.agent("owner")
+        descriptor.presentationIcons = .declared(url: URL(string: "https://example.org/logo.png"))
+        let attachment = descriptor.makeAttachment()
+        #expect(attachment.presentationIconKey == descriptor.toolIdentityKey)
+        #expect(attachment.selectionKey == legacy.selectionKey)
+        #expect(attachment.configuration == legacy.configuration)
+        #expect(attachment.reference == legacy.reference)
+        let json = String(decoding: try encoder.encode(attachment), as: UTF8.self)
+        #expect(!json.contains("logo.png"))
+    }
+
+    @Test func packageFilesRequireLiveScope() throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try fm.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: root) }
+        let file = root.appendingPathComponent("icon.png")
+        try Data().write(to: file)
+        let icons = try #require(HanlinToolIconSet.declared(url: nil, packageFile: file, packageRoot: root))
+        #expect(icons.packageFile != nil)
+        let data = try JSONEncoder().encode(icons)
+        #expect(!String(decoding: data, as: UTF8.self).contains(root.path))
+        #expect(try JSONDecoder().decode(HanlinToolIconSet.self, from: data).packageFile == nil)
+        try fm.removeItem(at: file)
+        try fm.createSymbolicLink(at: file, withDestinationURL: fm.temporaryDirectory)
+        #expect(icons.packageFile == nil)
+        #expect(HanlinToolIconSet.declared(url: nil, asset: "../icon") == nil)
+    }
+
+    @Test func themedPreferencesRoundTripAndScopeByServer() throws {
+        let first = HanlinToolIdentityKey.mcpTool("A", "read")
+        let second = HanlinToolIdentityKey.mcpTool("B", "read")
+        #expect(HanlinToolIdentityKey.serverFallback(for: first) == HanlinToolIdentityKey.mcp("a"))
+        #expect(HanlinIconPreferences.storageKey(first) != HanlinIconPreferences.storageKey(second))
+        let common = HanlinIconStyle(source: .symbol("book"), foreground: 0xff0000, multicolor: false)
+        let dark = HanlinIconStyle(source: .asset("Night"), background: 0xffffff)
+        let preferences = HanlinIconPreferences(common: common, dark: dark)
+        let restored = HanlinIconPreferences.read(try JSONEncoder().encode(preferences))
+        #expect(restored.style(.light) == common)
+        #expect(restored.style(.dark) == dark)
+        #expect(HanlinIconPreferences.read(Data([0xff])).style(.light) == nil)
+    }
+
+    @MainActor @Test func fallbackRendersAndRasterImportIsBounded() throws {
+        let view = HanlinToolIdentityIcon(key: "test", symbol: "not.a.real.symbol", size: 32)
+        let image = try #require(ImageRenderer(content: view).cgImage)
+        #expect(image.width == 32 && image.height == 32)
+        #expect(HanlinIconThumbnailLoader.thumbnail(Data("bad".utf8)) == nil)
+        let png = try #require(Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="))
+        #expect(HanlinIconThumbnailLoader.thumbnail(png) != nil)
+    }
+}
