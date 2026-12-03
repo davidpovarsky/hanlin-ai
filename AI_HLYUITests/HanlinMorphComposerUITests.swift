@@ -91,9 +91,29 @@ final class HanlinMorphComposerUITests: XCTestCase {
         // The native morph removes the source from accessibility while open.
         // Tap its original screen position and verify it does not reopen.
         let source = model.frame
+        let window = app.windows.firstMatch
+        let keyboard = app.keyboards.firstMatch
+        if keyboard.exists {
+            let keys = keyboard.frame
+            // A floating keyboard can sit anywhere. For a full-width docked
+            // keyboard, allow the system suggestion/accessory strip, but never
+            // reserve an entire extra keyboard between the source and the keys.
+            if keys.width >= window.frame.width - 1, keys.height > 0 {
+                let gap = keys.minY - source.maxY
+                XCTAssertGreaterThanOrEqual(gap, -1, "Keyboard covers the model control")
+                XCTAssertLessThan(gap, keys.height, "Composer applied the keyboard inset twice")
+            }
+        }
+        let sourceImage = XCTAttachment(screenshot: app.screenshot())
+        sourceImage.name = "model-source-before-repeat"
+        sourceImage.lifetime = .keepAlways
+        add(sourceImage)
         model.tap()
         XCTAssertTrue(picker.waitForExistence(timeout: 5))
-        let window = app.windows.firstMatch
+        let openImage = XCTAttachment(screenshot: app.screenshot())
+        openImage.name = "model-popover-before-repeat"
+        openImage.lifetime = .keepAlways
+        add(openImage)
         window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(
             dx: source.midX - window.frame.minX, dy: source.midY - window.frame.minY
         )).tap()
