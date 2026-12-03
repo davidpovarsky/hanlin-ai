@@ -410,9 +410,7 @@ final class HanlinMorphComposerUITests: XCTestCase {
         let panel = app.descendants(matching: .any)["morphing-action-panel"].firstMatch
         XCTAssertTrue(panel.waitForExistence(timeout: 10))
         let sampleImage = app.buttons["hanlin-attach-sample-image"].firstMatch
-        revealInComposer(sampleImage, in: app)
-        XCTAssertTrue(sampleImage.isHittable)
-        sampleImage.tap()
+        tapInComposer(sampleImage, in: app)
         let attachment = app.descendants(matching: .any)["hanlin-composer-image-attachment"].firstMatch
         XCTAssertTrue(attachment.waitForExistence(timeout: 5))
         let expand = app.buttons["hanlin-composer-expand-editor"].firstMatch
@@ -452,9 +450,7 @@ final class HanlinMorphComposerUITests: XCTestCase {
         XCTAssertLessThanOrEqual(input.frame.maxX, window.frame.maxX + 1)
         XCTAssertLessThanOrEqual(input.frame.maxY, window.frame.maxY + 1)
         let prompts = app.buttons["hanlin-general-prompts-button"].firstMatch
-        revealInComposer(prompts, in: app)
-        XCTAssertTrue(prompts.isHittable)
-        prompts.tap()
+        tapInComposer(prompts, in: app)
         let back = app.buttons["hanlin-general-subpage-back"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: 5))
         XCTAssertTrue(panel.exists, "Internal navigation must retain the panel")
@@ -469,16 +465,12 @@ final class HanlinMorphComposerUITests: XCTestCase {
         XCTAssertTrue(tools.waitForExistence(timeout: 5))
         tools.tap()
         let skills = app.buttons["hanlin-tools-open-skills"].firstMatch
-        revealInComposer(skills, in: app)
-        XCTAssertTrue(skills.isHittable)
-        skills.tap()
+        tapInComposer(skills, in: app)
         let toolsBack = app.buttons["hanlin-tools-subpage-back"].firstMatch
         XCTAssertTrue(toolsBack.waitForExistence(timeout: 5))
         XCTAssertTrue(panel.exists)
         let manage = app.buttons["hanlin-tools-open-full-skill-center"].firstMatch
-        revealInComposer(manage, in: app)
-        XCTAssertTrue(manage.isHittable)
-        manage.tap()
+        tapInComposer(manage, in: app)
         let management = app.descendants(matching: .any)["hanlin-tools-management-skills"].firstMatch
         XCTAssertTrue(management.waitForExistence(timeout: 10))
         app.buttons["hanlin-tools-management-done"].firstMatch.tap()
@@ -554,16 +546,37 @@ final class HanlinMorphComposerUITests: XCTestCase {
         add(shot)
     }
 
-    private func revealInComposer(_ element: XCUIElement, in app: XCUIApplication) {
+    private func tapInComposer(_ element: XCUIElement, in app: XCUIApplication) {
         let viewport = app.scrollViews["hanlin-composer-page-scroll"].firstMatch
+        let window = app.windows.firstMatch
         XCTAssertTrue(viewport.waitForExistence(timeout: 5))
         for _ in 0..<10 {
-            if element.isHittable { return }
-            if element.exists, element.frame.height > 0, element.frame.midY < viewport.frame.midY {
+            let bounds = viewport.frame.intersection(window.frame)
+            XCTAssertFalse(bounds.isEmpty)
+            guard element.exists else {
+                viewport.swipeUp()
+                continue
+            }
+            // With accessibility text a row can be taller than the viewport.
+            // XCTest reports it hittable even when the center of its full AX
+            // frame lies behind the fixed toolbar. Tap the visible part only.
+            let row = element.frame
+            let visible = row.intersection(bounds)
+            if element.isHittable, !visible.isEmpty,
+               visible.height >= min(30, row.height), visible.width >= min(30, row.width) {
+                let point = CGPoint(x: visible.midX, y: visible.midY)
+                XCTAssertTrue(row.contains(point) && bounds.contains(point))
+                window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(
+                    dx: point.x - window.frame.minX, dy: point.y - window.frame.minY
+                )).tap()
+                return
+            }
+            if row.midY < bounds.midY {
                 viewport.swipeDown()
             } else {
                 viewport.swipeUp()
             }
         }
+        XCTFail("Could not reach a visible tap target for \(element.identifier)")
     }
 }
