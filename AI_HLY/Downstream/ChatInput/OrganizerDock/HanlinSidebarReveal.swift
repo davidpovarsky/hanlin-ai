@@ -29,6 +29,18 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
     }
 
     var body: some View {
+        // Measure before extending the painted layers under the system bars.
+        // The foreground composer is a sibling of the navigation controller
+        // and cannot rely on that controller to protect its bottom controls.
+        GeometryReader { viewport in
+            surface(bottomInset: viewport.safeAreaInsets.bottom)
+                .ignoresSafeArea(.container)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("hanlin-sidebar-reveal")
+    }
+
+    private func surface(bottomInset: CGFloat) -> some View {
         GeometryReader { geometry in
             let width = max(1, geometry.size.width)
             let sidebarWidth = min(310, width * 0.78)
@@ -61,6 +73,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
 
                 ZStack {
                     content
+                        .padding(.bottom, bottomInset)
                         .environment(\.layoutDirection, contentDirection)
                         // Keep the original subtree mounted while preventing a
                         // tap on the exposed strip from sending or editing a chat.
@@ -121,9 +134,6 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
         // The window owns the backdrop. Neither list scrolling nor the sidebar's
         // scale, translation and fade can uncover a different color at a corner.
         .background(Color.hanlinHLSidebarBackground.ignoresSafeArea(.container))
-        .ignoresSafeArea(.container)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("hanlin-sidebar-reveal")
     }
 
     private func settle(presented: Bool) {
