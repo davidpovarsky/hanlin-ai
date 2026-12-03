@@ -88,6 +88,7 @@ let package = Package(
         .package(url: "https://github.com/jpsim/Yams.git", exact: "6.2.2"),
         .package(url: "https://github.com/weichsel/ZIPFoundation.git", "0.9.19"..<"0.10.0"),
         .package(name: "HanlinExpoNativeCore", path: "Packages/HanlinExpoNativeAPI/Sources"),
+        .package(name: "HanlinNativeScriptCoreSupport", path: "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport"),
         .package(name: "HanlinNodeBridge", path: "AI_HLY/Downstream/RuntimeCore/Node")
     ],
     targets: [
@@ -288,20 +289,11 @@ let package = Package(
             path: "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests"
         ),
         .target(
-            name: "HanlinNativeScriptCoreSupport",
-            dependencies: [.product(name: "NativeScript", package: "ios-spm"), .target(name: "TNSWidgets"), .target(name: "NSCWinterTC")],
-            path: "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport",
-            publicHeadersPath: "include",
-            linkerSettings: [.linkedFramework("UIKit")]
-        ),
-        .target(
             name: "HanlinNativeScriptRuntime",
-            dependencies: [.target(name: "HanlinNativeScriptCoreSupport"), .target(name: "HanlinPlatformContracts")],
+            dependencies: [.product(name: "HanlinNativeScriptCoreSupport", package: "HanlinNativeScriptCoreSupport"), .target(name: "HanlinPlatformContracts")],
             path: "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime",
             resources: [.copy("Resources/NativeScriptSharedRuntime")]
         ),
-        .binaryTarget(name: "TNSWidgets", path: "Packages/HanlinNativeScriptRuntime/Artifacts/TNSWidgets.xcframework"),
-        .binaryTarget(name: "NSCWinterTC", path: "Packages/HanlinNativeScriptRuntime/Artifacts/NSCWinterTC.xcframework"),
         .target(
             name: "HanlinParityMiniApp",
             dependencies: [.target(name: "HanlinPlatformContracts"), .target(name: "HanlinMiniAppCore"), .target(name: "HanlinScriptUI")],

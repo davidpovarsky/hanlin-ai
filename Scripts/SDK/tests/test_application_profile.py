@@ -74,6 +74,7 @@ class DynamicProfileBoundaryTests(unittest.TestCase):
         self.libffi = "Packages/HanlinExpoNativeAPI/Artifacts"
         self.node = "AI_HLY/Downstream/RuntimeCore/Node"
         self.binary = "Vendor/NodeMobile"
+        self.nativescript = "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport"
         self.manifests = {
             self.core: {
                 "name": "HanlinExpoNativeCore",
@@ -96,13 +97,30 @@ class DynamicProfileBoundaryTests(unittest.TestCase):
                 "name": "HanlinNodeMobileBinary",
                 "products": [product("NodeMobile", ["NodeMobile"])], "dependencies": [],
                 "targets": [target("NodeMobile", "NodeMobile.xcframework", kind="binary")]}}
+        self.manifests[self.nativescript] = {
+            "name": "HanlinNativeScriptCoreSupport",
+            "products": [product("HanlinNativeScriptCoreSupport", ["HanlinNativeScriptCoreSupport"], True)],
+            "dependencies": [{"sourceControl": [{
+                "identity": "ios-spm",
+                "location": {"remote": [{"urlString": "https://github.com/NativeScript/ios-spm.git"}]},
+                "requirement": {"exact": ["9.1.1"]}}]}],
+            "targets": [
+                target("HanlinNativeScriptCoreSupport", ".", [
+                    edge("NativeScript", "ios-spm"), {"byName": ["TNSWidgets", None]},
+                    {"byName": ["NSCWinterTC", None]}]),
+                target("TNSWidgets", "../../Artifacts/TNSWidgets.xcframework", kind="binary"),
+                target("NSCWinterTC", "../../Artifacts/NSCWinterTC.xcframework", kind="binary")]}
         self.description = ProfileGraphTests().graph()
         self.description["dependencies"] += [
             local("HanlinExpoNativeCore", "sources", self.root / self.core),
-            local("HanlinNodeBridge", "node", self.root / self.node)]
+            local("HanlinNodeBridge", "node", self.root / self.node),
+            local("HanlinNativeScriptCoreSupport", "hanlinnativescriptcoresupport", self.root / self.nativescript)]
         self.description["targets"][0]["dependencies"].append(edge("HanlinNodeBridge", "HanlinNodeBridge"))
         self.description["targets"].append(target("HanlinExpoNativeAPI", "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI",
                                                  [edge("HanlinExpoNativeCore", "HanlinExpoNativeCore")]))
+        self.description["targets"].append(target("HanlinNativeScriptRuntime",
+            "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime",
+            [edge("HanlinNativeScriptCoreSupport", "HanlinNativeScriptCoreSupport")]))
         for folder in self.manifests:
             manifest = self.root / folder / "Package.swift"
             manifest.parent.mkdir(parents=True, exist_ok=True)
@@ -122,7 +140,7 @@ class DynamicProfileBoundaryTests(unittest.TestCase):
 
     def test_exact_dynamic_profile_is_admitted_from_source_manifests(self):
         metadata = self.validate()
-        self.assertEqual(metadata.call_count, 4)
+        self.assertEqual(metadata.call_count, 5)
         self.assertEqual({Path(call.args[0][3]).relative_to(self.root).as_posix()
                           for call in metadata.call_args_list}, set(self.manifests))
 
@@ -147,7 +165,9 @@ class DynamicProfileBoundaryTests(unittest.TestCase):
         for change in ("missing", "duplicate", "unknown"):
             graph = copy.deepcopy(self.description)
             if change == "missing":
-                graph["dependencies"].pop()
+                graph["dependencies"] = [dependency for dependency in graph["dependencies"]
+                    if dependency.get("fileSystem", [{}])[0].get("nameForTargetDependencyResolutionOnly")
+                    != "HanlinNodeBridge"]
             else:
                 extra = copy.deepcopy(graph["dependencies"][1])
                 if change == "unknown":
@@ -212,13 +232,70 @@ class DynamicProfileBoundaryTests(unittest.TestCase):
             lambda graph: graph["targets"].append({"name": "HanlinNodeBridge"}),
             lambda graph: graph["targets"][0]["dependencies"].append({"byName": ["HanlinExpoWorklets", None]}),
             lambda graph: graph["targets"][0]["dependencies"].pop(),
-            lambda graph: graph["targets"][-1]["dependencies"].__setitem__(
+            lambda graph: next(target for target in graph["targets"]
+                if target["name"] == "HanlinExpoNativeAPI")["dependencies"].__setitem__(
                 0, self.edge("HanlinExpoNativeCore", "UnownedCore")),
             lambda graph: graph["targets"][0]["dependencies"].append(
                 self.edge("NodeMobile", "HanlinNodeMobileBinary"))]
         for index, mutation in enumerate(mutations):
             graph = copy.deepcopy(self.description)
             mutation(graph)
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                self.validate(graph)
+
+
+    def test_nativescript_remote_constraint_is_exact_and_cannot_authorize_other_packages(self):
+        original = copy.deepcopy(self.manifests)
+        changes = [
+            lambda item: item.update(identity="other-runtime"),
+            lambda item: item["location"]["remote"][0].update(urlString="https://example.invalid/ios-spm.git"),
+            lambda item: item.update(requirement={"exact": ["9.1.2"]}),
+            lambda item: item.update(requirement={"branch": ["main"]}),
+            lambda item: item.update(nameForTargetDependencyResolutionOnly="OtherRuntime"),
+        ]
+        for index, change in enumerate(changes):
+            self.manifests = copy.deepcopy(original)
+            change(self.manifests[self.nativescript]["dependencies"][0]["sourceControl"][0])
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                self.validate()
+        for folder in (self.nativescript, self.core, self.node):
+            self.manifests = copy.deepcopy(original)
+            self.manifests[folder]["dependencies"].append(
+                copy.deepcopy(original[self.nativescript]["dependencies"][0]))
+            with self.subTest(extra_remote=folder), self.assertRaises(ValueError):
+                self.validate()
+
+    def test_nativescript_sibling_binary_exception_is_exact_and_rejects_symlinks(self):
+        original = copy.deepcopy(self.manifests)
+        for name in ("TNSWidgets", "NSCWinterTC"):
+            for path in ("../../Elsewhere/" + name + ".xcframework",
+                         "../../../" + name + ".xcframework",
+                         "../../Artifacts/../Artifacts/" + name + ".xcframework"):
+                self.manifests = copy.deepcopy(original)
+                selected = next(item for item in self.manifests[self.nativescript]["targets"]
+                                if item["name"] == name)
+                selected["path"] = path
+                with self.subTest(name=name, path=path), self.assertRaises(ValueError):
+                    self.validate()
+        self.manifests = original
+        artifacts = self.root / "Packages/HanlinNativeScriptRuntime/Artifacts"
+        artifacts.mkdir(parents=True)
+        elsewhere = self.root / "UnownedFramework"
+        elsewhere.mkdir()
+        (artifacts / "TNSWidgets.xcframework").symlink_to(elsewhere, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            self.validate()
+
+    def test_nativescript_cannot_be_flattened_or_linked_through_a_static_bypass(self):
+        changes = [
+            lambda graph: graph["targets"].append({"name": "HanlinNativeScriptCoreSupport"}),
+            lambda graph: graph["targets"][0]["dependencies"].append({"byName": ["TNSWidgets", None]}),
+            lambda graph: graph["targets"][-1]["dependencies"].__setitem__(
+                0, self.edge("HanlinNativeScriptCoreSupport", "DifferentOwner")),
+        ]
+        for index, change in enumerate(changes):
+            graph = copy.deepcopy(self.description)
+            change(graph)
             with self.subTest(index=index), self.assertRaises(ValueError):
                 self.validate(graph)
 

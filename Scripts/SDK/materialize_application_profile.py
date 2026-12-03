@@ -172,7 +172,7 @@ def source_inventory(root, revision, generated=None):
             "originalGeneratedSHA256": original_outputs}
 
 
-# These are the two reviewed dynamic boundaries and their complete native leaves.
+# These are the three reviewed dynamic boundaries and their complete native leaves.
 # Source inventory still binds every manifest byte to the selected immutable tree.
 RETAINED_NATIVE_PACKAGES = {
     "Packages/HanlinExpoNativeAPI/Sources": {
@@ -198,10 +198,26 @@ RETAINED_NATIVE_PACKAGES = {
         "name": "HanlinNodeMobileBinary", "identity": "nodemobile",
         "product": "NodeMobile", "linkage": "automatic", "productTargets": ["NodeMobile"],
         "dependencies": [], "targets": {"NodeMobile": ("binary", "NodeMobile.xcframework", [])}},
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport": {
+        "name": "HanlinNativeScriptCoreSupport", "identity": "hanlinnativescriptcoresupport",
+        "product": "HanlinNativeScriptCoreSupport", "linkage": "dynamic",
+        "productTargets": ["HanlinNativeScriptCoreSupport"], "dependencies": [],
+        "sourceControl": [{"identity": "ios-spm",
+            "location": {"remote": [{"urlString": "https://github.com/NativeScript/ios-spm.git"}]},
+            "requirement": {"exact": ["9.1.1"]}}],
+        "binaryDestinations": {
+            "TNSWidgets": "Packages/HanlinNativeScriptRuntime/Artifacts/TNSWidgets.xcframework",
+            "NSCWinterTC": "Packages/HanlinNativeScriptRuntime/Artifacts/NSCWinterTC.xcframework"},
+        "targets": {
+            "HanlinNativeScriptCoreSupport": ("regular", ".",
+                [("product", "NativeScript", "ios-spm"), ("target", "TNSWidgets"), ("target", "NSCWinterTC")]),
+            "TNSWidgets": ("binary", "../../Artifacts/TNSWidgets.xcframework", []),
+            "NSCWinterTC": ("binary", "../../Artifacts/NSCWinterTC.xcframework", [])}},
 }
 ROOT_NATIVE_PACKAGES = (
     "Packages/HanlinExpoNativeAPI/Sources",
     "AI_HLY/Downstream/RuntimeCore/Node",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport",
 )
 
 
@@ -209,11 +225,20 @@ def validate_retained_native_boundaries(description, root):
     """Read actual source manifests; a declared receipt cannot grant a boundary."""
     root = Path(root).resolve(strict=True)
 
-    def package_edges(dependencies, parent, expected):
-        if len(dependencies) != len(expected):
+    def package_edges(dependencies, parent, expected, expected_remote=()):
+        if len(dependencies) != len(expected) + len(expected_remote):
             raise ValueError("Unexpected retained package dependency closure")
         seen = set()
+        seen_remote = []
         for dependency in dependencies:
+            if set(dependency) == {"sourceControl"} and len(dependency["sourceControl"]) == 1:
+                item = dependency["sourceControl"][0]
+                original = {key: item.get(key) for key in ("identity", "location", "requirement")}
+                if (item.get("nameForTargetDependencyResolutionOnly") is not None
+                        or original not in expected_remote or original in seen_remote):
+                    raise ValueError("Unexpected retained remote package identity, URL or exact version")
+                seen_remote.append(original)
+                continue
             if set(dependency) != {"fileSystem"} or len(dependency["fileSystem"]) != 1:
                 raise ValueError("Unexpected retained package dependency kind")
             item = dependency["fileSystem"][0]
@@ -233,7 +258,7 @@ def validate_retained_native_boundaries(description, root):
             if manifest.is_symlink() or not manifest.is_file():
                 raise ValueError("Retained package manifest is missing or is a symbolic link")
             seen.add(folder)
-        if seen != set(expected):
+        if seen != set(expected) or len(seen_remote) != len(expected_remote):
             raise ValueError("Missing original retained package boundary")
 
     def target_edge(value):
@@ -256,6 +281,7 @@ def validate_retained_native_boundaries(description, root):
     expected_consumers = {
         ("AI_Hanlin", "HanlinNodeBridge", "HanlinNodeBridge"),
         ("HanlinExpoNativeAPI", "HanlinExpoNativeCore", "HanlinExpoNativeCore"),
+        ("HanlinNativeScriptRuntime", "HanlinNativeScriptCoreSupport", "HanlinNativeScriptCoreSupport"),
     }
     native_aliases = {spec["name"] for spec in RETAINED_NATIVE_PACKAGES.values()}
     native_products = {spec["product"] for spec in RETAINED_NATIVE_PACKAGES.values()}
@@ -271,7 +297,7 @@ def validate_retained_native_boundaries(description, root):
                 for kind, parts in dependency.items():
                     if kind in {"target", "byName"} and parts[0] in nested_names:
                         raise ValueError("A static root dependency bypasses its native product boundary")
-    if len(consumers) != 2 or set(consumers) != expected_consumers:
+    if len(consumers) != len(expected_consumers) or set(consumers) != expected_consumers:
         raise ValueError("The original application native product edges changed")
 
     for folder, spec in RETAINED_NATIVE_PACKAGES.items():
@@ -281,7 +307,7 @@ def validate_retained_native_boundaries(description, root):
         products = [(value["name"], value["targets"], value["type"]) for value in manifest["products"]]
         if products != [(spec["product"], spec["productTargets"], {"library": [spec["linkage"]]})]:
             raise ValueError("Retained package product or dynamic linkage changed")
-        package_edges(manifest["dependencies"], folder, spec["dependencies"])
+        package_edges(manifest["dependencies"], folder, spec["dependencies"], spec.get("sourceControl", ()))
         targets = {value["name"]: value for value in manifest["targets"]}
         if len(targets) != len(manifest["targets"]) or set(targets) != set(spec["targets"]):
             raise ValueError("Retained package target ownership changed")
@@ -290,8 +316,14 @@ def validate_retained_native_boundaries(description, root):
             if value["type"] != kind or value.get("path") != relative or value.get("url"):
                 raise ValueError("Retained target source path or binary origin changed")
             path = root / folder / relative
-            if path.resolve() != Path(os.path.abspath(path)) or not path.resolve().is_relative_to(root / folder):
-                raise ValueError("Retained target source escapes its package boundary")
+            resolved = path.resolve()
+            destination = spec.get("binaryDestinations", {}).get(name)
+            original_binary = (root / destination) if destination else None
+            if (resolved != Path(os.path.abspath(path))
+                    or not resolved.is_relative_to(root)
+                    or (original_binary is not None and (kind != "binary" or resolved != original_binary))
+                    or (original_binary is None and not resolved.is_relative_to(root / folder))):
+                raise ValueError("Retained target source escapes its original package or binary boundary")
             if [target_edge(edge) for edge in value.get("dependencies", [])] != edges:
                 raise ValueError("Retained target dependency closure changed")
 
