@@ -88,7 +88,7 @@ let package = Package(
         .package(url: "https://github.com/jpsim/Yams.git", exact: "6.2.2"),
         .package(url: "https://github.com/weichsel/ZIPFoundation.git", "0.9.19"..<"0.10.0"),
         .package(name: "HanlinExpoNativeCore", path: "Packages/HanlinExpoNativeAPI/Sources"),
-        .package(name: "HanlinNodeBridge", path: "AI_HLY/Downstream/RuntimeCore/Node/Native")
+        .package(name: "HanlinNodeBridge", path: "AI_HLY/Downstream/RuntimeCore/Node")
     ],
     targets: [
         .target(

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from extract_target import extract
 from project_graph import parse_project, validate_graph, validate_agent_sdk_linkage
@@ -39,6 +40,42 @@ class ProjectGraphTests(unittest.TestCase):
 
     def test_agent_sdk_actual_linkage(self):
         validate_agent_sdk_linkage(self.project, ROOT)
+
+    def _validate_with_package_manifest(self, manifest):
+        original_read_text = Path.read_text
+
+        def read_text(path, *args, **kwargs):
+            if path == ROOT / "Package.swift":
+                return manifest
+            return original_read_text(path, *args, **kwargs)
+
+        with patch.object(Path, "read_text", read_text):
+            return validate_agent_sdk_linkage(self.project, ROOT)
+
+    def test_agent_sdk_rejects_package_manifest_as_application_source(self):
+        manifest = (ROOT / "Package.swift").read_text()
+        source = '"Downstream/RuntimeCore/Node/Native/NodeRuntimeBridge.swift"'
+        self.assertEqual(manifest.count(source), 1)
+        manifest = manifest.replace(
+            source, '"Downstream/RuntimeCore/Node/Package.swift", ' + source, 1)
+        with self.assertRaisesRegex(AssertionError, "Package manifests must not compile"):
+            self._validate_with_package_manifest(manifest)
+
+    def test_agent_sdk_still_requires_ordinary_swift_sources(self):
+        manifest = (ROOT / "Package.swift").read_text()
+        source = '"Downstream/RuntimeCore/Node/Native/NodeRuntimeBridge.swift", '
+        self.assertEqual(manifest.count(source), 1)
+        manifest = manifest.replace(source, "", 1)
+        with self.assertRaisesRegex(AssertionError, "Original source omitted from the SDK"):
+            self._validate_with_package_manifest(manifest)
+
+    def test_agent_sdk_rejects_undeclared_nested_package(self):
+        manifest = (ROOT / "Package.swift").read_text()
+        dependency = 'path: "AI_HLY/Downstream/RuntimeCore/Node"'
+        self.assertEqual(manifest.count(dependency), 1)
+        manifest = manifest.replace(dependency, 'path: "Packages/UnownedNodeBridge"', 1)
+        with self.assertRaisesRegex(AssertionError, "Nested package manifest ownership mismatch"):
+            self._validate_with_package_manifest(manifest)
 
     def test_agent_sdk_requires_framework_link_not_just_declaration(self):
         ai = next(value for value in self.objects.values() if value.get("name") == "HanlinApp"

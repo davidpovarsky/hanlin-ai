@@ -13,14 +13,14 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(name: "HanlinNodeMobileBinary", path: "../../../../../Vendor/NodeMobile")
+        .package(name: "HanlinNodeMobileBinary", path: "../../../../Vendor/NodeMobile")
     ],
     targets: [
         .target(
             name: "HanlinNodeBridge",
             dependencies: [.product(name: "NodeMobile", package: "HanlinNodeMobileBinary")],
-            path: ".",
-            exclude: ["NodeRuntimeBridge.swift", "Package.swift"],
+            path: "Native",
+            exclude: ["NodeRuntimeBridge.swift"],
             publicHeadersPath: ".",
             linkerSettings: [.linkedFramework("Foundation")]
         )

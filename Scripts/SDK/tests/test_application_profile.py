@@ -72,7 +72,7 @@ class DynamicProfileBoundaryTests(unittest.TestCase):
         self.root = Path(temporary.name)
         self.core = "Packages/HanlinExpoNativeAPI/Sources"
         self.libffi = "Packages/HanlinExpoNativeAPI/Artifacts"
-        self.node = "AI_HLY/Downstream/RuntimeCore/Node/Native"
+        self.node = "AI_HLY/Downstream/RuntimeCore/Node"
         self.binary = "Vendor/NodeMobile"
         self.manifests = {
             self.core: {
@@ -90,8 +90,8 @@ class DynamicProfileBoundaryTests(unittest.TestCase):
             self.node: {
                 "name": "HanlinNodeBridge",
                 "products": [product("HanlinNodeBridge", ["HanlinNodeBridge"], True)],
-                "dependencies": [local("HanlinNodeMobileBinary", "nodemobile", "../../../../../Vendor/NodeMobile")],
-                "targets": [target("HanlinNodeBridge", ".", [edge("NodeMobile", "HanlinNodeMobileBinary")])]},
+                "dependencies": [local("HanlinNodeMobileBinary", "nodemobile", "../../../../Vendor/NodeMobile")],
+                "targets": [target("HanlinNodeBridge", "Native", [edge("NodeMobile", "HanlinNodeMobileBinary")])]},
             self.binary: {
                 "name": "HanlinNodeMobileBinary",
                 "products": [product("NodeMobile", ["NodeMobile"])], "dependencies": [],
@@ -99,7 +99,7 @@ class DynamicProfileBoundaryTests(unittest.TestCase):
         self.description = ProfileGraphTests().graph()
         self.description["dependencies"] += [
             local("HanlinExpoNativeCore", "sources", self.root / self.core),
-            local("HanlinNodeBridge", "native", self.root / self.node)]
+            local("HanlinNodeBridge", "node", self.root / self.node)]
         self.description["targets"][0]["dependencies"].append(edge("HanlinNodeBridge", "HanlinNodeBridge"))
         self.description["targets"].append(target("HanlinExpoNativeAPI", "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI",
                                                  [edge("HanlinExpoNativeCore", "HanlinExpoNativeCore")]))
@@ -136,6 +136,14 @@ class DynamicProfileBoundaryTests(unittest.TestCase):
             graph["dependencies"][1]["fileSystem"][0][key] = value
             with self.subTest(key=key), self.assertRaises(ValueError):
                 self.validate(graph)
+        graph = copy.deepcopy(self.description)
+        node = next(value["fileSystem"][0] for value in graph["dependencies"]
+                    if "fileSystem" in value
+                    and value["fileSystem"][0]["nameForTargetDependencyResolutionOnly"] == "HanlinNodeBridge")
+        self.assertEqual(node["path"], str(self.root / self.node))
+        node["identity"] = "native"
+        with self.subTest(identity="old-node-native"), self.assertRaises(ValueError):
+            self.validate(graph)
         for change in ("missing", "duplicate", "unknown"):
             graph = copy.deepcopy(self.description)
             if change == "missing":
@@ -171,6 +179,7 @@ class DynamicProfileBoundaryTests(unittest.TestCase):
         mutations = [
             lambda: self.manifests[self.core]["products"][0]["type"].update(library=["automatic"]),
             lambda: self.manifests[self.node]["products"][0].update(name="DifferentBridge"),
+            lambda: self.manifests[self.node]["targets"][0].update(path="."),
             lambda: self.manifests[self.core]["targets"].append({"name": "HanlinAgentCore", "type": "regular", "path": "."}),
             lambda: self.manifests[self.core]["targets"][0].update(path="../../Unowned")]
         for index, mutation in enumerate(mutations):

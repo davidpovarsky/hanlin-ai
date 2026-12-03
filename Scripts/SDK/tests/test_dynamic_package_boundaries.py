@@ -18,7 +18,7 @@ spec.loader.exec_module(installer)
 
 CORE = "Packages/HanlinExpoNativeAPI/Sources"
 LIBFFI = "Packages/HanlinExpoNativeAPI/Artifacts"
-NODE = "AI_HLY/Downstream/RuntimeCore/Node/Native"
+NODE = "AI_HLY/Downstream/RuntimeCore/Node"
 NODE_BINARY = "Vendor/NodeMobile"
 
 
@@ -60,14 +60,14 @@ class DynamicPackageBoundaryTests(unittest.TestCase):
         self.libffi = {"name": "HanlinExpoLibffi", "products": [product("HanlinExpoLibffi", ["Libffi"])],
                        "dependencies": [], "targets": [target("Libffi", "Libffi.xcframework", kind="binary")]}
         self.node = {"name": "HanlinNodeBridge", "products": [product("HanlinNodeBridge", ["HanlinNodeBridge"], True)],
-                     "dependencies": [local("HanlinNodeMobileBinary", "nodemobile", "../../../../../Vendor/NodeMobile")],
-                     "targets": [target("HanlinNodeBridge", ".", [edge("NodeMobile", "HanlinNodeMobileBinary")])]}
+                     "dependencies": [local("HanlinNodeMobileBinary", "nodemobile", "../../../../Vendor/NodeMobile")],
+                     "targets": [target("HanlinNodeBridge", "Native", [edge("NodeMobile", "HanlinNodeMobileBinary")])]}
         self.node_binary = {"name": "HanlinNodeMobileBinary", "products": [product("NodeMobile", ["NodeMobile"])],
                             "dependencies": [], "targets": [target("NodeMobile", "NodeMobile.xcframework", kind="binary")]}
         self.manifests = {CORE: self.core, LIBFFI: self.libffi, NODE: self.node, NODE_BINARY: self.node_binary}
         self.description = {"name": "HanlinSDK", "products": [product("HanlinApplication", ["AI_Hanlin"])],
                             "dependencies": [local("HanlinExpoNativeCore", "sources", CORE),
-                                             local("HanlinNodeBridge", "native", NODE)],
+                                             local("HanlinNodeBridge", "node", NODE)],
                             "targets": [target("AI_Hanlin", "AI_HLY",
                                                [edge("HanlinExpoNativeCore", "HanlinExpoNativeCore"),
                                                 edge("HanlinNodeBridge", "HanlinNodeBridge")])]}
@@ -106,7 +106,7 @@ class DynamicPackageBoundaryTests(unittest.TestCase):
                                          "products": [{"product": "HanlinExpoNativeAPI", "package": "HanlinSDK"}]}))
         (self.root / "AI_HLY/AI_HLY.swift").write_text("// entry point fixture\n")
         (self.root / "AI_HLY/Original.swift").write_text("// original app source fixture\n")
-        (self.root / NODE / "NodeRuntimeBridge.swift").write_text("// original Swift bridge fixture\n")
+        (self.root / NODE / "Native/NodeRuntimeBridge.swift").write_text("// original Swift bridge fixture\n")
         return root_manifest, definition
 
     def generate(self, products=None, duplicate=False):
@@ -129,7 +129,7 @@ class DynamicPackageBoundaryTests(unittest.TestCase):
         for name in ("HanlinExpoNativeAPICore", "HanlinExpoWorklets", "HanlinNodeBridge", "NodeMobile", "Libffi"):
             self.assertNotRegex(text, r'\.(?:target|binaryTarget)\(\s*name: "' + name + '"')
         self.assertIn('"Downstream/RuntimeCore/Node/Native/NodeRuntimeBridge.swift"', text)
-        self.assertNotIn('"Downstream/RuntimeCore/Node/Native/Package.swift"', text)
+        self.assertNotIn('"Downstream/RuntimeCore/Node/Package.swift"', text)
         self.assertEqual(receipt["applicationSourceCount"], 2)
         self.assertEqual(receipt["localPackageEdgesRemaining"], 2)
         self.assertEqual(receipt["localPackageEdgesInClosure"], 4)
@@ -175,6 +175,8 @@ class DynamicPackageBoundaryTests(unittest.TestCase):
         self.assertNotIn("UnusedNative", graph["targetOwners"])
         self.assertNotIn(LIBFFI, graph["sourcePaths"])
         self.assertNotIn(NODE_BINARY, graph["sourcePaths"])
+        self.assertIn(NODE + "/Native", graph["sourcePaths"])
+        self.assertNotIn(NODE, graph["sourcePaths"])
         for path in graph["sourcePaths"]:
             self.assertNotIn(".xcframework", path)
         patterns = installer.source_patterns(graph["sourcePaths"])

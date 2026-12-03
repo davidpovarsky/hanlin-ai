@@ -162,7 +162,7 @@ class HostLinkOwnershipTests(unittest.TestCase):
         app_target = next(target for target in manifest["targets"] if target["name"] == "AI_Hanlin")
         self.assertIn({"product": ["HanlinNodeBridge", "HanlinNodeBridge", None, None]},
                       app_target["dependencies"])
-        self.assertNotIn("Downstream/RuntimeCore/Node/Native/Package.swift", app_target["sources"])
+        self.assertNotIn("Downstream/RuntimeCore/Node/Package.swift", app_target["sources"])
         self.assertIn("Downstream/RuntimeCore/Node/Native/NodeRuntimeBridge.swift", app_target["sources"])
         for entry in definition["products"]:
             if entry["package"].lower() in app_packages:
@@ -204,6 +204,29 @@ class HostLinkOwnershipTests(unittest.TestCase):
         self.assertIn("HanlinCameraCaptureUI", closure[0])
         self.assertTrue({"HanlinMiniAppsBridge", "HanlinMiniAppsPicker"} <= target_names)
 
+    def test_node_package_root_keeps_custom_clang_map_below_regular_target(self):
+        package_root = ROOT / generate_manifest.NODE_BRIDGE_PACKAGE
+        self.assertFalse((package_root / "module.modulemap").exists(),
+                         "A root modulemap makes SwiftPM infer a legacy system package")
+        manifest = generate_manifest.read_manifest(package_root)
+        self.assertEqual(manifest["name"], "HanlinNodeBridge")
+        self.assertEqual(manifest["products"], [{"name": "HanlinNodeBridge",
+                                               "settings": [],
+                                               "targets": ["HanlinNodeBridge"],
+                                               "type": {"library": ["dynamic"]}}])
+        self.assertEqual(len(manifest["targets"]), 1)
+        target = manifest["targets"][0]
+        self.assertEqual((target["name"], target["type"], target["path"]),
+                         ("HanlinNodeBridge", "regular", "Native"))
+        self.assertEqual(target["exclude"], ["NodeRuntimeBridge.swift"])
+        headers = (package_root / target["path"] / target["publicHeadersPath"]).resolve()
+        self.assertEqual(headers, ROOT / "AI_HLY/Downstream/RuntimeCore/Node/Native")
+        self.assertEqual((headers / "module.modulemap").read_text(),
+                         'module HanlinNodeBridge {\n    header "NodeRunner.h"\n    export *\n}\n')
+        self.assertTrue((headers / "NodeRunner.h").is_file())
+        self.assertTrue((headers / "NodeRunner.mm").is_file())
+        self.assertFalse((headers / "Package.swift").exists())
+
     def test_nested_node_manifest_is_excluded_from_the_actual_synchronized_app_target(self):
         objects = self.project["objects"]
         app = objects["D7B6C3C02D50A55D004E3AD6"]
@@ -215,7 +238,8 @@ class HostLinkOwnershipTests(unittest.TestCase):
             value = objects[key]
             if value.get("target") == "D7B6C3C02D50A55D004E3AD6":
                 excluded.update(value.get("membershipExceptions", []))
-        self.assertIn("Downstream/RuntimeCore/Node/Native/Package.swift", excluded)
+        self.assertIn("Downstream/RuntimeCore/Node/Package.swift", excluded)
+        self.assertNotIn("Downstream/RuntimeCore/Node/Native/Package.swift", excluded)
         self.assertIn("Downstream/RuntimeCore/Node/Native/NodeRuntimeBridge.swift", excluded)
         self.assertNotIn("AI_HLY.swift", excluded)
 

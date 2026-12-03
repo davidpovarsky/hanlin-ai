@@ -365,7 +365,19 @@ def validate_agent_sdk_linkage(project, repository):
     assert block, "Original AI_Hanlin module is missing from the SDK"
     sources = json.loads(block[1])
     assert len(sources) == len(set(sources)), "Duplicate SDK source ownership"
-    assert set(sources) == all_swift - {"AI_HLY.swift"}, "Original source omitted from the SDK"
+    # Nested package manifests describe their own targets, not application code.
+    # Require each one to belong to a declared local package; all Swift files,
+    # including these manifests, must still be excluded from the thin Xcode host.
+    package_manifests = {path for path in all_swift if Path(path).name == "Package.swift"}
+    declared_manifests = {
+        path.rstrip("/") + "/Package.swift"
+        for path in re.findall(
+            r'\.package\(\s*name:\s*"[^"]+"\s*,\s*path:\s*"AI_HLY/([^"]+)"\s*\)',
+            manifest)
+    }
+    assert package_manifests == declared_manifests, "Nested package manifest ownership mismatch"
+    assert not set(sources).intersection(package_manifests), "Package manifests must not compile as application sources"
+    assert set(sources) == all_swift - {"AI_HLY.swift"} - package_manifests, "Original source omitted from the SDK"
     adapter = "Model/HanlinAppleModelCatalogAdapter.swift"
     assert adapter in sources and (repository / "AI_HLY" / adapter).is_file(), "Native adapter excluded from SDK"
     for key in objects[ai["buildConfigurationList"]]["buildConfigurations"]:

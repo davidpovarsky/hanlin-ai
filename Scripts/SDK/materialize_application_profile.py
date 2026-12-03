@@ -188,11 +188,11 @@ RETAINED_NATIVE_PACKAGES = {
         "name": "HanlinExpoLibffi", "identity": "artifacts",
         "product": "HanlinExpoLibffi", "linkage": "automatic", "productTargets": ["Libffi"],
         "dependencies": [], "targets": {"Libffi": ("binary", "Libffi.xcframework", [])}},
-    "AI_HLY/Downstream/RuntimeCore/Node/Native": {
-        "name": "HanlinNodeBridge", "identity": "native",
+    "AI_HLY/Downstream/RuntimeCore/Node": {
+        "name": "HanlinNodeBridge", "identity": "node",
         "product": "HanlinNodeBridge", "linkage": "dynamic", "productTargets": ["HanlinNodeBridge"],
         "dependencies": ["Vendor/NodeMobile"],
-        "targets": {"HanlinNodeBridge": ("regular", ".",
+        "targets": {"HanlinNodeBridge": ("regular", "Native",
             [("product", "NodeMobile", "HanlinNodeMobileBinary")])}},
     "Vendor/NodeMobile": {
         "name": "HanlinNodeMobileBinary", "identity": "nodemobile",
@@ -201,7 +201,7 @@ RETAINED_NATIVE_PACKAGES = {
 }
 ROOT_NATIVE_PACKAGES = (
     "Packages/HanlinExpoNativeAPI/Sources",
-    "AI_HLY/Downstream/RuntimeCore/Node/Native",
+    "AI_HLY/Downstream/RuntimeCore/Node",
 )
 
 

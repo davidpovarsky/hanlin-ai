@@ -276,8 +276,8 @@ class SDKInstallTests(unittest.TestCase):
             LIBFFI: {"name": "NativeBinary", "products": [product("Libffi", ["Libffi"])],
                      "dependencies": [], "targets": [target("Libffi", "Libffi.xcframework", kind="binary")]},
             NODE: {"name": "HanlinNodeBridge", "products": [product("HanlinNodeBridge", ["HanlinNodeBridge"])],
-                   "dependencies": [local("NodeBinary", "nodemobile", "../../../../../Vendor/NodeMobile")],
-                   "targets": [target("HanlinNodeBridge", ".", [edge("NodeMobile", "NodeBinary")])]},
+                   "dependencies": [local("NodeBinary", "nodemobile", "../../../../Vendor/NodeMobile")],
+                   "targets": [target("HanlinNodeBridge", "Native", [edge("NodeMobile", "NodeBinary")])]},
             NODE_BINARY: {"name": "NodeBinary", "products": [product("NodeMobile", ["NodeMobile"])],
                           "dependencies": [], "targets": [target("NodeMobile", "NodeMobile.xcframework", kind="binary")]}}
         for folder, manifest in manifests.items():
@@ -290,7 +290,12 @@ class SDKInstallTests(unittest.TestCase):
         unused = self.repository / CORE / "UnselectedNative/large.dat"
         unused.parent.mkdir(parents=True)
         unused.write_bytes(b"unselected native payload" * 1024)
-        (self.repository / NODE / "NodeRunner.mm").write_text("// pinned Node fixture\n")
+        node_source = self.repository / NODE / "Native/NodeRunner.mm"
+        node_source.parent.mkdir()
+        node_source.write_text("// pinned Node fixture\n")
+        host_source = self.repository / NODE / "Host/unselected.mjs"
+        host_source.parent.mkdir()
+        host_source.write_text("// unselected host fixture\n")
         (self.repository / "docs/native-artifacts.json").write_text(json.dumps({
             "state": "published", "requiredTargets": ["Libffi", "NodeMobile"]}))
         (self.repository / "Scripts/SDK/native_artifacts.py").write_text(
@@ -304,7 +309,7 @@ class SDKInstallTests(unittest.TestCase):
         self.revision = self.git("rev-parse", "HEAD")
         self.lock_products(["HanlinAgentCore"])
         description = {"name": "HanlinSDK", "products": [product("HanlinAgentCore", ["CanonicalCore"])],
-                       "dependencies": [local("NativeCore", "sources", CORE), local("HanlinNodeBridge", "native", NODE)],
+                       "dependencies": [local("NativeCore", "sources", CORE), local("HanlinNodeBridge", "node", NODE)],
                        "targets": [target("CanonicalCore", "Sources/CanonicalCore",
                                           [edge("NativeCore", "NativeCore"), edge("HanlinNodeBridge", "HanlinNodeBridge")])]}
 
@@ -322,6 +327,8 @@ class SDKInstallTests(unittest.TestCase):
             receipt = self.install()
         sdk = self.host / "Vendor/HanlinSDK"
         self.assertEqual((sdk / CORE / "OriginalNative/Original.mm").read_bytes(), native.read_bytes())
+        self.assertEqual((sdk / NODE / "Native/NodeRunner.mm").read_bytes(), node_source.read_bytes())
+        self.assertFalse((sdk / NODE / "Host/unselected.mjs").exists())
         self.assertFalse((sdk / CORE / "UnselectedNative/large.dat").exists())
         self.assertEqual(set(receipt["managedNativeTargets"]), {"Libffi", "NodeMobile"})
         self.assertEqual(set(json.loads((sdk / ".hanlin-sdk/observed-targets.json").read_text())),

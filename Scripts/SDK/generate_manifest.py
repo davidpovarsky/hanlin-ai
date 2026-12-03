@@ -37,7 +37,7 @@ def profile_definition(profile):
             "dependency": {"url": COREAI_URL, "revision": COREAI_REVISION,
                            "product": "CoreAILM", "module": "CoreAILanguageModels"}}
 
-NODE_BRIDGE_PACKAGE = "AI_HLY/Downstream/RuntimeCore/Node/Native"
+NODE_BRIDGE_PACKAGE = "AI_HLY/Downstream/RuntimeCore/Node"
 
 
 def read_manifest(path):
@@ -296,7 +296,7 @@ def generate(selected_products=None, *, profile=DEFAULT_PROFILE):
                 item = filesystem_dependency(dep, folder)
                 if item["path"] not in flattened_folders:
                     add_filesystem_dependency(filesystem, item)
-    add_filesystem_dependency(filesystem, {"name": "HanlinNodeBridge", "identity": "native",
+    add_filesystem_dependency(filesystem, {"name": "HanlinNodeBridge", "identity": "node",
                                           "path": NODE_BRIDGE_PACKAGE})
     if set(filesystem) & set(deps):
         raise ValueError("Filesystem package name conflicts with remote package")
