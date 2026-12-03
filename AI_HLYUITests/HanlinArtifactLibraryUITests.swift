@@ -21,7 +21,9 @@ final class HanlinArtifactLibraryUITests: XCTestCase {
         let all = app.descendants(matching: .any)
         XCTAssertTrue(all["hanlin-root-content"].firstMatch.waitForExistence(timeout: 20))
         selectChat()
-        let input = all["hanlin-chat-input"].firstMatch
+        let input = app.textViews.matching(NSPredicate(
+            format: "identifier == 'hanlin-chat-input' OR identifier == 'hanlin-composer-surface'"
+        )).firstMatch
         tap(input)
         input.typeText("PROMPT_UI02_CLASSIC_BUBBLES")
         tap(app.buttons["hanlin-chat-send"].firstMatch)
