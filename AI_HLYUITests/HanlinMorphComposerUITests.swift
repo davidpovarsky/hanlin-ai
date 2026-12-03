@@ -99,6 +99,9 @@ final class HanlinMorphComposerUITests: XCTestCase {
         )).tap()
         XCTAssertTrue(picker.waitForNonExistence(timeout: 5))
 
+        XCTAssertEqual(model.label, originalLabel)
+        XCTAssertEqual(input.value as? String, draft)
+
         let close = app.buttons["hanlin-model-picker-close"].firstMatch
         let catalog = app.buttons["hanlin-model-picker-all-models-button"].firstMatch
         let back = app.buttons["hanlin-model-picker-back-button"].firstMatch

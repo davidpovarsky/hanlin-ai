@@ -169,12 +169,17 @@ struct HanlinModelPickerPopover: View {
     var body: some View {
         // The route and the native size change together. A second matched
         // surface/scale transition produced the visible double entrance.
-        Group {
+        VStack(spacing: 0) {
             if coordinator.modelNavigationPath.isEmpty {
                 compactRootPage
             } else {
                 allModelsDestinationPage
             }
+            // The native bar-item morph replaces its source. With the keyboard
+            // visible the popover can cover that exact tap location. Keep the
+            // existing close action at the source-facing edge on both pages so
+            // a repeat tap cannot activate All Models or a catalog row.
+            closeButton
         }
         // Fill the native hosting controller's actual bounds. Do not animate a
         // second fixed SwiftUI frame independently of the popover's native mask.
@@ -209,7 +214,7 @@ struct HanlinModelPickerPopover: View {
                 coordinator.close(.model)
             } label: {
                 Image(systemName: "xmark")
-                    .frame(width: 44, height: 44)
+                    .frame(maxWidth: .infinity, minHeight: 44, maxHeight: 44)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -237,7 +242,6 @@ struct HanlinModelPickerPopover: View {
                         .padding(.vertical, 3)
                         .background(accentColor.opacity(0.1), in: Capsule())
                 }
-                closeButton
             }
             .lineLimit(1)
             .padding(.horizontal, 14)
@@ -335,7 +339,6 @@ struct HanlinModelPickerPopover: View {
                     .foregroundStyle(.primary)
 
                 Spacer()
-                closeButton
             }
             .padding(.horizontal, HanlinControlMetrics.pageInset)
             .padding(.top, 10)
