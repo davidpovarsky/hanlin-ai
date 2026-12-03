@@ -151,6 +151,7 @@ extension HanlinSharedConversationStoreTests {
             "BEGIN IMMEDIATE",
             "UPDATE scope_usage SET used_bytes=used_bytes-(SELECT COALESCE(SUM(length(origin)),0) FROM migrations WHERE migrations.scope_key=scope_usage.scope_key)",
             "ALTER TABLE migrations DROP COLUMN origin",
+            "DROP TABLE legacy_cutovers",
             "PRAGMA user_version=1",
             "COMMIT"
         ] {

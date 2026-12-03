@@ -5,8 +5,10 @@ import HanlinHostContracts
 import Darwin
 #endif
 
-/// Confined to its owning store actor. SQLite also serializes distinct process connections.
-final class HanlinSharedSQLiteConnection {
+/// After construction, the store holds its exact access lease's mutex for every operation,
+/// including the entire transaction. That also protects synchronous original-writer callbacks
+/// on their caller's isolation. Distinct connections serialize through SQLite.
+final class HanlinSharedSQLiteConnection: @unchecked Sendable {
     enum Value {
         case text(String), integer(Int64), real(Double), blob(Data), null
         var string: String { get throws { guard case .text(let value) = self else { throw HanlinHostError.invalidRecord }; return value } }
@@ -52,13 +54,19 @@ final class HanlinSharedSQLiteConnection {
             try execute("PRAGMA wal_autocheckpoint=1000")
             try transaction(write: true) {
                 let version = try rows("PRAGMA user_version").first?.first?.int ?? 0
-                guard (0...2).contains(version) else { throw HanlinHostError.unsupportedVersion }
+                guard (0...3).contains(version) else { throw HanlinHostError.unsupportedVersion }
                 if version == 0 {
                     try schema()
-                    try execute("PRAGMA user_version=2")
                 } else if version == 1 {
                     try upgradeMigrationOwners()
-                    try execute("PRAGMA user_version=2")
+                }
+                if version < 3 {
+                    try execute("""
+                        CREATE TABLE legacy_cutovers(conversation_id TEXT PRIMARY KEY, scope_key TEXT NOT NULL, host_key TEXT NOT NULL,
+                          migration_id TEXT NOT NULL, generation INTEGER NOT NULL CHECK(generation>=0),
+                          phase INTEGER NOT NULL CHECK(phase BETWEEN 0 AND 3), UNIQUE(scope_key,migration_id))
+                        """)
+                    try execute("PRAGMA user_version=3")
                 }
             }
             var fileAttributes: [FileAttributeKey: Any] = [.posixPermissions: 0o600]
