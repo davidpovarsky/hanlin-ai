@@ -68,8 +68,31 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
 
         required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-        // Query the current hierarchy on demand, without timers or an observer that
-        // could outlive its scene. No draft text is collected or exposed.
+        // A UIWindow with no constraints on its keyboard guide can report a
+        // zero layoutFrame even with a visible keyboard. UIKit reports the
+        // complete end frame, including predictions, in screen coordinates.
+        private var keyboardFrame = CGRect.zero
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            let center = NotificationCenter.default
+            center.removeObserver(self, name: UIResponder.keyboardDidChangeFrameNotification, object: nil)
+            center.removeObserver(self, name: UIResponder.keyboardDidShowNotification, object: nil)
+            keyboardFrame = .zero
+            guard window != nil else { return }
+            for name in [UIResponder.keyboardDidChangeFrameNotification, UIResponder.keyboardDidShowNotification] {
+                center.addObserver(self, selector: #selector(keyboardChanged(_:)), name: name, object: nil)
+            }
+        }
+
+        @objc private func keyboardChanged(_ notification: Notification) {
+            guard let window,
+                  let frame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
+            if let screen = notification.object as? UIScreen, screen !== window.screen { return }
+            keyboardFrame = frame
+        }
+
+        // No draft text is collected or exposed.
         override var accessibilityValue: String? {
             get {
                 guard let window else {
@@ -91,7 +114,7 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                         "adjustsFont": editor.adjustsFontForContentSizeCategory,
                         "firstResponder": editor.isFirstResponder,
                         "scrollEnabled": editor.isScrollEnabled,
-                        "isPlaceholder": editor.textColor == UIColor.placeholderText,
+                        "isPlaceholder": !editor.hasText || editor.textColor == UIColor.placeholderText,
                         "insetTop": Double(editor.textContainerInset.top),
                         "insetBottom": Double(editor.textContainerInset.bottom)
                     ]
@@ -108,8 +131,7 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                     "interfaceOrientation": window.windowScene?.effectiveGeometry.interfaceOrientation.rawValue ?? UIInterfaceOrientation.unknown.rawValue,
                     "windowCategory": window.traitCollection.preferredContentSizeCategory.rawValue,
                     "windowFrame": rectangle(screenFrame(of: window, in: window)),
-                    "keyboardFrame": rectangle(window.screen.coordinateSpace.convert(
-                        window.keyboardLayoutGuide.layoutFrame, from: window)),
+                    "keyboardFrame": rectangle(keyboardFrame),
                     "editors": editors
                 ])
             }

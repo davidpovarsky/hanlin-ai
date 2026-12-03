@@ -63,7 +63,7 @@ journey is not a general long-conversation/performance test.
 * Read the original orientation from the device or mounted scene before changing
   it. Verify real window rotation, then restore the starting orientation. On iOS
   27 a visible keyboard can expose a single accessibility plane. Compare it with
-  the window keyboard guide and inspect screenshots. Keep the exact typing,
+  the UIKit keyboard end frame and inspect screenshots. Keep the exact typing,
   first responder, font growth and unobscured editor and launcher assertions.
 * Check first model dispatch with diagnostics enabled. Record elapsed time from
   send through the first provider request and from terminal failure to Retry.

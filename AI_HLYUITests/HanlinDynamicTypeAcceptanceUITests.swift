@@ -286,15 +286,15 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         let keyboard = app.keyboards.firstMatch
         let visible = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             // iOS 27 exposes the key plane as a leaf. Correlate it with the
-            // mounted window's keyboard guide, including the prediction strip.
+            // UIKit end frame, including the prediction strip.
             guard keyboard.exists, let runtime = self.runtime() else { return false }
             let keys = keyboard.frame
-            let guide = runtime.keyboardFrame.rect
+            let reported = runtime.keyboardFrame.rect
             let visible = keys.intersection(runtime.windowFrame.rect)
-            guard !visible.isEmpty, guide.intersects(visible) else { return false }
-            if keyboard.keys.firstMatch.exists { return keyboard.keys.firstMatch.isHittable }
-            return guide.intersection(visible).height >= visible.height - 2
-                && guide.intersection(visible).width >= visible.width - 2
+            guard !visible.isEmpty, reported.intersects(visible) else { return false }
+            if keyboard.keys.firstMatch.exists && !keyboard.keys.firstMatch.isHittable { return false }
+            return reported.intersection(visible).height >= visible.height - 2
+                && reported.intersection(visible).width >= visible.width - 2
         }, object: keyboard)
         XCTAssertEqual(XCTWaiter.wait(for: [visible], timeout: 10), .completed,
                        "A real visible software keyboard is required; hardware-only input is not acceptance.")
