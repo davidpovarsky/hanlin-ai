@@ -43,10 +43,24 @@ enum HanlinComposerCapabilities {
         }
         for source in LegacyToolCanonicalAdapter.sources() {
             let name = source.toolName
+            let declared = source.descriptor.presentation.executionPresentation?.systemImage?
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            let fallback: String = switch LegacyToolCanonicalAdapter.category(for: name) {
+            case "memory": "brain"
+            case "calendar": "calendar"
+            case "map": "map"
+            case "weather": "cloud.sun.fill"
+            case "search": "magnifyingglass"
+            case "knowledge": "books.vertical"
+            case "canvas": "pencil.and.outline"
+            case "code": "terminal"
+            case "health": "heart.fill"
+            default: "wrench.and.screwdriver"
+            }
             result.append(.init(reference: .init(kind: .tool,
                 sourceID: LegacyToolCanonicalAdapter.providerInstanceIDString, capabilityID: name),
                 title: source.descriptor.title.preferredValue(), summary: source.descriptor.summary.preferredValue(),
-                systemImage: LegacyToolCanonicalAdapter.category(for: name) == "map" ? "map" : "wrench.and.screwdriver",
+                systemImage: declared.flatMap { $0.isEmpty || $0 == "wrench.and.screwdriver" ? nil : $0 } ?? fallback,
                 configuration: name == "search_nearby_locations" ? .init(panels: [
                     .init(id: "region", title: RuntimeL10n.string("Nearby search area"), fields: [
                         .init(key: "location", title: RuntimeL10n.string("Nearby search area"), kind: .location, required: true)

@@ -26,7 +26,7 @@ struct MCPServerToolsView: View {
                             .font(HanlinTypography.headline)
                         HanlinToolIdentityEditor(
                             key: HanlinToolIdentityKey.mcpTool(server.id.uuidString.lowercased(), tool.originalName),
-                            symbol: "wrench.and.screwdriver",
+                            symbol: tool.executionPresentation?.resolvedSystemImage ?? "wrench.and.screwdriver",
                             icons: tool.presentationIcons ?? provider.presentationIcons(for: server.id))
                     }
                 }
