@@ -617,11 +617,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testRealChatUISendsPromptShowsToolActivityAndFinalAnswer() throws {
-        let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
-        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
-        app.launch()
+        continueAfterFailure = false
+        let app = launchAcceptanceApp(isolatedStore: true)
 
         // Runtime status is observational; engine activation must not require a toggle.
         openRuntimeCenter(in: app)
@@ -640,9 +637,13 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
         // 2. Switch to Chat and prompt the Agent to execute Python
         openChat(in: app)
+        // The original Host remembers grants across chats. Revoke prior fixture grants
+        // through Settings and require a fresh, scoped review for this journey.
+        revokeRememberedToolPermissions(in: app)
 
         sendPrompt("Run the local Python acceptance tool and report the result.", in: app)
-        approveOriginalToolRequest(["source": "print('ui-' + 'tool-ok')"], in: app)
+        approveOriginalToolRequest(["source": "print('ui-' + 'tool-ok')",
+            "progress_summary": "Run the corrected local Python request."], in: app, remembersDecision: true)
 
         let finalAnswer = app.descendants(matching: .any).matching(
             NSPredicate(format: "label CONTAINS 'AGENT_UI_ACCEPTANCE_COMPLETE'")
@@ -676,11 +677,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testProductionCodeSkillLocalPythonNeedsNoUserNudge() throws {
-        let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
-        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
-        app.launch()
+        continueAfterFailure = false
+        let app = launchAcceptanceApp(isolatedStore: true)
 
         // Runtime status is observational; engine activation must not require a toggle.
         openRuntimeCenter(in: app)
@@ -699,8 +697,12 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
         // 2. Open Chat and send prompt (single user turn, no second nudge required)
         openChat(in: app)
+        // The original Host remembers grants across chats. Revoke prior fixture grants
+        // through Settings and require a fresh, scoped review for this journey.
+        revokeRememberedToolPermissions(in: app)
         sendPrompt("Use Python to calculate 6*7 and tell me the result.", in: app)
-        approveOriginalToolRequest(["source": "print('HANLIN_LOCAL_PYTHON_RESULT:' + str(6 * 7))"], in: app)
+        approveOriginalToolRequest(["source": "print('HANLIN_LOCAL_PYTHON_RESULT:' + str(6 * 7))",
+            "progress_summary": "Calculate the requested result using local Python."], in: app, remembersDecision: true)
 
         // 3. Final answer renders in the same user turn without extra user nudge
         let finalAnswer = app.descendants(matching: .any).matching(
@@ -1625,8 +1627,12 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testUI05RichCodeBlockHTMLCardAndAttachments() throws {
-        let app = launchAcceptanceApp()
+        continueAfterFailure = false
+        let app = launchAcceptanceApp(isolatedStore: true)
         openChat(in: app)
+        // The original Host remembers grants across chats. Revoke prior fixture grants
+        // through Settings and require a fresh, scoped review for this journey.
+        revokeRememberedToolPermissions(in: app)
 
         // Attach sample image and sample document via composer general `+` menu
         let generalMenu = app.descendants(matching: .any)["hanlin-composer-general-menu"].firstMatch
@@ -1649,8 +1655,10 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-composer-document-attachment"].firstMatch.waitForExistence(timeout: 5))
 
         sendPrompt("PROMPT_UI05_RICH_CONTENT", in: app)
-        approveOriginalToolRequest(["source": "print('Code output: ' + str(6 * 7))"], in: app)
-        approveOriginalToolRequest(["code": "<h1>UI05 Interactive Card</h1><p>Rendered HTML surface</p>"], in: app)
+        approveOriginalToolRequest(["source": "print('Code output: ' + str(6 * 7))",
+            "progress_summary": "Run local Python and present its code result.", "result_presentation": "card"], in: app, remembersDecision: true)
+        approveOriginalToolRequest(["code": "<h1>UI05 Interactive Card</h1><p>Rendered HTML surface</p>",
+            "progress_summary": "Render the requested interactive HTML card.", "result_presentation": "card"], in: app, remembersDecision: true)
 
         let finalAnswer = app.descendants(matching: .any).matching(
             NSPredicate(format: "label CONTAINS 'UI05_RICH_COMPLETE'")
