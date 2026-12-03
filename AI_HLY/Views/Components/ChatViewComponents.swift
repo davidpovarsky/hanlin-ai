@@ -553,7 +553,7 @@ struct ChatBubbleView: View {
                                 )
                         )
                 }
-                Text(HanlinModelDisplayName.clean(model))
+                Text(HanlinModelDisplayName.messageLabel(model))
                     .font(HanlinTypography.caption)
                     .foregroundColor(.secondary)
             }
@@ -659,6 +659,10 @@ struct ChatBubbleView: View {
                 }
                 // 新型交互式小程序 / NativeScript / 脚本界面内嵌宿主
                 if !embeddedInteractiveItems.isEmpty {
+                    let profiles = Dictionary((agentRun?.steps ?? []).compactMap { step -> (String, ToolPresentationProfile)? in
+                        guard let id = step.toolCallID, let profile = step.presentationProfile else { return nil }
+                        return (id, profile)
+                    }, uniquingKeysWith: { first, _ in first })
                     ForEach(embeddedInteractiveItems) { item in
                         #if HANLIN_A2UI_POC
                         AgentTranscriptToolResultView(
@@ -669,6 +673,7 @@ struct ChatBubbleView: View {
                                 runID: agentRun?.id, resultID: item.id, callID: item.callID
                             )
                         )
+                        .environment(\.hanlinResultProfile, item.callID.flatMap { profiles[$0] })
                         .transition(chatMotion.resultTransition)
                         #else
                         AgentTranscriptToolResultView(
@@ -676,6 +681,7 @@ struct ChatBubbleView: View {
                             temporaryRecord: temporaryRecord,
                             onLaunchRequest: launchNativeApp
                         )
+                        .environment(\.hanlinResultProfile, item.callID.flatMap { profiles[$0] })
                         .transition(chatMotion.resultTransition)
                         #endif
                     }

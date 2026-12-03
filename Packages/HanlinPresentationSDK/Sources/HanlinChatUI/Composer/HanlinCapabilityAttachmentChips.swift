@@ -4,6 +4,8 @@ import HanlinPlatformContracts
 
 /// Explicit message choices, distinct from the host's enabled-capability chips.
 public struct HanlinCapabilityAttachmentChips: View {
+    @Environment(\.locale) private var locale
+    @Environment(\.timeZone) private var timeZone
     public let attachments: [HanlinCapabilityAttachment]
     public let capabilities: [HanlinComposerCapabilityDescriptor]
     public let onEdit: ((HanlinCapabilityAttachment) -> Void)?
@@ -35,85 +37,179 @@ public struct HanlinCapabilityAttachmentChips: View {
                             if let onRemove {
                                 Button { onRemove(attachment.id) } label: {
                                     Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                                        .frame(minWidth: 32, minHeight: 40)
+                                        .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityLabel(String(localized: "hanlin.composer.capabilities.remove",
-                                                           bundle: HanlinLocalization.bundle) + " " + attachment.title)
+                                                           bundle: HanlinLocalization.bundle) + " " + displayName(attachment))
                                 .accessibilityIdentifier("hanlin-capability-remove-\(attachment.id.uuidString)")
                             }
                         }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
+                        .padding(.leading, 12)
+                        .padding(.trailing, onRemove == nil ? 12 : 2)
+                        .frame(minHeight: 40)
                         .background(Color.accentColor.opacity(0.1), in: Capsule())
                         .accessibilityElement(children: .contain)
                     }
                 }
                 .padding(.horizontal, 12)
             }
+            .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("hanlin-capability-attachments")
         }
     }
 
+    private func descriptor(_ attachment: HanlinCapabilityAttachment) -> HanlinComposerCapabilityDescriptor? {
+        capabilities.first { $0.reference == attachment.reference &&
+            ($0.configuration?.schemaVersion ?? 1) == attachment.configurationVersion }
+    }
+
+    private func displayName(_ attachment: HanlinCapabilityAttachment) -> String {
+        descriptor(attachment)?.composerDisplayName
+            ?? HanlinCapabilityDisplay.name(attachment.title, fallback: attachment.reference.kind.composerTitle)
+    }
+
     private func attachmentLabel(_ attachment: HanlinCapabilityAttachment) -> some View {
-        Label {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(attachment.title).font(.subheadline.weight(.medium)).lineLimit(1)
-                let detail = summary(for: attachment)
+        let descriptor = descriptor(attachment)
+        let detail = descriptor.map {
+            HanlinCapabilityDisplay.summary(attachment, descriptor: $0, locale: locale, timeZone: timeZone)
+        } ?? ""
+        return HStack(spacing: 6) {
+            HanlinToolIdentityIcon(
+                key: descriptor?.presentationIconKey ?? attachment.presentationIconKey
+                    ?? HanlinToolIdentityKey.capability(attachment.reference),
+                symbol: descriptor?.systemImage ?? attachment.reference.kind.composerSymbol,
+                icons: descriptor?.presentationIcons, size: 20)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(displayName(attachment)).font(.caption.weight(.semibold)).lineLimit(1)
                 if !detail.isEmpty {
                     Text(detail).font(.caption2).lineLimit(1).foregroundStyle(.secondary)
                 }
             }
-        } icon: {
-            Image(systemName: attachment.reference.kind.composerSymbol)
+            .frame(maxWidth: 220, alignment: .leading)
         }
+        .frame(minHeight: 40)
+        .contentShape(Rectangle())
+    }
+}
+
+public extension HanlinComposerCapabilityDescriptor {
+    var composerDisplayName: String {
+        HanlinCapabilityDisplay.name(title, fallback: reference.kind.composerTitle)
+    }
+}
+
+extension HanlinComposerField {
+    var composerLabel: String {
+        HanlinCapabilityDisplay.name(title, fallback: String(localized: "hanlin.composer.capabilities.options",
+                                                            bundle: HanlinLocalization.bundle))
+    }
+}
+
+extension HanlinComposerAction {
+    var composerDisplayName: String {
+        HanlinCapabilityDisplay.name(title, fallback: String(localized: "hanlin.composer.capabilities.action",
+                                                            bundle: HanlinLocalization.bundle))
+    }
+}
+
+/// Presentation reads the saved selection, never a guessed runtime operation.
+/// Missing metadata cannot turn provider keys or retired options into UI labels.
+enum HanlinCapabilityDisplay {
+    static func name(_ title: String, fallback: String) -> String {
+        let value = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !value.isEmpty, UUID(uuidString: value) == nil else { return fallback }
+        if value.contains("_"), !value.contains(" ") {
+            return value.replacingOccurrences(of: "_", with: " ").capitalized
+        }
+        return value
     }
 
-    private func summary(for attachment: HanlinCapabilityAttachment) -> String {
-        let descriptor = capabilities.first { $0.id == attachment.reference.id }
-        var parts: [String] = []
-        if let actionID = attachment.actionID {
-            parts.append(descriptor?.actions.first { $0.id == actionID }?.title ?? actionID)
+    static func summary(_ attachment: HanlinCapabilityAttachment,
+                        descriptor: HanlinComposerCapabilityDescriptor,
+                        locale: Locale, timeZone: TimeZone) -> String {
+        guard descriptor.reference == attachment.reference,
+              (descriptor.configuration?.schemaVersion ?? 1) == attachment.configurationVersion else { return "" }
+        var parts = [String]()
+        if let action = descriptor.actions.first(where: { $0.id == attachment.actionID }) {
+            parts.append(action.composerDisplayName)
         }
-        if let schema = descriptor?.configuration, case let .object(values) = attachment.configuration {
-            for field in schema.panels.flatMap(\.fields) {
-                guard let value = values[field.key] else { continue }
-                let display: String
-                switch value {
-                case let .string(text): display = optionTitle(text, options: field.options) ?? text
-                case let .array(items):
-                    display = items.compactMap {
-                        if case let .string(id) = $0 { return optionTitle(id, options: field.options) ?? id }
-                        return nil
-                    }.joined(separator: ", ")
-                case let .bool(enabled):
-                    display = enabled ? String(localized: "hanlin.composer.capabilities.on", bundle: HanlinLocalization.bundle)
-                                      : String(localized: "hanlin.composer.capabilities.off", bundle: HanlinLocalization.bundle)
-                case let .number(number): display = number.formatted()
-                case let .integer(number): display = number.formatted()
-                case let .object(location):
-                    if let latitude = location["latitude"]?.composerNumber,
-                       let longitude = location["longitude"]?.composerNumber {
-                        let coordinates = "\(latitude.formatted(.number.precision(.fractionLength(3)))), \(longitude.formatted(.number.precision(.fractionLength(3))))"
-                        if let radius = location["radiusMeters"]?.composerNumber {
-                            display = coordinates + " · " + radius.formatted() + " m"
-                        } else {
-                            display = coordinates
-                        }
-                    } else { display = "" }
-                case .null: display = ""
-                }
-                if !display.isEmpty { parts.append("\(field.title): \(display)") }
+        let fields = descriptor.configuration?.panels.flatMap(\.fields) ?? []
+        // Put changes before defaults, preserving schema order within each group.
+        let saved = fields.compactMap { field -> (HanlinComposerField, HanlinJSONValue)? in
+            guard let value = attachment.value(forKey: field.key), field.validationIssues(for: value).isEmpty else { return nil }
+            return (field, value)
+        }
+        for (field, value) in saved.filter({ $0.0.defaultValue != $0.1 }) + saved.filter({ $0.0.defaultValue == $0.1 }) {
+            if field.kind == .choice, value == .string("model"), field.defaultValue == value { continue }
+            guard let text = display(value, field: field, locale: locale, timeZone: timeZone), !text.isEmpty else { continue }
+            switch (field.key, field.kind) {
+            case ("limit", .number) where field.title == String(localized: "Maximum results", bundle: HanlinLocalization.bundle):
+                let format = String(localized: "hanlin.composer.compact.results", table: "ComposerNativeTools", bundle: HanlinLocalization.bundle)
+                parts.append(String(format: format, locale: locale, text))
+            case ("query", .text):
+                let search = String(localized: "Search", bundle: HanlinLocalization.bundle)
+                parts.append((attachment.actionID == nil ? search + " · " : "") + text)
+            case (_, .choice), (_, .multiChoice), (_, .catalog):
+                parts.append(text)
+            default:
+                parts.append(field.composerLabel + " · " + text)
             }
+            if parts.count == 3 { break }
         }
-        return parts.prefix(3).joined(separator: " · ")
+        return parts.joined(separator: " · ")
     }
 
-    private func optionTitle(_ id: String, options: [HanlinComposerOption]) -> String? {
-        for option in options {
-            if option.id == id { return option.title }
-            if let title = optionTitle(id, options: option.children) { return title }
+    private static func display(_ value: HanlinJSONValue, field: HanlinComposerField,
+                                locale: Locale, timeZone: TimeZone) -> String? {
+        func option(_ id: String, in options: [HanlinComposerOption]) -> String? {
+            for item in options {
+                if item.id == id { return item.title }
+                if let nested = option(id, in: item.children) { return nested }
+            }
+            return nil
         }
-        return nil
+        func date(_ value: Date, zone: TimeZone, day: Bool = true, clock: Bool = true) -> String {
+            value.formatted(Date.FormatStyle(date: day ? .abbreviated : .omitted,
+                                             time: clock ? .shortened : .omitted,
+                                             locale: locale, timeZone: zone))
+        }
+        switch field.kind {
+        case .date, .time, .dateTime:
+            let zone = field.kind == .dateTime ? timeZone : .gmt
+            guard let instant = HanlinComposerTemporalValue.date(from: value, kind: field.kind, timeZone: zone) else { return nil }
+            return date(instant, zone: zone, day: field.kind != .time, clock: field.kind != .date)
+        case .dateRange:
+            guard let interval = HanlinComposerTemporalValue.dateRange(value) else { return nil }
+            return date(interval.start, zone: timeZone) + " – " + date(interval.end, zone: timeZone)
+        default: break
+        }
+        switch value {
+        case .string(let raw):
+            if field.kind == .choice { return option(raw, in: field.options) }
+            if let instant = HanlinComposerTemporalValue.dateTime(raw) { return date(instant, zone: timeZone) }
+            guard UUID(uuidString: raw) == nil else { return nil }
+            return raw.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        case .array(let items):
+            return items.compactMap { item -> String? in
+                guard case .string(let key) = item else { return nil }
+                return option(key, in: field.options)
+            }.joined(separator: ", ")
+        case .bool(let enabled):
+            return enabled ? String(localized: "hanlin.composer.capabilities.on", bundle: HanlinLocalization.bundle)
+                           : String(localized: "hanlin.composer.capabilities.off", bundle: HanlinLocalization.bundle)
+        case .integer(let number): return number.formatted(.number.locale(locale))
+        case .number(let number): return number.formatted(.number.precision(.significantDigits(1...15)).locale(locale))
+        case .object(let location):
+            guard let lat = location["latitude"]?.composerNumber, let lon = location["longitude"]?.composerNumber else { return nil }
+            let style = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(3)).locale(locale)
+            let point = lat.formatted(style) + ", " + lon.formatted(style)
+            guard let radius = location["radiusMeters"]?.composerNumber else { return point }
+            let distance = Measurement(value: radius, unit: UnitLength.meters)
+            return point + " · " + distance.formatted(.measurement(width: .abbreviated, usage: .asProvided).locale(locale))
+        case .null: return nil
+        }
     }
 }
 

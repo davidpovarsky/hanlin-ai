@@ -2,12 +2,6 @@ import HanlinLocalization
 #if canImport(SwiftUI)
 import SwiftUI
 import HanlinPresentationKit
-#if canImport(UIKit)
-import UIKit
-#elseif canImport(AppKit)
-import AppKit
-#endif
-
 /// V17's live surface and compact result share one call identity. Only trusted
 /// execution families select motion, and source counts contain observed URLs.
 public struct HanlinToolActivityHeader: View {
@@ -35,6 +29,7 @@ public struct HanlinToolActivityHeader: View {
     private let isCancelled: Bool
     private let sources: [HanlinSourceReference]
     private let completedAt: Date?
+    private let presentationIconKey: String?
     private let icons: HanlinToolIconSet?
 
     @Environment(\.chatMotion) private var motion
@@ -43,14 +38,11 @@ public struct HanlinToolActivityHeader: View {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.hanlinActivityBranchVisible) private var branchIsVisible
     @Environment(\.layoutDirection) private var direction
-    @Environment(\.colorScheme) private var colorScheme
     @ScaledMetric(relativeTo: .footnote) private var liveFontSize: CGFloat = 14
     @State private var liveSurfaceMounted: Bool
     @State private var liveOpacity: Double
     @State private var startedAt: Date
     @State private var stoppedAt: Date?
-    @State private var loadedIconURL: URL?
-    @State private var loadedIconData: Data?
 
     @Environment(\.hanlinChatAppearance) private var appearance
     private var blue: Color { appearance.toolAccent ?? Color(red: 0.28, green: 0.49, blue: 0.80) }
@@ -59,12 +51,14 @@ public struct HanlinToolActivityHeader: View {
                 isActive: Bool, showsShimmer: Bool? = nil, isExpanded: Bool = false, isFailure: Bool = false,
                 isCancelled: Bool = false,
                 startedAt: Date? = nil, completedAt: Date? = nil,
-                sources: [HanlinSourceReference] = [], icons: HanlinToolIconSet? = nil) {
+                sources: [HanlinSourceReference] = [], icons: HanlinToolIconSet? = nil,
+                presentationIconKey: String? = nil) {
         self.title = title; self.status = status; self.symbol = symbol
         self.family = family; self.active = isActive; self.expanded = isExpanded
         self.shimmerActive = showsShimmer ?? isActive
         self.isFailure = isFailure; self.isCancelled = isCancelled
         self.sources = sources; self.completedAt = completedAt
+        self.presentationIconKey = presentationIconKey
         self.icons = icons
         let hasSurface = isActive && Self.supportsLiveSurface(family)
         _liveSurfaceMounted = State(initialValue: hasSurface)
@@ -100,7 +94,6 @@ public struct HanlinToolActivityHeader: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .task(id: iconCandidates) { await loadDeclaredIcon() }
         .task(id: showsLiveSurface) {
             if showsLiveSurface {
                 stoppedAt = nil
@@ -131,7 +124,7 @@ public struct HanlinToolActivityHeader: View {
 
     private var compactTitle: some View {
         HStack(spacing: 8) {
-            toolIcon(color: iconColor, width: 20)
+            toolIcon(width: 20)
             HanlinActivityTitle(title, font: appearance.headlineFont ?? HanlinTypography.subheadline,
                 baseColor: Color.primary.opacity(0.71),
                 isActive: active && shimmerActive && !Self.supportsLiveSurface(family))
@@ -164,64 +157,16 @@ public struct HanlinToolActivityHeader: View {
         .frame(minHeight: 41)
     }
 
-    private var iconColor: Color {
-        switch family {
-        case .webSearch, .sourceSearch, .map,
-             .calendarSearch, .calendarRead, .calendarCreate, .calendarUpdate, .calendarDelete, .calendarComplete, .calendarAccess,
-             .memorySave, .memoryRecall, .memoryUpdate: blue
-        case .fileOperation: Color(red: 0.40, green: 0.50, blue: 0.70)
-        default: .gray
-        }
-    }
-
-    private var iconCandidates: [URL] {
-        icons?.candidateURLs(for: colorScheme == .dark ? .dark : .light) ?? []
-    }
-
-    private var declaredIcon: Image? {
-        guard let loadedIconURL, iconCandidates.contains(loadedIconURL),
-              let loadedIconData else { return nil }
-        #if canImport(UIKit)
-        return UIImage(data: loadedIconData).map { Image(uiImage: $0) }
-        #elseif canImport(AppKit)
-        return NSImage(data: loadedIconData).map { Image(nsImage: $0) }
-        #else
-        return nil
-        #endif
-    }
-
-    private func toolIcon(color: Color, width: CGFloat) -> some View {
-        Group {
-            if let declaredIcon {
-                declaredIcon.resizable().scaledToFit()
-            } else {
-                Image(systemName: symbol)
-                    .font(HanlinTypography.body.weight(.medium))
-                    .foregroundStyle(color)
-            }
-        }
-        .frame(width: width, height: 22)
-        .accessibilityHidden(true)
-    }
-
-    private func loadDeclaredIcon() async {
-        let candidates = iconCandidates
-        if loadedIconURL == candidates.first, loadedIconData != nil { return }
-        loadedIconURL = nil; loadedIconData = nil
-        // At most two tool URLs then two server URLs. The original symbol
-        // remains visible throughout loading, rejection and network failure.
-        for url in candidates {
-            guard !Task.isCancelled else { return }
-            guard let data = try? await HanlinIconThumbnailLoader.png(from: url) else { continue }
-            guard !Task.isCancelled, candidates == iconCandidates else { return }
-            loadedIconURL = url; loadedIconData = data
-            return
-        }
+    private func toolIcon(width: CGFloat) -> some View {
+        HanlinToolIdentityIcon(key: presentationIconKey ?? HanlinToolIdentityKey.tool(symbol),
+                               symbol: symbol, icons: icons, size: width)
+            .frame(width: width, height: 22)
+            .accessibilityHidden(true)
     }
 
     private var liveSurface: some View {
         HStack(spacing: 8) {
-            toolIcon(color: blue, width: 19)
+            toolIcon(width: 19)
             HanlinActivityTitle(title,
                 font: appearance.headlineFont ?? HanlinTypography.fixed(size: liveFontSize, weight: .medium),
                 baseColor: Color(red: 0.25, green: 0.37, blue: 0.54),

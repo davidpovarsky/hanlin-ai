@@ -1,3 +1,4 @@
+import HanlinChatUI
 import SwiftUI
 import SwiftData
 import HanlinHostContracts
@@ -64,7 +65,8 @@ struct HanlinAgentHomeView: View {
             Label {
                 Text(profile.name).font(.title2.weight(.semibold))
             } icon: {
-                Image(systemName: profile.icon.isEmpty ? "person.crop.circle" : profile.icon)
+                HanlinToolIdentityIcon(key: HanlinToolIdentityKey.agent(profile.id.uuidString.lowercased()),
+                                       symbol: profile.icon.isEmpty ? "person.crop.circle" : profile.icon)
             }
             .accessibilityAddTraits(.isHeader)
             if !profile.summary.isEmpty { Text(profile.summary).foregroundStyle(.secondary) }

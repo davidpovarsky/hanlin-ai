@@ -1,3 +1,6 @@
+import HanlinPlatformContracts
+import HanlinChatUI
+import HanlinPresentationKit
 import SwiftUI
 
 struct MCPServerDetailView: View {
@@ -31,6 +34,8 @@ struct MCPServerDetailView: View {
                 }
             }
             Section(MCPL10n.string("Server")) {
+                HanlinToolIdentityEditor(key: HanlinToolIdentityKey.mcp(draft.id.uuidString.lowercased()),
+                                         symbol: "server.rack", icons: provider.presentationIcons(for: draft.id))
                 TextField(MCPL10n.string("Display name"), text: $draft.displayName)
                 LabeledContent(MCPL10n.string("Package"), value: draft.packageName)
                 LabeledContent(MCPL10n.string("Version"), value: draft.resolvedVersion)

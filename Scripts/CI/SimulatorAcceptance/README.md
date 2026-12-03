@@ -5,9 +5,11 @@ This versioned gate requires the actual `AI_Hanlin` Release application and
 asserted post-interaction results, raw xcresults and screenshots. A source review,
 component package, generic renderer, command exit or authored test is insufficient.
 
-PRO-01 owns the original UI test and fixture source. PRO-03 owns
-`docs/qa/simulator27/coverage.json`, this runner, the acceptance policy and
-existing workflow wiring.
+For the 149202 hotfix follow the [current product acceptance instructions](../../../docs/qa/simulator27/ACCEPTANCE.md#p0-product-checks)
+alongside this automated contract. Check current PRO-01/02/03 assignments before
+editing fixtures or runner policy. Distribute independent runs across both Macs
+with isolated devices and writable caches. Preserve one owner per run and one
+upload of the integrated candidate.
 Missing cases, skipped cases, gaps, unknown devices, bad provenance or changed
 inputs block release. Hebrew requires RTL coverage; English validates its LTR
 cohort. The reviewed fifteen methods map to twenty-eight device/locale obligations.
@@ -67,7 +69,7 @@ build number. For example, after recording the actual measured disk need and
 margin in the queue:
 
 ```sh
-BUILD_NUMBER=149202 UI_ACCEPTANCE_EVIDENCE=/absolute/owned/evidence \
+BUILD_NUMBER="${reserved_build_number:?Set the verified unused build number}" UI_ACCEPTANCE_EVIDENCE=/absolute/owned/evidence \
 python3 Scripts/CI/SimulatorAcceptance/run_app.py \
   --managed-storage /Users/m1/.local/bin/mac-storage \
   --managed-profile xcode27-ios27-production-ui-release \

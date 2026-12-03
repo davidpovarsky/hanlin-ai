@@ -43,10 +43,25 @@ enum HanlinComposerCapabilities {
         }
         for source in LegacyToolCanonicalAdapter.sources() {
             let name = source.toolName
+            let declared = source.descriptor.presentation.executionPresentation?.systemImage?
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            let fallback: String = switch LegacyToolCanonicalAdapter.category(for: name) {
+            case "memory": "brain"
+            case "calendar": "calendar"
+            case "map": "map"
+            case "weather": "cloud.sun.fill"
+            case "search": "magnifyingglass"
+            case "knowledge": "backpack"
+            case "canvas": "pencil.and.outline"
+            case "code": "terminal"
+            case "health": "heart"
+            default: "wrench.and.screwdriver"
+            }
             result.append(.init(reference: .init(kind: .tool,
                 sourceID: LegacyToolCanonicalAdapter.providerInstanceIDString, capabilityID: name),
                 title: source.descriptor.title.preferredValue(), summary: source.descriptor.summary.preferredValue(),
-                systemImage: LegacyToolCanonicalAdapter.category(for: name) == "map" ? "map" : "wrench.and.screwdriver",
+                systemImage: HanlinToolIdentityKey.displaySymbol(for: HanlinToolIdentityKey.tool(name),
+                    declared: declared.flatMap { $0.isEmpty || $0 == "wrench.and.screwdriver" ? nil : $0 } ?? fallback),
                 configuration: name == "search_nearby_locations" ? .init(panels: [
                     .init(id: "region", title: RuntimeL10n.string("Nearby search area"), fields: [
                         .init(key: "location", title: RuntimeL10n.string("Nearby search area"), kind: .location, required: true)
@@ -91,6 +106,22 @@ enum HanlinComposerCapabilities {
     static func catalog() -> [HanlinComposerCapabilityDescriptor] { assistantCatalog() }
     #endif
 
+    nonisolated static func skillSymbol(_ id: String) -> String {
+        switch id {
+        case "code": "apple.terminal"
+        case "memory": "archivebox"
+        case "calendar": "calendar"
+        case "maps_location": "map"
+        case "web_research": "magnifyingglass"
+        case "knowledge": "backpack"
+        case "canvas": "pencil.and.outline"
+        case "weather": "cloud.sun"
+        case "health": "heart"
+        case "mcp_servers": "server.rack"
+        default: "sparkles.rectangle.stack"
+        }
+    }
+
     /// Original Skills and MCP metadata; no runtime or tool is started here.
     static func assistantCatalog() -> [HanlinComposerCapabilityDescriptor] {
         var result: [HanlinComposerCapabilityDescriptor] = []
@@ -104,15 +135,16 @@ enum HanlinComposerCapabilities {
             if let document = skills.markdownDocument(for: skill.id) { bytes.append(document.originalSource) }
             let revision = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
             result.append(.init(reference: .init(kind: .skill, sourceID: "hanlin.skills",
-                capabilityID: skill.id.rawValue, revision: revision), title: skill.title.preferredValue(),
-                summary: skill.summary.preferredValue(), systemImage: "sparkles"))
+                capabilityID: skill.id.rawValue, revision: revision), title: skill.composerDisplayTitle,
+                summary: skill.summary.preferredValue(), systemImage: skillSymbol(skill.id.rawValue)))
         }
         let mcp = MCPRuntimeProvider.shared
         if mcp.configuration.isEnabled {
             for server in mcp.servers where server.isGloballyEnabled {
                 result.append(.init(reference: .init(kind: .mcp, sourceID: server.id.uuidString.lowercased(),
                     capabilityID: "*"), title: server.displayName, summary: server.packageName,
-                    systemImage: "server.rack"))
+                    systemImage: server.remoteConfiguration == nil ? "server.rack" : "network",
+                    presentationIcons: mcp.presentationIcons(for: server.id)))
             }
         }
         return result.sorted {
@@ -194,4 +226,13 @@ enum HanlinComposerCapabilities {
         return LegacyToolCanonicalAdapter.sources().filter { names.contains($0.toolName) }
     }
     #endif
+}
+
+extension HanlinSkillDescriptor {
+    @MainActor var composerDisplayTitle: String {
+        let language = HanlinLocalization.bundle.preferredLocalizations.first ?? "en"
+        let supplied = title.preferredValue(forLocale: language)
+        guard HanlinSkillCatalog.shared.isSystemSkill(self) else { return supplied }
+        return ComposerTemplateCopy.text("skill." + id.rawValue, fallback: supplied, language: language)
+    }
 }

@@ -9,6 +9,14 @@ import HanlinScriptStore
 /// discovery nor attachment preparation starts an app or evaluates JavaScript.
 @MainActor
 enum HanlinMiniAppAssistantToolExports {
+    static func presentationIcons(for package: HanlinStoredPackageSnapshot) -> HanlinToolIconSet? {
+        guard let source = package.manifest?.iconImage else { return nil }
+        if let remote = HanlinToolIcon.safeURL(source) { return .declared(url: remote) }
+        let root = HanlinScriptingPlatform.shared.activeArtifactURL(for: package)
+        return .declared(url: nil, packageFile: HanlinMiniAppSystemCatalog.packageIconURL(package, root: root),
+                         packageRoot: root)
+    }
+
     static func descriptors() -> [HanlinComposerCapabilityDescriptor] {
         descriptors(in: HanlinScriptingPlatform.shared.installedPackages)
     }
@@ -82,9 +90,9 @@ enum HanlinMiniAppAssistantToolExports {
         return .init(
             reference: .init(kind: .miniApp, sourceID: package.record.installedPackageID.rawValue,
                              capabilityID: entrypoint.id, revision: String(package.record.activeGeneration)),
-            title: declaration.title, summary: declaration.summary, systemImage: "square.stack.3d.up",
+            title: declaration.title, summary: declaration.summary, systemImage: package.manifest?.icon ?? "square.stack.3d.up",
             actions: declaration.actions.map { .init(id: $0.id, title: $0.title, summary: $0.summary) },
-            configuration: declaration.configuration)
+            configuration: declaration.configuration, presentationIcons: presentationIcons(for: package))
     }
 }
 
@@ -158,15 +166,17 @@ private struct HanlinMiniAppAssistantNativeTool: NativeTool {
         let embedded = action.embeddedResultID.map { HanlinEmbeddedPresentationDescriptor(handler: $0) }
         return .init(
             name: name, title: action.title, summary: action.summary,
-            categories: ["MiniApps"], systemImage: "square.stack.3d.up",
+            categories: ["MiniApps"], systemImage: selection.package.manifest?.icon ?? "square.stack.3d.up",
             sourceAppID: selection.package.appID.rawValue,
             sourceAppTitle: selection.package.manifest?.name,
             isVisibleInSettings: false,
             presentationProfile: .init(
                 identity: "miniapp.\(name)",
-                activity: .init(kind: .execute, systemImage: "square.stack.3d.up",
+                activity: .init(kind: .execute, systemImage: selection.package.manifest?.icon ?? "square.stack.3d.up",
                                 runningTitle: action.title, completedTitle: action.title,
-                                failedTitle: action.title, visibleArgumentKeys: []),
+                                failedTitle: action.title, visibleArgumentKeys: [],
+                                icons: HanlinMiniAppAssistantToolExports.presentationIcons(for: selection.package),
+                                presentationIconKey: HanlinToolIdentityKey.miniApp(selection.package.record.installedPackageID.rawValue)),
                 result: embedded == nil ? nil : .init(rendererKind: .modernNative, supportsCard: true),
                 resultDisplayPolicy: embedded == nil ? .never : .always,
                 canonicalEmbeddedPresentation: embedded))

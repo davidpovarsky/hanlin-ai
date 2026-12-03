@@ -1,3 +1,5 @@
+import HanlinChatUI
+import HanlinPresentationKit
 import HanlinLocalization
 import SwiftUI
 import HanlinPlatformContracts
@@ -44,7 +46,7 @@ struct SkillDetailView: View {
             actionsSection
         }
         .accessibilityIdentifier("hanlin-skill-detail-list")
-        .navigationTitle(descriptor?.title.preferredValue() ?? skillID.rawValue)
+        .navigationTitle(descriptor?.composerDisplayTitle ?? String(localized: "Skills", bundle: HanlinLocalization.bundle))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             loadSkillData()
@@ -116,23 +118,18 @@ struct SkillDetailView: View {
         Section {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .center, spacing: 12) {
-                    Image(systemName: iconName)
-                        .font(HanlinTypography.fixed(size: 32))
-                        .foregroundColor(.accentColor)
-
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(descriptor?.title.preferredValue() ?? skillID.rawValue)
+                        Text(descriptor?.composerDisplayTitle ?? String(localized: "Skills", bundle: HanlinLocalization.bundle))
                             .font(HanlinTypography.headline)
                             .accessibilityIdentifier("hanlin-skill-detail-title")
-                        Text(skillID.rawValue)
-                            .font(HanlinTypography.caption)
-                            .foregroundColor(.secondary)
                     }
 
                     Spacer()
 
                     sourceBadge
                 }
+                HanlinToolIdentityEditor(key: HanlinToolIdentityKey.skill(skillID.rawValue),
+                                         symbol: HanlinComposerCapabilities.skillSymbol(skillID.rawValue))
             }
             .padding(.vertical, 4)
         }
@@ -406,21 +403,6 @@ struct SkillDetailView: View {
             .background(color.opacity(0.15))
             .foregroundColor(color)
             .cornerRadius(6)
-    }
-
-    private var iconName: String {
-        switch skillID.rawValue {
-        case "code": return "apple.terminal"
-        case "memory": return "archivebox"
-        case "calendar": return "calendar"
-        case "maps_location": return "map"
-        case "web_research": return "magnifyingglass"
-        case "knowledge": return "backpack"
-        case "canvas": return "pencil.and.outline"
-        case "weather": return "cloud.sun"
-        case "health": return "heart"
-        default: return "sparkles.rectangle.stack"
-        }
     }
 
     @ViewBuilder

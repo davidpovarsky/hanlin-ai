@@ -94,9 +94,10 @@ struct HanlinCompactConversationLibrary: View {
             }
         }
         .listStyle(.sidebar)
-        .background {
-            Color(uiColor: .secondarySystemGroupedBackground).ignoresSafeArea(.container)
-        }
+        .scrollContentBackground(.hidden)
+        .containerBackground(Color.hanlinHLSidebarBackground, for: .navigation)
+        .toolbarBackground(Color.hanlinHLSidebarBackground, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .navigationTitle(String(localized: "All Conversations", bundle: HanlinLocalization.bundle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)

@@ -1,3 +1,4 @@
+import Observation
 import SwiftUI
 import SwiftData
 import UIKit
@@ -8,7 +9,7 @@ import HanlinPresentationKit
 /// an arbitrary hosting view only supplies an anchor, not that transition.
 @MainActor
 struct HanlinModelZoomPopover<Source: View, Content: View>: UIViewControllerRepresentable {
-    @Binding var isPresented: Bool
+    let presentation: HanlinComposerPopupCoordinator
     let presentationID: Int
     let contentSize: CGSize
     let onResizeCompleted: @MainActor (Int, CGSize) -> Void
@@ -16,11 +17,11 @@ struct HanlinModelZoomPopover<Source: View, Content: View>: UIViewControllerRepr
     let source: Source
     let content: Content
 
-    init(isPresented: Binding<Bool>, presentationID: Int, contentSize: CGSize,
+    init(presentation: HanlinComposerPopupCoordinator, presentationID: Int, contentSize: CGSize,
          onResizeCompleted: @escaping @MainActor (Int, CGSize) -> Void,
          onPresentationChange: (@MainActor (UUID, Bool) -> Void)? = nil,
          @ViewBuilder source: () -> Source, @ViewBuilder content: () -> Content) {
-        _isPresented = isPresented
+        self.presentation = presentation
         self.presentationID = presentationID
         self.contentSize = contentSize
         self.onResizeCompleted = onResizeCompleted
@@ -42,7 +43,7 @@ struct HanlinModelZoomPopover<Source: View, Content: View>: UIViewControllerRepr
         controller.update(
             source: HanlinModelHostedView(content: source, environment: context.environment),
             content: HanlinModelHostedView(content: content, environment: context.environment),
-            isPresented: $isPresented, presentationID: presentationID, contentSize: contentSize,
+            presentation: presentation, presentationID: presentationID, contentSize: contentSize,
             // Route replacement suppresses SwiftUI animations; UIKit still
             // owns the one popover size animation (except under Reduce Motion).
             animatedResize: !context.environment.accessibilityReduceMotion,
@@ -80,6 +81,30 @@ struct HanlinModelHostedView<Content: View>: View {
 /// animating a second fixed frame against the popover's presentation mask.
 @MainActor
 final class HanlinModelSizingHost<Content: View>: UIHostingController<HanlinModelHostedView<Content>> {
+    var onVisible: (() -> Void)?
+    var onDismissed: (() -> Void)?
+    var onEscape: (() -> Void)?
+
+    override func accessibilityPerformEscape() -> Bool {
+        guard let onEscape else { return super.accessibilityPerformEscape() }
+        onEscape()
+        return true
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        // A cancelled interactive dismissal can leave a pending close request.
+        onVisible?()
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        // A covering sheet can hide the picker without dismissing it.
+        guard isBeingDismissed || presentingViewController == nil else { return }
+        // Let UIKit detach the old presenter before reconciling a rapid reopen.
+        Task { @MainActor [weak self] in self?.onDismissed?() }
+    }
+
     private var resizeGeneration = 0
     private var isResizing = false
     private var observedNativeTransition = false
@@ -161,6 +186,46 @@ final class HanlinModelSizingHost<Content: View>: UIHostingController<HanlinMode
     }
 }
 
+/// The system dismissal region can receive an edge tap without dismissing
+/// the bar-item morph. Observe just the presented backdrop, alongside UIKit.
+/// Never install a hit-test overlay or forward the event to the composer.
+@MainActor
+private final class HanlinModelBackdropTap: NSObject, UIGestureRecognizerDelegate {
+    private weak var host: UIViewController?
+    private let close: () -> Void
+    private lazy var tap = UITapGestureRecognizer(target: self, action: #selector(tapped))
+
+    init(host: UIViewController, container: UIView, close: @escaping () -> Void) {
+        self.host = host
+        self.close = close
+        super.init()
+        tap.delegate = self
+        tap.cancelsTouchesInView = false
+        tap.delaysTouchesEnded = false
+        container.addGestureRecognizer(tap)
+    }
+
+    func detach() {
+        tap.view?.removeGestureRecognizer(tap)
+    }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+        guard let host, host.presentedViewController == nil, !host.isBeingDismissed,
+              let content = host.viewIfLoaded, content.window === touch.window else { return false }
+        return !content.bounds.contains(touch.location(in: content))
+    }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                           shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+        true
+    }
+
+    @objc private func tapped() {
+        guard let host, !host.isBeingDismissed, host.presentedViewController == nil else { return }
+        close()
+    }
+}
+
 @MainActor
 final class HanlinModelPopoverController<Source: View, Content: View>: UIViewController,
     UIPopoverPresentationControllerDelegate {
@@ -171,11 +236,16 @@ final class HanlinModelPopoverController<Source: View, Content: View>: UIViewCon
     private var content: HanlinModelHostedView<Content>
     private var contentSize: CGSize
     private var popupHost: HanlinModelSizingHost<Content>?
+    private var backdropTap: HanlinModelBackdropTap?
     private var onResizeCompleted: (@MainActor (Int, CGSize) -> Void)?
     private let keyboardOwnershipID = UUID()
     private var onPresentationChange: (@MainActor (UUID, Bool) -> Void)?
-    private var presentation: Binding<Bool>?
-    private var requested = false
+    private var presentation: HanlinComposerPopupCoordinator?
+    private var presentedOwner: HanlinComposerPopupCoordinator?
+    private var requested: Bool {
+        guard let presentation else { return false }
+        return presentation.isModelPresented && presentation.modelPresentationGeneration == requestID
+    }
     private var requestID = 0
     private var presentedID = 0
 
@@ -261,7 +331,7 @@ final class HanlinModelPopoverController<Source: View, Content: View>: UIViewCon
     }
 
     func update(source: HanlinModelHostedView<Source>, content: HanlinModelHostedView<Content>,
-                isPresented: Binding<Bool>, presentationID: Int, contentSize: CGSize,
+                presentation: HanlinComposerPopupCoordinator, presentationID: Int, contentSize: CGSize,
                 animatedResize: Bool, onResizeCompleted: @escaping @MainActor (Int, CGSize) -> Void,
                 onPresentationChange: (@MainActor (UUID, Bool) -> Void)?) {
         sourceHost.rootView = source
@@ -270,10 +340,9 @@ final class HanlinModelPopoverController<Source: View, Content: View>: UIViewCon
         self.contentSize = contentSize
         self.onResizeCompleted = onResizeCompleted
         self.onPresentationChange = onPresentationChange
-        presentation = isPresented
-        requested = isPresented.wrappedValue
+        self.presentation = presentation
         requestID = presentationID
-        if requested, presentedID == requestID {
+        if requested, presentedOwner === presentation, presentedID == requestID {
             if let host = popupHost {
                 host.rootView = content
                 let generation = presentedID
@@ -289,7 +358,7 @@ final class HanlinModelPopoverController<Source: View, Content: View>: UIViewCon
 
     private func reconcilePresentation() {
         if let popupHost {
-            guard !requested || requestID != presentedID else { return }
+            guard !requested || presentedOwner !== presentation || requestID != presentedID else { return }
             guard !popupHost.isBeingPresented, !popupHost.isBeingDismissed else { return }
             popupHost.dismiss(animated: true) { [weak self, weak popupHost] in
                 guard let self, let popupHost else { return }
@@ -307,19 +376,51 @@ final class HanlinModelPopoverController<Source: View, Content: View>: UIViewCon
         host.view.backgroundColor = .clear
         host.view.clipsToBounds = true
         host.resize(to: contentSize, animated: false) {}
-        guard let popover = host.popoverPresentationController else { return }
+        guard let presentation, let popover = host.popoverPresentationController else { return }
         // Apple's documented popover morph is sourceItem = barButtonItem.
         // navigationTransition(.zoom) is for stacks/sheets, not this popover.
         popover.sourceItem = sourceItem
         popover.permittedArrowDirections = .down
+        // Let UIKit consume outside taps, including taps over the source. Passing
+        // that tap through could toggle a freshly dismissed picker open again.
+        popover.passthroughViews = []
         popover.delegate = self
+        presentedOwner = presentation
         presentedID = requestID
         popupHost = host
+        let generation = presentedID
+        host.onEscape = { [weak presentation] in presentation?.modelDidDismiss(presentationID: generation) }
+        host.onVisible = { [weak self] in self?.reconcilePresentation() }
+        host.onDismissed = { [weak self, weak host] in
+            guard let self, let host else { return }
+            self.didDismiss(host)
+        }
+        // A hosted button may close the coordinator while SwiftUI is resizing
+        // or replacing the source. Observe this generation directly so dismissal
+        // never depends on another representable update or resize completion.
+        _ = withObservationTracking {
+            presentation.modelPresentationGeneration
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.reconcilePresentation() }
+        }
         // Keep the source workspace keyboard-adjusted when focus moves from
         // its editor into this popover's native search. This ends after the
         // native dismissal, not when a SwiftUI request first changes to false.
         onPresentationChange?(keyboardOwnershipID, true)
-        present(host, animated: true) { [weak self] in self?.reconcilePresentation() }
+        present(host, animated: true) { [weak self, weak host] in
+            guard let host else { return }
+            // The source can be dismantled while UIKit is still presenting.
+            guard let self, self.popupHost === host else {
+                if !host.isBeingDismissed { host.dismiss(animated: false) }
+                return
+            }
+            if let container = host.presentationController?.containerView {
+                self.backdropTap = HanlinModelBackdropTap(host: host, container: container) { [weak presentation] in
+                    presentation?.modelDidDismiss(presentationID: generation)
+                }
+            }
+            self.reconcilePresentation()
+        }
     }
 
     func adaptivePresentationStyle(for controller: UIPresentationController) -> UIModalPresentationStyle { .none }
@@ -331,19 +432,22 @@ final class HanlinModelPopoverController<Source: View, Content: View>: UIViewCon
 
     private func didDismiss(_ host: HanlinModelSizingHost<Content>) {
         guard popupHost === host else { return }
+        backdropTap?.detach()
+        backdropTap = nil
+        let owner = presentedOwner
+        let generation = presentedID
         popupHost = nil
+        presentedOwner = nil
+        owner?.modelDidDismiss(presentationID: generation)
         onPresentationChange?(keyboardOwnershipID, false)
-        // A late dismissal must not close a newly requested presentation.
-        if requested, requestID == presentedID {
-            requested = false
-            presentation?.wrappedValue = false
-        }
         reconcilePresentation()
     }
 
     func shutdown() {
-        requested = false
+        backdropTap?.detach()
+        backdropTap = nil
         presentation = nil
+        presentedOwner = nil
         onPresentationChange?(keyboardOwnershipID, false)
         onPresentationChange = nil
         popupHost?.dismiss(animated: false)

@@ -201,6 +201,7 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
         frameCount += 1
         wireBytes += bytes
         if message.parts[part.partID] == nil { message.order.append(part.partID) }
+        var requiresPublication = true
         switch part.payload {
         case .textDelta(let text):
             guard message.textBytes <= HanlinA2UIContentLimits.maximumTextBytesPerMessage - bytes else { throw AdmissionError.resourceLimit }
@@ -215,6 +216,7 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
             let origin = HanlinHostInteractionOrigin(session: identity, runID: runID, messageID: part.messageID, partID: part.partID)
             let key: HanlinA2UIResultKey
             let sequence: UInt64
+            var isPublishedLiveSurface = false
             if let existing = message.parts[part.partID] {
                 guard case .surface(let stored, let next, let failed) = existing else { throw AdmissionError.changedPartKind }
                 if failed {
@@ -223,6 +225,13 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
                     return false
                 }
                 key = stored; sequence = next
+                if live,
+                   let published = source?.registeredProjection(runID: runID, messageID: part.messageID),
+                   let previous = published.parts.first(where: { $0.id == part.partID }),
+                   case .surface(let publishedKey) = previous.content,
+                   publishedKey == key {
+                    isPublishedLiveSurface = true
+                }
             } else {
                 guard let catalogs = catalogBindings[runID],
                       let projection = store.registerModelPart(runID: runID, messageID: part.messageID,
@@ -244,12 +253,21 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
             switch result {
             case .success:
                 failed = false
+                // Reuse is only a hint after original admission; all structural frames still publish.
+                if isPublishedLiveSurface,
+                   let envelope = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                   envelope.count == 2,
+                   envelope["version"] as? String == "1.0",
+                   envelope["updateDataModel"] is [String: Any] {
+                    requiresPublication = false
+                }
                 if live, store.projection(for: key)?.surfaceIDs.isEmpty == false {
                     do {
                         guard let originalSession = session else { throw AdmissionError.foreignSession }
                         try originalSession.admitInteraction(origin)
                         routes[key] = origin
                     } catch {
+                        requiresPublication = true
                         store.seal(key)
                         routes.removeValue(forKey: key)
                         session?.revokeInteraction(origin)
@@ -268,7 +286,7 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
         }
         ordering[runID] = nextOrdering
         messages[address] = message
-        publish()
+        if requiresPublication { publish() }
         return true
     }
 

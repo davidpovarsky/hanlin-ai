@@ -226,6 +226,61 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         attachEditorDiagnostics("history-editor-positive-control", allowedFixtureValues: [editedDraft])
     }
 
+    /// On a narrow phone the visible strip can contain the launcher while
+    /// almost the entire editor lies offscreen. Exercise that exact control.
+    /// The wider phone still runs the separate physical editor interception test.
+    func testNarrowHistoryStripInterceptsLauncherAndKeepsDraft() throws {
+        launch()
+        let window = app.windows.firstMatch
+        let plus = app.buttons["hanlin-composer-general-menu"].firstMatch
+        let panel = app.descendants(matching: .any)["morphing-action-panel"].firstMatch
+        let keyboard = app.keyboards.firstMatch
+        let history = app.buttons["hanlin-history-open"].firstMatch
+        let draft = "Narrow sidebar draft"
+        editor.tap()
+        XCTAssertTrue(keyboard.waitForExistence(timeout: 10))
+        editor.typeText(draft)
+        XCTAssertEqual(editor.value as? String, draft)
+        waitUntilHittable(history)
+        // A duplicated keyboard inset previously placed the editor over the
+        // navigation bar, leaving a keyboard-sized blank area below the dock.
+        XCTAssertGreaterThan(editor.frame.minY, history.frame.maxY)
+        XCTAssertLessThanOrEqual(plus.frame.maxY, keyboard.frame.minY + 1)
+        XCTAssertLessThan(keyboard.frame.minY - plus.frame.maxY, plus.frame.height)
+        attach("narrow-keyboard-and-history")
+        history.tap()
+        assertOpen()
+        XCTAssertTrue(keyboard.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(plus.exists)
+        XCTAssertFalse(plus.isEnabled)
+        let point = CGPoint(x: plus.frame.midX, y: plus.frame.midY)
+        XCTAssertTrue(window.frame.contains(point))
+        XCTAssertGreaterThan(point.x, library.frame.maxX)
+        attach("narrow-exposed-launcher")
+        window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(
+            dx: point.x - window.frame.minX, dy: point.y - window.frame.minY
+        )).tap()
+        assertClosed()
+        XCTAssertFalse(panel.exists)
+        XCTAssertFalse(keyboard.exists)
+        XCTAssertFalse(app.buttons["hanlin-chat-stop"].firstMatch.exists)
+        XCTAssertTrue(app.buttons["hanlin-compact-view-all-button"].firstMatch.exists)
+        XCTAssertEqual(editor.value as? String, draft)
+
+        // The same launcher must still work with the drawer closed.
+        plus.tap()
+        XCTAssertTrue(panel.waitForExistence(timeout: 10))
+        plus.tap()
+        XCTAssertTrue(panel.waitForNonExistence(timeout: 10))
+        editor.tap()
+        XCTAssertTrue(keyboard.waitForExistence(timeout: 10))
+        editor.typeText("7")
+        let edited = try XCTUnwrap(editor.value as? String)
+        XCTAssertEqual(edited.utf16.count, draft.utf16.count + 1)
+        XCTAssertEqual(edited.replacingOccurrences(of: "7", with: ""), draft)
+        attach("narrow-restored-editor")
+    }
+
     func testHistoryRevealKeepsDraftAndOriginalProfileRoute() throws {
         launch()
         editor.tap()

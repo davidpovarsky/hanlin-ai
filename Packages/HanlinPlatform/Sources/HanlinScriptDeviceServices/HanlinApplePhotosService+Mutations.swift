@@ -38,7 +38,10 @@ extension HanlinApplePhotosService {
                 if let contentType = resource.contentType, UTType(contentType) == nil { throw HanlinPhotosValidation.invalid("invalid_content_type") }
             }
             let inputs = suppliedInputs.isEmpty ? request.inputsBase64!.map { HanlinAppleResourceInput.data(Data(base64Encoded: $0)!) } : suppliedInputs
-            for input in inputs { snapshots.append(try HanlinAppleResourceAccess.snapshot(input, checkCancellation: { try Task.checkCancellation() })) }
+            for input in inputs {
+                snapshots.append(try HanlinAppleResourceAccess.snapshot(input, preservingFileExtension: true,
+                    checkCancellation: { try Task.checkCancellation() }))
+            }
         }
         if request.operation == .updateAssets {
             for asset in preparedAssets {

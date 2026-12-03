@@ -3,6 +3,7 @@ import Observation
 import SwiftUI
 import HanlinHostContracts
 import HanlinPresentationKit
+import HanlinPersistenceAdapters
 
 /// A trusted, installed host descriptor. Display registration does not grant access.
 public struct HanlinSharedHistoryApplication: Identifiable {
@@ -80,13 +81,22 @@ struct HanlinSharedHistoryBookmark: Codable {
     }
 }
 
+/// The history UI accepts published reads only. Administrative recovery uses the raw store.
+protocol HanlinPublishedHistoryReading: Sendable {
+    var context: HanlinHostContext { get }
+    func publishedHistory(_ query: HanlinSharedConversationQuery) async throws -> HanlinSharedConversationPage
+    func publishedConversation(_ id: UUID) async throws -> HanlinSharedConversationSummary?
+}
+
+extension HanlinSQLiteConversationStore: HanlinPublishedHistoryReading {}
+
 /// Scene-scoped presentation access to the canonical store. The product supplies
 /// authenticated storage and its original conversation renderer. No local row,
 /// execution grant, session or membership is created while navigating.
 @MainActor
 @Observable
 final class HanlinSharedHistoryCoordinator {
-    let store: any HanlinSharedConversationStore
+    private let store: any HanlinPublishedHistoryReading
     let applications: [HanlinSharedHistoryApplication]
     private(set) var migratedConversationIDs: Set<UUID>
     private let conversationView: @MainActor (HanlinSharedConversationSummary) -> AnyView
@@ -94,7 +104,7 @@ final class HanlinSharedHistoryCoordinator {
     private(set) var isValid = true
     private(set) var refreshID = UUID()
 
-    init(store: any HanlinSharedConversationStore,
+    init(store: any HanlinPublishedHistoryReading,
          applications: [HanlinSharedHistoryApplication],
          migratedConversationIDs: Set<UUID> = [],
          conversationView: @escaping @MainActor (HanlinSharedConversationSummary) -> AnyView,
@@ -138,7 +148,7 @@ final class HanlinSharedHistoryCoordinator {
 
     func history(_ query: HanlinSharedConversationQuery) async throws -> HanlinSharedConversationPage {
         guard isValid else { throw HanlinHostError.staleContext }
-        let page = try await store.history(query)
+        let page = try await store.publishedHistory(query)
         try Task.checkCancellation()
         guard isValid else { throw HanlinHostError.staleContext }
         return page
@@ -146,7 +156,7 @@ final class HanlinSharedHistoryCoordinator {
 
     func conversation(_ id: UUID, originApp: String) async throws -> HanlinSharedConversationSummary {
         guard isValid else { throw HanlinHostError.staleContext }
-        guard let summary = try await store.conversation(id) else { throw HanlinHostError.staleContext }
+        guard let summary = try await store.publishedConversation(id) else { throw HanlinHostError.staleContext }
         try Task.checkCancellation()
         guard isValid, summary.conversationID == id,
               summary.origin.app.utf8.elementsEqual(originApp.utf8) else {

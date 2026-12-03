@@ -2,12 +2,44 @@ import SwiftUI
 import HanlinLocalization
 import HanlinPlatformContracts
 
+extension EnvironmentValues {
+    @Entry var hanlinPinnedCapabilityConfirmation = false
+}
+
+/// The same action can live in the fixed Morph toolbar or an embedded form.
+public struct HanlinCapabilityConfirmation: View {
+    public let id: UUID
+    private let isEnabled: Bool
+    private let action: () -> Void
+
+    public init(id: UUID, isEnabled: Bool, action: @escaping () -> Void) {
+        self.id = id
+        self.isEnabled = isEnabled
+        self.action = action
+    }
+
+    public var body: some View {
+        Button(action: action) {
+            Image(systemName: "checkmark")
+                .font(.body.weight(.semibold))
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(.tint)
+        .accessibilityLabel(Text("hanlin.composer.capabilities.done", bundle: HanlinLocalization.bundle))
+        .disabled(!isEnabled)
+        .accessibilityIdentifier("hanlin-capability-configuration-done")
+    }
+}
+
 /// Configuration is edited in the host's existing composer surface. A custom
 /// panel receives only a value binding; no tool is invoked by this view.
 public struct HanlinCapabilityConfigurationView<CustomPanel: View>: View {
     public let capability: HanlinComposerCapabilityDescriptor
     @Binding private var attachment: HanlinCapabilityAttachment
     @Environment(\.hanlinCapabilityCustomPanelProvider) private var environmentPanelProvider
+    @Environment(\.hanlinPinnedCapabilityConfirmation) private var pinnedConfirmation
     private let customPanel: (String, Binding<HanlinJSONValue>) -> CustomPanel
     private let supportsCustomPanel: (String) -> Bool
     private let onDone: () -> Void
@@ -59,18 +91,25 @@ public struct HanlinCapabilityConfigurationView<CustomPanel: View>: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Label(capability.title, systemImage: capability.systemImage).font(.headline)
-            if !capability.summary.isEmpty {
-                Text(capability.summary).font(.subheadline).foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                HanlinToolIdentityIcon(capability: capability)
+                Text(capability.composerDisplayName)
+                    .font(.subheadline.weight(.semibold))
+                Spacer(minLength: 4)
+                if !pinnedConfirmation {
+                    HanlinCapabilityConfirmation(id: attachment.id,
+                        isEnabled: issues.isEmpty && !hasUnsupportedPanel, action: onDone)
+                }
             }
+            HanlinToolIdentityEditor(capability: capability)
             if !capability.actions.isEmpty {
                 Picker(String(localized: "hanlin.composer.capabilities.action", bundle: HanlinLocalization.bundle),
                        selection: $attachment.actionID) {
                     Text("hanlin.composer.capabilities.chooseActionAutomatically", bundle: HanlinLocalization.bundle)
                         .tag(nil as String?)
                     ForEach(capability.actions) { action in
-                        Text(action.title).tag(Optional(action.id))
+                        Text(action.composerDisplayName).tag(Optional(action.id))
                     }
                 }
                 .pickerStyle(.menu)
@@ -87,7 +126,6 @@ public struct HanlinCapabilityConfigurationView<CustomPanel: View>: View {
                 .accessibilityIdentifier("hanlin-capability-panel")
             }
             if let panel = selectedPanel {
-                if panels.count == 1 { Text(panel.title).font(.subheadline.weight(.semibold)) }
                 if let customViewID = panel.customViewID {
                     customPanelContent(for: customViewID)
                         .accessibilityIdentifier("hanlin-capability-custom-panel")
@@ -105,14 +143,10 @@ public struct HanlinCapabilityConfigurationView<CustomPanel: View>: View {
                       systemImage: "exclamationmark.circle")
                     .font(.caption).foregroundStyle(.red)
             }
-            Button(action: onDone) {
-                Text("hanlin.composer.capabilities.done", bundle: HanlinLocalization.bundle)
-                    .frame(maxWidth: .infinity, minHeight: 44)
-            }
-            .buttonStyle(.borderedProminent)
-            .disabled(!issues.isEmpty || hasUnsupportedPanel)
-            .accessibilityIdentifier("hanlin-capability-configuration-done")
         }
+        .font(.subheadline)
+        .controlSize(.small)
+        .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-capability-configuration")
     }
@@ -159,22 +193,24 @@ private struct HanlinCapabilityFieldView: View {
         Group {
             switch field.kind {
             case .text:
-                LabeledContent(field.title) {
-                    TextField(field.placeholder ?? field.title, text: stringValue, axis: .vertical)
+                LabeledContent(field.composerLabel) {
+                    TextField(field.placeholder ?? "", text: stringValue, axis: .vertical)
+                        .accessibilityLabel(field.composerLabel)
+                        .lineLimit(1...4)
                         .textFieldStyle(.roundedBorder)
                         .focused($textIsFocused)
                         .hanlinComposerFieldFocus(textIsFocused)
                         .accessibilityIdentifier("hanlin-capability-input-\(field.key)")
                 }
             case .toggle:
-                Toggle(field.title, isOn: Binding(
+                switchRow(field.composerLabel, isOn: Binding(
                     get: { if case let .bool(flag)? = value { flag } else { false } },
                     set: { setValue(.bool($0)) }))
             case .number:
-                HanlinCapabilityNumberField(title: field.title, value: numericValue,
+                HanlinCapabilityNumberField(title: field.composerLabel, value: numericValue,
                                             accessibilityID: "hanlin-capability-input-\(field.key)")
             case .duration:
-                HanlinCapabilityNumberField(title: field.title, value: numericValue,
+                HanlinCapabilityNumberField(title: field.composerLabel, value: numericValue,
                                             accessibilityID: "hanlin-capability-input-\(field.key)")
                 Text("hanlin.composer.temporal.seconds", tableName: "ComposerNativeTools", bundle: HanlinLocalization.bundle)
                     .font(.caption).foregroundStyle(.secondary)
@@ -183,19 +219,19 @@ private struct HanlinCapabilityFieldView: View {
             case .dateRange:
                 HanlinCapabilityDateRangeField(field: field, value: numericValue)
             case .choice:
-                Picker(field.title, selection: stringValue) {
+                Picker(field.composerLabel, selection: stringValue) {
                     Text("hanlin.composer.capabilities.noSelection", bundle: HanlinLocalization.bundle).tag("")
                     ForEach(field.options) { option in Text(option.title).tag(option.id) }
                 }
                 .pickerStyle(.menu)
             case .multiChoice:
-                GroupBox(field.title) {
+                GroupBox(field.composerLabel) {
                     VStack(alignment: .leading, spacing: 8) {
                         ForEach(field.options) { option in selectionToggle(option) }
                     }
                 }
             case .catalog:
-                GroupBox(field.title) {
+                GroupBox(field.composerLabel) {
                     VStack(alignment: .leading, spacing: 8) {
                         OutlineGroup(field.options, children: \.composerChildren) { option in
                             selectionToggle(option)
@@ -203,7 +239,7 @@ private struct HanlinCapabilityFieldView: View {
                     }
                 }
             case .location:
-                HanlinCapabilityLocationField(title: field.title, fieldKey: field.key, value: numericValue,
+                HanlinCapabilityLocationField(title: field.composerLabel, fieldKey: field.key, value: numericValue,
                                               minimumRadius: field.minimum, maximumRadius: field.maximum)
             }
         }
@@ -212,7 +248,7 @@ private struct HanlinCapabilityFieldView: View {
     }
 
     private func selectionToggle(_ option: HanlinComposerOption) -> some View {
-        Toggle(option.title, isOn: Binding(
+        switchRow(option.title, isOn: Binding(
             get: {
                 guard case let .array(items)? = value else { return false }
                 return items.contains(.string(option.id))
@@ -225,10 +261,30 @@ private struct HanlinCapabilityFieldView: View {
                 setValue(.array(items))
             }
         ))
-        .toggleStyle(.switch)
-        .frame(minHeight: 44)
-        .contentShape(Rectangle())
         .accessibilityIdentifier("hanlin-capability-option-\(field.key)-\(option.id)")
+    }
+
+    // On iPad the native switch exposes the full row to accessibility, but
+    // taps between its title and thumb can miss both. Keep the two touch
+    // targets disjoint and expose a single native switch to VoiceOver.
+    private func switchRow(_ title: String, isOn: Binding<Bool>) -> some View {
+        HStack(spacing: 0) {
+            Button {
+                isOn.wrappedValue.toggle()
+            } label: {
+                Text(title)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            Toggle(title, isOn: isOn)
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .fixedSize()
+        }
+        .accessibilityRepresentation {
+            Toggle(title, isOn: isOn).toggleStyle(.switch)
+        }
     }
 }
 
@@ -305,13 +361,21 @@ struct HanlinCapabilityNumberField: View {
     }
 
     var body: some View {
-        LabeledContent(title) {
-            TextField(title, text: text)
+        // Keep the accessibility frame on the actual editor. In wide forms
+        // LabeledContent combined the entire row into one off-target text field.
+        HStack {
+            Text(title)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                .onTapGesture { inputIsFocused = true }
+                .accessibilityHidden(true)
+            TextField("", text: text)
+                .accessibilityLabel(title)
                 .textFieldStyle(.roundedBorder)
                 .focused($inputIsFocused)
                 .hanlinComposerFieldFocus(inputIsFocused)
                 .multilineTextAlignment(.trailing)
-                .frame(minWidth: 80, minHeight: 44)
+                .frame(minWidth: 80, idealWidth: 100, maxWidth: 150)
                 .accessibilityIdentifier(accessibilityID)
                 #if canImport(UIKit)
                 .keyboardType(.numbersAndPunctuation)

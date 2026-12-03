@@ -25,3 +25,15 @@ struct HanlinApplePhotosCatalogTests {
         #expect(declarations.contains("photos.read_resource"))
     }
 }
+
+
+@Suite("Native capability schema fidelity")
+struct NativeCapabilitySchemaFidelityTests {
+    @Test func everyRequestSurvivesToolDictionarySerialization() throws {
+        for entry in HanlinAppleCapabilityCatalog.operations {
+            let object = try entry.requestSchemaObject()
+            let wire = HanlinAppleCapabilityCatalog.jsonSchema(object)
+            #expect(wire == entry.requestSchemaJSON, "Changed request schema for \(entry.operationID)")
+        }
+    }
+}

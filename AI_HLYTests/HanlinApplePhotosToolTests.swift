@@ -91,6 +91,10 @@ private final class HanlinPhotosAcceptanceFixture {
         let nativeArtifact = try #require(native.artifacts.first)
         #expect(nativeArtifact.pixelWidth == 80 && nativeArtifact.pixelHeight == 60)
         #expect(!nativeArtifact.metadataStripped)
+        let nativeBytes = try #require(Data(base64Encoded: nativeArtifact.dataBase64))
+        #expect(nativeBytes == originalData)
+        #expect(nativeArtifact.byteCount == originalData.count)
+        #expect(nativeArtifact.mimeType == "image/jpeg")
 
         let cancellation = HanlinPhotosFixtureCancellation()
         let cancelledRead = Task {

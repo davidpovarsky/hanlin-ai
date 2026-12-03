@@ -5,6 +5,67 @@ import Vision
 
 @MainActor
 final class AgentRuntimeConversationUITests: XCTestCase {
+    func testLivePlainReplyAndConversationContinuation() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_LIVE_PROVIDER_CASE"] == "1",
+                          "Needs the isolated live account")
+        continueAfterFailure = false
+        executionTimeAllowance = 360
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        let local = ProcessInfo.processInfo.environment["HANLIN_LIVE_LOCAL_CASE"] == "1"
+        app.launchEnvironment[local ? "HANLIN_LIVE_LOCAL_ACCEPTANCE" : "HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
+        app.launch()
+        openChat(in: app)
+        let nonce = String(UUID().uuidString.prefix(8))
+        // Neither expected string occurs in the submitted text. A user bubble
+        // or a stale response cannot satisfy the assertion.
+        for (prompt, expected) in [
+            ("Remember \(nonce). Without tools, reply only with that code followed immediately by 73.", nonce + "73"),
+            ("Without tools, repeat the original code from my first message followed immediately by 94 instead.", nonce + "94")
+        ] {
+            sendPrompt(prompt, in: app)
+            let reply = app.descendants(matching: .any).matching(
+                NSPredicate(format: "label CONTAINS %@", expected)).firstMatch
+            XCTAssertTrue(reply.waitForExistence(timeout: 120))
+            XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 30))
+            XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].firstMatch.label, "0")
+            attachScreenshot("live-reply-" + expected, in: app)
+        }
+    }
+
+    // Pair this UI result with the persisted run for the printed isolated store.
+    // A correct number alone does not establish skill or tool execution.
+    func testLiveSkillCalculationReply() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_LIVE_PROVIDER_CASE"] == "1",
+                          "Needs an isolated live account")
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        let store = UUID().uuidString
+        print("HANLIN_LIVE_CALC_STORE=" + store)
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        let local = ProcessInfo.processInfo.environment["HANLIN_LIVE_LOCAL_CASE"] == "1"
+        app.launchEnvironment[local ? "HANLIN_LIVE_LOCAL_ACCEPTANCE" : "HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = store
+        app.launch()
+        openChat(in: app)
+        let n = Int.random(in: 101...499)
+        sendPrompt("Use load_skill with skill_id code, then call quick_calculate with expression "
+            + String(n) + "*673. Use tool_search if necessary. Do not run scripts. "
+            + "After receiving the tool result reply with CALC followed immediately by the digits without separators.", in: app)
+        let expected = "CALC" + String(n * 673)
+        let reply = app.descendants(matching: .any).matching(
+            NSPredicate(format: "label CONTAINS %@", expected)).firstMatch
+        XCTAssertTrue(reply.waitForExistence(timeout: 180))
+        XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 30))
+        XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].firstMatch.label, "0")
+        attachScreenshot("live-skill-calculation", in: app)
+    }
+
     func testLiveGeminiPythonConsentAndColdReopen() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_LIVE_PROVIDER_CASE"] == "1",
             "Live provider acceptance requires its explicitly staged, owner-authorized account; ordinary fixture suites do not provide credentials")
@@ -30,7 +91,11 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         print("HANLIN_LIVE_PROVIDER_CHALLENGE=" + nonce)
         XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].label, "0")
         let source = "import sys\nprint('LIVE_HANLIN_" + nonce + ":' + sys.version.split()[0] + ':' + str(129 * 673))"
-        let arguments: [String: Any] = ["source": source, "arguments": [String](), "timeout_seconds": 15]
+        // The published tool schema also requires this display-only field.
+        // Pin it along with the executable inputs before granting consent.
+        let summary = "Run the requested local calculation."
+        let arguments: [String: Any] = ["source": source, "arguments": [String](), "timeout_seconds": 15,
+                                       "progress_summary": summary]
         let encoded = String(decoding: try JSONSerialization.data(withJSONObject: arguments, options: [.sortedKeys]), as: UTF8.self)
         sendPrompt("Call execute_local_python_code exactly once with exactly this JSON: " + encoded
             + ". You may use tool_search only if discovery is necessary. Wait for the actual result and then reply only with its stdout. Do not compute or invent a result.", in: app)
@@ -43,9 +108,12 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         // Approve only the bounded, known harmless script, even though the tool
         // arguments arrived from a live model. Extra code cannot get consent.
         XCTAssertEqual(submitted["source"] as? String, source)
-        XCTAssertTrue(Set(submitted.keys).isSubset(of: ["source", "arguments", "timeout_seconds"]))
-        XCTAssertTrue((submitted["arguments"] as? [String] ?? []).isEmpty)
-        if let limit = submitted["timeout_seconds"] as? Int { XCTAssertTrue((1...30).contains(limit)) }
+        XCTAssertEqual(submitted["progress_summary"] as? String, summary)
+        let unexpected = Set(submitted.keys).subtracting(arguments.keys)
+        XCTAssertTrue(unexpected.isEmpty, "Unexpected tool fields: "+unexpected.sorted().joined(separator: ", "))
+        XCTAssertEqual(submitted["arguments"] as? [String], [])
+        XCTAssertEqual(submitted["timeout_seconds"] as? Int, 15)
+
         tapElement(app.buttons["hanlin-tool-consent-allow-once"].firstMatch)
         let expected = "LIVE_HANLIN_" + nonce + ":3.14.6:86817"
         let answer = app.descendants(matching: .any).matching(NSPredicate(
@@ -579,11 +647,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testRealChatUISendsPromptShowsToolActivityAndFinalAnswer() throws {
-        let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
-        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
-        app.launch()
+        continueAfterFailure = false
+        let app = launchAcceptanceApp(isolatedStore: true)
 
         // Runtime status is observational; engine activation must not require a toggle.
         openRuntimeCenter(in: app)
@@ -602,9 +667,13 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
         // 2. Switch to Chat and prompt the Agent to execute Python
         openChat(in: app)
+        // The original Host remembers grants across chats. Revoke prior fixture grants
+        // through Settings and require a fresh, scoped review for this journey.
+        revokeRememberedToolPermissions(in: app)
 
         sendPrompt("Run the local Python acceptance tool and report the result.", in: app)
-        approveOriginalToolRequest(["source": "print('ui-' + 'tool-ok')"], in: app)
+        approveOriginalToolRequest(["source": "print('ui-' + 'tool-ok')",
+            "progress_summary": "Run the corrected local Python request."], in: app, remembersDecision: true)
 
         let finalAnswer = app.descendants(matching: .any).matching(
             NSPredicate(format: "label CONTAINS 'AGENT_UI_ACCEPTANCE_COMPLETE'")
@@ -638,11 +707,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testProductionCodeSkillLocalPythonNeedsNoUserNudge() throws {
-        let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
-        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
-        app.launch()
+        continueAfterFailure = false
+        let app = launchAcceptanceApp(isolatedStore: true)
 
         // Runtime status is observational; engine activation must not require a toggle.
         openRuntimeCenter(in: app)
@@ -661,8 +727,12 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
         // 2. Open Chat and send prompt (single user turn, no second nudge required)
         openChat(in: app)
+        // The original Host remembers grants across chats. Revoke prior fixture grants
+        // through Settings and require a fresh, scoped review for this journey.
+        revokeRememberedToolPermissions(in: app)
         sendPrompt("Use Python to calculate 6*7 and tell me the result.", in: app)
-        approveOriginalToolRequest(["source": "print('HANLIN_LOCAL_PYTHON_RESULT:' + str(6 * 7))"], in: app)
+        approveOriginalToolRequest(["source": "print('HANLIN_LOCAL_PYTHON_RESULT:' + str(6 * 7))",
+            "progress_summary": "Calculate the requested result using local Python."], in: app, remembersDecision: true)
 
         // 3. Final answer renders in the same user turn without extra user nudge
         let finalAnswer = app.descendants(matching: .any).matching(
@@ -1587,8 +1657,12 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testUI05RichCodeBlockHTMLCardAndAttachments() throws {
-        let app = launchAcceptanceApp()
+        continueAfterFailure = false
+        let app = launchAcceptanceApp(isolatedStore: true)
         openChat(in: app)
+        // The original Host remembers grants across chats. Revoke prior fixture grants
+        // through Settings and require a fresh, scoped review for this journey.
+        revokeRememberedToolPermissions(in: app)
 
         // Attach sample image and sample document via composer general `+` menu
         let generalMenu = app.descendants(matching: .any)["hanlin-composer-general-menu"].firstMatch
@@ -1611,8 +1685,10 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-composer-document-attachment"].firstMatch.waitForExistence(timeout: 5))
 
         sendPrompt("PROMPT_UI05_RICH_CONTENT", in: app)
-        approveOriginalToolRequest(["source": "print('Code output: ' + str(6 * 7))"], in: app)
-        approveOriginalToolRequest(["code": "<h1>UI05 Interactive Card</h1><p>Rendered HTML surface</p>"], in: app)
+        approveOriginalToolRequest(["source": "print('Code output: ' + str(6 * 7))",
+            "progress_summary": "Run local Python and present its code result.", "result_presentation": "card"], in: app, remembersDecision: true)
+        approveOriginalToolRequest(["code": "<h1>UI05 Interactive Card</h1><p>Rendered HTML surface</p>",
+            "progress_summary": "Render the requested interactive HTML card.", "result_presentation": "card"], in: app, remembersDecision: true)
 
         let finalAnswer = app.descendants(matching: .any).matching(
             NSPredicate(format: "label CONTAINS 'UI05_RICH_COMPLETE'")
@@ -1809,11 +1885,22 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testUI08ConversationalMCPLifecycleAndSecondTurnReuse() throws {
+        continueAfterFailure = false
         let app = launchAcceptanceApp(isolatedStore: true)
+        let store = try XCTUnwrap(app.launchEnvironment["HANLIN_PHASE2_STORE_ID"])
         openChat(in: app)
+        revokeRememberedToolPermissions(in: app)
 
         // Turn 1: Install local .tgz MCP server via manage_mcp_servers and call mcp__hanlin_echo_mcp__echo_ping in the same turn
         sendPrompt("PROMPT_UI08_MCP_TURN_1", in: app)
+
+        approveOriginalToolRequest([
+            "action": "install", "entry_point": "server.mjs",
+            "progress_summary": "Install the local acceptance echo server."
+        ], in: app, remembersDecision: true, fixtureArchive: "hanlin-echo-mcp-\(store).tgz")
+        approveOriginalToolRequest([
+            "message": "turn1", "progress_summary": "Echo the acceptance message."
+        ], in: app, remembersDecision: true)
 
         let turn1Answer = app.descendants(matching: .any).matching(
             NSPredicate(format: "label CONTAINS 'UI08_MCP_TURN_1_COMPLETE'")
@@ -1904,39 +1991,44 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testUI10ModelPickerSearchSelectionAndPersistence() throws {
-        let app = launchAcceptanceApp()
+        continueAfterFailure = false
+        // Only the dock fixture installs the second model. Keep the same store
+        // across launches so a reseed cannot masquerade as persistence.
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_DOCK_ACCEPTANCE_FIXTURES"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
+        app.launch()
+        defer { app.terminate() }
         openChat(in: app)
 
-        let modelPicker = app.descendants(matching: .any)["hanlin-composer-model-picker"].firstMatch
-        XCTAssertTrue(modelPicker.waitForExistence(timeout: 5), "Compact model picker capsule must exist")
-        tapElement(modelPicker)
-
-        let modelPopover = app.descendants(matching: .any)["hanlin-model-picker-popover"].firstMatch
-        XCTAssertTrue(modelPopover.waitForExistence(timeout: 5), "Model picker popover must appear")
-
-        let allModelsButton = app.buttons["hanlin-model-picker-all-models-button"].firstMatch
-        XCTAssertTrue(allModelsButton.waitForExistence(timeout: 5), "All Models button must exist")
-        tapElement(allModelsButton)
-
-        let searchField = app.textFields["hanlin-model-picker-search"].firstMatch
-        XCTAssertTrue(searchField.waitForExistence(timeout: 5), "Search field must exist")
-        tapElement(searchField)
-        searchField.typeText("GPT")
-
-        let firstOption = app.descendants(matching: .any).matching(
-            NSPredicate(format: "identifier BEGINSWITH 'hanlin-model-picker-option-'")
-        ).firstMatch
-        if firstOption.waitForExistence(timeout: 5) {
-            tapElement(firstOption)
-            _ = modelPopover.waitForNonExistence(timeout: 5)
-        } else {
-            let backBtn = app.buttons["hanlin-model-picker-back-button"].firstMatch
-            if backBtn.waitForExistence(timeout: 5) {
-                tapElement(backBtn)
-                tapElement(modelPicker)
-            }
-        }
-
+        let picker = app.buttons["hanlin-composer-model-picker"].firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains("Agent Acceptance"))
+        tapElement(picker)
+        let popover = app.descendants(matching: .any)["hanlin-model-picker-popover"].firstMatch
+        XCTAssertTrue(popover.waitForExistence(timeout: 10))
+        tapElement(app.buttons["hanlin-model-picker-all-models-button"].firstMatch)
+        let search = app.textFields["hanlin-model-picker-search"].firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 10))
+        tapElement(search)
+        search.typeText("GPT")
+        let target = "GPT-4o Acceptance"
+        let option = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "hanlin-model-picker-option-", target
+        )).firstMatch
+        XCTAssertTrue(option.waitForExistence(timeout: 10))
+        attachScreenshot("UI-10_FilteredModel", in: app)
+        tapElement(option)
+        XCTAssertTrue(popover.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains(target))
+        app.terminate()
+        app.launch()
+        openChat(in: app)
+        XCTAssertTrue(picker.waitForExistence(timeout: 10))
+        XCTAssertTrue(picker.label.contains(target), "Selected model must survive a cold reopen")
         attachScreenshot("UI-10_ModelPickerSearchSelectionAndPersistence", in: app)
     }
 
@@ -2635,7 +2727,9 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     private func chatInputElement(in app: XCUIApplication) -> XCUIElement {
         let tf = app.textFields["hanlin-chat-input"].firstMatch
         if tf.exists { return tf }
-        let tv = app.textViews["hanlin-chat-input"].firstMatch
+        let tv = app.textViews.matching(NSPredicate(
+            format: "identifier == 'hanlin-chat-input' OR identifier == 'hanlin-composer-surface'"
+        )).firstMatch
         if tv.exists { return tv }
         return app.descendants(matching: .any)["hanlin-chat-input"].firstMatch
     }
@@ -2693,6 +2787,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     /// This is not another chat turn, an injected grant, or a tool-result stub.
     private func approveOriginalToolRequest(_ expected: [String: String], in app: XCUIApplication,
                                             remembersDecision: Bool = false,
+                                            fixtureArchive: String? = nil,
                                             inspectPendingCard: ((XCUIElement) -> Void)? = nil,
                                             file: StaticString = #filePath, line: UInt = #line) {
         let allowIdentifier = remembersDecision ? "hanlin-tool-consent-allow-remember" : "hanlin-tool-consent-allow-once"
@@ -2765,6 +2860,27 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         guard reviewExists,
               let actual = (try? JSONSerialization.jsonObject(with: Data(review.label.utf8))) as? [String: Any] else {
             XCTFail("The original request must contain reviewable JSON", file: file, line: line); return
+        }
+        var expected = expected
+        if let fixtureArchive {
+            // The UI runner and Hanlin have different data container UUIDs on
+            // the same disposable simulator. Accept only the per-run archive
+            // inside a sibling app's tmp directory, never a remote package.
+            guard let path = actual["package_spec"] as? String, path.hasPrefix("/"),
+                  !(path as NSString).pathComponents.contains("..") else {
+                XCTFail("Expected a local acceptance archive", file: file, line: line); return
+            }
+            let archive = URL(fileURLWithPath: path).resolvingSymlinksInPath()
+            let tmp = archive.deletingLastPathComponent()
+            let container = tmp.deletingLastPathComponent()
+            let root = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
+                .deletingLastPathComponent().deletingLastPathComponent()
+            guard archive.lastPathComponent == fixtureArchive, tmp.lastPathComponent == "tmp",
+                  UUID(uuidString: container.lastPathComponent) != nil,
+                  container.deletingLastPathComponent().path == root.path else {
+                XCTFail("Unexpected acceptance archive location", file: file, line: line); return
+            }
+            expected["package_spec"] = path
         }
         let allowed = Set(expected.keys).union(["progress_summary", "result_presentation"])
         XCTAssertTrue(Set(actual.keys).isSubset(of: allowed), "Unexpected business arguments", file: file, line: line)
@@ -3026,10 +3142,12 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         if currentChatIsReady() || selectVisibleSeededRow() { return }
 
         let compactHistory = app.buttons["hanlin-history-open"].firstMatch
-        if compactHistory.exists && compactHistory.isHittable {
-            compactHistory.tap()
-        } else if compactViewAll.exists && compactViewAll.isHittable {
+        if compactViewAll.exists && compactViewAll.isHittable {
+            // The full library is a real navigation destination. A retained
+            // drawer can expose its row before it has a finite activation point.
             compactViewAll.tap()
+        } else if compactHistory.exists && compactHistory.isHittable {
+            compactHistory.tap()
         } else {
             // These are the actual iOS 27 English/Hebrew "show" labels.
             // ToggleSidebar alone also matches "Hide Sidebar"; never tap that.
@@ -3044,8 +3162,11 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(seededRow.waitForExistence(timeout: 15),
             "The original seeded conversation row must be available", file: file, line: line)
         guard seededRow.exists else { return }
-        let hittable = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "hittable == true"), object: seededRow)
+        let hittable = XCTNSPredicateExpectation(predicate: NSPredicate { object, _ in
+            guard let row = object as? XCUIElement, row.exists else { return false }
+            let frame = row.frame
+            return frame.minX.isFinite && frame.minY.isFinite && !frame.isEmpty && row.isHittable
+        }, object: seededRow)
         let ready = XCTWaiter.wait(for: [hittable], timeout: 5)
         XCTAssertEqual(ready, .completed,
             "The seeded row must be visible before selection", file: file, line: line)

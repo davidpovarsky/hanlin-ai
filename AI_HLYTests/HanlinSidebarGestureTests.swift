@@ -43,6 +43,26 @@ struct HanlinSidebarGestureTests {
         #expect(!rtl.acceptsStart(at: CGPoint(x: 8, y: 300), velocity: rightward))
     }
 
+    @Test("Only a completed primary edge drag can return home after native refusal")
+    func primaryBackAfterNativeRefusal() {
+        for direction in [LayoutDirection.leftToRight, .rightToLeft] {
+            var route = configuration(hasBack: true, direction: direction)
+            let edge = CGPoint(x: direction == .leftToRight ? 5 : 385, y: 200)
+            let velocity = CGPoint(x: route.openingSign * 500, y: 0)
+            #expect(!route.acceptsPrimaryBack(at: edge, velocity: velocity))
+            route.hasPrimaryBack = true
+            #expect(route.acceptsPrimaryBack(at: edge, velocity: velocity))
+            #expect(!route.acceptsStart(at: edge, velocity: velocity))
+            #expect(!route.acceptsPrimaryBack(at: CGPoint(x: 195, y: 200), velocity: velocity))
+            #expect(!route.completesPrimaryBack(translation: 45, velocity: 0))
+            #expect(!route.completesPrimaryBack(translation: 310, velocity: -300))
+            #expect(route.completesPrimaryBack(translation: 310, velocity: 0))
+            route.isPresented = true
+            #expect(!route.acceptsPrimaryBack(at: edge, velocity: velocity))
+            #expect(!route.completesPrimaryBack(translation: 310, velocity: 0))
+        }
+    }
+
     @Test("RTL opens from the right and closes rightward without stealing row gestures")
     func rightToLeftPhysicalMotionAndSidebarOwnership() {
         let point = CGPoint(x: 200, y: 300)

@@ -56,8 +56,8 @@ public struct HanlinApplicationScene: Scene {
             MainTabView(deepLinkTarget: $deepLinkTarget)
                 .modifier(HanlinSharedHistoryInstallationModifier(application: context,
                     sceneID: receivingWindowID, factory: sharedConversations))
-                .modifier(HanlinApplicationBridgeInstallationModifier(application: context,
-                    receivingWindowID: receivingWindowID, configuration: externalBridge))
+                .hanlinApplicationBridge(application: context, receivingWindowID: receivingWindowID,
+                                         configuration: externalBridge)
                 .modelContainer(context.modelContainer)
                 .task {
                     await context.prepareApplication()

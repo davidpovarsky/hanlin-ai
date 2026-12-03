@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import Foundation
 
 public enum MCPServerRuntimeState: String, Codable, Hashable, Sendable {
@@ -34,4 +35,5 @@ public struct MCPServerStatus: Codable, Hashable, Sendable, Identifiable {
     public internal(set) var generation: UInt64 = 0
     public internal(set) var startedAt: Date? = nil
     public internal(set) var stoppedAt: Date? = nil
+    public internal(set) var presentationIcons: HanlinToolIconSet? = nil
 }

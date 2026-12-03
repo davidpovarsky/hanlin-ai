@@ -9,6 +9,26 @@ import SwiftStreamingMarkdown
 @MainActor
 @Suite("Original chat presentation", .serialized)
 struct ChatPresentationTests {
+    @Test func searchInstructionsStayOutOfHistoryAndExpandedActivity() throws {
+        let material = "[1] Mir\nSource URL: https://example.org/mir"
+        let raw = "Search keywords: Mir ישיבה\n\nWeb materials: cite each supported sentence after its punctuation using [source](the exact Source URL):\n" + material
+        let search = ChatMessages(id: UUID(), role: "search", text: raw)
+        let preview = String(raw.replacingOccurrences(of: "\n", with: " ").prefix(80))
+        let record = ChatRecords(name: "History", type: "chat", description: preview, messages: [search])
+        #expect(HanlinConversationHistory.preview(for: record) == "Mir ישיבה")
+        #expect(HanlinConversationHistory.searchText(for: search) == "Mir ישיבה\n" + material)
+        #expect(AgentActivityComposer.searchDisplayOutput(raw, showsSources: true).isEmpty)
+        #expect(AgentActivityComposer.searchDisplayOutput(raw, showsSources: false) == "Mir ישיבה\n\n" + material)
+        #expect(search.text == raw && record.infoDescription == preview)
+        search.role = "user"
+        #expect(HanlinConversationHistory.preview(for: record) == preview)
+        #expect(HanlinConversationHistory.searchText(for: search) == raw)
+        let plain = "Search keywords: my notes\n\nWeb materials: my own text"
+        #expect(AgentActivityComposer.searchDisplayOutput(plain, showsSources: true) == plain)
+        let chinese = "搜索关键词：历史\n\narXiv 文献资料：请在完整句子后的标点后用 [source](原始来源URL) 引用对应来源：\n\n" + material
+        #expect(AgentActivityComposer.searchDisplayParts(chinese)?.material == material)
+    }
+
     @Test func permissionReceiptDoesNotClaimExecutionOrBecomeItsTitle() throws {
         let call = AgentToolCall.parse(id: "consented-call", name: "execute_local_python_code",
             argumentsJSON: #"{"source":"print(42)"}"#,

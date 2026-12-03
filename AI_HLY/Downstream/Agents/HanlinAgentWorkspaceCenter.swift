@@ -5,8 +5,7 @@ import UniformTypeIdentifiers
 import HanlinHostContracts
 import HanlinPlatformContracts
 
-/// Display identities only. Opening a row asks the original SDK to issue and
-/// revalidate its handle; neither this row nor an artifact descriptor grants access.
+/// Discovery only. The SDK issues and revalidates every workspace handle.
 struct HanlinWorkspaceRunEntry: Identifiable, Hashable {
     let rootConversationID: UUID
     let conversationTitle: String
@@ -30,6 +29,7 @@ final class HanlinWorkspaceBrowserCenter {
     let profileID: UUID?
     let original: HanlinWorkspaceConversationOrigin?
     private(set) var entries: [HanlinWorkspaceRunEntry] = []
+    private(set) var shelves: [HanlinWorkspaceShelf] = []
     private(set) var warnings: [String] = []
     var error: String?
 
@@ -65,8 +65,46 @@ final class HanlinWorkspaceBrowserCenter {
                     } catch { failures.append(conversation.title + ": " + error.localizedDescription) }
                 }
             }
-            entries = found; warnings = failures
-        } catch { entries = []; warnings = []; self.error = error.localizedDescription }
+            entries = found
+            var loaded: [HanlinWorkspaceShelf] = []
+            // Runs in the same canonical conversation share its namespace. Avoid
+            // replaying the entire history once per turn. Only skip after a handle
+            // has succeeded, and deduplicate across roots by the SDK identity below.
+            struct Origin: Hashable {
+                let root: UUID
+                let conversation: UUID
+                let profile: UUID?
+            }
+            var admitted = Set<Origin>()
+            var seen = Set<String>()
+            for entry in found {
+                do {
+                    let origin = Origin(root: entry.rootConversationID, conversation: entry.run.conversationID,
+                        profile: entry.run.profileID)
+                    guard !admitted.contains(origin) else { continue }
+                    let handle = try open(entry)
+                    let key = handle.identity.storageIdentifier
+                    guard !seen.contains(key) else { admitted.insert(origin); continue }
+                    var center = shelves.first { $0.id == key && $0.entry == entry }?.center
+                        ?? HanlinWorkspaceArtifactCenter(handle: handle)
+                    center.refresh()
+                    if center.error != nil, center.handle !== handle {
+                        center = HanlinWorkspaceArtifactCenter(handle: handle)
+                        center.refresh()
+                    }
+                    guard center.error == nil else {
+                        failures.append(HanlinWorkspaceText.value("workspace.unavailable"))
+                        continue
+                    }
+                    admitted.insert(origin)
+                    seen.insert(key)
+                    loaded.append(.init(entry: entry, center: center))
+                } catch { failures.append(error.localizedDescription) }
+            }
+            shelves = loaded
+            warnings = failures
+            error = nil
+        } catch { entries = []; shelves = []; warnings = []; self.error = error.localizedDescription }
     }
 
     func open(_ entry: HanlinWorkspaceRunEntry) throws -> HanlinAgentWorkspaceAccess {
@@ -82,6 +120,18 @@ final class HanlinWorkspaceBrowserCenter {
         }
         guard !entry.temporary else { throw HanlinHostError.staleContext }
         return try application.agentWorkspace(conversationID: entry.rootConversationID, runID: entry.run.id)
+    }
+}
+
+struct HanlinWorkspaceShelf: Identifiable {
+    let entry: HanlinWorkspaceRunEntry
+    let center: HanlinWorkspaceArtifactCenter
+    let id: String
+
+    @MainActor init(entry: HanlinWorkspaceRunEntry, center: HanlinWorkspaceArtifactCenter) {
+        self.entry = entry
+        self.center = center
+        id = center.handle.identity.storageIdentifier
     }
 }
 
@@ -105,6 +155,57 @@ enum HanlinWorkspaceArtifactPresentation {
         }
     }
 
+    static func visibleGroups(_ artifacts: [HanlinAgentArtifactDescriptor], search: String,
+                              showsRemoved: Bool) -> [HanlinWorkspaceArtifactGroup] {
+        groups(artifacts.filter { showsRemoved || $0.removedAt == nil }).filter { group in
+            search.isEmpty || group.versions.contains { item in
+                [displayTitle(item), item.mimeType].contains { $0.localizedCaseInsensitiveContains(search) }
+            }
+        }
+    }
+
+    static func failureMessage(_ error: Error) -> String {
+        if case HanlinHostError.storeConflict = error {
+            return HanlinWorkspaceText.value("workspace.changed")
+        }
+        return HanlinWorkspaceText.value("workspace.actionUnavailable")
+    }
+
+    static func exceptionalReceipts(imports: [HanlinAgentArtifactFileReceipt],
+                                    exports: [HanlinWorkspaceExportReceipt]) -> [HanlinAgentArtifactFileReceipt] {
+        (imports + exports.map(\.receipt)).filter { $0.registrationError != nil || $0.publicationDurable == false }
+    }
+
+    static func receiptTitle(_ receipt: HanlinAgentArtifactFileReceipt) -> String {
+        safeTitle(receipt.file.fileName, reference: receipt.artifact?.referenceID)
+            ?? HanlinWorkspaceText.value("workspace.file")
+    }
+
+    static func displayTitle(_ artifact: HanlinAgentArtifactDescriptor) -> String {
+        for candidate in [artifact.title, artifact.source.file?.fileName ?? ""] {
+            if let title = safeTitle(candidate, reference: artifact.referenceID) { return title }
+        }
+        return UTType(mimeType: artifact.mimeType)?.localizedDescription ?? HanlinWorkspaceText.value("workspace.file")
+    }
+
+    private static func safeTitle(_ candidate: String, reference: String?) -> String? {
+        let title = candidate.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard validFileName(title), !title.contains("ref_"),
+              title.range(of: "[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}",
+                  options: .regularExpression) == nil else { return nil }
+        if let reference, title.contains(reference) { return nil }
+        return title
+    }
+
+    static func icon(_ artifact: HanlinAgentArtifactDescriptor) -> String {
+        guard let type = UTType(mimeType: artifact.mimeType) else { return "doc" }
+        if type.conforms(to: .image) { return "photo" }
+        if type.conforms(to: .movie) { return "film" }
+        if type.conforms(to: .audio) { return "waveform" }
+        if type.conforms(to: .sourceCode) || type.conforms(to: .json) { return "chevron.left.forwardslash.chevron.right" }
+        return type.conforms(to: .text) || type.conforms(to: .pdf) ? "doc.text" : "doc"
+    }
+
     /// Availability hint only. The sealed SDK handle verifies ownership, index
     /// state and the original retained-file resolver verifies the actual bytes.
     static func previewFile(_ artifact: HanlinAgentArtifactDescriptor) -> NativeUIFileReference? {
@@ -115,14 +216,13 @@ enum HanlinWorkspaceArtifactPresentation {
     }
 
     static func suggestedFileName(_ artifact: HanlinAgentArtifactDescriptor) -> String {
-        if let file = artifact.source.file, validFileName(file.fileName) { return file.fileName }
-        let trimmed = artifact.title.trimmingCharacters(in: .whitespacesAndNewlines)
-        let base = validFileName(trimmed) ? trimmed : "artifact-" + artifact.id.uuidString.lowercased()
+        let title = displayTitle(artifact)
+        let base = validFileName(title) ? title : "artifact"
         if !(base as NSString).pathExtension.isEmpty { return base }
         return base + "." + (UTType(mimeType: artifact.mimeType)?.preferredFilenameExtension ?? "bin")
     }
 
-    static func validFileName(_ value: String) -> Bool {
+    nonisolated static func validFileName(_ value: String) -> Bool {
         !value.isEmpty && value != "." && value != ".."
             && !value.contains("/") && !value.contains("\\") && !value.contains("\0")
     }
@@ -151,6 +251,7 @@ final class HanlinWorkspaceArtifactCenter {
     init(handle: HanlinAgentWorkspaceAccess) { self.handle = handle }
 
     func refresh() {
+        error = nil
         do { artifacts = try handle.artifacts(includeAllVersions: true, includeRemoved: true) }
         catch { artifacts = []; self.error = error.localizedDescription }
     }
@@ -172,6 +273,15 @@ final class HanlinWorkspaceArtifactCenter {
         let slice = try await handle.read(reference: reviewed.referenceID, offset: offset, limit: limit)
         _ = try active(reviewed)
         return slice
+    }
+
+    func previewCopy(_ reviewed: HanlinAgentArtifactDescriptor) async throws -> HanlinWorkspacePreviewCopy {
+        let current = try active(reviewed)
+        let stream = try await handle.stream(reference: current.referenceID)
+        let copy = try await HanlinWorkspacePreviewCopy.write(stream,
+            name: HanlinWorkspaceArtifactPresentation.suggestedFileName(current))
+        _ = try active(reviewed)
+        return copy
     }
 
     @discardableResult
@@ -248,5 +358,36 @@ struct HanlinWorkspaceImportedFile: Sendable {
         return .init(url: url, name: url.lastPathComponent,
             mimeType: values.contentType?.preferredMIMEType ?? "application/octet-stream",
             byteCount: values.fileSize)
+    }
+}
+
+
+/// Only tool payloads need a temporary file for Quick Look. Never register a preview
+/// as a new artifact or leave a partial copy after cancellation or lost authority.
+nonisolated final class HanlinWorkspacePreviewCopy: Identifiable, Sendable {
+    let url: URL
+    private init(url: URL) { self.url = url }
+    deinit { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+
+    @concurrent static func write(_ stream: AsyncThrowingStream<Data, Error>, name: String) async throws -> HanlinWorkspacePreviewCopy {
+        guard HanlinWorkspaceArtifactPresentation.validFileName(name) else { throw HanlinHostError.invalidArguments }
+        let manager = FileManager.default
+        let directory = manager.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try manager.createDirectory(at: directory, withIntermediateDirectories: false)
+        let copy = HanlinWorkspacePreviewCopy(url: directory.appendingPathComponent(name, isDirectory: false))
+        try Data().write(to: copy.url, options: [.withoutOverwriting, .completeFileProtection])
+        let file = try FileHandle(forWritingTo: copy.url)
+        do {
+            for try await bytes in stream {
+                try Task.checkCancellation()
+                try file.write(contentsOf: bytes)
+            }
+            try Task.checkCancellation()
+            try file.close()
+            return copy
+        } catch {
+            try? file.close()
+            throw error
+        }
     }
 }

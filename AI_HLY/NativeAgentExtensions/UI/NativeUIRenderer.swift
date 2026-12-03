@@ -1,3 +1,5 @@
+import HanlinAgentActivityCore
+import HanlinChatUI
 import HanlinLocalization
 //
 //  NativeUIRenderer.swift
@@ -241,6 +243,24 @@ private struct NativeUIBlockView: View {
     }
 }
 
+extension EnvironmentValues {
+    @Entry var hanlinResultProfile: ToolPresentationProfile? = nil
+}
+
+struct HanlinResultIcon: View {
+    @Environment(\.hanlinResultProfile) private var profile
+    let fallback: String
+
+    var body: some View {
+        if let profile {
+            HanlinToolIdentityIcon(key: profile.resolvedIconKey, symbol: profile.activity.systemImage,
+                                   icons: profile.activity.icons, size: 22)
+        } else {
+            Image(systemName: fallback)
+        }
+    }
+}
+
 private struct NativeCardView: View {
     let block: NativeUIBlock
     let presentationMode: NativeUIPresentationMode
@@ -293,10 +313,11 @@ private struct NativeCardView: View {
                 }
             }
         } label: {
-            Label(
-                block.title ?? defaultTitle(for: block.type),
-                systemImage: block.systemImage ?? defaultSystemImage(for: block.type)
-            )
+            Label {
+                Text(block.title ?? defaultTitle(for: block.type))
+            } icon: {
+                HanlinResultIcon(fallback: block.systemImage ?? defaultSystemImage(for: block.type))
+            }
         }
     }
 
@@ -521,15 +542,19 @@ struct NativeRetainedFileRow: View {
     let reference: NativeUIFileReference
     let onLaunchRequest: ((NativeAppLaunchRequest) -> Void)?
 
+    var showsMetadata = true
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label(reference.fileName, systemImage: "doc")
-                .font(HanlinTypography.headline)
-                .textSelection(.enabled)
-            Text(reference.mimeType + " · " + ByteCountFormatter.string(
-                fromByteCount: Int64(reference.byteCount), countStyle: .file))
-                .font(HanlinTypography.caption)
-                .foregroundStyle(.secondary)
+            if showsMetadata {
+                Label(reference.fileName, systemImage: "doc")
+                    .font(HanlinTypography.headline)
+                    .textSelection(.enabled)
+                Text(reference.mimeType + " · " + ByteCountFormatter.string(
+                    fromByteCount: Int64(reference.byteCount), countStyle: .file))
+                    .font(HanlinTypography.caption)
+                    .foregroundStyle(.secondary)
+            }
             NativeActionControlGroup(actions: [
                 NativeUIAction(id: "preview-" + reference.sha256, type: .previewFile,
                     title: NativeResultText.value("nativeResults.previewFile"), file: reference),

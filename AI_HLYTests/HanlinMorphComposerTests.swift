@@ -201,6 +201,39 @@ struct HanlinMorphComposerTests {
     }
 
     @MainActor
+    @Test("Late native dismissal cannot close a reopened picker")
+    func modelDismissalRespectsGeneration() {
+        let coordinator = HanlinComposerPopupCoordinator()
+        coordinator.open(.tools)
+        for _ in 0..<10 {
+            coordinator.toggle(.model)
+            let previous = coordinator.modelPresentationGeneration
+            coordinator.pushModelSubroute()
+            coordinator.toggle(.model)
+            coordinator.toggle(.model)
+            coordinator.modelDidDismiss(presentationID: previous)
+            #expect(coordinator.isModelPresented)
+            #expect(coordinator.modelNavigationPath.isEmpty)
+            let current = coordinator.modelPresentationGeneration
+            coordinator.modelDidDismiss(presentationID: current)
+            coordinator.modelDidDismiss(presentationID: current)
+            #expect(!coordinator.isModelPresented)
+            #expect(coordinator.activePopup == .tools)
+        }
+    }
+
+    @MainActor
+    @Test("Custom provider labels preserve names and never expose generated IDs")
+    func modelProviderLabels() {
+        let code = "CUSTOM_ABC01234"
+        let provider = APIKeys(name: "  My provider  ", company: code, from: .custom)
+        #expect(HanlinModelPickerPopover.providerTitle(company: code, providers: [provider]) == "My provider")
+        provider.name = code
+        #expect(HanlinModelPickerPopover.providerTitle(company: code, providers: [provider]) != code)
+        #expect(HanlinModelPickerPopover.providerTitle(company: code, providers: []) != code)
+    }
+
+    @MainActor
     @Test("Model presentation and editor focus preserve the exact open action page")
     func modelAndFocusKeepDrawerOpen() {
         let coordinator = HanlinComposerPopupCoordinator()

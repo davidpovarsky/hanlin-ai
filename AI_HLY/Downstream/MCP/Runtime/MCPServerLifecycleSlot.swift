@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import Foundation
 
 enum MCPActivationReason: String, Sendable {
@@ -30,5 +31,6 @@ struct MCPServerRuntimeSlot {
     var stoppedAt: Date?
     var lastError: String?
     var failure: MCPServerFailure?
+    var presentationIcons: HanlinToolIconSet?
     var toolCount = 0
 }

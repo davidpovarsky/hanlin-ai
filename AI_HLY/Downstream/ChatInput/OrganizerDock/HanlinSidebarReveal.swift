@@ -1,3 +1,4 @@
+import HanlinLocalization
 import SwiftUI
 import UIKit
 
@@ -7,13 +8,18 @@ import UIKit
 struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
     @Binding var isPresented: Bool
     let reservesBackGesture: Bool
+    let aboveDockedKeyboard: Bool
+    let onPrimaryBack: (() -> Void)?
     let sidebar: Sidebar
     let content: Content
 
-    init(isPresented: Binding<Bool>, reservesBackGesture: Bool,
+    init(isPresented: Binding<Bool>, reservesBackGesture: Bool, aboveDockedKeyboard: Bool = false,
+         onPrimaryBack: (() -> Void)? = nil,
          @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder content: () -> Content) {
         _isPresented = isPresented
         self.reservesBackGesture = reservesBackGesture
+        self.aboveDockedKeyboard = aboveDockedKeyboard
+        self.onPrimaryBack = onPrimaryBack
         self.sidebar = sidebar()
         self.content = content()
     }
@@ -28,6 +34,22 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
     }
 
     var body: some View {
+        // Measure before extending the painted layers under the system bars.
+        // The foreground composer is a sibling of the navigation controller
+        // and cannot rely on that controller to protect its bottom controls.
+        GeometryReader { viewport in
+            // The workspace has already removed the docked keyboard overlap.
+            // Its lower edge is then above both keyboard and home indicator.
+            // Reapplying the reported bottom inset can collapse the navigation
+            // hit region to a few points while the editor has focus.
+            surface(bottomInset: aboveDockedKeyboard ? 0 : viewport.safeAreaInsets.bottom)
+                .ignoresSafeArea(.container, edges: aboveDockedKeyboard ? [.top, .horizontal] : .all)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("hanlin-sidebar-reveal")
+    }
+
+    private func surface(bottomInset: CGFloat) -> some View {
         GeometryReader { geometry in
             let width = max(1, geometry.size.width)
             let sidebarWidth = min(310, width * 0.78)
@@ -45,7 +67,6 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                     sidebar
                         .environment(\.layoutDirection, contentDirection)
                         .frame(width: sidebarWidth, height: geometry.size.height)
-                        .background(Color(uiColor: .secondarySystemGroupedBackground))
                         .accessibilityElement(children: .contain)
                         .contentShape(Rectangle())
                         .scaleEffect(reduceMotion ? 1 : 0.86 + 0.14 * progress,
@@ -61,6 +82,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
 
                 ZStack {
                     content
+                        .padding(.bottom, bottomInset)
                         .environment(\.layoutDirection, contentDirection)
                         // Keep the original subtree mounted while preventing a
                         // tap on the exposed strip from sending or editing a chat.
@@ -80,7 +102,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 // share its explicit front-to-back interaction boundary.
                 .accessibilityElement(children: .contain)
                 .contentShape(Rectangle())
-                .clipShape(RoundedRectangle(cornerRadius: reduceMotion ? 0 : 20 * progress))
+                .clipShape(RoundedRectangle(cornerRadius: 20 * progress, style: .continuous))
                 .shadow(color: .black.opacity(reduceMotion ? 0 : 0.13 * progress),
                         radius: 18, x: -4 * direction)
                 .offset(x: direction * sidebarWidth * progress)
@@ -91,7 +113,6 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
             .clipped()
             // Resolve physical offsets exactly once. The physical leading edge
             // above follows the language; product subtrees keep native RTL/LTR.
-            .environment(\.layoutDirection, .leftToRight)
             .gesture(HanlinSidebarPan(
                 configuration: .init(
                     isEnabled: scenePhase == .active,
@@ -99,7 +120,9 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                     reservesBackGesture: reservesBackGesture,
                     contentDirection: contentDirection,
                     size: CGSize(width: width, height: geometry.size.height),
-                    sidebarWidth: sidebarWidth),
+                    sidebarWidth: sidebarWidth,
+                    hasPrimaryBack: onPrimaryBack != nil),
+                onPrimaryBack: onPrimaryBack,
                 onChanged: { delta in
                     var transaction = Transaction()
                     transaction.disablesAnimations = true
@@ -110,6 +133,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                         isPresented: isPresented, translation: delta,
                         velocity: velocity, width: sidebarWidth, cancelled: cancelled))
                 }))
+            .environment(\.layoutDirection, .leftToRight)
             .animation(settlingAnimation, value: isPresented)
             .onChange(of: geometry.size.width) { _, _ in resetTranslation() }
             .onChange(of: contentDirection) { _, _ in resetTranslation() }
@@ -118,9 +142,9 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
             }
             .onChange(of: isPresented) { _, _ in translation = 0 }
         }
-        .ignoresSafeArea(.container, edges: .vertical)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("hanlin-sidebar-reveal")
+        // The window owns the backdrop. Neither list scrolling nor the sidebar's
+        // scale, translation and fade can uncover a different color at a corner.
+        .background(Color.hanlinHLSidebarBackground.ignoresSafeArea(.container))
     }
 
     private func settle(presented: Bool) {
@@ -168,6 +192,7 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
         var contentDirection: LayoutDirection
         var size: CGSize
         var sidebarWidth: CGFloat
+        var hasPrimaryBack = false
 
         var openingSign: CGFloat {
             HanlinSidebarDragPolicy.openingSign(for: contentDirection)
@@ -177,6 +202,22 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
             isPresented && (openingSign > 0
                 ? point.x < sidebarWidth
                 : point.x > size.width - sidebarWidth)
+        }
+
+        // The drawer already waits for the native edge recognizer to fail.
+        // When a hidden-chevron destination declines that gesture, the edge
+        // must still return to Home, never open the drawer or drop the drag.
+        func acceptsPrimaryBack(at point: CGPoint, velocity: CGPoint) -> Bool {
+            guard hasPrimaryBack, reservesBackGesture, !isPresented, isEnabled,
+                  CGRect(origin: .zero, size: size).contains(point) else { return false }
+            let distance = openingSign > 0 ? point.x : size.width - point.x
+            return distance < 32 && velocity.x * openingSign > abs(velocity.y) * 1.3
+        }
+
+        func completesPrimaryBack(translation: CGFloat, velocity: CGFloat) -> Bool {
+            guard hasPrimaryBack, !isPresented, isEnabled, translation > 0, velocity >= 0,
+                  size.width > 0 else { return false }
+            return translation + velocity * 0.15 > size.width * 0.5
         }
 
         func acceptsStart(at point: CGPoint, velocity: CGPoint) -> Bool {
@@ -194,6 +235,7 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
     }
 
     let configuration: Configuration
+    let onPrimaryBack: (() -> Void)?
     let onChanged: @MainActor (CGFloat) -> Void
     let onEnded: @MainActor (CGFloat, CGFloat, Bool) -> Void
 
@@ -218,12 +260,22 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
 
     func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
         let direction = configuration.openingSign
-        let delta = (context.converter.localTranslation?.x ?? 0) * direction
+        // UIKit window vectors are physical in both languages. SwiftUI's
+        // local vectors may already have mirrored X in an RTL application.
+        // Apply the reveal direction exactly once, including admission below.
+        let delta = recognizer.translation(in: nil).x * direction
+        if context.coordinator.returningHome {
+            if recognizer.state == .ended,
+               configuration.completesPrimaryBack(translation: delta, velocity: recognizer.velocity(in: nil).x * direction) {
+                onPrimaryBack?()
+            }
+            return
+        }
         switch recognizer.state {
         case .began, .changed:
             onChanged(delta)
         case .ended:
-            onEnded(delta, (context.converter.localVelocity?.x ?? 0) * direction, false)
+            onEnded(delta, recognizer.velocity(in: nil).x * direction, false)
         case .cancelled, .failed:
             onEnded(0, 0, true)
         default:
@@ -236,6 +288,7 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
         var configuration: Configuration
         private let converter: CoordinateSpaceConverter
         private var startPoint: CGPoint = .zero
+        private(set) var returningHome = false
 
         init(configuration: Configuration, converter: CoordinateSpaceConverter) {
             self.configuration = configuration
@@ -243,6 +296,7 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
         }
 
         func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+            returningHome = false
             startPoint = converter.convert(globalPoint: touch.location(in: nil), to: .local)
             let inSidebar = configuration.containsSidebar(startPoint)
             return configuration.isEnabled
@@ -250,7 +304,16 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
         }
 
         func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-            configuration.acceptsStart(at: startPoint, velocity: converter.localVelocity ?? .zero)
+            guard let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
+            let velocity = pan.velocity(in: nil)
+            returningHome = configuration.acceptsPrimaryBack(at: startPoint, velocity: velocity)
+            let reveal = configuration.acceptsStart(at: startPoint, velocity: velocity)
+            #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+            if ProcessInfo.processInfo.environment["HANLIN_DOCK_ACCEPTANCE_FIXTURES"] == "1" {
+                print("[HANLIN_PAN] start=\(startPoint) velocity=\(velocity) primary=\(returningHome) drawer=\(reveal)")
+            }
+            #endif
+            return returningHome || reveal
         }
 
         func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
@@ -262,6 +325,9 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
 
         func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
                                shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+            // A transcript drag for keyboard dismissal can recognize at the
+            // same time. Native edge navigation still has first refusal.
+            if returningHome && !(otherGestureRecognizer is UIScreenEdgePanGestureRecognizer) { return true }
             guard let scroll = otherGestureRecognizer.view as? UIScrollView,
                   otherGestureRecognizer === scroll.panGestureRecognizer else { return false }
             // A strictly horizontal reveal may coexist with vertical scrolling;

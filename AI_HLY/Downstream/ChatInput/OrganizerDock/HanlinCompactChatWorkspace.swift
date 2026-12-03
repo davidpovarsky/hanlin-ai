@@ -31,6 +31,30 @@ enum HanlinCompactWorkspaceRoute: Hashable, Sendable {
         }
     }
 
+    // A sidebar selection replaces the active workspace. Only the dedicated
+    // zoom destination is a parent that the user can navigate back to.
+    enum LibraryOrigin {
+        case sidebar, allConversations
+
+        var parentPath: [HanlinCompactWorkspaceRoute] {
+            self == .allConversations ? [.allConversations] : []
+        }
+    }
+
+    // A width change is not a new navigation request. Keep the library
+    // ancestor when returning to the same chat, but never revive a stale
+    // conversation after the user selected a different one in the wide pane.
+    static func returningToCompact(
+        previous: [Self], selectedChatID: UUID?, sharedRoute: HanlinSharedHistoryRoute?
+    ) -> [Self] {
+        if let sharedRoute {
+            return previous.last?.sharedHistoryRoute == sharedRoute ? previous : path(for: sharedRoute)
+        }
+        if previous.last == .allConversations { return previous }
+        guard let selectedChatID else { return [] }
+        return previous.last == .chat(selectedChatID) ? previous : [.chat(selectedChatID)]
+    }
+
     static func path(for route: HanlinSharedHistoryRoute) -> [Self] {
         switch route {
         case .appHistory(let appID): [.appHistory(appID)]
@@ -70,6 +94,7 @@ struct HanlinCompactChatWorkspace: View {
     @State private var dockHeight: CGFloat = 176
     @State private var workspaceSize: CGSize = .zero
     @State private var keyboardOwner = HanlinCompactKeyboardOwner()
+    @State private var keyboardOverlap: CGFloat = 0
     @State private var isComposerPanelInputFocused = false
     @State private var matchedMessageIDByChat: [UUID: UUID] = [:]
     @FocusState private var isCompactComposerInputActive: Bool
@@ -143,16 +168,26 @@ struct HanlinCompactChatWorkspace: View {
         return nil
     }
 
+    private var primaryBackAction: (() -> Void)? {
+        guard path.count == 1, let id = activeChatID, !showsHistory else { return nil }
+        return {
+            guard path == [.chat(id)], !showsHistory else { return }
+            withAnimation { path.removeLast() }
+        }
+    }
+
     var body: some View {
         // NavigationStack receives keyboard insets in its own UIKit content
         // host. The persistent sibling dock needs the same visible viewport;
         // the outer workspace owns keyboard avoidance for both children.
-        HanlinSidebarReveal(isPresented: $showsHistory, reservesBackGesture: !path.isEmpty) {
+        HanlinSidebarReveal(isPresented: $showsHistory, reservesBackGesture: !path.isEmpty,
+                            aboveDockedKeyboard: keyboardOverlap > 0,
+                            onPrimaryBack: primaryBackAction) {
             historySidebar
         } content: {
             workspaceSurface
         }
-        .modifier(HanlinCompactKeyboardAvoidance(owner: keyboardOwner))
+        .modifier(HanlinCompactKeyboardAvoidance(owner: keyboardOwner, keyboardOverlap: $keyboardOverlap))
         .onChange(of: showsHistory) { _, presented in
             keyboardOwner.setHistoryPresented(presented)
             if presented {
@@ -227,7 +262,7 @@ struct HanlinCompactChatWorkspace: View {
 
     private var historySidebar: some View {
         NavigationStack {
-            conversationLibrary(isPresented: showsHistory)
+            conversationLibrary(from: .sidebar, isPresented: showsHistory)
                 .navigationTitle(Text("History", bundle: HanlinLocalization.bundle))
                 .toolbar {
                     if showsHistory {
@@ -242,6 +277,7 @@ struct HanlinCompactChatWorkspace: View {
                         onOpenLibrary: onOpenLibrary,
                         onOpenMiniApps: onOpenMiniApps, onOpenVision: onOpenVision,
                         onOpenGuide: onOpenSafariGuide)
+                        .background(Color.hanlinHLSidebarBackground.ignoresSafeArea(.container, edges: .bottom))
                         .accessibilityHidden(true, isEnabled: !showsHistory)
                 }
         }
@@ -295,7 +331,7 @@ struct HanlinCompactChatWorkspace: View {
     private func destinationView(for route: HanlinCompactWorkspaceRoute) -> some View {
         switch route {
         case .allConversations:
-            conversationLibrary(isPresented: true)
+            conversationLibrary(from: .allConversations, isPresented: true)
                 .navigationTransition(.zoom(sourceID: "all-conversations", in: libraryZoom))
                 .toolbarVisibility(.visible, for: .navigationBar)
 
@@ -327,7 +363,22 @@ struct HanlinCompactChatWorkspace: View {
                 .environment(\.hanlinExternalDockHeight, 0)
                 .environment(\.hanlinComposerSessionBridge, sessionBridge)
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) { historyButton }
+                    ToolbarItem(placement: .topBarLeading) {
+                        historyButton
+                            .contextMenu {
+                                Button { path.removeAll() } label: {
+                                    Label(hanlin: "Hanlin", systemImage: "house")
+                                }
+                            }
+                    }
+                }
+                .navigationBarBackButtonHidden(path.first == .chat(id))
+                .background {
+                    if path.first == .chat(id) {
+                        HanlinPrimaryChatEdgePop(enabled: !showsHistory)
+                            .frame(width: 0, height: 0)
+                            .accessibilityHidden(true)
+                    }
                 }
                 .id(id)
             } else {
@@ -339,7 +390,9 @@ struct HanlinCompactChatWorkspace: View {
         }
     }
 
-    private func conversationLibrary(isPresented: Bool) -> some View {
+    private func conversationLibrary(
+        from origin: HanlinCompactWorkspaceRoute.LibraryOrigin, isPresented: Bool
+    ) -> some View {
         HanlinCompactConversationLibrary(
             chatRecords: chatRecords,
             searchText: $searchText,
@@ -351,13 +404,13 @@ struct HanlinCompactChatWorkspace: View {
                     matchedMessageIDByChat[id] = matchedMsgID
                 }
                 showsHistory = false
-                path = [.chat(id)]
+                path = origin.parentPath + [.chat(id)]
             },
             onAddNewChat: {
                 if let created = onCreateAuthorizedNewChat(nil),
                    let id = created.id {
                     showsHistory = false
-                    path = [.chat(id)]
+                    path = origin.parentPath + [.chat(id)]
                 }
             },
             onTogglePin: onTogglePin,
@@ -376,12 +429,12 @@ struct HanlinCompactChatWorkspace: View {
             selectedSharedAppID: selectedSharedAppID,
             onSelectSharedApplication: { appID in
                 showsHistory = false
-                path = [.appHistory(appID)]
+                path = origin.parentPath + [.appHistory(appID)]
             },
             onSelectSharedConversation: { summary in
                 showsHistory = false
-                path = [.appHistory(summary.origin.app),
-                        .sharedConversation(summary.conversationID, originApp: summary.origin.app)]
+                path = origin.parentPath + HanlinCompactWorkspaceRoute.path(
+                    for: .conversation(summary.conversationID, originApp: summary.origin.app))
             }
         )
     }
@@ -428,7 +481,7 @@ struct HanlinCompactChatWorkspace: View {
                         path.append(.chat(id))
                     },
                     onOpenLibrary: {
-                        showsHistory = true
+                        path.append(.allConversations)
                     },
                     onTogglePin: onTogglePin,
                     onEditRecord: onEditRecord,
@@ -582,7 +635,7 @@ struct HanlinCompactChatWorkspace: View {
 @MainActor
 private struct HanlinCompactKeyboardAvoidance: ViewModifier {
     let owner: HanlinCompactKeyboardOwner
-    @State private var keyboardOverlap: CGFloat = 0
+    @Binding var keyboardOverlap: CGFloat
 
     func body(content: Content) -> some View {
         content
@@ -596,6 +649,117 @@ private struct HanlinCompactKeyboardAvoidance: ViewModifier {
                 .allowsHitTesting(false)
             }
             .ignoresSafeArea(.keyboard, edges: .bottom)
+    }
+}
+
+/// Hiding a primary chat's redundant chevron also disables UIKit's native
+/// edge pop. Keep that interaction available only on this visible destination.
+private struct HanlinPrimaryChatEdgePop: UIViewControllerRepresentable {
+    let enabled: Bool
+
+    func makeUIViewController(context: Context) -> Controller { Controller() }
+
+    func updateUIViewController(_ controller: Controller, context: Context) {
+        controller.enabled = enabled
+        controller.installIfVisible()
+    }
+
+    static func dismantleUIViewController(_ controller: Controller, coordinator: Void) {
+        controller.restore()
+    }
+
+    final class Controller: UIViewController, UIGestureRecognizerDelegate {
+        var enabled = false
+        private weak var edge: UIGestureRecognizer?
+        private weak var previous: (any UIGestureRecognizerDelegate)?
+        private weak var destination: UIViewController?
+
+        private var appeared = false
+        private var reenabledEdge = false
+
+        override func viewDidAppear(_ animated: Bool) {
+            super.viewDidAppear(animated)
+            appeared = true
+            installIfVisible()
+        }
+
+        override func viewDidLayoutSubviews() {
+            super.viewDidLayoutSubviews()
+            installIfVisible()
+        }
+
+        func installIfVisible() {
+            // SwiftUI may reconfigure the navigation item after appearance,
+            // especially when closing the drawer and pushing in one transaction.
+            guard appeared, enabled, viewIfLoaded?.window != nil,
+                  let stack = navigationController, let top = stack.topViewController,
+                  view.isDescendant(of: top.view),
+                  let recognizer = stack.interactivePopGestureRecognizer else { return }
+            if edge !== recognizer || recognizer.delegate !== self {
+                restore()
+                destination = top
+                edge = recognizer
+                previous = recognizer.delegate
+                recognizer.delegate = self
+            }
+            if !recognizer.isEnabled {
+                reenabledEdge = true
+                recognizer.isEnabled = true
+            }
+        }
+
+        override func viewDidDisappear(_ animated: Bool) {
+            super.viewDidDisappear(animated)
+            appeared = false
+            restore()
+        }
+
+        func restore() {
+            if let edge, edge.delegate === self {
+                edge.delegate = previous
+                if reenabledEdge && navigationController?.topViewController === destination {
+                    edge.isEnabled = false
+                }
+            }
+            reenabledEdge = false
+            edge = nil
+            previous = nil
+            destination = nil
+        }
+
+        // The transcript owns a scroll pan and a simultaneous drag for keyboard
+        // dismissal. Give the system edge recognizer first refusal inside that
+        // destination. Away from the edge it fails immediately.
+        func gestureRecognizer(_ gesture: UIGestureRecognizer,
+                               shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
+            previous?.gestureRecognizer?(gesture, shouldRecognizeSimultaneouslyWith: other) ?? false
+        }
+
+        func gestureRecognizer(_ gesture: UIGestureRecognizer,
+                               shouldRequireFailureOf other: UIGestureRecognizer) -> Bool {
+            previous?.gestureRecognizer?(gesture, shouldRequireFailureOf: other) ?? false
+        }
+
+        func gestureRecognizer(_ gesture: UIGestureRecognizer,
+                               shouldBeRequiredToFailBy other: UIGestureRecognizer) -> Bool {
+            if enabled, gesture === edge, other is UIPanGestureRecognizer,
+               let content = destination?.viewIfLoaded, other.view?.isDescendant(of: content) == true {
+                return true
+            }
+            return previous?.gestureRecognizer?(gesture, shouldBeRequiredToFailBy: other) ?? false
+        }
+
+        func gestureRecognizer(_ gesture: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+            previous?.gestureRecognizer?(gesture, shouldReceive: touch) ?? true
+        }
+
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard enabled, gestureRecognizer === edge, let stack = navigationController,
+                  stack.topViewController === destination, stack.viewControllers.count > 1,
+                  stack.transitionCoordinator == nil, stack.presentedViewController == nil,
+                  viewIfLoaded?.window != nil else { return false }
+            return true
+        }
     }
 }
 

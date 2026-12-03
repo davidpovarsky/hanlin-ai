@@ -138,6 +138,7 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         revealInBubble(radius)
         replace(radius, with: "1500")
         expectValue("1500", in: radius)
+        XCTAssertTrue(configurationDone.isHittable, "Confirmation must remain visible while editing the last field")
         let mapScreenshot = XCTAttachment(screenshot: app.screenshot())
         mapScreenshot.name = "manifest-map-configured"
         mapScreenshot.lifetime = .keepAlways

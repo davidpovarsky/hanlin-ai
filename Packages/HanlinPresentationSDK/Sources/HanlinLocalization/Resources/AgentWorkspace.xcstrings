@@ -6,13 +6,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Workspace and artifacts"
+            "value": "Artifacts"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "סביבת עבודה ותוצרים"
+            "value": "תוצרים"
           }
         }
       }
@@ -454,13 +454,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search titles, types or references"
+            "value": "Search by name or type"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "חיפוש בכותרות, בסוגים או במזהי הפניות"
+            "value": "חיפוש לפי שם או סוג"
           }
         }
       }
@@ -1766,13 +1766,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The file was saved. Durable disk synchronization was not confirmed."
+            "value": "The file was written, but it may be lost if the device shuts down. Save a copy."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הקובץ נשמר. טרם אושר שהכתיבה סונכרנה לאחסון קבוע."
+            "value": "הקובץ נכתב, אך הוא עלול ללכת לאיבוד אם המכשיר יכבה. מומלץ לשמור עותק."
           }
         }
       }
@@ -1817,13 +1817,109 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The file was saved, but its artifact entry could not be recorded. The file below is the completed result."
+            "value": "The file was saved but could not be added to the list. You can open or share it here."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הקובץ נשמר, אך רישומו באינדקס התוצרים נכשל. הקובץ שלהלן הוא התוצאה שנשמרה."
+            "value": "הקובץ נשמר אך לא נוסף לרשימה. אפשר לפתוח או לשתף אותו כאן."
+          }
+        }
+      }
+    },
+    "workspace.empty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No artifacts yet"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדיין אין תוצרים"
+          }
+        }
+      }
+    },
+    "workspace.file": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ"
+          }
+        }
+      }
+    },
+    "workspace.versions": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other versions"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרסאות נוספות"
+          }
+        }
+      }
+    },
+    "workspace.partial": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some artifacts could not be loaded. Pull to refresh."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לטעון חלק מהתוצרים. משכו לרענון."
+          }
+        }
+      }
+    },
+    "workspace.changed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This artifact changed. Refresh and review the latest version."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התוצר השתנה. רעננו ובדקו את הגרסה האחרונה."
+          }
+        }
+      }
+    },
+    "workspace.actionUnavailable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The action could not be completed. Check the file and refresh the list."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעולה לא הושלמה. בדקו את הקובץ ורעננו את הרשימה."
           }
         }
       }

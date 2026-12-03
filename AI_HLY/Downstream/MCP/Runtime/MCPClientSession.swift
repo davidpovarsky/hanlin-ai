@@ -28,6 +28,10 @@ actor MCPClientSession {
     private let transport: any MCPManagedTransport
     private let toolListChangeContinuation: AsyncStream<Void>.Continuation
     private(set) var tools: [MCPToolDescriptor] = []
+    var declaredServerArtwork: HanlinToolIconSet? {
+        MCPToolDescriptor.presentationIcons(tool: nil, server: serverIcons)
+    }
+
     private var serverIcons: [MCP.Icon]?
     private var serverCapabilities: MCP.Server.Capabilities?
     private var disconnectTask: Task<Void, Never>?

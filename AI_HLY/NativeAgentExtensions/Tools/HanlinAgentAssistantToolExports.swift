@@ -32,10 +32,12 @@ enum HanlinAgentAssistantToolExports {
         ]
         for profile in profiles {
             for action in profile.toolExports where action.exposure != .disabled {
-                result.append(.init(reference: .init(kind: .tool, sourceID: providerID,
+                var descriptor = HanlinComposerCapabilityDescriptor(reference: .init(kind: .tool, sourceID: providerID,
                     capabilityID: toolName(profileID: profile.id, actionID: action.id),
                     revision: String(profile.revision)),
-                    title: action.title, summary: action.summary, systemImage: profile.icon))
+                    title: action.title, summary: action.summary, systemImage: profile.icon)
+                descriptor.presentationIconKey = HanlinToolIdentityKey.agent(profile.id.uuidString.lowercased())
+                result.append(descriptor)
             }
         }
         return result + HanlinAgentWorkflowTools.descriptors(profiles: profiles) + [HanlinAgentWorkspaceTool.descriptor]
@@ -59,10 +61,11 @@ enum HanlinAgentAssistantToolExports {
               try row.agentProfileSnapshot() == profile else { throw HanlinHostError.staleContext }
     }
 
-    static func presentation(title: String) -> ToolPresentationProfile {
+    static func presentation(title: String, profile: HanlinAgentProfile? = nil) -> ToolPresentationProfile {
         .init(identity: "hanlin.agents",
-            activity: .init(kind: .execute, systemImage: "person.3", runningTitle: title,
-                            completedTitle: title, failedTitle: title, visibleArgumentKeys: []),
+            activity: .init(kind: .execute, systemImage: profile?.icon ?? "person.3", runningTitle: title,
+                            completedTitle: title, failedTitle: title, visibleArgumentKeys: [],
+                            presentationIconKey: profile.map { HanlinToolIdentityKey.agent($0.id.uuidString.lowercased()) }),
             result: .init(rendererKind: .modernNative, supportsCard: true), resultDisplayPolicy: .always)
     }
 
@@ -103,7 +106,7 @@ private struct HanlinExportedAgentTool: NativeTool {
     var catalogEntry: NativeToolCatalogEntry {
         .init(name: name, title: action.title, summary: action.summary, categories: ["Agents"],
               systemImage: profile.icon, sourceAppID: "hanlin.agents", sourceAppTitle: "Agents",
-              isVisibleInSettings: false, presentationProfile: HanlinAgentAssistantToolExports.presentation(title: action.title))
+              isVisibleInSettings: false, presentationProfile: HanlinAgentAssistantToolExports.presentation(title: action.title, profile: profile))
     }
     func openAIToolSchema() -> [String: Any] {
         NativeToolSchema.function(name: name, description: action.summary, parameters: schema)

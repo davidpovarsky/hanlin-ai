@@ -20,6 +20,42 @@ public struct ComposerHeightPreferenceKey: PreferenceKey {
     }
 }
 
+/// Reads the selection from the existing editor without taking over its delegate.
+/// The host applies the returned edit to its authoritative draft and SelectionRequest.
+@MainActor
+public final class HanlinPromptEditorAnchor {
+    private weak var editor: UITextView?
+
+    public init() {}
+
+    public func observe(_ view: UITextView, event: NativeMultilineTextEditor.LifecycleEvent) {
+        switch event {
+        case .attached, .focusChanged:
+            editor = view
+        case .detached:
+            if editor === view { editor = nil }
+        }
+    }
+
+    public func inserting(_ content: String, into draft: String) -> (text: String, selection: NSRange)? {
+        guard !content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        guard editor?.markedTextRange == nil else { return nil }
+        var insertion = draft.endIndex
+        if let editor, let shown = editor.text, shown.utf8.elementsEqual(draft.utf8),
+           let selection = Range(editor.selectedRange, in: draft) {
+            // A selected passage is often the text the prompt is meant to act on.
+            // Insert before it instead of deleting it.
+            insertion = selection.lowerBound
+        }
+        let before = draft[..<insertion]
+        let after = draft[insertion...]
+        let leading = before.last?.isWhitespace == false && content.first?.isWhitespace == false ? "\n" : ""
+        let trailing = after.first?.isWhitespace == false && content.last?.isWhitespace == false ? "\n" : ""
+        let prefix = String(before) + leading + content + trailing
+        return (prefix + String(after), NSRange(location: prefix.utf16.count, length: 0))
+    }
+}
+
 public struct NativeMultilineTextEditor: UIViewRepresentable {
     /// One host-owned draft value, with explicit ownership and write identity.
     /// A host changes revision for every authoritative write, including an

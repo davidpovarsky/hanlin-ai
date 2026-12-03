@@ -135,3 +135,14 @@ public enum SkillL10n {
         String(format: string(key), locale: .current, arguments: arguments)
     }
 }
+
+/// Presentation copy only. Model instructions and persisted identifiers stay unchanged.
+public enum ComposerTemplateCopy {
+    public static func text(_ key: String, fallback: String? = nil, language: String? = nil) -> String {
+        let resources = HanlinLocalization.bundle
+        let language = language ?? resources.preferredLocalizations.first ?? "en"
+        let code = language.hasPrefix("he") ? "he" : language.hasPrefix("zh") ? "zh-Hans" : "en"
+        let bundle = resources.path(forResource: code, ofType: "lproj").flatMap(Bundle.init(path:)) ?? resources
+        return bundle.localizedString(forKey: key, value: fallback ?? key, table: "ComposerTemplates")
+    }
+}

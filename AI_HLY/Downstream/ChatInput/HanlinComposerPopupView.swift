@@ -49,7 +49,7 @@ struct HanlinComposerGeneralActionsView: View {
     // Attachments & prompts
     @Binding var selectedImages: [UIImage]
     @Binding var selectedDocumentURLs: [URL]
-    @Binding var selectedPrompts: [PromptRepo]
+    let onInsertPrompt: (String) -> Void
     let availablePrompts: [PromptRepo]
     let onOpenCamera: () -> Void
     let onOpenPhotoLibrary: () -> Void
@@ -541,7 +541,7 @@ struct HanlinComposerGeneralActionsView: View {
                             .frame(width: 28, height: 28)
                             .background(accentColor.opacity(0.12), in: Circle())
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(String(localized: "No unselected saved prompts", bundle: HanlinLocalization.bundle))
+                            Text(String(localized: "No Prompts Available", bundle: HanlinLocalization.bundle))
                                 .font(HanlinTypography.caption.weight(.medium))
                                 .foregroundStyle(.primary)
                             Text(String(localized: "Create or manage templates in Prompt Library", bundle: HanlinLocalization.bundle))
@@ -560,21 +560,19 @@ struct HanlinComposerGeneralActionsView: View {
                     HStack(spacing: 10) {
                         ForEach(Array(availablePrompts.prefix(6).enumerated()), id: \.element.id) { index, item in
                             Button {
-                                if !selectedPrompts.contains(where: { $0.id == item.id }) {
-                                    selectedPrompts.append(item)
-                                }
+                                onInsertPrompt(item.presentation().content)
                             } label: {
                                 VStack(alignment: .leading, spacing: 5) {
                                     HStack(spacing: 6) {
                                         Image(systemName: "text.quote")
                                             .font(HanlinTypography.caption.weight(.semibold))
                                             .foregroundStyle(accentColor)
-                                        Text(item.name ?? String(localized: "Untitled Prompt", bundle: HanlinLocalization.bundle))
+                                        Text(item.presentation().name)
                                             .font(HanlinTypography.caption.weight(.semibold))
                                             .foregroundStyle(.primary)
                                             .lineLimit(1)
                                     }
-                                    Text(item.content ?? "")
+                                    Text(item.presentation().content)
                                         .font(HanlinTypography.caption2)
                                         .foregroundStyle(.secondary)
                                         .lineLimit(2)
@@ -593,6 +591,7 @@ struct HanlinComposerGeneralActionsView: View {
                                 )
                             }
                             .buttonStyle(.plain)
+                            .disabled(item.presentation().content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                             .accessibilityIdentifier("hanlin-drawer-prompt-card-\(index)")
                         }
                     }
@@ -837,7 +836,7 @@ struct HanlinComposerGeneralActionsView: View {
                 ContentUnavailableView(
                     String(localized: "No Prompts Available", bundle: HanlinLocalization.bundle),
                     systemImage: "text.book.closed",
-                    description: Text(String(localized: "All prompts have been added, or you can create new ones in Prompt Library.", bundle: HanlinLocalization.bundle))
+                    description: Text(ComposerTemplateCopy.text("prompts.create"))
                 )
                 .frame(maxWidth: .infinity, maxHeight: embeddedInMorph ? nil : .infinity)
             } else {
@@ -845,21 +844,19 @@ struct HanlinComposerGeneralActionsView: View {
                     VStack(spacing: 6) {
                         ForEach(availablePrompts, id: \.id) { item in
                             Button {
-                                if !selectedPrompts.contains(where: { $0.id == item.id }) {
-                                    selectedPrompts.append(item)
-                                }
+                                onInsertPrompt(item.presentation().content)
                             } label: {
                                 HStack(spacing: 10) {
                                     Image(systemName: "text.quote")
                                         .foregroundStyle(accentColor)
                                         .frame(width: 24, height: 24)
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text(item.name ?? String(localized: "Untitled Prompt", bundle: HanlinLocalization.bundle))
+                                        Text(item.presentation().name)
                                             .font(HanlinTypography.subheadline.weight(.medium))
                                             .foregroundStyle(.primary)
                                             .lineLimit(1)
-                                        if let content = item.content, !content.isEmpty {
-                                            Text(content)
+                                        if !item.presentation().content.isEmpty {
+                                            Text(item.presentation().content)
                                                 .font(HanlinTypography.caption)
                                                 .foregroundStyle(.secondary)
                                                 .lineLimit(2)
@@ -873,6 +870,8 @@ struct HanlinComposerGeneralActionsView: View {
                                 .background(accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: HanlinControlMetrics.rowCornerRadius, style: .continuous))
                             }
                             .buttonStyle(.plain)
+                            .disabled(item.presentation().content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                            .accessibilityIdentifier("hanlin-prompt-insert-\(item.id.uuidString)")
                         }
                     }
                     .padding(HanlinControlMetrics.pageInset)
@@ -1322,14 +1321,20 @@ struct HanlinComposerToolsRootView: View {
     }
 
     private var toolGroups: [NativeAssistantToolGroup] { NativeToolCatalog.shared.settingsGroups() }
-    private var disabledSkillIDs: Set<String> { Set(SkillStore.shared.disabledSkillIDs().map(\.rawValue)) }
+    private var disabledSkillIDs: Set<String> {
+        _ = SkillStore.shared.revision
+        return Set(SkillStore.shared.disabledSkillIDs().map(\.rawValue))
+    }
     private var allSkills: [HanlinSkillDescriptor] {
-        let active = HanlinSkillCatalog.shared.allSkills()
-        let stored = SkillStore.shared.allCustomSkillDescriptors()
-        var merged: [String: HanlinSkillDescriptor] = [:]
-        for skill in active { merged[skill.id.rawValue] = skill }
-        for skill in stored where merged[skill.id.rawValue] == nil { merged[skill.id.rawValue] = skill }
-        return merged.values.sorted { $0.id.rawValue < $1.id.rawValue }
+        // Use the executable projection for availability. An installed package or
+        // a disabled domain is not necessarily callable. Keep explicitly disabled
+        // skills visible so the user can turn them back on.
+        let catalog = HanlinSkillCatalog.shared
+        let disabled = disabledSkillIDs
+        let additional = catalog.allInstalledSkills().filter { disabled.contains($0.id.rawValue) }
+        return (catalog.allSkills() + additional).sorted {
+            $0.composerDisplayTitle.localizedStandardCompare($1.composerDisplayTitle) == .orderedAscending
+        }
     }
 
     private let compactSize = CGSize(width: 326, height: 396)
@@ -1519,8 +1524,8 @@ struct HanlinComposerToolsRootView: View {
                         coordinator.pushToolsSubroute(.skillsCenter, reduceMotion: reduceMotion)
                     } label: {
                         domainCard(
-                            title: String(localized: "Agent Skills (Skills)", bundle: HanlinLocalization.bundle),
-                            subtitle: String(format: String(localized: "%lld/%lld skills enabled · SKILL.md supported", bundle: HanlinLocalization.bundle), enabledSkillsCount, allSkills.count),
+                            title: String(localized: "Skills", bundle: HanlinLocalization.bundle),
+                            subtitle: String(format: ComposerTemplateCopy.text("skills.count"), enabledSkillsCount, allSkills.count),
                             systemImage: "sparkles.rectangle.stack.fill",
                             tint: accentColor,
                             enabled: enabledCapabilities.contains(.skills)
@@ -1589,8 +1594,7 @@ struct HanlinComposerToolsRootView: View {
                                 }
                             )) {
                                 HStack(spacing: HanlinControlMetrics.rowSpacing) {
-                                    Image(systemName: group.systemImage)
-                                        .foregroundStyle(accentColor)
+                                    HanlinToolIdentityIcon(key: HanlinToolIdentityKey.miniApp(group.id), symbol: group.systemImage)
                                         .frame(width: 22)
                                     VStack(alignment: .leading, spacing: 1) {
                                         Text(group.title)
@@ -1611,12 +1615,11 @@ struct HanlinComposerToolsRootView: View {
                                             NativeToolCatalog.shared.setEnabled(enabled, for: entry)
                                         }
                                     )) {
-                                        VStack(alignment: .leading, spacing: 1) {
-                                            Text(entry.title)
-                                                .font(HanlinTypography.caption.weight(.medium))
-                                            Text(entry.name)
-                                                .font(HanlinTypography.caption2.monospaced())
-                                                .foregroundStyle(.secondary)
+                                        Label {
+                                            Text(entry.title).font(HanlinTypography.subheadline)
+                                        } icon: {
+                                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool(entry.name),
+                                                                   symbol: entry.systemImage)
                                         }
                                     }
                                     .tint(accentColor)
@@ -1647,6 +1650,31 @@ struct HanlinComposerToolsRootView: View {
 
     // MARK: - Subpage 2: Agent Skills
 
+    @ViewBuilder
+    private func skillToggles(_ skills: [HanlinSkillDescriptor], title: String) -> some View {
+        if !skills.isEmpty {
+            Text(title).font(.subheadline.weight(.semibold))
+            ForEach(skills) { skill in
+                Toggle(isOn: Binding(
+                    get: { SkillStore.shared.isSkillEnabled(id: skill.id) },
+                    set: { SkillStore.shared.setSkillEnabled(id: skill.id, enabled: $0) }
+                )) {
+                    Label {
+                        Text(skill.composerDisplayTitle)
+                            .font(HanlinTypography.subheadline)
+                            .lineLimit(2)
+                    } icon: {
+                        HanlinToolIdentityIcon(key: HanlinToolIdentityKey.skill(skill.id.rawValue),
+                                               symbol: HanlinComposerCapabilities.skillSymbol(skill.id.rawValue))
+                    }
+                }
+                .tint(accentColor)
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("hanlin-skill-toggle-\(skill.id.rawValue)")
+            }
+        }
+    }
+
     private var skillsSubpage: some View {
         VStack(alignment: .leading, spacing: 0) {
             if !embeddedInMorph {
@@ -1655,7 +1683,7 @@ struct HanlinComposerToolsRootView: View {
 
             HanlinSearchField(
                 text: $skillSearchText,
-                prompt: String(localized: "Search skill name or ID...", bundle: HanlinLocalization.bundle),
+                prompt: ComposerTemplateCopy.text("skills.search"),
                 accessibilityIdentifier: "hanlin-tools-skills-search",
                 tint: accentColor
             )
@@ -1664,38 +1692,31 @@ struct HanlinComposerToolsRootView: View {
 
             HanlinComposerPageScroll(intrinsic: embeddedInMorph, showsIndicators: true) {
                 VStack(alignment: .leading, spacing: 6) {
-                    explicitAttachmentPicker(.skill)
-                    ForEach(filteredSkills) { skill in
-                        let isEnabled = !disabledSkillIDs.contains(skill.id.rawValue)
-                        Toggle(isOn: Binding(
-                            get: { isEnabled },
-                            set: { newValue in
-                                SkillStore.shared.setSkillEnabled(id: skill.id, enabled: newValue)
-                            }
-                        )) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                HStack(spacing: 6) {
-                                    Text(skill.title.preferredValue())
-                                        .font(HanlinTypography.subheadline.weight(.medium))
-                                    Text(skill.id.rawValue)
-                                        .font(HanlinTypography.caption2.monospaced())
-                                        .foregroundStyle(.secondary)
-                                }
-                                Text(skill.summary.preferredValue())
-                                    .font(HanlinTypography.caption2)
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(2)
-                            }
+                    let disabled = disabledSkillIDs
+                    let matches = filteredSkills
+                    skillToggles(matches.filter { !disabled.contains($0.id.rawValue) },
+                                 title: ComposerTemplateCopy.text("skills.always"))
+                    skillToggles(matches.filter { disabled.contains($0.id.rawValue) },
+                                 title: ComposerTemplateCopy.text("skills.more"))
+                    if let capabilityDraft {
+                        let ids = Set(matches.map { $0.id.rawValue })
+                        let attachable = composerCapabilities.filter {
+                            $0.reference.kind == .skill && ids.contains($0.reference.capabilityID)
                         }
-                        .tint(accentColor)
-                        .padding(9)
-                        .background(Color(.secondarySystemFill).opacity(0.55), in: RoundedRectangle(cornerRadius: HanlinControlMetrics.rowCornerRadius, style: .continuous))
-                        .accessibilityIdentifier("hanlin-skill-toggle-\(skill.id.rawValue)")
+                        if !attachable.isEmpty {
+                            Divider()
+                            Text(ComposerTemplateCopy.text("skills.once"))
+                                .font(.subheadline.weight(.semibold))
+                            HanlinCapabilityPicker(
+                                capabilities: attachable,
+                                attachments: capabilityDraft.capabilityAttachments,
+                                onSelect: { onAttachCapability?($0, $1) })
+                        }
                     }
 
                     managementLink(.skills) {
                         HStack {
-                            Label(String(localized: "Open Skills Center (Import / New / Edit)", bundle: HanlinLocalization.bundle), systemImage: "arrow.up.forward.app")
+                            Label(ComposerTemplateCopy.text("skills.manage"), systemImage: "arrow.up.forward.app")
                                 .font(HanlinTypography.caption.weight(.semibold))
                                 .foregroundStyle(accentColor)
                             Spacer()
@@ -1770,7 +1791,7 @@ struct HanlinComposerToolsRootView: View {
                             Image(systemName: "server.rack")
                                 .font(HanlinTypography.title3)
                                 .foregroundStyle(.secondary)
-                            Text(String(localized: "No MCP servers installed (server_installed: false)", bundle: HanlinLocalization.bundle))
+                            Text(ComposerTemplateCopy.text("mcp.empty"))
                                 .font(HanlinTypography.caption.weight(.medium))
                                 .foregroundStyle(.secondary)
                             Text(String(localized: "You can ask the assistant to install servers via chat, or configure them in Settings below.", bundle: HanlinLocalization.bundle))
@@ -1808,12 +1829,12 @@ struct HanlinComposerToolsRootView: View {
                                         }
                                     }
                                 )) {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(server.displayName)
-                                            .font(HanlinTypography.subheadline.weight(.semibold))
-                                        Text("\(server.packageName) @ \(server.resolvedVersion)", bundle: HanlinLocalization.bundle)
-                                            .font(HanlinTypography.caption2.monospaced())
-                                            .foregroundStyle(.secondary)
+                                    Label {
+                                        Text(server.displayName).font(HanlinTypography.subheadline.weight(.semibold))
+                                    } icon: {
+                                        HanlinToolIdentityIcon(key: HanlinToolIdentityKey.mcp(server.id.uuidString.lowercased()),
+                                                               symbol: server.remoteConfiguration == nil ? "server.rack" : "network",
+                                                               icons: mcpProvider.presentationIcons(for: server.id))
                                     }
                                 }
                                 .tint(.hanlinHLTeal)
@@ -1895,7 +1916,7 @@ struct HanlinComposerToolsRootView: View {
     }
 
     private var enabledSkillsCount: Int {
-        allSkills.filter { !disabledSkillIDs.contains($0.id.rawValue) }.count
+        HanlinSkillCatalog.shared.allSkills().count
     }
 
     private var filteredSkills: [HanlinSkillDescriptor] {
@@ -1903,6 +1924,7 @@ struct HanlinComposerToolsRootView: View {
         guard !q.isEmpty else { return allSkills }
         return allSkills.filter {
             $0.id.rawValue.lowercased().contains(q)
+                || $0.composerDisplayTitle.lowercased().contains(q)
                 || $0.title.preferredValue().lowercased().contains(q)
                 || $0.summary.preferredValue().lowercased().contains(q)
         }

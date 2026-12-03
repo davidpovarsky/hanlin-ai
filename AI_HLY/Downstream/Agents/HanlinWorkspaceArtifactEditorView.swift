@@ -42,7 +42,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
 
     init(center: HanlinWorkspaceArtifactCenter, mode: HanlinWorkspaceArtifactEditorMode) {
         self.center = center; self.mode = mode
-        _title = State(initialValue: mode.artifact?.title ?? "")
+        _title = State(initialValue: mode.artifact.map { HanlinWorkspaceArtifactPresentation.displayTitle($0) } ?? "")
         _mimeType = State(initialValue: mode.artifact?.mimeType ?? "text/plain")
         let retention = mode.artifact?.retention ?? .durable
         _retentionKind = State(initialValue: retention.kind)
@@ -62,13 +62,13 @@ struct HanlinWorkspaceArtifactEditorView: View {
         Form {
             Section {
                 TextField(text("workspace.artifactTitle"), text: $title)
+                    .accessibilityIdentifier("hanlin-artifact-title")
                 if !mode.isMetadata {
                     TextField(text("workspace.mimeType"), text: $mimeType)
                         .autocorrectionDisabled().textInputAutocapitalization(.never)
                 }
                 if let artifact = mode.artifact {
                     LabeledContent(text("workspace.selectedVersion"), value: artifact.version.formatted())
-                    LabeledContent(text("workspace.metadataRevision"), value: artifact.metadataRevision.formatted())
                 }
                 if case .version(_, let latest) = mode {
                     LabeledContent(text("workspace.expectedLatest"), value: latest.formatted())
@@ -101,6 +101,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
                     } else {
                         TextEditor(text: $textContent).frame(minHeight: 180)
                             .accessibilityLabel(text("workspace.textContent"))
+                            .accessibilityIdentifier("hanlin-artifact-content")
                     }
                 } footer: { Text(text("workspace.newContentFooter")) }
             }
@@ -135,7 +136,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
         .fileImporter(isPresented: $importing, allowedContentTypes: [.item]) { result in
             switch result {
             case .success(let url): load(url)
-            case .failure(let failure): error = failure.localizedDescription
+            case .failure(let failure): error = HanlinWorkspaceArtifactPresentation.failureMessage(failure)
             }
         }
         .onDisappear { cancelImport(); presentationID = UUID() }
@@ -155,7 +156,8 @@ struct HanlinWorkspaceArtifactEditorView: View {
             do {
                 switch selectedMode {
                 case .metadata(let reviewed):
-                    try center.update(reviewed, title: selectedTitle, retention: retention)
+                    let unchanged = selectedTitle == HanlinWorkspaceArtifactPresentation.displayTitle(reviewed)
+                    try center.update(reviewed, title: unchanged ? reviewed.title : selectedTitle, retention: retention)
                 case .create:
                     if let selectedFile {
                         try await center.importFile(selectedFile, title: selectedTitle, mimeType: selectedMIME,
@@ -177,7 +179,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
                     textContent = ""; imported = nil; dismiss()
                 }
             } catch {
-                if presentationID == originalPresentation { self.error = error.localizedDescription }
+                if presentationID == originalPresentation { self.error = HanlinWorkspaceArtifactPresentation.failureMessage(error) }
             }
         }
     }
@@ -196,7 +198,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
                 imported = selected; mimeType = selected.mimeType
                 if title.isEmpty { title = selected.name }
             } catch is CancellationError { }
-            catch { if importID == id { self.error = error.localizedDescription } }
+            catch { if importID == id { self.error = HanlinWorkspaceArtifactPresentation.failureMessage(error) } }
         }
     }
 }

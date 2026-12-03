@@ -37,6 +37,7 @@ public struct HanlinCapabilityAttachment: Codable, Hashable, Sendable, Identifia
     public var actionID: String?
     public var configuration: HanlinJSONValue
     public var configurationVersion: Int
+    public var presentationIconKey: String?
 
     public init(
         id: UUID = UUID(),
@@ -44,7 +45,8 @@ public struct HanlinCapabilityAttachment: Codable, Hashable, Sendable, Identifia
         title: String,
         actionID: String? = nil,
         configuration: HanlinJSONValue = .object([:]),
-        configurationVersion: Int = 1
+        configurationVersion: Int = 1,
+        presentationIconKey: String? = nil
     ) {
         self.id = id
         self.reference = reference
@@ -52,6 +54,7 @@ public struct HanlinCapabilityAttachment: Codable, Hashable, Sendable, Identifia
         self.actionID = actionID
         self.configuration = configuration
         self.configurationVersion = configurationVersion
+        self.presentationIconKey = presentationIconKey
     }
 
     public var selectionKey: String {
@@ -71,7 +74,7 @@ public struct HanlinCapabilityAttachment: Codable, Hashable, Sendable, Identifia
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, reference, title, actionID, configuration, configurationVersion
+        case id, reference, title, actionID, configuration, configurationVersion, presentationIconKey
     }
 
     public init(from decoder: Decoder) throws {
@@ -82,6 +85,7 @@ public struct HanlinCapabilityAttachment: Codable, Hashable, Sendable, Identifia
         actionID = try values.decodeIfPresent(String.self, forKey: .actionID)
         configuration = try values.decodeIfPresent(HanlinJSONValue.self, forKey: .configuration) ?? .object([:])
         configurationVersion = try values.decodeIfPresent(Int.self, forKey: .configurationVersion) ?? 1
+        presentationIconKey = try? values.decode(String.self, forKey: .presentationIconKey)
     }
 }
 
@@ -106,6 +110,10 @@ public struct HanlinComposerCapabilityDescriptor: Codable, Hashable, Sendable, I
     public var systemImage: String
     public var actions: [HanlinComposerAction]
     public var configuration: HanlinComposerConfiguration?
+    /// Decorative declarations stay on the catalog descriptor. makeAttachment
+    /// intentionally copies no artwork or user appearance preferences.
+    public var presentationIcons: HanlinToolIconSet?
+    public var presentationIconKey: String?
 
     public var id: String { reference.id }
 
@@ -115,12 +123,16 @@ public struct HanlinComposerCapabilityDescriptor: Codable, Hashable, Sendable, I
         summary: String = "",
         systemImage: String = "wrench",
         actions: [HanlinComposerAction] = [],
-        configuration: HanlinComposerConfiguration? = nil
+        configuration: HanlinComposerConfiguration? = nil,
+        presentationIcons: HanlinToolIconSet? = nil,
+        presentationIconKey: String? = nil
     ) {
         self.reference = reference
         self.title = title
         self.summary = summary
         self.systemImage = systemImage
+        self.presentationIcons = presentationIcons
+        self.presentationIconKey = presentationIconKey
         self.actions = actions
         self.configuration = configuration
     }
@@ -128,7 +140,7 @@ public struct HanlinComposerCapabilityDescriptor: Codable, Hashable, Sendable, I
     public func makeAttachment(actionID: String? = nil) -> HanlinCapabilityAttachment {
         .init(reference: reference, title: title, actionID: actionID,
               configuration: configuration?.defaultValues ?? .object([:]),
-              configurationVersion: configuration?.schemaVersion ?? 1)
+              configurationVersion: configuration?.schemaVersion ?? 1, presentationIconKey: presentationIconKey)
     }
 
     public func validationIssues(for attachment: HanlinCapabilityAttachment) -> [HanlinComposerValidationIssue] {

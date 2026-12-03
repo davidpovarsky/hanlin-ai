@@ -9,6 +9,7 @@ public struct HanlinCapabilityPicker: View {
     public let attachments: [HanlinCapabilityAttachment]
     public let onSelect: (HanlinComposerCapabilityDescriptor, String?) -> Void
     @State private var query = ""
+    @State private var editingIcon: HanlinComposerCapabilityDescriptor?
     @FocusState private var searchIsFocused: Bool
 
     public init(capabilities: [HanlinComposerCapabilityDescriptor],
@@ -22,14 +23,14 @@ public struct HanlinCapabilityPicker: View {
     private var filtered: [HanlinComposerCapabilityDescriptor] {
         let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
         return capabilities.filter {
-            term.isEmpty || $0.title.localizedStandardContains(term)
+            term.isEmpty || $0.composerDisplayName.localizedStandardContains(term)
                 || $0.summary.localizedStandardContains(term)
                 || $0.reference.capabilityID.localizedStandardContains(term)
         }
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 4) {
             TextField(String(localized: "hanlin.composer.capabilities.search", bundle: HanlinLocalization.bundle),
                       text: $query)
                 .textFieldStyle(.roundedBorder)
@@ -43,6 +44,7 @@ public struct HanlinCapabilityPicker: View {
                     if capability.actions.isEmpty {
                         Button { onSelect(capability, nil) } label: { row(capability) }
                             .buttonStyle(.plain)
+                            .contextMenu { editButton(capability) }
                             .accessibilityIdentifier("hanlin-capability-attach-\(capability.id)")
                     } else {
                         Menu {
@@ -58,13 +60,15 @@ public struct HanlinCapabilityPicker: View {
                                     if attachments.contains(where: {
                                         $0.reference.id == capability.id && $0.actionID == action.id
                                     }) {
-                                        Label(action.title, systemImage: "checkmark")
+                                        Label(action.composerDisplayName, systemImage: "checkmark")
                                     } else {
-                                        Text(action.title)
+                                        Text(action.composerDisplayName)
                                     }
                                 }
                                 .accessibilityIdentifier("hanlin-capability-action-\(capability.id)-\(action.id)")
                             }
+                            Divider()
+                            editButton(capability)
                         } label: { row(capability) }
                         .accessibilityIdentifier("hanlin-capability-attach-\(capability.id)")
                     }
@@ -73,26 +77,39 @@ public struct HanlinCapabilityPicker: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-capability-picker")
+        .sheet(item: $editingIcon) { capability in
+            NavigationStack {
+                Form { HanlinToolIdentityEditor(capability: capability) }
+                    .formStyle(.grouped)
+                    .navigationTitle(capability.composerDisplayName)
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button { editingIcon = nil } label: { Image(systemName: "checkmark") }
+                        }
+                    }
+            }
+        }
+    }
+
+    private func editButton(_ capability: HanlinComposerCapabilityDescriptor) -> some View {
+        Button { editingIcon = capability } label: {
+            Label(String(localized: "Icon", table: "ToolIdentity", bundle: HanlinLocalization.bundle),
+                  systemImage: "paintpalette")
+        }
     }
 
     private func row(_ capability: HanlinComposerCapabilityDescriptor) -> some View {
         HStack(spacing: 10) {
-            Image(systemName: capability.systemImage)
-                .frame(width: 24)
-                .foregroundStyle(.tint)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(capability.title).font(.subheadline.weight(.semibold))
-                if !capability.summary.isEmpty {
-                    Text(capability.summary).font(.caption).foregroundStyle(.secondary).lineLimit(2)
-                }
-                Text(capability.reference.kind.composerTitle).font(.caption2).foregroundStyle(.secondary)
-            }
+            HanlinToolIdentityIcon(capability: capability, size: 24)
+            Text(capability.composerDisplayName)
+                .font(.subheadline.weight(.medium))
+                .lineLimit(2)
             Spacer(minLength: 4)
             Image(systemName: attachments.contains { $0.reference.id == capability.id }
                   ? "checkmark.circle.fill" : "plus.circle")
                 .foregroundStyle(.tint)
         }
-        .padding(.vertical, 8)
+        .frame(minHeight: 44)
         .contentShape(Rectangle())
     }
 }
