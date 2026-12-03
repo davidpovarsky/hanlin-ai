@@ -139,7 +139,12 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         let selectedLatitude = try XCTUnwrap(latitude.value as? String)
         let radius = app.textFields["hanlin-capability-input-location.radiusMeters"].firstMatch
         revealInBubble(radius)
-        replace(radius, with: "1500")
+        XCTAssertEqual(radius.value as? String, "1000")
+        // This trailing-aligned field can put its caret before the first
+        // digit when tapped in the empty center. Select the actual number
+        // with UIKit's word gesture and replace the selection in one edit.
+        radius.coordinate(withNormalizedOffset: CGVector(dx: 0.88, dy: 0.5)).doubleTap()
+        radius.typeText("1500")
         expectValue("1500", in: radius)
         XCTAssertTrue(configurationDone.isHittable, "Confirmation must remain visible while editing the last field")
         let mapScreenshot = XCTAttachment(screenshot: app.screenshot())
@@ -273,11 +278,6 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         input.tap()
         input.typeKey("a", modifierFlags: .command)
         input.typeText(XCUIKeyboardKey.delete.rawValue)
-    }
-
-    private func replace(_ input: XCUIElement, with text: String) {
-        clear(input)
-        input.typeText(text)
     }
 
     private func expectValue(_ value: String, in input: XCUIElement) {

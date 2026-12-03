@@ -317,8 +317,25 @@ final class HanlinMorphComposerUITests: XCTestCase {
         XCTAssertTrue(overlay.waitForExistence(timeout: 5))
         let surface = app.descendants(matching: .any)["hanlin-composer-surface"].firstMatch
         XCTAssertTrue(surface.waitForExistence(timeout: 5))
-        surface.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.06)).tap()
+        // The top trailing corner now contains Expand. Tap the actual leading
+        // material inset between the glass edge and the UIKit text view.
+        let editor = app.textViews.matching(NSPredicate(
+            format: "identifier == 'hanlin-chat-input' OR identifier == 'hanlin-composer-surface'"
+        )).firstMatch
+        XCTAssertTrue(editor.waitForExistence(timeout: 5))
+        let window = app.windows.firstMatch
+        let point = CGPoint(x: editor.frame.minX - 5, y: editor.frame.midY)
+        XCTAssertTrue(window.frame.contains(point))
+        XCTAssertFalse(editor.frame.contains(point))
+        let expand = app.buttons["hanlin-composer-expand-editor"].firstMatch
+        XCTAssertTrue(expand.waitForExistence(timeout: 5))
+        let initialHeight = editor.frame.height
+        XCTAssertFalse(expand.frame.contains(point))
+        window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(
+            dx: point.x - window.frame.minX, dy: point.y - window.frame.minY
+        )).tap()
         XCTAssertTrue(overlay.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(editor.frame.height, initialHeight, accuracy: 1)
         XCTAssertEqual(input.value as? String, draft)
     }
 
@@ -337,7 +354,9 @@ final class HanlinMorphComposerUITests: XCTestCase {
         app.launch()
         defer { app.terminate() }
 
-        let input = app.descendants(matching: .any)["hanlin-chat-input"].firstMatch
+        let input = app.textViews.matching(NSPredicate(
+            format: "identifier == 'hanlin-chat-input' OR identifier == 'hanlin-composer-surface'"
+        )).firstMatch
         if !input.waitForExistence(timeout: 5) {
             let chat = app.descendants(matching: .any).matching(
                 NSPredicate(format: "label CONTAINS 'Agent Acceptance Chat' OR identifier CONTAINS 'Agent Acceptance Chat'")
@@ -366,8 +385,14 @@ final class HanlinMorphComposerUITests: XCTestCase {
             "The editor must be inside the real viewport before requesting keyboard focus")
         XCTAssertTrue(input.isHittable, "The original editor must be reachable before typing")
         input.tap()
-        let draft = "Morph keeps this draft"
+        let emptyHeight = input.frame.height
+        var draft = "Morph keeps this draft"
         input.typeText(draft)
+        let grown = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            input.frame.height > emptyHeight + 5
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [grown], timeout: 10), .completed)
+        XCTAssertEqual(input.value as? String, draft)
         let focusedHierarchy = XCTAttachment(string: app.debugDescription)
         focusedHierarchy.name = "original-composer-with-keyboard"
         add(focusedHierarchy)
@@ -392,14 +417,31 @@ final class HanlinMorphComposerUITests: XCTestCase {
         XCTAssertTrue(attachment.waitForExistence(timeout: 5))
         let expand = app.buttons["hanlin-composer-expand-editor"].firstMatch
         XCTAssertTrue(expand.waitForExistence(timeout: 5))
+        let compactHeight = input.frame.height
         expand.tap()
-        let expandedSheet = app.descendants(matching: .any)["hanlin-expanded-editor-sheet"].firstMatch
-        XCTAssertTrue(expandedSheet.waitForExistence(timeout: 5))
-        XCTAssertEqual(expandedSheet.textViews.firstMatch.value as? String, draft)
-        let sheetClose = app.buttons["hanlin-expanded-editor-close"].firstMatch
-        XCTAssertTrue(sheetClose.waitForExistence(timeout: 5))
-        sheetClose.tap()
-        XCTAssertTrue(expandedSheet.waitForNonExistence(timeout: 5))
+        let expanded = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            input.isHittable && input.frame.height > compactHeight + 5
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [expanded], timeout: 10), .completed)
+        XCTAssertEqual(input.value as? String, draft)
+        XCTAssertTrue(attachment.exists)
+        let expandedHeight = input.frame.height
+        input.tap()
+        let edit = " edited"
+        input.typeText(edit)
+        let edited = try XCTUnwrap(input.value as? String)
+        XCTAssertTrue(edited.contains(edit))
+        XCTAssertEqual(edited.replacingOccurrences(of: edit, with: ""), draft)
+        draft = edited
+        capture("inline-expanded-with-image", in: app)
+        expand.tap()
+        let collapsed = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            input.isHittable && input.frame.height < expandedHeight - 5
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [collapsed], timeout: 10), .completed)
+        XCTAssertEqual(input.value as? String, draft)
+        XCTAssertTrue(attachment.exists)
+        capture("inline-collapsed-with-image", in: app)
         plus.tap()
         XCTAssertTrue(panel.waitForExistence(timeout: 5))
         XCTAssertGreaterThanOrEqual(panel.frame.minY, window.frame.minY - 1)
@@ -456,17 +498,60 @@ final class HanlinMorphComposerUITests: XCTestCase {
             XCTAssertEqual(input.value as? String, draft, "Closing History must retain the original compact draft")
             XCTAssertTrue(attachment.exists)
         }
-        let libraryTab = app.buttons["hanlin-library-tab"].firstMatch
-        XCTAssertTrue(libraryTab.waitForExistence(timeout: 5))
-        libraryTab.tap()
-        XCTAssertTrue(app.descendants(matching: .any)["hanlin-personal-library"].firstMatch.waitForExistence(timeout: 10))
-        app.buttons["hanlin-settings-tab"].firstMatch.tap()
-        XCTAssertTrue(app.descendants(matching: .any)["hanlin-settings-list"].firstMatch.waitForExistence(timeout: 10))
-        app.buttons["hanlin-profile-done"].firstMatch.tap()
-        app.buttons["hanlin-home-tab"].firstMatch.tap()
-        XCTAssertTrue(input.waitForExistence(timeout: 10))
-        XCTAssertEqual(input.value as? String, draft, "Library/Profile navigation must retain the same draft")
-        XCTAssertTrue(attachment.exists, "Library/Profile navigation must retain the real attachment")
+        func tap(_ id: String) {
+            let button = app.buttons[id].firstMatch
+            XCTAssertTrue(button.waitForExistence(timeout: 10), id)
+            let ready = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "hittable == true AND enabled == true"), object: button)
+            XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed, id)
+            button.tap()
+        }
+        func openSidebar() {
+            let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
+            if profile.exists && profile.isHittable { return }
+            if expectWide {
+                let show = app.navigationBars.buttons["Show Sidebar"].firstMatch
+                XCTAssertTrue(show.waitForExistence(timeout: 5))
+                show.tap()
+            } else {
+                tap("hanlin-history-open")
+            }
+            XCTAssertTrue(profile.waitForExistence(timeout: 10))
+        }
+        func verifyReturnedDraft() {
+            let done = app.buttons["hanlin-history-done"].firstMatch
+            if done.exists {
+                tap("hanlin-history-done")
+                XCTAssertTrue(done.waitForNonExistence(timeout: 10))
+            }
+            XCTAssertTrue(input.waitForExistence(timeout: 10) && input.isHittable)
+            XCTAssertEqual(input.value as? String, draft)
+            XCTAssertTrue(attachment.waitForExistence(timeout: 5))
+        }
+        openSidebar()
+        tap("hanlin-sidebar-profile")
+        tap("hanlin-sidebar-library")
+        let library = app.descendants(matching: .any)["hanlin-personal-library"].firstMatch
+        XCTAssertTrue(library.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["hanlin-library-knowledge"].firstMatch.waitForExistence(timeout: 5))
+        tap("hanlin-library-done")
+        XCTAssertTrue(library.waitForNonExistence(timeout: 10))
+        verifyReturnedDraft()
+        openSidebar()
+        tap("hanlin-settings-tab")
+        let settings = app.descendants(matching: .any)["hanlin-settings-list"].firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 10))
+        tap("hanlin-profile-done")
+        XCTAssertTrue(settings.waitForNonExistence(timeout: 10))
+        verifyReturnedDraft()
+        capture("returned-draft-with-image", in: app)
+    }
+
+    private func capture(_ name: String, in app: XCUIApplication) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
     }
 
     private func revealInComposer(_ element: XCUIElement, in app: XCUIApplication) {
