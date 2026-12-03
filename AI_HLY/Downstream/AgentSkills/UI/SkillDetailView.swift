@@ -46,6 +46,8 @@ struct SkillDetailView: View {
             preferredToolsSection
             if !isCustomOrImported && !isOverride {
                 Section {
+                    // Keep the native localized disclosure label. A group-level
+                    // identifier propagates into both independently readable texts.
                     DisclosureGroup(isExpanded: $showsModelInstructions) {
                         if showsModelInstructions {
                             Text(descriptor?.summary.preferredValue() ?? "")
@@ -56,7 +58,6 @@ struct SkillDetailView: View {
                     } label: {
                         Text(SkillL10n.string("Model instructions"))
                     }
-                    .accessibilityIdentifier("hanlin-skill-model-instructions")
                 }
             }
             resourcesSection

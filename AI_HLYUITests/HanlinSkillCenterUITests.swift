@@ -57,7 +57,7 @@ final class HanlinSkillCenterUITests: XCTestCase {
         let calculator = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Quick Calculator")).firstMatch
         XCTAssertFalse(app.staticTexts["The bundled runtime manifest is invalid."].firstMatch.exists)
         XCTAssertFalse(app.buttons["hanlin-skill-run"].firstMatch.exists)
-        let disclosure = app.descendants(matching: .any)["hanlin-skill-model-instructions"].firstMatch
+        let disclosure = app.buttons["Model instructions"].firstMatch
         revealInSkillList(disclosure, identifier: "hanlin-skill-detail-list", fullyVisible: true)
         revealInSkillList(calculator, identifier: "hanlin-skill-detail-list", fullyVisible: true)
         XCTAssertTrue(app.frame.contains(calculator.frame), "Capture the complete preferred tool row.")
@@ -834,7 +834,7 @@ final class HanlinSkillCenterUITests: XCTestCase {
         XCTAssertEqual(status.value as? String, "DISABLED",
                        "Inspection must not confer readiness or start an engine.")
 
-        let disclosure = app.descendants(matching: .any)["hanlin-skill-model-instructions"].firstMatch
+        let disclosure = app.buttons["Model instructions"].firstMatch
         revealInSkillList(disclosure, identifier: "hanlin-skill-detail-list", fullyVisible: true)
         XCTAssertFalse(app.staticTexts["hanlin-skill-detail-instructions"].firstMatch.exists)
         tapElement(disclosure)
@@ -844,6 +844,19 @@ final class HanlinSkillCenterUITests: XCTestCase {
                        "Execute Python scripts, calculations, JavaScript/TypeScript, terminal shell commands, inspect runtime capabilities, manage Python/Node packages, and render interactive web views.")
         let instructions = app.staticTexts["hanlin-skill-detail-instructions"].firstMatch
         revealInSkillList(instructions, identifier: "hanlin-skill-detail-list")
+        XCTAssertEqual(instructions.label, """
+            Code, scripting, and runtime workflow:
+            - Call `get_runtime_capabilities` to inspect Python, Node, TypeScript, JSC, Shell, and MCP runtime states.
+            - Call `execute_local_python_code` for data analysis, math, file processing, and computations. Local Python starts automatically when needed.
+            - Call `quick_calculate` for simple single-expression math.
+            - Call `execute_javascript_code` or `execute_typescript_code` for JS/TS scripts.
+            - Call `execute_shell_command` for terminal commands when permitted.
+            - Call `manage_runtime_packages` to list, preview, install, probe, or uninstall Python and Node packages. Python supports standard requirements with extras/markers, compatible source backends and local sources.
+            - Third-party Python packages, including `requests`, are not preinstalled. Check installed packages before importing; use Python's standard-library `urllib.request` for HTTP when sufficient. On ModuleNotFoundError, verify the distribution name and use the package manager's preview/install/probe workflow. Do not repeat the same failing import or rerun earlier side effects blindly.
+            - Long Node/Python/TypeScript executions have durable job IDs and full output files. Call `get_runtime_job` to read status/output or explicitly cancel; never replay side effects merely because a client disconnected.
+            - Call `execute_skill_resource` to run bundled skill scripts.
+            - Call `create_web_view` to render HTML/JavaScript previews.
+            """, "The disclosure must preserve the complete built-in instructions.")
         XCTAssertTrue(instructions.label.hasPrefix("Code, scripting, and runtime workflow:"),
                       "Disabled built-ins must retain the original inline instruction body.")
         XCTAssertTrue(instructions.label.contains("Call `execute_skill_resource` to run bundled skill scripts."),
