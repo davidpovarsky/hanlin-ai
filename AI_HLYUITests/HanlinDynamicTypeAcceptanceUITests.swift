@@ -259,7 +259,19 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         if !current.isEmpty {
             // Long press can select a single word or show only a loupe. Invoke
             // UIKit Select All and observe the complete native UTF-16 selection.
-            input.typeKey("a", modifierFlags: .command)
+            // On iPad a second tap can already have opened the edit menu.
+            // Its visible action takes precedence over hardware shortcuts.
+            let labels = NSPredicate(format: "label IN %@", ["Select All", "בחר הכל", "בחר הכול", "בחירת הכול"])
+            let actions = [app.menuItems.matching(labels).firstMatch, app.buttons.matching(labels).firstMatch]
+            if let action = actions.first(where: { $0.exists && $0.isHittable }) {
+                action.tap()
+            } else {
+                input.typeKey("a", modifierFlags: .command)
+                if let action = actions.first(where: { $0.exists && $0.isHittable }),
+                   let current = runtime(), correlatedEditor(in: current, input: input)?.allSelected == false {
+                    action.tap()
+                }
+            }
             let selected = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
                 guard let runtime = self.runtime(),
                       let editor = self.correlatedEditor(in: runtime, input: input) else { return false }
