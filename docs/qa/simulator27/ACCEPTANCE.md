@@ -44,6 +44,37 @@ original assertion, original timeout or original cohort was removed. Existing
 compact-only drag tests are not relabelled as wide-iPad behavior. The DynamicType
 journey is not a general long-conversation/performance test.
 
+## Reproduce the December 4 regressions
+
+* Open Skill Center from the sidebar Settings screen. Save a uniquely named
+  test Skill, search within Skill Center, reopen it and compare every edited
+  value. The underlying conversation search can remain in the accessibility
+  tree. Delete only the owned fixture. Verify localized empty results. Compare
+  the same preferred tool in import preview, detail, editor, runtime settings,
+  picker and activity. Retain a screenshot of the actual artwork.
+* On wide iPad, focus the map radius, enter 1500 and leave the number keyboard
+  open. Capture the entire window. Check the last field, confirmation and bottom
+  launcher against the keyboard including predictions. Save, reopen and compare
+  the coordinates, radius and chip. A successful save can coexist with clipping.
+* With enlarged text, tap inside the visible intersection of each scrolled row
+  and the viewport below the fixed toolbar. Demand the intended destination.
+  Enter the long draft in one burst. Wait for exact equality without retyping.
+  On failure compare length-only editor delivery, binding and rendering traces.
+* Read the original orientation from the device or mounted scene before changing
+  it. Verify real window rotation, then restore the starting orientation. On iOS
+  27 a visible keyboard can expose a single accessibility plane. Compare it with
+  the window keyboard guide and inspect screenshots. Keep the exact typing,
+  first responder, font growth and unobscured editor and launcher assertions.
+* Check first model dispatch with diagnostics enabled. Record elapsed time from
+  send through the first provider request and from terminal failure to Retry.
+  Distinguish recorder startup stalls from schema rejection. For UI07 require
+  one matching request before the localized manual retry, two after, one user
+  row and one recovered answer. Test actual cancellation separately. Check
+  speech playback, pause and resume after ordinary silent message rendering.
+* Record the complete SHA beside every result. Keep failed attempts, timing,
+  screenshots, recordings and xcresults. Rerun the combined product checks on
+  the source selected for distribution. Never transfer a pass from another SHA.
+
 ## Execution and evidence
 
 Check current Git, ownership and Heartbeat before scheduling. Coordinate existing
