@@ -10,13 +10,34 @@ import SwiftData
 import SwiftUI
 
 // MARK: - 模型结构定义
-struct APIModelResponse: Codable {
+/// OpenRouter can mix flat USD rates with nested conditional rates such as
+/// pricing.overrides. Keep the base rates and flag entries we cannot quote.
+enum CatalogPriceValue: Decodable {
+    case rate(String)
+    case conditionalOrUnknown
+
+    init(from decoder: Decoder) throws {
+        let value = try decoder.singleValueContainer()
+        if let rate = try? value.decode(String.self) {
+            self = .rate(rate)
+        } else {
+            self = .conditionalOrUnknown
+        }
+    }
+
+    var flatRate: String? {
+        guard case .rate(let rate) = self else { return nil }
+        return rate
+    }
+}
+
+struct APIModelResponse: Decodable {
     let id: String
     let object: String?
     let created: Int?
     let owned_by: String?
     var architecture: ProviderModelArchitecture? = nil
-    var pricing: [String: String]? = nil
+    var pricing: [String: CatalogPriceValue]? = nil
     var supported_parameters: [String]? = nil
     var canonical_slug: String? = nil
     var catalogSource: String? = nil
@@ -24,7 +45,8 @@ struct APIModelResponse: Codable {
     var catalogMetadata: ProviderModelCatalogMetadata? {
         guard let catalogSource, URL(string: catalogSource)?.host == "openrouter.ai" else { return nil }
         return ProviderModelCatalogMetadata(modelID: id, canonicalSlug: canonical_slug, source: catalogSource,
-            pricing: pricing, architecture: architecture, parameters: supported_parameters)
+            pricing: pricing?.compactMapValues(\.flatRate), architecture: architecture,
+            parameters: supported_parameters, hasUnresolvedPricing: pricing?.values.contains { $0.flatRate == nil })
     }
 }
 
@@ -124,12 +146,12 @@ enum ModelProbeImageFormat {
     case dataUrl
 }
 
-struct OpenAIModelsResponse: Codable {
+struct OpenAIModelsResponse: Decodable {
     let data: [APIModelResponse]
     let object: String?
 }
 
-struct AnthropicModelsResponse: Codable {
+struct AnthropicModelsResponse: Decodable {
     let models: [APIModelResponse]
 }
 

@@ -1672,7 +1672,7 @@ struct ChatViewBottom: View {
         let accent: Color = TemporaryRecord ? .primary : .hanlinHLBluefont
         let isModelOpen = popupCoordinator.isModelPresented
         return HanlinModelZoomPopover(
-            isPresented: popupCoordinator.binding(for: .model),
+            presentation: popupCoordinator,
             presentationID: popupCoordinator.modelPresentationGeneration,
             contentSize: popupCoordinator.modelPopoverSize,
             onResizeCompleted: { generation, size in
