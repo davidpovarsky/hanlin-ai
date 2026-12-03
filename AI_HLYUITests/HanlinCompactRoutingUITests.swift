@@ -36,7 +36,19 @@ final class HanlinCompactRoutingUITests: XCTestCase {
         capture("all-conversations")
         tap(chat)
         XCTAssertTrue(transcript.waitForExistence(timeout: 10))
+        let history = app.buttons["hanlin-history-open"].firstMatch
+        requireHittable(history, "secondary-history")
+        requireHittable(back, "secondary-back")
         capture("secondary-chat")
+        tap(history)
+        XCTAssertTrue(done.waitForExistence(timeout: 10))
+        XCTAssertLessThan(library.frame.width, window.frame.width * 0.9)
+        capture("secondary-chat-history")
+        tap(done)
+        XCTAssertTrue(done.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(transcript.waitForExistence(timeout: 10))
+        requireHittable(history, "restored-history")
+        requireHittable(back, "restored-back")
         tap(back)
         XCTAssertTrue(library.waitForExistence(timeout: 10))
         tap(back)
@@ -54,25 +66,28 @@ final class HanlinCompactRoutingUITests: XCTestCase {
         XCTAssertTrue(done.waitForNonExistence(timeout: 10))
         // The disappearing drawer and incoming navigation bar complete
         // separate transitions. Require a real hit target before swiping.
-        let history = app.buttons["hanlin-history-open"].firstMatch
-        let ready = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "exists == YES AND hittable == YES"), object: history)
-        let result = XCTWaiter.wait(for: [ready], timeout: 10)
-        if result != .completed {
-            capture("primary-history-unavailable")
-            let hierarchy = XCTAttachment(string: app.debugDescription)
-            hierarchy.name = "primary-history-hierarchy"
-            hierarchy.lifetime = .keepAlways
-            add(hierarchy)
-        }
-        XCTAssertEqual(result, .completed)
-        XCTAssertTrue(history.isHittable)
+        requireHittable(history, "primary-history")
         XCTAssertFalse(back.exists)
         capture("primary-chat")
         let start = window.coordinate(withNormalizedOffset: .init(dx: hebrew ? 0.99 : 0.01, dy: 0.45))
         let end = window.coordinate(withNormalizedOffset: .init(dx: hebrew ? 0.1 : 0.9, dy: 0.45))
         start.press(forDuration: 0.05, thenDragTo: end)
         XCTAssertTrue(viewAll.waitForExistence(timeout: 10))
+    }
+
+    private func requireHittable(_ element: XCUIElement, _ name: String) {
+        let ready = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == YES AND hittable == YES"), object: element)
+        let result = XCTWaiter.wait(for: [ready], timeout: 10)
+        if result != .completed {
+            capture("\(name)-unavailable")
+            let hierarchy = XCTAttachment(string: app.debugDescription)
+            hierarchy.name = "\(name)-hierarchy"
+            hierarchy.lifetime = .keepAlways
+            add(hierarchy)
+        }
+        XCTAssertEqual(result, .completed)
+        XCTAssertTrue(element.isHittable)
     }
 
     private func tap(_ element: XCUIElement) {

@@ -237,7 +237,6 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                     // can expose the entire composer as the launcher's frame.
                     // Scope VoiceOver to this circle and the same button action.
                     .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
-                    .contentShape(.accessibility, Circle())
                     .accessibilityRepresentation {
                         Button(action: toggleLauncher) {
                             // AX measures the rendered label, so a padded SF

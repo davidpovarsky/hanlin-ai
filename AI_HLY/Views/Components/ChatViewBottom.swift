@@ -701,60 +701,59 @@ struct ChatViewBottom: View {
     // MARK: - 多选模式工具栏 + 底部控制面板
     private func buildMultiSelectAndInputControls() -> some View {
         ZStack(alignment: .bottom) {
-            HStack {
-                Button(action: {
-                    // 遍历 selectedMessageIDs 删除对应消息
-                    for id in selectedMessageIDs {
-                        if let index = chatTemps.firstIndex(where: { $0.id == id }) {
-                            let msg = chatTemps[index]
-                            context.delete(msg)
-                            chatTemps.remove(at: index)
+            if isMultiSelectMode {
+                HStack {
+                    Button(action: {
+                        // 遍历 selectedMessageIDs 删除对应消息
+                        for id in selectedMessageIDs {
+                            if let index = chatTemps.firstIndex(where: { $0.id == id }) {
+                                let msg = chatTemps[index]
+                                context.delete(msg)
+                                chatTemps.remove(at: index)
+                            }
                         }
+                        do {
+                            try context.save()
+                        } catch {
+                            print("删除多选消息失败: \(error)")
+                        }
+                        // 清空选中记录并退出多选模式
+                        selectedMessageIDs.removeAll()
+                        isMultiSelectMode = false
+                        isViewLoaded = true
+                    }) {
+                        Image(systemName: "trash.circle.fill")
+                            .resizable()
+                            .frame(width: size_40, height: size_40)
+                            .foregroundColor(selectedMessageIDs.isEmpty ? .gray : .hanlinHLRed)
+                            .cornerRadius(20)
                     }
-                    do {
-                        try context.save()
-                    } catch {
-                        print("删除多选消息失败: \(error)")
+                    .disabled(selectedMessageIDs.isEmpty)
+
+                    Spacer()
+
+                    Button(action: {
+                        isMultiSelectMode = false
+                        isViewLoaded = true
+                    }) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .resizable()
+                            .frame(width: size_40, height: size_40)
+                            .foregroundColor(TemporaryRecord ? .primary : .hanlinHLBluefont)
+                            .cornerRadius(20)
                     }
-                    // 清空选中记录并退出多选模式
-                    selectedMessageIDs.removeAll()
-                    isMultiSelectMode = false
-                    isViewLoaded = true
-                }) {
-                    Image(systemName: "trash.circle.fill")
-                        .resizable()
-                        .frame(width: size_40, height: size_40)
-                        .foregroundColor(selectedMessageIDs.isEmpty ? .gray : .hanlinHLRed)
-                        .cornerRadius(20)
                 }
-                .disabled(selectedMessageIDs.isEmpty)
-
-                Spacer()
-
-                Button(action: {
-                    isMultiSelectMode = false
-                    isViewLoaded = true
-                }) {
-                    Image(systemName: "checkmark.circle.fill")
-                        .resizable()
-                        .frame(width: size_40, height: size_40)
-                        .foregroundColor(TemporaryRecord ? .primary : .hanlinHLBluefont)
-                        .cornerRadius(20)
-                }
+                .padding(12)
+                .background(
+                    GlassView(style: .systemUltraThinMaterial) // 毛玻璃背景
+                        .clipShape(RoundedRectangle(cornerRadius: 26))
+                        .shadow(color: TemporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                )
+                .padding(.vertical, 3)
+                .padding(.horizontal, 15)
+                .transition(.offset(y: 60).combined(with: .opacity)
+                    .animation(.spring(response: 0.5, dampingFraction: 0.7, blendDuration: 0.4)))
             }
-            .padding(12)
-            .background(
-                GlassView(style: .systemUltraThinMaterial) // 毛玻璃背景
-                    .clipShape(RoundedRectangle(cornerRadius: 26))
-                    .shadow(color: TemporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
-            )
-            .offset(y: isMultiSelectMode ? 0 : 60) // **初次进入时滑入**
-            .opacity(isMultiSelectMode ? 1 : 0)    // **初次进入时淡入**
-            .accessibilityHidden(!isMultiSelectMode)
-            .allowsHitTesting(isMultiSelectMode)
-            .animation(.spring(response: 0.5, dampingFraction: 0.7, blendDuration: 0.4), value: isMultiSelectMode)
-            .padding(.vertical, 3)
-            .padding(.horizontal, 15)
 
             VStack(spacing: 0) {
                 VStack {
