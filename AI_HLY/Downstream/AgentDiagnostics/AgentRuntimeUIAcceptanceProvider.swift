@@ -521,14 +521,16 @@ enum AgentRuntimeUIAcceptanceProvider {
             let data = try Data(contentsOf: file)
             guard let input = try JSONSerialization.jsonObject(with: data) as? [String: String],
                   let key = input["apiKey"], !key.isEmpty,
-                  input["model"] == "gemini-3.8-flash" else {
+                  let model = input["model"],
+                  ["gemini-3.8-flash", "gemini-2.5-flash"].contains(model) else {
                 fatalError("Live acceptance credential input is unavailable")
             }
             // Only the existing APIKeys model receives the secret. The input is
             // consumed once; the runner removes the entire owned simulator after proof.
             try FileManager.default.removeItem(at: file)
             context.insert(UserInfo())
-            context.insert(AllModels(name: "gemini-3.8-flash", displayName: "Gemini 3.8 Flash",
+            let displayName = model == "gemini-2.5-flash" ? "Gemini 2.5 Flash" : "Gemini 3.8 Flash"
+            context.insert(AllModels(name: model, displayName: displayName,
                 position: 0, company: "GOOGLE", supportsTextGen: true, supportsMultimodal: true,
                 supportsReasoning: true, supportReasoningChange: true, supportsToolUse: true))
             context.insert(APIKeys(name: "Google live acceptance", company: "GOOGLE", key: key,

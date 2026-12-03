@@ -66,28 +66,36 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         element.tap()
     }
 
-    func testBridgeSettingsEnglish() { verifyBridgeSettings(hebrew: false) }
-    func testBridgeSettingsHebrew() { verifyBridgeSettings(hebrew: true) }
+    func testStandaloneHasNoHostBridgeEnglish() { verifyClientOnly(hebrew: false) }
+    func testStandaloneHasNoHostBridgeHebrew() { verifyClientOnly(hebrew: true) }
 
-    private func verifyBridgeSettings(hebrew: Bool) {
+    private func verifyClientOnly(hebrew: Bool) {
         launch(hebrew: hebrew)
         let elements = app.descendants(matching: .any)
-        let link = elements["hanlin.bridge.settings"].firstMatch
-        XCTAssertFalse(link.exists)
-        XCTAssertFalse(elements["hanlin.bridge.activity"].firstMatch.exists)
-        attach(hebrew ? "bridge-chat-he" : "bridge-chat-en")
+        func assertNoHostControls() {
+            for identifier in ["hanlin.bridge.settings", "hanlin.bridge.activity",
+                               "hanlin.bridge.statusStrip", "hanlin.bridge.hostNotice"] {
+                XCTAssertFalse(elements[identifier].firstMatch.exists, identifier)
+            }
+        }
+        assertNoHostControls()
+        attach(hebrew ? "client-chat-he" : "client-chat-en")
         openSidebar()
         tap("hanlin-settings-tab")
         let list = elements["hanlin-settings-list"].firstMatch
         XCTAssertTrue(list.waitForExistence(timeout: 10))
+        let mcp = elements["hanlin-mcp-servers-link"].firstMatch
         for _ in 0..<8 {
-            if link.isHittable { break }
+            assertNoHostControls()
+            if mcp.isHittable { break }
             list.swipeUp()
         }
-        XCTAssertTrue(link.isHittable)
-        link.tap()
-        XCTAssertTrue(elements["hanlin.bridge.hostNotice"].firstMatch.waitForExistence(timeout: 10))
-        attach(hebrew ? "bridge-settings-he" : "bridge-settings-en")
+        XCTAssertTrue(mcp.isHittable)
+        assertNoHostControls()
+        attach(hebrew ? "client-settings-he" : "client-settings-en")
+        tap("hanlin-profile-done")
+        XCTAssertTrue(list.waitForNonExistence(timeout: 10))
+        assertNoHostControls()
     }
 
     private func openSidebar() {

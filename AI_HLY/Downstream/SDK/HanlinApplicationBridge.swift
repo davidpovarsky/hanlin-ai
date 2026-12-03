@@ -118,8 +118,24 @@ final class HanlinApplicationBridgeOwner {
     }
 }
 
+extension View {
+    /// Branch before constructing the stateful modifier. A client window never creates
+    /// a host scene, observes host availability or installs settings and status chrome.
+    @MainActor @ViewBuilder
+    func hanlinApplicationBridge(application: HanlinApplicationContext, receivingWindowID: UUID,
+                                 configuration: HanlinApplicationBridgeConfiguration?) -> some View {
+        switch application.configuration.externalAIRole {
+        case .client:
+            self
+        case .host:
+            modifier(HanlinApplicationBridgeInstallationModifier(application: application,
+                receivingWindowID: receivingWindowID, configuration: configuration))
+        }
+    }
+}
+
 @MainActor
-struct HanlinApplicationBridgeInstallationModifier: ViewModifier {
+private struct HanlinApplicationBridgeInstallationModifier: ViewModifier {
     let application: HanlinApplicationContext
     let receivingWindowID: UUID
     let configuration: HanlinApplicationBridgeConfiguration?
@@ -133,7 +149,7 @@ struct HanlinApplicationBridgeInstallationModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .hanlinBridgeHost(owner.scene, appearance: configuration?.appearance ?? .init(),
-                settingsPlacement: .settings)
+                settingsPlacement: .topInset)
             .onChange(of: key, initial: true) { _, _ in mount() }
             .onAppear { mount() }
             .onDisappear { _ = owner.retire(matching: key) }

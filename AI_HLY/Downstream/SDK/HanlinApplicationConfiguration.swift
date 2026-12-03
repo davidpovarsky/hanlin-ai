@@ -78,6 +78,12 @@ public struct HanlinApplicationCredentials: Hashable, Sendable {
 /// the package does not opt into Hanlin's CloudKit container or Keychain group.
 @MainActor
 public struct HanlinApplicationConfiguration {
+    /// Controls inbound Bridge hosting only. Outbound MCP clients remain available in both roles.
+    public enum ExternalAIRole: Sendable, Equatable {
+        case client
+        case host
+    }
+
     public enum Storage {
         /// An isolated SDK store under Application Support, scoped by the exact
         /// app/account/workspace identifiers. CloudKit is disabled.
@@ -92,6 +98,7 @@ public struct HanlinApplicationConfiguration {
     public let appIdentifier: String
     public let accountIdentifier: String
     public let workspaceIdentifier: String
+    public let externalAIRole: ExternalAIRole
     public let storage: Storage
     public let credentials: HanlinApplicationCredentials
     public let runtime: HanlinApplicationRuntimeConfiguration
@@ -100,6 +107,7 @@ public struct HanlinApplicationConfiguration {
 
     public init(appIdentifier: String, accountIdentifier: String = "default",
                 workspaceIdentifier: String = "default", storage: Storage = .applicationSupport,
+                externalAIRole: ExternalAIRole = .host,
                 credentials: HanlinApplicationCredentials? = nil,
                 runtime: HanlinApplicationRuntimeConfiguration? = nil,
                 systemIntegrations: HanlinApplicationSystemIntegrations = .init(),
@@ -107,6 +115,7 @@ public struct HanlinApplicationConfiguration {
         self.appIdentifier = appIdentifier
         self.accountIdentifier = accountIdentifier
         self.workspaceIdentifier = workspaceIdentifier
+        self.externalAIRole = externalAIRole
         self.storage = storage
         let credentialScope = SHA256.hash(data: Data((accountIdentifier + "\u{0}" + workspaceIdentifier).utf8))
             .map { String(format: "%02x", $0) }.joined()
@@ -119,7 +128,7 @@ public struct HanlinApplicationConfiguration {
     /// Preserves the original app's durable namespace, credentials and runtime.
     public static var hanlin: Self {
         .init(appIdentifier: "hanlin", accountIdentifier: "local-personal-library",
-              workspaceIdentifier: "swiftdata", storage: .hanlin,
+              workspaceIdentifier: "swiftdata", storage: .hanlin, externalAIRole: .client,
               credentials: .init(service: "com.itorah.chavrusachat.provider-credentials",
                   accessGroup: "group.com.itorah.chavrusachat", synchronizable: true),
               runtime: .applicationSupport(appIdentifier: "com.itorah.chavrusachat"),

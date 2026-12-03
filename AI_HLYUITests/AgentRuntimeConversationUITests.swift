@@ -5,6 +5,36 @@ import Vision
 
 @MainActor
 final class AgentRuntimeConversationUITests: XCTestCase {
+    func testLivePlainReplyAndConversationContinuation() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_LIVE_PROVIDER_CASE"] == "1",
+                          "Needs the isolated live account")
+        continueAfterFailure = false
+        executionTimeAllowance = 360
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
+        app.launch()
+        openChat(in: app)
+        let nonce = String(UUID().uuidString.prefix(8))
+        // Neither expected string occurs in the submitted text. A user bubble
+        // or a stale response cannot satisfy the assertion.
+        for (prompt, expected) in [
+            ("Remember \(nonce). Without tools, reply only with that code followed immediately by 73.", nonce + "73"),
+            ("Without tools, repeat the original code from my first message followed immediately by 94 instead.", nonce + "94")
+        ] {
+            sendPrompt(prompt, in: app)
+            let reply = app.descendants(matching: .any).matching(
+                NSPredicate(format: "label CONTAINS %@", expected)).firstMatch
+            XCTAssertTrue(reply.waitForExistence(timeout: 120))
+            XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 30))
+            XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].firstMatch.label, "0")
+            attachScreenshot("live-reply-" + expected, in: app)
+        }
+    }
+
     func testLiveGeminiPythonConsentAndColdReopen() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_LIVE_PROVIDER_CASE"] == "1",
             "Live provider acceptance requires its explicitly staged, owner-authorized account; ordinary fixture suites do not provide credentials")
@@ -2635,7 +2665,9 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     private func chatInputElement(in app: XCUIApplication) -> XCUIElement {
         let tf = app.textFields["hanlin-chat-input"].firstMatch
         if tf.exists { return tf }
-        let tv = app.textViews["hanlin-chat-input"].firstMatch
+        let tv = app.textViews.matching(NSPredicate(
+            format: "identifier == 'hanlin-chat-input' OR identifier == 'hanlin-composer-surface'"
+        )).firstMatch
         if tv.exists { return tv }
         return app.descendants(matching: .any)["hanlin-chat-input"].firstMatch
     }

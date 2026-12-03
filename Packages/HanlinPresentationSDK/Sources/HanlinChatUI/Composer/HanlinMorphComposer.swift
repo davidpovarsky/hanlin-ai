@@ -91,6 +91,18 @@ public enum HanlinMorphGeometry {
         return max(0, min(viewportLimit(availableHeight: available), remaining))
     }
 
+    /// Under keyboard pressure reclaim decorative vertical space before
+    /// reducing the scroll viewport. Keep the editor and toolbar hit targets.
+    public static func panelSpacingScale(availableHeight: CGFloat, accessoryHeight: CGFloat,
+                                         inputHeight: CGFloat, toolbarHeight: CGFloat) -> CGFloat {
+        let verticalSpace = HanlinMorphStyle.topInset + HanlinMorphStyle.bottomInset
+            + HanlinMorphStyle.panelContentSpacing + HanlinMorphStyle.panelInset * 2
+        let remaining = finiteHeight(availableHeight) - finiteHeight(accessoryHeight)
+            - max(HanlinMorphStyle.launcherSize, finiteHeight(inputHeight))
+            - finiteHeight(toolbarHeight) - HanlinMorphStyle.panelInputSpacing
+        return min(1, max(0, (remaining - HanlinMorphStyle.minimumPageHeight) / verticalSpace))
+    }
+
     public static func accessoryBudget(availableHeight: CGFloat, inputHeight: CGFloat, toolbarHeight: CGFloat, isExpanded: Bool) -> CGFloat {
         let panelChrome: CGFloat = isExpanded
             ? HanlinMorphStyle.panelInset * 2 + HanlinMorphStyle.panelContentSpacing
@@ -144,6 +156,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     let onBackgroundTap: () -> Void
     let onToolbarHeightChange: (CGFloat) -> Void
     var isEnabled: Bool = true
+    let capabilityConfirmation: HanlinCapabilityConfirmation?
     @ViewBuilder let home: () -> Home
     @ViewBuilder let detail: (Page) -> Detail
     @ViewBuilder let input: () -> Input
@@ -167,6 +180,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         onBackgroundTap: @escaping () -> Void,
         onToolbarHeightChange: @escaping (CGFloat) -> Void,
         isEnabled: Bool = true,
+        capabilityConfirmation: HanlinCapabilityConfirmation? = nil,
         @ViewBuilder home: @escaping () -> Home,
         @ViewBuilder detail: @escaping (Page) -> Detail,
         @ViewBuilder input: @escaping () -> Input
@@ -183,6 +197,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         self.onBackgroundTap = onBackgroundTap
         self.onToolbarHeightChange = onToolbarHeightChange
         self.isEnabled = isEnabled
+        self.capabilityConfirmation = capabilityConfirmation
         self.home = home
         self.detail = detail
         self.input = input
@@ -255,16 +270,24 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             }
         }
         .padding(.horizontal, HanlinMorphStyle.horizontalInset)
-        .padding(.top, HanlinMorphStyle.topInset)
-        .padding(.bottom, HanlinMorphStyle.bottomInset)
+        .padding(.top, HanlinMorphStyle.topInset * spacingScale)
+        .padding(.bottom, HanlinMorphStyle.bottomInset * spacingScale)
     }
 
     private var panelGlassExtension: CGFloat {
         HanlinMorphGeometry.panelGlassExtension(inputHeight: inputHeight)
     }
 
+    private var spacingScale: CGFloat {
+        guard isExpanded else { return 1 }
+        return HanlinMorphGeometry.panelSpacingScale(availableHeight: availableHeight,
+            accessoryHeight: accessoryHeight, inputHeight: inputHeight, toolbarHeight: measuredToolbarHeight)
+    }
+
     private var panel: some View {
-        VStack(alignment: .leading, spacing: HanlinMorphStyle.panelContentSpacing) {
+        let recovered = (1 - spacingScale) * (HanlinMorphStyle.topInset + HanlinMorphStyle.bottomInset
+            + HanlinMorphStyle.panelContentSpacing + HanlinMorphStyle.panelInset * 2)
+        return VStack(alignment: .leading, spacing: HanlinMorphStyle.panelContentSpacing * spacingScale) {
             toolbar
                 .fixedSize(horizontal: false, vertical: true)
                 .layoutPriority(1)
@@ -274,7 +297,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                     onToolbarHeightChange(height)
                 }
             HanlinMorphMeasuredPages(id: pageID, maxHeight: HanlinMorphGeometry.pageBudget(
-                availableHeight: availableHeight,
+                availableHeight: availableHeight + recovered,
                 accessoryHeight: accessoryHeight,
                 inputHeight: inputHeight,
                 toolbarHeight: measuredToolbarHeight
@@ -293,6 +316,8 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                     .tag(HanlinMorphPageID<Page>.detail(page))
                 }
             }
+            .environment(\.hanlinPinnedCapabilityConfirmation, capabilityConfirmation != nil)
+            .id(capabilityConfirmation?.id)
             .overlay(alignment: .leading) {
                 if activePage != nil {
                     Color.clear.frame(width: 24).contentShape(Rectangle())
@@ -302,7 +327,8 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(HanlinMorphStyle.panelInset)
+        .padding(.horizontal, HanlinMorphStyle.panelInset)
+        .padding(.vertical, HanlinMorphStyle.panelInset * spacingScale)
         // Only the existing native material reaches down to the original
         // bottom-aligned plus. Content stays above the editor and keeps its
         // measured page budget. No fourth glass surface or enlarged merge
@@ -344,6 +370,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             // A fixed multi-line heading must not consume its entire viewport.
             if !dynamicTypeSize.isAccessibilitySize { toolbarText }
             Spacer(minLength: 0)
+            if let capabilityConfirmation {
+                capabilityConfirmation
+            }
             Button {
                 withAnimation(reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.86)) {
                     isExpanded = false
@@ -364,8 +393,10 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
 
     private var toolbarText: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(title(activePage)).font(HanlinTypography.headline.weight(.semibold))
-            Text(subtitle(activePage)).font(HanlinTypography.caption).foregroundStyle(.secondary)
+            Text(title(activePage)).font(HanlinTypography.headline.weight(.semibold)).lineLimit(2)
+            if !subtitle(activePage).isEmpty {
+                Text(subtitle(activePage)).font(HanlinTypography.caption).foregroundStyle(.secondary)
+            }
         }
         .contentTransition(.identity)
         .transaction { $0.animation = nil }
@@ -428,31 +459,31 @@ private struct HanlinMorphMeasuredPages<ID: Hashable, Content: View>: View {
 
     private var measuredScrollView: some View {
         ScrollView(.vertical, showsIndicators: (naturalHeight ?? 0) > maxHeight) {
-            ZStack(alignment: .topLeading) {
-                ForEach(subviews: content) { child in
-                    let childID = child.containerValues.tag(for: ID.self)
+            // Only the selected page contributes to the scroll extent. In particular,
+            // replacing a long picker with a short form on the same route must not
+            // retain the hidden home's size or the previous page's scroll offset.
+            ForEach(subviews: content) { child in
+                if child.containerValues.tag(for: ID.self) == id {
                     child
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .fixedSize(horizontal: false, vertical: true)
+                        .padding(.vertical, 2)
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { value in
-                            guard let childID, value.isFinite, value > 1 else { return }
-                            if abs(value - (measuredHeights[childID] ?? 0)) > 0.5 {
-                                measuredHeights[childID] = value
+                            guard value.isFinite, value > 1 else { return }
+                            if abs(value - (measuredHeights[id] ?? 0)) > 0.5 {
+                                measuredHeights[id] = value
                             }
                         }
-                        .opacity(childID == id ? 1 : 0)
-                        .allowsHitTesting(childID == id)
-                        .accessibilityHidden(childID != id)
                         .transaction(value: id) { $0.animation = nil }
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .frame(height: naturalHeight, alignment: .top)
         }
+        .id(id)
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollDismissesKeyboard(.interactively)
         .accessibilityIdentifier("hanlin-composer-page-scroll")
         .frame(height: HanlinMorphGeometry.selectedHeight(naturalHeight: animatedHeight, maxHeight: maxHeight) ?? maxHeight,
                alignment: .top)
-        .clipped()
         .onChange(of: selectedHeight) { _, target in adoptHeight(target) }
         .onChange(of: id) { _, _ in adoptHeight(selectedHeight) }
         .onChange(of: maxHeight) { _, _ in adoptHeight(selectedHeight) }
