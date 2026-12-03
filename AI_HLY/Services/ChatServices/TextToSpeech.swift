@@ -11,7 +11,9 @@ import AVFoundation
 import SwiftData  // 确保引入 SwiftData
 
 class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @unchecked Sendable {
-    private let synthesizer = AVSpeechSynthesizer()
+    // Every rendered message owns a speech controller. Ordinary chat rendering
+    // must never initialize speech services or activate the shared audio session.
+    private var synthesizer: AVSpeechSynthesizer?
     @Published var isSpeaking = false
     @Published var isAsking = false
     private var selectedModel: String = "Siri" // 默认值
@@ -24,9 +26,6 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
     init(context: ModelContext? = nil) {
         self.context = context
         super.init()
-        synthesizer.delegate = self
-        try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
-        try? AVAudioSession.sharedInstance().setActive(true)
     }
     
     // 更新消息ID
@@ -56,6 +55,9 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
     func toggleSpeech(text: String) {
         if selectedModel.lowercased() == "siri" {
             // Siri 模式：使用 AVSpeechSynthesizer 内建的暂停/继续功能
+            let synthesizer = self.synthesizer ?? AVSpeechSynthesizer()
+            self.synthesizer = synthesizer
+            synthesizer.delegate = self
             if synthesizer.isSpeaking {
                 if synthesizer.isPaused {
                     synthesizer.continueSpeaking()
@@ -63,7 +65,7 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
                     synthesizer.pauseSpeaking(at: .immediate)
                 }
             } else {
-                speakSiri(text: text)
+                speakSiri(text: text, using: synthesizer)
             }
         } else {
             // API 模式（如 "4o-mini-tts"）：使用 AVAudioPlayer 播放返回的音频
@@ -75,7 +77,7 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
                 } else {
                     // 如果已开始但暂停，则恢复播放；否则重新发起 API 请求播放音频
                     if player.currentTime > 0 && player.currentTime < player.duration {
-                        player.play()
+                        playAudio(player)
                         DispatchQueue.main.async { self.isSpeaking = true }
                     } else {
                         speakAPISpeech(text: text, selectedModel: selectedModel)
@@ -88,7 +90,7 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
         }
     }
     
-    private func speakSiri(text: String) {
+    private func speakSiri(text: String, using synthesizer: AVSpeechSynthesizer) {
         try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.interruptSpokenAudioAndMixWithOthers])
         try? AVAudioSession.sharedInstance().setActive(true)
         
@@ -151,10 +153,7 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
                 print("即将播放现存的\(selectedModel)音频")
                 do {
                     let player = try AVAudioPlayer(data: asset.data)
-                    self.audioPlayer = player
-                    self.audioPlayer?.delegate = self
-                    self.audioPlayer?.prepareToPlay()
-                    self.audioPlayer?.play()
+                    self.playAudio(player)
                 } catch {
                     print("播放缓存音频失败：\(error.localizedDescription)")
                     DispatchQueue.main.async {
@@ -268,7 +267,7 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
                     // 生成唯一文件名
                     let fileName = "\(selectedModel)_\(UUID().uuidString).m4a"
                     let player = try AVAudioPlayer(data: data)
-                            let duration = player.duration
+                    let duration = player.duration
                     // 保存到 SwiftData
                     self.saveAudioAsset(
                         data,
@@ -278,10 +277,7 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
                         duration: duration
                     )
                     // 播放
-                    self.audioPlayer = try AVAudioPlayer(data: data)
-                    self.audioPlayer?.delegate = self
-                    self.audioPlayer?.prepareToPlay()
-                    self.audioPlayer?.play()
+                    self.playAudio(player)
                 }
             } catch {
                 DispatchQueue.main.async {
@@ -382,10 +378,7 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
             // 播放
             do {
                 let player = try AVAudioPlayer(data: audioData)
-                self.audioPlayer = player
-                self.audioPlayer?.delegate = self
-                self.audioPlayer?.prepareToPlay()
-                self.audioPlayer?.play()
+                self.playAudio(player)
             } catch {
                 DispatchQueue.main.async {
                     print("播放失败：\(error.localizedDescription)")
@@ -396,8 +389,19 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
         downloadTask.resume()
     }
     
+    private func playAudio(_ player: AVAudioPlayer) {
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
+        try? AVAudioSession.sharedInstance().setActive(true)
+        if audioPlayer !== player {
+            audioPlayer = player
+            player.delegate = self
+            player.prepareToPlay()
+        }
+        player.play()
+    }
+
     func stopSpeech() {
-        if synthesizer.isSpeaking {
+        if let synthesizer, synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)
         }
         if let player = audioPlayer, player.isPlaying {
