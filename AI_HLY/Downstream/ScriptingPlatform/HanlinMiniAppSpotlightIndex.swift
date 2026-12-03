@@ -55,6 +55,22 @@ final class HanlinMiniAppSystemEntrypoints {
     // Observation UUIDs identify these Swift call/task spans, not native OS operations.
     @ObservationIgnored private var indexWriteObservationID: String?
     @ObservationIgnored private var reconciliationObservationID: String?
+    @ObservationIgnored private var spotlightWorkerObservationID: String?
+
+    /// Same-turn scalar observations only; the tail ID may name a completed write.
+    /// hasPendingWork remains the admission authority, independent of that tail.
+    var productTransferDiagnosticSnapshot: String {
+        [
+            "catalogReconciling=\(reconciling)",
+            "catalogReconciliationRequested=\(reconciliationRequested)",
+            "spotlightWorkerPresent=\(spotlightReconciliationTask != nil)",
+            "spotlightReconciliationRequested=\(spotlightReconciliationRequested)",
+            "activeIndexWrites=\(activeIndexWrites)",
+            "catalogObservationID=\(reconciliationObservationID ?? "none")",
+            "spotlightWorkerObservationID=\(spotlightWorkerObservationID ?? "none")",
+            "serializationTailObservationID=\(indexWriteObservationID ?? "none")"
+        ].joined(separator: " ")
+    }
 
     private static func traceCatalog(_ phase: String, observationID: String, start: TimeInterval, relatedID: String = "none") {
         let elapsed = ProcessInfo.processInfo.systemUptime - start
@@ -148,11 +164,13 @@ final class HanlinMiniAppSystemEntrypoints {
             #if DEBUG || HANLIN_TESTING
             let traceID = UUID().uuidString
             let traceStart = ProcessInfo.processInfo.systemUptime
+            spotlightWorkerObservationID = traceID
             Self.traceCatalog("worker.begin", observationID: traceID, start: traceStart)
             #endif
             defer {
                 spotlightReconciliationTask = nil
                 #if DEBUG || HANLIN_TESTING
+                spotlightWorkerObservationID = nil
                 Self.traceCatalog("worker.exit", observationID: traceID, start: traceStart)
                 #endif
             }

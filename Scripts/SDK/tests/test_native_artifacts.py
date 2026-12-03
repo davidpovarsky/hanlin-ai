@@ -66,6 +66,101 @@ class NativeArtifactsTests(unittest.TestCase):
             self.assertTrue((output / source.name / "current").is_symlink())
             self.assertTrue((output / source.name / "binary").stat().st_mode & stat.S_IXUSR)
 
+    def test_extract_reexport_preserves_every_unix_member_and_archive_digest(self):
+        # Real packaging semantics only; this fixture is not native acceptance.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "Native.xcframework"
+            sealed = source / "Versions/A/_CodeSignature"
+            sealed.mkdir(parents=True)
+            (source / "Versions/A/binary").write_bytes(b"packaging-only-fixture")
+            (source / "Versions/A/binary").chmod(0o751)
+            manifest = b'{"fixture":"original-prepared-bytes"}\n'
+            (source / "Versions/A/.artifact-manifest.json").write_bytes(manifest)
+            (sealed / "CodeResources").write_bytes(plistlib.dumps({
+                "files2": {".artifact-manifest.json": {
+                    "hash2": hashlib.sha256(manifest).digest()}}}))
+            (source / "Versions/Current").symlink_to("A")
+            (source / "binary").symlink_to("Versions/Current/binary")
+            source.chmod(0o750)
+            (source / "Versions").chmod(0o700)
+            (source / "Versions/A").chmod(0o550)
+            sealed.chmod(0o700)
+            first, second = root / "first.zip", root / "second.zip"
+            installed = root / "installed"
+            installed.mkdir()
+            try:
+                native.archive_paths(first, [(source, native.PurePosixPath(source.name))])
+                native.extract_verified(first, native.digest(first), installed, source.name)
+                native.archive_paths(second, [(installed / source.name, native.PurePosixPath(source.name))])
+                with zipfile.ZipFile(first) as left, zipfile.ZipFile(second) as right:
+                    # Preserve the current producer exclusion while comparing every archived member.
+                    self.assertNotIn("Native.xcframework/Versions/A/.artifact-manifest.json", left.namelist())
+                    left_rows = [(item.filename, item.external_attr, item.create_system,
+                                  item.date_time, item.compress_type, left.read(item))
+                                 for item in left.infolist()]
+                    right_rows = [(item.filename, item.external_attr, item.create_system,
+                                   item.date_time, item.compress_type, right.read(item))
+                                  for item in right.infolist()]
+                    self.assertEqual(left_rows, right_rows)
+                self.assertEqual(first.read_bytes(), second.read_bytes())
+                self.assertEqual(native.digest(first), native.digest(second))
+                self.assertEqual((installed / source.name / "binary").read_bytes(),
+                                 b"packaging-only-fixture")
+            finally:
+                # Restore traversal/write access only within the disposable fixture.
+                for tree in (source, installed / source.name):
+                    if tree.exists():
+                        for path in (tree, tree / "Versions", tree / "Versions/A",
+                                     tree / "Versions/A/_CodeSignature"):
+                            if path.is_dir() and not path.is_symlink():
+                                path.chmod(0o755)
+
+
+    def test_extract_restores_directory_modes_independently_of_umask(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "Native.xcframework"
+            (source / "Headers").mkdir(parents=True)
+            (source / "Headers/header.h").write_bytes(b"original-header")
+            source.chmod(0o755)
+            (source / "Headers").chmod(0o700)
+            archive = root / "native.zip"
+            native.archive_paths(archive, [(source, native.PurePosixPath(source.name))])
+            installed = root / "installed"
+            installed.mkdir()
+            prior_umask = os.umask(0o077)
+            try:
+                native.extract_verified(archive, native.digest(archive), installed, source.name)
+            finally:
+                os.umask(prior_umask)
+            self.assertEqual(stat.S_IMODE((installed / source.name).stat().st_mode), 0o755)
+            self.assertEqual(stat.S_IMODE((installed / source.name / "Headers").stat().st_mode), 0o700)
+            self.assertEqual((installed / source.name / "Headers/header.h").read_bytes(),
+                             b"original-header")
+
+
+    def test_directory_mode_restoration_failure_is_refused(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "native.zip"
+            with zipfile.ZipFile(archive, "w") as stream:
+                item = zipfile.ZipInfo("Native.xcframework/")
+                item.create_system = 3
+                item.external_attr = (stat.S_IFDIR | 0o700) << 16
+                stream.writestr(item, b"")
+            installed = root / "installed"
+            installed.mkdir()
+            prior_umask = os.umask(0o022)
+            try:
+                with patch.object(Path, "chmod", return_value=None):
+                    with self.assertRaisesRegex(ValueError, "directory permissions changed"):
+                        native.extract_verified(archive, native.digest(archive), installed,
+                                                "Native.xcframework")
+            finally:
+                os.umask(prior_umask)
+
+
     def test_versioned_framework_metadata_binary_paths_and_link_chain_roundtrip(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

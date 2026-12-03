@@ -393,6 +393,36 @@ final class HanlinScriptingPlatform {
         needsFreshProcessForTransfer = true
     }
 
+    #if DEBUG || HANLIN_TESTING
+    /// Observe the rejecting MainActor turn without draining or changing any owner.
+    private func traceProductTransferRejection(
+        _ phase: String, idle: Bool, checkpointBusy: Bool = false
+    ) {
+        let entrypoints = HanlinMiniAppSystemEntrypoints.shared
+        let snapshot = [
+            "activityIdle=\(idle)",
+            "productTransferActive=\(isTransferringProductData)",
+            "activeStoreOperations=\(activeStoreOperations)",
+            "entrypointsPending=\(entrypoints.hasPendingWork)",
+            "pendingDisposals=\(HanlinScriptingApplicationSession.hasPendingDisposals)",
+            "launching=\(isLaunching)",
+            "headlessNativeScriptAction=\(isExecutingHeadlessNativeScriptAction)",
+            "processingResumeCommands=\(isProcessingResumeCommands)",
+            "queuedNativeScriptAdmissions=\(queuedNativeScriptAdmissions.count)",
+            "activeApplication=\(activeApplicationID != nil)",
+            "shortcutPresentation=\(shortcutPresentation != nil)",
+            "applicationSession=\(applicationSession != nil)",
+            "nativeScriptApplicationSession=\(hasNativeScriptApplicationSession)",
+            "expoSession=\(expoSession != nil)",
+            "systemUIContinuation=\(systemUIContinuation != nil)",
+            "checkpointBusy=\(checkpointBusy)"
+        ].joined(separator: " ")
+        let catalogSnapshot = entrypoints.productTransferDiagnosticSnapshot
+        let logger = Logger(subsystem: "com.hanlin.ai", category: "MiniAppsCatalog")
+        logger.notice("miniapps.transfer.rejected pid=\(ProcessInfo.processInfo.processIdentifier, privacy: .public) uptime=\(ProcessInfo.processInfo.systemUptime, privacy: .public) phase=\(phase, privacy: .public) \(snapshot, privacy: .public) \(catalogSnapshot, privacy: .public)")
+    }
+    #endif
+
     private func beginProductTransfer() throws {
         try HanlinMiniAppHost.shared.validateVisibilityStorage()
         guard !needsFreshProcessForTransfer else { throw HanlinProductTransferError.restartRequired }
@@ -407,11 +437,20 @@ final class HanlinScriptingPlatform {
               !isLaunching, !isExecutingHeadlessNativeScriptAction, !isProcessingResumeCommands,
               queuedNativeScriptAdmissions.isEmpty, activeApplicationID == nil, shortcutPresentation == nil,
               applicationSession == nil, !hasNativeScriptApplicationSession, expoSession == nil,
-              systemUIContinuation == nil else { throw HanlinProductTransferError.busy }
+              systemUIContinuation == nil else {
+            #if DEBUG || HANLIN_TESTING
+            traceProductTransferRejection("combined-guard", idle: idle)
+            #endif
+            throw HanlinProductTransferError.busy
+        }
         do {
             scriptingStorageCheckpoint = try HanlinScriptingApplicationSession.beginStorageCheckpoint(
                 dataRoot: HanlinMiniAppDataStore.applicationSupportRoot())
         } catch {
+            #if DEBUG || HANLIN_TESTING
+            traceProductTransferRejection("storage-checkpoint", idle: idle,
+                checkpointBusy: (error as? HanlinScriptingStorageCheckpointError) == .busy)
+            #endif
             throw HanlinProductTransferError.busy
         }
         isTransferringProductData = true

@@ -307,10 +307,12 @@ final class HanlinPairedProductUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 30), .completed,
                        "Native text input was not ready before typing", file: file, line: line)
         field.tap()
-        let placeholderCleared = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "value != %@", "Message"), object: field)
-        XCTAssertEqual(XCTWaiter.wait(for: [placeholderCleared], timeout: 10), .completed,
-                       "Native text input did not gain focus and clear placeholder", file: file, line: line)
+        // The seeded composer must expose an empty native value before typing.
+        // Placeholder text is not a focus signal; typeText still enforces keyboard focus.
+        let emptyEditor = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == ''"), object: field)
+        XCTAssertEqual(XCTWaiter.wait(for: [emptyEditor], timeout: 10), .completed,
+                       "Native text input did not expose an empty value after tap", file: file, line: line)
         typeNativeSegments(text, into: field, failureMessage: failureMessage, file: file, line: line)
     }
 

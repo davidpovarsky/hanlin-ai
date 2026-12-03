@@ -293,6 +293,34 @@ class NativeScriptMetadataWrapperTests(unittest.TestCase):
             self.assertIn(f"-fmodule-map-file={module}", flags)
             self.assertNotIn("-include", flags)
 
+    def test_pinned_compiler_resources_survive_an_unrelated_working_directory(self):
+        with tempfile.TemporaryDirectory(prefix="Hanlin metadata ") as name:
+            root = Path(name)
+            tool = root / "tool with spaces"
+            resources = tool / "bin/lib/clang/17"
+            (resources / "include").mkdir(parents=True)
+            for header_name in ["stdbool.h", "stddef.h", "stdarg.h"]:
+                (resources / "include" / header_name).write_text("// pinned builtin header fixture")
+            launcher = root / "restored npm launcher"
+            launcher.mkdir()
+            with contextlib.chdir(launcher):
+                flags = shlex.split(WRAPPER.metadata_resource_flags(tool))
+            self.assertEqual(flags, ["-resource-dir", str(resources.resolve())])
+            self.assertTrue((Path(flags[1]) / "include/stdbool.h").is_file())
+            self.assertFalse((launcher / "lib/clang/17").exists())
+
+    def test_missing_pinned_builtin_header_is_rejected_before_generator_dispatch(self):
+        for missing in ["stdbool.h", "stddef.h", "stdarg.h"]:
+            with self.subTest(missing=missing), tempfile.TemporaryDirectory() as name:
+                tool = Path(name)
+                headers = tool / "bin/lib/clang/17/include"
+                headers.mkdir(parents=True)
+                for header_name in ["stdbool.h", "stddef.h", "stdarg.h"]:
+                    if header_name != missing:
+                        (headers / header_name).write_text("// pinned builtin header fixture")
+                with self.assertRaisesRegex(RuntimeError, "builtin headers missing:.*" + missing):
+                    WRAPPER.metadata_resource_flags(tool)
+
     def test_upstream_success_without_bridge_metadata_fails_and_keeps_diagnostics(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -315,6 +343,10 @@ class NativeScriptMetadataWrapperTests(unittest.TestCase):
             tool = root / "build/nativescript-metadata-tool"
             (tool / "bin").mkdir(parents=True)
             (tool / "bin/objc-metadata-generator").write_bytes(b"tool fixture")
+            resource_dir = tool / "bin/lib/clang/17"
+            (resource_dir / "include").mkdir(parents=True)
+            for header_name in ["stdbool.h", "stddef.h", "stdarg.h"]:
+                (resource_dir / "include" / header_name).write_text("// pinned builtin header fixture\n")
             scripts = root / "Scripts/NativeScript"
             scripts.mkdir(parents=True)
             (scripts / "build-metadata-tool.py").write_text("# pinned source fixture")
@@ -354,6 +386,10 @@ class NativeScriptMetadataWrapperTests(unittest.TestCase):
                         expected_view = root / "target/HanlinNativeScriptSwiftMetadata-arm64/Frameworks/0000"
                         self.assertEqual(shlex.split(child_environment["FRAMEWORK_SEARCH_PATHS"]), [str(expected_view)])
                         self.assertIn("-fno-modules", child_environment["OTHER_CFLAGS"])
+                        compiler_flags = shlex.split(child_environment["OTHER_CFLAGS"])
+                        self.assertIn("-resource-dir", compiler_flags)
+                        self.assertEqual(compiler_flags[compiler_flags.index("-resource-dir") + 1],
+                                         str(resource_dir.resolve()))
                         self.assertEqual(child_environment["HANLIN_METADATA_GENERATOR"], str(tool / "bin/objc-metadata-generator"))
                     self.assertEqual(installed_generator.read_bytes(), installed_before)
             retained = root / "build/acceptance/nativescript-metadata/iphonesimulator-arm64"
