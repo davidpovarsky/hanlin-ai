@@ -3,6 +3,7 @@ import Foundation
 import Photos
 import Testing
 import UIKit
+import HanlinAgentCore
 import HanlinHostContracts
 import HanlinPlatformContracts
 import HanlinScriptDeviceServices
@@ -11,6 +12,22 @@ import HanlinScriptDeviceServices
 @MainActor
 @Suite("PhotoKit tools use original host contracts and actual retained resources", .serialized)
 struct HanlinApplePhotosHostTests {
+    @Test func everyAppleToolPublishesItsExactSchemaToTheProvider() throws {
+        for kind in AppleNativeTool.Kind.allCases {
+            let tool = AppleNativeTool(kind: kind)
+            let schema = tool.openAIToolSchema()
+            let function = try #require(schema["function"] as? [String: Any])
+            let parameters = try #require(function["parameters"] as? [String: Any])
+            let data = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys])
+            do {
+                let published = try HanlinHostSchemaValidation.providerSchema(data)
+                #expect(published == data)
+            } catch {
+                Issue.record("Provider rejected \(tool.name): \(error)")
+            }
+        }
+    }
+
     @Test func everyNativePhotoOperationIsExposedThroughTheExistingHost() async throws {
         let json = try await HanlinSystemServicesBroker().invokeApple(
             operation: "apple.catalog", payloadJSON: #"{"family":"photos"}"#,
