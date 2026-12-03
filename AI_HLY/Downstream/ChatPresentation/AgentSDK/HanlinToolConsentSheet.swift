@@ -43,9 +43,11 @@ struct HanlinPhase2AcceptanceStatusView: View {
     let isResponding: Bool
     let conversationID: UUID?
     @State private var requests = 0
+    @State private var retryRequests = 0
     var body: some View {
         HStack {
             Text("\(requests)", bundle: HanlinLocalization.bundle).accessibilityIdentifier("hanlin-phase2-request-count")
+                .accessibilityValue(Text(verbatim: "retry-requests=\(retryRequests)"))
             Text(conversationID?.uuidString ?? "unavailable").accessibilityIdentifier("hanlin-phase2-chat-id")
         }
         .font(HanlinTypography.caption2)
@@ -53,6 +55,8 @@ struct HanlinPhase2AcceptanceStatusView: View {
             while !Task.isCancelled {
                 let observed = AgentRuntimeUIAcceptanceURLProtocol.observedPhase2Requests
                 if requests != observed { requests = observed }
+                let retries = AgentRuntimeUIAcceptanceURLProtocol.observedRetryFixtureRequests
+                if retryRequests != retries { retryRequests = retries }
                 do { try await Task.sleep(for: .milliseconds(200)) } catch { return }
             }
         }

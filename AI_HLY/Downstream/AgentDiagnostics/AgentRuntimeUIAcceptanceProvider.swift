@@ -600,6 +600,11 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
     }
     private var activityLifecycleTask: Task<Void, Never>?
 
+    static var observedRetryFixtureRequests: Int {
+        lock.lock(); defer { lock.unlock() }
+        return ui07FailCount
+    }
+
     static var observedPhase2Requests: Int {
         lock.lock(); defer { lock.unlock() }
         return phase2Requests
