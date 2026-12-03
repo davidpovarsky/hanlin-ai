@@ -2224,8 +2224,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(composer.exists, "Closing the palette must preserve the same input")
     }
 
-    // Keep the existing test selector used by acceptance scripts. The approved
-    // Morph uses automatic native line growth and a sheet, not an input handle.
+    // The current composer grows automatically and expands its existing editor in place.
     func testDrawerHandleDragCloseOpenAndComposerResize() throws {
         let app = launchDockAcceptanceApp()
         openChat(in: app)
@@ -2234,7 +2233,6 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         let composerShell = app.descendants(matching: .any)["hanlin-composer-surface"].firstMatch
         let generalBtn = app.buttons["hanlin-composer-general-menu"].firstMatch
         let panel = app.descendants(matching: .any)["morphing-action-panel"].firstMatch
-        XCTAssertTrue(expand.waitForExistence(timeout: 10), "The native expanded editor action must remain reachable")
         XCTAssertTrue(composerShell.waitForExistence(timeout: 10))
         XCTAssertTrue(generalBtn.exists && generalBtn.isHittable)
 
@@ -2266,23 +2264,30 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertEqual(input.value as? String, draft)
         attachScreenshot("7B-05b_AutomaticComposerGrowth", in: app)
 
+        // The expand action becomes available when the draft has text.
+        XCTAssertTrue(expand.waitForExistence(timeout: 10))
+        let compactHeight = input.frame.height
         expand.tap()
-        let expandedSheet = app.descendants(matching: .any)["hanlin-expanded-editor-sheet"].firstMatch
-        XCTAssertTrue(expandedSheet.waitForExistence(timeout: 5))
-        let expandedText = expandedSheet.textViews.firstMatch
-        XCTAssertTrue(expandedText.waitForExistence(timeout: 5))
-        XCTAssertEqual(expandedText.value as? String, draft)
-        expandedText.tap()
-        let suffix = " — edited in the native sheet"
-        expandedText.typeText(suffix)
-        let editedDraft = (expandedText.value as? String) ?? ""
-        XCTAssertTrue(editedDraft.contains(suffix), "The expanded native editor must accept typing")
-        let sheetClose = app.buttons["hanlin-expanded-editor-close"].firstMatch
-        XCTAssertTrue(sheetClose.waitForExistence(timeout: 5))
-        sheetClose.tap()
-        XCTAssertTrue(expandedSheet.waitForNonExistence(timeout: 5))
-        XCTAssertEqual(input.value as? String, editedDraft,
-                       "Closing the expanded editor must preserve the same draft owner")
+        let expanded = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            input.frame.height > compactHeight + 5 && input.isHittable
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [expanded], timeout: 10), .completed)
+        XCTAssertEqual(input.value as? String, draft)
+        attachScreenshot("7B-05c_ExpandedInlineEditor", in: app)
+        let expandedHeight = input.frame.height
+        input.tap()
+        let suffix = " edited"
+        input.typeText(suffix)
+        let editedDraft = (input.value as? String) ?? ""
+        XCTAssertTrue(editedDraft.contains(suffix))
+        XCTAssertEqual(editedDraft.replacingOccurrences(of: suffix, with: ""), draft)
+        expand.tap()
+        let collapsed = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            input.frame.height < expandedHeight - 5 && input.isHittable
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [collapsed], timeout: 10), .completed)
+        XCTAssertEqual(input.value as? String, editedDraft)
+        attachScreenshot("7B-05d_CollapsedInlineEditor", in: app)
     }
 
     func testDirectToolsOneTapAndRealState() throws {
