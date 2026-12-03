@@ -38,6 +38,15 @@ final class HanlinSkillCenterUITests: XCTestCase {
         let codeRow = app.descendants(matching: .any)["hanlin-skill-center-skill-row-code"].firstMatch
         revealInSkillList(codeRow, identifier: "hanlin-skill-center-list")
         XCTAssertTrue(codeRow.waitForExistence(timeout: 5), "System skill must be present; do not silently skip detail acceptance")
+        // This case inspects the enabled state. A prior interrupted cold-launch
+        // test may legitimately leave the same installed Skill disabled.
+        let toggle = app.switches["hanlin-skill-center-toggle-code"].firstMatch
+        revealInSkillList(toggle, identifier: "hanlin-skill-center-list")
+        let wasEnabled = try XCTUnwrap(toggleState(toggle))
+        if !wasEnabled {
+            tapToggle(toggle)
+            XCTAssertTrue(waitForToggle(toggle, toBe: true))
+        }
         tapElement(codeRow)
         assertUnknownCompatibility(scope: "detail")
         let enableToggle = skillDetailToggle()
@@ -49,8 +58,8 @@ final class HanlinSkillCenterUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["The bundled runtime manifest is invalid."].firstMatch.exists)
         XCTAssertFalse(app.buttons["hanlin-skill-run"].firstMatch.exists)
         let disclosure = app.descendants(matching: .any)["hanlin-skill-model-instructions"].firstMatch
-        revealInSkillList(disclosure, identifier: "hanlin-skill-detail-list")
-        revealInSkillList(calculator, identifier: "hanlin-skill-detail-list")
+        revealInSkillList(disclosure, identifier: "hanlin-skill-detail-list", fullyVisible: true)
+        revealInSkillList(calculator, identifier: "hanlin-skill-detail-list", fullyVisible: true)
         XCTAssertTrue(app.frame.contains(calculator.frame), "Capture the complete preferred tool row.")
         XCTAssertFalse(app.staticTexts["quick_calculate"].firstMatch.exists)
         attachSkillValidationScreenshot("en-code-preferred-tool-artwork")
@@ -60,6 +69,11 @@ final class HanlinSkillCenterUITests: XCTestCase {
         tapElement(backButton)
         let center = app.descendants(matching: .any)["hanlin-skill-center-list"].firstMatch
         XCTAssertTrue(center.waitForExistence(timeout: 10))
+        if !wasEnabled {
+            revealInSkillList(toggle, identifier: "hanlin-skill-center-list")
+            tapToggle(toggle)
+            XCTAssertTrue(waitForToggle(toggle, toBe: false), "Restore the original disabled setting.")
+        }
         for _ in 0..<8 {
             if filterPicker.exists && filterPicker.isHittable { break }
             center.swipeDown()
@@ -821,7 +835,7 @@ final class HanlinSkillCenterUITests: XCTestCase {
                        "Inspection must not confer readiness or start an engine.")
 
         let disclosure = app.descendants(matching: .any)["hanlin-skill-model-instructions"].firstMatch
-        revealInSkillList(disclosure, identifier: "hanlin-skill-detail-list")
+        revealInSkillList(disclosure, identifier: "hanlin-skill-detail-list", fullyVisible: true)
         XCTAssertFalse(app.staticTexts["hanlin-skill-detail-instructions"].firstMatch.exists)
         tapElement(disclosure)
         let description = app.staticTexts["hanlin-skill-detail-description"].firstMatch
@@ -951,20 +965,26 @@ final class HanlinSkillCenterUITests: XCTestCase {
 
     /// The native List materializes rows only when visible. Scroll the front
     /// list explicitly: an import sheet also exposes the catalog behind it.
-    private func revealInSkillList(_ target: XCUIElement, identifier: String,
+    private func revealInSkillList(_ target: XCUIElement, identifier: String, fullyVisible: Bool = false,
                                    file: StaticString = #filePath, line: UInt = #line) {
         let list = app.descendants(matching: .any)[identifier].firstMatch
         XCTAssertTrue(list.waitForExistence(timeout: 10), "Missing original Skill list: \(identifier)", file: file, line: line)
         guard list.exists else { return }
         for attempt in 0..<14 {
-            if target.exists && target.isHittable { return }
+            if target.exists && target.isHittable {
+                // A disclosure with only its bottom-screen sliver visible was
+                // reported hittable at y=871 on an 874-point screen. Scroll
+                // compact rows fully into the list before tapping or capturing.
+                if !fullyVisible || visibleBounds(of: list).contains(target.frame) { return }
+            }
             guard scrollToward(target, in: list, searchUp: attempt >= 7) else { break }
         }
         let capture = XCTAttachment(string: app.debugDescription)
-        capture.name = "skill-control-unreachable-" + target.identifier
+        let name = target.exists ? target.identifier : "missing element in " + identifier
+        capture.name = "skill-control-unreachable-" + name
         capture.lifetime = .keepAlways
         add(capture)
-        XCTFail("Original Skill control is not reachable: \(target.identifier)", file: file, line: line)
+        XCTFail("Original Skill control is not reachable: \(name)", file: file, line: line)
     }
 
     private func dismissUnapprovedSkillConfirmation() throws {
@@ -1219,11 +1239,11 @@ final class HanlinSkillCenterUITests: XCTestCase {
     /// UIKit's list frame includes content behind the navigation/search bars.
     /// Scroll in the actually visible region, including when a row has crossed
     /// above that region but remains in the list's accessibility snapshot.
-    private func scrollToward(_ target: XCUIElement, in list: XCUIElement, searchUp: Bool) -> Bool {
+    private func visibleBounds(of list: XCUIElement) -> CGRect {
         let frame = list.frame
-        guard frame.width.isFinite, frame.height.isFinite, !frame.isEmpty else { return false }
+        guard frame.width.isFinite, frame.height.isFinite, !frame.isEmpty else { return .null }
         var visible = frame.intersection(app.frame)
-        guard !visible.isNull, !visible.isEmpty else { return false }
+        guard !visible.isNull, !visible.isEmpty else { return .null }
         for bar in app.navigationBars.allElementsBoundByIndex {
             let barFrame = bar.frame
             if barFrame.intersects(visible), barFrame.minY < visible.midY {
@@ -1235,7 +1255,13 @@ final class HanlinSkillCenterUITests: XCTestCase {
         if keyboard.exists, keyboard.frame.intersects(visible) {
             visible.size.height = max(0, min(visible.maxY, keyboard.frame.minY) - visible.minY)
         }
-        guard visible.height > 0 else { return false }
+        return visible
+    }
+
+    private func scrollToward(_ target: XCUIElement, in list: XCUIElement, searchUp: Bool) -> Bool {
+        let frame = list.frame
+        let visible = visibleBounds(of: list)
+        guard !visible.isNull, !visible.isEmpty else { return false }
         let targetFrame = target.exists ? target.frame : .null
         let hasFrame = !targetFrame.isNull && !targetFrame.isEmpty
             && targetFrame.minY.isFinite && targetFrame.maxY.isFinite
