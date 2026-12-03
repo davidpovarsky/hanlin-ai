@@ -38,6 +38,15 @@ final class HanlinSkillCenterUITests: XCTestCase {
         let codeRow = app.descendants(matching: .any)["hanlin-skill-center-skill-row-code"].firstMatch
         revealInSkillList(codeRow, identifier: "hanlin-skill-center-list")
         XCTAssertTrue(codeRow.waitForExistence(timeout: 5), "System skill must be present; do not silently skip detail acceptance")
+        // This case inspects the enabled state. A prior interrupted cold-launch
+        // test may legitimately leave the same installed Skill disabled.
+        let toggle = app.switches["hanlin-skill-center-toggle-code"].firstMatch
+        revealInSkillList(toggle, identifier: "hanlin-skill-center-list")
+        let wasEnabled = try XCTUnwrap(toggleState(toggle))
+        if !wasEnabled {
+            tapToggle(toggle)
+            XCTAssertTrue(waitForToggle(toggle, toBe: true))
+        }
         tapElement(codeRow)
         assertUnknownCompatibility(scope: "detail")
         let enableToggle = skillDetailToggle()
@@ -60,6 +69,11 @@ final class HanlinSkillCenterUITests: XCTestCase {
         tapElement(backButton)
         let center = app.descendants(matching: .any)["hanlin-skill-center-list"].firstMatch
         XCTAssertTrue(center.waitForExistence(timeout: 10))
+        if !wasEnabled {
+            revealInSkillList(toggle, identifier: "hanlin-skill-center-list")
+            tapToggle(toggle)
+            XCTAssertTrue(waitForToggle(toggle, toBe: false), "Restore the original disabled setting.")
+        }
         for _ in 0..<8 {
             if filterPicker.exists && filterPicker.isHittable { break }
             center.swipeDown()
