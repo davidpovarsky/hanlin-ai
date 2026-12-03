@@ -333,8 +333,8 @@ struct TorahLibraryKitTests {
     func testResolverDiscoversSourceFromRealOtzariaCorpus() async throws {
         var dbPath = ""
         let possiblePaths = [
-            OtzariaLibraryProvider.fileSystemPath(for: URL(fileURLWithPath: #file).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Fixtures/TorahPhotoStudy/test_seforim.db")),
-            OtzariaLibraryProvider.fileSystemPath(for: URL(fileURLWithPath: #file).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Tests/Fixtures/TorahPhotoStudy/test_seforim.db")),
+            OtzariaLibraryProvider.fileSystemPath(for: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Fixtures/TorahPhotoStudy/test_seforim.db")),
+            OtzariaLibraryProvider.fileSystemPath(for: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Tests/Fixtures/TorahPhotoStudy/test_seforim.db")),
             "C:/Users/DAVID/Code/hanlin-torah-photo-study/Tests/Fixtures/TorahPhotoStudy/test_seforim.db"
         ]
         for p in possiblePaths {
@@ -489,7 +489,11 @@ struct TorahLibraryKitTests {
             remoteContacted.set(true)
             throw TorahProviderNetworkError.httpError(statusCode: 500, url: url.absoluteString)
         })
-        let coordinator = TorahLibraryCoordinator(sefariaProvider: sefaria)
+        let local = unavailableLocalProviders()
+        #expect(!local.otzaria.isAvailable && !local.zayit.isAvailable)
+        let coordinator = TorahLibraryCoordinator(
+            otzariaProvider: local.otzaria, zayitProvider: local.zayit, sefariaProvider: sefaria
+        )
 
         let evidence = OCREvidence(
             imageHash: "hash_local_only",
@@ -506,7 +510,194 @@ struct TorahLibraryKitTests {
 
         let result = await coordinator.identifyExcerpt(evidence: evidence, allowRemoteFallback: false)
         #expect(!remoteContacted.value, "Remote Sefaria provider must NOT be contacted when allowRemoteFallback is false")
+        #expect(result.status == .corpusUnavailable)
+        #expect(result.searchedCorpora.isEmpty && result.candidates.isEmpty)
+    }
+
+    @Test("Resolver without an executable corpus reports unavailable, not an empty search")
+    func testResolverWithoutEnginesReportsUnavailable() async {
+        let result = await TorahSourceResolver(searchEngines: []).resolve(evidence: availabilityEvidence())
+        #expect(result.status == .corpusUnavailable)
+        #expect(result.searchedCorpora.isEmpty && result.candidates.isEmpty)
+        #expect(!result.warnings.contains { $0.contains("No matching") })
+    }
+
+    @Test("A usable local corpus with zero matches remains notFound and never contacts remote")
+    func testCoordinatorAvailableEmptyLocalCorpus() async throws {
+        let dbURL = try originalCorpusURL()
+        let remoteContacted = AtomicBoolBox()
+        let coordinator = TorahLibraryCoordinator(
+            otzariaProvider: OtzariaLibraryProvider(databaseURL: dbURL),
+            zayitProvider: ZayitLibraryProvider(
+                searchIndexURL: missingLocalRoot().appendingPathComponent("index"), databaseURL: dbURL
+            ),
+            sefariaProvider: SefariaLibraryProvider(transport: { url in
+                remoteContacted.set(true)
+                throw TorahProviderNetworkError.httpError(statusCode: 500, url: url.absoluteString)
+            })
+        )
+        #expect(coordinator.isLocalCorpusAvailable)
+        let hits = try await coordinator.search(
+            query: "מחרוזתבדיקהייחודית שאינהקיימתבספרייה חיפושללאתוצאות",
+            providers: ["otzaria", "zayit"]
+        )
+        #expect(hits.isEmpty)
+        let result = await coordinator.identifyExcerpt(evidence: availabilityEvidence(), allowRemoteFallback: false)
         #expect(result.status == .notFound)
+        #expect(!result.searchedCorpora.isEmpty && result.candidates.isEmpty)
+        #expect(!remoteContacted.value)
+        let locator = SourceLocator(providerID: "otzaria", corpusID: "canonical",
+            workKey: "book:999999", positionKind: .line, positionValue: "999999")
+        do {
+            _ = try await coordinator.getSection(locator: locator)
+            Issue.record("A real section miss must remain sourceNotFound")
+        } catch TorahCoordinatorError.sourceNotFound(let missing) {
+            #expect(missing == locator)
+        }
+        let links = try await coordinator.getLinks(locator: locator)
+        let topics = try await coordinator.getTopics(locator: locator)
+        #expect(links.isEmpty && topics.isEmpty)
+    }
+
+    @Test("Coordinator preserves insufficient local evidence instead of converting it to notFound")
+    func testCoordinatorPreservesInsufficientLocalResult() async throws {
+        let dbURL = try originalCorpusURL()
+        let remoteContacted = AtomicBoolBox()
+        let coordinator = TorahLibraryCoordinator(
+            otzariaProvider: OtzariaLibraryProvider(databaseURL: dbURL),
+            zayitProvider: ZayitLibraryProvider(
+                searchIndexURL: missingLocalRoot().appendingPathComponent("index"), databaseURL: dbURL
+            ),
+            sefariaProvider: SefariaLibraryProvider(transport: { url in
+                remoteContacted.set(true)
+                throw TorahProviderNetworkError.httpError(statusCode: 500, url: url.absoluteString)
+            })
+        )
+        #expect(coordinator.isLocalCorpusAvailable)
+        let result = await coordinator.identifyExcerpt(
+            evidence: availabilityEvidence(text: "רק שתי"), allowRemoteFallback: false
+        )
+        #expect(result.status == .insufficientImage)
+        #expect(result.searchedCorpora.isEmpty && result.candidates.isEmpty)
+        #expect(!remoteContacted.value)
+    }
+
+    @Test("Explicit local-only operations report unavailable without probing a remote provider")
+    func testCoordinatorUnavailableLocalOperations() async {
+        let local = unavailableLocalProviders()
+        let remoteContacted = AtomicBoolBox()
+        let coordinator = TorahLibraryCoordinator(
+            otzariaProvider: local.otzaria, zayitProvider: local.zayit,
+            sefariaProvider: SefariaLibraryProvider(transport: { url in
+                remoteContacted.set(true)
+                throw TorahProviderNetworkError.httpError(statusCode: 500, url: url.absoluteString)
+            })
+        )
+        #expect(!coordinator.isLocalCorpusAvailable)
+        for providers in [["otzaria"], ["zayit"], ["otzaria", "zayit"]] {
+            await expectUnavailable {
+                _ = try await coordinator.search(query: "משה קיבל תורה", providers: providers)
+            }
+        }
+        for provider in ["otzaria", "maktabah", "zayit"] {
+            let locator = SourceLocator(providerID: provider, corpusID: "canonical",
+                workKey: "book:1", positionKind: .line, positionValue: "0")
+            await expectUnavailable { _ = try await coordinator.getSection(locator: locator) }
+            await expectUnavailable { _ = try await coordinator.getLinks(locator: locator) }
+            await expectUnavailable { _ = try await coordinator.getTopics(locator: locator) }
+        }
+        #expect(!remoteContacted.value)
+        #expect(!(TorahCoordinatorError.allProvidersUnavailable.errorDescription ?? "").contains("remote offline"))
+    }
+
+    @Test("Explicitly allowed remote search preserves empty-result and provider-error distinctions")
+    func testCoordinatorAllowedRemoteResultDistinctions() async {
+        let local = unavailableLocalProviders()
+        let emptyContacted = AtomicBoolBox()
+        let empty = TorahLibraryCoordinator(
+            otzariaProvider: local.otzaria, zayitProvider: local.zayit,
+            sefariaProvider: SefariaLibraryProvider(transport: { _ in
+                emptyContacted.set(true)
+                return Data("{\"hits\": {\"hits\": []}}".utf8)
+            })
+        )
+        let emptyResult = await empty.identifyExcerpt(evidence: availabilityEvidence(), allowRemoteFallback: true)
+        #expect(emptyContacted.value)
+        #expect(emptyResult.status == .notFound && !emptyResult.searchedCorpora.isEmpty)
+
+        let errorContacted = AtomicBoolBox()
+        let failed = TorahLibraryCoordinator(
+            otzariaProvider: local.otzaria, zayitProvider: local.zayit,
+            sefariaProvider: SefariaLibraryProvider(transport: { url in
+                errorContacted.set(true)
+                throw TorahProviderNetworkError.httpError(statusCode: 500, url: url.absoluteString)
+            })
+        )
+        let errorResult = await failed.identifyExcerpt(evidence: availabilityEvidence(), allowRemoteFallback: true)
+        #expect(errorContacted.value)
+        #expect(errorResult.status == .corpusUnavailable && errorResult.searchedCorpora.isEmpty)
+        #expect(!errorResult.unavailableCorpora.isEmpty)
+        #expect(!errorResult.warnings.contains { $0.contains("No matching") })
+    }
+
+    @Test("An installed Zayit index without an executable corpus is unavailable")
+    func testZayitIndexOnlyIsUnavailable() throws {
+        let root = missingLocalRoot()
+        let index = root.appendingPathComponent("index")
+        try FileManager.default.createDirectory(at: index, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let missingDB = root.appendingPathComponent("missing.db")
+        let zayit = ZayitLibraryProvider(searchIndexURL: index, databaseURL: missingDB)
+        #expect(zayit.isTantivyIndexAvailable)
+        #expect(!zayit.isTantivyExecutableAvailable && !zayit.isUsingFallback && !zayit.isAvailable)
+        let coordinator = TorahLibraryCoordinator(
+            otzariaProvider: OtzariaLibraryProvider(databaseURL: missingDB), zayitProvider: zayit
+        )
+        #expect(!coordinator.isLocalCorpusAvailable)
+        let status = try #require(coordinator.providerStatuses().first { $0.providerID == "zayit" })
+        #expect(!status.isAvailable && status.availability == .unavailable)
+        #expect(status.displayName.contains("Search Unavailable"))
+    }
+
+    private func missingLocalRoot() -> URL {
+        FileManager.default.temporaryDirectory.appendingPathComponent("hanlin-corpus-absence-\(UUID().uuidString)")
+    }
+
+    private func unavailableLocalProviders() -> (otzaria: OtzariaLibraryProvider, zayit: ZayitLibraryProvider) {
+        let root = missingLocalRoot()
+        let database = root.appendingPathComponent("missing.db")
+        return (
+            OtzariaLibraryProvider(databaseURL: database),
+            ZayitLibraryProvider(searchIndexURL: root.appendingPathComponent("missing-index"), databaseURL: database)
+        )
+    }
+
+    private func originalCorpusURL() throws -> URL {
+        let url = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Tests/Fixtures/TorahPhotoStudy/test_seforim.db")
+        try #require(FileManager.default.fileExists(atPath: url.path), "Original SQLite fixture must exist")
+        return url
+    }
+
+    private func availabilityEvidence(
+        text: String = "מחרוזתבדיקהייחודית שאינהקיימתבספרייה חיפושללאתוצאות"
+    ) -> OCREvidence {
+        OCREvidence(imageHash: "availability-fixture", imageWidth: 800, imageHeight: 600,
+            providerID: "explicit_text", modelRevision: "original-fixture", rawText: text,
+            lines: [OCRLine(lineID: "availability-line", rawText: text, boundingBox: .full)])
+    }
+
+    private func expectUnavailable(_ operation: () async throws -> Void) async {
+        do {
+            try await operation()
+            Issue.record("Unavailable local corpus must throw its typed availability error")
+        } catch TorahCoordinatorError.allProvidersUnavailable {
+            // This exact error distinguishes unavailable from a legitimate empty result.
+        } catch {
+            Issue.record("Unexpected local availability error: \(error)")
+        }
     }
 }
 

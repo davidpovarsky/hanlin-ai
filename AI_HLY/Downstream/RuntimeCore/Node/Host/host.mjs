@@ -511,6 +511,7 @@ async function startServerImpl(id, configuration, signal) {
     resolveExit: exited.resolve,
     stopPromise: null,
     clients: new Set(),
+    eventResponses: new Set(),
     stdoutSpool:path.join(npmTemp,`mcp-output-${id}-${randomUUID()}.ndjson`),
     stdoutTail:Promise.resolve(),
     outputAbort:new AbortController(),
@@ -797,36 +798,65 @@ function attachEvents(id, request, response) {
   assertGeneration(state,expected==null?null:Number(expected));
   response.writeHead(200, { 'Content-Type': 'application/x-ndjson', 'Cache-Control': 'no-store', Connection: 'keep-alive' });
   if (!state) { response.write(`${JSON.stringify({ channel: 'lifecycle', event: 'stopped' })}\n`); return response.end(); }
+  // Own every admitted response before replay can yield. Live stdout delivery
+  // remains separate so newer frames cannot overtake the disconnected spool.
+  state.eventResponses.add(response);
+  response.once('close', () => {
+    state.clients.delete(response);
+    state.eventResponses.delete(response);
+  });
   response.write(`${JSON.stringify({ channel: 'lifecycle', event: state.state,generation:state.generation })}\n`);
+  if (response.destroyed || response.writableEnded || state.state === 'stopping' || state.finalized || state.outputAbort.signal.aborted) {
+    finishEventResponse(state, response, state.state);
+    return;
+  }
   // Serialize attachment with stdout. Disconnected output is private temporary
   // transport storage, never an evicting memory queue or a second runtime.
   state.stdoutTail=state.stdoutTail.then(async()=>{
-    if(response.destroyed||state.finalized)return;
+    if(response.destroyed||response.writableEnded||state.state==='stopping'||state.finalized||state.outputAbort.signal.aborted) {
+      finishEventResponse(state,response,state.state);
+      return;
+    }
     try {
       for await(const chunk of createReadStream(state.stdoutSpool)) {
-        if(!await writeEvent(response,chunk,state.outputAbort.signal))return;
+        if(!await writeEvent(response,chunk,state.outputAbort.signal)) {
+          finishEventResponse(state,response,state.state);
+          return;
+        }
       }
       await fs.rm(state.stdoutSpool,{force:true});
     } catch(error){if(error.code!=='ENOENT')throw error;}
-    if(!response.destroyed)state.clients.add(response);
-  }).catch(error=>{response.destroy(error);});
-  response.on('close', () => state.clients.delete(response));
+    if(response.destroyed||response.writableEnded||state.state==='stopping'||state.finalized||state.outputAbort.signal.aborted) {
+      finishEventResponse(state,response,state.state);
+      return;
+    }
+    state.clients.add(response);
+  }).catch(error=>{
+    state.clients.delete(response);
+    state.eventResponses.delete(response);
+    response.destroy(error);
+  });
+}
+
+function finishEventResponse(state, response, event) {
+  state.clients.delete(response);
+  state.eventResponses.delete(response);
+  if (!response.destroyed && !response.writableEnded) {
+    response.write(`${JSON.stringify({
+      channel: 'lifecycle',
+      serverID: state.id,
+      generation: state.generation,
+      event,
+      timestamp: new Date().toISOString(),
+    })}\n`);
+    response.end();
+  }
 }
 
 function finishEventClients(state, event) {
-  for (const response of state.clients) {
-    if (!response.writableEnded) {
-      response.write(`${JSON.stringify({
-        channel: 'lifecycle',
-        serverID: state.id,
-        generation: state.generation,
-        event,
-        timestamp: new Date().toISOString(),
-      })}\n`);
-      response.end();
-    }
-  }
+  for (const response of state.eventResponses) finishEventResponse(state, response, event);
   state.clients.clear();
+  state.eventResponses.clear();
 }
 
 function emit(state, channel, payload) {

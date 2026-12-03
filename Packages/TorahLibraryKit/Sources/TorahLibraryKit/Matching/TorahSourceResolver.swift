@@ -74,13 +74,16 @@ public actor TorahSourceResolver {
             }
         }
 
-        if allHits.isEmpty && !searchEngines.isEmpty {
+        if allHits.isEmpty {
+            let corpusUnavailable = searchEngines.isEmpty || unavailableCorpora.count == searchEngines.count
             return IdentificationResult(
-                status: unavailableCorpora.count == searchEngines.count ? .corpusUnavailable : .notFound,
+                status: corpusUnavailable ? .corpusUnavailable : .notFound,
                 candidates: [],
                 searchedCorpora: searchedCorpora,
                 unavailableCorpora: unavailableCorpora,
-                warnings: ["No matching passages were found in enabled libraries."],
+                warnings: [corpusUnavailable
+                    ? "No requested corpus provider is available for this search."
+                    : "No matching passages were found in enabled libraries."],
                 requestID: requestID
             )
         }

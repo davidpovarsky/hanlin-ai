@@ -1,17 +1,18 @@
 import Foundation
 
-/// Real local Zayit search engine provider querying the on-device Tantivy indices
-/// and shared iTorah App Group container (`group.com.davidpovarsky.itorah`).
+/// Local Zayit provider exposing index presence and the executable Otzaria SQLite fallback.
+/// The native Tantivy search executor is not linked into this runtime.
 public final class ZayitLibraryProvider: TorahLibraryProvider, TorahLibrarySearchEngine, @unchecked Sendable {
     public let providerID = "zayit"
     public var displayName: String {
-        if isTantivyIndexAvailable && isTantivyExecutableAvailable {
-            return "Zayit Tantivy Search"
-        } else if isTantivyIndexAvailable {
-            return "Zayit (Tantivy Index Present - Otzaria SQLite Fallback)"
-        } else {
-            return "Zayit (Otzaria SQLite Fallback)"
+        if isUsingFallback {
+            return isTantivyIndexAvailable
+                ? "Zayit (Tantivy Index Present - Otzaria SQLite Fallback)"
+                : "Zayit (Otzaria SQLite Fallback)"
         }
+        return isTantivyIndexAvailable
+            ? "Zayit (Tantivy Index Present - Search Unavailable)"
+            : "Zayit (Search Unavailable)"
     }
 
     /// Whether the native Tantivy C/Rust search executor binary is linked into the runtime.
@@ -39,7 +40,8 @@ public final class ZayitLibraryProvider: TorahLibraryProvider, TorahLibrarySearc
     }
 
     public var isAvailable: Bool {
-        isTantivyIndexAvailable || otzariaFallback.isAvailable
+        // Search below executes SQLite; index presence alone cannot execute a query.
+        otzariaFallback.isAvailable
     }
 
     public static func resolveDefaultSearchIndexURL() -> URL? {
@@ -76,7 +78,7 @@ public final class ZayitLibraryProvider: TorahLibraryProvider, TorahLibrarySearc
 
     public func search(anchors: [String], limit: Int = 10) async throws -> [TorahSearchHit] {
         guard isAvailable else { return [] }
-        // When Zayit index is installed, search returns Tantivy hits; delegates retrieval to Otzaria provider
+        // The current executable path is the original Otzaria SQLite fallback.
         return try await otzariaFallback.search(anchors: anchors, limit: limit)
     }
 

@@ -241,6 +241,25 @@ struct TorahOCRExcerptTool: NativeTool {
 struct TorahIdentifyExcerptTool: NativeTool {
     let name = "torah_identify_excerpt"
 
+    static func noCandidateSummary(for status: IdentificationStatus) -> String {
+        switch status {
+        case .corpusUnavailable:
+            return "The requested corpus is unavailable; the excerpt could not be searched."
+        case .insufficientImage:
+            return "The excerpt contains insufficient text to identify a source."
+        case .notFound:
+            return "No matching passage was found in the searched libraries."
+        case .cancelled:
+            return "Source identification was cancelled."
+        case .failed:
+            return "Source identification failed before a source could be established."
+        case .ambiguous:
+            return "Source identification is ambiguous; no candidate has been selected."
+        case .verified:
+            return "No verified source candidate is available in this result."
+        }
+    }
+
     var catalogEntry: NativeToolCatalogEntry {
         .init(
             name: name,
@@ -374,7 +393,7 @@ struct TorahIdentifyExcerptTool: NativeTool {
             } else {
                 let modelText = """
                 Identification Status: \(statusStr)
-                No matching passage found in enabled libraries.
+                \(Self.noCandidateSummary(for: identification.status))
                 Warnings: \(identification.warnings.joined(separator: "; "))
                 """
 

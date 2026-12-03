@@ -151,6 +151,25 @@ struct TorahPhotoStudyPresentationTests {
         #expect(state.displayCandidate == nil)
     }
 
+    @Test(arguments: [
+        IdentificationStatus.corpusUnavailable, .insufficientImage, .notFound,
+        .cancelled, .failed, .ambiguous, .verified
+    ])
+    func missingCandidateSummaryDoesNotInventACompletedSearch(status: IdentificationStatus) {
+        let summary = TorahIdentifyExcerptTool.noCandidateSummary(for: status)
+        if status == .notFound {
+            #expect(summary.contains("No matching passage") && summary.contains("searched libraries"))
+        } else {
+            #expect(!summary.contains("No matching"))
+        }
+        if status == .corpusUnavailable {
+            #expect(summary.contains("unavailable") && summary.contains("could not be searched"))
+        }
+        if status == .insufficientImage {
+            #expect(summary.contains("insufficient text"))
+        }
+    }
+
     private func verifiedState() -> TorahPhotoStudyPresentationState {
         var state = TorahPhotoStudyPresentationState()
         let request = state.begin()

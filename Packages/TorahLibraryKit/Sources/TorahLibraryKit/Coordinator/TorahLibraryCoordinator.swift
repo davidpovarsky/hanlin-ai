@@ -54,7 +54,7 @@ public enum TorahCoordinatorError: LocalizedError, Sendable {
         case .sourceNotFound(let loc):
             return "Torah source could not be resolved for locator: \(loc.persistenceKey)"
         case .allProvidersUnavailable:
-            return "No Torah corpus providers are currently available (local corpus not installed and remote offline)."
+            return "None of the requested Torah corpus providers are currently available."
         case .invalidLocator(let details):
             return "Invalid source locator format: \(details)"
         }
@@ -145,28 +145,17 @@ public final class TorahLibraryCoordinator: @unchecked Sendable {
             localEngines.append(zayitProvider)
         }
 
-        // 1. Try local engines first (Otzaria / Zayit offline on-device)
-        if !localEngines.isEmpty {
-            let localResolver = TorahSourceResolver(searchEngines: localEngines)
-            let localResult = await localResolver.resolve(evidence: evidence)
-            if localResult.status == .verified || localResult.status == .ambiguous {
-                return localResult
-            }
+        // Preserve the resolver's distinction between unavailable, insufficient,
+        // and an actual search with no match, including when no local engine exists.
+        let localResolver = TorahSourceResolver(searchEngines: localEngines)
+        let localResult = await localResolver.resolve(evidence: evidence)
+        if localResult.status == .verified || localResult.status == .ambiguous || !allowRemoteFallback {
+            return localResult
         }
 
-        // 2. Remote Sefaria fallback if permitted
-        if allowRemoteFallback {
-            let remoteResolver = TorahSourceResolver(searchEngines: [sefariaProvider])
-            return await remoteResolver.resolve(evidence: evidence)
-        }
-
-        return IdentificationResult(
-            status: .notFound,
-            candidates: [],
-            searchedCorpora: localEngines.map { String(describing: type(of: $0)) },
-            warnings: ["Excerpt could not be verified in local corpus and remote fallback was disabled."],
-            requestID: UUID().uuidString
-        )
+        // Remote Sefaria fallback remains an explicit caller choice.
+        let remoteResolver = TorahSourceResolver(searchEngines: [sefariaProvider])
+        return await remoteResolver.resolve(evidence: evidence)
     }
 
     // MARK: - Search
@@ -179,6 +168,15 @@ public final class TorahLibraryCoordinator: @unchecked Sendable {
         limit: Int = 10
     ) async throws -> [TorahSearchHit] {
         let requested = Set(providers.map { $0.lowercased() })
+        let onlyLocalProvidersRequested = !requested.isEmpty
+            && requested.isSubset(of: ["otzaria", "zayit"])
+        if onlyLocalProvidersRequested {
+            let canSearchLocally = (requested.contains("otzaria") && otzariaProvider.isAvailable)
+                || (requested.contains("zayit") && zayitProvider.isAvailable)
+            guard canSearchLocally else {
+                throw TorahCoordinatorError.allProvidersUnavailable
+            }
+        }
         var hits: [TorahSearchHit] = []
         var seenLocators = Set<String>()
 
@@ -236,11 +234,17 @@ public final class TorahLibraryCoordinator: @unchecked Sendable {
         let providerID = locator.providerID.lowercased()
 
         if providerID == "otzaria" || providerID == "maktabah" {
+            guard otzariaProvider.isAvailable else {
+                throw TorahCoordinatorError.allProvidersUnavailable
+            }
             if let source = try await otzariaProvider.getSection(locator: locator) {
                 return source
             }
             throw TorahCoordinatorError.sourceNotFound(locator)
         } else if providerID == "zayit" {
+            guard zayitProvider.isAvailable else {
+                throw TorahCoordinatorError.allProvidersUnavailable
+            }
             if let source = try await zayitProvider.getSection(locator: locator) {
                 return source
             }
@@ -266,8 +270,14 @@ public final class TorahLibraryCoordinator: @unchecked Sendable {
         let providerID = locator.providerID.lowercased()
 
         if providerID == "otzaria" || providerID == "maktabah" {
+            guard otzariaProvider.isAvailable else {
+                throw TorahCoordinatorError.allProvidersUnavailable
+            }
             return try await otzariaProvider.getLinks(locator: locator, type: type)
         } else if providerID == "zayit" {
+            guard zayitProvider.isAvailable else {
+                throw TorahCoordinatorError.allProvidersUnavailable
+            }
             return try await zayitProvider.getLinks(locator: locator, type: type)
         } else if providerID == "sefaria" {
             return try await sefariaProvider.getLinks(locator: locator, type: type)
@@ -285,8 +295,14 @@ public final class TorahLibraryCoordinator: @unchecked Sendable {
         if providerID == "sefaria" {
             return try await sefariaProvider.getTopics(locator: locator)
         } else if providerID == "otzaria" || providerID == "maktabah" {
+            guard otzariaProvider.isAvailable else {
+                throw TorahCoordinatorError.allProvidersUnavailable
+            }
             return try await otzariaProvider.getTopics(locator: locator)
         } else if providerID == "zayit" {
+            guard zayitProvider.isAvailable else {
+                throw TorahCoordinatorError.allProvidersUnavailable
+            }
             return try await zayitProvider.getTopics(locator: locator)
         }
         throw TorahCoordinatorError.providerNotFound(locator.providerID)
