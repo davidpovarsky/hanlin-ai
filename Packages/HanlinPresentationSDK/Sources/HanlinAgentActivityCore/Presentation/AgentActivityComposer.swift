@@ -2,6 +2,38 @@ import HanlinLocalization
 import Foundation
 
 public enum AgentActivityComposer {
+  /// Recognize only the envelopes emitted by the original web and arXiv adapters.
+  /// Never feed this display projection back into a transcript or provider request.
+  public static func searchDisplayParts(_ text: String) -> (query: String, material: String)? {
+    let prefix: String
+    let instructions: [String]
+    if text.hasPrefix("Search keywords: ") {
+      prefix = "Search keywords: "
+      instructions = ["Web materials", "arXiv papers"].map {
+        $0 + ": cite each supported sentence after its punctuation using [source](the exact Source URL):"
+      }
+    } else if text.hasPrefix("搜索关键词：") {
+      prefix = "搜索关键词："
+      instructions = ["网络资料", "arXiv 文献资料"].map {
+        $0 + "：请在完整句子后的标点后用 [source](原始来源URL) 引用对应来源："
+      }
+    } else { return nil }
+    let rest = text.dropFirst(prefix.count)
+    guard let separator = rest.range(of: "\n\n") else { return nil }
+    let body = rest[separator.upperBound...]
+    guard let instruction = instructions.first(where: { body.hasPrefix($0) }) else { return nil }
+    let query = rest[..<separator.lowerBound].trimmingCharacters(in: .whitespacesAndNewlines)
+    let material = body.dropFirst(instruction.count).trimmingCharacters(in: .whitespacesAndNewlines)
+    return (query, material)
+  }
+
+  public static func searchDisplayOutput(_ text: String, showsSources: Bool) -> String {
+    guard let parts = searchDisplayParts(text) else { return text }
+    // The disclosure already renders the query and source links. For older
+    // receipts without structured links retain the only copy of the references.
+    return showsSources ? "" : [parts.query, parts.material].filter { !$0.isEmpty }.joined(separator: "\n\n")
+  }
+
   public static func compose(_ run: AgentRun) -> AgentDisplayTimeline {
     let meaningful = run.steps
       .sorted { $0.sequence < $1.sequence }
@@ -86,12 +118,15 @@ public enum AgentActivityComposer {
       case .notApproved: status = .cancelled
       }
     }
-    let queries = AgentActivityDeduplicator.uniqueStrings(
+    let rawOutput = steps.compactMap(\.output).last(where: { !$0.isEmpty })
+    let search = rawOutput.flatMap { searchDisplayParts($0) }
+    var queries = AgentActivityDeduplicator.uniqueStrings(
       steps.flatMap(\.queryItems) + steps.compactMap { query(from: $0.input) }
     )
     let sources = AgentActivityDeduplicator.uniqueSources(steps.flatMap(\.sourceItems))
     let input = friendlyInput(steps.compactMap(\.input).first(where: { !$0.isEmpty }))
-    let output = friendlyOutput(steps.compactMap(\.output).last(where: { !$0.isEmpty }))
+    if queries.isEmpty, let query = search?.query, !query.isEmpty { queries = [query] }
+    let output = friendlyOutput(search?.material ?? rawOutput)
     let error = steps.compactMap(\.errorDescription).last.map(AgentDiagnosticsRedactor.sanitize)
     let title: String
     switch kind {

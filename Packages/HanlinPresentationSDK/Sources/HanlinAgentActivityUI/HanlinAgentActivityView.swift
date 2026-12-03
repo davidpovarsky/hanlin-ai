@@ -240,7 +240,8 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                         }
                         if !legacyToolContent.isEmpty {
                             DisclosureGroup(isExpanded: $legacyDetailsExpanded) {
-                                Self.technicalText(ClassicProjectedToolCallEntry.sanitizeUserFacingToolOutput(legacyToolContent))
+                                Self.technicalText(AgentActivityComposer.searchDisplayOutput(
+                                    ClassicProjectedToolCallEntry.sanitizeUserFacingToolOutput(legacyToolContent), showsSources: false))
                             } label: {
                                 HanlinActivityHierarchyHeader(title: String(localized: "Tool details", bundle: HanlinLocalization.bundle),
                                     symbol: "wrench.and.screwdriver", depth: 1,
@@ -397,12 +398,14 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
         @MainActor
         var body: some View {
             let entries = AgentActivityToolProjection.projectToolEntries(from: run, callID: activity.id)
+            let sources = HanlinAgentActivityView.sourceReferences(for: activity)
+            let showsSources = sources.contains { $0.url != nil }
             return VStack(alignment: .leading, spacing: 8) {
                 if !activity.queries.isEmpty {
                     Text(activity.queries.joined(separator: "\n"))
                         .font(HanlinTypography.footnote).textSelection(.enabled)
                 }
-                ForEach(HanlinAgentActivityView.sourceReferences(for: activity)) { source in
+                ForEach(sources) { source in
                     if let url = source.url {
                         Link(destination: url) {
                             Label { Text(source.title) } icon: { HanlinSourceIcon(url: source.iconURL) }
@@ -412,13 +415,18 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                 }
                 if let input = activity.inputPreview { HanlinAgentActivityView.technicalText(input) }
                 if entries.isEmpty {
-                    if let output = activity.outputPreview { HanlinAgentActivityView.technicalText(output) }
+                    let hasSearchEnvelope = run?.steps.contains {
+                        activity.sourceStepIDs.contains($0.id) && $0.output.flatMap { AgentActivityComposer.searchDisplayParts($0) } != nil
+                    } == true
+                    if let output = activity.outputPreview, !(showsSources && hasSearchEnvelope) {
+                        HanlinAgentActivityView.technicalText(output)
+                    }
                     if let error = activity.errorDescription {
                         Text(AgentDiagnosticsRedactor.sanitize(error))
                             .font(HanlinTypography.caption).foregroundStyle(.red).textSelection(.enabled)
                     }
                 }
-                ForEach(entries) { HanlinAgentActivityView.toolCallDetails($0) }
+                ForEach(entries) { HanlinAgentActivityView.toolCallDetails($0, showsSources: showsSources && !activity.queries.isEmpty) }
             }
         }
     }
@@ -639,12 +647,13 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
     }
 
     @MainActor
-    private static func toolCallDetails(_ entry: ClassicProjectedToolCallEntry) -> some View {
+    private static func toolCallDetails(_ entry: ClassicProjectedToolCallEntry, showsSources: Bool) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             // The outer row owns title and outcome. Details show the real
             // call's payload once, rather than another nested status card.
-            if !entry.output.isEmpty { technicalText(entry.output) }
-            if let error = entry.errorDescription, !error.isEmpty, !entry.output.contains(error) {
+            let output = AgentActivityComposer.searchDisplayOutput(entry.output, showsSources: showsSources)
+            if !output.isEmpty { technicalText(output) }
+            if let error = entry.errorDescription, !error.isEmpty, !output.contains(error) {
                 Text(AgentDiagnosticsRedactor.sanitize(error))
                     .font(HanlinTypography.caption).foregroundStyle(.red).textSelection(.enabled)
                     .accessibilityIdentifier("hanlin-tool-content-expanded-text")
