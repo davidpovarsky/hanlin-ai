@@ -14,12 +14,14 @@ struct ProviderModelCatalogMetadata: Codable, Sendable {
     let source: String
     let verifiedAt: Date
     let pricingUSD: [String: String]
+    let hasUnresolvedPricing: Bool?
     let inputModalities: [String]?
     let outputModalities: [String]?
     let supportedParameters: [String]?
 
     init(modelID: String, canonicalSlug: String? = nil, source: String, verifiedAt: Date = .now,
-         pricing: [String: String]?, architecture: ProviderModelArchitecture?, parameters: [String]?) {
+         pricing: [String: String]?, architecture: ProviderModelArchitecture?, parameters: [String]?,
+         hasUnresolvedPricing: Bool? = nil) {
         schemaVersion = 1
         provider = "OPENROUTER"
         self.modelID = modelID
@@ -27,6 +29,7 @@ struct ProviderModelCatalogMetadata: Codable, Sendable {
         self.source = source
         self.verifiedAt = verifiedAt
         pricingUSD = pricing ?? [:]
+        self.hasUnresolvedPricing = hasUnresolvedPricing
         inputModalities = architecture?.input_modalities
         outputModalities = architecture?.output_modalities
         supportedParameters = parameters
@@ -35,7 +38,7 @@ struct ProviderModelCatalogMetadata: Codable, Sendable {
     var isFresh: Bool { Date().timeIntervalSince(verifiedAt) < 24 * 60 * 60 }
     var hasImageOutput: Bool { outputModalities?.contains("image") == true }
     var priceStatus: PriceStatus {
-        guard pricingUSD["prompt"] != nil, pricingUSD["completion"] != nil else { return .unknown }
+        guard hasUnresolvedPricing != true, pricingUSD["prompt"] != nil, pricingUSD["completion"] != nil else { return .unknown }
         let parsed = pricingUSD.values.compactMap { Self.rate($0) }
         guard parsed.count == pricingUSD.count else { return .unknown }
         return parsed.allSatisfy { $0 == 0 } ? .free : .paid

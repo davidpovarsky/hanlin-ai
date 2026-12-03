@@ -4,6 +4,29 @@ import Testing
 
 @Suite("Provider catalog provenance")
 struct ProviderModelCatalogTests {
+    @Test func conditionalPricingPreservesCatalogAndNeverClaimsFree() throws {
+        let json = #"""
+        {"data":[
+          {"id":"tiered","pricing":{"prompt":"0","completion":"0","overrides":[{"min_prompt_tokens":100,"prompt":"0.01"}]},"supported_parameters":["tools"]},
+          {"id":"flat","pricing":{"prompt":"0","completion":"0"}}
+        ]}
+        """#
+        let models = try JSONDecoder().decode(OpenAIModelsResponse.self, from: Data(json.utf8)).data
+        #expect(models.count == 2)
+        let metadata = try models.map { entry in
+            var model = entry
+            model.catalogSource = "https://openrouter.ai/api/v1/models"
+            return try #require(model.catalogMetadata)
+        }
+        #expect(metadata[0].pricingUSD["prompt"] == "0")
+        #expect(metadata[0].supportedParameters == ["tools"])
+        #expect(metadata[0].priceStatus == .unknown)
+        #expect(metadata[0].rateDescription == nil)
+        #expect(metadata[1].priceStatus == .free)
+        let stored = try JSONEncoder().encode(metadata[0])
+        #expect(try JSONDecoder().decode(ProviderModelCatalogMetadata.self, from: stored).priceStatus == .unknown)
+    }
+
     @Test func freePaidUnknownAndMalformedPricesNeverUseTheModelName() {
         func entry(_ rates: [String: String]?) -> ProviderModelCatalogMetadata {
             .init(modelID: "nvidia/test:free", source: "https://openrouter.ai/api/v1/models",
