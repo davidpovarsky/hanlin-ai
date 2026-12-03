@@ -69,7 +69,7 @@ struct HanlinNativeCatalogPublicationTests {
             apiType: "openai", endpoint: URL(string: "https://provider.invalid/v1/chat/completions")!,
             apiKey: "unused", supportsToolUse: true)
         let engine = try HanlinAISDKAgentEngine(configuration: configuration, fetch: fetch)
-        let events = try engine.stream(messages: [.init(role: .user, text: "Hello")],
+        let events = try await engine.stream(messages: [.init(role: .user, text: "Hello")],
             baseSystemPrompt: nil, tools: Array(projection.definitions.values),
             prepareStep: { HanlinAISDKStepPreparation(activeToolAliases: aliases) })
         var reply = ""
