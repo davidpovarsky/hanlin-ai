@@ -1,0 +1,230 @@
+name: Dispatch reviewed e81b482e SDK catalog once
+
+on:
+  push:
+    branches: [hanlin/pro03-dispatch-catalog-e81b482e-20261203]
+    paths: [.github/workflows/dispatch-reviewed-catalog-e81b482e.yml]
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: hanlin-pro03-reviewed-catalog-e81b482e-dispatch
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    if: ${{ github.run_attempt == 1 && github.event.before == 'e81b482efec58e3d9b7dd128842b1ddeef201782' && github.repository == 'davidpovarsky/hanlin-ai' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Admit exact source and dispatch once
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONTROL_BEFORE: ${{ github.event.before }}
+          CONTROL_SENDER: ${{ github.event.sender.login }}
+          PYTHONUNBUFFERED: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 -I -B - <<'PY'
+          import json
+          import os
+          import resource
+          import shutil
+          import signal
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          
+          MIB = 1024 * 1024
+          REPOSITORY = "davidpovarsky/hanlin-ai"
+          SOURCE_BRANCH = "hanlin/pro03-w1-corpus-status-20261203"
+          SOURCE_SHA = "e81b482efec58e3d9b7dd128842b1ddeef201782"
+          SOURCE_TREE = "375ec428e19fb211911d4e1d31767d1107bc0d54"
+          SOURCE_PARENTS = ["3fd1b75c93f3ab279133e857d28ec6b4bd32f959"]
+          CONTROL_SHA = os.environ.get("GITHUB_SHA", "")
+          CONTROL_BRANCH = "hanlin/pro03-dispatch-catalog-e81b482e-20261203"
+          WORKFLOW_ID = 310046367
+          WORKFLOW_PATH = ".github/workflows/build-ios26-unsigned-ipa.yml"
+          ORIGIN = "https://api.github.com"
+          ROOT = "/repos/" + REPOSITORY
+          START = time.monotonic()
+          REQUESTS = []
+          CAPACITY = []
+          LIMIT_BYTES = MIB
+          resource.setrlimit(resource.RLIMIT_CPU, (12, 12))
+          resource.setrlimit(resource.RLIMIT_AS, (512 * MIB, 512 * MIB))
+          resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+          resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
+          
+          def require(condition, message):
+              if not condition:
+                  raise RuntimeError(message)
+          
+          def expired(signum, frame):
+              raise TimeoutError("110-second control deadline expired")
+          
+          signal.signal(signal.SIGALRM, expired)
+          signal.alarm(110)
+          
+          def capacity(phase):
+              free = shutil.disk_usage(os.getcwd()).free
+              with open("/proc/meminfo", "r", encoding="ascii") as stream:
+                  info = stream.read(16385)
+              require(len(info) <= 16384, "Memory observation exceeds bound")
+              memory = [line for line in info.splitlines() if line.startswith("MemAvailable:")]
+              require(len(memory) == 1, "Available memory is unobserved")
+              available = int(memory[0].split()[1]) * 1024
+              CAPACITY.append({"phase": phase, "freeBytes": free, "availableMemoryBytes": available})
+              require(free >= 256 * MIB, "Original 256 MiB source-control disk floor not met")
+              require(available >= 256 * MIB, "256 MiB control memory floor not met")
+              require(time.monotonic() - START < 109, "Control deadline exhausted")
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          
+          opener = urllib.request.build_opener(NoRedirect())
+          token = os.environ.pop("GH_TOKEN")
+          require(bool(token), "No ephemeral workflow token")
+          require(os.environ.get("GITHUB_REPOSITORY") == REPOSITORY, "Repository differs")
+          require(os.environ.get("GITHUB_REF") == "refs/heads/" + CONTROL_BRANCH, "Control branch differs")
+          require(os.environ.get("GITHUB_RUN_ATTEMPT") == "1", "This control action cannot be rerun")
+          require(os.environ.get("GITHUB_EVENT_NAME") == "push", "Unexpected control event")
+          require(os.environ.get("CONTROL_BEFORE") == SOURCE_SHA, "Control branch is not a direct successor")
+          require(os.environ.get("GITHUB_ACTOR") == "davidpovarsky", "Control actor differs")
+          require(os.environ.get("GITHUB_TRIGGERING_ACTOR") == "davidpovarsky", "Triggering actor differs")
+          require(os.environ.get("CONTROL_SENDER") == "davidpovarsky", "Push sender differs")
+          require(len(CONTROL_SHA) == 40 and all(c in "0123456789abcdef" for c in CONTROL_SHA),
+                  "Control commit identity is missing")
+          
+          def api(method, path, payload=None):
+              require(path.startswith(ROOT + "/"), "API repository differs")
+              require(method in ("GET", "POST"), "Unexpected control method")
+              require(len(REQUESTS) < 10, "Ten-request bound exhausted")
+              if method == "POST":
+                  require(path == ROOT + "/actions/workflows/" + str(WORKFLOW_ID) + "/dispatches",
+                          "Unexpected dispatch endpoint")
+                  require(not any(item["method"] == "POST" for item in REQUESTS), "One-POST bound exhausted")
+                  require(payload == {"ref": SOURCE_BRANCH, "inputs": inputs}, "Dispatch inputs differ")
+              capacity(method + " " + path.split("?")[0])
+              request_body = None if payload is None else json.dumps(payload, separators=(",", ":")).encode("utf-8")
+              require(request_body is None or len(request_body) < 4096, "Request exceeds bound")
+              request = urllib.request.Request(
+                  ORIGIN + path, data=request_body, method=method,
+                  headers={"Authorization": "Bearer " + token,
+                           "Accept": "application/vnd.github+json",
+                           "X-GitHub-Api-Version": "2022-11-28",
+                           "Content-Type": "application/json",
+                           "User-Agent": "hanlin-pro03-reviewed-catalog-e81b482e-dispatch"})
+              entry = {"method": method, "path": path.split("?")[0]}
+              REQUESTS.append(entry)
+              try:
+                  with opener.open(request, timeout=min(9, max(1, 109 - (time.monotonic() - START)))) as response:
+                      entry["status"] = response.status
+                      entry["requestId"] = response.headers.get("X-GitHub-Request-Id", "")[:128]
+                      raw = response.read(LIMIT_BYTES + 1)
+              except urllib.error.HTTPError as error:
+                  entry["status"] = error.code
+                  raise RuntimeError("GitHub rejected bounded control request with status " + str(error.code)) from None
+              require(len(raw) <= LIMIT_BYTES, "Response exceeds one MiB bound")
+              require(entry["status"] == (204 if method == "POST" else 200), "Unexpected API response")
+              if method == "POST":
+                  require(raw == b"", "Unexpected dispatch response body")
+                  return None
+              return json.loads(raw)
+          
+          def current_source():
+              path = ROOT + "/git/ref/heads/" + urllib.parse.quote(SOURCE_BRANCH, safe="/")
+              result = api("GET", path)
+              require(result.get("ref") == "refs/heads/" + SOURCE_BRANCH, "Source ref differs")
+              require(result.get("object", {}).get("type") == "commit", "Source is not a commit")
+              require(result["object"].get("sha") == SOURCE_SHA, "Source changed; no dispatch allowed")
+          
+          try:
+              capacity("fresh")
+              current_source()
+              source = api("GET", ROOT + "/git/commits/" + SOURCE_SHA)
+              require(source.get("sha") == SOURCE_SHA and source.get("tree", {}).get("sha") == SOURCE_TREE
+                      and [parent.get("sha") for parent in source.get("parents", [])] == SOURCE_PARENTS,
+                      "Source commit, full tree or parent differs")
+              control = api("GET", ROOT + "/git/commits/" + CONTROL_SHA)
+              require(control.get("sha") == CONTROL_SHA
+                      and [parent.get("sha") for parent in control.get("parents", [])] == [SOURCE_SHA],
+                      "Control commit is not the direct single-parent successor")
+              workflow = api("GET", ROOT + "/actions/workflows/" + str(WORKFLOW_ID))
+              require(workflow.get("id") == WORKFLOW_ID and workflow.get("path") == WORKFLOW_PATH
+                      and workflow.get("state") == "active", "Original workflow identity or state differs")
+              query = urllib.parse.urlencode({"head_sha": SOURCE_SHA, "event": "workflow_dispatch", "per_page": 100})
+              runs = api("GET", ROOT + "/actions/workflows/" + str(WORKFLOW_ID) + "/runs?" + query)
+              require(isinstance(runs.get("workflow_runs"), list), "Workflow run collection missing")
+              require(type(runs.get("total_count")) is int, "Workflow run count missing")
+              require(runs["total_count"] == len(runs["workflow_runs"]) <= 100, "Workflow run collection incomplete")
+              for run in runs["workflow_runs"]:
+                  require(run.get("workflow_id") == WORKFLOW_ID and run.get("head_sha") == SOURCE_SHA
+                          and run.get("head_branch") == SOURCE_BRANCH and run.get("event") == "workflow_dispatch",
+                          "Workflow run filter differs")
+              require(runs["total_count"] == 0, "An actual run already exists for e81b482e; no duplicate dispatch")
+              for state in ("in_progress", "queued", "waiting"):
+                  query = urllib.parse.urlencode({"status": state, "per_page": 100})
+                  queue = api("GET", ROOT + "/actions/workflows/" + str(WORKFLOW_ID) + "/runs?" + query)
+                  require(isinstance(queue.get("workflow_runs"), list) and type(queue.get("total_count")) is int,
+                          "Workflow queue observation is missing")
+                  require(queue["total_count"] == len(queue["workflow_runs"]) == 0,
+                          "Original workflow queue is occupied; no dispatch or cancellation")
+              current_source()
+              inputs = {
+                  'code_fence_webkit_validation_only': False,
+                  'compare_base_sha': 'e81b482efec58e3d9b7dd128842b1ddeef201782',
+                  'composer_expected_sha': '',
+                  'composer_validation_only': False,
+                  'diagnostics_capture_validation_only': False,
+                  'exact_test_selector': '',
+                  'fast_validation_only': False,
+                  'force_clean_build': False,
+                  'full_validation': False,
+                  'markdown_renderer_validation_only': False,
+                  'measure_warm_rebuild': False,
+                  'nativescript_metadata_validation_only': False,
+                  'nativescript_poc_only': False,
+                  'phase1_validation_only': False,
+                  'runtime_bundle_artifact_run_id': '',
+                  'runtime_bundle_only': False,
+                  'runtime_job_foundation_only': False,
+                  'runtime_publish_release': False,
+                  'runtime_reuse_artifacts_run_id': '',
+                  'scripting_package_test_filter': '',
+                  'simulator_e2e_only': False,
+                  'target_validation_group': 'sdk_native_locked_inputs',
+                  'testflight_audience_source_build': '',
+                  'testflight_existing_build_number': '',
+                  'testflight_upload': False,
+              }
+              api("POST", ROOT + "/actions/workflows/" + str(WORKFLOW_ID) + "/dispatches",
+                  {"ref": SOURCE_BRANCH, "inputs": inputs})
+              print(json.dumps({"status": "DISPATCH_ACCEPTED_HTTP_204", "sourceSha": SOURCE_SHA,
+                                "sourceBranch": SOURCE_BRANCH, "workflowId": WORKFLOW_ID,
+                                "sourceTree": SOURCE_TREE, "sourceParents": SOURCE_PARENTS,
+                                "controlSha": CONTROL_SHA, "controlBranch": CONTROL_BRANCH,
+                                "actor": os.environ.get("GITHUB_ACTOR"),
+                                "triggeringActor": os.environ.get("GITHUB_TRIGGERING_ACTOR"),
+                                "pushSender": os.environ.get("CONTROL_SENDER"),
+                                "POSTsAttempted": sum(item["method"] == "POST" for item in REQUESTS),
+                                "inputs": inputs, "requests": REQUESTS, "capacity": CAPACITY,
+                                "elapsedSeconds": time.monotonic() - START,
+                                "childProcesses": 0, "checkout": False,
+                                "nativeAcceptance": "PENDING_ACTUAL_RUN"}, sort_keys=True))
+          except Exception as error:
+              print(json.dumps({"status": "CONTROL_FAILED", "errorType": type(error).__name__,
+                                "sourceSha": SOURCE_SHA, "controlSha": CONTROL_SHA,
+                                "POSTsAttempted": sum(item["method"] == "POST" for item in REQUESTS),
+                                "requests": REQUESTS, "capacity": CAPACITY,
+                                "elapsedSeconds": time.monotonic() - START,
+                                "automaticRetry": False, "nativeAcceptance": "NOT_OBTAINED"}, sort_keys=True))
+              raise SystemExit(1) from None
+          finally:
+              signal.alarm(0)
+          PY
