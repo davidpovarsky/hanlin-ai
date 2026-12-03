@@ -21,6 +21,33 @@ extension HanlinApplePhotosService {
         try Task.checkCancellation(); try HanlinPhotosValidation.identifier(assetID)
         try specification.validate(imageData: nativeData); try Self.requireAuthorization(.readWrite)
         let asset = try Self.asset(assetID)
+        // PHImageManager may deliver a different encoding even for .original.
+        // Use the revision-checked resource stream when the original still is
+        // unambiguous. Keep PhotoKit's selection for RAW pairs and HDR requests.
+        if nativeData, specification.version == .original, specification.preferHDR != true,
+           asset.mediaType == .image {
+            let originals = Self.resourceValues(for: asset).filter {
+                $0.reference.type == PHAssetResourceType.photo.rawValue ||
+                    $0.reference.type == PHAssetResourceType.alternatePhoto.rawValue
+            }
+            if originals.count == 1, let original = originals.first,
+               original.reference.type == PHAssetResourceType.photo.rawValue {
+                let data = try await resourceBytes(original.reference,
+                    networkAccessAllowed: specification.networkAccessAllowed ?? false) { event in
+                        progress?(.init(operation: "image_data", assetID: assetID,
+                            fractionCompleted: event.fractionCompleted, bytesReceived: event.bytesReceived))
+                    }
+                let source = CGImageSourceCreateWithData(data as CFData, nil)
+                let properties = source.flatMap { CGImageSourceCopyPropertiesAtIndex($0, 0, nil) as? [CFString: Any] }
+                let uti = original.reference.contentType
+                return .init(assetID: assetID, filename: nil, contentType: uti,
+                    mimeType: UTType(uti)?.preferredMIMEType, dataBase64: data.base64EncodedString(),
+                    byteCount: data.count, pixelWidth: properties?[kCGImagePropertyPixelWidth] as? Int ?? original.pixelWidth,
+                    pixelHeight: properties?[kCGImagePropertyPixelHeight] as? Int ?? original.pixelHeight,
+                    orientation: properties?[kCGImagePropertyOrientation] as? UInt32 ?? CGImagePropertyOrientation.up.rawValue,
+                    metadataStripped: false)
+            }
+        }
         let manager = PHImageManager.default()
         let pending = HanlinPhotosPending<HanlinPhotosArtifact>()
         let options = PHImageRequestOptions()
@@ -127,15 +154,21 @@ extension HanlinApplePhotosService {
     @concurrent
     public func resourceData(_ reference: HanlinPhotosResourceReference, networkAccessAllowed: Bool = false,
                              progress: (@Sendable (HanlinApplePhotosProgress) -> Void)? = nil) async throws -> HanlinPhotosArtifact {
+        let data = try await resourceBytes(reference, networkAccessAllowed: networkAccessAllowed, progress: progress)
+        return .init(assetID: reference.assetID, filename: reference.filename, contentType: reference.contentType,
+            mimeType: UTType(reference.contentType)?.preferredMIMEType, dataBase64: data.base64EncodedString(),
+            byteCount: data.count, pixelWidth: nil, pixelHeight: nil, orientation: nil, metadataStripped: false)
+    }
+
+    @concurrent
+    private func resourceBytes(_ reference: HanlinPhotosResourceReference, networkAccessAllowed: Bool,
+                               progress: (@Sendable (HanlinApplePhotosProgress) -> Void)?) async throws -> Data {
         let buffer = HanlinPhotosDataBuffer()
-        let count = try await streamResource(reference, networkAccessAllowed: networkAccessAllowed, progress: progress) {
+        try await streamResource(reference, networkAccessAllowed: networkAccessAllowed, progress: progress) {
             buffer.append($0)
         }
         try Task.checkCancellation()
-        let data = buffer.data
-        return .init(assetID: reference.assetID, filename: reference.filename, contentType: reference.contentType,
-            mimeType: UTType(reference.contentType)?.preferredMIMEType, dataBase64: data.base64EncodedString(),
-            byteCount: count, pixelWidth: nil, pixelHeight: nil, orientation: nil, metadataStripped: false)
+        return buffer.data
     }
 
     private static func imageVersion(_ value: HanlinPhotosImageVersion) -> PHImageRequestOptionsVersion {
