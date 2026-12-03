@@ -29,20 +29,30 @@ struct HanlinIconStyle: Codable, Equatable, Sendable {
     }
 
     static func tint(key: String, symbol: String) -> Color {
-        let tokens = (key + " " + symbol).lowercased().split { !$0.isLetter }.map(String.init)
-        for token in tokens {
-            switch token {
-            case "weather", "sun", "alarm", "alarms", "bell", "notifications": return .orange
-            case "contacts", "person", "agent", "audio", "speech", "waveform": return .indigo
-            case "photos", "photo", "camera", "media", "film", "skill", "sparkles": return .purple
-            case "calendar", "heart", "health", "pdf": return .pink
-            case "map", "maps", "location", "mappin", "leaf", "safari", "globe": return .green
-            case "mcp", "server", "network", "book", "sefaria": return .teal
-            case "miniapp", "calculator", "calculate", "terminal", "code": return .cyan
-            default: continue
-            }
+        // A server name and the registry namespace are not the tool's purpose.
+        let identity = key.split(separator: ":", maxSplits: 1).last ?? key[...]
+        let name = HanlinToolIdentityKey.serverFallback(for: key) == nil
+            ? identity : identity.split(separator: "/", maxSplits: 1).last ?? identity
+        let tokens = Set((String(name) + " " + symbol).lowercased().split { !$0.isLetter })
+        if !tokens.isDisjoint(with: ["calendar", "calendars", "event"]) { return .red }
+        if !tokens.isDisjoint(with: ["memory", "memories", "brain"]) { return .purple }
+        if !tokens.isDisjoint(with: ["code", "coding", "terminal", "python", "forwardslash"]) { return .green }
+        if !tokens.isDisjoint(with: ["contacts", "contact"]) { return .indigo }
+        if !tokens.isDisjoint(with: ["weather", "sun", "alarm", "alarms", "bell", "notifications"]) { return .orange }
+        if !tokens.isDisjoint(with: ["search", "research", "magnifyingglass"]) { return .cyan }
+        if !tokens.isDisjoint(with: ["person", "audio", "speech", "waveform"]) { return .indigo }
+        if !tokens.isDisjoint(with: ["photos", "photo", "camera", "media", "film", "sparkles"]) { return .purple }
+        if !tokens.isDisjoint(with: ["heart", "health", "pdf"]) { return .pink }
+        if !tokens.isDisjoint(with: ["map", "maps", "location", "mappin", "leaf", "safari", "globe"]) { return .green }
+        if !tokens.isDisjoint(with: ["server", "network", "book", "sefaria"]) { return .teal }
+        if !tokens.isDisjoint(with: ["calculator", "calculate"]) { return .cyan }
+        switch key.prefix(while: { $0 != ":" }) {
+        case "agent": return .indigo
+        case "skill": return .purple
+        case "mcp": return .teal
+        case "miniApp": return .cyan
+        default: return .blue
         }
-        return .blue
     }
 }
 
@@ -150,7 +160,7 @@ public struct HanlinToolIdentityIcon: View {
                     image.symbolRenderingMode(.palette)
                         .foregroundStyle(scheme == .light ? Color.blue : Color.white, Color.orange)
                 } else {
-                    image.symbolRenderingMode(style?.multicolor == false ? .monochrome : .multicolor)
+                    image.symbolRenderingMode(style?.multicolor == true ? .multicolor : .monochrome)
                         .foregroundStyle(style?.foreground.map(Color.init(iconRGB:))
                                          ?? HanlinIconStyle.tint(key: key, symbol: glyph))
                 }

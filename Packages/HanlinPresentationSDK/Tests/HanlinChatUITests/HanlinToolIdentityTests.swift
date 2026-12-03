@@ -7,6 +7,16 @@ import Testing
 
 @Suite("Shared tool appearance")
 struct HanlinToolIdentityTests {
+    @Test func semanticColorsTakePriorityOverRegistryAndServerNames() {
+        #expect(HanlinIconStyle.tint(key: "skill:web_research", symbol: "globe") == .cyan)
+        #expect(HanlinIconStyle.tint(key: "skill:calendar_and_reminders", symbol: "sparkles") == .red)
+        #expect(HanlinIconStyle.tint(key: "miniApp:execute_python_code", symbol: "terminal") == .green)
+        #expect(HanlinIconStyle.tint(key: "mcp:calendar/search_memory", symbol: "magnifyingglass") == .purple)
+        #expect(HanlinIconStyle.tint(key: "tool:apple_contacts", symbol: "person.crop.circle") == .indigo)
+        #expect(HanlinIconStyle.tint(key: "agent:123", symbol: "calendar") == .red)
+        #expect(HanlinIconStyle.tint(key: "mcp:123/unknown", symbol: "wrench") == .teal)
+    }
+
     @Test func legacyAttachmentsAndExecutionStayIndependentOfArtwork() throws {
         var descriptor = HanlinComposerCapabilityDescriptor(
             reference: .init(kind: .tool, sourceID: "native", capabilityID: "lookup"), title: "Lookup")
