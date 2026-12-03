@@ -3,7 +3,7 @@
 Task: https://app.asana.com/0/0/1221075583825090
 Owner: PRO-02 corpus/domain contributor, built-in agent /root/corpus.
 Host contract: Hanlin product f2e6b256ae7b94a0da938f30bd2998d1003fe71c.
-TorahInspectorKit pin: 968893c1eb902b7a78e227cb6df9aa26980f96f2.
+TorahInspectorKit pin: 96c94e6d730516982fc51bbdaaf78a0a2ce46963.
 
 This additive package contributes executable Torah domain handlers to the
 original HanlinHostCatalog and the original host execute switch. It calls the
