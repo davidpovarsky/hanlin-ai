@@ -46,7 +46,7 @@ enum HanlinAppleResourceAccess {
         }
     }
 
-    static func snapshot(_ input: HanlinAppleResourceInput,
+    static func snapshot(_ input: HanlinAppleResourceInput, preservingFileExtension: Bool = false,
                          checkCancellation: () throws -> Void = {}) throws -> HanlinAppleResourceSnapshot {
         try checkCancellation()
         switch input {
@@ -58,8 +58,13 @@ enum HanlinAppleResourceAccess {
             #if canImport(Darwin)
             let scoped = url.startAccessingSecurityScopedResource()
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            // File-based PhotoKit imports inspect the suffix even with an explicit UTI.
+            // Keep the random private name and only a bounded alphanumeric extension.
+            let suffix = url.pathExtension
+            let keepSuffix = preservingFileExtension && (1...16).contains(suffix.utf8.count)
+                && suffix.utf8.allSatisfy { (48...57).contains($0) || (65...90).contains($0) || (97...122).contains($0) }
             let destination = FileManager.default.temporaryDirectory
-                .appendingPathComponent("hanlin-apple-snapshot-" + UUID().uuidString)
+                .appendingPathComponent("hanlin-apple-snapshot-" + UUID().uuidString + (keepSuffix ? "." + suffix : ""))
             var coordinationError: NSError?
             var copyResult: Result<Void, Error>?
             NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: .withoutChanges,
