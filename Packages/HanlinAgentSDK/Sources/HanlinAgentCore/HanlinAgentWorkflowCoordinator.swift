@@ -61,7 +61,7 @@ public final class HanlinAgentWorkflowCoordinator {
     private let performer: Performer
     private let admission: Admission
     private let valueProtection: HanlinWorkflowValueProtection?
-    private var admitting = false
+    private var admissionPhase: AdmissionPhase?
     private var revision: UInt64?
     private var journal: [HanlinTranscriptEntry] = []
     private var lastSnapshot: HanlinAgentWorkflowRun?
@@ -69,6 +69,7 @@ public final class HanlinAgentWorkflowCoordinator {
     private var pauseRequested = false
     private var cancellationRequested = false
     private var activeSteps: [String: Task<HanlinWorkflowStepOutcome, Error>] = [:]
+    private enum AdmissionPhase { case execution, inspection, reconciliation, failedStepRetry }
     private enum Boundary: Error { case paused, waiting, cancelled }
 
     public init(namespace: HanlinConversationNamespace, store: any HanlinConversationStore,
@@ -79,8 +80,9 @@ public final class HanlinAgentWorkflowCoordinator {
     }
 
     public func start(_ run: HanlinAgentWorkflowRun) async throws -> HanlinAgentWorkflowRun {
-        guard !isRunning, !admitting, snapshot == nil else { throw HanlinHostError.duplicateInvocation }
-        admitting = true; defer { admitting = false }
+        guard !isRunning, admissionPhase == nil, snapshot == nil else { throw HanlinHostError.duplicateInvocation }
+        admissionPhase = .execution; defer { admissionPhase = nil }
+        cancellationRequested = false
         try run.validate()
         guard run.parentSession.context.namespace == namespace,
               try await store.load(run.id, namespace: namespace) == nil else { throw HanlinHostError.storeConflict }
@@ -96,8 +98,9 @@ public final class HanlinAgentWorkflowCoordinator {
     }
 
     public func resume(_ runID: UUID) async throws -> HanlinAgentWorkflowRun {
-        guard !isRunning, !admitting else { throw HanlinHostError.duplicateInvocation }
-        admitting = true; defer { admitting = false }
+        guard !isRunning, admissionPhase == nil else { throw HanlinHostError.duplicateInvocation }
+        admissionPhase = .execution; defer { admissionPhase = nil }
+        pauseRequested = false; cancellationRequested = false
         let saved = try await loadSnapshot(runID)
         // A process loss after a durable pending marker is never permission to repeat its effect.
         if saved.checkpoints.values.contains(where: { $0.state == .running || $0.state == .uncertain }) {
@@ -109,14 +112,13 @@ public final class HanlinAgentWorkflowCoordinator {
         guard !saved.checkpoints.values.contains(where: { $0.state == .failed }) else {
             throw HanlinAgentProfileError.invalid("Resolve or explicitly retry the failed step before resuming.")
         }
-        pauseRequested = false; cancellationRequested = false
         return try await execute()
     }
 
     /// Loads a durable snapshot without resuming, dispatching or claiming a live run.
     public func inspect(_ runID: UUID) async throws -> HanlinAgentWorkflowRun {
-        guard !isRunning, !admitting else { throw HanlinHostError.duplicateInvocation }
-        admitting = true; defer { admitting = false }
+        guard !isRunning, admissionPhase == nil else { throw HanlinHostError.duplicateInvocation }
+        admissionPhase = .inspection; defer { admissionPhase = nil }
         return try await loadSnapshot(runID)
     }
 
@@ -136,9 +138,22 @@ public final class HanlinAgentWorkflowCoordinator {
         try await persist()
     }
     public func cancel() async throws {
-        cancellationRequested = true
-        for task in activeSteps.values { task.cancel() }
-        if !isRunning { snapshot?.state = .cancelled; try await persist() }
+        if admissionPhase == .execution || isRunning {
+            // Execution admission can suspend before this run owns the loaded snapshot.
+            cancellationRequested = true
+            for task in activeSteps.values { task.cancel() }
+            return
+        }
+        guard admissionPhase == nil else { throw HanlinHostError.duplicateInvocation }
+        guard let state = snapshot?.state else { throw HanlinHostError.invalidRecord }
+        switch state {
+        case .completed, .failed, .cancelled, .needsReconciliation:
+            try await persistenceTail?.value
+        case .queued, .running, .pauseRequested, .paused, .awaitingInput:
+            let nextState: HanlinAgentWorkflowRun.State = hasUncertainStep ? .needsReconciliation : .cancelled
+            snapshot?.state = nextState
+            try await persist()
+        }
     }
     /// Variable patches apply at the next boundary. Input repair is explicit and only
     /// available while paused/awaiting input; completed or uncertain calls keep their receipts.
@@ -170,9 +185,9 @@ public final class HanlinAgentWorkflowCoordinator {
     /// Host reconciliation is required; callers cannot supply a claimed success as a checkpoint.
     public func reconcile(path: String,
                           resolver: @MainActor @Sendable (HanlinWorkflowStepCheckpoint) async throws -> HanlinWorkflowStepOutcome) async throws {
-        guard !isRunning, !admitting, let pending = snapshot?.checkpoints[path],
+        guard !isRunning, admissionPhase == nil, let pending = snapshot?.checkpoints[path],
               pending.state == .running || pending.state == .uncertain else { throw HanlinHostError.invalidArguments }
-        admitting = true; defer { admitting = false }
+        admissionPhase = .reconciliation; defer { admissionPhase = nil }
         let result = try await resolver(pending)
         guard result.receipt.invocationID == pending.invocationID,
               result.receipt.effectState == .confirmedCommitted || result.receipt.effectState == .confirmedNoEffect else {
@@ -186,11 +201,11 @@ public final class HanlinAgentWorkflowCoordinator {
         try await persist()
     }
     public func retryFailed(path: String) async throws {
-        guard !isRunning, !admitting, let checkpoint = snapshot?.checkpoints[path], checkpoint.state == .failed,
+        guard !isRunning, admissionPhase == nil, let checkpoint = snapshot?.checkpoints[path], checkpoint.state == .failed,
               checkpoint.receipt?.effectState == .notDispatched || checkpoint.receipt?.effectState == .confirmedNoEffect else {
             throw HanlinHostError.unresolvedWrite
         }
-        admitting = true; defer { admitting = false }
+        admissionPhase = .failedStepRetry; defer { admissionPhase = nil }
         snapshot?.checkpoints[path] = .init(path: path)
         snapshot?.state = .paused
         try await persist()
@@ -198,12 +213,15 @@ public final class HanlinAgentWorkflowCoordinator {
 
     private func execute() async throws -> HanlinAgentWorkflowRun {
         guard !isRunning, let value = snapshot else { throw HanlinHostError.duplicateInvocation }
-        try await admission(value)
+        if !hasCancellationRequest { try await admission(value) }
         isRunning = true
         defer { isRunning = false }
-        snapshot?.state = .running
-        try await persist()
+        if !hasCancellationRequest {
+            snapshot?.state = .running
+            try await persist()
+        }
         do {
+            try boundary()
             try await executeGraph(value.definition.steps, prefix: "", localVariables: [:],
                                    inputs: value.inputs, workflowStack: [value.definition.id])
             try boundary()
@@ -236,8 +254,10 @@ public final class HanlinAgentWorkflowCoordinator {
     private var hasUncertainStep: Bool {
         snapshot?.checkpoints.values.contains { $0.state == .running || $0.state == .uncertain } == true
     }
+    private var hasCancellationRequest: Bool { cancellationRequested || Task.isCancelled }
+
     private func boundary() throws {
-        if cancellationRequested || Task.isCancelled { throw Boundary.cancelled }
+        if hasCancellationRequest { throw Boundary.cancelled }
         if pauseRequested { throw Boundary.paused }
     }
 
