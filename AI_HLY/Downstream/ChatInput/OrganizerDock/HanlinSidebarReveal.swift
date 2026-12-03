@@ -9,14 +9,17 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
     @Binding var isPresented: Bool
     let reservesBackGesture: Bool
     let aboveDockedKeyboard: Bool
+    let onPrimaryBack: (() -> Void)?
     let sidebar: Sidebar
     let content: Content
 
     init(isPresented: Binding<Bool>, reservesBackGesture: Bool, aboveDockedKeyboard: Bool = false,
+         onPrimaryBack: (() -> Void)? = nil,
          @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder content: () -> Content) {
         _isPresented = isPresented
         self.reservesBackGesture = reservesBackGesture
         self.aboveDockedKeyboard = aboveDockedKeyboard
+        self.onPrimaryBack = onPrimaryBack
         self.sidebar = sidebar()
         self.content = content()
     }
@@ -117,7 +120,9 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                     reservesBackGesture: reservesBackGesture,
                     contentDirection: contentDirection,
                     size: CGSize(width: width, height: geometry.size.height),
-                    sidebarWidth: sidebarWidth),
+                    sidebarWidth: sidebarWidth,
+                    hasPrimaryBack: onPrimaryBack != nil),
+                onPrimaryBack: onPrimaryBack,
                 onChanged: { delta in
                     var transaction = Transaction()
                     transaction.disablesAnimations = true
@@ -187,6 +192,7 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
         var contentDirection: LayoutDirection
         var size: CGSize
         var sidebarWidth: CGFloat
+        var hasPrimaryBack = false
 
         var openingSign: CGFloat {
             HanlinSidebarDragPolicy.openingSign(for: contentDirection)
@@ -196,6 +202,22 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
             isPresented && (openingSign > 0
                 ? point.x < sidebarWidth
                 : point.x > size.width - sidebarWidth)
+        }
+
+        // The drawer already waits for the native edge recognizer to fail.
+        // When a hidden-chevron destination declines that gesture, the edge
+        // must still return to Home, never open the drawer or drop the drag.
+        func acceptsPrimaryBack(at point: CGPoint, velocity: CGPoint) -> Bool {
+            guard hasPrimaryBack, reservesBackGesture, !isPresented, isEnabled,
+                  CGRect(origin: .zero, size: size).contains(point) else { return false }
+            let distance = openingSign > 0 ? point.x : size.width - point.x
+            return distance < 32 && velocity.x * openingSign > abs(velocity.y) * 1.3
+        }
+
+        func completesPrimaryBack(translation: CGFloat, velocity: CGFloat) -> Bool {
+            guard hasPrimaryBack, !isPresented, isEnabled, translation > 0, velocity >= 0,
+                  size.width > 0 else { return false }
+            return translation + velocity * 0.15 > size.width * 0.5
         }
 
         func acceptsStart(at point: CGPoint, velocity: CGPoint) -> Bool {
@@ -213,6 +235,7 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
     }
 
     let configuration: Configuration
+    let onPrimaryBack: (() -> Void)?
     let onChanged: @MainActor (CGFloat) -> Void
     let onEnded: @MainActor (CGFloat, CGFloat, Bool) -> Void
 
@@ -241,6 +264,13 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
         // local vectors may already have mirrored X in an RTL application.
         // Apply the reveal direction exactly once, including admission below.
         let delta = recognizer.translation(in: nil).x * direction
+        if context.coordinator.returningHome {
+            if recognizer.state == .ended,
+               configuration.completesPrimaryBack(translation: delta, velocity: recognizer.velocity(in: nil).x * direction) {
+                onPrimaryBack?()
+            }
+            return
+        }
         switch recognizer.state {
         case .began, .changed:
             onChanged(delta)
@@ -258,6 +288,7 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
         var configuration: Configuration
         private let converter: CoordinateSpaceConverter
         private var startPoint: CGPoint = .zero
+        private(set) var returningHome = false
 
         init(configuration: Configuration, converter: CoordinateSpaceConverter) {
             self.configuration = configuration
@@ -265,6 +296,7 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
         }
 
         func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+            returningHome = false
             startPoint = converter.convert(globalPoint: touch.location(in: nil), to: .local)
             let inSidebar = configuration.containsSidebar(startPoint)
             return configuration.isEnabled
@@ -273,7 +305,15 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
 
         func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
             guard let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
-            return configuration.acceptsStart(at: startPoint, velocity: pan.velocity(in: nil))
+            let velocity = pan.velocity(in: nil)
+            returningHome = configuration.acceptsPrimaryBack(at: startPoint, velocity: velocity)
+            let reveal = configuration.acceptsStart(at: startPoint, velocity: velocity)
+            #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+            if ProcessInfo.processInfo.environment["HANLIN_DOCK_ACCEPTANCE_FIXTURES"] == "1" {
+                print("[HANLIN_PAN] start=\(startPoint) velocity=\(velocity) primary=\(returningHome) drawer=\(reveal)")
+            }
+            #endif
+            return returningHome || reveal
         }
 
         func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
@@ -285,6 +325,9 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
 
         func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
                                shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+            // A transcript drag for keyboard dismissal can recognize at the
+            // same time. Native edge navigation still has first refusal.
+            if returningHome && !(otherGestureRecognizer is UIScreenEdgePanGestureRecognizer) { return true }
             guard let scroll = otherGestureRecognizer.view as? UIScrollView,
                   otherGestureRecognizer === scroll.panGestureRecognizer else { return false }
             // A strictly horizontal reveal may coexist with vertical scrolling;

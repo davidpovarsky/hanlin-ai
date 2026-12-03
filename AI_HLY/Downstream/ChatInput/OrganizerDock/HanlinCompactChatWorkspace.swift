@@ -168,12 +168,21 @@ struct HanlinCompactChatWorkspace: View {
         return nil
     }
 
+    private var primaryBackAction: (() -> Void)? {
+        guard path.count == 1, let id = activeChatID, !showsHistory else { return nil }
+        return {
+            guard path == [.chat(id)], !showsHistory else { return }
+            withAnimation { path.removeLast() }
+        }
+    }
+
     var body: some View {
         // NavigationStack receives keyboard insets in its own UIKit content
         // host. The persistent sibling dock needs the same visible viewport;
         // the outer workspace owns keyboard avoidance for both children.
         HanlinSidebarReveal(isPresented: $showsHistory, reservesBackGesture: !path.isEmpty,
-                            aboveDockedKeyboard: keyboardOverlap > 0) {
+                            aboveDockedKeyboard: keyboardOverlap > 0,
+                            onPrimaryBack: primaryBackAction) {
             historySidebar
         } content: {
             workspaceSurface
