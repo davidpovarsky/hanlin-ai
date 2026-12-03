@@ -147,11 +147,9 @@ enum AgentRuntimeUIAcceptanceProvider {
 #endif
     }
 
-    static func sampleMCPArchiveURL() -> URL {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("hanlin-echo-mcp-acceptance.tgz")
-        if FileManager.default.fileExists(atPath: url.path) {
-            return url
-        }
+    static func sampleMCPArchiveURL(storeID: UUID) throws -> URL {
+        let filename = "hanlin-echo-mcp-\(storeID.uuidString).tgz"
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(filename)
         let packageJSON = """
         {
           "name": "hanlin-echo-mcp",
@@ -208,9 +206,8 @@ enum AgentRuntimeUIAcceptanceProvider {
         entries.append(TarEntry(info: srvInfo, data: srvData))
 
         let tarData = TarContainer.create(from: entries)
-        if let tgzData = try? GzipArchive.archive(data: tarData) {
-            try? tgzData.write(to: url, options: .atomic)
-        }
+        let tgzData = try GzipArchive.archive(data: tarData)
+        try tgzData.write(to: url, options: .atomic)
         return url
     }
 
@@ -1252,37 +1249,57 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
         }
 
         // 10. UI-08 Conversational MCP lifecycle Turn 1 & Turn 2
-        if bodyString.contains("PROMPT_UI08_MCP_TURN_2") {
-            if bodyString.contains("ui08-mcp-call-2") {
-                emitFinalAnswer("UI08_MCP_TURN_2_COMPLETE: ECHO_PONG_OK:turn2")
-            } else {
-                emitToolCall(
-                    id: "ui08-mcp-call-2",
-                    name: "mcp__hanlin_echo_mcp__echo_ping",
-                    arguments: #"{"message":"turn2"}"#
-                )
+        if currentText == "PROMPT_UI08_MCP_TURN_1" || currentText == "PROMPT_UI08_MCP_TURN_2" {
+            let first = currentText == "PROMPT_UI08_MCP_TURN_1"
+            let turn = first ? "1" : "2"
+            let callID = "ui08-mcp-call-" + turn
+            let alias = "mcp__hanlin_echo_mcp__echo_ping"
+            let expected = "ECHO_PONG_OK:turn" + turn
+            let tools = body?["tools"] as? [[String: Any]] ?? []
+            let advertised = Set(tools.compactMap { ($0["function"] as? [String: Any])?["name"] as? String })
+            func discover(_ name: String) {
+                let id = "ui08-find-" + name + "-" + turn
+                guard toolResult(id) == nil else {
+                    emitFinalAnswer("UI08_TOOL_NOT_ADVERTISED_" + name)
+                    return
+                }
+                emitToolCall(id: id, name: "tool_search", arguments: #"{"query":"\#(name)","limit":1}"#)
             }
-            return
-        }
 
-        if bodyString.contains("PROMPT_UI08_MCP_TURN_1") {
-            if bodyString.contains("ui08-mcp-call-1") {
-                emitFinalAnswer("UI08_MCP_TURN_1_COMPLETE: ECHO_PONG_OK:turn1")
-            } else if bodyString.contains("ui08-mcp-install") {
-                emitToolCall(
-                    id: "ui08-mcp-call-1",
-                    name: "mcp__hanlin_echo_mcp__echo_ping",
-                    arguments: #"{"message":"turn1"}"#
-                )
+            // A call ID also appears on failed calls. Only the matching worker
+            // result can complete a turn, including the second turn without reinstall.
+            if let result = toolResult(callID) {
+                guard let match = result.range(of: expected) else {
+                    emitFinalAnswer("UI08_WORKER_RESULT_NOT_VERIFIED")
+                    return
+                }
+                emitFinalAnswer("UI08_MCP_TURN_" + turn + "_COMPLETE: " + String(result[match]))
+            } else if first && toolResult("ui08-mcp-install") == nil {
+                guard advertised.contains("manage_mcp_servers") else { discover("manage_mcp_servers"); return }
+                guard let storeID = AgentRuntimeUIAcceptanceProvider.phase2StoreID,
+                      let archive = try? AgentRuntimeUIAcceptanceProvider.sampleMCPArchiveURL(storeID: storeID),
+                      let data = try? JSONSerialization.data(withJSONObject: [
+                        "action": "install", "package_spec": archive.path, "entry_point": "server.mjs",
+                        "progress_summary": "Install the local acceptance echo server."
+                      ]) else {
+                    emitFinalAnswer("UI08_PACKAGE_NOT_PREPARED")
+                    return
+                }
+                emitToolCall(id: "ui08-mcp-install", name: "manage_mcp_servers",
+                             arguments: String(decoding: data, as: UTF8.self))
             } else {
-                let archivePath = AgentRuntimeUIAcceptanceProvider.sampleMCPArchiveURL().path
-                    .replacingOccurrences(of: "\\", with: "\\\\")
-                    .replacingOccurrences(of: "\"", with: "\\\"")
-                emitToolCall(
-                    id: "ui08-mcp-install",
-                    name: "manage_mcp_servers",
-                    arguments: "{\"action\":\"install\",\"package_spec\":\"\(archivePath)\",\"entry_point\":\"server.mjs\"}"
-                )
+                if first {
+                    guard let install = toolResult("ui08-mcp-install"),
+                          install.contains("server_installed: true"),
+                          install.contains("selected_for_current_chat: true"),
+                          install.contains("worker_running: true"), install.contains(alias) else {
+                        emitFinalAnswer("UI08_INSTALL_NOT_VERIFIED")
+                        return
+                    }
+                }
+                guard advertised.contains(alias) else { discover(alias); return }
+                emitToolCall(id: callID, name: alias,
+                             arguments: #"{"message":"turn\#(turn)","progress_summary":"Echo the acceptance message."}"#)
             }
             return
         }

@@ -1855,11 +1855,22 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testUI08ConversationalMCPLifecycleAndSecondTurnReuse() throws {
+        continueAfterFailure = false
         let app = launchAcceptanceApp(isolatedStore: true)
+        let store = try XCTUnwrap(app.launchEnvironment["HANLIN_PHASE2_STORE_ID"])
         openChat(in: app)
+        revokeRememberedToolPermissions(in: app)
 
         // Turn 1: Install local .tgz MCP server via manage_mcp_servers and call mcp__hanlin_echo_mcp__echo_ping in the same turn
         sendPrompt("PROMPT_UI08_MCP_TURN_1", in: app)
+
+        approveOriginalToolRequest([
+            "action": "install", "entry_point": "server.mjs",
+            "progress_summary": "Install the local acceptance echo server."
+        ], in: app, remembersDecision: true, fixtureArchive: "hanlin-echo-mcp-\(store).tgz")
+        approveOriginalToolRequest([
+            "message": "turn1", "progress_summary": "Echo the acceptance message."
+        ], in: app, remembersDecision: true)
 
         let turn1Answer = app.descendants(matching: .any).matching(
             NSPredicate(format: "label CONTAINS 'UI08_MCP_TURN_1_COMPLETE'")
@@ -2746,6 +2757,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     /// This is not another chat turn, an injected grant, or a tool-result stub.
     private func approveOriginalToolRequest(_ expected: [String: String], in app: XCUIApplication,
                                             remembersDecision: Bool = false,
+                                            fixtureArchive: String? = nil,
                                             inspectPendingCard: ((XCUIElement) -> Void)? = nil,
                                             file: StaticString = #filePath, line: UInt = #line) {
         let allowIdentifier = remembersDecision ? "hanlin-tool-consent-allow-remember" : "hanlin-tool-consent-allow-once"
@@ -2818,6 +2830,27 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         guard reviewExists,
               let actual = (try? JSONSerialization.jsonObject(with: Data(review.label.utf8))) as? [String: Any] else {
             XCTFail("The original request must contain reviewable JSON", file: file, line: line); return
+        }
+        var expected = expected
+        if let fixtureArchive {
+            // The UI runner and Hanlin have different data container UUIDs on
+            // the same disposable simulator. Accept only the per-run archive
+            // inside a sibling app's tmp directory, never a remote package.
+            guard let path = actual["package_spec"] as? String, path.hasPrefix("/"),
+                  !(path as NSString).pathComponents.contains("..") else {
+                XCTFail("Expected a local acceptance archive", file: file, line: line); return
+            }
+            let archive = URL(fileURLWithPath: path).resolvingSymlinksInPath()
+            let tmp = archive.deletingLastPathComponent()
+            let container = tmp.deletingLastPathComponent()
+            let root = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
+                .deletingLastPathComponent().deletingLastPathComponent()
+            guard archive.lastPathComponent == fixtureArchive, tmp.lastPathComponent == "tmp",
+                  UUID(uuidString: container.lastPathComponent) != nil,
+                  container.deletingLastPathComponent().path == root.path else {
+                XCTFail("Unexpected acceptance archive location", file: file, line: line); return
+            }
+            expected["package_spec"] = path
         }
         let allowed = Set(expected.keys).union(["progress_summary", "result_presentation"])
         XCTAssertTrue(Set(actual.keys).isSubset(of: allowed), "Unexpected business arguments", file: file, line: line)
