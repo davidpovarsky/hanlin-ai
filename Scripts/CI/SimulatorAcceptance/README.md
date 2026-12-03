@@ -69,7 +69,7 @@ build number. For example, after recording the actual measured disk need and
 margin in the queue:
 
 ```sh
-BUILD_NUMBER=149202 UI_ACCEPTANCE_EVIDENCE=/absolute/owned/evidence \
+BUILD_NUMBER="${reserved_build_number:?Set the verified unused build number}" UI_ACCEPTANCE_EVIDENCE=/absolute/owned/evidence \
 python3 Scripts/CI/SimulatorAcceptance/run_app.py \
   --managed-storage /Users/m1/.local/bin/mac-storage \
   --managed-profile xcode27-ios27-production-ui-release \
