@@ -5,6 +5,8 @@ import SwiftUI
 public enum HanlinBridgeHostSettingsPlacement: Sendable, Equatable {
     case toolbar
     case topInset
+    /// The host embeds HanlinBridgeHostSettingsLink in its settings navigation.
+    case settings
 }
 
 public extension View {
@@ -35,6 +37,8 @@ private struct HanlinBridgeHostChrome: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            .environment(\.bridgeSettings, settingsPlacement == .settings
+                ? BridgeSettingsContext(scene: scene, appearance: appearance) : nil)
             .safeAreaInset(edge: .top, spacing: 0) {
                 VStack(alignment: .trailing, spacing: 0) {
                     if settingsPlacement == .topInset {
@@ -43,8 +47,12 @@ private struct HanlinBridgeHostChrome: ViewModifier {
                             .padding(.vertical, 8)
                             .frame(maxWidth: .infinity, alignment: .trailing)
                     }
-                    HanlinBridgeStatusStrip(snapshot: scene.snapshot, appearance: appearance,
-                                           openSettings: openSettings)
+                    if settingsPlacement == .settings {
+                        HanlinBridgeCompactActivity(snapshot: scene.snapshot, appearance: appearance)
+                    } else {
+                        HanlinBridgeStatusStrip(snapshot: scene.snapshot, appearance: appearance,
+                                               openSettings: openSettings)
+                    }
                 }
             }
             .toolbar {
@@ -56,15 +64,7 @@ private struct HanlinBridgeHostChrome: ViewModifier {
             }
             .sheet(isPresented: $presentsSettings) {
                 NavigationStack {
-                    HanlinBridgeSettingsView(snapshot: scene.snapshot, scope: scene.scope,
-                        appearance: appearance, actions: scene.settingsActions)
-                        .safeAreaInset(edge: .top, spacing: 0) {
-                            if scene.lastCleanupError != nil {
-                                notice(.cleanupUnconfirmed)
-                            } else if !scene.hasConnectionSetup && !scene.isConfigured {
-                                notice(.setupUnavailable)
-                            }
-                        }
+                    BridgeHostSettings(scene: scene, appearance: appearance)
                         .toolbar {
                             ToolbarItem(placement: .confirmationAction) {
                                 Button { presentsSettings = false } label: {
@@ -83,6 +83,54 @@ private struct HanlinBridgeHostChrome: ViewModifier {
     }
 
     private func openSettings() { presentsSettings = true }
+}
+
+@MainActor
+private struct BridgeSettingsContext {
+    let scene: HanlinBridgeHostScene
+    let appearance: HanlinBridgeAppearance
+}
+
+private extension EnvironmentValues {
+    @Entry var bridgeSettings: BridgeSettingsContext? = nil
+}
+
+/// Uses the receiving window's live scene, including inside a presented settings cover.
+public struct HanlinBridgeHostSettingsLink: View {
+    @Environment(\.bridgeSettings) private var context
+    @Environment(\.locale) private var locale
+
+    public init() {}
+
+    public var body: some View {
+        if let context {
+            NavigationLink {
+                BridgeHostSettings(scene: context.scene, appearance: context.appearance)
+                    .id(ObjectIdentifier(context.scene))
+            } label: {
+                Label(BridgeCopy.settings.text(in: locale), systemImage: "link")
+            }
+            .accessibilityIdentifier("hanlin.bridge.settings")
+        }
+    }
+}
+
+private struct BridgeHostSettings: View {
+    @Environment(\.locale) private var locale
+    let scene: HanlinBridgeHostScene
+    let appearance: HanlinBridgeAppearance
+
+    var body: some View {
+        HanlinBridgeSettingsView(snapshot: scene.snapshot, scope: scene.scope,
+                                 appearance: appearance, actions: scene.settingsActions)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if scene.lastCleanupError != nil {
+                    notice(.cleanupUnconfirmed)
+                } else if !scene.hasConnectionSetup && !scene.isConfigured {
+                    notice(.setupUnavailable)
+                }
+            }
+    }
 
     private func notice(_ copy: BridgeHostCopy) -> some View {
         Text(verbatim: copy.text(in: locale))

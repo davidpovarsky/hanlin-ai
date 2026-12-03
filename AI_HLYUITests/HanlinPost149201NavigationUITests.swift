@@ -66,6 +66,30 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         element.tap()
     }
 
+    func testBridgeSettingsEnglish() { verifyBridgeSettings(hebrew: false) }
+    func testBridgeSettingsHebrew() { verifyBridgeSettings(hebrew: true) }
+
+    private func verifyBridgeSettings(hebrew: Bool) {
+        launch(hebrew: hebrew)
+        let elements = app.descendants(matching: .any)
+        let link = elements["hanlin.bridge.settings"].firstMatch
+        XCTAssertFalse(link.exists)
+        XCTAssertFalse(elements["hanlin.bridge.activity"].firstMatch.exists)
+        attach(hebrew ? "bridge-chat-he" : "bridge-chat-en")
+        openSidebar()
+        tap("hanlin-settings-tab")
+        let list = elements["hanlin-settings-list"].firstMatch
+        XCTAssertTrue(list.waitForExistence(timeout: 10))
+        for _ in 0..<8 {
+            if link.isHittable { break }
+            list.swipeUp()
+        }
+        XCTAssertTrue(link.isHittable)
+        link.tap()
+        XCTAssertTrue(elements["hanlin.bridge.hostNotice"].firstMatch.waitForExistence(timeout: 10))
+        attach(hebrew ? "bridge-settings-he" : "bridge-settings-en")
+    }
+
     private func openSidebar() {
         let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
         if profile.exists && profile.isHittable { return }

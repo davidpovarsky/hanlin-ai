@@ -133,7 +133,7 @@ struct HanlinApplicationBridgeInstallationModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .hanlinBridgeHost(owner.scene, appearance: configuration?.appearance ?? .init(),
-                settingsPlacement: .topInset)
+                settingsPlacement: .settings)
             .onChange(of: key, initial: true) { _, _ in mount() }
             .onAppear { mount() }
             .onDisappear { _ = owner.retire(matching: key) }

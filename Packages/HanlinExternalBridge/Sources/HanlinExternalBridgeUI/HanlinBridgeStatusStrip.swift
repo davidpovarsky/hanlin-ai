@@ -74,6 +74,30 @@ struct BridgeLeaseSchedule: TimelineSchedule {
     }
 }
 
+/// The settings list owns interaction. Reserve only the line itself while connected.
+struct HanlinBridgeCompactActivity: View {
+    @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let snapshot: HanlinBridgeConnectionSnapshot
+    let appearance: HanlinBridgeAppearance
+
+    var body: some View {
+        TimelineView(BridgeLeaseSchedule(expiry: snapshot.leaseExpiresAt)) { timeline in
+            let presentation = BridgePresentation(snapshot: snapshot, now: max(timeline.date, .now))
+            if presentation.showsStrip {
+                BridgeActivityLine(appearance: appearance,
+                                   animates: presentation.animates(reduceMotion: reduceMotion))
+                    .frame(height: 2)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(verbatim: BridgeCopy.settings.text(in: locale)))
+                    .accessibilityValue(Text(verbatim: presentation.status.copy.text(in: locale)))
+                    .accessibilityIdentifier("hanlin.bridge.activity")
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
 private struct BridgeActivityLine: View {
     let appearance: HanlinBridgeAppearance
     let animates: Bool
