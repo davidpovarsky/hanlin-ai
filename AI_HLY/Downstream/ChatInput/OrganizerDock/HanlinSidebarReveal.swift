@@ -11,17 +11,17 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
     let aboveDockedKeyboard: Bool
     let onPrimaryBack: (() -> Void)?
     let sidebar: Sidebar
-    let content: Content
+    let content: (CGFloat) -> Content
 
     init(isPresented: Binding<Bool>, reservesBackGesture: Bool, aboveDockedKeyboard: Bool = false,
          onPrimaryBack: (() -> Void)? = nil,
-         @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder content: () -> Content) {
+         @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder content: @escaping (CGFloat) -> Content) {
         _isPresented = isPresented
         self.reservesBackGesture = reservesBackGesture
         self.aboveDockedKeyboard = aboveDockedKeyboard
         self.onPrimaryBack = onPrimaryBack
         self.sidebar = sidebar()
-        self.content = content()
+        self.content = content
     }
 
     @Environment(\.layoutDirection) private var contentDirection
@@ -42,14 +42,15 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
             // Its lower edge is then above both keyboard and home indicator.
             // Reapplying the reported bottom inset can collapse the navigation
             // hit region to a few points while the editor has focus.
-            surface(bottomInset: aboveDockedKeyboard ? 0 : viewport.safeAreaInsets.bottom)
+            surface(topInset: viewport.safeAreaInsets.top,
+                    bottomInset: aboveDockedKeyboard ? 0 : viewport.safeAreaInsets.bottom)
                 .ignoresSafeArea(.container, edges: aboveDockedKeyboard ? [.top, .horizontal] : .all)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-sidebar-reveal")
     }
 
-    private func surface(bottomInset: CGFloat) -> some View {
+    private func surface(topInset: CGFloat, bottomInset: CGFloat) -> some View {
         GeometryReader { geometry in
             let width = max(1, geometry.size.width)
             let sidebarWidth = min(310, width * 0.78)
@@ -81,7 +82,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 }
 
                 ZStack {
-                    content
+                    content(topInset)
                         .padding(.bottom, bottomInset)
                         .environment(\.layoutDirection, contentDirection)
                         // Keep the original subtree mounted while preventing a

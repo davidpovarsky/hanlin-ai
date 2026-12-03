@@ -184,8 +184,8 @@ struct HanlinCompactChatWorkspace: View {
                             aboveDockedKeyboard: keyboardOverlap > 0,
                             onPrimaryBack: primaryBackAction) {
             historySidebar
-        } content: {
-            workspaceSurface
+        } content: { topInset in
+            workspaceSurface(topInset: topInset)
         }
         .modifier(HanlinCompactKeyboardAvoidance(owner: keyboardOwner, keyboardOverlap: $keyboardOverlap))
         .onChange(of: showsHistory) { _, presented in
@@ -226,12 +226,17 @@ struct HanlinCompactChatWorkspace: View {
         }
     }
 
-    private var workspaceSurface: some View {
+    private func workspaceSurface(topInset: CGFloat) -> some View {
         VStack(spacing: 0) {
             navigationRoot(availableHeight: max(0, workspaceSize.height - (composerVisible ? dockHeight : 0)))
                 .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
             if composerVisible {
-                anchoredComposer(availableSize: workspaceSize)
+                // The reveal paints behind the status bar. Only the composer
+                // needs a smaller budget so its topmost attachment stays usable.
+                // Navigation still owns its native bar and bottom avoidance is
+                // already reflected in the measured workspace.
+                anchoredComposer(availableSize: CGSize(width: workspaceSize.width,
+                                                      height: max(0, workspaceSize.height - topInset)))
                     .onPreferenceChange(HanlinComposerFieldFocusPreferenceKey.self) { focused in
                         isComposerPanelInputFocused = focused
                     }
