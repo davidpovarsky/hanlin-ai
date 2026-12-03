@@ -126,6 +126,13 @@ running. These instructions record expectations. Every result starts unverified.
    mid-drag, fully open, scrolling to both ends and resizing. The fixed Hanlin
    backdrop fills the window in both themes. Fail on white strips, scrolling
    background, clipped controls, overlapping chrome or stuck gestures.
+   Run both physical strip taps in HanlinSidebarNavigationUITests. On a narrow
+   phone (for example 402 points), run testNarrowHistoryStripInterceptsLauncherAndKeepsDraft.
+   On a wider phone (for example 440 points), run
+   testHistorySeparatesPinnedAndTodayWithoutDuplicatingChats with more than four
+   points of the actual editor visible beside the drawer. Record measured frames.
+   Each tap must only close history. Verify the unchanged draft, subsequent
+   editing and the keyboard-to-dock spacing. Neither case substitutes for the other.
 4. **Composer and forms (1, 2, 9, 10).** Type and scroll with the keyboard visible.
    Exercise short and long forms for tools, Skills, MCP, Apple native and MiniApps.
    One animated bubble fits available space, scrolls long content and keeps compact
