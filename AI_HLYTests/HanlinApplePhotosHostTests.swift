@@ -91,6 +91,14 @@ struct HanlinApplePhotosHostTests {
     }
 
     @Test func actualOriginalPhotoBytesRoundTripThroughBrokerToolAndNativePreviewFile() async throws {
+        try await verifyOriginalJPEG(fileBacked: false)
+    }
+
+    @Test func originalJPEGFileImportRoundTripThroughBrokerAndPreview() async throws {
+        try await verifyOriginalJPEG(fileBacked: true)
+    }
+
+    private func verifyOriginalJPEG(fileBacked: Bool) async throws {
         // The release owner grants the disposable hosted app actual Photos access.
         // Absence of that prerequisite fails this test instead of silently skipping it.
         guard HanlinApplePhotosService.authorizationStatus(for: .readWrite) == "authorized" else {
@@ -105,11 +113,28 @@ struct HanlinApplePhotosHostTests {
         var create = HanlinPhotosOperationRequest(operation: .createAsset)
         create.resources = [.init(type: PHAssetResourceType.photo.rawValue,
             filename: "Hanlin-host-fixture-" + UUID().uuidString + ".jpg", contentType: "public.jpeg")]
-        let accepted = try await service.execute(create, inputs: [.data(bytes)])
+        let source = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".jpg")
+        if fileBacked { try bytes.write(to: source, options: .atomic) }
+        defer { if fileBacked { try? FileManager.default.removeItem(at: source) } }
+        print("HANLIN_SYNTHETIC_JPEG_IMPORT fileBacked=\(fileBacked)")
+        let accepted = try await service.execute(create, inputs: [fileBacked ? .fileURL(source) : .data(bytes)])
         let id = try #require(accepted.receipt?.ids.first)
         print("HANLIN_PHOTOS_HOST_FIXTURE asset=" + id)
         var retained: URL?
         do {
+            // Distinguish import normalization from damage in the broker or preview.
+            // This fixture contains only the solid teal image generated above.
+            var list = HanlinPhotosOperationRequest(operation: .listResources)
+            list.assetID = id
+            let resources = try await service.execute(list)
+            let photo = try #require(resources.resources.first { $0.reference.type == PHAssetResourceType.photo.rawValue })
+            let imported = try await service.resourceData(photo.reference)
+            let stored = try #require(Data(base64Encoded: imported.dataBase64))
+            if stored != bytes {
+                print("HANLIN_SYNTHETIC_JPEG_BEFORE_IMPORT " + bytes.base64EncodedString())
+                print("HANLIN_SYNTHETIC_JPEG_AFTER_IMPORT " + stored.base64EncodedString())
+            }
+            #expect(stored == bytes, "PhotoKit import must preserve this synthetic JPEG byte for byte.")
             let arguments: [String: Any] = ["operationID": "photos.image_data", "parameters": [
                 "assetID": id, "imageOptions": ["version": "original", "networkAccessAllowed": false]
             ]]
@@ -123,6 +148,7 @@ struct HanlinApplePhotosHostTests {
             let native = try JSONDecoder().decode(HanlinPhotosOperationResult.self, from: Data(result.modelText.utf8))
             let artifact = try #require(native.artifacts.first)
             let returnedBytes = try #require(Data(base64Encoded: artifact.dataBase64))
+            #expect(returnedBytes == stored, "The broker must return the original PhotoKit resource.")
             #expect(returnedBytes == bytes && !artifact.metadataStripped)
             let file = try #require(result.uiBlocks.first?.children.compactMap(\.file).first)
             #expect(file.agentWorkspace == host.agentWorkspace)
