@@ -14,7 +14,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         defer { app.terminate() }
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
-        app.launchEnvironment["HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "1"
+        let local = ProcessInfo.processInfo.environment["HANLIN_LIVE_LOCAL_CASE"] == "1"
+        app.launchEnvironment[local ? "HANLIN_LIVE_LOCAL_ACCEPTANCE" : "HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "1"
         app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
         app.launch()
         openChat(in: app)
@@ -73,9 +74,11 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         // Approve only the bounded, known harmless script, even though the tool
         // arguments arrived from a live model. Extra code cannot get consent.
         XCTAssertEqual(submitted["source"] as? String, source)
-        XCTAssertTrue(Set(submitted.keys).isSubset(of: ["source", "arguments", "timeout_seconds"]))
-        XCTAssertTrue((submitted["arguments"] as? [String] ?? []).isEmpty)
-        if let limit = submitted["timeout_seconds"] as? Int { XCTAssertTrue((1...30).contains(limit)) }
+        let unexpected = Set(submitted.keys).subtracting(["source", "arguments", "timeout_seconds"])
+        XCTAssertTrue(unexpected.isEmpty, "Unexpected tool fields: "+unexpected.sorted().joined(separator: ", "))
+        XCTAssertEqual(submitted["arguments"] as? [String], [])
+        XCTAssertEqual(submitted["timeout_seconds"] as? Int, 15)
+
         tapElement(app.buttons["hanlin-tool-consent-allow-once"].firstMatch)
         let expected = "LIVE_HANLIN_" + nonce + ":3.14.6:86817"
         let answer = app.descendants(matching: .any).matching(NSPredicate(

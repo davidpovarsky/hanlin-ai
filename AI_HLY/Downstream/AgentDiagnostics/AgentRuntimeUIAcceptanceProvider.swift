@@ -63,10 +63,11 @@ enum AgentRuntimeUIAcceptanceProvider {
     }
 
     /// A separate opt-in simulator account seed. It never enables the HTTP
-    /// acceptance protocol: the canonical SDK contacts the actual Google service.
+    /// acceptance protocol: the canonical SDK contacts the selected live inference service.
     static var isLiveProviderEnabled: Bool {
 #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
         ProcessInfo.processInfo.environment["HANLIN_LIVE_GEMINI_ACCEPTANCE"] == "1"
+            || ProcessInfo.processInfo.environment["HANLIN_LIVE_LOCAL_ACCEPTANCE"] == "1"
 #else
         false
 #endif
@@ -510,6 +511,21 @@ enum AgentRuntimeUIAcceptanceProvider {
         do {
             // Reopen the same real conversation without reseeding its account or history.
             if try !context.fetch(FetchDescriptor<ChatRecords>()).isEmpty { return }
+            if ProcessInfo.processInfo.environment["HANLIN_LIVE_LOCAL_ACCEPTANCE"] == "1" {
+                precondition(ProcessInfo.processInfo.environment["HANLIN_LIVE_GEMINI_ACCEPTANCE"] != "1")
+                // Fixed simulator loopback only. No owner credentials or intercepted responses.
+                context.insert(UserInfo())
+                context.insert(AllModels(name: "Qwen3-4B", displayName: "Qwen3 4B", position: 0,
+                    company: "LOCAL_QWEN", supportsTextGen: true, supportsMultimodal: false,
+                    supportsReasoning: true, supportReasoningChange: false, supportsToolUse: true))
+                context.insert(APIKeys(name: "Local inference", company: "LOCAL_QWEN", key: "local-test",
+                    requestURL: "http://127.0.0.1:18473/v1/chat/completions", isHidden: false,
+                    apiType: .openAI, autoProbeCapabilities: false))
+                context.insert(ChatRecords(name: chatName, type: "chat", useModel: 0, maxTokens: 4096,
+                    systemMessage: "", useSystemMessage: false))
+                try context.save()
+                return
+            }
             let support = try FileManager.default.url(for: .applicationSupportDirectory,
                 in: .userDomainMask, appropriateFor: nil, create: false)
             let file = support.appending(path: "HanlinLiveProviderAcceptance/provider.json")
