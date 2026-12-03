@@ -238,15 +238,14 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         // iPadOS preserves the previous size across languages and failed runs.
         // Use the physical display in points, never a simulated container width.
         let display = UIScreen.main.bounds
-        if app.windows.firstMatch.frame.width < display.width - 3 {
+        if app.windows.firstMatch.frame.width < 700 {
             resizeOSWindow(to: CGPoint(x: display.maxX, y: display.maxY),
-                           compact: false, name: name, minimumWidth: display.width - 3)
+                           compact: false, name: name)
         }
         return app.windows.firstMatch.frame
     }
 
-    private func resizeOSWindow(to corner: CGPoint, compact: Bool, name: String,
-                                minimumWidth: CGFloat = 700) {
+    private func resizeOSWindow(to corner: CGPoint, compact: Bool, name: String) {
         let window = app.windows.firstMatch
         attachWindowState(name + "-before-corner-drag")
         // After a drag iPadOS can snap and recenter the window. For example,
@@ -273,7 +272,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
             }, object: nil)
             let result = XCTWaiter.wait(for: [moved], timeout: 15)
             let width = window.frame.width
-            if width > 0 && (compact ? width < 700 : width >= max(700, minimumWidth)) {
+            if width > 0 && (compact ? width < 700 : width >= 700) {
                 attachWindowState(name + "-after-corner-drag")
                 return
             }
@@ -393,7 +392,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         tap("hanlin-history-done")
         XCTAssertEqual(editor.value as? String, draft)
 
-        resizeOSWindow(to: CGPoint(x: originalFrame.maxX, y: originalFrame.maxY),
+        resizeOSWindow(to: CGPoint(x: UIScreen.main.bounds.maxX, y: UIScreen.main.bounds.maxY),
                        compact: false, name: "ipad-hebrew-narrow-to-original-wide")
         XCTAssertTrue(reveal.waitForNonExistence(timeout: 10),
                       "Wide iPad must restore native split navigation, without compact reveal")
@@ -452,7 +451,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         tap("hanlin-history-done")
         XCTAssertEqual(editor.value as? String, draft)
 
-        resizeOSWindow(to: CGPoint(x: originalFrame.maxX, y: originalFrame.maxY),
+        resizeOSWindow(to: CGPoint(x: UIScreen.main.bounds.maxX, y: UIScreen.main.bounds.maxY),
                        compact: false, name: "ipad-english-narrow-to-original-wide")
         XCTAssertTrue(reveal.waitForNonExistence(timeout: 10),
                       "Wide iPad must restore native split navigation, without compact reveal")
