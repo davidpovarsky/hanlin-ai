@@ -46,7 +46,12 @@ final class HanlinSkillCenterUITests: XCTestCase {
         // Check the exact localized picker title in the real preferred-tools list.
         // Keep the surrounding rows visible so review can compare colors and artwork.
         let calculator = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Quick Calculator")).firstMatch
+        XCTAssertFalse(app.staticTexts["The bundled runtime manifest is invalid."].firstMatch.exists)
+        XCTAssertFalse(app.buttons["hanlin-skill-run"].firstMatch.exists)
+        let disclosure = app.descendants(matching: .any)["hanlin-skill-model-instructions"].firstMatch
+        revealInSkillList(disclosure, identifier: "hanlin-skill-detail-list")
         revealInSkillList(calculator, identifier: "hanlin-skill-detail-list")
+        XCTAssertTrue(app.frame.contains(calculator.frame), "Capture the complete preferred tool row.")
         XCTAssertFalse(app.staticTexts["quick_calculate"].firstMatch.exists)
         attachSkillValidationScreenshot("en-code-preferred-tool-artwork")
 

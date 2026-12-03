@@ -9,6 +9,19 @@ import HanlinScriptExtensions
 @MainActor
 @Suite("Production System Skills Verification", .serialized)
 struct ProductionSystemSkillsTests {
+    @Test func onlyInlineSystemInstructionsSkipPackageInspection() throws {
+        let skill = try #require(SystemSkillsProvider.systemSkills().first { $0.id.rawValue == "code" })
+        let catalog = HanlinSkillCatalog()
+        #expect(!catalog.isInlineSystemInstruction(skill.id))
+        catalog.register(skill: skill, tier: .system)
+        #expect(catalog.isInlineSystemInstruction(skill.id))
+        catalog.register(skill: skill, tier: .userOverride, isExplicitOverride: true)
+        #expect(!catalog.isInlineSystemInstruction(skill.id))
+        let imported = HanlinSkillCatalog()
+        imported.register(skill: skill, tier: .installedPackage)
+        #expect(!imported.isInlineSystemInstruction(skill.id))
+    }
+
 
     @Test("Weather skill resolves coordinates before querying the numeric weather contract")
     func weatherSkillResolvesCoordinatesBeforeQuerying() throws {

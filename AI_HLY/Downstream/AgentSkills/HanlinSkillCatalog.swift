@@ -463,6 +463,14 @@ public final class HanlinSkillCatalog {
         return entry.tier == .system && entry.descriptor == skill
     }
 
+    /// Built-in inline instructions have no package manifest to inspect.
+    /// A missing document on any imported source or override is still an error.
+    func isInlineSystemInstruction(_ id: HanlinSkillID) -> Bool {
+        guard let entry = installedSkillEntries[id], entry.tier == .system,
+              entry.markdownDocument == nil, case .inline = entry.descriptor.instructions else { return false }
+        return true
+    }
+
     /// Resolves a skill descriptor by ID.
     public func resolve(id: HanlinSkillID) -> HanlinSkillDescriptor? {
         skillEntries[id]?.descriptor
