@@ -459,7 +459,7 @@ final class HanlinMorphComposerUITests: XCTestCase {
                                         "Attachment removal overlaps the status bar")
         }
         let prompts = app.buttons["hanlin-general-prompts-button"].firstMatch
-        tapInComposer(prompts, in: app)
+        tapInComposer(prompts, in: app, requireRowToFit: true)
         let back = app.buttons["hanlin-general-subpage-back"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: 5))
         XCTAssertTrue(panel.exists, "Internal navigation must retain the panel")
@@ -555,7 +555,7 @@ final class HanlinMorphComposerUITests: XCTestCase {
         add(shot)
     }
 
-    private func tapInComposer(_ element: XCUIElement, in app: XCUIApplication) {
+    private func tapInComposer(_ element: XCUIElement, in app: XCUIApplication, requireRowToFit: Bool = false) {
         let viewport = app.scrollViews["hanlin-composer-page-scroll"].firstMatch
         let window = app.windows.firstMatch
         XCTAssertTrue(viewport.waitForExistence(timeout: 5))
@@ -570,6 +570,10 @@ final class HanlinMorphComposerUITests: XCTestCase {
             // XCTest reports it hittable even when the center of its full AX
             // frame lies behind the fixed toolbar. Tap the visible part only.
             let row = element.frame
+            if requireRowToFit {
+                XCTAssertGreaterThanOrEqual(bounds.height + 1, row.height,
+                    "The panel must have room to read the complete Saved Prompts row with an image attached")
+            }
             let visible = row.intersection(bounds)
             if element.isHittable, !visible.isEmpty,
                visible.height >= min(30, row.height), visible.width >= min(30, row.width) {
