@@ -3142,10 +3142,12 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         if currentChatIsReady() || selectVisibleSeededRow() { return }
 
         let compactHistory = app.buttons["hanlin-history-open"].firstMatch
-        if compactHistory.exists && compactHistory.isHittable {
-            compactHistory.tap()
-        } else if compactViewAll.exists && compactViewAll.isHittable {
+        if compactViewAll.exists && compactViewAll.isHittable {
+            // The full library is a real navigation destination. A retained
+            // drawer can expose its row before it has a finite activation point.
             compactViewAll.tap()
+        } else if compactHistory.exists && compactHistory.isHittable {
+            compactHistory.tap()
         } else {
             // These are the actual iOS 27 English/Hebrew "show" labels.
             // ToggleSidebar alone also matches "Hide Sidebar"; never tap that.
@@ -3160,8 +3162,11 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(seededRow.waitForExistence(timeout: 15),
             "The original seeded conversation row must be available", file: file, line: line)
         guard seededRow.exists else { return }
-        let hittable = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "hittable == true"), object: seededRow)
+        let hittable = XCTNSPredicateExpectation(predicate: NSPredicate { object, _ in
+            guard let row = object as? XCUIElement, row.exists else { return false }
+            let frame = row.frame
+            return frame.minX.isFinite && frame.minY.isFinite && !frame.isEmpty && row.isHittable
+        }, object: seededRow)
         let ready = XCTWaiter.wait(for: [hittable], timeout: 5)
         XCTAssertEqual(ready, .completed,
             "The seeded row must be visible before selection", file: file, line: line)
