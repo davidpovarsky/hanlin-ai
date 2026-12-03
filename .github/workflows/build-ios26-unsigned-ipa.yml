@@ -1285,7 +1285,7 @@ jobs:
     if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_device_build == 'true'))) ) }}
     name: Build unsigned IPA with Xcode 26
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 120
 
     env:
       PROJECT_PATH: AI_HLY.xcodeproj
