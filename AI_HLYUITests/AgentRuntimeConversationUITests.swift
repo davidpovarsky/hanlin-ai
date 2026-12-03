@@ -1880,18 +1880,18 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     private func verifyRetryRecovery(hebrew: Bool) {
         continueAfterFailure = false
         let app = launchAcceptanceApp(language: hebrew ? "he" : "en",
-                                      locale: hebrew ? "he_IL" : "en_US", isolatedStore: true)
+                                      locale: hebrew ? "he_IL" : "en_US", isolatedStore: true, retryWitness: true)
         defer { app.terminate() }
         openChat(in: app)
         let prefix = hebrew ? "UI-07_Hebrew" : "UI-07_"
-        let counter = app.staticTexts["hanlin-phase2-request-count"].firstMatch
+        let counter = app.staticTexts["hanlin-retry-request-count"].firstMatch
         func requireRequests(_ count: Int) {
             let expected = "retry-requests=\(count)"
             let observed = XCTNSPredicateExpectation(
-                predicate: NSPredicate(format: "value == %@", expected), object: counter)
+                predicate: NSPredicate(format: "label == %@", expected), object: counter)
             XCTAssertEqual(XCTWaiter.wait(for: [observed], timeout: 5), .completed,
                            "Expected the fail-once provider to receive exactly \(count) matching requests")
-            XCTAssertEqual(counter.value as? String, expected)
+            XCTAssertEqual(counter.label, expected)
         }
 
         sendPrompt("PROMPT_UI07_FAIL_ONCE", in: app)
@@ -2758,13 +2758,14 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     private func launchAcceptanceApp(language: String = "en", locale: String = "en_US",
-                                     isolatedStore: Bool = false) -> XCUIApplication {
+                                     isolatedStore: Bool = false, retryWitness: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
         app.launchEnvironment["HANLIN_COMPOSER_EDIT_DIAGNOSTICS"] = "1"
         app.launchEnvironment["HANLIN_COMPACT_KEYBOARD_WITNESS"] = "1"
         app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        if retryWitness { app.launchEnvironment["HANLIN_RETRY_REQUEST_WITNESS"] = "1" }
         if isolatedStore {
             // A fresh store cannot expose the previous case's rows before fixture seeding.
             app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString

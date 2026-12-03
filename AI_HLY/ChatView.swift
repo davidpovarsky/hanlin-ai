@@ -746,12 +746,20 @@ struct ChatView: View {
         #if HANLIN_A2UI_POC
         .environment(\.hanlinA2UIAppPresentation, a2uiPresentation)
         .environment(\.hanlinA2UIResultProjectionSource, a2uiPresentation?.toolSource)
-        #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+        #if targetEnvironment(simulator)
         .safeAreaInset(edge: .top) {
-            if HanlinNativeA2UIAcceptanceProvider.isEnabled {
-                HanlinA2UIAcceptanceStatusView(isResponding: isResponding, conversationID: chatRecord.id)
-            } else if AgentRuntimeUIAcceptanceProvider.phase2StoreID != nil {
-                HanlinPhase2AcceptanceStatusView(isResponding: isResponding, conversationID: chatRecord.id)
+            if AgentRuntimeUIAcceptanceProvider.isEnabled,
+               ProcessInfo.processInfo.environment["HANLIN_RETRY_REQUEST_WITNESS"] == "1" {
+                HanlinPhase2AcceptanceStatusView(isResponding: isResponding, conversationID: chatRecord.id,
+                                                 retryOnly: true)
+            } else {
+                #if DEBUG || HANLIN_TESTING
+                if HanlinNativeA2UIAcceptanceProvider.isEnabled {
+                    HanlinA2UIAcceptanceStatusView(isResponding: isResponding, conversationID: chatRecord.id)
+                } else if AgentRuntimeUIAcceptanceProvider.phase2StoreID != nil {
+                    HanlinPhase2AcceptanceStatusView(isResponding: isResponding, conversationID: chatRecord.id)
+                }
+                #endif
             }
         }
         #endif

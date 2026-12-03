@@ -38,17 +38,22 @@ struct HanlinToolConsentSheet: View {
     }
 }
 
-#if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+#if targetEnvironment(simulator)
 struct HanlinPhase2AcceptanceStatusView: View {
     let isResponding: Bool
     let conversationID: UUID?
+    var retryOnly = false
     @State private var requests = 0
     @State private var retryRequests = 0
     var body: some View {
         HStack {
-            Text("\(requests)", bundle: HanlinLocalization.bundle).accessibilityIdentifier("hanlin-phase2-request-count")
-                .accessibilityValue(Text(verbatim: "retry-requests=\(retryRequests)"))
-            Text(conversationID?.uuidString ?? "unavailable").accessibilityIdentifier("hanlin-phase2-chat-id")
+            if retryOnly {
+                Text(verbatim: "retry-requests=\(retryRequests)")
+                    .accessibilityIdentifier("hanlin-retry-request-count")
+            } else {
+                Text("\(requests)", bundle: HanlinLocalization.bundle).accessibilityIdentifier("hanlin-phase2-request-count")
+                Text(conversationID?.uuidString ?? "unavailable").accessibilityIdentifier("hanlin-phase2-chat-id")
+            }
         }
         .font(HanlinTypography.caption2)
         .task {
