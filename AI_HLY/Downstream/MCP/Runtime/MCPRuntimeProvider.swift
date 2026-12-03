@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import Foundation
 import HanlinExternalBridge
 import MCP
@@ -350,6 +351,10 @@ final class MCPRuntimeProvider {
             guard configuration.isEnabled else { throw MCPError.featureDisabled }
             try await controller.refreshTools(server)
         }
+    }
+
+    func presentationIcons(for serverID: UUID) -> HanlinToolIconSet? {
+        statuses[serverID]?.presentationIcons
     }
 
     func tools(for server: MCPServerDescriptor) async -> [MCPToolDescriptor] {

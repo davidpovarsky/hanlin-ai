@@ -374,7 +374,8 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                         isFailure: activity.status == .failed,
                         isCancelled: activity.status == .cancelled,
                         startedAt: activity.startedAt, completedAt: activity.completedAt,
-                        sources: Self.sourceReferences(for: activity), icons: activity.icons)
+                        sources: Self.sourceReferences(for: activity), icons: activity.icons,
+                        presentationIconKey: activity.presentationIconKey)
                 }
                 .disclosureGroupStyle(HanlinActivityDisclosureStyle(depth: hierarchyDepth + 1, isTool: true))
             }

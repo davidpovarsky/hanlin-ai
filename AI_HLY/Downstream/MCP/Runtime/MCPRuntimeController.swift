@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import Foundation
 import HanlinExternalBridge
 import MCP
@@ -76,7 +77,8 @@ actor MCPRuntimeController {
                 failure: pair.value.failure,
                 generation: pair.value.generation,
                 startedAt: pair.value.startedAt,
-                stoppedAt: pair.value.stoppedAt
+                stoppedAt: pair.value.stoppedAt,
+                presentationIcons: pair.value.phase == .running ? pair.value.presentationIcons : nil
             )
         }
     }
@@ -930,6 +932,7 @@ actor MCPRuntimeController {
                 try requireRemoteAuthorization(remoteAuthorization, serverID: server.id)
             }
             let tools = try await session.connect()
+            let serverArtwork = await session.declaredServerArtwork
             if let remoteAuthorization {
                 let resolved = try await resolveRemoteBinding(
                     for: server, expectedIdentity: remoteAuthorization.identity
@@ -965,6 +968,7 @@ actor MCPRuntimeController {
             completeStart(
                 session: session,
                 toolTask: toolTask,
+                presentationIcons: serverArtwork,
                 toolCount: registered.count,
                 serverID: server.id,
                 generation: generation,
@@ -1088,6 +1092,7 @@ actor MCPRuntimeController {
     private func completeStart(
         session: MCPClientSession,
         toolTask: Task<Void, Never>,
+        presentationIcons: HanlinToolIconSet?,
         toolCount: Int,
         serverID: UUID,
         generation: UInt64,
@@ -1098,6 +1103,7 @@ actor MCPRuntimeController {
             return
         }
         slots[serverID]?.session = session
+        slots[serverID]?.presentationIcons = presentationIcons
         slots[serverID]?.toolChangeTask = toolTask
         slots[serverID]?.phase = .running
         slots[serverID]?.startedAt = .now

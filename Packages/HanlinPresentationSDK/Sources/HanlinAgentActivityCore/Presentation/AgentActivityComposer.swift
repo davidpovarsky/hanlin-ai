@@ -143,7 +143,8 @@ public enum AgentActivityComposer {
       sourceStepIDs: steps.map(\.id),
       executionPresentation: executionPresentation,
       embeddedPresentation: embeddedPresentation,
-      icons: steps.compactMap(\.presentationProfile?.activity.icons).first
+      icons: steps.compactMap(\.presentationProfile?.activity.icons).first,
+      presentationIconKey: steps.compactMap(\.presentationProfile?.resolvedIconKey).first
     )
   }
 

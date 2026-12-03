@@ -1,3 +1,4 @@
+import HanlinChatUI
 import HanlinAgentActivityCore
 import HanlinPresentationKit
 import HanlinLocalization
@@ -14,10 +15,14 @@ public struct AgentActivityStepView: View {
         } label: {
             HStack(alignment: .top, spacing: 10) {
                 VStack(spacing: 0) {
-                    Image(systemName: iconName)
-                        .font(HanlinTypography.caption)
-                        .foregroundStyle(iconColor)
-                        .frame(width: 18, height: 18)
+                    if let key = activity.presentationIconKey {
+                        HanlinToolIdentityIcon(key: key, symbol: iconName, icons: activity.icons, size: 18)
+                    } else {
+                        Image(systemName: iconName)
+                            .font(HanlinTypography.caption)
+                            .foregroundStyle(iconColor)
+                            .frame(width: 18, height: 18)
+                    }
                     if !isLast {
                         Rectangle()
                             .fill(.quaternary)

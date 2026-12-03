@@ -100,6 +100,10 @@ struct AgentRoundPresentationTests {
         }
         let restored = try JSONDecoder().decode(AgentRun.self, from: JSONEncoder().encode(accumulator.run))
         let activities = AgentActivityComposer.compose(restored).activities
+        #expect(activities.first(where: { $0.id == "call-a" })?.presentationIconKey ==
+            HanlinToolIdentityKey.mcpTool(toolA.serverID.uuidString, toolA.originalName))
+        #expect(activities.first(where: { $0.id == "call-b" })?.presentationIconKey ==
+            HanlinToolIdentityKey.mcpTool(toolB.serverID.uuidString, toolB.originalName))
         #expect(activities.first(where: { $0.id == "call-a" })?.icons == iconA)
         #expect(activities.first(where: { $0.id == "call-b" })?.icons == iconB)
         #expect(activities.first(where: { $0.id == "call-a" })?.sources.isEmpty == true)
