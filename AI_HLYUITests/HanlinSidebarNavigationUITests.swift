@@ -248,6 +248,9 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         attach("narrow-keyboard-and-history")
         // On iOS 27, XCUI reports the keys and the system prediction strip
         // as separate siblings. Measure the visible keyboard's top edge.
+        let focusedLauncher = plus.frame
+        XCTAssertGreaterThanOrEqual(focusedLauncher.width, 44)
+        XCTAssertEqual(focusedLauncher.height, focusedLauncher.width, accuracy: 1)
         let keys = keyboard.frame
         var top = keys.minY
         let predictions = app.otherElements["Typing Predictions"].firstMatch
@@ -266,7 +269,7 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         XCTAssertTrue(keyboard.waitForNonExistence(timeout: 10))
         // Opening history dismisses the keyboard. Measure this same draft's
         // launcher in its settled keyboard-down layout before translating it.
-        // A disabled descendant's AX frame can include the drawer offset twice.
+        // Its accessible bounds must stay on the circle after glass recomposes.
         tap("hanlin-history-done")
         assertClosed()
         XCTAssertFalse(keyboard.exists)
@@ -275,6 +278,8 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         let closedWindow = window.frame
         let closedLauncher = plus.frame
         XCTAssertTrue(closedWindow.contains(closedLauncher))
+        XCTAssertEqual(closedLauncher.width, focusedLauncher.width, accuracy: 1)
+        XCTAssertEqual(closedLauncher.height, focusedLauncher.height, accuracy: 1)
         attach("narrow-launcher-before-reveal")
 
         history.tap()
@@ -289,6 +294,11 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         let strip = CGRect(x: drawer.maxX, y: bounds.minY,
                            width: bounds.maxX - drawer.maxX, height: bounds.height)
         let projected = closedLauncher.offsetBy(dx: displacement, dy: 0)
+        let disabledLauncher = plus.frame
+        XCTAssertEqual(disabledLauncher.minX, projected.minX, accuracy: 1)
+        XCTAssertEqual(disabledLauncher.minY, projected.minY, accuracy: 1)
+        XCTAssertEqual(disabledLauncher.width, projected.width, accuracy: 1)
+        XCTAssertEqual(disabledLauncher.height, projected.height, accuracy: 1)
         let visible = projected.intersection(strip).intersection(bounds)
         let geometry = XCTAttachment(string:
             "window=\(bounds) drawer=\(drawer) closedLauncher=\(closedLauncher)"
@@ -325,6 +335,7 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
             dx: localPoint.x - bounds.minX, dy: localPoint.y - bounds.minY
         )).tap()
         XCTAssertTrue(panel.waitForExistence(timeout: 10))
+        attach("narrow-launcher-positive-control")
         plus.tap()
         XCTAssertTrue(panel.waitForNonExistence(timeout: 10))
         editor.tap()
