@@ -572,8 +572,14 @@ private struct HanlinAgentTestObservationView: View {
                 if observation.finalText.isEmpty {
                     Text(testingText("No response text.")).foregroundStyle(.secondary)
                 } else {
+                    #if canImport(UIKit)
                     HanlinMessageMarkdownView(text: observation.finalText)
                         .accessibilityIdentifier("hanlin-agent-testing-response")
+                    #else
+                    Text((try? AttributedString(markdown: observation.finalText)) ?? AttributedString(observation.finalText)).textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityIdentifier("hanlin-agent-testing-response")
+                    #endif
                 }
             }
             Section(testingText("Evidence declaration")) {
