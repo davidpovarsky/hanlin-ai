@@ -174,6 +174,12 @@ final class HanlinComposerPopupCoordinator {
         open(.general)
     }
 
+    /// UIKit can finish dismissing an old host after another tap opened a new one.
+    func modelDidDismiss(presentationID: Int) {
+        guard presentationID == modelPresentationGeneration else { return }
+        close(.model)
+    }
+
     func close(_ popup: ComposerPopup) {
         if popup == .model {
             guard isModelPresented else { return }

@@ -87,6 +87,50 @@ final class HanlinMorphComposerUITests: XCTestCase {
         XCTAssertTrue(picker.waitForNonExistence(timeout: 5))
         XCTAssertEqual(model.label, originalLabel)
         XCTAssertEqual(input.value as? String, draft)
+
+        // The native morph removes the source from accessibility while open.
+        // Tap its original screen position and verify it does not reopen.
+        let source = model.frame
+        model.tap()
+        XCTAssertTrue(picker.waitForExistence(timeout: 5))
+        let window = app.windows.firstMatch
+        window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(
+            dx: source.midX - window.frame.minX, dy: source.midY - window.frame.minY
+        )).tap()
+        XCTAssertTrue(picker.waitForNonExistence(timeout: 5))
+
+        let close = app.buttons["hanlin-model-picker-close"].firstMatch
+        let catalog = app.buttons["hanlin-model-picker-all-models-button"].firstMatch
+        let back = app.buttons["hanlin-model-picker-back-button"].firstMatch
+        for cycle in 0..<4 {
+            model.tap()
+            XCTAssertTrue(close.waitForExistence(timeout: 5))
+            if cycle > 0 {
+                catalog.tap()
+                XCTAssertTrue(back.waitForExistence(timeout: 5))
+                if cycle == 1 {
+                    back.tap()
+                    XCTAssertTrue(catalog.waitForExistence(timeout: 5))
+                } else {
+                    let search = app.descendants(matching: .any)["hanlin-model-picker-search"].firstMatch
+                    XCTAssertTrue(search.waitForExistence(timeout: 5))
+                    search.tap()
+                }
+            }
+            close.tap()
+            XCTAssertTrue(picker.waitForNonExistence(timeout: 5))
+            XCTAssertEqual(model.label, originalLabel)
+            XCTAssertEqual(input.value as? String, draft)
+        }
+
+        model.tap()
+        let option = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'hanlin-model-picker-option-' AND enabled == true"
+        )).firstMatch
+        XCTAssertTrue(option.waitForExistence(timeout: 5))
+        option.tap()
+        XCTAssertTrue(picker.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(input.value as? String, draft)
     }
 
     func testRTLToolChipKeepsLongDraftAndAccessibleLabel() throws {

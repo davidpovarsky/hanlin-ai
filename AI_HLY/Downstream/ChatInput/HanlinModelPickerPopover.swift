@@ -119,9 +119,28 @@ struct HanlinModelPickerPopover: View {
             let display = m.presentationName.lowercased()
             let rawName = (m.name ?? "").lowercased()
             let company = (m.company ?? "").lowercased()
+            let provider = providerTitle(for: m.company).lowercased()
             let pinyin = (m.displayName ?? "").toPinyin().lowercased()
-            return display.contains(lower) || rawName.contains(lower) || company.contains(lower) || pinyin.contains(lower)
+            return display.contains(lower) || rawName.contains(lower) || company.contains(lower)
+                || provider.contains(lower) || pinyin.contains(lower)
         }
+    }
+
+    static func providerTitle(company: String?, providers: [APIKeys]) -> String {
+        let code = company ?? ""
+        if code.uppercased() == "COREAI" { return "Core AI" }
+        if code.uppercased() == "APPLE" { return "Apple" }
+        let provider = providers.first { $0.company == code }
+        let name = provider?.name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let unknown = String(localized: "Unknown", bundle: HanlinLocalization.bundle)
+        let fallback = name.isEmpty || name.caseInsensitiveCompare(code) == .orderedSame ? unknown : name
+        if provider?.from == .custom || code.uppercased().hasPrefix("CUSTOM_") { return fallback }
+        return HanlinLocalization.bundle.localizedString(
+            forKey: "company_\(code.uppercased())", value: fallback, table: "Localizable")
+    }
+
+    private func providerTitle(for company: String?) -> String {
+        Self.providerTitle(company: company, providers: providers)
     }
 
     private struct ProviderGroup: Identifiable {
@@ -134,7 +153,7 @@ struct HanlinModelPickerPopover: View {
         var order: [String] = []
         var grouped: [String: [Int]] = [:]
         for idx in filteredAllIndices {
-            let provider = (models[safe: idx]?.company ?? "OTHER").uppercased()
+            let provider = models[idx].company ?? ""
             if grouped[provider] == nil {
                 order.append(provider)
                 grouped[provider] = []
@@ -180,6 +199,23 @@ struct HanlinModelPickerPopover: View {
         .task { await ModelRefreshService.refreshOpenRouterMetadata(in: modelContext) }
     }
 
+    @ViewBuilder
+    private var closeButton: some View {
+        if nativePopoverPresentation {
+            Button {
+                coordinator.close(.model)
+            } label: {
+                Image(systemName: "xmark")
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(String(localized: "Close", bundle: HanlinLocalization.bundle))
+            .accessibilityIdentifier("hanlin-model-picker-close")
+            .keyboardShortcut(.cancelAction)
+        }
+    }
+
     // MARK: - Stage 1: Compact Root Page
 
     private var compactRootPage: some View {
@@ -191,14 +227,16 @@ struct HanlinModelPickerPopover: View {
                 Spacer()
                 if models.indices.contains(selectedModelIndex),
                    let current = models[safe: selectedModelIndex] {
-                    Text(current.company ?? "")
+                    Text(providerTitle(for: current.company))
                         .font(HanlinTypography.caption2.weight(.medium))
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, 7)
                         .padding(.vertical, 3)
                         .background(accentColor.opacity(0.1), in: Capsule())
                 }
+                closeButton
             }
+            .lineLimit(1)
             .padding(.horizontal, 14)
             .padding(.top, 12)
             .padding(.bottom, 8)
@@ -256,7 +294,6 @@ struct HanlinModelPickerPopover: View {
                 .buttonStyle(.plain)
                 .background(accentColor.opacity(0.08),
                             in: RoundedRectangle(cornerRadius: HanlinControlMetrics.rowCornerRadius))
-                .disabled(coordinator.isModelAnimatingExpand)
                 .padding(.horizontal, 6)
                 .padding(.bottom, 8)
                 .accessibilityIdentifier("hanlin-model-picker-all-models-button")
@@ -295,7 +332,7 @@ struct HanlinModelPickerPopover: View {
                     .foregroundStyle(.primary)
 
                 Spacer()
-                Color.clear.frame(width: 48, height: 24)
+                closeButton
             }
             .padding(.horizontal, HanlinControlMetrics.pageInset)
             .padding(.top, 10)
@@ -314,7 +351,7 @@ struct HanlinModelPickerPopover: View {
                 LazyVStack(alignment: .leading, spacing: 10) {
                     ForEach(groups) { group in
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(group.provider)
+                            Text(providerTitle(for: group.provider))
                                 .font(HanlinTypography.caption2.weight(.semibold))
                                 .foregroundStyle(.secondary)
                                 .padding(.horizontal, 10)
@@ -419,7 +456,7 @@ struct HanlinModelPickerPopover: View {
 
     @ViewBuilder
     private func capabilityBadgesRow(for model: AllModels) -> some View {
-        HStack(spacing: 4) {
+        ModelBadgeRows {
             if model.supportsToolUse {
                 badgePill(String(localized: "Tools", bundle: HanlinLocalization.bundle), color: ifToolUse ? .hanlinHLBrown : .secondary)
             }
@@ -455,10 +492,47 @@ struct HanlinModelPickerPopover: View {
 
     private func badgePill(_ text: String, color: Color) -> some View {
         Text(text)
+            .lineLimit(1)
             .font(HanlinTypography.caption2.weight(.medium))
             .foregroundStyle(color)
             .padding(.horizontal, HanlinControlMetrics.badgeHorizontalInset)
             .padding(.vertical, HanlinControlMetrics.badgeVerticalInset)
             .background(color.opacity(0.12), in: Capsule())
+    }
+}
+
+/// Wrap between whole capability pills, including in narrow RTL windows.
+private struct ModelBadgeRows: Layout {
+    private let spacing: CGFloat = 4
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        layout(width: proposal.width ?? .infinity, subviews: subviews, origin: nil)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        _ = layout(width: bounds.width, subviews: subviews, origin: bounds.origin)
+    }
+
+    private func layout(width: CGFloat, subviews: Subviews, origin: CGPoint?) -> CGSize {
+        var x: CGFloat = 0
+        var y: CGFloat = 0
+        var rowHeight: CGFloat = 0
+        var usedWidth: CGFloat = 0
+        for badge in subviews {
+            let size = badge.sizeThatFits(ProposedViewSize(width: width.isFinite ? width : nil, height: nil))
+            if x > 0, x + size.width > width {
+                x = 0
+                y += rowHeight + spacing
+                rowHeight = 0
+            }
+            if let origin {
+                badge.place(at: CGPoint(x: origin.x + x, y: origin.y + y),
+                            anchor: .topLeading, proposal: ProposedViewSize(size))
+            }
+            usedWidth = max(usedWidth, x + size.width)
+            x += size.width + spacing
+            rowHeight = max(rowHeight, size.height)
+        }
+        return CGSize(width: usedWidth, height: y + rowHeight)
     }
 }
