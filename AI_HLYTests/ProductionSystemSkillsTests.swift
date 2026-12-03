@@ -115,8 +115,10 @@ struct ProductionSystemSkillsTests {
 
     @Test("Disabled domain disappears from skill index")
     func disabledDomainDisappearsFromSkillIndex() throws {
-        let catalog = HanlinSkillCatalog.shared
-        catalog.synchronizeProductionSkills(memoryEnabled: false, codeEnabled: false)
+        let store = isolatedDomainStore()
+        defer { try? FileManager.default.removeItem(at: store.rootDirectoryURL) }
+        let catalog = HanlinSkillCatalog()
+        catalog.synchronizeProductionSkills(configuration: .init(memoryEnabled: false, codeEnabled: false), skillStore: store)
         let skills = catalog.allSkills()
         #expect(!skills.contains { $0.id.rawValue == "code" })
         #expect(!skills.contains { $0.id.rawValue == "memory" })
@@ -126,7 +128,7 @@ struct ProductionSystemSkillsTests {
         #expect(catalog.allInstalledSkills().contains { $0.id.rawValue == "memory" })
 
         // Restore
-        catalog.synchronizeProductionSkills(memoryEnabled: true, codeEnabled: true)
+        catalog.synchronizeProductionSkills(configuration: .init(memoryEnabled: true, codeEnabled: true), skillStore: store)
         #expect(catalog.resolve(rawID: "code") != nil)
         #expect(catalog.resolve(rawID: "memory") != nil)
     }
@@ -161,8 +163,10 @@ struct ProductionSystemSkillsTests {
 
     @Test("Catalog collision requires explicit override")
     func catalogCollisionRequiresExplicitOverride() throws {
-        let catalog = HanlinSkillCatalog.shared
-        catalog.synchronizeProductionSkills()
+        let store = isolatedDomainStore()
+        defer { try? FileManager.default.removeItem(at: store.rootDirectoryURL) }
+        let catalog = HanlinSkillCatalog()
+        catalog.synchronizeProductionSkills(configuration: .init(), skillStore: store)
 
         let baseCode = try #require(catalog.resolve(rawID: "code"))
         let originalTitle = baseCode.title.preferredValue()
@@ -191,9 +195,6 @@ struct ProductionSystemSkillsTests {
         let afterOverride = try #require(catalog.resolve(rawID: "code"))
         #expect(afterOverride.title.preferredValue() == "Legitimate Overridden Code Skill")
         #expect(catalog.allInstalledSkills().first { $0.id.rawValue == "code" }?.title.preferredValue() == "Legitimate Overridden Code Skill")
-
-        // Reset catalog
-        catalog.synchronizeProductionSkills()
     }
 
     @Test("Package skill refresh tracks current generation")
@@ -405,17 +406,26 @@ struct ProductionSystemSkillsTests {
 
     @Test("Store refresh preserves disabled production domains")
     func storeRefreshPreservesDisabledProductionDomains() throws {
-        let catalog = HanlinSkillCatalog.shared
-        catalog.synchronizeProductionSkills(codeEnabled: false)
+        let store = isolatedDomainStore()
+        defer { try? FileManager.default.removeItem(at: store.rootDirectoryURL) }
+        let catalog = HanlinSkillCatalog()
+        catalog.synchronizeProductionSkills(configuration: .init(codeEnabled: false), skillStore: store)
         #expect(catalog.resolve(rawID: "code") == nil)
 
         // Store refresh must retain codeEnabled: false!
-        catalog.refreshFromStore()
+        catalog.refreshFromStore(skillStore: store)
+        #expect(!catalog.currentDomainConfiguration.codeEnabled)
         #expect(catalog.resolve(rawID: "code") == nil)
 
         // Restore
-        catalog.synchronizeProductionSkills(codeEnabled: true)
+        catalog.synchronizeProductionSkills(configuration: .init(codeEnabled: true), skillStore: store)
         #expect(catalog.resolve(rawID: "code") != nil)
+        let code = try HanlinSkillID(validating: "code")
+        store.setSkillEnabled(id: code, enabled: false)
+        catalog.refreshFromStore(skillStore: store)
+        #expect(catalog.currentDomainConfiguration.codeEnabled)
+        #expect(catalog.resolve(id: code) == nil)
+        #expect(catalog.allInstalledSkills().contains { $0.id == code })
     }
 
     @Test("Installed discovery survives disabled store reopen without enabling skills")
@@ -489,6 +499,12 @@ struct ProductionSystemSkillsTests {
         #expect(catalog.allSkills().isEmpty)
         #expect(catalog.resolve(id: descriptor.id) == nil)
     }
+    // A user's persisted per-Skill switch is independent of domain policy.
+    private func isolatedDomainStore() -> SkillStore {
+        let root = FileManager.default.temporaryDirectory.appending(path: "SkillDomain-\(UUID().uuidString)")
+        return SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+    }
+
     private func discoveryPlatform(root: URL) -> HanlinScriptingPlatform {
         // Cold restoration is explicit fixture setup. Its queue is isolated from
         // user/App Group actions, and discovering descriptors never invokes restore.
