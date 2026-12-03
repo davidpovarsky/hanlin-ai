@@ -100,7 +100,7 @@ enum HanlinApplicationAgentTesting {
 /// Exclusive preparation ownership ends when the runner receives the prepared Session.
 /// A delayed cancellation callback can never revoke authority transferred to another case.
 @MainActor
-private final class HanlinApplicationAgentTestAllocation {
+final class HanlinApplicationAgentTestAllocation {
     let owner = HanlinAppAgentSessionOwner()
     let conversation: ChatRecords
     let modelContext: ModelContext
@@ -119,7 +119,7 @@ private final class HanlinApplicationAgentTestAllocation {
 
     func abort() async throws {
         guard !transferred else { return }
-        await owner.invalidate()
+        try await owner.invalidateAndDrain()
         // Preserve any independently changed row or actual canonical work. Delete only
         // our fresh empty allocation, never roll back unrelated host edits.
         guard conversation.modelContext === modelContext, !conversation.isDeleted,

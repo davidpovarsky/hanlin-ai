@@ -137,6 +137,7 @@ private final class AgentTestHarness {
     var artifactFault: AgentTestArtifactFault?
     var foreignArtifactRun = false
     var inspectorCalls = 0
+    var finishOwner: @MainActor @Sendable () async throws -> Void = {}
     var originalCompletionCallbacks = 0
     var originalHostCallbacks = 0
 
@@ -161,7 +162,7 @@ private final class AgentTestHarness {
             configurationID: request.variant.configurationID,
             evidence: .init(kind: .fixture, sourceRevision: "agent-testing-native-fixtures",
                 environmentDescription: "Original Session + injected scripted provider + SyntheticFixtureHost"),
-            inspectArtifacts: { runID in
+            finishAndDrain: finishOwner, inspectArtifacts: { runID in
                 self.inspectorCalls += 1
                 guard let url = self.artifactURL else { return [] }
                 let bytes = try Data(contentsOf: url)
@@ -308,6 +309,24 @@ private final class AgentTestHarness {
         #expect(report.observations[0].receipts.count == 1)
         #expect(report.observations[0].receipts.first?.effectState == .confirmedCommitted)
         #expect(!runner.isRunning && !harness.sessions[0].isRunning)
+        #expect(await harness.hosts[0].nativeWrites == 1)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func failingOwnerDrainStopsMatrixAfterSuccessfulParentAndPreservesItsReceipt() async throws {
+        let harness = AgentTestHarness(), runner = HanlinAgentTestRunner()
+        var finishes = 0
+        harness.finishOwner = {
+            finishes += 1
+            throw HanlinHostError.storeConflict
+        }
+        let report = try await runner.run(suite: .init(name: "Retired owner", cases: [
+            .init(name: "One effect", prompt: "Run")]), variants: [variant()], namespace: namespace(),
+            repetitions: 2, factory: { try await harness.prepare($0) })
+        #expect(report.observations.map(\.status) == [.failed, .notRun])
+        #expect(report.observations[0].failureCode == HanlinHostError.storeConflict.rawValue)
+        #expect(report.observations[0].receipts.first?.effectState == .confirmedCommitted)
+        #expect(finishes == 1 && harness.requests.count == 1)
         #expect(await harness.hosts[0].nativeWrites == 1)
     }
 

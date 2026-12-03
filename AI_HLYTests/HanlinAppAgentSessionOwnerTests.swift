@@ -537,6 +537,48 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
     }
 
     @Test(.timeLimit(.minutes(1)))
+    func failedChildDrainKeepsApparentlyEmptyPreparationRowAndRemainsObservable() async throws {
+        let container = try database(), context = container.mainContext
+        let row = ChatRecords(name: "Original failed preparation", type: "chat")
+        context.insert(row); try context.save()
+        let allocation = HanlinApplicationAgentTestAllocation(conversation: row, modelContext: context, storageOwner: container)
+        let owner = allocation.owner, id = try #require(row.id), config = configuration()
+        let request = HanlinAppAgentSessionOwner.Request(conversation: row, conversationID: id, sceneID: UUID(),
+            rowID: UUID(), uiRunID: UUID(), temporary: false, interaction: nil)
+        let access = try owner.prepareDataAccess(request: request, modelContext: context)
+        let parentSource = OwnerControlledTextSource(), childSource = OwnerControlledTextSource()
+        defer { owner.cancel(); Task { await parentSource.finish(); await childSource.finish() } }
+        let parentStream = try await owner.stream(request: request, modelContext: context, configuration: config,
+            engineFactory: { HanlinAISDKAgentEngine(configuration: config, model: .v3(OwnerControlledTextModel(source: parentSource))) },
+            toolAdapter: nil, messages: [.init(role: .user, text: "Parent")], systemPrompt: nil, dataAccess: access)
+        await parentSource.waitUntilInstalled()
+        let parent = try #require(owner.session)
+        let child = try await owner.makeDelegatedSession(parent: parent, request: request, modelContext: context,
+            access: access, engine: HanlinAISDKAgentEngine(configuration: config, model: .v3(OwnerControlledTextModel(source: childSource))),
+            childConversationID: UUID(), adapter: nil)
+        let childStream = try await child.stream(messages: [.init(role: .user, text: "Child")],
+            modelReference: .init(provider: "fixture", modelID: config.modelID))
+        await childSource.waitUntilInstalled()
+        #expect(row.agentSDKRecordData != nil && row.agentChildSDKRecordsData != nil)
+        // Model the source replacement while both original writers still own their old CAS.
+        // The row now satisfies the old cleanup's emptiness checks, but the actual child
+        // still holds a different immutable generation and must fail its terminal save.
+        row.agentChildStorageGeneration = UUID()
+        row.agentChildSDKRecordsData = nil
+        row.agentSDKRecordData = nil
+        try context.save()
+        owner.cancel()
+        do { try await allocation.abort(); Issue.record("Failed child drain allowed destructive cleanup") }
+        catch { #expect(error as? HanlinHostError == .staleContext) }
+        do { try await owner.invalidateAndDrain(); Issue.record("Repeated drain lost the original child failure") }
+        catch { #expect(error as? HanlinHostError == .staleContext) }
+        #expect(try context.fetch(FetchDescriptor<ChatRecords>()).contains { $0 === row })
+        #expect(!row.isDeleted && row.agentSDKRecordData == nil && row.agentChildSDKRecordsData == nil)
+        #expect(!parent.isRunning && !child.isRunning)
+        withExtendedLifetime((parentStream, childStream)) {}
+    }
+
+    @Test(.timeLimit(.minutes(1)))
     func sameOwnerRestartJoinsItsCancelledOriginalWriterBeforeAdmission() async throws {
         let container = try database(), context = container.mainContext
         let row = ChatRecords(name: "Original same-owner restart", type: "chat")
