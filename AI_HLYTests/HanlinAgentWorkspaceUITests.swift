@@ -54,6 +54,42 @@ struct HanlinAgentWorkspaceUITests {
         #expect(groups[0].versions.filter { $0.removedAt == nil }.map(\.version) == [1])
     }
 
+    @Test func librarySearchKeepsVersionsAndNeverUsesInternalReferences() throws {
+        let (context, store, _, _) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let owner = try #require(context.agentWorkspace)
+        let original = descriptor(owner: owner, title: "דו״ח")
+        let later = descriptor(owner: owner, id: original.id, version: 2, reference: "ref_later", title: "Report")
+        let removed = descriptor(owner: owner, id: original.id, version: 3, reference: "ref_removed", removedAt: .now)
+        let all = [original, removed, later]
+        let matches = HanlinWorkspaceArtifactPresentation.visibleGroups(all, search: "דו״ח", showsRemoved: false)
+        #expect(matches.count == 1)
+        #expect(matches.first?.versions.map(\.version) == [2, 1])
+        #expect(HanlinWorkspaceArtifactPresentation.visibleGroups(all, search: "ref_later", showsRemoved: true).isEmpty)
+        #expect(HanlinWorkspaceArtifactPresentation.visibleGroups(all, search: "", showsRemoved: true)
+            .first?.versions.map(\.version) == [3, 2, 1])
+        let internalName = "report-" + UUID().uuidString + ".txt"
+        let opaque = descriptor(owner: owner, title: internalName)
+        #expect(HanlinWorkspaceArtifactPresentation.displayTitle(opaque) != internalName)
+        #expect(!HanlinWorkspaceArtifactPresentation.suggestedFileName(opaque).contains(internalName))
+    }
+
+    @Test func previewCopiesOriginalBytesWithoutRegisteringAnotherArtifact() async throws {
+        let (_, store, authority, center) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let bytes = Data(repeating: 42, count: 131_073)
+        try await center.create(bytes, title: "Report", mimeType: "application/octet-stream",
+            versionOf: nil, expectedLatestVersion: nil, retention: .durable)
+        let artifact = try #require(center.lastCreated)
+        let copy = try await center.previewCopy(artifact)
+        #expect(try Data(contentsOf: copy.url) == bytes)
+        #expect(try center.handle.artifacts().count == 1)
+        #expect(center.exports.isEmpty)
+        authority.active = false
+        do { _ = try await center.previewCopy(artifact); Issue.record("Revoked preview succeeded") }
+        catch HanlinHostError.staleContext { }
+    }
+
     @Test func previewHintDoesNotExposeTombstonesOrUnmanagedPaths() throws {
         let (context, store, _, _) = try fixture()
         defer { try? FileManager.default.removeItem(at: store.directory) }

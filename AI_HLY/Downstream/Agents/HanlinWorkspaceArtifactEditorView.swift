@@ -42,7 +42,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
 
     init(center: HanlinWorkspaceArtifactCenter, mode: HanlinWorkspaceArtifactEditorMode) {
         self.center = center; self.mode = mode
-        _title = State(initialValue: mode.artifact?.title ?? "")
+        _title = State(initialValue: mode.artifact.map { HanlinWorkspaceArtifactPresentation.displayTitle($0) } ?? "")
         _mimeType = State(initialValue: mode.artifact?.mimeType ?? "text/plain")
         let retention = mode.artifact?.retention ?? .durable
         _retentionKind = State(initialValue: retention.kind)
@@ -68,7 +68,6 @@ struct HanlinWorkspaceArtifactEditorView: View {
                 }
                 if let artifact = mode.artifact {
                     LabeledContent(text("workspace.selectedVersion"), value: artifact.version.formatted())
-                    LabeledContent(text("workspace.metadataRevision"), value: artifact.metadataRevision.formatted())
                 }
                 if case .version(_, let latest) = mode {
                     LabeledContent(text("workspace.expectedLatest"), value: latest.formatted())
@@ -155,7 +154,8 @@ struct HanlinWorkspaceArtifactEditorView: View {
             do {
                 switch selectedMode {
                 case .metadata(let reviewed):
-                    try center.update(reviewed, title: selectedTitle, retention: retention)
+                    let unchanged = selectedTitle == HanlinWorkspaceArtifactPresentation.displayTitle(reviewed)
+                    try center.update(reviewed, title: unchanged ? reviewed.title : selectedTitle, retention: retention)
                 case .create:
                     if let selectedFile {
                         try await center.importFile(selectedFile, title: selectedTitle, mimeType: selectedMIME,
