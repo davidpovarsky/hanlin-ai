@@ -6,13 +6,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Workspace and artifacts"
+            "value": "Artifacts"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "סביבת עבודה ותוצרים"
+            "value": "תוצרים"
           }
         }
       }
@@ -454,13 +454,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search titles, types or references"
+            "value": "Search by name or type"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "חיפוש בכותרות, בסוגים או במזהי הפניות"
+            "value": "חיפוש לפי שם או סוג"
           }
         }
       }
@@ -1824,6 +1824,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "הקובץ נשמר, אך רישומו באינדקס התוצרים נכשל. הקובץ שלהלן הוא התוצאה שנשמרה."
+          }
+        }
+      }
+    },
+    "workspace.empty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No artifacts yet"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדיין אין תוצרים"
+          }
+        }
+      }
+    },
+    "workspace.file": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ"
+          }
+        }
+      }
+    },
+    "workspace.versions": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other versions"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרסאות נוספות"
+          }
+        }
+      }
+    },
+    "workspace.partial": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some artifacts could not be loaded. Pull to refresh."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לטעון חלק מהתוצרים. משכו לרענון."
           }
         }
       }

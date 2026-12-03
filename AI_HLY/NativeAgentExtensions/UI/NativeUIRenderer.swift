@@ -521,15 +521,19 @@ struct NativeRetainedFileRow: View {
     let reference: NativeUIFileReference
     let onLaunchRequest: ((NativeAppLaunchRequest) -> Void)?
 
+    var showsMetadata = true
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label(reference.fileName, systemImage: "doc")
-                .font(HanlinTypography.headline)
-                .textSelection(.enabled)
-            Text(reference.mimeType + " · " + ByteCountFormatter.string(
-                fromByteCount: Int64(reference.byteCount), countStyle: .file))
-                .font(HanlinTypography.caption)
-                .foregroundStyle(.secondary)
+            if showsMetadata {
+                Label(reference.fileName, systemImage: "doc")
+                    .font(HanlinTypography.headline)
+                    .textSelection(.enabled)
+                Text(reference.mimeType + " · " + ByteCountFormatter.string(
+                    fromByteCount: Int64(reference.byteCount), countStyle: .file))
+                    .font(HanlinTypography.caption)
+                    .foregroundStyle(.secondary)
+            }
             NativeActionControlGroup(actions: [
                 NativeUIAction(id: "preview-" + reference.sha256, type: .previewFile,
                     title: NativeResultText.value("nativeResults.previewFile"), file: reference),

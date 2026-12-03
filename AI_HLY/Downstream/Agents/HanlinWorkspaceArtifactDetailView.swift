@@ -1,4 +1,6 @@
 import SwiftUI
+import QuickLook
+import UniformTypeIdentifiers
 import HanlinHostContracts
 
 @MainActor
@@ -37,8 +39,12 @@ struct HanlinWorkspaceArtifactDetailView: View {
     private func detail(_ artifact: HanlinAgentArtifactDescriptor) -> some View {
         List {
             Section {
-                HanlinWorkspaceArtifactSummary(artifact: artifact)
-                LabeledContent(text("workspace.metadataRevision"), value: artifact.metadataRevision.formatted())
+                VStack(alignment: .leading, spacing: 8) {
+                    HanlinWorkspaceArtifactSummary(artifact: artifact)
+                    if artifact.removedAt == nil {
+                        HanlinWorkspaceTextPreview(center: center, artifact: artifact)
+                    }
+                }
                 LabeledContent(text("workspace.created")) { Text(artifact.createdAt, format: .dateTime) }
                 LabeledContent(text("workspace.updated")) { Text(artifact.updatedAt, format: .dateTime) }
                 if let removed = artifact.removedAt {
@@ -52,11 +58,13 @@ struct HanlinWorkspaceArtifactDetailView: View {
             }
 
             if artifact.removedAt == nil {
-                if let file = HanlinWorkspaceArtifactPresentation.previewFile(artifact) {
-                    Section(text("workspace.previewAndShare")) {
-                        NativeRetainedFileRow(reference: file, onLaunchRequest: nil)
+                Section(text("workspace.previewAndShare")) {
+                    if let file = HanlinWorkspaceArtifactPresentation.previewFile(artifact) {
+                        NativeRetainedFileRow(reference: file, onLaunchRequest: nil, showsMetadata: false)
                             .environment(\.nativeUIRetainedFileAccess,
                                 .workspace(center.handle, artifactReference: artifact.referenceID))
+                    } else if artifact.source.kind == .toolResult {
+                        HanlinWorkspacePayloadActions(center: center, artifact: artifact)
                     }
                 }
                 Section {
@@ -94,43 +102,83 @@ struct HanlinWorkspaceArtifactDetailView: View {
                 }
             }
 
-            Section(text("workspace.provenance")) {
-                LabeledContent(text("workspace.source"),
-                    value: text(artifact.source.kind == .hostFile ? "workspace.hostFile" : "workspace.toolResult"))
-                if let call = artifact.provenance.call {
-                    LabeledContent(text("workspace.sourceRun"), value: call.runID.uuidString)
-                    LabeledContent(text("workspace.sourceSession"), value: call.session.id.uuidString)
-                    LabeledContent(text("workspace.toolCall"), value: call.providerCallID)
-                    DisclosureGroup(text("workspace.originalInvocation")) { json(call) }
-                } else { Text(text("workspace.noToolProvenance")).foregroundStyle(.secondary) }
-                if let id = artifact.provenance.workflowRunID {
-                    LabeledContent(text("workspace.workflowRun"), value: id.uuidString)
-                }
-                if let path = artifact.provenance.checkpointPath {
-                    LabeledContent(text("workspace.checkpoint"), value: path)
-                }
-                if !artifact.dependencies.isEmpty {
-                    DisclosureGroup(text("workspace.dependencies")) { json(artifact.dependencies) }
-                }
-                DisclosureGroup(text("workspace.originalOwner")) { HanlinWorkspaceIdentityView(identity: artifact.owner) }
-            }
-            .font(.caption).textSelection(.enabled)
-
-            Section {
-                LabeledContent(text("workspace.artifactID"), value: artifact.id.uuidString)
-                LabeledContent(text("workspace.referenceID"), value: artifact.referenceID)
-                LabeledContent("SHA-256", value: artifact.sha256)
-                DisclosureGroup(text("workspace.fullDescriptor")) { json(artifact) }
-            }
-            .font(.caption).textSelection(.enabled)
         }
         .refreshable { center.refresh() }
     }
+}
 
-    private func json<T: Encodable>(_ value: T) -> some View {
-        Text((try? HanlinWorkflowJSON.display(value)) ?? "")
-            .font(.system(.caption, design: .monospaced)).textSelection(.enabled)
-            .environment(\.layoutDirection, .leftToRight)
+@MainActor
+private struct HanlinWorkspaceTextPreview: View {
+    let center: HanlinWorkspaceArtifactCenter
+    let artifact: HanlinAgentArtifactDescriptor
+    @State private var preview: String?
+
+    var body: some View {
+        VStack(alignment: .leading) {
+            if let preview {
+                Text(preview).font(.system(.body, design: .monospaced))
+                    .lineLimit(10).textSelection(.enabled)
+            }
+        }
+        .task(id: artifact.referenceID) {
+            preview = nil
+            let type = UTType(mimeType: artifact.mimeType)
+            guard artifact.mimeType.hasPrefix("text/") || type?.conforms(to: .text) == true ||
+                  type?.conforms(to: .json) == true || type?.conforms(to: .xml) == true else { return }
+            guard let slice = try? await center.read(artifact, offset: 0, limit: 4096), !Task.isCancelled else { return }
+            // A bounded preview may end inside a multibyte UTF-8 scalar.
+            var bytes = slice.data
+            for _ in 0...3 {
+                if let text = String(data: bytes, encoding: .utf8) {
+                    preview = text + (slice.hasMore ? "…" : "")
+                    return
+                }
+                guard slice.hasMore, !bytes.isEmpty else { return }
+                bytes.removeLast()
+            }
+        }
+    }
+}
+
+@MainActor
+private struct HanlinWorkspacePayloadActions: View {
+    let center: HanlinWorkspaceArtifactCenter
+    let artifact: HanlinAgentArtifactDescriptor
+    @State private var preview: HanlinWorkspacePreviewCopy?
+    @State private var share: HanlinWorkspacePreviewCopy?
+    @State private var request: Task<Void, Never>?
+    @State private var failed = false
+
+    var body: some View {
+        Button { prepare(sharing: false) } label: {
+            Label(NativeResultText.value("nativeResults.previewFile"), systemImage: "doc.text.magnifyingglass")
+        }
+        .disabled(request != nil)
+        .quickLookPreview(Binding(get: { preview?.url }, set: { if $0 == nil { preview = nil } }))
+        .alert(HanlinWorkspaceText.value("workspace.artifactUnavailable"), isPresented: $failed) {
+            Button(HanlinWorkspaceText.value("workspace.ok"), role: .cancel) {}
+        }
+        Button { prepare(sharing: true) } label: {
+            Label(NativeResultText.value("nativeResults.shareFile"), systemImage: "square.and.arrow.up")
+        }
+        .disabled(request != nil)
+        .sheet(item: $share) { copy in ActivityViewController(activityItems: [copy.url]) }
+        .onDisappear { request?.cancel() }
+        if request != nil { ProgressView() }
+    }
+
+    private func prepare(sharing: Bool) {
+        guard request == nil else { return }
+        request = Task { @MainActor in
+            defer { request = nil }
+            do {
+                let copy = try await center.previewCopy(artifact)
+                try Task.checkCancellation()
+                if sharing { share = copy } else { preview = copy }
+            } catch {
+                if !Task.isCancelled { failed = true }
+            }
+        }
     }
 }
 
