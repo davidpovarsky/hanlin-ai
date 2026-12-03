@@ -245,9 +245,22 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         // A duplicated keyboard inset previously placed the editor over the
         // navigation bar, leaving a keyboard-sized blank area below the dock.
         XCTAssertGreaterThan(editor.frame.minY, history.frame.maxY)
-        XCTAssertLessThanOrEqual(plus.frame.maxY, keyboard.frame.minY + 1)
-        XCTAssertLessThan(keyboard.frame.minY - plus.frame.maxY, plus.frame.height)
         attach("narrow-keyboard-and-history")
+        // On iOS 27, XCUI reports the keys and the system prediction strip
+        // as separate siblings. Measure the visible keyboard's top edge.
+        let keys = keyboard.frame
+        var top = keys.minY
+        let predictions = app.otherElements["Typing Predictions"].firstMatch
+        if predictions.exists {
+            let strip = predictions.frame
+            XCTAssertGreaterThan(strip.height, 0)
+            XCTAssertEqual(strip.maxY, keys.minY, accuracy: 1)
+            XCTAssertTrue(strip.minX <= plus.frame.midX && strip.maxX >= plus.frame.midX)
+            top = strip.minY
+            print("Keyboard predictions \(strip), keys \(keys), launcher \(plus.frame)")
+        }
+        XCTAssertLessThanOrEqual(plus.frame.maxY, top + 1)
+        XCTAssertLessThan(top - plus.frame.maxY, plus.frame.height)
         history.tap()
         assertOpen()
         XCTAssertTrue(keyboard.waitForNonExistence(timeout: 10))
