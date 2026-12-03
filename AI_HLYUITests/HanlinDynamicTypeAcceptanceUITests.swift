@@ -199,9 +199,10 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         let launcher = app.buttons["hanlin-composer-general-menu"].firstMatch
         waitUntilReachable(launcher)
         assertInside(launcher.frame, window: value.runtime.windowFrame.rect, name: "Original action launcher")
-        XCTAssertLessThanOrEqual(input.frame.maxY, keyboard.frame.minY + 2,
+        let keyboardTop = min(keyboard.frame.minY, value.runtime.keyboardFrame.rect.minY)
+        XCTAssertLessThanOrEqual(input.frame.maxY, keyboardTop + 2,
                                  "The actual keyboard must not cover the original editor.")
-        XCTAssertLessThanOrEqual(launcher.frame.maxY, keyboard.frame.minY + 2,
+        XCTAssertLessThanOrEqual(launcher.frame.maxY, keyboardTop + 2,
                                  "The actual keyboard must not cover the original launcher.")
         attach(value.runtime, name: name + "-runtime")
         capture(name)
@@ -284,7 +285,16 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
     private func waitForSoftwareKeyboard() {
         let keyboard = app.keyboards.firstMatch
         let visible = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            keyboard.exists && keyboard.frame.height > 0 && keyboard.keys.firstMatch.isHittable
+            // iOS 27 exposes the key plane as a leaf. Correlate it with the
+            // mounted window's keyboard guide, including the prediction strip.
+            guard keyboard.exists, let runtime = self.runtime() else { return false }
+            let keys = keyboard.frame
+            let guide = runtime.keyboardFrame.rect
+            let visible = keys.intersection(runtime.windowFrame.rect)
+            guard !visible.isEmpty, guide.intersects(visible) else { return false }
+            if keyboard.keys.firstMatch.exists { return keyboard.keys.firstMatch.isHittable }
+            return guide.intersection(visible).height >= visible.height - 2
+                && guide.intersection(visible).width >= visible.width - 2
         }, object: keyboard)
         XCTAssertEqual(XCTWaiter.wait(for: [visible], timeout: 10), .completed,
                        "A real visible software keyboard is required; hardware-only input is not acceptance.")
@@ -357,6 +367,7 @@ private struct RuntimeReadback: Codable {
     let interfaceOrientation: Int
     let windowCategory: String
     let windowFrame: FrameReadback
+    let keyboardFrame: FrameReadback
     let editors: [EditorReadback]
 }
 

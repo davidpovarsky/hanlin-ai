@@ -108,6 +108,8 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                     "interfaceOrientation": window.windowScene?.effectiveGeometry.interfaceOrientation.rawValue ?? UIInterfaceOrientation.unknown.rawValue,
                     "windowCategory": window.traitCollection.preferredContentSizeCategory.rawValue,
                     "windowFrame": rectangle(screenFrame(of: window, in: window)),
+                    "keyboardFrame": rectangle(window.screen.coordinateSpace.convert(
+                        window.keyboardLayoutGuide.layoutFrame, from: window)),
                     "editors": editors
                 ])
             }
