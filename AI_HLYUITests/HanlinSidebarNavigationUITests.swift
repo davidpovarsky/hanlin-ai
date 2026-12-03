@@ -250,6 +250,7 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         // as separate siblings. Measure the visible keyboard's top edge.
         let focusedLauncher = plus.frame
         XCTAssertGreaterThanOrEqual(focusedLauncher.width, 44)
+        XCTAssertEqual(focusedLauncher.width, 52, accuracy: 1)
         XCTAssertEqual(focusedLauncher.height, focusedLauncher.width, accuracy: 1)
         let keys = keyboard.frame
         var top = keys.minY
