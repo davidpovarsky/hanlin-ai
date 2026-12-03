@@ -123,6 +123,10 @@ public enum AgentDiagnosticsRedactor {
             || ["authorization_", "proxy_authorization_", "access_token_", "refresh_token_", "auth_token_", "bearer_token_"].contains(where: normalizedKey.hasPrefix)
     }
 
+    // Immutable and shared across journal events. Compiling this for every JSON string
+    // can leave the ordered writer far behind an already completed response.
+    private static let urlPattern = try? NSRegularExpression(pattern: "https?://[^\\s<>\"']+", options: .caseInsensitive)
+
     public static func sanitize(_ value: String) -> String {
         if let data = value.data(using: .utf8),
            let object = try? JSONSerialization.jsonObject(with: data),
@@ -131,7 +135,7 @@ public enum AgentDiagnosticsRedactor {
         }
         if value.hasPrefix("data:"), value.contains(";base64,") { return "<binary attachment retained in encrypted raw>" }
         var result = value
-        if let pattern = try? NSRegularExpression(pattern: "https?://[^\\s<>\"']+", options: .caseInsensitive) {
+        if let pattern = urlPattern {
             for match in pattern.matches(in: value, range: NSRange(value.startIndex..., in: value)).reversed() {
                 guard let range = Range(match.range, in: result) else { continue }
                 result.replaceSubrange(range, with: sanitizeURL(String(result[range])))
