@@ -2,6 +2,14 @@ import Foundation
 import CryptoKit
 import HanlinHostContracts
 
+/// Identifies one committed incarnation and revision of a published conversation.
+public struct HanlinPublishedTranscriptVersion: Equatable, Sendable {
+    public let revision: UInt64
+    fileprivate let conversationID: UUID
+    fileprivate let publication: Data
+    fileprivate let cutoverGeneration: Int64?
+}
+
 /// One canonical SQLite database shared by authorized applications. Each store is a scoped,
 /// revocable view. WAL and BEGIN IMMEDIATE coordinate separate processes, not just Swift actors.
 public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationStore {
@@ -52,6 +60,15 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
     }
 
     public func history(_ query: HanlinSharedConversationQuery) throws -> HanlinSharedConversationPage {
+        try history(query, publishedOnly: false)
+    }
+
+    /// Product lists exclude provisional imports before search, ordering and pagination.
+    public func publishedHistory(_ query: HanlinSharedConversationQuery) throws -> HanlinSharedConversationPage {
+        try history(query, publishedOnly: true)
+    }
+
+    private func history(_ query: HanlinSharedConversationQuery, publishedOnly: Bool) throws -> HanlinSharedConversationPage {
         try access.withAccess {
             try database.transaction(write: false) {
                 guard (1...200).contains(query.limit), query.search.utf8.count <= 4_096,
@@ -59,7 +76,8 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
                     throw HanlinHostError.invalidArguments
                 }
                 let binding = HistoryBinding(scope: scopeKey, namespace: membershipKey,
-                    origin: query.originApp, member: query.memberApp, search: query.search, sort: query.sort)
+                    origin: query.originApp, member: query.memberApp, search: query.search, sort: query.sort,
+                    publishedOnly: publishedOnly ? true : nil)
                 let fingerprint = Self.digest(try Self.encode(binding))
                 var sql = """
                     SELECT c.id,c.updated_at,c.title_sort FROM conversations c
@@ -67,6 +85,9 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
                     (SELECT 1 FROM memberships denied WHERE denied.conversation_id=c.id
                       AND denied.namespace_key=? AND denied.state=-1)
                     """
+                if publishedOnly {
+                    sql += " AND NOT EXISTS (SELECT 1 FROM legacy_cutovers l WHERE l.conversation_id=c.id AND l.phase!=2)"
+                }
                 var values: [SQLValue] = [.text(scopeKey), .text(membershipKey)]
                 if let app = query.originApp { sql += " AND c.origin_app=?"; values.append(.text(Self.component(app))) }
                 if let app = query.memberApp {
@@ -125,37 +146,104 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
     public func messages(_ id: UUID, after cursor: Int64?, limit: Int) throws -> HanlinSharedMessagePage {
         try access.withAccess {
             try database.transaction(write: false) {
-                guard (1...200).contains(limit), cursor.map({ $0 >= 0 }) ?? true else { throw HanlinHostError.invalidArguments }
-                let current = try requireSummary(id)
-                // Size metadata first: a count-bounded page can still contain hundreds of MiB.
-                // Advance only past the exact prefix actually returned, including byte truncation.
-                let rows = try database.rows("""
-                    SELECT ordinal,length(body),message_id FROM messages WHERE conversation_id=? AND ordinal>?
-                    ORDER BY ordinal LIMIT ?
-                    """, [.text(Self.id(id)), .integer(cursor ?? -1), .integer(Int64(limit + 1))])
-                var selected: [[SQLValue]] = [], total = 0
-                for row in rows.prefix(limit) {
-                    let bytes = try row[1].int
-                    guard bytes >= 0, bytes <= Int64(limits.maximumMessageBytes) else {
-                        throw HanlinHostError.storageLimitExceeded
-                    }
-                    if bytes > Int64(limits.maximumPageBytes - total) { break }
-                    selected.append(row); total += Int(bytes)
-                }
-                guard rows.isEmpty || !selected.isEmpty else { throw HanlinHostError.storageLimitExceeded }
-                let messages = try selected.map { row -> HanlinSharedConversationMessage in
-                    guard let body = try database.rows("""
-                        SELECT body FROM messages WHERE conversation_id=? AND message_id=? AND ordinal=?
-                        """, [.text(Self.id(id)), .text(try row[2].string), .integer(try row[0].int)]).first else {
-                        throw HanlinHostError.invalidRecord
-                    }
-                    return try decodeMessage(body[0].data)
-                }
-                return .init(messages: messages,
-                    nextCursor: rows.count > selected.count ? try selected.last?[0].int : nil,
-                    conversationRevision: current.revision)
+                try validateMessageQuery(cursor, limit)
+                return try readMessages(requireSummary(id), after: cursor, limit: limit)
             }
         }
+    }
+
+    /// The exporter retains raw summary/message access for pre-publication readback.
+    public func publishedConversation(_ id: UUID) throws -> HanlinSharedConversationSummary? {
+        try access.withAccess {
+            try database.transaction(write: false) {
+                guard try publicationState(id) != nil else { return nil }
+                return try summary(id)
+            }
+        }
+    }
+
+    /// Check publication, membership, origin and the caller's continuation in the same
+    /// SQLite snapshot as the ordered rows. A rollback/reimport can reuse revision zero.
+    public func publishedMessages(_ id: UUID, originApp: String, after cursor: Int64?, limit: Int,
+                                  expecting version: HanlinPublishedTranscriptVersion? = nil,
+                                  expectedRevision: UInt64? = nil) throws
+        -> (page: HanlinSharedMessagePage, version: HanlinPublishedTranscriptVersion) {
+        try access.withAccess {
+            try database.transaction(write: false) {
+                try validateMessageQuery(cursor, limit)
+                guard cursor == nil || version != nil else { throw HanlinHostError.invalidArguments }
+                let current = try publishedSnapshot(id, originApp: originApp)
+                if let version, current.version != version { throw HanlinHostError.storeConflict }
+                if let expectedRevision, current.version.revision != expectedRevision { throw HanlinHostError.storeConflict }
+                return (try readMessages(current.summary, after: cursor, limit: limit), current.version)
+            }
+        }
+    }
+
+    /// Recheck visibility and authorization after suspending to project an already-read page.
+    public func validatePublishedTranscript(_ version: HanlinPublishedTranscriptVersion, originApp: String) throws {
+        try access.withAccess {
+            try database.transaction(write: false) {
+                let current = try publishedSnapshot(version.conversationID, originApp: originApp)
+                guard current.version == version else { throw HanlinHostError.storeConflict }
+            }
+        }
+    }
+
+    private func publicationState(_ id: UUID) throws -> (stamp: Data, generation: Int64?)? {
+        guard let row = try database.rows("""
+            SELECT c.publication,l.generation FROM conversations c
+            LEFT JOIN legacy_cutovers l ON l.conversation_id=c.id
+            WHERE c.id=? AND c.scope_key=? AND c.tombstone=0 AND (l.phase IS NULL OR l.phase=2)
+            """, [.text(Self.id(id)), .text(scopeKey)]).first else { return nil }
+        let stamp = try row[0].data
+        guard stamp.count == 16 else { throw HanlinHostError.invalidRecord }
+        if case .null = row[1] { return (stamp, nil) }
+        return (stamp, try row[1].int)
+    }
+
+    private func publishedSnapshot(_ id: UUID, originApp: String) throws
+        -> (summary: HanlinSharedConversationSummary, version: HanlinPublishedTranscriptVersion) {
+        guard let state = try publicationState(id), let summary = try summary(id),
+              summary.origin.app.utf8.elementsEqual(originApp.utf8) else { throw HanlinHostError.staleContext }
+        return (summary, .init(revision: summary.revision, conversationID: id,
+            publication: state.stamp, cutoverGeneration: state.generation))
+    }
+
+    private func validateMessageQuery(_ cursor: Int64?, _ limit: Int) throws {
+        guard (1...200).contains(limit), cursor.map({ $0 >= 0 }) ?? true else { throw HanlinHostError.invalidArguments }
+    }
+
+    private func readMessages(_ current: HanlinSharedConversationSummary, after cursor: Int64?,
+                              limit: Int) throws -> HanlinSharedMessagePage {
+        let id = current.conversationID
+        // Size metadata first: a count-bounded page can still contain hundreds of MiB.
+        // Advance only past the exact prefix actually returned, including byte truncation.
+        let rows = try database.rows("""
+            SELECT ordinal,length(body),message_id FROM messages WHERE conversation_id=? AND ordinal>?
+            ORDER BY ordinal LIMIT ?
+            """, [.text(Self.id(id)), .integer(cursor ?? -1), .integer(Int64(limit + 1))])
+        var selected: [[SQLValue]] = [], total = 0
+        for row in rows.prefix(limit) {
+            let bytes = try row[1].int
+            guard bytes >= 0, bytes <= Int64(limits.maximumMessageBytes) else {
+                throw HanlinHostError.storageLimitExceeded
+            }
+            if bytes > Int64(limits.maximumPageBytes - total) { break }
+            selected.append(row); total += Int(bytes)
+        }
+        guard rows.isEmpty || !selected.isEmpty else { throw HanlinHostError.storageLimitExceeded }
+        let messages = try selected.map { row -> HanlinSharedConversationMessage in
+            guard let body = try database.rows("""
+                SELECT body FROM messages WHERE conversation_id=? AND message_id=? AND ordinal=?
+                """, [.text(Self.id(id)), .text(try row[2].string), .integer(try row[0].int)]).first else {
+                throw HanlinHostError.invalidRecord
+            }
+            return try decodeMessage(body[0].data)
+        }
+        return .init(messages: messages,
+            nextCursor: rows.count > selected.count ? try selected.last?[0].int : nil,
+            conversationRevision: current.revision)
     }
 
     public func continueConversation(_ id: UUID, replacing revision: UInt64,
@@ -441,6 +529,7 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
     struct HistoryBinding: Encodable {
         let scope: String; let namespace: String; let origin: String?; let member: String?
         let search: String; let sort: HanlinSharedConversationSort
+        let publishedOnly: Bool?
     }
     struct HistoryPosition: Codable {
         let fingerprint: String; let id: String; let updatedAt: Double; let title: String

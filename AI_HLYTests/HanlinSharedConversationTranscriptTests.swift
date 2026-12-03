@@ -177,6 +177,63 @@ struct HanlinSharedConversationTranscriptTests {
         #expect(fresh.rows.map(\.id) == messages.map(\.id))
     }
 
+    @Test func transcriptCursorRejectsRepublishedConversationAtTheSameRevision() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let id = UUID(), owner = try Host(directory, space: id.uuidString), reader = try Host(directory, app: "reader")
+        let store = owner.store, origin = store.context.namespace
+        let container = try ModelContainer(for: ChatRecords.self, ChatMessages.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let context = container.mainContext, start = Date(timeIntervalSince1970: 1_700_000_000)
+        let original = ChatRecords(id: id, name: "Published", type: "chat")
+        context.insert(original)
+        let first = ChatMessages(role: "user", text: "First", groupID: UUID(), timestamp: start, record: original)
+        let second = ChatMessages(role: "assistant", text: "Second", groupID: UUID(),
+            timestamp: start.addingTimeInterval(1), record: original)
+        context.insert(first)
+        context.insert(second)
+        original.messages = [first, second]
+        try context.save()
+        let export = try await HanlinLegacyConversationExporter.export(original, namespace: origin)
+        let permit = try await store.admitLegacyWrite(for: id, origin: origin)
+        let prepared = try await store.prepareLegacyCutover(permit, migrationID: export.migration.migrationID)
+        let receipt = try await store.withLegacyCutoverImport(prepared) { try await export.importAndVerify(into: store) }
+        let hidden = try await reader.installation.coordinator.history(.init(search: "Published"))
+        #expect(hidden.conversations.isEmpty)
+        await #expect(throws: HanlinHostError.staleContext) {
+            _ = try await reader.installation.transcriptPage(conversationID: id, originApp: origin.app)
+        }
+        try await store.finishLegacyCutover(prepared, verified: receipt)
+        let page = try await reader.installation.transcriptPage(conversationID: id, originApp: origin.app, limit: 1)
+        #expect(page.rows.map(\.id) == [first.id])
+        let cursor = try #require(page.nextCursor)
+
+        let rolled = try await store.rollbackLegacyCutover(prepared, replacing: page.revision)
+        let state = try await store.legacyCutover(for: id, origin: origin)
+        let restored = try await HanlinLegacyConversationExporter.export(original, namespace: origin)
+        try await store.resumeLegacyWrites(after: state, rolledBack: rolled, restoredSource: restored.migration)
+        let next = try await store.admitLegacyWrite(for: id, origin: origin)
+        try store.withLegacyWrite(next) {
+            second.text = "Edited after rollback"
+            try context.save()
+        }
+        let resumed = try await store.legacyCutover(for: id, origin: origin)
+        let operation = try HanlinLegacyConversationExport.migrationID(for: id, generation: resumed.generation)
+        let edited = try await HanlinLegacyConversationExporter.export(original, namespace: origin, migrationID: operation)
+        let preparedAgain = try await store.prepareLegacyCutover(next, migrationID: operation)
+        let verified = try await store.withLegacyCutoverImport(preparedAgain) { try await edited.importAndVerify(into: store) }
+        try await store.finishLegacyCutover(preparedAgain, verified: verified)
+        let visible = try await reader.installation.coordinator.history(.init(search: "Published"))
+        #expect(visible.conversations.map(\.id) == [id])
+        await #expect(throws: HanlinHostError.storeConflict) {
+            _ = try await reader.installation.transcriptPage(conversationID: id, originApp: origin.app, after: cursor)
+        }
+        let fresh = try await reader.installation.transcriptPage(conversationID: id, originApp: origin.app)
+        #expect(page.revision == 0 && fresh.revision == 0)
+        #expect(fresh.rows.map(\.message) == edited.migration.messages)
+        #expect(fresh.rows.last?.snapshot.text == "Edited after rollback")
+    }
+
     @Test func authorizedReaderHonorsOriginAccountMembershipAndLeaseRevocation() async throws {
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }

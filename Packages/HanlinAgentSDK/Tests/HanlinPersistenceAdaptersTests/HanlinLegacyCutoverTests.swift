@@ -199,4 +199,105 @@ extension HanlinSharedConversationStoreTests {
         #expect(throws: HanlinHostError.staleContext) { try f.store.withLegacyWrite(old) { try Data([8]).write(to: originalFile) } }
         #expect(try Data(contentsOf: originalFile) == Data([7]))
     }
+
+    @Test func publishedReadsHidePreparedImportsAcrossReopenAndPagination() async throws {
+        let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
+        let id = UUID(), owner = try fixture(path, space: id.uuidString)
+        let source = legacySource(owner, id: id, title: "A shared result")
+        let permit = try await owner.store.admitLegacyWrite(for: id, origin: owner.namespace)
+        let prepared = try await owner.store.prepareLegacyCutover(permit, migrationID: source.migrationID)
+        let applied = try await owner.store.withLegacyCutoverImport(prepared) { try await owner.store.migrate(source) }
+        let reader = try fixture(path, app: "reader", space: "history")
+        let second = UUID(), third = UUID()
+        for (visibleID, title) in [(second, "B shared result"), (third, "C shared result")] {
+            _ = try await owner.store.createConversation(id: visibleID, title: title, createdAt: .now)
+        }
+        #expect(try await owner.store.messages(id, after: nil, limit: 1).messages == source.messages)
+        #expect(try await reader.store.publishedConversation(id) == nil)
+        await expectError(.staleContext) {
+            _ = try await reader.store.publishedMessages(id, originApp: owner.namespace.app, after: nil, limit: 1)
+        }
+        let first = try await reader.store.publishedHistory(.init(search: "shared", sort: .title, limit: 1))
+        #expect(first.conversations.map(\.id) == [second])
+        let next = try #require(first.nextCursor)
+        let last = try await reader.store.publishedHistory(.init(search: "shared", sort: .title, limit: 1, cursor: next))
+        #expect(last.conversations.map(\.id) == [third] && last.nextCursor == nil)
+        await expectError(.invalidArguments) {
+            _ = try await reader.store.history(.init(search: "shared", sort: .title, limit: 1, cursor: next))
+        }
+        try await owner.store.finishLegacyCutover(prepared, verified: applied)
+        let fresh = try fixture(path, app: "reader", space: "history")
+        #expect(try await fresh.store.publishedHistory(.init(search: "shared", sort: .title))
+            .conversations.map(\.id) == [id, second, third])
+        #expect(try await fresh.store.publishedConversation(id)?.conversationID == id)
+        #expect(try await fresh.store.publishedMessages(id, originApp: owner.namespace.app, after: nil, limit: 1)
+            .page.messages == source.messages)
+    }
+
+    @Test func publishedTranscriptRejectsReimportAtTheSameUUIDAndRevision() async throws {
+        let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
+        let id = UUID(), owner = try fixture(path, space: id.uuidString), reader = try fixture(path, app: "reader")
+        func source(_ text: String) -> HanlinSharedConversationMigration {
+            let rows = [message(owner.namespace, text: "prefix"), message(owner.namespace, text: text)]
+            return .init(migrationID: text, sourceFingerprint: fingerprint(text), conversationID: id,
+                origin: owner.namespace, title: "Same", createdAt: rows[0].createdAt,
+                updatedAt: rows[0].createdAt, messages: rows)
+        }
+        let first = source("original"), changed = source("edited")
+        let permit = try await owner.store.admitLegacyWrite(for: id, origin: owner.namespace)
+        let prepared = try await owner.store.prepareLegacyCutover(permit, migrationID: first.migrationID)
+        let applied = try await owner.store.withLegacyCutoverImport(prepared) { try await owner.store.migrate(first) }
+        try await owner.store.finishLegacyCutover(prepared, verified: applied)
+        let old = try await reader.store.publishedMessages(id, originApp: owner.namespace.app, after: nil, limit: 1)
+        let ordinal = try #require(old.page.nextCursor)
+        #expect(old.page.messages == [first.messages[0]])
+        let rolled = try await owner.store.rollbackLegacyCutover(prepared, replacing: 0)
+        let state = try await owner.store.legacyCutover(for: id, origin: owner.namespace)
+        try await owner.store.resumeLegacyWrites(after: state, rolledBack: rolled, restoredSource: first)
+        let nextPermit = try await owner.store.admitLegacyWrite(for: id, origin: owner.namespace)
+        let next = try await owner.store.prepareLegacyCutover(nextPermit, migrationID: changed.migrationID)
+        let replacement = try await owner.store.withLegacyCutoverImport(next) { try await owner.store.migrate(changed) }
+        try await owner.store.finishLegacyCutover(next, verified: replacement)
+        await expectError(.storeConflict) {
+            _ = try await reader.store.publishedMessages(id, originApp: owner.namespace.app, after: ordinal,
+                limit: 1, expecting: old.version)
+        }
+        await expectError(.storeConflict) { try await reader.store.validatePublishedTranscript(old.version, originApp: owner.namespace.app) }
+        let fresh = try await reader.store.publishedMessages(id, originApp: owner.namespace.app, after: nil, limit: 2)
+        #expect(fresh.version.revision == 0 && old.version.revision == 0)
+        #expect(fresh.page.messages == changed.messages)
+    }
+
+    @Test func publishedIdentitySurvivesVersionThreeUpgradeAndDetectsIdenticalUnmanagedReplay() async throws {
+        let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
+        let id = UUID(), owner = try fixture(path, space: id.uuidString)
+        let source = legacySource(owner, id: id)
+        _ = try await owner.store.migrate(source)
+        // Recreate the exact v3 conversations schema, retaining its populated migration
+        // and the original open database connection through the additive upgrade.
+        var db: OpaquePointer?
+        guard sqlite3_open_v2(path.appendingPathComponent("conversations.sqlite3").path,
+                              &db, SQLITE_OPEN_READWRITE, nil) == SQLITE_OK else { throw HanlinHostError.invalidRecord }
+        defer { sqlite3_close_v2(db) }
+        guard sqlite3_exec(db, """
+            BEGIN IMMEDIATE;
+            DROP TRIGGER stamp_conversation_publication;
+            ALTER TABLE conversations DROP COLUMN publication;
+            COMMIT;
+            """, nil, nil, nil) == SQLITE_OK else { throw HanlinHostError.invalidRecord }
+        let reader = try fixture(path, app: "reader")
+        let before = try await reader.store.publishedMessages(id, originApp: owner.namespace.app, after: nil, limit: 1)
+        let reopened = try fixture(path, app: "reader")
+        try await reopened.store.validatePublishedTranscript(before.version, originApp: owner.namespace.app)
+        // migrate uses the original v3 explicit INSERT column list. Replay identical
+        // checkpoint bytes and UUID using the connection that predates the upgrade.
+        _ = try await owner.store.rollbackMigration(source.migrationID, replacing: 0)
+        _ = try await owner.store.migrate(source)
+        let after = try await reader.store.publishedMessages(id, originApp: owner.namespace.app, after: nil, limit: 1)
+        #expect(after.page.messages == before.page.messages && after.version.revision == before.version.revision)
+        await expectError(.storeConflict) { try await reader.store.validatePublishedTranscript(before.version, originApp: owner.namespace.app) }
+        _ = try await owner.store.rollbackMigration(source.migrationID, replacing: 0)
+        _ = try await owner.store.migrate(source)
+        await expectError(.storeConflict) { try await reopened.store.validatePublishedTranscript(after.version, originApp: owner.namespace.app) }
+    }
 }
