@@ -178,7 +178,7 @@ struct AppleNativeTool: NativeTool {
             var operationNotes: [String] = []
             var definitions: [String: Any] = [:]
             for entry in descriptors {
-                if let schema = try? JSONSerialization.jsonObject(with: Data(entry.requestSchemaJSON.utf8)) as? [String: Any],
+                if let schema = try? entry.requestSchemaObject(),
                    let declared = schema["properties"] as? [String: Any] {
                     for (key, value) in declared where key != "operation" { properties[key] = value }
                     for (key, value) in schema["$defs"] as? [String: Any] ?? [:] { definitions[key] = value }

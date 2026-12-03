@@ -63,6 +63,45 @@ public struct HanlinAppleCapabilityDescriptor: Codable, Sendable {
     public var examples: [HanlinAppleCapabilityExample]
 }
 
+extension HanlinAppleCapabilityDescriptor {
+    /// Rebuild the native tool dictionary without routing decimal schema defaults
+    /// through binary64. Darwin JSONSerialization otherwise expands 0.1 and 0.85
+    /// on the next write, changing the exact schema presented to the provider.
+    public func requestSchemaObject() throws -> [String: Any] {
+        try JSONDecoder().decode([String: SchemaValue].self, from: Data(requestSchemaJSON.utf8))
+            .mapValues(\.value)
+    }
+
+    // Only used for the built-in capability catalog. External schemas keep their
+    // original wire bytes and the host checks provider equivalence for every tool.
+    private struct SchemaValue: Decodable {
+        let value: Any
+
+        init(from decoder: Decoder) throws {
+            let container = try decoder.singleValueContainer()
+            if container.decodeNil() {
+                value = NSNull()
+            } else if let flag = try? container.decode(Bool.self) {
+                value = flag
+            } else if let text = try? container.decode(String.self) {
+                value = text
+            } else if let integer = try? container.decode(Int64.self) {
+                value = integer
+            } else if let decimal = try? container.decode(Decimal.self) {
+                value = NSDecimalNumber(decimal: decimal)
+            } else if var array = try? decoder.unkeyedContainer() {
+                var values: [Any] = []
+                while !array.isAtEnd {
+                    values.append(try array.decode(Self.self).value)
+                }
+                value = values
+            } else {
+                value = try container.decode([String: Self].self).mapValues(\.value)
+            }
+        }
+    }
+}
+
 /// Metadata from native operation contracts. This does not register or execute
 /// handlers and never replaces the model's existing NativeToolCatalog.
 public enum HanlinAppleCapabilityCatalog {

@@ -45,7 +45,8 @@ extension HanlinAppleCapabilityCatalog {
             "version": enumeration(HanlinPhotosImageVersion.allCases.map(\.rawValue)),
             "crop": ref("HanlinPhotosCrop"), "networkAccessAllowed": ["type": "boolean", "default": false],
             "format": ["type": "string", "enum": HanlinPhotosImageFormat.allCases.map(\.rawValue), "default": "jpeg"],
-            "compressionQuality": ["type": "number", "minimum": 0, "maximum": 1, "default": 0.85],
+            "compressionQuality": ["type": "number", "minimum": 0, "maximum": 1,
+                "default": NSDecimalNumber(mantissa: 85, exponent: -2, isNegative: false)],
             "preferHDR": boolean, "targetHDRHeadroom": ["type": "number", "description": "Native headroom: zero (unknown) or at least one."]
         ])
         var assetProperties: [String: Any] = [
