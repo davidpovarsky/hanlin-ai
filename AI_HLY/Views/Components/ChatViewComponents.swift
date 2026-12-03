@@ -553,7 +553,7 @@ struct ChatBubbleView: View {
                                 )
                         )
                 }
-                Text(HanlinModelDisplayName.clean(model))
+                Text(HanlinModelDisplayName.messageLabel(model))
                     .font(HanlinTypography.caption)
                     .foregroundColor(.secondary)
             }

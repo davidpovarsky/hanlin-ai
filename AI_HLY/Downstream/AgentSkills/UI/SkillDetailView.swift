@@ -44,7 +44,7 @@ struct SkillDetailView: View {
             actionsSection
         }
         .accessibilityIdentifier("hanlin-skill-detail-list")
-        .navigationTitle(descriptor?.title.preferredValue() ?? skillID.rawValue)
+        .navigationTitle(descriptor?.composerDisplayTitle ?? skillID.rawValue)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             loadSkillData()
@@ -121,7 +121,7 @@ struct SkillDetailView: View {
                         .foregroundColor(.accentColor)
 
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(descriptor?.title.preferredValue() ?? skillID.rawValue)
+                        Text(descriptor?.composerDisplayTitle ?? skillID.rawValue)
                             .font(HanlinTypography.headline)
                             .accessibilityIdentifier("hanlin-skill-detail-title")
                         Text(skillID.rawValue)
