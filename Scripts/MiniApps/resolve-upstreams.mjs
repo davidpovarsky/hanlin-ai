@@ -261,7 +261,7 @@ export async function resolveUpstreams({root=path.resolve(here,'../..'),cache=pa
     ['Scripts/Expo/package.json',pretty(expoPackage)],['Scripts/Expo/dependency-lock.json',pretty(updatedExpo)],
     ['Scripts/NativeScript/package.json',pretty(nsPackage)],['Scripts/NativeScript/dependency-lock.json',pretty(updatedNS)],
     ['Scripts/ExpoNativeAPI/dependency-lock.json',pretty(updatedNative)],
-    ['Packages/HanlinExpoNativeAPI/Package.swift',updatedWorkletsPackageVersion(await readFile(path.join(root,'Packages/HanlinExpoNativeAPI/Package.swift'),'utf8'),versions)],
+    ['Packages/HanlinExpoNativeAPI/Sources/Package.swift',updatedWorkletsPackageVersion(await readFile(path.join(root,'Packages/HanlinExpoNativeAPI/Sources/Package.swift'),'utf8'),versions)],
     ['Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift',generatedHostVersions(versions)],
     ['Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptHostVersions.swift',generatedNativeScriptHostVersions(versions)],
     ['Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift',generatedExpoHostVersions(versions,hermes)],

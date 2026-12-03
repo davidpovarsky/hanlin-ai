@@ -150,18 +150,28 @@ test('Expo UI public runtime metadata follows the installed original runtime acr
 });
 
 
-test('Worklets native compiler flags must match the resolved original JS graph in both manifests', async () => {
+test('Worklets native compiler flags belong to the dynamic core and match the resolved original JS graph', async () => {
   const input = await fixture(), selected = versions(input);
   const expected = selected.expo['react-native-worklets'];
-  const packagePaths = ['Packages/HanlinExpoNativeAPI/Package.swift', 'Package.swift'];
-  // Only these two manifest bytes are supplied as candidate inputs. No native
-  // compile, npm resolution or canonical manifest generation is simulated here.
+  const packagePaths = ['Packages/HanlinExpoNativeAPI/Sources/Package.swift'];
+  // Only the actual compiler owner's bytes are supplied as candidate inputs.
+  // No native compile, npm resolution or manifest generation is simulated here.
   const overrides = new Map(await Promise.all(packagePaths.map(async file => [
     file, upstreamResolver.updatedWorkletsPackageVersion((await input.source(file)).text, selected),
   ])));
   const result = await auditPreparedRuntimeContract(await fixture(overrides));
   assert.equal(result.nativeAPI.workletsVersion, expected);
   const definition = version => JSON.stringify('-DWORKLETS_VERSION=' + version);
+  for (const file of ['Packages/HanlinExpoNativeAPI/Package.swift', 'Package.swift']) {
+    const consumer = (await input.source(file)).text;
+    assert.doesNotMatch(consumer, /-DWORKLETS_VERSION\b/,
+      'the outer manifests consume the dynamic core without owning its compiler definition');
+    assert.throws(() => upstreamResolver.updatedWorkletsPackageVersion(consumer, selected),
+      /Expected one literal Worklets compiler version/);
+    const misplaced = consumer + '\nlet misplacedWorkletsCompilerFlag = ' + definition(expected) + '\n';
+    await assert.rejects(auditPreparedRuntimeContract(await fixture(new Map([[file, misplaced]]))),
+      /Worklets compiler version outside native owner/, file);
+  }
   for (const file of packagePaths) {
     const candidate = overrides.get(file);
     for (const [kind, broken] of [
@@ -181,7 +191,7 @@ test('Worklets native compiler flags must match the resolved original JS graph i
 
 test('Worklets native compiler definition follows future exact resolver selection without changing other settings', async () => {
   const input = await fixture();
-  const original = (await input.source('Packages/HanlinExpoNativeAPI/Package.swift')).text;
+  const original = (await input.source('Packages/HanlinExpoNativeAPI/Sources/Package.swift')).text;
   const current = input.tooling.dependencies['react-native-worklets'];
   const future = {expo: {'react-native-worklets': '0.14.2'}};
   const updated = upstreamResolver.updatedWorkletsPackageVersion(original, future);

@@ -86,12 +86,18 @@ export async function auditNativeAPIVersionContract({source, json, version}) {
       publicNativeMetadata: version('HanlinExpoNativeAPIMetadata', field),
     });
   }
-  const workletsManifests=await Promise.all([
+  // The nested dynamic core owns the C++ target; both outer manifests consume it.
+  const workletsManifest=await source('Packages/HanlinExpoNativeAPI/Sources/Package.swift');
+  const workletsConsumers=await Promise.all([
     'Packages/HanlinExpoNativeAPI/Package.swift','Package.swift'
   ].map(file=>source(file)));
+  for(const record of workletsConsumers) {
+    if(/-DWORKLETS_VERSION\b/.test(record.text))
+      throw new Error('Worklets compiler version outside native owner in '+record.path);
+  }
   requireAgreement('Expo Worklets native compiler', {
     resolvedOriginal: result.workletsVersion,
-    ...Object.fromEntries(workletsManifests.map(record=>[record.path,workletsCompilerVersion(record)])),
+    [workletsManifest.path]:workletsCompilerVersion(workletsManifest),
   });
   requireAgreement('Expo React Native', {
     nativeLock: nativeLock.runtimeClosure?.reactNativeVersion, expoLock: result.reactNativeVersion,
