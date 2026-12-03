@@ -260,9 +260,13 @@ test('host redirects npm state before preview and install modules initialize', a
       executionID:randomUUID(),executionMode:'cli',entryPoint:path.resolve(command.cwd,command.arguments[0]),
       arguments:command.arguments.slice(1),workspace:command.cwd,moduleKind:'commonjs',environment:command.environment,standardInputPath:command.standardInputPath,
     });
-    await fs.writeFile(path.join(path.dirname(command.standardInputPath),'response.json'),JSON.stringify({
+    // Publish the complete response atomically, as the native dispatcher does.
+    const responsePath = path.join(path.dirname(command.standardInputPath), 'response.json');
+    const temporaryResponsePath = responsePath + '.tmp';
+    await fs.writeFile(temporaryResponsePath, JSON.stringify({
       exitCode:actualChild.exitCode,stdoutPath:actualChild.outputFiles.stdout.path,stderrPath:actualChild.outputFiles.stderr.path,
     }));
+    await fs.rename(temporaryResponsePath, responsePath);
     let completed;
     while((completed=await read('/v1/executions/'+parent.executionID)).state==='running'){
       assert.ok(performance.now()<deadline);await new Promise(resolve=>setTimeout(resolve,10));
