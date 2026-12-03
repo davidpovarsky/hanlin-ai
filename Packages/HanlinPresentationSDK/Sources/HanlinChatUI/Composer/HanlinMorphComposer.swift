@@ -240,7 +240,10 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                     .contentShape(.accessibility, Circle())
                     .accessibilityRepresentation {
                         Button(action: toggleLauncher) {
-                            Image(systemName: isExpanded ? "xmark" : "plus")
+                            // AX measures the rendered label, so a padded SF
+                            // Symbol exposes just its glyph. This nonvisual
+                            // representation fills the actual circular target.
+                            Circle().fill(.primary)
                                 .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
                         }
                         .buttonStyle(.plain)
