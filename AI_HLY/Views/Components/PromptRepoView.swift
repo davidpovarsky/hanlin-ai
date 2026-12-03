@@ -69,7 +69,7 @@ struct PromptRepoView: View {
         } else {
             let lowerSearch = trimmed.lowercased()
             return promptTemps.filter {
-                let name = $0.name ?? "新提示词"
+                let name = $0.presentation().name
                 let lowerName = name.lowercased()
                 // 获取拼音表示（假设 String.toPinyin() 方法已实现，返回无空格的拼音字符串）
                 let lowerPinyin = name.toPinyin().lowercased()
@@ -140,7 +140,7 @@ struct PromptRepoView: View {
                 // 新增提示词时，新项卡片应在顶部，
                 // 新的 position 取当前第一条记录的 position - 1（若为空则默认 0）
                 let newPosition = (promptTemps.first?.position ?? 0) - 1
-                let newPrompt = PromptRepo(name: "新提示词", content: "新提示内容", position: newPosition)
+                let newPrompt = PromptRepo(name: ComposerTemplateCopy.text("new.title"), content: "", position: newPosition)
                 modelContext.insert(newPrompt)
                 try? modelContext.save()
             }) {
@@ -156,8 +156,8 @@ struct PromptRepoView: View {
             return AnyView(
                 PromptTitleEditView(
                     title: Binding(
-                        get: { selectedItem.name ?? "" },
-                        set: { selectedItem.name = $0 }
+                        get: { selectedItem.presentation().name },
+                        set: { selectedItem.editName($0) }
                     ),
                     isPresented: $showRenameDialog
                 )
@@ -174,8 +174,8 @@ struct PromptRepoView: View {
             return AnyView(
                 PromptDetailView(
                     content: Binding(
-                        get: { selectedItem.content ?? "" },
-                        set: { selectedItem.content = $0 }
+                        get: { selectedItem.presentation().content },
+                        set: { selectedItem.editContent($0) }
                     ),
                     showDetail: $showDetail
                 )
@@ -212,7 +212,7 @@ struct PromptRepoView: View {
     
     // 辅助函数：高亮显示搜索匹配的标题
     private func highlightedName(for prompt: PromptRepo) -> AttributedString {
-        let name = prompt.name ?? "新提示词"
+        let name = prompt.presentation().name
         var attributedString = AttributedString(name)
         let trimmedSearch = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         
@@ -297,7 +297,7 @@ struct PromptRepoView: View {
             .hanlinFeedback(.impact, trigger: isFeedBack)
             
             // 内容简介
-            Text(item.content ?? String(localized: "暂无内容", bundle: HanlinLocalization.bundle))
+            Text(item.presentation().content.isEmpty ? String(localized: "暂无内容", bundle: HanlinLocalization.bundle) : item.presentation().content)
                 .font(HanlinTypography.body)
                 .foregroundColor(.secondary)
                 .lineLimit(2) // 限制最多 2 行
@@ -346,7 +346,7 @@ struct PromptRepoView: View {
     // MARK: - **启动重命名弹窗**
     private func startRenaming(_ item: PromptRepo) {
         selectedItem = item
-        newName = item.name ?? ""
+        newName = item.presentation().name
         DispatchQueue.main.async {
             showRenameDialog = true
         }

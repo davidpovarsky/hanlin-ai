@@ -343,6 +343,7 @@ struct ChatViewBottom: View {
     @State private var showDocumentPicker = false
     @State private var showShareInbox = false
     @State private var miniAppsLaunchSession = NativeAppsLaunchSession()
+    @State private var promptEditor = HanlinPromptEditorAnchor()
     @State private var editingCapabilityID: UUID?
     @State private var capabilityQuery: HanlinComposerCapabilityQuery?
     @State private var capabilitySelectionRequest: NativeMultilineTextEditor.SelectionRequest?
@@ -859,7 +860,7 @@ struct ChatViewBottom: View {
         HanlinMorphGeometry.layout(
             availableHeight: morphAvailableHeight,
             accessoryNaturalHeight: hasComposerAccessories
-                ? max(measuredAttachmentPreviewHeight, attachmentOverheadHeightEstimate) : 0,
+                ? (measuredAttachmentPreviewHeight > 1 ? measuredAttachmentPreviewHeight : attachmentOverheadHeightEstimate) : 0,
             capabilitiesHeight: showsDetachedCapabilities ? measuredCapabilitiesHeight : 0,
             naturalEditorHeight: compactEditorHeight,
             toolbarHeight: measuredMorphToolbarHeight,
@@ -921,7 +922,7 @@ struct ChatViewBottom: View {
                     case .tools(.some(.mcpServers)): return String(localized: "MCP Servers", bundle: HanlinLocalization.bundle)
                     }
                 },
-                subtitle: { _ in String(localized: "Choose a capability and continue this conversation", bundle: HanlinLocalization.bundle) },
+                subtitle: { _ in "" },
                 backIdentifier: { page in
                     switch page {
                     case .general: return "hanlin-general-subpage-back"
@@ -939,6 +940,7 @@ struct ChatViewBottom: View {
                     if height.isFinite, height > 1, abs(measuredMorphToolbarHeight - height) > 1 { measuredMorphToolbarHeight = height }
                 },
                 isEnabled: true,
+                capabilityConfirmation: capabilityConfirmation,
                 home: { generalDrawerView(morphHomeOnly: true) },
                 detail: { route in
                     switch route {
@@ -997,7 +999,7 @@ struct ChatViewBottom: View {
             canObserve: canObserveCurrentChat,
             selectedImages: $selectedImages,
             selectedDocumentURLs: $selectedDocumentURLs,
-            selectedPrompts: $selectedPrompts,
+            onInsertPrompt: insertPrompt,
             availablePrompts: filteredPromptTemps,
             onOpenCamera: { showCameraPicker = true },
             onOpenPhotoLibrary: { showImagePicker = true },
@@ -1455,7 +1457,7 @@ struct ChatViewBottom: View {
                             Button {
                                 attachCapability(capability, actionID: nil, replacing: capabilityQuery)
                             } label: {
-                                Label(capability.title, systemImage: capability.systemImage)
+                                Label(capability.composerDisplayName, systemImage: capability.systemImage)
                                     .font(.footnote)
                             }
                             .buttonStyle(.bordered)
@@ -1518,7 +1520,10 @@ struct ChatViewBottom: View {
                     #endif
                     popupCoordinator.dockState.handleInputFocusChange(focused, preserveExpandedDrawer: true)
                 },
-                onLifecycleEvent: onNativeEditorLifecycle,
+                onLifecycleEvent: { view, event in
+                    promptEditor.observe(view, event: event)
+                    onNativeEditorLifecycle?(view, event)
+                },
                 readCurrentTextState: readCurrentMessageState,
                 onCapabilityQueryChange: { query in
                     if capabilityQuery != query {
@@ -1911,11 +1916,15 @@ struct ChatViewBottom: View {
         }
     }
 
-    // 添加到 selectedPrompts，同时移除 promptTemps
-    private func addPrompt(_ prompt: PromptRepo) {
-        if !selectedPrompts.contains(where: { $0.id == prompt.id }) {
-            selectedPrompts.append(prompt)
-        }
+    // Insert into the live draft only. The outgoing message already carries this text.
+    private func insertPrompt(_ content: String) {
+        let state = readCurrentMessageState?()
+        guard let edit = promptEditor.inserting(content, into: state?.text ?? message) else { return }
+        message = edit.text
+        capabilitySelectionRequest = .init(text: edit.text, range: edit.selection, ownerID: state?.ownerID)
+        capabilityQuery = nil
+        popupCoordinator.closeAll()
+        isInputActive.wrappedValue = true
     }
 
     // 从 selectedPrompts 中移除，同时恢复到 promptTemps
@@ -1927,17 +1936,29 @@ struct ChatViewBottom: View {
         capabilityDraft?.capabilityAttachments ?? []
     }
 
+    private var capabilityConfirmation: HanlinCapabilityConfirmation? {
+        guard case .general(.capabilities)? = morphPage.wrappedValue,
+              let attachment = attachedCapabilities.first(where: { $0.id == editingCapabilityID }),
+              let descriptor = composerCapabilities.first(where: { $0.id == attachment.reference.id })
+        else { return nil }
+        return .init(id: attachment.id, isEnabled: isValid(attachment, descriptor: descriptor)) {
+            editingCapabilityID = nil
+        }
+    }
+
+    private func isValid(_ attachment: HanlinCapabilityAttachment,
+                         descriptor: HanlinComposerCapabilityDescriptor) -> Bool {
+        guard descriptor.validationIssues(for: attachment).isEmpty else { return false }
+        return descriptor.configuration?.panels.allSatisfy { panel in
+            guard let panelID = panel.customViewID else { return true }
+            return capabilityCustomPanels?.supports(panelID, for: descriptor.reference) == true
+        } ?? true
+    }
+
     private var capabilityConfigurationsAreValid: Bool {
         attachedCapabilities.allSatisfy { attachment in
-            guard let descriptor = composerCapabilities.first(where: { $0.id == attachment.reference.id }),
-                  descriptor.reference.revision == attachment.reference.revision else { return false }
-            if let actionID = attachment.actionID,
-               !descriptor.actions.contains(where: { $0.id == actionID }) { return false }
-            guard descriptor.validationIssues(for: attachment).isEmpty else { return false }
-            return descriptor.configuration?.panels.allSatisfy { panel in
-                guard let panelID = panel.customViewID else { return true }
-                return capabilityCustomPanels?.supports(panelID, for: descriptor.reference) == true
-            } ?? true
+            guard let descriptor = composerCapabilities.first(where: { $0.id == attachment.reference.id }) else { return false }
+            return isValid(attachment, descriptor: descriptor)
         }
     }
 

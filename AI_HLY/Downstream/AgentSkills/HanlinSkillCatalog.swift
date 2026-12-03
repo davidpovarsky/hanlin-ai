@@ -456,6 +456,13 @@ public final class HanlinSkillCatalog {
         installedSkillEntries.values.map(\.descriptor).sorted { $0.id.rawValue < $1.id.rawValue }
     }
 
+    /// Only system-owned labels may be replaced by built-in UI translations.
+    /// An override or imported package can reuse a system ID with its own title.
+    func isSystemSkill(_ skill: HanlinSkillDescriptor) -> Bool {
+        guard let entry = installedSkillEntries[skill.id] else { return false }
+        return entry.tier == .system && entry.descriptor == skill
+    }
+
     /// Resolves a skill descriptor by ID.
     public func resolve(id: HanlinSkillID) -> HanlinSkillDescriptor? {
         skillEntries[id]?.descriptor

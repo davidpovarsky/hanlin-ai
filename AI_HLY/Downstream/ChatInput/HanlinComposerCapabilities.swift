@@ -104,7 +104,7 @@ enum HanlinComposerCapabilities {
             if let document = skills.markdownDocument(for: skill.id) { bytes.append(document.originalSource) }
             let revision = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
             result.append(.init(reference: .init(kind: .skill, sourceID: "hanlin.skills",
-                capabilityID: skill.id.rawValue, revision: revision), title: skill.title.preferredValue(),
+                capabilityID: skill.id.rawValue, revision: revision), title: skill.composerDisplayTitle,
                 summary: skill.summary.preferredValue(), systemImage: "sparkles"))
         }
         let mcp = MCPRuntimeProvider.shared
@@ -194,4 +194,13 @@ enum HanlinComposerCapabilities {
         return LegacyToolCanonicalAdapter.sources().filter { names.contains($0.toolName) }
     }
     #endif
+}
+
+extension HanlinSkillDescriptor {
+    @MainActor var composerDisplayTitle: String {
+        let language = HanlinLocalization.bundle.preferredLocalizations.first ?? "en"
+        let supplied = title.preferredValue(forLocale: language)
+        guard HanlinSkillCatalog.shared.isSystemSkill(self) else { return supplied }
+        return ComposerTemplateCopy.text("skill." + id.rawValue, fallback: supplied, language: language)
+    }
 }
