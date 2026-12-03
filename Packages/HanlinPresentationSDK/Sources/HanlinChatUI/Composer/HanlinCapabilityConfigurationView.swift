@@ -361,7 +361,14 @@ struct HanlinCapabilityNumberField: View {
     }
 
     var body: some View {
-        LabeledContent(title) {
+        // Keep the accessibility frame on the actual editor. In wide forms
+        // LabeledContent combined the entire row into one off-target text field.
+        HStack {
+            Text(title)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                .onTapGesture { inputIsFocused = true }
+                .accessibilityHidden(true)
             TextField("", text: text)
                 .accessibilityLabel(title)
                 .textFieldStyle(.roundedBorder)
