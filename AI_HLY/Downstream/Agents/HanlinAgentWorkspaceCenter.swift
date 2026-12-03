@@ -164,14 +164,37 @@ enum HanlinWorkspaceArtifactPresentation {
         }
     }
 
+    static func failureMessage(_ error: Error) -> String {
+        if case HanlinHostError.storeConflict = error {
+            return HanlinWorkspaceText.value("workspace.changed")
+        }
+        return HanlinWorkspaceText.value("workspace.actionUnavailable")
+    }
+
+    static func exceptionalReceipts(imports: [HanlinAgentArtifactFileReceipt],
+                                    exports: [HanlinWorkspaceExportReceipt]) -> [HanlinAgentArtifactFileReceipt] {
+        (imports + exports.map(\.receipt)).filter { $0.registrationError != nil || $0.publicationDurable == false }
+    }
+
+    static func receiptTitle(_ receipt: HanlinAgentArtifactFileReceipt) -> String {
+        safeTitle(receipt.file.fileName, reference: receipt.artifact?.referenceID)
+            ?? HanlinWorkspaceText.value("workspace.file")
+    }
+
     static func displayTitle(_ artifact: HanlinAgentArtifactDescriptor) -> String {
         for candidate in [artifact.title, artifact.source.file?.fileName ?? ""] {
-            let title = candidate.trimmingCharacters(in: .whitespacesAndNewlines)
-            if validFileName(title), !title.contains(artifact.referenceID),
-               !title.hasPrefix("ref_"), title.range(of: "[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}",
-                   options: .regularExpression) == nil { return title }
+            if let title = safeTitle(candidate, reference: artifact.referenceID) { return title }
         }
         return UTType(mimeType: artifact.mimeType)?.localizedDescription ?? HanlinWorkspaceText.value("workspace.file")
+    }
+
+    private static func safeTitle(_ candidate: String, reference: String?) -> String? {
+        let title = candidate.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard validFileName(title), !title.contains("ref_"),
+              title.range(of: "[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}",
+                  options: .regularExpression) == nil else { return nil }
+        if let reference, title.contains(reference) { return nil }
+        return title
     }
 
     static func icon(_ artifact: HanlinAgentArtifactDescriptor) -> String {

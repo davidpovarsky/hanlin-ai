@@ -62,6 +62,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
         Form {
             Section {
                 TextField(text("workspace.artifactTitle"), text: $title)
+                    .accessibilityIdentifier("hanlin-artifact-title")
                 if !mode.isMetadata {
                     TextField(text("workspace.mimeType"), text: $mimeType)
                         .autocorrectionDisabled().textInputAutocapitalization(.never)
@@ -100,6 +101,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
                     } else {
                         TextEditor(text: $textContent).frame(minHeight: 180)
                             .accessibilityLabel(text("workspace.textContent"))
+                            .accessibilityIdentifier("hanlin-artifact-content")
                     }
                 } footer: { Text(text("workspace.newContentFooter")) }
             }
@@ -134,7 +136,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
         .fileImporter(isPresented: $importing, allowedContentTypes: [.item]) { result in
             switch result {
             case .success(let url): load(url)
-            case .failure(let failure): error = failure.localizedDescription
+            case .failure(let failure): error = HanlinWorkspaceArtifactPresentation.failureMessage(failure)
             }
         }
         .onDisappear { cancelImport(); presentationID = UUID() }
@@ -177,7 +179,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
                     textContent = ""; imported = nil; dismiss()
                 }
             } catch {
-                if presentationID == originalPresentation { self.error = error.localizedDescription }
+                if presentationID == originalPresentation { self.error = HanlinWorkspaceArtifactPresentation.failureMessage(error) }
             }
         }
     }
@@ -196,7 +198,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
                 imported = selected; mimeType = selected.mimeType
                 if title.isEmpty { title = selected.name }
             } catch is CancellationError { }
-            catch { if importID == id { self.error = error.localizedDescription } }
+            catch { if importID == id { self.error = HanlinWorkspaceArtifactPresentation.failureMessage(error) } }
         }
     }
 }
