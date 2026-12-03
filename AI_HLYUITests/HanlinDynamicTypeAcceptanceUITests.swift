@@ -257,19 +257,16 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         let current = editor.isPlaceholder ? "" : try XCTUnwrap(input.value as? String)
         if current == draft { return }
         if !current.isEmpty {
-            // Use the real native edit menu, rather than assuming a caret location
-            // and sending a fixed number of Delete events to a long/RTL draft.
-            input.press(forDuration: 1.1)
-            let predicate = NSPredicate(format: "label IN %@", ["Select All", "בחר הכל", "בחר הכול"])
-            let selectAllButton = app.buttons.matching(predicate).firstMatch
-            let selectAllMenuItem = app.menuItems.matching(predicate).firstMatch
-            let available = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-                [selectAllButton, selectAllMenuItem].contains { $0.exists && $0.isHittable }
-            }, object: app)
-            XCTAssertEqual(XCTWaiter.wait(for: [available], timeout: 5), .completed,
-                           "The original native Select All action must be reachable for exact draft restoration.")
-            let selectAll = selectAllButton.exists && selectAllButton.isHittable ? selectAllButton : selectAllMenuItem
-            selectAll.tap()
+            // Long press can select a single word or show only a loupe. Invoke
+            // UIKit Select All and observe the complete native UTF-16 selection.
+            input.typeKey("a", modifierFlags: .command)
+            let selected = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                guard let runtime = self.runtime(),
+                      let editor = self.correlatedEditor(in: runtime, input: input) else { return false }
+                return editor.firstResponder && editor.allSelected
+            }, object: input)
+            XCTAssertEqual(XCTWaiter.wait(for: [selected], timeout: 10), .completed,
+                           "UIKit must select the entire original draft before replacement.")
         }
         input.typeText(draft.isEmpty ? XCUIKeyboardKey.delete.rawValue : draft)
         let restored = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
@@ -292,7 +289,13 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
             let reported = runtime.keyboardFrame.rect
             let visible = keys.intersection(runtime.windowFrame.rect)
             guard !visible.isEmpty, reported.intersects(visible) else { return false }
-            if keyboard.keys.firstMatch.exists && !keyboard.keys.firstMatch.isHittable { return false }
+            // The first AX key can be outside the active plane. Require the
+            // plane or a visible key to accept hits and the native editor to
+            // own focus. Exact real typing and per-rotation screenshots follow.
+            guard runtime.editors.contains(where: { $0.firstResponder }) else { return false }
+            guard keyboard.isHittable || keyboard.keys.allElementsBoundByIndex.contains(where: {
+                $0.exists && visible.intersects($0.frame) && $0.isHittable
+            }) else { return false }
             return reported.intersection(visible).height >= visible.height - 2
                 && reported.intersection(visible).width >= visible.width - 2
         }, object: keyboard)
@@ -379,6 +382,7 @@ private struct EditorReadback: Codable {
     let isAccessibilityCategory: Bool
     let adjustsFont: Bool
     let firstResponder: Bool
+    let allSelected: Bool
     let scrollEnabled: Bool
     let isPlaceholder: Bool
     let insetTop: Double

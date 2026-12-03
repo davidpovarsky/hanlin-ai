@@ -113,6 +113,8 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                         "isAccessibilityCategory": editor.traitCollection.preferredContentSizeCategory.isAccessibilityCategory,
                         "adjustsFont": editor.adjustsFontForContentSizeCategory,
                         "firstResponder": editor.isFirstResponder,
+                        "allSelected": editor.selectedRange.location == 0 && editor.selectedRange.length > 0
+                            && editor.selectedRange.length == editor.textStorage.length,
                         "scrollEnabled": editor.isScrollEnabled,
                         "isPlaceholder": !editor.hasText || editor.textColor == UIColor.placeholderText,
                         "insetTop": Double(editor.textContainerInset.top),
