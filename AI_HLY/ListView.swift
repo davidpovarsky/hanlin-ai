@@ -385,11 +385,9 @@ struct ListView: View {
         .onChange(of: useCompactWorkspace) { _, isCompact in
             sessionBridge.beginLayoutModeTransition()
             if isCompact {
-                if let sharedHistoryRoute {
-                    compactWorkspacePath = HanlinCompactWorkspaceRoute.path(for: sharedHistoryRoute)
-                } else if compactWorkspacePath.isEmpty, let selectedID = selectedChatRecord?.id {
-                    compactWorkspacePath = [.chat(selectedID)]
-                }
+                compactWorkspacePath = HanlinCompactWorkspaceRoute.returningToCompact(
+                    previous: compactWorkspacePath, selectedChatID: selectedChatRecord?.id,
+                    sharedRoute: sharedHistoryRoute)
                 if case .chat(let activeID) = compactWorkspacePath.last {
                     sessionBridge.expectedActiveSessionID = activeID
                 } else {
