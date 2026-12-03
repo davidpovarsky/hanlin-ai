@@ -1122,6 +1122,14 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             NSPredicate(format: "label CONTAINS 'UI03_SEARCH_COMPLETE'")
         ).firstMatch
         XCTAssertTrue(finalAnswer.waitForExistence(timeout: 45), "UI03 search final answer did not render")
+        // The marker can arrive while the Host is still streaming. Unpunctuated
+        // quotations are projected only after the original answer is complete.
+        let stop = app.buttons["hanlin-chat-stop"].firstMatch
+        if stop.exists { attachScreenshot(screenshotPrefix + "_BeforeCompletion", in: app) }
+        XCTAssertTrue(stop.waitForNonExistence(timeout: 45),
+                      "The original response must finish before checking its final citations")
+        XCTAssertTrue(finalAnswer.exists, "Finalization must preserve the original answer")
+        attachScreenshot(screenshotPrefix + "_AfterCompletion", in: app)
 
         let searchBubbles = app.descendants(matching: .any).matching(identifier: "hanlin-search-bubble")
         XCTAssertTrue(searchBubbles.firstMatch.waitForExistence(timeout: 10), "Classic role==search bubble did not render")
