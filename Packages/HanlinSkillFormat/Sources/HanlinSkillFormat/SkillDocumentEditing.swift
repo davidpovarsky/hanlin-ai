@@ -44,12 +44,13 @@ public extension SkillMarkdownDocument {
                 edits.append((offset..<offset, appended))
             }
         }
-        let normalized = instructionBody.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n").trimmingCharacters(in: .newlines)
-        if !Data(normalized.utf8).elementsEqual(Data(self.instructionBody.utf8)) {
+        let normalized = Self.normalizedInstructions(instructionBody)
+        let normalizedBytes = Data(normalized.utf8)
+        if normalizedBytes != Data(self.instructionBody.utf8) {
             let newBody = normalized.replacingOccurrences(of: "\n", with: String(decoding: newline, as: UTF8.self))
             // The UI operates on normalized instructions; retain the original leading/trailing
             // body line breaks when replacing its content.
-            let bytes = Array(rawBody)
+            let bytes = originalSource[bodyRange]
             let leading = bytes.prefix(while: { $0 == 10 || $0 == 13 })
             let trailing = bytes.dropFirst(leading.count).reversed().prefix(while: { $0 == 10 || $0 == 13 }).reversed()
             var replacement = Data(leading)
@@ -67,7 +68,7 @@ public extension SkillMarkdownDocument {
         for (range, replacement) in edits.sorted(by: { $0.0.lowerBound > $1.0.lowerBound }) { source.replaceSubrange(range, with: replacement) }
         let result = try SkillDocumentParser.parse(source, limits: limits)
         guard Data(result.name.utf8) == Data(name.utf8), result.title.map({ Data($0.utf8) }) == title.map({ Data($0.utf8) }),
-              Data(result.description.utf8) == Data(description.utf8), Data(result.instructionBody.utf8) == Data(normalized.utf8) else {
+              Data(result.description.utf8) == Data(description.utf8), Data(result.instructionBody.utf8) == normalizedBytes else {
             throw SkillMarkdownError(.unsupportedEdit, "The YAML construct cannot represent this edit without rewriting other source. Original bytes were retained.")
         }
         return result
