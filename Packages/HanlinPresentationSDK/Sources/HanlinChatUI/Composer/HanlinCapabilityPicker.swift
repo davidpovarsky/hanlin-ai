@@ -9,6 +9,7 @@ public struct HanlinCapabilityPicker: View {
     public let attachments: [HanlinCapabilityAttachment]
     public let onSelect: (HanlinComposerCapabilityDescriptor, String?) -> Void
     @State private var query = ""
+    @State private var editingIcon: HanlinComposerCapabilityDescriptor?
     @FocusState private var searchIsFocused: Bool
 
     public init(capabilities: [HanlinComposerCapabilityDescriptor],
@@ -43,6 +44,7 @@ public struct HanlinCapabilityPicker: View {
                     if capability.actions.isEmpty {
                         Button { onSelect(capability, nil) } label: { row(capability) }
                             .buttonStyle(.plain)
+                            .contextMenu { editButton(capability) }
                             .accessibilityIdentifier("hanlin-capability-attach-\(capability.id)")
                     } else {
                         Menu {
@@ -65,6 +67,8 @@ public struct HanlinCapabilityPicker: View {
                                 }
                                 .accessibilityIdentifier("hanlin-capability-action-\(capability.id)-\(action.id)")
                             }
+                            Divider()
+                            editButton(capability)
                         } label: { row(capability) }
                         .accessibilityIdentifier("hanlin-capability-attach-\(capability.id)")
                     }
@@ -73,13 +77,30 @@ public struct HanlinCapabilityPicker: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-capability-picker")
+        .sheet(item: $editingIcon) { capability in
+            NavigationStack {
+                Form { HanlinToolIdentityEditor(capability: capability) }
+                    .formStyle(.grouped)
+                    .navigationTitle(capability.composerDisplayName)
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button { editingIcon = nil } label: { Image(systemName: "checkmark") }
+                        }
+                    }
+            }
+        }
+    }
+
+    private func editButton(_ capability: HanlinComposerCapabilityDescriptor) -> some View {
+        Button { editingIcon = capability } label: {
+            Label(String(localized: "Icon", table: "ToolIdentity", bundle: HanlinLocalization.bundle),
+                  systemImage: "paintpalette")
+        }
     }
 
     private func row(_ capability: HanlinComposerCapabilityDescriptor) -> some View {
         HStack(spacing: 10) {
-            Image(systemName: capability.systemImage)
-                .frame(width: 24)
-                .foregroundStyle(.tint)
+            HanlinToolIdentityIcon(capability: capability, size: 24)
             Text(capability.composerDisplayName)
                 .font(.subheadline.weight(.medium))
                 .lineLimit(2)

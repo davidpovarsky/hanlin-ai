@@ -1457,7 +1457,11 @@ struct ChatViewBottom: View {
                             Button {
                                 attachCapability(capability, actionID: nil, replacing: capabilityQuery)
                             } label: {
-                                Label(capability.composerDisplayName, systemImage: capability.systemImage)
+                                Label {
+                                    Text(capability.composerDisplayName)
+                                } icon: {
+                                    HanlinToolIdentityIcon(capability: capability, size: 18)
+                                }
                                     .font(.footnote)
                             }
                             .buttonStyle(.bordered)
@@ -1801,10 +1805,8 @@ struct ChatViewBottom: View {
                             .frame(width: 16, height: 16)
                     }
                 } else {
-                    Image(systemName: model.icon ?? "circle.dotted.circle")
-                        .font(HanlinTypography.fixed(size: 13, weight: .semibold))
-                        .foregroundStyle(accent)
-                        .frame(width: 16, height: 16)
+                    HanlinToolIdentityIcon(key: HanlinToolIdentityKey.agent(model.id.uuidString.lowercased()),
+                                           symbol: model.icon ?? "circle.dotted.circle", size: 16)
                 }
                 Text(model.presentationName)
                     .font(HanlinTypography.caption.weight(.medium))
@@ -1817,7 +1819,9 @@ struct ChatViewBottom: View {
                 Image(systemName: "cpu")
                     .font(HanlinTypography.fixed(size: 12, weight: .semibold))
                     .foregroundStyle(.secondary)
-                Text(modelTemp.isEmpty ? "加载模型..." : "选择模型")
+                Text(modelTemp.isEmpty
+                     ? String(localized: "Loading models…", table: "ToolIdentity", bundle: HanlinLocalization.bundle)
+                     : String(localized: "Choose model", table: "ToolIdentity", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.caption.weight(.medium))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)

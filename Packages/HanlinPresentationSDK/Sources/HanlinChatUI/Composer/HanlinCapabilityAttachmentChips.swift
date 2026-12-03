@@ -76,7 +76,11 @@ public struct HanlinCapabilityAttachmentChips: View {
             HanlinCapabilityDisplay.summary(attachment, descriptor: $0, locale: locale, timeZone: timeZone)
         } ?? ""
         return HStack(spacing: 6) {
-            Image(systemName: descriptor?.systemImage ?? attachment.reference.kind.composerSymbol)
+            HanlinToolIdentityIcon(
+                key: descriptor?.presentationIconKey ?? attachment.presentationIconKey
+                    ?? HanlinToolIdentityKey.capability(attachment.reference),
+                symbol: descriptor?.systemImage ?? attachment.reference.kind.composerSymbol,
+                icons: descriptor?.presentationIcons, size: 20)
             VStack(alignment: .leading, spacing: 1) {
                 Text(displayName(attachment)).font(.caption.weight(.semibold)).lineLimit(1)
                 if !detail.isEmpty {
