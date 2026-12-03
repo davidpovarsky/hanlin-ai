@@ -138,8 +138,8 @@ permissions:
 
 concurrency:
   # Independent explicit test obligations must not cancel one another while waiting for a native runner.
-  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.target_validation_group == 'scaleway_release_ingest' && 'scaleway-release' || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.exact_test_selector == 'HanlinPlatformOriginal79Generic5') && format('original-platform-run-{0}', github.run_id) || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'exact_test_selector') && format('exact-test-run-{0}', github.run_id) || (inputs.target_validation_group == 'phase2_app_with_motion') && 'phase2-combined-native' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'AgentSkillsEmbeddedResultsUITests')) && 'embedded-result-acceptance' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'HanlinMorphComposerUITests/testCompact')) && 'explicit-compact-composer' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'testLiveGeminiPythonConsentAndColdReopen')) && 'live-provider-original-app' || (inputs.target_validation_group == 'chat_regression_native' || inputs.target_validation_group == 'simulator_environment_probe' || inputs.target_validation_group == 'device_build' || inputs.target_validation_group == 'project_packaging' || inputs.target_validation_group == 'chat_motion_product' || inputs.target_validation_group == 'a2ui_media_replay_ui' || inputs.target_validation_group == 'native_result_inspection' || inputs.target_validation_group == 'skill_format_app_resolve' || inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he' || inputs.target_validation_group == 'composer_metadata_only' || inputs.target_validation_group == 'composer_sdk_eligibility_diagnostic' || inputs.target_validation_group == 'composer_native_host_diagnostic') && inputs.target_validation_group || inputs.composer_validation_only && 'composer-isolated' || inputs.nativescript_metadata_validation_only && 'nativescript-metadata' || inputs.diagnostics_capture_validation_only && 'diagnostics-capture' || (inputs.code_fence_webkit_validation_only && 'code-fence-webkit' || (inputs.markdown_renderer_validation_only && 'markdown-renderer' || inputs.runtime_bundle_only && 'runtime-bundle' || (inputs.testflight_upload && 'testflight' || 'validation'))) }}
-  cancel-in-progress: ${{ inputs.target_validation_group != 'scaleway_release_ingest' }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.target_validation_group == 'scaleway_release_ingest' && 'scaleway-release' || inputs.target_validation_group == 'sdk_native_locked_inputs' && 'device_build' || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.exact_test_selector == 'HanlinPlatformOriginal79Generic5') && format('original-platform-run-{0}', github.run_id) || (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'exact_test_selector') && format('exact-test-run-{0}', github.run_id) || (inputs.target_validation_group == 'phase2_app_with_motion') && 'phase2-combined-native' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'AgentSkillsEmbeddedResultsUITests')) && 'embedded-result-acceptance' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'HanlinMorphComposerUITests/testCompact')) && 'explicit-compact-composer' || (inputs.target_validation_group == 'exact_test_selector' && contains(inputs.exact_test_selector, 'testLiveGeminiPythonConsentAndColdReopen')) && 'live-provider-original-app' || (inputs.target_validation_group == 'chat_regression_native' || inputs.target_validation_group == 'simulator_environment_probe' || inputs.target_validation_group == 'device_build' || inputs.target_validation_group == 'project_packaging' || inputs.target_validation_group == 'chat_motion_product' || inputs.target_validation_group == 'a2ui_media_replay_ui' || inputs.target_validation_group == 'native_result_inspection' || inputs.target_validation_group == 'skill_format_app_resolve' || inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he' || inputs.target_validation_group == 'composer_metadata_only' || inputs.target_validation_group == 'composer_sdk_eligibility_diagnostic' || inputs.target_validation_group == 'composer_native_host_diagnostic') && inputs.target_validation_group || inputs.composer_validation_only && 'composer-isolated' || inputs.nativescript_metadata_validation_only && 'nativescript-metadata' || inputs.diagnostics_capture_validation_only && 'diagnostics-capture' || (inputs.code_fence_webkit_validation_only && 'code-fence-webkit' || (inputs.markdown_renderer_validation_only && 'markdown-renderer' || inputs.runtime_bundle_only && 'runtime-bundle' || (inputs.testflight_upload && 'testflight' || 'validation'))) }}
+  cancel-in-progress: ${{ inputs.target_validation_group != 'scaleway_release_ingest' && inputs.target_validation_group != 'sdk_native_locked_inputs' }}
 
 jobs:
   verify-scaleway-release:
@@ -719,7 +719,7 @@ jobs:
       exact_test_selector: ${{ steps.plan.outputs.exact_test_selector }}
     steps:
       - name: Live Activity Ã‚Â· refresh
-        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
+        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'sdk_native_locked_inputs' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         timeout-minutes: 1
         continue-on-error: true
@@ -737,6 +737,15 @@ jobs:
         uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12"
+
+      - name: Validate locked SDK producer selection
+        if: ${{ inputs.target_validation_group == 'sdk_native_locked_inputs' }}
+        env:
+          HANLIN_SDK_WORKFLOW_INPUTS: ${{ toJSON(inputs) }}
+        run: |
+          python3 Scripts/CI/verify_sdk_native_locked_inputs.py \
+            --expected-head "$GITHUB_SHA" --check-dispatch \
+            --output "$RUNNER_TEMP/sdk-native-locked-plan-inputs.json"
 
       - name: Run affected validation planner
         id: plan
@@ -819,7 +828,7 @@ jobs:
 
     steps:
       - name: Live Activity Ã‚Â· refresh
-        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
+        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'sdk_native_locked_inputs' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         timeout-minutes: 1
         continue-on-error: true
@@ -1083,7 +1092,7 @@ jobs:
             2>&1 | tee "$LOG_DIR/04-swift-build.log"
 
       - name: Live Activity Ã‚Â· refresh
-        if: ${{ (needs.plan-affected-validation.outputs.run_platform_contracts == 'true' || needs.plan-affected-validation.outputs.run_full_validation == 'true') && inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
+        if: ${{ (needs.plan-affected-validation.outputs.run_platform_contracts == 'true' || needs.plan-affected-validation.outputs.run_full_validation == 'true') && inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'sdk_native_locked_inputs' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         timeout-minutes: 1
         continue-on-error: true
@@ -1238,7 +1247,7 @@ jobs:
           } | tee "$LOG_DIR/09-warnings.log"
 
       - name: Live Activity Ã‚Â· refresh
-        if: ${{ (always()) && inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
+        if: ${{ (always()) && inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'sdk_native_locked_inputs' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         timeout-minutes: 1
         continue-on-error: true
@@ -1284,12 +1293,13 @@ jobs:
       DERIVED_DATA_PATH: build/DerivedData
       CLONED_PACKAGES_PATH: build/SourcePackages
       LOG_DIR: build-logs
+      SDK_NATIVE_LOCKED_INPUTS: ${{ inputs.target_validation_group == 'sdk_native_locked_inputs' }}
       IPA_NAME: AI_Hanlin-iOS26-unsigned.ipa
       IOS_DEPLOYMENT_TARGET: "27.0"
 
     steps:
       - name: Live Activity Ã‚Â· refresh
-        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
+        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'sdk_native_locked_inputs' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         timeout-minutes: 1
         continue-on-error: true
@@ -1350,7 +1360,20 @@ jobs:
           echo "runner-arch=$runner_arch" >> "$GITHUB_OUTPUT"
           echo "iphoneos-sdk=$iphoneos_sdk" >> "$GITHUB_OUTPUT"
 
+      - name: Prepare original Widget fixtures from locked SDK inputs
+        if: ${{ inputs.target_validation_group == 'sdk_native_locked_inputs' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$LOG_DIR"
+          trap 'git diff --binary > "$LOG_DIR/miniapp-upstream-inputs.patch"' EXIT
+          python3 Scripts/CI/verify_sdk_native_locked_inputs.py \
+            --expected-head "$GITHUB_SHA" \
+            --output "$LOG_DIR/miniapp-upstream-locked-before.json"
+          node Scripts/Widgets/build-sample-packages.mjs
+
       - name: Resolve current original MiniApp sources and exact build graph
+        if: ${{ inputs.target_validation_group != 'sdk_native_locked_inputs' }}
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -1581,6 +1604,12 @@ jobs:
         id: sdk-native-export
         run: |
           set -euo pipefail
+          if [ "$SDK_NATIVE_LOCKED_INPUTS" = "true" ]; then
+            python3 Scripts/CI/verify_sdk_native_locked_inputs.py \
+              --expected-head "$GITHUB_SHA" \
+              --before "$LOG_DIR/miniapp-upstream-locked-before.json" \
+              --output "$LOG_DIR/miniapp-upstream-locked-after.json"
+          fi
           python3 Scripts/SDK/native_artifacts.py export \
             --root . --output build/hanlin-sdk-native-prepared \
             2>&1 | tee "$LOG_DIR/sdk-native-export.log"
@@ -1588,6 +1617,13 @@ jobs:
             --catalog build/hanlin-sdk-native-prepared/native-artifacts.json \
             --assets build/hanlin-sdk-native-prepared \
             2>&1 | tee "$LOG_DIR/sdk-native-verify.log"
+          if [ "$SDK_NATIVE_LOCKED_INPUTS" = "true" ]; then
+            python3 Scripts/CI/verify_sdk_native_locked_inputs.py \
+              --expected-head "$GITHUB_SHA" \
+              --before "$LOG_DIR/miniapp-upstream-locked-before.json" \
+              --catalog build/hanlin-sdk-native-prepared/native-artifacts.json \
+              --output "$LOG_DIR/miniapp-upstream-locked-catalog.json"
+          fi
 
       - name: Retain prepared Hanlin SDK native artifacts
         if: ${{ needs.plan-affected-validation.outputs.run_simulator_job != 'true' }}
@@ -1968,7 +2004,7 @@ jobs:
           } 2>&1 | tee "$LOG_DIR/08-locate-app.log"
 
       - name: Live Activity Ã‚Â· refresh
-        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
+        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'sdk_native_locked_inputs' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         timeout-minutes: 1
         continue-on-error: true
@@ -2059,7 +2095,7 @@ jobs:
           key: ${{ steps.app-deriveddata-cache.outputs.cache-primary-key }}
 
       - name: Live Activity Ã‚Â· refresh
-        if: ${{ (always()) && inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
+        if: ${{ (always()) && inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'sdk_native_locked_inputs' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         timeout-minutes: 1
         continue-on-error: true
@@ -2182,7 +2218,7 @@ jobs:
 
     steps:
       - name: Live Activity Ã‚Â· refresh
-        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
+        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'sdk_native_locked_inputs' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         timeout-minutes: 1
         continue-on-error: true
@@ -2812,7 +2848,7 @@ jobs:
           fi
 
       - name: Live Activity Ã‚Â· refresh
-        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
+        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'sdk_native_locked_inputs' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         timeout-minutes: 1
         continue-on-error: true
@@ -2905,7 +2941,7 @@ jobs:
           echo "$(( $(date +%s) - started_at ))" > "$LOG_DIR/08-simulator-staging-duration-seconds.txt"
 
       - name: Live Activity Ã‚Â· refresh
-        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
+        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'sdk_native_locked_inputs' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         timeout-minutes: 1
         continue-on-error: true
@@ -3615,7 +3651,7 @@ jobs:
           trap - EXIT
 
       - name: Live Activity Ã‚Â· refresh
-        if: ${{ (always()) && inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
+        if: ${{ (always()) && inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'sdk_native_locked_inputs' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         timeout-minutes: 1
         continue-on-error: true
@@ -3754,7 +3790,7 @@ jobs:
 
     steps:
       - name: Live Activity Ã‚Â· refresh
-        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
+        if: ${{ inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'sdk_native_locked_inputs' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         timeout-minutes: 1
         continue-on-error: true
@@ -3803,7 +3839,7 @@ jobs:
             $gate_flags
 
       - name: Live Activity Ã‚Â· refresh
-        if: ${{ (always()) && inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
+        if: ${{ (always()) && inputs.target_validation_group != 'exact_test_selector' && inputs.target_validation_group != 'device_build' && inputs.target_validation_group != 'sdk_native_locked_inputs' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'project_packaging' && inputs.target_validation_group != 'phase2_app_with_motion' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         timeout-minutes: 1
         continue-on-error: true

@@ -2269,6 +2269,14 @@
         "run_simulator_nativescript_poc": true
       }
     },
+    "sdk_native_locked_inputs": {
+      "description": "Prepare the full SDK on the exact committed native inputs",
+      "job": "device_build",
+      "prerequisites": [
+        "device_build"
+      ],
+      "workflow_outputs": {}
+    },
     "device_build": {
       "description": "Build arm64 release application archive for iOS device",
       "job": "device_build",
