@@ -1,0 +1,529 @@
+{
+  "schema": "pro03.pinkha-application-contract-independent-source-review/1",
+  "reviewer": "/root/gateway",
+  "verdict": "CLEAR_SOURCE_ONLY_PENDING_PUBLIC_REVISION_SELECTED_PROFILE_AND_NATIVE_ACCEPTANCE",
+  "newConcreteBlockers": [],
+  "reviewScope": "Only the frozen two-file draft at the specified SHA-256 values, against Pinkha base2aaed586. Original consumer and generator read-only joins support the contract review; no materializer, installer, resolver, generator, build or test was executed by this reviewer.",
+  "expectedDraft": {
+    "Tools/Hanlin/application-source.json": "101b73be485546647175c354cbc0ef9ed9ef83cb85447a25ad250fffd471b7e7",
+    "Tools/Hanlin/application_source.py": "e685913a118e12371bbb928f7c03fd04f66e469aa808ecfb68ef5fd2adaa5878"
+  },
+  "findings": [
+    {
+      "topic": "Complete original application semantics",
+      "finding": "HanlinApplication remains selected and produces original AI_Hanlin. The original generator's selected-product closure traverses original target edges; AI_Hanlin still uses the original complete app Swift source inventory and resources. This contract does not replace the app with four historical package snapshots or a model-only facade."
+    },
+    {
+      "topic": "Actual consumer compatibility",
+      "finding": "The unchanged base PinkhaAnyHanlin manifest names one local HanlinSDK at ../../Dependencies/Hanlin. Its14 unique HanlinSDK product references are covered by the draft16. The iOS UI imports AI_Hanlin and calls the original prepareModelForHost, selectModelEngineForNextRun, stream, cancelCurrentRun and invalidateAndDrain APIs. The declared original HostModel and repaired Session exist at exact committed blobs. Source compatibility is not a compilation result."
+    },
+    {
+      "topic": "Drift and identity guards",
+      "finding": "Python AST changes are exactly four literal values:20->22,19->21,and two count diagnostics. Exact canonical repository/commit, safe relative paths, original bootstrap identity, committed required APIs, single destination, AI_Hanlin, exact input map, zero local package edges, source/resource presence, original installation validator and complete physical inventory/readback remain unchanged."
+    },
+    {
+      "topic": "Products and inputs",
+      "finding": "The old13 public products are retained; only HanlinExternalBridge, HanlinExternalBridgeUI and HanlinTorahTools are added. The22-input map equals the original DEFAULT generator's21 package manifests plus application_products.json. All26 declared input/bootstrap/API identities independently match immutable a0d8 Git blobs."
+    },
+    {
+      "topic": "Original bootstrap",
+      "finding": "install.py remains byte-identical to the historical contract. native_artifacts.py identity is updated to the actual original helper in the coherent selected source. The draft does not edit either bootstrap implementation, bypass native-artifact installation, or substitute a copied producer."
+    },
+    {
+      "topic": "Consumer entry and historical snapshot preservation",
+      "finding": "The unchanged prepare_sdk.py dispatches to the original application materializer only with explicit --mode application-v1. The historical packages-v1 profile and source.json are unchanged. Existing unmanaged historical snapshots are rejected rather than overwritten or relabeled as full application installs."
+    },
+    {
+      "topic": "Acceptance semantics",
+      "finding": "ready:true is unchanged contract readiness; runtimeAcceptance:false is preserved. The materializer receipt remains ORIGINAL_INSTALLATION_AND_PHYSICAL_SOURCE_INVENTORY_ONLY. The currently committed DEFAULT receipt has selectedProducts:null and is not evidence that the requested16-product profile executed."
+    }
+  ],
+  "pendingGates": [
+    {
+      "gate": "Exact public source revision",
+      "state": "PENDING_ROOT_PUBLICATION_READBACK",
+      "requirement": "Replace the private a0d8 revision only with the exact public whole-tree-equivalent successor. Verify complete tree identity and unchanged declared26 blobs, then bind final contract/validator hashes. This review does not identify or accept a future public commit."
+    },
+    {
+      "gate": "Original selected16 profile",
+      "state": "NO_SELECTED_PROFILE_RECEIPT_ACCEPTED_BY_THIS_REVIEW",
+      "requirement": "The sole native owner must retain the actual unchanged DEFAULT generator/check result for these16 products, exact22 inputs, AI_Hanlin source count and zero local edges. Default selectedProducts:null cannot substitute for that receipt."
+    },
+    {
+      "gate": "Original install and full consumer graph",
+      "state": "NOT_EXECUTED_BY_REVIEWER",
+      "requirement": "Actual original native-artifact install, physical inventory, complete genuine consumer resolution and compile remain separate. The future P2 external-owner manifest/factory successor must be admitted at its actual immutable source; the draft contract alone does not mount that factory."
+    },
+    {
+      "gate": "Consumer runtime and release",
+      "state": "OPEN_SEPARATE_ACCEPTANCE",
+      "requirement": "Original model/provider UI, authenticated account/Space/window transition, checked drain, per-request credential generation, real device/gateway and release acceptance remain required; no component receipt is promoted to full application acceptance."
+    }
+  ],
+  "operations": {
+    "sourceEdits": 0,
+    "nativeJobs": 0,
+    "materializerCalls": 0,
+    "installerCalls": 0,
+    "generatorCalls": 0,
+    "resolverCalls": 0,
+    "builds": 0,
+    "tests": 0,
+    "activation": 0,
+    "asanaWrites": 0,
+    "commits": 0,
+    "pushes": 0
+  },
+  "source": {
+    "pinkhaWorktree": "/mnt/development/projects/agent-workspaces/pinkha-pro03-coherent-hanlin-contract-20261202",
+    "pinkhaBaseline": "2aaed58689048e2725481eb103a2a956af96847d",
+    "pinkhaBaselineTree": "6944003f5e71a5e2cf0b592bef2629e553133366",
+    "draftState": "Uncommitted two-file frozen draft, identified by exact content hashes; not a new Pinkha commit.",
+    "reviewedHanlinCommit": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+    "reviewedHanlinTree": "9d9b3bc1cde493b20d1c629c6896090c493a4325",
+    "sourceRepository": "/mnt/development/projects/agent-workspaces/hanlin-unified-program-integration-20261202",
+    "statusAtSeal": " M Tools/Hanlin/application-source.json\n M Tools/Hanlin/application_source.py\n",
+    "draftFiles": [
+      {
+        "path": "Tools/Hanlin/application-source.json",
+        "baseline": {
+          "path": "Tools/Hanlin/application-source.json",
+          "gitBlob": "b36916fe01c82557ecc58aa928cd587d4164c93c",
+          "bytes": 4691,
+          "sha256": "8dfe821cb245c7c088f7e3e61031a2fb200f0275085506e4d9947aa2250a907f"
+        },
+        "draft": {
+          "bytes": 5047,
+          "sha256": "101b73be485546647175c354cbc0ef9ed9ef83cb85447a25ad250fffd471b7e7"
+        }
+      },
+      {
+        "path": "Tools/Hanlin/application_source.py",
+        "baseline": {
+          "path": "Tools/Hanlin/application_source.py",
+          "gitBlob": "6ee696cad110e9d867dc0a02420927bb2642575c",
+          "bytes": 16701,
+          "sha256": "21c4f2ac6f247d5756058d12b40282cdf05e92adb32cdbf5330514a9e2e3aa71"
+        },
+        "draft": {
+          "bytes": 16705,
+          "sha256": "e685913a118e12371bbb928f7c03fd04f66e469aa808ecfb68ef5fd2adaa5878"
+        }
+      }
+    ],
+    "diff": {
+      "bytes": 8587,
+      "sha256": "e024756dda2a033b8a18558b53b0dfee37ff83cbdc851c752141c79107636268"
+    }
+  },
+  "rootProposalReceipt": {
+    "path": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/pinkha-coherent-contract-20261202/PROPOSAL-a0d8.json",
+    "bytes": 5066,
+    "sha256": "361ef4eac30ee6c49f65ea3341749e9900904c3ca78e44d6a658c9f36415fa1a",
+    "qualification": "Original root-reported read_contract/bootstrap/input/API validator execution retained as provenance; this independent reviewer only analyzed source and Git identities."
+  },
+  "preservedContractFields": {
+    "schema": "pinkha-hanlin-original-application-source-v1",
+    "ready": true,
+    "repository": "https://github.com/davidpovarsky/hanlin-ai.git",
+    "basisRevision": "648130787fb9cdf1b893635dd9f3931bd9b5eaba",
+    "existingShippingRevision": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "packageName": "HanlinSDK",
+    "destination": "Dependencies/Hanlin",
+    "runtimeAcceptance": false
+  },
+  "products": {
+    "historicalCount": 13,
+    "draftCount": 16,
+    "added": [
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinTorahTools"
+    ],
+    "removed": [],
+    "selected": [
+      "HanlinAgentActivityCore",
+      "HanlinAgentActivityUI",
+      "HanlinAgentCore",
+      "HanlinApplication",
+      "HanlinChatCore",
+      "HanlinChatUI",
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinHostContracts",
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinPersistenceAdapters",
+      "HanlinPlatformContracts",
+      "HanlinPresentationKit",
+      "HanlinScriptUI",
+      "HanlinTorahTools"
+    ]
+  },
+  "pythonASTChanges": [
+    {
+      "astPath": "root.body[27].body[8].value.args[0].values[1].comparators[0].value",
+      "before": 20,
+      "after": 22
+    },
+    {
+      "astPath": "root.body[27].body[8].value.args[0].values[3].comparators[0].value",
+      "before": 19,
+      "after": 21
+    },
+    {
+      "astPath": "root.body[27].body[8].value.args[1].value",
+      "before": "The profile must retain all nineteen original package manifests",
+      "after": "The profile must retain all twenty-one original package manifests"
+    },
+    {
+      "astPath": "root.body[33].body[8].value.args[1].value",
+      "before": "Genuine generation did not consume the exact nineteen original manifests",
+      "after": "Genuine generation did not consume the exact twenty-one original manifests"
+    }
+  ],
+  "sourceBlobJoins": [
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "gitBlob": "6d2262bd483772180516f033e8f461ab7ec690cc",
+      "bytes": 3581,
+      "sha256": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "gitBlob": "2411c76f8ffbb9cbf1c6a1d386c45dae8367362a",
+      "bytes": 3285,
+      "sha256": "80a359d58e32f583f7423cf96e9cc00b8e0870ab9d9b241f241ae1e6c0fa410a"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinExpoNativeAPI/Package.swift",
+      "gitBlob": "11b9706348662cef5cb091a1545a6dbb466b54f3",
+      "bytes": 7065,
+      "sha256": "c5fd18fa28a1842be0351053d978cc55b752546dc798c663f0dedabfdbefc28c"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinExpoRuntime/Package.swift",
+      "gitBlob": "1c9df26718e8430f70f337569f381da515032f49",
+      "bytes": 10403,
+      "sha256": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinExpoWidgetSubset/Package.swift",
+      "gitBlob": "05204c9073a8055af74e591fc1ecfa59f3e822af",
+      "bytes": 381,
+      "sha256": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinExternalBridge/Package.swift",
+      "gitBlob": "2b6ac9028c44cbf46e91f3207115b3fbedd1e7ab",
+      "bytes": 1203,
+      "sha256": "32b0070968a3bac9a501152401a545736f9f77e7730bbfbdb1e0a3b1be9330be"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+      "gitBlob": "927b2801029268b21f42b663452ee4a9f6f2876b",
+      "bytes": 711,
+      "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "gitBlob": "8c8005bb9c821c4f99e9739755225c8717890629",
+      "bytes": 1695,
+      "sha256": "88a4926e884e6804246a7d077efed3837271886a9825585b1e561b4ce1576120"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinParityMiniApp/Package.swift",
+      "gitBlob": "f386bbb65ce30d87148590515b3f089b9b72480c",
+      "bytes": 865,
+      "sha256": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "gitBlob": "76aaf705834fbcea8a0dbbb7bf4b354f1e861189",
+      "bytes": 5036,
+      "sha256": "db133b158e2ae3e3bae6502c9050eb0ed7fc62ecdc36a822433b8de5d05cea98"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinProductSplit/Package.swift",
+      "gitBlob": "7370c6ac9985a9d742f3480ba625e1bc357114a1",
+      "bytes": 1161,
+      "sha256": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinQuickJS/Package.swift",
+      "gitBlob": "6a990d95667d48623345b71c2d264ce134cb565f",
+      "bytes": 624,
+      "sha256": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinSefariaMiniApp/Package.swift",
+      "gitBlob": "a5f480efe99f6391169adc2143d37d15d02ae3ee",
+      "bytes": 794,
+      "sha256": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinSkillFormat/Package.swift",
+      "gitBlob": "3d27a293e5864b3f13cb9b4d21503433a19bf5d7",
+      "bytes": 662,
+      "sha256": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinTextStudioMiniApp/Package.swift",
+      "gitBlob": "daea340da811a55e1562077f0da7be130a09b231",
+      "bytes": 812,
+      "sha256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinTorahTools/Package.swift",
+      "gitBlob": "b2a4ac85b532f964ccc1aaa38635c6c33e002189",
+      "bytes": 1727,
+      "sha256": "68ece5098dd877a8b7159f25583a3baa9807bc5ff7435b407cde89f37cf3eb7d"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinWidgetSDK/Package.swift",
+      "gitBlob": "97b9cd8dfbfa28525ed03a6970ecea1eafd7b77b",
+      "bytes": 1591,
+      "sha256": "e904096c9681b865223482549521137854e5da1c9a69cb0e7100760a592f1658"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/HanlinWikipediaMiniApp/Package.swift",
+      "gitBlob": "4fccbd0f6bc6bd8b799f9753eaf9338246c68fe1",
+      "bytes": 806,
+      "sha256": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/IOSSystemLite/Package.swift",
+      "gitBlob": "892476c3903394cc69a26d7c2e088cd5757a8125",
+      "bytes": 2350,
+      "sha256": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Packages/TorahLibraryKit/Package.swift",
+      "gitBlob": "87c22b244c378b1ad2583875f1e86a9ba7ad2412",
+      "bytes": 654,
+      "sha256": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6"
+    },
+    {
+      "category": "manifestInput",
+      "path": "Scripts/SDK/application_products.json",
+      "gitBlob": "77d613f9ccf7ce02dbe202f61868307129e83f39",
+      "bytes": 4684,
+      "sha256": "06c9bf35c293c2300fba49eb29e33833535b07aa3015220f1be7f4fef865e309"
+    },
+    {
+      "category": "bootstrap",
+      "path": "Scripts/SDK/install.py",
+      "gitBlob": "d5997a4d4476c1374471df4c7659db61db1c95e0",
+      "bytes": 20736,
+      "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463"
+    },
+    {
+      "category": "bootstrap",
+      "path": "Scripts/SDK/native_artifacts.py",
+      "gitBlob": "d1099f0799eecdc31f9d05053babab2db951c614",
+      "bytes": 50426,
+      "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334"
+    },
+    {
+      "category": "requiredOriginalSource",
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+      "gitBlob": "2218355fea683893cb463630f3451de1d50489cc",
+      "bytes": 61357,
+      "sha256": "f2c25489fb57ed52710b760fcf75eb3ad1a9e6ac3f2badc8c051b5f363a2a4df"
+    },
+    {
+      "category": "requiredOriginalSource",
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
+      "gitBlob": "15eb4b02cea68963657b355682a8ceebe1d61b80",
+      "bytes": 12769,
+      "sha256": "e7e84d620d979ea4969e9045ccaeea2da34f875f5025b1c082da44bb35ea4539"
+    }
+  ],
+  "generatorSourceJoin": {
+    "defaultManifestCount": 21,
+    "inputCount": 22,
+    "excludedByOriginalDefault": [
+      "HanlinSwiftUIBridgeGenerator",
+      "HanlinCoreAI"
+    ],
+    "manifestPaths": [
+      "Packages/HanlinAgentSDK/Package.swift",
+      "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "Packages/HanlinExpoNativeAPI/Package.swift",
+      "Packages/HanlinExpoRuntime/Package.swift",
+      "Packages/HanlinExpoWidgetSubset/Package.swift",
+      "Packages/HanlinExternalBridge/Package.swift",
+      "Packages/HanlinMiniAppsBridge/Package.swift",
+      "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "Packages/HanlinParityMiniApp/Package.swift",
+      "Packages/HanlinPlatform/Package.swift",
+      "Packages/HanlinPresentationSDK/Package.swift",
+      "Packages/HanlinProductSplit/Package.swift",
+      "Packages/HanlinQuickJS/Package.swift",
+      "Packages/HanlinSefariaMiniApp/Package.swift",
+      "Packages/HanlinSkillFormat/Package.swift",
+      "Packages/HanlinTextStudioMiniApp/Package.swift",
+      "Packages/HanlinTorahTools/Package.swift",
+      "Packages/HanlinWidgetSDK/Package.swift",
+      "Packages/HanlinWikipediaMiniApp/Package.swift",
+      "Packages/IOSSystemLite/Package.swift",
+      "Packages/TorahLibraryKit/Package.swift"
+    ],
+    "receipt": {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "gitBlob": "5c1553731b8b3ac4d9a3c1cbc8fbf3e30316a5b9",
+      "bytes": 4397,
+      "sha256": "ea4448a156a2a963f0444164ab8a627764a84d16627e54c3c00bcb240f69ac4a"
+    },
+    "observedReceiptSelectedProducts": null,
+    "observedApplicationModule": "AI_Hanlin",
+    "observedApplicationSourceCount": 643,
+    "observedDefaultTargets": 131,
+    "observedLocalEdges": 0,
+    "qualification": "Read committed DEFAULT metadata only; no generator execution and no selected16 result accepted."
+  },
+  "consumerCompatibility": {
+    "base": "2aaed58689048e2725481eb103a2a956af96847d",
+    "uniqueHanlinSDKProducts": [
+      "HanlinAgentActivityCore",
+      "HanlinAgentActivityUI",
+      "HanlinAgentCore",
+      "HanlinApplication",
+      "HanlinChatCore",
+      "HanlinChatUI",
+      "HanlinHostContracts",
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinPersistenceAdapters",
+      "HanlinPlatformContracts",
+      "HanlinPresentationKit",
+      "HanlinScriptUI",
+      "HanlinTorahTools"
+    ],
+    "allCoveredByDraft": true,
+    "canonicalLocalDependency": "../../Dependencies/Hanlin",
+    "applicationModule": "AI_Hanlin",
+    "actualOriginalAPIs": [
+      "prepareModelForHost",
+      "selectModelEngineForNextRun",
+      "stream",
+      "cancelCurrentRun",
+      "invalidateAndDrain"
+    ],
+    "TorahInspectorKitPinBothSides": "968893c1eb902b7a78e227cb6df9aa26980f96f2",
+    "qualification": "Static original source compatibility only; no resolver, compiler or runtime result."
+  },
+  "supportingOriginalConsumerFiles": [
+    {
+      "path": "Tools/Hanlin/prepare_sdk.py",
+      "gitBlob": "ac58286168c4ca314eb7672dc0b4b8f99a76eaea",
+      "bytes": 5624,
+      "sha256": "61de77144b53886136569d916395f61a9fa6a5c9facb5e780f24c97e8c36ff25"
+    },
+    {
+      "path": "Tools/Hanlin/source.json",
+      "gitBlob": "f04f6b2840c3c8ad14a12f64daa62f6539dc3c05",
+      "bytes": 376,
+      "sha256": "f15ee2c5f36f23ebf310261e7df8a6f45ba8ef4cbd689ee0b131d696ae34a9b0"
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Package.swift",
+      "gitBlob": "45fb0893d376a0b633d4871055a0567fd4c61b72",
+      "bytes": 5909,
+      "sha256": "1574a327decf4475f76a42936675e068b5fd7c2ab41757fd415de64026c9c0bb"
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/PRO02_OWNER_HANDOFF.md",
+      "gitBlob": "08f3685a76931ae7ffbc5c92aa55cc9a4571c14b",
+      "bytes": 9540,
+      "sha256": "7270f1fa1ace2cb8a67066b3151b35107109c30a144eea40f88578d99dab6518"
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinApplicationCatalog.swift",
+      "gitBlob": "40fa13e9640602a4dd4774459e0837f32025bcab",
+      "bytes": 1833,
+      "sha256": "1af8d00c9575a94aa630970d34a9eb70e70885109d03dc7315e3b3aeb31b57c2"
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatPresentation.swift",
+      "gitBlob": "2b3a1baad6f9703fbae478cb5d319e390f9fee21",
+      "bytes": 45262,
+      "sha256": "d454a7ac54215ce9ee5d7da67f792ed98c380a599d65b74aa24d3fe2bd35032d"
+    },
+    {
+      "path": "AGENTS.md",
+      "gitBlob": "4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7",
+      "bytes": 8646,
+      "sha256": "247407815e921f78444ef334b51d155b5d88b8000728f7af55edfd65b9081142"
+    },
+    {
+      "path": "docs/architecture/UPSTREAM_INTEGRITY_POLICY.md",
+      "gitBlob": "fd8ffbf9f8ea203085b93f49c6fb6b83034f90db",
+      "bytes": 7960,
+      "sha256": "089408931f69cfd7845086df57c5d3052bc2720fe0d9a506ad16a38f719cc9c9"
+    }
+  ],
+  "supportingOriginalGeneratorFiles": [
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "gitBlob": "74799932d4ded6ea4622ec36007c3448337e311a",
+      "bytes": 22134,
+      "sha256": "95dfa6dfad00e006649f2db6e966d785ae5f89377d5fc12ffd397df9ac68ba23"
+    },
+    {
+      "path": "Scripts/SDK/application_products.json",
+      "gitBlob": "77d613f9ccf7ce02dbe202f61868307129e83f39",
+      "bytes": 4684,
+      "sha256": "06c9bf35c293c2300fba49eb29e33833535b07aa3015220f1be7f4fef865e309"
+    },
+    {
+      "path": "Packages/HanlinExternalBridge/Package.swift",
+      "gitBlob": "2b6ac9028c44cbf46e91f3207115b3fbedd1e7ab",
+      "bytes": 1203,
+      "sha256": "32b0070968a3bac9a501152401a545736f9f77e7730bbfbdb1e0a3b1be9330be"
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Package.swift",
+      "gitBlob": "b2a4ac85b532f964ccc1aaa38635c6c33e002189",
+      "bytes": 1727,
+      "sha256": "68ece5098dd877a8b7159f25583a3baa9807bc5ff7435b407cde89f37cf3eb7d"
+    }
+  ],
+  "bootstrapDelta": {
+    "installerIdentityUnchangedFromHistoricalContract": true,
+    "nativeHelperIdentityRefreshedToActualSelectedSource": true,
+    "bootstrapImplementationEditedByConsumerPatch": false
+  },
+  "sealedAtUTC": "2026-12-02T07:58:26.725190+00:00",
+  "evidencePaths": [
+    "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/pinkha-contract-a0d8/REVIEW.json",
+    "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/pinkha-contract-a0d8/README.md"
+  ]
+}

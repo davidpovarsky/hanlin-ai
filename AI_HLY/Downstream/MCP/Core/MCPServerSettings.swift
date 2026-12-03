@@ -46,6 +46,9 @@ public struct MCPServerSettings: Hashable, Sendable {
     }
 
     func apply(to server: inout MCPServerDescriptor) throws {
+        guard server.remoteConfiguration == nil else {
+            throw MCPRemoteServerError.installedPackageRequired
+        }
         guard installedPackageIdentity == InstalledPackageIdentity(server) else {
             throw HanlinApplicationMCPError.installationChanged
         }

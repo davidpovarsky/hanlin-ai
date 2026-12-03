@@ -1,0 +1,472 @@
+{
+  "state": "BLOCKED",
+  "sourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "sourceTree": "d8bf501b079ddb1e3ccdcdbdb4dfa0ab872de1b2",
+  "owner": "/root/native_readiness",
+  "startedAt": "2026-12-02T07:00:02.533777+00:00",
+  "heartbeatRun": "chat-9210ca65b4b54fe38ea2f451dbee0cc8",
+  "sourceMetadataSHA256": "71cd183f62c7735bba566816579e64b6c36eaaa906529f0aec1f5808951e7bb3",
+  "scopeSHA256": "9fc6493e8f46781c3ffa55a8d3b1ad0a3e0293592b5306587a3edff318d3c7a4",
+  "canonicalRootSHA": "5410256f88b68ee61a4015b3dd7c0a571a952c48",
+  "canonicalRootTree": "8ea95b842abb93777d43506ade830e6e0f8ae294",
+  "sourceEquivalence": {
+    "exactPackageTrees": {
+      "Packages/HanlinAgentSDK": "9c67872ec1800dbc10ffa0e149dca3d4967e422f",
+      "Packages/HanlinPlatform": "2241c02a1bc69e01ae0e346d4e78f969e22922ab",
+      "Packages/HanlinExternalBridge": "314f8f96b0f1f8e2091b078c6b1747395b8518c5",
+      "Packages/HanlinTorahTools": "d26be9bcc951a2168bb0cf2f998706612e08c2f7"
+    },
+    "verifiedGitEntries": 737,
+    "allPathsModesAndBlobsEqual": true
+  },
+  "expectedMethods": 24,
+  "expectedDeclaredCases": 25,
+  "components": {},
+  "phases": [
+    {
+      "label": "HanlinExternalBridge-resolve",
+      "command": [
+        "swift",
+        "package",
+        "--package-path",
+        "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinExternalBridge",
+        "--cache-path",
+        "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm",
+        "--scratch-path",
+        "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components",
+        "--jobs",
+        "1",
+        "--skip-update",
+        "resolve"
+      ],
+      "startedAt": "2026-12-02T07:00:03.388553+00:00",
+      "deadlineSeconds": 300,
+      "log": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/continuation-run02/HanlinExternalBridge-resolve.log",
+      "supervisionEvents": [],
+      "pid": 96735,
+      "processExecTransitions": [
+        {
+          "at": "2026-12-02T07:00:03.697815+00:00",
+          "pid": 96735,
+          "from": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift package --package-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinExternalBridge --cache-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm --scratch-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components --jobs 1 --skip-update resolve",
+          "to": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --package-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinExternalBridge --cache-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm --scratch-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components --jobs 1 --skip-update resolve",
+          "unchangedIdentity": {
+            "pid": 96735,
+            "pgid": 96735,
+            "uid": 501,
+            "lstart": "Wed Dec 2 08:00:03 2026"
+          }
+        },
+        {
+          "at": "2026-12-02T07:00:06.003365+00:00",
+          "pid": 96915,
+          "from": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.HTaVH8/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -package-description-version 6.0.0 /Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.DQgM5C/opentelemetry-swift-core-manifest",
+          "to": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.HTaVH8/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -package-description-version 6.0.0 /Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.DQgM5C/opentelemetry-swift-core-manifest",
+          "unchangedIdentity": {
+            "pid": 96915,
+            "pgid": 96915,
+            "uid": 501,
+            "lstart": "Wed Dec 2 08:00:05 2026"
+          }
+        }
+      ],
+      "elapsedSeconds": 6.401,
+      "capturedOwnedProcesses": [
+        {
+          "pid": 96735,
+          "ppid": 96728,
+          "pgid": 96735,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:03 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --package-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinExternalBridge --cache-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm --scratch-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components --jobs 1 --skip-update resolve"
+        },
+        {
+          "pid": 96744,
+          "ppid": 96735,
+          "pgid": 96744,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:03 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.RVJZbg/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -package-description-version 6.2.0 /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinExternalBridge/Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.wbRTGs/hanlinexternalbridge-manifest"
+        },
+        {
+          "pid": 96747,
+          "ppid": 96744,
+          "pgid": 96747,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:03 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.rY2gEt/Package-1.o -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks --sysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk --target=arm64-apple-macosx14.0 -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/lib/swift -rpath /usr/lib/swift -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.wbRTGs/hanlinexternalbridge-manifest"
+        },
+        {
+          "pid": 96762,
+          "ppid": 96735,
+          "pgid": 96762,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:04 2026",
+          "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.wbRTGs/hanlinexternalbridge-manifest -fileno 4 -context {\"packageDirectory\":\"\\/Users\\/m1\\/builds\\/hanlin-h6-sdk-repair-3f84bb30383b\\/source\\/Packages\\/HanlinExternalBridge\"}"
+        },
+        {
+          "pid": 96780,
+          "ppid": 96735,
+          "pgid": 96780,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:04 2026",
+          "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.VQRLHh/hanlinagentsdk-manifest -fileno 4 -context {\"packageDirectory\":\"\\/Users\\/m1\\/builds\\/hanlin-h6-sdk-repair-3f84bb30383b\\/source\\/Packages\\/HanlinAgentSDK\"}"
+        },
+        {
+          "pid": 96782,
+          "ppid": 96735,
+          "pgid": 96782,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:04 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.3Rp7FC/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -package-description-version 6.2.0 /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinPlatform/Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.aUEXxN/hanlinplatform-manifest"
+        },
+        {
+          "pid": 96783,
+          "ppid": 96782,
+          "pgid": 96783,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:04 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinPlatform/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.3Rp7FC/vfs.yaml -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.2.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.TTtye7/Package-1.o"
+        },
+        {
+          "pid": 96829,
+          "ppid": 96735,
+          "pgid": 96829,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:05 2026",
+          "command": "(swift-driver)"
+        },
+        {
+          "pid": 96831,
+          "ppid": 96829,
+          "pgid": 96831,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:05 2026",
+          "command": "(clang)"
+        },
+        {
+          "pid": 96832,
+          "ppid": 96831,
+          "pgid": 96831,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:05 2026",
+          "command": "(ld)"
+        },
+        {
+          "pid": 96915,
+          "ppid": 96735,
+          "pgid": 96915,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:05 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.HTaVH8/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -package-description-version 6.0.0 /Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.DQgM5C/opentelemetry-swift-core-manifest"
+        },
+        {
+          "pid": 96917,
+          "ppid": 96915,
+          "pgid": 96917,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:05 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.HTaVH8/vfs.yaml -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.0.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.J2qZPo/Package-1.o"
+        },
+        {
+          "pid": 96935,
+          "ppid": 96735,
+          "pgid": 96935,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:06 2026",
+          "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.DQgM5C/opentelemetry-swift-core-manifest -fileno 4 -context {\"packageDirectory\":\"\\/\"}"
+        },
+        {
+          "pid": 96962,
+          "ppid": 96735,
+          "pgid": 96962,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:06 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.AcB1o6/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 5 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -package-description-version 5.0.0 /Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.s5QiCB/swiftyjson-manifest"
+        },
+        {
+          "pid": 96963,
+          "ppid": 96962,
+          "pgid": 96963,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:06 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.AcB1o6/vfs.yaml -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 5 -package-description-version 5.0.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.JyQaF0/Package-1.o"
+        },
+        {
+          "pid": 96977,
+          "ppid": 96735,
+          "pgid": 96977,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:06 2026",
+          "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.s5QiCB/swiftyjson-manifest -fileno 4 -context {\"packageDirectory\":\"\\/\"}"
+        },
+        {
+          "pid": 97004,
+          "ppid": 96735,
+          "pgid": 97004,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:07 2026",
+          "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.KiqD6U/swift-atomics-manifest -fileno 4 -context {\"packageDirectory\":\"\\/\"}"
+        },
+        {
+          "pid": 97015,
+          "ppid": 96735,
+          "pgid": 97015,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:07 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.foXmdA/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -package-description-version 6.4.0 /Package@swift-6.4.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.Li0ASN/zipfoundation-manifest"
+        },
+        {
+          "pid": 97016,
+          "ppid": 97015,
+          "pgid": 97016,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:07 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Package@swift-6.4.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.foXmdA/vfs.yaml -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.4.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.cZFWPH/Package@swift-6.4-1.o"
+        },
+        {
+          "pid": 97030,
+          "ppid": 96735,
+          "pgid": 97030,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:07 2026",
+          "command": "(zipfoundation-ma)"
+        },
+        {
+          "pid": 97056,
+          "ppid": 96735,
+          "pgid": 97056,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:07 2026",
+          "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.hzRV4p/swift-argument-parser-manifest -fileno 4 -context {\"packageDirectory\":\"\\/\"}"
+        },
+        {
+          "pid": 97166,
+          "ppid": 96735,
+          "pgid": 97166,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:08 2026",
+          "command": "(git)"
+        },
+        {
+          "pid": 97183,
+          "ppid": 96735,
+          "pgid": 97183,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:08 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.Etvq1f/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -package-description-version 6.4.0 /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/ZIPFoundation/Package@swift-6.4.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.BWXzI6/zipfoundation-manifest"
+        },
+        {
+          "pid": 97184,
+          "ppid": 96735,
+          "pgid": 97184,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:08 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.yxDBmG/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 5 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -package-description-version 5.0.0 /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/SwiftyJSON/Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.I36Zc1/swiftyjson-manifest"
+        },
+        {
+          "pid": 97185,
+          "ppid": 96735,
+          "pgid": 97185,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:08 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.JhLydS/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -package-description-version 6.0.0 /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/swift-ai-sdk/Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.WxGDtH/swift-ai-sdk-manifest"
+        },
+        {
+          "pid": 97186,
+          "ppid": 96735,
+          "pgid": 97186,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:08 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.h8Gu9a/vfs.yaml -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -target arm64-apple-macosx14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -swift-version 6 -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -package-description-version 6.0.0 /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/opentelemetry-swift-core/Package.swift -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.Dtkget/opentelemetry-swift-core-manifest"
+        },
+        {
+          "pid": 97187,
+          "ppid": 97183,
+          "pgid": 97187,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:08 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/ZIPFoundation/Package@swift-6.4.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.Etvq1f/vfs.yaml -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.4.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.bdtpQK/Package@swift-6.4-1.o"
+        },
+        {
+          "pid": 97188,
+          "ppid": 97184,
+          "pgid": 97188,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:08 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/SwiftyJSON/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.yxDBmG/vfs.yaml -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 5 -package-description-version 5.0.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.PbO1VY/Package-1.o"
+        },
+        {
+          "pid": 97189,
+          "ppid": 97186,
+          "pgid": 97189,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:08 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/opentelemetry-swift-core/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.h8Gu9a/vfs.yaml -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.0.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.FuCd48/Package-1.o"
+        },
+        {
+          "pid": 97190,
+          "ppid": 97185,
+          "pgid": 97190,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:08 2026",
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/checkouts/swift-ai-sdk/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.JhLydS/vfs.yaml -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.0.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.adguQJ/Package-1.o"
+        },
+        {
+          "pid": 97260,
+          "ppid": 96735,
+          "pgid": 97260,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:08 2026",
+          "command": "(opentelemetry-sw)"
+        },
+        {
+          "pid": 97262,
+          "ppid": 96735,
+          "pgid": 97262,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:08 2026",
+          "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.I36Zc1/swiftyjson-manifest -fileno 14 -context {\"packageDirectory\":\"\\/Users\\/m1\\/builds\\/hanlin-h6-sdk-repair-3f84bb30383b\\/cache\\/components\\/checkouts\\/SwiftyJSON\",\"gitInformation\":{\"currentTag\":\"5.0.1\",\"currentCommit\":\"b3dcd7dbd0d488e1a7077cb33b00f2083e382f07\",\"hasUncommittedChanges\":false}}"
+        },
+        {
+          "pid": 97263,
+          "ppid": 96735,
+          "pgid": 97263,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:08 2026",
+          "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.WxGDtH/swift-ai-sdk-manifest -fileno 10 -context {\"packageDirectory\":\"\\/Users\\/m1\\/builds\\/hanlin-h6-sdk-repair-3f84bb30383b\\/cache\\/components\\/checkouts\\/swift-ai-sdk\",\"gitInformation\":{\"currentCommit\":\"abf0921c6e89e6521cc2b510ff11016b45a0ef08\",\"hasUncommittedChanges\":false}}"
+        },
+        {
+          "pid": 97264,
+          "ppid": 96735,
+          "pgid": 97264,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:08 2026",
+          "command": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.BWXzI6/zipfoundation-manifest -fileno 15 -context {\"packageDirectory\":\"\\/Users\\/m1\\/builds\\/hanlin-h6-sdk-repair-3f84bb30383b\\/cache\\/components\\/checkouts\\/ZIPFoundation\",\"gitInformation\":{\"currentTag\":\"0.9.21\",\"currentCommit\":\"e7048f0569f0ba37df26f8357f560b9d25e9a284\",\"hasUncommittedChanges\":false}}"
+        },
+        {
+          "pid": 97283,
+          "ppid": 96735,
+          "pgid": 97283,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:09 2026",
+          "command": "(git)"
+        },
+        {
+          "pid": 97304,
+          "ppid": 96735,
+          "pgid": 97304,
+          "uid": 501,
+          "lstart": "Wed Dec 2 08:00:09 2026",
+          "command": "(git)"
+        }
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-02T07:00:09.789350+00:00",
+      "logSHA256": "fa25b9e2a07e7f856421f3b6e8fe4a8f265011405be6997ea0fd54888af93718",
+      "logBytes": 2048,
+      "survivingOwnedIdentities": []
+    }
+  ],
+  "admissions": [
+    {
+      "at": "2026-12-02T07:00:02.644229+00:00",
+      "availableBytes": 19354148864,
+      "ownRemainingIncrementalEstimateBytes": 1342177280,
+      "sharedMarginBytes": 10737418240,
+      "managedPeerBytes": 0,
+      "peers": [],
+      "observedNativeProcesses": [],
+      "unbudgetedNativePeers": [],
+      "priorPhaseClosures": [
+        {
+          "receipt": "/Users/m1/builds/lorvex-rich-native-20261129/native-ui-c76522e8-ipad-he-original-workspace-animation-diagnostic-v1/receipt.json",
+          "sha256": "4fbe6a4da9fa3c7270096e9ff58c3c88518b8a28f5d587c53646f51564ad2008",
+          "terminalFields": {
+            "result": "failed",
+            "finishedUTC": "2026-12-02T06:56:44.932892+00:00"
+          }
+        },
+        {
+          "receipt": "/Users/m1/builds/Maktabah-otz-pro03-debug-mirror-3384369d-20261201/build/otz-pro03-app-2dc567bf-20261202/attempt01/RESULT.json",
+          "sha256": "fe6616b8597b267e432aeadbbb69fa31e4516a685420d7aad7d1960e4acb5e7d",
+          "terminalFields": {
+            "status": "ORIGINAL_DRIVER_FAILED",
+            "finished_at": "2026-12-02T06:37:44.491860+00:00",
+            "returncode": 1
+          }
+        }
+      ],
+      "resourceRule": "Only actual live peer growth is counted; original performance reservation was released. Original OTZ20GiB compiler is withheld, not running. Preserve10GiB shared margin and cumulative5GiB own cap."
+    },
+    {
+      "at": "2026-12-02T07:00:03.387810+00:00",
+      "availableBytes": 19354120192,
+      "ownRemainingIncrementalEstimateBytes": 1342177280,
+      "sharedMarginBytes": 10737418240,
+      "managedPeerBytes": 0,
+      "peers": [],
+      "observedNativeProcesses": [],
+      "unbudgetedNativePeers": [],
+      "priorPhaseClosures": [
+        {
+          "receipt": "/Users/m1/builds/lorvex-rich-native-20261129/native-ui-c76522e8-ipad-he-original-workspace-animation-diagnostic-v1/receipt.json",
+          "sha256": "4fbe6a4da9fa3c7270096e9ff58c3c88518b8a28f5d587c53646f51564ad2008",
+          "terminalFields": {
+            "result": "failed",
+            "finishedUTC": "2026-12-02T06:56:44.932892+00:00"
+          }
+        },
+        {
+          "receipt": "/Users/m1/builds/Maktabah-otz-pro03-debug-mirror-3384369d-20261201/build/otz-pro03-app-2dc567bf-20261202/attempt01/RESULT.json",
+          "sha256": "fe6616b8597b267e432aeadbbb69fa31e4516a685420d7aad7d1960e4acb5e7d",
+          "terminalFields": {
+            "status": "ORIGINAL_DRIVER_FAILED",
+            "finished_at": "2026-12-02T06:37:44.491860+00:00",
+            "returncode": 1
+          }
+        }
+      ],
+      "resourceRule": "Only actual live peer growth is counted; original performance reservation was released. Original OTZ20GiB compiler is withheld, not running. Preserve10GiB shared margin and cumulative5GiB own cap."
+    }
+  ],
+  "nativeDescendantSupervision": "Capture exact PID/UID/PGID/lstart/command descendants of own native phase; terminate only those verified identities at declared phase deadline, including detached helper groups. No foreign process signals.",
+  "final24ScopeSHA256": "a92b877d948c50acffddd9d8a334702123303637ecc98396d9b4904dd04661b3",
+  "qualifiedCanonicalRootSHA": "9018d5dbee4b91debd4665e694b3baf971819a5e",
+  "qualifiedCanonicalRootTree": "75c94dc8dcb8ae57c82e24532ed9dc231b06ccef",
+  "canonicalPackageJoinSHA256": "4f57334bede188ffd2540b63f63dc885c96e841e378663661b4e65063b57c538",
+  "priorSDK12": {
+    "auditPath": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/run02/AUDIT.json",
+    "auditSHA256": "b67b677ce2920e9212e64100f3fe28077be0c41df85c75b89198a75c10c94867",
+    "qualification": "Already verified12/18 PASS. Only separately selected remaining SDK25 execute; original discovery and binary are reused exactly."
+  },
+  "sourceProofBefore": {
+    "verifiedInputCount": 737,
+    "originalTrackedLocks": {
+      "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+      "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d"
+    }
+  },
+  "ownWorkspaceBytesBefore": 1918910464,
+  "final24WorkspaceBytesBefore": 3620282368,
+  "priorSDK25AndPlatform4": {
+    "evidence/continuation-run01/HanlinAgentSDK-AUDIT.json": "27758c6c7d8133fe3c8ae974e633b296f5efdd8a83aa83ff941b748fd118e99f",
+    "evidence/continuation-run01/HanlinPlatform-ADDITIVE-AUDIT.json": "23ac549fbef031a7fc2db48cf8b57dac3bc5da7682901d570f3904bb6dbfa889"
+  },
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "hostOS": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+  "error": "AssertionError: Unexpected resolved pins: Packages/HanlinExternalBridge",
+  "sourceProofAtTerminal": {
+    "verifiedInputCount": 737,
+    "originalTrackedLocks": {
+      "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+      "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d"
+    }
+  },
+  "finishedAt": "2026-12-02T07:00:09.898019+00:00",
+  "availableBytesAfter": 19324067840,
+  "ownWorkspaceBytesAfter": 3620773888,
+  "ownWorkspaceGrowthBytes": 1701863424,
+  "final24WorkspaceGrowthBytes": 491520
+}

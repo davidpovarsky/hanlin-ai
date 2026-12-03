@@ -25,7 +25,7 @@ actor MCPClientSession {
 
     let server: MCPServerDescriptor
     private let client: Client
-    private let transport: EmbeddedNodeMCPTransport
+    private let transport: any MCPManagedTransport
     private let toolListChangeContinuation: AsyncStream<Void>.Continuation
     private(set) var tools: [MCPToolDescriptor] = []
     private var serverIcons: [MCP.Icon]?
@@ -35,7 +35,7 @@ actor MCPClientSession {
     private var toolLoadInvalidated = false
     private var disconnected = false
 
-    init(server: MCPServerDescriptor, transport: EmbeddedNodeMCPTransport) {
+    init(server: MCPServerDescriptor, transport: any MCPManagedTransport) {
         self.server = server
         self.transport = transport
         var continuation: AsyncStream<Void>.Continuation!
@@ -53,6 +53,7 @@ actor MCPClientSession {
             await self?.invalidateTools()
         }
         let initialization = try await client.connect(transport: transport)
+        try await transport.didNegotiateProtocolVersion(initialization.protocolVersion)
         serverIcons = initialization.serverInfo.icons.map { Array($0.prefix(8)) }
         serverCapabilities = initialization.capabilities
         return try await loadTools()
@@ -159,6 +160,13 @@ actor MCPClientSession {
     }
 
     func call(name: String, argumentsJSON: String) async throws -> MCPToolCallOutput {
+        try await call(name: name, argumentsJSON: argumentsJSON,
+            expectedDescriptor: nil, beforeDispatch: nil)
+    }
+
+    func call(name: String, argumentsJSON: String,
+              expectedDescriptor: MCPToolDescriptor? = nil,
+              beforeDispatch: (@Sendable () async throws -> Void)? = nil) async throws -> MCPToolCallOutput {
         let arguments = try Self.checkedArguments(argumentsJSON)
         // Match the pinned callTool convenience's optional strict capability
         // check, parameters and nil metadata while knowing the original ID
@@ -171,10 +179,35 @@ actor MCPClientSession {
                 throw MCP.MCPError.methodNotFound("Tools is not supported by the server")
             }
         }
+        let owner = RuntimeUserOperation.current
+        try owner?.checkInterruption()
+        try Task.checkCancellation()
+        guard !disconnected, disconnectTask == nil else { throw CancellationError() }
+        if let expectedDescriptor, !containsOriginalDescriptor(expectedDescriptor, named: name) {
+            throw MCPError.toolNotFound
+        }
+        try await beforeDispatch?()
+        try owner?.checkInterruption()
+        try Task.checkCancellation()
+        guard !disconnected, disconnectTask == nil else { throw CancellationError() }
+        if let expectedDescriptor, !containsOriginalDescriptor(expectedDescriptor, named: name) {
+            throw MCPError.toolNotFound
+        }
         let request = CallTool.request(.init(name: name, arguments: arguments, meta: nil))
         let response = try await cancellableRequest(request)
         return MCPToolCallOutput(content: response.content, isError: response.isError ?? false,
                                  structuredContent: response.structuredContent)
+    }
+
+    /// The original catalog alone owns alias collision suffixes. Compare every
+    /// original session field and requested raw name, excluding only that alias.
+    private func containsOriginalDescriptor(_ expected: MCPToolDescriptor, named name: String) -> Bool {
+        guard expected.serverID == server.id, expected.originalName == name else { return false }
+        return tools.contains { original in
+            var registered = original
+            registered.exposedName = expected.exposedName
+            return registered == expected
+        }
     }
 
     func disconnect() async {

@@ -1,0 +1,65 @@
+{
+  "state": "READY_FOR_SDK12",
+  "sourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "sourceTree": "d8bf501b079ddb1e3ccdcdbdb4dfa0ab872de1b2",
+  "at": "2026-12-02T06:16:40.183638+00:00",
+  "owner": "/root/native_readiness",
+  "heartbeatRun": "chat-3d4b6cb22f7945a79c32499d8d70383a",
+  "ownedWorkspaceLock": "015ca3c4ae05e89cab7cfac8.workspace.lock",
+  "ownedJobKey": "b16cf11ff9034d3ce42dd645",
+  "ownedLease": "/Users/m1/.local/state/mac-storage/leases/b16cf11ff9034d3ce42dd645.json",
+  "availableBytesBefore": 24777789440,
+  "budget": {
+    "ownIncrementalBytes": 2147483648,
+    "ownPhaseMarginBytes": 3221225472,
+    "conditionalOriginalPerformanceGrowthBytes": 6442450944,
+    "sharedOSMarginBytes": 5368709120,
+    "livePeerBytes": 0
+  },
+  "peers": [],
+  "observedNativeProcesses": [],
+  "knownCoordinationComments": [
+    "1221083044351454",
+    "1221083044353053"
+  ],
+  "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 78%\n",
+  "phases": [
+    {
+      "name": "owned-source",
+      "from": "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/source",
+      "to": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source",
+      "exit": 0,
+      "seconds": 0.121,
+      "sameAPFSDevice": 16777232
+    },
+    {
+      "name": "owned-swiftpm-scratch",
+      "from": "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/cache/components",
+      "to": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components",
+      "exit": 0,
+      "seconds": 2.735,
+      "sameAPFSDevice": 16777232
+    },
+    {
+      "name": "owned-download-cache",
+      "from": "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/cache/swiftpm",
+      "to": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm",
+      "exit": 0,
+      "seconds": 0.004,
+      "sameAPFSDevice": 16777232
+    }
+  ],
+  "archiveStatusExit": 0,
+  "archiveStatusLogSHA256": "eac52b730f2de36b690080053430945c03c8a275e18cd96b16f3dd5a8c7c0848",
+  "verifiedInputCount": 737,
+  "donorOriginalInputCountUnchanged": 732,
+  "originalTrackedLocks": {
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d"
+  },
+  "scratchLogicalKiBBefore": 1677624,
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "availableBytesAfter": 24770084864,
+  "finishedAt": "2026-12-02T06:16:44.506706+00:00"
+}

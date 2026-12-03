@@ -1,0 +1,36 @@
+{
+  "status": "VERIFIED_OFFLOAD_AND_RESTORE_OK",
+  "at": "2026-12-02T05:59:53.690035+00:00",
+  "sourceSHA": "7a3fe96d773d51a5d6339699599942cc658f27e0",
+  "scope": "FAILED H6 component run03 at7a: original SDK build passed;54methods started,43 completed observations,1failed,10unfinished; timeout124. No suitePASS; other28componentmethods NOT_RUN.",
+  "bytes": 191320,
+  "sha256": "8c2e65f034aabb82493d9171705dd26f1debb0049b63c6bb0cd3ae0a34a1e738",
+  "encryptedRemote": "dev_archive_crypt:evidence/hanlin-unified-program/7a3fe96d773d51a5d6339699599942cc658f27e0/h6-components-run03-failure/h6-terminal-run03-7a3fe96d773d.tar.gz",
+  "offloadReceipt": {
+    "schema": 1,
+    "at": "2026-12-02T05:59:49.858506+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/archive-terminal-run03-7a3fe96d773d/h6-terminal-run03-7a3fe96d773d.tar.gz",
+    "remote": "dev_archive_crypt:evidence/hanlin-unified-program/7a3fe96d773d51a5d6339699599942cc658f27e0/h6-components-run03-failure/h6-terminal-run03-7a3fe96d773d.tar.gz",
+    "bytes": 191320,
+    "sha256": "8c2e65f034aabb82493d9171705dd26f1debb0049b63c6bb0cd3ae0a34a1e738",
+    "local_deleted": false
+  },
+  "restoreReceipt": {
+    "schema": 1,
+    "at": "2026-12-02T05:59:53.660493+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_RESTORE_OK",
+    "remote": "dev_archive_crypt:evidence/hanlin-unified-program/7a3fe96d773d51a5d6339699599942cc658f27e0/h6-components-run03-failure/h6-terminal-run03-7a3fe96d773d.tar.gz",
+    "destination": "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/archive-terminal-run03-7a3fe96d773d/restore-verification/h6-terminal-run03-7a3fe96d773d.tar.gz",
+    "bytes": 191320,
+    "sha256": "8c2e65f034aabb82493d9171705dd26f1debb0049b63c6bb0cd3ae0a34a1e738"
+  },
+  "verifiedPayloadMembers": 34,
+  "verifiedArchiveMembers": 35,
+  "archiveHelperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "localDeleted": false,
+  "cleanupRequired": false,
+  "retention": "Retain all original source, isolated native cache, failed attempts, live diagnostic and terminal evidence for owner-qualified fixes. No cleanup and no foreign-owner paths affected."
+}

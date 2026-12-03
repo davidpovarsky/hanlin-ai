@@ -1,0 +1,60 @@
+{
+  "schema": "pro03-selected16-independent-seal-v1",
+  "reviewer": "/root/requirements",
+  "integrationOwner": "/root",
+  "sealedAtUTC": "2026-12-02T08:26:03.487450+00:00",
+  "source": {
+    "commit": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+    "tree": "9d9b3bc1cde493b20d1c629c6896090c493a4325"
+  },
+  "publicSource": {
+    "publicCommit": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "publicTree": "72d1e61ebb884a468171e88eae4ccd8f37fb8e02",
+    "googleCommit": "2c865c0c80a3332008ab52ac557f03883ca550ca",
+    "googleTree": "72d1e61ebb884a468171e88eae4ccd8f37fb8e02",
+    "publicCommitReadURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "independentPublicReadMatchesRecordedPublication": true,
+    "documentationOnlyDeltaPaths": 64,
+    "allQualifiedInputsUnchanged": true
+  },
+  "verdict": "PASS_SOURCE_PROFILE_AND_RECORDED_CUSTODY_ONLY",
+  "files": [
+    {
+      "file": "GRAPH-AND-CUSTODY.json",
+      "bytes": 21349,
+      "sha256": "2941a1e64b4041338c692c05757fe52e3b3cd22d6429664f67f61c530c928303"
+    },
+    {
+      "file": "INDEPENDENT-ACCEPTANCE.json",
+      "bytes": 8123,
+      "sha256": "e104f66918198c5e7b864f979645d06a0f40be5dd511e9012b61c9aa5f53e687"
+    },
+    {
+      "file": "INPUT-FINGERPRINTS.json",
+      "bytes": 9062,
+      "sha256": "324395fd5e296e0aac015dfeec91a22f49d02070fccb55206192f2965c7d526a"
+    },
+    {
+      "file": "PROPOSAL-JOIN.json",
+      "bytes": 14713,
+      "sha256": "17722b28bf6d6ef0c2f234341d6099c21f9cce09f4c1278dd0780ddb38eeddaf"
+    },
+    {
+      "file": "PUBLIC-COMMIT.json",
+      "bytes": 1936,
+      "sha256": "f4b55ad6b2bff8349bce2c4815d9e5eb46bfe4ef74c597cb8aac5208b006f810"
+    },
+    {
+      "file": "README.md",
+      "bytes": 4960,
+      "sha256": "57f0138cd9c8631770d440621179b354706c3352aee50bc36cbde248f4bbe2c9"
+    },
+    {
+      "file": "SOURCE-JOIN.json",
+      "bytes": 293512,
+      "sha256": "4fc0fa030a4d7b4b5782064e7d781ed945eacd006f56fe7f217bfd65b630e4df"
+    }
+  ],
+  "nativeApplicationQualification": "NOT_GRANTED",
+  "evidenceWritesOnly": true
+}

@@ -1,0 +1,128 @@
+{
+  "methods": 12,
+  "declaredCases": 18,
+  "selectors": [
+    {
+      "target": "HanlinAgentCoreTests",
+      "suite": "AgentSessionTests",
+      "method": "modelSelectionRefusesAnOriginalProducerUntilItHasDrained",
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "declaredCases": 1,
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/modelSelectionRefusesAnOriginalProducerUntilItHasDrained",
+      "filterRegex": "AgentSessionTests[/\\.]modelSelectionRefusesAnOriginalProducerUntilItHasDrained\\(",
+      "sourceSHA256": "6da9ff29b4f0387739f47dacaabf9d92163cdd077ca354a7ea9d39c2e1cb0a82"
+    },
+    {
+      "target": "HanlinAgentCoreTests",
+      "suite": "HanlinLocalTextProviderTests",
+      "method": "cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns",
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift",
+      "declaredCases": 1,
+      "logicalID": "HanlinAgentCoreTests/HanlinLocalTextProviderTests/cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns",
+      "filterRegex": "HanlinLocalTextProviderTests[/\\.]cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns\\(",
+      "sourceSHA256": "260cd9a94e371a0f305b42ed3758928176d938b53faaa8dc40950b205ba85e53"
+    },
+    {
+      "target": "HanlinAgentCoreTests",
+      "suite": "AgentSessionTests",
+      "method": "cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay",
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "declaredCases": 1,
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay",
+      "filterRegex": "AgentSessionTests[/\\.]cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay\\(",
+      "sourceSHA256": "6da9ff29b4f0387739f47dacaabf9d92163cdd077ca354a7ea9d39c2e1cb0a82"
+    },
+    {
+      "target": "HanlinAgentCoreTests",
+      "suite": "AgentSessionTests",
+      "method": "retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite",
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "declaredCases": 6,
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite",
+      "filterRegex": "AgentSessionTests[/\\.]retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite\\(",
+      "sourceSHA256": "6da9ff29b4f0387739f47dacaabf9d92163cdd077ca354a7ea9d39c2e1cb0a82"
+    },
+    {
+      "target": "HanlinAgentCoreTests",
+      "suite": "AgentSessionTests",
+      "method": "retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord",
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "declaredCases": 2,
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord",
+      "filterRegex": "AgentSessionTests[/\\.]retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord\\(",
+      "sourceSHA256": "6da9ff29b4f0387739f47dacaabf9d92163cdd077ca354a7ea9d39c2e1cb0a82"
+    },
+    {
+      "target": "HanlinAgentCoreTests",
+      "suite": "AgentSessionTests",
+      "method": "originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt",
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "declaredCases": 1,
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt",
+      "filterRegex": "AgentSessionTests[/\\.]originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt\\(",
+      "sourceSHA256": "6da9ff29b4f0387739f47dacaabf9d92163cdd077ca354a7ea9d39c2e1cb0a82"
+    },
+    {
+      "target": "HanlinAgentCoreTests",
+      "suite": "HanlinAgentRuntimeSettingsTests",
+      "method": "primaryDeadlineCancelsTheProviderAndRejectsItsLateTool",
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+      "declaredCases": 1,
+      "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/primaryDeadlineCancelsTheProviderAndRejectsItsLateTool",
+      "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]primaryDeadlineCancelsTheProviderAndRejectsItsLateTool\\(",
+      "sourceSHA256": "b4f0e5b5b8cb7964f9ce6f574d28920113b9e1788345c4cb0a1d24f2be9c65ed"
+    },
+    {
+      "target": "HanlinAgentCoreTests",
+      "suite": "HanlinAgentRuntimeSettingsTests",
+      "method": "uncooperativeProviderKeepsNoAuthorityAfterDeadline",
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+      "declaredCases": 1,
+      "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/uncooperativeProviderKeepsNoAuthorityAfterDeadline",
+      "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]uncooperativeProviderKeepsNoAuthorityAfterDeadline\\(",
+      "sourceSHA256": "b4f0e5b5b8cb7964f9ce6f574d28920113b9e1788345c4cb0a1d24f2be9c65ed"
+    },
+    {
+      "target": "HanlinAgentCoreTests",
+      "suite": "HanlinAgentRuntimeSettingsTests",
+      "method": "deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays",
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+      "declaredCases": 1,
+      "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays",
+      "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays\\(",
+      "sourceSHA256": "b4f0e5b5b8cb7964f9ce6f574d28920113b9e1788345c4cb0a1d24f2be9c65ed"
+    },
+    {
+      "target": "HanlinAgentCoreTests",
+      "suite": "HanlinAgentRuntimeSettingsTests",
+      "method": "completingARunCancelsItsDeadlineBeforeTheNextRun",
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+      "declaredCases": 1,
+      "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/completingARunCancelsItsDeadlineBeforeTheNextRun",
+      "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]completingARunCancelsItsDeadlineBeforeTheNextRun\\(",
+      "sourceSHA256": "b4f0e5b5b8cb7964f9ce6f574d28920113b9e1788345c4cb0a1d24f2be9c65ed"
+    },
+    {
+      "target": "HanlinAgentCoreTests",
+      "suite": "HanlinAgentRuntimeSettingsTests",
+      "method": "deadlineIncludesPreparationWithoutInventingItsCompletion",
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests.swift",
+      "declaredCases": 1,
+      "logicalID": "HanlinAgentCoreTests/HanlinAgentRuntimeSettingsTests/deadlineIncludesPreparationWithoutInventingItsCompletion",
+      "filterRegex": "HanlinAgentRuntimeSettingsTests[/\\.]deadlineIncludesPreparationWithoutInventingItsCompletion\\(",
+      "sourceSHA256": "b4f0e5b5b8cb7964f9ce6f574d28920113b9e1788345c4cb0a1d24f2be9c65ed"
+    },
+    {
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stoppingAfterTerminalObservationKeepsOneCompletionAndOriginalWriter",
+      "suite": "AgentSessionTests",
+      "method": "stoppingAfterTerminalObservationKeepsOneCompletionAndOriginalWriter",
+      "declaredCases": 1,
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "target": "HanlinAgentCoreTests",
+      "sourceSHA256": "6da9ff29b4f0387739f47dacaabf9d92163cdd077ca354a7ea9d39c2e1cb0a82"
+    }
+  ],
+  "runtimeDeadlineSeconds": 120,
+  "discoveryBuildDeadlineSeconds": 300,
+  "excludes": "No other SDK cohort, Platform4, Bridge17, TorahTools7, app, MCP29, P1, simulator, signing, or device gate"
+}

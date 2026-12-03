@@ -1,0 +1,98 @@
+{
+  "state": "BLOCKED",
+  "sourceSHA": "7a3fe96d773d51a5d6339699599942cc658f27e0",
+  "sourceTree": "8c6a811490653af67c995c1367e498518f52897c",
+  "metadataSHA256": "6169dea807d0873b83e500a28b0155391d7f36553f0eddcb69048ddb5dd196d2",
+  "scopeSHA256": "ad9042d87bc010ef72a722f64143c6311fb2245c6861cb3fb12870d83f93f536",
+  "startedAt": "2026-12-02T05:37:39.633809+00:00",
+  "owner": "/root/native_readiness",
+  "heartbeatRun": "chat-b4f3c91087b445fc86786952d1e5fe75",
+  "expectedMethods": 82,
+  "expectedDeclaredCases": 95,
+  "phases": [
+    {
+      "label": "HanlinAgentSDK-discovery",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/source/Packages/HanlinAgentSDK",
+        "--cache-path",
+        "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/cache/swiftpm",
+        "--scratch-path",
+        "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/cache/components",
+        "--jobs",
+        "2",
+        "--skip-update",
+        "--force-resolved-versions",
+        "list"
+      ],
+      "startedAt": "2026-12-02T05:37:40.408134+00:00",
+      "log": "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/evidence/run01/HanlinAgentSDK-discovery.log",
+      "pid": 62687,
+      "exitCode": 0,
+      "elapsedSeconds": 102.299,
+      "finishedAt": "2026-12-02T05:39:22.706840+00:00",
+      "logSHA256": "ae4f065aad3bc341f531931d1ff375b766001f2844992581bbc3b6765e0cb6bf",
+      "logBytes": 746438
+    },
+    {
+      "label": "HanlinAgentSDK-tests",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/source/Packages/HanlinAgentSDK",
+        "--cache-path",
+        "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/cache/swiftpm",
+        "--scratch-path",
+        "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/cache/components",
+        "--jobs",
+        "2",
+        "--skip-update",
+        "--force-resolved-versions",
+        "--skip-build",
+        "--filter",
+        "^(?:HanlinAgentCoreTests\\.AgentSessionTests/modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/modelSelectionRefusesAnOriginalProducerUntilItHasDrained\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/modelSelectionCannotReviveARevokedAccountSession\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/stopWaitsForOriginalNativeWorkerAndKeepsAccountFence\\(changeAccount:\\)|HanlinAgentCoreTests\\.AgentSessionTests/stopDoesNotConvertUncertainReceiptIntoPermissionToRetry\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun\\(stopAtEOF:\\)|HanlinAgentCoreTests\\.AgentSessionTests/invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/originalInjectedEngineInitializerRemainsANamedCallable\\(\\)|HanlinAgentCoreTests\\.HanlinLocalTextProviderTests/localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles\\(\\)|HanlinAgentCoreTests\\.HanlinLocalTextProviderTests/originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation\\(\\)|HanlinAgentCoreTests\\.HanlinLocalTextProviderTests/cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns\\(\\)|HanlinAgentCoreTests\\.HanlinLocalTextProviderTests/changedHostLeaseRefusesLateLocalOutputAndStillDrains\\(\\)|HanlinAgentCoreTests\\.HostDrainScopeTests/drainCacheUsesFullSessionInEitherCallOrder\\(changeContext:mismatchedFirst:\\)|HanlinAgentCoreTests\\.HostDrainScopeTests/mismatchedStopCannotCancelOrFenceOriginalRun\\(changeContext:\\)|HanlinAgentCoreTests\\.HostDrainScopeTests/stopWaiterJoinsOnlyItsExactOriginalSession\\(\\)|HanlinAgentCoreTests\\.HostDrainScopeTests/revokedOriginalSessionRetainsItsOwnReceipt\\(\\)|HanlinAgentCoreTests\\.HostDrainScopeTests/emptyDrainDoesNotCacheFutureAdmission\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite\\(reply:\\)|HanlinAgentCoreTests\\.AgentSessionTests/retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord\\(mutation:\\)|HanlinAgentCoreTests\\.AgentSessionTests/invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/invalidationDrainPropagatesTheOriginalFinalPersistenceFailure\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/invalidationDrainCannotInventCompletionForAnUnjoinedPreparation\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/generalMutationDuplicateAndChangedArgumentsCannotRedispatch\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/generalMutationPolicyDenialAndPostDispatchUncertaintyStayDistinct\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/generalMutationProgressAndReceiptKeepOriginalContextAndStep\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/invalidationDuringCapturedEventContextSuppressesDelivery\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/concurrentStartIsReservedBeforeInitialContextAwait\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/existingEngineRunsHostToolOnceAndPersistsCorrelation\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/duplicateReceiptRetainsIdentityAndNewRunSeparatesProviderCallID\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/structuredChannelPreservesInterleavingAndDeduplicatesExactReplay\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/providerMustAdvertiseStructuredChannelAndProseCannotEnterIt\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/invalidationDuringInteractionPreparationRejectsCapturedAdmission\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/inlinePresentationFailedDurableAssociationPreventsHostEffect\\(\\)|HanlinAgentCoreTests\\.AgentSessionTests/failedAssociationSaveNeverStartsExternalEffect\\(\\)|HanlinAgentCoreTests\\.HanlinAgentRuntimeSettingsTests/primaryDeadlineCancelsTheProviderAndRejectsItsLateTool\\(\\)|HanlinAgentCoreTests\\.HanlinAgentRuntimeSettingsTests/uncooperativeProviderKeepsNoAuthorityAfterDeadline\\(\\)|HanlinAgentCoreTests\\.HanlinAgentRuntimeSettingsTests/deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays\\(\\)|HanlinAgentCoreTests\\.HanlinAgentRuntimeSettingsTests/completingARunCancelsItsDeadlineBeforeTheNextRun\\(\\)|HanlinAgentCoreTests\\.HanlinAgentRuntimeSettingsTests/deadlineIncludesPreparationWithoutInventingItsCompletion\\(\\)|HanlinAgentCoreTests\\.HanlinAgentWorkflowTests/hostOnlySessionRequiresNoModelEngineAndPreservesOriginalPresentationReference\\(\\)|HanlinAgentCoreTests\\.HanlinAgentWorkflowTests/deterministicOperationUsesOriginalHostAndRejectsDuplicateInvocation\\(\\)|HanlinAgentCoreTests\\.HanlinAgentWorkflowTests/actualCommittedReceiptSurvivesDeliveryLossAndReopenWithoutReplay\\(\\))$",
+        "--xunit-output",
+        "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/evidence/run01/HanlinAgentSDK-tests.xml"
+      ],
+      "startedAt": "2026-12-02T05:39:23.461785+00:00",
+      "log": "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/evidence/run01/HanlinAgentSDK-tests.log",
+      "pid": 63789,
+      "exitCode": 0,
+      "elapsedSeconds": 1.411,
+      "finishedAt": "2026-12-02T05:39:24.873204+00:00",
+      "logSHA256": "924d86df6c0634b88b5afca61fb2b35954cb7bc864768bbf93c3ce45a59aebf6",
+      "logBytes": 127
+    }
+  ],
+  "components": {},
+  "admissions": [
+    {
+      "at": "2026-12-02T05:37:39.730196+00:00",
+      "availableBytes": 17646247936,
+      "ownRemainingIncrementalBytes": 8589934592,
+      "managedPeerBytes": 0,
+      "knownP2RetryAllowanceBytes": 2147483648,
+      "phaseOSMarginBytes": 5368709120,
+      "activePeers": []
+    },
+    {
+      "at": "2026-12-02T05:37:40.407621+00:00",
+      "availableBytes": 17646223360,
+      "ownRemainingIncrementalBytes": 8589934592,
+      "managedPeerBytes": 0,
+      "knownP2RetryAllowanceBytes": 2147483648,
+      "phaseOSMarginBytes": 5368709120,
+      "activePeers": []
+    }
+  ],
+  "removedOptionalKitPathOverride": false,
+  "verifiedInputsBefore": 732,
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "error": "AssertionError: Original native xUnit output missing",
+  "finishedAt": "2026-12-02T05:39:24.908111+00:00",
+  "availableBytesAfter": 16642379776
+}

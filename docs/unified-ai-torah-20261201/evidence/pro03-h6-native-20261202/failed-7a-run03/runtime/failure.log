@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/h6-components-run03.py", line 125, in <module>
+    runtime=run(name+"-tests",["swift","test",*common,"--force-resolved-versions","--skip-build","--filter",regex,"--xunit-output",str(xml)],600)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/h6-components-run03.py", line 79, in run
+    assert code==0,label+" exited "+str(code)
+           ^^^^^^^
+AssertionError: HanlinAgentSDK-tests exited 124

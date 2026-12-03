@@ -1,0 +1,42 @@
+{
+  "commit": "01c71d86a06833dfcdc7d0919586e202194f8f6b",
+  "tree": "40deef2a681dc5a5ee4460558bf9fa58c7d81493",
+  "parent": "09c77363cf83c400b7da58149afe1f3632c546a2",
+  "originalBase": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+  "branch": "pro03/maktabah-coherent-hanlin-contract-20261202",
+  "worktree": "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202",
+  "files": {
+    "Scripts/CI/prepare-hanlin-sdk.py": {
+      "bytes": 5427,
+      "sha256": "fc445d744f3b085fd87c5c998bed2440c6f5b8f02947a8d00508e98016dd79b2",
+      "gitBlob": "f3864092dadd8214ff43b1a3a909cfb9cec0f925"
+    },
+    "Scripts/CI/hanlin-application-source.inputs.json": {
+      "bytes": 189375,
+      "sha256": "9d3ce01e09127c31967b168f2cf6619cc7436a1781c1ba12355e178bf487feea",
+      "gitBlob": "afbb0ca4cd255f84866367738bcce91c0d520e2c"
+    },
+    "Scripts/CI/hanlin_application_source.py": {
+      "bytes": 31532,
+      "sha256": "0201aab18ee6c6b39cbe09f0eb46b012948a14b87e7bb6df64bec62146cf9aaa",
+      "gitBlob": "4f57b8c1d1c35e7eb608d64f330d5e40b93744f6"
+    },
+    "Scripts/CI/test_hanlin_application_source.py": {
+      "bytes": 25062,
+      "sha256": "1b8ae92b5ea163e566e3b11b036f3b2c44dc66d531e6073db80287811cb2a3de",
+      "gitBlob": "d877418c28e9eb46c3f7858d373852f976055a71"
+    },
+    "docs/pro02/HANLIN_APPLICATION_SOURCE_CONTRACT.md": {
+      "bytes": 16255,
+      "sha256": "06d7d1a8413bbd20f10f51a96038e74eda7141edb0b1a993cd526e394e51a4b7",
+      "gitBlob": "3fba941a587c2f67add1782add5af18e1f9d364f"
+    }
+  },
+  "successorNumstat": "5418\t10\tScripts/CI/hanlin-application-source.inputs.json\n18\t5\tScripts/CI/hanlin_application_source.py\n59\t2\tScripts/CI/test_hanlin_application_source.py\n34\t11\tdocs/pro02/HANLIN_APPLICATION_SOURCE_CONTRACT.md\n",
+  "clean": true,
+  "profileStatus": "QUALIFIED_ORIGINAL_GENERATOR",
+  "sourceControlMethodsPassed": 29,
+  "nativeExecuted": false,
+  "installerExecuted": false,
+  "originalAppAdmission": false
+}

@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-02T06:29:34.092834+00:00",
+  "sourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "originalRuntimeHelper": {
+    "pid": 78705,
+    "ppid": 78646,
+    "pgid": 78705,
+    "uid": 501,
+    "lstart": "Wed Dec 2 07:24:28 2026",
+    "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinAgentCoreTests.xctest/Contents/MacOS/HanlinAgentCoreTests --package-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinAgentSDK --cache-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm --scratch-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components --jobs 1 --skip-update --force-resolved-versions --skip-build --filter (?:(?:^|[/.])AgentSessionTests[/.]modelSelectionRefusesAnOriginalProducerUntilItHasDrained(?:\\(|/|$)|(?:^|[/.])HanlinLocalTextProviderTests[/.]cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt(?:\\(|/|$)|(?:^|[/.])HanlinAgentRuntimeSettingsTests[/.]primaryDeadlineCancelsTheProviderAndRejectsItsLateTool(?:\\(|/|$)|(?:^|[/.])HanlinAgentRuntimeSettingsTests[/.]uncooperativeProviderKeepsNoAuthorityAfterDeadline(?:\\(|/|$)|(?:^|[/.])HanlinAgentRuntimeSettingsTests[/.]deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays(?:\\(|/|$)|(?:^|[/.])HanlinAgentRuntimeSettingsTests[/.]completingARunCancelsItsDeadlineBeforeTheNextRun(?:\\(|/|$)|(?:^|[/.])HanlinAgentRuntimeSettingsTests[/.]deadlineIncludesPreparationWithoutInventingItsCompletion(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]stoppingAfterTerminalObservationKeepsOneCompletionAndOriginalWriter(?:\\(|/|$)) --xunit-output /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/swiftpm-test-output-.v0XK5W/xunit-3-HanlinAgentCoreTests.xml /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinAgentCoreTests.xctest/Contents/MacOS/HanlinAgentCoreTests --testing-library swift-testing"
+  },
+  "binary": {
+    "path": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinAgentCoreTests.xctest/Contents/MacOS/HanlinAgentCoreTests",
+    "bytes": 76844304,
+    "sha256": "b60f56217e3bfd12dc252adf421638b01279accf69946f542c466b37f8c6d164",
+    "file": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinAgentCoreTests.xctest/Contents/MacOS/HanlinAgentCoreTests: Mach-O 64-bit bundle arm64",
+    "vtool": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinAgentCoreTests.xctest/Contents/MacOS/HanlinAgentCoreTests:\nLoad command 9\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform MACOS\n    minos 26.0\n      sdk 26.0\n   ntools 1\n     tool LD\n  version 27037.1\n"
+  },
+  "temporaryXML": {
+    "observedOriginalPath": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/swiftpm-test-output-.v0XK5W/xunit-3-HanlinAgentCoreTests.xml",
+    "existsAtAudit": false
+  },
+  "requestedXMLExists": false,
+  "nativeResult": "12methods18cases PASS; raw original Swift Testing output is authoritative"
+}

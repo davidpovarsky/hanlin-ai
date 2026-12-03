@@ -1,0 +1,112 @@
+EXCERPT ONLY; full original log3869489B SHA256 25b37dd35c12c46694071d53a735426e5ee9f338f602be94932224dbfb7bcee4
+Original line numbers follow. Full log is preserved in the sealed packet.
+
+48579: Test Suite 'AI_HLYTests.xctest' passed at 2026-12-02 06:10:14.332.
+48581: Test Suite 'Selected tests' passed at 2026-12-02 06:10:14.332.
+48583: ◇ Test run started.
+48587: ◇ Test newerRemovalRejectsDelayedReplacementAndForgetRetainsItsTombstone() started.
+48588: ✔ Test newerRemovalRejectsDelayedReplacementAndForgetRetainsItsTombstone() passed after 0.002 seconds.
+48589: ◇ Test newerReplacementSurvivesDelayedRemovalAndUnrelatedServerRevisions() started.
+48590: ✔ Test newerReplacementSurvivesDelayedRemovalAndUnrelatedServerRevisions() passed after 0.001 seconds.
+48593: ◇ Test legacyInitializerAndMinimalDecodeKeepInstalledIdentity() started.
+48594: ✔ Test legacyInitializerAndMinimalDecodeKeepInstalledIdentity() passed after 0.001 seconds.
+48595: ◇ Test damagedLegacyIdentityIsStillRejected(_:) started.
+48596: ◇ Test case passing 1 argument missing → "id" to damagedLegacyIdentityIsStillRejected(_:) started.
+48597: ​◇ Test case passing 1 argument missing → "packageName" to damagedLegacyIdentityIsStillRejected(_:) started.
+48598: ​◇ Test case passing 1 argument missing → "resolvedVersion" to damagedLegacyIdentityIsStillRejected(_:) started.
+48599: ​◇ Test case passing 1 argument missing → "entryPoint" to damagedLegacyIdentityIsStillRejected(_:) started.
+48600: ​✔ Test damagedLegacyIdentityIsStillRejected(_:) with 4 test cases passed after 0.055 seconds.
+48601: ◇ Test remoteURLsRejectAmbiguousOrUntrustedRouting(_:) started.
+48602: ◇ Test case passing 1 argument input → "http://mcp.example.invalid|https://mcp.example.invalid/mcp" to remoteURLsRejectAmbiguousOrUntrustedRouting(_:) started.
+48603: ​◇ Test case passing 1 argument input → "https://mcp.example.invalid|http://mcp.example.invalid/mcp" to remoteURLsRejectAmbiguousOrUntrustedRouting(_:) started.
+48604: ​◇ Test case passing 1 argument input → "https://mcp.example.invalid|/mcp" to remoteURLsRejectAmbiguousOrUntrustedRouting(_:) started.
+48605: ​◇ Test case passing 1 argument input → "https://user@mcp.example.invalid|https://mcp.example.invalid/mcp" to remoteURLsRejectAmbiguousOrUntrustedRouting(_:) started.
+48606: ​◇ Test case passing 1 argument input → "https://mcp.example.invalid|https://user:password@mcp.example.invalid/mcp" to remoteURLsRejectAmbiguousOrUntrustedRouting(_:) started.
+48607: ​◇ Test case passing 1 argument input → "https://mcp.example.invalid|https://mcp.example.invalid/mcp?token=fixture" to remoteURLsRejectAmbiguousOrUntrustedRouting(_:) started.
+48608: ​◇ Test case passing 1 argument input → "https://mcp.example.invalid|https://mcp.example.invalid/mcp#fragment" to remoteURLsRejectAmbiguousOrUntrustedRouting(_:) started.
+48609: ​◇ Test case passing 1 argument input → "https://mcp.example.invalid/path|https://mcp.example.invalid/mcp" to remoteURLsRejectAmbiguousOrUntrustedRouting(_:) started.
+48610: ​◇ Test case passing 1 argument input → "https://mcp.example.invalid|https://other.example.invalid/mcp" to remoteURLsRejectAmbiguousOrUntrustedRouting(_:) started.
+48611: ​◇ Test case passing 1 argument input → "https://mcp.example.invalid:443|https://mcp.example.invalid:8443/mcp" to remoteURLsRejectAmbiguousOrUntrustedRouting(_:) started.
+48612: ​◇ Test case passing 1 argument input → "https://mcp.example.invalid?x=1|https://mcp.example.invalid/mcp" to remoteURLsRejectAmbiguousOrUntrustedRouting(_:) started.
+48613: ​◇ Test case passing 1 argument input → "https://mcp.example.invalid|file:///mcp" to remoteURLsRejectAmbiguousOrUntrustedRouting(_:) started.
+48614: ​✔ Test remoteURLsRejectAmbiguousOrUntrustedRouting(_:) with 12 test cases passed after 0.019 seconds.
+48615: ◇ Test typedResourceSurvivesCodingWithoutInstalledCodeOrCredentials() started.
+48616: ✔ Test typedResourceSurvivesCodingWithoutInstalledCodeOrCredentials() passed after 0.006 seconds.
+48617: ◇ Test remoteWireCannotMasqueradeAsInstalledCode(_:) started.
+48618: ◇ Test case passing 1 argument damage → "packageName" to remoteWireCannotMasqueradeAsInstalledCode(_:) started.
+48619: ​◇ Test case passing 1 argument damage → "environment" to remoteWireCannotMasqueradeAsInstalledCode(_:) started.
+48620: ​◇ Test case passing 1 argument damage → "missingTransport" to remoteWireCannotMasqueradeAsInstalledCode(_:) started.
+48621: ​◇ Test case passing 1 argument damage → "missingConfiguration" to remoteWireCannotMasqueradeAsInstalledCode(_:) started.
+48622: ​◇ Test case passing 1 argument damage → "foreignSlug" to remoteWireCannotMasqueradeAsInstalledCode(_:) started.
+48623: ​✔ Test remoteWireCannotMasqueradeAsInstalledCode(_:) with 5 test cases passed after 0.003 seconds.
+48624: ◇ Test directConfigDecodeAndBindingCannotBypassResourceValidation() started.
+48625: ✔ Test directConfigDecodeAndBindingCannotBypassResourceValidation() passed after 0.001 seconds.
+48626: ◇ Test remoteCannotEnterNodeConfigurationOrInstalledSettings() started.
+48627: ✔ Test remoteCannotEnterNodeConfigurationOrInstalledSettings() passed after 0.001 seconds.
+48628: ◇ Test originalArrayAndSchemaOneMigrateWithBothVerifiedCopies(_:) started.
+48629: ◇ Test case passing 1 argument envelope → false to originalArrayAndSchemaOneMigrateWithBothVerifiedCopies(_:) started.
+48630: ​◇ Test case passing 1 argument envelope → true to originalArrayAndSchemaOneMigrateWithBothVerifiedCopies(_:) started.
+48631: ​✔ Test originalArrayAndSchemaOneMigrateWithBothVerifiedCopies(_:) with 2 test cases passed after 0.056 seconds.
+48632: ◇ Test unknownSchemaInEitherCopyBlocksRepairAndAllWrites(_:) started.
+48633: ◇ Test case passing 1 argument futurePrimary → false to unknownSchemaInEitherCopyBlocksRepairAndAllWrites(_:) started.
+48634: ​◇ Test case passing 1 argument futurePrimary → true to unknownSchemaInEitherCopyBlocksRepairAndAllWrites(_:) started.
+48635: ​✔ Test unknownSchemaInEitherCopyBlocksRepairAndAllWrites(_:) with 2 test cases passed after 0.051 seconds.
+48636: ◇ Test interruptedMigrationRecoversTheNewVerifiedBackup() started.
+48637: ✔ Test interruptedMigrationRecoversTheNewVerifiedBackup() passed after 0.031 seconds.
+48638: ◇ Test staleRemoteEditorCannotRestorePreviousEndpointOrNodeEnvironment() started.
+48639: ✔ Test staleRemoteEditorCannotRestorePreviousEndpointOrNodeEnvironment() passed after 0.038 seconds.
+48640: ◇ Test publicRemoteRegistrationUsesOriginalRegistryAndConversationSelectionWithoutNode() started.
+48641: ✔ Test publicRemoteRegistrationUsesOriginalRegistryAndConversationSelectionWithoutNode() passed after 0.088 seconds.
+48642: ◇ Test missingTrustResolverNeverOpensBrowserOrStartsNode() started.
+48643: ✔ Test missingTrustResolverNeverOpensBrowserOrStartsNode() passed after 0.034 seconds.
+48644: ◇ Test changedTrustWhileBrowserIsOpenRejectsItsLateCompletion() started.
+48645: ✔ Test changedTrustWhileBrowserIsOpenRejectsItsLateCompletion() passed after 0.027 seconds.
+48646: ◇ Test untrustedResolverErrorIsNotPublishedInSettings() started.
+48647: ✔ Test untrustedResolverErrorIsNotPublishedInSettings() passed after 0.034 seconds.
+48650: ◇ Test stopDuringFirstResolverWaitRejectsOldIntentAndAllowsAFreshAttempt() started.
+48651: ✔ Test stopDuringFirstResolverWaitRejectsOldIntentAndAllowsAFreshAttempt() passed after 0.042 seconds.
+48652: ◇ Test endpointCommitDuringResolverWaitRejectsOldResourceAndPersistsRealCAS() started.
+48653: ✔ Test endpointCommitDuringResolverWaitRejectsOldResourceAndPersistsRealCAS() passed after 0.055 seconds.
+48654: ◇ Test resolverReplacementCannotPublishTheSuspendedOldPrincipal() started.
+48655: ✔ Test resolverReplacementCannotPublishTheSuspendedOldPrincipal() passed after 0.036 seconds.
+48656: ◇ Test revocationFencesStartsAcrossResolverReplacementEvenWhenDisabled(_:) started.
+48657: ◇ Test case passing 1 argument enabled → true to revocationFencesStartsAcrossResolverReplacementEvenWhenDisabled(_:) started.
+48658: ​◇ Test case passing 1 argument enabled → false to revocationFencesStartsAcrossResolverReplacementEvenWhenDisabled(_:) started.
+48659: ​✔ Test revocationFencesStartsAcrossResolverReplacementEvenWhenDisabled(_:) with 2 test cases passed after 0.064 seconds.
+48662: ◇ Test originalClientDiscoversExactSchemasAndPreservesToolsResourcesAndPrompts(_:) started.
+48663: ◇ Test case passing 1 argument sse → false to originalClientDiscoversExactSchemasAndPreservesToolsResourcesAndPrompts(_:) started.
+48664: ​◇ Test case passing 1 argument sse → true to originalClientDiscoversExactSchemasAndPreservesToolsResourcesAndPrompts(_:) started.
+48665: ​✔ Test originalClientDiscoversExactSchemasAndPreservesToolsResourcesAndPrompts(_:) with 2 test cases passed after 0.811 seconds.
+48666: ◇ Test failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) started.
+48667: ◇ Test case passing 1 argument value → "unauthorized" to failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) started.
+48668: ​◇ Test case passing 1 argument value → "forbidden" to failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) started.
+48669: ​◇ Test case passing 1 argument value → "redirect" to failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) started.
+48670: ​◇ Test case passing 1 argument value → "foreignResponse" to failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) started.
+48671: ​◇ Test case passing 1 argument value → "oversized" to failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) started.
+48672: ​◇ Test case passing 1 argument value → "duplicateKeys" to failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) started.
+48673: ​◇ Test case passing 1 argument value → "wrongVersion" to failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) started.
+48674: ​◇ Test case passing 1 argument value → "mismatchedID" to failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) started.
+48675: ​◇ Test case passing 1 argument value → "duplicateResponse" to failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) started.
+48676: ​◇ Test case passing 1 argument value → "bothResultAndError" to failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) started.
+48677: ​◇ Test case passing 1 argument value → "missingResultAndError" to failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) started.
+48678: ​◇ Test case passing 1 argument value → "nullError" to failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) started.
+48679: ​◇ Test case passing 1 argument value → "incompleteSSE" to failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) started.
+48680: ​✔ Test failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:) with 13 test cases passed after 0.013 seconds.
+48681: ◇ Test revocationFailsBeforeTheNextHTTPRequest() started.
+48682: ✔ Test revocationFailsBeforeTheNextHTTPRequest() passed after 0.003 seconds.
+48683: ◇ Test disconnectDuringCredentialResolutionPreventsLaterSubmission() started.
+48684: ✔ Test disconnectDuringCredentialResolutionPreventsLaterSubmission() passed after 0.001 seconds.
+48685: ◇ Test cancellationBeforeDeferredRegistrationNeverSubmitsTheTool() started.
+48686: ✔ Test cancellationBeforeDeferredRegistrationNeverSubmitsTheTool() passed after 0.008 seconds.
+48687: ◇ Test cancellationAfterSubmissionUsesOriginalIDAndDoesNotReplayOrPublishLateContent() started.
+48688: ✔ Test cancellationAfterSubmissionUsesOriginalIDAndDoesNotReplayOrPublishLateContent() passed after 0.013 seconds.
+48689: ◇ Test SSEFramingHandlesByteBoundariesAndRejectsIncompleteOrExcessiveEvents() started.
+48690: ✔ Test SSEFramingHandlesByteBoundariesAndRejectsIncompleteOrExcessiveEvents() passed after 0.008 seconds.
+48691: ◇ Test unsafeEndpointFailsBeforeCredentialsOrNetwork(_:) started.
+48692: ◇ Test case passing 1 argument value → "http://example.invalid/mcp" to unsafeEndpointFailsBeforeCredentialsOrNetwork(_:) started.
+48693: ​◇ Test case passing 1 argument value → "https://user@example.invalid/mcp" to unsafeEndpointFailsBeforeCredentialsOrNetwork(_:) started.
+48694: ​◇ Test case passing 1 argument value → "https://example.invalid/mcp?token=forbidden" to unsafeEndpointFailsBeforeCredentialsOrNetwork(_:) started.
+48695: ​◇ Test case passing 1 argument value → "https://example.invalid/mcp#fragment" to unsafeEndpointFailsBeforeCredentialsOrNetwork(_:) started.
+48696: ​✔ Test unsafeEndpointFailsBeforeCredentialsOrNetwork(_:) with 4 test cases passed after 0.001 seconds.
+48698: ✔ Test run with 29 tests in 4 suites passed after 1.524 seconds.
+48706: ** TEST SUCCEEDED **

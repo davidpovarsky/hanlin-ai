@@ -1,4 +1,5 @@
 import Foundation
+import HanlinExternalBridge
 import MCP
 import Observation
 import SwiftUI
@@ -31,6 +32,7 @@ final class MCPRuntimeProvider {
     private(set) var runtimeSnapshot: MCPRuntimeSnapshot = .stopped
     private(set) var installState: MCPInstallState = .idle
     private(set) var lastError: String?
+    private(set) var isRemoteAccountLinkingAvailable = false
     private(set) var persistentLoadState: MCPPersistentLoadState = .notLoaded
     @ObservationIgnored private var selectionSignals: [MCPChatSelectionScope: MCPChatSelectionSignal] = [:]
 
@@ -51,6 +53,9 @@ final class MCPRuntimeProvider {
     private var activeInstallationID: UUID?
     private var installationCancellationRequested = false
     @ObservationIgnored private var foregroundPreloadID: UUID?
+    @ObservationIgnored private var remoteCredentialResolver: MCPRemoteCredentialResolver?
+    @ObservationIgnored private var remoteAuthorizationRevision: UInt64 = 0
+
 
     // Internal layout seam: metadata stores remain isolated while the existing
     // controller can resolve a fixture under the actual process-owned Host root.
@@ -152,6 +157,145 @@ final class MCPRuntimeProvider {
             lastError = error.localizedDescription
         }
         await refreshSnapshots()
+    }
+
+    /// Replacing the host trust resolver retires old remote generations in the
+    /// original controller. No credentials are persisted or cached here.
+    func setRemoteCredentialResolver(_ resolver: MCPRemoteCredentialResolver?) async {
+        remoteAuthorizationRevision &+= 1
+        let revision = remoteAuthorizationRevision
+        remoteCredentialResolver = nil
+        isRemoteAccountLinkingAvailable = false
+        await controller.setRemoteCredentialResolver(resolver)
+        guard remoteAuthorizationRevision == revision else { return }
+        remoteCredentialResolver = resolver
+        isRemoteAccountLinkingAvailable = resolver != nil
+    }
+
+    func registerRemoteServerReporting(
+        configuration: MCPRemoteServerConfiguration, displayName: String,
+        isGloballyEnabled: Bool = true, isEnabledForNewChats: Bool = false,
+        autoStart: Bool = false
+    ) async throws -> MCPServerDescriptor {
+        try requirePersistentStorage()
+        return try await reportRemoteOperation {
+            let server = try MCPServerDescriptor(
+                remoteConfiguration: configuration, displayName: displayName,
+                isGloballyEnabled: isGloballyEnabled,
+                isEnabledForNewChats: isEnabledForNewChats, autoStart: autoStart
+            )
+            let committed = try await registryStore.upsert(server)
+            servers = committed
+            guard let result = committed.first(where: { $0.id == server.id }) else {
+                throw MCPError.serverNotFound
+            }
+            return result
+        }
+    }
+
+    func updateRemoteServerReporting(
+        _ id: UUID, settings: MCPRemoteServerSettings
+    ) async throws -> MCPServerDescriptor {
+        try requirePersistentStorage()
+        return try await reportRemoteOperation {
+            let current = try remoteServer(id)
+            guard current.remoteConfiguration == settings.expectedConfiguration else {
+                throw MCPRemoteServerError.configurationChanged
+            }
+            // The controller fences tool/session admission across retirement
+            // and the original registry's atomic compare-and-swap transaction.
+            let committed = try await controller.updateRemoteSettings(for: id, settings: settings)
+            servers = committed
+            guard let result = committed.first(where: { $0.id == id }) else {
+                throw MCPError.serverNotFound
+            }
+            return result
+        }
+    }
+
+    /// This is the only interactive path. Automatic starts and foreground
+    /// preload only ask the configured credential provider for an existing token.
+    func authorizeRemoteServerReporting(
+        _ id: UUID, using authorizationSession: @escaping HanlinBridgeOAuthAuthorizationSession
+    ) async throws {
+        try requirePersistentStorage()
+        try await reportRemoteOperation {
+            guard configuration.isEnabled else { throw MCPError.featureDisabled }
+            let server = try remoteServer(id)
+            guard let remote = server.remoteConfiguration,
+                  let resolver = remoteCredentialResolver else {
+                throw MCPRemoteServerError.requiresLinking
+            }
+            let revision = remoteAuthorizationRevision
+            let binding = try await resolver(id, remote)
+            try validateRemoteAuthorization(id, configuration: remote, revision: revision)
+            try binding.validate(for: remote)
+            try await binding.authorize(authorizationSession)
+            try validateRemoteAuthorization(id, configuration: remote, revision: revision)
+            let current = try await resolver(id, remote)
+            try validateRemoteAuthorization(id, configuration: remote, revision: revision)
+            try current.validate(for: remote)
+            guard current.hasSameIdentity(as: binding) else {
+                throw MCPRemoteServerError.authorizationChanged
+            }
+            try await controller.start(server, expectedRemoteIdentity: binding.verifiedIdentity)
+            try validateRemoteAuthorization(id, configuration: remote, revision: revision)
+        }
+    }
+
+    /// Resolve once, then revoke that exact credential provider even if the host
+    /// changes accounts while the existing session is being stopped.
+    func revokeRemoteServerReporting(_ id: UUID) async throws {
+        try requirePersistentStorage()
+        try await reportRemoteOperation {
+            let server = try remoteServer(id)
+            guard let remote = server.remoteConfiguration,
+                  let resolver = remoteCredentialResolver else {
+                throw MCPRemoteServerError.requiresLinking
+            }
+            let revision = remoteAuthorizationRevision
+            let binding = try await resolver(id, remote)
+            try validateRemoteAuthorization(id, configuration: remote, revision: revision)
+            try binding.validate(for: remote)
+            try await controller.revokeRemoteCredentials(for: id, binding: binding)
+        }
+    }
+
+    private func remoteServer(_ id: UUID) throws -> MCPServerDescriptor {
+        guard let server = servers.first(where: { $0.id == id }) else {
+            throw MCPError.serverNotFound
+        }
+        guard server.remoteConfiguration != nil else {
+            throw MCPRemoteServerError.remoteServerRequired
+        }
+        return server
+    }
+
+    private func validateRemoteAuthorization(
+        _ id: UUID, configuration: MCPRemoteServerConfiguration, revision: UInt64
+    ) throws {
+        try Task.checkCancellation()
+        guard remoteAuthorizationRevision == revision, remoteCredentialResolver != nil else {
+            throw MCPRemoteServerError.authorizationChanged
+        }
+        guard try remoteServer(id).remoteConfiguration == configuration else {
+            throw MCPRemoteServerError.configurationChanged
+        }
+    }
+
+    private func reportRemoteOperation<Value>(
+        _ operation: @MainActor () async throws -> Value
+    ) async throws -> Value {
+        try await reportOperation {
+            do { return try await operation() }
+            catch is CancellationError { throw CancellationError() }
+            catch let error as MCPRemoteServerError { throw error }
+            catch MCPError.featureDisabled { throw MCPError.featureDisabled }
+            catch MCPError.serverNotFound { throw MCPError.serverNotFound }
+            // Host authentication errors and remote response bodies must not
+            // become settings text, diagnostics, or log content.
+            catch { throw MCPRemoteServerError.operationFailed }
+        }
     }
 
     func start(_ server: MCPServerDescriptor) async {
@@ -382,6 +526,9 @@ final class MCPRuntimeProvider {
     func replacePackageReporting(
         _ server: MCPServerDescriptor, latestCompatible: Bool
     ) async throws -> MCPServerDescriptor {
+        guard server.remoteConfiguration == nil else {
+            throw MCPRemoteServerError.installedPackageRequired
+        }
         let spec: MCPPackageSpec
         do {
             spec = try MCPPackageSpec(latestCompatible
@@ -434,6 +581,9 @@ final class MCPRuntimeProvider {
                 let installed = try await registryStore.load()
                 guard let current = installed.first(where: { $0.id == requested.id }) else {
                     throw MCPError.serverNotFound
+                }
+                guard current.remoteConfiguration == nil else {
+                    throw MCPRemoteServerError.installedPackageRequired
                 }
                 existing = current
                 if let latestCompatible {
@@ -653,6 +803,9 @@ final class MCPRuntimeProvider {
 
     func update(_ server: MCPServerDescriptor) async {
         do {
+            guard server.remoteConfiguration == nil else {
+                throw MCPRemoteServerError.installedPackageRequired
+            }
             if servers.contains(where: { $0.id == server.id }) {
                 _ = try await updateSettingsReporting(.init(server: server), for: server.id)
             } else {
@@ -703,6 +856,9 @@ final class MCPRuntimeProvider {
         registryStore: MCPServerRegistryStore,
         secretStore: MCPSecretStore
     ) async throws -> [MCPServerDescriptor] {
+        guard server.remoteConfiguration == nil else {
+            throw MCPRemoteServerError.installedPackageRequired
+        }
         // Validate every original normalized name before staging any Keychain
         // value. Duplicate names otherwise trap runtime Dictionary construction.
         var names = Set<String>()
@@ -762,6 +918,14 @@ final class MCPRuntimeProvider {
 
     func uninstallReporting(_ server: MCPServerDescriptor) async throws {
         try requirePersistentStorage()
+        if server.remoteConfiguration != nil {
+            try await reportRemoteOperation {
+                let mutation = try await selectionStore.removeServer(server.id)
+                publishSelectionMutation(mutation)
+                servers = try await controller.removeRemoteServer(id: server.id)
+            }
+            return
+        }
         try await reportOperation {
             await controller.forgetInstalledServer(id: server.id)
             if let connection = try? await nodeRuntime.currentConnection() {

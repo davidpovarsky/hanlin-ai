@@ -1,0 +1,651 @@
+{
+  "schema": "pro03.remaining-components-native53/1",
+  "state": "VERIFIED_REMAINING53_METHODS_56_CASES_PASS",
+  "sourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "sourceTree": "d8bf501b079ddb1e3ccdcdbdb4dfa0ab872de1b2",
+  "qualifiedCanonicalRootSHA": "9018d5dbee4b91debd4665e694b3baf971819a5e",
+  "qualifiedCanonicalRootTree": "75c94dc8dcb8ae57c82e24532ed9dc231b06ccef",
+  "at": "2026-12-02T07:15:10.667297+00:00",
+  "methods": 53,
+  "executedCases": 56,
+  "failures": 0,
+  "skipped": 0,
+  "components": [
+    {
+      "package": "Packages/HanlinAgentSDK",
+      "methods": 25,
+      "executedCases": 27,
+      "auditPath": "evidence/continuation-run01/HanlinAgentSDK-AUDIT.json",
+      "auditSHA256": "27758c6c7d8133fe3c8ae974e633b296f5efdd8a83aa83ff941b748fd118e99f",
+      "xml": {
+        "label": "HanlinAgentSDK",
+        "package": "Packages/HanlinAgentSDK",
+        "path": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/continuation-run01/HanlinAgentSDK-tests-swift-testing.xml",
+        "relativePath": "evidence/continuation-run01/HanlinAgentSDK-tests-swift-testing.xml",
+        "bytes": 4572,
+        "sha256": "18a2d2bb3b4c4700a82a45d5336fe9c53167aaca891ff97d470b5bf5010bc50a",
+        "createdUTC": "2026-12-02T06:40:07.581432+00:00",
+        "modifiedUTC": "2026-12-02T06:40:07.581493+00:00",
+        "insideOriginalNativeRuntime": true,
+        "nativeStartedAt": "2026-12-02T06:40:03.809086+00:00",
+        "nativeFinishedAt": "2026-12-02T06:40:07.886593+00:00",
+        "nativeCommand": [
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinAgentSDK",
+          "--cache-path",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm",
+          "--scratch-path",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components",
+          "--jobs",
+          "1",
+          "--skip-update",
+          "--force-resolved-versions",
+          "--skip-build",
+          "--filter",
+          "(?:(?:^|[/.])AgentSessionTests[/.]modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]stopWaitsForOriginalNativeWorkerAndKeepsAccountFence(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]stopDoesNotConvertUncertainReceiptIntoPermissionToRetry(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection(?:\\(|/|$)|(?:^|[/.])HanlinLocalTextProviderTests[/.]originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation(?:\\(|/|$)|(?:^|[/.])HanlinLocalTextProviderTests[/.]changedHostLeaseRefusesLateLocalOutputAndStillDrains(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]invalidationDrainPropagatesTheOriginalFinalPersistenceFailure(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]invalidationDuringCapturedEventContextSuppressesDelivery(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]existingEngineRunsHostToolOnceAndPersistsCorrelation(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]structuredChannelPreservesInterleavingAndDeduplicatesExactReplay(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]invalidationDuringInteractionPreparationRejectsCapturedAdmission(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]inlinePresentationFailedDurableAssociationPreventsHostEffect(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]failedAssociationSaveNeverStartsExternalEffect(?:\\(|/|$))",
+          "--xunit-output",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/continuation-run01/HanlinAgentSDK-tests.xml"
+        ],
+        "nativeExitCode": 0,
+        "methodRecords": 25,
+        "expandedCasesProvedByRaw": 27,
+        "testcases": [
+          {
+            "classname": "HanlinAgentCoreTests.HanlinLocalTextProviderTests",
+            "name": "changedHostLeaseRefusesLateLocalOutputAndStillDrains()",
+            "time": "0.006794583"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.HanlinLocalTextProviderTests",
+            "name": "originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation()",
+            "time": "0.134426167"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission()",
+            "time": "0.07258025"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "inlinePresentationFailedDurableAssociationPreventsHostEffect()",
+            "time": "0.124400875"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority()",
+            "time": "0.130920417"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun(stopAtEOF:)",
+            "time": "0.13531275"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity()",
+            "time": "0.1313535"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "structuredChannelPreservesInterleavingAndDeduplicatesExactReplay()",
+            "time": "0.113828917"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "existingEngineRunsHostToolOnceAndPersistsCorrelation()",
+            "time": "0.120684791"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority()",
+            "time": "0.1314535"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "invalidationDuringInteractionPreparationRejectsCapturedAdmission()",
+            "time": "0.108250875"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation()",
+            "time": "0.127711875"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "invalidationDuringCapturedEventContextSuppressesDelivery()",
+            "time": "0.07374625"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite()",
+            "time": "0.084776583"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt()",
+            "time": "0.097879959"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "stopWaitsForOriginalNativeWorkerAndKeepsAccountFence(changeAccount:)",
+            "time": "0.130968958"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect()",
+            "time": "0.136396833"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "failedAssociationSaveNeverStartsExternalEffect()",
+            "time": "0.124505333"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity()",
+            "time": "0.094771542"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection()",
+            "time": "0.130881875"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt()",
+            "time": "0.124761208"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "invalidationDrainPropagatesTheOriginalFinalPersistenceFailure()",
+            "time": "0.079598542"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript()",
+            "time": "0.124640583"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates()",
+            "time": "0.127607042"
+          },
+          {
+            "classname": "HanlinAgentCoreTests.AgentSessionTests",
+            "name": "stopDoesNotConvertUncertainReceiptIntoPermissionToRetry()",
+            "time": "0.108204"
+          }
+        ],
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requestedPath": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/continuation-run01/HanlinAgentSDK-tests.xml",
+        "requestedPathExists": false,
+        "selectionSHA256": "cdf67c9698e795e088245f11d4602aed441b376e4b419428f56a80c8b58e28d6",
+        "rawLogSHA256": "224eb844a0007295fa97cbb141807d0bf2944c885ec0ab24b43f901d829e6668"
+      }
+    },
+    {
+      "package": "Packages/HanlinPlatform",
+      "methods": 4,
+      "executedCases": 4,
+      "auditPath": "evidence/continuation-run01/HanlinPlatform-ADDITIVE-AUDIT.json",
+      "auditSHA256": "23ac549fbef031a7fc2db48cf8b57dac3bc5da7682901d570f3904bb6dbfa889",
+      "xml": {
+        "label": "HanlinPlatform",
+        "package": "Packages/HanlinPlatform",
+        "path": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/continuation-run01/HanlinPlatform-tests-swift-testing.xml",
+        "relativePath": "evidence/continuation-run01/HanlinPlatform-tests-swift-testing.xml",
+        "bytes": 2034,
+        "sha256": "02e9ee2b9450180cccb37cf76ad4178ad82fb92e782c841c35e6497e3d1b7b29",
+        "createdUTC": "2026-12-02T06:44:46.976115+00:00",
+        "modifiedUTC": "2026-12-02T06:44:46.976184+00:00",
+        "insideOriginalNativeRuntime": true,
+        "nativeStartedAt": "2026-12-02T06:44:44.150181+00:00",
+        "nativeFinishedAt": "2026-12-02T06:44:47.278896+00:00",
+        "nativeCommand": [
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinPlatform",
+          "--cache-path",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm",
+          "--scratch-path",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components",
+          "--jobs",
+          "1",
+          "--skip-update",
+          "--force-resolved-versions",
+          "--skip-build",
+          "--filter",
+          "(?:(?:^|[/.])HanlinAISDKAgentEngineTests[/.]cancellationWhileProviderApprovalIsPendingHasNoEffect(?:\\(|/|$)|(?:^|[/.])HanlinAISDKAgentEngineTests[/.]cancellationAfterFortyStopsTheActualTool(?:\\(|/|$)|(?:^|[/.])HanlinCatalogReloadCancellationTests[/.]cancellationDuringFinalCatalogLookupStopsBeforeAnotherProviderStep(?:\\(|/|$)|(?:^|[/.])HanlinTransientToolCatalogTests[/.]restoredCatalogContinuesTheOriginalEmptyToolResult(?:\\(|/|$))",
+          "--xunit-output",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/continuation-run01/HanlinPlatform-tests.xml"
+        ],
+        "nativeExitCode": 0,
+        "methodRecords": 4,
+        "expandedCasesProvedByRaw": 4,
+        "testcases": [
+          {
+            "classname": "HanlinChatCoreTests.HanlinCatalogReloadCancellationTests",
+            "name": "cancellationDuringFinalCatalogLookupStopsBeforeAnotherProviderStep()",
+            "time": "0.01132425"
+          },
+          {
+            "classname": "HanlinChatCoreTests.HanlinTransientToolCatalogTests",
+            "name": "restoredCatalogContinuesTheOriginalEmptyToolResult()",
+            "time": "0.01204775"
+          },
+          {
+            "classname": "HanlinChatCoreTests.HanlinAISDKAgentEngineTests",
+            "name": "cancellationWhileProviderApprovalIsPendingHasNoEffect()",
+            "time": "0.011654125"
+          },
+          {
+            "classname": "HanlinChatCoreTests.HanlinAISDKAgentEngineTests",
+            "name": "cancellationAfterFortyStopsTheActualTool()",
+            "time": "0.068858375"
+          }
+        ],
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requestedPath": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/continuation-run01/HanlinPlatform-tests.xml",
+        "requestedPathExists": false,
+        "selectionSHA256": "b019366282356f44bd9b901e73ca4a151d36010d0cefc8fbf1161c64232e7fc8",
+        "rawLogSHA256": "795600ba5d666c27d0b6c058426c039bd0ba5a9528fbffea3e8272fd46ed97d8"
+      }
+    },
+    {
+      "package": "Packages/HanlinExternalBridge",
+      "methods": 17,
+      "executedCases": 18,
+      "auditPath": "evidence/continuation-run03/HanlinExternalBridge-AUDIT.json",
+      "auditSHA256": "c098edf4facd0d91f4a7c3be33f430d739598eb6b23cb93d25e5f25f635f0502",
+      "xml": {
+        "label": "HanlinExternalBridge",
+        "package": "Packages/HanlinExternalBridge",
+        "path": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/continuation-run03/HanlinExternalBridge-tests-swift-testing.xml",
+        "relativePath": "evidence/continuation-run03/HanlinExternalBridge-tests-swift-testing.xml",
+        "bytes": 3018,
+        "sha256": "c21d3dcc5b3c897d16f4efddfe276ce56d934c15b6512cfe710aba56a9cd4b28",
+        "createdUTC": "2026-12-02T07:04:32.551951+00:00",
+        "modifiedUTC": "2026-12-02T07:04:32.552000+00:00",
+        "insideOriginalNativeRuntime": true,
+        "nativeStartedAt": "2026-12-02T07:04:31.480063+00:00",
+        "nativeFinishedAt": "2026-12-02T07:04:32.675319+00:00",
+        "nativeCommand": [
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinExternalBridge",
+          "--cache-path",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm",
+          "--scratch-path",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components",
+          "--jobs",
+          "1",
+          "--skip-update",
+          "--force-resolved-versions",
+          "--skip-build",
+          "--filter",
+          "(?:(?:^|[/.])HanlinExternalHostBridgeTests[/.]uncertainCommitIsNeverRepeated(?:\\(|/|$)|(?:^|[/.])HanlinExternalHostBridgeTests[/.]originalDispatcherUsedForEmbeddedAndExternal(?:\\(|/|$)|(?:^|[/.])HanlinExternalHostBridgeTests[/.]sameKeyChangedArgumentsConflicts(?:\\(|/|$)|(?:^|[/.])HanlinExternalHostBridgeTests[/.]originalArgumentBytesPreserved(?:\\(|/|$)|(?:^|[/.])HanlinExternalHostBridgeTests[/.]contextChangeSuppressesPrivateResult(?:\\(|/|$)|(?:^|[/.])HanlinExternalHostBridgeTests[/.]externalWriteOptInDoesNotBypassConsent(?:\\(|/|$)|(?:^|[/.])HanlinExternalHostBridgeTests[/.]replayReturnsSameReceiptAndSingleCommit(?:\\(|/|$)|(?:^|[/.])HanlinExternalBridgeClientTests[/.]invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(?:\\(|/|$)|(?:^|[/.])HanlinExternalBridgeClientTests[/.]failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation(?:\\(|/|$)|(?:^|[/.])HanlinBridgeSecurityRaceTests[/.]oldSuspensionCannotEraseSuccessorReservation(?:\\(|/|$)|(?:^|[/.])HanlinBridgeSecurityRaceTests[/.]cancellationDuringCachedDeliveryDoesNotReleasePayload(?:\\(|/|$)|(?:^|[/.])HanlinBridgeSecurityRaceTests[/.]concurrentConflictingRequestCannotEnterOriginalHostTwice(?:\\(|/|$)|(?:^|[/.])HanlinBridgeSecurityRaceTests[/.]staleScopedCleanupLeavesSuccessorActive(?:\\(|/|$)|(?:^|[/.])HanlinBridgeSecurityRaceTests[/.]byteDifferentCanonicallyEquivalentArgumentsConflict(?:\\(|/|$)|(?:^|[/.])HanlinBridgeSecurityRaceTests[/.]cachedResultRequiresCurrentCatalog(?:\\(|/|$)|(?:^|[/.])HanlinBridgeSecurityRaceTests[/.]cachedResultRequiresCurrentContext(?:\\(|/|$)|(?:^|[/.])HanlinBridgeSecurityRaceTests[/.]catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt(?:\\(|/|$))",
+          "--xunit-output",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/continuation-run03/HanlinExternalBridge-tests.xml"
+        ],
+        "nativeExitCode": 0,
+        "methodRecords": 17,
+        "expandedCasesProvedByRaw": 18,
+        "testcases": [
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinExternalHostBridgeTests",
+            "name": "externalWriteOptInDoesNotBypassConsent()",
+            "time": "0.01045875"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinExternalHostBridgeTests",
+            "name": "originalDispatcherUsedForEmbeddedAndExternal()",
+            "time": "0.010395875"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinExternalHostBridgeTests",
+            "name": "contextChangeSuppressesPrivateResult()",
+            "time": "0.0104305"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinExternalHostBridgeTests",
+            "name": "uncertainCommitIsNeverRepeated()",
+            "time": "0.010548833"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinExternalHostBridgeTests",
+            "name": "replayReturnsSameReceiptAndSingleCommit()",
+            "time": "0.01051"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinExternalHostBridgeTests",
+            "name": "originalArgumentBytesPreserved()",
+            "time": "0.010582708"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinExternalHostBridgeTests",
+            "name": "sameKeyChangedArgumentsConflicts()",
+            "time": "0.010658667"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests",
+            "name": "staleScopedCleanupLeavesSuccessorActive()",
+            "time": "0.011696833"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests",
+            "name": "cachedResultRequiresCurrentContext()",
+            "time": "0.010862625"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests",
+            "name": "concurrentConflictingRequestCannotEnterOriginalHostTwice()",
+            "time": "0.012643833"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests",
+            "name": "oldSuspensionCannotEraseSuccessorReservation()",
+            "time": "0.012805417"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests",
+            "name": "cachedResultRequiresCurrentCatalog()",
+            "time": "0.011052125"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests",
+            "name": "byteDifferentCanonicallyEquivalentArgumentsConflict()",
+            "time": "0.010668083"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests",
+            "name": "catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt()",
+            "time": "0.011899375"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests",
+            "name": "cancellationDuringCachedDeliveryDoesNotReleasePayload()",
+            "time": "0.012685208"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinExternalBridgeClientTests",
+            "name": "invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(_:)",
+            "time": "0.018557833"
+          },
+          {
+            "classname": "HanlinExternalBridgeTests.HanlinExternalBridgeClientTests",
+            "name": "failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation()",
+            "time": "0.021274"
+          }
+        ],
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requestedPath": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/continuation-run03/HanlinExternalBridge-tests.xml",
+        "requestedPathExists": false,
+        "selectionSHA256": "8b365474a99265666e008546c3f6e73e6cbff3e2052b18394da5db678c284d08",
+        "rawLogSHA256": "c7c47077fbcee535c4ffabe4d17694fcfe5d72f16725818e1fcffa3acc267d82"
+      }
+    },
+    {
+      "package": "Packages/HanlinTorahTools",
+      "methods": 7,
+      "executedCases": 7,
+      "auditPath": "evidence/continuation-run04/HanlinTorahTools-AUDIT.json",
+      "auditSHA256": "665b61b978b75de3c168678b6dd233e029e09e25dd0a4ec339720c27598409b0",
+      "xml": {
+        "label": "HanlinTorahTools",
+        "package": "Packages/HanlinTorahTools",
+        "path": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/continuation-run04/HanlinTorahTools-tests-swift-testing.xml",
+        "relativePath": "evidence/continuation-run04/HanlinTorahTools-tests-swift-testing.xml",
+        "bytes": 1304,
+        "sha256": "cf9048374a306b6107f181c80f8c2498787346cb62d0c91369cb796cea764148",
+        "createdUTC": "2026-12-02T07:09:57.070910+00:00",
+        "modifiedUTC": "2026-12-02T07:10:03.910519+00:00",
+        "insideOriginalNativeRuntime": true,
+        "nativeStartedAt": "2026-12-02T07:09:51.899383+00:00",
+        "nativeFinishedAt": "2026-12-02T07:10:04.165634+00:00",
+        "nativeCommand": [
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinTorahTools",
+          "--cache-path",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm",
+          "--scratch-path",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components",
+          "--jobs",
+          "1",
+          "--skip-update",
+          "--force-resolved-versions",
+          "--skip-build",
+          "--filter",
+          "(?:(?:^|[/.])HanlinTorahToolsTests[/.]dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload(?:\\(|/|$)|(?:^|[/.])HanlinTorahToolsTests[/.]uncertainNativeEffectUsesOriginalDispatcherReplayProtection(?:\\(|/|$)|(?:^|[/.])HanlinTorahToolsTests[/.]successWithoutAnOriginalReceiptIsNotReportedAsCommitted(?:\\(|/|$)|(?:^|[/.])HanlinTorahToolsTests[/.]offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine(?:\\(|/|$)|(?:^|[/.])HanlinTorahToolsTests[/.]dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery(?:\\(|/|$)|(?:^|[/.])HanlinTorahToolsTests[/.]exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt(?:\\(|/|$)|(?:^|[/.])HanlinTorahToolsTests[/.]staleSourceEditionCannotEnterOriginalEditor(?:\\(|/|$))",
+          "--xunit-output",
+          "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/continuation-run04/HanlinTorahTools-tests.xml"
+        ],
+        "nativeExitCode": 0,
+        "methodRecords": 7,
+        "expandedCasesProvedByRaw": 7,
+        "testcases": [
+          {
+            "classname": "HanlinTorahToolsTests.HanlinTorahToolsTests",
+            "name": "offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine()",
+            "time": "6.746346208"
+          },
+          {
+            "classname": "HanlinTorahToolsTests.HanlinTorahToolsTests",
+            "name": "exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt()",
+            "time": "6.785369667"
+          },
+          {
+            "classname": "HanlinTorahToolsTests.HanlinTorahToolsTests",
+            "name": "successWithoutAnOriginalReceiptIsNotReportedAsCommitted()",
+            "time": "6.802224916"
+          },
+          {
+            "classname": "HanlinTorahToolsTests.HanlinTorahToolsTests",
+            "name": "staleSourceEditionCannotEnterOriginalEditor()",
+            "time": "6.822125334"
+          },
+          {
+            "classname": "HanlinTorahToolsTests.HanlinTorahToolsTests",
+            "name": "dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery()",
+            "time": "6.565612083"
+          },
+          {
+            "classname": "HanlinTorahToolsTests.HanlinTorahToolsTests",
+            "name": "uncertainNativeEffectUsesOriginalDispatcherReplayProtection()",
+            "time": "6.808138584"
+          },
+          {
+            "classname": "HanlinTorahToolsTests.HanlinTorahToolsTests",
+            "name": "dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload()",
+            "time": "6.806578291"
+          }
+        ],
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requestedPath": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/continuation-run04/HanlinTorahTools-tests.xml",
+        "requestedPathExists": false,
+        "selectionSHA256": "23e7ee72f6bd044a993b3b19ee43fb9cec7192d4c9a1304f1e740b1198773c15",
+        "rawLogSHA256": "244d5e25af2d3a35f68d87e1a714ebfa7842f73ccdb5ad10850d48b9a6ee5d22"
+      }
+    }
+  ],
+  "nativePlatformProof": [
+    {
+      "package": "Packages/HanlinAgentSDK",
+      "binaries": [
+        {
+          "path": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinAgentCoreTests.xctest/Contents/MacOS/HanlinAgentCoreTests",
+          "bytes": 76844304,
+          "sha256": "b60f56217e3bfd12dc252adf421638b01279accf69946f542c466b37f8c6d164",
+          "file": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinAgentCoreTests.xctest/Contents/MacOS/HanlinAgentCoreTests: Mach-O 64-bit bundle arm64",
+          "vtool": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinAgentCoreTests.xctest/Contents/MacOS/HanlinAgentCoreTests:\nLoad command 9\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform MACOS\n    minos 26.0\n      sdk 26.0\n   ntools 1\n     tool LD\n  version 27037.1\n",
+          "originalObservedNativeProcess": {
+            "pid": 90524,
+            "ppid": 90315,
+            "pgid": 90524,
+            "uid": 501,
+            "lstart": "Wed Dec 2 07:40:07 2026",
+            "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinAgentCoreTests.xctest/Contents/MacOS/HanlinAgentCoreTests --package-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinAgentSDK --cache-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm --scratch-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components --jobs 1 --skip-update --force-resolved-versions --skip-build --filter (?:(?:^|[/.])AgentSessionTests[/.]modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]stopWaitsForOriginalNativeWorkerAndKeepsAccountFence(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]stopDoesNotConvertUncertainReceiptIntoPermissionToRetry(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection(?:\\(|/|$)|(?:^|[/.])HanlinLocalTextProviderTests[/.]originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation(?:\\(|/|$)|(?:^|[/.])HanlinLocalTextProviderTests[/.]changedHostLeaseRefusesLateLocalOutputAndStillDrains(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]invalidationDrainPropagatesTheOriginalFinalPersistenceFailure(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]invalidationDuringCapturedEventContextSuppressesDelivery(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]existingEngineRunsHostToolOnceAndPersistsCorrelation(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]structuredChannelPreservesInterleavingAndDeduplicatesExactReplay(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]invalidationDuringInteractionPreparationRejectsCapturedAdmission(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]inlinePresentationFailedDurableAssociationPreventsHostEffect(?:\\(|/|$)|(?:^|[/.])AgentSessionTests[/.]failedAssociationSaveNeverStartsExternalEffect(?:\\(|/|$)) --xunit-output /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/swiftpm-test-output-.20a0Xw/xunit-3-HanlinAgentCoreTests.xml /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinAgentCoreTests.xctest/Contents/MacOS/HanlinAgentCoreTests --testing-library swift-testing"
+          }
+        }
+      ]
+    },
+    {
+      "package": "Packages/HanlinPlatform",
+      "binaries": [
+        {
+          "path": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinChatCoreTests.xctest/Contents/MacOS/HanlinChatCoreTests",
+          "bytes": 60642496,
+          "sha256": "2dd3deedf952a210acda8a5d38b0e595a841e9fab7c09b3938824fc64da6d28f",
+          "file": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinChatCoreTests.xctest/Contents/MacOS/HanlinChatCoreTests: Mach-O 64-bit bundle arm64",
+          "vtool": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinChatCoreTests.xctest/Contents/MacOS/HanlinChatCoreTests:\nLoad command 9\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform MACOS\n    minos 26.0\n      sdk 26.0\n   ntools 1\n     tool LD\n  version 27037.1\n",
+          "originalObservedNativeProcess": {
+            "pid": 93843,
+            "ppid": 93774,
+            "pgid": 93843,
+            "uid": 501,
+            "lstart": "Wed Dec 2 07:44:46 2026",
+            "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinChatCoreTests.xctest/Contents/MacOS/HanlinChatCoreTests --package-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinPlatform --cache-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm --scratch-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components --jobs 1 --skip-update --force-resolved-versions --skip-build --filter (?:(?:^|[/.])HanlinAISDKAgentEngineTests[/.]cancellationWhileProviderApprovalIsPendingHasNoEffect(?:\\(|/|$)|(?:^|[/.])HanlinAISDKAgentEngineTests[/.]cancellationAfterFortyStopsTheActualTool(?:\\(|/|$)|(?:^|[/.])HanlinCatalogReloadCancellationTests[/.]cancellationDuringFinalCatalogLookupStopsBeforeAnotherProviderStep(?:\\(|/|$)|(?:^|[/.])HanlinTransientToolCatalogTests[/.]restoredCatalogContinuesTheOriginalEmptyToolResult(?:\\(|/|$)) --xunit-output /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/swiftpm-test-output-.SGyYD5/xunit-12-HanlinChatCoreTests.xml /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinChatCoreTests.xctest/Contents/MacOS/HanlinChatCoreTests --testing-library swift-testing"
+          }
+        }
+      ]
+    },
+    {
+      "package": "Packages/HanlinExternalBridge",
+      "binaries": [
+        {
+          "path": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinExternalBridgeTests.xctest/Contents/MacOS/HanlinExternalBridgeTests",
+          "bytes": 71429680,
+          "sha256": "9eaeaafdd32691549c370f1c34778b1811436fdb9fe4c03545e51a93544b59a3",
+          "file": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinExternalBridgeTests.xctest/Contents/MacOS/HanlinExternalBridgeTests: Mach-O 64-bit bundle arm64",
+          "vtool": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinExternalBridgeTests.xctest/Contents/MacOS/HanlinExternalBridgeTests:\nLoad command 9\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform MACOS\n    minos 26.0\n      sdk 26.0\n   ntools 1\n     tool LD\n  version 27037.1\n",
+          "originalObservedNativeProcess": null,
+          "processSamplingQualification": "Short native helper was not captured by250ms polling. This is retained original SwiftPM test product proof; exact runtime/source/selection/XML are independently retained."
+        }
+      ]
+    },
+    {
+      "package": "Packages/HanlinTorahTools",
+      "binaries": [
+        {
+          "path": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinTorahToolsTests.xctest/Contents/MacOS/HanlinTorahToolsTests",
+          "bytes": 70467968,
+          "sha256": "eeca461989c211a7e664a37cd39321f1a3282b252c5afdc87fa0c1ee42d937a6",
+          "file": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinTorahToolsTests.xctest/Contents/MacOS/HanlinTorahToolsTests: Mach-O 64-bit bundle arm64",
+          "vtool": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinTorahToolsTests.xctest/Contents/MacOS/HanlinTorahToolsTests:\nLoad command 9\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform MACOS\n    minos 26.0\n      sdk 26.0\n   ntools 1\n     tool LD\n  version 27037.1\n",
+          "originalObservedNativeProcess": {
+            "pid": 1679,
+            "ppid": 1628,
+            "pgid": 1679,
+            "uid": 501,
+            "lstart": "Wed Dec 2 08:09:56 2026",
+            "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinTorahToolsTests.xctest/Contents/MacOS/HanlinTorahToolsTests --package-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinTorahTools --cache-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm --scratch-path /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components --jobs 1 --skip-update --force-resolved-versions --skip-build --filter (?:(?:^|[/.])HanlinTorahToolsTests[/.]dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload(?:\\(|/|$)|(?:^|[/.])HanlinTorahToolsTests[/.]uncertainNativeEffectUsesOriginalDispatcherReplayProtection(?:\\(|/|$)|(?:^|[/.])HanlinTorahToolsTests[/.]successWithoutAnOriginalReceiptIsNotReportedAsCommitted(?:\\(|/|$)|(?:^|[/.])HanlinTorahToolsTests[/.]offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine(?:\\(|/|$)|(?:^|[/.])HanlinTorahToolsTests[/.]dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery(?:\\(|/|$)|(?:^|[/.])HanlinTorahToolsTests[/.]exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt(?:\\(|/|$)|(?:^|[/.])HanlinTorahToolsTests[/.]staleSourceEditionCannotEnterOriginalEditor(?:\\(|/|$)) --xunit-output /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/evidence/continuation-run04/HanlinTorahTools-tests-swift-testing.xml /Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components/out/Products/Debug/HanlinTorahToolsTests.xctest/Contents/MacOS/HanlinTorahToolsTests --testing-library swift-testing"
+          }
+        }
+      ]
+    }
+  ],
+  "xmlAddendumSHA256": "82f9c127584b705259bd5264853d29d1a35a57a68c8c181e663065b5d223c85d",
+  "sourceVerifiedCount": 737,
+  "sourceManifestSHA256": "71cd183f62c7735bba566816579e64b6c36eaaa906529f0aec1f5808951e7bb3",
+  "packageTrees": {
+    "Packages/HanlinAgentSDK": "9c67872ec1800dbc10ffa0e149dca3d4967e422f",
+    "Packages/HanlinPlatform": "2241c02a1bc69e01ae0e346d4e78f969e22922ab",
+    "Packages/HanlinExternalBridge": "314f8f96b0f1f8e2091b078c6b1747395b8518c5",
+    "Packages/HanlinTorahTools": "d26be9bcc951a2168bb0cf2f998706612e08c2f7"
+  },
+  "canonicalInputJoinSHA256": "4f57334bede188ffd2540b63f63dc885c96e841e378663661b4e65063b57c538",
+  "originalTrackedLocksUnchanged": {
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d"
+  },
+  "TorahResolvedSevenPins": [
+    {
+      "identity": "opentelemetry-swift-core",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/open-telemetry/opentelemetry-swift-core.git",
+      "state": {
+        "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+        "version": "2.6.0"
+      }
+    },
+    {
+      "identity": "swift-ai-sdk",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/davidpovarsky/swift-ai-sdk.git",
+      "state": {
+        "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+      }
+    },
+    {
+      "identity": "swift-argument-parser",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-argument-parser",
+      "state": {
+        "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version": "1.8.2"
+      }
+    },
+    {
+      "identity": "swift-atomics",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-atomics.git",
+      "state": {
+        "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+        "version": "1.3.1"
+      }
+    },
+    {
+      "identity": "swiftyjson",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/SwiftyJSON/SwiftyJSON.git",
+      "state": {
+        "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+        "version": "5.0.1"
+      }
+    },
+    {
+      "identity": "torahinspectorkit",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+      "state": {
+        "revision": "968893c1eb902b7a78e227cb6df9aa26980f96f2"
+      }
+    },
+    {
+      "identity": "zipfoundation",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/weichsel/ZIPFoundation.git",
+      "state": {
+        "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+        "version": "0.9.19"
+      }
+    }
+  ],
+  "TorahResolvedFileSHA256": "a656cb9d97ec89ea344bd3ed7ffc6651133cdf399cabe9c038e4af41e3c9027a",
+  "resource": {
+    "originalGlobalBaselineBytes": 1918910464,
+    "originalGlobalCapBytes": 5368709120,
+    "actualCumulativeGrowthBytes": 1934778368,
+    "availableBytesAfter": 16487124992
+  },
+  "preservedEarlierAttempts": [
+    "continuation-run01 original collector display-label error; actual SDK25/Platform4 PASS; additive audit",
+    "continuation-run02 unrestricted resolver ZIP drift; zero tests",
+    "torah7-stage01-failure.json zero-native missing owned cache-parent error"
+  ],
+  "reusedExcluded": "Original18/22 SDK reused evidence and separateSDK12/18 are excluded from this53/56 total; no originalMCP/P1/App/device/signing rerun or acceptance.",
+  "nativeTestsCurrentlyRunning": false
+}

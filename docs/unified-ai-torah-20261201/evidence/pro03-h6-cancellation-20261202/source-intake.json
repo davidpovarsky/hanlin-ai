@@ -1,0 +1,120 @@
+{
+  "schema": "hanlin-pro03-h6-cancellation-forward-intake-v1",
+  "agent": "/root/requirements",
+  "attribution": "SUBAGENT",
+  "host": "development-server",
+  "branch": "hanlin/unified-program-integration-20261202",
+  "base": "59e9236d192bb6a1b4dbcf0851edc00fae28cd35",
+  "composedSourceBeforeH6": "9e659e5d62454f35a2f296012ba4e80e4678c50d",
+  "donors": [
+    {
+      "commit": "0a24e2c13b9b54f8dd8db63e6a2221b352d6ed23",
+      "purpose": "Original reusable per-run cancellation, dispatcher drain contract and engine RunControl"
+    },
+    {
+      "commit": "38528941720d9b4f2da8dce7afbc788c2e554a0c",
+      "purpose": "Retain original producer and host worker ownership through normal EOF and Stop"
+    },
+    {
+      "commit": "d6b1fbc7429c437adaacdbab2eac69ff436b02cf",
+      "purpose": "Terminal invalidation joins retained Stop and its final canonical write"
+    },
+    {
+      "commit": "ec742a04cf7bef3db5687e65ec0328ef47e42c84",
+      "purpose": "Preserve late original receipt metadata under the original ordered CAS"
+    }
+  ],
+  "verification": {
+    "sourcePreservationChecks": {
+      "all3ExistingStreamSignaturesRetained": true,
+      "engineInitializerAndFieldsBeforeStreamPreserved": true,
+      "original403LineCancellationTailVerbatim": true,
+      "allExistingTestsAndAssertionsPreserved": true,
+      "currentScopedCatalogFunctionPreserved": true,
+      "currentOrderedCASFunctionPreserved": true,
+      "currentTaskBackedToolWritersRetained": true,
+      "optionalEngineAndIdleSelectionRetained": true,
+      "allProviderInheritedAbortSignalRetained": true,
+      "originalRunControlExact": true,
+      "protectedAPIManagerIdenticalToComposedSource": true
+    },
+    "newSourceDiffCheck": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "combinedH6DiffCheck": {
+      "exit": 2,
+      "stdout": "AI_HLY/Downstream/ChatCore/HanlinSystemPromptSections.swift:30: trailing whitespace.\n+            \nAI_HLY/Downstream/Compatibility/LocalLLMStreamingAdapter.swift:86: trailing whitespace.\n+        \nAI_HLY/Downstream/Compatibility/LocalLLMStreamingAdapter.swift:111: trailing whitespace.\n+        \n",
+      "stderr": ""
+    }
+  },
+  "sourceHashes": {
+    "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift": "ed088c1ebac22f5f980cdea7d7b1ab3e94c0fae06502e546cb2843d9d7d351aa",
+    "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift": "ab79ebc6b68df581a1ecf2c975d6ac5a4ad130732ce61fd00cbc1057bd0a8ef4",
+    "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift": "caf7beba523d9e462ef8b173b814308d22047cc666aa47a19e1e564162916124",
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift": "73774455b148e20ca8c3f08106261d5f195a9ae370e599291e9010bab91aca28",
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKRunControl.swift": "271bebe38767759adac2a49914b8aef4a85c01823232784797ee8055e26aea07",
+    "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift": "4fa5d3533023da65736c3bfdf3b29fb09b4c3832af088529d64adbf5ddb81608"
+  },
+  "originalCancellationTestTailSHA256": "c320055d1d69aaa43a499ae2cb10d87d8808bbe5973116e8203c0dad3ae86418",
+  "newOriginalMethods": [
+    {
+      "name": "stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates",
+      "declaredCases": 1
+    },
+    {
+      "name": "stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation",
+      "declaredCases": 1
+    },
+    {
+      "name": "stopWaitsForOriginalNativeWorkerAndKeepsAccountFence",
+      "declaredCases": 2
+    },
+    {
+      "name": "stopDoesNotConvertUncertainReceiptIntoPermissionToRetry",
+      "declaredCases": 1
+    },
+    {
+      "name": "stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun",
+      "declaredCases": 2
+    },
+    {
+      "name": "invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt",
+      "declaredCases": 1
+    }
+  ],
+  "newIntegrationMethods": [
+    {
+      "name": "hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection",
+      "declaredCases": 1
+    },
+    {
+      "name": "originalInjectedEngineInitializerRemainsANamedCallable",
+      "declaredCases": 1
+    }
+  ],
+  "runtimeValidation": {
+    "swiftCompilation": "NOT_RUN",
+    "nativeTests": "NOT_RUN",
+    "physicalDevice": "NOT_RUN",
+    "releaseAcceptance": "NOT_RUN"
+  },
+  "sourceOwnerCoordination": {
+    "canonicalOriginalTask": "1220542419128390",
+    "integrationTask": "1221075810967698",
+    "specificOriginalProducerTask": "NOT_INDEPENDENTLY_RESOLVED",
+    "canonicalIntakeAcknowledgement": "NOT_CLAIMED"
+  },
+  "notes": [
+    "Five production files and one existing test file only; original UI Stop refactor and unrelated artifacts are excluded.",
+    "Current Task-backed tool execution owners replace the donor's old counters only at the merge seam; exact run IDs scope the wait.",
+    "All three pre-existing Engine.stream callable signatures remain and delegate to one new overload with required runControl argument.",
+    "Current ordered CAS function and scoped-catalog function are byte-preserved.",
+    "Late drain receipts still obey current original output size admission; invalid or oversized receipts do not become successful reconciliation.",
+    "The new cancellation fence also covers the newer original host-only executeHostOperation path and cannot re-admit controls from a stopped run.",
+    "No update to Asana, native queue, package manifests, pins, APIManager, UI, signing, deployment or owner worktrees.",
+    "Prior native evidence on immutable9e659 is not transferred to this changed source. Native owner must select affected/new/unknown obligations.",
+    "Native hosts that return before their actual worker lease ends require their original HanlinHostCancellationDrainSource implementation; this source port is not proof of downstream native adoption."
+  ]
+}

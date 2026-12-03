@@ -1,0 +1,137 @@
+{
+  "files": [
+    {
+      "path": "ARCHIVE-FAILURE.json",
+      "bytes": 1333,
+      "sha256": "257ba5165dd57180418fd55feb16621f01d22566e3d69d4ac77a6043ef2e5e9a",
+      "mode": 420,
+      "mtime": 1796203486.7523859
+    },
+    {
+      "path": "CUSTODY-REFUSAL.json",
+      "bytes": 6840,
+      "sha256": "f421c948aa150defece4e911f6bc38daa181deaf598cb77c735730325e362611",
+      "mode": 420,
+      "mtime": 1796203486.752144
+    },
+    {
+      "path": "archive-attempt01/archive-input.json",
+      "bytes": 293,
+      "sha256": "245b10561068d04b4b6ceb4bcfc2ec9ea9a0cc9de0942c276a6e95ed65c9e503",
+      "mode": 420,
+      "mtime": 1796203305.70927
+    },
+    {
+      "path": "archive-attempt01/archive-members.json",
+      "bytes": 8801,
+      "sha256": "d35a4f2ae9c40ae15c0591fd2a343effd89afe17a25bbf12bc0f26b602f353eb",
+      "mode": 420,
+      "mtime": 1796203305.6652596
+    },
+    {
+      "path": "archive-attempt01/archive-put.stderr.log",
+      "bytes": 4818,
+      "sha256": "b2f37d8f44c9d70dfa30c066389fcd697f9aafe962534a6f0d6f3e93e5de0414",
+      "mode": 420,
+      "mtime": 1796203323.1757398
+    },
+    {
+      "path": "archive-attempt01/archive-put.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "mtime": 1796203323.1752317
+    },
+    {
+      "path": "archive-attempt01/archive-runner.py",
+      "bytes": 3983,
+      "sha256": "9ca0414ca389df5bd5e8b4008ad940fb3c0979441b018f9ac2bd968a0f243466",
+      "mode": 420,
+      "mtime": 1796203305.7094278
+    },
+    {
+      "path": "archive-attempt01/archive-status.json",
+      "bytes": 437,
+      "sha256": "31bd175d0f4e841dc2a0d4fa7179ddb488c07c94c4af05f4109bbf7997f93d3d",
+      "mode": 420,
+      "mtime": 1796203323.1819475
+    },
+    {
+      "path": "archive-attempt01/failure.log",
+      "bytes": 845,
+      "sha256": "af04bf759768d9be967a20fd667d83918ba372b2a35ef4f77dadb29e5c0e575a",
+      "mode": 420,
+      "mtime": 1796203323.1816385
+    },
+    {
+      "path": "archive-attempt01/helper-status.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "mtime": 1796203308.936428
+    },
+    {
+      "path": "archive-attempt01/helper-status.stdout.log",
+      "bytes": 228,
+      "sha256": "8cb9c0ee2cd9892dce33d18e005cc4386897d5618d28e36653fc2b11fe1a91ce",
+      "mode": 420,
+      "mtime": 1796203308.9361236
+    },
+    {
+      "path": "archive-attempt01/runner.stdout.log",
+      "bytes": 373,
+      "sha256": "3c1abd9f28a5484d78cffc1e4df086add2dcc0fea60ffb522e1909f8895ef104",
+      "mode": 420,
+      "mtime": 1796203323.1820576
+    },
+    {
+      "path": "archive-attempt01/transfer.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "mtime": 1796203307.8027594
+    },
+    {
+      "path": "archive-attempt01/transfer.stdout.log",
+      "bytes": 315,
+      "sha256": "3b52cd91507f393d7a4c751395498840bc54a3dd5eafabdbf110f21a990fc575",
+      "mode": 420,
+      "mtime": 1796203307.8025637
+    },
+    {
+      "path": "df.txt",
+      "bytes": 188,
+      "sha256": "651547f02202f063810d4cb98c74f2c380a9c0ce0306bc0351cae2ed1fa26f05",
+      "mode": 420,
+      "mtime": 1796203486.5092123
+    },
+    {
+      "path": "queue/0-ROOT-CUSTODY-ADMISSION.json",
+      "bytes": 4856,
+      "sha256": "750d941f96f3ad322eb29990cee953b3fe4cf96363e9e46f7d86611b9d684094",
+      "mode": 420,
+      "mtime": 1796203486.493741
+    },
+    {
+      "path": "queue/1-EXECUTION-ADMISSION.json",
+      "bytes": 8994,
+      "sha256": "b9b7d13c23fcb1639e84a4a81a15fce3dff4aec302b5c865c4aa0c80b0e22832",
+      "mode": 420,
+      "mtime": 1796203486.494283
+    },
+    {
+      "path": "queue/2-BUILD-QUEUE.md",
+      "bytes": 83063,
+      "sha256": "4515890bf7d0e852fbdd35b07afb1efc1116108e077841b7ad80254d42ebb91b",
+      "mode": 420,
+      "mtime": 1796203486.494993
+    },
+    {
+      "path": "queue/3-OTZ-PRO-03-STATUS.json",
+      "bytes": 103513,
+      "sha256": "51cf50b5f0d8cdd62a12a92e38eac73b1aef39bb17e43ed69da799e5a235ad39",
+      "mode": 420,
+      "mtime": 1796203486.4967928
+    }
+  ]
+}

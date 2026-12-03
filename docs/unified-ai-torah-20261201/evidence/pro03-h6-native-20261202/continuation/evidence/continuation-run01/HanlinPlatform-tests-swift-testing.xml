@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.2959e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.8583e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.4833e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="8.7875e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.7417e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.15e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.3041e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="8.6333e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.5292e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.8375e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.9416e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="6.7875e-05"/>
+    <testsuite name="TestResults" errors="0" tests="4" failures="0" skipped="0" time="0.0693205">
+        <testcase classname="HanlinChatCoreTests.HanlinCatalogReloadCancellationTests" name="cancellationDuringFinalCatalogLookupStopsBeforeAnotherProviderStep()" time="0.01132425"/>
+        <testcase classname="HanlinChatCoreTests.HanlinTransientToolCatalogTests" name="restoredCatalogContinuesTheOriginalEmptyToolResult()" time="0.01204775"/>
+        <testcase classname="HanlinChatCoreTests.HanlinAISDKAgentEngineTests" name="cancellationWhileProviderApprovalIsPendingHasNoEffect()" time="0.011654125"/>
+        <testcase classname="HanlinChatCoreTests.HanlinAISDKAgentEngineTests" name="cancellationAfterFortyStopsTheActualTool()" time="0.068858375"/>
+    </testsuite>
+</testsuites>

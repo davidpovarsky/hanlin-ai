@@ -1,0 +1,18 @@
+{
+  "status": "BLOCKED",
+  "sourceSHA": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+  "authoritySHA256": null,
+  "startedAt": "2026-12-02T09:21:47.864367+00:00",
+  "phases": [
+    {
+      "name": "helper-status",
+      "exitCode": 0
+    },
+    {
+      "name": "archive-put",
+      "exitCode": 2
+    }
+  ],
+  "error": "RuntimeError: archive-put returned 2; exact owned logs retained",
+  "finishedAt": "2026-12-02T09:22:03.181716+00:00"
+}

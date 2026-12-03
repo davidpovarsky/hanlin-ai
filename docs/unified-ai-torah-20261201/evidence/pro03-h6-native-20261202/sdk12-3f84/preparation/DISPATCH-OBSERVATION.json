@@ -1,0 +1,42 @@
+{
+  "observedAt": "2026-12-02T06:22:15.939003+00:00",
+  "state": "RUNNING",
+  "sourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "activePhase": "SDK12-discovery",
+  "phases": [
+    {
+      "label": "SDK12-discovery",
+      "pid": 75900,
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/source/Packages/HanlinAgentSDK",
+        "--cache-path",
+        "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm",
+        "--scratch-path",
+        "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/components",
+        "--jobs",
+        "1",
+        "--skip-update",
+        "--force-resolved-versions",
+        "list"
+      ],
+      "startedAt": "2026-12-02T06:21:33.177043+00:00"
+    }
+  ],
+  "admissions": [
+    {
+      "at": "2026-12-02T06:21:32.993932+00:00",
+      "availableBytes": 22060642304,
+      "ownIncrementalBytes": 2147483648,
+      "ownPhaseMarginBytes": 3221225472,
+      "conditionalPerformanceGrowthBytes": 6442450944,
+      "sharedOSMarginBytes": 5368709120,
+      "managedPeerBytes": 0,
+      "conditionalReservationJoinedToObservedPerformance": [],
+      "peers": [],
+      "observedNativeProcesses": []
+    }
+  ]
+}

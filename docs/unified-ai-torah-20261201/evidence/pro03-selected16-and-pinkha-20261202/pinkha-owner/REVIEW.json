@@ -1,0 +1,549 @@
+{
+  "schema": "pro03.pinkha-external-window-independent-source-review/1",
+  "reviewer": "/root/gateway",
+  "verdict": "CLEAR_FOR_BOUNDED_FROZEN_SOURCE_INTEGRATION",
+  "newConcreteBlockers": [],
+  "scope": "Full17-path aaade3aa->b145d903 contribution and its4-path892e649d successor, through actual app/root/editor/account callers. Source-only; no configured deployment, native or release acceptance.",
+  "sourceProof": {
+    "base": "aaade3aa0c28d722c91f4bd89739448de610c204",
+    "baseTree": "6944003f5e71a5e2cf0b592bef2629e553133366",
+    "firstFreeze": "b145d90342feb56b909cb206d506372c87aa8e3e",
+    "firstTree": "466a8867944900d631b3d155c01b68d28c871892",
+    "source": "892e649d58639caae11ca2bb43bb82bcd5732a09",
+    "tree": "4fef83778f824180af98f24548388b0ae98e4213",
+    "repository": "/mnt/development/projects/worktrees/pinkha-pro02-external-owner-20261202",
+    "readsAsOwner": "ubuntu",
+    "sourceFiles": [
+      {
+        "status": "M",
+        "path": "Anytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift",
+        "gitBlob": "38962883898f85e155bafd43a62b726ac4af904d",
+        "bytes": 2241,
+        "sha256": "bb27cf0384020b44e08b1358a8762107adb5c117474e00ca24cdd6770c279d0c"
+      },
+      {
+        "status": "A",
+        "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+        "gitBlob": "9aa85aab4b343abd27562593f93484272fe19545",
+        "bytes": 8640,
+        "sha256": "6cb77d503a381a8188657d481320f89f5673f1dc083c738a307f85046f3aacbe"
+      },
+      {
+        "status": "A",
+        "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+        "gitBlob": "6613a89ad352053d832e63835e774b771be33a73",
+        "bytes": 22133,
+        "sha256": "790b46a97e48c4d2ef0fed5832d1d4393c5cfd083564794bbefd9e475749c9ea"
+      },
+      {
+        "status": "A",
+        "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift",
+        "gitBlob": "208138d28b0316a944fc67a3d1e25cd4afe1a0d3",
+        "bytes": 4553,
+        "sha256": "d9205d77c63f17738a5324e5f1d833adc200cca88274a058fd83491af5e8f806"
+      },
+      {
+        "status": "M",
+        "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+        "gitBlob": "3bcdab805ed5da3219554ad126b73d308505795c",
+        "bytes": 1595,
+        "sha256": "c083a19f8f3dcc90a3af88e1acd37da056f16a7125d5d1a3978edd2a2226dbaf"
+      },
+      {
+        "status": "M",
+        "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+        "gitBlob": "e5346f8d3637ff93981ccb6397f25b4ea0d2236c",
+        "bytes": 30227,
+        "sha256": "9274b8f08f687d88a20cdfc068b52f5251350d9827e4a92c51e399f26d890d85"
+      },
+      {
+        "status": "M",
+        "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+        "gitBlob": "500e7748a135859c44372037e22c4043a0860480",
+        "bytes": 3496,
+        "sha256": "0aa07ef8a4e49f1195e53b16942d861d1dbd509a4a1911cc471c264e065a14fd"
+      },
+      {
+        "status": "M",
+        "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+        "gitBlob": "5a131df466cd4b4a1910ebad2087bf769fa2983b",
+        "bytes": 17267,
+        "sha256": "5ab1af8307f26c3641171d8b9191ee2c5d1a2fa0f1a0221b360059be8024d8d1"
+      },
+      {
+        "status": "M",
+        "path": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+        "gitBlob": "368dc334a6ba5db110135117120d76b2bc93abfa",
+        "bytes": 17262,
+        "sha256": "9494e64446ddb5c68937080c5aa39473d2f63e7095149a1f46c2bcb5bab0836f"
+      },
+      {
+        "status": "M",
+        "path": "Anytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+        "gitBlob": "20fcdcac6496867ee5259d488e9932673ebff78c",
+        "bytes": 3075,
+        "sha256": "b1d62307391524669ce101f16bd37f7e9905203a899667a0945f10fd76607306"
+      },
+      {
+        "status": "M",
+        "path": "Anytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+        "gitBlob": "0ea39dd1647e7e844eede48f7cc6783ab1f86880",
+        "bytes": 12630,
+        "sha256": "ec1226cd273dd751de37e897e5eb2b158f85919d3f60a4df912bd13088a55c1f"
+      },
+      {
+        "status": "A",
+        "path": "Modules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md",
+        "gitBlob": "d3bb5dae60d49066c4fdcedfd69487a6b22d7a6b",
+        "bytes": 9606,
+        "sha256": "907fc411d9c328b9b20450b95f45e2a9623985834a616df1686536a733b6fc6b"
+      },
+      {
+        "status": "M",
+        "path": "Modules/PinkhaAnyHanlin/Package.swift",
+        "gitBlob": "f730af781f3af5117fd1902fabc6b597d8a15c10",
+        "bytes": 6357,
+        "sha256": "349bfd7e41f47e4ea7e92a646c36bbd545e1151e96932880b3aefecc9836a76b"
+      },
+      {
+        "status": "M",
+        "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+        "gitBlob": "f2edd9df6d93554d04fc350be5b586b184b03492",
+        "bytes": 13690,
+        "sha256": "28c78d1ab600efd79f3eafd60cfbf4ebaed8c2ff462247d29a688ae85a4c1b00"
+      },
+      {
+        "status": "A",
+        "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift",
+        "gitBlob": "113a472ae90e4af2a8bd1aa1faa7c4e31011d1b0",
+        "bytes": 5100,
+        "sha256": "acaf56d6eab13641a76f7c1ec0560086dc37080084bef1ecd6dd9291bb51970f"
+      },
+      {
+        "status": "A",
+        "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift",
+        "gitBlob": "467ec01f9700f15b215928440c401b21772f1441",
+        "bytes": 13108,
+        "sha256": "456204fe617791e585e73fa5f781f7cae82358b48843f5eb4a565633280c9d0e"
+      },
+      {
+        "status": "A",
+        "path": "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift",
+        "gitBlob": "043edfb7f0b1f3d7e89d71cabeb35338f13bd81c",
+        "bytes": 25034,
+        "sha256": "290da5208f7c3cb053bcdcc3267d9e0cecb3be27541146b8ca2c42f8cf071576"
+      }
+    ],
+    "unchangedSupportingFiles": [
+      {
+        "unchangedFromBaseline": true,
+        "path": "Anytype/Sources/ApplicationLayer/AppScene.swift",
+        "gitBlob": "28eba6cf4bd4102239fade6e5d5f6105faaa3817",
+        "bytes": 798,
+        "sha256": "7fd3b1cd8239fbed48453229eb99bf134988bb26d25ea8fe3a379edf4efd10a0"
+      },
+      {
+        "unchangedFromBaseline": true,
+        "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinAuthService.swift",
+        "gitBlob": "d5303686524e0e456affb3b0d93064f2e2195f7d",
+        "bytes": 17583,
+        "sha256": "440949c8ef363a9234f2a24057319bff67534dbd1cd72f16e1e00cd9891e9791"
+      },
+      {
+        "unchangedFromBaseline": true,
+        "path": "Anytype/Sources/Pinkha/Bootstrap/PinkhaEngineSceneView.swift",
+        "gitBlob": "31be704106c46c74dce3f50eb532ceb4739c9235",
+        "bytes": 40808,
+        "sha256": "d0404dace85948e5f51f82a415b699ed544a35f7b47367cc4dc5e5bb06561775"
+      },
+      {
+        "unchangedFromBaseline": true,
+        "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostRouter.swift",
+        "gitBlob": "7e567faa3b6bfd2af5c0c186eed1a3a77e3d0eb8",
+        "bytes": 33418,
+        "sha256": "a67815399c204c273373d924b954f3e9c62698aeb02a2e22e05f239e600e75bc"
+      },
+      {
+        "unchangedFromBaseline": true,
+        "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostAdapter.swift",
+        "gitBlob": "5dde77071c05195d8e9af2bd2e4aaa432e1532a3",
+        "bytes": 17946,
+        "sha256": "7c2322070f28d6ddaf4ebf86ca02d42e61cba746e23dc5143dd44d5d06bf6488"
+      },
+      {
+        "unchangedFromBaseline": true,
+        "path": "Anytype.xcodeproj/project.pbxproj",
+        "gitBlob": "9f9602b364d5afe0c4dd216f4592e6b832ae937f",
+        "bytes": 166304,
+        "sha256": "961e8f4d5a0250705f3e5c890bcba7d110eaac40b06129fecac3c7273fafcbdc"
+      },
+      {
+        "unchangedFromBaseline": true,
+        "path": "Tools/Hanlin/application-source.json",
+        "gitBlob": "b36916fe01c82557ecc58aa928cd587d4164c93c",
+        "bytes": 4691,
+        "sha256": "8dfe821cb245c7c088f7e3e61031a2fb200f0275085506e4d9947aa2250a907f"
+      },
+      {
+        "unchangedFromBaseline": true,
+        "path": "Tools/Hanlin/application_source.py",
+        "gitBlob": "6ee696cad110e9d867dc0a02420927bb2642575c",
+        "bytes": 16701,
+        "sha256": "21c4f2ac6f247d5756058d12b40282cdf05e92adb32cdbf5330514a9e2e3aa71"
+      },
+      {
+        "unchangedFromBaseline": true,
+        "path": "Tools/Hanlin/source.json",
+        "gitBlob": "f04f6b2840c3c8ad14a12f64daa62f6539dc3c05",
+        "bytes": 376,
+        "sha256": "f15ee2c5f36f23ebf310261e7df8a6f45ba8ef4cbd689ee0b131d696ae34a9b0"
+      }
+    ],
+    "combinedDiff": {
+      "bytes": 130159,
+      "sha256": "876fd71a62f6cb70c2983df9159bbe15919b637157838837569260a1c624a308"
+    },
+    "firstDiff": {
+      "bytes": 115910,
+      "sha256": "3ce49ebbd7076cd33efac1fe54a9f5f365f413a1a2aafff6f5acbbf303dbfe2a"
+    },
+    "successorDiff": {
+      "bytes": 29280,
+      "sha256": "318574ed82578711469a8fa4d2924c8c752867228d3c3cd33c63d5b7fe1065bc"
+    },
+    "numstat": "14\t1\tAnytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift\n173\t0\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift\n422\t0\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift\n117\t0\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift\n4\t2\tAnytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift\n27\t5\tAnytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift\n16\t3\tAnytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift\n37\t5\tAnytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift\n43\t2\tAnytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift\n2\t0\tAnytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift\n11\t17\tAnytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift\n49\t0\tModules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md\n4\t0\tModules/PinkhaAnyHanlin/Package.swift\n128\t3\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift\n124\t0\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift\n280\t0\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift\n511\t0\tModules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift\n",
+    "successorNumstat": "117\t18\tAnytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift\n8\t6\tModules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md\n37\t0\tModules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift\n77\t0\tModules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaHanlinExternalOwnershipTests.swift\n",
+    "unchangedSDKContract": {
+      "applicationRevision": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+      "applicationProductCount": 13,
+      "historicalRevision": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "qualification": "Root coherent two-file contract is a separate owner draft; this17-path contribution does not activate or alter either SDK profile."
+    },
+    "consumerProducts": [
+      "HanlinAgentActivityCore",
+      "HanlinAgentActivityUI",
+      "HanlinAgentCore",
+      "HanlinApplication",
+      "HanlinChatCore",
+      "HanlinChatUI",
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinHostContracts",
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinPersistenceAdapters",
+      "HanlinPlatformContracts",
+      "HanlinPresentationKit",
+      "HanlinScriptUI",
+      "HanlinTorahTools"
+    ],
+    "TorahInspectorKitPin": "968893c1eb902b7a78e227cb6df9aa26980f96f2",
+    "testMethods": [
+      "testConfigurationRemovalRevokesWindowsSynchronouslyWithoutSelfJoin",
+      "testConfigurationFailureSurvivesRemovedWindowAndBlocksAccountReopen",
+      "testAccountCloseJoinsFactoryReturnedAfterHomeRemoval",
+      "testFailedWindowDrainBlocksAccountReopenAndNewConfiguration",
+      "testLatestConfigurationWaitsForOriginalDrainAndRejectsObsoleteCompletion",
+      "testTemporaryDisappearanceSuspendsButFinalWindowDisposalIsTerminal",
+      "testIndependentWindowsKeepDistinctClientsUntilOriginalAccountClose",
+      "testReconnectCreatesFreshOriginalRouterSessionAndRejectsOldSession",
+      "testFailedOriginalNativeSessionDrainPreventsSuccessorFactory",
+      "testLateNativeFactoryIsRevokedAndJoinedBeforeWindowRetirement",
+      "testOriginalPresentationDrainFailureRemainsWithoutPublishedSession"
+    ]
+  },
+  "originalSDKReadContext": {
+    "commit": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+    "tree": "9d9b3bc1cde493b20d1c629c6896090c493a4325",
+    "files": [
+      {
+        "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge/HanlinBridgeHTTPTransport.swift",
+        "bytes": 5016,
+        "sha256": "eec5dbd465ef85b165b5ec64406d190880d73deae1fd0517ebb168b11241a9d6"
+      },
+      {
+        "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge/HanlinBridgeOAuthClient.swift",
+        "bytes": 10041,
+        "sha256": "2ebbe857d21408a993aa3107d6fae29d7158846c4fa80afac593855e92c4e9eb"
+      },
+      {
+        "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI/HanlinBridgeHostChrome.swift",
+        "bytes": 4628,
+        "sha256": "e18f5ee4fe5774b5a5452ba3f17490c9fcf1a6d5604f98eba7050cdc61f4e684"
+      },
+      {
+        "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI/HanlinBridgeHostScene.swift",
+        "bytes": 19926,
+        "sha256": "5d0127a3b1a3e5d1e78d920f9c45a725d3d0508e6d17ea29d496d2bf81e53c85"
+      }
+    ],
+    "qualification": "Read-only original bridge compatibility context. Pinkha's tracked historical application contract remains unchanged in this contribution; root's coherent16-product contract intake is separate."
+  },
+  "findings": [
+    {
+      "topic": "Actual receiving-window caller",
+      "paths": [
+        "Anytype/Sources/ApplicationLayer/AppScene.swift",
+        "Anytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift",
+        "Anytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+        "Anytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift"
+      ],
+      "analysis": "AppScene's WindowGroup constructs the original ApplicationCoordinator. The new @State window owner is above its replaceable Home, passes to SpaceHub and reaches the actual editor callback through environment. A UIViewControllerRepresentable anchor supplies its actual UIWindow; no global key-window or editor resolver grants authority. Original P3 Chrome drives visibility and original settings/strip."
+    },
+    {
+      "topic": "Window/Home lifetime and stale work",
+      "paths": [
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSceneOwner.swift"
+      ],
+      "analysis": "Home/source/config changes revoke the current original route. Mount waits the original scene's retained checked retirement, checks cancellation/exact key/epoch, registers the account lifetime before publishing factory actions, and rejects obsolete completion. Temporary disappearance suspends; root dismantling and matching scene-disconnect dispose. A failed original retirement remains retained through subsequent mount attempts. Independent WindowGroup owners retain distinct scenes/clients; no new shared execution lock is added."
+    },
+    {
+      "topic": "Fresh native session and original read authority",
+      "paths": [
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+        "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift"
+      ],
+      "analysis": "The source witness is captured before waiting. The original editor owner supplies its attachment and conversation ID. After checked previous presentation drain, makeForExternalRead constructs a fresh NativeAccess/HostAdapter/HostRouter with write/save nil. New native UUID session/context and fresh native read consent are required for every activation. Actual account membership, Space, object, selection and source revision remain validated before and after async reads."
+    },
+    {
+      "topic": "Original dispatcher and receipt ownership",
+      "paths": [
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostRouter.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostAdapter.swift"
+      ],
+      "analysis": "The forwarding owner binds the same P3-owned original dispatcher and preserves full original Session equality. Reconnection first joins native and dispatcher run drains. Late factory results are owned, revoked and joined; failed drains remain in the retained map. Invocation metadata routes cancellation to the exact original native owner; it does not authorize replay. Original router/adapter remain byte-identical and retain schema/idempotency/read-receipt checks. External aliases are read-only; navigation/Return and write/save are not exposed."
+    },
+    {
+      "topic": "Actual configuration replacement/removal",
+      "paths": [
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift"
+      ],
+      "analysis": "892 clears the live configuration and invalidates pending publication synchronously. It retains retirement before callbacks, revokes registered windows synchronously, excludes the configuration owner from its window join, and joins actual window/P3 work before original credential revocation. AccountOwner retains checked tasks and failed-account tombstones. A successor publishes only after predecessor success, exact epoch/pending object checks, and renewed authenticated-account witness. Accepted generations cannot be reused; canceling publication does not cancel retained cleanup."
+    },
+    {
+      "topic": "Actual native account and engine close",
+      "paths": [
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinAuthService.swift",
+        "Anytype/Sources/Pinkha/Bootstrap/PinkhaEngineSceneView.swift",
+        "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift"
+      ],
+      "analysis": "Unchanged AuthService calls the original AccountOwner before actual native account replacement/logout. Unchanged engine switch joins deactivateEngine before changing engine UI. The extended original AccountOwner snapshots external lifetimes strongly, revokes all before its first suspension, and joins pending factories/native work. Failed external drain blocks account or engine reopen; configuration lifetime remains covered even with no visible Home."
+    },
+    {
+      "topic": "Local native presentation exclusion",
+      "paths": [
+        "Anytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift"
+      ],
+      "analysis": "Existing local presentation construction rejects an external exclusion on that actual editor. External acquisition refuses current/preparing/awaiting-dismissal local owners and joins their retained original drains. The exclusion grants no document permission and is released only after checked native+dispatcher handoff. Real UIKit dismissal/presentation timing remains a native gate."
+    },
+    {
+      "topic": "OAuth and genuine principal boundary",
+      "paths": [
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift"
+      ],
+      "analysis": "Configuration receives one original process-owned OAuth actor rather than constructing one per window. Exact resource equality is gatewayURL.appendingPathComponent(\"mcp\"); the original transport enforces HTTPS origin with no path/query/credentials. Original OAuth initializer binds tokenStore.account to expectedSubject and verifies issuer/subject/resource through the trusted verifier. NativeAccountID is checked against original native account/user and the supplied authenticated mapping witness, not converted into issuer subject. Actual receiving UIWindow is passed to authorization and checked again afterward. No automatic login or inferred issuer/client/subject is introduced."
+    },
+    {
+      "topic": "Original OAuth revocation qualification",
+      "paths": [
+        "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+        "Modules/PinkhaAnyHanlin/EXTERNAL_WINDOW_OWNERSHIP.md"
+      ],
+      "analysis": "The source correctly retains original revoke/Keychain tombstone errors and does not claim that revoke joins its canceled refresh worker. Trusted producer must maintain one original OAuth/Keychain slot across windows; typed injection alone cannot prove process-wide upstream ownership."
+    },
+    {
+      "topic": "Source membership and product boundary",
+      "paths": [
+        "Anytype.xcodeproj/project.pbxproj",
+        "Modules/PinkhaAnyHanlin/Package.swift"
+      ],
+      "analysis": "The original app Sources group is a PBXFileSystemSynchronizedRootGroup. Package additions are only original Bridge/UI product dependencies on the same canonical HanlinSDK for iOS UI/tests. The actual consumer now references16 unique HanlinSDK products, matching root's separately reviewed coherent contract; no second SDK package identity is introduced."
+    }
+  ],
+  "testQualification": {
+    "methodCount": 11,
+    "declaredCases": 11,
+    "framework": "XCTest",
+    "sourceConditional": "canImport(UIKit)",
+    "methods": [
+      "testConfigurationRemovalRevokesWindowsSynchronouslyWithoutSelfJoin",
+      "testConfigurationFailureSurvivesRemovedWindowAndBlocksAccountReopen",
+      "testAccountCloseJoinsFactoryReturnedAfterHomeRemoval",
+      "testFailedWindowDrainBlocksAccountReopenAndNewConfiguration",
+      "testLatestConfigurationWaitsForOriginalDrainAndRejectsObsoleteCompletion",
+      "testTemporaryDisappearanceSuspendsButFinalWindowDisposalIsTerminal",
+      "testIndependentWindowsKeepDistinctClientsUntilOriginalAccountClose",
+      "testReconnectCreatesFreshOriginalRouterSessionAndRejectsOldSession",
+      "testFailedOriginalNativeSessionDrainPreventsSuccessorFactory",
+      "testLateNativeFactoryIsRevokedAndJoinedBeforeWindowRetirement",
+      "testOriginalPresentationDrainFailureRemainsWithoutPublishedSession"
+    ],
+    "authorNativeState": "NOT_RUN in frozen guide",
+    "reviewerNativeRuns": 0,
+    "receiptAcceptedByReviewer": false,
+    "coverage": "Actual AccountOwner, ExternalSceneOwner, original P3 scene/client and original HostRouter with deterministic held/failing task boundaries. Includes9 first-freeze methods and2 successor account-registry configuration retirement methods.",
+    "limits": "No test instantiates the app configuration owner/OAuth producer or actual UIKit editor/window root. No trusted token verification, real native consent, live corpus/gateway, shared renderer, atomic write or full-app acceptance is established."
+  },
+  "knownOpenGates": [
+    {
+      "gate": "Trusted production configuration producer",
+      "state": "ABSENT_FROM_FROZEN_SOURCE",
+      "detail": "Git caller inspection finds no production installAuthenticated callsite. The typed injection is wired into actual roots but remains unconfigured until the original authenticated owner supplies real issuer/client/resource/redirect/account mapping, process-owned OAuth/Keychain slot, verifier and receiving-window system authorization implementation."
+    },
+    {
+      "gate": "Coherent original SDK materialization",
+      "state": "SEPARATE_ROOT_INTAKE",
+      "detail": "This17-path contribution leaves Tools/Hanlin/application-source.json and application_source.py unchanged at the historical9e355 application pin/13 products. Root's reviewed coherent16-product contract and exact public revision must be integrated separately; the historical four-package profile is not a substitute. The selected16 graph result was separately reported closed by native_readiness; this review does not re-run or independently recertify it."
+    },
+    {
+      "gate": "Actual native qualification",
+      "state": "NO_NATIVE_RECEIPT_ACCEPTED_BY_THIS_REVIEW",
+      "detail": "11 methods are source-reviewed only. Original full app build and actual UIKit/OAuth/account/Space/window behavior remain native-owner gates; no previous router/UIKit/component cohort is recounted or inherited."
+    },
+    {
+      "gate": "Shared renderer and atomic quote",
+      "state": "SEPARATE_ORIGINAL_OWNER_HANDOFFS",
+      "detail": "P1 canonical persistent renderer/principal and G3 original atomic source-quote transaction are not implemented or qualified by this external-read contribution. No external write catalog is exposed."
+    }
+  ],
+  "asanaReferences": {
+    "peerReviewRequest": {
+      "task": "1221075810967698",
+      "story": "1221084591674128",
+      "createdAtUTC": "2026-12-02T07:46:47Z"
+    },
+    "typedConfigurationDecision": {
+      "task": "1221075583825090",
+      "story": "1221084205338399",
+      "createdAtUTC": "2026-12-02T07:38:45Z"
+    }
+  },
+  "operations": {
+    "sourceEdits": 0,
+    "nativeJobs": 0,
+    "builds": 0,
+    "tests": 0,
+    "SDKPinEdits": 0,
+    "materializerCalls": 0,
+    "AsanaWrites": 0,
+    "commits": 0,
+    "pushes": 0
+  },
+  "sourceLineAnchors": [
+    {
+      "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+      "sections": {
+        "mount": [
+          148,
+          194
+        ],
+        "dispose": [
+          205,
+          223
+        ],
+        "currentNativeWindow": [
+          225,
+          245
+        ],
+        "actualFactory": [
+          247,
+          275
+        ],
+        "receivingWindowAuthorization": [
+          277,
+          286
+        ],
+        "freshOriginalSource": [
+          288,
+          342
+        ],
+        "actualSourceValidation": [
+          344,
+          370
+        ]
+      }
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+      "sections": {
+        "typedPrincipalAndResource": [
+          22,
+          43
+        ],
+        "checkedInstallation": [
+          69,
+          99
+        ],
+        "synchronousRemovalAndRetirement": [
+          114,
+          166
+        ]
+      }
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+      "sections": {
+        "registrationAndRetirement": [
+          100,
+          173
+        ],
+        "actualEngineClose": [
+          199,
+          219
+        ],
+        "actualAccountClose": [
+          231,
+          257
+        ]
+      }
+    },
+    {
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinExternalSessionOwner.swift",
+      "sections": {
+        "freshActivation": [
+          81,
+          159
+        ],
+        "pendingFactoryRetirement": [
+          169,
+          181
+        ],
+        "originalNativeAndSDKJoin": [
+          243,
+          277
+        ]
+      }
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+      "sections": {
+        "freshSession": [
+          48,
+          88
+        ],
+        "realReadConsent": [
+          106,
+          125
+        ],
+        "nativeReadValidation": [
+          210,
+          277
+        ]
+      }
+    }
+  ],
+  "sealedAtUTC": "2026-12-02T08:23:39.630819+00:00",
+  "evidencePaths": [
+    "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/pinkha-892e649d/REVIEW.json",
+    "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/pinkha-892e649d/README.md"
+  ]
+}

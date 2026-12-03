@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python3",
+    "Scripts/CI/test_hanlin_application_source.py"
+  ],
+  "cwd": "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202",
+  "started": "2026-12-02T09:15:59.340841+00:00",
+  "source": {
+    "Scripts/CI/prepare-hanlin-sdk.py": "fc445d744f3b085fd87c5c998bed2440c6f5b8f02947a8d00508e98016dd79b2",
+    "Scripts/CI/hanlin_application_source.py": "e3bed35107b1f5933aad2dc42fab7cef543bcf75a6eab5861558b29bfa47aae1",
+    "Scripts/CI/hanlin-application-source.inputs.json": "fcf16dd6ae5d58c224ee9040a7e000acce9cd88b7448ef2da2b14fcad9c2774d",
+    "Scripts/CI/test_hanlin_application_source.py": "e0ed9b28b5cac05aa2f87e6e8b74244f96f42062caf3da3c056ccf12d0427f34"
+  },
+  "executionScope": "Google Python/Git fixture controls only; original external installer boundary mocked, no Swift/native/materialization"
+}

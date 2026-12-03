@@ -1,0 +1,62 @@
+{
+  "atUTC": "2026-12-02T07:17:22.449758+00:00",
+  "correction": "The requested SDK12-tests.xml path is absent. Original SwiftPM emitted SDK12-tests-swift-testing.xml during the actual runtime. Earlier blanket XML-absence wording is superseded; the original requested-path flag remains literal.",
+  "expandedCases": {
+    "basis": "Original raw Swift Testing method/parameter-case lines and exact frozen selection; XML has twelve method records.",
+    "count": 18
+  },
+  "nativeCommandRequestedXUnitLines": [
+    "runtime=run(\"SDK12-tests\",[\"swift\",\"test\",*common,\"--skip-build\",\"--filter\",regex,\"--xunit-output\",str(xml)],120)",
+    "out[\"xunit\"]={\"exists\":xml.exists()}",
+    "out[\"xunit\"].update(sha256=sha(xml),testcaseCount=len(cases),failures=len(list(doc.iter(\"failure\"))),errors=len(list(doc.iter(\"error\"))),skipped=len(list(doc.iter(\"skipped\"))))",
+    "assert not out[\"xunit\"][\"failures\"] and not out[\"xunit\"][\"errors\"] and not out[\"xunit\"][\"skipped\"]",
+    "print(json.dumps({\"state\":out[\"state\"],\"sourceSHA\":M[\"sourceSHA\"],\"error\":out.get(\"error\"),\"actualNamedPassCount\":len(out.get(\"rawNamedPasses\",[])),\"xunit\":out.get(\"xunit\")}),flush=True)"
+  ],
+  "nativeRuntime": {
+    "elapsedSeconds": 3.123,
+    "exitCode": 0,
+    "finishedAt": "2026-12-02T06:24:30.581978+00:00",
+    "label": "SDK12-tests",
+    "startedAt": "2026-12-02T06:24:27.458813+00:00"
+  },
+  "originalNativeXML": {
+    "archiveMember": "evidence/run02/SDK12-tests-swift-testing.xml",
+    "archivedDuringActualRuntime": true,
+    "bytes": 2507,
+    "errors": 0,
+    "failed": 0,
+    "methodRecords": 12,
+    "methods": [
+      "cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns",
+      "cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay",
+      "completingARunCancelsItsDeadlineBeforeTheNextRun",
+      "deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays",
+      "deadlineIncludesPreparationWithoutInventingItsCompletion",
+      "modelSelectionRefusesAnOriginalProducerUntilItHasDrained",
+      "originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt",
+      "primaryDeadlineCancelsTheProviderAndRejectsItsLateTool",
+      "retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord",
+      "retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite",
+      "stoppingAfterTerminalObservationKeepsOneCompletionAndOriginalWriter",
+      "uncooperativeProviderKeepsNoAuthorityAfterDeadline"
+    ],
+    "originalArchiveMtimeUTC": "2026-12-02T06:24:30.170011+00:00",
+    "path": "/mnt/development/projects/evidence/hanlin-pro03-h6-native-20261202/sdk-repair-3f84bb30383b/terminal-run02/evidence/run02/SDK12-tests-swift-testing.xml",
+    "sha256": "a727372772ce1f7fe4342b448b846a6992ef1755eae79a2f76416ee1eb680539",
+    "skipped": 0
+  },
+  "originalRootIntake": {
+    "path": "/mnt/development/projects/evidence/hanlin-pro03-h6-native-20261202/sdk-repair-3f84bb30383b/ROOT-SDK12-INTAKE.json",
+    "retainedUnmodified": true,
+    "sha256": "6400c8181b44471b23ba6b58231b5f3fa5b775078de9ca5bd5bf9a5cb0fbeb2d"
+  },
+  "qualification": "Original native XML corroborates prior12methods/18casesPASS; no rerun or later-generated XML. Current fullSDK/application/device/release not implied.",
+  "schema": "hanlin-pro03-sdk12-original-xml-addendum-v1",
+  "sealedArchive": {
+    "bytes": 234406,
+    "path": "/mnt/development/projects/evidence/hanlin-pro03-h6-native-20261202/sdk-repair-3f84bb30383b/terminal-run02/h6-sdk12-native-3f84bb30383b.tar.gz",
+    "sha256": "754db2c4131028eef60e897bf1e77a41c643682721078c33a37ea017631102b3",
+    "xmlBytesExact": true
+  },
+  "sourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c"
+}

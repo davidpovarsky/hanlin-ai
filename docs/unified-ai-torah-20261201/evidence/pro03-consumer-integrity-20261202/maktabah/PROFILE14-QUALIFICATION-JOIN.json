@@ -1,0 +1,58 @@
+{
+  "state": "EXACT_ORIGINAL_PROFILE14_BINDING_VERIFIED",
+  "bindingPath": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/profile-descriptions-a0d8f3b4ce55/closed-original-descriptions/evidence-run03/selected14-binding.json",
+  "bindingSHA256": "74009951a51a75ecbfee917a1d578a178677494f381f03cbf8552948a33bd78b",
+  "actualStagingSource": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+  "qualifiedPublicSource": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "publicEquivalenceReceiptSHA256": "e104f66918198c5e7b864f979645d06a0f40be5dd511e9012b61c9aa5f53e687",
+  "rawDescriptionSHA256": "372b171e79c1703f98571619622763fc05124e9e90b89a0c82bd1d541198b9c6",
+  "canonicalDescriptionSHA256": "21c7a010681734b47c26d4444c9ca9f88f1785f7fa4dfd0560ad6c3191e97e50",
+  "generatedOutputs": {
+    "Package.swift": {
+      "bytes": 83645,
+      "sha256": "53b02d8e4a1d1dae37106f07e342fdd34e79bd5177f0da2aa5855fe77e4f125d"
+    },
+    "docs/agent-sdk/unified-package-manifest.json": {
+      "bytes": 3563,
+      "sha256": "74005b2bc02a2d462bd5daccb5c025f7257654d5fd96b17998a57270d4811923"
+    }
+  },
+  "phases": [
+    {
+      "name": "generate-selected14",
+      "exitCode": 0,
+      "seconds": 7.317,
+      "stdoutSHA256": "a73a64acd2c9dd111b8ff78763efeb2a63e4e710e1374d4393812ab7d3d9c5eb",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "check-selected14",
+      "exitCode": 0,
+      "seconds": 3.354,
+      "stdoutSHA256": "a73a64acd2c9dd111b8ff78763efeb2a63e4e710e1374d4393812ab7d3d9c5eb",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "selected14-root-dump",
+      "exitCode": 0,
+      "seconds": 1.117,
+      "stdoutSHA256": "372b171e79c1703f98571619622763fc05124e9e90b89a0c82bd1d541198b9c6",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "counts": {
+    "products": 14,
+    "targets": 87,
+    "applicationSources": 643,
+    "inputs": 22,
+    "binaryTargets": 23,
+    "managedTargets": 15,
+    "nativeSupportRecords": 20,
+    "sourcePaths": 66,
+    "sparsePatterns": 77
+  },
+  "contractSHA256": "9d3ce01e09127c31967b168f2cf6619cc7436a1781c1ba12355e178bf487feea",
+  "nativeAcceptance": false,
+  "materializationExecuted": false,
+  "originalAppAdmission": false
+}

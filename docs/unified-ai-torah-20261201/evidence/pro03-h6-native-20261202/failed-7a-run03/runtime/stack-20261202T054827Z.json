@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-02T05:48:30.671866+00:00",
+  "sourceSHA": "7a3fe96d773d51a5d6339699599942cc658f27e0",
+  "command": [
+    "/usr/bin/sample",
+    "65679",
+    "1",
+    "-file",
+    "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/evidence/run03/stack-20261202T054827Z.txt"
+  ],
+  "ownedProcess": "65679 65480 65679 04:37 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper",
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "Sampling process 65679 for 1 second with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 65679 written to file /Users/m1/builds/hanlin-h6-components-7a3fe96d773d/evidence/run03/stack-20261202T054827Z.txt\n",
+  "path": "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/evidence/run03/stack-20261202T054827Z.txt",
+  "sha256": "d99b7a4b782714e0b961b81151d1912cd7a6b14fdd7acceeef5195d1b88bb3eb",
+  "bytes": 164700,
+  "runtimePolicy": "Run03 SDK tests started2026-12-02T05:43:46Z, timeout600s; then SIGTERM of owned process group,10s grace, SIGKILL if still live. No foreign process is in scope."
+}

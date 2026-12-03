@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python3",
+    "Scripts/CI/test_hanlin_application_source.py"
+  ],
+  "cwd": "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202",
+  "started": "2026-12-02T09:18:12.663763+00:00",
+  "source": {
+    "Scripts/CI/prepare-hanlin-sdk.py": "fc445d744f3b085fd87c5c998bed2440c6f5b8f02947a8d00508e98016dd79b2",
+    "Scripts/CI/hanlin_application_source.py": "e3bed35107b1f5933aad2dc42fab7cef543bcf75a6eab5861558b29bfa47aae1",
+    "Scripts/CI/hanlin-application-source.inputs.json": "fcf16dd6ae5d58c224ee9040a7e000acce9cd88b7448ef2da2b14fcad9c2774d",
+    "Scripts/CI/test_hanlin_application_source.py": "3af80b89b56058abbdad2e1e3f9d84b2b26203365cb6a63928c3fec6922434cb"
+  },
+  "executionScope": "Google Python/Git fixture controls only; original external installer boundary mocked, no Swift/native/materialization",
+  "reason": "Final fixture source adds explicit stdin EOF and finite per-Git timeout; production guard unchanged since attempt01",
+  "exitCode": 0,
+  "durationSeconds": 16.315188391978154,
+  "finished": "2026-12-02T09:18:28.986175+00:00",
+  "stdoutSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+  "stderrSHA256": "8989d16bca62e94fbd7149fd48d27822bb46a1fcbe1bfc5d816a0f829d5590e7"
+}

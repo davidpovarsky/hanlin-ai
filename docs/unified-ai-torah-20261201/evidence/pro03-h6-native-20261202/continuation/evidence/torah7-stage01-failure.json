@@ -1,0 +1,12 @@
+{
+  "state": "ZERO_NATIVE_STAGING_FAILURE",
+  "reason": "Owned SwiftPM repositories parent did not exist; cp -cR returned1 before runner/provenance creation",
+  "command": [
+    "cp",
+    "-cR",
+    "/Users/m1/builds/hanlin-unified-mcp29-1a4777c4e9f1/cache/Packages/repositories/TorahInspectorKit-776a6c0e",
+    "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/cache/swiftpm/repositories/TorahInspectorKit-776a6c0e"
+  ],
+  "nativeCommandsDispatched": 0,
+  "sourceMutation": false
+}

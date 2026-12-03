@@ -1,0 +1,244 @@
+{
+  "checkpointOperations": {
+    "archiveTransfer": false,
+    "installer": false,
+    "liveMacRead": false,
+    "native": false,
+    "onlyNewDocumentationDirectory": "docs/unified-ai-torah-20261201/evidence/pro03-integration-checkpoint-20261202",
+    "pr": false,
+    "push": false,
+    "queueChanges": false,
+    "resolver": false,
+    "sourceEdits": false,
+    "tests": false
+  },
+  "custody": {
+    "activeOrForwardReservation": false,
+    "closure": "native-fit/ROOT-CUSTODY-UNSTARTED-CLOSURE.json",
+    "createdImages": 0,
+    "createdLeases": 0,
+    "createdWorkspaces": 0,
+    "dispatchedJobs": 0,
+    "nextStep": "Fresh measured fit/actual peers and new finite root admission; no automatic queue dispatch",
+    "status": "CONDITIONAL_CUSTODY_GRANT_EXPIRED_UNSTARTED"
+  },
+  "date": "2026-12-02",
+  "documentationBase": {
+    "commit": "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b",
+    "tree": "6970799d218fb6786af12eba17d70b1b7429b4bc"
+  },
+  "hanlinPublication": {
+    "docsBranchOrPRUpdateAutomaticallyStartsNative": false,
+    "lastSuppliedPublicCommit": "69bf172aca7c267283b4715be977aa6b47ea6b5d",
+    "lastSuppliedPublicTree": "fedb763b488658a9f96a09de9411eb4762fdeb80",
+    "pr": "https://github.com/davidpovarsky/hanlin-ai/pull/26",
+    "receipt": "hanlin/PUBLICATION-69bf172a.json",
+    "rootOwnedSuccessor": "PENDING_ROOT_PUBLICATION_AFTER_THIS_COMMIT",
+    "workflowReview": "hanlin/ROOT-DOCUMENTATION-WORKFLOW-REVIEW.json",
+    "workflowTree": "2bd9fb8fb8dc4d04d048ecbf7aa574603a593ec8"
+  },
+  "maktabah": {
+    "activation": false,
+    "branch": "pro03/maktabah-future-contract-20261202",
+    "exactPublishedContractPaths": 5,
+    "feasibility": "maktabah/FEASIBILITY-ASSESSMENT.json",
+    "fullRootProviderOrdinaryImportSourceInventoryAdmission": "PENDING_ORIGINAL_OWNER",
+    "installerResolverNativeRuntimeRelease": "NOT_RUN",
+    "kitChoice": {
+      "canonicalRequest": "2421b58f",
+      "futureDeclarations": "96c94e6d730516982fc51bbdaaf78a0a2ce46963",
+      "p2AndHanlin99": "968893c1eb902b7a78e227cb6df9aa26980f96f2",
+      "status": "PENDING_ORIGINAL_OWNER; NO_PIN_CHANGE"
+    },
+    "legacy9bc38dAcceptanceRelabelled": false,
+    "localCommit": "156d6d3edd23cd69fb71916b35e50d6416687181",
+    "originalOwnerCheckoutAndExistingRefsUnchanged": true,
+    "otherOriginalTuplesPreserved": 21624,
+    "p2Carrier": "541e120f0371385bc4e4f2eaa93915d22740b980",
+    "p2ConflictPaths": [
+      "Maktabah.xcodeproj/project.pbxproj",
+      "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "Package.swift",
+      "docs/unified-ai-torah-20261202/ORIGINAL-ZAYIT-PACKAGE.md"
+    ],
+    "p2MergeApplied": false,
+    "parents": [
+      "8783ab4f06063c5af03ad485af77f80a41fb1e13",
+      "77ca88169e5d1e365737a12d6754f033e3a2e340"
+    ],
+    "publicContract": "77ca88169e5d1e365737a12d6754f033e3a2e340",
+    "publicContractTree": "b1ae800a9f8523d44423f5e4c9c0001f1595507a",
+    "publicCounterpart": "NOT_ESTABLISHED_FOR_ORIGINAL_FUTURE_OR_LOCAL_MERGE",
+    "publication": false,
+    "retainedActualSDKGitlink": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+    "rootIntake": "maktabah/ROOT-INTAKE.json",
+    "sourceCompositionReceipt": "maktabah/SOURCE-COMPOSITION.json",
+    "status": "LOCAL_INACTIVE_SOURCE_DELIVERY",
+    "tree": "ab987c47ae1ce37b937612a34f1272b40e61ba80"
+  },
+  "nativeFit": {
+    "assessment": "native-fit/ASSESSMENT.json",
+    "availableBytes": 13459361792,
+    "currentMacReadByThisUnit": false,
+    "observedAtUTC": "2026-12-02T09:48:19.785186+00:00",
+    "observedLocal": "2026-12-02T11:48:19.785186+02:00",
+    "ownCustodyPeakBytes": 5905580032,
+    "requiredBeforePeersBytes": 16642998272,
+    "sharedMarginBytes": 10737418240,
+    "shortfallBeforePeersBytes": 3183636480,
+    "snapshot": "native-fit/MAC-SNAPSHOT.json",
+    "status": "BLOCKED_CAPACITY_NO_START",
+    "unknownPeerBudgetInvented": false
+  },
+  "originalA674": {
+    "exitCode": 0,
+    "nativeBuildStarted": false,
+    "nativeTestsExecuted": false,
+    "ownedGroupsClosed": true,
+    "receipt": "native-fit/ORIGINAL-A674-CONTROL.json",
+    "retainedFilesNotReclaimed": true,
+    "source": "a674cb83e855434c6d87c3e299a21ae627ce61fd",
+    "status": "FINISHED_PREPARATION_ONLY"
+  },
+  "originalAppGate": {
+    "conditionalOriginalSkill": {
+      "cases": 5,
+      "combinedCases": 115,
+      "combinedMethods": 60,
+      "methods": 3,
+      "newReceiptOrReservationSupplied": false,
+      "status": "CONDITIONAL_SEPARATE_ADMISSION; NOT_RUN"
+    },
+    "declaredCases": 110,
+    "impact": "../pro03-owner-intake-20261202/app-impact/ORIGINAL-AI_HLY-NATIVE-IMPACT.json",
+    "methods": 57,
+    "requiredAutonomyAddendum": "../pro03-owner-intake-20261202/app-impact/REQUIRED-AUTONOMY-ADDENDUM.json",
+    "status": "NOT_RUN"
+  },
+  "pinkha": {
+    "actionsQueryRepeatedHere": false,
+    "actualGoogleFetchBackVerified": true,
+    "aggregateNativeScope": {
+      "cases": 30,
+      "methods": 18,
+      "status": "NOT_RUN_IN_THIS_UNIT"
+    },
+    "branch": "pro03/pinkha-integrated-20261202",
+    "foregroundNativeControls": {
+      "methods": 13,
+      "status": "NOT_RUN"
+    },
+    "installerNativeRuntimeRelease": "NOT_RUN",
+    "localCommit": "3dbb2be2b3f7e4585721861eeb1071503cd6f66f",
+    "newPR": false,
+    "otherAggregateQualification": "Original owner handoff retained; no whole-path independent/native acceptance extension in this unit",
+    "otherOriginalAggregatePaths": 20,
+    "parents": [
+      "cead433aaa3529492ca9f972593efdfe89fc14dc",
+      "02c9fc7474bb720f95502daf85d458288dc16090"
+    ],
+    "preservedOriginalBlobsAndModes": 41,
+    "publicCommit": "9e189f2263e1f5eef6802102179ad85e8814b6e4",
+    "publicationReceipt": "pinkha/PUBLICATION-9e189f22.json",
+    "repository": "davidpovarsky/anytype-swift",
+    "reviewedContractPaths": 4,
+    "reviewedForegroundPaths": 17,
+    "rootReportedActualActionsTotalCount": 0,
+    "rootReview": "pinkha/ROOT-PUBLICATION-REVIEW.json",
+    "status": "PUBLISHED_SOURCE_COMPOSITION_ONLY",
+    "tree": "f52cce24c5aae6f3ee323a88c455cc3eceebd4d5",
+    "workflowProof": "pinkha/PUBLIC-AGGREGATE-FEASIBILITY.json"
+  },
+  "qualifiedExistingEvidence": {
+    "consumerEvidenceIndependentReview": {
+      "commit": "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b",
+      "exactCopies": 70,
+      "gitBlobs": 73,
+      "receipt": "integrity-packet/INDEPENDENT-REVIEW.json",
+      "status": "PASS_BOUNDED_EVIDENCE_PUBLICATION_REVIEW"
+    },
+    "h6": {
+      "freshCases": 74,
+      "freshMethods": 65,
+      "nativeInput": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+      "qualifiedCases": 96,
+      "qualifiedMethods": 83,
+      "receipt": "../pro03-h6-native-20261202/README.md",
+      "reusedCases": 22,
+      "reusedMethods": 18,
+      "scope": "Exact four component byte roots; not generated root/four apps/devices/release",
+      "source": "9018d5dbee4b91debd4665e694b3baf971819a5e"
+    },
+    "maktabahControls": {
+      "correctedActualPassMethods": 1,
+      "distinctAcceptedMethods": 32,
+      "newAll32PassingRun": false,
+      "original31Pass1FailureRetained": true,
+      "priorRED2Retained": true,
+      "receipt": "../pro03-consumer-integrity-20261202/maktabah/ACCEPTED-CONTROLS.json",
+      "reusedActualPassMethods": 31
+    },
+    "pinkhaControls": {
+      "actualPassMethods": 22,
+      "scope": "Frozen source/Python/Git controls; not real installer/native app"
+    },
+    "profiles": {
+      "installerRuntimeAcceptance": false,
+      "products": [
+        14,
+        16
+      ],
+      "receipt": "../pro03-consumer-profiles-20261202/README.md",
+      "status": "SOURCE_PROFILE_QUALIFIED"
+    }
+  },
+  "remainingRuntimeReleaseGates": [
+    "Original coherent application build/runtime admission and exact required app tests",
+    "Consumer SDK installation, provider and ordinary-import source-inventory admission",
+    "Actual trusted identity/principal linking and deployed OAuth issuer/resource/client configuration",
+    "Real ChatGPT connection, consent, account isolation and original app tool execution",
+    "App Groups entitlement/profile/runtime qualification; shared conversations and sources",
+    "Connection status, reconnect and suspend/resume behavior on physical iPad; multiple app windows",
+    "Coordinated original release-owner gates, valid signing/provisioning, TestFlight and release"
+  ],
+  "schema": "pro03.integration-execution-checkpoint/1",
+  "sharedHistory": {
+    "additionalPrincipalContainerConfigurationRequired": true,
+    "latestCoordination": {
+      "p1LatestReportedProposalTime": "2026-12-02 09:59 UTC (minute precision)",
+      "p1Status": "NOT_APPLIED",
+      "productionRendererOldWriterFreshSessionActivated": false,
+      "provenance": "Root's10:19UTC Asana read forwarded to this author; owner-reported coordination only",
+      "reportedDonorPrefix": "fa813",
+      "reportedTree": "2b310fb71f1f316978e28b529952511245bf87ed",
+      "reportedW2": "a89d60a154747ed960243218b8ff4cfd87bc85c1",
+      "sourceAuthorityUnchanged": true,
+      "sourceOrNativeReverifiedHere": false,
+      "stableSDKPinChanged": false,
+      "story": "1221087509875988",
+      "storyAtUTC": "2026-12-02T09:38:27Z"
+    },
+    "newParallelWriter": false,
+    "obligations": [
+      "Actual production shared-history renderer replacing current SwiftData ChatRecords path",
+      "Transcript writer/store selection in original prepareRun",
+      "Fresh receiving HostSession/session assembly for the shared conversation",
+      "Durable old transcript writer retirement/fence"
+    ],
+    "ownerTasks": [
+      "1221089653672602",
+      "1220542419128390",
+      "1221080523101007"
+    ],
+    "requirementEvidence": "../pro03-owner-intake-20261202/shared-history/REQUIREMENTS.json",
+    "requirementSHA256": "9ad75bca153f1ddd2a8c1ad4bd2159680f3e7a359b81eaf007a24c13e2f199f1",
+    "status": "FOUR_PRODUCTION_SOURCE_OBLIGATIONS_OPEN"
+  },
+  "stableConsumerSDK": {
+    "changedByCheckpoint": false,
+    "generatedFreeze": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+    "revision": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "tree": "72d1e61ebb884a468171e88eae4ccd8f37fb8e02"
+  },
+  "unlimitedIPadOSBackgroundPromise": false
+}

@@ -1,0 +1,115 @@
+{
+  "boundaries": [
+    {
+      "name": "replacement",
+      "reason": "Mount key includes exact Workspace ObjectIdentifier and explicit configuration generation, including nil/nil source. Old scene.retire revokes synchronously; successor waits for its original checked task. Publication checks Task cancellation, epoch, and requested key after await.",
+      "result": "CLEAR"
+    },
+    {
+      "name": "sticky throwing retirement",
+      "reason": "Original HanlinBridgeHostScene retains one throwing retirementTask and retirementFailure. Notebook retains the same scene until success; failed transition remains failed and subsequent generations await the same original failed retirement. No factory publication or cleanup error reset.",
+      "result": "CLEAR"
+    },
+    {
+      "name": "stale generation and disappearance",
+      "reason": "Transition is separately cancelled without cancelling underlying scene retirement. Reentrant retirement callbacks are fenced by epoch/requested checks. currentScene requires requested+mounted key and no transition. Stale retire matching key is rejected.",
+      "result": "CLEAR"
+    },
+    {
+      "name": "visibility and delayed source",
+      "reason": "Only synchronous original root observations write the mount-scoped phase witness. Inactive witness synchronously suspends original Scene, invalidating its epoch before awaited visible transition resumes. Delayed source completion checks exact scene/key/cancellation then restores current witness; original Scene enforces its post-await epoch guard.",
+      "result": "CLEAR"
+    },
+    {
+      "name": "authority and editor ownership",
+      "reason": "Existing original P3 client/host/native drain retained. No model, dispatcher, transport, registry, grant or conversation factory introduced by this adapter. Original workspace/editor subtree preserved; no .id reset to bypass cleanup.",
+      "result": "CLEAR"
+    }
+  ],
+  "callerContract": "Same-Workspace account/factory/authority replacement must use the explicit bridgeConfiguration overload with a new generation. Legacy callable is preserved for a factory fixed to the Workspace lifetime. Generation is UI configuration identity, not a principal or grant.",
+  "changedPaths": [
+    "Packages/NotebookHanlinIntegration/Package.swift",
+    "Packages/NotebookHanlinIntegration/README.md",
+    "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookBridgeRootOwner.swift",
+    "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinWorkspace.swift",
+    "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookBridgeRootReplacementTests.swift"
+  ],
+  "diff": {
+    "bytes": 34781,
+    "path": "commit.diff",
+    "sha256": "980133163467d3f0e69d9bde20182fb23f3856b814e345cc6878f1746c1d942f"
+  },
+  "limits": [
+    "No source edits or native jobs.",
+    "Source review does not establish SwiftUI runtime scheduling or app/device acceptance.",
+    "Actual account/session factory and checked production host drain remain externally configured by their original owners."
+  ],
+  "localRevision": "9cca0971b0450a415cf49b113b55ce4eacfa3ee3",
+  "native": {
+    "declaredCases": 4,
+    "fixture": "Actual original Notebook owner and P3 scene/dispatcher/client; rejects authorization before credentials or native session. No model/network/document/device credit.",
+    "methodCount": 4,
+    "methods": [
+      "emptySourceWorkspaceReplacementWaitsForOriginalDrain",
+      "failedDrainRemainsAcrossConfigurationGenerations",
+      "obsoleteCompletionAndDisappearanceCannotReplaceLatestWorkspace",
+      "delayedSourceCompletionUsesCurrentBackgroundWitness"
+    ],
+    "status": "NOT_RUN",
+    "suite": "NotebookBridgeRootReplacementTests"
+  },
+  "originalDependency": {
+    "bytes": 19926,
+    "gitBlob": "8ded6c70658e48d3999e84764340bf1a6b8c7eeb",
+    "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI/HanlinBridgeHostScene.swift",
+    "revision": "5410256f88b68ee61a4015b3dd7c0a571a952c48",
+    "sha256": "5d0127a3b1a3e5d1e78d920f9c45a725d3d0508e6d17ea29d496d2bf81e53c85",
+    "snapshot": "sources/5410256f88b68ee61a4015b3dd7c0a571a952c48/Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI/HanlinBridgeHostScene.swift"
+  },
+  "originalEditorPreserved": "Exact five-file delta is confined to NotebookHanlinIntegration package manifest, README, root owner/workspace adapter, and additive tests; no original editor source changed.",
+  "parent": "a6bdea187d3df4333d29afe9a5b2c815ca8d4a1a",
+  "publicRevision": "d05a7099dad771c9faf2ea959080638f76b85a3a",
+  "publicTreeVerified": "32d93fe02876c3da9b42e63b81a414ccea51f41c",
+  "repositoryPath": "/mnt/development/projects/worktrees/notebook-pro02-torah-20261202",
+  "reviewer": "PRO-03 requirements independent review",
+  "schema": "hanlin.notebook-bridge-lifecycle-review/1",
+  "sourceFiles": [
+    {
+      "bytes": 3064,
+      "gitBlob": "fef932ba1287773d81a007b612c79de62f0bc51e",
+      "path": "Packages/NotebookHanlinIntegration/Package.swift",
+      "sha256": "92c6462f8d5b5f5a4927700a496a5f450ae1d6026ca4900be58469cf1c0abdb5",
+      "snapshot": "sources/9cca0971b0450a415cf49b113b55ce4eacfa3ee3/Packages/NotebookHanlinIntegration/Package.swift"
+    },
+    {
+      "bytes": 8794,
+      "gitBlob": "38f331e5a1485852a74c741485cc50b7fb90ccc0",
+      "path": "Packages/NotebookHanlinIntegration/README.md",
+      "sha256": "12829edc21967ea1574495ff3b977f8211ef80de55cdac6db59ac28cb1691079",
+      "snapshot": "sources/9cca0971b0450a415cf49b113b55ce4eacfa3ee3/Packages/NotebookHanlinIntegration/README.md"
+    },
+    {
+      "bytes": 5829,
+      "gitBlob": "f68c259fc38002ed61b51bf99a57cbb530c422ca",
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookBridgeRootOwner.swift",
+      "sha256": "e913a60ce253f5667d784f1650f7599012a86847f578c3601bf1a8c582c4c67e",
+      "snapshot": "sources/9cca0971b0450a415cf49b113b55ce4eacfa3ee3/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookBridgeRootOwner.swift"
+    },
+    {
+      "bytes": 4950,
+      "gitBlob": "28569cc5804565d24e646f35cbe31e319b0c9165",
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinWorkspace.swift",
+      "sha256": "714993e5927f9d0bc91558e9120dfb80ddd415c62fe8c3b0601c10f1a0b3bc07",
+      "snapshot": "sources/9cca0971b0450a415cf49b113b55ce4eacfa3ee3/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinWorkspace.swift"
+    },
+    {
+      "bytes": 13729,
+      "gitBlob": "7080766b993c98c8ed809cce41aca7fa52b63bc9",
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookBridgeRootReplacementTests.swift",
+      "sha256": "bc8f4d489f848cf6e6fa979cc0f6fa712fb7d80c9b54b4c0537c510cadd8570e",
+      "snapshot": "sources/9cca0971b0450a415cf49b113b55ce4eacfa3ee3/Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookBridgeRootReplacementTests.swift"
+    }
+  ],
+  "status": "SOURCE_REVIEW_CLEAR_NATIVE_NOT_RUN",
+  "tree": "32d93fe02876c3da9b42e63b81a414ccea51f41c"
+}

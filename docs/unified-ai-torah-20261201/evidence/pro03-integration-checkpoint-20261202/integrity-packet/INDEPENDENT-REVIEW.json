@@ -1,0 +1,4645 @@
+{
+  "schemaVersion": 1,
+  "reviewedUTC": "2026-12-02T10:19:04.425910+00:00",
+  "reviewer": "/root/native_readiness",
+  "commit": "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b",
+  "parent": "9dfc357e446bf1df39c9b6006d0272aff568f852",
+  "tree": "6970799d218fb6786af12eba17d70b1b7429b4bc",
+  "ownedDirectory": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202",
+  "verdict": "PASS_BOUNDED_EVIDENCE_PUBLICATION_REVIEW",
+  "delta": {
+    "addedOnly": true,
+    "files": 73,
+    "outsideOwnedDirectory": 0,
+    "gitBlobChecks": [
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/COPY-MANIFEST.json",
+        "mode": "100644",
+        "gitBlob": "fc9f558a2a386be560ac4bb2a11bce273ba0fea9",
+        "computedGitBlob": "fc9f558a2a386be560ac4bb2a11bce273ba0fea9",
+        "bytes": 47725,
+        "sha256": "64627146976d41cb1e53fa3ec701d91fe108f5fb2e9e6d08fb71a492c579ab61",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/PUBLICATION-REVIEW.json",
+        "mode": "100644",
+        "gitBlob": "4327372ac0f8d3d22483343c252d7ed84a04496f",
+        "computedGitBlob": "4327372ac0f8d3d22483343c252d7ed84a04496f",
+        "bytes": 18707,
+        "sha256": "ecbba69f8302eb6c3a407d23c5dd0abd361addc29866fac9d6b30ca87d819403",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md",
+        "mode": "100644",
+        "gitBlob": "1cf6cd691789fb450d9e0492074666c650fdc349",
+        "computedGitBlob": "1cf6cd691789fb450d9e0492074666c650fdc349",
+        "bytes": 8877,
+        "sha256": "493d7ae92a9a5f4d62103c33362a1c6f840d7b2afb3b9c1cd98f2bca3eb6ec0e",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/ACCEPTED-CONTROLS.json",
+        "mode": "100644",
+        "gitBlob": "73eb1c93d44649cd4a7d6cb7024a34224208f179",
+        "computedGitBlob": "73eb1c93d44649cd4a7d6cb7024a34224208f179",
+        "bytes": 3801,
+        "sha256": "81a79de25f8fe23d15519defa63190d2af6b3eda3d76a42de79d2b871d23b05e",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/FIXTURE-CORRECTION-REUSE.json",
+        "mode": "100644",
+        "gitBlob": "6c4a64a4eec7d31c85f44582b5f212f1b19ae6c5",
+        "computedGitBlob": "6c4a64a4eec7d31c85f44582b5f212f1b19ae6c5",
+        "bytes": 3093,
+        "sha256": "42e726b66c60463ba39b6f4ce6383c46c8992c77ba0ae8734cb903e2d30d79f7",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/FIXTURE-EDIT-PREFLIGHT-OBSERVATION.json",
+        "mode": "100644",
+        "gitBlob": "48e94cc205b27ee36e296715c62408343c405249",
+        "computedGitBlob": "48e94cc205b27ee36e296715c62408343c405249",
+        "bytes": 277,
+        "sha256": "1254f20cd5efc95fb78e34a0de360b492370b0d395f561c14c12c7dea3ccd918",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/FROZEN-SOURCE-FINAL.json",
+        "mode": "100644",
+        "gitBlob": "acacf14f277b87e1f6ee98a7df44889bdac08502",
+        "computedGitBlob": "acacf14f277b87e1f6ee98a7df44889bdac08502",
+        "bytes": 2338,
+        "sha256": "dc507e2e532a7c266520effdcd4cec80b41504e5a382a2047051c547eb7b84fa",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/FROZEN-SOURCE-QUALIFIED.json",
+        "mode": "100644",
+        "gitBlob": "79ca484d2e2d78e88a4db602786d17864c378aac",
+        "computedGitBlob": "79ca484d2e2d78e88a4db602786d17864c378aac",
+        "bytes": 1977,
+        "sha256": "afbfc48fdcf013a52ef9154aad3e983e4857d7e4daa6907bae4698d947037322",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/FROZEN-SOURCE.json",
+        "mode": "100644",
+        "gitBlob": "bbc242ae01c6c53846b16be563d1330d4c092fdd",
+        "computedGitBlob": "bbc242ae01c6c53846b16be563d1330d4c092fdd",
+        "bytes": 1872,
+        "sha256": "095993e28830502c4f03e0e8ef3a021e42067ab37211be061d23dec6ca4f406f",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/PROFILE14-QUALIFICATION-JOIN.json",
+        "mode": "100644",
+        "gitBlob": "5716be5066d121ed04d6d0944bda722ee65b9d5c",
+        "computedGitBlob": "5716be5066d121ed04d6d0944bda722ee65b9d5c",
+        "bytes": 2363,
+        "sha256": "3bd78d43fec69e005d3aac4aa0bbbbaa217f59da5e97fc6d5ba0bd7c0c9ea458",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/PUBLICATION-77ca8816.json",
+        "mode": "100644",
+        "gitBlob": "d9e82c75ea9550cb988cc60e11654db9aa13c381",
+        "computedGitBlob": "d9e82c75ea9550cb988cc60e11654db9aa13c381",
+        "bytes": 1697,
+        "sha256": "d909b08f428a88d4c62e73f5aee66bf21d10c3db741de67de9e3338294f2a108",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/ROOT-REVIEW-7989703c.json",
+        "mode": "100644",
+        "gitBlob": "7637036b7982fcab6aa38465491c57bbfe146d0d",
+        "computedGitBlob": "7637036b7982fcab6aa38465491c57bbfe146d0d",
+        "bytes": 6428,
+        "sha256": "f33866123a99f542a74078b4ebe464ef97892e3cda67e57f8d782e646e5ddfd5",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/SOURCE-PRESERVATION.json",
+        "mode": "100644",
+        "gitBlob": "92adab8f6ad6e349d5ef17d75bdde22d03f0ff84",
+        "computedGitBlob": "92adab8f6ad6e349d5ef17d75bdde22d03f0ff84",
+        "bytes": 2159,
+        "sha256": "c5a4e7044b37fab81d284fb11db5edeb8631ff3b2fc0943a2320bee39cd47116",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/WORKFLOW-EVENT-ASSESSMENT.json",
+        "mode": "100644",
+        "gitBlob": "6e75b731912c53b78c1cf7978f74ca6c5efda1f0",
+        "computedGitBlob": "6e75b731912c53b78c1cf7978f74ca6c5efda1f0",
+        "bytes": 1132,
+        "sha256": "5795626056fe58a047bb03853b9e4ab562946339936e6f4cd4acda1dc9d9143e",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/WORKFLOW-EVENT-SCOPE-d2.json",
+        "mode": "100644",
+        "gitBlob": "93166e130c9e92621e1a64982c93fbb20957f1fb",
+        "computedGitBlob": "93166e130c9e92621e1a64982c93fbb20957f1fb",
+        "bytes": 51139,
+        "sha256": "9836e6bdfb95f1c82b8957d8112a20871ead2fb857b4e6dcddb84f06a954d895",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt01/RESULT.json",
+        "mode": "100644",
+        "gitBlob": "241052be2eaef41694dac33a54bc39165dbae6ed",
+        "computedGitBlob": "241052be2eaef41694dac33a54bc39165dbae6ed",
+        "bytes": 1139,
+        "sha256": "58253281065d852a2abe84dd2ffe4f373817baa6578419c2d2e4c5b0836b87bf",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt01/START.json",
+        "mode": "100644",
+        "gitBlob": "f8170fe59183ac9aeaa11120ecbaff761a54c231",
+        "computedGitBlob": "f8170fe59183ac9aeaa11120ecbaff761a54c231",
+        "bytes": 859,
+        "sha256": "2ddb1610a3a951f8a89f30f9d8f6a29654c9032825f54d4184031cd9c597ed39",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt01/stderr.log",
+        "mode": "100644",
+        "gitBlob": "75a7d66c3df72793b91b4652fe411331fdb3380f",
+        "computedGitBlob": "75a7d66c3df72793b91b4652fe411331fdb3380f",
+        "bytes": 3822,
+        "sha256": "4546264b668438a8223b68b7221d1949cf608850052003a860cfc11c06b5c673",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt01/stdout.log",
+        "mode": "100644",
+        "gitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "computedGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "bytes": 104,
+        "sha256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt02/RESULT.json",
+        "mode": "100644",
+        "gitBlob": "b9a41ffd4294adf164a0c2cea16ace144a6346cc",
+        "computedGitBlob": "b9a41ffd4294adf164a0c2cea16ace144a6346cc",
+        "bytes": 1270,
+        "sha256": "0d194c6ab36f75736d97bc6692ae010f02794892eacc5d37266d185bc65edc62",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt02/START.json",
+        "mode": "100644",
+        "gitBlob": "ee25fd065058c6dd4e7a307fff14daaede689d5c",
+        "computedGitBlob": "ee25fd065058c6dd4e7a307fff14daaede689d5c",
+        "bytes": 990,
+        "sha256": "d5cb1e33aeed57a88a6f1aab94f97a0359a7db28b2d34b426f3b177384dfb4b9",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt02/stderr.log",
+        "mode": "100644",
+        "gitBlob": "c90d64c12eba83205968d3638b8941620b6b4359",
+        "computedGitBlob": "c90d64c12eba83205968d3638b8941620b6b4359",
+        "bytes": 3822,
+        "sha256": "8989d16bca62e94fbd7149fd48d27822bb46a1fcbe1bfc5d816a0f829d5590e7",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt02/stdout.log",
+        "mode": "100644",
+        "gitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "computedGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "bytes": 104,
+        "sha256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt03/RESULT.json",
+        "mode": "100644",
+        "gitBlob": "7ca0892107fc84cc6771438099a5eeb9fc9e0959",
+        "computedGitBlob": "7ca0892107fc84cc6771438099a5eeb9fc9e0959",
+        "bytes": 1286,
+        "sha256": "a4b035831a002bddc009bed499662a35a938bfbcbcf53b3b80499456065bc690",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt03/START.json",
+        "mode": "100644",
+        "gitBlob": "b63b023d0219934664974041ab9db0b29ff1aadd",
+        "computedGitBlob": "b63b023d0219934664974041ab9db0b29ff1aadd",
+        "bytes": 1006,
+        "sha256": "c3a0a7bc5cae9865db130fdf76bb08cc2ded4cc3bd16e658c8126643f78b23e6",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt03/stderr.log",
+        "mode": "100644",
+        "gitBlob": "c02808d0ad3ff0335393dd0f7b20df6ad6572dcf",
+        "computedGitBlob": "c02808d0ad3ff0335393dd0f7b20df6ad6572dcf",
+        "bytes": 4534,
+        "sha256": "6c7854e3aeb8225b721053836a920959c5eaaa1e363f0101d1234a93333235cd",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt03/stdout.log",
+        "mode": "100644",
+        "gitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "computedGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "bytes": 104,
+        "sha256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt04/RESULT.json",
+        "mode": "100644",
+        "gitBlob": "c967fe06ce22253c69982146fd000aef64cea08c",
+        "computedGitBlob": "c967fe06ce22253c69982146fd000aef64cea08c",
+        "bytes": 1275,
+        "sha256": "df417e39b644e1e75855d06fec0024be4b160998698a4044c72f32e9e217bccd",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt04/START.json",
+        "mode": "100644",
+        "gitBlob": "e52cdce4108d7f84b00155a65df67feb642e6534",
+        "computedGitBlob": "e52cdce4108d7f84b00155a65df67feb642e6534",
+        "bytes": 996,
+        "sha256": "916f02a6718e174f69bf0211c174e003f7a461113d528cc3c9eb2656c35ce410",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt04/stderr.log",
+        "mode": "100644",
+        "gitBlob": "f6bcbdd6b712fc2631fc44d1b1fbce3d30c158d8",
+        "computedGitBlob": "f6bcbdd6b712fc2631fc44d1b1fbce3d30c158d8",
+        "bytes": 4534,
+        "sha256": "8591f58b108122542da59e8e8e0ccc73505cf4bf3d94e64fddbaa77ba4ca70ef",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt04/stdout.log",
+        "mode": "100644",
+        "gitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "computedGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "bytes": 104,
+        "sha256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt05-red/RESULT.json",
+        "mode": "100644",
+        "gitBlob": "07d5bceee6d8f4027b9dabdf4029f14f8ee98720",
+        "computedGitBlob": "07d5bceee6d8f4027b9dabdf4029f14f8ee98720",
+        "bytes": 1233,
+        "sha256": "96b8914a86744e35ed3cf363d6d8f6dc8c0b8eaba0ddbe8119348e0a596692ef",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt05-red/stderr.log",
+        "mode": "100644",
+        "gitBlob": "dab7df0d5f77ac1dfc1084d82185405179226786",
+        "computedGitBlob": "dab7df0d5f77ac1dfc1084d82185405179226786",
+        "bytes": 4275,
+        "sha256": "96728466e783477ae3f73386c64e53a4be7ff592dbed8e3f676706339b0f29cc",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt05-red/stdout.log",
+        "mode": "100644",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "computedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt06/RESULT.json",
+        "mode": "100644",
+        "gitBlob": "6df7b5a75486987238a078e73a8c34776d8b5a5d",
+        "computedGitBlob": "6df7b5a75486987238a078e73a8c34776d8b5a5d",
+        "bytes": 1298,
+        "sha256": "bd8ddda023649341777040b69f08b96c2aefdd9f5e6658ff30eb75e3fb42d31a",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt06/START.json",
+        "mode": "100644",
+        "gitBlob": "620bbb34b45ced883586c81ac32720f8284cfc9b",
+        "computedGitBlob": "620bbb34b45ced883586c81ac32720f8284cfc9b",
+        "bytes": 1018,
+        "sha256": "67918db8b40cf26cece78df956894e6d4e6b3e7d8399036a9e75d0f683a3dce1",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt06/source-test-file.py",
+        "mode": "100644",
+        "gitBlob": "c617b2c2012ecf8e54c5602b801ad4dc088a8bd1",
+        "computedGitBlob": "c617b2c2012ecf8e54c5602b801ad4dc088a8bd1",
+        "bytes": 28768,
+        "sha256": "ac8a7e286f1c7114981736ef2aea3071e53cab21779e1c81810431d9816dbedc",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt06/stderr.log",
+        "mode": "100644",
+        "gitBlob": "d6d7c38ef8220484a039fca80706d64b6728c6c5",
+        "computedGitBlob": "d6d7c38ef8220484a039fca80706d64b6728c6c5",
+        "bytes": 6203,
+        "sha256": "7716e588c7396d561dc98baddc96d0806b4dff8a57562efa990d33edaecd6692",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt06/stdout.log",
+        "mode": "100644",
+        "gitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "computedGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "bytes": 104,
+        "sha256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt07-corrected-method/RESULT.json",
+        "mode": "100644",
+        "gitBlob": "72937cae58d94318c97d9a312567cb2601c933d0",
+        "computedGitBlob": "72937cae58d94318c97d9a312567cb2601c933d0",
+        "bytes": 1069,
+        "sha256": "38bf404710b0d826e2a14ff16bd90161c58d68e755520d34ae0ecb357caef51e",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt07-corrected-method/stderr.log",
+        "mode": "100644",
+        "gitBlob": "cac4f83c9123e0dcc7cc9d8add5e2936d733ce97",
+        "computedGitBlob": "cac4f83c9123e0dcc7cc9d8add5e2936d733ce97",
+        "bytes": 232,
+        "sha256": "c09da4f363e1decb93587d5234b7b0eddd74c9697bc4d30ee7f438f4ce8f3eda",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt07-corrected-method/stdout.log",
+        "mode": "100644",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "computedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/contract-only-09c77363/RESULT.json",
+        "mode": "100644",
+        "gitBlob": "38468c2870a5506236c1d21b172553d9b3fc8855",
+        "computedGitBlob": "38468c2870a5506236c1d21b172553d9b3fc8855",
+        "bytes": 1104,
+        "sha256": "b85cfac53d0e23ecabda567f0f3088671083b49fcc25fb79a48e8ab546ef67bc",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/contract-only-09c77363/SOURCE-CONTRACT.json",
+        "mode": "100644",
+        "gitBlob": "cf9605901fce5f96d18599b06dd1db69f571111b",
+        "computedGitBlob": "cf9605901fce5f96d18599b06dd1db69f571111b",
+        "bytes": 914,
+        "sha256": "e2085d391f17f3578273017094e142070f02b392b5107aa2b02f9a0b795ae138",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/contract-only-09c77363/stderr.log",
+        "mode": "100644",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "computedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/contract-only-09c77363/stdout.log",
+        "mode": "100644",
+        "gitBlob": "61103870b66c4fb66965673e4c7fffd376e63485",
+        "computedGitBlob": "61103870b66c4fb66965673e4c7fffd376e63485",
+        "bytes": 826,
+        "sha256": "c5d7ad59b2710b614c7aff5da0fd7b23600282358803cd3f6bbf3a391c8215ac",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/independent-review/README.md",
+        "mode": "100644",
+        "gitBlob": "85c89ee99e40fe339af6769b36db843602c0a522",
+        "computedGitBlob": "85c89ee99e40fe339af6769b36db843602c0a522",
+        "bytes": 4661,
+        "sha256": "725c742dc15bbcdd9a0d8b8dd1c90fa74096709c3746528a6b249456b5673ed0",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/independent-review/REVIEW.json",
+        "mode": "100644",
+        "gitBlob": "174baa7d2bc8446c440f2667e75a13c93559771b",
+        "computedGitBlob": "174baa7d2bc8446c440f2667e75a13c93559771b",
+        "bytes": 15899,
+        "sha256": "e2d0d33e69c1b6cdb9ed02d8dd69c9279c8f9ac2f9ae446ff8c205180df92ca1",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/independent-review/SEAL.json",
+        "mode": "100644",
+        "gitBlob": "b0870a8058bf37f3aa444de412b8dc63b564506a",
+        "computedGitBlob": "b0870a8058bf37f3aa444de412b8dc63b564506a",
+        "bytes": 697,
+        "sha256": "39b3c104300df6e0bed8a233b13f66ebb86bc3d8fa6627035ed0721cb780f7c5",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/source-identities/test_hanlin_application_source-7989703c.py.txt",
+        "mode": "100644",
+        "gitBlob": "5dc43358a67221189f24ed92c6a3a1a174888bdc",
+        "computedGitBlob": "5dc43358a67221189f24ed92c6a3a1a174888bdc",
+        "bytes": 29034,
+        "sha256": "478207a352940cfc26932ea7fd23a8c23927f420ae982c52e02e98b012ad55c9",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/PUBLICATION-cead433a.json",
+        "mode": "100644",
+        "gitBlob": "4194c00858fb226b9d1bb4af903fe305c3af7575",
+        "computedGitBlob": "4194c00858fb226b9d1bb4af903fe305c3af7575",
+        "bytes": 1337,
+        "sha256": "f81c013be7aba1429b2ebda78364e610739e139648eb50c3189f6df02dcf0a40",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/ROOT-REVIEW-8e29.json",
+        "mode": "100644",
+        "gitBlob": "ee9d39ed7617c481b1954637ace1df7d85fa611a",
+        "computedGitBlob": "ee9d39ed7617c481b1954637ace1df7d85fa611a",
+        "bytes": 2446,
+        "sha256": "1c7dfee80f33c692fdbfbfcfd8a1e90a6b4476bdefa2d64dbf12c5a792301ed2",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/SOURCE-FREEZE-PENDING.json",
+        "mode": "100644",
+        "gitBlob": "c4df0ea941bbf446db62570b705c2f248c48c237",
+        "computedGitBlob": "c4df0ea941bbf446db62570b705c2f248c48c237",
+        "bytes": 1556,
+        "sha256": "0e6ff8823b64b0321430742d5e7d85aab7d872722655082433d0f29718ae76a2",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/SOURCE-FREEZE-QUALIFIED.json",
+        "mode": "100644",
+        "gitBlob": "55b42b3506f27472c2bcde37bcbb6e50a324e850",
+        "computedGitBlob": "55b42b3506f27472c2bcde37bcbb6e50a324e850",
+        "bytes": 4814,
+        "sha256": "2daa91f1a7bf3a796bd53c53a851e9ff87a54826adcfae19dceaa30cd0e18c27",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/gateway-0e13/REVIEW.json",
+        "mode": "100644",
+        "gitBlob": "232c62da5c1deb393dd13b9c60ae91f6ca0b3f81",
+        "computedGitBlob": "232c62da5c1deb393dd13b9c60ae91f6ca0b3f81",
+        "bytes": 2488,
+        "sha256": "397c6268177f42cd5e5cc225aa6649d95d876d51b2e80499ca3cfbc4a3dc18e4",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/gateway-8e29/REVIEW.json",
+        "mode": "100644",
+        "gitBlob": "941f97ea0e9554ae4562bcc623886d6a1609d6c0",
+        "computedGitBlob": "941f97ea0e9554ae4562bcc623886d6a1609d6c0",
+        "bytes": 4249,
+        "sha256": "187788d850ec6da2aeddf6831acd3298677a37d2b3d73905b77683bafabcc506",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/published-4c78c593/GAPS.json",
+        "mode": "100644",
+        "gitBlob": "4162cac6aaf164548636bdc08150169a958d6d30",
+        "computedGitBlob": "4162cac6aaf164548636bdc08150169a958d6d30",
+        "bytes": 5255,
+        "sha256": "4a8456526e3c596840892d07defb9dad07a92a1ed8c8a8422166742db4f434b0",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/published-4c78c593/README.md",
+        "mode": "100644",
+        "gitBlob": "acb4de1911458c771b9e4a7651780d5cdbc1b870",
+        "computedGitBlob": "acb4de1911458c771b9e4a7651780d5cdbc1b870",
+        "bytes": 1189,
+        "sha256": "3ded860431360715be3c544c65b8220c9ab8c7b6f887d2c110e15b74be21fe02",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run01/RESULT.json",
+        "mode": "100644",
+        "gitBlob": "a33322c78b6b40ba12faa03b033cf69eb698be10",
+        "computedGitBlob": "a33322c78b6b40ba12faa03b033cf69eb698be10",
+        "bytes": 951,
+        "sha256": "924c3fc4f28f982c0ba960be88d82502470668b47a037007a1903f93c451c4df",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run01/stderr.log",
+        "mode": "100644",
+        "gitBlob": "28b34dc91efab53a27680134fbd3bea3b97361f0",
+        "computedGitBlob": "28b34dc91efab53a27680134fbd3bea3b97361f0",
+        "bytes": 3277,
+        "sha256": "07c179e651161189baebabc05bc5e2979947779b040fe8197b2d2dfd83747d41",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run01/stdout.log",
+        "mode": "100644",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "computedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run02-precheck-red/RESULT.json",
+        "mode": "100644",
+        "gitBlob": "8bfb8809040c3b1f1fd79bf24b8cbb0b85afdad9",
+        "computedGitBlob": "8bfb8809040c3b1f1fd79bf24b8cbb0b85afdad9",
+        "bytes": 1682,
+        "sha256": "ecbdb77787637e1d022e12b0e4d1cfe4dd47c6e2ad1f5b4bed7d9416c3185c59",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run02-precheck-red/stderr.log",
+        "mode": "100644",
+        "gitBlob": "e29476f55225d6a6f62b89fbe317ee0bf6ba8069",
+        "computedGitBlob": "e29476f55225d6a6f62b89fbe317ee0bf6ba8069",
+        "bytes": 1564,
+        "sha256": "1cec35ab5f98476dea9aeb407453fede01b4e1914c26d4e65cca0715abcf5fc0",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run02-precheck-red/stdout.log",
+        "mode": "100644",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "computedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run03-qualified16/RESULT.json",
+        "mode": "100644",
+        "gitBlob": "089eb4b92d8dab75fd622e0312c5c02c13aefa74",
+        "computedGitBlob": "089eb4b92d8dab75fd622e0312c5c02c13aefa74",
+        "bytes": 1526,
+        "sha256": "7ef105c6e54a604b0e8989db77b6e63774687c416fc18f9ecdcef69390498ac3",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run03-qualified16/stderr.log",
+        "mode": "100644",
+        "gitBlob": "0357b4b9156d45d6ecc8226396ea860190af8d7e",
+        "computedGitBlob": "0357b4b9156d45d6ecc8226396ea860190af8d7e",
+        "bytes": 4189,
+        "sha256": "925a3ccc9253cbcd61aba45cb9c5bc47eaf28a077552c3b24c0755eb39cd68e8",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run03-qualified16/stdout.log",
+        "mode": "100644",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "computedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run04-widget-type-red/RESULT.json",
+        "mode": "100644",
+        "gitBlob": "6ff3fdc30350e28f2bd0621c0d06d13533baa037",
+        "computedGitBlob": "6ff3fdc30350e28f2bd0621c0d06d13533baa037",
+        "bytes": 1809,
+        "sha256": "e073b30a6d4464abd0389673383eb38b4f8f568d69d9313a9694ad4233a0714f",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run04-widget-type-red/stderr.log.gz",
+        "mode": "100644",
+        "gitBlob": "3069d600d52e214b2eec71232ebe4b22731e61b5",
+        "computedGitBlob": "3069d600d52e214b2eec71232ebe4b22731e61b5",
+        "bytes": 475,
+        "sha256": "0aa54b7c2fc86dc621df40c30a31336a4a2556dffbc31027136c1d0763cd7007",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run04-widget-type-red/stdout.log",
+        "mode": "100644",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "computedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run05-independent-widget/RESULT.json",
+        "mode": "100644",
+        "gitBlob": "df6586d6d7cc9a12e5194bc80f6cc0aa34fd161b",
+        "computedGitBlob": "df6586d6d7cc9a12e5194bc80f6cc0aa34fd161b",
+        "bytes": 1687,
+        "sha256": "3b50a22295dcb4d80700f5fb165478fb007cbf78cc7923e4481cfe9f0a5aecf1",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run05-independent-widget/stderr.log",
+        "mode": "100644",
+        "gitBlob": "5c2af1618d73e7f56fa276c1b4b3e81459a6d045",
+        "computedGitBlob": "5c2af1618d73e7f56fa276c1b4b3e81459a6d045",
+        "bytes": 4613,
+        "sha256": "d867b67e27d47028553cdf9f88609f55a4da14ff1f8c1cf3bbf0c7a640e12a7a",
+        "match": true
+      },
+      {
+        "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run05-independent-widget/stdout.log",
+        "mode": "100644",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "computedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "match": true
+      }
+    ]
+  },
+  "copyManifestSHA256": "64627146976d41cb1e53fa3ec701d91fe108f5fb2e9e6d08fb71a492c579ab61",
+  "publicationReviewSHA256": "ecbba69f8302eb6c3a407d23c5dd0abd361addc29866fac9d6b30ca87d819403",
+  "copyProof": {
+    "count": 70,
+    "storedBytes": 246667,
+    "decodedOriginalBytes": 248787,
+    "allChecksPass": true,
+    "rows": [
+      {
+        "destination": "pinkha/PUBLICATION-cead433a.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/PUBLICATION-cead433a.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1337,
+        "originalBytes": 1337,
+        "storedSHA256": "f81c013be7aba1429b2ebda78364e610739e139648eb50c3189f6df02dcf0a40",
+        "sourceSHA256": "f81c013be7aba1429b2ebda78364e610739e139648eb50c3189f6df02dcf0a40",
+        "storedGitBlob": "4194c00858fb226b9d1bb4af903fe305c3af7575",
+        "sourceGitBlob": "4194c00858fb226b9d1bb4af903fe305c3af7575",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/ROOT-REVIEW-8e29.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/ROOT-REVIEW-8e29.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 2446,
+        "originalBytes": 2446,
+        "storedSHA256": "1c7dfee80f33c692fdbfbfcfd8a1e90a6b4476bdefa2d64dbf12c5a792301ed2",
+        "sourceSHA256": "1c7dfee80f33c692fdbfbfcfd8a1e90a6b4476bdefa2d64dbf12c5a792301ed2",
+        "storedGitBlob": "ee9d39ed7617c481b1954637ace1df7d85fa611a",
+        "sourceGitBlob": "ee9d39ed7617c481b1954637ace1df7d85fa611a",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/SOURCE-FREEZE-PENDING.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/SOURCE-FREEZE-PENDING.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1556,
+        "originalBytes": 1556,
+        "storedSHA256": "0e6ff8823b64b0321430742d5e7d85aab7d872722655082433d0f29718ae76a2",
+        "sourceSHA256": "0e6ff8823b64b0321430742d5e7d85aab7d872722655082433d0f29718ae76a2",
+        "storedGitBlob": "c4df0ea941bbf446db62570b705c2f248c48c237",
+        "sourceGitBlob": "c4df0ea941bbf446db62570b705c2f248c48c237",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/SOURCE-FREEZE-QUALIFIED.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/SOURCE-FREEZE-QUALIFIED.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 4814,
+        "originalBytes": 4814,
+        "storedSHA256": "2daa91f1a7bf3a796bd53c53a851e9ff87a54826adcfae19dceaa30cd0e18c27",
+        "sourceSHA256": "2daa91f1a7bf3a796bd53c53a851e9ff87a54826adcfae19dceaa30cd0e18c27",
+        "storedGitBlob": "55b42b3506f27472c2bcde37bcbb6e50a324e850",
+        "sourceGitBlob": "55b42b3506f27472c2bcde37bcbb6e50a324e850",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/gateway-0e13/REVIEW.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/gateway-0e13/REVIEW.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 2488,
+        "originalBytes": 2488,
+        "storedSHA256": "397c6268177f42cd5e5cc225aa6649d95d876d51b2e80499ca3cfbc4a3dc18e4",
+        "sourceSHA256": "397c6268177f42cd5e5cc225aa6649d95d876d51b2e80499ca3cfbc4a3dc18e4",
+        "storedGitBlob": "232c62da5c1deb393dd13b9c60ae91f6ca0b3f81",
+        "sourceGitBlob": "232c62da5c1deb393dd13b9c60ae91f6ca0b3f81",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/gateway-8e29/REVIEW.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/gateway-8e29/REVIEW.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 4249,
+        "originalBytes": 4249,
+        "storedSHA256": "187788d850ec6da2aeddf6831acd3298677a37d2b3d73905b77683bafabcc506",
+        "sourceSHA256": "187788d850ec6da2aeddf6831acd3298677a37d2b3d73905b77683bafabcc506",
+        "storedGitBlob": "941f97ea0e9554ae4562bcc623886d6a1609d6c0",
+        "sourceGitBlob": "941f97ea0e9554ae4562bcc623886d6a1609d6c0",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/published-4c78c593/GAPS.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/published-4c78c593/GAPS.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 5255,
+        "originalBytes": 5255,
+        "storedSHA256": "4a8456526e3c596840892d07defb9dad07a92a1ed8c8a8422166742db4f434b0",
+        "sourceSHA256": "4a8456526e3c596840892d07defb9dad07a92a1ed8c8a8422166742db4f434b0",
+        "storedGitBlob": "4162cac6aaf164548636bdc08150169a958d6d30",
+        "sourceGitBlob": "4162cac6aaf164548636bdc08150169a958d6d30",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/published-4c78c593/README.md",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/published-4c78c593/README.md"
+        },
+        "encoding": "identity",
+        "storedBytes": 1189,
+        "originalBytes": 1189,
+        "storedSHA256": "3ded860431360715be3c544c65b8220c9ab8c7b6f887d2c110e15b74be21fe02",
+        "sourceSHA256": "3ded860431360715be3c544c65b8220c9ab8c7b6f887d2c110e15b74be21fe02",
+        "storedGitBlob": "acb4de1911458c771b9e4a7651780d5cdbc1b870",
+        "sourceGitBlob": "acb4de1911458c771b9e4a7651780d5cdbc1b870",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run01/RESULT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run01/RESULT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 951,
+        "originalBytes": 951,
+        "storedSHA256": "924c3fc4f28f982c0ba960be88d82502470668b47a037007a1903f93c451c4df",
+        "sourceSHA256": "924c3fc4f28f982c0ba960be88d82502470668b47a037007a1903f93c451c4df",
+        "storedGitBlob": "a33322c78b6b40ba12faa03b033cf69eb698be10",
+        "sourceGitBlob": "a33322c78b6b40ba12faa03b033cf69eb698be10",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run01/stderr.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run01/stderr.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 3277,
+        "originalBytes": 3277,
+        "storedSHA256": "07c179e651161189baebabc05bc5e2979947779b040fe8197b2d2dfd83747d41",
+        "sourceSHA256": "07c179e651161189baebabc05bc5e2979947779b040fe8197b2d2dfd83747d41",
+        "storedGitBlob": "28b34dc91efab53a27680134fbd3bea3b97361f0",
+        "sourceGitBlob": "28b34dc91efab53a27680134fbd3bea3b97361f0",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run01/stdout.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run01/stdout.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 0,
+        "originalBytes": 0,
+        "storedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "storedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sourceGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run02-precheck-red/RESULT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run02-precheck-red/RESULT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1682,
+        "originalBytes": 1682,
+        "storedSHA256": "ecbdb77787637e1d022e12b0e4d1cfe4dd47c6e2ad1f5b4bed7d9416c3185c59",
+        "sourceSHA256": "ecbdb77787637e1d022e12b0e4d1cfe4dd47c6e2ad1f5b4bed7d9416c3185c59",
+        "storedGitBlob": "8bfb8809040c3b1f1fd79bf24b8cbb0b85afdad9",
+        "sourceGitBlob": "8bfb8809040c3b1f1fd79bf24b8cbb0b85afdad9",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run02-precheck-red/stderr.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run02-precheck-red/stderr.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 1564,
+        "originalBytes": 1564,
+        "storedSHA256": "1cec35ab5f98476dea9aeb407453fede01b4e1914c26d4e65cca0715abcf5fc0",
+        "sourceSHA256": "1cec35ab5f98476dea9aeb407453fede01b4e1914c26d4e65cca0715abcf5fc0",
+        "storedGitBlob": "e29476f55225d6a6f62b89fbe317ee0bf6ba8069",
+        "sourceGitBlob": "e29476f55225d6a6f62b89fbe317ee0bf6ba8069",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run02-precheck-red/stdout.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run02-precheck-red/stdout.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 0,
+        "originalBytes": 0,
+        "storedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "storedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sourceGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run03-qualified16/RESULT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run03-qualified16/RESULT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1526,
+        "originalBytes": 1526,
+        "storedSHA256": "7ef105c6e54a604b0e8989db77b6e63774687c416fc18f9ecdcef69390498ac3",
+        "sourceSHA256": "7ef105c6e54a604b0e8989db77b6e63774687c416fc18f9ecdcef69390498ac3",
+        "storedGitBlob": "089eb4b92d8dab75fd622e0312c5c02c13aefa74",
+        "sourceGitBlob": "089eb4b92d8dab75fd622e0312c5c02c13aefa74",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run03-qualified16/stderr.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run03-qualified16/stderr.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 4189,
+        "originalBytes": 4189,
+        "storedSHA256": "925a3ccc9253cbcd61aba45cb9c5bc47eaf28a077552c3b24c0755eb39cd68e8",
+        "sourceSHA256": "925a3ccc9253cbcd61aba45cb9c5bc47eaf28a077552c3b24c0755eb39cd68e8",
+        "storedGitBlob": "0357b4b9156d45d6ecc8226396ea860190af8d7e",
+        "sourceGitBlob": "0357b4b9156d45d6ecc8226396ea860190af8d7e",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run03-qualified16/stdout.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run03-qualified16/stdout.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 0,
+        "originalBytes": 0,
+        "storedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "storedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sourceGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run04-widget-type-red/RESULT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run04-widget-type-red/RESULT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1809,
+        "originalBytes": 1809,
+        "storedSHA256": "e073b30a6d4464abd0389673383eb38b4f8f568d69d9313a9694ad4233a0714f",
+        "sourceSHA256": "e073b30a6d4464abd0389673383eb38b4f8f568d69d9313a9694ad4233a0714f",
+        "storedGitBlob": "6ff3fdc30350e28f2bd0621c0d06d13533baa037",
+        "sourceGitBlob": "6ff3fdc30350e28f2bd0621c0d06d13533baa037",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run04-widget-type-red/stderr.log.gz",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run04-widget-type-red/stderr.log"
+        },
+        "encoding": "gzip-mtime0",
+        "storedBytes": 475,
+        "originalBytes": 2595,
+        "storedSHA256": "0aa54b7c2fc86dc621df40c30a31336a4a2556dffbc31027136c1d0763cd7007",
+        "sourceSHA256": "d4d2b7db83b3f74a7ebadff1e0201cd3b36359e8be9fab8eea24434b42bf99f9",
+        "storedGitBlob": "3069d600d52e214b2eec71232ebe4b22731e61b5",
+        "sourceGitBlob": "0117026a527588ddf8cfc5ee58f88ae5e1dd8ce3",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true,
+          "gzipMtimeZero": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run04-widget-type-red/stdout.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run04-widget-type-red/stdout.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 0,
+        "originalBytes": 0,
+        "storedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "storedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sourceGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run05-independent-widget/RESULT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run05-independent-widget/RESULT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1687,
+        "originalBytes": 1687,
+        "storedSHA256": "3b50a22295dcb4d80700f5fb165478fb007cbf78cc7923e4481cfe9f0a5aecf1",
+        "sourceSHA256": "3b50a22295dcb4d80700f5fb165478fb007cbf78cc7923e4481cfe9f0a5aecf1",
+        "storedGitBlob": "df6586d6d7cc9a12e5194bc80f6cc0aa34fd161b",
+        "sourceGitBlob": "df6586d6d7cc9a12e5194bc80f6cc0aa34fd161b",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run05-independent-widget/stderr.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run05-independent-widget/stderr.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 4613,
+        "originalBytes": 4613,
+        "storedSHA256": "d867b67e27d47028553cdf9f88609f55a4da14ff1f8c1cf3bbf0c7a640e12a7a",
+        "sourceSHA256": "d867b67e27d47028553cdf9f88609f55a4da14ff1f8c1cf3bbf0c7a640e12a7a",
+        "storedGitBlob": "5c2af1618d73e7f56fa276c1b4b3e81459a6d045",
+        "sourceGitBlob": "5c2af1618d73e7f56fa276c1b4b3e81459a6d045",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "pinkha/source-controls/run05-independent-widget/stdout.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-pinkha-integrity-review-20261202/source-controls/run05-independent-widget/stdout.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 0,
+        "originalBytes": 0,
+        "storedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "storedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sourceGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/ACCEPTED-CONTROLS.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/ACCEPTED-CONTROLS.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 3801,
+        "originalBytes": 3801,
+        "storedSHA256": "81a79de25f8fe23d15519defa63190d2af6b3eda3d76a42de79d2b871d23b05e",
+        "sourceSHA256": "81a79de25f8fe23d15519defa63190d2af6b3eda3d76a42de79d2b871d23b05e",
+        "storedGitBlob": "73eb1c93d44649cd4a7d6cb7024a34224208f179",
+        "sourceGitBlob": "73eb1c93d44649cd4a7d6cb7024a34224208f179",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/FIXTURE-CORRECTION-REUSE.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/FIXTURE-CORRECTION-REUSE.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 3093,
+        "originalBytes": 3093,
+        "storedSHA256": "42e726b66c60463ba39b6f4ce6383c46c8992c77ba0ae8734cb903e2d30d79f7",
+        "sourceSHA256": "42e726b66c60463ba39b6f4ce6383c46c8992c77ba0ae8734cb903e2d30d79f7",
+        "storedGitBlob": "6c4a64a4eec7d31c85f44582b5f212f1b19ae6c5",
+        "sourceGitBlob": "6c4a64a4eec7d31c85f44582b5f212f1b19ae6c5",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/FIXTURE-EDIT-PREFLIGHT-OBSERVATION.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/FIXTURE-EDIT-PREFLIGHT-OBSERVATION.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 277,
+        "originalBytes": 277,
+        "storedSHA256": "1254f20cd5efc95fb78e34a0de360b492370b0d395f561c14c12c7dea3ccd918",
+        "sourceSHA256": "1254f20cd5efc95fb78e34a0de360b492370b0d395f561c14c12c7dea3ccd918",
+        "storedGitBlob": "48e94cc205b27ee36e296715c62408343c405249",
+        "sourceGitBlob": "48e94cc205b27ee36e296715c62408343c405249",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/FROZEN-SOURCE-FINAL.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/FROZEN-SOURCE-FINAL.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 2338,
+        "originalBytes": 2338,
+        "storedSHA256": "dc507e2e532a7c266520effdcd4cec80b41504e5a382a2047051c547eb7b84fa",
+        "sourceSHA256": "dc507e2e532a7c266520effdcd4cec80b41504e5a382a2047051c547eb7b84fa",
+        "storedGitBlob": "acacf14f277b87e1f6ee98a7df44889bdac08502",
+        "sourceGitBlob": "acacf14f277b87e1f6ee98a7df44889bdac08502",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/FROZEN-SOURCE-QUALIFIED.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/FROZEN-SOURCE-QUALIFIED.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1977,
+        "originalBytes": 1977,
+        "storedSHA256": "afbfc48fdcf013a52ef9154aad3e983e4857d7e4daa6907bae4698d947037322",
+        "sourceSHA256": "afbfc48fdcf013a52ef9154aad3e983e4857d7e4daa6907bae4698d947037322",
+        "storedGitBlob": "79ca484d2e2d78e88a4db602786d17864c378aac",
+        "sourceGitBlob": "79ca484d2e2d78e88a4db602786d17864c378aac",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/FROZEN-SOURCE.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/FROZEN-SOURCE.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1872,
+        "originalBytes": 1872,
+        "storedSHA256": "095993e28830502c4f03e0e8ef3a021e42067ab37211be061d23dec6ca4f406f",
+        "sourceSHA256": "095993e28830502c4f03e0e8ef3a021e42067ab37211be061d23dec6ca4f406f",
+        "storedGitBlob": "bbc242ae01c6c53846b16be563d1330d4c092fdd",
+        "sourceGitBlob": "bbc242ae01c6c53846b16be563d1330d4c092fdd",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/PROFILE14-QUALIFICATION-JOIN.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/PROFILE14-QUALIFICATION-JOIN.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 2363,
+        "originalBytes": 2363,
+        "storedSHA256": "3bd78d43fec69e005d3aac4aa0bbbbaa217f59da5e97fc6d5ba0bd7c0c9ea458",
+        "sourceSHA256": "3bd78d43fec69e005d3aac4aa0bbbbaa217f59da5e97fc6d5ba0bd7c0c9ea458",
+        "storedGitBlob": "5716be5066d121ed04d6d0944bda722ee65b9d5c",
+        "sourceGitBlob": "5716be5066d121ed04d6d0944bda722ee65b9d5c",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/SOURCE-PRESERVATION.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/SOURCE-PRESERVATION.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 2159,
+        "originalBytes": 2159,
+        "storedSHA256": "c5a4e7044b37fab81d284fb11db5edeb8631ff3b2fc0943a2320bee39cd47116",
+        "sourceSHA256": "c5a4e7044b37fab81d284fb11db5edeb8631ff3b2fc0943a2320bee39cd47116",
+        "storedGitBlob": "92adab8f6ad6e349d5ef17d75bdde22d03f0ff84",
+        "sourceGitBlob": "92adab8f6ad6e349d5ef17d75bdde22d03f0ff84",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/WORKFLOW-EVENT-ASSESSMENT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/WORKFLOW-EVENT-ASSESSMENT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1132,
+        "originalBytes": 1132,
+        "storedSHA256": "5795626056fe58a047bb03853b9e4ab562946339936e6f4cd4acda1dc9d9143e",
+        "sourceSHA256": "5795626056fe58a047bb03853b9e4ab562946339936e6f4cd4acda1dc9d9143e",
+        "storedGitBlob": "6e75b731912c53b78c1cf7978f74ca6c5efda1f0",
+        "sourceGitBlob": "6e75b731912c53b78c1cf7978f74ca6c5efda1f0",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/WORKFLOW-EVENT-SCOPE-d2.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/WORKFLOW-EVENT-SCOPE-d2.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 51139,
+        "originalBytes": 51139,
+        "storedSHA256": "9836e6bdfb95f1c82b8957d8112a20871ead2fb857b4e6dcddb84f06a954d895",
+        "sourceSHA256": "9836e6bdfb95f1c82b8957d8112a20871ead2fb857b4e6dcddb84f06a954d895",
+        "storedGitBlob": "93166e130c9e92621e1a64982c93fbb20957f1fb",
+        "sourceGitBlob": "93166e130c9e92621e1a64982c93fbb20957f1fb",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt01/RESULT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt01/RESULT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1139,
+        "originalBytes": 1139,
+        "storedSHA256": "58253281065d852a2abe84dd2ffe4f373817baa6578419c2d2e4c5b0836b87bf",
+        "sourceSHA256": "58253281065d852a2abe84dd2ffe4f373817baa6578419c2d2e4c5b0836b87bf",
+        "storedGitBlob": "241052be2eaef41694dac33a54bc39165dbae6ed",
+        "sourceGitBlob": "241052be2eaef41694dac33a54bc39165dbae6ed",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt01/START.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt01/START.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 859,
+        "originalBytes": 859,
+        "storedSHA256": "2ddb1610a3a951f8a89f30f9d8f6a29654c9032825f54d4184031cd9c597ed39",
+        "sourceSHA256": "2ddb1610a3a951f8a89f30f9d8f6a29654c9032825f54d4184031cd9c597ed39",
+        "storedGitBlob": "f8170fe59183ac9aeaa11120ecbaff761a54c231",
+        "sourceGitBlob": "f8170fe59183ac9aeaa11120ecbaff761a54c231",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt01/stderr.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt01/stderr.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 3822,
+        "originalBytes": 3822,
+        "storedSHA256": "4546264b668438a8223b68b7221d1949cf608850052003a860cfc11c06b5c673",
+        "sourceSHA256": "4546264b668438a8223b68b7221d1949cf608850052003a860cfc11c06b5c673",
+        "storedGitBlob": "75a7d66c3df72793b91b4652fe411331fdb3380f",
+        "sourceGitBlob": "75a7d66c3df72793b91b4652fe411331fdb3380f",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt01/stdout.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt01/stdout.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 104,
+        "originalBytes": 104,
+        "storedSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "sourceSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "storedGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "sourceGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt02/RESULT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt02/RESULT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1270,
+        "originalBytes": 1270,
+        "storedSHA256": "0d194c6ab36f75736d97bc6692ae010f02794892eacc5d37266d185bc65edc62",
+        "sourceSHA256": "0d194c6ab36f75736d97bc6692ae010f02794892eacc5d37266d185bc65edc62",
+        "storedGitBlob": "b9a41ffd4294adf164a0c2cea16ace144a6346cc",
+        "sourceGitBlob": "b9a41ffd4294adf164a0c2cea16ace144a6346cc",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt02/START.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt02/START.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 990,
+        "originalBytes": 990,
+        "storedSHA256": "d5cb1e33aeed57a88a6f1aab94f97a0359a7db28b2d34b426f3b177384dfb4b9",
+        "sourceSHA256": "d5cb1e33aeed57a88a6f1aab94f97a0359a7db28b2d34b426f3b177384dfb4b9",
+        "storedGitBlob": "ee25fd065058c6dd4e7a307fff14daaede689d5c",
+        "sourceGitBlob": "ee25fd065058c6dd4e7a307fff14daaede689d5c",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt02/stderr.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt02/stderr.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 3822,
+        "originalBytes": 3822,
+        "storedSHA256": "8989d16bca62e94fbd7149fd48d27822bb46a1fcbe1bfc5d816a0f829d5590e7",
+        "sourceSHA256": "8989d16bca62e94fbd7149fd48d27822bb46a1fcbe1bfc5d816a0f829d5590e7",
+        "storedGitBlob": "c90d64c12eba83205968d3638b8941620b6b4359",
+        "sourceGitBlob": "c90d64c12eba83205968d3638b8941620b6b4359",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt02/stdout.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt02/stdout.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 104,
+        "originalBytes": 104,
+        "storedSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "sourceSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "storedGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "sourceGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt03/RESULT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt03/RESULT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1286,
+        "originalBytes": 1286,
+        "storedSHA256": "a4b035831a002bddc009bed499662a35a938bfbcbcf53b3b80499456065bc690",
+        "sourceSHA256": "a4b035831a002bddc009bed499662a35a938bfbcbcf53b3b80499456065bc690",
+        "storedGitBlob": "7ca0892107fc84cc6771438099a5eeb9fc9e0959",
+        "sourceGitBlob": "7ca0892107fc84cc6771438099a5eeb9fc9e0959",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt03/START.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt03/START.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1006,
+        "originalBytes": 1006,
+        "storedSHA256": "c3a0a7bc5cae9865db130fdf76bb08cc2ded4cc3bd16e658c8126643f78b23e6",
+        "sourceSHA256": "c3a0a7bc5cae9865db130fdf76bb08cc2ded4cc3bd16e658c8126643f78b23e6",
+        "storedGitBlob": "b63b023d0219934664974041ab9db0b29ff1aadd",
+        "sourceGitBlob": "b63b023d0219934664974041ab9db0b29ff1aadd",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt03/stderr.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt03/stderr.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 4534,
+        "originalBytes": 4534,
+        "storedSHA256": "6c7854e3aeb8225b721053836a920959c5eaaa1e363f0101d1234a93333235cd",
+        "sourceSHA256": "6c7854e3aeb8225b721053836a920959c5eaaa1e363f0101d1234a93333235cd",
+        "storedGitBlob": "c02808d0ad3ff0335393dd0f7b20df6ad6572dcf",
+        "sourceGitBlob": "c02808d0ad3ff0335393dd0f7b20df6ad6572dcf",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt03/stdout.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt03/stdout.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 104,
+        "originalBytes": 104,
+        "storedSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "sourceSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "storedGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "sourceGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt04/RESULT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt04/RESULT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1275,
+        "originalBytes": 1275,
+        "storedSHA256": "df417e39b644e1e75855d06fec0024be4b160998698a4044c72f32e9e217bccd",
+        "sourceSHA256": "df417e39b644e1e75855d06fec0024be4b160998698a4044c72f32e9e217bccd",
+        "storedGitBlob": "c967fe06ce22253c69982146fd000aef64cea08c",
+        "sourceGitBlob": "c967fe06ce22253c69982146fd000aef64cea08c",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt04/START.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt04/START.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 996,
+        "originalBytes": 996,
+        "storedSHA256": "916f02a6718e174f69bf0211c174e003f7a461113d528cc3c9eb2656c35ce410",
+        "sourceSHA256": "916f02a6718e174f69bf0211c174e003f7a461113d528cc3c9eb2656c35ce410",
+        "storedGitBlob": "e52cdce4108d7f84b00155a65df67feb642e6534",
+        "sourceGitBlob": "e52cdce4108d7f84b00155a65df67feb642e6534",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt04/stderr.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt04/stderr.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 4534,
+        "originalBytes": 4534,
+        "storedSHA256": "8591f58b108122542da59e8e8e0ccc73505cf4bf3d94e64fddbaa77ba4ca70ef",
+        "sourceSHA256": "8591f58b108122542da59e8e8e0ccc73505cf4bf3d94e64fddbaa77ba4ca70ef",
+        "storedGitBlob": "f6bcbdd6b712fc2631fc44d1b1fbce3d30c158d8",
+        "sourceGitBlob": "f6bcbdd6b712fc2631fc44d1b1fbce3d30c158d8",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt04/stdout.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt04/stdout.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 104,
+        "originalBytes": 104,
+        "storedSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "sourceSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "storedGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "sourceGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt05-red/RESULT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt05-red/RESULT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1233,
+        "originalBytes": 1233,
+        "storedSHA256": "96b8914a86744e35ed3cf363d6d8f6dc8c0b8eaba0ddbe8119348e0a596692ef",
+        "sourceSHA256": "96b8914a86744e35ed3cf363d6d8f6dc8c0b8eaba0ddbe8119348e0a596692ef",
+        "storedGitBlob": "07d5bceee6d8f4027b9dabdf4029f14f8ee98720",
+        "sourceGitBlob": "07d5bceee6d8f4027b9dabdf4029f14f8ee98720",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt05-red/stderr.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt05-red/stderr.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 4275,
+        "originalBytes": 4275,
+        "storedSHA256": "96728466e783477ae3f73386c64e53a4be7ff592dbed8e3f676706339b0f29cc",
+        "sourceSHA256": "96728466e783477ae3f73386c64e53a4be7ff592dbed8e3f676706339b0f29cc",
+        "storedGitBlob": "dab7df0d5f77ac1dfc1084d82185405179226786",
+        "sourceGitBlob": "dab7df0d5f77ac1dfc1084d82185405179226786",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt05-red/stdout.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt05-red/stdout.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 0,
+        "originalBytes": 0,
+        "storedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "storedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sourceGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt06/RESULT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt06/RESULT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1298,
+        "originalBytes": 1298,
+        "storedSHA256": "bd8ddda023649341777040b69f08b96c2aefdd9f5e6658ff30eb75e3fb42d31a",
+        "sourceSHA256": "bd8ddda023649341777040b69f08b96c2aefdd9f5e6658ff30eb75e3fb42d31a",
+        "storedGitBlob": "6df7b5a75486987238a078e73a8c34776d8b5a5d",
+        "sourceGitBlob": "6df7b5a75486987238a078e73a8c34776d8b5a5d",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt06/START.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt06/START.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1018,
+        "originalBytes": 1018,
+        "storedSHA256": "67918db8b40cf26cece78df956894e6d4e6b3e7d8399036a9e75d0f683a3dce1",
+        "sourceSHA256": "67918db8b40cf26cece78df956894e6d4e6b3e7d8399036a9e75d0f683a3dce1",
+        "storedGitBlob": "620bbb34b45ced883586c81ac32720f8284cfc9b",
+        "sourceGitBlob": "620bbb34b45ced883586c81ac32720f8284cfc9b",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt06/source-test-file.py",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt06/source-test-file.py"
+        },
+        "encoding": "identity",
+        "storedBytes": 28768,
+        "originalBytes": 28768,
+        "storedSHA256": "ac8a7e286f1c7114981736ef2aea3071e53cab21779e1c81810431d9816dbedc",
+        "sourceSHA256": "ac8a7e286f1c7114981736ef2aea3071e53cab21779e1c81810431d9816dbedc",
+        "storedGitBlob": "c617b2c2012ecf8e54c5602b801ad4dc088a8bd1",
+        "sourceGitBlob": "c617b2c2012ecf8e54c5602b801ad4dc088a8bd1",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt06/stderr.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt06/stderr.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 6203,
+        "originalBytes": 6203,
+        "storedSHA256": "7716e588c7396d561dc98baddc96d0806b4dff8a57562efa990d33edaecd6692",
+        "sourceSHA256": "7716e588c7396d561dc98baddc96d0806b4dff8a57562efa990d33edaecd6692",
+        "storedGitBlob": "d6d7c38ef8220484a039fca80706d64b6728c6c5",
+        "sourceGitBlob": "d6d7c38ef8220484a039fca80706d64b6728c6c5",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt06/stdout.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt06/stdout.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 104,
+        "originalBytes": 104,
+        "storedSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "sourceSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+        "storedGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "sourceGitBlob": "cb12a61ff370f1f3ec82948840550ed2dcb37cc4",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt07-corrected-method/RESULT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt07-corrected-method/RESULT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1069,
+        "originalBytes": 1069,
+        "storedSHA256": "38bf404710b0d826e2a14ff16bd90161c58d68e755520d34ae0ecb357caef51e",
+        "sourceSHA256": "38bf404710b0d826e2a14ff16bd90161c58d68e755520d34ae0ecb357caef51e",
+        "storedGitBlob": "72937cae58d94318c97d9a312567cb2601c933d0",
+        "sourceGitBlob": "72937cae58d94318c97d9a312567cb2601c933d0",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt07-corrected-method/stderr.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt07-corrected-method/stderr.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 232,
+        "originalBytes": 232,
+        "storedSHA256": "c09da4f363e1decb93587d5234b7b0eddd74c9697bc4d30ee7f438f4ce8f3eda",
+        "sourceSHA256": "c09da4f363e1decb93587d5234b7b0eddd74c9697bc4d30ee7f438f4ce8f3eda",
+        "storedGitBlob": "cac4f83c9123e0dcc7cc9d8add5e2936d733ce97",
+        "sourceGitBlob": "cac4f83c9123e0dcc7cc9d8add5e2936d733ce97",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/attempt07-corrected-method/stdout.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/attempt07-corrected-method/stdout.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 0,
+        "originalBytes": 0,
+        "storedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "storedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sourceGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/contract-only-09c77363/RESULT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/contract-only-09c77363/RESULT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1104,
+        "originalBytes": 1104,
+        "storedSHA256": "b85cfac53d0e23ecabda567f0f3088671083b49fcc25fb79a48e8ab546ef67bc",
+        "sourceSHA256": "b85cfac53d0e23ecabda567f0f3088671083b49fcc25fb79a48e8ab546ef67bc",
+        "storedGitBlob": "38468c2870a5506236c1d21b172553d9b3fc8855",
+        "sourceGitBlob": "38468c2870a5506236c1d21b172553d9b3fc8855",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/contract-only-09c77363/SOURCE-CONTRACT.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/contract-only-09c77363/SOURCE-CONTRACT.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 914,
+        "originalBytes": 914,
+        "storedSHA256": "e2085d391f17f3578273017094e142070f02b392b5107aa2b02f9a0b795ae138",
+        "sourceSHA256": "e2085d391f17f3578273017094e142070f02b392b5107aa2b02f9a0b795ae138",
+        "storedGitBlob": "cf9605901fce5f96d18599b06dd1db69f571111b",
+        "sourceGitBlob": "cf9605901fce5f96d18599b06dd1db69f571111b",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/contract-only-09c77363/stderr.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/contract-only-09c77363/stderr.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 0,
+        "originalBytes": 0,
+        "storedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "storedGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sourceGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/contract-only-09c77363/stdout.log",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/contract-only-09c77363/stdout.log"
+        },
+        "encoding": "identity",
+        "storedBytes": 826,
+        "originalBytes": 826,
+        "storedSHA256": "c5d7ad59b2710b614c7aff5da0fd7b23600282358803cd3f6bbf3a391c8215ac",
+        "sourceSHA256": "c5d7ad59b2710b614c7aff5da0fd7b23600282358803cd3f6bbf3a391c8215ac",
+        "storedGitBlob": "61103870b66c4fb66965673e4c7fffd376e63485",
+        "sourceGitBlob": "61103870b66c4fb66965673e4c7fffd376e63485",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/ROOT-REVIEW-7989703c.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/ROOT-REVIEW-7989703c.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 6428,
+        "originalBytes": 6428,
+        "storedSHA256": "f33866123a99f542a74078b4ebe464ef97892e3cda67e57f8d782e646e5ddfd5",
+        "sourceSHA256": "f33866123a99f542a74078b4ebe464ef97892e3cda67e57f8d782e646e5ddfd5",
+        "storedGitBlob": "7637036b7982fcab6aa38465491c57bbfe146d0d",
+        "sourceGitBlob": "7637036b7982fcab6aa38465491c57bbfe146d0d",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/independent-review/README.md",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-maktabah-integrity-review-20261202/final-7989703c9d8a/README.md"
+        },
+        "encoding": "identity",
+        "storedBytes": 4661,
+        "originalBytes": 4661,
+        "storedSHA256": "725c742dc15bbcdd9a0d8b8dd1c90fa74096709c3746528a6b249456b5673ed0",
+        "sourceSHA256": "725c742dc15bbcdd9a0d8b8dd1c90fa74096709c3746528a6b249456b5673ed0",
+        "storedGitBlob": "85c89ee99e40fe339af6769b36db843602c0a522",
+        "sourceGitBlob": "85c89ee99e40fe339af6769b36db843602c0a522",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/independent-review/REVIEW.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-maktabah-integrity-review-20261202/final-7989703c9d8a/REVIEW.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 15899,
+        "originalBytes": 15899,
+        "storedSHA256": "e2d0d33e69c1b6cdb9ed02d8dd69c9279c8f9ac2f9ae446ff8c205180df92ca1",
+        "sourceSHA256": "e2d0d33e69c1b6cdb9ed02d8dd69c9279c8f9ac2f9ae446ff8c205180df92ca1",
+        "storedGitBlob": "174baa7d2bc8446c440f2667e75a13c93559771b",
+        "sourceGitBlob": "174baa7d2bc8446c440f2667e75a13c93559771b",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/independent-review/SEAL.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/hanlin-maktabah-integrity-review-20261202/final-7989703c9d8a/SEAL.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 697,
+        "originalBytes": 697,
+        "storedSHA256": "39b3c104300df6e0bed8a233b13f66ebb86bc3d8fa6627035ed0721cb780f7c5",
+        "sourceSHA256": "39b3c104300df6e0bed8a233b13f66ebb86bc3d8fa6627035ed0721cb780f7c5",
+        "storedGitBlob": "b0870a8058bf37f3aa444de412b8dc63b564506a",
+        "sourceGitBlob": "b0870a8058bf37f3aa444de412b8dc63b564506a",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/source-identities/test_hanlin_application_source-7989703c.py.txt",
+        "source": {
+          "kind": "immutable-git",
+          "repository": "davidpovarsky/Maktabah",
+          "commit": "7989703c9d8a40fb0aa9f01b95f161d939a38f9a",
+          "path": "Scripts/CI/test_hanlin_application_source.py",
+          "actualBlob": "5dc43358a67221189f24ed92c6a3a1a174888bdc"
+        },
+        "encoding": "identity",
+        "storedBytes": 29034,
+        "originalBytes": 29034,
+        "storedSHA256": "478207a352940cfc26932ea7fd23a8c23927f420ae982c52e02e98b012ad55c9",
+        "sourceSHA256": "478207a352940cfc26932ea7fd23a8c23927f420ae982c52e02e98b012ad55c9",
+        "storedGitBlob": "5dc43358a67221189f24ed92c6a3a1a174888bdc",
+        "sourceGitBlob": "5dc43358a67221189f24ed92c6a3a1a174888bdc",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      },
+      {
+        "destination": "maktabah/PUBLICATION-77ca8816.json",
+        "source": {
+          "kind": "original-file",
+          "path": "/mnt/development/projects/evidence/maktabah-hanlin-application-contract-20261202/PUBLICATION-77ca8816.json"
+        },
+        "encoding": "identity",
+        "storedBytes": 1697,
+        "originalBytes": 1697,
+        "storedSHA256": "d909b08f428a88d4c62e73f5aee66bf21d10c3db741de67de9e3338294f2a108",
+        "sourceSHA256": "d909b08f428a88d4c62e73f5aee66bf21d10c3db741de67de9e3338294f2a108",
+        "storedGitBlob": "d9e82c75ea9550cb988cc60e11654db9aa13c381",
+        "sourceGitBlob": "d9e82c75ea9550cb988cc60e11654db9aa13c381",
+        "checks": {
+          "storedBytes": true,
+          "storedSHA256": true,
+          "storedGitBlob": true,
+          "sourceBytes": true,
+          "sourceSHA256": true,
+          "sourceGitBlob": true,
+          "decodedEqualsOriginal": true
+        }
+      }
+    ]
+  },
+  "controlEvidence": {
+    "maktabah": {
+      "actualAttempt06": {
+        "path": "maktabah/attempt06/stderr.log",
+        "sha256": "7716e588c7396d561dc98baddc96d0806b4dff8a57562efa990d33edaecd6692",
+        "rows": [
+          {
+            "method": "test_altered_native_prepared_resource_is_denied_before_original_check",
+            "result": "ok"
+          },
+          {
+            "method": "test_contract_tampering_is_not_an_application_admission",
+            "result": "ok"
+          },
+          {
+            "method": "test_exact_original_native_prepared_resources_are_admitted",
+            "result": "ok"
+          },
+          {
+            "method": "test_existing_managed_checkout_uses_only_original_check",
+            "result": "ok"
+          },
+          {
+            "method": "test_forged_native_support_receipt_is_rejected",
+            "result": "FAIL"
+          },
+          {
+            "method": "test_hidden_source_edit_is_caught_by_actual_blob",
+            "result": "ok"
+          },
+          {
+            "method": "test_legacy_gitlink_is_preserved_and_refused",
+            "result": "ok"
+          },
+          {
+            "method": "test_missing_ignore_rule_is_not_added",
+            "result": "ok"
+          },
+          {
+            "method": "test_missing_or_wrong_native_archive_qualification_blocks_fresh_installation",
+            "result": "ok"
+          },
+          {
+            "method": "test_missing_skip_worktree_source_is_caught",
+            "result": "ok"
+          },
+          {
+            "method": "test_native_empty_set_cannot_disable_original_validation",
+            "result": "ok"
+          },
+          {
+            "method": "test_native_member_change_breaks_retained_inventory",
+            "result": "ok"
+          },
+          {
+            "method": "test_native_mutation_during_original_check_is_rejected",
+            "result": "ok"
+          },
+          {
+            "method": "test_native_prepared_receipt_cannot_admit_an_arbitrary_tracked_source",
+            "result": "ok"
+          },
+          {
+            "method": "test_native_prepared_resources_require_the_selected_original_support_owner",
+            "result": "ok"
+          },
+          {
+            "method": "test_original_failure_propagates_without_rewriting_marker",
+            "result": "ok"
+          },
+          {
+            "method": "test_paired_prepared_resource_and_mutable_receipt_edit_is_denied",
+            "result": "ok"
+          },
+          {
+            "method": "test_partial_original_install_is_retained_without_completion_marker",
+            "result": "ok"
+          },
+          {
+            "method": "test_pending_profile_blocks_before_destination_or_execution",
+            "result": "ok"
+          },
+          {
+            "method": "test_real_git_file_is_authenticated_without_conversion",
+            "result": "ok"
+          },
+          {
+            "method": "test_real_public_contract_source_closure_without_execution",
+            "result": "ok"
+          },
+          {
+            "method": "test_self_consistent_generated_receipt_forgery_is_rejected",
+            "result": "ok"
+          },
+          {
+            "method": "test_skip_worktree_selected_blob_cannot_be_replaced_by_a_directory",
+            "result": "ok"
+          },
+          {
+            "method": "test_source_executable_mode_is_checked_independently",
+            "result": "ok"
+          },
+          {
+            "method": "test_source_paths_cannot_be_shortened_in_receipt",
+            "result": "ok"
+          },
+          {
+            "method": "test_staged_gitlink_is_refused_without_rewriting",
+            "result": "ok"
+          },
+          {
+            "method": "test_staged_source_blob_cannot_be_hidden_by_matching_worktree",
+            "result": "ok"
+          },
+          {
+            "method": "test_tracked_gitlink_with_committed_ignore_is_admitted",
+            "result": "ok"
+          },
+          {
+            "method": "test_unmanaged_destination_is_never_relabelled",
+            "result": "ok"
+          },
+          {
+            "method": "test_untracked_source_and_escaping_symlink_are_rejected",
+            "result": "ok"
+          },
+          {
+            "method": "test_wrong_origin_and_parent_repository_are_rejected",
+            "result": "ok"
+          },
+          {
+            "method": "test_legacy_verify_and_initialize_callables_stay_on_original_route",
+            "result": "ok"
+          }
+        ],
+        "declaredRunCount": 32,
+        "unittestSeconds": 17.084,
+        "terminal": [
+          "Ran 32 tests in 17.084s",
+          "",
+          "FAILED (failures=1)"
+        ]
+      },
+      "actualTargetedAttempt07": {
+        "path": "maktabah/attempt07-corrected-method/stderr.log",
+        "sha256": "c09da4f363e1decb93587d5234b7b0eddd74c9697bc4d30ee7f438f4ce8f3eda",
+        "rows": [
+          {
+            "method": "test_forged_native_support_receipt_is_rejected",
+            "result": "ok"
+          }
+        ],
+        "declaredRunCount": 1,
+        "unittestSeconds": 1.454,
+        "terminal": [
+          "Ran 1 test in 1.454s",
+          "",
+          "OK"
+        ]
+      },
+      "acceptedDistinctMethods": [
+        "test_altered_native_prepared_resource_is_denied_before_original_check",
+        "test_contract_tampering_is_not_an_application_admission",
+        "test_exact_original_native_prepared_resources_are_admitted",
+        "test_existing_managed_checkout_uses_only_original_check",
+        "test_forged_native_support_receipt_is_rejected",
+        "test_hidden_source_edit_is_caught_by_actual_blob",
+        "test_legacy_gitlink_is_preserved_and_refused",
+        "test_legacy_verify_and_initialize_callables_stay_on_original_route",
+        "test_missing_ignore_rule_is_not_added",
+        "test_missing_or_wrong_native_archive_qualification_blocks_fresh_installation",
+        "test_missing_skip_worktree_source_is_caught",
+        "test_native_empty_set_cannot_disable_original_validation",
+        "test_native_member_change_breaks_retained_inventory",
+        "test_native_mutation_during_original_check_is_rejected",
+        "test_native_prepared_receipt_cannot_admit_an_arbitrary_tracked_source",
+        "test_native_prepared_resources_require_the_selected_original_support_owner",
+        "test_original_failure_propagates_without_rewriting_marker",
+        "test_paired_prepared_resource_and_mutable_receipt_edit_is_denied",
+        "test_partial_original_install_is_retained_without_completion_marker",
+        "test_pending_profile_blocks_before_destination_or_execution",
+        "test_real_git_file_is_authenticated_without_conversion",
+        "test_real_public_contract_source_closure_without_execution",
+        "test_self_consistent_generated_receipt_forgery_is_rejected",
+        "test_skip_worktree_selected_blob_cannot_be_replaced_by_a_directory",
+        "test_source_executable_mode_is_checked_independently",
+        "test_source_paths_cannot_be_shortened_in_receipt",
+        "test_staged_gitlink_is_refused_without_rewriting",
+        "test_staged_source_blob_cannot_be_hidden_by_matching_worktree",
+        "test_tracked_gitlink_with_committed_ignore_is_admitted",
+        "test_unmanaged_destination_is_never_relabelled",
+        "test_untracked_source_and_escaping_symlink_are_rejected",
+        "test_wrong_origin_and_parent_repository_are_rejected"
+      ],
+      "reused31ExactRawMembership": true,
+      "originalFailedSuiteRemainsExit1": true,
+      "noNewWhole32PassClaim": true,
+      "onlyChangedMethod": [
+        "test_forged_native_support_receipt_is_rejected"
+      ],
+      "allOtherModuleAndSharedFixtureASTEqual": true,
+      "unchangedASTSHA256": "a7d5c7b0af950930fba860ec5e37a7042da223b207f150bccd459a0d0d4b8036",
+      "productionJoin": [
+        {
+          "path": "Scripts/CI/prepare-hanlin-sdk.py",
+          "expected": "fc445d744f3b085fd87c5c998bed2440c6f5b8f02947a8d00508e98016dd79b2",
+          "actual": "fc445d744f3b085fd87c5c998bed2440c6f5b8f02947a8d00508e98016dd79b2",
+          "match": true
+        },
+        {
+          "path": "Scripts/CI/hanlin_application_source.py",
+          "expected": "23214f3c2d36e52d3ef10780f89bb6c017bc20ac6dfb49c28da354dc5289da52",
+          "actual": "23214f3c2d36e52d3ef10780f89bb6c017bc20ac6dfb49c28da354dc5289da52",
+          "match": true
+        },
+        {
+          "path": "Scripts/CI/hanlin-application-source.inputs.json",
+          "expected": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
+          "actual": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
+          "match": true
+        }
+      ]
+    },
+    "pinkha": {
+      "actualRun05": {
+        "path": "pinkha/source-controls/run05-independent-widget/stderr.log",
+        "sha256": "d867b67e27d47028553cdf9f88609f55a4da14ff1f8c1cf3bbf0c7a640e12a7a",
+        "rows": [
+          {
+            "method": "test_assume_unchanged_cannot_hide_modified_selected_body",
+            "result": "ok"
+          },
+          {
+            "method": "test_assume_unchanged_cannot_hide_physical_executable_change",
+            "result": "ok"
+          },
+          {
+            "method": "test_empty_changed_and_duplicate_native_target_lists_are_denied",
+            "result": "ok"
+          },
+          {
+            "method": "test_genuine_selected16_description_supports_independent_install_destinations",
+            "result": "ok"
+          },
+          {
+            "method": "test_hidden_original_app_intents_generator_is_rejected_before_any_delegate",
+            "result": "ok"
+          },
+          {
+            "method": "test_incomplete_description_remains_a_closed_gate",
+            "result": "ok"
+          },
+          {
+            "method": "test_independent_checkout_policy_rejects_a_git_file",
+            "result": "ok"
+          },
+          {
+            "method": "test_index_blob_cannot_replace_committed_source_authority",
+            "result": "ok"
+          },
+          {
+            "method": "test_index_mode_cannot_replace_committed_source_mode",
+            "result": "ok"
+          },
+          {
+            "method": "test_materialized_tracked_file_cannot_be_replaced_by_a_directory",
+            "result": "ok"
+          },
+          {
+            "method": "test_missing_native_installation_membership_is_denied",
+            "result": "ok"
+          },
+          {
+            "method": "test_mutable_source_paths_and_sparse_patterns_cannot_drop_original_coverage",
+            "result": "ok"
+          },
+          {
+            "method": "test_original_check_cannot_change_source_after_the_authenticated_inventory",
+            "result": "ok"
+          },
+          {
+            "method": "test_original_header_search_path_is_required",
+            "result": "ok"
+          },
+          {
+            "method": "test_original_native_scope_is_not_relabelled_as_runtime_acceptance",
+            "result": "ok"
+          },
+          {
+            "method": "test_original_widget_exception_requires_exact_files_hashes_and_selected_owner",
+            "result": "ok"
+          },
+          {
+            "method": "test_paired_generated_output_and_receipt_forgery_is_denied_before_delegate",
+            "result": "ok"
+          },
+          {
+            "method": "test_paired_widget_body_and_receipt_forgery_is_rejected_before_delegate",
+            "result": "ok"
+          },
+          {
+            "method": "test_retained_actual_selected16_output_hashes_are_accepted_without_execution",
+            "result": "ok"
+          },
+          {
+            "method": "test_skip_worktree_cannot_hide_missing_selected_source",
+            "result": "ok"
+          },
+          {
+            "method": "test_unselected_sparse_source_may_be_absent_but_materialized_edits_are_rejected",
+            "result": "ok"
+          },
+          {
+            "method": "test_valid_fixture_uses_original_pure_helpers_and_existing_entry",
+            "result": "ok"
+          }
+        ],
+        "declaredRunCount": 22,
+        "unittestSeconds": 5.007,
+        "terminal": [
+          "Ran 22 tests in 5.007s",
+          "",
+          "OK"
+        ]
+      },
+      "beforeAfterSourceHashesEqual": true,
+      "nativeAcceptance": false
+    }
+  },
+  "scopeWordingChecks": {
+    "readmeDeclaresDocsOnly": true,
+    "notNewFull32Pass": true,
+    "literal31FailureAndOneTargetedPass": true,
+    "pinkha22SourceControls": true,
+    "installerNativeStillNotRun": true,
+    "oauthReleaseNotEstablished": true,
+    "runtimeAcceptanceFalse": true,
+    "sourceOrTestChangesFalse": true,
+    "originalFailureRetained": true
+  },
+  "privateMaterialScan": {
+    "scope": "All70 original/decoded payloads plus3 new metadata files; exact Git payload data only, no other repository or profile scan",
+    "logicalFiles": 73,
+    "bytes": 324096,
+    "rules": [
+      "private_key",
+      "github_token",
+      "openai_token",
+      "aws_access_key",
+      "google_oauth",
+      "credential_url",
+      "bearer_header",
+      "jwt_value",
+      "signed_url",
+      "credential_assignment"
+    ],
+    "potentialMatches": 0,
+    "matches": [],
+    "valuesPrinted": false,
+    "limitation": "Bounded high-confidence credential/private-key/signed-URL scan, not universal secret detection or application security validation"
+  },
+  "adjacentProfileReferences": [
+    {
+      "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/evidence-run03/selected16-binding.json",
+      "baseBlob": "db7da73bfc3532a7144e82a55688a1edfb8e4603",
+      "currentBlob": "db7da73bfc3532a7144e82a55688a1edfb8e4603",
+      "unchanged": true,
+      "previousProfileQualificationNotRepeated": true
+    },
+    {
+      "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/evidence-run03/selected14-binding.json",
+      "baseBlob": "d77465d30faba7c4852052f6e1e664775e1c3c7c",
+      "currentBlob": "d77465d30faba7c4852052f6e1e664775e1c3c7c",
+      "unchanged": true,
+      "previousProfileQualificationNotRepeated": true
+    },
+    {
+      "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-widget-archive/ORIGINAL-WIDGET-ARCHIVE-QUALIFICATION.json",
+      "baseBlob": "77a4ddc7ac23c51c9075e6ea6f6f872f54d3c8f9",
+      "currentBlob": "77a4ddc7ac23c51c9075e6ea6f6f872f54d3c8f9",
+      "unchanged": true,
+      "previousProfileQualificationNotRepeated": true
+    },
+    {
+      "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-widget-archive/HanlinExpoWidgetRuntimeSupport.zip",
+      "baseBlob": "0ad41b4cd78776c02488f01196acb26fabf50686",
+      "currentBlob": "0ad41b4cd78776c02488f01196acb26fabf50686",
+      "unchanged": true,
+      "previousProfileQualificationNotRepeated": true
+    },
+    {
+      "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/archive-retry02-closure/terminal-proof/CLOSURE.json",
+      "baseBlob": "a50b9d20168be47eb29ecf4ef7def97b0e2f984c",
+      "currentBlob": "a50b9d20168be47eb29ecf4ef7def97b0e2f984c",
+      "unchanged": true,
+      "previousProfileQualificationNotRepeated": true
+    }
+  ],
+  "operations": {
+    "testsExecuted": false,
+    "sourceOrRefChanges": false,
+    "nativeOrInstallerOrResolver": false,
+    "pushOrPR": false,
+    "soleWrite": "This external JSON review receipt"
+  },
+  "readCommands": [
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "-s",
+        "--format=%P",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b"
+      ],
+      "exit": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "6f721e752e6b764f15c2d95ab9ceb5ded2cddd042fbc16ac68d24d6e137b25d0",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "rev-parse",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b^{tree}"
+      ],
+      "exit": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "407b310dbd1ca69f9094b04c906ed797649cca95e3d462a7b4e0e1d18312828d",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "diff",
+        "--name-status",
+        "--no-renames",
+        "9dfc357e446bf1df39c9b6006d0272aff568f852",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b"
+      ],
+      "exit": 0,
+      "stdoutBytes": 8364,
+      "stdoutSHA256": "d703267257e55ca1f99b460478ce7f34f1dbe2bfcfc8531e9fdbfeeb8d9b05af",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "ls-tree",
+        "-r",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b",
+        "--",
+        "docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202"
+      ],
+      "exit": 0,
+      "stdoutBytes": 12087,
+      "stdoutSHA256": "77890cc976781a3e0053970e2568430f9bbbf39871036a6bdc91aec5fd62ca4c",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/COPY-MANIFEST.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 47725,
+      "stdoutSHA256": "64627146976d41cb1e53fa3ec701d91fe108f5fb2e9e6d08fb71a492c579ab61",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/PUBLICATION-REVIEW.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 18707,
+      "stdoutSHA256": "ecbba69f8302eb6c3a407d23c5dd0abd361addc29866fac9d6b30ca87d819403",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/README.md"
+      ],
+      "exit": 0,
+      "stdoutBytes": 8877,
+      "stdoutSHA256": "493d7ae92a9a5f4d62103c33362a1c6f840d7b2afb3b9c1cd98f2bca3eb6ec0e",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/ACCEPTED-CONTROLS.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 3801,
+      "stdoutSHA256": "81a79de25f8fe23d15519defa63190d2af6b3eda3d76a42de79d2b871d23b05e",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/FIXTURE-CORRECTION-REUSE.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 3093,
+      "stdoutSHA256": "42e726b66c60463ba39b6f4ce6383c46c8992c77ba0ae8734cb903e2d30d79f7",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/FIXTURE-EDIT-PREFLIGHT-OBSERVATION.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 277,
+      "stdoutSHA256": "1254f20cd5efc95fb78e34a0de360b492370b0d395f561c14c12c7dea3ccd918",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/FROZEN-SOURCE-FINAL.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 2338,
+      "stdoutSHA256": "dc507e2e532a7c266520effdcd4cec80b41504e5a382a2047051c547eb7b84fa",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/FROZEN-SOURCE-QUALIFIED.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1977,
+      "stdoutSHA256": "afbfc48fdcf013a52ef9154aad3e983e4857d7e4daa6907bae4698d947037322",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/FROZEN-SOURCE.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1872,
+      "stdoutSHA256": "095993e28830502c4f03e0e8ef3a021e42067ab37211be061d23dec6ca4f406f",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/PROFILE14-QUALIFICATION-JOIN.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 2363,
+      "stdoutSHA256": "3bd78d43fec69e005d3aac4aa0bbbbaa217f59da5e97fc6d5ba0bd7c0c9ea458",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/PUBLICATION-77ca8816.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1697,
+      "stdoutSHA256": "d909b08f428a88d4c62e73f5aee66bf21d10c3db741de67de9e3338294f2a108",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/ROOT-REVIEW-7989703c.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 6428,
+      "stdoutSHA256": "f33866123a99f542a74078b4ebe464ef97892e3cda67e57f8d782e646e5ddfd5",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/SOURCE-PRESERVATION.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 2159,
+      "stdoutSHA256": "c5a4e7044b37fab81d284fb11db5edeb8631ff3b2fc0943a2320bee39cd47116",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/WORKFLOW-EVENT-ASSESSMENT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1132,
+      "stdoutSHA256": "5795626056fe58a047bb03853b9e4ab562946339936e6f4cd4acda1dc9d9143e",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/WORKFLOW-EVENT-SCOPE-d2.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 51139,
+      "stdoutSHA256": "9836e6bdfb95f1c82b8957d8112a20871ead2fb857b4e6dcddb84f06a954d895",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt01/RESULT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1139,
+      "stdoutSHA256": "58253281065d852a2abe84dd2ffe4f373817baa6578419c2d2e4c5b0836b87bf",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt01/START.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 859,
+      "stdoutSHA256": "2ddb1610a3a951f8a89f30f9d8f6a29654c9032825f54d4184031cd9c597ed39",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt01/stderr.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 3822,
+      "stdoutSHA256": "4546264b668438a8223b68b7221d1949cf608850052003a860cfc11c06b5c673",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt01/stdout.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 104,
+      "stdoutSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt02/RESULT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1270,
+      "stdoutSHA256": "0d194c6ab36f75736d97bc6692ae010f02794892eacc5d37266d185bc65edc62",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt02/START.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 990,
+      "stdoutSHA256": "d5cb1e33aeed57a88a6f1aab94f97a0359a7db28b2d34b426f3b177384dfb4b9",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt02/stderr.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 3822,
+      "stdoutSHA256": "8989d16bca62e94fbd7149fd48d27822bb46a1fcbe1bfc5d816a0f829d5590e7",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt02/stdout.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 104,
+      "stdoutSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt03/RESULT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1286,
+      "stdoutSHA256": "a4b035831a002bddc009bed499662a35a938bfbcbcf53b3b80499456065bc690",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt03/START.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1006,
+      "stdoutSHA256": "c3a0a7bc5cae9865db130fdf76bb08cc2ded4cc3bd16e658c8126643f78b23e6",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt03/stderr.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 4534,
+      "stdoutSHA256": "6c7854e3aeb8225b721053836a920959c5eaaa1e363f0101d1234a93333235cd",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt03/stdout.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 104,
+      "stdoutSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt04/RESULT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1275,
+      "stdoutSHA256": "df417e39b644e1e75855d06fec0024be4b160998698a4044c72f32e9e217bccd",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt04/START.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 996,
+      "stdoutSHA256": "916f02a6718e174f69bf0211c174e003f7a461113d528cc3c9eb2656c35ce410",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt04/stderr.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 4534,
+      "stdoutSHA256": "8591f58b108122542da59e8e8e0ccc73505cf4bf3d94e64fddbaa77ba4ca70ef",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt04/stdout.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 104,
+      "stdoutSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt05-red/RESULT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1233,
+      "stdoutSHA256": "96b8914a86744e35ed3cf363d6d8f6dc8c0b8eaba0ddbe8119348e0a596692ef",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt05-red/stderr.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 4275,
+      "stdoutSHA256": "96728466e783477ae3f73386c64e53a4be7ff592dbed8e3f676706339b0f29cc",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt05-red/stdout.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt06/RESULT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1298,
+      "stdoutSHA256": "bd8ddda023649341777040b69f08b96c2aefdd9f5e6658ff30eb75e3fb42d31a",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt06/START.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1018,
+      "stdoutSHA256": "67918db8b40cf26cece78df956894e6d4e6b3e7d8399036a9e75d0f683a3dce1",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt06/source-test-file.py"
+      ],
+      "exit": 0,
+      "stdoutBytes": 28768,
+      "stdoutSHA256": "ac8a7e286f1c7114981736ef2aea3071e53cab21779e1c81810431d9816dbedc",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt06/stderr.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 6203,
+      "stdoutSHA256": "7716e588c7396d561dc98baddc96d0806b4dff8a57562efa990d33edaecd6692",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt06/stdout.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 104,
+      "stdoutSHA256": "1f7919c39cb42404d25d26ac14c145ee230f1719dc4debaec391b9ec45490140",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt07-corrected-method/RESULT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1069,
+      "stdoutSHA256": "38bf404710b0d826e2a14ff16bd90161c58d68e755520d34ae0ecb357caef51e",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt07-corrected-method/stderr.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 232,
+      "stdoutSHA256": "c09da4f363e1decb93587d5234b7b0eddd74c9697bc4d30ee7f438f4ce8f3eda",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/attempt07-corrected-method/stdout.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/contract-only-09c77363/RESULT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1104,
+      "stdoutSHA256": "b85cfac53d0e23ecabda567f0f3088671083b49fcc25fb79a48e8ab546ef67bc",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/contract-only-09c77363/SOURCE-CONTRACT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 914,
+      "stdoutSHA256": "e2085d391f17f3578273017094e142070f02b392b5107aa2b02f9a0b795ae138",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/contract-only-09c77363/stderr.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/contract-only-09c77363/stdout.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 826,
+      "stdoutSHA256": "c5d7ad59b2710b614c7aff5da0fd7b23600282358803cd3f6bbf3a391c8215ac",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/independent-review/README.md"
+      ],
+      "exit": 0,
+      "stdoutBytes": 4661,
+      "stdoutSHA256": "725c742dc15bbcdd9a0d8b8dd1c90fa74096709c3746528a6b249456b5673ed0",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/independent-review/REVIEW.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 15899,
+      "stdoutSHA256": "e2d0d33e69c1b6cdb9ed02d8dd69c9279c8f9ac2f9ae446ff8c205180df92ca1",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/independent-review/SEAL.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 697,
+      "stdoutSHA256": "39b3c104300df6e0bed8a233b13f66ebb86bc3d8fa6627035ed0721cb780f7c5",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/maktabah/source-identities/test_hanlin_application_source-7989703c.py.txt"
+      ],
+      "exit": 0,
+      "stdoutBytes": 29034,
+      "stdoutSHA256": "478207a352940cfc26932ea7fd23a8c23927f420ae982c52e02e98b012ad55c9",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/PUBLICATION-cead433a.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1337,
+      "stdoutSHA256": "f81c013be7aba1429b2ebda78364e610739e139648eb50c3189f6df02dcf0a40",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/ROOT-REVIEW-8e29.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 2446,
+      "stdoutSHA256": "1c7dfee80f33c692fdbfbfcfd8a1e90a6b4476bdefa2d64dbf12c5a792301ed2",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/SOURCE-FREEZE-PENDING.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1556,
+      "stdoutSHA256": "0e6ff8823b64b0321430742d5e7d85aab7d872722655082433d0f29718ae76a2",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/SOURCE-FREEZE-QUALIFIED.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 4814,
+      "stdoutSHA256": "2daa91f1a7bf3a796bd53c53a851e9ff87a54826adcfae19dceaa30cd0e18c27",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/gateway-0e13/REVIEW.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 2488,
+      "stdoutSHA256": "397c6268177f42cd5e5cc225aa6649d95d876d51b2e80499ca3cfbc4a3dc18e4",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/gateway-8e29/REVIEW.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 4249,
+      "stdoutSHA256": "187788d850ec6da2aeddf6831acd3298677a37d2b3d73905b77683bafabcc506",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/published-4c78c593/GAPS.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 5255,
+      "stdoutSHA256": "4a8456526e3c596840892d07defb9dad07a92a1ed8c8a8422166742db4f434b0",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/published-4c78c593/README.md"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1189,
+      "stdoutSHA256": "3ded860431360715be3c544c65b8220c9ab8c7b6f887d2c110e15b74be21fe02",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run01/RESULT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 951,
+      "stdoutSHA256": "924c3fc4f28f982c0ba960be88d82502470668b47a037007a1903f93c451c4df",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run01/stderr.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 3277,
+      "stdoutSHA256": "07c179e651161189baebabc05bc5e2979947779b040fe8197b2d2dfd83747d41",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run01/stdout.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run02-precheck-red/RESULT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1682,
+      "stdoutSHA256": "ecbdb77787637e1d022e12b0e4d1cfe4dd47c6e2ad1f5b4bed7d9416c3185c59",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run02-precheck-red/stderr.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1564,
+      "stdoutSHA256": "1cec35ab5f98476dea9aeb407453fede01b4e1914c26d4e65cca0715abcf5fc0",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run02-precheck-red/stdout.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run03-qualified16/RESULT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1526,
+      "stdoutSHA256": "7ef105c6e54a604b0e8989db77b6e63774687c416fc18f9ecdcef69390498ac3",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run03-qualified16/stderr.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 4189,
+      "stdoutSHA256": "925a3ccc9253cbcd61aba45cb9c5bc47eaf28a077552c3b24c0755eb39cd68e8",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run03-qualified16/stdout.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run04-widget-type-red/RESULT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1809,
+      "stdoutSHA256": "e073b30a6d4464abd0389673383eb38b4f8f568d69d9313a9694ad4233a0714f",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run04-widget-type-red/stderr.log.gz"
+      ],
+      "exit": 0,
+      "stdoutBytes": 475,
+      "stdoutSHA256": "0aa54b7c2fc86dc621df40c30a31336a4a2556dffbc31027136c1d0763cd7007",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run04-widget-type-red/stdout.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run05-independent-widget/RESULT.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 1687,
+      "stdoutSHA256": "3b50a22295dcb4d80700f5fb165478fb007cbf78cc7923e4481cfe9f0a5aecf1",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run05-independent-widget/stderr.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 4613,
+      "stdoutSHA256": "d867b67e27d47028553cdf9f88609f55a4da14ff1f8c1cf3bbf0c7a640e12a7a",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "show",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-integrity-20261202/pinkha/source-controls/run05-independent-widget/stdout.log"
+      ],
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202",
+        "show",
+        "7989703c9d8a40fb0aa9f01b95f161d939a38f9a:Scripts/CI/test_hanlin_application_source.py"
+      ],
+      "exit": 0,
+      "stdoutBytes": 29034,
+      "stdoutSHA256": "478207a352940cfc26932ea7fd23a8c23927f420ae982c52e02e98b012ad55c9",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202",
+        "rev-parse",
+        "7989703c9d8a40fb0aa9f01b95f161d939a38f9a:Scripts/CI/test_hanlin_application_source.py"
+      ],
+      "exit": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "ed5634444d5440cc220f5881bad6df163f36d6304417bd774e810afead20ebbf",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202",
+        "show",
+        "7989703c9d8a40fb0aa9f01b95f161d939a38f9a:Scripts/CI/prepare-hanlin-sdk.py"
+      ],
+      "exit": 0,
+      "stdoutBytes": 5427,
+      "stdoutSHA256": "fc445d744f3b085fd87c5c998bed2440c6f5b8f02947a8d00508e98016dd79b2",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202",
+        "show",
+        "7989703c9d8a40fb0aa9f01b95f161d939a38f9a:Scripts/CI/hanlin_application_source.py"
+      ],
+      "exit": 0,
+      "stdoutBytes": 33926,
+      "stdoutSHA256": "23214f3c2d36e52d3ef10780f89bb6c017bc20ac6dfb49c28da354dc5289da52",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202",
+        "show",
+        "7989703c9d8a40fb0aa9f01b95f161d939a38f9a:Scripts/CI/hanlin-application-source.inputs.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 190781,
+      "stdoutSHA256": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "rev-parse",
+        "9dfc357e446bf1df39c9b6006d0272aff568f852:docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/evidence-run03/selected16-binding.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "4315cac73afa0a85aa594a210c587c4de893a67477c5f40c0752d6be17e32db1",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "rev-parse",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/evidence-run03/selected16-binding.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "4315cac73afa0a85aa594a210c587c4de893a67477c5f40c0752d6be17e32db1",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "rev-parse",
+        "9dfc357e446bf1df39c9b6006d0272aff568f852:docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/evidence-run03/selected14-binding.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "66d7706d7d2427beb289615cff0cfed424a2289f0253e83941d3005b919b5895",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "rev-parse",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/evidence-run03/selected14-binding.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "66d7706d7d2427beb289615cff0cfed424a2289f0253e83941d3005b919b5895",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "rev-parse",
+        "9dfc357e446bf1df39c9b6006d0272aff568f852:docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-widget-archive/ORIGINAL-WIDGET-ARCHIVE-QUALIFICATION.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "6f6afa7b411cc9d8084d8eb06c1d20d0af530a84407f2e5a7e6d622a08c0296c",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "rev-parse",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-widget-archive/ORIGINAL-WIDGET-ARCHIVE-QUALIFICATION.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "6f6afa7b411cc9d8084d8eb06c1d20d0af530a84407f2e5a7e6d622a08c0296c",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "rev-parse",
+        "9dfc357e446bf1df39c9b6006d0272aff568f852:docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-widget-archive/HanlinExpoWidgetRuntimeSupport.zip"
+      ],
+      "exit": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "2395205dcf7abbd4d4cfe8736fb74d595c3bf3af3c9fc1cdfa3305227806936d",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "rev-parse",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-widget-archive/HanlinExpoWidgetRuntimeSupport.zip"
+      ],
+      "exit": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "2395205dcf7abbd4d4cfe8736fb74d595c3bf3af3c9fc1cdfa3305227806936d",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "rev-parse",
+        "9dfc357e446bf1df39c9b6006d0272aff568f852:docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/archive-retry02-closure/terminal-proof/CLOSURE.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "c743db95f32d755197a6a33cd773881be488c373c23ffe8c95b39bf9a0b6e92e",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "GIT_OPTIONAL_LOCKS=0",
+        "GIT_TERMINAL_PROMPT=0",
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/hanlin-consumer-profile-evidence-20261202",
+        "rev-parse",
+        "88ded59016ab3368b31e3f15e0f956a6d1a8ed7b:docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/archive-retry02-closure/terminal-proof/CLOSURE.json"
+      ],
+      "exit": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "c743db95f32d755197a6a33cd773881be488c373c23ffe8c95b39bf9a0b6e92e",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

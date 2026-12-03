@@ -1,0 +1,278 @@
+{
+  "state": "FAILED_TIMEOUT_WITH_RUNTIME_ISSUE",
+  "sourceSHA": "7a3fe96d773d51a5d6339699599942cc658f27e0",
+  "sourceTree": "8c6a811490653af67c995c1367e498518f52897c",
+  "at": "2026-12-02T05:55:18.307520+00:00",
+  "nativeExitCode": 124,
+  "nativeElapsedSeconds": 600.023,
+  "selectedMethods": 54,
+  "declaredCases": 66,
+  "startedMethodCount": 54,
+  "observedPassedMethods": 43,
+  "observedPassedExpandedCases": 49,
+  "explicitFailedMethods": [
+    "modelSelectionRefusesAnOriginalProducerUntilItHasDrained"
+  ],
+  "pendingMethods": [
+    "cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns",
+    "cancellationBeforeHostReturnJoinsReceiptCASWithoutLiveDeliveryOrEffectReplay",
+    "completingARunCancelsItsDeadlineBeforeTheNextRun",
+    "deadlineDuringAnEnteredEffectRetainsTheOriginalReceiptAndNeverReplays",
+    "deadlineIncludesPreparationWithoutInventingItsCompletion",
+    "originalNumericInputSurvivesCanonicalEngineSessionAndScopedReceipt",
+    "primaryDeadlineCancelsTheProviderAndRejectsItsLateTool",
+    "retiredHostReceiptCannotBypassOriginalCASOrResurrectADeletedRecord",
+    "retiredHostReplyCannotResolveAnUncertainMalformedOrOversizedWrite",
+    "uncooperativeProviderKeepsNoAuthorityAfterDeadline"
+  ],
+  "pendingDeclaredCases": 16,
+  "passedMethodRecords": {
+    "generalMutationProgressAndReceiptKeepOriginalContextAndStep": {
+      "cases": 1,
+      "line": "\u2714 Test generalMutationProgressAndReceiptKeepOriginalContextAndStep() passed after 0.005 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/generalMutationProgressAndReceiptKeepOriginalContextAndStep"
+    },
+    "generalMutationDuplicateAndChangedArgumentsCannotRedispatch": {
+      "cases": 1,
+      "line": "\u2714 Test generalMutationDuplicateAndChangedArgumentsCannotRedispatch() passed after 0.005 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/generalMutationDuplicateAndChangedArgumentsCannotRedispatch"
+    },
+    "emptyDrainDoesNotCacheFutureAdmission": {
+      "cases": 1,
+      "line": "\u2714 Test emptyDrainDoesNotCacheFutureAdmission() passed after 0.005 seconds.",
+      "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/emptyDrainDoesNotCacheFutureAdmission"
+    },
+    "generalMutationPolicyDenialAndPostDispatchUncertaintyStayDistinct": {
+      "cases": 1,
+      "line": "\u2714 Test generalMutationPolicyDenialAndPostDispatchUncertaintyStayDistinct() passed after 0.005 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/generalMutationPolicyDenialAndPostDispatchUncertaintyStayDistinct"
+    },
+    "drainCacheUsesFullSessionInEitherCallOrder": {
+      "cases": 4,
+      "line": "\u2714 Test drainCacheUsesFullSessionInEitherCallOrder(changeContext:mismatchedFirst:) with 4 test cases passed after 0.006 seconds.",
+      "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/drainCacheUsesFullSessionInEitherCallOrder"
+    },
+    "revokedOriginalSessionRetainsItsOwnReceipt": {
+      "cases": 1,
+      "line": "\u2714 Test revokedOriginalSessionRetainsItsOwnReceipt() passed after 0.006 seconds.",
+      "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/revokedOriginalSessionRetainsItsOwnReceipt"
+    },
+    "mismatchedStopCannotCancelOrFenceOriginalRun": {
+      "cases": 2,
+      "line": "\u2714 Test mismatchedStopCannotCancelOrFenceOriginalRun(changeContext:) with 2 test cases passed after 0.006 seconds.",
+      "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/mismatchedStopCannotCancelOrFenceOriginalRun"
+    },
+    "stopWaiterJoinsOnlyItsExactOriginalSession": {
+      "cases": 1,
+      "line": "\u2714 Test stopWaiterJoinsOnlyItsExactOriginalSession() passed after 0.006 seconds.",
+      "logicalID": "HanlinAgentCoreTests/HostDrainScopeTests/stopWaiterJoinsOnlyItsExactOriginalSession"
+    },
+    "localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles": {
+      "cases": 1,
+      "line": "\u2714 Test localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles() passed after 0.009 seconds.",
+      "logicalID": "HanlinAgentCoreTests/HanlinLocalTextProviderTests/localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles"
+    },
+    "originalInjectedEngineInitializerRemainsANamedCallable": {
+      "cases": 1,
+      "line": "\u2714 Test originalInjectedEngineInitializerRemainsANamedCallable() passed after 0.012 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/originalInjectedEngineInitializerRemainsANamedCallable"
+    },
+    "modelSelectionCannotReviveARevokedAccountSession": {
+      "cases": 1,
+      "line": "\u2714 Test modelSelectionCannotReviveARevokedAccountSession() passed after 0.315 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/modelSelectionCannotReviveARevokedAccountSession"
+    },
+    "changedHostLeaseRefusesLateLocalOutputAndStillDrains": {
+      "cases": 1,
+      "line": "\u2714 Test changedHostLeaseRefusesLateLocalOutputAndStillDrains() passed after 0.316 seconds.",
+      "logicalID": "HanlinAgentCoreTests/HanlinLocalTextProviderTests/changedHostLeaseRefusesLateLocalOutputAndStillDrains"
+    },
+    "duplicateReceiptRetainsIdentityAndNewRunSeparatesProviderCallID": {
+      "cases": 1,
+      "line": "\u2714 Test duplicateReceiptRetainsIdentityAndNewRunSeparatesProviderCallID() passed after 0.382 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/duplicateReceiptRetainsIdentityAndNewRunSeparatesProviderCallID"
+    },
+    "concurrentStartIsReservedBeforeInitialContextAwait": {
+      "cases": 1,
+      "line": "\u2714 Test concurrentStartIsReservedBeforeInitialContextAwait() passed after 0.383 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/concurrentStartIsReservedBeforeInitialContextAwait"
+    },
+    "invalidationDrainCannotInventCompletionForAnUnjoinedPreparation": {
+      "cases": 1,
+      "line": "\u2714 Test invalidationDrainCannotInventCompletionForAnUnjoinedPreparation() passed after 0.407 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDrainCannotInventCompletionForAnUnjoinedPreparation"
+    },
+    "providerMustAdvertiseStructuredChannelAndProseCannotEnterIt": {
+      "cases": 1,
+      "line": "\u2714 Test providerMustAdvertiseStructuredChannelAndProseCannotEnterIt() passed after 0.408 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/providerMustAdvertiseStructuredChannelAndProseCannotEnterIt"
+    },
+    "interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission": {
+      "cases": 1,
+      "line": "\u2714 Test interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission() passed after 0.427 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/interruptedStructuredOutputIsDurableButCannotRestoreLiveAdmission"
+    },
+    "hostOnlySessionRequiresNoModelEngineAndPreservesOriginalPresentationReference": {
+      "cases": 1,
+      "line": "\u2714 Test hostOnlySessionRequiresNoModelEngineAndPreservesOriginalPresentationReference() passed after 0.428 seconds.",
+      "logicalID": "HanlinAgentCoreTests/HanlinAgentWorkflowTests/hostOnlySessionRequiresNoModelEngineAndPreservesOriginalPresentationReference"
+    },
+    "invalidationDrainPropagatesTheOriginalFinalPersistenceFailure": {
+      "cases": 1,
+      "line": "\u2714 Test invalidationDrainPropagatesTheOriginalFinalPersistenceFailure() passed after 0.428 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDrainPropagatesTheOriginalFinalPersistenceFailure"
+    },
+    "invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite": {
+      "cases": 1,
+      "line": "\u2714 Test invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite() passed after 0.438 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite"
+    },
+    "nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity": {
+      "cases": 1,
+      "line": "\u2714 Test nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity() passed after 0.441 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/nativeSchemaPartsPersistBeforeDeliveryWithOriginalSessionIdentity"
+    },
+    "deterministicOperationUsesOriginalHostAndRejectsDuplicateInvocation": {
+      "cases": 1,
+      "line": "\u2714 Test deterministicOperationUsesOriginalHostAndRejectsDuplicateInvocation() passed after 0.441 seconds.",
+      "logicalID": "HanlinAgentCoreTests/HanlinAgentWorkflowTests/deterministicOperationUsesOriginalHostAndRejectsDuplicateInvocation"
+    },
+    "invalidationDuringCapturedEventContextSuppressesDelivery": {
+      "cases": 1,
+      "line": "\u2714 Test invalidationDuringCapturedEventContextSuppressesDelivery() passed after 0.440 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDuringCapturedEventContextSuppressesDelivery"
+    },
+    "invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt": {
+      "cases": 1,
+      "line": "\u2714 Test invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt() passed after 0.441 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDuringPostReceiptContextSuppressesCallbackButKeepsReceipt"
+    },
+    "invalidationDuringInteractionPreparationRejectsCapturedAdmission": {
+      "cases": 1,
+      "line": "\u2714 Test invalidationDuringInteractionPreparationRejectsCapturedAdmission() passed after 0.453 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDuringInteractionPreparationRejectsCapturedAdmission"
+    },
+    "stopDoesNotConvertUncertainReceiptIntoPermissionToRetry": {
+      "cases": 1,
+      "line": "\u2714 Test stopDoesNotConvertUncertainReceiptIntoPermissionToRetry() passed after 0.456 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopDoesNotConvertUncertainReceiptIntoPermissionToRetry"
+    },
+    "structuredChannelPreservesInterleavingAndDeduplicatesExactReplay": {
+      "cases": 1,
+      "line": "\u2714 Test structuredChannelPreservesInterleavingAndDeduplicatesExactReplay() passed after 0.457 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/structuredChannelPreservesInterleavingAndDeduplicatesExactReplay"
+    },
+    "existingEngineRunsHostToolOnceAndPersistsCorrelation": {
+      "cases": 1,
+      "line": "\u2714 Test existingEngineRunsHostToolOnceAndPersistsCorrelation() passed after 0.466 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/existingEngineRunsHostToolOnceAndPersistsCorrelation"
+    },
+    "inlinePresentationFailedDurableAssociationPreventsHostEffect": {
+      "cases": 1,
+      "line": "\u2714 Test inlinePresentationFailedDurableAssociationPreventsHostEffect() passed after 0.470 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/inlinePresentationFailedDurableAssociationPreventsHostEffect"
+    },
+    "modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript": {
+      "cases": 1,
+      "line": "\u2714 Test modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript() passed after 0.471 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/modelSelectionPreservesTheOriginalSessionDispatcherAndTranscript"
+    },
+    "invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt": {
+      "cases": 1,
+      "line": "\u2714 Test invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt() passed after 0.473 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/invalidationDrainJoinsRetainedStopForAnInlineWriterAndItsCanonicalReceipt"
+    },
+    "stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation": {
+      "cases": 1,
+      "line": "\u2714 Test stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation() passed after 0.473 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopBeforeProducerInstallationJoinsPreparationAndPreservesStoredConversation"
+    },
+    "stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates": {
+      "cases": 1,
+      "line": "\u2714 Test stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates() passed after 0.473 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates"
+    },
+    "failedAssociationSaveNeverStartsExternalEffect": {
+      "cases": 1,
+      "line": "\u2714 Test failedAssociationSaveNeverStartsExternalEffect() passed after 0.473 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/failedAssociationSaveNeverStartsExternalEffect"
+    },
+    "hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection": {
+      "cases": 1,
+      "line": "\u2714 Test hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection() passed after 0.476 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/hostOnlyStopPreservesProfileReceiptAndOriginalEngineSelection"
+    },
+    "interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority": {
+      "cases": 1,
+      "line": "\u2714 Test interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority() passed after 0.477 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/interactionAfterProducerEOFCreatesNewTurnAndReplayCannotRestoreAuthority"
+    },
+    "stopWaitsForOriginalNativeWorkerAndKeepsAccountFence": {
+      "cases": 2,
+      "line": "\u2714 Test stopWaitsForOriginalNativeWorkerAndKeepsAccountFence(changeAccount:) with 2 test cases passed after 0.479 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopWaitsForOriginalNativeWorkerAndKeepsAccountFence"
+    },
+    "hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity": {
+      "cases": 1,
+      "line": "\u2714 Test hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity() passed after 0.480 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/hostAssociationUsesOrderedSaveBeforeEffectAndOriginalReceiptIdentity"
+    },
+    "inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority": {
+      "cases": 1,
+      "line": "\u2714 Test inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority() passed after 0.479 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/inlinePresentationUsesOriginalWriterAndCannotRestoreOrReuseAuthority"
+    },
+    "originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation": {
+      "cases": 1,
+      "line": "\u2714 Test originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation() passed after 0.482 seconds.",
+      "logicalID": "HanlinAgentCoreTests/HanlinLocalTextProviderTests/originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation"
+    },
+    "stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun": {
+      "cases": 2,
+      "line": "\u2714 Test stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun(stopAtEOF:) with 2 test cases passed after 0.482 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/stopAtEOFJoinsConfirmedReceiptWorkerBeforeReleasingRun"
+    },
+    "unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect": {
+      "cases": 1,
+      "line": "\u2714 Test unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect() passed after 0.484 seconds.",
+      "logicalID": "HanlinAgentCoreTests/AgentSessionTests/unsupportedOriginalNumericInputNeverCreatesPendingOrHostEffect"
+    },
+    "actualCommittedReceiptSurvivesDeliveryLossAndReopenWithoutReplay": {
+      "cases": 1,
+      "line": "\u2714 Test actualCommittedReceiptSurvivesDeliveryLossAndReopenWithoutReplay() passed after 0.495 seconds.",
+      "logicalID": "HanlinAgentCoreTests/HanlinAgentWorkflowTests/actualCommittedReceiptSurvivesDeliveryLossAndReopenWithoutReplay"
+    }
+  },
+  "xunitExists": false,
+  "noFinalSuitePASS": true,
+  "verifiedOriginalSourceFilesAfter": 732,
+  "originalTrackedLocksUnchanged": true,
+  "otherComponents": {
+    "HanlinPlatform4": "NOT_RUN",
+    "HanlinExternalBridge17": "NOT_RUN",
+    "HanlinTorahTools7": "NOT_RUN"
+  },
+  "helperSupervision": {
+    "sourceSHA": "7a3fe96d773d51a5d6339699599942cc658f27e0",
+    "phasePID": 65480,
+    "ownedHelperPID": 65679,
+    "initial": "65679 65480 65679   501 Wed Dec  2 06:43:50 2026     S    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper",
+    "phaseStartedAt": "2026-12-02T05:43:46.825949+00:00",
+    "finiteBudgetSeconds": 600,
+    "postDriverGraceSeconds": 12,
+    "notBefore": "2026-12-02T05:53:58.825949+00:00",
+    "startedAt": "2026-12-02T05:53:38.801181+00:00",
+    "actions": [
+      {
+        "signal": "SIGTERM",
+        "pid": 65679,
+        "at": "2026-12-02T05:53:58.842353+00:00"
+      }
+    ],
+    "after": null,
+    "finishedAt": "2026-12-02T05:53:58.863167+00:00"
+  },
+  "logSHA256": "c64d0692cf57e8094a7c0b6eb7534b19cb99fba96ed0841cc1d1149aa605978e",
+  "nativeSourceChanges": false,
+  "qualification": "Raw method PASS records are retained as individual observations; this is not a completed SDK suite PASS or82/95 gate PASS."
+}

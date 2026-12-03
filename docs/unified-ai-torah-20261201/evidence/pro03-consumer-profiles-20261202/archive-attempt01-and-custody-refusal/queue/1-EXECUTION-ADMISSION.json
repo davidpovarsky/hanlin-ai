@@ -1,0 +1,188 @@
+{
+  "actualObservedPreflight": {
+    "currentRequiredAvailableBytes": 13639200582,
+    "headroomBytes": 3969581242,
+    "lease": {
+      "actualReferencedPIDsPresent": [],
+      "child_pid": 74976,
+      "path": "/Users/m1/.local/state/mac-storage/leases/b2a14f7cd610ba497c55b44a.json",
+      "pid": 74968,
+      "sha256": "9dc79f84dc1b5d5658219e1fb1b32d12fc27a683e7191160d481e84aa096b197",
+      "state": "finished"
+    },
+    "newNamespaces": [
+      {
+        "exists": false,
+        "path": "/Users/m1/evidence/hanlin-pro03-wave1/native-a674cb83e855",
+        "symlink": false
+      },
+      {
+        "exists": false,
+        "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-preparation-a674-control",
+        "symlink": false
+      },
+      {
+        "exists": false,
+        "path": "/Users/m1/evidence/hanlin-pro03-wave1/BFT11_A674_PREPARATION-EXECUTION-ADMISSION.json",
+        "symlink": false
+      }
+    ],
+    "noNativeLikeRowsAtObservation": true,
+    "path": "/Users/m1/evidence/hanlin-pro03-wave1/lorvex-v3-original-terminal-pickup-20261202T090423Z/OBSERVATION.json",
+    "processCountsAreDiagnosticsOnly": true,
+    "resources": {
+      "atUTC": "2026-12-02T09:04:23.200707+00:00",
+      "availableBytes": 17608781824,
+      "heldUnifiedRemainingBytes": 1342177280,
+      "inheritedNprocLimits": [
+        3500,
+        4000
+      ],
+      "memoryFreePercent": 77,
+      "ownPreparationGrowthBytes": 1073741824,
+      "requiredIfAndOnlyIfBothLorvexOriginalPhasesAreActuallyClosed": 13153337344,
+      "rootMustBindAnyNewCurrentPhase": true,
+      "sharedMarginBytes": 10737418240,
+      "systemProcessLimit": 4000,
+      "totalProcesses": 585,
+      "uid": 501,
+      "uidProcesses": 333
+    },
+    "sha256": "2faf9cd41b908553ec4190f2aea73778eaa41f1f5a215e77a381cede63f05635",
+    "source": {
+      "generatedDiagnosticSHA256": "4e4a3d55d78a5807b9ab864745e10f511f05a62fd3f3c3324f385c02d1926610",
+      "sha": "8dc4401633ab5427a4ed3c7ca18e807177ec7741",
+      "trackedStatus": " M AI_HLY/Downstream/AgentDiagnostics/HanlinDiagnosticsBuildProvenance.json\n",
+      "tree": "6f0ae33af2d8d0c5e1b26737970fe8e278ccb5e5"
+    },
+    "status": "SOURCE_UNCHANGED_PRIOR_OLD_PHASES_CLOSED_SINGLE_CURRENT_OBSERVATION_NO_ENTRY"
+  },
+  "authorizedExecutor": "Original Hanlin PRO-03 /root/apple_continuation",
+  "automaticBuildAfterPreparation": false,
+  "createdAtUTC": "2026-12-02T09:11:16.798418+00:00",
+  "draftOnlyNotYetRootSealed": false,
+  "exactLauncherArgvWithoutFinalAdmissionSHA": [
+    "/opt/homebrew/bin/python3.12",
+    "/Users/m1/evidence/hanlin-pro03-wave1/BFT11_PREPARE_ONLY_LAUNCH-a674-v2.py",
+    "--admission-sha256"
+  ],
+  "executionRule": "One actual original strict-SSH v2 preparation launch after fresh runtime guard. Preserve old84 and all stagedv1 evidence. No auto build, no repeat after partial namespace.",
+  "expiresAtUTC": "2026-12-02T09:36:16.798418+00:00",
+  "freshRequiredAvailableBytes": 13639200582,
+  "freshRuntimeChecksMandatory": true,
+  "globalKILLSeconds": 10,
+  "globalTERMSeconds": 30,
+  "inputPacketSHA256": "e72949acfa545f0f544771250977a89bfff5b0e9de5428900b3ca976904cf16d",
+  "launcherSHA256": "85a197ae701b660599aa25578c19184c6b5120a6c1bce4faf12969c029606c3f",
+  "minimumMemoryFreePercent": 35,
+  "nativeBuildAllowed": false,
+  "nativeBuildRequiredBytesUnchanged": 48318382080,
+  "nativeTestsAllowed": false,
+  "noRetryAfterPartialNamespace": true,
+  "notBeforeUTC": "2026-12-02T09:11:16.798418+00:00",
+  "operatingSystemLimitsChanged": false,
+  "ownerPolicySHA256": "406b584600a72b8a7e4a8f3c4234ef9b2e6a44a1c801a68d8b2c054737234510",
+  "peerReservations": [
+    {
+      "allowNativeLikeDescendants": false,
+      "owner": "OTZ PRO-03 original attempt01 2dc567bf",
+      "processAnchors": [],
+      "receipt": {
+        "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-a674-preparation-peer-bindings/ROOT-OTZ-TERMINAL-RESOURCE-JOIN.json",
+        "sha256": "97e05992652e54039d4d775445ed46e3a01a6781811813f9ba4db1016ba755a7"
+      },
+      "remainingGrowthBytes": 0,
+      "state": "TERMINAL"
+    },
+    {
+      "allowNativeLikeDescendants": false,
+      "owner": "Lorvex RICH original completed full28 v2 and v3 phases only",
+      "processAnchors": [],
+      "qualification": "Actual original v2 and v3 terminal receipt bytes joined to the one current named process/device observation; native failures remain failed. No later phase authority.",
+      "receipt": {
+        "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-a674-preparation-peer-bindings/LORVEX-V2-V3-TERMINAL-JOIN.json",
+        "sha256": "5cdd7bb6c4ab5c6cde685486d6a87bfc9a24c35a773e53010154ed2eebd08e67"
+      },
+      "remainingGrowthBytes": 0,
+      "state": "TERMINAL"
+    },
+    {
+      "allowNativeLikeDescendants": false,
+      "owner": "Unified H6 Bridge17/18 + Torah7/7 remaining owner reservation",
+      "processAnchors": [],
+      "qualification": "Actual owner forecast retained without unseen process authority or terminal release.",
+      "receipt": {
+        "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-a674-preparation-peer-bindings/UNIFIED-REMAINING-OWNER-ASANA.json",
+        "sha256": "9db3ad6e999d5474e99c6427e38deae535b1d9d5faa04035c9900fe1a25e4bd5"
+      },
+      "remainingGrowthBytes": 1342177280,
+      "state": "ACTIVE"
+    },
+    {
+      "allowNativeLikeDescendants": false,
+      "owner": "OTZ private Python preservation original 08:08 reservation",
+      "processAnchors": [],
+      "qualification": "Conservative full original owner budget held; raw original terminal not joined. Root actual Asana-derived budget binding, no unseen native authority.",
+      "receipt": {
+        "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-a674-preparation-peer-bindings/ROOT-OTZ-PRIVATE-PRESERVATION-BUDGET.json",
+        "sha256": "9821687c4e30ebd3b70b0cfba5ef7f8629e67510443cb2c77166de6058e8ea2f"
+      },
+      "remainingGrowthBytes": 485863238,
+      "state": "ACTIVE"
+    }
+  ],
+  "policySourceCandidate": {
+    "bytes": 1466,
+    "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/PRO-03/apple-readiness/bft11-a674-process-policy-v2/MANIFEST.json",
+    "sha256": "5f5aa8f9415d8aaa30a629c80993e3f2b39231f0388e23291ae666a8523f6e7f"
+  },
+  "preparationGrowthAllowanceBytes": 1073741824,
+  "previousBlockedPreflightPreserved": {
+    "originalStatus": "DRAFT_NOT_ADMITTED_WITH_CAPACITY_REFUSAL",
+    "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/PRO-03/apple-readiness/preparation-a674-live-preflight-20261202T084426Z/ROOT-ADMISSION-DRAFT.json",
+    "sha256": "b0d1d06ebd2d25ba0f13f95caee8bca83892e1506e7eb601ecd11c654b632f78"
+  },
+  "priorClosureBindings": [
+    {
+      "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-a674-preparation-peer-bindings/ROOT-PERFORMANCE-CLOSURE.json",
+      "sha256": "11397b05542bc8b709ad4c18ffb76fee7d8d63b9e3e9151e6594592680603a5d"
+    },
+    {
+      "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-preparation-v4-control/CONTROL.json",
+      "sha256": "742594fcf84a51a689195d6f4c859b645547d8c196eb7473de0ca496dd030fdd"
+    },
+    {
+      "path": "/Users/m1/evidence/hanlin-pro03-wave1/BFT11_PREPARATION-EXECUTION-ADMISSION.json",
+      "sha256": "6e3e5c041832f73f0f838ee4ce94ef0f90c776cebbf89f2f62aaf08938c312cd"
+    },
+    {
+      "path": "/Users/m1/evidence/hanlin-pro03-wave1/BFT11-PREPARATION-ROOT-ADMISSION-STAGING.json",
+      "sha256": "7dc98c83983ab29951add54aaddff5d14a1de62b44c7d0962af9421a1f3525f2"
+    },
+    {
+      "path": "/Users/m1/evidence/hanlin-pro03-wave1/native-8dc4401633ab/unit140-terminal-reconciliation/RECONCILIATION.json",
+      "sha256": "23cda1eac561e0afa2fda201cd84df90b2f8ac9e741a8de690a5bfcb9342a67f"
+    }
+  ],
+  "priorManagedLeaseSHA256": "9dc79f84dc1b5d5658219e1fb1b32d12fc27a683e7191160d481e84aa096b197",
+  "processCountsLimitsHeadroomAndSimulatorCountsAdmissionRole": "DIAGNOSTIC_ONLY",
+  "protectedRetainedDevices": [
+    "F9984B29-8931-45A2-8942-70978DF0F3BA",
+    "8C569FB5-B6CB-430C-9CE1-3D37943D007D",
+    "CE0B6BD0-8683-419D-8D38-C5C37F66552D"
+  ],
+  "rootAcceptedSmallStagingPacketSHA256": "ba40a861ba6b5428024d5d070ae562403a1b2f85c8af02ee73225b5d9c260526",
+  "rootApproval": "Authorized original Hanlin PRO-03 under current user instruction; no additional user approval is required.",
+  "rootPolicySourceAcceptanceSHA256": "efea37433734569377be7f3cf9e51b6dbeefae271bdcb824169a6c990ad3a390",
+  "rootStageSourceAcceptanceSHA256": "91998f89ad00c0fbf861742d2ad232942df244a329534908373eff8beba2b0f3",
+  "schema": 1,
+  "sharedSafetyMarginBytes": 10737418240,
+  "sourceAfter": "a674cb83e855434c6d87c3e299a21ae627ce61fd",
+  "sourceBefore": "8dc4401633ab5427a4ed3c7ca18e807177ec7741",
+  "sourceTreeAfter": "c40552a6f9d812ec3bf60c8fe6b00b6d815bac3d",
+  "stageSHA256": "21a0a5d56fac5726820ec1b22889c1c581b886b04536915834526f9d6df05fa2",
+  "stageWallSeconds": 900,
+  "status": "ACCEPTED_FOR_ONE_BFT11_PREPARATION_ONLY",
+  "terminalMetadataSeconds": 30,
+  "unknownNativeLikeProcessBlocks": true
+}

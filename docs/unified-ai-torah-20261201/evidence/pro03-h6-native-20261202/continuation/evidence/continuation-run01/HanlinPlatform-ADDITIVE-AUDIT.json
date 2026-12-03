@@ -1,0 +1,122 @@
+{
+  "state": "VERIFIED_COMPONENT_NATIVE_PASS",
+  "sourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "canonicalRootSHA": "5410256f88b68ee61a4015b3dd7c0a571a952c48",
+  "package": "Packages/HanlinPlatform",
+  "packageTree": "2241c02a1bc69e01ae0e346d4e78f969e22922ab",
+  "methods": 4,
+  "executedCases": 4,
+  "failedCases": 0,
+  "skippedCases": 0,
+  "rawPassRecords": [
+    {
+      "logicalID": "HanlinChatCoreTests/HanlinCatalogReloadCancellationTests/cancellationDuringFinalCatalogLookupStopsBeforeAnotherProviderStep",
+      "method": "cancellationDuringFinalCatalogLookupStopsBeforeAnotherProviderStep",
+      "suite": "HanlinCatalogReloadCancellationTests",
+      "target": "HanlinChatCoreTests",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinCatalogReloadCancellationTests.swift",
+      "sourceSHA256": "187084c5b97cd02c0e490f92b5238289d04deff0ffe1a16c81843ff7a7dc0ccc",
+      "declaredCases": 1,
+      "displayName": "Cancellation during final catalog lookup cannot start another provider step",
+      "attributeText": "@Test(\"Cancellation during final catalog lookup cannot start another provider step\")",
+      "attributeSHA256": "d323fc9d6a76bf98d1be1031c28d798f87a6b283f6b2752aab16a3f118cd24a7",
+      "rawIdentifier": "\"Cancellation during final catalog lookup cannot start another provider step\"",
+      "executedCases": 1,
+      "seconds": 0.011
+    },
+    {
+      "logicalID": "HanlinChatCoreTests/HanlinAISDKAgentEngineTests/cancellationWhileProviderApprovalIsPendingHasNoEffect",
+      "method": "cancellationWhileProviderApprovalIsPendingHasNoEffect",
+      "suite": "HanlinAISDKAgentEngineTests",
+      "target": "HanlinChatCoreTests",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinAISDKTests.swift",
+      "sourceSHA256": "aa16486f9288494c0abfdc24ea15d16116cb0228be76d84c8c486e17f7c77264",
+      "declaredCases": 1,
+      "displayName": "Cancelling an original SDK approval never executes or continues the provider",
+      "attributeText": "@Test(\"Cancelling an original SDK approval never executes or continues the provider\")\n    @MainActor",
+      "attributeSHA256": "da6db989f400987cbfff5b6d195ff4e8093e6e666c987c678681714b307fcf19",
+      "rawIdentifier": "\"Cancelling an original SDK approval never executes or continues the provider\"",
+      "executedCases": 1,
+      "seconds": 0.011
+    },
+    {
+      "logicalID": "HanlinChatCoreTests/HanlinTransientToolCatalogTests/restoredCatalogContinuesTheOriginalEmptyToolResult",
+      "method": "restoredCatalogContinuesTheOriginalEmptyToolResult",
+      "suite": "HanlinTransientToolCatalogTests",
+      "target": "HanlinChatCoreTests",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinTransientToolCatalogTests.swift",
+      "sourceSHA256": "1f5f18df56420a7b9b41acfb67f9995d8c4596cc42609c75337f542fcf1de65a",
+      "declaredCases": 1,
+      "displayName": "A catalog restored after the stop decision still delivers the original empty tool result",
+      "attributeText": "@Test(\"A catalog restored after the stop decision still delivers the original empty tool result\")",
+      "attributeSHA256": "f6957b8d51d3296dd734187308ee7329cbe47b3db2758f48c12db00a811be4f6",
+      "rawIdentifier": "\"A catalog restored after the stop decision still delivers the original empty tool result\"",
+      "executedCases": 1,
+      "seconds": 0.012
+    },
+    {
+      "logicalID": "HanlinChatCoreTests/HanlinAISDKAgentEngineTests/cancellationAfterFortyStopsTheActualTool",
+      "method": "cancellationAfterFortyStopsTheActualTool",
+      "suite": "HanlinAISDKAgentEngineTests",
+      "target": "HanlinChatCoreTests",
+      "sourcePath": "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinAISDKTests.swift",
+      "sourceSHA256": "aa16486f9288494c0abfdc24ea15d16116cb0228be76d84c8c486e17f7c77264",
+      "declaredCases": 1,
+      "displayName": "Explicit cancellation after 45 actual steps cancels the executing tool",
+      "attributeText": "@Test(\"Explicit cancellation after 45 actual steps cancels the executing tool\")",
+      "attributeSHA256": "c036ec483259d5d3668f387cdd4c8ca3eadbee4a297d4f0da9b1314d8e438b52",
+      "rawIdentifier": "\"Explicit cancellation after 45 actual steps cancels the executing tool\"",
+      "executedCases": 1,
+      "seconds": 0.068
+    }
+  ],
+  "rawLogSHA256": "795600ba5d666c27d0b6c058426c039bd0ba5a9528fbffea3e8272fd46ed97d8",
+  "selectionSHA256": "b019366282356f44bd9b901e73ca4a151d36010d0cefc8fbf1161c64232e7fc8",
+  "displayNameMapSHA256": "37161731ab5f162e2f76e18854e0740193e02b93b160724c609e69978064ca4f",
+  "originalResultSHA256": "927adbd698cf550adb3822116b324bb8b6ab89b178f8be508e3cae5ca7e9fff9",
+  "collectorQualification": "Original post-native collector expected function names; these four frozen original @Test attributes use display names. Additive exact source-label join; no test/source/assertion modification or rerun.",
+  "verifiedInputs": 737,
+  "originalTrackedLocks": {
+    "Packages/HanlinAgentSDK/Package.resolved": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "Packages/HanlinPlatform/Package.resolved": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d"
+  },
+  "dependencyProof": {
+    "sixRevisions": {
+      "opentelemetry-swift-core": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+      "swift-ai-sdk": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+      "swift-argument-parser": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+      "swift-atomics": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+      "swiftyjson": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+      "zipfoundation": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0"
+    },
+    "localRoots": []
+  },
+  "xunit": {
+    "exists": false
+  },
+  "nativePhases": [
+    {
+      "label": "HanlinPlatform-discovery",
+      "pid": 90542,
+      "startedAt": "2026-12-02T06:40:08.132308+00:00",
+      "finishedAt": "2026-12-02T06:44:43.852066+00:00",
+      "elapsedSeconds": 275.72,
+      "exitCode": 0,
+      "logSHA256": "fcfa058ebf59da0b242627258b619fb849cbdbc2029e8190d37693e34d873b87",
+      "supervisionEvents": [],
+      "survivingOwnedIdentities": []
+    },
+    {
+      "label": "HanlinPlatform-tests",
+      "pid": 93774,
+      "startedAt": "2026-12-02T06:44:44.150181+00:00",
+      "finishedAt": "2026-12-02T06:44:47.278896+00:00",
+      "elapsedSeconds": 3.129,
+      "exitCode": 0,
+      "logSHA256": "795600ba5d666c27d0b6c058426c039bd0ba5a9528fbffea3e8272fd46ed97d8",
+      "supervisionEvents": [],
+      "survivingOwnedIdentities": []
+    }
+  ],
+  "auditedAt": "2026-12-02T06:51:42.974396+00:00"
+}

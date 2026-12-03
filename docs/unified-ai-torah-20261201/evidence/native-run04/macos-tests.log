@@ -1,0 +1,187 @@
+warning: 'zipfoundation': /Users/m1/builds/hanlin-external-bridge-20261202/.build/macos/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+21 |     name: "ZIPFoundation",
+22 |     platforms: [
+23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+   |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+24 |     ],
+25 |     products: [
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+warning: 'opentelemetry-swift-core': /Users/m1/builds/hanlin-external-bridge-20261202/.build/macos/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[2 / 11] HanlinExternalBridgeTests-product
+[7 / 17] HanlinExternalBridgeTests-product
+[8 / 17] HanlinExternalBridgeTests-product
+[12 / 16] HanlinExternalBridgeTests-product
+[14 / 16] HanlinExternalBridgeTests-product
+[16 / 16] HanlinExternalBridgeTests-product
+[17 / 21] HanlinExternalBridgeUI
+[18 / 22] HanlinExternalBridgeUI
+[24 / 31] HanlinExternalBridgeUI
+[27 / 29] HanlinExternalBridgeUITests-product
+[29 / 31] HanlinExternalBridgeUITests-product
+[33 / 34] HanlinExternalBridgeUITests-product
+[35 / 35] HanlinExternalBridgeUITests-product
+[36 / 36] HanlinExternalBridge-product
+[37 / 37] HanlinExternalBridgeUI-product
+Build complete! (5,62 secs)
+Test Suite 'All tests' started at 2026-12-02 03:15:57.047.
+Test Suite 'All tests' passed at 2026-12-02 03:15:57.047.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2026-12-02 03:15:57.576.
+Test Suite 'All tests' passed at 2026-12-02 03:15:57.577.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test connectingAndReconnectingOfferCancellationWithoutClaimingConnection() started.
+◇ Test permissionActionsRequestOriginalHostWithExactDesiredValue() started.
+◇ Test everyUserFacingKeyHasEnglishAndHebrewTranslations() started.
+◇ Test leaseScheduleIncludesExactExpiryWithoutContinualPolling() started.
+◇ Test missingLeaseDoesNotClaimConnection() started.
+◇ Test unavailableActionDoesNotInvokeAnotherAuthorityCallback() started.
+◇ Test inactivePhasesNeverShowAnActiveStripEvenWithFutureLease() started.
+◇ Test disconnectAndRevocationCanInterruptPendingWork() started.
+◇ Test unknownErrorsAndAuditMessagesAreNeverPresentedVerbatim() started.
+◇ Test leaseExpiryHidesConnectedAndBusyWithoutAnotherSnapshot() started.
+◇ Test reducedMotionAndIdleConnectionHaveNoMotion() started.
+✔ Test permissionActionsRequestOriginalHostWithExactDesiredValue() passed after 0.001 seconds.
+✔ Test disconnectAndRevocationCanInterruptPendingWork() passed after 0.001 seconds.
+✔ Test leaseExpiryHidesConnectedAndBusyWithoutAnotherSnapshot() passed after 0.001 seconds.
+✔ Test connectingAndReconnectingOfferCancellationWithoutClaimingConnection() passed after 0.001 seconds.
+✔ Test unavailableActionDoesNotInvokeAnotherAuthorityCallback() passed after 0.001 seconds.
+✔ Test unknownErrorsAndAuditMessagesAreNeverPresentedVerbatim() passed after 0.001 seconds.
+✔ Test reducedMotionAndIdleConnectionHaveNoMotion() passed after 0.001 seconds.
+✔ Test inactivePhasesNeverShowAnActiveStripEvenWithFutureLease() passed after 0.001 seconds.
+✔ Test leaseScheduleIncludesExactExpiryWithoutContinualPolling() passed after 0.001 seconds.
+✔ Test missingLeaseDoesNotClaimConnection() passed after 0.001 seconds.
+✔ Test everyUserFacingKeyHasEnglishAndHebrewTranslations() passed after 0.008 seconds.
+✔ Test run with 11 tests in 0 suites passed after 0.008 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite HanlinExternalHostBridgeTests started.
+◇ Suite HanlinBridgeSecurityRaceTests started.
+◇ Suite HanlinExternalBridgeClientTests started.
+◇ Suite HanlinBridgeOAuthValidationTests started.
+◇ Test originalDispatcherUsedForEmbeddedAndExternal() started.
+◇ Test suspendRejectsOldCallsAndOldSession() started.
+◇ Test backgroundDuringRegistrationRevokesLateLeaseWithoutPublishingConnected() started.
+◇ Test concurrentConflictingRequestCannotEnterOriginalHostTwice() started.
+◇ Test selectionRequiresExplicitLocalOptIn() started.
+◇ Test byteDifferentCanonicallyEquivalentArgumentsConflict() started.
+◇ Test expiredLeaseCannotRenew() started.
+◇ Test externalWriteOptInDoesNotBypassConsent() started.
+◇ Test catalogIsPlainSchemaAndFiltersWrites() started.
+◇ Test credentialRevocationFinishesBeforeConcurrentStartCanRegister() started.
+◇ Test invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(_:) started.
+◇ Test cancellationDuringCachedDeliveryDoesNotReleasePayload() started.
+◇ Test stalePollCannotDispatchOrPublishNamesIntoSuccessor() started.
+◇ Test originalArgumentBytesPreserved() started.
+◇ Test replayReturnsSameReceiptAndSingleCommit() started.
+◇ Test cachedResultRequiresCurrentCatalog() started.
+◇ Test failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation() started.
+◇ Test oldSuspensionCannotEraseSuccessorReservation() started.
+◇ Test cachedResultRequiresCurrentContext() started.
+◇ Test uncertainCommitIsNeverRepeated() started.
+◇ Test exactIssuerStateAndRedirectAcceptOneCode() started.
+◇ Test catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt() started.
+◇ Test inactiveAndExpiredStateAreNotLive() started.
+◇ Test contextChangeSuppressesPrivateResult() started.
+◇ Test oauthDenialDoesNotReturnProviderDescription() started.
+◇ Test deadlinesAndCatalogChangeFailBeforeDispatch() started.
+◇ Test duplicateCallbackParametersAreRejected() started.
+◇ Test sameKeyChangedArgumentsConflicts() started.
+◇ Test ambiguousCodeAndErrorAreRejected() started.
+◇ Test writesDeniedWithoutLocalOptIn() started.
+◇ Test invalidTokenLifetimeIsRejected(lifetime:) started.
+◇ Test pkceMatchesRFC7636KnownVectorAndAuthorizationURL() started.
+◇ Test staleRevisionDoesNotDispatch() started.
+◇ Test missingOrReusedRotatingRefreshTokenIsRejected() started.
+◇ Test formEncodingDoesNotTreatLiteralPlusOrAmpersandAsSyntax() started.
+◇ Test alteredScopeSetIsRejected(scope:) started.
+◇ Test expiredOrFutureAuthorizationIsRejected(elapsed:) started.
+◇ Test wrongAccountNeverReachesHost() started.
+◇ Test callbackRedirectMustMatchExactly(base:) started.
+◇ Test untrustedEndpointFormsAreRejected(endpoint:) started.
+◇ Test staleScopedCleanupLeavesSuccessorActive() started.
+◇ Test wrongStateAndIssuerFailBeforeCodeRedemption() started.
+◇ Test tokenExpiryAndAccountBindingAreValidated() started.
+◇ Test case passing 1 argument acknowledgement → "{"accepted":false}" to invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(_:) started.
+◇ Test case passing 1 argument acknowledgement → "{}" to invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(_:) started.
+◇ Test case passing 1 argument lifetime → 30.0 to invalidTokenLifetimeIsRejected(lifetime:) started.
+◇ Test case passing 1 argument lifetime → 0.0 to invalidTokenLifetimeIsRejected(lifetime:) started.
+◇ Test case passing 1 argument lifetime → -1.0 to invalidTokenLifetimeIsRejected(lifetime:) started.
+◇ Test case passing 1 argument lifetime → 86401.0 to invalidTokenLifetimeIsRejected(lifetime:) started.
+◇ Test case passing 1 argument scope → "bridge:read" to alteredScopeSetIsRejected(scope:) started.
+◇ Test case passing 1 argument scope → "bridge:read offline_access admin:write" to alteredScopeSetIsRejected(scope:) started.
+◇ Test case passing 1 argument elapsed → -1.0 to expiredOrFutureAuthorizationIsRejected(elapsed:) started.
+◇ Test case passing 1 argument elapsed → 301.0 to expiredOrFutureAuthorizationIsRejected(elapsed:) started.
+◇ Test case passing 1 argument base → "https://app.example.test/oauth/callback/other" to callbackRedirectMustMatchExactly(base:) started.
+◇ Test case passing 1 argument base → "https://app.example.test:444/oauth/callback" to callbackRedirectMustMatchExactly(base:) started.
+◇ Test case passing 1 argument endpoint → "http://identity.example.test/authorize" to untrustedEndpointFormsAreRejected(endpoint:) started.
+◇ Test case passing 1 argument base → "https://app.example.test.evil.test/oauth/callback" to callbackRedirectMustMatchExactly(base:) started.
+◇ Test case passing 1 argument endpoint → "https://user:password@identity.example.test/authorize" to untrustedEndpointFormsAreRejected(endpoint:) started.
+◇ Test case passing 1 argument lifetime → inf to invalidTokenLifetimeIsRejected(lifetime:) started.
+◇ Test case passing 1 argument base → "http://app.example.test/oauth/callback" to callbackRedirectMustMatchExactly(base:) started.
+◇ Test case passing 1 argument endpoint → "https://identity.example.test/authorize?redirect_uri=wrong" to untrustedEndpointFormsAreRejected(endpoint:) started.
+◇ Test case passing 1 argument base → "https://app.example.test/oauth/callback#fragment" to callbackRedirectMustMatchExactly(base:) started.
+◇ Test case passing 1 argument endpoint → "https://identity.example.test/authorize#fragment" to untrustedEndpointFormsAreRejected(endpoint:) started.
+✔ Test exactIssuerStateAndRedirectAcceptOneCode() passed after 0.008 seconds.
+✔ Test inactiveAndExpiredStateAreNotLive() passed after 0.008 seconds.
+✔ Test selectionRequiresExplicitLocalOptIn() passed after 0.009 seconds.
+✔ Test oauthDenialDoesNotReturnProviderDescription() passed after 0.008 seconds.
+✔ Test expiredLeaseCannotRenew() passed after 0.009 seconds.
+✔ Test duplicateCallbackParametersAreRejected() passed after 0.009 seconds.
+✔ Test suspendRejectsOldCallsAndOldSession() passed after 0.009 seconds.
+✔ Test catalogIsPlainSchemaAndFiltersWrites() passed after 0.009 seconds.
+✔ Test deadlinesAndCatalogChangeFailBeforeDispatch() passed after 0.009 seconds.
+✔ Test pkceMatchesRFC7636KnownVectorAndAuthorizationURL() passed after 0.009 seconds.
+✔ Test ambiguousCodeAndErrorAreRejected() passed after 0.009 seconds.
+✔ Test missingOrReusedRotatingRefreshTokenIsRejected() passed after 0.009 seconds.
+✔ Test formEncodingDoesNotTreatLiteralPlusOrAmpersandAsSyntax() passed after 0.009 seconds.
+✔ Test invalidTokenLifetimeIsRejected(lifetime:) with 5 test cases passed after 0.009 seconds.
+✔ Test writesDeniedWithoutLocalOptIn() passed after 0.009 seconds.
+✔ Test alteredScopeSetIsRejected(scope:) with 2 test cases passed after 0.009 seconds.
+✔ Test contextChangeSuppressesPrivateResult() passed after 0.009 seconds.
+✔ Test expiredOrFutureAuthorizationIsRejected(elapsed:) with 2 test cases passed after 0.009 seconds.
+✔ Test callbackRedirectMustMatchExactly(base:) with 5 test cases passed after 0.009 seconds.
+✔ Test wrongStateAndIssuerFailBeforeCodeRedemption() passed after 0.009 seconds.
+✔ Test untrustedEndpointFormsAreRejected(endpoint:) with 4 test cases passed after 0.009 seconds.
+✔ Test staleRevisionDoesNotDispatch() passed after 0.009 seconds.
+✔ Test sameKeyChangedArgumentsConflicts() passed after 0.009 seconds.
+✔ Test wrongAccountNeverReachesHost() passed after 0.009 seconds.
+✔ Test tokenExpiryAndAccountBindingAreValidated() passed after 0.010 seconds.
+✔ Test uncertainCommitIsNeverRepeated() passed after 0.010 seconds.
+✔ Test originalArgumentBytesPreserved() passed after 0.010 seconds.
+✔ Test externalWriteOptInDoesNotBypassConsent() passed after 0.010 seconds.
+✔ Test originalDispatcherUsedForEmbeddedAndExternal() passed after 0.010 seconds.
+✔ Test replayReturnsSameReceiptAndSingleCommit() passed after 0.010 seconds.
+✔ Suite HanlinBridgeOAuthValidationTests passed after 0.011 seconds.
+✔ Suite HanlinExternalHostBridgeTests passed after 0.011 seconds.
+✔ Test byteDifferentCanonicallyEquivalentArgumentsConflict() passed after 0.011 seconds.
+✔ Test cachedResultRequiresCurrentContext() passed after 0.011 seconds.
+✔ Test cachedResultRequiresCurrentCatalog() passed after 0.011 seconds.
+✔ Test cancellationDuringCachedDeliveryDoesNotReleasePayload() passed after 0.011 seconds.
+✔ Test catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt() passed after 0.011 seconds.
+✔ Test staleScopedCleanupLeavesSuccessorActive() passed after 0.012 seconds.
+✔ Test concurrentConflictingRequestCannotEnterOriginalHostTwice() passed after 0.012 seconds.
+✔ Test oldSuspensionCannotEraseSuccessorReservation() passed after 0.013 seconds.
+✔ Suite HanlinBridgeSecurityRaceTests passed after 0.013 seconds.
+✔ Test backgroundDuringRegistrationRevokesLateLeaseWithoutPublishingConnected() passed after 0.016 seconds.
+✔ Test credentialRevocationFinishesBeforeConcurrentStartCanRegister() passed after 0.016 seconds.
+✔ Test stalePollCannotDispatchOrPublishNamesIntoSuccessor() passed after 0.020 seconds.
+✔ Test invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(_:) with 2 test cases passed after 0.020 seconds.
+✔ Test failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation() passed after 0.022 seconds.
+✔ Suite HanlinExternalBridgeClientTests passed after 0.023 seconds.
+✔ Test run with 43 tests in 4 suites passed after 0.023 seconds.

@@ -1,0 +1,250 @@
+{
+  "admissionSHA256": "b9b7d13c23fcb1639e84a4a81a15fce3dff4aec302b5c865c4aa0c80b0e22832",
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "/Users/m1/evidence/hanlin-pro03-wave1/BFT11_STAGE_PREP-a674-v2.py"
+  ],
+  "capacityObservations": [
+    {
+      "atUTC": "2026-12-02T09:12:34.644277+00:00",
+      "availableBytes": 17617158144,
+      "completeProcessTableSHA256": "a72129efa5bfc083aef4e4ad4d2426fafccca843773c1bf2e946a4eb13f93994",
+      "freeDropIsNotAttributedReclamation": true,
+      "inheritedNprocLimits": [
+        3500,
+        4000
+      ],
+      "label": "immediately-before-stage",
+      "maximumObservedVolumeFreeDropBytes": 0,
+      "memoryFreePercent": 78,
+      "nativeLikeProcesses": [],
+      "observedTotalProcesses": 588,
+      "observedUIDProcesses": 333,
+      "operatingSystemLimitsChanged": false,
+      "ownRemainingGrowthBytes": 1073741824,
+      "peerObservations": [
+        {
+          "anchors": [],
+          "owner": "OTZ PRO-03 original attempt01 2dc567bf",
+          "receipt": {
+            "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-a674-preparation-peer-bindings/ROOT-OTZ-TERMINAL-RESOURCE-JOIN.json",
+            "sha256": "97e05992652e54039d4d775445ed46e3a01a6781811813f9ba4db1016ba755a7"
+          },
+          "remainingGrowthBytes": 0,
+          "state": "TERMINAL"
+        },
+        {
+          "anchors": [],
+          "owner": "Lorvex RICH original completed full28 v2 and v3 phases only",
+          "receipt": {
+            "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-a674-preparation-peer-bindings/LORVEX-V2-V3-TERMINAL-JOIN.json",
+            "sha256": "5cdd7bb6c4ab5c6cde685486d6a87bfc9a24c35a773e53010154ed2eebd08e67"
+          },
+          "remainingGrowthBytes": 0,
+          "state": "TERMINAL"
+        },
+        {
+          "anchors": [],
+          "owner": "Unified H6 Bridge17/18 + Torah7/7 remaining owner reservation",
+          "receipt": {
+            "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-a674-preparation-peer-bindings/UNIFIED-REMAINING-OWNER-ASANA.json",
+            "sha256": "9db3ad6e999d5474e99c6427e38deae535b1d9d5faa04035c9900fe1a25e4bd5"
+          },
+          "remainingGrowthBytes": 1342177280,
+          "state": "ACTIVE"
+        },
+        {
+          "anchors": [],
+          "owner": "OTZ private Python preservation original 08:08 reservation",
+          "receipt": {
+            "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-a674-preparation-peer-bindings/ROOT-OTZ-PRIVATE-PRESERVATION-BUDGET.json",
+            "sha256": "9821687c4e30ebd3b70b0cfba5ef7f8629e67510443cb2c77166de6058e8ea2f"
+          },
+          "remainingGrowthBytes": 485863238,
+          "state": "ACTIVE"
+        }
+      ],
+      "peerRemainingGrowthBytes": 1828040518,
+      "processCountsAdmissionRole": "DIAGNOSTIC_ONLY",
+      "requiredAvailableBytes": 13639200582,
+      "sharedSafetyMarginBytes": 10737418240,
+      "systemProcessLimit": 4000,
+      "systemProcessLimitObservationError": null
+    },
+    {
+      "atUTC": "2026-12-02T09:12:39.718087+00:00",
+      "availableBytes": 17612132352,
+      "completeProcessTableSHA256": "d3984eafd1af4e4eed6b3f6b11c84c72f0919e63727d895c1a9f69e5db598f45",
+      "freeDropIsNotAttributedReclamation": true,
+      "inheritedNprocLimits": [
+        3500,
+        4000
+      ],
+      "label": "during-stage",
+      "maximumObservedVolumeFreeDropBytes": 5025792,
+      "memoryFreePercent": 78,
+      "nativeLikeProcesses": [],
+      "observedTotalProcesses": 590,
+      "observedUIDProcesses": 335,
+      "operatingSystemLimitsChanged": false,
+      "ownRemainingGrowthBytes": 1068716032,
+      "peerObservations": [
+        {
+          "anchors": [],
+          "owner": "OTZ PRO-03 original attempt01 2dc567bf",
+          "receipt": {
+            "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-a674-preparation-peer-bindings/ROOT-OTZ-TERMINAL-RESOURCE-JOIN.json",
+            "sha256": "97e05992652e54039d4d775445ed46e3a01a6781811813f9ba4db1016ba755a7"
+          },
+          "remainingGrowthBytes": 0,
+          "state": "TERMINAL"
+        },
+        {
+          "anchors": [],
+          "owner": "Lorvex RICH original completed full28 v2 and v3 phases only",
+          "receipt": {
+            "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-a674-preparation-peer-bindings/LORVEX-V2-V3-TERMINAL-JOIN.json",
+            "sha256": "5cdd7bb6c4ab5c6cde685486d6a87bfc9a24c35a773e53010154ed2eebd08e67"
+          },
+          "remainingGrowthBytes": 0,
+          "state": "TERMINAL"
+        },
+        {
+          "anchors": [],
+          "owner": "Unified H6 Bridge17/18 + Torah7/7 remaining owner reservation",
+          "receipt": {
+            "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-a674-preparation-peer-bindings/UNIFIED-REMAINING-OWNER-ASANA.json",
+            "sha256": "9db3ad6e999d5474e99c6427e38deae535b1d9d5faa04035c9900fe1a25e4bd5"
+          },
+          "remainingGrowthBytes": 1342177280,
+          "state": "ACTIVE"
+        },
+        {
+          "anchors": [],
+          "owner": "OTZ private Python preservation original 08:08 reservation",
+          "receipt": {
+            "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-a674-preparation-peer-bindings/ROOT-OTZ-PRIVATE-PRESERVATION-BUDGET.json",
+            "sha256": "9821687c4e30ebd3b70b0cfba5ef7f8629e67510443cb2c77166de6058e8ea2f"
+          },
+          "remainingGrowthBytes": 485863238,
+          "state": "ACTIVE"
+        }
+      ],
+      "peerRemainingGrowthBytes": 1828040518,
+      "processCountsAdmissionRole": "DIAGNOSTIC_ONLY",
+      "requiredAvailableBytes": 13634174790,
+      "sharedSafetyMarginBytes": 10737418240,
+      "systemProcessLimit": 4000,
+      "systemProcessLimitObservationError": null
+    }
+  ],
+  "classification": "SOURCE_PREPARATION_ONLY_NO_NATIVE_BUILD_OR_TEST",
+  "elapsedSeconds": 8.069363,
+  "exitCode": 0,
+  "finishedAtUTC": "2026-12-02T09:12:42.613014+00:00",
+  "globalKILLSeconds": 10,
+  "globalTERMSeconds": 30,
+  "initialAvailableBytes": 17617158144,
+  "inputPacketSHA256": "e72949acfa545f0f544771250977a89bfff5b0e9de5428900b3ca976904cf16d",
+  "launcherSHA256": "85a197ae701b660599aa25578c19184c6b5120a6c1bce4faf12969c029606c3f",
+  "managedLeaseBeforeSHA256": "9dc79f84dc1b5d5658219e1fb1b32d12fc27a683e7191160d481e84aa096b197",
+  "maximumObservedVolumeFreeDropBytes": 5025792,
+  "nativeBuildStarted": false,
+  "nativeTestsExecuted": false,
+  "ownedGroups": {
+    "35684": {
+      "authority": "This launcher created the exact accepted stage session",
+      "confirmedEmptyAtUTC": "2026-12-02T09:12:42.530216+00:00",
+      "executorPID": 35684,
+      "firstObservedAtUTC": "2026-12-02T09:12:34.645822+00:00"
+    }
+  },
+  "schema": 1,
+  "sourceAfterExpected": "a674cb83e855434c6d87c3e299a21ae627ce61fd",
+  "sourceBefore": "8dc4401633ab5427a4ed3c7ca18e807177ec7741",
+  "sourceStatusBefore": " M AI_HLY/Downstream/AgentDiagnostics/HanlinDiagnosticsBuildProvenance.json\n",
+  "sourceTreeAfterExpected": "c40552a6f9d812ec3bf60c8fe6b00b6d815bac3d",
+  "stageExitCode": 0,
+  "stageLog": {
+    "bytes": 2443,
+    "path": "/Users/m1/evidence/hanlin-pro03-wave1/bft11-preparation-a674-control/STAGE-STDOUT-STDERR.log",
+    "sha256": "932daaedf2a6b6771de86cae58d280ebc090e47b22524b0212a29f4d78e79343"
+  },
+  "stagePGID": 35684,
+  "stagePID": 35684,
+  "stageSHA256": "21a0a5d56fac5726820ec1b22889c1c581b886b04536915834526f9d6df05fa2",
+  "stageWallSeconds": 900,
+  "startedAtUTC": "2026-12-02T09:12:34.550171+00:00",
+  "status": "FINISHED_PREPARATION_ONLY",
+  "terminalChecks": {
+    "capacityFinished": true,
+    "exactFinalSource": true,
+    "noBuildDriver": true,
+    "noBuildNamespace": true,
+    "ownedGroupsClosed": true,
+    "preparedExact": true,
+    "stageExact": true
+  },
+  "terminalMetadata": {
+    "atUTC": "2026-12-02T09:12:42.530557+00:00",
+    "capacityReceipt": {
+      "bytes": 40905,
+      "finishedAtUTC": "2026-12-02T09:12:42.512976+00:00",
+      "path": "/Users/m1/evidence/hanlin-pro03-wave1/native-a674cb83e855/source-staging/PREPARATION-CAPACITY.json",
+      "sha256": "8b2f8c50c26c9b3f551d5ec7c7d08724cb78af4ebae0ff7705be766170cc32e8",
+      "sourceSHA": null,
+      "sourceSHAAfter": null,
+      "status": "FINISHED_PREPARATION_ONLY"
+    },
+    "managedLease": {
+      "childPID": 74976,
+      "finished": "2026-12-02T06:20:52.452029+00:00",
+      "path": "/Users/m1/.local/state/mac-storage/leases/b2a14f7cd610ba497c55b44a.json",
+      "pid": 74968,
+      "sameAsPreflight": true,
+      "sha256": "9dc79f84dc1b5d5658219e1fb1b32d12fc27a683e7191160d481e84aa096b197",
+      "started": "2026-12-02T06:17:29.768272+00:00",
+      "state": "finished"
+    },
+    "newNamespaceExists": true,
+    "prepareReceipt": {
+      "bytes": 90881,
+      "finishedAtUTC": "2026-12-02T09:12:42.502660+00:00",
+      "path": "/Users/m1/evidence/hanlin-pro03-wave1/native-a674cb83e855/prepare/receipt.json",
+      "sha256": "f9b8e6992f62444dff38d83d4be6d1ea9972c7d594944ebcb24cb66816e8c190",
+      "sourceSHA": "a674cb83e855434c6d87c3e299a21ae627ce61fd",
+      "sourceSHAAfter": "a674cb83e855434c6d87c3e299a21ae627ce61fd",
+      "status": "PREPARED"
+    },
+    "sourceState": {
+      "sha": "a674cb83e855434c6d87c3e299a21ae627ce61fd",
+      "trackedStatus": "",
+      "tree": "c40552a6f9d812ec3bf60c8fe6b00b6d815bac3d"
+    },
+    "stageReceipt": {
+      "bytes": 144714,
+      "finishedAtUTC": "2026-12-02T09:12:36.722104+00:00",
+      "path": "/Users/m1/evidence/hanlin-pro03-wave1/native-a674cb83e855/source-staging/receipt.json",
+      "sha256": "9e2e60469a6b35b4cc5e7818938bb6f3db63712f0ce27464ce5d4a86da026143",
+      "sourceSHA": null,
+      "sourceSHAAfter": null,
+      "status": "EXACT_SOURCE_STAGED_CLEAN"
+    },
+    "terminalMetadataBudgetSeconds": 30
+  },
+  "terminalOwnedGroupReconciliation": {
+    "attempt": 1,
+    "cleanupOwnerPID": 35672,
+    "elapsedSeconds": 0.000485,
+    "finishedAtUTC": "2026-12-02T09:12:42.530227+00:00",
+    "globalKILLSeconds": 10,
+    "globalTERMSeconds": 30,
+    "globalTotalSeconds": 40,
+    "initialLiveOwnedGroups": [],
+    "observations": [],
+    "signals": [],
+    "startedAtUTC": "2026-12-02T09:12:42.529752+00:00",
+    "status": "ALL_OBSERVED_OWNED_GROUPS_EMPTY",
+    "unresolvedOwnedGroups": []
+  }
+}

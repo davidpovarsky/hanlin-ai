@@ -1,0 +1,124 @@
+{
+  "archive": {
+    "bytes": 40472,
+    "filename": "HanlinExpoWidgetRuntimeSupport.zip",
+    "retrieval": "HTTPS original catalog URL; exact bytes/checksum validated before any archive read",
+    "sha256": "7bff4329c53727687d7025f4c2badc64670ffabcca8ca00199b9b9d750e0f578"
+  },
+  "atUTC": "2026-12-02T09:38:21.172271+00:00",
+  "catalog": {
+    "path": "docs/native-artifacts.json",
+    "releaseTag": "sdk-native-v1-e8daa24dda5e6a392f9fbda1a19613e465979d3e8fedaaacf8a675569419870a",
+    "sha256": "da5eaca19ca815eea02a232593d5ab2201864577fbf36dd1ae1617a37c3ad4cb"
+  },
+  "memberCount": 6,
+  "members": [
+    {
+      "bytes": 0,
+      "directory": true,
+      "mode": "0o40700",
+      "path": "HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/"
+    },
+    {
+      "bytes": 166326,
+      "directory": false,
+      "mode": "0o100600",
+      "path": "HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle"
+    },
+    {
+      "bytes": 20,
+      "directory": false,
+      "mode": "0o100600",
+      "path": "HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json"
+    },
+    {
+      "bytes": 364,
+      "directory": false,
+      "mode": "0o100600",
+      "path": "HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist"
+    },
+    {
+      "bytes": 166,
+      "directory": false,
+      "mode": "0o100600",
+      "path": "HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt"
+    },
+    {
+      "bytes": 6085,
+      "directory": false,
+      "mode": "0o100644",
+      "path": "HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json"
+    }
+  ],
+  "nativeInstallation": "NOT_RUN",
+  "originalHelper": {
+    "path": "Scripts/SDK/native_artifacts.py",
+    "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334"
+  },
+  "preparedSourceFiles": {
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle": {
+      "archiveMember": "HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle",
+      "bytes": 166326,
+      "mode": "0o600",
+      "sha256": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed"
+    },
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json": {
+      "archiveMember": "HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json",
+      "bytes": 20,
+      "mode": "0o600",
+      "sha256": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5"
+    },
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist": {
+      "archiveMember": "HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist",
+      "bytes": 364,
+      "mode": "0o600",
+      "sha256": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b"
+    },
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt": {
+      "archiveMember": "HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt",
+      "bytes": 166,
+      "mode": "0o600",
+      "sha256": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06"
+    },
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": {
+      "archiveMember": "HanlinExpoWidgetRuntimeSupport/Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json",
+      "bytes": 6085,
+      "mode": "0o644",
+      "sha256": "930fa2685c39e238da2ff557a6653bc7530a5a64edc9166b63dd720b410c01d0"
+    }
+  },
+  "preparedSourceSHA256": {
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "930fa2685c39e238da2ff557a6653bc7530a5a64edc9166b63dd720b410c01d0"
+  },
+  "priorAttempt": {
+    "detail": "Missing whitespace before Python or literal prevented all statements; no fetch, write, native or installer occurred.",
+    "result": "LOCAL_WRAPPER_SYNTAX_FAILURE_ZERO_EXECUTION"
+  },
+  "qualification": "ORIGINAL_PUBLISHED_ARCHIVE_CONTENT_VERIFIED",
+  "record": {
+    "archive": "HanlinExpoWidgetRuntimeSupport.zip",
+    "bytes": 40472,
+    "checksum": "7bff4329c53727687d7025f4c2badc64670ffabcca8ca00199b9b9d750e0f578",
+    "installPaths": [
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle"
+    ],
+    "kind": "host-support",
+    "metadataTool": null,
+    "requiredBy": [
+      "ExpoUI",
+      "ExpoModulesCore",
+      "NodeMobile"
+    ],
+    "root": "HanlinExpoWidgetRuntimeSupport",
+    "target": "HanlinExpoWidgetRuntimeSupport",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-e8daa24dda5e6a392f9fbda1a19613e465979d3e8fedaaacf8a675569419870a/HanlinExpoWidgetRuntimeSupport.zip"
+  },
+  "schemaVersion": 1,
+  "scope": "Read-only exact original 40472-byte published data asset; no extraction, installer, materializer, resolver, native build or product acceptance",
+  "sourceRevision": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "sourceTree": "72d1e61ebb884a468171e88eae4ccd8f37fb8e02"
+}

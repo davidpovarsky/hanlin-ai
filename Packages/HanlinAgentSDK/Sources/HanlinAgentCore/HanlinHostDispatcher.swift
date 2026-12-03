@@ -18,6 +18,11 @@ public actor HanlinHostDispatcher {
     private let host: any HanlinHostIntegration
     private var calls: [CallKey: CallState] = [:]
     private var revokedSessions = Set<UUID>()
+    private struct RunKey: Hashable { let session: HanlinHostSession; let run: UUID }
+    private var cancelledRuns = Set<RunKey>()
+    private var executingCalls = Set<CallKey>()
+    private var drainWaiters: [RunKey: [CheckedContinuation<Void, Never>]] = [:]
+    private var hostDrainTasks: [RunKey: Task<[HanlinHostResultEvent], Never>] = [:]
     private struct NavigationKey: Hashable { let session: UUID; let request: UUID }
     private struct NavigationState {
         let session: HanlinHostSession
@@ -36,10 +41,12 @@ public actor HanlinHostDispatcher {
                          limits: HanlinToolInvocationLimits,
                          progress: @escaping @Sendable (HanlinToolProgressEvent) async -> Void = { _ in }) async throws -> HanlinHostExecutionResult {
         try Task.checkCancellation()
+        try requireRun(session, runID: runID)
         guard host.apiVersion.major == 1 else { throw HanlinHostError.unsupportedVersion }
         try catalog.validate()
         guard catalog.context == session.context else { throw HanlinHostError.staleContext }
         try await requireCurrent(session)
+        try requireRun(session, runID: runID)
         guard let tool = catalog.tools.first(where: { $0.route.alias == alias }) else { throw HanlinHostError.unknownTool }
         guard tool.writeGuarantee != .hostManagedMutation || host.apiVersion.minor >= 1 else {
             throw HanlinHostError.unsupportedVersion
@@ -62,6 +69,7 @@ public actor HanlinHostDispatcher {
             guard try JSONEncoder().encode(result).count <= limits.maximumOutputBytes else { throw HanlinHostError.outputLimitExceeded }
             try Task.checkCancellation()
             guard sessionIsAvailable(session) else { throw HanlinHostError.staleContext }
+            try requireRun(session, runID: runID)
             return result
         }
         // The provider ID is opaque. A fresh UUID maps it to a valid canonical invocation ID.
@@ -80,10 +88,14 @@ public actor HanlinHostDispatcher {
         // durable idempotency, permission/confirmation and the final native mutation boundary.
         try Task.checkCancellation()
         guard sessionIsAvailable(session) else { throw HanlinHostError.staleContext }
+        try requireRun(session, runID: runID)
         calls[key] = CallState(invocationID: invocationID,
             identity: .init(session: session, runID: runID, step: step, providerCallID: providerCallID,
                             invocationID: invocationID, logicalToolID: tool.route.logicalToolID),
             resultID: resultID, alias: alias, arguments: bytes, limits: limits)
+        executingCalls.insert(key)
+        let owner = RunKey(session: session, run: runID)
+        defer { finishExecution(key, owner: owner) }
         let result: HanlinHostExecutionResult
         do {
             result = try await host.execute(invocation) { event in
@@ -111,6 +123,7 @@ public actor HanlinHostDispatcher {
             throw HanlinHostError.outputLimitExceeded
         }
         try await requireCurrent(session)
+        try requireRun(session, runID: runID)
         return result
     }
 
@@ -123,6 +136,7 @@ public actor HanlinHostDispatcher {
             runID: runID, step: step, session: session, catalog: catalog, expectedRevision: expectedRevision,
             limits: limits, progress: progress)
         try Task.checkCancellation()
+        try requireRun(session, runID: runID)
         guard sessionIsAvailable(session),
               let state = calls[CallKey(session: session.id, run: runID, providerID: providerCallID)] else {
             throw HanlinHostError.staleContext
@@ -154,6 +168,7 @@ public actor HanlinHostDispatcher {
     /// The result identity and original bytes must be the ones captured before Host entry.
     public func isReserved(_ invocation: HanlinHostInvocation) -> Bool {
         guard sessionIsAvailable(invocation.session),
+              !cancelledRuns.contains(.init(session: invocation.session, run: invocation.runID)),
               let state = calls[CallKey(session: invocation.session.id, run: invocation.runID, providerID: invocation.providerCallID)] else { return false }
         return state.result == nil && state.invocationID == invocation.request.id && state.resultID == invocation.resultID
             && state.identity.session == invocation.session && state.identity.runID == invocation.runID
@@ -164,6 +179,80 @@ public actor HanlinHostDispatcher {
     /// Reconciliation is scoped to the ORIGINAL context, including after a caller stops waiting.
     public func receipts(for session: HanlinHostSession) -> [HanlinHostExecutionResult] {
         calls.filter { $0.key.session == session.id }.values.compactMap(\.result).filter { $0.context == session.context }
+    }
+
+    /// Fence the exact run before any await, join original host calls, then join
+    /// native workers that can outlive uncertain receipts. Historical metadata
+    /// is retained even when current-account authority has already disappeared.
+    public func cancelAndDrain(runID: UUID, session: HanlinHostSession) async -> [HanlinHostResultEvent] {
+        let run = RunKey(session: session, run: runID)
+        if cancelledRuns.insert(run).inserted {
+            let reserved = calls.filter { $0.value.identity.session == session && $0.key.run == runID }
+            for state in reserved.values where state.result == nil {
+                await host.cancel(state.invocationID)
+            }
+        }
+        return await drainOriginalWorkers(runID: runID, session: session)
+    }
+
+    /// A confirmed receipt can precede release of the native worker's lease.
+    /// EOF and explicit Stop share one original-worker join per run; normal EOF
+    /// does not cancel the host or turn successful completion into cancellation.
+    public func drainOriginalWorkers(runID: UUID, session: HanlinHostSession) async -> [HanlinHostResultEvent] {
+        let run = RunKey(session: session, run: runID)
+        if let task = hostDrainTasks[run] { return await task.value }
+        // A lookup with no original reservation grants no worker authority and
+        // cannot seed a completed drain for a later admission.
+        guard calls.contains(where: { $0.key.run == runID && $0.value.identity.session == session }) else { return [] }
+        let task = Task { await self.joinOriginalWorkers(runID: runID, session: session) }
+        hostDrainTasks[run] = task
+        return await task.value
+    }
+
+    private func joinOriginalWorkers(runID: UUID, session: HanlinHostSession) async -> [HanlinHostResultEvent] {
+        let run = RunKey(session: session, run: runID)
+        if isExecuting(run) {
+            await withCheckedContinuation { drainWaiters[run, default: []].append($0) }
+        }
+        let reserved = calls.filter { $0.value.identity.session == session && $0.key.run == runID }
+        if let drain = host as? any HanlinHostCancellationDrainSource {
+            for (key, state) in reserved {
+                if let receipt = await drain.drainCancelledInvocation(state.invocationID),
+                   receipt.result.invocationID == state.invocationID,
+                   receipt.result.logicalToolID == state.identity.logicalToolID,
+                   receipt.context == state.identity.session.context,
+                   let bytes = try? JSONEncoder().encode(receipt),
+                   bytes.count <= state.limits.maximumOutputBytes {
+                    calls[key]?.result = receipt.metadataReceipt()
+                }
+            }
+        }
+        return calls.filter { $0.value.identity.session == session && $0.key.run == runID }
+            .values.compactMap { state in
+                guard state.identity.session == session, let result = state.result,
+                      result.context == session.context,
+                      let bytes = try? JSONEncoder().encode(result),
+                      bytes.count <= state.limits.maximumOutputBytes else { return nil }
+                return try? .init(resultID: state.resultID, call: state.identity, result: result.metadataReceipt())
+            }
+    }
+
+    private func requireRun(_ session: HanlinHostSession, runID: UUID) throws {
+        guard !cancelledRuns.contains(.init(session: session, run: runID)) else {
+            throw HanlinHostError.cancelled
+        }
+    }
+
+    private func isExecuting(_ owner: RunKey) -> Bool {
+        executingCalls.contains { key in
+            key.run == owner.run && calls[key]?.identity.session == owner.session
+        }
+    }
+
+    private func finishExecution(_ key: CallKey, owner: RunKey) {
+        executingCalls.remove(key)
+        guard !isExecuting(owner) else { return }
+        for waiter in drainWaiters.removeValue(forKey: owner) ?? [] { waiter.resume() }
     }
 
     public func invalidate(_ session: HanlinHostSession) async {
@@ -261,12 +350,15 @@ public actor HanlinHostDispatcher {
 
     private func forward(_ event: HanlinToolProgressEvent, key: CallKey, session: HanlinHostSession,
                          to sink: @escaping @Sendable (HanlinToolProgressEvent) async -> Void) async {
-        guard !Task.isCancelled, sessionIsAvailable(session), let state = calls[key], state.result == nil,
+        guard !Task.isCancelled, sessionIsAvailable(session),
+              !cancelledRuns.contains(.init(session: session, run: key.run)),
+              let state = calls[key], state.result == nil,
               state.invocationID == event.invocationID,
               state.progressSequence.map({ event.sequence > $0 }) ?? true,
               (event.message?.utf8.count ?? 0) <= 4_096,
               let current = try? await host.context(for: session), current == session.context,
-              !Task.isCancelled, sessionIsAvailable(session), calls[key]?.result == nil,
+              !Task.isCancelled, sessionIsAvailable(session),
+              !cancelledRuns.contains(.init(session: session, run: key.run)), calls[key]?.result == nil,
               calls[key]?.progressSequence.map({ event.sequence > $0 }) ?? true else { return }
         calls[key]?.progressSequence = event.sequence
         await sink(event)

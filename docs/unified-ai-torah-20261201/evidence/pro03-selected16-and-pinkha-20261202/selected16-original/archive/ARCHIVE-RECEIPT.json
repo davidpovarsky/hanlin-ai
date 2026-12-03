@@ -1,0 +1,36 @@
+{
+  "status": "VERIFIED_OFFLOAD_AND_RESTORE_OK",
+  "at": "2026-12-02T08:03:30.519172+00:00",
+  "sourceSHA": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+  "scope": "Original selected16 public-installer generator/check at a0d8. Exact763 original inputs,22 manifest/mapping hashes,87 targets,643 application sources and10 locks; full DEFAULT target/source/output preserved. No dependency resolution, bootstrap artifact preparation, application compile, tests or signing.",
+  "bytes": 183128,
+  "sha256": "74a46933c41623a12abb5f654e6e670aa19c45f977cd727ec4f0de55fafbf3b4",
+  "encryptedRemote": "dev_archive_crypt:evidence/hanlin-unified-program/a0d8f3b4ce558a4b27412710d48b38dde8812753/original-selected16-graph/hanlin-selected16-graph-a0d8f3b4ce55.tar.gz",
+  "offloadReceipt": {
+    "schema": 1,
+    "at": "2026-12-02T08:02:52.709487+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile16-a0d8f3b4ce55/archive/hanlin-selected16-graph-a0d8f3b4ce55.tar.gz",
+    "remote": "dev_archive_crypt:evidence/hanlin-unified-program/a0d8f3b4ce558a4b27412710d48b38dde8812753/original-selected16-graph/hanlin-selected16-graph-a0d8f3b4ce55.tar.gz",
+    "bytes": 183128,
+    "sha256": "74a46933c41623a12abb5f654e6e670aa19c45f977cd727ec4f0de55fafbf3b4",
+    "local_deleted": false
+  },
+  "restoreReceipt": {
+    "schema": 1,
+    "at": "2026-12-02T08:03:30.493065+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_RESTORE_OK",
+    "remote": "dev_archive_crypt:evidence/hanlin-unified-program/a0d8f3b4ce558a4b27412710d48b38dde8812753/original-selected16-graph/hanlin-selected16-graph-a0d8f3b4ce55.tar.gz",
+    "destination": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile16-a0d8f3b4ce55/archive/restore-verification/hanlin-selected16-graph-a0d8f3b4ce55.tar.gz",
+    "bytes": 183128,
+    "sha256": "74a46933c41623a12abb5f654e6e670aa19c45f977cd727ec4f0de55fafbf3b4"
+  },
+  "verifiedPayloadMembers": 11,
+  "verifiedArchiveMembers": 12,
+  "archiveHelperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "localDeleted": false,
+  "cleanupRequired": false,
+  "retention": "Retain frozen a0d8 input metadata, two selected16 generated outputs, exact original generator/check logs and unmodified full DEFAULT staging. This is a distinct public installation-profile graph gate; app/native acceptance remains separate. No cleanup."
+}

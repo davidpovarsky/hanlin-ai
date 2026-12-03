@@ -1,0 +1,97 @@
+SYNTAX ONLY. No import resolution, typecheck, target build, test execution, simulator or signing.
+
+FILE AI_HLY/Downstream/MCP/Core/MCPRemoteAuthorizationBinding.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Core/MCPRemoteAuthorizationBinding.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/Core/MCPRemoteServerConfiguration.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Core/MCPRemoteServerConfiguration.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/Core/MCPServerConfiguration.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Core/MCPServerConfiguration.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/Core/MCPServerDescriptor.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Core/MCPServerDescriptor.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/Core/MCPServerSettings.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Core/MCPServerSettings.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/Persistence/MCPServerRegistryStore.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Persistence/MCPServerRegistryStore.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/Runtime/EmbeddedNodeMCPTransport.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Runtime/EmbeddedNodeMCPTransport.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/Runtime/MCPClientSession.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Runtime/MCPClientSession.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/Runtime/MCPManagedTransport.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Runtime/MCPManagedTransport.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/Runtime/MCPRemoteHTTPExchange.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Runtime/MCPRemoteHTTPExchange.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/Runtime/MCPRemoteHTTPFraming.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Runtime/MCPRemoteHTTPFraming.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/Runtime/MCPRemoteHTTPTransport.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Runtime/MCPRemoteHTTPTransport.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/Runtime/MCPRuntimeController.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Runtime/MCPRuntimeController.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/Runtime/MCPRuntimeProvider.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Runtime/MCPRuntimeProvider.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/Runtime/MCPServerLifecycleSlot.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/Runtime/MCPServerLifecycleSlot.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/ToolIntegration/MCPToolCatalog.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/ToolIntegration/MCPToolCatalog.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/UI/Settings/HanlinMCPWebAuthentication.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/UI/Settings/HanlinMCPWebAuthentication.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/UI/Settings/MCPRemoteServerSettingsView.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/UI/Settings/MCPRemoteServerSettingsView.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/MCP/UI/Settings/MCPServersSettingsView.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/MCP/UI/Settings/MCPServersSettingsView.swift"]
+EXIT 0
+
+FILE AI_HLY/Downstream/SDK/HanlinApplicationMCP.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLY/Downstream/SDK/HanlinApplicationMCP.swift"]
+EXIT 0
+
+FILE AI_HLYTests/MCPRemoteCatalogOrderingTests.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLYTests/MCPRemoteCatalogOrderingTests.swift"]
+EXIT 0
+
+FILE AI_HLYTests/MCPRemoteConfigurationTests.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLYTests/MCPRemoteConfigurationTests.swift"]
+EXIT 0
+
+FILE AI_HLYTests/MCPRemoteControllerAuthorizationTests.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLYTests/MCPRemoteControllerAuthorizationTests.swift"]
+EXIT 0
+
+FILE AI_HLYTests/MCPRemoteHTTPTransportTests.swift
+ARGV ["/usr/bin/swiftc", "-frontend", "-parse", "-target", "arm64-apple-ios27.0-simulator", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-module-cache-path", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/cache/syntax", "-swift-version", "6", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source/AI_HLYTests/MCPRemoteHTTPTransportTests.swift"]
+EXIT 0

@@ -1,0 +1,67 @@
+{
+  "state": "READY_FOR_COMPONENT_GATE",
+  "sourceSHA": "7a3fe96d773d51a5d6339699599942cc658f27e0",
+  "sourceTree": "8c6a811490653af67c995c1367e498518f52897c",
+  "at": "2026-12-02T05:33:41.491378+00:00",
+  "metadataSHA256": "6169dea807d0873b83e500a28b0155391d7f36553f0eddcb69048ddb5dd196d2",
+  "componentCounts": {
+    "Packages/HanlinAgentSDK": {
+      "tree": "0d997e192052faea1cd9bdc902fac08fe85e9eab",
+      "methods": 54,
+      "declaredCases": 66
+    },
+    "Packages/HanlinPlatform": {
+      "tree": "2241c02a1bc69e01ae0e346d4e78f969e22922ab",
+      "methods": 4,
+      "declaredCases": 4
+    },
+    "Packages/HanlinExternalBridge": {
+      "tree": "d730f90e3b260303287fbb16999b2b10028d8368",
+      "methods": 17,
+      "declaredCases": 18
+    },
+    "Packages/HanlinTorahTools": {
+      "tree": "d26be9bcc951a2168bb0cf2f998706612e08c2f7",
+      "methods": 7,
+      "declaredCases": 7
+    }
+  },
+  "ownedWorkspaceLock": "a21713acf93aa970cb93a3c8.workspace.lock",
+  "ownedJobKey": "5d2d9bc03981055ab0e14082",
+  "ownedLease": "/Users/m1/.local/state/mac-storage/leases/5d2d9bc03981055ab0e14082.json",
+  "availableBytesBefore": 18712399872,
+  "admission": {
+    "ownAllFourComponentsIncrementalBytes": 8589934592,
+    "liveManagedPeerBytes": 0,
+    "knownSeparateP2RetryAllowanceBytes": 2147483648,
+    "phaseOSMarginBytes": 5368709120
+  },
+  "activeManagedPeers": [],
+  "observedNativeProcesses": [],
+  "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 75%\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "phases": [
+    {
+      "name": "clone-owned-swiftpm",
+      "exitCode": 0,
+      "seconds": 4.315,
+      "from": "/Users/m1/builds/hanlin-external-bridge-20261202/.build/macos",
+      "to": "/Users/m1/builds/hanlin-h6-components-7a3fe96d773d/cache/components",
+      "sameAPFSDevice": 16777232
+    }
+  ],
+  "estimateBasis": "Owned warm macOS SwiftPM scratch is1.019GiB. Shared sequential cache; conservative additional budgets4GiB AgentSDK(all original test modules/discovery),3GiB Platform(original package modules/tests),0.5GiB Bridge,0.5GiB TorahTools. Exact unchanged six external pins; only declared Kit968893 addition. APFS clone uses same Data volume. Separate known P2 retry allowance retained even when currently no live job.",
+  "derivedLockSeeds": {
+    "source": "Exact original tracked HanlinAgentSDK/Package.resolved",
+    "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+    "destinations": [
+      "Packages/HanlinExternalBridge/Package.resolved",
+      "Packages/HanlinTorahTools/Package.resolved"
+    ],
+    "qualification": "These two files are untracked native resolver seeds; original manifests and both tracked package locks unchanged. TorahTools real resolution must add only exact declared Kit968893 before compilation."
+  },
+  "verifiedSourceFiles": 732,
+  "availableBytesAfter": 18539196416,
+  "finishedAt": "2026-12-02T05:33:46.739502+00:00"
+}

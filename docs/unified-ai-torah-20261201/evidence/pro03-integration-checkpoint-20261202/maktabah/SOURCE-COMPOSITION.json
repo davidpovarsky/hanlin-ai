@@ -1,0 +1,201 @@
+{
+  "admissionActivation": false,
+  "assessment": {
+    "bytes": 7306,
+    "path": "/mnt/development/projects/evidence/maktabah-future-contract-integration-20261202/gateway-8783-77ca/FEASIBILITY-ASSESSMENT.json",
+    "sha256": "e35affc61231c1a91542881ea1b83604065bafb511a43d0d52a0a1ceac805be5"
+  },
+  "branch": "pro03/maktabah-future-contract-20261202",
+  "changedPaths": [
+    {
+      "bytes": 190781,
+      "exactPublic77BlobAndMode": true,
+      "path": "Scripts/CI/hanlin-application-source.inputs.json",
+      "sha256": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
+      "tuple": "100644 blob 9fd3fb4275405d47345c4e38eb1510d81339726c"
+    },
+    {
+      "bytes": 33926,
+      "exactPublic77BlobAndMode": true,
+      "path": "Scripts/CI/hanlin_application_source.py",
+      "sha256": "23214f3c2d36e52d3ef10780f89bb6c017bc20ac6dfb49c28da354dc5289da52",
+      "tuple": "100644 blob 760cecebff860257f216afebeb8f70fea8f3c323"
+    },
+    {
+      "bytes": 5427,
+      "exactPublic77BlobAndMode": true,
+      "path": "Scripts/CI/prepare-hanlin-sdk.py",
+      "sha256": "fc445d744f3b085fd87c5c998bed2440c6f5b8f02947a8d00508e98016dd79b2",
+      "tuple": "100644 blob f3864092dadd8214ff43b1a3a909cfb9cec0f925"
+    },
+    {
+      "bytes": 29034,
+      "exactPublic77BlobAndMode": true,
+      "path": "Scripts/CI/test_hanlin_application_source.py",
+      "sha256": "478207a352940cfc26932ea7fd23a8c23927f420ae982c52e02e98b012ad55c9",
+      "tuple": "100644 blob 5dc43358a67221189f24ed92c6a3a1a174888bdc"
+    },
+    {
+      "bytes": 20852,
+      "exactPublic77BlobAndMode": true,
+      "path": "docs/pro02/HANLIN_APPLICATION_SOURCE_CONTRACT.md",
+      "sha256": "14cc81744a6b6080c3046d6e13c4c4f8ab4bf89dd84a19ab63a2718d88493c08",
+      "tuple": "100644 blob a65a0ba2cb5cf5d5273321c86b509c85dac9cd33"
+    }
+  ],
+  "commit": "156d6d3edd23cd69fb71916b35e50d6416687181",
+  "commitIdentity": {
+    "committedAt": "2026-12-02T10:26:52+00:00",
+    "email": "assistant@localhost",
+    "name": "ChatGPT Assistant"
+  },
+  "handoffOwner": "Original OTZ-PRO-03 via parent/root; root remains sole final integrator and publisher",
+  "host": "development-server",
+  "ignoreChange": false,
+  "installer": false,
+  "native": false,
+  "noP2Merge": true,
+  "operations": {
+    "bytes": 1640,
+    "path": "/mnt/development/projects/evidence/maktabah-future-contract-integration-20261202/gateway-8783-77ca/OPERATIONS.jsonl",
+    "sha256": "829a2bf8bccb42d2f2ae13285abc61115af2c042f063608d78e4c286d5c1af6a"
+  },
+  "originalOwnerCheckout": {
+    "allExistingRefsUnchanged": true,
+    "headAfter": "8783ab4f06063c5af03ad485af77f80a41fb1e13",
+    "headBefore": "8783ab4f06063c5af03ad485af77f80a41fb1e13",
+    "indexSHA256After": "49ddef06ea1b28f2d7c0e3f376868d4dbefbc735a94ec2722afc768bc963ac94",
+    "indexSHA256Before": "49ddef06ea1b28f2d7c0e3f376868d4dbefbc735a94ec2722afc768bc963ac94",
+    "onlyNewRef": "refs/heads/pro03/maktabah-future-contract-20261202",
+    "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-grouped-library-next-20261202",
+    "statusAfter": "",
+    "statusBefore": ""
+  },
+  "owner": "ubuntu",
+  "parents": [
+    "8783ab4f06063c5af03ad485af77f80a41fb1e13",
+    "77ca88169e5d1e365737a12d6754f033e3a2e340"
+  ],
+  "pinChange": false,
+  "protectedJoins": [
+    {
+      "exact": true,
+      "path": ".gitignore",
+      "tupleAfter": "100755 blob 13e0283e18450fefd77f87532412f30be5a3124b",
+      "tupleBefore": "100755 blob 13e0283e18450fefd77f87532412f30be5a3124b"
+    },
+    {
+      "exact": true,
+      "path": ".gitmodules",
+      "tupleAfter": "100644 blob dbefe3a99b1c267817d7e95a8979554b08d8f9a8",
+      "tupleBefore": "100644 blob dbefe3a99b1c267817d7e95a8979554b08d8f9a8"
+    },
+    {
+      "exact": true,
+      "path": "Vendor/HanlinSDK",
+      "tupleAfter": "160000 commit 9bcdecfc829d446a773a78b249e894e204b1bcaa",
+      "tupleBefore": "160000 commit 9bcdecfc829d446a773a78b249e894e204b1bcaa"
+    },
+    {
+      "exact": true,
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "tupleAfter": "100644 blob 9567ff4c32100e7f1d9ae68cc29189facacc22c5",
+      "tupleBefore": "100644 blob 9567ff4c32100e7f1d9ae68cc29189facacc22c5"
+    },
+    {
+      "exact": true,
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "tupleAfter": "100644 blob bc5b157aab02f6101a81495a9efa7c904808587e",
+      "tupleBefore": "100644 blob bc5b157aab02f6101a81495a9efa7c904808587e"
+    },
+    {
+      "exact": true,
+      "path": "Package.swift",
+      "tupleAfter": "100644 blob f0be923e94f64678a82ad997499ffdb8b33e0560",
+      "tupleBefore": "100644 blob f0be923e94f64678a82ad997499ffdb8b33e0560"
+    },
+    {
+      "exact": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "tupleAfter": "100644 blob 2770267331eae487c4164d4197691bf70652f7c0",
+      "tupleBefore": "100644 blob 2770267331eae487c4164d4197691bf70652f7c0"
+    },
+    {
+      "exact": true,
+      "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "tupleAfter": "100644 blob 20055c4a39b3b7f7a49707a2cf2428cf6c9c9c52",
+      "tupleBefore": "100644 blob 20055c4a39b3b7f7a49707a2cf2428cf6c9c9c52"
+    },
+    {
+      "exact": true,
+      "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "tupleAfter": "100644 blob 5d7fa6c9ab663476b8714e66017276ba1f15a95a",
+      "tupleBefore": "100644 blob 5d7fa6c9ab663476b8714e66017276ba1f15a95a"
+    },
+    {
+      "exact": true,
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "tupleAfter": "100644 blob db39c0fa2d5435d3b923d18ac65aabcd90c2a531",
+      "tupleBefore": "100644 blob db39c0fa2d5435d3b923d18ac65aabcd90c2a531"
+    },
+    {
+      "exact": true,
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+      "tupleAfter": "100644 blob 606209cf23994d48b006d004bacb460fd3009f2d",
+      "tupleBefore": "100644 blob 606209cf23994d48b006d004bacb460fd3009f2d"
+    },
+    {
+      "exact": true,
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "tupleAfter": "100644 blob 5d18e708291aba53a179b20314935b7f946c7100",
+      "tupleBefore": "100644 blob 5d18e708291aba53a179b20314935b7f946c7100"
+    },
+    {
+      "exact": true,
+      "path": "Scripts/CI/prepare_hanlin_source_composition.py",
+      "tupleAfter": "100644 blob 1e856a8c0c501909b0acdedfea8f09fe41ed6cb0",
+      "tupleBefore": "100644 blob 1e856a8c0c501909b0acdedfea8f09fe41ed6cb0"
+    },
+    {
+      "exact": true,
+      "path": "Scripts/CI/original_editor_hanlin_source_composition.py",
+      "tupleAfter": "100644 blob e3da7d15f1c44b0175787373d6f6835a08076804",
+      "tupleBefore": "100644 blob e3da7d15f1c44b0175787373d6f6835a08076804"
+    },
+    {
+      "exact": true,
+      "path": "Scripts/CI/original_editor_hanlin_equivalence.py",
+      "tupleAfter": "100644 blob a3fff96963f7a15083a53a189e71636b1a2e0a30",
+      "tupleBefore": "100644 blob a3fff96963f7a15083a53a189e71636b1a2e0a30"
+    },
+    {
+      "exact": true,
+      "path": "Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json",
+      "tupleAfter": "100644 blob 1fafea8253aec1e7b754bd46d81b3cc594a6049a",
+      "tupleBefore": "100644 blob 1fafea8253aec1e7b754bd46d81b3cc594a6049a"
+    },
+    {
+      "exact": true,
+      "path": "Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json",
+      "tupleAfter": "100644 blob e078acf466ee8e97b9139a073adcb2129099068f",
+      "tupleBefore": "100644 blob e078acf466ee8e97b9139a073adcb2129099068f"
+    }
+  ],
+  "publicCounterpart": "NOT_ESTABLISHED_FOR_LOCAL_FUTURE_OR_NEW_MERGE",
+  "publication": false,
+  "releaseAcceptance": false,
+  "resolver": false,
+  "schema": "pro03.maktabah.inactive-source-composition.v1",
+  "sealedAt": "2026-12-02T10:26:53.054777+00:00",
+  "status": "LOCAL_INACTIVE_SOURCE_DELIVERY",
+  "tests": false,
+  "tree": "ab987c47ae1ce37b937612a34f1272b40e61ba80",
+  "wholeTreePreservation": {
+    "everyOtherOriginalBlobModeAndGitlinkExact": true,
+    "noUnexpectedAddedDeletedOrChangedPaths": true,
+    "originalEntries": 21625,
+    "resultEntries": 21629,
+    "unchangedOutsideFive": 21624
+  },
+  "worktree": "/mnt/development/projects/agent-workspaces/maktabah-pro03-future-contract-20261202"
+}

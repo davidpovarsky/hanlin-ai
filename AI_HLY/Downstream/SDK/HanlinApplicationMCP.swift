@@ -1,4 +1,5 @@
 import Foundation
+import HanlinExternalBridge
 import MCP
 
 /// Public access to the same MCP provider, registry, Keychain writer, installer
@@ -9,9 +10,19 @@ public final class HanlinApplicationMCP {
     private let provider: MCPRuntimeProvider
     private let validateConversation: @MainActor (UUID) throws -> Void
 
+    #if !HANLIN_ASSISTANT_CAPABILITIES_SDK
     init(context: HanlinApplicationContext) {
         provider = .shared
         validateConversation = { [context] id in _ = try context.record(id) }
+    }
+
+    #endif
+
+    /// Bind the original MCP service to an embedding host's live conversation
+    /// authority. This callback is revalidated around every asynchronous access.
+    public init(validateConversation: @escaping @MainActor (UUID) throws -> Void) {
+        self.provider = .shared
+        self.validateConversation = validateConversation
     }
 
     // Internal boundary for native tests using the real isolated provider/store.
@@ -46,6 +57,52 @@ public final class HanlinApplicationMCP {
     public func setDebugLoggingEnabled(_ enabled: Bool) async throws {
         try await load()
         try await provider.configureReporting(debugLogging: enabled)
+    }
+
+    /// Install the current-account resolver supplied by the host's trusted
+    /// identity integration. Passing nil retires its remote sessions. The host
+    /// must call this on account/trust changes; no issuer is invented by Hanlin.
+    public func setRemoteCredentialResolver(_ resolver: MCPRemoteCredentialResolver?) async {
+        await provider.setRemoteCredentialResolver(resolver)
+    }
+
+    public var isRemoteAccountLinkingAvailable: Bool { provider.isRemoteAccountLinkingAvailable }
+
+    /// Saves only public routing metadata in the original registry. This does
+    /// not authorize an account, start Node, or add the server to existing chats.
+    @discardableResult
+    public func registerRemoteServer(
+        configuration: MCPRemoteServerConfiguration, displayName: String,
+        isGloballyEnabled: Bool = true, isEnabledForNewChats: Bool = false,
+        autoStart: Bool = false
+    ) async throws -> MCPServerDescriptor {
+        try await load()
+        return try await provider.registerRemoteServerReporting(
+            configuration: configuration, displayName: displayName,
+            isGloballyEnabled: isGloballyEnabled,
+            isEnabledForNewChats: isEnabledForNewChats, autoStart: autoStart)
+    }
+
+    @discardableResult
+    public func updateRemoteServer(
+        _ serverID: UUID, settings: MCPRemoteServerSettings
+    ) async throws -> MCPServerDescriptor {
+        try await load()
+        return try await provider.updateRemoteServerReporting(serverID, settings: settings)
+    }
+
+    /// Explicitly presents the host's scene-owned OAuth UI, then starts the
+    /// original MCP session for the same verified issuer, subject and resource.
+    public func authorizeRemoteServer(
+        _ serverID: UUID, using authorizationSession: @escaping HanlinBridgeOAuthAuthorizationSession
+    ) async throws {
+        try await load()
+        try await provider.authorizeRemoteServerReporting(serverID, using: authorizationSession)
+    }
+
+    public func revokeRemoteServer(_ serverID: UUID) async throws {
+        try await load()
+        try await provider.revokeRemoteServerReporting(serverID)
     }
 
     public func preview(_ spec: MCPPackageSpec) async throws -> MCPPackageManifestPreview {
@@ -201,8 +258,11 @@ public final class HanlinApplicationMCP {
     }
 }
 
+#if !HANLIN_ASSISTANT_CAPABILITIES_SDK
 extension HanlinApplicationContext {
     /// The original full-runtime MCP services. All returned facades share the
     /// same process-owned provider; no second registry, runtime or engine exists.
     public var mcp: HanlinApplicationMCP { HanlinApplicationMCP(context: self) }
 }
+
+#endif

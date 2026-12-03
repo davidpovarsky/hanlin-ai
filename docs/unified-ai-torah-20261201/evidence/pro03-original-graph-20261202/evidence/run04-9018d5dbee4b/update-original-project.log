@@ -1,0 +1,8 @@
+ARGV ["/opt/homebrew/opt/python@3.12/bin/python3.12", "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source-9018d5dbee4b/Scripts/SDK/update_project.py"]
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source-9018d5dbee4b/Scripts/SDK/update_project.py", line 664, in <module>
+    text=update()
+         ^^^^^^^^
+  File "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/source-9018d5dbee4b/Scripts/SDK/update_project.py", line 651, in update
+    from miniapps_extensions import wire_miniapps_extensions
+ModuleNotFoundError: No module named 'miniapps_extensions'

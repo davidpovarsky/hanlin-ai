@@ -1,0 +1,7 @@
+{
+  "state": "COLLECTOR_ONLY_FAILURE",
+  "error": "AssertionError: Packages/HanlinExternalBridge No observed native helper",
+  "cause": "250ms observer did not capture the very short Bridge helper; runtime had already passed and native alternateXML already existed",
+  "nativeJobsDispatched": 0,
+  "originalScriptSHA256": "aa288b300055e70d836e3f29bfe2eff5a26def5bcea6b4f1bb726372a90ea937"
+}

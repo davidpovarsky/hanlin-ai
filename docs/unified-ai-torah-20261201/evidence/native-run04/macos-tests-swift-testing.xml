@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="TestResults" errors="0" tests="11" failures="0" skipped="0" time="0.008951">
+        <testcase classname="HanlinExternalBridgeUITests" name="unknownErrorsAndAuditMessagesAreNeverPresentedVerbatim()" time="0.000598334"/>
+        <testcase classname="HanlinExternalBridgeUITests" name="connectingAndReconnectingOfferCancellationWithoutClaimingConnection()" time="0.000565542"/>
+        <testcase classname="HanlinExternalBridgeUITests" name="everyUserFacingKeyHasEnglishAndHebrewTranslations()" time="0.008595708"/>
+        <testcase classname="HanlinExternalBridgeUITests" name="unavailableActionDoesNotInvokeAnotherAuthorityCallback()" time="0.000376333"/>
+        <testcase classname="HanlinExternalBridgeUITests" name="disconnectAndRevocationCanInterruptPendingWork()" time="0.000311542"/>
+        <testcase classname="HanlinExternalBridgeUITests" name="inactivePhasesNeverShowAnActiveStripEvenWithFutureLease()" time="0.000418334"/>
+        <testcase classname="HanlinExternalBridgeUITests" name="leaseExpiryHidesConnectedAndBusyWithoutAnotherSnapshot()" time="0.000228708"/>
+        <testcase classname="HanlinExternalBridgeUITests" name="leaseScheduleIncludesExactExpiryWithoutContinualPolling()" time="0.000491208"/>
+        <testcase classname="HanlinExternalBridgeUITests" name="missingLeaseDoesNotClaimConnection()" time="0.000438583"/>
+        <testcase classname="HanlinExternalBridgeUITests" name="reducedMotionAndIdleConnectionHaveNoMotion()" time="0.000289292"/>
+        <testcase classname="HanlinExternalBridgeUITests" name="permissionActionsRequestOriginalHostWithExactDesiredValue()" time="0.000439417"/>
+    </testsuite>
+    <testsuite name="TestResults" errors="0" tests="43" failures="0" skipped="0" time="0.023495333">
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests" name="exactIssuerStateAndRedirectAcceptOneCode()" time="0.008385416"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests" name="oauthDenialDoesNotReturnProviderDescription()" time="0.008926125"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests" name="tokenExpiryAndAccountBindingAreValidated()" time="0.010008792"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests" name="untrustedEndpointFormsAreRejected(endpoint:)" time="0.009233459"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests" name="invalidTokenLifetimeIsRejected(lifetime:)" time="0.009001333"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests" name="ambiguousCodeAndErrorAreRejected()" time="0.00903275"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests" name="alteredScopeSetIsRejected(scope:)" time="0.009069416"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests" name="callbackRedirectMustMatchExactly(base:)" time="0.009163792"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests" name="formEncodingDoesNotTreatLiteralPlusOrAmpersandAsSyntax()" time="0.009019"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests" name="expiredOrFutureAuthorizationIsRejected(elapsed:)" time="0.009146209"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests" name="duplicateCallbackParametersAreRejected()" time="0.009029125"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests" name="wrongStateAndIssuerFailBeforeCodeRedemption()" time="0.009193167"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests" name="missingOrReusedRotatingRefreshTokenIsRejected()" time="0.009161667"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests" name="pkceMatchesRFC7636KnownVectorAndAuthorizationURL()" time="0.00904725"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="uncertainCommitIsNeverRepeated()" time="0.010388708"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="originalDispatcherUsedForEmbeddedAndExternal()" time="0.010881"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="expiredLeaseCannotRenew()" time="0.009231166"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="selectionRequiresExplicitLocalOptIn()" time="0.009183208"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="sameKeyChangedArgumentsConflicts()" time="0.009467708"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="catalogIsPlainSchemaAndFiltersWrites()" time="0.009252958"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="originalArgumentBytesPreserved()" time="0.010631"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="contextChangeSuppressesPrivateResult()" time="0.009252334"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="writesDeniedWithoutLocalOptIn()" time="0.009099208"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="inactiveAndExpiredStateAreNotLive()" time="0.008910333"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="suspendRejectsOldCallsAndOldSession()" time="0.009370334"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="wrongAccountNeverReachesHost()" time="0.009540875"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="staleRevisionDoesNotDispatch()" time="0.00954375"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="externalWriteOptInDoesNotBypassConsent()" time="0.010638083"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="replayReturnsSameReceiptAndSingleCommit()" time="0.010811625"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalHostBridgeTests" name="deadlinesAndCatalogChangeFailBeforeDispatch()" time="0.009070666"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalBridgeClientTests" name="stalePollCannotDispatchOrPublishNamesIntoSuccessor()" time="0.02002875"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalBridgeClientTests" name="invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(_:)" time="0.0205785"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalBridgeClientTests" name="credentialRevocationFinishesBeforeConcurrentStartCanRegister()" time="0.0161485"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalBridgeClientTests" name="backgroundDuringRegistrationRevokesLateLeaseWithoutPublishingConnected()" time="0.016154708"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinExternalBridgeClientTests" name="failedOldResultCannotStopSuccessorOrRemoveItsBusyOperation()" time="0.022804583"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="oldSuspensionCannotEraseSuccessorReservation()" time="0.013023791"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="cancellationDuringCachedDeliveryDoesNotReleasePayload()" time="0.011645291"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="concurrentConflictingRequestCannotEnterOriginalHostTwice()" time="0.012787209"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="staleScopedCleanupLeavesSuccessorActive()" time="0.012431958"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="byteDifferentCanonicallyEquivalentArgumentsConflict()" time="0.011036125"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="cachedResultRequiresCurrentCatalog()" time="0.011498959"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="cachedResultRequiresCurrentContext()" time="0.011287125"/>
+        <testcase classname="HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests" name="catalogRevokedDuringWriteSuppressesPayloadButRetainsOriginalReceipt()" time="0.011973833"/>
+    </testsuite>
+</testsuites>

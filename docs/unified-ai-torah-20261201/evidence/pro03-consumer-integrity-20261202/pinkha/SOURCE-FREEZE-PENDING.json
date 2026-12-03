@@ -1,0 +1,38 @@
+{
+  "worktree": "/mnt/development/projects/agent-workspaces/pinkha-pro03-hanlin-integrity-20261202",
+  "branch": "codex/chatgpt-wave15-pro03-hanlin-integrity-20261202",
+  "base": "51e8da74d7571a592756dcc70bbdca82de83a5c2",
+  "commit": "0e13a30721aa13fb627518173fd750df6ed50fe3",
+  "tree": "9281ccac6f3ae677beebe4340a852887bdef4f8d",
+  "profileStatus": "PENDING_ORIGINAL_DESCRIPTION",
+  "publicCallableSignaturesPreserved": 17,
+  "files": [
+    {
+      "path": "Tools/Hanlin/application_source.py",
+      "bytes": 31384,
+      "sha256": "98f3c733f2f36a7cbfeda86e3dfdb5133530a82411e58148e884bd8633125325",
+      "gitBlob": "6896ba9753fefff397d20031391c7eb38c2b6c99"
+    },
+    {
+      "path": "Tools/Hanlin/application-source.json",
+      "bytes": 6644,
+      "sha256": "4ae2a99e2c0b6aa58d5d5afd5b2083d3cf0cc947f956f4ffd66311e95d444422",
+      "gitBlob": "cb1d56f9dec9d01aa81e423d0e2984e89f5b1ecc"
+    },
+    {
+      "path": "Tools/Hanlin/test_application_source_integrity.py",
+      "bytes": 16015,
+      "sha256": "7acdc7034509dc20aabd4b37bae82418933f6796bf23804d9febb22f1eb93298",
+      "gitBlob": "a5c62860830bf0e6b1001324c23fe70f496e9968"
+    },
+    {
+      "path": "Tools/Hanlin/APPLICATION_INTEGRITY.md",
+      "bytes": 5596,
+      "sha256": "04afab5d0d1c69e57cc83e385a8eb20e75ab8f3bff93d893dbace9578932547d",
+      "gitBlob": "62e528f6aa9de3229eb82661d8a7048457a2d619"
+    }
+  ],
+  "diffCheck": "PASS",
+  "clean": true,
+  "controls": "16 source-control methods PASS in run01; original installer boundary mocked; actual installation/native NOT_RUN"
+}

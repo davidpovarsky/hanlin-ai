@@ -12,6 +12,7 @@ public actor HanlinAISDKAgentEngine {
     private let telemetry: TelemetrySettings?
     private let resolvedProvider: HanlinAISDKResolvedProvider
     private let resolvesProviderFromConfiguration: Bool
+    private let providerDrain: (@Sendable () async -> Void)?
 
     private final class StreamStopper: @unchecked Sendable {
         private let lock = NSLock()
@@ -66,6 +67,7 @@ public actor HanlinAISDKAgentEngine {
         self.configuration = configuration
         self.telemetry = telemetry
         self.resolvesProviderFromConfiguration = true
+        self.providerDrain = nil
         self.resolvedProvider = try HanlinAISDKProviderFactory.resolve(
             configuration: configuration,
             fetch: fetch ?? HanlinAISDKProviderFactory.makeFetch(sessionConfiguration: .ephemeral)
@@ -83,6 +85,27 @@ public actor HanlinAISDKAgentEngine {
         self.configuration = configuration
         self.telemetry = telemetry
         self.resolvesProviderFromConfiguration = false
+        self.providerDrain = nil
+        self.resolvedProvider = HanlinAISDKResolvedProvider(
+            model: model,
+            descriptor: descriptor ?? HanlinAISDKProviderFactory.descriptor(for: configuration),
+            providerOptions: providerOptions
+        )
+    }
+
+    /// Injects a provider whose original producer must drain before run ownership ends.
+    public init(
+        configuration: HanlinChatModelConfiguration,
+        model: LanguageModel,
+        descriptor: HanlinAISDKProviderDescriptor? = nil,
+        providerOptions: ProviderOptions? = nil,
+        providerDrain: (@Sendable () async -> Void)?,
+        telemetry: TelemetrySettings? = nil
+    ) {
+        self.configuration = configuration
+        self.telemetry = telemetry
+        self.resolvesProviderFromConfiguration = false
+        self.providerDrain = providerDrain
         self.resolvedProvider = HanlinAISDKResolvedProvider(
             model: model,
             descriptor: descriptor ?? HanlinAISDKProviderFactory.descriptor(for: configuration),
@@ -174,6 +197,41 @@ public actor HanlinAISDKAgentEngine {
         transport: HanlinAISDKTurnTransport? = nil,
         prepareStep: @escaping StepPreparation
     ) throws -> AsyncThrowingStream<HanlinAISDKStreamEvent, Error> {
+        try stream(
+            messages: messages,
+            baseSystemPrompt: baseSystemPrompt,
+            tools: definitions,
+            maxSteps: maxSteps,
+            temperature: temperature,
+            reasoningEffort: reasoningEffort,
+            dynamicTools: dynamicTools,
+            structuredResponse: structuredResponse,
+            responseSchema: responseSchema,
+            requestApproval: requestApproval,
+            cacheScope: cacheScope,
+            transport: transport,
+            runControl: nil,
+            prepareStep: prepareStep
+        )
+    }
+
+    /// Optional ownership of this exact producer; all existing stream overloads remain callable.
+    public func stream(
+        messages: [HanlinAISDKMessage],
+        baseSystemPrompt: String?,
+        tools definitions: [HanlinAISDKToolDefinition],
+        maxSteps: Int? = nil,
+        temperature: Double? = nil,
+        reasoningEffort: String? = nil,
+        dynamicTools: (@MainActor @Sendable () async -> [HanlinAISDKToolDefinition])? = nil,
+        structuredResponse: HanlinNativeStructuredResponse? = nil,
+        responseSchema: Data? = nil,
+        requestApproval: ApprovalHandler? = nil,
+        cacheScope: HanlinPromptCacheScope? = nil,
+        transport: HanlinAISDKTurnTransport? = nil,
+        runControl: HanlinAISDKRunControl?,
+        prepareStep: @escaping StepPreparation
+    ) throws -> AsyncThrowingStream<HanlinAISDKStreamEvent, Error> {
         // The engine/agent loop remains shared. A host-supplied transport belongs
         // only to this turn; old streams keep their original immutable callbacks.
         // An injected model owns its transport and must never be replaced by a
@@ -220,7 +278,7 @@ public actor HanlinAISDKAgentEngine {
         }
         // Native unsupported content must fail before SwiftAISDK prompt conversion can download
         // an image URL. This guard never selects a cloud provider or includes private payloads.
-        if resolvedProvider.descriptor.kind == .appleOnDevice {
+        if resolvedProvider.descriptor.kind == .appleOnDevice || resolvedProvider.descriptor.kind == .localLLM {
             guard messages.allSatisfy({ message in
                 message.parts.allSatisfy { part in if case .text = part { return true }; return false }
             }) else { throw HanlinAISDKError.nativeUnsupportedContent }
@@ -284,6 +342,7 @@ public actor HanlinAISDKAgentEngine {
                 return requestSettings
             }()
             let task = HanlinChatTransportCancellation.$current.withValue(cancellation) { Task {
+                await { () async -> Void in
                 do {
                     continuation.yield(.runStarted)
                     if let structuredResponse {
@@ -625,12 +684,19 @@ public actor HanlinAISDKAgentEngine {
                 } catch {
                     continuation.finish(throwing: error)
                 }
+                }()
+                // A native callback stream may end before its producer has returned.
+                // Keep the original RunControl task alive through that real drain.
+                // Remote providers leave this nil and retain their original lifecycle.
+                await providerDrain?()
             } }
-            continuation.onTermination = { @Sendable _ in
+            let stop: @Sendable () -> Void = {
                 task.cancel()
                 cancellation.cancel()
                 stopper.stop()
             }
+            runControl?.install(task: task, stop: stop)
+            continuation.onTermination = { @Sendable _ in stop() }
         }
     }
 

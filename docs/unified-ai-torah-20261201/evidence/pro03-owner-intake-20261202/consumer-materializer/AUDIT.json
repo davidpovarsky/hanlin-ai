@@ -1,0 +1,709 @@
+{
+  "consumers": [
+    {
+      "cleanWhenCaptured": true,
+      "currentAppProducts": [
+        "HanlinApplication (iOS)",
+        "HanlinExternalBridge",
+        "HanlinExternalBridgeUI"
+      ],
+      "factoryConfiguration": "Actual principal, present original ChatRecords conversation, existing host and checked drain remain owner supplied; no fabricated default",
+      "hardInputCardinality": false,
+      "name": "Notebook",
+      "nestedAdapter": "NotebookHanlinMiniApps is a separate legacy nested bridge adapter, absent from actual app PBX graph; do not newly combine it with flattened root without owner reconciliation",
+      "packageIdentity": "HanlinSDK",
+      "repositoryPath": "/mnt/development/projects/worktrees/notebook-pro02-torah-20261202",
+      "requiredChange": "Owner supplies final immutable verified root through existing environment seam; no source manifest change demonstrated",
+      "revision": "9cca0971b0450a415cf49b113b55ce4eacfa3ee3",
+      "root": "NOTEBOOK_HANLIN_SDK_ROOT or NOTEBOOK_UNIFIED_DOCUMENTS_ROOT/Dependencies/Hanlin",
+      "tree": "32d93fe02876c3da9b42e63b81a414ccea51f41c"
+    },
+    {
+      "additionalSharedNotebookProduct": "HanlinExternalBridge",
+      "cleanWhenCaptured": true,
+      "hardInputCardinality": {
+        "inputs": 20,
+        "packageManifests": 19
+      },
+      "legacyMode": "prepare_sdk.py defaults packages-v1; current ci-prepare.example.yml invokes that mode. Existing source.json four-package profile must not be relabeled full application",
+      "missingCurrentPublicProducts": [
+        "HanlinTorahTools",
+        "HanlinExternalBridgeUI"
+      ],
+      "name": "Pinkha",
+      "ownerHandoff": "Current Modules/PinkhaAnyHanlin/PRO02_OWNER_HANDOFF.md explicitly delegates coherent producer assembly and SAME application contract update to PRO-03",
+      "packageIdentity": "HanlinSDK",
+      "pinnedProducer": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+      "producerRecipe": "Pinned original generator forms full AI_HLY Swift set except main, then selected public-product target closures; contract includes HanlinApplication",
+      "repositoryPath": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "requiredChange": "Same application-v1 contract and validator: update exact immutable pin/products/input map/API/bootstrap identities and explicit final cardinality; preserve full inventory and generated metadata equality",
+      "revision": "2aaed58689048e2725481eb103a2a956af96847d",
+      "root": "Dependencies/Hanlin",
+      "tree": "6944003f5e71a5e2cf0b592bef2629e553133366"
+    },
+    {
+      "cleanWhenCaptured": true,
+      "compositionPin": "Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json",
+      "currentPreparationRoots": [
+        "Packages/HanlinAgentSDK",
+        "Packages/HanlinPlatform",
+        "Packages/HanlinPresentationSDK",
+        "Packages/HanlinMiniAppsBridge"
+      ],
+      "currentRootRecipe": {
+        "applicationSourceCount": 539,
+        "applicationSourceProfile": "full",
+        "localPackageEdgesRemaining": 0,
+        "metadataInputCount": 25,
+        "nestedPackages": [],
+        "packageLayout": "unified",
+        "selectedProducts": null
+      },
+      "name": "Maktabah",
+      "noNestedSPMEdges": true,
+      "packageIdentity": "HanlinSDK",
+      "pinnedProducer": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+      "repositoryPath": "/mnt/development/projects/worktrees/Maktabah-pro02-integration-20261202",
+      "requiredChange": "Existing consumer owner must admit final gitlink and full original root/materialization verification at SAME destination. Retain old four-package/source/native receipts under their historical scopes; final successor must cover full source/native inputs",
+      "revision": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab",
+      "root": "Vendor/HanlinSDK",
+      "tree": "769e25749a417f1939ed03a952382dd316982bfa"
+    }
+  ],
+  "date": "2026-12-02",
+  "limitations": [
+    "No materializer, native compiler, test, app or simulator was run.",
+    "No source, pins, guards, package graph, owner worktree or native queue changed.",
+    "Package identity closure was checked in actual PBX/SPM declarations; no binary/native linkage qualification granted.",
+    "Pinned Pinkha 9e355 Package.swift blob was unavailable locally with GIT_NO_LAZY_FETCH=1; no fetch was attempted. Pinned original generator/installer and metadata were read.",
+    "AI_Hanlin import alone is not a profile proof; claims here use actual product/package references and available pinned generation recipes.",
+    "No new producer generator defect or need for a new profile was established by this consumer contract audit.",
+    "Final coherent producer generated metadata and native acceptance remain root-owned gates."
+  ],
+  "producerCandidate": {
+    "countsSource": "Root integrator assignment; final generated hashes not asserted here",
+    "expectedInputCount": 22,
+    "expectedPackageManifests": 21,
+    "finalRegeneratedMetadata": "PENDING_ROOT_FREEZE",
+    "revision": "5410256f88b68ee61a4015b3dd7c0a571a952c48",
+    "tree": "8ea95b842abb93777d43506ade830e6e0f8ae294"
+  },
+  "productGraph": [
+    {
+      "nativeTargets": [
+        {
+          "name": "Notebook",
+          "productIDs": [
+            "F20300000000000000000002"
+          ]
+        }
+      ],
+      "path": "Notebook.xcodeproj/project.pbxproj",
+      "repo": "notebook",
+      "rows": [
+        {
+          "id": "F20300000000000000000002",
+          "package": "F20300000000000000000001",
+          "product": "NotebookHanlinIntegration"
+        }
+      ],
+      "sha256": "7366cb589559bb0da4869a9082ee473935df26a2c316fd8313beabec7f22913d"
+    },
+    {
+      "nativeTargets": [
+        {
+          "name": "Anytype",
+          "productIDs": [
+            "FC0300012F202612006805CC",
+            "FA6200012F111800006805CC",
+            "FA6200022F111800006805CC",
+            "FA6200032F111800006805CC",
+            "FA6200042F111800006805CC",
+            "FA6200052F111800006805CC",
+            "FA6200062F111800006805CC",
+            "FA6200072F111800006805CC",
+            "FA6200082F111800006805CC",
+            "FA7200012F111900006805CC",
+            "FA7400012F111900006805CC",
+            "FAB200012F112300006805CC",
+            "FAB200022F112300006805CC"
+          ]
+        },
+        {
+          "name": "AnytypeTests",
+          "productIDs": [
+            "FA6200072F111800006805CC",
+            "FC0301012F202612006805CC",
+            "FA6201012F111800006805CC",
+            "FA6201022F111800006805CC",
+            "FA6201032F111800006805CC",
+            "FA6201042F111800006805CC",
+            "FA7201012F111900006805CC",
+            "FA7401012F111900006805CC",
+            "FAB201012F112300006805CC"
+          ]
+        }
+      ],
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "repo": "pinkha",
+      "rows": [
+        {
+          "id": "FC0300012F202612006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinExternalBridgeUI"
+        },
+        {
+          "id": "FA6200012F111800006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinHostContracts"
+        },
+        {
+          "id": "FA6200022F111800006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinPlatformContracts"
+        },
+        {
+          "id": "FA6200032F111800006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinAgentCore"
+        },
+        {
+          "id": "FA6200042F111800006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinPersistenceAdapters"
+        },
+        {
+          "id": "FA6200052F111800006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinChatCore"
+        },
+        {
+          "id": "FA6200062F111800006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinScriptUI"
+        },
+        {
+          "id": "FA6200072F111800006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinChatUI"
+        },
+        {
+          "id": "FA6200082F111800006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinPresentationKit"
+        },
+        {
+          "id": "FC0301012F202612006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinExternalBridgeUI"
+        },
+        {
+          "id": "FA6201012F111800006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinHostContracts"
+        },
+        {
+          "id": "FA6201022F111800006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinPlatformContracts"
+        },
+        {
+          "id": "FA6201032F111800006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinAgentCore"
+        },
+        {
+          "id": "FA6201042F111800006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinChatCore"
+        },
+        {
+          "id": "FA7200012F111900006805CC",
+          "package": "FA7100012F111900006805CC",
+          "product": "PinkhaHanlinCore"
+        },
+        {
+          "id": "FA7201012F111900006805CC",
+          "package": "FA7100012F111900006805CC",
+          "product": "PinkhaHanlinCore"
+        },
+        {
+          "id": "FA7400012F111900006805CC",
+          "package": "FA7100012F111900006805CC",
+          "product": "PinkhaHanlinUI"
+        },
+        {
+          "id": "FA7401012F111900006805CC",
+          "package": "FA7100012F111900006805CC",
+          "product": "PinkhaHanlinUI"
+        },
+        {
+          "id": "FAB200012F112300006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinMiniAppsBridge"
+        },
+        {
+          "id": "FAB200022F112300006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinMiniAppsPicker"
+        },
+        {
+          "id": "FAB201012F112300006805CC",
+          "package": "FA6100012F111800006805CC",
+          "product": "HanlinMiniAppsBridge"
+        }
+      ],
+      "sha256": "961e8f4d5a0250705f3e5c890bcba7d110eaac40b06129fecac3c7273fafcbdc"
+    },
+    {
+      "nativeTargets": [],
+      "path": "NativeApp/AnyNative.xcodeproj/project.pbxproj",
+      "repo": "pinkha",
+      "rows": [],
+      "sha256": "26479b12451e73aa6df6e41f683086814e80758dd83cb6b0001a232a4c4696a5"
+    },
+    {
+      "nativeTargets": [
+        {
+          "name": "Maktabah-iOS",
+          "productIDs": [
+            "806C0D834E1B1ACFDEC8F0A7",
+            "F1289359F3AFD2D8D3F3814C",
+            "C85181A8407F4235B985AAC8",
+            "A147B88977392360D498062F",
+            "976C5031FA42A812F1702310",
+            "7413321BE558BC1F71A54B4B",
+            "F4F6F6D782A07742DDB6DFC4",
+            "AB1C35328B7CAAA7507D9019",
+            "97E15224BCE340983B4C2071",
+            "452F1A0D287FDA71D7EABF83",
+            "C6497DADEF7A0C3C6DBF4A0F",
+            "61E07D48951CEA128AC5733B",
+            "B8B0F4BF32E70713AE17DB39",
+            "D8320A0FB8BA35EB57884C8B"
+          ]
+        }
+      ],
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "repo": "maktabah",
+      "rows": [
+        {
+          "id": "806C0D834E1B1ACFDEC8F0A7",
+          "package": "7ACD0375437AEDE1033DEFB5",
+          "product": "HanlinApplication"
+        },
+        {
+          "id": "F1289359F3AFD2D8D3F3814C",
+          "package": "7ACD0375437AEDE1033DEFB5",
+          "product": "HanlinExternalBridgeUI"
+        },
+        {
+          "id": "C85181A8407F4235B985AAC8",
+          "package": "7ACD0375437AEDE1033DEFB5",
+          "product": "HanlinExternalBridge"
+        },
+        {
+          "id": "A147B88977392360D498062F",
+          "package": "7ACD0375437AEDE1033DEFB5",
+          "product": "HanlinTorahTools"
+        },
+        {
+          "id": "976C5031FA42A812F1702310",
+          "package": "7ACD0375437AEDE1033DEFB5",
+          "product": "HanlinMiniAppsPicker"
+        },
+        {
+          "id": "7413321BE558BC1F71A54B4B",
+          "package": "7ACD0375437AEDE1033DEFB5",
+          "product": "HanlinMiniAppsBridge"
+        },
+        {
+          "id": "F4F6F6D782A07742DDB6DFC4",
+          "package": "7ACD0375437AEDE1033DEFB5",
+          "product": "HanlinHostContracts"
+        },
+        {
+          "id": "AB1C35328B7CAAA7507D9019",
+          "package": "7ACD0375437AEDE1033DEFB5",
+          "product": "HanlinPlatformContracts"
+        },
+        {
+          "id": "97E15224BCE340983B4C2071",
+          "package": "7ACD0375437AEDE1033DEFB5",
+          "product": "HanlinAgentCore"
+        },
+        {
+          "id": "452F1A0D287FDA71D7EABF83",
+          "package": "7ACD0375437AEDE1033DEFB5",
+          "product": "HanlinChatCore"
+        },
+        {
+          "id": "C6497DADEF7A0C3C6DBF4A0F",
+          "package": "7ACD0375437AEDE1033DEFB5",
+          "product": "HanlinScriptUI"
+        },
+        {
+          "id": "61E07D48951CEA128AC5733B",
+          "package": "7ACD0375437AEDE1033DEFB5",
+          "product": "HanlinChatUI"
+        },
+        {
+          "id": "B8B0F4BF32E70713AE17DB39",
+          "package": "7ACD0375437AEDE1033DEFB5",
+          "product": "HanlinPresentationKit"
+        },
+        {
+          "id": "D8320A0FB8BA35EB57884C8B",
+          "package": "7ACD0375437AEDE1033DEFB5",
+          "product": "HanlinRichUI"
+        }
+      ],
+      "sha256": "0cf6e1215673f605789612f9e258386f3dfda2fa2eba6c1ff9833eac300f486a"
+    }
+  ],
+  "schema": "hanlin.consumer-root-materializer-audit/1",
+  "scope": "READ_ONLY_SOURCE_CONTRACT_AND_PACKAGE_IDENTITY_NO_NATIVE_CREDIT",
+  "sourceRecords": [
+    {
+      "bytes": 4691,
+      "gitBlob": "b36916fe01c82557ecc58aa928cd587d4164c93c",
+      "key": "2aaed58689048e2725481eb103a2a956af96847d:Tools/Hanlin/application-source.json",
+      "path": "Tools/Hanlin/application-source.json",
+      "repositoryPath": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "revision": "2aaed58689048e2725481eb103a2a956af96847d",
+      "sha256": "8dfe821cb245c7c088f7e3e61031a2fb200f0275085506e4d9947aa2250a907f",
+      "snapshot": "sources/2aaed58689048e2725481eb103a2a956af96847d/Tools/Hanlin/application-source.json",
+      "user": null
+    },
+    {
+      "bytes": 16701,
+      "gitBlob": "6ee696cad110e9d867dc0a02420927bb2642575c",
+      "key": "2aaed58689048e2725481eb103a2a956af96847d:Tools/Hanlin/application_source.py",
+      "path": "Tools/Hanlin/application_source.py",
+      "repositoryPath": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "revision": "2aaed58689048e2725481eb103a2a956af96847d",
+      "sha256": "21c4f2ac6f247d5756058d12b40282cdf05e92adb32cdbf5330514a9e2e3aa71",
+      "snapshot": "sources/2aaed58689048e2725481eb103a2a956af96847d/Tools/Hanlin/application_source.py",
+      "user": null
+    },
+    {
+      "bytes": 5624,
+      "gitBlob": "ac58286168c4ca314eb7672dc0b4b8f99a76eaea",
+      "key": "2aaed58689048e2725481eb103a2a956af96847d:Tools/Hanlin/prepare_sdk.py",
+      "path": "Tools/Hanlin/prepare_sdk.py",
+      "repositoryPath": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "revision": "2aaed58689048e2725481eb103a2a956af96847d",
+      "sha256": "61de77144b53886136569d916395f61a9fa6a5c9facb5e780f24c97e8c36ff25",
+      "snapshot": "sources/2aaed58689048e2725481eb103a2a956af96847d/Tools/Hanlin/prepare_sdk.py",
+      "user": null
+    },
+    {
+      "bytes": 376,
+      "gitBlob": "f04f6b2840c3c8ad14a12f64daa62f6539dc3c05",
+      "key": "2aaed58689048e2725481eb103a2a956af96847d:Tools/Hanlin/source.json",
+      "path": "Tools/Hanlin/source.json",
+      "repositoryPath": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "revision": "2aaed58689048e2725481eb103a2a956af96847d",
+      "sha256": "f15ee2c5f36f23ebf310261e7df8a6f45ba8ef4cbd689ee0b131d696ae34a9b0",
+      "snapshot": "sources/2aaed58689048e2725481eb103a2a956af96847d/Tools/Hanlin/source.json",
+      "user": null
+    },
+    {
+      "bytes": 5909,
+      "gitBlob": "45fb0893d376a0b633d4871055a0567fd4c61b72",
+      "key": "2aaed58689048e2725481eb103a2a956af96847d:Modules/PinkhaAnyHanlin/Package.swift",
+      "path": "Modules/PinkhaAnyHanlin/Package.swift",
+      "repositoryPath": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "revision": "2aaed58689048e2725481eb103a2a956af96847d",
+      "sha256": "1574a327decf4475f76a42936675e068b5fd7c2ab41757fd415de64026c9c0bb",
+      "snapshot": "sources/2aaed58689048e2725481eb103a2a956af96847d/Modules/PinkhaAnyHanlin/Package.swift",
+      "user": null
+    },
+    {
+      "bytes": 9540,
+      "gitBlob": "08f3685a76931ae7ffbc5c92aa55cc9a4571c14b",
+      "key": "2aaed58689048e2725481eb103a2a956af96847d:Modules/PinkhaAnyHanlin/PRO02_OWNER_HANDOFF.md",
+      "path": "Modules/PinkhaAnyHanlin/PRO02_OWNER_HANDOFF.md",
+      "repositoryPath": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "revision": "2aaed58689048e2725481eb103a2a956af96847d",
+      "sha256": "7270f1fa1ace2cb8a67066b3151b35107109c30a144eea40f88578d99dab6518",
+      "snapshot": "sources/2aaed58689048e2725481eb103a2a956af96847d/Modules/PinkhaAnyHanlin/PRO02_OWNER_HANDOFF.md",
+      "user": null
+    },
+    {
+      "bytes": 2049,
+      "gitBlob": "8cf18c65f6d45a22089c028de344aab6824b6d96",
+      "key": "2aaed58689048e2725481eb103a2a956af96847d:Modules/PinkhaAnyHanlin/ORIGINAL_HOST_HANDOFF.md",
+      "path": "Modules/PinkhaAnyHanlin/ORIGINAL_HOST_HANDOFF.md",
+      "repositoryPath": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "revision": "2aaed58689048e2725481eb103a2a956af96847d",
+      "sha256": "a2a5d2576ea8f6d7f2c64cd59d814a23d3efc58621f1f8cfd5e60e8ec996102e",
+      "snapshot": "sources/2aaed58689048e2725481eb103a2a956af96847d/Modules/PinkhaAnyHanlin/ORIGINAL_HOST_HANDOFF.md",
+      "user": null
+    },
+    {
+      "bytes": 4150,
+      "gitBlob": "8fa42633a90728ae4935cfd104b6575f87548efb",
+      "key": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab:Scripts/CI/prepare-hanlin-sdk.py",
+      "path": "Scripts/CI/prepare-hanlin-sdk.py",
+      "repositoryPath": "/mnt/development/projects/worktrees/Maktabah-pro02-integration-20261202",
+      "revision": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab",
+      "sha256": "5c4dafad120a3b6b7f9dc21bc7f0687e53fbbaf20ef876efaee939aff1064a1c",
+      "snapshot": "sources/e0c0bf2bc4524c54a385d013435047a2cd6e75ab/Scripts/CI/prepare-hanlin-sdk.py",
+      "user": null
+    },
+    {
+      "bytes": 7956,
+      "gitBlob": "1e856a8c0c501909b0acdedfea8f09fe41ed6cb0",
+      "key": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab:Scripts/CI/prepare_hanlin_source_composition.py",
+      "path": "Scripts/CI/prepare_hanlin_source_composition.py",
+      "repositoryPath": "/mnt/development/projects/worktrees/Maktabah-pro02-integration-20261202",
+      "revision": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab",
+      "sha256": "fd0e85621c4a3f37b93dad92be6489f1af60a500e73f4882c8bba7e820fea0cb",
+      "snapshot": "sources/e0c0bf2bc4524c54a385d013435047a2cd6e75ab/Scripts/CI/prepare_hanlin_source_composition.py",
+      "user": null
+    },
+    {
+      "bytes": 36394,
+      "gitBlob": "59bf854c7965ed9461fe5ed4743d96261d243d57",
+      "key": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab:Scripts/CI/reviewed-hanlin-consumer.inputs.json",
+      "path": "Scripts/CI/reviewed-hanlin-consumer.inputs.json",
+      "repositoryPath": "/mnt/development/projects/worktrees/Maktabah-pro02-integration-20261202",
+      "revision": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab",
+      "sha256": "eca4bbc2ded98f8524c979f14ad7dd9e714292e357768f44fe63bbe470525f34",
+      "snapshot": "sources/e0c0bf2bc4524c54a385d013435047a2cd6e75ab/Scripts/CI/reviewed-hanlin-consumer.inputs.json",
+      "user": null
+    },
+    {
+      "bytes": 2368,
+      "gitBlob": "1fafea8253aec1e7b754bd46d81b3cc594a6049a",
+      "key": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab:Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json",
+      "path": "Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json",
+      "repositoryPath": "/mnt/development/projects/worktrees/Maktabah-pro02-integration-20261202",
+      "revision": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab",
+      "sha256": "5b06638c30bfd99eb2dd455d6ca9a68b2ddcc6f0173613b7bc1090267c7c5ad5",
+      "snapshot": "sources/e0c0bf2bc4524c54a385d013435047a2cd6e75ab/Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json",
+      "user": null
+    },
+    {
+      "bytes": 3064,
+      "gitBlob": "fef932ba1287773d81a007b612c79de62f0bc51e",
+      "key": "9cca0971b0450a415cf49b113b55ce4eacfa3ee3:Packages/NotebookHanlinIntegration/Package.swift",
+      "path": "Packages/NotebookHanlinIntegration/Package.swift",
+      "repositoryPath": "/mnt/development/projects/worktrees/notebook-pro02-torah-20261202",
+      "revision": "9cca0971b0450a415cf49b113b55ce4eacfa3ee3",
+      "sha256": "92c6462f8d5b5f5a4927700a496a5f450ae1d6026ca4900be58469cf1c0abdb5",
+      "snapshot": "sources/9cca0971b0450a415cf49b113b55ce4eacfa3ee3/Packages/NotebookHanlinIntegration/Package.swift",
+      "user": "ubuntu"
+    },
+    {
+      "bytes": 8794,
+      "gitBlob": "38f331e5a1485852a74c741485cc50b7fb90ccc0",
+      "key": "9cca0971b0450a415cf49b113b55ce4eacfa3ee3:Packages/NotebookHanlinIntegration/README.md",
+      "path": "Packages/NotebookHanlinIntegration/README.md",
+      "repositoryPath": "/mnt/development/projects/worktrees/notebook-pro02-torah-20261202",
+      "revision": "9cca0971b0450a415cf49b113b55ce4eacfa3ee3",
+      "sha256": "12829edc21967ea1574495ff3b977f8211ef80de55cdac6db59ac28cb1691079",
+      "snapshot": "sources/9cca0971b0450a415cf49b113b55ce4eacfa3ee3/Packages/NotebookHanlinIntegration/README.md",
+      "user": "ubuntu"
+    },
+    {
+      "bytes": 1672,
+      "gitBlob": "e2dc78d307359682dd6b2ae2cfd2a6719627940f",
+      "key": "9cca0971b0450a415cf49b113b55ce4eacfa3ee3:Packages/NotebookHanlinMiniApps/Package.swift",
+      "path": "Packages/NotebookHanlinMiniApps/Package.swift",
+      "repositoryPath": "/mnt/development/projects/worktrees/notebook-pro02-torah-20261202",
+      "revision": "9cca0971b0450a415cf49b113b55ce4eacfa3ee3",
+      "sha256": "bbef277366b95191a402095bcc8e06275dbb17bd36c12e4f2f5d1575f624588e",
+      "snapshot": "sources/9cca0971b0450a415cf49b113b55ce4eacfa3ee3/Packages/NotebookHanlinMiniApps/Package.swift",
+      "user": "ubuntu"
+    },
+    {
+      "bytes": 2446,
+      "gitBlob": "50b2cb30ac83b543b9115e003a20e31a2ede427f",
+      "key": "9cca0971b0450a415cf49b113b55ce4eacfa3ee3:Packages/NotebookTorahIntegration/Package.swift",
+      "path": "Packages/NotebookTorahIntegration/Package.swift",
+      "repositoryPath": "/mnt/development/projects/worktrees/notebook-pro02-torah-20261202",
+      "revision": "9cca0971b0450a415cf49b113b55ce4eacfa3ee3",
+      "sha256": "e1add2c3731ba38dfead57a571c8cdda6cc6d6e0b68eea2398f5d0ec7872df36",
+      "snapshot": "sources/9cca0971b0450a415cf49b113b55ce4eacfa3ee3/Packages/NotebookTorahIntegration/Package.swift",
+      "user": "ubuntu"
+    },
+    {
+      "bytes": 10834,
+      "gitBlob": "e3da7d15f1c44b0175787373d6f6835a08076804",
+      "key": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab:Scripts/CI/original_editor_hanlin_source_composition.py",
+      "path": "Scripts/CI/original_editor_hanlin_source_composition.py",
+      "repositoryPath": "/mnt/development/projects/worktrees/Maktabah-pro02-integration-20261202",
+      "revision": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab",
+      "sha256": "975abc1a7096651cb3a554189fdd625ebaae79ed74baa3600117a13b8aceade3",
+      "snapshot": "sources/e0c0bf2bc4524c54a385d013435047a2cd6e75ab/Scripts/CI/original_editor_hanlin_source_composition.py",
+      "user": null
+    },
+    {
+      "bytes": 22894,
+      "gitBlob": "3f878f2f0586ef44d6c7f2330c8f9a4e4797a9a2",
+      "key": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab:Scripts/CI/original_editor_sdk_routes.py",
+      "path": "Scripts/CI/original_editor_sdk_routes.py",
+      "repositoryPath": "/mnt/development/projects/worktrees/Maktabah-pro02-integration-20261202",
+      "revision": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab",
+      "sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491",
+      "snapshot": "sources/e0c0bf2bc4524c54a385d013435047a2cd6e75ab/Scripts/CI/original_editor_sdk_routes.py",
+      "user": null
+    },
+    {
+      "bytes": 57248,
+      "gitBlob": "c8ff88699c210e77f62e6fcd637848a2e7a22a32",
+      "key": "9cca0971b0450a415cf49b113b55ce4eacfa3ee3:Notebook.xcodeproj/project.pbxproj",
+      "path": "Notebook.xcodeproj/project.pbxproj",
+      "repositoryPath": "/mnt/development/projects/worktrees/notebook-pro02-torah-20261202",
+      "revision": "9cca0971b0450a415cf49b113b55ce4eacfa3ee3",
+      "sha256": "7366cb589559bb0da4869a9082ee473935df26a2c316fd8313beabec7f22913d",
+      "snapshot": "sources/9cca0971b0450a415cf49b113b55ce4eacfa3ee3/Notebook.xcodeproj/project.pbxproj",
+      "user": "ubuntu"
+    },
+    {
+      "bytes": 1847,
+      "gitBlob": "468340818c9ba3355f7d3c1b0706ee138500fd24",
+      "key": "9cca0971b0450a415cf49b113b55ce4eacfa3ee3:Packages/NotebookUnifiedDocuments/Package.swift",
+      "path": "Packages/NotebookUnifiedDocuments/Package.swift",
+      "repositoryPath": "/mnt/development/projects/worktrees/notebook-pro02-torah-20261202",
+      "revision": "9cca0971b0450a415cf49b113b55ce4eacfa3ee3",
+      "sha256": "d1a4d71a3b19153ff915db79472a037bbe00f368704eb72258b0e0c8d9643d01",
+      "snapshot": "sources/9cca0971b0450a415cf49b113b55ce4eacfa3ee3/Packages/NotebookUnifiedDocuments/Package.swift",
+      "user": "ubuntu"
+    },
+    {
+      "bytes": 166304,
+      "gitBlob": "9f9602b364d5afe0c4dd216f4592e6b832ae937f",
+      "key": "2aaed58689048e2725481eb103a2a956af96847d:Anytype.xcodeproj/project.pbxproj",
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "repositoryPath": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "revision": "2aaed58689048e2725481eb103a2a956af96847d",
+      "sha256": "961e8f4d5a0250705f3e5c890bcba7d110eaac40b06129fecac3c7273fafcbdc",
+      "snapshot": "sources/2aaed58689048e2725481eb103a2a956af96847d/Anytype.xcodeproj/project.pbxproj",
+      "user": null
+    },
+    {
+      "bytes": 26712,
+      "gitBlob": "fb9932c7c578282a5d8898eadf5bdb93cb98ad35",
+      "key": "2aaed58689048e2725481eb103a2a956af96847d:NativeApp/AnyNative.xcodeproj/project.pbxproj",
+      "path": "NativeApp/AnyNative.xcodeproj/project.pbxproj",
+      "repositoryPath": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "revision": "2aaed58689048e2725481eb103a2a956af96847d",
+      "sha256": "26479b12451e73aa6df6e41f683086814e80758dd83cb6b0001a232a4c4696a5",
+      "snapshot": "sources/2aaed58689048e2725481eb103a2a956af96847d/NativeApp/AnyNative.xcodeproj/project.pbxproj",
+      "user": null
+    },
+    {
+      "bytes": 796274,
+      "gitBlob": "a4ea7d03ad289b8f3a876762cabced5fb0e4442a",
+      "key": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab:Maktabah.xcodeproj/project.pbxproj",
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "repositoryPath": "/mnt/development/projects/worktrees/Maktabah-pro02-integration-20261202",
+      "revision": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab",
+      "sha256": "0cf6e1215673f605789612f9e258386f3dfda2fa2eba6c1ff9833eac300f486a",
+      "snapshot": "sources/e0c0bf2bc4524c54a385d013435047a2cd6e75ab/Maktabah.xcodeproj/project.pbxproj",
+      "user": null
+    },
+    {
+      "bytes": 6296,
+      "gitBlob": "bf7dad146da5db77e313c11af0ba4bd0eb84cfb6",
+      "key": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab:Package.swift",
+      "path": "Package.swift",
+      "repositoryPath": "/mnt/development/projects/worktrees/Maktabah-pro02-integration-20261202",
+      "revision": "e0c0bf2bc4524c54a385d013435047a2cd6e75ab",
+      "sha256": "691fe24808e7a845e67ad22883daf7349717ba94d510dbf1940c8db92004734e",
+      "snapshot": "sources/e0c0bf2bc4524c54a385d013435047a2cd6e75ab/Package.swift",
+      "user": null
+    },
+    {
+      "bytes": 90482,
+      "gitBlob": "4b4c3ab987f5314963ef52110d6d9d375941b722",
+      "key": "9bcdecfc829d446a773a78b249e894e204b1bcaa:Package.swift",
+      "path": "Package.swift",
+      "repositoryPath": "/mnt/development/projects/agent-workspaces/hanlin-shared-executor-reconcile-20261202",
+      "revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+      "sha256": "f520a5a071662d660695de6a7dfa67a7b3e1a4266dfe263ad7cde213fcaa09ef",
+      "snapshot": "sources/9bcdecfc829d446a773a78b249e894e204b1bcaa/Package.swift",
+      "user": null
+    },
+    {
+      "bytes": 11426,
+      "gitBlob": "598bf6691920eb492e5c0390ccf31ec1a1294002",
+      "key": "9bcdecfc829d446a773a78b249e894e204b1bcaa:docs/agent-sdk/unified-package-manifest.json",
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "repositoryPath": "/mnt/development/projects/agent-workspaces/hanlin-shared-executor-reconcile-20261202",
+      "revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+      "sha256": "2f9d69cfbb5af14671d8a2a52c790b7eb895718e660bf32ac63a6d0e6b7dbc5e",
+      "snapshot": "sources/9bcdecfc829d446a773a78b249e894e204b1bcaa/docs/agent-sdk/unified-package-manifest.json",
+      "user": null
+    },
+    {
+      "bytes": 4264,
+      "gitBlob": "afb9b49f373512932e94a1b49167fbfe1632e1d9",
+      "key": "9bcdecfc829d446a773a78b249e894e204b1bcaa:Scripts/SDK/application_products.json",
+      "path": "Scripts/SDK/application_products.json",
+      "repositoryPath": "/mnt/development/projects/agent-workspaces/hanlin-shared-executor-reconcile-20261202",
+      "revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+      "sha256": "c301cb773e8044810f0575ded0dd0a040593b65246b578ebfad286f22827600a",
+      "snapshot": "sources/9bcdecfc829d446a773a78b249e894e204b1bcaa/Scripts/SDK/application_products.json",
+      "user": null
+    },
+    {
+      "bytes": 4053,
+      "gitBlob": "0d526b78a57827fc74997368fb9aa65d34ec239d",
+      "key": "9e35545895e5da16fc7f8e961ee6d42cc75e2140:docs/agent-sdk/unified-package-manifest.json",
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "repositoryPath": "/mnt/development/projects/agent-workspaces/hanlin-shared-executor-reconcile-20261202",
+      "revision": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+      "sha256": "d8b724b1314b58ccdab2736041e126fd20a7c61782faa89f30f88be5d5df9562",
+      "snapshot": "sources/9e35545895e5da16fc7f8e961ee6d42cc75e2140/docs/agent-sdk/unified-package-manifest.json",
+      "user": null
+    },
+    {
+      "bytes": 20736,
+      "gitBlob": "d5997a4d4476c1374471df4c7659db61db1c95e0",
+      "key": "9e35545895e5da16fc7f8e961ee6d42cc75e2140:Scripts/SDK/install.py",
+      "path": "Scripts/SDK/install.py",
+      "repositoryPath": "/mnt/development/projects/agent-workspaces/hanlin-shared-executor-reconcile-20261202",
+      "revision": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+      "sha256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463",
+      "snapshot": "sources/9e35545895e5da16fc7f8e961ee6d42cc75e2140/Scripts/SDK/install.py",
+      "user": null
+    },
+    {
+      "bytes": 18385,
+      "gitBlob": "da1ce8c5a32f6aeeb8d0c30e4e6f9cffb36598dc",
+      "key": "9e35545895e5da16fc7f8e961ee6d42cc75e2140:Scripts/SDK/generate_manifest.py",
+      "path": "Scripts/SDK/generate_manifest.py",
+      "repositoryPath": "/mnt/development/projects/agent-workspaces/hanlin-shared-executor-reconcile-20261202",
+      "revision": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+      "sha256": "6f63564559c7bffd0fab033110b7cf4d760643f6bc544d5ff0de0bbde2b24089",
+      "snapshot": "sources/9e35545895e5da16fc7f8e961ee6d42cc75e2140/Scripts/SDK/generate_manifest.py",
+      "user": null
+    },
+    {
+      "bytes": 3444,
+      "gitBlob": "8baf44c3bd47e41e0681f783a81991a6fd0c2d36",
+      "key": "2aaed58689048e2725481eb103a2a956af96847d:Modules/PinkhaKit/Package.swift",
+      "path": "Modules/PinkhaKit/Package.swift",
+      "repositoryPath": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "revision": "2aaed58689048e2725481eb103a2a956af96847d",
+      "sha256": "08123edc096d22771e03f71b7e142a4d70c04569085c850a7d41b9dcce468774",
+      "snapshot": "sources/2aaed58689048e2725481eb103a2a956af96847d/Modules/PinkhaKit/Package.swift",
+      "user": null
+    },
+    {
+      "bytes": 599,
+      "gitBlob": "7a8d465b81814592a7cc4dd9e2c09d44722e1636",
+      "key": "2aaed58689048e2725481eb103a2a956af96847d:Tools/Hanlin/ci-prepare.example.yml",
+      "path": "Tools/Hanlin/ci-prepare.example.yml",
+      "repositoryPath": "/mnt/development/projects/worktrees/pinkha-pro02-integration-20261202",
+      "revision": "2aaed58689048e2725481eb103a2a956af96847d",
+      "sha256": "a78cfc5104d73be373e45c422dc6959c85116978306f331fddfb9520249fc876",
+      "snapshot": "sources/2aaed58689048e2725481eb103a2a956af96847d/Tools/Hanlin/ci-prepare.example.yml",
+      "user": null
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "state": "VERIFIED_OFFLOAD_AND_FRESH_RESTORE_OK",
+  "at": "2026-12-02T09:28:42.967921+00:00",
+  "sourceSHA": "a0d8f3b4ce558a4b27412710d48b38dde8812753",
+  "bytes": 217952,
+  "sha256": "4a81b292966ad0717086d335e19044cc49da7db282efecd599ec6c89a1a4eea7",
+  "encryptedRemote": "dev_archive_crypt:evidence/hanlin-unified-program/a0d8f3b4ce558a4b27412710d48b38dde8812753/original-profile-descriptions-20261202/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz",
+  "offload": {
+    "schema": 1,
+    "at": "2026-12-02T09:28:36.623088+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/archive/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz",
+    "remote": "dev_archive_crypt:evidence/hanlin-unified-program/a0d8f3b4ce558a4b27412710d48b38dde8812753/original-profile-descriptions-20261202/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz",
+    "bytes": 217952,
+    "sha256": "4a81b292966ad0717086d335e19044cc49da7db282efecd599ec6c89a1a4eea7",
+    "local_deleted": false
+  },
+  "freshRestore": {
+    "schema": 1,
+    "at": "2026-12-02T09:28:42.942548+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_RESTORE_OK",
+    "remote": "dev_archive_crypt:evidence/hanlin-unified-program/a0d8f3b4ce558a4b27412710d48b38dde8812753/original-profile-descriptions-20261202/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz",
+    "destination": "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/archive-retry02/fresh-restore/hanlin-original-profile-descriptions-a0d8f3b4ce55.tar.gz",
+    "bytes": 217952,
+    "sha256": "4a81b292966ad0717086d335e19044cc49da7db282efecd599ec6c89a1a4eea7"
+  },
+  "verifiedPayloadMembers": 39,
+  "verifiedArchiveMembers": 40,
+  "memberChecks": [
+    "exact complete path set",
+    "all regular bytes/SHA256",
+    "all modes",
+    "all mtimes",
+    "original index equality"
+  ],
+  "original403Retained": "b2f37d8f44c9d70dfa30c066389fcd697f9aafe962534a6f0d6f3e93e5de0414",
+  "noSourceGraphOrNativeRerun": true,
+  "ProductsCustody": "NOT_STARTED",
+  "localFilesRetained": true
+}

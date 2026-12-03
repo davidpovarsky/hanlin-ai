@@ -1,0 +1,133 @@
+{
+  "sourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "sourceTree": "d8bf501b079ddb1e3ccdcdbdb4dfa0ab872de1b2",
+  "scope": "SDK12 regression at3f84:12methods18cases actualPASS; no other component or app job.",
+  "sealedAt": "2026-12-02T06:29:34.131216+00:00",
+  "files": [
+    {
+      "path": "FOCUSED-SCOPE.json",
+      "bytes": 7807,
+      "sha256": "ea706f3eb3c3a0cd76d16570b68931845f1d7e4dd9ba1fd22cc8225884ae525b"
+    },
+    {
+      "path": "OWNER.json",
+      "bytes": 197,
+      "sha256": "ac33131a90cb1023d40d5282c10bf810f741c079303b043a563295815c362b3e"
+    },
+    {
+      "path": "evidence/STAGE-AND-ADMISSION.json",
+      "bytes": 2626,
+      "sha256": "c7eb6b8fff099a96adcbe777353a8fa6edda2dd767a35f6d5567fda250a51241"
+    },
+    {
+      "path": "evidence/archive-status-preflight.log",
+      "bytes": 228,
+      "sha256": "eac52b730f2de36b690080053430945c03c8a275e18cd96b16f3dd5a8c7c0848"
+    },
+    {
+      "path": "evidence/owned-download-cache-clone.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/owned-source-clone.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/owned-swiftpm-scratch-clone.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/run01/failure.log",
+      "bytes": 639,
+      "sha256": "514f90e185f4cd1faab293da5601a81211f4d86e80e79803a954ae330e391fea"
+    },
+    {
+      "path": "evidence/run01/result.json",
+      "bytes": 5183,
+      "sha256": "0338c5bf9c0f22663cf750c592f5932ad902ca692f49dc8cdfcc5cd4b5ea5476"
+    },
+    {
+      "path": "evidence/run02/AUDIT.json",
+      "bytes": 13606,
+      "sha256": "b67b677ce2920e9212e64100f3fe28077be0c41df85c75b89198a75c10c94867"
+    },
+    {
+      "path": "evidence/run02/NATIVE-PLATFORM-PROOF.json",
+      "bytes": 3657,
+      "sha256": "c7811c852d609cc36029b1b2fc20b7e913a49b67d784199150d6fbeb02a69e6a"
+    },
+    {
+      "path": "evidence/run02/SDK12-discovery.log",
+      "bytes": 848779,
+      "sha256": "1e28d97abdae391449b8f9082208ac90a58e61196759604fbfd6cf3cd8a5680e"
+    },
+    {
+      "path": "evidence/run02/SDK12-selection.json",
+      "bytes": 8799,
+      "sha256": "6d576c92fed5317480cec9e14e3df3a8eee9c9eadf95b5bf0c566e20bf718bd5"
+    },
+    {
+      "path": "evidence/run02/SDK12-tests-swift-testing.xml",
+      "bytes": 2507,
+      "sha256": "a727372772ce1f7fe4342b448b846a6992ef1755eae79a2f76416ee1eb680539"
+    },
+    {
+      "path": "evidence/run02/SDK12-tests.log",
+      "bytes": 4008,
+      "sha256": "cfd6c56fa61913b10b8f8c949a109495097d436ed24402fd7b41117ffc69646b"
+    },
+    {
+      "path": "evidence/run02/failure.log",
+      "bytes": 1110,
+      "sha256": "5a6f835ed9e5f616612cbc700561433da24ac0b1d2b7c24f1bb5f4ca06c0bf0c"
+    },
+    {
+      "path": "evidence/run02/result.json",
+      "bytes": 2702249,
+      "sha256": "99e896eeb661d4592b487d37dc1d6dcbf113b004296ee5be5c329a34dac37e4e"
+    },
+    {
+      "path": "run-sdk12-3f84-01.py",
+      "bytes": 13707,
+      "sha256": "43e7670f5bb4ec7f60870b4a3b942c22b5c3a49252638b166d9554745c570b2a"
+    },
+    {
+      "path": "run-sdk12-3f84-01.stdout.log",
+      "bytes": 178,
+      "sha256": "8f4a60496647952b061f8d5462b83215437b33bab8521888fbdd155298b2be59"
+    },
+    {
+      "path": "run-sdk12-3f84-02.py",
+      "bytes": 14775,
+      "sha256": "959e4775cd556ee68ef540bce16c0cf645865a6dd65c328cb4549a8090bf48f3"
+    },
+    {
+      "path": "run-sdk12-3f84-02.stdout.log",
+      "bytes": 964,
+      "sha256": "9caee232436b44f6637d8cccac4fda38f2510433b1cb74904b0128895a6f6f69"
+    },
+    {
+      "path": "source-delta-7a3fe96d-to-3f84bb30383b.tar.gz",
+      "bytes": 38962,
+      "sha256": "2fb6129ed2005d961cb3a016b38a5c3888aa1cb21e64ad4c0d60f536a2f666f5"
+    },
+    {
+      "path": "source-inputs.json",
+      "bytes": 243709,
+      "sha256": "71cd183f62c7735bba566816579e64b6c36eaaa906529f0aec1f5808951e7bb3"
+    },
+    {
+      "path": "stage-owned-sdk12.py",
+      "bytes": 5719,
+      "sha256": "0346f9ada0daf3abc206de3f93d6b40c4b7aaede724e1dcc8895bc3af12aea80"
+    },
+    {
+      "path": "stage-owned-sdk12.stdout.log",
+      "bytes": 2656,
+      "sha256": "3197b401bf98ed027ac52784484235bb75ac3e6e100edd734e5c6a1f394ddd83"
+    }
+  ]
+}

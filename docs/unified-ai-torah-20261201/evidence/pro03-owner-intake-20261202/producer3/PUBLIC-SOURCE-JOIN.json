@@ -1,0 +1,57 @@
+{
+  "helperDerivedSHA256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de",
+  "helperOnlyMainAnnotationRemoved": true,
+  "inputs": [
+    {
+      "bytes": 85044,
+      "gitBlobSHA": "2c6ea5a62e36288eacb5bbd2c05178bee5ce3f1f",
+      "matchesNativeReceipt": true,
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "sha256": "657290b1e73ded41f0d868193159424382099dee3a3cb0c6c1991222497a9bfa"
+    },
+    {
+      "bytes": 3950,
+      "gitBlobSHA": "ca907a0e58b3674950375c8e523293a833d25bf8",
+      "matchesNativeReceipt": true,
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    {
+      "bytes": 2720,
+      "gitBlobSHA": "eef85d886c5b8f01dac4072b1c0335474af736e3",
+      "matchesNativeReceipt": true,
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    {
+      "bytes": 1897,
+      "gitBlobSHA": "4b350f51d8238fc8ba5dae4e293e56f746a56573",
+      "matchesNativeReceipt": true,
+      "path": "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    {
+      "bytes": 265,
+      "gitBlobSHA": "c0f82ec7d838a43479eb628b30edc50e6f4db863",
+      "matchesNativeReceipt": true,
+      "path": "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    },
+    {
+      "bytes": 14803,
+      "gitBlobSHA": "ceb123bd360c2aac4c83f810fdf984cd38b74afe",
+      "matchesNativeReceipt": true,
+      "path": "Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift",
+      "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
+    },
+    {
+      "bytes": 12903,
+      "gitBlobSHA": "eeea01e241206801e4e7d8918f71df948f87ae2f",
+      "matchesNativeReceipt": true,
+      "path": "Tests/HQ/otz-pro02-producer-20261202/ZayitPublicationControls.swift",
+      "sha256": "20383c5575e7a56ac6c775ae9e901ec1c4f475c4cf81a1eb5a5c3d3409ac0732"
+    }
+  ],
+  "matchedInputs": 7,
+  "publicCommit": "655b5fe42e7c45edda3cdb829ac91db2e8d3b947"
+}

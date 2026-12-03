@@ -1,0 +1,4 @@
+  File "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/runner.py", line 92
+    lease={'state':'running','pid':os.getpid(),'started':now(),'job_key':key,'workspace':str(RBASE),'workspace_lock_key':str(B/'.manifest-source-cache.lock),'project':'hanlin-ai','profile':'original-root-descriptions16-14','estimate_incremental_bytes':CAP,'scope':R['scope']};atom(leasepath,lease)
+                                                                                                                                                                                                                                                                                ^
+SyntaxError: unterminated string literal (detected at line 92)

@@ -22,6 +22,7 @@ struct SkillEditorView: View {
     let onSaved: () -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.hanlinSkillTools) private var availableTools
 
     @State private var rawID: String = ""
     @State private var title: String = ""
@@ -97,9 +98,8 @@ struct SkillEditorView: View {
         }
     }
 
-    private var availableCanonicalTools: [NativeToolCatalogEntry] {
-        NativeToolCatalog.shared.ensureBuiltinsRegistered()
-        return NativeToolCatalog.shared.allEntries().sorted(by: { $0.name < $1.name })
+    private var availableCanonicalTools: [HanlinSkillToolReference] {
+        availableTools().sorted(by: { $0.name < $1.name })
     }
 
     private var idValidationError: String? {
@@ -137,7 +137,9 @@ struct SkillEditorView: View {
 
     private var allAvailableToolNames: Set<String> {
         var names = Set(availableCanonicalTools.map(\.name))
+#if !HANLIN_ASSISTANT_CAPABILITIES_SDK
         names.formUnion(Self.knownSystemToolNames)
+#endif
         return names
     }
 

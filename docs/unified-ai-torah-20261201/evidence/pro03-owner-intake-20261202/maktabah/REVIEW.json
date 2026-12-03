@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_READ_ONLY_FROZEN_SOURCE_REVIEW",
+  "reviewer": "/root/gateway",
+  "verdict": "CLEAR_FOR_BOUNDED_ROUTING_ROOT_RETIREMENT_SOURCE",
+  "newConcreteBlockers": [],
+  "scope": "Five-file Maktabah retirement correction only. No source edit, native execution, SDK intake, whole-application acceptance, or release approval by this reviewer.",
+  "publicSourceSHA": "d6f73b37e75c91b7d75167284ff050e3f6e0b9db",
+  "localSourceSHA": "57b1952d121c135c23d06ed1bb06da233a586195",
+  "expectedTree": "4b954cd9283703074ef0069852a3931ef7acaf97",
+  "baselineSHA": "bbe843cb024a63a52e17bc23b2107bd9c373bcf3",
+  "actualCallerAnalysis": [
+    {
+      "topic": "Actual application caller",
+      "finding": "MaktabahNativeRoutingHost receives the actual ReaderSceneIdentityReader UIView/UIWindow observation. It obtains the same per-window NativeRoutingRootRetirement across structural SwiftUI roots. mountedRoot publishes only the installed current Request; a superseded root cannot expose its old session/chat.",
+      "paths": [
+        "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+        "Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift"
+      ]
+    },
+    {
+      "topic": "Real predecessor join",
+      "finding": "replace clears current ownership and synchronously starts the old owner's retained retirement before successor construction. mount awaits the captured predecessor, checks cancellation and exact Request, and only then calls the original synchronous Composition.mount/ChatOwner constructor.",
+      "paths": [
+        "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeRoutingRootRetirement.swift",
+        "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift"
+      ]
+    },
+    {
+      "topic": "Original drain ownership",
+      "finding": "OtzariaHanlinChatOwner.retire publishes one retained throwing Task before synchronous revocation. It awaits the original bridge Scene retirement, original external authority retirement, original presentation revokeAndDrain, and captured presentation-completion/navigation/local-handoff tasks. It joins all issued drains while retaining the first error. The routing mount additionally awaits its original guided-tour stop.",
+      "paths": [
+        "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+        "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift"
+      ]
+    },
+    {
+      "topic": "Sticky failed drain",
+      "finding": "The per-window predecessor is retained through subsequent replace/retire operations. retain joins earlier and newly issued closing tasks even when an earlier task fails; failure prevents subsequent makeOwner. Canceling a waiting mount does not cancel the retained predecessor task.",
+      "paths": [
+        "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeRoutingRootRetirement.swift"
+      ]
+    },
+    {
+      "topic": "Stale completion and disappearance",
+      "finding": "Exact Request checks reject stale completions and make retire(oldRequest) a no-op. The application RootKey binds sceneID, actual UIWindow object, manager object, and workspace-owner object. Detach/readiness loss invalidates a pending root; stale callbacks cannot close a successor. A synchronously invalidated constructed candidate is retired and its task retained.",
+      "paths": [
+        "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeRoutingRootRetirement.swift",
+        "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift"
+      ]
+    },
+    {
+      "topic": "Fresh original window and foreground",
+      "finding": "The caller retains the original MaktabahNativeWindowObservation before waiting and validates it before and after native callbacks. Foreground is read after the wait and also requires the actual UIWindowScene foregroundActive state. Original observation revision/source/window checks remain intact.",
+      "paths": [
+        "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+        "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+      ]
+    },
+    {
+      "topic": "Independent windows",
+      "finding": "The lifetime table uses weak exact UIWindow keys and ObjectIdentifier equality. Another window receives a distinct retirement owner; it does not share a predecessor or an application-wide execution lock.",
+      "paths": [
+        "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeRoutingRootRetirement.swift"
+      ]
+    },
+    {
+      "topic": "Original authority preserved",
+      "finding": "The new helper contains lifecycle bookkeeping only. It does not issue Hanlin authority, duplicate the dispatcher/catalog/store/consent system, weaken fixed native identities, or retry uncertain effects. The original Composition/session/window admission and original ChatOwner external-installation path remain the authority.",
+      "paths": [
+        "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeRoutingRootRetirement.swift",
+        "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift"
+      ]
+    },
+    {
+      "topic": "Actual UI timing qualification",
+      "finding": "The original MaktabahNativeWindowSource.isPresentationReady still rejects an attached/presenting/dismissing UIKit modal or transition. This source review does not establish UIKit dismissal timing, native whole-app compilation, or end-to-end scene/factory behavior. Those remain original native application gates.",
+      "paths": [
+        "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+        "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
+      ]
+    }
+  ],
+  "knownOpenGates": [
+    {
+      "gate": "Original Composition source prerequisite",
+      "state": "OPEN_SEPARATE_ORIGINAL_OWNER",
+      "detail": "Reserved MaktabahNativeRoutingComposition remains 334397 bytes /SHA256592481d6c389769ee18728a33d8b7394a1692677ccca270b1223a405f038dcb7. Its prepared-source proposal must be reconciled by its original owner against the accepted/current body; this five-file correction does not apply or qualify that proposal."
+    },
+    {
+      "gate": "Coherent canonical Hanlin SDK",
+      "state": "PENDING_PRO03_HANDOFF",
+      "detail": "Vendor/HanlinSDK remains gitlink9bcdecfc829d446a773a78b249e894e204b1bcaa. The canonical regenerated full root and actual consumer admission remain separate. No existing component PASS is automatically attributed to this app pin."
+    },
+    {
+      "gate": "Native qualification",
+      "state": "NO_NATIVE_RECEIPT_ACCEPTED_BY_THIS_REVIEW",
+      "detail": "Three new bookkeeping tests are source-reviewed. The retrieved07:33 handoff said staged, with no P2 native process yet started; subsequent runtime receipts belong to the P2 native owner. No whole-App/UIKit/SDK/device/live OAuth result is claimed."
+    },
+    {
+      "gate": "Pinkha repair",
+      "state": "NO_FROZEN_SUCCESSOR_IN_RETRIEVED_HANDOFF",
+      "detail": "Pinkha's allocated external-owner branch still referenced aaade3aa in the inspected Git metadata. Its actual ApplicationCoordinator/window factory was authored but not handed off as an immutable successor. Do not review moving source or duplicate its writer. Root subsequently resolved the typed configuration decision in story1221084205338399."
+    }
+  ],
+  "asanaEvidence": {
+    "p2Task": "1221075583825090",
+    "allocationStories": [
+      "1221083347247383",
+      "1221083347743549"
+    ],
+    "maktabahFrozenHandoff": {
+      "task": "1221075810967698",
+      "story": "1221084510420661",
+      "createdAtUTC": "2026-12-02T07:33:21.611Z"
+    },
+    "pinkhaTypedRequests": [
+      "1221083660817341",
+      "1221083927588958"
+    ],
+    "taskSnapshotsRead": [
+      {
+        "task": "1221075583825090",
+        "commentLimit": 50,
+        "returnedComments": 13,
+        "subtaskCount": 8
+      },
+      {
+        "task": "1221075810923970",
+        "commentLimit": 50,
+        "returnedComments": 0
+      },
+      {
+        "task": "1221075811014282",
+        "commentLimit": 50,
+        "returnedComments": 0
+      },
+      {
+        "task": "1221075583954615",
+        "commentLimit": 50,
+        "returnedComments": 0
+      },
+      {
+        "task": "1221075810967698",
+        "commentLimit": 50,
+        "returnedComments": 21
+      }
+    ]
+  },
+  "noSourceEdits": true,
+  "noNativeCommands": true,
+  "noAsanaWrites": true,
+  "noCommitOrPush": true,
+  "sourceProof": {
+    "repository": "/mnt/development/projects/worktrees/Maktabah-pro02-domain-tools-20261202",
+    "readMode": "immutable Git objects only",
+    "publicCommitURL": "https://github.com/davidpovarsky/Maktabah/commit/d6f73b37e75c91b7d75167284ff050e3f6e0b9db",
+    "trees": {
+      "baseline": "769e25749a417f1939ed03a952382dd316982bfa",
+      "public": "4b954cd9283703074ef0069852a3931ef7acaf97",
+      "local": "4b954cd9283703074ef0069852a3931ef7acaf97"
+    },
+    "publicLocalFullTreeEqual": true,
+    "changedFiles": [
+      {
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+        "gitMode": "100644",
+        "gitObjectType": "blob",
+        "gitBlob": "3270745030cd73f3c7e830fc58999b9e006549da",
+        "bytes": 50823,
+        "sha256": "f904b054274e4209c82ac96c69ee38ce3f4e8e5925dafa19f62b3271168d5ac8",
+        "status": "M",
+        "baseline": {
+          "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+          "gitMode": "100644",
+          "gitObjectType": "blob",
+          "gitBlob": "5f645626af8f1851e9988ebc156b1b905ba41d86",
+          "bytes": 49443,
+          "sha256": "685cb7a27a41d3da8f594edf0f6b6d6b43cc6e47e26e3a2ec2086ed92a206ebf"
+        }
+      },
+      {
+        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+        "gitMode": "100644",
+        "gitObjectType": "blob",
+        "gitBlob": "ce28eae68d2d8776eaefe50e7bb5a846f20f2dd7",
+        "bytes": 27448,
+        "sha256": "f1fb40168eb208ad0e349cf48f6bc0ddee9a245bdb387dd923ef931fd0f4ebd6",
+        "status": "M",
+        "baseline": {
+          "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+          "gitMode": "100644",
+          "gitObjectType": "blob",
+          "gitBlob": "cb4727968cda12a571cfa72b2a970850486f8dc8",
+          "bytes": 21336,
+          "sha256": "53ef35c683f1790d2cc0d9d5acab825fd5c70d947793f345e1d0ebac5316cd75"
+        }
+      },
+      {
+        "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeRoutingRootRetirement.swift",
+        "gitMode": "100644",
+        "gitObjectType": "blob",
+        "gitBlob": "9751e622e455ed329d96480fe5ca525260b8121c",
+        "bytes": 4944,
+        "sha256": "2f213a663853944a92046201bf46ecc6af4a9e15b4deb564eef407db0cac6201",
+        "status": "A"
+      },
+      {
+        "path": "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeRoutingRootRetirementTests.swift",
+        "gitMode": "100644",
+        "gitObjectType": "blob",
+        "gitBlob": "a1c667c7f7a00e67fd45f47967ff55f6f0484017",
+        "bytes": 7235,
+        "sha256": "b95195bf350e3f4b61cac299f99de71cbc3de35d9767ddcf741c5811be9f9377",
+        "status": "A"
+      },
+      {
+        "path": "docs/pro02/MAKTABAH_ROOT_RETIREMENT_20261202.md",
+        "gitMode": "100644",
+        "gitObjectType": "blob",
+        "gitBlob": "b71bb715bafe766512bb7702b429dc624c376b82",
+        "bytes": 5333,
+        "sha256": "05be7a555ae41865f80414af3493df4e10015e9b6e2a84d0d4bbb6fdd0a6b08f",
+        "status": "A"
+      }
+    ],
+    "diff": {
+      "base": "bbe843cb024a63a52e17bc23b2107bd9c373bcf3",
+      "head": "d6f73b37e75c91b7d75167284ff050e3f6e0b9db",
+      "bytes": 36551,
+      "sha256": "73b248b7f529207346b90572b254fa499a34be1beffaa68e41e775a97b412fb6",
+      "addedLines": 512,
+      "deletedLines": 43,
+      "numstat": [
+        {
+          "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+          "added": 32,
+          "deleted": 4
+        },
+        {
+          "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+          "added": 158,
+          "deleted": 39
+        },
+        {
+          "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeRoutingRootRetirement.swift",
+          "added": 120,
+          "deleted": 0
+        },
+        {
+          "path": "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeRoutingRootRetirementTests.swift",
+          "added": 160,
+          "deleted": 0
+        },
+        {
+          "path": "docs/pro02/MAKTABAH_ROOT_RETIREMENT_20261202.md",
+          "added": 42,
+          "deleted": 0
+        }
+      ]
+    },
+    "ownerWorktreeCleanStatus": "Reported by owner handoff; not independently claimed by this review. No safe.directory or ownership override was used."
+  },
+  "unchangedBoundaryFiles": [
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "gitMode": "100644",
+      "gitObjectType": "blob",
+      "gitBlob": "fa05f366c01cbcf66802215bedd244770f57c8cd",
+      "bytes": 334397,
+      "sha256": "592481d6c389769ee18728a33d8b7394a1692677ccca270b1223a405f038dcb7",
+      "byteIdenticalToBaseline": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Package.swift",
+      "gitMode": "100644",
+      "gitObjectType": "blob",
+      "gitBlob": "125ecf527f49830015b68e2ecb59c15a211df61b",
+      "bytes": 701,
+      "sha256": "f89a4943ec3b20027ff315e99e7e20296087f414d9cbcc81e27b47f18699b4b2",
+      "byteIdenticalToBaseline": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "gitMode": "100644",
+      "gitObjectType": "blob",
+      "gitBlob": "e696562c933e385493f46b36cfc09e94fc4ceeb8",
+      "bytes": 325149,
+      "sha256": "fa51b143521b95c9dd8ce31b5ef9c794fe65700d0d0d071e3497ab3618a954ac",
+      "byteIdenticalToBaseline": true
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "gitMode": "100644",
+      "gitObjectType": "blob",
+      "gitBlob": "4db950665436eb4c07fd03d14ba5a50f2fa36e7e",
+      "bytes": 32308,
+      "sha256": "9579d1006aa7c4d0b1eca09f5abef7fd4ab61254151924bab85947953c187a7f",
+      "byteIdenticalToBaseline": true
+    },
+    {
+      "path": "Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift",
+      "gitMode": "100644",
+      "gitObjectType": "blob",
+      "gitBlob": "d21406aa069fb51485e637a17b5ec21c6f172d8b",
+      "bytes": 22205,
+      "sha256": "ea53b07a7956df598d2d4968ad5b350b1565e2b20da3de08c1e53c555d8a0dbd",
+      "byteIdenticalToBaseline": true
+    },
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "gitMode": "100644",
+      "gitObjectType": "blob",
+      "gitBlob": "a4ea7d03ad289b8f3a876762cabced5fb0e4442a",
+      "bytes": 796274,
+      "sha256": "0cf6e1215673f605789612f9e258386f3dfda2fa2eba6c1ff9833eac300f486a",
+      "byteIdenticalToBaseline": true
+    },
+    {
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "gitMode": "100644",
+      "gitObjectType": "blob",
+      "gitBlob": "50431f8d976223ebd6ac208e3dd5e560ff327ac1",
+      "bytes": 5988,
+      "sha256": "4ddc5e205a22a25e213d26e3421194c24ba9e260bf8f569b0ea4d64ef618950a",
+      "byteIdenticalToBaseline": true
+    }
+  ],
+  "unchangedPins": {
+    "hanlinSDK": {
+      "path": "Vendor/HanlinSDK",
+      "gitMode": "160000",
+      "revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+      "unchangedFromBaseline": true
+    },
+    "TorahInspectorKit": {
+      "revision": "968893c1eb902b7a78e227cb6df9aa26980f96f2",
+      "resolvedEntry": {
+        "identity": "torahinspectorkit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+        "state": {
+          "revision": "968893c1eb902b7a78e227cb6df9aa26980f96f2"
+        }
+      },
+      "resolvedPath": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "pbxPath": "Maktabah.xcodeproj/project.pbxproj",
+      "unchangedFromBaseline": true
+    }
+  },
+  "existingConfigurationReplacement": {
+    "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+    "method": "configureExternalDeployment",
+    "sourceLines": [
+      249,
+      274
+    ],
+    "bytes": 1168,
+    "sha256": "2589e0865bf2ef7dde859ac1f7cc427fd4bb7007636d5d8917934315e483f065",
+    "byteIdenticalToBaseline": true,
+    "qualification": "The five-file correction changes retained root retirement, not the existing configuration replacement body."
+  },
+  "testQualification": {
+    "source": {
+      "path": "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeRoutingRootRetirementTests.swift",
+      "gitMode": "100644",
+      "gitObjectType": "blob",
+      "gitBlob": "a1c667c7f7a00e67fd45f47967ff55f6f0484017",
+      "bytes": 7235,
+      "sha256": "b95195bf350e3f4b61cac299f99de71cbc3de35d9767ddcf741c5811be9f9377"
+    },
+    "framework": "XCTest",
+    "methods": [
+      "testHeldOriginalDrainBlocksReplacementButNotAnotherWindow",
+      "testFailedOriginalDrainStaysBlockingAcrossRepeatedRootReplacement",
+      "testStaleCompletionAndDisappearanceCannotPublishOrRetireSuccessor"
+    ],
+    "methodCount": 3,
+    "declaredCases": 3,
+    "parameterized": false,
+    "runtimeState": "NO_NATIVE_RECEIPT_ACCEPTED_BY_THIS_REVIEW",
+    "reviewerNativeRuns": 0,
+    "coverage": "Same production retirement helper, controlled retained task gates, held/failed predecessors, independent windows and stale completion/disappearance.",
+    "limits": "Fixtures do not instantiate UIKit root, actual ChatOwner, Hanlin SDK, gateway, original Composition or consumer renderer.",
+    "originalPackage": "Source/ChavrusaText/UIRoutingHost/Package.swift",
+    "packageUnchanged": true
+  },
+  "sealedAtUTC": "2026-12-02T07:52:30.217134+00:00",
+  "artifactPurpose": "Source-review-only evidence for byte-identical inclusion by the allocated docs packet owner.",
+  "evidenceWritesOnly": [
+    "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/maktabah-d6f73b37/REVIEW.json",
+    "/mnt/development/projects/evidence/hanlin-p2-consumer-review-20261202/maktabah-d6f73b37/README.md"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "Scripts/CI/test_hanlin_application_source.py"
+  ],
+  "cwd": "/mnt/development/projects/agent-workspaces/maktabah-pro03-hanlin-contract-20261202",
+  "started": "2026-12-02T09:45:27.873266+00:00",
+  "source": {
+    "Scripts/CI/prepare-hanlin-sdk.py": "fc445d744f3b085fd87c5c998bed2440c6f5b8f02947a8d00508e98016dd79b2",
+    "Scripts/CI/hanlin_application_source.py": "23214f3c2d36e52d3ef10780f89bb6c017bc20ac6dfb49c28da354dc5289da52",
+    "Scripts/CI/hanlin-application-source.inputs.json": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
+    "Scripts/CI/test_hanlin_application_source.py": "ac8a7e286f1c7114981736ef2aea3071e53cab21779e1c81810431d9816dbedc"
+  },
+  "artifactQualificationSHA256": "00836c46486e0aad42d4235387f8f5d3b0d1cef3d0f2ceb6d985cde059711b51",
+  "executionScope": "Google real Git/filesystem fixtures + already verified five original widget payloads as fixture data; original installer delegate mocked; no native/installer/resolver/download"
+}

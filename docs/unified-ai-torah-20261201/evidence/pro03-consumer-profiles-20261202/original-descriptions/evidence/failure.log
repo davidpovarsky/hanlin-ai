@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/runner-v2.py", line 117, in <module>
+    out16=phase('selected16-root-dump',['swift','package','--package-path',str(S16),'dump-package'],S16,env)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/runner-v2.py", line 59, in phase
+    guard();time.sleep(.5)
+    ^^^^^^^
+  File "/Users/m1/builds/hanlin-external-consumer-manifest-20261202/profile-descriptions-a0d8f3b4ce55/runner-v2.py", line 45, in guard
+    if unknown:raise RuntimeError('New unjoined native peer observed: '+json.dumps(unknown))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: New unjoined native peer observed: [{"pid": 35513, "ppid": 35507, "pgid": 35513, "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -print-target-info -target arm64-apple-macosx27.0.0"}]

@@ -1,0 +1,508 @@
+{
+  "status": "PASS",
+  "sourceSHA": "1eeee5528a1107b862daa79a899ca2faf826066b",
+  "sourceTree": "ee66f0b61a4dbbaf82af092a03255cb3ddb957db",
+  "at": "2026-12-02T05:11:24.181678+00:00",
+  "scope": "Original AI_HLY build and exact four new MCP suites only",
+  "xcodebuildExitCode": 0,
+  "xcodebuildElapsedSeconds": 160.223,
+  "methodsPassed": 29,
+  "expandedCasesPassed": 66,
+  "parameterizedMethods": 9,
+  "argumentNodesPassed": 46,
+  "nonParameterizedMethodsPassed": 20,
+  "failed": 0,
+  "skipped": 0,
+  "expectedFailures": 0,
+  "unexpectedMethods": 0,
+  "originalLocksByteEqual": true,
+  "sourceTrackedStatusAfter": "",
+  "sourceHEADAfter": "1eeee5528a1107b862daa79a899ca2faf826066b",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "E29BE946-4ED7-4A2A-B2D6-B8F36FF8E977",
+    "deviceName": "Hanlin PRO03 MCP29 1a4777c4",
+    "modelName": "iPhone SE (3rd generation)",
+    "osBuildNumber": "24B8117",
+    "osVersion": "27.2",
+    "platform": "iOS Simulator"
+  },
+  "files": {
+    "evidence/native-attempt03.log": {
+      "bytes": 3869489,
+      "sha256": "25b37dd35c12c46694071d53a735426e5ee9f338f602be94932224dbfb7bcee4"
+    },
+    "evidence/native-attempt03-status.json": {
+      "bytes": 29611,
+      "sha256": "3f4ca237da15ae61a1086eabde71c858f22f096b8c8eceba31cb8c38e6ada816"
+    },
+    "evidence/source-pin-update-1eeee5528a11.json": {
+      "bytes": 1986,
+      "sha256": "02c0f0b73471f2cc54bc54f7759139b96278d837b6ee3af729902c47b7373afe"
+    },
+    "evidence/mcp29-expected-source-inventory.json": {
+      "bytes": 3545,
+      "sha256": "08356e6273f83b474beddb9bf21ff0cb30f072e4aa2e7811ced35711c839c439"
+    },
+    "evidence/native-attempt03-results/summary.json": {
+      "bytes": 1314,
+      "sha256": "f402f06303a120c7c3779acb9444fbe2d0579aaa74ade36cde6c083067adef32"
+    },
+    "evidence/native-attempt03-results/tests.json": {
+      "bytes": 46024,
+      "sha256": "59952446c3aa6beb75a4c878fa0480c2288900dadaeb98f776ba9c631dc8669e"
+    },
+    "evidence/native-attempt03-results/export-receipt.json": {
+      "bytes": 1087,
+      "sha256": "d0d9a17e335a2ecbb13469132ab8dddc02681c12d48e11c3b891af3034592e6a"
+    }
+  },
+  "suites": {
+    "MCPRemoteConfigurationTests": {
+      "methodsPassed": 15,
+      "expandedCasesPassed": 35,
+      "sourceSHA256": "8bdf3db223b7c0a3772626ceab9a3ac5fd2fd37420e8a368dd1160fe4b24286c",
+      "methods": {
+        "legacyInitializerAndMinimalDecodeKeepInstalledIdentity": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/legacyInitializerAndMinimalDecodeKeepInstalledIdentity()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "damagedLegacyIdentityIsStillRejected": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/damagedLegacyIdentityIsStillRejected(_:)",
+          "result": "Passed",
+          "expandedCaseCount": 4,
+          "arguments": [
+            {
+              "name": "\"entryPoint\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/damagedLegacyIdentityIsStillRejected(_:)?args=8c42e91a9fafc1204528f59d79d3182cc1b9185112b7e280bb7aca04d5739014"
+            },
+            {
+              "name": "\"id\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/damagedLegacyIdentityIsStillRejected(_:)?args=2d53b3c21fa5cc786ac46d72b3adf70b60441627a14918f69f8ea164fec2e68b"
+            },
+            {
+              "name": "\"packageName\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/damagedLegacyIdentityIsStillRejected(_:)?args=0e1f9c35f22ab49dc322093d574cfef2a0913afa0463f8271eaa26633fd4bcf2"
+            },
+            {
+              "name": "\"resolvedVersion\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/damagedLegacyIdentityIsStillRejected(_:)?args=4f2de24b12327763eb28e9d214b5cb6c815b005e98c392ca2683b72dfdcd649f"
+            }
+          ]
+        },
+        "remoteURLsRejectAmbiguousOrUntrustedRouting": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/remoteURLsRejectAmbiguousOrUntrustedRouting(_:)",
+          "result": "Passed",
+          "expandedCaseCount": 12,
+          "arguments": [
+            {
+              "name": "\"http://mcp.example.invalid|https://mcp.example.invalid/mcp\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteURLsRejectAmbiguousOrUntrustedRouting(_:)?args=f85435b4624a5db7edc62bb6614c007938c6e8b45609e7132c373cdc7d9e2963"
+            },
+            {
+              "name": "\"https://mcp.example.invalid:443|https://mcp.example.invalid:8443/mcp\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteURLsRejectAmbiguousOrUntrustedRouting(_:)?args=6e2a1c6d83c70b0843646ba16faaed333446cfce6d7609b0df53196a7c8d7dc0"
+            },
+            {
+              "name": "\"https://mcp.example.invalid?x=1|https://mcp.example.invalid/mcp\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteURLsRejectAmbiguousOrUntrustedRouting(_:)?args=b5be00ea387ede58c21680042fc2fd857e51647c9c1a89fbbc6661b60de574b1"
+            },
+            {
+              "name": "\"https://mcp.example.invalid/path|https://mcp.example.invalid/mcp\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteURLsRejectAmbiguousOrUntrustedRouting(_:)?args=8e383f04abe12ef8e1ce58bb841d3050a163fd4629449d7277a4a2d2c469abc2"
+            },
+            {
+              "name": "\"https://mcp.example.invalid|/mcp\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteURLsRejectAmbiguousOrUntrustedRouting(_:)?args=1b618ca108874847da27f8ba38bbc5542c6e3da2217bde94071d07eba5f3b44a"
+            },
+            {
+              "name": "\"https://mcp.example.invalid|file:///mcp\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteURLsRejectAmbiguousOrUntrustedRouting(_:)?args=2e15767bd5819a2044164bc50e3e5bcc42dda36c6ef56350b5c15cc7accb1911"
+            },
+            {
+              "name": "\"https://mcp.example.invalid|http://mcp.example.invalid/mcp\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteURLsRejectAmbiguousOrUntrustedRouting(_:)?args=9e33f70b2c153c2206ffa44cf493308968612ea0d0e54f114ad97fb3c2e8ece6"
+            },
+            {
+              "name": "\"https://mcp.example.invalid|https://mcp.example.invalid/mcp?token=fixture\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteURLsRejectAmbiguousOrUntrustedRouting(_:)?args=e1c933a5f7ff8e3fd6250f16e95e0e1abffdc595bd6a5d192ffed01d8c8e5341"
+            },
+            {
+              "name": "\"https://mcp.example.invalid|https://mcp.example.invalid/mcp#fragment\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteURLsRejectAmbiguousOrUntrustedRouting(_:)?args=dba182d1ce2a9cbbcd733d94bf5e9cac063248e7957ec0f7e7a4a910330cbb67"
+            },
+            {
+              "name": "\"https://mcp.example.invalid|https://other.example.invalid/mcp\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteURLsRejectAmbiguousOrUntrustedRouting(_:)?args=12112d7b1f8058b3821f7018c04d07a55d74cc104c1679969c79d10fd0fa817f"
+            },
+            {
+              "name": "\"https://mcp.example.invalid|https://user:password@mcp.example.invalid/mcp\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteURLsRejectAmbiguousOrUntrustedRouting(_:)?args=5902f1cb4e6442fd49a9100490cc994cea9217f7e1e746ed81984c77132cca8e"
+            },
+            {
+              "name": "\"https://user@mcp.example.invalid|https://mcp.example.invalid/mcp\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteURLsRejectAmbiguousOrUntrustedRouting(_:)?args=8ab59943c877eea94283420a0223d4329eb93bd4aeea2142bac9dd9776894573"
+            }
+          ]
+        },
+        "typedResourceSurvivesCodingWithoutInstalledCodeOrCredentials": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/typedResourceSurvivesCodingWithoutInstalledCodeOrCredentials()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "remoteWireCannotMasqueradeAsInstalledCode": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/remoteWireCannotMasqueradeAsInstalledCode(_:)",
+          "result": "Passed",
+          "expandedCaseCount": 5,
+          "arguments": [
+            {
+              "name": "\"environment\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteWireCannotMasqueradeAsInstalledCode(_:)?args=77c14283c58bbf3de1ec75e1c4d5544522fe0438c0869f4ffd6a7ef091da4838"
+            },
+            {
+              "name": "\"foreignSlug\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteWireCannotMasqueradeAsInstalledCode(_:)?args=0ac7fbada668585cedc4a33f8cbfe652360a0d6413aa03c67e5358a1042c29b9"
+            },
+            {
+              "name": "\"missingConfiguration\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteWireCannotMasqueradeAsInstalledCode(_:)?args=967cb15d725184a2b12982663630513902ab04fccb1dd271fc96f593c685f966"
+            },
+            {
+              "name": "\"missingTransport\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteWireCannotMasqueradeAsInstalledCode(_:)?args=f56c23c5b92c6814687261229dba274eb106655e5d7b5f4a76dbac0900179d53"
+            },
+            {
+              "name": "\"packageName\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/remoteWireCannotMasqueradeAsInstalledCode(_:)?args=0e1f9c35f22ab49dc322093d574cfef2a0913afa0463f8271eaa26633fd4bcf2"
+            }
+          ]
+        },
+        "directConfigDecodeAndBindingCannotBypassResourceValidation": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/directConfigDecodeAndBindingCannotBypassResourceValidation()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "remoteCannotEnterNodeConfigurationOrInstalledSettings": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/remoteCannotEnterNodeConfigurationOrInstalledSettings()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "originalArrayAndSchemaOneMigrateWithBothVerifiedCopies": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/originalArrayAndSchemaOneMigrateWithBothVerifiedCopies(_:)",
+          "result": "Passed",
+          "expandedCaseCount": 2,
+          "arguments": [
+            {
+              "name": "false",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/originalArrayAndSchemaOneMigrateWithBothVerifiedCopies(_:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+            },
+            {
+              "name": "true",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/originalArrayAndSchemaOneMigrateWithBothVerifiedCopies(_:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+            }
+          ]
+        },
+        "unknownSchemaInEitherCopyBlocksRepairAndAllWrites": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/unknownSchemaInEitherCopyBlocksRepairAndAllWrites(_:)",
+          "result": "Passed",
+          "expandedCaseCount": 2,
+          "arguments": [
+            {
+              "name": "false",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/unknownSchemaInEitherCopyBlocksRepairAndAllWrites(_:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+            },
+            {
+              "name": "true",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteConfigurationTests/unknownSchemaInEitherCopyBlocksRepairAndAllWrites(_:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+            }
+          ]
+        },
+        "interruptedMigrationRecoversTheNewVerifiedBackup": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/interruptedMigrationRecoversTheNewVerifiedBackup()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "staleRemoteEditorCannotRestorePreviousEndpointOrNodeEnvironment": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/staleRemoteEditorCannotRestorePreviousEndpointOrNodeEnvironment()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "publicRemoteRegistrationUsesOriginalRegistryAndConversationSelectionWithoutNode": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/publicRemoteRegistrationUsesOriginalRegistryAndConversationSelectionWithoutNode()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "missingTrustResolverNeverOpensBrowserOrStartsNode": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/missingTrustResolverNeverOpensBrowserOrStartsNode()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "changedTrustWhileBrowserIsOpenRejectsItsLateCompletion": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/changedTrustWhileBrowserIsOpenRejectsItsLateCompletion()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "untrustedResolverErrorIsNotPublishedInSettings": {
+          "nodeIdentifier": "MCPRemoteConfigurationTests/untrustedResolverErrorIsNotPublishedInSettings()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        }
+      }
+    },
+    "MCPRemoteControllerAuthorizationTests": {
+      "methodsPassed": 4,
+      "expandedCasesPassed": 5,
+      "sourceSHA256": "d621362435acbb774461bf30588d583c6eece67890d7f2f3ef4377b8db669541",
+      "methods": {
+        "stopDuringFirstResolverWaitRejectsOldIntentAndAllowsAFreshAttempt": {
+          "nodeIdentifier": "MCPRemoteControllerAuthorizationTests/stopDuringFirstResolverWaitRejectsOldIntentAndAllowsAFreshAttempt()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "endpointCommitDuringResolverWaitRejectsOldResourceAndPersistsRealCAS": {
+          "nodeIdentifier": "MCPRemoteControllerAuthorizationTests/endpointCommitDuringResolverWaitRejectsOldResourceAndPersistsRealCAS()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "resolverReplacementCannotPublishTheSuspendedOldPrincipal": {
+          "nodeIdentifier": "MCPRemoteControllerAuthorizationTests/resolverReplacementCannotPublishTheSuspendedOldPrincipal()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "revocationFencesStartsAcrossResolverReplacementEvenWhenDisabled": {
+          "nodeIdentifier": "MCPRemoteControllerAuthorizationTests/revocationFencesStartsAcrossResolverReplacementEvenWhenDisabled(_:)",
+          "result": "Passed",
+          "expandedCaseCount": 2,
+          "arguments": [
+            {
+              "name": "false",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteControllerAuthorizationTests/revocationFencesStartsAcrossResolverReplacementEvenWhenDisabled(_:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+            },
+            {
+              "name": "true",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteControllerAuthorizationTests/revocationFencesStartsAcrossResolverReplacementEvenWhenDisabled(_:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+            }
+          ]
+        }
+      }
+    },
+    "MCPRemoteHTTPTransportTests": {
+      "methodsPassed": 8,
+      "expandedCasesPassed": 24,
+      "sourceSHA256": "673ffc7ccad1ef8f26cf85fe104584716e4c41fdadc2ffba3633f6068eb0da3e",
+      "methods": {
+        "originalClientDiscoversExactSchemasAndPreservesToolsResourcesAndPrompts": {
+          "nodeIdentifier": "MCPRemoteHTTPTransportTests/originalClientDiscoversExactSchemasAndPreservesToolsResourcesAndPrompts(_:)",
+          "result": "Passed",
+          "expandedCaseCount": 2,
+          "arguments": [
+            {
+              "name": "false",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/originalClientDiscoversExactSchemasAndPreservesToolsResourcesAndPrompts(_:)?args=fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+            },
+            {
+              "name": "true",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/originalClientDiscoversExactSchemasAndPreservesToolsResourcesAndPrompts(_:)?args=b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+            }
+          ]
+        },
+        "failedAdmissionNeverReplaysOrStartsInteractiveAuthorization": {
+          "nodeIdentifier": "MCPRemoteHTTPTransportTests/failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)",
+          "result": "Passed",
+          "expandedCaseCount": 13,
+          "arguments": [
+            {
+              "name": "\"bothResultAndError\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)?args=2e5aa6efde4b9ffae1fd031111ff0851261ca6549d9837819b906ff35f44cf1f"
+            },
+            {
+              "name": "\"duplicateKeys\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)?args=c21e9eabd9b19a53404a63e2c4533abbd83bfebd49d5fcf53fab90a183cb23b2"
+            },
+            {
+              "name": "\"duplicateResponse\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)?args=78284f7f59e6d023a75cc014f34ecc93e7eabba24228fb66d98b71465ff5b528"
+            },
+            {
+              "name": "\"forbidden\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)?args=d049d3c38e9b1c0f1b2eb82353d5a9c2b29172b63c4a62aaf2cebdb09eb434c8"
+            },
+            {
+              "name": "\"foreignResponse\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)?args=72e2875d4e20e782ae6edc3dbfe02596f50be126aa2b0963656c5b8d0cdba698"
+            },
+            {
+              "name": "\"incompleteSSE\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)?args=18d1070b6d239132af14d3cfa99f804e44dc27b17494ded2fdd81fc7d0ceae0d"
+            },
+            {
+              "name": "\"mismatchedID\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)?args=752f9b797b2cdd3acb55194b1e956b8782183839ac2ccee7eb631e81d0719038"
+            },
+            {
+              "name": "\"missingResultAndError\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)?args=b0934ee1864d037f3c822cf01cff7650280d91548bb05987a195a96f349f6177"
+            },
+            {
+              "name": "\"nullError\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)?args=1017f9b60082cdb79973bfcf4fdb90af255b41c5570a8b325e006c3cf8b90044"
+            },
+            {
+              "name": "\"oversized\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)?args=3c9282c53561345e32a19b81ca7dedabbdc637beaf955a7d0ebd15f7b59f2fec"
+            },
+            {
+              "name": "\"redirect\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)?args=2df524725e75e9ffb257bb6e1b7fe27e87f3bfa624d42f5abfc6dc0b4681f7f5"
+            },
+            {
+              "name": "\"unauthorized\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)?args=c6d7515eee8ace469d42d3ce251de2e1a675e2537a189c43b3050094aefc80d1"
+            },
+            {
+              "name": "\"wrongVersion\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/failedAdmissionNeverReplaysOrStartsInteractiveAuthorization(_:)?args=73cf3aa6f1b108f88ddeacbe7eae697e6601e9882146615c4a6f8eb085ba225b"
+            }
+          ]
+        },
+        "revocationFailsBeforeTheNextHTTPRequest": {
+          "nodeIdentifier": "MCPRemoteHTTPTransportTests/revocationFailsBeforeTheNextHTTPRequest()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "disconnectDuringCredentialResolutionPreventsLaterSubmission": {
+          "nodeIdentifier": "MCPRemoteHTTPTransportTests/disconnectDuringCredentialResolutionPreventsLaterSubmission()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "cancellationBeforeDeferredRegistrationNeverSubmitsTheTool": {
+          "nodeIdentifier": "MCPRemoteHTTPTransportTests/cancellationBeforeDeferredRegistrationNeverSubmitsTheTool()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "cancellationAfterSubmissionUsesOriginalIDAndDoesNotReplayOrPublishLateContent": {
+          "nodeIdentifier": "MCPRemoteHTTPTransportTests/cancellationAfterSubmissionUsesOriginalIDAndDoesNotReplayOrPublishLateContent()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "SSEFramingHandlesByteBoundariesAndRejectsIncompleteOrExcessiveEvents": {
+          "nodeIdentifier": "MCPRemoteHTTPTransportTests/SSEFramingHandlesByteBoundariesAndRejectsIncompleteOrExcessiveEvents()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "unsafeEndpointFailsBeforeCredentialsOrNetwork": {
+          "nodeIdentifier": "MCPRemoteHTTPTransportTests/unsafeEndpointFailsBeforeCredentialsOrNetwork(_:)",
+          "result": "Passed",
+          "expandedCaseCount": 4,
+          "arguments": [
+            {
+              "name": "\"http://example.invalid/mcp\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/unsafeEndpointFailsBeforeCredentialsOrNetwork(_:)?args=09bf95bd6fb13f2122e10716784090667e6aa347a446e77927e6abf57805b7f2"
+            },
+            {
+              "name": "\"https://example.invalid/mcp?token=forbidden\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/unsafeEndpointFailsBeforeCredentialsOrNetwork(_:)?args=aeef090c7ea58e9d93b0657539575c549469198cb85eee0cc3ab82a0ad9b94fa"
+            },
+            {
+              "name": "\"https://example.invalid/mcp#fragment\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/unsafeEndpointFailsBeforeCredentialsOrNetwork(_:)?args=3d5b9874ee7922006369d4df73e6ef770200facea9ab76d9e6e5eaa88df711ea"
+            },
+            {
+              "name": "\"https://user@example.invalid/mcp\"",
+              "result": "Passed",
+              "nodeIdentifierURL": "test://com.apple.xcode/AI_HLY/AI_HLYTests/MCPRemoteHTTPTransportTests/unsafeEndpointFailsBeforeCredentialsOrNetwork(_:)?args=f70938b30d84afd437704ac8c7abdff038c7241c9ca503d0b1effdfcb026e994"
+            }
+          ]
+        }
+      }
+    },
+    "MCPRemoteCatalogOrderingTests": {
+      "methodsPassed": 2,
+      "expandedCasesPassed": 2,
+      "sourceSHA256": "7fc7184dee091076687fb7a1534a29babf3ef6f3990521c53889be1c2237c737",
+      "methods": {
+        "newerRemovalRejectsDelayedReplacementAndForgetRetainsItsTombstone": {
+          "nodeIdentifier": "MCPRemoteCatalogOrderingTests/newerRemovalRejectsDelayedReplacementAndForgetRetainsItsTombstone()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        },
+        "newerReplacementSurvivesDelayedRemovalAndUnrelatedServerRevisions": {
+          "nodeIdentifier": "MCPRemoteCatalogOrderingTests/newerReplacementSurvivesDelayedRemovalAndUnrelatedServerRevisions()",
+          "result": "Passed",
+          "expandedCaseCount": 1,
+          "arguments": []
+        }
+      }
+    }
+  },
+  "limitations": [
+    "iOS Simulator execution; no physical iPad or release signing",
+    "No other original/history/H6 cohorts selected",
+    "Attempt01/02 failures are retained separately"
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "sourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "sourceTree": "d8bf501b079ddb1e3ccdcdbdb4dfa0ab872de1b2",
+  "canonicalRootSHA": "9018d5dbee4b91debd4665e694b3baf971819a5e",
+  "canonicalRootTree": "75c94dc8dcb8ae57c82e24532ed9dc231b06ccef",
+  "scope": "53methods56cases actual remaining components; priorSDK12 and18reuse excluded",
+  "sealedAt": "2026-12-02T07:17:28.615814+00:00",
+  "files": [
+    {
+      "path": "CANONICAL-9018-PACKAGE-JOIN.json",
+      "bytes": 142949,
+      "sha256": "4f57334bede188ffd2540b63f63dc885c96e841e378663661b4e65063b57c538"
+    },
+    {
+      "path": "CONTINUATION-SCOPE.json",
+      "bytes": 67041,
+      "sha256": "9fc6493e8f46781c3ffa55a8d3b1ad0a3e0293592b5306587a3edff318d3c7a4"
+    },
+    {
+      "path": "DISPLAY-NAME-MAP.json",
+      "bytes": 20623,
+      "sha256": "37161731ab5f162e2f76e18854e0740193e02b93b160724c609e69978064ca4f"
+    },
+    {
+      "path": "FINAL24-SCOPE.json",
+      "bytes": 36312,
+      "sha256": "a92b877d948c50acffddd9d8a334702123303637ecc98396d9b4904dd04661b3"
+    },
+    {
+      "path": "SDK-REUSE-SCOPE.json",
+      "bytes": 100122,
+      "sha256": "d5c66ac6c6b9ad91cd46843a8ed29e9351dce0d4ce646563a348019c26127479"
+    },
+    {
+      "path": "STRICT-SEED-RESTORE03.json",
+      "bytes": 1096,
+      "sha256": "d549088c2e363f95e407017bfdcc01880adb920749152da6dc942643a33e0c57"
+    },
+    {
+      "path": "TORAH7-CACHE-PROVENANCE.json",
+      "bytes": 817,
+      "sha256": "3c3098d3a3379c493d34fa2878efa75c7ea0a44ceaa58316c4e85f2dbce8defd"
+    },
+    {
+      "path": "bridge17-strict-launcher.log",
+      "bytes": 534,
+      "sha256": "cca596f6d4eb7f60c2f87e0a151fa467e68eeb82c7b8738868436a771f825b5c"
+    },
+    {
+      "path": "evidence/FINAL53-AUDIT.json",
+      "bytes": 41586,
+      "sha256": "11b9a3b87f8f4a79bd24c580a87ff098f7bbbb32c209f150546912f6988e5304"
+    },
+    {
+      "path": "evidence/NATIVE-XML-PROVENANCE-ADDENDUM.json",
+      "bytes": 30585,
+      "sha256": "82f9c127584b705259bd5264853d29d1a35a57a68c8c181e663065b5d223c85d"
+    },
+    {
+      "path": "evidence/STAGE-AND-ADMISSION.json",
+      "bytes": 2626,
+      "sha256": "c7eb6b8fff099a96adcbe777353a8fa6edda2dd767a35f6d5567fda250a51241"
+    },
+    {
+      "path": "evidence/continuation-run01/HanlinAgentSDK-AUDIT.json",
+      "bytes": 61849,
+      "sha256": "27758c6c7d8133fe3c8ae974e633b296f5efdd8a83aa83ff941b748fd118e99f"
+    },
+    {
+      "path": "evidence/continuation-run01/HanlinAgentSDK-selection.json",
+      "bytes": 14131,
+      "sha256": "cdf67c9698e795e088245f11d4602aed441b376e4b419428f56a80c8b58e28d6"
+    },
+    {
+      "path": "evidence/continuation-run01/HanlinAgentSDK-tests-swift-testing.xml",
+      "bytes": 4572,
+      "sha256": "18a2d2bb3b4c4700a82a45d5336fe9c53167aaca891ff97d470b5bf5010bc50a"
+    },
+    {
+      "path": "evidence/continuation-run01/HanlinAgentSDK-tests.log",
+      "bytes": 7102,
+      "sha256": "224eb844a0007295fa97cbb141807d0bf2944c885ec0ab24b43f901d829e6668"
+    },
+    {
+      "path": "evidence/continuation-run01/HanlinPlatform-ADDITIVE-AUDIT.json",
+      "bytes": 6625,
+      "sha256": "23ac549fbef031a7fc2db48cf8b57dac3bc5da7682901d570f3904bb6dbfa889"
+    },
+    {
+      "path": "evidence/continuation-run01/HanlinPlatform-discovery.log",
+      "bytes": 119389,
+      "sha256": "fcfa058ebf59da0b242627258b619fb849cbdbc2029e8190d37693e34d873b87"
+    },
+    {
+      "path": "evidence/continuation-run01/HanlinPlatform-selection.json",
+      "bytes": 5527,
+      "sha256": "b019366282356f44bd9b901e73ca4a151d36010d0cefc8fbf1161c64232e7fc8"
+    },
+    {
+      "path": "evidence/continuation-run01/HanlinPlatform-tests-swift-testing.xml",
+      "bytes": 2034,
+      "sha256": "02e9ee2b9450180cccb37cf76ad4178ad82fb92e782c841c35e6497e3d1b7b29"
+    },
+    {
+      "path": "evidence/continuation-run01/HanlinPlatform-tests.log",
+      "bytes": 1537,
+      "sha256": "795600ba5d666c27d0b6c058426c039bd0ba5a9528fbffea3e8272fd46ed97d8"
+    },
+    {
+      "path": "evidence/continuation-run01/failure.log",
+      "bytes": 502,
+      "sha256": "55b0d9e679412ae4bd587b2b13ac09b4b09f92594d5acadde221fab93e1b1ca8"
+    },
+    {
+      "path": "evidence/continuation-run01/result.json",
+      "bytes": 2682693,
+      "sha256": "927adbd698cf550adb3822116b324bb8b6ab89b178f8be508e3cae5ca7e9fff9"
+    },
+    {
+      "path": "evidence/continuation-run02/Bridge-resolver-drift-Package.resolved",
+      "bytes": 1771,
+      "sha256": "1d31fa86fdf534434d3b2cf29958e6e863320954f34f3dd909f13ae98c076d99"
+    },
+    {
+      "path": "evidence/continuation-run02/Bridge-resolver-drift-workspace-state.json",
+      "bytes": 4286,
+      "sha256": "e7ba55e8d96cf4901d58c01494649ac1d3159037ce16c5efec86ac1c666206c6"
+    },
+    {
+      "path": "evidence/continuation-run02/HanlinExternalBridge-resolve.log",
+      "bytes": 2048,
+      "sha256": "fa25b9e2a07e7f856421f3b6e8fe4a8f265011405be6997ea0fd54888af93718"
+    },
+    {
+      "path": "evidence/continuation-run02/RESOLVER-DRIFT-DIAGNOSTIC.json",
+      "bytes": 46530,
+      "sha256": "9d90d0ec9a941d7da2687a7d5c032a793c43dc6c2ff09cec3d5febaeb45aab39"
+    },
+    {
+      "path": "evidence/continuation-run02/failure.log",
+      "bytes": 551,
+      "sha256": "d749c6487f22ad3cc1f07809aabe1859f04c452f05ae598f6b6c6904af8b129b"
+    },
+    {
+      "path": "evidence/continuation-run02/result.json",
+      "bytes": 55209,
+      "sha256": "c1e3798a32c5e4d1f0308254042faf5b2b42f27c678a51bc5e71267e2ffbb5c0"
+    },
+    {
+      "path": "evidence/continuation-run02/swift-package-help.txt",
+      "bytes": 11572,
+      "sha256": "d9d81ead9f6f3e24f54ed4000393a69d75f101199d36d966dc5612f5e0ef3c3e"
+    },
+    {
+      "path": "evidence/continuation-run02/swift-test-help.txt",
+      "bytes": 11834,
+      "sha256": "85720a3b23f2ca2f10151149af2c1d7d94b1f6609c535408bf8fddd5bd93ece0"
+    },
+    {
+      "path": "evidence/continuation-run03/HanlinExternalBridge-AUDIT.json",
+      "bytes": 23578,
+      "sha256": "c098edf4facd0d91f4a7c3be33f430d739598eb6b23cb93d25e5f25f635f0502"
+    },
+    {
+      "path": "evidence/continuation-run03/HanlinExternalBridge-discovery.log",
+      "bytes": 60602,
+      "sha256": "1bf61f0e33fb35ede109a3c70bf5c86c0bd26d67dc67e0069df14699439363b2"
+    },
+    {
+      "path": "evidence/continuation-run03/HanlinExternalBridge-resolve.log",
+      "bytes": 1453,
+      "sha256": "3c8c6277089984f24fffb7b40556bb8eb281943e992516f7f573b4e592bbc1ff"
+    },
+    {
+      "path": "evidence/continuation-run03/HanlinExternalBridge-selection.json",
+      "bytes": 10799,
+      "sha256": "8b365474a99265666e008546c3f6e73e6cbff3e2052b18394da5db678c284d08"
+    },
+    {
+      "path": "evidence/continuation-run03/HanlinExternalBridge-tests-swift-testing.xml",
+      "bytes": 3018,
+      "sha256": "c21d3dcc5b3c897d16f4efddfe276ce56d934c15b6512cfe710aba56a9cd4b28"
+    },
+    {
+      "path": "evidence/continuation-run03/HanlinExternalBridge-tests.log",
+      "bytes": 3459,
+      "sha256": "c7c47077fbcee535c4ffabe4d17694fcfe5d72f16725818e1fcffa3acc267d82"
+    },
+    {
+      "path": "evidence/continuation-run03/result.json",
+      "bytes": 311554,
+      "sha256": "aa0ff589b37b878b6061157183071277cd025d64e8a55fc7af6ddb7e7f83bffd"
+    },
+    {
+      "path": "evidence/continuation-run03/swift-package-resolve-help.txt",
+      "bytes": 488,
+      "sha256": "7a9bbfa325eb2c1d91c5a93a38e2ad6d54458995839315a296cbacbb26d19e9b"
+    },
+    {
+      "path": "evidence/continuation-run04/HanlinTorahTools-AUDIT.json",
+      "bytes": 15413,
+      "sha256": "665b61b978b75de3c168678b6dd233e029e09e25dd0a4ec339720c27598409b0"
+    },
+    {
+      "path": "evidence/continuation-run04/HanlinTorahTools-discovery.log",
+      "bytes": 2685,
+      "sha256": "7f436631b8903febe527c6e0f5e609d440afba7025c4be9648e1d2348dfc2f22"
+    },
+    {
+      "path": "evidence/continuation-run04/HanlinTorahTools-resolve.log",
+      "bytes": 3556,
+      "sha256": "a5f4e3f3cb7fb840248c98aa78b8c54bac6d1fcd32b2664559fb33c4d5c66047"
+    },
+    {
+      "path": "evidence/continuation-run04/HanlinTorahTools-selection.json",
+      "bytes": 7441,
+      "sha256": "23e7ee72f6bd044a993b3b19ee43fb9cec7192d4c9a1304f1e740b1198773c15"
+    },
+    {
+      "path": "evidence/continuation-run04/HanlinTorahTools-tests-swift-testing.xml",
+      "bytes": 1304,
+      "sha256": "cf9048374a306b6107f181c80f8c2498787346cb62d0c91369cb796cea764148"
+    },
+    {
+      "path": "evidence/continuation-run04/HanlinTorahTools-tests.log",
+      "bytes": 1681,
+      "sha256": "244d5e25af2d3a35f68d87e1a714ebfa7842f73ccdb5ad10850d48b9a6ee5d22"
+    },
+    {
+      "path": "evidence/continuation-run04/result.json",
+      "bytes": 297143,
+      "sha256": "2d9827d5260706d41e9a647d9bdb0db48974b5e66478acef94a448873718ae3d"
+    },
+    {
+      "path": "evidence/final-component-locks/HanlinAgentSDK-Package.resolved",
+      "bytes": 1771,
+      "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca"
+    },
+    {
+      "path": "evidence/final-component-locks/HanlinExternalBridge-Package.resolved",
+      "bytes": 1771,
+      "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca"
+    },
+    {
+      "path": "evidence/final-component-locks/HanlinPlatform-Package.resolved",
+      "bytes": 1771,
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d"
+    },
+    {
+      "path": "evidence/final-component-locks/HanlinTorahTools-Package.resolved",
+      "bytes": 2029,
+      "sha256": "a656cb9d97ec89ea344bd3ed7ffc6651133cdf399cabe9c038e4af41e3c9027a"
+    },
+    {
+      "path": "evidence/final53-audit-attempt01-failure.json",
+      "bytes": 391,
+      "sha256": "75443ab55d2a23f3f5b8d6fa7ad32b4604719593351de05083e99796e8d56d16"
+    },
+    {
+      "path": "evidence/torah7-stage01-failure.json",
+      "bytes": 485,
+      "sha256": "b9b30213e260a512a8cbfe34519f257135e37733d51d5e756cb574b9209f3dcc"
+    },
+    {
+      "path": "final24-launcher.log",
+      "bytes": 274,
+      "sha256": "5b89fb5ac97cb8f92e055809a6a1660d434b389ad9ab798e8fd508ad5340e877"
+    },
+    {
+      "path": "final53-audit-attempt01.py",
+      "bytes": 7884,
+      "sha256": "aa288b300055e70d836e3f29bfe2eff5a26def5bcea6b4f1bb726372a90ea937"
+    },
+    {
+      "path": "final53-audit-attempt02.py",
+      "bytes": 8681,
+      "sha256": "6fb6aa3d6e36009537c9cc89d2a430258b525d59938aef98c3a975826502f8e0"
+    },
+    {
+      "path": "run-bridge17-strict-9018-03.py",
+      "bytes": 21079,
+      "sha256": "c39306d133f27a6aa9e94d1d90fbf414f0aaa2bd6aaf2e1e5f0f192d9e475f3c"
+    },
+    {
+      "path": "run-components24-9018-02.py",
+      "bytes": 21061,
+      "sha256": "96e9085c27566b09f126cb7a42b175081f50a610737fa88b4269cfa0b1b7eeaa"
+    },
+    {
+      "path": "run-components53-541-01.py",
+      "bytes": 19753,
+      "sha256": "d4e4defa62195a556f38928e0c2641fd6ff056095cc1127217dfe47b4ddd4f48"
+    },
+    {
+      "path": "run-torah7-pinned-9018-04.py",
+      "bytes": 21313,
+      "sha256": "fd3a264ffdcc817bcac886ea427843cf7f76232848119a0933532f6fc353dfa7"
+    },
+    {
+      "path": "source-inputs.json",
+      "bytes": 243709,
+      "sha256": "71cd183f62c7735bba566816579e64b6c36eaaa906529f0aec1f5808951e7bb3"
+    },
+    {
+      "path": "torah7-pinned-launcher.log",
+      "bytes": 526,
+      "sha256": "8f5fb54236cdd35b2017e490e00edb686f8238197b3d2cf823444ea01bb82107"
+    }
+  ]
+}

@@ -1,0 +1,1492 @@
+{
+  "source": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+  "parser": "PyYAML BaseLoader",
+  "workflows": [
+    {
+      "path": ".github/workflows/cloudkit-schema.yml",
+      "sha256": "18fbe94d583c84f6f2e9924f5ffd1e4615fd691e6edef7e0e5d80ee7c876ec3a",
+      "events": {
+        "workflow_dispatch": {
+          "inputs": {
+            "operation": {
+              "description": "CloudKit schema operation",
+              "required": "true",
+              "default": "verify-production",
+              "type": "choice",
+              "options": [
+                "verify-production",
+                "import-development"
+              ]
+            }
+          }
+        }
+      },
+      "jobs": [
+        {
+          "id": "verify-production",
+          "runs-on": "macos-26",
+          "if": "inputs.operation == 'verify-production'"
+        },
+        {
+          "id": "validate-and-import-development",
+          "runs-on": "macos-26",
+          "if": "inputs.operation == 'import-development'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "sha256": "62240912bef82638f32722fb59e00a954beb33f6c9ed3c343468ce49152ec081",
+      "events": {
+        "workflow_dispatch": ""
+      },
+      "jobs": [
+        {
+          "id": "analyze",
+          "runs-on": "${{ (matrix.language == 'swift' && 'macos-latest') || 'ubuntu-latest' }}",
+          "if": "github.event_name != 'pull_request' || github.event.pull_request.user.login != github.repository_owner"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/deploy-docs.yml",
+      "sha256": "74867b7b02e2e457bc5bda80a013fcdba3f84233dc713932896ff1882c8c9f75",
+      "events": {
+        "push": {
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "docs/**",
+            "mkdocs.yml"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "deploy",
+          "runs-on": "ubuntu-latest"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/ios-build-data-profile.yml",
+      "sha256": "7fcbb946be0140085c6c7655c51c3d700d1cd0dcb03323b19ac7c53a7cc60b8a",
+      "events": {
+        "workflow_dispatch": {
+          "inputs": {
+            "data_profile": {
+              "description": "Data profile to embed as the app default",
+              "required": "true",
+              "default": "production",
+              "type": "choice",
+              "options": [
+                "production",
+                "miniTest10"
+              ]
+            }
+          }
+        }
+      },
+      "jobs": [
+        {
+          "id": "build-profile-ipa",
+          "runs-on": "macos-26"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/ios-build.yml",
+      "sha256": "f6fec099024eaa4436ab493ddbd36ee298a20b350b75a78eba0815244560f792",
+      "events": {
+        "workflow_dispatch": {
+          "inputs": {
+            "run_heavy_otzaria_acceptance": {
+              "description": "Run the real production Swift download, resume, extraction and activation acceptance",
+              "required": "false",
+              "default": "false",
+              "type": "boolean"
+            },
+            "run_corpus_acceptance": {
+              "description": "Reindex the native-downloaded corpus (only when indexing semantics changed)",
+              "required": "false",
+              "default": "false",
+              "type": "boolean"
+            },
+            "run_live_sefaria_smoke": {
+              "description": "Run live Sefaria API and real smallest-package contract smoke",
+              "required": "false",
+              "default": "false",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "jobs": [
+        {
+          "id": "otzaria-framework",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        },
+        {
+          "id": "zayit-framework",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        },
+        {
+          "id": "swiftpm",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        },
+        {
+          "id": "simulator-build",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        },
+        {
+          "id": "device-build",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        },
+        {
+          "id": "native-bootstrap-heavy",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ],
+          "if": "${{ inputs.run_heavy_otzaria_acceptance == true }}"
+        },
+        {
+          "id": "build-summary",
+          "runs-on": "ubuntu-latest",
+          "if": "always()"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/ios-testflight.yml",
+      "sha256": "673c1f72de9c24d53143c36dd18291a7363ad8d91671f295551d7193f783225b",
+      "events": {
+        "workflow_dispatch": {
+          "inputs": {
+            "runner_route": {
+              "description": "Runner routing only; original source, SDK, native, signing and release gates remain required",
+              "required": "false",
+              "type": "choice",
+              "default": "standard",
+              "options": [
+                "standard",
+                "system-integration",
+                "final-completion",
+                "study-release"
+              ]
+            },
+            "data_profile": {
+              "description": "Data profile to embed as the app default",
+              "required": "true",
+              "default": "production",
+              "type": "choice",
+              "options": [
+                "production",
+                "miniTest10"
+              ]
+            },
+            "upload_to_testflight": {
+              "description": "Validate and upload the exported IPA to App Store Connect/TestFlight",
+              "required": "true",
+              "type": "boolean",
+              "default": "false"
+            },
+            "expected_sha": {
+              "description": "Exact git commit SHA expected to be built and signed (fail-closed check)",
+              "required": "false",
+              "type": "string"
+            },
+            "ui_acceptance_run": {
+              "description": "Completed full R27 real UI acceptance run for this exact candidate; mandatory before signing",
+              "required": "true",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "jobs": [
+        {
+          "id": "verify-owner-approval",
+          "runs-on": "ubuntu-latest"
+        },
+        {
+          "id": "build-sign-and-upload",
+          "runs-on": "${{ fromJSON(inputs.runner_route == 'study-release' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-study-release-20261130\"]' || inputs.runner_route == 'system-integration' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-system-integration-20261130\"]' || inputs.runner_route == 'final-completion' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-release-completion-20261130\"]' || '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-final-20261124\",\"xcode-27\"]') }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/live-activity-bridge.yml",
+      "sha256": "427678d3ae83c659912b2b009d0c8a5aed72027e6fd9f35ce300370a1690f4f6",
+      "events": {
+        "workflow_run": {
+          "workflows": [
+            "Apply ChavrusaText CloudKit Schema",
+            "CodeQL Advanced",
+            "iOS Build Data Profile IPA",
+            "iOS Build",
+            "Build Signed ChavrusaText iOS IPA and Upload to TestFlight",
+            "Build miniTest10 Data Profile",
+            "Build Otzaria Search Artifacts",
+            "Otzaria Search Gates",
+            "Jules PR Review",
+            "Release Maktabah",
+            "Swift Playgrounds Shared UI POC",
+            "Upstream merge diagnostic 2026-09-04",
+            "Upstream semantic merge and validation 2026-09-04",
+            "Upstream resolved fast validation 2026-09-04",
+            "Upstream resolved full validation 2026-09-04",
+            "Build Zayit Demo Data",
+            "Build Zayit Production Search Data",
+            "Zayit Search Gates"
+          ],
+          "types": [
+            "in_progress",
+            "completed"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "bridge",
+          "runs-on": "ubuntu-latest",
+          "if": "${{ github.event.workflow_run.name != 'Live Activity Bridge' && !startsWith(github.event.workflow_run.name, 'Live Activity Bridge') }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/maktabah-batch-b-validation.yml",
+      "sha256": "0ec784852dcfac9f2af5a978a54d838a474482435a519e0d77e10ad15f337a57",
+      "events": {
+        "push": {
+          "branches": [
+            "validation/maktabah-batch-b-*",
+            "validation/maktabah-build-8401-*"
+          ]
+        },
+        "workflow_dispatch": ""
+      },
+      "jobs": [
+        {
+          "id": "env-check",
+          "runs-on": "xcode-27"
+        },
+        {
+          "id": "otzaria-framework",
+          "runs-on": "xcode-27"
+        },
+        {
+          "id": "zayit-framework",
+          "runs-on": "xcode-27"
+        },
+        {
+          "id": "swiftpm",
+          "runs-on": "xcode-27"
+        },
+        {
+          "id": "simulator-build-and-test",
+          "runs-on": "xcode-27"
+        },
+        {
+          "id": "device-build",
+          "runs-on": "xcode-27"
+        },
+        {
+          "id": "boundary-guard-diagnostic",
+          "runs-on": "xcode-27"
+        },
+        {
+          "id": "production-database-acceptance",
+          "runs-on": "xcode-27"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/mini-test10-data-profile.yml",
+      "sha256": "9c7b6ab864f1c5c97925f0d840968d8c64beadf3680c620c192a286e820e8bc9",
+      "events": {
+        "workflow_call": {
+          "inputs": {
+            "publish_release": {
+              "description": "Publish the immutable miniTest10 release",
+              "required": "true",
+              "type": "boolean"
+            }
+          }
+        },
+        "workflow_dispatch": {
+          "inputs": {
+            "publish_release": {
+              "description": "Publish the immutable miniTest10 release",
+              "required": "true",
+              "type": "boolean",
+              "default": "true"
+            }
+          }
+        }
+      },
+      "jobs": [
+        {
+          "id": "build-verify-publish",
+          "runs-on": "macos-26"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-annotation-core194-combined-apple-v3.yml",
+      "sha256": "2299ef5aad8ea1b5e4bd6ea5109564939207f5cdcc3a1d6d21734820e565d286",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-annotation-core194-combined-apple-v3-20261120"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "components",
+          "runs-on": "xcode-27",
+          "if": "${{ github.event_name == 'push' && github.repository == 'davidpovarsky/Maktabah' && github.ref == 'refs/heads/codex/otzaria-annotation-core194-combined-apple-v3-20261120' }}"
+        },
+        {
+          "id": "full_app",
+          "runs-on": "xcode-27",
+          "if": "${{ github.event_name == 'push' && github.repository == 'davidpovarsky/Maktabah' && github.ref == 'refs/heads/codex/otzaria-annotation-core194-combined-apple-v3-20261120' }}"
+        },
+        {
+          "id": "aggregate",
+          "runs-on": "ubuntu-latest",
+          "if": "always()"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-cloud-import-identity-apple.yml",
+      "sha256": "8e68ecbde26eafe64851ad38b546dffa5b36d8ac875a14a57d993a9949128ea7",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-cloud-import-identity-apple-20261122"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "cloud-import",
+          "runs-on": "xcode-27"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-cold-search-core-validation.yml",
+      "sha256": "be5512a48abf51be945c0f7b901005bb591f72eb2785519a8906adf48e4c865b",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-cold-search-core-apple-v2-20261120"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "core-source-acceptance",
+          "runs-on": "xcode-27",
+          "if": "${{ github.repository == 'davidpovarsky/Maktabah' && github.ref == 'refs/heads/codex/otzaria-cold-search-core-apple-v2-20261120' }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-cold-search-ownership-validation.yml",
+      "sha256": "a4d42f9cd085d9dc5b35d187d91f0ca986495e84236b22fa8d2cb0a4c5c13fb5",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-cold-search-ownership-v3-20261120"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "darwin-ownership",
+          "runs-on": "xcode-27",
+          "if": "${{ github.event_name == 'push' && github.repository == 'davidpovarsky/Maktabah' && github.ref == 'refs/heads/codex/otzaria-cold-search-ownership-v3-20261120' }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-completion-focused-native.yml",
+      "sha256": "39cb885a522f5c1a0f005d1c8910d5e363f7d5c0b2180f70b5b6a0737d4eb9b7",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-native-package-cache-20261122"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "focused-native",
+          "runs-on": "xcode-27"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-current-full-v40-native.yml",
+      "sha256": "56d05491713b9724bea882ce5603b73f0b2181f013aa18f6594a748e69a3ba62",
+      "events": {
+        "workflow_dispatch": {
+          "inputs": {
+            "expected_sha": {
+              "description": "Exact published source including final UI profile and qualified SDK admissions",
+              "required": "true",
+              "type": "string"
+            },
+            "reserved_other_bytes": {
+              "description": "Explicit reservation for other disk growth; zero means no other concurrent growth",
+              "required": "true",
+              "default": "0",
+              "type": "string"
+            },
+            "build_workspace_bytes": {
+              "description": "Reviewed space for expanded SDKs, packages, DerivedData and temporary outputs, excluding compressed SDK archives",
+              "required": "true",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "jobs": [
+        {
+          "id": "original-full-v40",
+          "runs-on": "xcode-27"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-current-miniapps-native.yml",
+      "sha256": "a9f0b93dc1b4cad9c9cd193b26ee24d6425fde87d4043a65643f312ca8bd307e",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-current-miniapps-native-20261129"
+          ]
+        },
+        "workflow_dispatch": {
+          "inputs": {
+            "expected_sha": {
+              "description": "Exact current source to build and exercise with the original MiniApps producer",
+              "required": "true",
+              "type": "string"
+            },
+            "runner_route": {
+              "description": "Use the isolated final-completion Mac runner only after its registration and queue checks",
+              "required": "false",
+              "type": "choice",
+              "default": "standard",
+              "options": [
+                "standard",
+                "final-completion"
+              ]
+            }
+          }
+        }
+      },
+      "jobs": [
+        {
+          "id": "original-three-cases",
+          "runs-on": "${{ fromJSON(inputs.runner_route == 'final-completion' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-release-completion-20261130\"]' || '\"xcode-27\"') }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-final-native-push.yml",
+      "sha256": "a50a627c68a7b6c37d06a23dc644312c05e68d7314d12931010dcf7fb4f8db5e",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-final-native116-20261120"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "runtime27",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261126-acceptance"
+          ],
+          "if": "${{ github.repository == 'davidpovarsky/Maktabah' && github.event_name == 'push' && github.ref == 'refs/heads/codex/otzaria-final-native116-20261120' && (!false && ('ui' == 'probe' || 'ui' == 'ui' || 'ui' == 'release' || 'ui' == 'toc-transport')) }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-final-release-push.yml",
+      "sha256": "e6c5df9ebf7d44398dd9ad323affa6539176add389c36ae2b7df19c35bf4a175",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-final-release114-20261120"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "runtime27",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261126-acceptance"
+          ],
+          "if": "${{ github.repository == 'davidpovarsky/Maktabah' && github.event_name == 'push' && github.ref == 'refs/heads/codex/otzaria-final-release114-20261120' && (!false && ('release' == 'probe' || 'release' == 'ui' || 'release' == 'release' || 'release' == 'toc-transport')) }}"
+        },
+        {
+          "id": "runtime27-release-native",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261126-acceptance"
+          ],
+          "if": "${{ github.repository == 'davidpovarsky/Maktabah' && github.event_name == 'push' && github.ref == 'refs/heads/codex/otzaria-final-release114-20261120' && ('release' == 'release' && needs.runtime27.result == 'success') }}"
+        },
+        {
+          "id": "runtime27-release-production",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261126-acceptance"
+          ],
+          "if": "${{ github.repository == 'davidpovarsky/Maktabah' && github.event_name == 'push' && github.ref == 'refs/heads/codex/otzaria-final-release114-20261120' && ('release' == 'release' && needs.runtime27.result == 'success' && needs.runtime27-release-native.result == 'success') }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-hanlin-live-native.yml",
+      "sha256": "cf2675f26984932c49014126314a45f9ce05b04c9f2286350f1ce00257685660",
+      "events": {
+        "workflow_dispatch": "",
+        "push": {
+          "branches": [
+            "codex/otzaria-hanlin-live-20261121"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "live-native",
+          "runs-on": "xcode-27"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-latest-multipart-components.yml",
+      "sha256": "e1c0d5ec840930a68deafd40db8b3694f8547bc63384a559776ff16930d684ff",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-latest-multipart-20261123"
+          ],
+          "paths": [
+            ".github/workflows/otzaria-latest-multipart-components.yml",
+            "Tests/HQ/latest-multipart/**",
+            "Source/Otzaria/Bootstrap/**",
+            "Source/Otzaria/DataProfiles/**",
+            "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "components",
+          "runs-on": "macos-26-intel",
+          "if": "github.repository == 'davidpovarsky/Maktabah' && github.ref == 'refs/heads/codex/otzaria-latest-multipart-20261123' && github.run_attempt == 1"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-library-query-apple.yml",
+      "sha256": "6daec499501e9500b8c84790212ba69e9480c8bdf0f84ab58bde0a754a22fad2",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-library-query-apple-20261129"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "library-query-exact-source",
+          "runs-on": "xcode-27",
+          "if": "${{ github.event_name == 'push' && github.repository == 'davidpovarsky/Maktabah' && github.ref == 'refs/heads/codex/otzaria-library-query-apple-20261129' }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-local-annotation-cloud-apple.yml",
+      "sha256": "3cdc4d9faa08c79ce7b66effbcd0dc0920030338b3dd7316974369b44a6abc4f",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-local-annotation-cloud-apple-reviewed-20261120"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "original-annotation-components",
+          "runs-on": "xcode-27",
+          "if": "${{ github.event_name == 'push' && github.repository == 'davidpovarsky/Maktabah' && github.ref == 'refs/heads/codex/otzaria-local-annotation-cloud-apple-reviewed-20261120' }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-local-annotation-editor-apple.yml",
+      "sha256": "c44d4a954e46dbc01475647d152c84f3d7c2a0640dbd6701f2e8cb40a73bb099",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-local-annotation-editor-apple-reviewed-v2-20261120"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "original-annotation-components",
+          "runs-on": "xcode-27",
+          "if": "${{ github.event_name == 'push' && github.repository == 'davidpovarsky/Maktabah' && github.ref == 'refs/heads/codex/otzaria-local-annotation-editor-apple-reviewed-v2-20261120' }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-native-creation-fence-apple.yml",
+      "sha256": "2405ecdc66c5a9e5537d2e29d5dc58978c0d30a4111da32393cd236d46d8faf7",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-native-creation-fence-apple-20261122"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "native-creation-fence",
+          "runs-on": "xcode-27"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-native98-commentary-evidence.yml",
+      "sha256": "04b63203f554b17c495a1d1ded1cc44e1868ce2cc794a73159b8f52046d2fbe3",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-native98-commentary-evidence-20261120"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "evidence",
+          "runs-on": "ubuntu-latest",
+          "if": "github.repository == 'davidpovarsky/Maktabah' && github.repository_id == '1280062128' && github.event_name == 'push' && github.ref == 'refs/heads/codex/otzaria-native98-commentary-evidence-20261120'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-original-editor-stageb-native.yml",
+      "sha256": "4b23096007c715e673c2d31297a3984ad995e77dc95754f47fa6a10e282ac146",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-original-editor-stageb-20261123"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "original-editor-stageb",
+          "runs-on": "xcode-27",
+          "if": "github.repository == 'davidpovarsky/Maktabah' && github.event_name == 'push' && github.ref == 'refs/heads/codex/otzaria-original-editor-stageb-20261123'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-reader-groups-full-v32.yml",
+      "sha256": "5a2725cdd632a182669719cd0410a8d120a4fd9168882a73041e5a7d8312723c",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-reader-groups-full-v32-20261123"
+          ],
+          "paths": [
+            "Source/**",
+            "Maktabah-iOSUITests/**",
+            "Scripts/CI/reader-groups100-focused-native*",
+            "Scripts/CI/library-morph-focused-native*",
+            "Scripts/CI/native-cohort-artifacts.py",
+            "Scripts/CI/reader-full-v32-ui-observation*",
+            "docs/hq-integration/reader-full-v32-ui-observation-20261123/FullV32ObservationCatalog.swift",
+            "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+            ".github/workflows/otzaria-reader-groups-full-v32.yml"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "focused-native",
+          "runs-on": "xcode-27"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-release96-capture-evidence.yml",
+      "sha256": "c8a8746e37de38250ae365e4445a0ad9c02b589aa3e3cb5824f4af060c420179",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-release96-capture-evidence-20261120"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "evidence",
+          "runs-on": "ubuntu-latest",
+          "if": "github.repository == 'davidpovarsky/Maktabah' && github.repository_id == '1280062128' && github.event_name == 'push' && github.ref == 'refs/heads/codex/otzaria-release96-capture-evidence-20261120'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-search-artifacts.yml",
+      "sha256": "1892385d84e82f3742ce0b0690254fa1832736cccc14981ef906953e95ee3acd",
+      "events": {
+        "workflow_call": {
+          "inputs": {
+            "native_existing_v32": {
+              "description": "Run original full v32 app installation/query/relaunch only; never publish",
+              "required": "false",
+              "type": "boolean",
+              "default": "false"
+            },
+            "native_expected_sha": {
+              "description": "Exact reviewed workflow and application checkout for native v32 mode",
+              "required": "false",
+              "type": "string",
+              "default": ""
+            },
+            "publish_release": {
+              "description": "Publish verified package as a dedicated public data release",
+              "required": "true",
+              "type": "boolean"
+            },
+            "existing_release_tag": {
+              "description": "Verify an existing artifact release without rebuilding the corpus",
+              "required": "false",
+              "type": "string",
+              "default": ""
+            },
+            "repair_manifest_layout": {
+              "description": "Republish an existing package with corrected extracted-file metadata",
+              "required": "false",
+              "type": "boolean",
+              "default": "false"
+            }
+          }
+        },
+        "workflow_dispatch": {
+          "inputs": {
+            "native_existing_v32": {
+              "description": "Run original full v32 app installation/query/relaunch only; never publish",
+              "required": "false",
+              "type": "boolean",
+              "default": "false"
+            },
+            "native_expected_sha": {
+              "description": "Exact reviewed workflow and application checkout for native v32 mode",
+              "required": "false",
+              "type": "string",
+              "default": ""
+            },
+            "publish_release": {
+              "description": "Publish verified package as a dedicated public data release",
+              "required": "true",
+              "type": "boolean",
+              "default": "false"
+            },
+            "source_release_tag": {
+              "description": "Target Otzaria/SeforimLibrary release tag (e.g. v32-20261010190601, or latest)",
+              "required": "false",
+              "type": "string",
+              "default": "v32-20261010190601"
+            },
+            "existing_release_tag": {
+              "description": "Verify an existing artifact release without rebuilding the corpus",
+              "required": "false",
+              "type": "string",
+              "default": ""
+            },
+            "repair_manifest_layout": {
+              "description": "Republish an existing package with corrected extracted-file metadata",
+              "required": "false",
+              "type": "boolean",
+              "default": "false"
+            }
+          }
+        }
+      },
+      "jobs": [
+        {
+          "id": "lexical-artifact",
+          "runs-on": "macos-26",
+          "if": "${{ !inputs.native_existing_v32 }}"
+        },
+        {
+          "id": "native-existing-v32",
+          "runs-on": "xcode-27",
+          "if": "${{ inputs.native_existing_v32 }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-search-gates.yml",
+      "sha256": "b518b98ae6123a05e0b99fe886cce5754d4b808921d109655b93d9ee926ecb84",
+      "events": {
+        "workflow_dispatch": {
+          "inputs": {
+            "build_search_artifacts": {
+              "description": "Run the full-corpus prebuilt search artifact workflow",
+              "required": "true",
+              "type": "boolean",
+              "default": "false"
+            },
+            "publish_release": {
+              "description": "Publish the verified artifact as a public data release",
+              "required": "true",
+              "type": "boolean",
+              "default": "true"
+            },
+            "verify_release_tag": {
+              "description": "Verify an existing prebuilt release without rebuilding the corpus",
+              "required": "false",
+              "type": "string",
+              "default": ""
+            },
+            "repair_manifest_layout": {
+              "description": "Republish an existing package with corrected extracted-file metadata",
+              "required": "false",
+              "type": "boolean",
+              "default": "false"
+            }
+          }
+        },
+        "push": {
+          "branches": [
+            "codex/otzaria-search-upgrade-clean"
+          ],
+          "paths": [
+            "Source/Otzaria/**",
+            "Source/iOS/MaktabahApp.swift",
+            "Source/iOS/Managers/BootstrapManager.swift",
+            "Source/iOS/Views/Bootstrap/BootstrapView.swift",
+            "Source/iOS/Views/iPadLayout.swift",
+            "Source/View/CoreDownloadProgressView.swift",
+            "Source/Core/Database/ZstdShim.swift",
+            "Maktabah.xcodeproj/project.pbxproj",
+            "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+            "Vendor/OtzariaSearchEngine/**",
+            "Vendor/OtzariaBootstrapTests/**",
+            "Vendor/ZayitSearchPort/**",
+            "Scripts/CI/**",
+            "Scripts/run-otzaria-corpus-acceptance.sh",
+            "Scripts/run-otzaria-native-bootstrap-acceptance.sh",
+            ".github/workflows/otzaria-search-gates.yml",
+            ".github/workflows/ios-build.yml"
+          ]
+        },
+        "pull_request": {
+          "paths": [
+            "Source/Otzaria/**",
+            "Source/iOS/MaktabahApp.swift",
+            "Source/iOS/Managers/BootstrapManager.swift",
+            "Source/iOS/Views/Bootstrap/BootstrapView.swift",
+            "Source/iOS/Views/iPadLayout.swift",
+            "Source/View/CoreDownloadProgressView.swift",
+            "Source/Core/Database/ZstdShim.swift",
+            "Maktabah.xcodeproj/project.pbxproj",
+            "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+            "Vendor/OtzariaSearchEngine/**",
+            "Vendor/OtzariaBootstrapTests/**",
+            "Vendor/ZayitSearchPort/**",
+            "Scripts/CI/**",
+            "Scripts/run-otzaria-corpus-acceptance.sh",
+            "Scripts/run-otzaria-native-bootstrap-acceptance.sh",
+            ".github/workflows/otzaria-search-gates.yml",
+            ".github/workflows/ios-build.yml"
+          ]
+        },
+        "schedule": [
+          {
+            "cron": "17 4 * * 1"
+          }
+        ]
+      },
+      "jobs": [
+        {
+          "id": "lexical-artifact",
+          "if": "${{ github.event_name == 'workflow_dispatch' && inputs.build_search_artifacts && inputs.verify_release_tag != 'miniTest10' }}",
+          "uses": "./.github/workflows/otzaria-search-artifacts.yml"
+        },
+        {
+          "id": "mini-profile",
+          "if": "${{ github.event_name == 'workflow_dispatch' && inputs.build_search_artifacts && inputs.verify_release_tag == 'miniTest10' }}",
+          "uses": "./.github/workflows/mini-test10-data-profile.yml"
+        },
+        {
+          "id": "adapter-linux",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ],
+          "if": "${{ !(github.event_name == 'workflow_dispatch' && inputs.build_search_artifacts) }}"
+        },
+        {
+          "id": "bootstrap-tests-macos",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ],
+          "if": "${{ !(github.event_name == 'workflow_dispatch' && inputs.build_search_artifacts) }}"
+        },
+        {
+          "id": "otzaria-framework-macos",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ],
+          "if": "${{ !(github.event_name == 'workflow_dispatch' && inputs.build_search_artifacts) }}"
+        },
+        {
+          "id": "zayit-framework-macos",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ],
+          "if": "${{ !(github.event_name == 'workflow_dispatch' && inputs.build_search_artifacts) }}"
+        },
+        {
+          "id": "app-link-macos",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ],
+          "if": "${{ !(github.event_name == 'workflow_dispatch' && inputs.build_search_artifacts) }}"
+        },
+        {
+          "id": "cache-summary",
+          "runs-on": "ubuntu-latest",
+          "if": "${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.build_search_artifacts) }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/otzaria-ui-sdk-intermediate.yml",
+      "sha256": "e67d8e97c13b3073fa4600d9826fdbcb43654187ed3195a208a52606a293a4ff",
+      "events": {
+        "push": {
+          "branches": [
+            "codex/otzaria-ui-sdk-intermediate-20261120"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "ui-sdk-check-only",
+          "runs-on": "xcode-27",
+          "if": "${{ github.event_name == 'push' && github.repository == 'davidpovarsky/Maktabah' && github.ref == 'refs/heads/codex/otzaria-ui-sdk-intermediate-20261120' }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/pr-build.yml",
+      "sha256": "30fd9692b51536cbe81937d6494ee8eb245062645f97c5b258a54ff0c886c07a",
+      "events": {
+        "pull_request": {
+          "branches": [
+            "main"
+          ],
+          "types": [
+            "opened",
+            "synchronize",
+            "reopened"
+          ]
+        },
+        "workflow_dispatch": ""
+      },
+      "jobs": [
+        {
+          "id": "changes",
+          "runs-on": "ubuntu-latest"
+        },
+        {
+          "id": "build",
+          "runs-on": "macos-latest",
+          "if": "github.event_name == 'workflow_dispatch' || needs.changes.outputs.code == 'true'"
+        },
+        {
+          "id": "build-gate",
+          "runs-on": "ubuntu-latest",
+          "if": "always()"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/pr-review.yml",
+      "sha256": "a3c278e19f131c53ab5c269e95a6f485cd5190c3dd51c34ac9613aad90683e23",
+      "events": {
+        "pull_request": {
+          "types": [
+            "opened",
+            "synchronize",
+            "reopened",
+            "ready_for_review"
+          ],
+          "paths": [
+            "Source/**",
+            "Maktabah.xcodeproj/**",
+            "ci_scripts/**",
+            ".github/**",
+            "docs/**",
+            "mkdocs.yml",
+            "Package.swift"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "review",
+          "runs-on": "ubuntu-latest"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "43ba6f396bb6e637785fb01089ca2305a951ac5a3a0dc7e894969e73d61d40a4",
+      "events": {
+        "push": {
+          "tags": [
+            "v*",
+            "V*"
+          ]
+        },
+        "workflow_dispatch": {
+          "inputs": {
+            "tag": {
+              "description": "Tag to release (leave blank for test build)",
+              "required": "false",
+              "type": "string"
+            },
+            "test_build_only": {
+              "description": "Test build only (skip Release and Pages deployment)",
+              "required": "false",
+              "type": "boolean",
+              "default": "false"
+            },
+            "skip_deployment": {
+              "description": "Skip deploying appcast to GitHub Pages",
+              "required": "false",
+              "type": "boolean",
+              "default": "false"
+            }
+          }
+        }
+      },
+      "jobs": [
+        {
+          "id": "build",
+          "runs-on": "macos-26"
+        },
+        {
+          "id": "deploy",
+          "runs-on": "ubuntu-latest",
+          "if": "success() && needs.build.outputs.is_test != 'true'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/sefaria-embedded-validation.yml",
+      "sha256": "5cc3dd733e0cfbd019e96a3285fdec779d0aa7a6d58f75e3d03ff1990dac0a3e",
+      "events": {
+        "push": {
+          "branches": [
+            "experiment/sefaria-mobile-original-embedded-*"
+          ]
+        },
+        "workflow_dispatch": {
+          "inputs": {
+            "run_simulator_tests": {
+              "description": "Run full iPad Simulator tests",
+              "required": "true",
+              "type": "boolean",
+              "default": "true"
+            },
+            "runner_route": {
+              "description": "Runner routing only; original source, SDK, native, signing and release gates remain required",
+              "required": "false",
+              "type": "choice",
+              "default": "standard",
+              "options": [
+                "standard",
+                "system-integration",
+                "final-completion",
+                "study-release"
+              ]
+            },
+            "validation_runner": {
+              "description": "Xcode 27 acceptance, or macOS 26 SDK diagnostics (cannot satisfy iPadOS 27 gate)",
+              "required": "true",
+              "type": "choice",
+              "default": "xcode-27",
+              "options": [
+                "xcode-27",
+                "macos-26"
+              ]
+            },
+            "source_ref": {
+              "description": "Optional immutable baseline SHA for original-app visual comparison; empty builds this commit",
+              "required": "false",
+              "type": "string",
+              "default": ""
+            },
+            "run_production_release": {
+              "description": "After the Debug UI matrix, validate a Release binary over the full native production corpus",
+              "required": "true",
+              "type": "boolean",
+              "default": "false"
+            },
+            "ui_sdk_check_only": {
+              "description": "Only check XCTest SDK compilation and portable workspace contracts; no app/runtime acceptance",
+              "required": "true",
+              "type": "boolean",
+              "default": "false"
+            },
+            "books_updates_check_only": {
+              "description": "Only run disposable Books Updates safety fixtures and Apple SDK typecheck; no app/device acceptance",
+              "required": "false",
+              "type": "boolean",
+              "default": "false"
+            },
+            "hq_stage2_focused": {
+              "description": "One unsigned integrated iOS app build with immutable prebuilt inputs; no runtime or data",
+              "required": "true",
+              "type": "boolean",
+              "default": "false"
+            },
+            "hq_stage2_expected_sha": {
+              "description": "Exact 40-character isolated commit required for focused app or R27 runtime mode",
+              "required": "false",
+              "type": "string",
+              "default": ""
+            },
+            "runtime27_mode": {
+              "description": "Manual R27 probe, Native/Release, or complete Apple Foundation TOC transport55 only; no distribution",
+              "required": "true",
+              "type": "choice",
+              "default": "off",
+              "options": [
+                "off",
+                "probe",
+                "ui",
+                "release",
+                "toc-transport"
+              ]
+            },
+            "study_source_asset": {
+              "description": "Required for release: JSON descriptor of sealed genuine three-provider draft-release asset (repository, release_id, asset_id, bytes, sha256)",
+              "required": "false",
+              "type": "string",
+              "default": ""
+            },
+            "ui_diagnostic_cases": {
+              "description": "Optional exact Suite/testMethod diagnostics (phone suite on iPhone, others on 11-inch); never satisfies the full matrix or Release gate",
+              "required": "false",
+              "type": "string",
+              "default": ""
+            }
+          }
+        }
+      },
+      "jobs": [
+        {
+          "id": "books-updates-check-only",
+          "runs-on": "${{ inputs.validation_runner || 'xcode-27' }}",
+          "if": "${{ inputs.books_updates_check_only }}"
+        },
+        {
+          "id": "runtime27",
+          "runs-on": "${{ fromJSON(inputs.runner_route == 'study-release' && inputs.runtime27_mode == 'release' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-study-release-20261130\"]' || inputs.runner_route == 'system-integration' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-system-integration-20261130\"]' || inputs.runner_route == 'final-completion' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-release-completion-20261130\"]' || '\"xcode-27\"') }}",
+          "if": "${{ !inputs.books_updates_check_only && (inputs.runtime27_mode == 'probe' || inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release' || inputs.runtime27_mode == 'toc-transport') }}"
+        },
+        {
+          "id": "study-layout-native",
+          "runs-on": "${{ fromJSON(inputs.runner_route == 'study-release' && inputs.runtime27_mode == 'release' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-study-release-20261130\"]' || '\"xcode-27\"') }}",
+          "if": "${{ inputs.runtime27_mode == 'release' && needs.runtime27.result == 'success' }}"
+        },
+        {
+          "id": "runtime27-release-native",
+          "runs-on": "${{ fromJSON(inputs.runner_route == 'study-release' && inputs.runtime27_mode == 'release' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-study-release-20261130\"]' || inputs.runner_route == 'system-integration' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-system-integration-20261130\"]' || inputs.runner_route == 'final-completion' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-release-completion-20261130\"]' || '\"xcode-27\"') }}",
+          "if": "${{ inputs.runtime27_mode == 'release' && needs.runtime27.result == 'success' }}"
+        },
+        {
+          "id": "runtime27-release-production",
+          "runs-on": "${{ fromJSON(inputs.runner_route == 'study-release' && inputs.runtime27_mode == 'release' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-study-release-20261130\"]' || inputs.runner_route == 'system-integration' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-system-integration-20261130\"]' || inputs.runner_route == 'final-completion' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-release-completion-20261130\"]' || '\"xcode-27\"') }}",
+          "if": "${{ inputs.runtime27_mode == 'release' && needs.runtime27.result == 'success' && needs.runtime27-release-native.result == 'success' }}"
+        },
+        {
+          "id": "hq-stage2-focused",
+          "runs-on": "${{ inputs.validation_runner || 'xcode-27' }}",
+          "if": "${{ !inputs.books_updates_check_only && inputs.hq_stage2_focused && inputs.runtime27_mode != 'probe' && inputs.runtime27_mode != 'ui' && inputs.runtime27_mode != 'release' && inputs.runtime27_mode != 'toc-transport' }}"
+        },
+        {
+          "id": "ui-sdk-check-only",
+          "runs-on": "${{ inputs.validation_runner || 'xcode-27' }}",
+          "if": "${{ !inputs.books_updates_check_only && inputs.ui_sdk_check_only && !inputs.hq_stage2_focused && inputs.runtime27_mode != 'probe' && inputs.runtime27_mode != 'ui' && inputs.runtime27_mode != 'release' && inputs.runtime27_mode != 'toc-transport' }}"
+        },
+        {
+          "id": "validate-sefaria-embedded",
+          "runs-on": "${{ inputs.validation_runner || 'xcode-27' }}",
+          "if": "${{ !inputs.books_updates_check_only && !inputs.ui_sdk_check_only && !inputs.hq_stage2_focused && inputs.runtime27_mode != 'probe' && inputs.runtime27_mode != 'ui' && inputs.runtime27_mode != 'release' && inputs.runtime27_mode != 'toc-transport' }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/upstream-boundary-guard.yml",
+      "sha256": "717080cb78f128094de92b29ce69bbd5fcb3b3c4baf812e1f63140bbd2bfdb43",
+      "events": {
+        "pull_request": {
+          "branches": [
+            "main",
+            "dev",
+            "sync/**"
+          ]
+        },
+        "push": {
+          "branches": [
+            "main",
+            "dev",
+            "sync/**"
+          ]
+        },
+        "workflow_dispatch": {
+          "inputs": {
+            "base_ref": {
+              "description": "Approved baseline commit SHA",
+              "required": "false",
+              "default": "c8defbf812d34dd22ea1b7b63b1a356c0e96fa8f"
+            }
+          }
+        }
+      },
+      "jobs": [
+        {
+          "id": "verify-boundary",
+          "runs-on": "ubuntu-latest"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/upstream-resolved-fast-validation-2026-09-04.yml",
+      "sha256": "c345a228e395a020fb2ed43c313cb16cfbc321088d9e1cce06cf9493a4b3612b",
+      "events": {
+        "workflow_dispatch": "",
+        "push": {
+          "branches": [
+            "codex/upstream-main-sync-2026-09-04-resolved"
+          ],
+          "paths": [
+            ".github/workflows/upstream-resolved-fast-validation-2026-09-04.yml",
+            "Maktabah.xcodeproj/**",
+            "Source/**"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "validate-merged-code",
+          "runs-on": "macos-26"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/upstream-resolved-validation-2026-09-04.yml",
+      "sha256": "152daa90e94ab32b377287fbf2037ff5b8da514ff80284dbf7451c6ebccd0f97",
+      "events": {
+        "workflow_dispatch": "",
+        "push": {
+          "branches": [
+            "codex/upstream-main-sync-2026-09-04-resolved"
+          ],
+          "paths": [
+            ".github/workflows/upstream-resolved-validation-2026-09-04.yml",
+            "Maktabah.xcodeproj/**",
+            "Source/**",
+            "Vendor/**",
+            "Scripts/**"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "full-validation",
+          "runs-on": "macos-26"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/zayit-demo-data.yml",
+      "sha256": "0a242a0463a9a99d410546d63980dced9309d42b8dd9d20f4b668837d0a1ba70",
+      "events": {
+        "workflow_dispatch": ""
+      },
+      "jobs": [
+        {
+          "id": "build-demo-data",
+          "runs-on": "ubuntu-latest"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/zayit-production-data.yml",
+      "sha256": "c91c60409b09c302589bc9baf97374501aacf99475479ed9e7962678440def25",
+      "events": {
+        "workflow_dispatch": {
+          "inputs": {
+            "source_commit": {
+              "description": "Exact Maktabah commit containing the builder/schema",
+              "required": "true",
+              "type": "string"
+            },
+            "database_tag": {
+              "description": "Target Otzaria/SeforimLibrary release tag (e.g. v32-20261010190601, or latest)",
+              "required": "false",
+              "type": "string",
+              "default": "v32-20261010190601"
+            },
+            "publish_release": {
+              "description": "Publish the verified package as GitHub Release assets",
+              "required": "true",
+              "type": "boolean",
+              "default": "false"
+            }
+          }
+        },
+        "push": {
+          "branches": [
+            "codex/search-data-unification-parity"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "build-and-publish",
+          "runs-on": "${{ vars.ZAYIT_PRODUCTION_RUNNER || 'ubuntu-latest' }}",
+          "if": "${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[zayit-production]') }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/zayit-search-gates.yml",
+      "sha256": "e6aaf1178cdc490d6093aa6d852414e4272286233233d00b5ba8418592567f5c",
+      "events": {
+        "workflow_dispatch": "",
+        "pull_request": {
+          "paths": [
+            "Vendor/ZayitSearchPort/**",
+            ".github/workflows/zayit-search-gates.yml"
+          ]
+        },
+        "push": {
+          "paths": [
+            "Vendor/ZayitSearchPort/**",
+            ".github/workflows/zayit-search-gates.yml"
+          ]
+        }
+      },
+      "jobs": [
+        {
+          "id": "rust",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        },
+        {
+          "id": "xcframework",
+          "runs-on": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Read-only source event/runner inventory; no workflow activation or changes"
+}

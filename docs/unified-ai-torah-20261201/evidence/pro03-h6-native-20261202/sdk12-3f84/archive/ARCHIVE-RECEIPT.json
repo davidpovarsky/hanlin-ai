@@ -1,0 +1,36 @@
+{
+  "status": "VERIFIED_OFFLOAD_AND_RESTORE_OK",
+  "at": "2026-12-02T06:31:40.300027+00:00",
+  "sourceSHA": "3f84bb30383b1882b890b1a10031a68527a73c1c",
+  "scope": "SDK12 regression at3f84: original build/discovery exit0 and exact12methods18cases runtimePASS; original post-run collector parser error retained with additive verified audit. No other component or app acceptance.",
+  "bytes": 234406,
+  "sha256": "754db2c4131028eef60e897bf1e77a41c643682721078c33a37ea017631102b3",
+  "encryptedRemote": "dev_archive_crypt:evidence/hanlin-unified-program/3f84bb30383b1882b890b1a10031a68527a73c1c/h6-sdk12-regression/h6-sdk12-native-3f84bb30383b.tar.gz",
+  "offloadReceipt": {
+    "schema": 1,
+    "at": "2026-12-02T06:31:36.162417+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/archive-terminal-sdk12-3f84bb30383b/h6-sdk12-native-3f84bb30383b.tar.gz",
+    "remote": "dev_archive_crypt:evidence/hanlin-unified-program/3f84bb30383b1882b890b1a10031a68527a73c1c/h6-sdk12-regression/h6-sdk12-native-3f84bb30383b.tar.gz",
+    "bytes": 234406,
+    "sha256": "754db2c4131028eef60e897bf1e77a41c643682721078c33a37ea017631102b3",
+    "local_deleted": false
+  },
+  "restoreReceipt": {
+    "schema": 1,
+    "at": "2026-12-02T06:31:40.267175+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_RESTORE_OK",
+    "remote": "dev_archive_crypt:evidence/hanlin-unified-program/3f84bb30383b1882b890b1a10031a68527a73c1c/h6-sdk12-regression/h6-sdk12-native-3f84bb30383b.tar.gz",
+    "destination": "/Users/m1/builds/hanlin-h6-sdk-repair-3f84bb30383b/archive-terminal-sdk12-3f84bb30383b/restore-verification/h6-sdk12-native-3f84bb30383b.tar.gz",
+    "bytes": 234406,
+    "sha256": "754db2c4131028eef60e897bf1e77a41c643682721078c33a37ea017631102b3"
+  },
+  "verifiedPayloadMembers": 25,
+  "verifiedArchiveMembers": 26,
+  "archiveHelperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "localDeleted": false,
+  "cleanupRequired": false,
+  "retention": "Retain immutable3f84 source, compatible owned native cache, original zero-native admission refusal and collector error, actual rawPASS and source/pin/native platform proof. Other component/app gates remain separate. No cleanup or foreign-owner paths."
+}

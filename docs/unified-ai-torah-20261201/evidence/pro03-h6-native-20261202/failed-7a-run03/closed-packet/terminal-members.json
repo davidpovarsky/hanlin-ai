@@ -1,0 +1,177 @@
+{
+  "sourceSHA": "7a3fe96d773d51a5d6339699599942cc658f27e0",
+  "kind": "Failed native component gate terminal evidence",
+  "createdAt": "2026-12-02T05:56:55.254490+00:00",
+  "files": [
+    {
+      "path": "evidence/STAGE-AND-ADMISSION.json",
+      "bytes": 3102,
+      "sha256": "8cc663935590b8ea11a84cfaa942018f166af721f97fb03fb560db9d70f72724"
+    },
+    {
+      "path": "evidence/clone-owned-swiftpm.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/filter-portability-proof.json",
+      "bytes": 5919,
+      "sha256": "3680cb5fddc2bd67874da35ce0a45f5f9c18a8e1d72163105d58e7988db2db01"
+    },
+    {
+      "path": "evidence/run01/HanlinAgentSDK-discovery.log",
+      "bytes": 746438,
+      "sha256": "ae4f065aad3bc341f531931d1ff375b766001f2844992581bbc3b6765e0cb6bf"
+    },
+    {
+      "path": "evidence/run01/HanlinAgentSDK-selection.json",
+      "bytes": 26012,
+      "sha256": "54e58756dbe3b762faa30a43bd318825e0fbc451a6f69123b388c62a849d0221"
+    },
+    {
+      "path": "evidence/run01/HanlinAgentSDK-tests-swift-testing.xml",
+      "bytes": 465,
+      "sha256": "2f80e6f19f1ca798eb77578ac512e5b66ec081030f9bcd0cf3f32d47527b7630"
+    },
+    {
+      "path": "evidence/run01/HanlinAgentSDK-tests.log",
+      "bytes": 127,
+      "sha256": "924d86df6c0634b88b5afca61fb2b35954cb7bc864768bbf93c3ce45a59aebf6"
+    },
+    {
+      "path": "evidence/run01/failure.log",
+      "bytes": 283,
+      "sha256": "c051b5ae523d07e8244a0cae14711bbcb90bd2b1e44b7202b08f1a56b7582dcd"
+    },
+    {
+      "path": "evidence/run01/result.json",
+      "bytes": 9663,
+      "sha256": "b0cf2e28b4dbee45643ba6ec739596a86674f231f0450effe554af276a509b31"
+    },
+    {
+      "path": "evidence/run01-launch.json",
+      "bytes": 293,
+      "sha256": "05642544a622df2c5e80214d9b95ccd6f031d342d515bd72e04db609891192fc"
+    },
+    {
+      "path": "evidence/run01-runner.log",
+      "bytes": 191,
+      "sha256": "0b0c0b85a2b3f7dae2f7755cb7cae5062d943e7bfbf2276d7737ebd5afe8b012"
+    },
+    {
+      "path": "evidence/run02/failure.log",
+      "bytes": 517,
+      "sha256": "d122fa3e788b6b430dfba7f78237074a2c11cd6deec9d8616f6fd2ec6b8a0f19"
+    },
+    {
+      "path": "evidence/run02/result.json",
+      "bytes": 2000,
+      "sha256": "86e1350816195449df58a643ff75fa3ee8259436e2cbcbc220a69c4e7f79bcf0"
+    },
+    {
+      "path": "evidence/run02-launch.json",
+      "bytes": 343,
+      "sha256": "df22195400027bf4a8a53147d7b3dda996b0accf74b1b7abb76b8f708ad68655"
+    },
+    {
+      "path": "evidence/run02-runner.log",
+      "bytes": 225,
+      "sha256": "4ba6a683597fa0e786ed9dd3577b2d3ee3054a06feb645e203ca1630cfdf22b9"
+    },
+    {
+      "path": "evidence/run03/HanlinAgentSDK-selection.json",
+      "bytes": 25657,
+      "sha256": "2a8ff296d351f7ffd13ade180c8b7fbc1a2b2f5393ec40cdd5257f57febd2910"
+    },
+    {
+      "path": "evidence/run03/HanlinAgentSDK-tests.log",
+      "bytes": 13660,
+      "sha256": "c64d0692cf57e8094a7c0b6eb7534b19cb99fba96ed0841cc1d1149aa605978e"
+    },
+    {
+      "path": "evidence/run03/TERMINAL-OBSERVATION.json",
+      "bytes": 17173,
+      "sha256": "48054716ec10cb967e91d3760dac018d3cf9a6570e8869bbc1513a5dbf3abc5c"
+    },
+    {
+      "path": "evidence/run03/failing-method-context.txt",
+      "bytes": 2412,
+      "sha256": "e0b5444913f0c40f9aefc4a70f57430ff6d828070e6d495be521e88a8d13e154"
+    },
+    {
+      "path": "evidence/run03/failure.log",
+      "bytes": 646,
+      "sha256": "d27f51cc1444e1967e59c0d8646067d0cecfb2d8c29d938ffa67fe9896db19ba"
+    },
+    {
+      "path": "evidence/run03/in-progress-diagnostic.json",
+      "bytes": 1648,
+      "sha256": "3dbd76d3f1d5859da8845e9d56db6106103d98d9c476bd9ac5cbf8f3cdc32c76"
+    },
+    {
+      "path": "evidence/run03/owned-helper-deadline-supervision.json",
+      "bytes": 722,
+      "sha256": "7d6459444c0dbacbf08f2cfff7a3d39e54539e4caf8b7fd9ade40760a76126dd"
+    },
+    {
+      "path": "evidence/run03/result.json",
+      "bytes": 8790,
+      "sha256": "255879c36dec1f731963b3ff3de6ac460a5be8665fa72a127bcc501b37fd14ef"
+    },
+    {
+      "path": "evidence/run03/stack-20261202T054827Z.json",
+      "bytes": 1157,
+      "sha256": "49ad288cc75f912351781fa84fee02735b37ce1be026361c8529310c47509e71"
+    },
+    {
+      "path": "evidence/run03/stack-20261202T054827Z.txt",
+      "bytes": 164700,
+      "sha256": "d99b7a4b782714e0b961b81151d1912cd7a6b14fdd7acceeef5195d1b88bb3eb"
+    },
+    {
+      "path": "evidence/run03-launch.json",
+      "bytes": 302,
+      "sha256": "1c86c12dfa0b3d5582762cca1cfc7242a2e9f61fe96c6f1ac38debb2dc5f7833"
+    },
+    {
+      "path": "evidence/run03-runner.log",
+      "bytes": 186,
+      "sha256": "6088f293010bf4fdd47245923caa05188c95ad3945dc359da22814387e754705"
+    },
+    {
+      "path": "h6-components-run01.py",
+      "bytes": 10436,
+      "sha256": "eb968bd49b9eb35f9689c76ceb929927e2abe375c35e86f780a3238d0cf9cf29"
+    },
+    {
+      "path": "h6-components-run02.py",
+      "bytes": 11363,
+      "sha256": "ef6b19c6b558c088de746548e4b7b28146d1f611e73611aba73f43f228c65e15"
+    },
+    {
+      "path": "h6-components-run03.py",
+      "bytes": 11390,
+      "sha256": "de976ef18979f399ff69920fe46d85ce10537821a831c08354f21c2ebdfd378b"
+    },
+    {
+      "path": "source-inputs.json",
+      "bytes": 292627,
+      "sha256": "6169dea807d0873b83e500a28b0155391d7f36553f0eddcb69048ddb5dd196d2"
+    },
+    {
+      "path": "original-impact-scope.json",
+      "bytes": 159100,
+      "sha256": "ad9042d87bc010ef72a722f64143c6311fb2245c6861cb3fb12870d83f93f536"
+    },
+    {
+      "path": "original-impact-README.md",
+      "bytes": 6358,
+      "sha256": "1a8bb86ecc5e11c1e24c9272cae856281eda8e52c914021c186f9d149524ebbf"
+    },
+    {
+      "path": "OWNER.json",
+      "bytes": 289,
+      "sha256": "9a149bf7b345aff20b8ff9f69a250c4db498dc9072747bdd1d260c804bd7bdd5"
+    }
+  ]
+}

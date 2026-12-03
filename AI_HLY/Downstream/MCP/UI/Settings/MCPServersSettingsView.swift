@@ -19,32 +19,48 @@ struct MCPServersSettingsView: View {
                     Label(MCPL10n.string("Add MCP Server"), systemImage: "plus.circle")
                 }
                 .accessibilityIdentifier("hanlin-mcp-add-server-link")
+                NavigationLink {
+                    MCPRemoteServerSettingsView()
+                } label: {
+                    Label(MCPL10n.string("Add Remote MCP Server"), systemImage: "network")
+                }
+                .accessibilityIdentifier("hanlin-mcp-add-remote-server-link")
             }
-            Section(MCPL10n.string("Installed servers")) {
+            Section(MCPL10n.string("Servers")) {
                 if provider.servers.isEmpty {
                     ContentUnavailableView(
-                        MCPL10n.string("No MCP servers installed"),
+                        MCPL10n.string("No MCP servers configured"),
                         systemImage: "server.rack",
-                        description: Text(MCPL10n.string("Install a trusted JavaScript MCP package to begin."))
+                        description: Text(MCPL10n.string("Add a trusted HTTPS MCP service or install a JavaScript MCP package."))
                     )
                     .accessibilityIdentifier("hanlin-mcp-empty-state")
                 }
                 ForEach(provider.servers) { server in
                     NavigationLink {
-                        MCPServerDetailView(server: server)
+                        if server.remoteConfiguration != nil {
+                            MCPRemoteServerSettingsView(server: server)
+                        } else {
+                            MCPServerDetailView(server: server)
+                        }
                     } label: {
                         HStack {
-                            Image(systemName: "server.rack")
+                            Image(systemName: server.remoteConfiguration == nil ? "server.rack" : "network")
                             VStack(alignment: .leading) {
                                 Text(server.displayName)
+                                if let remote = server.remoteConfiguration {
+                                    Text(remote.endpoint.absoluteString)
+                                        .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                                } else {
                                 Text("\(server.packageName) @ \(server.resolvedVersion)", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption).foregroundStyle(.secondary)
+                                }
                                 Text(statusText(for: server))
                                     .font(HanlinTypography.caption2)
                                     .foregroundStyle(.secondary)
                             }
                             Spacer()
                             VStack(alignment: .trailing) {
-                                Text(MCPL10n.string("Installed")).font(HanlinTypography.caption)
+                                Text(MCPL10n.string(server.remoteConfiguration == nil ? "Installed" : "Remote HTTPS"))
+                                    .font(HanlinTypography.caption)
                                 Text(server.isGloballyEnabled ? MCPL10n.string("Enabled in app") : MCPL10n.string("Disabled"))
                                     .font(HanlinTypography.caption2)
                                 Text(server.isEnabledForNewChats ? MCPL10n.string("Included by default in new chats") : MCPL10n.string("Not included by default"))

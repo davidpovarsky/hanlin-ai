@@ -24,7 +24,7 @@ final class MCPRequestCancellation: @unchecked Sendable {
     private var cancellationFinished = false
     private let deliverCancellation: @Sendable (MCPRequestCancellation, String) async -> Void
 
-    init(requestID: MCP.ID, client: MCP.Client, transport: EmbeddedNodeMCPTransport) {
+    init(requestID: MCP.ID, client: MCP.Client, transport: any MCPManagedTransport) {
         self.requestID = requestID
         // Install the complete delivery callback before the ticket can be armed
         // or cancelled. Delivery must survive the interrupted owner's TaskLocals.
@@ -49,20 +49,20 @@ final class MCPRequestCancellation: @unchecked Sendable {
         }
     }
 
-    fileprivate func observeRegistration() throws {
+    func observeRegistration() throws {
         try lock.withLock {
             guard !ownerFinished, phase == .awaitingRegistration else { throw CancellationError() }
             phase = .registeredUnsubmitted
         }
     }
 
-    fileprivate func checkBeforeSubmission() throws {
+    func checkBeforeSubmission() throws {
         try lock.withLock {
             guard !ownerFinished, reason == nil else { throw CancellationError() }
         }
     }
 
-    fileprivate func beginSubmission() throws {
+    func beginSubmission() throws {
         try lock.withLock {
             guard !ownerFinished, reason == nil, phase == .registeredUnsubmitted else {
                 throw CancellationError()
@@ -71,14 +71,14 @@ final class MCPRequestCancellation: @unchecked Sendable {
         }
     }
 
-    fileprivate func didFinishSend(submitted: Bool) {
+    func didFinishSend(submitted: Bool) {
         lock.withLock {
             sendFinished = true
             phase = submitted ? .submitted : .notSubmitted
         }
     }
 
-    fileprivate func finishOwner(contextCreated: Bool) {
+    func finishOwner(contextCreated: Bool) {
         lock.withLock {
             ownerFinished = true
             if !contextCreated {
@@ -88,7 +88,7 @@ final class MCPRequestCancellation: @unchecked Sendable {
         }
     }
 
-    fileprivate func preventUnsubmittedWork() {
+    func preventUnsubmittedWork() {
         lock.withLock {
             if phase == .awaitingRegistration || phase == .registeredUnsubmitted {
                 reason = reason ?? "The original MCP connection stopped."
@@ -100,14 +100,14 @@ final class MCPRequestCancellation: @unchecked Sendable {
         lock.withLock { cancellationFinished = true }
     }
 
-    fileprivate var canRetire: Bool {
+    var canRetire: Bool {
         lock.withLock {
             ownerFinished && sendFinished && (!cancellationScheduled || cancellationFinished)
         }
     }
 }
 
-actor EmbeddedNodeMCPTransport: MCP.Transport {
+actor EmbeddedNodeMCPTransport: MCPManagedTransport {
     enum TransportState: Sendable {
         case disconnected
         case connecting
@@ -190,7 +190,7 @@ actor EmbeddedNodeMCPTransport: MCP.Transport {
         retireManagedRequest(ticket)
     }
 
-    fileprivate func retireManagedRequest(_ ticket: MCPRequestCancellation) {
+    func retireManagedRequest(_ ticket: MCPRequestCancellation) {
         guard let entry = managedRequests[ticket.requestID],
               entry.ticket === ticket, ticket.canRetire else { return }
         managedRequests.removeValue(forKey: ticket.requestID)
