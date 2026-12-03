@@ -935,6 +935,15 @@
 			"isa" = "PBXBuildFile";
 			"productRef" = "AC1900000000000000000056";
 		};
+		81BC1CE15831DD2784762BA0 /* MiniAppsDeveloperWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58ED00DEA21D376B1AAC6FB8 /* MiniAppsDeveloperWorkspace.swift */; };
+		9930F2FFEF13CB28B2FD9C05 /* ApplePlaygroundSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07376682C8E7D1921BA0EB23 /* ApplePlaygroundSupport.swift */; };
+		7FF0D94F22B19ACC3FCCD0D8 /* HanlinAppleDeveloperPlaygroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D7686590E7F57F6C0EF8AD /* HanlinAppleDeveloperPlaygroundView.swift */; };
+		9CA1107AC01D45DF9EAA8967 /* ApplePlaygroundSavedSourcesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09A1DAD7AF74E481A07387A /* ApplePlaygroundSavedSourcesView.swift */; };
+		AE11C11CDB1AD14946838845 /* HanlinAppleCodePlaygroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F4CF5B3203FCAF90316F1E /* HanlinAppleCodePlaygroundView.swift */; };
+		7CE6026AA243DBDBF3BF7554 /* HanlinApplePlaygroundModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8D924D245A51EA0D286406B /* HanlinApplePlaygroundModel.swift */; };
+		A562B1376D8EB25362819C84 /* MiniAppsCodeEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E9A6025E72B7C698604C44D /* MiniAppsCodeEditor.swift */; };
+		AC0A2F9919DA6434DCC5DB8C /* RuntimeL10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76312E4EF6C8A8B5D918FD54 /* RuntimeL10n.swift */; };
+		B412A8A1988F278F82C25512 /* RuntimeLogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E9670E2CAAF97716798F828 /* RuntimeLogsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1829,6 +1838,60 @@
 			"includeInIndex" = "0";
 			"path" = "HanlinMiniAppsCameraCapture.appex";
 			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		58ED00DEA21D376B1AAC6FB8 /* MiniAppsDeveloperWorkspace.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		07376682C8E7D1921BA0EB23 /* ApplePlaygroundSupport.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLY/Downstream/RuntimeCore/UI/ApplePlaygroundSupport.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		71D7686590E7F57F6C0EF8AD /* HanlinAppleDeveloperPlaygroundView.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleDeveloperPlaygroundView.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		A09A1DAD7AF74E481A07387A /* ApplePlaygroundSavedSourcesView.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLY/Downstream/RuntimeCore/UI/ApplePlaygroundSavedSourcesView.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		E5F4CF5B3203FCAF90316F1E /* HanlinAppleCodePlaygroundView.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleCodePlaygroundView.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		F8D924D245A51EA0D286406B /* HanlinApplePlaygroundModel.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLY/Downstream/RuntimeCore/UI/HanlinApplePlaygroundModel.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		9E9A6025E72B7C698604C44D /* MiniAppsCodeEditor.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		76312E4EF6C8A8B5D918FD54 /* RuntimeL10n.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLY/Downstream/RuntimeCore/UI/RuntimeL10n.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		1E9670E2CAAF97716798F828 /* RuntimeLogsView.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLY/Downstream/RuntimeCore/UI/RuntimeLogsView.swift";
+			"sourceTree" = "SOURCE_ROOT";
 		};
 /* End PBXFileReference section */
 
@@ -4159,6 +4222,15 @@
 				"AC1CB6208C586041AF6D4ABF" ,
 				"AC1CF7732DE6B950FC597415" ,
 				"AC1C77737A671B2C338F1C07" ,
+				"81BC1CE15831DD2784762BA0" /* MiniAppsDeveloperWorkspace.swift in Sources */ ,
+				"9930F2FFEF13CB28B2FD9C05" /* ApplePlaygroundSupport.swift in Sources */ ,
+				"7FF0D94F22B19ACC3FCCD0D8" /* HanlinAppleDeveloperPlaygroundView.swift in Sources */ ,
+				"9CA1107AC01D45DF9EAA8967" /* ApplePlaygroundSavedSourcesView.swift in Sources */ ,
+				"AE11C11CDB1AD14946838845" /* HanlinAppleCodePlaygroundView.swift in Sources */ ,
+				"7CE6026AA243DBDBF3BF7554" /* HanlinApplePlaygroundModel.swift in Sources */ ,
+				"A562B1376D8EB25362819C84" /* MiniAppsCodeEditor.swift in Sources */ ,
+				"AC0A2F9919DA6434DCC5DB8C" /* RuntimeL10n.swift in Sources */ ,
+				"B412A8A1988F278F82C25512" /* RuntimeLogsView.swift in Sources */ ,
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
