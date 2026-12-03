@@ -820,7 +820,7 @@ struct ListView: View {
     /// 找到第一条包含 searchText 的消息，并返回 (带前后文高亮的片段, 消息ID)
     private func findMatchSnippet(messages: [ChatMessages], searchText: String) -> (AttributedString, UUID)? {
         for msg in messages.reversed() {
-            guard let msgText = msg.text, !msgText.isEmpty else { continue }
+            guard let msgText = HanlinConversationHistory.searchText(for: msg), !msgText.isEmpty else { continue }
             if let snippetString = Self.messageSearchSnippet(in: msgText, searchText: searchText) {
                 
                 var attributed = AttributedString(snippetString)

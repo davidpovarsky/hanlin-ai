@@ -14,6 +14,28 @@ import SwiftData
 /// occur once; date buckets use the user's calendar rather than 24-hour offsets.
 @MainActor
 enum HanlinConversationHistory {
+    static func searchText(for message: ChatMessages) -> String? {
+        guard let text = message.text, message.role == "search",
+              let parts = AgentActivityComposer.searchDisplayParts(text) else { return message.text }
+        return parts.query + "\n" + parts.material
+    }
+
+    static func preview(for record: ChatRecords) -> String {
+        let saved = record.infoDescription ?? ""
+        // Older previews flatten Markdown and truncate anywhere in the instructions.
+        // Consult the original row only for these candidates. A user may have
+        // pasted an identical prefix, which must remain their own text.
+        guard saved.hasPrefix("Search keywords: ") || saved.hasPrefix("搜索关键词：") else { return saved }
+        for row in (record.messages ?? []).sorted(by: { $0.timestamp > $1.timestamp }) {
+            guard let text = row.text, text.hasPrefix("Search keywords: ") || text.hasPrefix("搜索关键词：") else { continue }
+            let firstLine = String(text.prefix(while: { !$0.isNewline }))
+            guard saved.hasPrefix(firstLine) || firstLine.hasPrefix(saved) else { continue }
+            guard row.role == "search", let parts = AgentActivityComposer.searchDisplayParts(text) else { return saved }
+            return parts.query
+        }
+        return saved
+    }
+
     enum Period: String, CaseIterable {
         case pinned, today, yesterday, earlier
     }
@@ -111,7 +133,7 @@ struct ChatRowView: View {
                         .lineLimit(searchText.isEmpty ? 1 : 2)
                         .truncationMode(.tail)
                 } else {
-                    if let highlightedDescription = highlightedText(record.infoDescription ?? "", searchText: searchText) {
+                    if let highlightedDescription = highlightedText(HanlinConversationHistory.preview(for: record), searchText: searchText) {
                         Text(highlightedDescription)
                             .font(HanlinTypography.caption2)
                             .foregroundStyle(Color(uiColor: .secondaryLabel))
