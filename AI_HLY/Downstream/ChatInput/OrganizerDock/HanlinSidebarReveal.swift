@@ -110,7 +110,6 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
             .clipped()
             // Resolve physical offsets exactly once. The physical leading edge
             // above follows the language; product subtrees keep native RTL/LTR.
-            .environment(\.layoutDirection, .leftToRight)
             .gesture(HanlinSidebarPan(
                 configuration: .init(
                     isEnabled: scenePhase == .active,
@@ -129,6 +128,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                         isPresented: isPresented, translation: delta,
                         velocity: velocity, width: sidebarWidth, cancelled: cancelled))
                 }))
+            .environment(\.layoutDirection, .leftToRight)
             .animation(settlingAnimation, value: isPresented)
             .onChange(of: geometry.size.width) { _, _ in resetTranslation() }
             .onChange(of: contentDirection) { _, _ in resetTranslation() }
@@ -237,12 +237,15 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
 
     func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
         let direction = configuration.openingSign
-        let delta = (context.converter.localTranslation?.x ?? 0) * direction
+        // UIKit window vectors are physical in both languages. SwiftUI's
+        // local vectors may already have mirrored X in an RTL application.
+        // Apply the reveal direction exactly once, including admission below.
+        let delta = recognizer.translation(in: nil).x * direction
         switch recognizer.state {
         case .began, .changed:
             onChanged(delta)
         case .ended:
-            onEnded(delta, (context.converter.localVelocity?.x ?? 0) * direction, false)
+            onEnded(delta, recognizer.velocity(in: nil).x * direction, false)
         case .cancelled, .failed:
             onEnded(0, 0, true)
         default:
@@ -269,7 +272,8 @@ struct HanlinSidebarPan: UIGestureRecognizerRepresentable {
         }
 
         func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-            configuration.acceptsStart(at: startPoint, velocity: converter.localVelocity ?? .zero)
+            guard let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
+            return configuration.acceptsStart(at: startPoint, velocity: pan.velocity(in: nil))
         }
 
         func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
