@@ -78,9 +78,12 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         let suggestion = app.buttons["hanlin-capability-suggestion-" + calculatorReference].firstMatch
         XCTAssertTrue(suggestion.waitForExistence(timeout: 5),
                       "@ suggestions must follow the actual caret before an existing suffix")
+        XCTAssertTrue(suggestion.label.contains("מחשבון מהיר"), suggestion.label)
         suggestion.tap()
         expectValue(prefix + suffix, in: input)
         XCTAssertTrue(editChip(reference: calculatorReference).waitForExistence(timeout: 5))
+        let calculator = editChip(reference: calculatorReference)
+        XCTAssertTrue(calculator.label.contains("מחשבון מהיר"), calculator.label)
         // Do not tap the editor: UIKit must have retained focus and the requested
         // insertion point after replacing the selected token.
         input.typeText("כאן")
@@ -279,6 +282,11 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
 
     private func expectValue(_ value: String, in input: XCUIElement) {
         let expected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", value), object: input)
-        XCTAssertEqual(XCTWaiter.wait(for: [expected], timeout: 5), .completed)
+        // One accessibility snapshot on a busy iPad can take the full five
+        // seconds. Wait for exact equality and report invisible spacing on failure.
+        let result = XCTWaiter.wait(for: [expected], timeout: 15)
+        let actual = input.value as? String
+        XCTAssertEqual(result, .completed, "Expected UTF-16 \(Array(value.utf16)), observed \(Array((actual ?? "").utf16))")
+        XCTAssertEqual(actual, value)
     }
 }

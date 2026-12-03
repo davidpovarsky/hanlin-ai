@@ -12,7 +12,7 @@ struct QuickCalculateTool: NativeTool {
     var catalogEntry: NativeToolCatalogEntry {
         NativeToolCatalogEntry(
             name: name,
-            title: "Quick Calculator",
+            title: RuntimeL10n.string("Quick Calculator"),
             summary: "Evaluate basic arithmetic expressions with +, -, *, /, parentheses and percentages.",
             categories: ["math", "calculation", "utility"],
             keywords: ["calculate", "calculator", "math", "percent", "percentage", "arithmetic", "כמה", "אחוז", "חשבון"],
@@ -52,11 +52,11 @@ struct QuickCalculateTool: NativeTool {
 
             let block = NativeUIBlock(
                 type: .calculation,
-                title: "Calculation",
+                title: RuntimeL10n.string("Calculation"),
                 subtitle: expression,
                 body: formatted,
                 systemImage: "function",
-                actions: [NativeUIAction(type: .copyText, title: "Copy result", systemImage: "doc.on.doc", text: formatted)]
+                actions: [NativeUIAction(type: .copyText, title: RuntimeL10n.string("Copy result"), systemImage: "doc.on.doc", text: formatted)]
             )
 
             return NativeToolResult(
@@ -65,9 +65,15 @@ struct QuickCalculateTool: NativeTool {
                 uiBlocks: [block]
             )
         } catch {
+            let explanation: String
+            if let parseError = error as? NativeExpressionEvaluator.ParseError, case .divisionByZero = parseError {
+                explanation = RuntimeL10n.string("Cannot divide by zero.")
+            } else {
+                explanation = RuntimeL10n.string("Check the expression and try again.")
+            }
             return NativeToolResult(
                 modelText: "Calculation failed: \(error.localizedDescription)",
-                uiBlocks: [NativeUIBlock(type: .error, title: "Calculation failed", body: error.localizedDescription, systemImage: "exclamationmark.triangle")]
+                uiBlocks: [NativeUIBlock(type: .error, title: RuntimeL10n.string("Calculation failed"), body: explanation, systemImage: "exclamationmark.triangle")]
             )
         }
     }
