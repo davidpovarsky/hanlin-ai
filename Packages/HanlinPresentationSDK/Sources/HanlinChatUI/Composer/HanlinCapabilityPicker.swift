@@ -22,14 +22,14 @@ public struct HanlinCapabilityPicker: View {
     private var filtered: [HanlinComposerCapabilityDescriptor] {
         let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
         return capabilities.filter {
-            term.isEmpty || $0.title.localizedStandardContains(term)
+            term.isEmpty || $0.composerDisplayName.localizedStandardContains(term)
                 || $0.summary.localizedStandardContains(term)
                 || $0.reference.capabilityID.localizedStandardContains(term)
         }
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 4) {
             TextField(String(localized: "hanlin.composer.capabilities.search", bundle: HanlinLocalization.bundle),
                       text: $query)
                 .textFieldStyle(.roundedBorder)
@@ -58,9 +58,9 @@ public struct HanlinCapabilityPicker: View {
                                     if attachments.contains(where: {
                                         $0.reference.id == capability.id && $0.actionID == action.id
                                     }) {
-                                        Label(action.title, systemImage: "checkmark")
+                                        Label(action.composerDisplayName, systemImage: "checkmark")
                                     } else {
-                                        Text(action.title)
+                                        Text(action.composerDisplayName)
                                     }
                                 }
                                 .accessibilityIdentifier("hanlin-capability-action-\(capability.id)-\(action.id)")
@@ -80,19 +80,15 @@ public struct HanlinCapabilityPicker: View {
             Image(systemName: capability.systemImage)
                 .frame(width: 24)
                 .foregroundStyle(.tint)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(capability.title).font(.subheadline.weight(.semibold))
-                if !capability.summary.isEmpty {
-                    Text(capability.summary).font(.caption).foregroundStyle(.secondary).lineLimit(2)
-                }
-                Text(capability.reference.kind.composerTitle).font(.caption2).foregroundStyle(.secondary)
-            }
+            Text(capability.composerDisplayName)
+                .font(.subheadline.weight(.medium))
+                .lineLimit(2)
             Spacer(minLength: 4)
             Image(systemName: attachments.contains { $0.reference.id == capability.id }
                   ? "checkmark.circle.fill" : "plus.circle")
                 .foregroundStyle(.tint)
         }
-        .padding(.vertical, 8)
+        .frame(minHeight: 44)
         .contentShape(Rectangle())
     }
 }
