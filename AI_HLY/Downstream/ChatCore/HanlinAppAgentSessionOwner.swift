@@ -40,6 +40,7 @@ final class HanlinAppAgentSessionOwner {
     @ObservationIgnored private var startingGeneration: UUID?
     @ObservationIgnored private var revocationGeneration = UUID()
     @ObservationIgnored private var pendingInvalidation: Task<Void, Error>?
+    @ObservationIgnored private var lastRetiredSession: HanlinHostSession?
     @ObservationIgnored private var historyGeneration: UUID?
     @ObservationIgnored private var dataAccessBinding: DataAccessBinding?
     @ObservationIgnored private var inlineOrigins: [String: HanlinHostInteractionOrigin] = [:]
@@ -627,11 +628,16 @@ final class HanlinAppAgentSessionOwner {
             configurationID: configurationID, evidence: evidence, fixtureMessages: fixtureMessages,
             presentationReference: prepared.presentationReference,
             receiveEvent: { [self] event in try receive(event, uiRunID: request.uiRunID) },
-            finish: { [self] in
-                // Retain the original provider admission, including for a tool-free run.
+            finishAndDrain: { [self] in
+                // Retain the exact provider through cleanup, including after an earlier Stop.
                 defer { retainingProvider() }
-                guard session === original, activeUIRunID == request.uiRunID else { return }
-                await invalidate(uiRunID: request.uiRunID)
+                if session === original, activeUIRunID == request.uiRunID {
+                    try await invalidateAndDrain()
+                } else if session == nil, lastRetiredSession == original.identity, let pendingInvalidation {
+                    try await pendingInvalidation.value
+                } else {
+                    throw HanlinHostError.staleContext
+                }
             }, inspectArtifacts: inspectArtifacts)
     }
 
@@ -1153,6 +1159,14 @@ final class HanlinAppAgentSessionOwner {
 
     func invalidate() async { _ = await invalidate(preservingDataAccess: nil) }
 
+    /// Destructive cleanup and terminal reporting must observe the retained original
+    /// writer result. Capture the exact cancellation chain before the first suspension.
+    func invalidateAndDrain() async throws {
+        cancel()
+        let retirement = pendingInvalidation
+        try await retirement?.value
+    }
+
     private func invalidate(preservingDataAccess access: DataAccess?, preservingStart: UUID? = nil) async -> UUID {
         // Replacing the model engine does not replace the already admitted request.
         // Any external revoke/cancel still clears the lease synchronously, and stream
@@ -1180,7 +1194,8 @@ final class HanlinAppAgentSessionOwner {
         let coordinators = Array(childCoordinators.values)
         let workflows = workflowCoordinators.values.map(\.coordinator)
         childSessions.removeAll(); childCoordinators.removeAll(); workflowCoordinators.removeAll()
-        guard originalSession != nil || !children.isEmpty || !workflows.isEmpty else { return }
+        guard originalSession != nil || !children.isEmpty || !coordinators.isEmpty || !workflows.isEmpty else { return }
+        if let originalSession { lastRetiredSession = originalSession.identity }
         let previous = pendingInvalidation
         pendingInvalidation = Task { @MainActor in
             let previousResult = await previous?.result
