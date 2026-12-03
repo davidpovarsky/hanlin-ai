@@ -228,6 +228,23 @@ public final class AssistantCapabilitySession {
         }
     }
 
+    /// Apply only the server changed by an approved management action. The adapter
+    /// rebuilds from this bound snapshot and reapplies message attachments. Never
+    /// import unrelated chat selections into a request or widen an agent profile.
+    func reconcileManagedMCPSelection(_ serverID: UUID, from current: AssistantToolRequestScope) {
+        guard agentProfile == nil, var bound = boundToolScope,
+              let conversation = chatID.flatMap(UUID.init(uuidString:)),
+              current.chatID == conversation, bound.chatID == conversation,
+              current.isTemporaryChat == isTemporaryChat, bound.isTemporaryChat == isTemporaryChat else { return }
+        bound.mcpGloballyEnabled = current.mcpGloballyEnabled
+        if current.mcpGloballyEnabled && current.mcpServerIDs.contains(serverID) {
+            bound.mcpServerIDs.insert(serverID)
+        } else {
+            bound.mcpServerIDs.remove(serverID)
+        }
+        boundToolScope = bound
+    }
+
     /// Synchronize exposed MCP tool aliases (`mcp__*`) with the currently active MCP catalog.
     public func syncMCPTools(activeMCPAliases: [String]) {
         let activeSet = Set(activeMCPAliases)

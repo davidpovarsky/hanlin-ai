@@ -287,7 +287,8 @@ struct ManageMCPServersTool: NativeTool {
                             session: session,
                             provider: provider,
                             chatUUID: chatUUID,
-                            temporary: isTemporary
+                            temporary: isTemporary,
+                            changedSelection: installed.id
                         )
                     }
                     let statusState = provider.statuses[installed.id]?.state ?? .stopped
@@ -430,6 +431,7 @@ struct ManageMCPServersTool: NativeTool {
                         provider: provider,
                         chatUUID: chatUUID,
                         temporary: isTemporary,
+                        changedSelection: target.id,
                         allowAutoStart: select
                     )
                 }
@@ -753,9 +755,13 @@ struct ManageMCPServersTool: NativeTool {
         provider: MCPRuntimeProvider,
         chatUUID: UUID?,
         temporary: Bool,
+        changedSelection: UUID? = nil,
         allowAutoStart: Bool = true
     ) async {
         var scope = await provider.requestScope(chatID: chatUUID, temporary: temporary)
+        if let changedSelection {
+            session.reconcileManagedMCPSelection(changedSelection, from: scope)
+        }
         if !allowAutoStart {
             let runningIDs = Set(provider.servers.filter { provider.statuses[$0.id]?.state == .running }.map(\.id))
             scope = AssistantToolRequestScope(

@@ -10,6 +10,34 @@ import Testing
 struct AgentSkillsExposureTests {
 
     @MainActor
+    @Test("Same-turn MCP refresh sees only the managed server after a confirmed chat selection")
+    func managedMCPSelectionRefresh() throws {
+        let chat = UUID(), installed = UUID(), unrelated = UUID()
+        let session = AssistantCapabilitySession(chatID: chat.uuidString)
+        let initial = AssistantToolRequestScope(chatID: chat, mcpServerIDs: [], mcpGloballyEnabled: false)
+        session.boundToolScope = initial
+        var live = AssistantToolRequestScope(chatID: chat, mcpServerIDs: [installed, unrelated], mcpGloballyEnabled: true)
+        session.reconcileManagedMCPSelection(installed, from: live)
+        let refreshed = try #require(session.boundToolScope)
+        #expect(refreshed.mcpGloballyEnabled)
+        #expect(refreshed.mcpServerIDs == Set([installed]))
+
+        live.mcpServerIDs.remove(installed)
+        session.reconcileManagedMCPSelection(installed, from: live)
+        #expect(session.boundToolScope?.mcpServerIDs.isEmpty == true)
+
+        session.boundToolScope = initial
+        live.mcpServerIDs.insert(installed)
+        live.isTemporaryChat = true
+        session.reconcileManagedMCPSelection(installed, from: live)
+        #expect(session.boundToolScope == initial)
+        live.isTemporaryChat = false
+        live.chatID = UUID()
+        session.reconcileManagedMCPSelection(installed, from: live)
+        #expect(session.boundToolScope == initial)
+    }
+
+    @MainActor
     @Test("Skill Catalog registration and instruction resolution")
     func skillCatalogRegistration() async throws {
         let catalog = HanlinSkillCatalog()
