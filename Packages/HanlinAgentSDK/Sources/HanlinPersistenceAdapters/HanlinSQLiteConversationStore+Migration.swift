@@ -36,6 +36,7 @@ extension HanlinSQLiteConversationStore {
         guard freshData.count <= limits.maximumMigrationBytes else { throw HanlinHostError.storageLimitExceeded }
         return try access.withAccess {
             try database.transaction(write: true) {
+                try requireCutoverImport(migration)
                 // Admit the producer before reading any receipt/checkpoint BLOB, even on replay.
                 let owner = try ownedMigration(migration.migrationID)
                 let previous = owner == nil ? nil : try database.rows("""
@@ -149,6 +150,11 @@ extension HanlinSQLiteConversationStore {
     }
 
     public func rollbackMigration(_ migrationID: String, replacing revision: UInt64) throws -> HanlinSharedConversationMigrationReceipt {
+        try rollbackMigration(migrationID, replacing: revision, cutover: nil)
+    }
+
+    func rollbackMigration(_ migrationID: String, replacing revision: UInt64,
+                           cutover expected: HanlinLegacyCutover?) throws -> HanlinSharedConversationMigrationReceipt {
         try access.withAccess {
             try database.transaction(write: true) {
                 guard try ownedMigration(migrationID) != nil else { throw HanlinHostError.invalidRecord }
@@ -159,6 +165,7 @@ extension HanlinSQLiteConversationStore {
                 guard old.contentSHA256 == Self.digest(try row[1].data), old.appliedRevision == revision else {
                     throw HanlinHostError.storeConflict
                 }
+                try requireCutoverRollback(old, expected: expected)
                 if try row[2].int == 0 { return old }
                 _ = try requireSummary(old.conversationID, revision: revision)
                 // Any membership change, message append or canonical execution save advanced revision.
@@ -184,6 +191,10 @@ extension HanlinSQLiteConversationStore {
                 try reserveBytes(-bytes + Int64(receiptData.count - oldData.count))
                 try database.execute("UPDATE migrations SET receipt=?,state=0 WHERE scope_key=? AND migration_id=?",
                     [.blob(receiptData), .text(scopeKey), .text(migrationID)])
+                try database.execute("""
+                    UPDATE legacy_cutovers SET phase=3
+                    WHERE conversation_id=? AND host_key=? AND migration_id=? AND phase IN (1,2)
+                    """, [.text(id), .text(membershipKey), .text(migrationID)])
                 return receipt
             }
         }
