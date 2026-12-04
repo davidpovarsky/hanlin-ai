@@ -121,7 +121,7 @@ extension HanlinAppleMediaService {
 
     /// Coordinated snapshots intentionally have opaque names. AVURLAsset needs
     /// a container hint for some self-contained files (notably QuickTime on iOS).
-    private static func snapshotMIMEType(_ url: URL, original: HanlinAppleResourceInput) throws -> String? {
+    static func snapshotMIMEType(_ url: URL, original: HanlinAppleResourceInput) throws -> String? {
         let file = try FileHandle(forReadingFrom: url)
         defer { try? file.close() }
         let prefix = try file.read(upToCount: 12) ?? Data()
