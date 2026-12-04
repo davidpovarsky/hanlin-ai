@@ -33,7 +33,7 @@ struct HanlinAgentTemplateSelectionTests {
         switch change {
         case "revision": currentSource.revision += 1
         case "instructions": currentSource.instructions = "Updated in another window"
-        case "provider": currentSource.model.provider = "different-provider"
+        case "provider": currentSource.model = .init(provider: "different-provider", modelID: currentSource.model.modelID)
         default: currentSource.home.content = .object(["new": .string("value")])
         }
         var currentDraft = destination
@@ -220,8 +220,7 @@ struct HanlinAgentTemplateSelectionTests {
     func incompleteDestinationIsComparableWithoutAddingAValidationAuthority() throws {
         let source = profile("Source")
         var draft = profile("")
-        draft.model.provider = ""
-        draft.model.modelID = ""
+        draft.model = .init(provider: "", modelID: "")
         let baseline = try Selection.Snapshot(draft)
         var selected: HanlinAgentProfile?
         try Selection.apply(template: Selection.Snapshot(source), destination: baseline,
