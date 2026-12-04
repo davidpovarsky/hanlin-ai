@@ -1,5 +1,6 @@
 import Foundation
 import HanlinPlatformContracts
+import HanlinPresentationKit
 
 
 public enum NativeUIBlockType: String, Codable, Hashable {
@@ -164,6 +165,8 @@ public struct NativeUIBlock: Codable, Identifiable, Hashable, @unchecked Sendabl
     public var allowsExpansion: Bool?
     public var file: NativeUIFileReference?
     public var imageAnalysis: NativeUIImageAnalysis?
+    /// Display data only. The original result retains its receipt, provenance and actions.
+    public var mapPresentation: HanlinMapContent? = nil
 
     public init(
         id: String = UUID().uuidString,

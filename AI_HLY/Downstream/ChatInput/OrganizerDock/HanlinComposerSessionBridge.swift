@@ -796,16 +796,6 @@ final class HanlinActiveComposerSessionBridge {
         if homeSelectedPrompts.isEmpty {
             homeSelectedPrompts = pending.prompts
         }
-        homeSelectedModelIndex = pending.selectedModelIndex
-        homeIfSearch = pending.ifSearch
-        homeIfKnowledge = pending.ifKnowledge
-        homeIfToolUse = pending.ifToolUse
-        homeIfThink = pending.ifThink
-        homeThinkingLength = pending.thinkingLength
-        homeIfPlanning = pending.ifPlanning
-        homeIfAudio = pending.ifAudio
-        homeSelectedImageSize = pending.selectedImageSize
-        homeImageReversePrompt = pending.imageReversePrompt
     }
 
     func cancelPendingFirstTurn(reason: String = "Cancelled by navigation") {
