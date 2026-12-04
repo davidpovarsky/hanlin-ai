@@ -109,8 +109,49 @@ private final class CloudPresentationProbe {
 @MainActor
 struct HanlinAppleCloudHostBridgeTests {
     private func response(_ json: String) throws -> HanlinAppleCloudHostResponse {
-        let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
-        return try decoder.decode(HanlinAppleCloudHostResponse.self, from: Data(json.utf8))
+        try HanlinSystemServicesBroker.decodeCloudResponse(Data(json.utf8))
+    }
+
+    @Test func originalFormatterAndConsumerUseOrdinaryNativeResultsAndNestedReceipts() throws {
+        let recordJSON = #"{"collectionID":"notes","recordName":"one","fields":{"max":{"kind":"integer","value":"9223372036854775807"},"min":{"kind":"integer","value":"-9223372036854775808"},"date":{"kind":"date","value":"2026-12-04T00:00:00.123456Z"}},"assets":{}}"#
+        let record = try HanlinAppleJSONValueTransport.decodedDTOData(HanlinAppleCloudRecord.self, from: Data(recordJSON.utf8))
+        var result = HanlinAppleCloudResult(operation: .query)
+        result.items = [.init(recordName: "one", outcome: .fetched, record: record)]
+        let expected = try HanlinSystemServicesBroker.cloudValue(result)
+        let query = HanlinAppleCloudHostResponse(operationID: "cloudkit.query", nativeResult: expected,
+            completionStatus: "completed", hostConfiguration: "configured", automaticRetryAllowed: false)
+        let queryJSON = try HanlinSystemServicesBroker.cloudJSON(query)
+        let object = try #require(JSONSerialization.jsonObject(with: Data(queryJSON.utf8)) as? [String: Any])
+        let native = try #require(object["nativeResult"] as? [String: Any])
+        #expect(native["type"] == nil && native["operation"] as? String == "query")
+        let items = try #require(native["items"] as? [[String: Any]])
+        let fields = try #require((items[0]["record"] as? [String: Any])?["fields"] as? [String: [String: Any]])
+        #expect(fields["max"]?["value"] as? String == String(Int64.max))
+        #expect(fields["min"]?["value"] as? String == String(Int64.min))
+        let dateText = try #require(fields["date"]?["value"] as? String)
+        #expect(HanlinComposerTemporalValue.dateTime(dateText) == HanlinComposerTemporalValue.dateTime("2026-12-04T00:00:00.123456Z"))
+        #expect(try response(queryJSON).nativeResult == expected)
+        #expect(!AppleNativeTool.cloudResultIsIncomplete(queryJSON))
+
+        let receipt: HanlinJSONValue = .object(["collectionID": .string("notes"), "recordName": .string("one"),
+            "field": .string("file"), "byteCount": .integer(12), "committed": .bool(true)])
+        var export = HanlinAppleCloudHostResponse(operationID: "cloudkit.export_asset", nativeResult: receipt,
+            completionStatus: "partial", hostConfiguration: "configured", automaticRetryAllowed: false)
+        export.hostOutputs = [.init(nativeReceipt: receipt, file: .init(virtualPath: "AppleOutputs/example/cloud-asset",
+            area: .documents, scope: .app, ownerID: "example", fileName: "cloud-asset", mimeType: "application/octet-stream",
+            byteCount: 12, sha256: String(repeating: "a", count: 64)), artifactReceipt: nil,
+            registrationError: "metadata unavailable", metadataError: nil)]
+        let exportJSON = try HanlinSystemServicesBroker.cloudJSON(export)
+        let exported = try #require(JSONSerialization.jsonObject(with: Data(exportJSON.utf8)) as? [String: Any])
+        let outputs = try #require(exported["hostOutputs"] as? [[String: Any]])
+        #expect((outputs[0]["nativeReceipt"] as? [String: Any])?["committed"] as? Bool == true)
+        #expect((outputs[0]["nativeReceipt"] as? [String: Any])?["type"] == nil)
+        let decoded = try response(exportJSON)
+        #expect(decoded.hostOutputs[0].nativeReceipt == receipt && decoded.hostOutputs[0].file?.byteCount == 12)
+        let withheld = try #require(AppleNativeTool.cloudWriteReceiptAfterRevocation(exportJSON))
+        let retained = try response(withheld)
+        #expect(retained.nativeResult == receipt && retained.hostOutputs.isEmpty && retained.payloadWithheldAfterRevocation)
+        #expect(!withheld.contains("AppleOutputs/example"))
     }
 
     @Test func absentAndExplicitlyEmptyServicesReportDifferentConfigurationWithoutAccountAccess() async throws {
