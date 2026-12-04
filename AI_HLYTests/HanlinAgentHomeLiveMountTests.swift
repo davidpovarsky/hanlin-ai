@@ -71,7 +71,7 @@ struct HanlinAgentHomeLiveMountTests {
             let record = try JSONDecoder().decode(HanlinConversationRecord.self, from: bytes)
             let key = HanlinAgentHomeStateKey(profileID: profile.id, profileRevision: profile.revision,
                 conversationID: conversationID, sceneID: sceneID)
-            guard let state = record.agentHomeStates.first(where: { $0.key == key }) else { return nil }
+            guard let state = record.agentHomeStates?.first(where: { $0.key == key }) else { return nil }
             try state.validate(conversationID: conversationID)
             return try JSONDecoder().decode(MessagePresentationSnapshot.self, from: state.value.canonicalJSONData())
         }
@@ -227,6 +227,99 @@ struct HanlinAgentHomeLiveMountTests {
             try await eventually { findField(in: host.view) == nil && fixture.composerInputCommit == nil }
             // The fixture records the bridge callback only: it must not create
             // a provider/model row or claim a real conversation-engine run.
+            try expectNoConversationExecution(fixture)
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [HanlinComposerInputCommit.LeaveChoice.save, .discard])
+    func navigationUsesOriginalPersistenceAndReleaseBeforeItsCallback(
+        _ choice: HanlinComposerInputCommit.LeaveChoice
+    ) async throws {
+        let fixture = try Fixture(), composer = try HanlinComposerInputCommitFixture(row: fixture.row)
+        defer { composer.retire(); fixture.owner.cancel() }
+        composer.readInputCommit = { [weak fixture] in fixture?.composerInputCommit }
+        composer.draft.text = "Independent Composer draft stays intact טיוטה"
+        try await withHost(Root(fixture: fixture)) { host in
+            try await eventually { findField(in: host.view) != nil && fixture.composerInputCommit != nil }
+            try edit("Accepted saved baseline", in: host.view)
+            try await activate(identifier: "hanlin-agent-home-save", in: host.view)
+            try await eventually { try fixture.savedSnapshot()?.values["$draft"] == .string("Accepted saved baseline") }
+            let baseline = fixture.row.agentSDKRecordData
+            let input = try #require(fixture.composerInputCommit)
+            let pending = "Pending at leave עריכה אחרונה 🙂"
+            try edit(pending, in: host.view)
+            composer.register()
+            var routes = 0, failures: [Error] = []
+            var snapshotAtRoute: MessagePresentationSnapshot?
+            composer.bridge.requestNavigation(expectedSessionID: composer.sessionID, choice: choice,
+                validating: { try fixture.context.requireCurrentProfile() }, perform: {
+                    do { snapshotAtRoute = try fixture.savedSnapshot() }
+                    catch { failures.append(error) }
+                    routes += 1
+                }, onFailure: { failures.append($0) })
+            try await eventually { routes == 1 && fixture.composerInputCommit == nil }
+            let expected = choice == .save ? pending : "Accepted saved baseline"
+            #expect(snapshotAtRoute?.values["$draft"] == .string(expected))
+            #expect(try fixture.savedSnapshot()?.values["$draft"] == .string(expected))
+            if choice == .discard { #expect(fixture.row.agentSDKRecordData == baseline) }
+            #expect(composer.draft.text == "Independent Composer draft stays intact טיוטה")
+            #expect(composer.attempts.isEmpty && failures.isEmpty && fixture.shown && fixture.authorized)
+
+            // The actual UI context is still current. The previous input must
+            // nevertheless be denied by the original, now-released facade.
+            var staleContinuations = 0
+            do {
+                _ = try await input.perform({}, { staleContinuations += 1; return true })
+                Issue.record("The released Home still admitted its old input callback")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(staleContinuations == 0)
+            fixture.shown = false
+            try await eventually { findField(in: host.view) == nil }
+            fixture.shown = true
+            try await eventually { findField(in: host.view)?.text == expected }
+            #expect(routes == 1 && fixture.sent.isEmpty && fixture.drafts.isEmpty)
+            try expectNoConversationExecution(fixture)
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func failedOriginalCASPreservesTheFormUntilExplicitDiscardCanLeave() async throws {
+        let fixture = try Fixture(), composer = try HanlinComposerInputCommitFixture(row: fixture.row)
+        defer { composer.retire(); fixture.owner.cancel() }
+        composer.readInputCommit = { [weak fixture] in fixture?.composerInputCommit }
+        try await withHost(Root(fixture: fixture)) { host in
+            try await eventually { findField(in: host.view) != nil && fixture.composerInputCommit != nil }
+            try await activate(identifier: "hanlin-agent-home-save", in: host.view)
+            try await eventually { try fixture.savedSnapshot() != nil }
+            let bytes = try #require(fixture.row.agentSDKRecordData)
+            let record = try JSONDecoder().decode(HanlinConversationRecord.self, from: bytes)
+            let state = try #require(record.agentHomeStates?.first)
+            // A second actual store writer advances the canonical CAS while
+            // the mounted facade deliberately retains its preceding revision.
+            let store = HanlinAppConversationStore(context: fixture.container.mainContext, conversation: fixture.row,
+                namespace: record.namespace, conversationID: fixture.conversationID, temporary: false)
+            _ = try store.saveHomeState(state, replacing: record.revision)
+            let advancedRecord = fixture.row.agentSDKRecordData
+            let inputID = try #require(fixture.composerInputCommit?.id)
+            let pending = "Unsaved field after another writer עריכה שמורה במסך"
+            try edit(pending, in: host.view)
+            composer.register()
+            var routes = 0, failures: [Error] = []
+            let navigate: (HanlinComposerInputCommit.LeaveChoice) -> Void = { choice in
+                composer.bridge.requestNavigation(expectedSessionID: composer.sessionID, choice: choice,
+                    validating: { try fixture.context.requireCurrentProfile() }, perform: { routes += 1 },
+                    onFailure: { failures.append($0) })
+            }
+            navigate(.save)
+            try await eventually { failures.count == 1 && composer.bridge.navigationPreparationID == nil }
+            #expect(failures[0] as? HanlinHostError == .storeConflict)
+            #expect(routes == 0 && findField(in: host.view)?.text == pending)
+            #expect(fixture.row.agentSDKRecordData == advancedRecord)
+            #expect(fixture.composerInputCommit?.id == inputID && composer.bridge.requiresNavigationPreparation)
+            navigate(.discard)
+            try await eventually { routes == 1 && fixture.composerInputCommit == nil }
+            #expect(fixture.row.agentSDKRecordData == advancedRecord && failures.count == 1)
+            #expect(composer.attempts.isEmpty && fixture.sent.isEmpty && fixture.drafts.isEmpty)
             try expectNoConversationExecution(fixture)
         }
     }

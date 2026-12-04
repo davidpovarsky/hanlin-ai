@@ -142,8 +142,19 @@ struct HanlinAgentHomeView: View {
         let context: LiveContext
         let preparation: PreparationID
         let token: UUID
+        let departure = Departure()
         /// Retire through the same recipient that received this lifetime.
         var inputCommitRecipient: ((HanlinComposerInputCommitRegistration) -> Void)? = nil
+    }
+
+    /// Progress of this original mount's exit only. The facade and its existing
+    /// release task retain all execution authority and draining responsibility.
+    @MainActor
+    private final class Departure {
+        var preparing = false
+        var retired = false
+        var released = false
+        var completed = false
     }
 
     private enum HomeOpenUI {
@@ -461,6 +472,86 @@ struct HanlinAgentHomeView: View {
     }
 
     private func inputCommit(for live: LivePresentation) -> HanlinComposerInputCommit {
+        let commit = commitInput(for: live)
+        let lifetime = lifetime
+        let home = live.home, scope = live.scope, state = live.home.state
+        let presentation = $openUI, token = $mountToken, failure = $error
+        let retiring = $retiringHome, retirement = $retirementTask
+        return .init(id: live.token, perform: commit.perform, prepareToLeave: {
+            [weak lifetime] choice, validateInput, validateRoute, continuation in
+            guard let lifetime else { throw HanlinHostError.staleContext }
+            let departure = live.departure
+            guard !departure.preparing else { throw HanlinComposerInputCommitError.busy }
+            guard !departure.completed else { throw HanlinHostError.staleContext }
+            departure.preparing = true
+            defer { departure.preparing = false }
+            let requireView = {
+                guard lifetime.isVisible, lifetime.preparation == live.preparation,
+                      case .live(let current) = presentation.wrappedValue,
+                      current.home === home, current.scope === scope, current.token == live.token,
+                      home.state === state else { throw HanlinHostError.staleContext }
+                // Intentional release makes home.requireCurrent unavailable.
+                // The original live UI/profile/context must still be current.
+                try live.context.requireCurrentProfile()
+            }
+            let retireRenderer = {
+                departure.retired = true
+                if let renderer = home.rendererGeneration { home.rendererLifecycle(.invalidated(renderer)) }
+                if token.wrappedValue == live.token { token.wrappedValue = nil }
+                // Keep the SAME input registration until leave is accepted.
+                // A failed join must not turn the next attempt into nil-form.
+            }
+            do {
+                if !departure.retired {
+                    try requireView()
+                    switch choice {
+                    case .save:
+                        _ = try await commit.perform({
+                            try requireView()
+                            try validateInput()
+                        }, {
+                            // No suspension permits another action between the
+                            // original successful CAS and renderer retirement.
+                            retireRenderer()
+                            return true
+                        })
+                    case .discard:
+                        try Task.checkCancellation()
+                        try home.requireCurrent()
+                        try validateInput()
+                        retireRenderer()
+                    }
+                }
+                if !departure.released {
+                    // Join even if the UI task was cancelled after retirement.
+                    // This is the original retained release, never a replay.
+                    try await Self.retire(home, presentation: presentation, retiring: retiring,
+                                          retirement: retirement, preservingPresentation: true)
+                    departure.released = true
+                }
+                try Task.checkCancellation()
+                try requireView()
+                try validateRoute()
+                failure.wrappedValue = nil
+                let accepted = try continuation()
+                if accepted {
+                    departure.completed = true
+                    live.inputCommitRecipient?(.retired(live.token))
+                }
+                // The accepted original route may synchronously unmount Home.
+                // Do not misreport that transition as a post-leave failure.
+                return accepted
+            } catch {
+                if lifetime.isVisible, lifetime.preparation == live.preparation,
+                   case .live(let current) = presentation.wrappedValue, current.token == live.token {
+                    failure.wrappedValue = error.localizedDescription
+                }
+                throw error
+            }
+        })
+    }
+
+    private func commitInput(for live: LivePresentation) -> HanlinComposerInputCommit {
         let lifetime = lifetime
         let home = live.home, scope = live.scope, context = live.context
         let preparation = live.preparation
@@ -566,23 +657,36 @@ struct HanlinAgentHomeView: View {
     }
 
     private func retire(_ home: HanlinApplicationAgentHome) async throws {
+        try await Self.retire(home, presentation: $openUI, retiring: $retiringHome,
+                              retirement: $retirementTask, preservingPresentation: false)
+    }
+
+    private static func retire(_ home: HanlinApplicationAgentHome,
+                               presentation: Binding<HomeOpenUI?>,
+                               retiring: Binding<HanlinApplicationAgentHome?>,
+                               retirement: Binding<Task<Void, Error>?>,
+                               preservingPresentation: Bool) async throws {
         let task: Task<Void, Error>
-        if retiringHome === home, let retirementTask {
+        if retiring.wrappedValue === home, let retirementTask = retirement.wrappedValue {
             task = retirementTask
         } else {
             task = Task { @MainActor in try await home.release() }
-            retiringHome = home
-            retirementTask = task
+            retiring.wrappedValue = home
+            retirement.wrappedValue = task
         }
         do {
             try await task.value
-            if case .live(let current) = openUI, current.home === home { openUI = nil }
-            if retiringHome === home { retiringHome = nil; retirementTask = nil }
+            if !preservingPresentation,
+               case .live(let current) = presentation.wrappedValue, current.home === home {
+                current.inputCommitRecipient?(.retired(current.token))
+                presentation.wrappedValue = nil
+            }
+            if retiring.wrappedValue === home { retiring.wrappedValue = nil; retirement.wrappedValue = nil }
         } catch {
             // The original owner joins its exact operation even on a drain
             // error. Keep the facade for visible recovery while this host lives;
             // an uncertain release never starts a replacement preparation.
-            if retiringHome === home { retirementTask = nil }
+            if retiring.wrappedValue === home { retirement.wrappedValue = nil }
             throw error
         }
     }

@@ -16,6 +16,156 @@ struct HanlinComposerInputCommitTests {
     enum HandoffChange: CaseIterable, Equatable, Sendable { case cancel, targetModel, prompt, rejectedSend }
     enum UnicodeEdit: CaseIterable, Sendable { case promptName, promptContent, textWithoutRevision, selectedURL, capability }
     enum Refusal: Error { case acknowledgement }
+    enum NavigationChange: CaseIterable, Sendable { case endpoint, route, input, cancellation }
+    enum LeaveFailure: Error, CaseIterable, Equatable, Sendable { case acknowledgement, release }
+
+    @Test
+    func navigationWithoutAFormIsSynchronousAndDoesNotRequireSendReadiness() throws {
+        let fixture = try HanlinComposerInputCommitFixture()
+        defer { fixture.retire() }
+        fixture.models = []
+        fixture.isResponding = true
+        fixture.draft.text = "Keep the current draft שמור"
+        var endpoint = fixture.endpoint()
+        endpoint.isReadyToSend = false
+        fixture.bridge.expectedActiveSessionID = fixture.sessionID
+        fixture.bridge.register(endpoint: endpoint)
+        var routes = 0, failures: [Error] = []
+        fixture.bridge.requestNavigation(expectedSessionID: fixture.sessionID, validating: {}, perform: {
+            routes += 1
+        }, onFailure: { failures.append($0) })
+        #expect(routes == 1 && failures.isEmpty)
+        #expect(fixture.bridge.navigationPreparationID == nil)
+        #expect(fixture.bridge.perChatDrafts[fixture.sessionID]?.message == "Keep the current draft שמור")
+        #expect(fixture.attempts.isEmpty && fixture.isResponding)
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func navigationWaitsForAcknowledgementAndReleaseWithoutDuplicatingTheRoute() async throws {
+        let fixture = try HanlinComposerInputCommitFixture(), held = HeldLeave()
+        defer { held.finish(); fixture.retire() }
+        fixture.inputCommit = held.input
+        fixture.draft.text = "Draft before leave"
+        fixture.register()
+        var routes = 0, failures: [Error] = []
+        let request = {
+            fixture.bridge.requestNavigation(expectedSessionID: fixture.sessionID, validating: {}, perform: {
+                #expect(held.released)
+                #expect(fixture.bridge.navigationPreparationID == nil)
+                routes += 1
+                fixture.bridge.unregister(sessionID: fixture.sessionID, token: fixture.registrationToken)
+            }, onFailure: { failures.append($0) })
+        }
+        request()
+        request() // A second tap before the Task starts must not become a queue.
+        #expect(failures.count == 1 && isBusy(failures.first))
+        try await eventually { held.acknowledgement != nil }
+        #expect(routes == 0 && held.release == nil && held.saves == 0)
+        held.finishAcknowledgement()
+        try await eventually { held.release != nil }
+        #expect(routes == 0 && held.saves == 1 && !held.released)
+        fixture.draft.text = "Latest independent Composer draft טיוטה חדשה"
+        held.finishRelease()
+        try await eventually { routes == 1 }
+        #expect(held.acknowledgements == 1 && held.releases == 1)
+        #expect(fixture.bridge.activeEndpoint == nil && fixture.bridge.navigationPreparationID == nil)
+        #expect(fixture.bridge.perChatDrafts[fixture.sessionID]?.message == fixture.draft.text)
+        #expect(fixture.attempts.isEmpty && !fixture.isResponding)
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: LeaveFailure.allCases)
+    func failedLeaveKeepsTheSameInputBarrierForAnExplicitRetry(_ refusal: LeaveFailure) async throws {
+        let fixture = try HanlinComposerInputCommitFixture(), held = HeldLeave()
+        defer { held.finish(); fixture.retire() }
+        fixture.inputCommit = held.input
+        fixture.draft.text = "Retained after refusal נשמר"
+        fixture.register()
+        var routes = 0, failures: [Error] = []
+        let request = {
+            fixture.bridge.requestNavigation(expectedSessionID: fixture.sessionID, validating: {},
+                perform: { routes += 1 }, onFailure: { failures.append($0) })
+        }
+        request()
+        try await eventually { held.acknowledgement != nil }
+        if refusal == .acknowledgement {
+            held.finishAcknowledgement(.failure(refusal))
+        } else {
+            held.finishAcknowledgement()
+            try await eventually { held.release != nil }
+            held.finishRelease(.failure(refusal))
+        }
+        try await eventually { failures.count == 1 && fixture.bridge.navigationPreparationID == nil }
+        #expect(failures.first as? LeaveFailure == refusal)
+        #expect(routes == 0 && fixture.bridge.requiresNavigationPreparation)
+        #expect(fixture.inputCommit?.id == held.id)
+        #expect(fixture.draft.text == "Retained after refusal נשמר")
+        request()
+        if refusal == .acknowledgement {
+            try await eventually { held.acknowledgement != nil }
+            held.finishAcknowledgement()
+        }
+        try await eventually { held.release != nil }
+        #expect(held.acknowledgements == (refusal == .acknowledgement ? 2 : 1))
+        held.finishRelease()
+        try await eventually { routes == 1 }
+        #expect(held.saves == 1 && held.released && failures.count == 1)
+        #expect(fixture.attempts.isEmpty)
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func explicitDiscardStillWaitsForReleaseAndNeverCallsSave() async throws {
+        let fixture = try HanlinComposerInputCommitFixture(), held = HeldLeave()
+        defer { held.finish(); fixture.retire() }
+        fixture.inputCommit = held.input
+        fixture.register()
+        var routes = 0, failures: [Error] = []
+        fixture.bridge.requestNavigation(expectedSessionID: fixture.sessionID, choice: .discard,
+            validating: {}, perform: { routes += 1 }, onFailure: { failures.append($0) })
+        try await eventually { held.release != nil }
+        #expect(held.acknowledgement == nil && held.saves == 0 && routes == 0)
+        held.finishRelease()
+        try await eventually { routes == 1 }
+        #expect(held.released && held.saves == 0 && failures.isEmpty && fixture.attempts.isEmpty)
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: NavigationChange.allCases)
+    func oldNavigationCannotActAfterReleaseIntoAChangedRouteOrOwner(_ change: NavigationChange) async throws {
+        let fixture = try HanlinComposerInputCommitFixture(), held = HeldLeave()
+        defer { held.finish(); fixture.retire() }
+        fixture.inputCommit = held.input
+        fixture.register()
+        var currentRoute = true, routes = 0, failures: [Error] = []
+        fixture.bridge.requestNavigation(expectedSessionID: fixture.sessionID, validating: {
+            guard currentRoute else { throw HanlinComposerInputCommitError.replaced }
+        }, perform: { routes += 1 }, onFailure: { failures.append($0) })
+        try await eventually { held.acknowledgement != nil }
+        held.finishAcknowledgement()
+        try await eventually { held.release != nil }
+        switch change {
+        case .endpoint: fixture.registrationToken = UUID(); fixture.register()
+        case .route: currentRoute = false
+        case .input: fixture.inputCommit = HeldLeave().input
+        case .cancellation: fixture.bridge.cancelNavigationPreparation()
+        }
+        held.finishRelease()
+        try await eventually { held.finished == 1 && fixture.bridge.navigationPreparationID == nil }
+        #expect(held.released && routes == 0 && fixture.attempts.isEmpty)
+        #expect(failures.isEmpty, "The retired UI request must not present a failure in a newer route or input owner")
+        #expect(fixture.bridge.navigationPreparationID == nil)
+    }
+
+    @Test
+    func originalCommitOnlyInitializerCannotSilentlyAuthorizeLeave() throws {
+        let fixture = try HanlinComposerInputCommitFixture(), held = HeldInput()
+        defer { held.finish(.failure(CancellationError())); fixture.retire() }
+        fixture.inputCommit = held.input
+        fixture.register()
+        var routes = 0, failures: [Error] = []
+        fixture.bridge.requestNavigation(expectedSessionID: fixture.sessionID, validating: {},
+            perform: { routes += 1 }, onFailure: { failures.append($0) })
+        #expect(routes == 0 && held.entries == 0 && failures.count == 1 && isReplaced(failures.first))
+        #expect(fixture.bridge.requiresNavigationPreparation)
+    }
 
     @Test(arguments: Route.allCases)
     func noFormKeepsTheOriginalSynchronousCallback(_ route: Route) throws {
@@ -320,6 +470,50 @@ struct HanlinComposerInputCommitTests {
         let deadline = ContinuousClock.now.advanced(by: .seconds(2))
         while !predicate(), ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(10)) }
         try #require(predicate(), "Original Composer preparation did not reach the expected boundary")
+    }
+
+    @MainActor
+    private final class HeldLeave {
+        let id = UUID()
+        var acknowledgements = 0, releases = 0, saves = 0, finished = 0
+        var acknowledgement: CheckedContinuation<Void, Error>?
+        var release: CheckedContinuation<Void, Error>?
+        var retired = false, released = false
+        var input: HanlinComposerInputCommit {
+            .init(id: id, perform: { _, _ in throw Refusal.acknowledgement }, prepareToLeave: {
+                [self] choice, validateInput, validateRoute, continuation in
+                defer { finished += 1 }
+                if !retired {
+                    try validateInput()
+                    if choice == .save {
+                        acknowledgements += 1
+                        try await withCheckedThrowingContinuation { acknowledgement = $0 }
+                        try Task.checkCancellation()
+                        try validateInput()
+                        saves += 1
+                    }
+                    retired = true
+                }
+                if !released {
+                    releases += 1
+                    try await withCheckedThrowingContinuation { release = $0 }
+                    released = true
+                }
+                try Task.checkCancellation()
+                try validateRoute()
+                return try continuation()
+            })
+        }
+        func finishAcknowledgement(_ result: Result<Void, Error> = .success(())) {
+            let held = acknowledgement; acknowledgement = nil; held?.resume(with: result)
+        }
+        func finishRelease(_ result: Result<Void, Error> = .success(())) {
+            let held = release; release = nil; held?.resume(with: result)
+        }
+        func finish() {
+            finishAcknowledgement(.failure(CancellationError()))
+            finishRelease(.failure(CancellationError()))
+        }
     }
 
     @MainActor
