@@ -68,6 +68,7 @@ public actor HanlinApplePDFService {
             Self.applyMetadata(request.metadata, to: document)
             result.artifacts = [try Self.artifact(document, name: "images.pdf", request: request, sourceEncrypted: false)]
             progress?(.init(operation: request.operation, stage: "complete", completed: 1, total: 1, pageNumber: nil))
+            try Task.checkCancellation()
             return result
         }
         let documents = try snapshots.enumerated().map { index, snapshot in
@@ -295,6 +296,7 @@ public actor HanlinApplePDFService {
         }
         try Task.checkCancellation()
         progress?(.init(operation: request.operation, stage: "complete", completed: 1, total: 1, pageNumber: nil))
+        try Task.checkCancellation()
         return result
     }
 
