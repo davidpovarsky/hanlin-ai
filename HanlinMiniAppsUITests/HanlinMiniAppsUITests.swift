@@ -210,6 +210,105 @@ final class HanlinMiniAppsUITests: XCTestCase {
         XCTAssertTrue(card.waitForExistence(timeout: 10))
     }
 
+    func testSharedItemsRemovalRequiresConfirmationAndSurvivesRelaunch() {
+        executionTimeAllowance = 180
+        let nonce = UUID().uuidString
+        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = nonce
+        app.launchEnvironment["HANLIN_SHARE_DRAFT_ACCEPTANCE_ID"] = nonce
+        let marker = app.staticTexts["SHARE_DRAFT_" + nonce].firstMatch
+        let link = app.staticTexts["https://example.org/hanlin-share?case=" + nonce].firstMatch
+        let fileName = app.staticTexts["shared-note.txt"].firstMatch
+        let empty = app.descendants(matching: .any)["hanlin-share-empty"].firstMatch
+
+        func openInbox() {
+            let more = app.buttons["hanlin-apps-more"].firstMatch
+            XCTAssertTrue(more.waitForExistence(timeout: 30))
+            more.tap()
+            let shared = app.buttons["hanlin-share-inbox-link"].firstMatch
+            XCTAssertTrue(shared.waitForExistence(timeout: 10))
+            shared.tap()
+            XCTAssertTrue(app.descendants(matching: .any)["hanlin-share-inbox"]
+                .firstMatch.waitForExistence(timeout: 15))
+            XCTAssertFalse(app.buttons["hanlin-file-importer"].exists)
+        }
+        func capture(_ name: String) {
+            let screenshot = XCTAttachment(screenshot: app.screenshot())
+            screenshot.name = name
+            screenshot.lifetime = .keepAlways
+            self.add(screenshot)
+        }
+
+        app.launch()
+        openInbox()
+        XCTAssertTrue(marker.waitForExistence(timeout: 30),
+                      "The guarded fixture must commit through the original Share store.")
+        XCTAssertTrue(link.exists)
+        XCTAssertTrue(fileName.exists)
+        let options = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "hanlin-share-options-"))
+        XCTAssertEqual(options.count, 1,
+                       "The nonce-scoped store must contain only the newly committed input batch.")
+        let batchMenuID = options.firstMatch.identifier
+        XCTAssertFalse(batchMenuID.isEmpty)
+        capture("Shared Items original text link and file")
+
+        func requestRemoval() {
+            let menu = app.buttons[batchMenuID].firstMatch
+            XCTAssertTrue(menu.waitForExistence(timeout: 10))
+            menu.tap()
+            let remove = app.buttons["Remove from Shared Items"].firstMatch
+            XCTAssertTrue(remove.waitForExistence(timeout: 10))
+            remove.tap()
+            XCTAssertTrue(app.staticTexts["Remove from Shared Items?"]
+                .firstMatch.waitForExistence(timeout: 10))
+            XCTAssertTrue(app.staticTexts["Original files and completed action results are kept."].exists)
+        }
+
+        requestRemoval()
+        capture("Shared Items explicit removal confirmation")
+        let cancel = app.buttons["Cancel"].firstMatch
+        if cancel.waitForExistence(timeout: 3) && cancel.isHittable {
+            cancel.tap()
+        } else {
+            // iPad presents the original confirmation as a popover; tapping
+            // outside is its system cancellation action.
+            XCTAssertTrue(app.popovers.firstMatch.exists,
+                          "A confirmation without a Cancel button must be the native iPad popover.")
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.95)).tap()
+        }
+        XCTAssertTrue(app.staticTexts["Remove from Shared Items?"].firstMatch.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(marker.exists)
+        XCTAssertTrue(link.exists)
+        XCTAssertTrue(fileName.exists)
+        XCTAssertTrue(app.buttons[batchMenuID].exists)
+        capture("Shared Items cancelled removal keeps the entire batch")
+
+        requestRemoval()
+        app.buttons["Remove"].firstMatch.tap()
+        XCTAssertTrue(marker.waitForNonExistence(timeout: 20))
+        XCTAssertTrue(empty.waitForExistence(timeout: 20),
+                      "The empty state must follow the completed original store scan.")
+        XCTAssertFalse(link.exists)
+        XCTAssertFalse(fileName.exists)
+        XCTAssertFalse(app.buttons[batchMenuID].exists)
+        XCTAssertFalse(app.alerts["Couldn’t remove shared item"].exists)
+        capture("Shared Items removed batch")
+
+        // Keep the same nonce and input environment. The fixture's persisted
+        // seed receipt must prevent recreating the removed original batch.
+        app.terminate()
+        app.launch()
+        openInbox()
+        XCTAssertTrue(empty.waitForExistence(timeout: 30))
+        XCTAssertFalse(marker.exists)
+        XCTAssertFalse(link.exists)
+        XCTAssertFalse(fileName.exists)
+        XCTAssertFalse(app.buttons[batchMenuID].exists)
+        XCTAssertFalse(app.staticTexts["Some shared items are unavailable."].exists)
+        capture("Shared Items removal survives process relaunch")
+    }
+
     func testOriginalPhotoStudyActionOpensCapture() {
         app.launch()
         let capture = app.buttons["hanlin-apps-torah-capture"].firstMatch
