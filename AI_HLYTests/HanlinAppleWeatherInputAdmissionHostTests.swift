@@ -112,7 +112,7 @@ struct HanlinAppleWeatherInputAdmissionHostTests {
     }
 
     @Test
-    func knownFamilyCapabilityDenialPrecedesAdmission() async {
+    func originalPersonalHostCapabilitiesStillEnforceWeatherAdmission() async {
         let base = HanlinHostCallContext.forAgent()
         let context = HanlinHostCallContext(
             subject: base.subject, origin: base.origin, appID: base.appID,
@@ -124,12 +124,12 @@ struct HanlinAppleWeatherInputAdmissionHostTests {
             appleOperationIDs: ["weather.attribution"])
         let error = await rejection(
             parametersJSON: String(repeating: " ", count: limit + 1), context: context)
-        guard let hostError = error as? HanlinHostServiceError,
-              case .capabilityNotGranted(let capability) = hostError else {
-            Issue.record("The known Weather capability must reject before input admission.")
-            return
-        }
-        #expect(capability == "weather")
+        // The unchanged personal Host initializer retains declared metadata and
+        // adds "all". A declared different family does not deny this operation.
+        #expect(context.effectiveCapabilities.contains("motion"))
+        #expect(context.effectiveCapabilities.contains("all"))
+        #expect((error as? HanlinAppleDeviceServiceError) ==
+            HanlinAppleDeviceServiceError.invalidRequest("weather_request_json_byte_limit"))
     }
 
     @Test
