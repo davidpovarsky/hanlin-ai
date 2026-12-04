@@ -18,6 +18,7 @@ struct HanlinComposerInputCommitTests {
     enum Refusal: Error { case acknowledgement }
     enum NavigationChange: CaseIterable, Sendable { case endpoint, route, input, cancellation }
     enum LeaveFailure: Error, CaseIterable, Equatable, Sendable { case acknowledgement, release }
+    enum CallbackChange: CaseIterable, Equatable, Sendable { case current, cancellation, endpoint }
 
     @Test
     func navigationWithoutAFormIsSynchronousAndDoesNotRequireSendReadiness() throws {
@@ -167,6 +168,155 @@ struct HanlinComposerInputCommitTests {
         #expect(fixture.bridge.requiresNavigationPreparation)
     }
 
+    @Test(.timeLimit(.minutes(1)), arguments: LeaveFailure.allCases,
+          [HanlinComposerInputCommit.LeaveChoice.save, .discard])
+    func visibleFailureRecoversOnlyTheSameExplicitNavigation(
+        _ refusal: LeaveFailure, _ choice: HanlinComposerInputCommit.LeaveChoice
+    ) async throws {
+        let fixture = try HanlinComposerInputCommitFixture(), held = HeldLeave()
+        defer { held.finish(); fixture.retire() }
+        fixture.inputCommit = held.input
+        fixture.draft.text = "Keep this independent draft שמור את הטיוטה"
+        fixture.register()
+        var routes = 0, duplicateRoutes = 0
+        fixture.bridge.requestNavigationWithRecovery(expectedSessionID: fixture.sessionID,
+            validating: {}, perform: { routes += 1 })
+        fixture.bridge.requestNavigationWithRecovery(expectedSessionID: fixture.sessionID,
+            validating: {}, perform: { duplicateRoutes += 1 })
+        try await eventually { held.acknowledgement != nil }
+        #expect(held.acknowledgements == 1 && routes == 0 && duplicateRoutes == 0)
+        if refusal == .acknowledgement {
+            held.finishAcknowledgement(.failure(refusal))
+        } else {
+            held.finishAcknowledgement()
+            try await eventually { held.release != nil }
+            held.finishRelease(.failure(refusal))
+        }
+        try await eventually { held.finished == 1 && fixture.bridge.navigationFailure != nil }
+        let failure = try #require(fixture.bridge.navigationFailure)
+        #expect(fixture.bridge.showsNavigationFailure)
+        #expect(failure.message == refusal.localizedDescription)
+        #expect(routes == 0 && duplicateRoutes == 0 && fixture.bridge.requiresNavigationPreparation)
+        #expect(fixture.bridge.navigationPreparationID == nil)
+
+        // A native confirmation may clear isPresented before delivering its
+        // selected action. The exact retained descriptor still owns that action.
+        fixture.bridge.showsNavigationFailure = false
+        fixture.bridge.retryNavigationFailure(id: UUID(), choice: choice)
+        #expect(fixture.bridge.navigationFailure?.id == failure.id)
+        #expect(held.acknowledgement == nil && held.release == nil)
+        fixture.bridge.retryNavigationFailure(id: failure.id, choice: choice)
+        #expect(fixture.bridge.navigationFailure == nil && !fixture.bridge.showsNavigationFailure)
+        if refusal == .acknowledgement && choice == .save {
+            try await eventually { held.acknowledgement != nil }
+            held.finishAcknowledgement()
+        }
+        try await eventually { held.release != nil }
+        #expect(routes == 0 && duplicateRoutes == 0)
+        #expect(held.acknowledgements == (refusal == .acknowledgement && choice == .save ? 2 : 1))
+        held.finishRelease()
+        try await eventually { routes == 1 && held.finished == 2 }
+        fixture.bridge.retryNavigationFailure(id: failure.id, choice: choice)
+        #expect(routes == 1 && duplicateRoutes == 0 && held.released)
+        #expect(held.saves == (refusal == .acknowledgement && choice == .discard ? 0 : 1))
+        #expect(fixture.draft.text == "Keep this independent draft שמור את הטיוטה")
+        #expect(fixture.attempts.isEmpty && fixture.bridge.navigationPreparationID == nil)
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: NavigationChange.allCases)
+    func retainedConfirmationCannotLeaveAChangedRouteOrInputOwner(_ change: NavigationChange) async throws {
+        let fixture = try HanlinComposerInputCommitFixture(), held = HeldLeave()
+        defer { held.finish(); fixture.retire() }
+        fixture.inputCommit = held.input
+        fixture.register()
+        var currentRoute = true, routes = 0
+        fixture.bridge.requestNavigationWithRecovery(expectedSessionID: fixture.sessionID,
+            validating: {
+                guard currentRoute else { throw HanlinComposerInputCommitError.replaced }
+            }, perform: { routes += 1 })
+        try await eventually { held.acknowledgement != nil }
+        held.finishAcknowledgement(.failure(LeaveFailure.acknowledgement))
+        try await eventually { held.finished == 1 && fixture.bridge.navigationFailure != nil }
+        let failure = try #require(fixture.bridge.navigationFailure)
+        switch change {
+        case .endpoint: fixture.registrationToken = UUID(); fixture.register()
+        case .route: currentRoute = false
+        case .input: fixture.inputCommit = HeldLeave().input
+        case .cancellation: fixture.bridge.cancelNavigationPreparation()
+        }
+        fixture.bridge.retryNavigationFailure(id: failure.id, choice: .discard)
+        #expect(fixture.bridge.navigationFailure == nil && !fixture.bridge.showsNavigationFailure)
+        #expect(fixture.bridge.navigationPreparationID == nil && routes == 0)
+        #expect(held.finished == 1 && held.acknowledgements == 1 && held.releases == 0)
+        #expect(fixture.attempts.isEmpty)
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func newExplicitRouteReplacesTheFailedConfirmationWithoutReplayingIt() async throws {
+        let fixture = try HanlinComposerInputCommitFixture(), held = HeldLeave()
+        defer { held.finish(); fixture.retire() }
+        fixture.inputCommit = held.input
+        fixture.register()
+        var first = 0, replacement = 0
+        fixture.bridge.requestNavigationWithRecovery(expectedSessionID: fixture.sessionID,
+            validating: {}, perform: { first += 1 })
+        try await eventually { held.acknowledgement != nil }
+        held.finishAcknowledgement(.failure(LeaveFailure.acknowledgement))
+        try await eventually { fixture.bridge.navigationFailure != nil }
+        let previous = try #require(fixture.bridge.navigationFailure)
+        fixture.bridge.requestNavigationWithRecovery(expectedSessionID: fixture.sessionID,
+            validating: {}, perform: { replacement += 1 })
+        #expect(fixture.bridge.navigationFailure == nil && !fixture.bridge.showsNavigationFailure)
+        fixture.bridge.retryNavigationFailure(id: previous.id, choice: .discard)
+        try await eventually { held.acknowledgement != nil }
+        held.finishAcknowledgement()
+        try await eventually { held.release != nil }
+        held.finishRelease()
+        try await eventually { replacement == 1 && held.finished == 2 }
+        #expect(first == 0 && replacement == 1 && held.acknowledgements == 2 && held.releases == 1)
+        #expect(fixture.attempts.isEmpty && fixture.bridge.navigationFailure == nil)
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: CallbackChange.allCases)
+    func throwingDestinationReportsOnlyItsStillCurrentCallback(_ change: CallbackChange) async throws {
+        let fixture = try HanlinComposerInputCommitFixture(), held = HeldLeave()
+        defer { held.finish(); fixture.retire() }
+        fixture.inputCommit = held.input
+        fixture.register()
+        var callbacks = 0
+        fixture.bridge.requestNavigationWithRecovery(expectedSessionID: fixture.sessionID,
+            validating: {}, perform: {
+                #expect(fixture.bridge.navigationPreparationID == nil && held.released)
+                callbacks += 1
+                switch change {
+                case .current: break
+                case .cancellation: fixture.bridge.cancelNavigationPreparation()
+                case .endpoint: fixture.registrationToken = UUID(); fixture.register()
+                }
+                throw HanlinComposerInputCommitError.destinationUnavailable
+            })
+        try await eventually { held.acknowledgement != nil }
+        held.finishAcknowledgement()
+        try await eventually { held.release != nil }
+        held.finishRelease()
+        try await eventually { held.finished == 1 && fixture.bridge.navigationPreparationID == nil }
+        #expect(callbacks == 1 && held.saves == 1 && held.releases == 1)
+        if change == .current {
+            let failure = try #require(fixture.bridge.navigationFailure)
+            #expect(fixture.bridge.showsNavigationFailure && fixture.bridge.requiresNavigationPreparation)
+            #expect(failure.message == HanlinComposerInputCommitError.destinationUnavailable.localizedDescription)
+            fixture.bridge.retryNavigationFailure(id: failure.id, choice: .save)
+            try await eventually { callbacks == 2 && held.finished == 2 && fixture.bridge.navigationFailure != nil }
+            #expect(held.acknowledgements == 1 && held.saves == 1 && held.releases == 1,
+                    "Explicit destination retry must not repeat an already completed save or release")
+            #expect(fixture.bridge.navigationFailure?.id != failure.id)
+        } else {
+            #expect(fixture.bridge.navigationFailure == nil && !fixture.bridge.showsNavigationFailure,
+                    "A cancelled or replaced synchronous destination cannot present its old failure")
+        }
+        #expect(fixture.attempts.isEmpty)
+    }
+
     @Test(arguments: Route.allCases)
     func noFormKeepsTheOriginalSynchronousCallback(_ route: Route) throws {
         let fixture = try HanlinComposerInputCommitFixture()
@@ -179,6 +329,40 @@ struct HanlinComposerInputCommitTests {
         #expect(fixture.attempts.first?.observing == isObserve(route))
         #expect(fixture.draft.text.isEmpty && fixture.isResponding)
         #expect(fixture.errors.isEmpty)
+    }
+
+    @Test(arguments: CallbackChange.allCases)
+    func noFormFailureReportsOnlyItsCurrentSynchronousCallback(_ change: CallbackChange) throws {
+        let fixture = try HanlinComposerInputCommitFixture()
+        defer { fixture.retire() }
+        fixture.draft.text = "Keep the original draft שמור"
+        fixture.register()
+        var callbacks = 0
+        fixture.bridge.requestNavigationWithRecovery(expectedSessionID: fixture.sessionID,
+            validating: {}, perform: {
+                #expect(fixture.bridge.navigationPreparationID == nil)
+                callbacks += 1
+                switch change {
+                case .current: break
+                case .cancellation: fixture.bridge.cancelNavigationPreparation()
+                case .endpoint: fixture.registrationToken = UUID(); fixture.register()
+                }
+                throw HanlinComposerInputCommitError.destinationUnavailable
+            })
+        #expect(callbacks == 1, "Navigation without a form must remain synchronous")
+        #expect(fixture.bridge.navigationPreparationID == nil && !fixture.bridge.requiresNavigationPreparation)
+        if change == .current {
+            let failure = try #require(fixture.bridge.navigationFailure)
+            #expect(fixture.bridge.showsNavigationFailure)
+            #expect(failure.message == HanlinComposerInputCommitError.destinationUnavailable.localizedDescription)
+            fixture.bridge.retryNavigationFailure(id: failure.id, choice: .save)
+            let retried = try #require(fixture.bridge.navigationFailure)
+            #expect(callbacks == 2 && retried.id != failure.id && fixture.bridge.showsNavigationFailure)
+        } else {
+            #expect(fixture.bridge.navigationFailure == nil && !fixture.bridge.showsNavigationFailure,
+                    "A cancelled or replaced immediate destination cannot revive its failure UI")
+        }
+        #expect(fixture.draft.text == "Keep the original draft שמור" && fixture.attempts.isEmpty)
     }
 
     @Test(.timeLimit(.minutes(1)), arguments: Route.allCases)

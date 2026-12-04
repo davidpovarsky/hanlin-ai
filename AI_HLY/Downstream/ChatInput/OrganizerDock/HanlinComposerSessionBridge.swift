@@ -118,7 +118,7 @@ enum HanlinComposerInputCommitRegistration {
 }
 
 enum HanlinComposerInputCommitError: LocalizedError {
-    case changedInput, replaced, busy
+    case changedInput, replaced, busy, destinationUnavailable
 
     var errorDescription: String? {
         let key: String.LocalizationValue
@@ -126,6 +126,7 @@ enum HanlinComposerInputCommitError: LocalizedError {
         case .changedInput: key = "composer_input_changed"
         case .replaced: key = "composer_input_replaced"
         case .busy: key = "composer_input_busy"
+        case .destinationUnavailable: key = "home_navigation_destination_unavailable"
         }
         return String(localized: key, table: "AgentHomeLive", bundle: HanlinLocalization.bundle)
     }
@@ -364,6 +365,43 @@ final class HanlinActiveComposerSessionBridge {
     /// One UI navigation attempt, never a queue of actions or a tool identity.
     private(set) var navigationPreparationID: UUID?
     @ObservationIgnored private var navigationPreparationTask: Task<Void, Never>?
+    // The synchronous destination may unregister its own endpoint. Its separate
+    // callback token detects cancellation/replacement after releasing the Task
+    // handle, without reviving an obsolete failure recipient.
+    @ObservationIgnored private var navigationCallbackID: UUID?
+
+    /// One failed original UI request for its native confirmation. It is never
+    /// replayed automatically, and cannot adopt a newer endpoint or Home input.
+    struct NavigationFailure: Identifiable {
+        let id = UUID()
+        let message: String
+        fileprivate let request: NavigationRequest
+    }
+
+    fileprivate struct NavigationRequest {
+        let expectedSessionID: UUID?
+        let endpointID: UUID?
+        let registration: UUID?
+        let row: ObjectIdentifier?
+        let inputID: UUID?
+        let validating: @MainActor () throws -> Void
+        let perform: @MainActor () throws -> Void
+
+        @MainActor func requireCurrent(_ bridge: HanlinActiveComposerSessionBridge) throws {
+            try Task.checkCancellation()
+            let current = bridge.activeEndpoint
+            guard bridge.expectedActiveSessionID == nil || bridge.expectedActiveSessionID == expectedSessionID,
+                  current?.sessionID == endpointID, current?.registrationToken == registration,
+                  current.map({ ObjectIdentifier($0.chatRecord) }) == row,
+                  current?.readInputCommit?()?.id == inputID else {
+                throw HanlinComposerInputCommitError.replaced
+            }
+            try validating()
+        }
+    }
+
+    private(set) var navigationFailure: NavigationFailure?
+    var showsNavigationFailure = false
 
     /// Set of submission IDs already accepted, guaranteeing at-most-once execution.
     private(set) var completedSubmissionIDs: Set<UUID> = []
@@ -691,6 +729,48 @@ final class HanlinActiveComposerSessionBridge {
 
     var requiresNavigationPreparation: Bool { activeEndpoint?.requiresInputCommit == true }
 
+    func requestNavigationWithRecovery(
+        expectedSessionID: UUID?, validating: @escaping @MainActor () throws -> Void,
+        perform: @escaping @MainActor () throws -> Void
+    ) {
+        // Repeated native selection/button delivery while preparing is not a
+        // second destination. Only the current original request can complete.
+        guard navigationPreparationID == nil else { return }
+        dismissNavigationFailure()
+        let endpoint = activeEndpoint
+        let request = NavigationRequest(expectedSessionID: expectedSessionID,
+            endpointID: endpoint?.sessionID, registration: endpoint?.registrationToken,
+            row: endpoint.map { ObjectIdentifier($0.chatRecord) }, inputID: endpoint?.readInputCommit?()?.id,
+            validating: validating, perform: perform)
+        requestNavigation(request, choice: .save)
+    }
+
+    func retryNavigationFailure(id: UUID, choice: HanlinComposerInputCommit.LeaveChoice) {
+        guard let failure = navigationFailure, failure.id == id,
+              navigationPreparationID == nil else { return }
+        let request = failure.request
+        dismissNavigationFailure()
+        requestNavigation(request, choice: choice)
+    }
+
+    func dismissNavigationFailure() {
+        showsNavigationFailure = false
+        navigationFailure = nil
+    }
+
+    private func requestNavigation(_ request: NavigationRequest, choice: HanlinComposerInputCommit.LeaveChoice) {
+        guard (try? request.requireCurrent(self)) != nil else { return }
+        requestNavigation(expectedSessionID: request.expectedSessionID, choice: choice,
+            validating: { [weak self] in
+                guard let self else { throw HanlinComposerInputCommitError.replaced }
+                try request.requireCurrent(self)
+            }, performThrowing: request.perform, onFailure: { [weak self] error in
+                guard let self, (try? request.requireCurrent(self)) != nil else { return }
+                navigationFailure = .init(message: error.localizedDescription, request: request)
+                showsNavigationFailure = true
+            })
+    }
+
     /// Capture the original UI event before starting its task. Navigation does
     /// not require a selected model, an empty stream, or Send readiness. The
     /// caller keeps ownership of the actual route and validates it across ACKs.
@@ -701,8 +781,19 @@ final class HanlinActiveComposerSessionBridge {
         perform continuation: @escaping @MainActor () -> Void,
         onFailure: @escaping @MainActor (Error) -> Void
     ) {
+        requestNavigation(expectedSessionID: expectedSessionID, choice: choice, validating: validating,
+                          performThrowing: continuation, onFailure: onFailure)
+    }
+
+    private func requestNavigation(
+        expectedSessionID: UUID?, choice: HanlinComposerInputCommit.LeaveChoice,
+        validating: @escaping @MainActor () throws -> Void,
+        performThrowing continuation: @escaping @MainActor () throws -> Void,
+        onFailure: @escaping @MainActor (Error) -> Void
+    ) {
         do {
             guard navigationPreparationID == nil else { throw HanlinComposerInputCommitError.busy }
+            navigationCallbackID = nil
             let endpoint = activeEndpoint
             let requireRoute = { [weak self] in
                 try Task.checkCancellation()
@@ -726,7 +817,17 @@ final class HanlinActiveComposerSessionBridge {
             try requireRoute()
             guard let endpoint, let input = endpoint.readInputCommit?() else {
                 if let endpoint { snapshotDraft(from: endpoint) }
-                continuation()
+                let callbackID = UUID()
+                navigationCallbackID = callbackID
+                defer { if navigationCallbackID == callbackID { navigationCallbackID = nil } }
+                do { try continuation() }
+                catch {
+                    // Preserve immediate legacy navigation, while preventing
+                    // a cancelled or replaced callback from reopening its UI.
+                    guard navigationCallbackID == callbackID,
+                          (try? requireRoute()) != nil else { return }
+                    onFailure(error)
+                }
                 return
             }
             // A legacy commit-only form is not evidence that its host can be
@@ -747,6 +848,7 @@ final class HanlinActiveComposerSessionBridge {
                         self?.navigationPreparationID = nil
                         self?.navigationPreparationTask = nil
                     }
+                    if self?.navigationCallbackID == id { self?.navigationCallbackID = nil }
                 }
                 do {
                     _ = try await leave(choice, requireInput, requireInput) { [weak self] in
@@ -755,16 +857,25 @@ final class HanlinActiveComposerSessionBridge {
                         snapshotDraft(from: endpoint)
                         // Clear our own attempt before the original route's
                         // synchronous unregister; it must not cancel itself.
+                        navigationCallbackID = id
                         navigationPreparationID = nil
                         navigationPreparationTask = nil
-                        continuation()
+                        try continuation()
                         return true
                     }
                 } catch {
                     // Retained failure UI belongs to the same attempt, input
                     // and route. Cancellation/replacement cannot report into
                     // the next destination or reopen an obsolete alert.
-                    guard (try? requireInput()) != nil else { return }
+                    if self?.navigationCallbackID == id {
+                        // A failed destination must not mark leave accepted.
+                        // The Task no longer owns the callback's token after an
+                        // unregister, explicit cancellation or newer request.
+                        guard (try? requireRoute()) != nil,
+                              endpoint.readInputCommit?()?.id == input.id else { return }
+                    } else {
+                        guard (try? requireInput()) != nil else { return }
+                    }
                     onFailure(error)
                 }
             }
@@ -775,6 +886,8 @@ final class HanlinActiveComposerSessionBridge {
         navigationPreparationTask?.cancel()
         navigationPreparationTask = nil
         navigationPreparationID = nil
+        navigationCallbackID = nil
+        dismissNavigationFailure()
     }
 
     @discardableResult

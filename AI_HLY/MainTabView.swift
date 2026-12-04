@@ -20,6 +20,8 @@ struct MainTabView: View {
     private let splitCoordinator = HanlinAppSplitOriginCoordinator.shared
     @ObservedObject private var torahRouter = TorahStudyNavigationRouter.shared
     @State private var requestedConversation: HanlinConversationSelection?
+    @State private var sessionBridge = HanlinActiveComposerSessionBridge()
+    @State private var navigationEpoch = UUID()
     @State private var showsVision = false
     @State private var companionUnavailable = false
     @State private var opensCompanionAfterDismissal = false
@@ -48,7 +50,7 @@ struct MainTabView: View {
     var body: some View {
         // One workspace owns the entire scene. Sidebar destinations do not
         // reserve a second top or bottom navigation bar around the chat.
-        ListView(requestedSelection: $requestedConversation,
+        ListView(requestedSelection: $requestedConversation, sessionBridge: sessionBridge,
             onOpenProfile: { modal = .profile }, onOpenMiniApps: openCompanion,
             onOpenVision: { showsVision = true },
             onOpenLibrary: { modal = .library })
@@ -94,7 +96,7 @@ struct MainTabView: View {
             VisionView(selectedTab: Binding(get: { 1 }, set: { if $0 != 1 { showsVision = false } }))
         }
         .onReceive(NotificationCenter.default.publisher(for: .openVisionView)) { _ in
-            showsVision = true
+            navigate { showsVision = true }
         }
         .onChange(of: splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID)?.id, initial: true) {
             if splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID) != nil { modal = nil }
@@ -112,9 +114,18 @@ struct MainTabView: View {
         }
         .onChange(of: deepLinkTarget) {
             if deepLinkTarget == "vision" {
-                showsVision = true
-                deepLinkTarget = nil
+                let target = $deepLinkTarget
+                navigate(validating: {
+                    guard target.wrappedValue == "vision" else { throw HanlinComposerInputCommitError.replaced }
+                }) {
+                    showsVision = true
+                    deepLinkTarget = nil
+                }
             }
+        }
+        .onDisappear {
+            navigationEpoch = UUID()
+            sessionBridge.cancelNavigationPreparation()
         }
         .alert(Text("MiniApps unavailable", bundle: HanlinLocalization.bundle), isPresented: $companionUnavailable) {
             Button(hanlin: "OK", role: .cancel) {}
@@ -131,6 +142,20 @@ struct MainTabView: View {
                 TorahSourceReaderView(deepLink: link)
             }
         }
+    }
+
+    private func navigate(validating: @escaping @MainActor () throws -> Void = {},
+                          perform: @escaping @MainActor () throws -> Void) {
+        let epoch = $navigationEpoch, expectedEpoch = navigationEpoch
+        let currentModal = $modal, expectedModal = modal
+        let vision = $showsVision, expectedVision = showsVision
+        sessionBridge.requestNavigationWithRecovery(
+            expectedSessionID: sessionBridge.activeEndpoint?.sessionID ?? sessionBridge.expectedActiveSessionID,
+            validating: {
+                guard epoch.wrappedValue == expectedEpoch, currentModal.wrappedValue == expectedModal,
+                      vision.wrappedValue == expectedVision else { throw HanlinComposerInputCommitError.replaced }
+                try validating()
+            }, perform: perform)
     }
 
     private func openCompanion() {
