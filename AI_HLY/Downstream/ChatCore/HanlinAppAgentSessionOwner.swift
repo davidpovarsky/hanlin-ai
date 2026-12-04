@@ -1599,7 +1599,8 @@ final class HanlinAppAgentSessionOwner {
             return existing
         }
         let value = HanlinAgentDelegationCoordinator(parent: parent.identity, parentRunID: runID,
-            parentProfile: profile, authorizedToolAgentIDs: authorizedToolAgentIDs, factory: factory)
+            parentProfile: profile, authorizedToolAgentIDs: authorizedToolAgentIDs, factory: factory,
+            controlOwner: parent)
         value.onEvent = { [weak self] event in self?.onDelegationEvent?(event) }
         childCoordinators[coordinationKey] = value
         return value
