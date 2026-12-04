@@ -11,7 +11,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, messageCompose, nfc, maps, location, weather, alarms, vision, visionKit, pdf, naturalLanguage, dataDetection, photos, speech, speechSynthesis, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, screenCapture, tabular, motion, health, catalog }
+    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, messageCompose, nfc, bluetooth, maps, location, weather, alarms, vision, visionKit, pdf, naturalLanguage, dataDetection, photos, speech, speechSynthesis, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, screenCapture, tabular, motion, health, catalog }
     let kind: Kind
 
     var name: String {
@@ -21,6 +21,7 @@ struct AppleNativeTool: NativeTool {
         case .contacts: "apple_contacts"
         case .messageCompose: "apple_message_compose"
         case .nfc: "apple_nfc"
+        case .bluetooth: "apple_bluetooth"
         case .maps: "apple_maps"
         case .location: "apple_location"
         case .weather: "apple_weather"
@@ -56,6 +57,7 @@ struct AppleNativeTool: NativeTool {
         case .contacts: "Apple contacts"
         case .messageCompose: "messageComposeNative.title"
         case .nfc: "nfcNative.title"
+        case .bluetooth: "bluetoothNative.title"
         case .maps: "Apple Maps"
         case .location: "Location"
         case .weather: "Apple Weather"
@@ -92,6 +94,7 @@ struct AppleNativeTool: NativeTool {
         case .contacts: "person.crop.rectangle.stack"
         case .messageCompose: "envelope"
         case .nfc: "wave.3.right.circle"
+        case .bluetooth: "antenna.radiowaves.left.and.right"
         case .maps: "map"
         case .location: "location"
         case .weather: "cloud.sun"
@@ -127,6 +130,7 @@ struct AppleNativeTool: NativeTool {
         case .contacts: "contacts"
         case .messageCompose: "message_compose"
         case .nfc: "nfc"
+        case .bluetooth: "bluetooth"
         case .maps: "maps"
         case .location: "location"
         case .weather: "weather"
@@ -161,6 +165,10 @@ struct AppleNativeTool: NativeTool {
         case .cloud: return entries.map(HanlinSystemServicesBroker.cloudHostDescriptor)
         case .screenCapture: return entries.map(HanlinSystemServicesBroker.screenCaptureHostDescriptor)
         case .speechSynthesis: return entries.map(HanlinAppleCapabilityCatalog.speechSynthesisHostDescriptor)
+        case .bluetooth:
+            return entries.filter {
+                $0.operationID == "bluetooth.capabilities" || HanlinSystemServicesBroker.bluetoothHostIsInstalled
+            }
         default: return entries
         }
     }
@@ -224,6 +232,8 @@ struct AppleNativeTool: NativeTool {
             Self.messageComposeToolDescription
         case .nfc:
             Self.nfcToolDescription
+        case .bluetooth:
+            Self.bluetoothToolDescription
         case .visionKit:
             Self.visionKitToolDescription
         case .tabular:
@@ -339,6 +349,9 @@ struct AppleNativeTool: NativeTool {
         var visionSourceFile: NativeUIFileReference?
         var translationRequest: HanlinTranslationRequest?
         do {
+            if kind == .bluetooth, argumentsJSON.utf8.count > HanlinAppleBluetoothBudget.standard.maximumWireBytes + 4_096 {
+                throw HanlinHostServiceError.invalidRequest("The Bluetooth request exceeds its original wire limit.")
+            }
             if kind == .nfc, argumentsJSON.utf8.count > HanlinAppleNFCBudget.standard.maximumWireBytes + 4_096 {
                 throw HanlinHostServiceError.invalidRequest("The NFC request exceeds its original wire limit.")
             }
@@ -422,6 +435,13 @@ struct AppleNativeTool: NativeTool {
                     if request.operation != .capabilities {
                         try Task.checkCancellation()
                         return try Self.visionKitSessionRequired(request)
+                    }
+                }
+                if kind == .bluetooth {
+                    let request = try Self.bluetoothRequest(operationID: operationID, parameters: parameters)
+                    if request.operation != .capabilities {
+                        try Task.checkCancellation()
+                        return try Self.bluetoothSessionRequired(request)
                     }
                 }
                 if kind == .nfc {
@@ -1024,7 +1044,7 @@ struct AppleNativeTool: NativeTool {
         case .visionKit: Self.visionKitComposer
         case .speechSynthesis: Self.speechSynthesisComposer
         case .dataDetection: Self.dataDetectionComposer
-        case .system, .cloud, .nfc, .catalog: nil
+        case .system, .cloud, .nfc, .bluetooth, .catalog: nil
         }
     }
 
@@ -1314,6 +1334,7 @@ struct AppleNativeTool: NativeTool {
         if kind == .vision && visionTracking { return try Self.visionTrackingResultBlocks(json: json) }
         if kind == .messageCompose { return try Self.messageComposeResultBlocks(json: json) }
         if kind == .nfc { return try Self.nfcResultBlocks(json: json) }
+        if kind == .bluetooth { return try Self.bluetoothResultBlocks(json: json) }
         if kind == .visionKit { return try Self.visionKitResultBlocks(json: json) }
         if kind == .speechSynthesis { return try await speechSynthesisResultBlocks(json: json) }
         if kind == .dataDetection { return try await dataDetectionResultBlocks(json: json, context: context) }

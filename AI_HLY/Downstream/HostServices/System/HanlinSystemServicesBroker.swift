@@ -286,6 +286,14 @@ extension HanlinSystemServicesBroker {
         #endif
     }
 
+    nonisolated static var bluetoothHostIsInstalled: Bool {
+        #if os(iOS) && canImport(CoreBluetooth) && canImport(UIKit)
+        true
+        #else
+        false
+        #endif
+    }
+
     private nonisolated static func mediaOperation(_ operationID: String) -> HanlinMediaOperation? {
         guard operationID.hasPrefix("media."),
               let operation = HanlinMediaOperation(rawValue: String(operationID.dropFirst("media.".count))) else { return nil }
@@ -307,7 +315,7 @@ extension HanlinSystemServicesBroker {
             }.map { descriptor in
                 var entry = descriptor
                 let bound = Self.mediaOperation(entry.operationID) != nil ||
-                    HanlinAppleMediaAudioConversionHostRequest.operation(for: entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "nfc", "speechSynthesis", "dataDetection", "visionkit"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
+                    HanlinAppleMediaAudioConversionHostRequest.operation(for: entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "nfc", "bluetooth", "speechSynthesis", "dataDetection", "visionkit"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") || entry.operationID.hasPrefix("health.") ||
@@ -316,6 +324,7 @@ extension HanlinSystemServicesBroker {
                     let configured = entry.family != "cloudkit" || cloudService != nil || entry.operationID == "cloudkit.collections"
                     let allowed = context.allowsAppleAPI && configured &&
                         (entry.family != "nfc" || entry.operationID == "nfc.capabilities" || Self.nfcHostIsInstalled) &&
+                        (entry.family != "bluetooth" || entry.operationID == "bluetooth.capabilities" || Self.bluetoothHostIsInstalled) &&
                         (entry.family != "visionkit" || Self.visionKitHostIsInstalled) && (["system.information", "system.network_information", "system.haptics_capabilities", "system.play_haptic_pattern"].contains(entry.operationID)
                         || context.effectiveCapabilities.contains(where: {
                             HanlinHostCapabilityAuthority.canonicalCapabilityID($0) == HanlinHostCapabilityAuthority.canonicalCapabilityID(entry.family)
@@ -323,7 +332,8 @@ extension HanlinSystemServicesBroker {
                         || context.effectiveCapabilities.contains("all"))
                     let nativeUIContinuation = (entry.family == "message_compose" && entry.operationID != "message_compose.capabilities") ||
                         (entry.family == "visionkit" && entry.operationID != "visionkit.capabilities") ||
-                        (entry.family == "nfc" && entry.operationID != "nfc.capabilities")
+                        (entry.family == "nfc" && entry.operationID != "nfc.capabilities") ||
+                        (entry.family == "bluetooth" && entry.operationID != "bluetooth.capabilities")
                     for consumer in ["agent", "expo", "nativescript"] {
                         entry.exposure[consumer] = allowed && (!nativeUIContinuation || consumer == "agent") ? "exposed" : "notExposed"
                     }
@@ -334,6 +344,7 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "contacts" { entry.toolIDs = ["apple_contacts"] }
                     if entry.family == "message_compose" { entry.toolIDs = ["apple_message_compose"] }
                     if entry.family == "nfc" { entry.toolIDs = ["apple_nfc"] }
+                    if entry.family == "bluetooth" { entry.toolIDs = ["apple_bluetooth"] }
                     if entry.family == "visionkit" { entry.toolIDs = ["apple_visionkit"] }
                     if entry.family == "maps" { entry.toolIDs = ["apple_maps"] }
                     if entry.family == "location" { entry.toolIDs = ["apple_location"] }
@@ -534,6 +545,18 @@ extension HanlinSystemServicesBroker {
             let request = try HanlinAppleSpeechSynthesisHostRequest.decode(operationID: operationID,
                 parametersJSON: parametersJSON, inputCount: inputs.count)
             return try await executeSpeechSynthesisRequest(request, context: context, progress: progress)
+        }
+        if inputFamily == "bluetooth" {
+            try requireCapability("bluetooth", in: context)
+            let request = try Self.bluetoothRequest(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            guard request.operation == .capabilities else {
+                throw HanlinHostServiceError.invalidCallerContext(
+                    "Bluetooth actions require the original visible NativeApp continuation.")
+            }
+            let result = try await bluetoothCapabilities(context: context)
+            try requireBluetoothAuthority(operation: .capabilities, context: context)
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
         }
         if inputFamily == "nfc" {
             try requireCapability("nfc", in: context)

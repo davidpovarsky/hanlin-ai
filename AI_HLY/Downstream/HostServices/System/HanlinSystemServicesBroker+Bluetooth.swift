@@ -3,6 +3,29 @@ import HanlinPlatformContracts
 import HanlinScriptDeviceServices
 
 extension HanlinSystemServicesBroker {
+    /// The Tool and original Host use the same bounded native request binding.
+    /// No JSON field can supply presentation, file, session or capability authority.
+    nonisolated static func bluetoothRequest(
+        operationID: String, parametersJSON: String, inputCount: Int
+    ) throws -> HanlinAppleBluetoothRequest {
+        guard inputCount == 0,
+              let operation = HanlinAppleBluetoothOperation.allCases.first(where: { $0.operationID == operationID }) else {
+            throw HanlinHostServiceError.invalidRequest("Unknown Bluetooth operation or unexpected resource inputs.")
+        }
+        try HanlinAppleBluetoothRequest.validateWireByteCount(parametersJSON)
+        guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(
+            Data(parametersJSON.utf8), limits: .unbounded) else {
+            throw HanlinHostServiceError.invalidRequest("Bluetooth parameters must be an object.")
+        }
+        if let supplied = parameters["operation"], supplied != .string(operation.rawValue) {
+            throw HanlinHostServiceError.invalidRequest("Bluetooth operation does not match its registered operation ID.")
+        }
+        parameters["operation"] = .string(operation.rawValue)
+        let nativeJSON = String(decoding: try HanlinJSONValue.object(parameters)
+            .canonicalJSONData(limits: .unbounded), as: UTF8.self)
+        return try HanlinAppleBluetoothRequest.decode(nativeJSON)
+    }
+
     /// Static native facts only. This does not create a central manager, scan,
     /// connect to a peripheral, or request authorization.
     @MainActor
