@@ -73,7 +73,7 @@ struct SkillDetailView: View {
         .task(id: instructionLoadID) {
             guard let descriptor else { return }
             let loadID = instructionLoadID
-            let text = await HanlinSkillCatalog.shared.loadInstructions(for: descriptor)
+            let text = await HanlinSkillCatalog.shared.inspectInstalledInstructions(for: descriptor) ?? ""
             guard !Task.isCancelled, instructionLoadID == loadID else { return }
             instructionsText = text
         }
