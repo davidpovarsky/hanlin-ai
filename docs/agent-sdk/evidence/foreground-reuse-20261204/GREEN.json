@@ -1,0 +1,25 @@
+{
+  "atUTC": "2026-12-04T03:26:43.764192+00:00",
+  "startedAtUTC": "2026-12-04T03:26:41.962501+00:00",
+  "sourceBase": "ecdeb0a7173464c5a7207425c885d67fc1a982b5",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-otz-final05-foreground46-20261204",
+  "command": [
+    "/usr/bin/python3",
+    "Scripts/ProductSplit/test_restore_host_proof.py",
+    "-v"
+  ],
+  "exit": 0,
+  "diffCheckExit": 0,
+  "helperBeforeSHA256": "9f76722ff6518454ccb18ed57993c5962a489bc70345512652dcc88adb2202c8",
+  "helperAfterSHA256": "b45b5d92a0899723b1769bb0244632b85b28ef598cd38ec0deab075c6dc60b23",
+  "testSHA256": "32969981f28e581fa8a61ed3a934b91d8059a4baa1d4a8902d4f953535c76ab3",
+  "productPatchSHA256": "470d18b2ad8814b7619ca3561b704c79e44269345026c63a532ae0ca2ce757ec",
+  "sourceCount": 46,
+  "originalNativeCases": 53,
+  "rawFixtureSHA256": "0cff77258fc304cdc3302b8d3057100087405e5038198a108be7c3c8a6f2c1d2",
+  "stdoutSHA256": "e6bbad4e4eb1e1495559a083bdd3aea70675a735391e86a323a521fb87d962af",
+  "stderrSHA256": "85b6dc9073e85f4d55f0051badfeb535ac4777c8eec1a36765396130c2385784",
+  "nativeTestsExecuted": 0,
+  "targetPlatformCompilerAdmission": false,
+  "scope": "Executed original offline Python proof validator with authentic original recorded compiler/platform; future actual hosted platform/compiler admission stays mandatory."
+}

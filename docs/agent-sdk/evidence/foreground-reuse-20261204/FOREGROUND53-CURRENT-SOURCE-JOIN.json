@@ -1,0 +1,426 @@
+{
+  "atUTC": "2026-12-04T03:19:31.841459+00:00",
+  "originalRun": 47237753102,
+  "originalSource": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "originalReportSHA256": "09bdd729d819872039c75dedee2e30ae80eac7ba3523a217df6a0808ce10deca",
+  "currentSource": "ecdeb0a7173464c5a7207425c885d67fc1a982b5",
+  "currentTree": "3e6c57f19c7190ab4af55e6583d6e3070706bbba",
+  "status": "SOURCE_JOIN_MISMATCH",
+  "originalStatus": "EXECUTED_PASS",
+  "originalCount": 53,
+  "membershipExact": true,
+  "actualMemberCount": 46,
+  "sourceRows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCanonicalMiniAppCatalog.swift",
+      "gitBlob": "e68768d09582e2ebc4159566a8493bd1e852c803",
+      "originalSHA256": "408ce934d6c195498caf4ac62c6de8e2b8239833f01974d0da810645073de5ff",
+      "currentSHA256": "408ce934d6c195498caf4ac62c6de8e2b8239833f01974d0da810645073de5ff",
+      "bytes": 7112,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "gitBlob": "6e7fc3d683b90252468bc4403851a64f57f5b5f9",
+      "originalSHA256": "01bf31169e04ca73898fc830d72e0d8824c43563678291823103ac978f114f2c",
+      "currentSHA256": "01bf31169e04ca73898fc830d72e0d8824c43563678291823103ac978f114f2c",
+      "bytes": 8278,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAgentWorkspaceIdentity.swift",
+      "gitBlob": "c58b2d91569df853c0cc51a5fb89fa92a53cd7b1",
+      "originalSHA256": "d99ec0e6a0e6370a56a05b7c8ea5eb99995aba68a1caada9d3060e5306526d2d",
+      "currentSHA256": "d99ec0e6a0e6370a56a05b7c8ea5eb99995aba68a1caada9d3060e5306526d2d",
+      "bytes": 2897,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
+      "gitBlob": "c31b1de6b371dbcdf8e792aa6fa24049f72bd247",
+      "originalSHA256": "eced270fa6b134eb082125550af2518f59d43b72ff99fe75ec05b7150aa8b6ab",
+      "currentSHA256": "eced270fa6b134eb082125550af2518f59d43b72ff99fe75ec05b7150aa8b6ab",
+      "bytes": 5839,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift",
+      "gitBlob": "b69d6c21c851daa89406d207405d475b41d0a497",
+      "originalSHA256": "eb8ec5975b912c87f973064fef9ce000051894b27e9c58fdeec7f4aee23a531b",
+      "currentSHA256": "eb8ec5975b912c87f973064fef9ce000051894b27e9c58fdeec7f4aee23a531b",
+      "bytes": 6229,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCatalogContracts.swift",
+      "gitBlob": "9526fe7c52589500dd7baa6cbef12fbc037baf4c",
+      "originalSHA256": "757478b238a1fc3144ef51c70275539502f959dd2aca9e67dbbf2449b24f7473",
+      "currentSHA256": "757478b238a1fc3144ef51c70275539502f959dd2aca9e67dbbf2449b24f7473",
+      "bytes": 9413,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinChatStructuredPart.swift",
+      "gitBlob": "e5b10543c2fe174934c17a328ec38db58fa71a82",
+      "originalSHA256": "07479b91a7ce77a8fdf5d53f3cb16939d9d46b0287efbd50b8b20b446c8ea2fa",
+      "currentSHA256": "07479b91a7ce77a8fdf5d53f3cb16939d9d46b0287efbd50b8b20b446c8ea2fa",
+      "bytes": 3784,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
+      "gitBlob": "2d531a3305dd26654679ed08972e9ff8d211d7df",
+      "originalSHA256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+      "currentSHA256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+      "bytes": 15251,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerTemporalValue.swift",
+      "gitBlob": "095923f53e9c86c8a546b707c81a3c28802cee5b",
+      "originalSHA256": "d3fa4305e79ebdb72a440d3fc3931ec159dcf9d31b875190be0151182690f576",
+      "currentSHA256": "d3fa4305e79ebdb72a440d3fc3931ec159dcf9d31b875190be0151182690f576",
+      "bytes": 6030,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinContractError.swift",
+      "gitBlob": "1ba95599146746e21dc29d48fcf6437d2cd8a3e1",
+      "originalSHA256": "ad59a698345d7c218b3787c721b93fc6104ae462f7f11000d9204b1dd03e8518",
+      "currentSHA256": "ad59a698345d7c218b3787c721b93fc6104ae462f7f11000d9204b1dd03e8518",
+      "bytes": 5423,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+      "gitBlob": "1497945d5febdbf2467deb4d171e8c1f26bcf547",
+      "originalSHA256": "6ddfa1da79db8f84f26c5cd1894043c2f9a8b5626fabbe674ac8541c3456d2bb",
+      "currentSHA256": "6ddfa1da79db8f84f26c5cd1894043c2f9a8b5626fabbe674ac8541c3456d2bb",
+      "bytes": 45063,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinExposureContracts.swift",
+      "gitBlob": "0aea0d29247271384d2b4cbb084d7ecf5d2aacbc",
+      "originalSHA256": "a975c82c8584d3f46e06150efc1222c4688283c62b5cb767b777fbafaf08ed64",
+      "currentSHA256": "a975c82c8584d3f46e06150efc1222c4688283c62b5cb767b777fbafaf08ed64",
+      "bytes": 21909,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+      "gitBlob": "21850d5a3d5282e54debdc11cf008dc5b6dd4f5d",
+      "originalSHA256": "02d34beb9cd36bc236e0326427e800d369c50cab0d052b773c2e8c19bb0c6f8c",
+      "currentSHA256": "02d34beb9cd36bc236e0326427e800d369c50cab0d052b773c2e8c19bb0c6f8c",
+      "bytes": 16108,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift",
+      "gitBlob": "5e788e7b4ab1519d2ddd52d6b31253a4be436fa6",
+      "originalSHA256": "d763b95edd959241d4c6931892802eb20f1bf90bd21037ed6371c4d68a5e661a",
+      "currentSHA256": "d763b95edd959241d4c6931892802eb20f1bf90bd21037ed6371c4d68a5e661a",
+      "bytes": 4842,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestJSONValue.swift",
+      "gitBlob": "4fb40198f65397841da584e6d7520bfe9c026014",
+      "originalSHA256": "ebf50ac1114b9f7c3d2264ab2ef86dadb7b3b720c5e4201901a7cbcc30a64e72",
+      "currentSHA256": "ebf50ac1114b9f7c3d2264ab2ef86dadb7b3b720c5e4201901a7cbcc30a64e72",
+      "bytes": 3308,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift",
+      "gitBlob": "a73f006bef1744d5a9a82738d99abd3e1328d0b9",
+      "originalSHA256": "ef40e7b0ee39954a7d704a121adb03a13b1cd02db0cba8c28e47fb0af49a7a33",
+      "currentSHA256": "ef40e7b0ee39954a7d704a121adb03a13b1cd02db0cba8c28e47fb0af49a7a33",
+      "bytes": 5169,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift",
+      "gitBlob": "0224586d26cd2dc5b1f9f4618c61ba493093c917",
+      "originalSHA256": "eb880c3c00a789bcd21d8e0cbc353018e32b4e7d7f781415809781751515ae63",
+      "currentSHA256": "eb880c3c00a789bcd21d8e0cbc353018e32b4e7d7f781415809781751515ae63",
+      "bytes": 6472,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPackagePath.swift",
+      "gitBlob": "86aee50fb8cdae2459c7ed3b98091b91b45049f3",
+      "originalSHA256": "ab230354fd913397dfb2cb776bdde629fe0cf603b17729a7b9dc7cd9aab98c76",
+      "currentSHA256": "ab230354fd913397dfb2cb776bdde629fe0cf603b17729a7b9dc7cd9aab98c76",
+      "bytes": 1600,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPermissionContracts.swift",
+      "gitBlob": "3f7819721750b12326c6b8c5c37dce89eb9eb197",
+      "originalSHA256": "f0911d44d578d35f2714b30e4aa925a953475d54fb4f9ee2da39cf0f8590fed3",
+      "currentSHA256": "f0911d44d578d35f2714b30e4aa925a953475d54fb4f9ee2da39cf0f8590fed3",
+      "bytes": 8912,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift",
+      "gitBlob": "34c86b40cd1741240ef4553f8dc4862a9a1e0e27",
+      "originalSHA256": "e7e6dcb882b853a086c8ea33023de3a3f6889eefd6ed7c7075ba26d1ba511134",
+      "currentSHA256": "e7e6dcb882b853a086c8ea33023de3a3f6889eefd6ed7c7075ba26d1ba511134",
+      "bytes": 1806,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPresentationContracts.swift",
+      "gitBlob": "77fc5f4932300b4d96c97510320a545fcb77fb87",
+      "originalSHA256": "2e6c055d35355a88b2ba92ea88ddc07fe932cb00bc006dfe9b241d43f1f07548",
+      "currentSHA256": "2e6c055d35355a88b2ba92ea88ddc07fe932cb00bc006dfe9b241d43f1f07548",
+      "bytes": 12525,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+      "gitBlob": "583adfd86eef1311d149f8258aaeda3406817113",
+      "originalSHA256": "43bffad1d4245d9a00924aab08ffd498a622d32321b5165ff036f0e425140262",
+      "currentSHA256": "43bffad1d4245d9a00924aab08ffd498a622d32321b5165ff036f0e425140262",
+      "bytes": 5825,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinScriptContracts.swift",
+      "gitBlob": "067bf52abf36d99c01d9cd209c66b1eaf19ae845",
+      "originalSHA256": "a4977c18a612674e935f2068005b759de4890dc088764b86b4eaf616c3e1932c",
+      "currentSHA256": "a4977c18a612674e935f2068005b759de4890dc088764b86b4eaf616c3e1932c",
+      "bytes": 32209,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSessionContracts.swift",
+      "gitBlob": "89d5d8be6916d7024efeb8d548dba719d5ac9657",
+      "originalSHA256": "03493cb4f2f414088282d97b2b4c0a01a918c0df1db78451974400bbfcba7386",
+      "currentSHA256": "03493cb4f2f414088282d97b2b4c0a01a918c0df1db78451974400bbfcba7386",
+      "bytes": 6805,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutProgress.swift",
+      "gitBlob": "0e0128cfb0fa21dcce9385af20c5937a280336a8",
+      "originalSHA256": "da618582dbed4d29b36fe512fe566c1dfc3382156ba4e2f5e88076dc77f90d00",
+      "currentSHA256": "da618582dbed4d29b36fe512fe566c1dfc3382156ba4e2f5e88076dc77f90d00",
+      "bytes": 881,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift",
+      "gitBlob": "80787261c28bebc1da8fb28ca157c388143aea87",
+      "originalSHA256": "633f70697d883b7c2b0e5a70bba016d6341ca55cc25038c2c87ba4edfbf5d605",
+      "currentSHA256": "633f70697d883b7c2b0e5a70bba016d6341ca55cc25038c2c87ba4edfbf5d605",
+      "bytes": 2577,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSkillContracts.swift",
+      "gitBlob": "8a796f3329ee2f04da1bb74e1fa03ecd96e08170",
+      "originalSHA256": "cb8910c6d12ac4cc0f8546e89a0a514151fc9d3cd53d30aacd8abc479f2af99f",
+      "currentSHA256": "cb8910c6d12ac4cc0f8546e89a0a514151fc9d3cd53d30aacd8abc479f2af99f",
+      "bytes": 3494,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift",
+      "gitBlob": "512b38ccdd73737f4449ec8943ada3b76f3fae38",
+      "originalSHA256": "ee87c52bc778c1a3848c37e125a709378f69e032ca91f80cc58f250a3c81a3f5",
+      "currentSHA256": "ee87c52bc778c1a3848c37e125a709378f69e032ca91f80cc58f250a3c81a3f5",
+      "bytes": 523,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolApprovalDescriptor.swift",
+      "gitBlob": "2c725546d8bca3fa6188a5bd1a0f1052869ec191",
+      "originalSHA256": "f091f9d83f629f5ba94b4fd30c6775255226f13a671eb047a1dc40f3c3a30ca7",
+      "currentSHA256": "f091f9d83f629f5ba94b4fd30c6775255226f13a671eb047a1dc40f3c3a30ca7",
+      "bytes": 2265,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolContracts.swift",
+      "gitBlob": "2974c7eea85d2007ab3847c746a2632b68cdb05c",
+      "originalSHA256": "8ce9c0771689e43f24b42fb16b0f1bf2a545628e99f972b625af57314257156d",
+      "currentSHA256": "8ce9c0771689e43f24b42fb16b0f1bf2a545628e99f972b625af57314257156d",
+      "bytes": 7298,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift",
+      "gitBlob": "1a5a14591a84228a6890c6f6e1e0fb23658f28ad",
+      "originalSHA256": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8",
+      "currentSHA256": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8",
+      "bytes": 57167,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinVersions.swift",
+      "gitBlob": "c44dfa46ed185941df4a7e97d1ac5070c7461626",
+      "originalSHA256": "014a9f0d5d078b84cda43d805e8b95b89203cabd834254f4e30030805e8dad0f",
+      "currentSHA256": "014a9f0d5d078b84cda43d805e8b95b89203cabd834254f4e30030805e8dad0f",
+      "bytes": 15847,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinWireProtocol.swift",
+      "gitBlob": "1de464fa8ce1371b3496fabd860754cffae24e92",
+      "originalSHA256": "13fc4ffbffef08ac7d439f6e9f961b4b94b05d6d0e45ba3cec6522709b7870d7",
+      "currentSHA256": "13fc4ffbffef08ac7d439f6e9f961b4b94b05d6d0e45ba3cec6522709b7870d7",
+      "bytes": 6725,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/CanonicalRequestAdapter.swift",
+      "gitBlob": "15709d15688a0378a1c393d61d8fb139ce6ada26",
+      "originalSHA256": "c83de1cc18e027210f2ea44f5c632fee2598cc9db39e888c07d1848e86f6b3d7",
+      "currentSHA256": "c83de1cc18e027210f2ea44f5c632fee2598cc9db39e888c07d1848e86f6b3d7",
+      "bytes": 1840,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/DurableMigration.swift",
+      "gitBlob": "81569aa7bbc508dc7097da0953fb3321a641cebf",
+      "originalSHA256": "80c3ee98ca765dbf9a4c356bb883eabd0c2b0fe5f6c5ebf231fe59b11a1db5c7",
+      "currentSHA256": "80c3ee98ca765dbf9a4c356bb883eabd0c2b0fe5f6c5ebf231fe59b11a1db5c7",
+      "bytes": 1994,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/DurableReceiver.swift",
+      "gitBlob": "02e81ba88cc4d071da06d89724ac5b25b51ff1bd",
+      "originalSHA256": "da3b7d14fc66dd388e00ab845cbeae08bd1f8b76dda8ab7c06635e28df8a39cd",
+      "currentSHA256": "da3b7d14fc66dd388e00ab845cbeae08bd1f8b76dda8ab7c06635e28df8a39cd",
+      "bytes": 11327,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/ForegroundBridge.swift",
+      "gitBlob": "246fa71675d7e7cb3dc9598a532cfda2f9cb28ef",
+      "originalSHA256": "daf4d90a2198f3401728b2e00294a520ffedb452232e7d1c7637e25e2e360db5",
+      "currentSHA256": "daf4d90a2198f3401728b2e00294a520ffedb452232e7d1c7637e25e2e360db5",
+      "bytes": 9814,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift",
+      "gitBlob": "e286f889ae500be30ce4fb65443eb8b7348f05c6",
+      "originalSHA256": "813fc2564abbeec081a2b5d656f726a55874d6891cb34f50c08a37d4920d1604",
+      "currentSHA256": "813fc2564abbeec081a2b5d656f726a55874d6891cb34f50c08a37d4920d1604",
+      "bytes": 8218,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/SplitAppStorageLayout.swift",
+      "gitBlob": "e489989a48086986ebca47a5002caa295f756498",
+      "originalSHA256": "75a94d34c08b1d8538a2a2b26ab746824cc973b33279c4880a8e7520f1087818",
+      "currentSHA256": "75a94d34c08b1d8538a2a2b26ab746824cc973b33279c4880a8e7520f1087818",
+      "bytes": 3844,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/SplitFixtureStore.swift",
+      "gitBlob": "a6d8734ec09f3078e34eab4ca919f5dfec371fc1",
+      "originalSHA256": "db40251edffc6458bc1afa883de0977bb5a7da1f015aa9b05e570a2825d55f2e",
+      "currentSHA256": "db40251edffc6458bc1afa883de0977bb5a7da1f015aa9b05e570a2825d55f2e",
+      "bytes": 3784,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/SplitForegroundRoute.swift",
+      "gitBlob": "fbed65829543f9398595743eee1823352c7eee35",
+      "originalSHA256": "1472de50b21de243f8b9089d6ef79ca2dd39511724633acbd4aa3b092f59cff5",
+      "currentSHA256": "1472de50b21de243f8b9089d6ef79ca2dd39511724633acbd4aa3b092f59cff5",
+      "bytes": 1769,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/SplitMigration.swift",
+      "gitBlob": "f7f4498e4ee6a25010ad8da1a525292b447e82c9",
+      "originalSHA256": "0a289a90c2fd601385549b3e8b4f4582f54a9fafeac7cad7ad706f0e2a710fd2",
+      "currentSHA256": "0a289a90c2fd601385549b3e8b4f4582f54a9fafeac7cad7ad706f0e2a710fd2",
+      "bytes": 6416,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/SplitMigrationFixturePersistence.swift",
+      "gitBlob": "b7aac19d3ddfdabaa23162e4ef579d4eb6720766",
+      "originalSHA256": "353eecf17fc27891d2ad7c5e89a8f156a0d761eafd0df02d121d527d81abd183",
+      "currentSHA256": "353eecf17fc27891d2ad7c5e89a8f156a0d761eafd0df02d121d527d81abd183",
+      "bytes": 7244,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/SplitReceiverFixturePersistence.swift",
+      "gitBlob": "e6161f4ad1d1cda653dfcf0d81f6c2e9cfd37ee7",
+      "originalSHA256": "b6e9ddba8b5159e9c2d9e1565f7caa70e739590ee7e9f6af446324adf4a965ba",
+      "currentSHA256": "b6e9ddba8b5159e9c2d9e1565f7caa70e739590ee7e9f6af446324adf4a965ba",
+      "bytes": 803,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/SplitTargetRegistration.swift",
+      "gitBlob": "0daacc314aff6a3cab102c0caddc2cd3072f34c4",
+      "originalSHA256": "59ba4daaca18d60fcfe269d9cc9aeda6ceb26a260b655d5e3857d423184a42ff",
+      "currentSHA256": "59ba4daaca18d60fcfe269d9cc9aeda6ceb26a260b655d5e3857d423184a42ff",
+      "bytes": 855,
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Tests/ForegroundSchemeTests.swift",
+      "gitBlob": "6dc7c772bb823c0e2d838f6ee4665b082a1f5659",
+      "originalSHA256": "d92c9dfb6a8b2e52558eaa5ecd69d0bc9ef92d6c388ad4b926fb0663962818d2",
+      "currentSHA256": "d92c9dfb6a8b2e52558eaa5ecd69d0bc9ef92d6c388ad4b926fb0663962818d2",
+      "bytes": 9921,
+      "equal": true
+    }
+  ],
+  "runnerRows": [
+    {
+      "path": "Scripts/ProductSplit/run_portable.py",
+      "original": {
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/ProductSplit/run_portable.py",
+        "bytes": 10946,
+        "sha256": "74bb2557f6b17eacd1786769d0095d9edc787cf5de2308be35368b7798d87bc9"
+      },
+      "currentBytes": 10946,
+      "currentSHA256": "74bb2557f6b17eacd1786769d0095d9edc787cf5de2308be35368b7798d87bc9",
+      "gitBlob": "08067eab0afbd6dc549a365527bb2dc51b07ae18",
+      "equal": true
+    },
+    {
+      "path": "Scripts/ProductSplit/provenance.py",
+      "original": {
+        "path": "/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/ProductSplit/provenance.py",
+        "bytes": 4781,
+        "sha256": "2069ba7bb6e4f86247a0c4ff67f8517446abbee5bfa36b3af26be88973f4718d"
+      },
+      "currentBytes": 4781,
+      "currentSHA256": "2069ba7bb6e4f86247a0c4ff67f8517446abbee5bfa36b3af26be88973f4718d",
+      "gitBlob": "4dfa4c2ed04d0f8384158044a584f4c304465423",
+      "equal": true
+    }
+  ],
+  "originalToolchain": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "originalCompilerTools": [
+    {
+      "path": "/usr/bin/swiftc",
+      "bytes": 200560,
+      "sha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2"
+    }
+  ],
+  "originalRawManifest": {
+    "path": "/Users/runner/work/hanlin-ai/hanlin-ai/docs/product-split/evidence/durability-fix/43296eb6-abda-457b-ad15-e147631ca1d3/manifest.json",
+    "bytes": 5118,
+    "sha256": "4fff2b87a69e82ef8cdc68330b1fc845be770af621cea69acf76b21a9dfecbd7"
+  },
+  "rawSubsetSHA256": "0cff77258fc304cdc3302b8d3057100087405e5038198a108be7c3c8a6f2c1d2",
+  "targetPlatformCompilerQualified": false,
+  "rawLineageHereValidated": false,
+  "nativeTestsExecutedHere": 0
+}

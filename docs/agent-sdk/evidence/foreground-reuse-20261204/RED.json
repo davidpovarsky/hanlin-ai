@@ -1,0 +1,20 @@
+{
+  "atUTC": "2026-12-04T03:25:46.790386+00:00",
+  "startedAtUTC": "2026-12-04T03:25:44.600355+00:00",
+  "source": "ecdeb0a7173464c5a7207425c885d67fc1a982b5",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-otz-final05-foreground46-20261204",
+  "command": [
+    "/usr/bin/python3",
+    "Scripts/ProductSplit/test_restore_host_proof.py",
+    "-v"
+  ],
+  "exit": 1,
+  "helperBeforeSHA256": "9f76722ff6518454ccb18ed57993c5962a489bc70345512652dcc88adb2202c8",
+  "testSHA256": "32969981f28e581fa8a61ed3a934b91d8059a4baa1d4a8902d4f953535c76ab3",
+  "rawFixtureSHA256": "0cff77258fc304cdc3302b8d3057100087405e5038198a108be7c3c8a6f2c1d2",
+  "stdoutSHA256": "e6bbad4e4eb1e1495559a083bdd3aea70675a735391e86a323a521fb87d962af",
+  "stderrSHA256": "bfe623197f40dc8245f4699ab0042f58c05c209f8f4751895bfe0e110c20b566",
+  "nativeTestsExecuted": 0,
+  "targetPlatformCompilerAdmission": false,
+  "scope": "Original Python offline proof validation with authentic recorded platform/compiler, not a new native run"
+}
