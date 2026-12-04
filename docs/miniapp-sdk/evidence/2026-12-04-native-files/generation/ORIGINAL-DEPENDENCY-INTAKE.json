@@ -1,0 +1,172 @@
+{
+  "at": "2026-12-04T05:09:24.245379+00:00",
+  "scope": "Original closed FINAL04 native/typed Workspace dependency, consumed unchanged with -x; not build/SDK acceptance",
+  "startingHead": "8b67cffb03997f970595c2f51b5612d32f256fbd",
+  "leaves": [
+    {
+      "originalCommit": "7cf5ad095f97c2e01c806e909de40a7949baed91",
+      "preimages": [
+        {
+          "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceBrowserView.swift",
+          "expectedPreimage": "16abb5b04c4802c00e4a776e3c430391b1c21f7d",
+          "actualPreimage": "16abb5b04c4802c00e4a776e3c430391b1c21f7d",
+          "originalPostimage": "51fe565d0026356a2e75f66ee7ed82172bebe8ea"
+        },
+        {
+          "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+          "expectedPreimage": "a748cee3718ea7b845ad4613a9b9c0275014a259",
+          "actualPreimage": "a748cee3718ea7b845ad4613a9b9c0275014a259",
+          "originalPostimage": "fc08d8b698905cd9025f4d7a277eda831fb509ac"
+        },
+        {
+          "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCommand.swift",
+          "expectedPreimage": "97be016fa45f1cd76e55fd098bf744ecaf0f8bf0",
+          "actualPreimage": "97be016fa45f1cd76e55fd098bf744ecaf0f8bf0",
+          "originalPostimage": "7e2f57ac79fc5de825e423b289c8ebfe09297785"
+        },
+        {
+          "path": "AI_HLY/Downstream/Agents/HanlinWorkspaceArtifactDetailView.swift",
+          "expectedPreimage": "c7abd2da958da76797be77cf95d2a801417e99a7",
+          "actualPreimage": "c7abd2da958da76797be77cf95d2a801417e99a7",
+          "originalPostimage": "763df91138ab0b38c34a9dfdea0705ccc0487db7"
+        },
+        {
+          "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+          "expectedPreimage": "7df7225a0003463e103e031a282b1c28e623f69b",
+          "actualPreimage": "7df7225a0003463e103e031a282b1c28e623f69b",
+          "originalPostimage": "d5866db685a3dc52fe38f7d2dba7c489cad941bb"
+        },
+        {
+          "path": "AI_HLY/NativeAgentExtensions/Tools/HanlinAgentWorkspaceTool.swift",
+          "expectedPreimage": "1db2fa2f6218d5f2eb8090276994c85cbd76cac7",
+          "actualPreimage": "1db2fa2f6218d5f2eb8090276994c85cbd76cac7",
+          "originalPostimage": "5c96bb67d0b2c2f1d49137b5769a9b3571d8d13f"
+        },
+        {
+          "path": "AI_HLYTests/HanlinAgentWorkspaceAccessTests.swift",
+          "expectedPreimage": "184f6cd44e8aa138531e472bc6ea084280022f45",
+          "actualPreimage": "184f6cd44e8aa138531e472bc6ea084280022f45",
+          "originalPostimage": "88f9dd44154d89dee4e1880df0b81badecf4da24"
+        },
+        {
+          "path": "AI_HLYTests/HanlinAgentWorkspaceUITests.swift",
+          "expectedPreimage": "8b68a84045ba92ebb4240f2f1ed2721db148b32d",
+          "actualPreimage": "8b68a84045ba92ebb4240f2f1ed2721db148b32d",
+          "originalPostimage": "0a863c51f9db1a758a37cae7369a2f795438db47"
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentWorkspace.xcstrings",
+          "expectedPreimage": "c341a6ad4a12532650d1b7918e5c9bbc1a9e05f8",
+          "actualPreimage": "c341a6ad4a12532650d1b7918e5c9bbc1a9e05f8",
+          "originalPostimage": "0575e37d4726c9014d52152ea838f46686431159"
+        }
+      ],
+      "exitCode": 0,
+      "stdout": "[hanlin/final05-runtime-20261204 847d5e29947] feat(workspace): restore original artifact versions and retain publication receipts\n Author: davidpovarsky <davidpovarski1@gmail.com>\n Date: Fri Dec 4 04:22:30 2026 +0200\n Committer: root <root@development-server.us-central1-c.c.development-server-516317.internal>\nYour name and email address were configured automatically based\non your username and hostname. Please check that they are accurate.\nYou can suppress this message by setting them explicitly. Run the\nfollowing command and follow the instructions in your editor to edit\nyour configuration file:\n\n    git config --global --edit\n\nAfter doing this, you may fix the identity used for this commit with:\n\n    git commit --amend --reset-author\n\n 9 files changed, 733 insertions(+), 80 deletions(-)\n",
+      "stderr": "",
+      "appliedCommit": "847d5e299476f54e2a0a5ba6bd40f82f943414eb"
+    },
+    {
+      "originalCommit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+      "preimages": [
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+          "expectedPreimage": "0c358b22634b2f31e4872c8b443cbb757c6422f9",
+          "actualPreimage": "0c358b22634b2f31e4872c8b443cbb757c6422f9",
+          "originalPostimage": "a2bdbc8f11e44cf88f5cb1b5e55e0e2c9da26299"
+        },
+        {
+          "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+          "expectedPreimage": "b7e2bf64ccbdbf320eefaa8041598b18608154bd",
+          "actualPreimage": "b7e2bf64ccbdbf320eefaa8041598b18608154bd",
+          "originalPostimage": "e5b04ed14cd4947b9d8c094d85e935060d565bec"
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+          "expectedPreimage": "03270b596f28c14021171f069284dbafff25e6e1",
+          "actualPreimage": "03270b596f28c14021171f069284dbafff25e6e1",
+          "originalPostimage": "d5f99944c8fabd4bab0af1ba967fb07a09b0bc7a"
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+          "expectedPreimage": "09311d47aede1043b1f129146a00507c490a26c8",
+          "actualPreimage": "09311d47aede1043b1f129146a00507c490a26c8",
+          "originalPostimage": "e5742a2d57db0da0fa8fee8f275593cc177558a2"
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+          "expectedPreimage": "c569ee3f0dbe25e1029ba805534c6b718645db8f",
+          "actualPreimage": "c569ee3f0dbe25e1029ba805534c6b718645db8f",
+          "originalPostimage": "55896c661d7b1ab30e7fab670287b254aa8bc677"
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+          "expectedPreimage": "09370cbd0e0bea10fc63940854d16d70ca920089",
+          "actualPreimage": "09370cbd0e0bea10fc63940854d16d70ca920089",
+          "originalPostimage": "a5f87601f4cb016868138def70177bf66ddae64d"
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+          "expectedPreimage": "c34e4f3ac6779169068706ed886171d554881d58",
+          "actualPreimage": "c34e4f3ac6779169068706ed886171d554881d58",
+          "originalPostimage": "03d41479448f43d0a42a489c972ae29bcdd4e36c"
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+          "expectedPreimage": "6031ce104a4639d60e201354b8e3e2614809f659",
+          "actualPreimage": "6031ce104a4639d60e201354b8e3e2614809f659",
+          "originalPostimage": "d316e7a7026e933b92526bb03eb0b007c33df6e7"
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+          "expectedPreimage": "46242c7d24f38f8075b998641fc3de30a3588d46",
+          "actualPreimage": "46242c7d24f38f8075b998641fc3de30a3588d46",
+          "originalPostimage": "6ec2f58df42816f794af84a3338ddf260ebf452d"
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+          "expectedPreimage": "e898fa22cd67a5286307b9c324b6fc3a34656ecf",
+          "actualPreimage": "e898fa22cd67a5286307b9c324b6fc3a34656ecf",
+          "originalPostimage": "3b558a32405d8539d1d72d4337704f1c8e06b537"
+        },
+        {
+          "path": "Scripts/NativeScript/Fixtures/HostServices/packaged.ts",
+          "expectedPreimage": "a4c7577d1a8af4af2d788753050376b8ba706459",
+          "actualPreimage": "a4c7577d1a8af4af2d788753050376b8ba706459",
+          "originalPostimage": "af657c0b1c939c1172a3c3a25655ee017d8c93fd"
+        },
+        {
+          "path": "Scripts/NativeScript/Fixtures/HostServices/workspace-invalid.ts",
+          "expectedPreimage": "29797448d71872d516c3d213e1b3b0037975d3ce",
+          "actualPreimage": "29797448d71872d516c3d213e1b3b0037975d3ce",
+          "originalPostimage": "fcee0a7997d0ad901877643dfa8b092495696e73"
+        },
+        {
+          "path": "Scripts/NativeScript/Fixtures/HostServices/workspace.ts",
+          "expectedPreimage": "e5f4f1a0c8cea913c7159aca1f2a1971a48cba29",
+          "actualPreimage": "e5f4f1a0c8cea913c7159aca1f2a1971a48cba29",
+          "originalPostimage": "6a17b72e71854cb1e43d8b7fe9bf764b55ba1378"
+        },
+        {
+          "path": "Scripts/NativeScript/build-host-services.mjs",
+          "expectedPreimage": "8e4041e2b4f7bd7e020021626c27939069fd4456",
+          "actualPreimage": "8e4041e2b4f7bd7e020021626c27939069fd4456",
+          "originalPostimage": "907e2aadf86dee4d18abcf9909faab2bee6a5a61"
+        },
+        {
+          "path": "docs/agent-sdk/WORKSPACE_HOST_SERVICES.md",
+          "expectedPreimage": "775d50a46468a3b9849fe6b1f56b70202bedffc6",
+          "actualPreimage": "775d50a46468a3b9849fe6b1f56b70202bedffc6",
+          "originalPostimage": "658c67cd241c8ecd805702b9750b4d2623e24180"
+        }
+      ],
+      "exitCode": 0,
+      "stdout": "[hanlin/final05-runtime-20261204 738cf74d888] feat(workspace): expose original restore contract to typed host consumers\n Author: davidpovarsky <davidpovarski1@gmail.com>\n Date: Fri Dec 4 04:40:47 2026 +0200\n Committer: root <root@development-server.us-central1-c.c.development-server-516317.internal>\nYour name and email address were configured automatically based\non your username and hostname. Please check that they are accurate.\nYou can suppress this message by setting them explicitly. Run the\nfollowing command and follow the instructions in your editor to edit\nyour configuration file:\n\n    git config --global --edit\n\nAfter doing this, you may fix the identity used for this commit with:\n\n    git commit --amend --reset-author\n\n 15 files changed, 65 insertions(+), 17 deletions(-)\n",
+      "stderr": "",
+      "appliedCommit": "738cf74d8889a6f17755a8ac5c5af2287103d990"
+    }
+  ],
+  "finalHead": "738cf74d8889a6f17755a8ac5c5af2287103d990",
+  "finalTree": "fd254e126bb17780da456422645776c745abc27a",
+  "allOriginalPostimagesEqual": true
+}

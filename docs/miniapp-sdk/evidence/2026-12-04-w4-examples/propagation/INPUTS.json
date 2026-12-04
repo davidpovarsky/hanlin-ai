@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-04T05:03:15.514928+00:00",
+  "sourceCommit": "6c80989a8e661d710aad4bedcb5ca8e7135df2b6",
+  "sourceTree": "8eb424c393fa3218a392b7e914fa78f1cccc2c48",
+  "node": {
+    "path": "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+    "sha256": "e0e46d3a1c0667117303412647cafcbcefb1be7612493015ec8fd6b7440162a4",
+    "version": "v24.5.0"
+  },
+  "helpers": [
+    {
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "sha256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+      "bytes": 27535
+    },
+    {
+      "path": "Scripts/MiniApps/install-tooling.mjs",
+      "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120",
+      "bytes": 10914
+    }
+  ],
+  "driverSHA256": "66a3931092ae5f8a6286a60efb73b7af2e991f1a269701e7a0cba550e94abf1c",
+  "exportedGitInputs": [
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/App.tsx",
+      "sha256": "8e78d62bd36730c040682fb65f7a4ce4e2af230e7f6159a00b49e452a5792133",
+      "bytes": 11839
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/README.md",
+      "sha256": "b6e42a59ffe62f88004263cfadd3e4b2ff7e261f78d72cc5c3a7dc6204ceeec1",
+      "bytes": 5377
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/hanlin.authoring.json",
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "bytes": 99
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/index.ts",
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee",
+      "bytes": 117
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/json-state.ts",
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244",
+      "bytes": 1433
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/model.ts",
+      "sha256": "0cbd1af8f40ee15471f5d5565276a3c827f491bf4f665f4682c17caa8836a101",
+      "bytes": 4378
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/package.json",
+      "sha256": "66ec62751747c803e5bd55a18f7dc9e40d08e2f97a08310dea5d22c5384c34ad",
+      "bytes": 253
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/script.json",
+      "sha256": "78201a5ca9024aeeffadc7e1aff5e78a2d18e675d38af6173a1f79d711167275",
+      "bytes": 721
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/storage.ts",
+      "sha256": "b8be7b4fe75cfb792c51050f76aa2cf499803611d5017604ea14ac3576d49c4a",
+      "bytes": 630
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/tsconfig.json",
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881",
+      "bytes": 108
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/App.tsx",
+      "sha256": "e0ec9b33bbe972668b0be87b6f8263faff0977e5bfea7654334c7f7f68b95531",
+      "bytes": 478
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/README.md",
+      "sha256": "367e2b77ec0d06230ed8b7a3756cc5ef6bd2b4328c2405977e383f8ecc52b403",
+      "bytes": 831
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/hanlin.authoring.json",
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "bytes": 99
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/index.ts",
+      "sha256": "f3532a443c0193cbb6866cb1a7474d0f5055917ffdc7f5e60efe35159e544d19",
+      "bytes": 120
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/notification-event.ts",
+      "sha256": "3faaf31c55f30954b8c3a74cce95d0461bdef531269bcd7832a886be4ac390de",
+      "bytes": 650
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/package.json",
+      "sha256": "ce6b14d9dd58a68d245000b2d9997086754acba6b3213087e9531b59701cd9bc",
+      "bytes": 223
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/script.json",
+      "sha256": "308768a8274c3f58254c4f6daafa7b16a07f0c68dc519f17d3e5feae895dcafb",
+      "bytes": 264
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/tsconfig.json",
+      "sha256": "989df0a97a5ac05cb6b26df1d7f2d18896e2627da8ac72d4d35e66a60da84b19",
+      "bytes": 82
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/App.tsx",
+      "sha256": "8d044a915b8690de25fc83ace0bd26fa7f0cf04a40c39ddc2691e98b12cea498",
+      "bytes": 12743
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/README.md",
+      "sha256": "a7cc669ec67458ad42691d3d5409dbbe12e37897ffe1081113ade8288d2fb0a2",
+      "bytes": 5257
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/hanlin.authoring.json",
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "bytes": 99
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/index.ts",
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee",
+      "bytes": 117
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/json-state.ts",
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244",
+      "bytes": 1433
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/model.ts",
+      "sha256": "b3c37a5507cf167895c806d9b5ff45697db7c596cf3d654387fee6b2f30b0460",
+      "bytes": 3225
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/package.json",
+      "sha256": "c6638960d19eaac6b30c3b1e68c5f87c118b5c8743ed1af92379658a9e5d0fc1",
+      "bytes": 255
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/script.json",
+      "sha256": "ff064ce9f1625b992d23fa93fb92bac845d122aa404d98da9432093a9027afab",
+      "bytes": 742
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/storage.ts",
+      "sha256": "f960e2988a295eeeedcb7b6e88f4c24a7cded0faf4607c87f5c91d6d52e6c486",
+      "bytes": 640
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/tsconfig.json",
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881",
+      "bytes": 108
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/App.tsx",
+      "sha256": "1b9c9645e7c650f46d0464dda7b0ffc770a55e9076d3afd4f2d93090805c8e64",
+      "bytes": 12673
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/README.md",
+      "sha256": "c593df3d9c5f5dbde451823c6873fe1882b8352572c5bf6ae70adfbf81092e2c",
+      "bytes": 5535
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/hanlin.authoring.json",
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "bytes": 99
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/index.ts",
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee",
+      "bytes": 117
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/json-state.ts",
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244",
+      "bytes": 1433
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/model.ts",
+      "sha256": "b096f6c11025c4efb4cd6549b013a719dc03a64f0381dd903c4d43b594980e13",
+      "bytes": 4574
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/package.json",
+      "sha256": "3ba7d6f1d3385c9f101884925920e1ff8991e6cd0a8f289fd7e46bc38321f0d5",
+      "bytes": 257
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/script.json",
+      "sha256": "cb2e06e4824d1af96ea1016bbcfa8f0c7bd8cd6547b8c06a39014eac954dca4d",
+      "bytes": 748
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/storage.ts",
+      "sha256": "252a4e11088596b2f7e0ded4a7d245dff4713c11171ac9736192331a5d3b37af",
+      "bytes": 643
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/tsconfig.json",
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881",
+      "bytes": 108
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/App.tsx",
+      "sha256": "8421c6ff296ac158d73c04c9152bbe658b7439cea0fb94b020f77bf8719142ae",
+      "bytes": 12773
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/README.md",
+      "sha256": "e31c90fe8fb5b5c29d7c5344e9e2bdae2c7398388d7c27f36eef59c4a4798da1",
+      "bytes": 5190
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/hanlin.authoring.json",
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "bytes": 99
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/index.ts",
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee",
+      "bytes": 117
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/json-state.ts",
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244",
+      "bytes": 1433
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/model.ts",
+      "sha256": "f66ae11623aa9f48912cacf0ed611c842eb0261502480d0e72693af86c7e09c9",
+      "bytes": 2855
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/package.json",
+      "sha256": "955f2066e6e5fe8cf337c540d48467aa2ecc62e9f6821b5048388b75c5993a3c",
+      "bytes": 259
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/script.json",
+      "sha256": "30ae6f29bfaae3894a8bd03d6e77f1519c540b6f7e743f96acb28d23dff33eb3",
+      "bytes": 785
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/storage.ts",
+      "sha256": "3ce5dcb9599cd54964fa7ad761f99164021e4b8fc21a74a9aafe8a06ea9ac74d",
+      "bytes": 659
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/tsconfig.json",
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881",
+      "bytes": 108
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/index.json",
+      "sha256": "3ff4691e1568eeaf43d209aa3a09ac9a59324ef26d5bf4f41d396b4e0da126f7",
+      "bytes": 1682
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-hello-world/README.md",
+      "sha256": "aae06c1b3c963f8a6cf246ea52642d73f5e6ec237cfb19fc4737dd4072570e6a",
+      "bytes": 914
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-hello-world/hanlin.authoring.json",
+      "sha256": "1bf949fb4ba1fd14481df380299652fe9b587aa5c30afdb6621fe23be6c02094",
+      "bytes": 107
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-hello-world/index.ts",
+      "sha256": "bfb34d9b7ac0f50488468a5cf8200d55cefbb9d0d345d080bb652323a1df9bf6",
+      "bytes": 991
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-hello-world/notification-event.ts",
+      "sha256": "3faaf31c55f30954b8c3a74cce95d0461bdef531269bcd7832a886be4ac390de",
+      "bytes": 650
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-hello-world/package.json",
+      "sha256": "ab65e0e388ac19daf337b29965fd030e6196faf90cee439c786de9e1c3f49cb6",
+      "bytes": 225
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-hello-world/script.json",
+      "sha256": "521f9d8332544a7858dca222d635cf8530e13d72cfb4e2e62d4196acc3a249cb",
+      "bytes": 320
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-hello-world/tsconfig.json",
+      "sha256": "089155f616dd73ff0bebb1469f21fda41c51ad93c7b7db83d2745fa5e88ce0e5",
+      "bytes": 67
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/README.md",
+      "sha256": "8ca0e337f0868d03629632b1d8fbe58132e242a68f26c387a26c5e5c29370448",
+      "bytes": 1684
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/drawing.ts",
+      "sha256": "0d6b26a7908444c8cab5e7e2e777e3d8b134e2dbf1075c52c9dea14e79a89a52",
+      "bytes": 4027
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/hanlin.authoring.json",
+      "sha256": "1bf949fb4ba1fd14481df380299652fe9b587aa5c30afdb6621fe23be6c02094",
+      "bytes": 107
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/index.ts",
+      "sha256": "210384ff649d97f1c1cbe6e70093ad99c7438e6d4eef180b50190ddf92e22246",
+      "bytes": 1912
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/package.json",
+      "sha256": "6b5cb639de493f2750a4974f4ed51a1dbdf1825b93b69137ed8e357841fe119d",
+      "bytes": 227
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/script.json",
+      "sha256": "32038032f3bd0f085fb6c0de6647162f2afa1534ca31cbc0363e7cafb2d52773",
+      "bytes": 340
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/tsconfig.json",
+      "sha256": "e69f73e9b1a787fe882d0732dadde3dccd3277d44dbde3bf91948486ff3cdbb7",
+      "bytes": 56
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/App.tsx",
+      "sha256": "b2cdbefb1cdfc9c392294692e0c2d4aec7f79176505f3fd4714585716920e0f6",
+      "bytes": 4556
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/README.md",
+      "sha256": "2e14a982ddb34ee47eeba68605d938f580c0706333d58756544037f05a32f192",
+      "bytes": 636
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/hanlin.authoring.json",
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "bytes": 99
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/index.ts",
+      "sha256": "f3532a443c0193cbb6866cb1a7474d0f5055917ffdc7f5e60efe35159e544d19",
+      "bytes": 120
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/model.ts",
+      "sha256": "b1b7c165ad8bce614aaf59657750eb508ce867f2e03dedf76119cf76270e05eb",
+      "bytes": 809
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/package.json",
+      "sha256": "eaca3101f64376e4a2f23475839757d2215fc565b8be582d5e40e0542c89734b",
+      "bytes": 223
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/script.json",
+      "sha256": "fce829f1ede25e2a95377b3d270c36b974a342c61dd9d8038ae8682d26361a60",
+      "bytes": 268
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/tsconfig.json",
+      "sha256": "48dc261d79c7417b5e10c2ab83bdce581d8be8f16b70e867789ae7b3f5c9eb59",
+      "bytes": 69
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-table-share/README.md",
+      "sha256": "2ca21af20c04538813dc2799b29d7b2e44525cd4c92b77ce985361b509a6951f",
+      "bytes": 773
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-table-share/hanlin.authoring.json",
+      "sha256": "1bf949fb4ba1fd14481df380299652fe9b587aa5c30afdb6621fe23be6c02094",
+      "bytes": 107
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-table-share/index.ts",
+      "sha256": "afbfe5116695db1f0a2641a19e474493c3559f5c9f6e470bf0b72d500c9c461c",
+      "bytes": 4782
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-table-share/model.ts",
+      "sha256": "f9fbaa39afdd00df325ada8177d0bb8213557672a9af7c54fc98936f00d95e9e",
+      "bytes": 1491
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-table-share/package.json",
+      "sha256": "1341e9a334dcd928fcdee84456d6069e5476a54440395e1bf1732c271836bccb",
+      "bytes": 212
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-table-share/script.json",
+      "sha256": "1cd5129c60227b1ab53e2752e27b3acc29b73d8161de9495d46b2470393653f1",
+      "bytes": 306
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-table-share/tsconfig.json",
+      "sha256": "b70b632b881af38c566610fa375116ee8172fc20ed495f58b0d0261f0226ac0f",
+      "bytes": 54
+    }
+  ],
+  "gitArchiveSHA256": "623cf7f9f0bff5c6b2c9a791cc9f00d213ad5271d3e8347160790580a8832381",
+  "scope": "Source copy only; no stageSDK/producer/native invocation"
+}

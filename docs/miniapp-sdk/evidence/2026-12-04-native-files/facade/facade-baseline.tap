@@ -1,0 +1,103 @@
+TAP version 13
+# Subtest: files transport retains original wire operations, areas and missing versus empty bytes
+not ok 1 - files transport retains original wire operations, areas and missing versus empty bytes
+  ---
+  duration_ms: 2.273876
+  type: 'test'
+  location: '/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/host-service-files.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'readBase64')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/host-service-files.test.mjs:32:33)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1081:25)
+    Test.start (node:internal/test_runner/test:978:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:332:17)
+  ...
+# Subtest: files transport captures independent providers across reverse-order completion
+not ok 2 - files transport captures independent providers across reverse-order completion
+  ---
+  duration_ms: 0.612332
+  type: 'test'
+  location: '/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/host-service-files.test.mjs:47:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'readBase64')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/host-service-files.test.mjs:53:40)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1081:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+    Test.postRun (node:internal/test_runner/test:1210:19)
+    Test.run (node:internal/test_runner/test:1138:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:332:3)
+  ...
+# Subtest: files transport propagates actual native errors without retry or a fallback route
+not ok 3 - files transport propagates actual native errors without retry or a fallback route
+  ---
+  duration_ms: 0.416577
+  type: 'test'
+  location: '/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/host-service-files.test.mjs:63:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'writeBase64')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/host-service-files.test.mjs:67:37)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1081:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+    Test.postRun (node:internal/test_runner/test:1210:19)
+    Test.run (node:internal/test_runner/test:1138:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:763:7)
+  ...
+# Subtest: files transport rejects missing, malformed or false read/write/delete/list receipts
+not ok 4 - files transport rejects missing, malformed or false read/write/delete/list receipts
+  ---
+  duration_ms: 0.501687
+  type: 'test'
+  location: '/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/host-service-files.test.mjs:73:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'readBase64')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/host-service-files.test.mjs:87:36)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1081:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+    Test.postRun (node:internal/test_runner/test:1210:19)
+    Test.run (node:internal/test_runner/test:1138:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:763:7)
+  ...
+# Subtest: files transport reports a write only after the original operation acknowledges it
+not ok 5 - files transport reports a write only after the original operation acknowledges it
+  ---
+  duration_ms: 0.417507
+  type: 'test'
+  location: '/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/host-service-files.test.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'writeBase64')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/host-service-files.test.mjs:97:30)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1081:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+    Test.postRun (node:internal/test_runner/test:1210:19)
+    Test.run (node:internal/test_runner/test:1138:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:763:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 167.41703

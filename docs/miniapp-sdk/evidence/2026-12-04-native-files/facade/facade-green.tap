@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: files transport retains original wire operations, areas and missing versus empty bytes
+ok 1 - files transport retains original wire operations, areas and missing versus empty bytes
+  ---
+  duration_ms: 4.989478
+  type: 'test'
+  ...
+# Subtest: files transport captures independent providers across reverse-order completion
+ok 2 - files transport captures independent providers across reverse-order completion
+  ---
+  duration_ms: 0.642746
+  type: 'test'
+  ...
+# Subtest: files transport propagates actual native errors without retry or a fallback route
+ok 3 - files transport propagates actual native errors without retry or a fallback route
+  ---
+  duration_ms: 1.578002
+  type: 'test'
+  ...
+# Subtest: files transport rejects missing, malformed or false read/write/delete/list receipts
+ok 4 - files transport rejects missing, malformed or false read/write/delete/list receipts
+  ---
+  duration_ms: 1.304962
+  type: 'test'
+  ...
+# Subtest: files transport reports a write only after the original operation acknowledges it
+ok 5 - files transport reports a write only after the original operation acknowledges it
+  ---
+  duration_ms: 0.503351
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 185.488067
