@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-04T07:20:43.776991+00:00",
+  "stage": 7,
+  "sourceIntegrationHead": "fe4c4d33c051c0c7008fe8322cbd92543fad41c9",
+  "previousPublic": "0c2e8be5d591a27c46ec2090a87f1a0022c043db",
+  "rootIdentity": {
+    "project": "Hanlin AI",
+    "conversation": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+    "agent": "agent-81ad181eb7a54648b75316011b7da1f6"
+  },
+  "rootIntakeReceipts": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/STAGE7-INTAKE-1.json",
+      "sha256": "92fbdfa42b409e787d3d6d3c41ccaebb2655b06e2d0e25c0d6cce948d9a1eb02",
+      "bytes": 6075,
+      "head": "64a0843603ad9957c470513a3347171bdb23e7aa"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/STAGE7-GALLERY-INTAKE.json",
+      "sha256": "be71b6c71adf12fb441272965a58d7d1ad4230e99667686bbbcd851b814ab390",
+      "bytes": 270631,
+      "head": "9f1a505dc7dde21f5bcb42399e2bb8e6e9542d1a"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/STAGE7-STUDIO-INTAKE.json",
+      "sha256": "60873e0922ea152617a4d29bc290605d63539bc01499eb5c2482975036cbe254",
+      "bytes": 25817,
+      "head": "30121394455e74c6467a271ab0dfea60b81ff292"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/STAGE7-BRIDGE-INTAKE.json",
+      "sha256": "39c13066d05073d8317a2fbbb91746809c34169475b00621d46a1aa94b7fc089",
+      "bytes": 1629,
+      "head": "1a9a2f67dda4c1cd0885e787f696e343d328209b"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/STAGE7-DEMO-UI-INTAKE.json",
+      "sha256": "dcd967cb961b0c5cd390c64955dfcb61ccd396c62207b93fe9621a209ae3b8f2",
+      "bytes": 1441,
+      "head": "32a9900b76f0de350e5e400fe8fc03da51a9f292"
+    }
+  ],
+  "originalGallery": {
+    "public": "6f9dc22071bf96dbcd95c7bb82fec31e962680d4",
+    "prerequisite": "6ede953917fefe4790d37080ce633dc6c35d00f6:CatalogView only",
+    "wholeLeaves": [
+      "2bde2fef7d15f33b455832dcdb52f47d90c00070",
+      "222a7e4cea87390a0035c1ec7eef895c02af6a02",
+      "f5d8ec1a6cf8a49498e2ea966a193fe3689e2a22",
+      "6f9dc22071bf96dbcd95c7bb82fec31e962680d4"
+    ],
+    "sevenFinalPathsExact": true,
+    "other6edePathsAnd13c52And52e9Intaken": false
+  },
+  "studioConsumer": "466faba355b39a479f62d1034f830e1f28648a07 plus original disclosure/test-try and symbol corrections through789b",
+  "demoUI": "7e15f1f1ce605c99642dc3424ed4b3fe25f219e9",
+  "demoUIAll20SourceInputsVerifiedAtComposition": true,
+  "localization": "0b7b350798:1424original default-table objects preserved +5 exact original motion objects +1 new header",
+  "gates": [
+    {
+      "gate": "Original Widget timeline exact storage",
+      "baseline": "2FAIL/1PASS",
+      "candidate": "3PASS",
+      "scope": "Actual complete original Platform dependency graph and JavaScriptCore store; WidgetKit OS/App NOT_RUN",
+      "proof": "final05-widget-timeline-exact-20261204"
+    },
+    {
+      "gate": "Original LiveActivity operation queue",
+      "baseline": "1FAIL/1PASS",
+      "candidate": "5PASS:3 unchanged+2 new",
+      "scope": "Original Foundation component only; ActivityKit/OS NOT_RUN; successor overlap control has bounded100ms opportunity",
+      "proof": "final05-liveactivity-queue-cancellation-20261204"
+    },
+    {
+      "gate": "Original queued/owned invocation result cancellation",
+      "baseline": "2 failed invocations+1 deadline control PASS",
+      "candidate": "4functions/5cases PASS: same3+2 existing controls",
+      "scope": "Actual original Platform graph; no AppIntent, engine or OS callback acceptance",
+      "proof": "final05-invocation-outcome-cancellation-20261204"
+    },
+    {
+      "gate": "Original authoring validation receipt publication",
+      "baseline": "1FAIL/1PASS",
+      "candidate": "2PASS",
+      "scope": "Real filesystem/Node24.5 JITless/TS6.0.3 with explicit SDK descriptor fixture; original25 unaffected tests not rerun",
+      "proof": "docs/miniapp-sdk/evidence/2026-12-04-authoring-receipt-publication"
+    },
+    {
+      "gate": "Original Studio reference request custody",
+      "baseline": "Two resource generated-symbol collisions; later test macro compilation error; all before tests",
+      "candidate": "3functions/13cases PASS",
+      "scope": "Exact original model/helper/full dedicated suite + complete original HanlinLocalization; App,SceneStorage,gallery touch NOT_RUN",
+      "proof": "final05-studio-reference-native-component-20261204"
+    },
+    {
+      "gate": "Original NativeScript image editor model",
+      "candidate": "8PASS",
+      "scope": "Node24.5 JITless/TS5.9.3 strict; UIKit,image,PNG,files,VM,App NOT_RUN",
+      "proof": "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/image-editor"
+    },
+    {
+      "gate": "Original Bridge and SwiftUI Picker iOS consumer",
+      "candidate": "Actual original target compile PASS; arm64+x86_64 Simulator;1 build",
+      "scope": "No tests,simulator boot,OS invocation,App,signing,device,SDK or release",
+      "proof": "final05-bridge-ios-client-compile-20261204"
+    },
+    {
+      "gate": "Import/files source gate4",
+      "candidate": "27commands PASS:25wholeSwift grammar+2EN/HEtables",
+      "scope": "Syntax/resource compilation only, no semantic App typecheck",
+      "proof": "final05-import-files-source-gate4-20261204"
+    },
+    {
+      "gate": "Composed original seven-file UI target and two table generated symbols",
+      "candidate": "PREPARED, actual result pending",
+      "source": "32a9900b76f0de350e5e400fe8fc03da51a9f292",
+      "scope": "No native UI execution inferred"
+    },
+    {
+      "gate": "Original metadata5methods/6invocations",
+      "candidate": "PREPARING_NOT_RUN",
+      "source": "0b7b350798a98b253d88863b8a8aeec430da778f",
+      "scope": "Original full graph/pins; original Preview12 requires foreground UIKit and remains NOT_RUN"
+    }
+  ],
+  "knownFollowingWork": [
+    "Image example original legacy recipe compatibility and real native receipt readout",
+    "Picker one-shot success admission review/fix",
+    "Original W1 preview byte-exact Apply owner followup",
+    "Original SDK install/ABI/source acceptance and real App/OS/UI/device testing"
+  ],
+  "originalProducer": {
+    "run": "47264940363",
+    "source": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+    "status": "BUILD_FAILED at original2400s deadline; UI_NOT_RUN; xcresult not created; native prepare/export success is narrower",
+    "owner": "Original PRO03/release11301; no added observer/retry/producer",
+    "frozenApp": "99158d18d0932acd175b00a73c17cfbfb051bac0",
+    "frozenHost": "4a13405252351d3a3f846300cbf35d4bc10801d0fd1d984dae74f1260e7e6375"
+  },
+  "release": "No upload/main/release change. Same draft PR38 receives source through ordinary expected-head FF; publication pending this seal."
+}
