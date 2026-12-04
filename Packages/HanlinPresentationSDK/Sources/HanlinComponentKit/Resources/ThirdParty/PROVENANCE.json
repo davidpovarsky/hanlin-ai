@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original native leaf styling only; no renderer, profile, catalog or capability registration",
+  "dependencies": [
+    {
+      "repository": "https://github.com/e-suiss/uim-swift",
+      "revision": "c43082ca764fae39e3b4ebae644d93aa23a5070b",
+      "product": "EsuissUI",
+      "license": "MIT",
+      "licenseFile": "EsuissUI-LICENSE.txt",
+      "licenseSHA256": "e85fe2f3d60dc2a34d2caf6096438314b14620affe83a2693662d0fbd631e40f",
+      "packageSHA256": "545402cc2dc8d769e4a72bff25c2d3e46ef245183f4c3bdd5fff443d2a359b23",
+      "consumedAPIs": [
+        "VariantButtonStyle.init(_:size:block:)",
+        "InputStyle.init(size:)"
+      ],
+      "sourceSHA256": {
+        "Sources/EsuissUI/Components/Button.swift": "ca00f04b4da644125ef40f5ce73f53ba5c916ee1382dac63d8e6ac67106dd9ae",
+        "Sources/EsuissUI/Components/Input.swift": "14659aca7bcde0589a8fa5d48f12dadb7d0179e3e4f633a2d776025c3253d5a4"
+      },
+      "upstreamMonorepoRevision": "7c9d894fb3e14ffe39da50adc237b40efe158db9",
+      "upstreamIsNotTheSPMRevision": true
+    },
+    {
+      "repository": "https://github.com/phosphor-icons/swift",
+      "version": "2.1.0",
+      "revision": "9a9467181782bbe319ad4935d0993c77cd8a5fbc",
+      "product": "PhosphorSwift",
+      "license": "MIT",
+      "licenseFile": "PhosphorSwift-LICENSE.txt",
+      "licenseSHA256": "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2",
+      "packageSHA256": "e040b95c24ac17171c80dd67d427e4c9fa4298f7ee717b4dd93b2a620b7baf69",
+      "upstreamCoreGitlink": "fe23e2534cdb7bec24bd8e6bd99b3676bcf0d54f",
+      "usage": "Transitive upstream dependency; these leaf adapters do not generate or copy icon assets."
+    }
+  ],
+  "mapping": {
+    "Input": "Native TextField/SecureField with original Binding and optional InputStyle",
+    "TextArea": "Native vertical TextField, 3...8 lines, optional InputStyle; explicit rows uses original renderer",
+    "Button": "Native Button, optional VariantButtonStyle with 44pt lg size; native wrapping fallback"
+  }
+}
