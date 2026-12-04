@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import {assistantToolSourceEntries, assistantToolWrapper} from './miniapp-assistant-tools.mjs';
 import {appleTypeOverlays} from './apple-type-overlays.mjs';
+import {inspectMiniAppComponentOutline} from './miniapp-component-outline.mjs';
 
 const engines = new Set(['expo', 'nativescript', 'scriptwidget']);
 const ignoredDirectories = new Set(['node_modules', '.git', '.hanlin-build', '.hanlin-authoring']);
@@ -1230,6 +1231,8 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
 
 /** The editor and builds share the same original TypeScript SDK resolution. */
 export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
+  if (request.includeComponentOutline !== undefined && typeof request.includeComponentOutline !== 'boolean')
+    throw new Error('A component outline request must be a boolean.');
   const runtimeKind = request.runtimeKind;
   if (runtimeKind !== undefined && !['node', 'typeScript', 'javaScriptCore'].includes(runtimeKind))
     throw new Error('This original editor inspects JavaScript or TypeScript runtimes.');
@@ -1304,8 +1307,20 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
     const visualResult = await inspectVisualMiniApp({ts, service, file, source: request.source,
       position: request.position, version: request.version ?? 0, input, sdk, parsed, runtimeKind,
       appleTypesSHA256: overlays[0].version, edit: request.visualEdit});
+    const componentOutline = request.includeComponentOutline === true
+      ? await inspectMiniAppComponentOutline({
+        ts, sourceFile: service.getProgram()?.getSourceFile(file),
+        source: request.source, file: request.file, version: request.version ?? 0,
+        engine: input.engine, runtimeKind,
+        inspect: position => inspectVisualMiniApp({
+          ts, service, file, source: request.source, position,
+          version: request.version ?? 0, input, sdk, parsed, runtimeKind,
+          appleTypesSHA256: overlays[0].version
+        })
+      }) : undefined;
     return {
       ...visualResult,
+      ...(componentOutline ? {componentOutline} : {}),
       schemaVersion: 1, version: request.version ?? 0, file: request.file,
       compilerVersion: ts.version, manifestSHA256: sdk.manifestSHA256,
       appleTypesSHA256: overlays[0].version,

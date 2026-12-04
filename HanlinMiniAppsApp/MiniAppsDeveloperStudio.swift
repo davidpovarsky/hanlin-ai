@@ -1165,6 +1165,7 @@ private struct MiniAppsStudioPropertiesView: View {
     let onPreview: () -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var isLoading = true
+    @State private var showsComponents = false
 
     var body: some View {
         NavigationStack {
@@ -1227,12 +1228,22 @@ private struct MiniAppsStudioPropertiesView: View {
                     Button(studioText("Done")) { dismiss() }
                         .accessibilityIdentifier("miniapps-visual-done")
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(studioOutlineText("Components"), systemImage: "list.bullet.indent") {
+                        showsComponents = true
+                    }
+                    .accessibilityIdentifier("miniapps-visual-components")
+                    .disabled(project.isBusy)
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button(action: onPreview) { Image(systemName: "play.fill") }
                         .accessibilityLabel(studioText("Build and install"))
                         .accessibilityIdentifier("miniapps-visual-build-install")
                         .disabled(project.isBusy)
                 }
+            }
+            .sheet(isPresented: $showsComponents) {
+                MiniAppsStudioComponentOutlineView(project: project)
             }
             .task(id: "\(project.version):\(project.selection.location)") {
                 isLoading = true
