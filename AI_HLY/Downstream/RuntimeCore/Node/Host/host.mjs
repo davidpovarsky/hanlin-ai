@@ -258,7 +258,7 @@ const server = http.createServer(async (request, response) => {
     if (request.method === 'POST' && url.pathname === '/v1/install') {
       const control = await readJSON(request);
       const operation = await executionJobs.startOperation({...control,executionID:control.executionID??control.operationID},async({signal,emit,input:body})=>{
-        body.operationID??=body.executionID;
+        body.operationID=String(body.operationID??body.executionID).toLowerCase();
         if(body.operationID!==body.executionID)throw new Error('Installation operation ID mismatch.');
         const progress=data=>{installProgress.set(body.operationID,data);const written=emit(data);emitGlobal('install',data);return written;};
         await progress({operationID:body.operationID,phase:'resolving',fraction:0});

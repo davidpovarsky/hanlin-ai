@@ -56,13 +56,47 @@ final class HanlinMiniAppsUITests: XCTestCase {
 
     func testPackageImportUsesExistingPreviewScreen() throws {
         app.launch()
-        let manage = app.buttons["hanlin-apps-add"]
-        XCTAssertTrue(manage.waitForExistence(timeout: 30))
-        manage.tap()
-        let importPackage = app.buttons["hanlin-import-script-package"]
-        XCTAssertTrue(importPackage.waitForExistence(timeout: 15))
-        importPackage.tap()
-        XCTAssertTrue(app.buttons["hanlin-file-importer"].waitForExistence(timeout: 15))
+        let add = app.buttons["hanlin-apps-add"].firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 30))
+        add.tap()
+        let cancel = app.buttons["Cancel"].firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 15), "Plus must present the system Files picker immediately.")
+        XCTAssertFalse(app.buttons["hanlin-import-script-package"].exists)
+        XCTAssertFalse(app.buttons["hanlin-file-importer"].exists)
+        XCTAssertFalse(app.staticTexts["Bundled Swift Apps"].exists)
+        let picker = XCTAttachment(screenshot: app.screenshot())
+        picker.name = "Direct system package picker"
+        picker.lifetime = .keepAlways
+        self.add(picker)
+        cancel.tap()
+        XCTAssertTrue(add.waitForExistence(timeout: 15))
+        XCTAssertTrue(add.isHittable)
+        XCTAssertFalse(app.buttons["hanlin-package-install"].exists)
+        XCTAssertFalse(app.descendants(matching: .any)["hanlin-import-error-message"].exists)
+    }
+
+    func testHebrewDirectPackagePickerCancelReturnsToCatalog() {
+        app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        app.launch()
+        let add = app.buttons["hanlin-apps-add"].firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 30))
+        XCTAssertLessThan(add.frame.midX, app.frame.midX,
+                          "The catalog's trailing import action must follow Hebrew RTL layout.")
+        add.tap()
+        let cancel = app.buttons.matching(NSPredicate(
+            format: "label IN %@", ["ביטול", "Cancel"])).firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["hanlin-import-script-package"].exists)
+        XCTAssertFalse(app.buttons["hanlin-file-importer"].exists)
+        let picker = XCTAttachment(screenshot: app.screenshot())
+        picker.name = "Hebrew direct system package picker"
+        picker.lifetime = .keepAlways
+        self.add(picker)
+        cancel.tap()
+        XCTAssertTrue(add.waitForExistence(timeout: 15))
+        XCTAssertTrue(add.isHittable)
+        XCTAssertFalse(app.buttons["hanlin-package-install"].exists)
+        XCTAssertFalse(app.descendants(matching: .any)["hanlin-import-error-message"].exists)
     }
 
     func testInstalledScriptUIAppearsAndRunsAfterRestart() throws {
@@ -71,29 +105,14 @@ final class HanlinMiniAppsUITests: XCTestCase {
         let manage = app.buttons["hanlin-apps-add"]
         XCTAssertTrue(manage.waitForExistence(timeout: 30))
         manage.tap()
-        let importPackage = app.buttons["hanlin-import-script-package"]
-        XCTAssertTrue(importPackage.waitForExistence(timeout: 15))
-        importPackage.tap()
-        let archive = app.buttons["HanlinScriptUIValid"]
-        let packages = app.collectionViews["hanlin-package-import-list"]
-        XCTAssertTrue(packages.waitForExistence(timeout: 15))
-        for _ in 0..<12 {
-            if archive.exists && archive.isHittable { break }
-            packages.swipeUp()
-        }
-        XCTAssertTrue(archive.exists && archive.isHittable,
-                      "The production package fixture must be reachable in this app's Documents list.")
-        archive.tap()
+        app.hanlinSelectPackageArchive("HanlinScriptUIValid")
         let install = app.buttons["hanlin-package-install"]
         XCTAssertTrue(install.waitForExistence(timeout: 30))
         XCTAssertTrue(install.isEnabled)
         install.tap()
         let installed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: install)
         XCTAssertEqual(XCTWaiter.wait(for: [installed], timeout: 60), .completed)
-        app.buttons["hanlin-package-import-done"].tap()
-        let close = app.buttons["hanlin-apps-add-done"]
-        XCTAssertTrue(close.waitForExistence(timeout: 15))
-        close.tap()
+        app.hanlinFinishPackageImport()
         let scriptCard = app.buttons["hanlin-package-card-Hanlin ScriptUI Valid"].firstMatch
         revealCard(scriptCard)
         scriptCard.press(forDuration: 1)
@@ -112,6 +131,47 @@ final class HanlinMiniAppsUITests: XCTestCase {
         app.launch()
         try openScriptUI()
         XCTAssertTrue(app.staticTexts["Count 0"].waitForExistence(timeout: 30))
+    }
+
+    func testWidgetOnlyImportOpensOriginalPackageInformation() {
+        executionTimeAllowance = 240
+        app.launch()
+        let add = app.buttons["hanlin-apps-add"].firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 30))
+        add.tap()
+        app.hanlinSelectPackageArchive("Hanlin-Expo-Widget-Components")
+        let install = app.buttons["hanlin-package-install"].firstMatch
+        XCTAssertTrue(install.waitForExistence(timeout: 120),
+                      "The original widget package must reach the validating preview.")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Widget Components Pilot")).firstMatch.exists)
+        XCTAssertTrue(install.isEnabled)
+        install.tap()
+        let installed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: install)
+        XCTAssertEqual(XCTWaiter.wait(for: [installed], timeout: 60), .completed)
+        app.hanlinFinishPackageImport()
+        let card = app.buttons["hanlin-package-card-Widget Components Pilot"].firstMatch
+        revealCard(card)
+        card.tap()
+        XCTAssertTrue(app.buttons["hanlin-package-details-done"].waitForExistence(timeout: 15))
+        let instanceName = app.textFields["hanlin-widget-instance-name"].firstMatch
+        for _ in 0..<4 {
+            if instanceName.exists && instanceName.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(instanceName.exists && instanceName.isHittable,
+                      "A widget-only package opens its original configuration and information.")
+        XCTAssertFalse(app.buttons["hanlin-script-app-close"].exists)
+        let detail = XCTAttachment(screenshot: app.screenshot())
+        detail.name = "Widget-only package information"
+        detail.lifetime = .keepAlways
+        self.add(detail)
+        app.buttons["hanlin-package-details-done"].tap()
+        revealCard(card)
+        card.press(forDuration: 1)
+        XCTAssertTrue(app.buttons["hanlin-package-information-menu-item"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["hanlin-configure-widget-menu-item"].exists)
+        XCTAssertFalse(app.buttons["Open"].exists,
+                       "A widget-only package must not advertise an application launch.")
     }
 
     func testOriginalCardMenuHideRestoreAndSearch() {
@@ -134,10 +194,12 @@ final class HanlinMiniAppsUITests: XCTestCase {
         XCTAssertTrue(card.waitForNonExistence(timeout: 10))
         app.buttons["Done"].tap()
 
-        app.buttons["hanlin-apps-add"].tap()
-        XCTAssertTrue(app.staticTexts["Hidden Apps"].waitForExistence(timeout: 10))
-        app.buttons["Swift Parity"].tap()
-        app.buttons["hanlin-apps-add-done"].tap()
+        app.buttons["hanlin-apps-more"].tap()
+        app.buttons["hanlin-hidden-apps"].tap()
+        XCTAssertTrue(app.navigationBars["Hidden Apps"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["Bundled Swift Apps"].exists)
+        app.buttons["hanlin-unhide-app-hanlin.demo.swift-parity"].tap()
+        app.buttons["hanlin-hidden-apps-done"].tap()
         revealCard(card)
 
         let search = app.searchFields["Search Apps"].firstMatch
@@ -1396,21 +1458,7 @@ final class MiniAppsProductionRuntimeUITests: XCTestCase {
     private func importAndInstall(archive: String) {
         openApps()
         app.buttons["hanlin-apps-add"].tap()
-        let importButton = app.buttons["hanlin-import-script-package"].firstMatch
-        XCTAssertTrue(importButton.waitForExistence(timeout: 15))
-        importButton.tap()
-        let list = app.collectionViews["hanlin-package-import-list"].firstMatch
-        XCTAssertTrue(list.waitForExistence(timeout: 15))
-        let source = list.buttons[archive].firstMatch
-        // The native List creates accessibility rows lazily. Search within that
-        // list before requiring existence, including the later SDK-only inputs.
-        for _ in 0..<8 {
-            if source.exists && source.isHittable { break }
-            list.swipeUp()
-        }
-        XCTAssertTrue(source.waitForExistence(timeout: 15))
-        XCTAssertTrue(source.isHittable)
-        source.tap()
+        app.hanlinSelectPackageArchive(archive)
         let install = app.buttons["hanlin-package-install"].firstMatch
         let importError = app.staticTexts["hanlin-import-error-message"].firstMatch
         let diagnostics = app.descendants(matching: .any)["hanlin-import-diagnostics-sheet"].firstMatch
@@ -1433,12 +1481,7 @@ final class MiniAppsProductionRuntimeUITests: XCTestCase {
                       "The existing installer must complete in the companion's own namespace")
         XCTAssertFalse(importError.exists, "The original installer failed: \(importError.exists ? importError.label : "")")
         XCTAssertFalse(install.exists, "Successful installation must consume the original preview")
-        let done = app.buttons["hanlin-package-import-done"].firstMatch
-        XCTAssertTrue(done.waitForExistence(timeout: 10))
-        done.tap()
-        let close = app.buttons["hanlin-apps-add-done"].firstMatch
-        XCTAssertTrue(close.waitForExistence(timeout: 10))
-        close.tap()
+        app.hanlinFinishPackageImport()
         openApps()
         capture(name: "companion-import-" + archive)
     }
@@ -1587,8 +1630,7 @@ extension MiniAppsProductionRuntimeUITests {
         // The unchanged original widget fixture exposes the original system
         // access UI. Grant only the notification permission through Apple's UI.
         importAndInstall(archive: "Hanlin-ScriptWidget-Actions")
-        // Widget-only packages are configured in the original Add Apps sheet.
-        app.buttons["hanlin-apps-add"].tap()
+        // Widget-only catalog items open their original package configuration.
         launchInstalledPackage(named: "ScriptWidget Actions")
         let services = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@", "hanlin-widget-services-")).firstMatch

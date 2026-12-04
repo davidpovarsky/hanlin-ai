@@ -491,6 +491,7 @@ async function copyNativePresentationSources(input, programs, stage, declaredSou
 async function retainSources(input, stage, parsed, nativePrograms = []) {
   const compilerFiles = [parsed.program, ...nativePrograms].flatMap(program => program.getSourceFiles()).map(file => path.resolve(file.fileName));
   const destination = path.join(stage, 'source');
+  const outputRoot = await fs.realpath(stage);
   const hashes = {};
   async function walk(directory, relative = '', ancestors = new Set()) {
     const actual = await fs.realpath(directory);
@@ -499,15 +500,24 @@ async function retainSources(input, stage, parsed, nativePrograms = []) {
     for (const entry of await fs.readdir(directory, {withFileTypes: true})) {
       if (ignoredDirectories.has(entry.name)) continue;
       const name = relative ? relative + '/' + entry.name : entry.name;
-      const file = path.join(directory, entry.name);
-      const stat = entry.isSymbolicLink() ? await fs.stat(file) : entry;
+      const file = path.join(actual, entry.name);
+      const source = entry.isSymbolicLink() ? await fs.realpath(file) : file;
+      const stat = entry.isSymbolicLink() ? await fs.stat(source) : entry;
       // Root output folders are omitted only when no actual compiler input lives there.
       // A nested source folder such as src/build is ordinary authoring content.
       if (!relative && stat.isDirectory() && ['dist', 'build'].includes(entry.name) &&
           !compilerFiles.some(source => inside(file, source))) continue;
-      if (stat.isDirectory()) { await walk(file, name, nextAncestors); continue; }
+      // Custom output may live below the authored project or a relative link.
+      // Exclude its canonical tree before retaining any generated files.
+      if (inside(outputRoot, source)) continue;
+      if (!inside(input.sourceRoot, source)) throw Object.assign(
+        new Error('Project source resolves outside the authored project: ' + name), {
+          miniAppCode: 'MINIAPP_SOURCE_OUTSIDE_PROJECT', filename: path.join(input.sourceRoot, name),
+          remediation: 'Move this source into the project, or remove the external source link, then build again.'
+        });
+      if (stat.isDirectory()) { await walk(source, name, nextAncestors); continue; }
       if (!stat.isFile()) continue;
-      const bytes = await fs.readFile(file);
+      const bytes = await fs.readFile(source);
       const target = child(destination, name);
       await fs.mkdir(path.dirname(target), {recursive: true});
       await fs.writeFile(target, bytes);
@@ -515,17 +525,18 @@ async function retainSources(input, stage, parsed, nativePrograms = []) {
     }
   }
   await walk(input.sourceRoot);
-  await copyResources(input, destination, (name, bytes) => { hashes[name] = sha256(bytes); });
+  await copyResources(input, destination, (name, bytes) => { hashes[name] = sha256(bytes); }, stage);
   return hashes;
 }
 
-async function copyResources(input, root, didCopy) {
+async function copyResources(input, root, didCopy, excludedRoot = root) {
+  const outputRoot = await fs.realpath(excludedRoot);
   const copy = async (relative, ancestors = new Set()) => {
     const actual = await fs.realpath(child(input.sourceRoot, relative));
     if (!inside(input.sourceRoot, actual)) throw new Error('Resource leaves the project: ' + relative);
     // An explicitly selected containing directory must never recursively copy
     // this build's own output into itself.
-    if (inside(root, actual)) return;
+    if (inside(outputRoot, actual)) return;
     const info = await fs.stat(actual);
     if (info.isDirectory()) {
       if (ancestors.has(actual)) throw new Error('Resource contains a circular directory link: ' + relative);
@@ -748,7 +759,7 @@ async function buildNativeScript(ts, input, parsed, stage, sdkEngine) {
       runtimeVersion: sdkEngine.packageVersions?.['@nativescript/ios'] ?? sdkEngine.packageVersions?.['@nativescript/core'],
       plugins: {...input.pkg.hanlinNativeScript?.plugins, ...dependencies.nativePlugins}},
   });
-  await copyResources(input, modules);
+  await copyResources(input, modules, undefined, stage);
   for (const tool of input.assistantTools) {
     const toolRoot = path.dirname(child(stage, tool.sourcePath));
     if (inside(app, toolRoot) || inside(toolRoot, app)) throw new Error('Assistant program must have a separate prepared folder.');

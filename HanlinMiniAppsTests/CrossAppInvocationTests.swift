@@ -141,6 +141,61 @@ final class CrossAppInvocationTests: XCTestCase {
         XCTAssertTrue(try store.pendingResults(sourceAppID: original.source.appID).contains(savedError))
     }
 
+    func testConflictingCompletionIsRejectedWhileIdenticalRetryRemainsIdempotent() async throws {
+        let (root, store) = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let original = request("original")
+        _ = try store.enqueue(original)
+        let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in
+            XCTFail("Saving a result must not open its callback before miniapps.return.")
+            return false
+        }
+        try session.restoreRequest()
+        let first = try await session.perform("miniapps.complete", payload: #""first""#)
+        XCTAssertEqual(first, #"{"ok":true}"#)
+        let saved = try XCTUnwrap(store.result(id: original.id))
+        let retry = try await session.perform("miniapps.complete", payload: #""first""#)
+        XCTAssertEqual(retry, first)
+
+        do {
+            _ = try await session.perform("miniapps.complete", payload: #""different""#)
+            XCTFail("A conflicting output must not receive a successful completion acknowledgement.")
+        } catch let error as MiniAppBridgeError {
+            XCTAssertEqual(error, .conflictingResult)
+        }
+        XCTAssertEqual(try store.result(id: original.id), saved)
+        XCTAssertEqual(session.result, saved)
+        XCTAssertEqual(try store.pendingResults(sourceAppID: original.source.appID), [saved])
+    }
+
+    func testStaleSessionCannotAcknowledgeCompletionAfterAnotherSessionCancels() async throws {
+        let (root, store) = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let original = request("original")
+        _ = try store.enqueue(original)
+        let active = HanlinExternalMiniAppSession(requestID: original.id, store: store, openSource: { _ in true })
+        let stale = HanlinExternalMiniAppSession(requestID: original.id, store: store, openSource: { _ in true })
+        try active.restoreRequest()
+        try stale.restoreRequest()
+        _ = try await active.perform("miniapps.cancel", payload: "{}")
+        let cancelled = try XCTUnwrap(store.result(id: original.id))
+        XCTAssertEqual(cancelled.status, .cancelled)
+
+        do {
+            _ = try await stale.perform("miniapps.complete", payload: #""late result""#)
+            XCTFail("An output from a stale session cannot replace or acknowledge a cancelled invocation.")
+        } catch let error as MiniAppBridgeError {
+            XCTAssertEqual(error, .conflictingResult)
+        }
+        XCTAssertEqual(stale.result, cancelled)
+        XCTAssertEqual(try store.result(id: original.id), cancelled)
+        let cold = HanlinExternalMiniAppSession(requestID: original.id,
+            store: try MiniAppBridgeStore(containerURL: root), openSource: { _ in true })
+        try cold.restoreRequest()
+        XCTAssertEqual(cold.result, cancelled)
+        XCTAssertNil(cold.view)
+    }
+
     func testTextStudioWindowsRestoreTheirOwnDrafts() throws {
         let suite = "MiniAppsTests." + UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
