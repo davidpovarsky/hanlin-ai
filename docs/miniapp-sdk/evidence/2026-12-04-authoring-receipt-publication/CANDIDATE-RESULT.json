@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-04T06:08:32.531412+00:00",
+  "finishedAt": "2026-12-04T06:09:08.124393+00:00",
+  "seconds": 35.59300019900547,
+  "argv": [
+    "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+    "--jitless",
+    "--test",
+    "--test-name-pattern=^authoring build receipt ",
+    "--test-reporter=tap",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+  ],
+  "compilerEnvironment": "file:///mnt/development/projects/worktrees/hanlin-pro03-host-fd154-20261204/Scripts/Expo/node_modules/typescript/lib/typescript.js",
+  "returncode": 0,
+  "inputsBefore": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "sha256": "23e6e41fff6cf3536dc021c40273c4523646a79c7d9c12eacf39d370bf3d1bac",
+      "bytes": 85143
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+      "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+      "bytes": 15917
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+      "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+      "bytes": 4700
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "sha256": "c0488941c09d6de75835f5c2a831508ece2dcf749a0b808ced11dcf95b82c214",
+      "bytes": 38723
+    }
+  ],
+  "inputsAfter": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "sha256": "23e6e41fff6cf3536dc021c40273c4523646a79c7d9c12eacf39d370bf3d1bac",
+      "bytes": 85143
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+      "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+      "bytes": 15917
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+      "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+      "bytes": 4700
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "sha256": "c0488941c09d6de75835f5c2a831508ece2dcf749a0b808ced11dcf95b82c214",
+      "bytes": 38723
+    }
+  ],
+  "inputsUnchanged": true,
+  "raw": {
+    "CANDIDATE-INPUTS.json": "beebbf20455ffe099de7ae91cecc0e37a44de21b4c6ec4b82a436b076ccf45fd",
+    "candidate.stdout.tap": "2e803af07807e88ca8b1b0685f0f6f28243132aa472ada52e85211c329bd2fce",
+    "candidate.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

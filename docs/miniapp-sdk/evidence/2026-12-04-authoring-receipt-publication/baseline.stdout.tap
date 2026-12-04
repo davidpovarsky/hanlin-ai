@@ -1,0 +1,38 @@
+TAP version 13
+# Subtest: authoring build receipt failure cannot publish success or keep its partial package
+not ok 1 - authoring build receipt failure cannot publish success or keep its partial package
+  ---
+  duration_ms: 10394.397238
+  type: 'test'
+  location: '/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:581:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"schemaVersion":1,"engine":"scriptwidget","operation":"build","succeeded":true,"diagnostics":[{"code":"MINIAPP_AUTHORING_FAILED","category":"error","message":"EISDIR: illegal operation on a directory, open '/tmp/hanlin-authoring-Gq99Z6/new-package/hanlin.validation.json'","remediation":"Read get_miniapp_sdk for this installed host, repair the source/configuration, then validate again."}],"sourceRoot":"/tmp/hanlin-authoring-Gq99Z6/project","sdk":{"packageVersions":{"typescript":"6.0.3","@nativescript/core":"9.1.0","@nativescript/ios":"9.1.0"},"manifestSHA256":"c6270ad3f9597cc99108d987feb9751bf7da8e6b00846997377e0168f967a938","compilerVersion":"6.0.3"},"typecheck":{"strict":true,"checkJs":false,"skipLibCheck":false,"dependencyDeclarationsChecked":true},"preparedPackagePath":"/tmp/hanlin-authoring-Gq99Z6/new-package"}
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:597:10)
+    async Test.run (node:internal/test_runner/test:1088:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:332:3)
+  ...
+# Subtest: authoring build receipt success agrees with the returned package and survives revalidation
+ok 2 - authoring build receipt success agrees with the returned package and survives revalidation
+  ---
+  duration_ms: 22372.76024
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35145.626798

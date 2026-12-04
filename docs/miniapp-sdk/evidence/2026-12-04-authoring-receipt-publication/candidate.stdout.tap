@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: authoring build receipt failure cannot publish success or keep its partial package
+ok 1 - authoring build receipt failure cannot publish success or keep its partial package
+  ---
+  duration_ms: 12158.909402
+  type: 'test'
+  ...
+# Subtest: authoring build receipt success agrees with the returned package and survives revalidation
+ok 2 - authoring build receipt success agrees with the returned package and survives revalidation
+  ---
+  duration_ms: 20166.481527
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35374.034447

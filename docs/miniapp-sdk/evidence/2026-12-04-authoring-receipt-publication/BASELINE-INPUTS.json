@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-04T06:06:49.952104+00:00",
+  "head": "fa67e7b3a16c2680b17d7e6344c9985e0f36e5ff",
+  "source": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "sha256": "b969a731f0504c68757ffd34d0446acb071e9626230316e059b02df3d8ba58dc",
+      "bytes": 85034
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+      "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+      "bytes": 15917
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+      "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+      "bytes": 4700
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "sha256": "c0488941c09d6de75835f5c2a831508ece2dcf749a0b808ced11dcf95b82c214",
+      "bytes": 38723
+    }
+  ],
+  "node": {
+    "path": "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+    "sha256": "e0e46d3a1c0667117303412647cafcbcefb1be7612493015ec8fd6b7440162a4"
+  },
+  "compiler": {
+    "path": "/mnt/development/projects/worktrees/hanlin-pro03-host-fd154-20261204/Scripts/Expo/node_modules/typescript/lib/typescript.js",
+    "sha256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+    "libraryFiles": {}
+  },
+  "freeBytes": 44241817600,
+  "scope": "Two newly selected authoring receipt cases only; real TypeScript6.0.3 and filesystem, fixture SDK descriptor; no shipping SDK or native runtime"
+}
