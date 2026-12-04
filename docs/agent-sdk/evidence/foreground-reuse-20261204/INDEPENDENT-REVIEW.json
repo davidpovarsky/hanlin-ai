@@ -1,0 +1,151 @@
+{
+  "current_source_join": {
+    "membership_exact": true,
+    "original_receipt": "/mnt/development/projects/evidence/otz-final05-miniapps-locked-inputs-20261204/FOREGROUND53-CURRENT-SOURCE-JOIN.json",
+    "original_receipt_status_preserved": "SOURCE_JOIN_MISMATCH",
+    "runner_rows_equal": 2,
+    "scope": "Historical read-only receipt is not rewritten or relabelled after the fix.",
+    "sha256": "c4acd447e47d9a156871e1b8c32f13d07d7e4dd4cee3274264b0e7cec314dac7",
+    "source_rows_equal": 46
+  },
+  "decision": "APPROVED_NARROW_SOURCE_FIX_AND_RECORDED_PYTHON_CONTROLS",
+  "limits": {
+    "compiler_or_app_build_started": false,
+    "current_target_platform_compiler_admitted": false,
+    "future_required_gate": "The actual original restore_foreground route must still authenticate current target OS/architecture/Xcode/Swift/compiler bytes and original workflow/artifact lineage before skipping native foreground53. The offline validator uses the original recorded values and cannot establish that target admission.",
+    "native53_reexecuted": false,
+    "native_tests_executed_by_this_review": 0,
+    "producer_or_upload_started": false,
+    "sdk_native_abi_or_full_app_pass": false,
+    "sdk_pin_installer_marker_or_source_writer_changed": false
+  },
+  "original_artifact": {
+    "custody_path": "docs/agent-sdk/evidence/foreground-reuse-20261204/original-47237753102-custody.json",
+    "custody_sha256": "25ccf0fbd1a3c18ef391a1eb1350f0aeb4450347b2df42fe8fb385d4c7b284c9",
+    "member_names_exact_and_unique": true,
+    "members_rehashed": 21,
+    "official_github_metadata": {
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/15791077381/zip",
+      "created_at": "2026-12-04T01:00:52Z",
+      "digest": "sha256:982f4532bc64e9da06d87c8a29cb3f0908d6de4f3f61f9cd907f7041e4887998",
+      "expired": false,
+      "expires_at": "2026-12-18T01:00:48Z",
+      "id": 15791077381,
+      "name": "app-split-47237753102",
+      "size_in_bytes": 81054694,
+      "updated_at": "2026-12-04T01:00:52Z",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/15791077381",
+      "workflow_run": {
+        "head_branch": "hanlin/otz-final05-e09-native-distribution-20261203",
+        "head_repository_id": 1295277723,
+        "head_sha": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+        "id": 47237753102,
+        "repository_id": 1295277723
+      }
+    },
+    "official_metadata_read": true,
+    "official_outer_metadata_matches_custody": true,
+    "original_source": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "raw_status": "EXECUTED_PASS",
+    "raw_unique_cases": 53,
+    "subset_bytes": 31998,
+    "subset_path": "docs/agent-sdk/evidence/foreground-reuse-20261204/original-47237753102.zip",
+    "subset_sha256": "0cff77258fc304cdc3302b8d3057100087405e5038198a108be7c3c8a6f2c1d2",
+    "whole_original_archive_redownloaded_by_reviewer": false
+  },
+  "ownership": {
+    "asana_observed_modified_at": "2026-12-04T03:23:06.609Z",
+    "asana_scope": "Current notes plus bounded returned50 comments; no competing restore_host_proof reservation was displayed. This is not a claim of complete lifetime discussion history.",
+    "asana_task": "1220548022593831",
+    "exact_path_reservations_found": 1,
+    "other_exact_path_registry_reservations_found": 0,
+    "queue_bytes": 225320,
+    "queue_observed_mtime_utc": "2026-12-04T03:25:45.237400+00:00",
+    "queue_path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/BUILD-QUEUE.md",
+    "queue_sha256": "1bdad0bdf3533c4e96b19aebe802d08ca41d2e99439499267588e0b448a42651",
+    "registry_path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/OWNERSHIP.json",
+    "registry_sha256": "33ae2fc530b1dd8d79893bba30c1218f1fe23b50d9deca25d8510543f5dd52a8",
+    "reservation": "OTZ-FINAL-05-NATIVE, own foreground46 worktree on ecdeb; Python source controls only.",
+    "retained_owners": "Original release11301_seal hosted operator and apple_recovery_2329 fd154 Host allocation remain separate and untouched."
+  },
+  "reviewed_at_utc": "2026-12-04 03:30:50 UTC",
+  "reviewer": {
+    "agent_id": "agent-0906a967f97a440bb20f2a75ea88c5e2",
+    "conversation": "conv-5f84f8aa44634b7081fe824f812b9e16",
+    "run": "chat-322e4c8f5dd4417c9a06ce7dc28550ba",
+    "task": "OTZ-FINAL-05-HOST independent read-only review"
+  },
+  "schema": "otz-final05-foreground46-independent-review/v1",
+  "source_base": "ecdeb0a7173464c5a7207425c885d67fc1a982b5",
+  "source_base_tree": "3e6c57f19c7190ab4af55e6583d6e3070706bbba",
+  "source_change": {
+    "after_bytes": 20501,
+    "after_sha256": "b45b5d92a0899723b1769bb0244632b85b28ef598cd38ec0deab075c6dc60b23",
+    "all_other_production_bytes_unchanged": true,
+    "before_sha256": "9f76722ff6518454ccb18ed57993c5962a489bc70345512652dcc88adb2202c8",
+    "exact_reversibility_checked": true,
+    "path": "Scripts/ProductSplit/restore_host_proof.py",
+    "preserved_guards": [
+      "Exact original53 count and unique raw test names",
+      "Original source SHA and all46 actual input path/hash equality",
+      "Exactly2 original runner/provenance inputs and actual content",
+      "Current Mac OS/architecture/Xcode/Swift/compiler fingerprints",
+      "Completed same-repository original workflow, exact successful prerequisite steps and unique artifact",
+      "Artifact outer size/digest, member uniqueness/size/paths and raw manifest checksums",
+      "Seven exact command-trace labels, zero exits and stdout/stderr references",
+      "Canonical compiler/dependency/output/source lineage and unique compiled closure",
+      "Linked binary identity agrees with actual executed command",
+      "Existing proof preservation and required-pair process failure boundary"
+    ],
+    "replacements": [
+      [
+        "len(expected) != 35",
+        "len(expected) != 46"
+      ],
+      [
+        "'source_files':35",
+        "'source_files':46"
+      ]
+    ]
+  },
+  "source_worktree": "/mnt/development/projects/worktrees/hanlin-otz-final05-foreground46-20261204",
+  "tests": {
+    "bytes": 15702,
+    "changed_original_method": "test_original_raw_foreground53_is_admitted only adds the exact46 source-count assertion.",
+    "executions_by_reviewer": 0,
+    "fixture_change": "Replace obsolete451333/35 fixture and synthetic preflight with byte-authenticated21-member subset of actual47237753102 including original preflight; pin full subset SHA256.",
+    "green": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "methods_executed": 23,
+      "passed": 23,
+      "raw_stderr_sha256": "85b6dc9073e85f4d55f0051badfeb535ac4777c8eec1a36765396130c2385784",
+      "raw_stdout_sha256": "e6bbad4e4eb1e1495559a083bdd3aea70675a735391e86a323a521fb87d962af",
+      "raw_suite_seconds": 0.991,
+      "receipt": "/mnt/development/projects/evidence/otz-final05-foreground46-20261204/GREEN.json",
+      "receipt_sha256": "fdcdd5858b4d0ea3f289062fa4f9cbf092b7784647fed6ff21080bf2a3ab4e93",
+      "skips": 0
+    },
+    "new_methods": [
+      "ForegroundProofTests.test_changed_current_membership_invalidates",
+      "ForegroundProofTests.test_extra_reported_source_invalidates"
+    ],
+    "new_negative_scope": "Reject an extra reported source. Independently reject physically missing and physically added current source membership in owned temporary source fixtures; no native execution or alternate engine.",
+    "original_method_bodies_byte_unchanged": 20,
+    "original_methods": 21,
+    "original_methods_removed": [],
+    "path": "Scripts/ProductSplit/test_restore_host_proof.py",
+    "red": {
+      "errors": 1,
+      "exit": 1,
+      "failures": 8,
+      "interpretation": "The genuine positive proof is rejected by the obsolete35 source-count gate; eight downstream negative controls also stop prematurely at this gate. Original failures remain preserved.",
+      "methods_executed": 23,
+      "raw_stderr_sha256": "bfe623197f40dc8245f4699ab0042f58c05c209f8f4751895bfe0e110c20b566",
+      "receipt": "/mnt/development/projects/evidence/otz-final05-foreground46-20261204/RED.json",
+      "receipt_sha256": "8638394f70bad7d75593ed4bfd61925d658d3774f860213d2b122167fdd732e7"
+    },
+    "sha256": "32969981f28e581fa8a61ed3a934b91d8059a4baa1d4a8902d4f953535c76ab3"
+  }
+}
