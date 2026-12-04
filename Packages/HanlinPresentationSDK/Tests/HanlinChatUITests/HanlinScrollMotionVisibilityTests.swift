@@ -10,12 +10,18 @@ import UIKit
 struct HanlinScrollMotionVisibilityTests {
     @Test func retainedRowSuspendsAndResumesFromActualViewport() async throws {
         let host = try Host(rowHeight: 80)
-        defer { host.close() }
+        var diagnosticStage = "initial-visible"
+        defer {
+            print("HANLIN_VIEWPORT_DIAGNOSTIC stage=\(diagnosticStage) visible=\(String(describing: host.recorder.visible)) intersects=\(host.sampleIntersectsViewport) frame=\(String(describing: host.recorder.frame)) window=\(host.window.bounds) appearances=\(host.recorder.appearances) target=\(host.control.target)")
+            host.close()
+        }
         try await waitUntil { host.recorder.visible == true && host.sampleIntersectsViewport }
         let appearances = host.recorder.appearances
+        diagnosticStage = "offscreen-after-scroll"
         host.control.target = "end"
         try await waitUntil { host.recorder.visible == false && !host.sampleIntersectsViewport }
         #expect(host.recorder.appearances == appearances)
+        diagnosticStage = "visible-after-return"
         host.control.target = "sample"
         try await waitUntil { host.recorder.visible == true && host.sampleIntersectsViewport }
         #expect(host.recorder.appearances == appearances)
