@@ -1,0 +1,175 @@
+{
+  "schema": "otz-final05-scriptwidget-action-parameters/1",
+  "atUTC": "2026-12-04T02:09:06.509978+00:00",
+  "status": "EXECUTED_COMPONENT_PASS_NATIVE_NOT_RUN",
+  "originalBase": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "testsCommit": "b3e44b02469213a7ef2920ecc5b970fbef8c3f05",
+  "productCommit": "4d19b7d5f425e04d5378ba4ebf3cf78b5e036822",
+  "productTree": "88750ac6fee1c5b0efbb157093cedd61e9a2806e",
+  "ownership": "Original1220823277507811/01:51:32Z assistance; FINAL05 source leaf, original release11301_seal retains producer dispatch; ROOT composes one successor.",
+  "defect": "Original runtime transports JSON actionParameters, but original declaration generator searched a removed actionParameters.toAny spelling and silently omitted the real JSX capability when stage-sdk regenerated original-api.d.ts.",
+  "fix": "Bind generation to the existing native JSON conversion, event.parameters value and __hanlinEvent registration; refuse inconsistent native bindings. No runtime/declaration output/doc feature removed or manually rewritten.",
+  "changedPaths": [
+    "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+    "Scripts/MiniApps/generate-scriptwidget-service-types.mjs"
+  ],
+  "source": {
+    "generatorBeforeSHA256": "b964f54c355f4ac37f45a4e9a96c5308b8677f451a3217e83be20925f95acf6d",
+    "generatorAfterSHA256": "5b1fb83e86b7993d98d333ce9c3af31da5b657b94d571b035f8dcc75217d2d47",
+    "protected": {
+      "Scripts/MiniApps/scriptwidget/original-api.d.ts": {
+        "sha256": "a934caa95793a2411f7504c38663b08ae3f92b6588c39dc97f95fdbbcb19a03d",
+        "equalTo73ff": true
+      },
+      "Scripts/MiniApps/scriptwidget/components.d.ts": {
+        "sha256": "6a58b4510a4f6ed0b4fb35ced943f25d9748bcd4d9f290af021ee4cad3263651",
+        "equalTo73ff": true
+      },
+      "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md": {
+        "sha256": "1c9a43f36b5317c263868ac549567a31d08440e600d20b96fd7fef493e31fbca",
+        "equalTo73ff": true
+      },
+      "docs/miniapp-sdk/SCRIPTWIDGET_CONTROLS.md": {
+        "sha256": "1a22bcd767f2747a6e522fae41c4ef245594ad43ecacf85bed768c1912f34064",
+        "equalTo73ff": true
+      },
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift": {
+        "sha256": "a056b0f95a33dc962c4cf0843369aa599b9351499a2a8206679347a9295a926d",
+        "equalTo73ff": true
+      }
+    }
+  },
+  "validation": {
+    "RED": {
+      "phase": "RED",
+      "startedAtUTC": "2026-12-04T02:04:42.099914+00:00",
+      "endedAtUTC": "2026-12-04T02:04:47.221736+00:00",
+      "source": "b3e44b02469213a7ef2920ecc5b970fbef8c3f05",
+      "command": [
+        "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=freshly generated action parameters|native action parameter bindings",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "environment": {
+        "HANLIN_AUTHORING_TYPESCRIPT": "/mnt/development/tooling/hanlin-js-contracts-typescript6/node_modules/typescript/lib/typescript.js",
+        "TMPDIR": "/mnt/development/projects/evidence/otz-final05-scriptwidget-action-parameters-20261204/tmp-red"
+      },
+      "pid": 218204,
+      "exit": 1,
+      "timedOut": false,
+      "seconds": 5.121826909016818,
+      "sourceInputCount": 163,
+      "sourceUnchanged": true,
+      "gitClean": true,
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/otz-final05-scriptwidget-action-parameters-20261204/RED.tap",
+        "bytes": 3402,
+        "sha256": "bee4deb6b423a8c28c3c4e47d7d08ccbb132da80c5fb339f84c51f79b73d5e48"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/evidence/otz-final05-scriptwidget-action-parameters-20261204/RED.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "beforeSHA256": "e4e89229f9ed703d027e2377a6e9bca41b14f973bdec891796aee311441b76be",
+      "afterSHA256": "e4e89229f9ed703d027e2377a6e9bca41b14f973bdec891796aee311441b76be",
+      "nativeRun": false
+    },
+    "GREEN": {
+      "phase": "GREEN",
+      "startedAtUTC": "2026-12-04T02:05:39.782822+00:00",
+      "endedAtUTC": "2026-12-04T02:05:46.079580+00:00",
+      "source": "4d19b7d5f425e04d5378ba4ebf3cf78b5e036822",
+      "command": [
+        "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=freshly generated action parameters|native action parameter bindings",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "environment": {
+        "HANLIN_AUTHORING_TYPESCRIPT": "/mnt/development/tooling/hanlin-js-contracts-typescript6/node_modules/typescript/lib/typescript.js",
+        "TMPDIR": "/mnt/development/projects/evidence/otz-final05-scriptwidget-action-parameters-20261204/tmp-green"
+      },
+      "pid": 219921,
+      "exit": 0,
+      "timedOut": false,
+      "seconds": 6.296762560959905,
+      "sourceInputCount": 163,
+      "sourceUnchanged": true,
+      "compiler149Unchanged": true,
+      "gitClean": true,
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/otz-final05-scriptwidget-action-parameters-20261204/GREEN.tap",
+        "bytes": 575,
+        "sha256": "c8c045aedd2be9d1ef19829b228bf1653a37269d1f57bb9d62cb8016fa330b21"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/evidence/otz-final05-scriptwidget-action-parameters-20261204/GREEN.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "beforeSHA256": "41f37ac2c2b3d2ed6c15ae2676de6452b7d34772af6ec5b03b36dbd3023f057c",
+      "afterSHA256": "41f37ac2c2b3d2ed6c15ae2676de6452b7d34772af6ec5b03b36dbd3023f057c",
+      "nativeRun": false
+    },
+    "executedNewMethods": 2,
+    "greenPassed": 2,
+    "greenFailed": 0,
+    "greenSkipped": 0,
+    "assertions": "Real freshly generated original JSX declarations accept JSON and reject function payload; regenerated original API exactly equals committed contract. Three real native binding mutations independently refuse generation.",
+    "historicalMethodsRerun": 0,
+    "nodeVersion": "24.5.0",
+    "typescriptPackageVersion": "@typescript/typescript6@6.0.2",
+    "actualCompilerVersion": "6.0.3",
+    "compilerClosure": "149 files/24357375B exactly equal Google and original verified Mac2 Expo cache; SHA8a16e39941681fa9c6a60e86497a5f5488d471a93f0ad5417385b5fa58a92513",
+    "sourceInputCountUnchanged": 163
+  },
+  "installedOldArtifactObservation": {
+    "manifestBytes": 5268718,
+    "manifestSHA256": "79aa08b28d3ec72afbc0198834350d60cfc65a99355c41d7ad21397e56ab2885",
+    "sourceInputCount": 401,
+    "oldGeneratedAPI": {
+      "path": "MiniAppSDK/scriptwidget/original-api.d.ts",
+      "bytes": 21065,
+      "sha256": "3d5e3158b0d940d5c4a4b873b8e21c62191ea8be8a8e770c4eade88f2314ff79",
+      "actionParameterLines": [],
+      "tail": [
+        "  keyboard: {insertText(text: string): void; deleteBackward(): void; adjustTextPosition(offset: number): void; nextInputMode(): void};",
+        "  notification: {openApp(): void; dismiss(): void};",
+        "};"
+      ]
+    }
+  },
+  "impact": {
+    "native16Identical": true,
+    "native16Receipt": "NATIVE16-UNCHANGED.json in RAW.tar.xz",
+    "node401ChangedMember": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+    "testFilePresentInOriginalNode401": false,
+    "requiresOriginalNodeHostReprepare": true,
+    "oldNodeHostMayBeRelabelled": false
+  },
+  "originalFullGuideValidator": {
+    "status": "NOT_RUN_ON_NEW_NODEHOST",
+    "command": "node Scripts/MiniApps/check-authoring-examples.mjs --sdk-archive build/runtime-host/RuntimeHostResources.zip --require-sdk-docs --report \"$SPLIT_EVIDENCE/miniapp-documentation-snippets.json\"",
+    "owner": "Existing original MiniApps operator; run on the one frozen successor with original current source-built NodeHost, then preserve original native25/image-origin/export/source gates."
+  },
+  "boundaries": {
+    "NodeHostBuilt": false,
+    "native20ProducerRun": false,
+    "selected14Compile": false,
+    "fullGuideCI": false,
+    "AppOrSimulatorRun": false,
+    "native25OrImageOriginPASS": false,
+    "publishOrUploadRun": false
+  },
+  "raw": {
+    "path": "RAW.tar.xz",
+    "bytes": 22840,
+    "sha256": "22c294bfb7c836b1b6ce22bd9ca0daf4f6131cf3e73ac2d586029a7dcf02d7e9",
+    "memberCount": 19,
+    "allMembersReadBack": true
+  }
+}
