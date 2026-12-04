@@ -3,6 +3,17 @@ import HanlinHostContracts
 import HanlinPlatformContracts
 import HanlinChatUI
 
+/// The original team invocation exposes only these two expression roots.
+/// Dependency results are delivered by the existing delegation coordinator.
+private enum HanlinTeamExpressionReferences {
+    static var all: [HanlinWorkflowExpressionReference] {
+        [
+            .init(title: HanlinTeamText.value("inputs"), pointer: "/inputs"),
+            .init(title: HanlinTeamText.value("goal"), pointer: "/goal")
+        ]
+    }
+}
+
 @MainActor
 struct HanlinTeamMembersEditor: View {
     @Binding var definition: HanlinAgentTeamDefinition
@@ -75,7 +86,8 @@ private struct HanlinTeamMemberEditor: View {
             }
             selectionSection
             Section {
-                HanlinWorkflowCodableField(text("taskExpression"), key: key + "task", value: $member.task, validity: validity)
+                HanlinWorkflowVisualValueField(title: text("taskExpression"), key: key + "task",
+                    value: $member.task, references: HanlinTeamExpressionReferences.all, validity: validity)
             } header: { Text(text("task")) }
             footer: { Text(text("taskFooter")) }
             Section {
@@ -273,8 +285,8 @@ private struct HanlinTeamRoutingEditor: View {
             ForEach($routing.rules) { $rule in
                 DisclosureGroup(rule.title.isEmpty ? text("rule") : rule.title) {
                     TextField(text("ruleTitle"), text: $rule.title)
-                    HanlinWorkflowCodableField(text("condition"), key: prefix + rule.id.uuidString + "/condition",
-                        value: $rule.condition, validity: validity)
+                    HanlinWorkflowVisualConditionField(title: text("condition"), key: prefix + rule.id.uuidString + "/condition",
+                        condition: $rule.condition, references: HanlinTeamExpressionReferences.all, validity: validity)
                     Picker(text("selectedAgent"), selection: $rule.agentID) {
                         ForEach(routing.candidates) { Text(name($0.agentID)).tag($0.agentID) }
                     }
