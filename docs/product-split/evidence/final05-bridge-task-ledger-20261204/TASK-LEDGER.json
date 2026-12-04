@@ -23,14 +23,19 @@
   "asana_snapshot": {
     "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/bridge/asana-refresh-r4-20261204",
     "records": 44,
-    "captured_at": "2026-12-04T05:17:00Z",
+    "captured_at": null,
     "manifest": "MANIFEST.json",
     "comments_saturated": [
       "1220828323110690",
       "1220828323139535"
     ],
     "limitation": "Connector returns at most50 comments without pagination. All returned current notes/comments/subtasks refreshed; no claim about unseen later stories. Current appended task notes read independently.",
-    "manifest_sha256": "32ab35df6a5c039e227d92537f495f3f8ffc0698243282eb761ec0f9b376e5e3"
+    "manifest_sha256": "5ba3aea5643bec6f4e39593637cc807390fda180c0200929a38878412ad81764",
+    "fetchTimestamp": "Per-fetch UTC not recorded; snapshot fetched during active turn before the persisted interval below.",
+    "persistedIntervalUTC": [
+      "2026-12-04T05:17:09.102041+00:00",
+      "2026-12-04T05:17:30.248130+00:00"
+    ]
   },
   "evidence_boundaries": [
     "Asana open status is not proof that source remains unimplemented. Three mapping tasks are completed;41 other open records are not automatically41 missing implementations.",
@@ -1295,12 +1300,16 @@
     "note": "The original 48-file source inventory remains point-in-time evidence, not the entire latest candidate."
   },
   "latest_asana_refresh": {
-    "at": "2026-12-04T05:20:00Z",
+    "at": null,
     "records": 44,
     "errors": 0,
     "producer_task": "1221075810967698",
     "producer_modified_at": "2026-12-04T05:06:23.451Z",
-    "producer_story": "1221156165462371"
+    "producer_story": "1221156165462371",
+    "persistedIntervalUTC": [
+      "2026-12-04T05:17:09.102041+00:00",
+      "2026-12-04T05:17:30.248130+00:00"
+    ]
   },
   "worker_current_source": "e31623ef5accc5de5deedbd0fc2fca5066c56575",
   "post_ledger_product_changes": [
