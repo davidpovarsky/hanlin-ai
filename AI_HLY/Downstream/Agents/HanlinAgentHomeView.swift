@@ -297,7 +297,7 @@ struct HanlinAgentHomeView: View {
         } message: {
             Text(liveText("Your unsaved changes are kept until you choose to discard them."))
         }
-        .confirmationDialog(liveText("Reload saved home?"), isPresented: $showsReloadConfirmation,
+        .confirmationDialog(liveText("agent_home_reload_confirmation_title"), isPresented: $showsReloadConfirmation,
                             titleVisibility: .visible) {
             Button(liveText("Discard changes and reload"), role: .destructive) { reload(discardingChanges: true) }
             Button(text("Cancel"), role: .cancel) { }
