@@ -415,8 +415,9 @@ async function validateExecutionInput(body) {
   const cli = body.executionMode === 'cli';
   if (!cli && typeof body.source !== 'string') throw new Error('JavaScript source is missing.');
   if (!['esm', 'commonjs'].includes(body.moduleKind)) throw new Error('Unsupported JavaScript module kind.');
-  const workspace = path.resolve(String(body.workspace ?? ''));
-  if (!workspace) throw new Error('Execution workspace must be specified.');
+  // Resolve only an explicit path; an empty input would otherwise select the Host cwd.
+  if (typeof body.workspace !== 'string' || body.workspace.length === 0) throw new Error('Execution workspace must be specified.');
+  const workspace = path.resolve(body.workspace);
   let stat;
   try {
     stat = await fs.stat(workspace);

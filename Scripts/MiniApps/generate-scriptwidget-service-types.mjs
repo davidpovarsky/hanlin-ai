@@ -171,8 +171,13 @@ export async function generateScriptWidgetServiceTypes({root = repositoryRoot, o
       '  notification: {openApp(): void; dismiss(): void};',
       '};', '');
   }
-  if (host.includes('actionParameters: HanlinValue') && host.includes('"parameters": actionParameters.toAny()'))
+  if (host.includes('actionParameters: HanlinValue')) {
+    if (!host.includes('let nativeActionParameters = try HanlinWidgetJSON.object(actionParameters)') ||
+        !host.includes('var event: [String: Any] = ["parameters": nativeActionParameters]') ||
+        !host.includes('context.setObject(event, forKeyedSubscript: "__hanlinEvent" as NSString)'))
+      throw new Error('Native action parameter binding changed.');
     outputLines.push('declare namespace JSX { interface GlobalProperties { actionParameters?: ScriptWidgetJSON; } }', '');
+  }
 
   const hostGlobals = await read('Scripts/MiniApps/scriptwidget/host-globals.d.ts');
   for (const name of ['$import', '$render', '$error', '$getenv', '$widget'])

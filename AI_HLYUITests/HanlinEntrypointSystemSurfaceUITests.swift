@@ -1824,9 +1824,13 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             let count = try XCTUnwrap(Int(fields[3]), "The Home Screen page count is invalid.")
             try require(page > 0 && count > 0 && page <= count,
                         "The current surface is outside the actual Home Screen pages.")
+            // Placed widgets also appear as Icons under the app's label.
             let icons = widgetFamilyVisible(homes[0].descendants(matching: .icon).matching(
                 NSPredicate(format: "label == %@", "Hanlin MiniApps")))
-                .filter { $0.frame.maxY < screen.maxY - 140 }
+                .filter {
+                    $0.frame.maxY < screen.maxY - 140 &&
+                        (($0.value as? String)?.hasPrefix("Widget") != true)
+                }
             try require(icons.count <= 1, "Multiple MiniApps icons are visible on the same Home Screen page.")
             if let icon = icons.first { return icon }
             if page == 1 { reachedFirstPage = true }
@@ -3584,8 +3588,11 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
                 "The current NativeScript surface action is missing from the real entity picker.")
         if shortcuts.buttons["Show More"].firstMatch.exists { shortcuts.buttons["Show More"].firstMatch.tap() }
         else { expandInitialShortcutParameters(identity) }
-        try tap(shortcuts.buttons["Input Type"].firstMatch, "Choose the actual dictionary input mode.")
-        try tap(shortcuts.staticTexts["Dictionary or List (JSON)"].firstMatch, "Choose typed JSON input.")
+        let inputType = shortcuts.otherElements.matching(identifier:
+            "editor.action.com.itorah.hanlinminiapps.HanlinRunMiniAppShortcutIntent.inputType").element
+        try tap(inputType.buttons.matching(identifier: "Text").element,
+                "Choose the actual dictionary input mode.")
+        try tap(shortcuts.buttons["Dictionary or List (JSON)"].firstMatch, "Choose typed JSON input.")
         let input = try XCTUnwrap(spec["configuredInput"] as? [String: Any])
         try fillShortcutParameter("Input", value: jsonString(input))
         let mode = try shortcutModeSwitch()
@@ -3819,7 +3826,8 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             record["installPressed"] = true
             try require(wait(90) { !install.exists || importError.exists }, "The original installer did not finish.")
             try require(!importError.exists, "The real Studio package installation failed.")
-            mini.hanlinFinishPackageImport()
+            try tap(mini.buttons["hanlin-package-import-done"].firstMatch,
+                    "Close the original Studio import preview and return to its editor.")
             try tap(mini.navigationBars.buttons["My Projects"].firstMatch, "Return from the editor to the actual local project library.")
             try tap(mini.navigationBars["My Projects"].buttons["BackButton"].firstMatch, "Return to the shipping Studio root.")
             try tap(mini.navigationBars["Developer Studio"].buttons["Done"].firstMatch, "Close Studio and return to the standalone catalog.")

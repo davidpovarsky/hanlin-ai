@@ -210,6 +210,245 @@ final class HanlinMiniAppsUITests: XCTestCase {
         XCTAssertTrue(card.waitForExistence(timeout: 10))
     }
 
+    func testStudioGalleryFiltersOriginalSDKExamplesAndCancelsSourceImport() {
+        executionTimeAllowance = 240
+        app.launch()
+        let studio = app.buttons["miniapps-open-studio"].firstMatch
+        XCTAssertTrue(studio.waitForExistence(timeout: 30))
+        studio.tap()
+        let local = app.buttons["miniapps-studio-local-projects"].firstMatch
+        XCTAssertTrue(local.waitForExistence(timeout: 15))
+        local.tap()
+        let create = app.buttons["miniapps-studio-add"].firstMatch
+        XCTAssertTrue(create.waitForExistence(timeout: 30))
+        create.tap()
+        app.buttons["miniapps-studio-open-gallery"].tap()
+
+        let expo = app.buttons["miniapps-gallery-expo-hello-world"].firstMatch
+        let native = app.buttons["miniapps-gallery-nativescript-hello-world"].firstMatch
+        XCTAssertTrue(expo.waitForExistence(timeout: 120),
+                      "The gallery must load the original bundled SDK's examples.")
+        let search = app.searchFields.firstMatch
+        if !search.isHittable { app.swipeDown() }
+        XCTAssertTrue(search.waitForExistence(timeout: 10))
+        XCTAssertTrue(search.isHittable)
+        search.tap()
+        search.typeText("nativescript-hello-world\n")
+        XCTAssertTrue(native.waitForExistence(timeout: 15))
+        XCTAssertFalse(expo.exists, "Search must filter the real SDK examples by their canonical identifier.")
+
+        let engine = app.buttons["miniapps-gallery-engine"].firstMatch
+        XCTAssertTrue(engine.waitForExistence(timeout: 10))
+        XCTAssertTrue(engine.isHittable)
+        engine.tap()
+        let expoEngine = app.buttons["expo"].firstMatch
+        XCTAssertTrue(expoEngine.waitForExistence(timeout: 10))
+        expoEngine.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["miniapps-gallery-empty"]
+            .firstMatch.waitForExistence(timeout: 15))
+        XCTAssertFalse(native.exists, "Engine and search filters must both apply.")
+        XCTAssertFalse(expo.exists)
+        let filtered = XCTAttachment(screenshot: app.screenshot())
+        filtered.name = "Original Studio SDK examples filtered by engine and ID"
+        filtered.lifetime = .keepAlways
+        add(filtered)
+
+        engine.tap()
+        let all = app.buttons["All engines"].firstMatch
+        XCTAssertTrue(all.waitForExistence(timeout: 10))
+        all.tap()
+        XCTAssertTrue(native.waitForExistence(timeout: 15))
+        search.tap()
+        XCTAssertEqual(search.value as? String, "nativescript-hello-world")
+        search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue,
+                               count: "nativescript-hello-world".count) + "\n")
+        XCTAssertTrue(expo.waitForExistence(timeout: 15),
+                      "Removing a filter must restore the same original example.")
+
+        app.buttons["miniapps-gallery-done"].tap()
+        XCTAssertTrue(create.waitForExistence(timeout: 15))
+        create.tap()
+        app.buttons["miniapps-studio-import-source-folder"].tap()
+        let cancel = app.buttons["Cancel"].firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 15),
+                      "Source import must use the original system folder picker.")
+        cancel.tap()
+        XCTAssertTrue(create.waitForExistence(timeout: 15))
+        XCTAssertTrue(create.isHittable)
+        XCTAssertFalse(app.alerts["Project unavailable"].exists,
+                       "Canceling the system picker must leave the original project library usable.")
+    }
+
+    func testHebrewStudioOpensOriginalInteractiveComponentCatalogue() {
+        app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        app.launch()
+        let studio = app.buttons["miniapps-open-studio"].firstMatch
+        XCTAssertTrue(studio.waitForExistence(timeout: 30))
+        XCTAssertEqual(studio.label, "סטודיו לפיתוח")
+        studio.tap()
+        XCTAssertTrue(app.staticTexts["פרויקטים"].waitForExistence(timeout: 15))
+        let entry = app.buttons["miniapps-studio-component-catalogue"].firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 15))
+        XCTAssertEqual(entry.label, "קטלוג הממשק")
+        entry.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["hanlin-component-catalogue"]
+            .firstMatch.waitForExistence(timeout: 15))
+        let toggle = app.switches["מופעל"].firstMatch
+        for _ in 0..<6 {
+            if toggle.exists && toggle.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(toggle.exists && toggle.isHittable,
+                      "Studio must expose the original shared catalogue's real native controls.")
+        let original = toggle.value as? String
+        XCTAssertTrue(original == "0" || original == "1")
+        toggle.tap()
+        let changed = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value != %@", original ?? ""), object: toggle)
+        XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 10), .completed)
+        let interactive = XCTAttachment(screenshot: app.screenshot())
+        interactive.name = "Hebrew Studio original interactive component catalogue"
+        interactive.lifetime = .keepAlways
+        add(interactive)
+        toggle.tap()
+        let restored = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", original ?? ""), object: toggle)
+        XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 10), .completed)
+    }
+
+    func testSharedItemsRemovalRequiresConfirmationAndSurvivesRelaunch() {
+        executionTimeAllowance = 300
+        let nonce = UUID().uuidString
+        let markerText = "SHARE_DRAFT_" + nonce
+        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = nonce
+        app.launchEnvironment["HANLIN_SHARE_DRAFT_ACCEPTANCE_ID"] = nonce
+        let marker = app.staticTexts[markerText].firstMatch
+        let link = app.staticTexts["https://example.org/hanlin-share?case=" + nonce].firstMatch
+        let inbox = app.descendants(matching: .any)["hanlin-share-inbox"].firstMatch
+
+        func openInbox() {
+            let more = app.buttons["hanlin-apps-more"].firstMatch
+            XCTAssertTrue(more.waitForExistence(timeout: 30))
+            more.tap()
+            let shared = app.buttons["hanlin-share-inbox-link"].firstMatch
+            XCTAssertTrue(shared.waitForExistence(timeout: 10))
+            shared.tap()
+            XCTAssertTrue(inbox.waitForExistence(timeout: 30),
+                          "The inbox identifier is exposed only after the original initial scan completes.")
+            XCTAssertFalse(app.buttons["hanlin-file-importer"].exists)
+        }
+        func capture(_ name: String) {
+            let screenshot = XCTAttachment(screenshot: app.screenshot())
+            screenshot.name = name
+            screenshot.lifetime = .keepAlways
+            self.add(screenshot)
+        }
+        func visiblePosition() -> String {
+            (inbox.buttons.allElementsBoundByIndex + inbox.staticTexts.allElementsBoundByIndex)
+                .filter(\.isHittable)
+                .map { "\($0.identifier):\($0.label):\($0.frame)" }.joined(separator: "|")
+        }
+        func inventory() -> (batches: Set<String>, legacy: Set<String>) {
+            var batches = Set<String>()
+            var legacy = Set<String>()
+            var reachedEnd = false
+            for _ in 0..<24 {
+                batches.formUnion(inbox.buttons.matching(NSPredicate(
+                    format: "identifier BEGINSWITH %@", "hanlin-share-options-"))
+                    .allElementsBoundByIndex.map(\.identifier))
+                legacy.formUnion(inbox.descendants(matching: .any).matching(NSPredicate(
+                    format: "identifier BEGINSWITH %@", "hanlin-share-legacy-"))
+                    .allElementsBoundByIndex.map(\.identifier))
+                let before = visiblePosition()
+                inbox.swipeUp()
+                if visiblePosition() == before { reachedEnd = true; break }
+            }
+            XCTAssertTrue(reachedEnd, "A complete bounded UI inventory is required before changing this existing inbox.")
+            for _ in 0..<24 {
+                let before = visiblePosition()
+                inbox.swipeDown()
+                if visiblePosition() == before { break }
+            }
+            return (batches, legacy)
+        }
+
+        app.launch()
+        openInbox()
+        XCTAssertTrue(marker.waitForExistence(timeout: 30),
+                      "The guarded fixture must commit through the original Share store.")
+        XCTAssertTrue(link.exists)
+        XCTAssertTrue(app.staticTexts["shared-note.txt"].firstMatch.exists)
+        let ownMenu = inbox.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND value CONTAINS %@",
+            "hanlin-share-options-", markerText))
+        XCTAssertEqual(ownMenu.count, 1, "Only the batch whose native accessibility value contains this nonce may be removed.")
+        let batchMenuID = ownMenu.firstMatch.identifier
+        let before = inventory()
+        let unrelated = before.batches.subtracting([batchMenuID])
+        XCTAssertTrue(before.batches.contains(batchMenuID))
+        capture("Shared Items original input and retained existing inbox")
+
+        func assertUnrelatedItemsPreserved(_ current: (batches: Set<String>, legacy: Set<String>)) {
+            XCTAssertTrue(unrelated.isSubset(of: current.batches),
+                          "Removing the newly seeded batch must preserve every pre-existing batch.")
+            XCTAssertTrue(before.legacy.isSubset(of: current.legacy),
+                          "Historical shared items must remain present.")
+        }
+        func requestRemoval() {
+            let menu = app.buttons[batchMenuID].firstMatch
+            XCTAssertTrue(menu.waitForExistence(timeout: 10))
+            XCTAssertTrue(menu.isHittable)
+            menu.tap()
+            let remove = app.buttons["Remove from Shared Items"].firstMatch
+            XCTAssertTrue(remove.waitForExistence(timeout: 10))
+            remove.tap()
+            XCTAssertTrue(app.staticTexts["Remove from Shared Items?"]
+                .firstMatch.waitForExistence(timeout: 10))
+            XCTAssertTrue(app.staticTexts["Original files and completed action results are kept."].exists)
+        }
+
+        requestRemoval()
+        capture("Shared Items explicit removal confirmation")
+        let cancel = app.buttons["Cancel"].firstMatch
+        if cancel.waitForExistence(timeout: 3) && cancel.isHittable {
+            cancel.tap()
+        } else {
+            // iPad uses the original confirmation popover's outside-tap cancel.
+            XCTAssertTrue(app.popovers.firstMatch.exists)
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.95)).tap()
+        }
+        XCTAssertTrue(app.staticTexts["Remove from Shared Items?"].firstMatch.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(marker.exists)
+        XCTAssertTrue(link.exists)
+        XCTAssertTrue(app.staticTexts["shared-note.txt"].firstMatch.exists)
+        let cancelled = inventory()
+        XCTAssertTrue(cancelled.batches.contains(batchMenuID))
+        assertUnrelatedItemsPreserved(cancelled)
+        capture("Shared Items cancelled removal preserves inputs and history")
+
+        requestRemoval()
+        app.buttons["Remove"].firstMatch.tap()
+        XCTAssertTrue(marker.waitForNonExistence(timeout: 20))
+        XCTAssertFalse(link.exists)
+        XCTAssertFalse(app.buttons[batchMenuID].exists)
+        XCTAssertFalse(app.alerts["Couldn’t remove shared item"].exists)
+        assertUnrelatedItemsPreserved(inventory())
+        capture("Shared Items removes only the selected batch")
+
+        // Same nonce and original App Group: the persisted seed receipt must
+        // prevent recreating this batch. Existing or legacy items may remain.
+        app.terminate()
+        app.launch()
+        openInbox()
+        let reopened = inventory()
+        XCTAssertFalse(reopened.batches.contains(batchMenuID))
+        XCTAssertFalse(marker.exists)
+        XCTAssertFalse(link.exists)
+        assertUnrelatedItemsPreserved(reopened)
+        capture("Shared Items selective removal survives process relaunch")
+    }
+
     func testOriginalPhotoStudyActionOpensCapture() {
         app.launch()
         let capture = app.buttons["hanlin-apps-torah-capture"].firstMatch

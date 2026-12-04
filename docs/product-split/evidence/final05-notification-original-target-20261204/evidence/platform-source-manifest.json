@@ -1,0 +1,2442 @@
+{
+  "source": "0da39210a607792feb67ebfd3a25da7a1ec0c548",
+  "donor_readonly": "/Users/m1/builds/hanlin-p0-debug-01a23d35",
+  "verified_files": 487,
+  "files": {
+    "Packages/HanlinPlatform/Fixtures/ImportRegressions/SurfaceExpo-39006.hanlinExpo": {
+      "mode": "100644",
+      "oid": "608303af2b5f459ac834c2945fd80fb74feaebf7",
+      "size": 2018717
+    },
+    "Packages/HanlinPlatform/Fixtures/ImportRegressions/SurfaceNativeScript-39006.hanlinNativeScript": {
+      "mode": "100644",
+      "oid": "6ea378125b5a65e58f01e722a312a2d59684598d",
+      "size": 33751
+    },
+    "Packages/HanlinPlatform/Package.resolved": {
+      "mode": "100644",
+      "oid": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5",
+      "size": 1771
+    },
+    "Packages/HanlinPlatform/Package.swift": {
+      "mode": "100644",
+      "oid": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "size": 11187
+    },
+    "Packages/HanlinPlatform/README.md": {
+      "mode": "100644",
+      "oid": "bfa508372d7594519766a5e4408984451087c30b",
+      "size": 1020
+    },
+    "Packages/HanlinPlatform/Sources/HanlinAppleCatalogExporter/main.swift": {
+      "mode": "100644",
+      "oid": "b3133bf9b4aceca83220e8ed45bd7d50920ee28f",
+      "size": 3563
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift": {
+      "mode": "100644",
+      "oid": "98c2a92b74be3ccadd47e00b52f99be6a000d571",
+      "size": 51631
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKJSONOutput.swift": {
+      "mode": "100644",
+      "oid": "08a617b364a1f1b308da52cb4c1b6038e4582fe4",
+      "size": 958
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKModels.swift": {
+      "mode": "100644",
+      "oid": "4db73f1ea52a167a2d044c5a3efc6452a493d869",
+      "size": 9531
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKProviderFactory.swift": {
+      "mode": "100644",
+      "oid": "0a71ed7156c9da746ac4e0db9ff805c02ac4ecc9",
+      "size": 22034
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKRunControl.swift": {
+      "mode": "100644",
+      "oid": "5b6ccf8a27601905e24c442be73d47400133957c",
+      "size": 1389
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinCapturedStreamReplay.swift": {
+      "mode": "100644",
+      "oid": "9c8da6db693b1ec7b6c2ead643b1356e1b68a8b6",
+      "size": 7787
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift": {
+      "mode": "100644",
+      "oid": "42a59dbd47adbda9c9d41117431c515774c35c69",
+      "size": 11506
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatGPTPlanClient.swift": {
+      "mode": "100644",
+      "oid": "50a426bb80d898d415bb98efff5e3e756af44bd3",
+      "size": 30932
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatGPTPlanTransport.swift": {
+      "mode": "100644",
+      "oid": "c31785afc267749daeb79e5a6a4df70801eb199f",
+      "size": 5659
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatGPTPlanWire.swift": {
+      "mode": "100644",
+      "oid": "c2fe05a9b974979fbfedc98b3f957ac04f9bb163",
+      "size": 8866
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatMessage.swift": {
+      "mode": "100644",
+      "oid": "c99be01a793abd27f9af7819fd571f183258ece2",
+      "size": 1040
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatModelConfiguration.swift": {
+      "mode": "100644",
+      "oid": "0cfdc40f1a2e962a84cf6acd74f2f652c8602a56",
+      "size": 7593
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatProviderSession.swift": {
+      "mode": "100644",
+      "oid": "b67b7a4d99f84be2e0cc3df7863d5b263b66aef7",
+      "size": 2647
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatRequestBuilder.swift": {
+      "mode": "100644",
+      "oid": "e328083ec4100b93d2b74c333bc7402cc598110f",
+      "size": 22024
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatStreamEvent.swift": {
+      "mode": "100644",
+      "oid": "81b56aa2a03543803757352c91b808ad200ae288",
+      "size": 1488
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatStreamParser.swift": {
+      "mode": "100644",
+      "oid": "7a97fe99346b3807d5caf86ae9796149c9ca4cae",
+      "size": 13009
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatStructuredPart.swift": {
+      "mode": "100644",
+      "oid": "e4ce0a0910ec97bb2a5d87962df51fd03c3fae56",
+      "size": 1096
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatTransportTrace.swift": {
+      "mode": "100644",
+      "oid": "99f3184e127f48ddb289a23b9a01b715b1d670b8",
+      "size": 569
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinConversationMetadata.swift": {
+      "mode": "100644",
+      "oid": "c2a3075b5e34c59a9abb894dde2d8e0ffae6d927",
+      "size": 3845
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinConversationMetadataGenerator.swift": {
+      "mode": "100644",
+      "oid": "1e4e0812d993ccc6f8b1f4d5fd691ffecd02ef5a",
+      "size": 2304
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinGoogleCachedContent.swift": {
+      "mode": "100644",
+      "oid": "203a61bbfdd11049c66db02371e74f058bf597b3",
+      "size": 14618
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinNativeStructuredResponse.swift": {
+      "mode": "100644",
+      "oid": "dd0201c3485f7154b452cf6c237162f266c40c11",
+      "size": 8406
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinNonEmptyLanguageModel.swift": {
+      "mode": "100644",
+      "oid": "e4690c00af7ff565375d32c94b5bbc4342062c87",
+      "size": 5939
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinOpenTelemetryTracer.swift": {
+      "mode": "100644",
+      "oid": "e164eda0d19d905745d81b60543a3da618470260",
+      "size": 16683
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinPromptCachePolicy.swift": {
+      "mode": "100644",
+      "oid": "24fda84f586583930136200a1368e6371d4a9772",
+      "size": 4610
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinPromptCachePolicyMutation.swift": {
+      "mode": "100644",
+      "oid": "312dd5c7734602844f22cf82453cd94f7d780a07",
+      "size": 1591
+    },
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinPromptCachePreset.swift": {
+      "mode": "100644",
+      "oid": "d4d84553385b62e39f340fea7a350758e2abef50",
+      "size": 5078
+    },
+    "Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift": {
+      "mode": "100644",
+      "oid": "efe85c9129b9cefbe08879334b2250426746cb29",
+      "size": 6237
+    },
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCanonicalMiniAppCatalog.swift": {
+      "mode": "100644",
+      "oid": "e68768d09582e2ebc4159566a8493bd1e852c803",
+      "size": 7112
+    },
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift": {
+      "mode": "100644",
+      "oid": "521c6caa4882d5b0c2eca08ed7ce10f0ad0a0989",
+      "size": 4344
+    },
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift": {
+      "mode": "100644",
+      "oid": "a2aa64e90c91ec70aa16a520f446400c81f56838",
+      "size": 5359
+    },
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionCompletion.swift": {
+      "mode": "100644",
+      "oid": "11839a18d607fc31fbd4af41666ac4e348c932a0",
+      "size": 1566
+    },
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppDataStore.swift": {
+      "mode": "100644",
+      "oid": "ac8b91422a0c81dd455bd822e52c127c7ed03e9e",
+      "size": 12150
+    },
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppDismissControl.swift": {
+      "mode": "100644",
+      "oid": "5b61e8e139f374acc37c863218f10eda0dc7a4fa",
+      "size": 1326
+    },
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppKeyValueStore.swift": {
+      "mode": "100644",
+      "oid": "fafe30140f24b7fa22d999dbc7e25e12e36965bf",
+      "size": 10202
+    },
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift": {
+      "mode": "100644",
+      "oid": "6e7fc3d683b90252468bc4403851a64f57f5b5f9",
+      "size": 8278
+    },
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppVisibilityStore.swift": {
+      "mode": "100644",
+      "oid": "c36e815db5d69d1262e7bfb13c06869561d69ef7",
+      "size": 4479
+    },
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinSQLiteService.swift": {
+      "mode": "100644",
+      "oid": "effa3491063b67f5afee18a9065ad7aae9e26d27",
+      "size": 23631
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAgentWorkspaceIdentity.swift": {
+      "mode": "100644",
+      "oid": "c58b2d91569df853c0cc51a5fb89fa92a53cd7b1",
+      "size": 2897
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift": {
+      "mode": "100644",
+      "oid": "c31b1de6b371dbcdf8e792aa6fa24049f72bd247",
+      "size": 5839
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift": {
+      "mode": "100644",
+      "oid": "7c2ecc107f600362a2ddbc761b408d48e3300bd3",
+      "size": 6978
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCatalogContracts.swift": {
+      "mode": "100644",
+      "oid": "9526fe7c52589500dd7baa6cbef12fbc037baf4c",
+      "size": 9413
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinChatStructuredPart.swift": {
+      "mode": "100644",
+      "oid": "e5b10543c2fe174934c17a328ec38db58fa71a82",
+      "size": 3784
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift": {
+      "mode": "100644",
+      "oid": "2d531a3305dd26654679ed08972e9ff8d211d7df",
+      "size": 15251
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerTemporalValue.swift": {
+      "mode": "100644",
+      "oid": "095923f53e9c86c8a546b707c81a3c28802cee5b",
+      "size": 6030
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinContractError.swift": {
+      "mode": "100644",
+      "oid": "1ba95599146746e21dc29d48fcf6437d2cd8a3e1",
+      "size": 5423
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift": {
+      "mode": "100644",
+      "oid": "1497945d5febdbf2467deb4d171e8c1f26bcf547",
+      "size": 45063
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinExposureContracts.swift": {
+      "mode": "100644",
+      "oid": "0aea0d29247271384d2b4cbb084d7ecf5d2aacbc",
+      "size": 21909
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift": {
+      "mode": "100644",
+      "oid": "21850d5a3d5282e54debdc11cf008dc5b6dd4f5d",
+      "size": 16108
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift": {
+      "mode": "100644",
+      "oid": "5e788e7b4ab1519d2ddd52d6b31253a4be436fa6",
+      "size": 4842
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestJSONValue.swift": {
+      "mode": "100644",
+      "oid": "4fb40198f65397841da584e6d7520bfe9c026014",
+      "size": 3308
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestSchema.swift": {
+      "mode": "100644",
+      "oid": "0f46e4f63e5f6a42e081b693b955767dc4a5d5ad",
+      "size": 565
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift": {
+      "mode": "100644",
+      "oid": "a73f006bef1744d5a9a82738d99abd3e1328d0b9",
+      "size": 5169
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift": {
+      "mode": "100644",
+      "oid": "0224586d26cd2dc5b1f9f4618c61ba493093c917",
+      "size": 6472
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPackagePath.swift": {
+      "mode": "100644",
+      "oid": "86aee50fb8cdae2459c7ed3b98091b91b45049f3",
+      "size": 1600
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPermissionContracts.swift": {
+      "mode": "100644",
+      "oid": "3f7819721750b12326c6b8c5c37dce89eb9eb197",
+      "size": 8912
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift": {
+      "mode": "100644",
+      "oid": "34c86b40cd1741240ef4553f8dc4862a9a1e0e27",
+      "size": 1806
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPresentationContracts.swift": {
+      "mode": "100644",
+      "oid": "77fc5f4932300b4d96c97510320a545fcb77fb87",
+      "size": 12525
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift": {
+      "mode": "100644",
+      "oid": "583adfd86eef1311d149f8258aaeda3406817113",
+      "size": 5825
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinScriptContracts.swift": {
+      "mode": "100644",
+      "oid": "067bf52abf36d99c01d9cd209c66b1eaf19ae845",
+      "size": 32209
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSessionContracts.swift": {
+      "mode": "100644",
+      "oid": "89d5d8be6916d7024efeb8d548dba719d5ac9657",
+      "size": 6805
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutProgress.swift": {
+      "mode": "100644",
+      "oid": "0e0128cfb0fa21dcce9385af20c5937a280336a8",
+      "size": 881
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift": {
+      "mode": "100644",
+      "oid": "80787261c28bebc1da8fb28ca157c388143aea87",
+      "size": 2577
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSkillContracts.swift": {
+      "mode": "100644",
+      "oid": "8a796f3329ee2f04da1bb74e1fa03ecd96e08170",
+      "size": 3494
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift": {
+      "mode": "100644",
+      "oid": "512b38ccdd73737f4449ec8943ada3b76f3fae38",
+      "size": 523
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolApprovalDescriptor.swift": {
+      "mode": "100644",
+      "oid": "2c725546d8bca3fa6188a5bd1a0f1052869ec191",
+      "size": 2265
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolContracts.swift": {
+      "mode": "100644",
+      "oid": "2974c7eea85d2007ab3847c746a2632b68cdb05c",
+      "size": 7298
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolIconSet.swift": {
+      "mode": "100644",
+      "oid": "077b414b3894629f2e02e4685842f4247b354d00",
+      "size": 9250
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift": {
+      "mode": "100644",
+      "oid": "1a5a14591a84228a6890c6f6e1e0fb23658f28ad",
+      "size": 57167
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinVersions.swift": {
+      "mode": "100644",
+      "oid": "c44dfa46ed185941df4a7e97d1ac5070c7461626",
+      "size": 15847
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinWireProtocol.swift": {
+      "mode": "100644",
+      "oid": "1de464fa8ce1371b3496fabd860754cffae24e92",
+      "size": 6725
+    },
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json": {
+      "mode": "100644",
+      "oid": "7eed68e359738d9cf720b2a6d063713b9bda8d8e",
+      "size": 26766
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinArchivePolicy.swift": {
+      "mode": "100644",
+      "oid": "f12c5af040b6765c84ec966950ee1c0e84f0b86d",
+      "size": 19717
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift": {
+      "mode": "100644",
+      "oid": "007141eaa5b2be1ce1cced783b00ec21e802d76e",
+      "size": 825
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinPackageCenter.swift": {
+      "mode": "100644",
+      "oid": "a26cdc64de696ec7b53f90d8929fcbca9e17d35f",
+      "size": 12371
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinProductionCompilerProfile.swift": {
+      "mode": "100644",
+      "oid": "c9294b47fda504d60fd32210e02fc0a5c6ff9256",
+      "size": 3422
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift": {
+      "mode": "100644",
+      "oid": "eabb73fff70ad99f2b880e8145c5d67fc82a4d31",
+      "size": 60758
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptingBundler.swift": {
+      "mode": "100644",
+      "oid": "3ffda16641c1ba82318baa637a742d6c480d713d",
+      "size": 22741
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptingPackageExporter.swift": {
+      "mode": "100644",
+      "oid": "0b3155393271a18047ee3e6316736629802b0fff",
+      "size": 3772
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinWidgetPackagePreparation.swift": {
+      "mode": "100644",
+      "oid": "028d4e39f12a3580de6457c968127a29ace11f41",
+      "size": 3696
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/Resources/production-compiler-profile.json": {
+      "mode": "100644",
+      "oid": "dc595eb348463dac61885e2f71db3fe9b8692b26",
+      "size": 629
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinExpoWidgetInteractions.swift": {
+      "mode": "100644",
+      "oid": "7e44a2dcc67ef13c1888d508efaed18cca3fa921",
+      "size": 527
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinInstallContracts.swift": {
+      "mode": "100644",
+      "oid": "05e714e1a2b5e773a87d47fb3e7240881dec4d41",
+      "size": 17756
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift": {
+      "mode": "100644",
+      "oid": "12af55d026b0c79e1a9c6f6e25377de4ad52e50a",
+      "size": 2471
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPackageContracts.swift": {
+      "mode": "100644",
+      "oid": "cfdbd1d3ff7a74b6203860d948957defc4288c58",
+      "size": 16364
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift": {
+      "mode": "100644",
+      "oid": "ffa43fd4f3c6eeaf45bfc8a5f09fd6e91e3cd44f",
+      "size": 5004
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptingPerformanceBudgets.swift": {
+      "mode": "100644",
+      "oid": "4ec45b91fd761b71d4f109d9dc8f127a1852b633",
+      "size": 2837
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift": {
+      "mode": "100644",
+      "oid": "2ab1d53c777cb238d419106db46dabcf29b83c25",
+      "size": 5834
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptContracts/Resources/HanlinExpoWidgetInteractions.js": {
+      "mode": "100644",
+      "oid": "92605f4f9f041bad3cd22ba5682c7123fd7322b6",
+      "size": 3936
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptContracts/Resources/HanlinScriptingPackage.schema.json": {
+      "mode": "100644",
+      "oid": "0ae42afac1fb0c884ba8d0561bed484aa765ad47",
+      "size": 839
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleAlarmContracts.swift": {
+      "mode": "100644",
+      "oid": "1943b087afa965d0af89659715d0021fe679d514",
+      "size": 11426
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleAlarmService.swift": {
+      "mode": "100644",
+      "oid": "5fe58e0b4a0c2a6df8e800dc5abe03b3d5a4c20d",
+      "size": 12244
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCalendarAuthorization.swift": {
+      "mode": "100644",
+      "oid": "21518de3d48362ceaf73f389e7c18215dd565463",
+      "size": 885
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCalendarOperations.swift": {
+      "mode": "100644",
+      "oid": "36ec24f2c3862c1cf6036316618d2746b61b85e9",
+      "size": 33150
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCalendarService.swift": {
+      "mode": "100644",
+      "oid": "974d307e6a77eacdf65e092934e9d6537fd3d97f",
+      "size": 19072
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Alarms.swift": {
+      "mode": "100644",
+      "oid": "96e2f43b676f829a433c0204641d7f8fe8a54e3c",
+      "size": 9517
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Calendar.swift": {
+      "mode": "100644",
+      "oid": "e2fe405b8e06bdc48ad1eda38a574db90b681a6a",
+      "size": 12217
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Contacts.swift": {
+      "mode": "100644",
+      "oid": "84d43da89cb11a7610b9c9cdc59aca503a788e3a",
+      "size": 7821
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Generation.swift": {
+      "mode": "100644",
+      "oid": "057ba3671b0157a99c7e3c09b8be68a0e790a0bc",
+      "size": 7683
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Health.swift": {
+      "mode": "100644",
+      "oid": "1e7ae6a7126dc9e92871c994dadc0679d74f6eed",
+      "size": 23973
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Location.swift": {
+      "mode": "100644",
+      "oid": "41f259855d9583acb9d4b0f07a6273d7a457a6ff",
+      "size": 6562
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Maps.swift": {
+      "mode": "100644",
+      "oid": "7b1df4b33db5a753f126f2f4d43175dc2d6b0f6b",
+      "size": 7664
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Media.swift": {
+      "mode": "100644",
+      "oid": "5fe65b540dbcfd5f2d05450b7c505c7091803306",
+      "size": 23318
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Motion.swift": {
+      "mode": "100644",
+      "oid": "8cb5e799cf09bd64e6d2acf6d88c4dfa9851a334",
+      "size": 17523
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+NaturalLanguage.swift": {
+      "mode": "100644",
+      "oid": "666d24d2ee710ef3789d6fe151f3a18b043bbb00",
+      "size": 14886
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+PDF.swift": {
+      "mode": "100644",
+      "oid": "5b352f0447788c735d39e9bbf39f501beaf8ec58",
+      "size": 17883
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+PDFAnnotations.swift": {
+      "mode": "100644",
+      "oid": "945f3eee07cce46d3e92ab9e583bada3b3a8a8ee",
+      "size": 8797
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Photos.swift": {
+      "mode": "100644",
+      "oid": "22fbf6bfa7689e3a23ccd0b389bfe7e0a23cf7d9",
+      "size": 23168
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Runtime.swift": {
+      "mode": "100644",
+      "oid": "dc2e60b065ee99ad1eb74904c6776093842c8da6",
+      "size": 22672
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+SoundAnalysis.swift": {
+      "mode": "100644",
+      "oid": "59bbcf87d5b4aad29fbedae4c753e5d708e77c4c",
+      "size": 14188
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Speech.swift": {
+      "mode": "100644",
+      "oid": "996d8bbdec3b158afca0de15794c06fde04036f0",
+      "size": 16006
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+System.swift": {
+      "mode": "100644",
+      "oid": "929b6080cbaf6dd9a9ff96539ca4b81e11ae60c3",
+      "size": 8829
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Translation.swift": {
+      "mode": "100644",
+      "oid": "6faf28094f7a29cfd765b36e59d7517e60fc9a3b",
+      "size": 14099
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Vision.swift": {
+      "mode": "100644",
+      "oid": "dec14722c85247ab657d0dccdfb5fc17173d874f",
+      "size": 17717
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+VisionDocuments.swift": {
+      "mode": "100644",
+      "oid": "b6ad6dff77af3fdf3203fa25eafa9d45360d793e",
+      "size": 3910
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Weather.swift": {
+      "mode": "100644",
+      "oid": "8205c41c959559e2d619c30b1764fab88a3fd4d4",
+      "size": 15345
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog.swift": {
+      "mode": "100644",
+      "oid": "cd834797e3008fd3a569eea5fd89ade6d9f269f1",
+      "size": 11418
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleContactContracts.swift": {
+      "mode": "100644",
+      "oid": "670c3f5d4f875ff52a0673e7756c336f4f1519bb",
+      "size": 15708
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleContactsService.swift": {
+      "mode": "100644",
+      "oid": "2c31244701a87ae9209a7ac94f4cda5557f387a3",
+      "size": 20079
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthContracts.swift": {
+      "mode": "100644",
+      "oid": "ee50180bcfc08a8944e91b52b3016f7f7562867c",
+      "size": 27234
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthQueryValidation.swift": {
+      "mode": "100644",
+      "oid": "5102262e8dc9c133659019ba7b1396a153f8a783",
+      "size": 6469
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthService+Operations.swift": {
+      "mode": "100644",
+      "oid": "3bda774d7fae07b844ec60dd72e9e8219974db9a",
+      "size": 15049
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthService+Queries.swift": {
+      "mode": "100644",
+      "oid": "d11d5c7d29732e42950b649217d9499138c6a401",
+      "size": 20482
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthService.swift": {
+      "mode": "100644",
+      "oid": "590ae96a4129451bb6cd2f6b0b28b1a8de2ba15d",
+      "size": 10619
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthTypes.swift": {
+      "mode": "100644",
+      "oid": "ccce563ec2e879b6192649f11dc658a0f53a5ebb",
+      "size": 20065
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthUnits.swift": {
+      "mode": "100644",
+      "oid": "741ff760de92c27c2554f5a86d3f418c81f9ced7",
+      "size": 6663
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleLocationContracts.swift": {
+      "mode": "100644",
+      "oid": "f9f88c5d4c1f343adfd70259adfeba651450492a",
+      "size": 5162
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleLocationService.swift": {
+      "mode": "100644",
+      "oid": "0860481a405f8d5ac7e8ae6d361e36c98ff43858",
+      "size": 13748
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMapContracts.swift": {
+      "mode": "100644",
+      "oid": "1e61edc9f80b225e6449f1c36af3eeb4e01d59f4",
+      "size": 12244
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMapsService.swift": {
+      "mode": "100644",
+      "oid": "7ad051e94b0c803ac447b838b63b03eba39bab27",
+      "size": 15467
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMediaContracts.swift": {
+      "mode": "100644",
+      "oid": "cd17ccacb24ea5a0e29c2d3800c72be347188142",
+      "size": 22409
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMediaService+Composition.swift": {
+      "mode": "100644",
+      "oid": "435c8d5b1bf0b9a8fb856b5244860757117ee9e5",
+      "size": 9245
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMediaService+Export.swift": {
+      "mode": "100644",
+      "oid": "75b2855e25bd45fe17c12b922d1ea1034a6f03b1",
+      "size": 17203
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMediaService.swift": {
+      "mode": "100644",
+      "oid": "23d2dda9bc91c3b097259365cbe48c286e1863ea",
+      "size": 20528
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMotionContracts.swift": {
+      "mode": "100644",
+      "oid": "1184817aa958eb0d13367712b4de4d8f92b8824a",
+      "size": 12899
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMotionService+Pedometer.swift": {
+      "mode": "100644",
+      "oid": "853d55fdfcb90ba64173d66b19533176ffbc2f45",
+      "size": 4439
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMotionService+Sensors.swift": {
+      "mode": "100644",
+      "oid": "925be4e27700121a185f8ae3314a94da7b3e6e15",
+      "size": 13747
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMotionService.swift": {
+      "mode": "100644",
+      "oid": "8d45060974d33859f0a668d2d8037711fe9f921d",
+      "size": 17442
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMutationReceipt.swift": {
+      "mode": "100644",
+      "oid": "6d82f71b31295c7b390195afd40090ceeb7f6169",
+      "size": 1413
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleNaturalLanguageContracts.swift": {
+      "mode": "100644",
+      "oid": "41c8eea3deb154bab3c021d78282517f88948ae1",
+      "size": 15857
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleNaturalLanguageService.swift": {
+      "mode": "100644",
+      "oid": "fdd638946027ad6740f04779cf00ea493bb75d3e",
+      "size": 20680
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleNotificationContracts.swift": {
+      "mode": "100644",
+      "oid": "ed2f66cdad38d209427c95d9ef187711e52b646c",
+      "size": 7900
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleNotificationService.swift": {
+      "mode": "100644",
+      "oid": "7179d9d39326b08ddf53a8a71a5d17802f6df595",
+      "size": 10834
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinApplePDFAnnotationContracts.swift": {
+      "mode": "100644",
+      "oid": "4d0d0ba632b1a4322f73444472552ebd4db047b0",
+      "size": 24509
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinApplePDFContracts.swift": {
+      "mode": "100644",
+      "oid": "2b511f820c160cc280982616471f2ee4c6058bb4",
+      "size": 20358
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinApplePDFService+Annotations.swift": {
+      "mode": "100644",
+      "oid": "60505885c24b88079663c0c5a86908bf3499a2ee",
+      "size": 44005
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinApplePDFService.swift": {
+      "mode": "100644",
+      "oid": "1398a3bcba85703d7cf530064064c968fb7acf4b",
+      "size": 36792
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinApplePhotosContracts.swift": {
+      "mode": "100644",
+      "oid": "c38f15be6b00d0986d5f7731fc1d90ee363ebcec",
+      "size": 29718
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinApplePhotosService+Mutations.swift": {
+      "mode": "100644",
+      "oid": "fa3e92fcb720765e62e26415172fc18cb87284fb",
+      "size": 15801
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinApplePhotosService+Resources.swift": {
+      "mode": "100644",
+      "oid": "93355cd1d4d463cf16c64221576c29ab6aefded0",
+      "size": 15640
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinApplePhotosService.swift": {
+      "mode": "100644",
+      "oid": "a65a420046b06a86ecc63881b6da37f66cb4db8b",
+      "size": 22820
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleResourceAccess.swift": {
+      "mode": "100644",
+      "oid": "4c5d0edc5c0f20e3fab1bd4b141d19375e6bfafc",
+      "size": 9439
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleServiceContracts.swift": {
+      "mode": "100644",
+      "oid": "f6f6d3fb640b34f72557ebb76ccb03a704c64bdc",
+      "size": 10143
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleSoundAnalysisContracts.swift": {
+      "mode": "100644",
+      "oid": "d08a1a82555cc6968bbcc5071d4c30e0a99c8d1b",
+      "size": 11755
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleSoundAnalysisService.swift": {
+      "mode": "100644",
+      "oid": "7ebc7c786c24dda81158d6314821eb334e5f3489",
+      "size": 23856
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleSpeechContracts.swift": {
+      "mode": "100644",
+      "oid": "ea56f519df6edee58d83d4ead2ef7fbf5b7a2fac",
+      "size": 12510
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleSpeechService+Analyzer.swift": {
+      "mode": "100644",
+      "oid": "d6c4d6dab47846fbfcc2d48bc09be0456299a783",
+      "size": 13984
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleSpeechService+Legacy.swift": {
+      "mode": "100644",
+      "oid": "b59a718464d754c8e3c3ef81b509cd861472f8ad",
+      "size": 8010
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleSpeechService.swift": {
+      "mode": "100644",
+      "oid": "65364b02c23899a878197a4d785fc50e50b1aa9c",
+      "size": 14195
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleSystemService.swift": {
+      "mode": "100644",
+      "oid": "320427d4ad6576bd211637b46e561e45cc78a24a",
+      "size": 3609
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleTranslationContracts.swift": {
+      "mode": "100644",
+      "oid": "d147f67bd8ad0fc56b11d88d801e6e072063f2e5",
+      "size": 11970
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleTranslationService.swift": {
+      "mode": "100644",
+      "oid": "87bce36cccb21e46917e88cbcd07c01e6ddc7afc",
+      "size": 20450
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleVisionContracts.swift": {
+      "mode": "100644",
+      "oid": "4fbe56c07d2335b1afd58a9b2deedea1d6a41a03",
+      "size": 15787
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleVisionDocumentContracts.swift": {
+      "mode": "100644",
+      "oid": "c233507aa7396984b131cb3773d55c5198914a15",
+      "size": 2840
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleVisionService+Documents.swift": {
+      "mode": "100644",
+      "oid": "f6e4b66bf5fc3e3b1ff91c8340e5e846e40701c2",
+      "size": 14728
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleVisionService.swift": {
+      "mode": "100644",
+      "oid": "d4883d12020791de92115e74e8b34188805b219f",
+      "size": 32548
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleWeatherContracts.swift": {
+      "mode": "100644",
+      "oid": "02e0cdc4952bce517156c94f84b607920b4ac07e",
+      "size": 10565
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleWeatherService.swift": {
+      "mode": "100644",
+      "oid": "fb97dff2c8a45053f3b78fc9234a35b8a99f406c",
+      "size": 16356
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinCalendarCallbackOperation.swift": {
+      "mode": "100644",
+      "oid": "b4514dfac44c78d0a078d18a8469030216fabec2",
+      "size": 2023
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinCalendarOperationRequest.swift": {
+      "mode": "100644",
+      "oid": "a4232898da0c3963a844f778c57638b533cbf0e0",
+      "size": 25647
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinCalendarOperationSchema.swift": {
+      "mode": "100644",
+      "oid": "506baf507caa6c79e1ff256a844ff5ea925e014b",
+      "size": 8664
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinCalendarRequest.swift": {
+      "mode": "100644",
+      "oid": "782f11fc1f7bb9c440f6555ddf0633147a001c7f",
+      "size": 10677
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinPDFNavigationWriter.swift": {
+      "mode": "100644",
+      "oid": "d4fb6752b261382115e27030eb8ec4d75463108b",
+      "size": 19486
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/README.md": {
+      "mode": "100644",
+      "oid": "25c78e025338ec9f1e706496f487d9f314b9b019",
+      "size": 1138
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ExpoWidgets/HanlinExpoWidgetsDynamicView.swift": {
+      "mode": "100644",
+      "oid": "b9a4608fa5f79fd0723af33a09b5013b5bb6f1dd",
+      "size": 561
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ExpoWidgets/HanlinExpoWidgetsRuntime.swift": {
+      "mode": "100644",
+      "oid": "cb3be1bec3e7e3d9e0288ce58b15a85d54333ebc",
+      "size": 5638
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ExpoWidgets/HanlinExpoWidgetsViewRenderer.swift": {
+      "mode": "100644",
+      "oid": "380561c42d2bd9b91058b38df7c781ef6cb62b19",
+      "size": 1664
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCompactAgentContracts.swift": {
+      "mode": "100644",
+      "oid": "82247c87a156c15c44b28ce0c6225a5b41c12b62",
+      "size": 16921
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExpoWidgetPublication.swift": {
+      "mode": "100644",
+      "oid": "c71e0c20d3f962e0ae12ed8f26bc1705dd5fd2d1",
+      "size": 3434
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExtensionNodeView.swift": {
+      "mode": "100644",
+      "oid": "9d94cfa99e8a235a28cda12f667ddf4c01e4eb9e",
+      "size": 11863
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift": {
+      "mode": "100644",
+      "oid": "ae4c530e7feef046db20b1492de38397960a6759",
+      "size": 6726
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift": {
+      "mode": "100644",
+      "oid": "f527f2e080b4a2369d6d7b238bd373dac48944ba",
+      "size": 4806
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift": {
+      "mode": "100644",
+      "oid": "082db9886501385bfe7070598e7646a005023d62",
+      "size": 5180
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift": {
+      "mode": "100644",
+      "oid": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+      "size": 18267
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift": {
+      "mode": "100644",
+      "oid": "3d72f3c82250aabc2084a5d3d431157721a39c22",
+      "size": 8677
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinKeychainCredentialStore.swift": {
+      "mode": "100644",
+      "oid": "33cd39c15ca26997b95cb05d5a60fe612ac3bc2b",
+      "size": 6353
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityHostActionIntent.swift": {
+      "mode": "100644",
+      "oid": "9735a634ed5e1b800dd7c490f6f0205b4d6ea1a1",
+      "size": 1924
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityOperationQueue.swift": {
+      "mode": "100644",
+      "oid": "5a116877f6b186992fa67c5a9648fad5634ec7d9",
+      "size": 1341
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityUILayout.swift": {
+      "mode": "100644",
+      "oid": "67f6f6cf7ae57d91537c42cc46a41480094af003",
+      "size": 2731
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinManagedStateTransaction.swift": {
+      "mode": "100644",
+      "oid": "29cbfcb392dfb343d38e9228847b19343ffb609d",
+      "size": 2797
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinMiniAppCardView.swift": {
+      "mode": "100644",
+      "oid": "7ca9b18f7586132a9b838dc6a862e68013b3335b",
+      "size": 6380
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift": {
+      "mode": "100644",
+      "oid": "3486a38750b218c8a712145540e366ad18f7a577",
+      "size": 19090
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationEvent.swift": {
+      "mode": "100644",
+      "oid": "f9e234a85adfb6ea4b32cd3f851adb7fba55ffab",
+      "size": 6159
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationInvocation.swift": {
+      "mode": "100644",
+      "oid": "a4dfadf22252f3ce27018c5516c25b3f5f62701e",
+      "size": 4618
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationPresentation.swift": {
+      "mode": "100644",
+      "oid": "4f362f5b5fb0550659448c7ea68d43fc86d17b60",
+      "size": 4395
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift": {
+      "mode": "100644",
+      "oid": "efc6b3780536d72fe33f34c8e2294d10975ff6f5",
+      "size": 21851
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift": {
+      "mode": "100644",
+      "oid": "c792a3c74802c8b6c7c0e15ecd87744f3f03f32c",
+      "size": 2993
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift": {
+      "mode": "100644",
+      "oid": "56a1e10a0fcad9a6f35b16736946e1f0db36dc76",
+      "size": 31677
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift": {
+      "mode": "100644",
+      "oid": "476381c9157e83d704e9ec9410e3098542451905",
+      "size": 57913
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptLiveActivityController.swift": {
+      "mode": "100644",
+      "oid": "ef60830888275c169d90966d19908d9688151526",
+      "size": 3070
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptWidgetControls.swift": {
+      "mode": "100644",
+      "oid": "ac10229fe95da6e99db39173ee610196bc834dfc",
+      "size": 5984
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptWidgetDynamicIsland.swift": {
+      "mode": "100644",
+      "oid": "e97ddd6c5b54c7c4f5db2410ce6980e8324b1f49",
+      "size": 1507
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptWidgetLiveActivity.swift": {
+      "mode": "100644",
+      "oid": "6197e96b0a40d6e03f114b73082ef092d567c679",
+      "size": 18821
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinShareInvocation.swift": {
+      "mode": "100644",
+      "oid": "492ec25ad472a3fda338cd18c03d2b5ec0a2a059",
+      "size": 2716
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift": {
+      "mode": "100644",
+      "oid": "b3d988be6d2d10e7c033a96c1cd2cd8022343653",
+      "size": 10953
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift": {
+      "mode": "100644",
+      "oid": "41a89b031766e6f24734a771a597db301b183d0e",
+      "size": 15045
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift": {
+      "mode": "100644",
+      "oid": "deee783a81258f2fd5e163bdf337bb24268e4a30",
+      "size": 1771
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetInstance.swift": {
+      "mode": "100644",
+      "oid": "61b29dd8b94edbb4377d1837b5ab212e2c56dbf8",
+      "size": 17614
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetLastSuccessfulRender.swift": {
+      "mode": "100644",
+      "oid": "e23de4909d0b48589f4f806fa17cd0740dc58c3f",
+      "size": 4838
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/ExpoWidgets.bundle": {
+      "mode": "100644",
+      "oid": "c6348eea875de9c0a1eff71f79de2ae4d54c7378",
+      "size": 102063
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/support.bundle/moment.min.js": {
+      "mode": "100644",
+      "oid": "57cd2d4f3d3d8b64a34577593a9be3be50503e1b",
+      "size": 58862
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/support.bundle/util.js": {
+      "mode": "100644",
+      "oid": "7b31855c353f2884c9a909da6695989ab5820952",
+      "size": 1025
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetDynamicView.swift": {
+      "mode": "100644",
+      "oid": "c40293f260de5eeffd8796497a514b0268a0d165",
+      "size": 665
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift": {
+      "mode": "100644",
+      "oid": "c4d85040c8160179a36116bb474996bd486e2b63",
+      "size": 2635
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetResources.swift": {
+      "mode": "100644",
+      "oid": "d384c2dcb7ba27e280957e264d3c7763a9d2baf5",
+      "size": 4670
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift": {
+      "mode": "100644",
+      "oid": "7176c708d7c0c582d8d956bbf3882e4e3469fa95",
+      "size": 28424
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetServicesView.swift": {
+      "mode": "100644",
+      "oid": "65ddbb4a54b2fba4921e6ff315cbbf2e81031530",
+      "size": 2477
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandKit-LICENSE.txt": {
+      "mode": "100644",
+      "oid": "73782177100c7d539d6f0abae99539491276c56b",
+      "size": 1060
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift": {
+      "mode": "100644",
+      "oid": "eb762a30deb895a0f8705e05b86e123e79f785cd",
+      "size": 6165
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ScriptWidgetAttributeAnimationModifier.swift": {
+      "mode": "100644",
+      "oid": "1d1e62977066eb81fea8192278ed3783b6e2931d",
+      "size": 9276
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/SwingAnimationModifier.swift": {
+      "mode": "100644",
+      "oid": "ebb6bffe2fbc69720d6bb3632ff688d1e4a10cc4",
+      "size": 4650
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Debug/ScriptWidgetAttributeDebugModeModifier.swift": {
+      "mode": "100644",
+      "oid": "69899b03515a4c6c5d1add936be0d7b534db0903",
+      "size": 652
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeRotation3DEffectModifier.swift": {
+      "mode": "100644",
+      "oid": "816a9ad1d9138e88059c92438e1b660bbde081fd",
+      "size": 1771
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeRotationEffectModifier.swift": {
+      "mode": "100644",
+      "oid": "693e4a1b0ecc0adb0442e9568e4848d94298d4f2",
+      "size": 725
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeShadowModifier.swift": {
+      "mode": "100644",
+      "oid": "b7128dd024b04b60733e029ea429159d7beaab8d",
+      "size": 1517
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeBackgroundModifier.swift": {
+      "mode": "100644",
+      "oid": "bd312d48c9a5870c361e9de059bc248e12837453",
+      "size": 5711
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeClippedModifier.swift": {
+      "mode": "100644",
+      "oid": "e7113c6f891a13e89e9935a303ecd3e19bc168d7",
+      "size": 1119
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeCornerRadiusModifier.swift": {
+      "mode": "100644",
+      "oid": "528a7e610f465a7777e92e4fb0cae73677af43c3",
+      "size": 704
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeFrameModifier.swift": {
+      "mode": "100644",
+      "oid": "d2ec4581515d902ee84379e8b9442b6d5305e5e7",
+      "size": 7037
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeOpacityModifier.swift": {
+      "mode": "100644",
+      "oid": "ca9a0f8eb6545c4c1496590fbc759c6dd0387171",
+      "size": 654
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributePaddingModifier.swift": {
+      "mode": "100644",
+      "oid": "00c1a269b90a3f552704aeb80223d10294b8e9be",
+      "size": 3306
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Image/ScriptWidgetAttributeImageModifier.swift": {
+      "mode": "100644",
+      "oid": "b52980894322169dc8b8390beec8a7c223e4747a",
+      "size": 1137
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/ScriptWidgetAttributeGeneral.swift": {
+      "mode": "100644",
+      "oid": "01d880c6c74332e086ee21bd7f956cfa00c123b8",
+      "size": 1687
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/ScriptWidgetAttributeText.swift": {
+      "mode": "100644",
+      "oid": "5cb4750244a96ea1075606d60010be98eaa7da4a",
+      "size": 612
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeFontModifier.swift": {
+      "mode": "100644",
+      "oid": "51c637ce6e36ed7afda219003bf2fe4b4eea083a",
+      "size": 5719
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeForegroundModifier.swift": {
+      "mode": "100644",
+      "oid": "03e6d3c8d0740ace5a8fba59fad45bc5174cafee",
+      "size": 1458
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeTextAlignmentModifier.swift": {
+      "mode": "100644",
+      "oid": "a570a54cb4a87c05695757d542e7bd9ed3642f51",
+      "size": 1212
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagButton.swift": {
+      "mode": "100644",
+      "oid": "030f8f198653e986a4dfb4ab5f913cea7cc8d0bf",
+      "size": 4099
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagChart.swift": {
+      "mode": "100644",
+      "oid": "1a3e4d93c0109edfa616f8af8ae95541efb0802e",
+      "size": 27457
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagDate.swift": {
+      "mode": "100644",
+      "oid": "6987ae324f4074437aac50d12599d3516b7ccc2b",
+      "size": 3121
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagExtras.swift": {
+      "mode": "100644",
+      "oid": "71c0f4227fbf7dd1db1f3eeff6e52044e4fe069c",
+      "size": 12023
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift": {
+      "mode": "100644",
+      "oid": "0b68e0188ca44b06863f7898c443efb9cd777949",
+      "size": 8351
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGif.swift": {
+      "mode": "100644",
+      "oid": "c5767f4d4a560a33eb5bd1d4182bfeb1c596bee8",
+      "size": 7963
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGrid.swift": {
+      "mode": "100644",
+      "oid": "02512b47c72aa302d26d913e897508d99f7698a0",
+      "size": 5123
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagImage.swift": {
+      "mode": "100644",
+      "oid": "4f713dccc0c298f47041bbbfec7e6e361d7c899b",
+      "size": 13572
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagLink.swift": {
+      "mode": "100644",
+      "oid": "f361530b810fbd207a124b11f8f74f59ee6c7c7e",
+      "size": 2119
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagShape.swift": {
+      "mode": "100644",
+      "oid": "750f87d9204718bcacc986c99074afc346bf210c",
+      "size": 8640
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagSpacer.swift": {
+      "mode": "100644",
+      "oid": "de79daa92ff75adaf5ba272758afcc0894301406",
+      "size": 438
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagStack.swift": {
+      "mode": "100644",
+      "oid": "5468218d9245858c4e4d380fba27135d315b6758",
+      "size": 8483
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagText.swift": {
+      "mode": "100644",
+      "oid": "ea184dcddcc6cf0f7b3264fe4d2bb2c783f67ea1",
+      "size": 1007
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagToggle.swift": {
+      "mode": "100644",
+      "oid": "2f9c2fc03ebb998b62d52eff62be44611c00c659",
+      "size": 3194
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagZStack.swift": {
+      "mode": "100644",
+      "oid": "f35009725a6c415fef4f25b0a7321478629c2fd3",
+      "size": 827
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetElementView.swift": {
+      "mode": "100644",
+      "oid": "b8a7db9444e2ff3a05b229359e69b33699ed592e",
+      "size": 6916
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetRuntimeElement.swift": {
+      "mode": "100644",
+      "oid": "2575d8fc0f23f7d0d5e2ac9ceeb28a56b893da16",
+      "size": 7415
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/LICENSE.txt": {
+      "mode": "100644",
+      "oid": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "size": 11358
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/MIT-previous.txt": {
+      "mode": "100644",
+      "oid": "503a8252bcbec9a230424b39473ddb920e49b645",
+      "size": 1071
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/NOTICE.txt": {
+      "mode": "100644",
+      "oid": "f7cc5d243badda230e6afacde0b31907d2548fa2",
+      "size": 621
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/MineGaugeView.swift": {
+      "mode": "100644",
+      "oid": "e65fce1a3a75ee6123ce50a62ee2da1fbb211674",
+      "size": 5804
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/MineRingView.swift": {
+      "mode": "100644",
+      "oid": "65547b2b907496559ce7d79fb93d9b9f48f8836e",
+      "size": 356
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementColor.swift": {
+      "mode": "100644",
+      "oid": "e2411a719c4dd7d08efe5ddd1a204e91d14afb99",
+      "size": 7577
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementGradient.swift": {
+      "mode": "100644",
+      "oid": "79e50f5dbc0da20da99247cabaed612b7856f7a4",
+      "size": 5346
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementPoint.swift": {
+      "mode": "100644",
+      "oid": "304a82ec6ca796cc7badd99b97fd5d8e2ec90aa0",
+      "size": 1206
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptRuntime/HanlinScriptSessionCoordinator.swift": {
+      "mode": "100644",
+      "oid": "97f397e1c7d8fa4a00dfbceee9a76c335241209c",
+      "size": 7443
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptServices/HanlinScriptPermissionAuthority.swift": {
+      "mode": "100644",
+      "oid": "5fe806571fc11f81b440e0d6bb8744adf85e20dc",
+      "size": 1768
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptServices/HanlinScriptServiceBroker.swift": {
+      "mode": "100644",
+      "oid": "5e18e26a4257c3b495034a433570b90972f4da4d",
+      "size": 9021
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptServices/HanlinScriptServiceContracts.swift": {
+      "mode": "100644",
+      "oid": "8f0dedef6ba35bdf41b008f0208e42283c074452",
+      "size": 4431
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinAtomicScriptStore.swift": {
+      "mode": "100644",
+      "oid": "a20d066aaaff53be71652a79a12160274aea2784",
+      "size": 40516
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinProductTransfer.swift": {
+      "mode": "100644",
+      "oid": "31a50d0c0792ff70ca3251fc50d680b33b801546",
+      "size": 20798
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinScriptPackageDiscovery.swift": {
+      "mode": "100644",
+      "oid": "e607cb892c79072885ed05b1d79357463b69a835",
+      "size": 1600
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift": {
+      "mode": "100644",
+      "oid": "830a2aa2b38f4101aa75326c1895c8e12f3c9b19",
+      "size": 13425
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift": {
+      "mode": "100644",
+      "oid": "dbe460911f1d2908f5977b49e1dd0d41713236b0",
+      "size": 3126
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift": {
+      "mode": "100644",
+      "oid": "c1f5f3d1769b83fa681713445143b94605aec961",
+      "size": 18072
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptUI/HanlinChatUIComponents.swift": {
+      "mode": "100644",
+      "oid": "11ac73b335fa72e300baf0cda8d467df196972b1",
+      "size": 8140
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptUI/HanlinSVGView.swift": {
+      "mode": "100644",
+      "oid": "7453a70ebb7c6805d083214909d6e967eaa0652f",
+      "size": 4306
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptUI/HanlinScriptUIContracts.swift": {
+      "mode": "100644",
+      "oid": "ed606e6490eadadd19ae6a0ce0c9bbaf86a3b72d",
+      "size": 6153
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptUI/HanlinScriptUIReconciler.swift": {
+      "mode": "100644",
+      "oid": "ccff0e4069a47c599045ee23fbd890b2124b54f7",
+      "size": 7364
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptUI/HanlinScriptUIView.swift": {
+      "mode": "100644",
+      "oid": "001f604437fe2c19945e3ecffff101634b1d24eb",
+      "size": 30441
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptUI/Resources/jsx-runtime.js": {
+      "mode": "100644",
+      "oid": "c67b5b6a75b66b7a01367bc5fca513be245bc57b",
+      "size": 1681
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetArchive.swift": {
+      "mode": "100644",
+      "oid": "f2e5a840a755f05118490dbedd85df013dff0ae3",
+      "size": 1065
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetConfiguration.swift": {
+      "mode": "100644",
+      "oid": "8c31406d427f86caf4de6e8e3b615e1a1fc77117",
+      "size": 6328
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetControls.swift": {
+      "mode": "100644",
+      "oid": "6500ef152e863d5ab9a191cce73567251703ab9e",
+      "size": 3638
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetEnvironment.swift": {
+      "mode": "100644",
+      "oid": "afbb3e30924292e3c041398f76b8294a506c0d86",
+      "size": 2105
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift": {
+      "mode": "100644",
+      "oid": "5afd69ce3a07222c53e3df65cf21ece2dead5160",
+      "size": 16887
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift": {
+      "mode": "100644",
+      "oid": "41199ec3b7740b3dff50afe82ce0c89314e2b1ef",
+      "size": 86253
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift": {
+      "mode": "100644",
+      "oid": "15f63ae5fc77f48bed625c07964edd2aca9c68ea",
+      "size": 24769
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptModel.swift": {
+      "mode": "100644",
+      "oid": "206dbbd25db2b0d1cbb3676b2ddb947387b83792",
+      "size": 1650
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetCloudJSON.swift": {
+      "mode": "100644",
+      "oid": "6f8399143da777fc590c293c5931699b870a72d9",
+      "size": 21585
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetCloudJSONView.swift": {
+      "mode": "100644",
+      "oid": "5e93b7222c899d3a35d1f7f189e418a9a398d898",
+      "size": 5976
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetDiagnosticLog.swift": {
+      "mode": "100644",
+      "oid": "b9557fa416d6e2c793912125413ee166de86921c",
+      "size": 13423
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift": {
+      "mode": "100644",
+      "oid": "bdd5972d280698d1d75ae5af4d35ba72aad6d063",
+      "size": 102335
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetStorageProfiles.swift": {
+      "mode": "100644",
+      "oid": "f9c887773b3200df67a322718047b1ac03fbc7e5",
+      "size": 63611
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetStorageUpgrade.swift": {
+      "mode": "100644",
+      "oid": "720c5becfecf0c1d4dc5a5a0f55175e127961d47",
+      "size": 7336
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetSystemAccessView.swift": {
+      "mode": "100644",
+      "oid": "028ebe5a65292c145ac788d7d8a632cd6a92ff65",
+      "size": 11461
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/LICENSE.txt": {
+      "mode": "100644",
+      "oid": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "size": 11358
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/NOTICE.txt": {
+      "mode": "100644",
+      "oid": "f7cc5d243badda230e6afacde0b31907d2548fa2",
+      "size": 621
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Plugin/ScriptWidgetDataSources.swift": {
+      "mode": "100644",
+      "oid": "ff1afdb5e226d3ba25b186f60690cb8351fc7b7b",
+      "size": 27485
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeAlarms.swift": {
+      "mode": "100644",
+      "oid": "ab3b623117797db22fe7fa0e2f1988823259a0d5",
+      "size": 9939
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCalendar.swift": {
+      "mode": "100644",
+      "oid": "622b8fad1c880e8c55dd95221c0fdbdc778deebe",
+      "size": 42526
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCalendarWrites.swift": {
+      "mode": "100644",
+      "oid": "69cd9347e42e00ca98da1f2ea49f9f9c47eef3ff",
+      "size": 5768
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCloudJSON.swift": {
+      "mode": "100644",
+      "oid": "4c3f4241fc67576d9c306fadf7f2219069909403",
+      "size": 5588
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeConsole.swift": {
+      "mode": "100644",
+      "oid": "185b2406f4500c6961a422ab542fdb8324656563",
+      "size": 730
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeContacts.swift": {
+      "mode": "100644",
+      "oid": "982e4feed5b0af402b868f33fe74c7c6570ec0ca",
+      "size": 2880
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeDevice.swift": {
+      "mode": "100644",
+      "oid": "5c2178970baaa24f2acdd757c542c8f5202a624f",
+      "size": 5349
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeDocuments.swift": {
+      "mode": "100644",
+      "oid": "2f33c258d5a1541044388f6456effa5ab0626927",
+      "size": 5838
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift": {
+      "mode": "100644",
+      "oid": "6d8be6a21c1a3d35472825464eb1c3f0426d56fc",
+      "size": 17233
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFile.swift": {
+      "mode": "100644",
+      "oid": "664fa4797f60f67a6e390c888ea33d9b21cbab7d",
+      "size": 2193
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHealth.swift": {
+      "mode": "100644",
+      "oid": "8be5e3cd0c800fab90ca07107ca32eae8c18a62c",
+      "size": 40800
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHealthHistory.swift": {
+      "mode": "100644",
+      "oid": "888a36837e1f25995e21b7de94150d22c07ae4aa",
+      "size": 4253
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHome.swift": {
+      "mode": "100644",
+      "oid": "e85e066dfd0d711f98670dd5ed2cee8c57cc587a",
+      "size": 8926
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeLocation.swift": {
+      "mode": "100644",
+      "oid": "3275596e038a6b0534b2783258f68ed87ca096ca",
+      "size": 34378
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift": {
+      "mode": "100644",
+      "oid": "665cee8d57485fbc2d3af7d3c3361ddcd20128e8",
+      "size": 9376
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMusic.swift": {
+      "mode": "100644",
+      "oid": "1f6bca2ff37664feed862069df1d8d4c79425073",
+      "size": 13658
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeNotifications.swift": {
+      "mode": "100644",
+      "oid": "a52f95aae8cd03a35f769e4fcd38f7d0653445e5",
+      "size": 9324
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimePhotos.swift": {
+      "mode": "100644",
+      "oid": "9cf02f215bdc6d0cb314326c811e13a5b86bbe8b",
+      "size": 28055
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimePromise.swift": {
+      "mode": "100644",
+      "oid": "bc003400aae0f91c7c4eda87073d7120be855ffd",
+      "size": 3999
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeReminders.swift": {
+      "mode": "100644",
+      "oid": "53b1854097eccac1bd4e8800a2eb84e8e405785a",
+      "size": 45814
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeServices.swift": {
+      "mode": "100644",
+      "oid": "723b315ff73225e8438a24d102a049a680c6ab58",
+      "size": 8988
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeStorage.swift": {
+      "mode": "100644",
+      "oid": "4b765a67b00404d09c13678a70a4b99ab622ef4d",
+      "size": 10014
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystem.swift": {
+      "mode": "100644",
+      "oid": "5a1792bff2cf24c7d999f514daf939abb4afbcbc",
+      "size": 4696
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystemServices.swift": {
+      "mode": "100644",
+      "oid": "4825eeaef06796213432dd52e042b4828783e122",
+      "size": 13779
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeWeather.swift": {
+      "mode": "100644",
+      "oid": "e9ec972d03c0b6422a7facbb6fd9144a41a9145c",
+      "size": 6136
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceAccessPolicy.swift": {
+      "mode": "100644",
+      "oid": "da26513e192361018cd0c002c7fd0a2550fc5805",
+      "size": 6786
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceAccountsView.swift": {
+      "mode": "100644",
+      "oid": "4ec8dad2e75fd595da47b8a9dcda896e1888477a",
+      "size": 9754
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceAuthorization.swift": {
+      "mode": "100644",
+      "oid": "f35bf6bc4ac94f7983985985a454b7eb46d8ade8",
+      "size": 5128
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceConnections.swift": {
+      "mode": "100644",
+      "oid": "da62ddbf44046b6f170c9eb5f48bc94c82a65a14",
+      "size": 8745
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceCredentialVault.swift": {
+      "mode": "100644",
+      "oid": "a688ef8b4be7ca549ea72e3400305f10423968fb",
+      "size": 5373
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceTransport.swift": {
+      "mode": "100644",
+      "oid": "88f3ae57d570fc7e4515c5a9e77b337b98fd57f1",
+      "size": 14712
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageFiles.swift": {
+      "mode": "100644",
+      "oid": "18fae0d23ad289190f87832c1a0c90139a136be7",
+      "size": 39980
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageLock.swift": {
+      "mode": "100644",
+      "oid": "1d7a790ca6659c2329c20d7c52770f947fb3500c",
+      "size": 10245
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageNamespaces.swift": {
+      "mode": "100644",
+      "oid": "f56fad2b848c939bd2dd02d0e72223b077499464",
+      "size": 83982
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Component/ScriptWidgetRuntimeElement.swift": {
+      "mode": "100644",
+      "oid": "4f7fd743146565f1f0bd24451d293fa8f992419d",
+      "size": 7381
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/DeepLinkDefine.swift": {
+      "mode": "100644",
+      "oid": "308504e9057c774c4ab806c2c45619414a81f007",
+      "size": 241
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetAppState.swift": {
+      "mode": "100644",
+      "oid": "c0bb4277bcf8aa9bfd164ebc7199b8e7567fb95b",
+      "size": 380
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRunningState.swift": {
+      "mode": "100644",
+      "oid": "d6921e53de504bd20fc146b9757f2e1daa969df9",
+      "size": 18308
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift": {
+      "mode": "100644",
+      "oid": "9310b79a134799558eb33c52a3a9d00e167b22b7",
+      "size": 76687
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntimeDelivery.swift": {
+      "mode": "100644",
+      "oid": "2e22a3be073b9d932ca3acd2003419bfc83140bb",
+      "size": 5491
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntimeDiagnostics.swift": {
+      "mode": "100644",
+      "oid": "35c7d6abc0d4e1b1096fa3f21d2c2430f01c230b",
+      "size": 4442
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Resources/support.bundle/core.js": {
+      "mode": "100644",
+      "oid": "dc20f84735ca553e83d606ab06807593151a907a",
+      "size": 2805380
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Resources/support.bundle/moment.min.js": {
+      "mode": "100644",
+      "oid": "57cd2d4f3d3d8b64a34577593a9be3be50503e1b",
+      "size": 58862
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Resources/support.bundle/util.js": {
+      "mode": "100644",
+      "oid": "7b31855c353f2884c9a909da6695989ab5820952",
+      "size": 1025
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime/HanlinScriptingApplicationSession.swift": {
+      "mode": "100644",
+      "oid": "fae3e91efd07d51cd51314bbd7275f0955a43007",
+      "size": 208270
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime/HanlinScriptingFileResourceLimits.swift": {
+      "mode": "100644",
+      "oid": "491421431c5371af859c7fc2aeace46844ae6461",
+      "size": 1021
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime/HanlinScriptingRuntimeServices.swift": {
+      "mode": "100644",
+      "oid": "ccb111ffa4688608f8152d27a3bccd61f16c0001",
+      "size": 101601
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime/HanlinScriptingSQLite.swift": {
+      "mode": "100644",
+      "oid": "1701c8d0ecc45f2705460f2a1267a4f1192bc448",
+      "size": 6870
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime/HanlinScriptingStorage.swift": {
+      "mode": "100644",
+      "oid": "e05c26901698ba4aaf713a714737722e75b7fb08",
+      "size": 4057
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingSDK/HanlinScriptingSDK.swift": {
+      "mode": "100644",
+      "oid": "62a218448fd87623d224f747ee92d09df439b98e",
+      "size": 3900
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingSDK/Resources/global.d.ts": {
+      "mode": "100644",
+      "oid": "090437ee3faefafcad7e1feb2c31c999707c339f",
+      "size": 713964
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingSDK/Resources/manifest.json": {
+      "mode": "100644",
+      "oid": "6c38bf57a110e859eea887ac2b193ebcc86a05df",
+      "size": 836
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingSDK/Resources/miniapps.d.ts": {
+      "mode": "100644",
+      "oid": "e269317f061b0d5985eb605d6fd6a68a4f40314c",
+      "size": 1462
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingSDK/Resources/node.d.ts": {
+      "mode": "100644",
+      "oid": "b3527d74279b1b47a8d59d8ac7006a0d4a209ace",
+      "size": 40903
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingSDK/Resources/runtime-registration.json": {
+      "mode": "100644",
+      "oid": "85051ce6401caa41347dd53dcf2d332376b43daa",
+      "size": 974512
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingSDK/Resources/safari-ext.d.ts": {
+      "mode": "100644",
+      "oid": "656bb60c40ab8982bb407cc7b7ebac270f8b58ba",
+      "size": 12670
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingSDK/Resources/scripting-foundation.d.ts": {
+      "mode": "100644",
+      "oid": "b56671516aa3dbe17236a1cbc4770421b08bba9a",
+      "size": 2830
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingSDK/Resources/scripting.d.ts": {
+      "mode": "100644",
+      "oid": "4d7ebd1c02c337d01d075437d2c26aebd7057ed4",
+      "size": 456732
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptingSDK/Resources/web-fetch.d.ts": {
+      "mode": "100644",
+      "oid": "a72be236ac48c95886147393704c8c7b612a0de6",
+      "size": 16789
+    },
+    "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift": {
+      "mode": "100644",
+      "oid": "f5e4a69fdf3f870010ce2d8b4524ee426f5aba30",
+      "size": 33123
+    },
+    "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/core.js": {
+      "mode": "100644",
+      "oid": "dc20f84735ca553e83d606ab06807593151a907a",
+      "size": 2805380
+    },
+    "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/prepare-widget.js": {
+      "mode": "100644",
+      "oid": "75d2d98dc381d07a37a6a83e13c3214b64813c9e",
+      "size": 11782
+    },
+    "Packages/HanlinPlatform/Tests/Fixtures/LegacyWidgetStore/HanlinScriptExtensionContracts.swift": {
+      "mode": "100644",
+      "oid": "de9574023203fa460fe73b12bf489daa5cbda876",
+      "size": 10670
+    },
+    "Packages/HanlinPlatform/Tests/Fixtures/LegacyWidgetStore/HanlinScriptExtensionStore.swift": {
+      "mode": "100644",
+      "oid": "daf503528209735803973871aa283805ed3c77e1",
+      "size": 5562
+    },
+    "Packages/HanlinPlatform/Tests/Fixtures/LegacyWidgetStore/PROVENANCE.txt": {
+      "mode": "100644",
+      "oid": "7d7328062c5d7b68059bfb9744fe9857ca5c2c39",
+      "size": 123
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/GeneratedConversationMetadataProviderTests.swift": {
+      "mode": "100644",
+      "oid": "0898c46edf8a02b624f766226019376722589436",
+      "size": 7498
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/GeneratedConversationMetadataTests.swift": {
+      "mode": "100644",
+      "oid": "513e8778c555f7ae1ad9571228fb1f6a9fa154ce",
+      "size": 2689
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinAISDKJSONOutputTests.swift": {
+      "mode": "100644",
+      "oid": "c6d8822e952888a39a383c9af18f82e511cc037b",
+      "size": 1683
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinAISDKTests.swift": {
+      "mode": "100644",
+      "oid": "502af014a0c2713098fe53c5247a04d0c831690b",
+      "size": 69008
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinAppleToolInputBoundaryTests.swift": {
+      "mode": "100644",
+      "oid": "a59d9f086f174c79683cea13bc5a2946170d04ba",
+      "size": 12846
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinCapturedStreamReplayTests.swift": {
+      "mode": "100644",
+      "oid": "8c18ea40587e33e2d7f42eab6c088f9d238a26fa",
+      "size": 4555
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinCatalogReloadCancellationTests.swift": {
+      "mode": "100644",
+      "oid": "ba286d9b36874987a3778cebe1bce91fd8008725",
+      "size": 4657
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinChatCoreTests.swift": {
+      "mode": "100644",
+      "oid": "4e173b6b5cb695780b8dbe7494094b55b2ee9c29",
+      "size": 15219
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinChatGPTPlanTests.swift": {
+      "mode": "100644",
+      "oid": "4dffaead6d424c8e3877a4a90da23948f11ed764",
+      "size": 8814
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinCompactResponsesTests.swift": {
+      "mode": "100644",
+      "oid": "ea2759d5af71057bb96f9f325179ac317882682d",
+      "size": 25806
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinGoogleCachedContentTests.swift": {
+      "mode": "100644",
+      "oid": "b240225c7269058f59ca18c9f3b2f9a215c71a64",
+      "size": 9284
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinInjectedProviderTests.swift": {
+      "mode": "100644",
+      "oid": "6bbfa6c8bcb7a178451f1e837c4d12e255e01ba9",
+      "size": 3902
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinNativeStructuredResponseTests.swift": {
+      "mode": "100644",
+      "oid": "43476ce512a994171780c56b47c9c2bfaaace259",
+      "size": 12891
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinOpenTelemetryTracerTests.swift": {
+      "mode": "100644",
+      "oid": "b1b9c3f058e13f9d7756adc2d263b96792af3173",
+      "size": 10021
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinPromptCachePolicyMutationTests.swift": {
+      "mode": "100644",
+      "oid": "5172e11dd7513d670912a2880ced1368382036bc",
+      "size": 3083
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinPromptCachePresetTests.swift": {
+      "mode": "100644",
+      "oid": "6ddba7f0dad090f7fea06e241cf6aef0ccc9882c",
+      "size": 5196
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinPromptCacheTests.swift": {
+      "mode": "100644",
+      "oid": "931071c160370aba1cca16e3fd9b72d28a8ee984",
+      "size": 21900
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinTransientToolCatalogTests.swift": {
+      "mode": "100644",
+      "oid": "364e358d3ba69f248a242ea96b27091a63f5dfca",
+      "size": 5676
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinTransportTraceTests.swift": {
+      "mode": "100644",
+      "oid": "8843260856ce35c73a5b1ad4e5a895719e847215",
+      "size": 4265
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/DirectChatPathConformanceTests.swift": {
+      "mode": "100644",
+      "oid": "a10166625fe19871a18614efabaf10e67ba52307",
+      "size": 5963
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/ProviderConformanceScenarioTests.swift": {
+      "mode": "100644",
+      "oid": "8058b1c892f1c198fe4f41f4359cb682c8bac391",
+      "size": 67302
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/ProviderConformanceTypes.swift": {
+      "mode": "100644",
+      "oid": "09319ebffa817f99a6679e570939949ecf00a853",
+      "size": 13969
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/ProviderFaultInjectionTests.swift": {
+      "mode": "100644",
+      "oid": "3032e1104e89ae3b37f82f8232bd2777ae4bd694",
+      "size": 26719
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/ProviderLongHorizonTests.swift": {
+      "mode": "100644",
+      "oid": "a792917e9f85ac2caa7b2f078d85a91f5fea740a",
+      "size": 19506
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/ProviderRequestValidators.swift": {
+      "mode": "100644",
+      "oid": "3f2eb0f1b81fbcfebec0754e1ca36b1dd7b07907",
+      "size": 40362
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/ProviderResponseFixtures.swift": {
+      "mode": "100644",
+      "oid": "e122584602115afdfcc1b2e12e2b25f10fd11966",
+      "size": 16063
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/ProviderRoutingTests.swift": {
+      "mode": "100644",
+      "oid": "cf7fbb4476fe455b70ccc88e35917647ed38d76b",
+      "size": 9904
+    },
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/ProviderConformance/StatefulProviderEmulator.swift": {
+      "mode": "100644",
+      "oid": "416668eb8cac4f30869ae9512c76fa93212d6611",
+      "size": 9119
+    },
+    "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift": {
+      "mode": "100644",
+      "oid": "beaf3b0202fa11e9bd7575fe1c0621da3e07ee9d",
+      "size": 4140
+    },
+    "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionCompletionTests.swift": {
+      "mode": "100644",
+      "oid": "8253a3beb18efff6fc8df7d923be55ea27dcecd7",
+      "size": 1433
+    },
+    "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppCoreTests.swift": {
+      "mode": "100644",
+      "oid": "3d208736a8f4132a5b654359f44bd4aa55efd34c",
+      "size": 12427
+    },
+    "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppKeyValueStoreTests.swift": {
+      "mode": "100644",
+      "oid": "723837561319ba6cea3331bd74dcc5d07b614c64",
+      "size": 4530
+    },
+    "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppRequestLifetimeTests.swift": {
+      "mode": "100644",
+      "oid": "8633e2cc448e7c275d3d552da324ef7b81954dd2",
+      "size": 4540
+    },
+    "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppVisibilityStoreTests.swift": {
+      "mode": "100644",
+      "oid": "91ba0624176852216d513669165acb73cc45d8b7",
+      "size": 2249
+    },
+    "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinSQLiteServiceTests.swift": {
+      "mode": "100644",
+      "oid": "b3a668fd53ac6d3f3baf40ef2d828ca3ffb0c29f",
+      "size": 6658
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/CanonicalDomainTests.swift": {
+      "mode": "100644",
+      "oid": "4d749b1caffa123823bcb6c499388a41d348121e",
+      "size": 4617
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/ContractFixtures.swift": {
+      "mode": "100644",
+      "oid": "4031979e8832b625710d291098976b463d5cf33f",
+      "size": 5025
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/ExposureContractTests.swift": {
+      "mode": "100644",
+      "oid": "b17aacf30cedc5831d9ed17a0c5560b8da125471",
+      "size": 7076
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/HanlinAgentWorkspaceIdentityTests.swift": {
+      "mode": "100644",
+      "oid": "e21ba3d726a3fac55e7175a5556ee2fbd0c63947",
+      "size": 3009
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/HanlinCapabilityAttachmentTests.swift": {
+      "mode": "100644",
+      "oid": "6ad7564d4e8bdabbbce1fdb281d882db96e2f00e",
+      "size": 15183
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/HanlinComposerTemporalTests.swift": {
+      "mode": "100644",
+      "oid": "b28dd90eac42c861c589e8a594b2ebadbc635536",
+      "size": 5465
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/HanlinPreparedRuntimeVersionTests.swift": {
+      "mode": "100644",
+      "oid": "439152ea2b1d1278eb7c3ccdf3cb09e186ae2f27",
+      "size": 3044
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/HanlinScriptExecutionLimitsTests.swift": {
+      "mode": "100644",
+      "oid": "1444ed7cd7811557666f87bf6525b4c8d6fb543d",
+      "size": 2151
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/HanlinShortcutValueCodecTests.swift": {
+      "mode": "100644",
+      "oid": "ed84f5da95eea7b080c7525e2afb22c8c0774262",
+      "size": 6089
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/IdentifierAndVersionTests.swift": {
+      "mode": "100644",
+      "oid": "1d9a86e5f013f31337b7c89f30e779442737d708",
+      "size": 3649
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/ManifestAndWireTests.swift": {
+      "mode": "100644",
+      "oid": "4f16f39ca40fc9e99e27afa0a497a2824ba7b747",
+      "size": 5440
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/ManifestSurfaceSchemaTests.swift": {
+      "mode": "100644",
+      "oid": "fba24194f8acb3d0e2b4aa232c888c318850027a",
+      "size": 1125
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/PresentationContractTests.swift": {
+      "mode": "100644",
+      "oid": "4651706baf2b0ea5f259ac152906746fcd93ef97",
+      "size": 10571
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/ScriptContractTests.swift": {
+      "mode": "100644",
+      "oid": "f5692298d886e1525c2d1032290a0c4566e741a5",
+      "size": 5653
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/SkillContractTests.swift": {
+      "mode": "100644",
+      "oid": "930bbe8bc5c41d5499bdb078d89938c86df70619",
+      "size": 6036
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/ToolApprovalAndPresentationTests.swift": {
+      "mode": "100644",
+      "oid": "501d911eeaa83d51fc744f60f8b1ec43c11e3e4e",
+      "size": 3307
+    },
+    "Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/ValueAndSchemaTests.swift": {
+      "mode": "100644",
+      "oid": "744958b28dfdbe5d5d0a99055e9a1f85f77c5695",
+      "size": 7671
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptCompilerTests/HanlinArchivePolicyTests.swift": {
+      "mode": "100644",
+      "oid": "77f716711eeeb8bb310509216a8cc43f4a18a719",
+      "size": 7879
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptCompilerTests/HanlinPackageCenterTests.swift": {
+      "mode": "100644",
+      "oid": "2d7e390ca932b96867a7aad47bdd315bd0287ffd",
+      "size": 8635
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptCompilerTests/HanlinRetainedExpoWidgetArtifactTests.swift": {
+      "mode": "100644",
+      "oid": "621c62218d8a184f6e7fdeae9ac5523901e33976",
+      "size": 8903
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptCompilerTests/HanlinRetainedSurfaceImportTests.swift": {
+      "mode": "100644",
+      "oid": "1922bbbd8c039e6c2f9b13cdb674829d3d0b9e0a",
+      "size": 5120
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptCompilerTests/HanlinScriptAnalyzerTests.swift": {
+      "mode": "100644",
+      "oid": "c5790a6b2ce7ef0b6cbaffc160f7768a82d4def2",
+      "size": 54565
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptCompilerTests/HanlinScriptingBundlerTests.swift": {
+      "mode": "100644",
+      "oid": "32168b9a4ab98c76fd121be3a0173b5a436e4c26",
+      "size": 14093
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptContractsTests/HanlinScriptContractsTests.swift": {
+      "mode": "100644",
+      "oid": "9c07d4ccac7cbe35594f54134b6968e1d5353c3e",
+      "size": 5514
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleAlarmTests.swift": {
+      "mode": "100644",
+      "oid": "06743cd589ef4f6a0f37dc85eff3788f861b22ac",
+      "size": 7183
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleCapabilityCatalogTests.swift": {
+      "mode": "100644",
+      "oid": "56c447e2571fbfdfedd6c0b83c6bfc6501f4b3fc",
+      "size": 8424
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleCapabilityRuntimeTests.swift": {
+      "mode": "100644",
+      "oid": "bf19bb1fb1b68a5577cfed8e55f31feb0e882dad",
+      "size": 2650
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleContactTests.swift": {
+      "mode": "100644",
+      "oid": "6135fe48b3c3df3c98c9ef5a1f36666a1632e62d",
+      "size": 5294
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleHealthContractTests.swift": {
+      "mode": "100644",
+      "oid": "2a58b4537c7998cf50cdfc22264fe8643e30e31d",
+      "size": 9262
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleHealthNativeValueTests.swift": {
+      "mode": "100644",
+      "oid": "0edb3c2241d9ce2ef043bca286f1674c407e6974",
+      "size": 11367
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleHealthQueryValidationTests.swift": {
+      "mode": "100644",
+      "oid": "a2202e0e62f2aba90acb65aeaf6deeba582bf330",
+      "size": 11120
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleHealthStoreIntegrationTests.swift": {
+      "mode": "100644",
+      "oid": "e835cfe4debf0a9c228acebcacf04a385eecad5d",
+      "size": 3029
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleLocationTests.swift": {
+      "mode": "100644",
+      "oid": "311c153beeceee5543d62de26c7bb2683039915f",
+      "size": 3488
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleMapTests.swift": {
+      "mode": "100644",
+      "oid": "8cfeab418407cc77346b4c727dc6118353f6fa65",
+      "size": 4943
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleMediaTests.swift": {
+      "mode": "100644",
+      "oid": "3510bf5e6dca0a761bae37da28be723d9cf48c8a",
+      "size": 24335
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleMotionContractTests.swift": {
+      "mode": "100644",
+      "oid": "89632011911d722d67e1376527662f4dfa518679",
+      "size": 9233
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleMotionNativeTests.swift": {
+      "mode": "100644",
+      "oid": "1b223cf0efbb30ac3ebbc39ada115b9f08a2ccaa",
+      "size": 14710
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleNativeDiagnostics.swift": {
+      "mode": "100644",
+      "oid": "48b5ad5f94cf0e62bfbae8ba9c2f42e31381987d",
+      "size": 6295
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleNaturalLanguageCatalogTests.swift": {
+      "mode": "100644",
+      "oid": "b3af1d7e66a3ec0ca81bc5c8def821e1ae27ae5c",
+      "size": 1582
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleNaturalLanguageTests.swift": {
+      "mode": "100644",
+      "oid": "03238147378306cfa5a4c566b475c471241703bc",
+      "size": 11596
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinApplePDFAnnotationTests.swift": {
+      "mode": "100644",
+      "oid": "d1901cfdb9cc2eb4bdb87a62b3c14c04ca172ca4",
+      "size": 29707
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinApplePDFTests.swift": {
+      "mode": "100644",
+      "oid": "235cd0609d158d62250bd0254cd80353b100ad2f",
+      "size": 15276
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinApplePhotosCatalogTests.swift": {
+      "mode": "100644",
+      "oid": "b9014f69ed754d5b00f87eddcb9bb7bf575670e2",
+      "size": 2037
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinApplePhotosTests.swift": {
+      "mode": "100644",
+      "oid": "a1e0e4c835ecf60174bda2c82a23bd1a84a19d5f",
+      "size": 6560
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleServiceContractsTests.swift": {
+      "mode": "100644",
+      "oid": "edffda284a4b5cd84bb8fa66206d5f4cf5f1dbb0",
+      "size": 3519
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleSoundAnalysisTests.swift": {
+      "mode": "100644",
+      "oid": "f91f1149b1f5bc058ffa12b40699d585d83c82e9",
+      "size": 20111
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleSpeechTests.swift": {
+      "mode": "100644",
+      "oid": "fc09b523335188187b64ca30a59946769b1a8162",
+      "size": 10982
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleTranslationTests.swift": {
+      "mode": "100644",
+      "oid": "8450e531c857252b93e06b60a7de792df70df225",
+      "size": 11728
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleVisionDocumentTests.swift": {
+      "mode": "100644",
+      "oid": "9c3bfbd80e613b6f053523b3c65e3fb529cd742f",
+      "size": 16922
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleVisionTests.swift": {
+      "mode": "100644",
+      "oid": "556301de1b0d7ee1c5ca9c90fddcf4e87774d6e3",
+      "size": 19487
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleWeatherTests.swift": {
+      "mode": "100644",
+      "oid": "1202cb946ca9b9688d81b8590805e8570edddfe0",
+      "size": 3966
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinCalendarRequestTests.swift": {
+      "mode": "100644",
+      "oid": "e1c988935ea4c38e0b5bb4bdacd20fb76949b7b4",
+      "size": 17298
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinCompactAgentRunTests.swift": {
+      "mode": "100644",
+      "oid": "f4f4738945d664e1061ed597273409c1ea7559fc",
+      "size": 16860
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinDualWidgetEnginesTests.swift": {
+      "mode": "100644",
+      "oid": "5abcbd20c20f1124f25118e5b4fdf4343b9b6c64",
+      "size": 107554
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift": {
+      "mode": "100644",
+      "oid": "477b432835a9dba0c0b9aa4220604845d61efba2",
+      "size": 25447
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinKeyboardNotificationPresentationTests.swift": {
+      "mode": "100644",
+      "oid": "c55402ea6082542281beb1710e58f46015cc2d5c",
+      "size": 16027
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinLiveActivityOperationQueueTests.swift": {
+      "mode": "100644",
+      "oid": "a40a7a6c46e01153e59c96b3918248e73917f2a9",
+      "size": 3993
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinMiniAppSurfaceRoutingTests.swift": {
+      "mode": "100644",
+      "oid": "56ee688f8eb69ac7849f3df6498dd526268d4514",
+      "size": 4383
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNotificationInvocationTests.swift": {
+      "mode": "100644",
+      "oid": "2aad55c1eb8606bb73384e8c7f7c3a33b275275d",
+      "size": 22137
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalPromiseLifetimeTests.swift": {
+      "mode": "100644",
+      "oid": "bddd4956c68488d9c5b526bf13957eb64430e9ff",
+      "size": 8330
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalScriptWidgetImageTests.swift": {
+      "mode": "100644",
+      "oid": "4ad3319c15cd1ca98a165b8e931dd5a8f0947a2d",
+      "size": 6764
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalScriptWidgetRenderingTests.swift": {
+      "mode": "100644",
+      "oid": "58028c645216e07a43e47918f32691c04226689a",
+      "size": 17461
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalWidgetSessionTests.swift": {
+      "mode": "100644",
+      "oid": "eb7cc4c7e1bec6b7c4508a908670d86182d636e0",
+      "size": 5452
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptExtensionStoreTests.swift": {
+      "mode": "100644",
+      "oid": "fb18675102e84e91f323154e00de5023a97a5955",
+      "size": 10276
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetOriginalLimitParityTests.swift": {
+      "mode": "100644",
+      "oid": "d9adf4dd430b992e509cb7a1818d62c3b077a8bb",
+      "size": 5524
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinShareInvocationTests.swift": {
+      "mode": "100644",
+      "oid": "c69cdeefc98c8dec3208e0c3146d46a9e13dbc8c",
+      "size": 6004
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetExecutionLimitTests.swift": {
+      "mode": "100644",
+      "oid": "714e6e8af3543f17142b0570ae7fb93e9468a434",
+      "size": 11007
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetHostActionTests.swift": {
+      "mode": "100644",
+      "oid": "5fa30f338764ae325b8b0beb999828c450e68392",
+      "size": 21154
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetInputOwnershipTests.swift": {
+      "mode": "100644",
+      "oid": "12b0bd71fc8532ec42f71d3e22f45ae15e41bb86",
+      "size": 16876
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetLastSuccessfulRenderTests.swift": {
+      "mode": "100644",
+      "oid": "680dc34151599ab61946a97926a46104dd2ed0c7",
+      "size": 10198
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptRuntimeTests/HanlinScriptSessionCoordinatorTests.swift": {
+      "mode": "100644",
+      "oid": "ebd3679873a6206632ac3fdf3ac99fb4b3c83452",
+      "size": 5807
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptServicesTests/HanlinScriptPermissionAuthorityTests.swift": {
+      "mode": "100644",
+      "oid": "199189f838139897a852c4fc031385cd6fdbeb3f",
+      "size": 4068
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptServicesTests/HanlinScriptServiceBrokerTests.swift": {
+      "mode": "100644",
+      "oid": "5535e12942073039abb57685f059e9b5397956cf",
+      "size": 10242
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinAtomicScriptStoreTests.swift": {
+      "mode": "100644",
+      "oid": "52fb9f4907a0e15e22ee58abab75c8a87cf240c5",
+      "size": 53339
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinCanonicalEntrypointProjectionTests.swift": {
+      "mode": "100644",
+      "oid": "fe26d4a5d8f3ff31adacefbaa564d0d055a3aa51",
+      "size": 13538
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinScriptMiniAppRegistrationTests.swift": {
+      "mode": "100644",
+      "oid": "0c78fb55f9afdc694d773cbbecbb2c80e62c11fc",
+      "size": 40853
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift": {
+      "mode": "100644",
+      "oid": "7bbbdc70d00d45222d05979257eb643b82ca42a8",
+      "size": 10280
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptUITests/HanlinScriptUIReconcilerTests.swift": {
+      "mode": "100644",
+      "oid": "b5d5163f68e57bb0b2d5130baa953a93165339f0",
+      "size": 8066
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptUITests/HanlinScriptUIReorderAdmissionTests.swift": {
+      "mode": "100644",
+      "oid": "543c4021eddfb57989d8a8ad0cbf85914ec10803",
+      "size": 6183
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptingApplicationRuntimeTests/HanlinScriptingApplicationRuntimeTests.swift": {
+      "mode": "100644",
+      "oid": "9297c4d11ea91e30e2806c0b86580c9a8516f75f",
+      "size": 52282
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptingApplicationRuntimeTests/HanlinScriptingFileAutonomyTests.swift": {
+      "mode": "100644",
+      "oid": "b93ed061379682078c5679acf437de46a4b5261c",
+      "size": 4761
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptingApplicationRuntimeTests/HanlinScriptingSQLiteOwnershipTests.swift": {
+      "mode": "100644",
+      "oid": "460ea08baae829901a9a6d4dc891a9272c5384fb",
+      "size": 5679
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptingApplicationRuntimeTests/HanlinScriptingStorageAutonomyTests.swift": {
+      "mode": "100644",
+      "oid": "b82c841d0d27ec239e6b37c1d8715c4be7b0272c",
+      "size": 4437
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptingApplicationRuntimeTests/HanlinScriptingStorageCheckpointTests.swift": {
+      "mode": "100644",
+      "oid": "9f6fafedfe5961a0e439a4ed33a9ad46d719e37c",
+      "size": 4724
+    },
+    "Packages/HanlinPlatform/Tests/HanlinScriptingSDKTests/HanlinScriptingSDKTests.swift": {
+      "mode": "100644",
+      "oid": "e2f34a990da99b6ff65b0bcaff0475f87c5eccde",
+      "size": 2906
+    }
+  }
+}

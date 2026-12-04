@@ -935,6 +935,14 @@
 			"isa" = "PBXBuildFile";
 			"productRef" = "AC1900000000000000000056";
 		};
+		53686B1690BB962A860C7733 /* Shared package picker */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "30071647927F11218120B245";
+		};
+		E4321B9DAF591928E3F6E4F1 /* MiniApps original component catalogue */ = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "AC1800000000000000000004";
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1829,6 +1837,12 @@
 			"includeInIndex" = "0";
 			"path" = "HanlinMiniAppsCameraCapture.appex";
 			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		30071647927F11218120B245 /* Shared package picker */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AI_HLYUITests/HanlinPackagePickerSupport.swift";
+			"sourceTree" = "SOURCE_ROOT";
 		};
 /* End PBXFileReference section */
 
@@ -2858,6 +2872,7 @@
 			"isa" = "PBXFrameworksBuildPhase";
 			"buildActionMask" = "2147483647";
 			files = (
+				"E4321B9DAF591928E3F6E4F1",
 				"AA2EE09EBEA951A8D246ABF6" ,
 				"5C9E09846872D07C4D50662E" ,
 				"F800000000000000000000B5" ,
@@ -3020,6 +3035,7 @@
 				"D7C6558C2E6C731A0041F1C7" ,
 				"F9F4C452EBF2FA6B1274B4D7" ,
 				"F9B7E7C84FC34223BA56BFA6" ,
+				"30071647927F11218120B245",
 				"FA8159CB799005F585B0200D" ,
 				"FAF7E5E7F0B960B85183BF07" ,
 				"C1D9E69575D3B7BC691961CD" ,
@@ -3361,6 +3377,7 @@
 			"fileSystemSynchronizedGroups" = ("F80000000000000000000003", );
 			"name" = "HanlinMiniApps";
 			packageProductDependencies = (
+				"AC1800000000000000000004",
 				"C0F20F8DB55A21AFC010BCE2" ,
 				"26B9238591CBD8BD492D137C" ,
 				"F80000000000000000000051" ,
@@ -4195,6 +4212,7 @@
 				"A1B493CA26A1406FA702F002",
 				"FD2B21070BBD04C64242ADD1" ,
 				"F927041F0B429D7A68AD6E86" ,
+				"53686B1690BB962A860C7733",
 				"AC4F02D6D50561F3F8BF1799" ,
 				"D0AD25D376AEA6B0A4824621" ,
 			);

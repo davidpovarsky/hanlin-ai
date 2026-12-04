@@ -13,6 +13,7 @@ struct ChavrusaShareInboxView: View {
     @State private var legacyItems: [ChavrusaSharedItem] = []
     @State private var hasUnreadableItems = false
     @State private var loadFailed = false
+    @State private var hasLoaded = false
     @State private var previewFile: URL?
     @State private var receipts: [UUID: HanlinInvocationReceipt] = [:]
     @State private var commands: [UUID: HanlinScriptResumeCommand] = [:]
@@ -35,9 +36,18 @@ struct ChavrusaShareInboxView: View {
 
     var body: some View {
         List {
-            if batches.isEmpty && legacyItems.isEmpty && !loadFailed {
+            if !hasLoaded && !loadFailed {
                 Section {
-                    Text("No shared items yet", bundle: HanlinLocalization.bundle).foregroundStyle(.secondary)
+                    ProgressView {
+                        Text("Loading shared items…", bundle: HanlinLocalization.bundle)
+                    }
+                }
+            }
+            if hasLoaded && batches.isEmpty && legacyItems.isEmpty && !loadFailed && !hasUnreadableItems {
+                Section {
+                    Text("No shared items yet", bundle: HanlinLocalization.bundle)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("hanlin-share-empty")
                 }
             }
             if loadFailed || hasUnreadableItems {
@@ -94,6 +104,7 @@ struct ChavrusaShareInboxView: View {
                                 .labelStyle(.iconOnly)
                         }
                         .accessibilityIdentifier("hanlin-share-options-" + batch.id.uuidString.lowercased())
+                        .accessibilityValue(batchAccessibilitySummary(batch))
                     }
                 }
             }
@@ -118,7 +129,7 @@ struct ChavrusaShareInboxView: View {
             }
         }
         .navigationTitle(Text("Shared Items", bundle: HanlinLocalization.bundle))
-        .accessibilityIdentifier("hanlin-share-inbox")
+        .accessibilityIdentifier(hasLoaded ? "hanlin-share-inbox" : "hanlin-share-inbox-loading")
         .task {
 #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
             if let raw = ProcessInfo.processInfo.environment["HANLIN_SHARE_DRAFT_ACCEPTANCE_ID"],
@@ -234,6 +245,12 @@ struct ChavrusaShareInboxView: View {
                 .font(HanlinTypography.caption).foregroundStyle(.secondary)
         }
         .accessibilityIdentifier("hanlin-share-legacy-" + item.id.uuidString.lowercased())
+    }
+
+    private func batchAccessibilitySummary(_ batch: HanlinShareBatch) -> String {
+        let summary = batch.items.compactMap { $0.text ?? $0.name }.first { !$0.isEmpty }
+            ?? String(localized: "Shared Items", bundle: HanlinLocalization.bundle)
+        return String(summary.prefix(120))
     }
 
     private func canRemove(_ id: UUID) -> Bool {
@@ -378,6 +395,7 @@ struct ChavrusaShareInboxView: View {
     }
 
     private func reload() async {
+        defer { hasLoaded = true }
         do {
             let scan = try await ChavrusaShareInbox.shared.pendingBatches()
             batches = scan.batches.sorted { $0.createdAt > $1.createdAt }

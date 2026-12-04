@@ -1,0 +1,403 @@
+HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift:9:13: warning: main actor-isolated property 'launchArguments' can not be mutated from a nonisolated context
+   7 |     override func setUpWithError() throws {
+   8 |         continueAfterFailure = false
+   9 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+     |             `- warning: main actor-isolated property 'launchArguments' can not be mutated from a nonisolated context
+  10 |     }
+  11 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:93:51: note: mutation of this property is only permitted within the actor
+ 91 |  * is launched.
+ 92 |  */
+ 93 | @property (nonatomic, copy) NSArray <NSString *> *launchArguments;
+    |                                                   `- note: mutation of this property is only permitted within the actor
+ 94 | 
+ 95 | /*!
+
+HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift:14:60: warning: call to main actor-isolated instance method 'screenshot()' in a synchronous nonisolated context [#ActorIsolatedCall]
+  12 |     override func tearDownWithError() throws {
+  13 |         if testRun?.hasSucceeded == false {
+  14 |             let screenshot = XCTAttachment(screenshot: app.screenshot())
+     |                                                            `- warning: call to main actor-isolated instance method 'screenshot()' in a synchronous nonisolated context [#ActorIsolatedCall]
+  15 |             screenshot.lifetime = .keepAlways
+  16 |             add(screenshot)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIScreenshotProviding.h:22:1: note: calls to instance method 'screenshot()' from outside of its actor context are implicitly asynchronous
+20 |  * the occluded window is captured, the front window will be visible in the screenshot.
+21 |  */
+22 | - (XCUIScreenshot *)screenshot;
+   | `- note: calls to instance method 'screenshot()' from outside of its actor context are implicitly asynchronous
+23 | 
+24 | @end
+
+HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift:22:13: warning: call to main actor-isolated instance method 'terminate()' in a synchronous nonisolated context [#ActorIsolatedCall]
+  20 |             add(tree)
+  21 |         }
+  22 |         app.terminate()
+     |             `- warning: call to main actor-isolated instance method 'terminate()' in a synchronous nonisolated context [#ActorIsolatedCall]
+  23 |     }
+  24 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:84:1: note: calls to instance method 'terminate()' from outside of its actor context are implicitly asynchronous
+ 82 |  * is sent to the process.
+ 83 |  */
+ 84 | - (void)terminate;
+    | `- note: calls to instance method 'terminate()' from outside of its actor context are implicitly asynchronous
+ 85 | 
+ 86 | /*!
+
+HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift:515:9: warning: main actor-isolated property 'parityChallengeNonce' can not be mutated from a nonisolated context
+ 507 |     private let parityPackageName = "HanlinScript Parity"
+ 508 |     private let probeAPackageName = "Expo SwiftUI Probe A"
+ 509 |     private var parityChallengeNonce = ""
+     |                 `- note: mutation of this property is only permitted within the actor
+ 510 |     private var capturedRuntimeImageOrigins: Set<String> = []
+ 511 | 
+     :
+ 513 |         continueAfterFailure = false
+ 514 |         executionTimeAllowance = 420
+ 515 |         parityChallengeNonce = "companion-" + UUID().uuidString.lowercased()
+     |         `- warning: main actor-isolated property 'parityChallengeNonce' can not be mutated from a nonisolated context
+ 516 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+ 517 |         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+
+HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift:516:13: warning: main actor-isolated property 'launchArguments' can not be mutated from a nonisolated context
+ 514 |         executionTimeAllowance = 420
+ 515 |         parityChallengeNonce = "companion-" + UUID().uuidString.lowercased()
+ 516 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+     |             `- warning: main actor-isolated property 'launchArguments' can not be mutated from a nonisolated context
+ 517 |         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+ 518 |         app.launchEnvironment["HANLIN_PARITY_CHALLENGE"] = parityChallengeNonce
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:93:51: note: mutation of this property is only permitted within the actor
+ 91 |  * is launched.
+ 92 |  */
+ 93 | @property (nonatomic, copy) NSArray <NSString *> *launchArguments;
+    |                                                   `- note: mutation of this property is only permitted within the actor
+ 94 | 
+ 95 | /*!
+
+HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift:517:13: warning: main actor-isolated property 'launchEnvironment' can not be mutated from a nonisolated context
+ 515 |         parityChallengeNonce = "companion-" + UUID().uuidString.lowercased()
+ 516 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+ 517 |         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+     |             `- warning: main actor-isolated property 'launchEnvironment' can not be mutated from a nonisolated context
+ 518 |         app.launchEnvironment["HANLIN_PARITY_CHALLENGE"] = parityChallengeNonce
+ 519 |         app.launch()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:102:68: note: mutation of this property is only permitted within the actor
+100 |  * is launched.
+101 |  */
+102 | @property (nonatomic, copy) NSDictionary <NSString *, NSString *> *launchEnvironment;
+    |                                                                    `- note: mutation of this property is only permitted within the actor
+103 | 
+104 | /*!
+
+HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift:518:13: warning: main actor-isolated property 'launchEnvironment' can not be mutated from a nonisolated context
+ 516 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+ 517 |         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+ 518 |         app.launchEnvironment["HANLIN_PARITY_CHALLENGE"] = parityChallengeNonce
+     |             `- warning: main actor-isolated property 'launchEnvironment' can not be mutated from a nonisolated context
+ 519 |         app.launch()
+ 520 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:102:68: note: mutation of this property is only permitted within the actor
+100 |  * is launched.
+101 |  */
+102 | @property (nonatomic, copy) NSDictionary <NSString *, NSString *> *launchEnvironment;
+    |                                                                    `- note: mutation of this property is only permitted within the actor
+103 | 
+104 | /*!
+
+HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift:518:60: warning: main actor-isolated property 'parityChallengeNonce' can not be referenced from a nonisolated context
+ 507 |     private let parityPackageName = "HanlinScript Parity"
+ 508 |     private let probeAPackageName = "Expo SwiftUI Probe A"
+ 509 |     private var parityChallengeNonce = ""
+     |                 `- note: property declared here
+ 510 |     private var capturedRuntimeImageOrigins: Set<String> = []
+ 511 | 
+     :
+ 516 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+ 517 |         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+ 518 |         app.launchEnvironment["HANLIN_PARITY_CHALLENGE"] = parityChallengeNonce
+     |                                                            `- warning: main actor-isolated property 'parityChallengeNonce' can not be referenced from a nonisolated context
+ 519 |         app.launch()
+ 520 |     }
+
+HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift:519:13: warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 517 |         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+ 518 |         app.launchEnvironment["HANLIN_PARITY_CHALLENGE"] = parityChallengeNonce
+ 519 |         app.launch()
+     |             `- warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 520 |     }
+ 521 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:54:1: note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+ 52 |  * at that point.
+ 53 | */
+ 54 | - (void)launch;
+    | `- note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*!
+
+HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift:527:60: warning: call to main actor-isolated instance method 'screenshot()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 525 |         // instead of sending the entire XCTestCase to an actor-isolated helper.
+ 526 |         if testRun?.hasSucceeded == false {
+ 527 |             let screenshot = XCTAttachment(screenshot: app.screenshot())
+     |                                                            `- warning: call to main actor-isolated instance method 'screenshot()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 528 |             screenshot.name = "companion-runtime-failure"
+ 529 |             screenshot.lifetime = .keepAlways
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIScreenshotProviding.h:22:1: note: calls to instance method 'screenshot()' from outside of its actor context are implicitly asynchronous
+20 |  * the occluded window is captured, the front window will be visible in the screenshot.
+21 |  */
+22 | - (XCUIScreenshot *)screenshot;
+   | `- note: calls to instance method 'screenshot()' from outside of its actor context are implicitly asynchronous
+23 | 
+24 | @end
+
+HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift:536:13: warning: call to main actor-isolated instance method 'terminate()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 534 |             add(tree)
+ 535 |         }
+ 536 |         app.terminate()
+     |             `- warning: call to main actor-isolated instance method 'terminate()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 537 |     }
+ 538 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:84:1: note: calls to instance method 'terminate()' from outside of its actor context are implicitly asynchronous
+ 82 |  * is sent to the process.
+ 83 |  */
+ 84 | - (void)terminate;
+    | `- note: calls to instance method 'terminate()' from outside of its actor context are implicitly asynchronous
+ 85 | 
+ 86 | /*!
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests.swift:8:13: warning: main actor-isolated property 'launchArguments' can not be mutated from a nonisolated context
+  6 |     override func setUpWithError() throws {
+  7 |         continueAfterFailure = false
+  8 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    |             `- warning: main actor-isolated property 'launchArguments' can not be mutated from a nonisolated context
+  9 |         app.launch()
+ 10 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:93:51: note: mutation of this property is only permitted within the actor
+ 91 |  * is launched.
+ 92 |  */
+ 93 | @property (nonatomic, copy) NSArray <NSString *> *launchArguments;
+    |                                                   `- note: mutation of this property is only permitted within the actor
+ 94 | 
+ 95 | /*!
+
+HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests.swift:9:13: warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context [#ActorIsolatedCall]
+  7 |         continueAfterFailure = false
+  8 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+  9 |         app.launch()
+    |             `- warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 10 |     }
+ 11 |     override func tearDownWithError() throws {
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:54:1: note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+ 52 |  * at that point.
+ 53 | */
+ 54 | - (void)launch;
+    | `- note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*!
+
+HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests.swift:12:56: warning: call to main actor-isolated instance method 'screenshot()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 10 |     }
+ 11 |     override func tearDownWithError() throws {
+ 12 |         let screenshot = XCTAttachment(screenshot: app.screenshot())
+    |                                                        `- warning: call to main actor-isolated instance method 'screenshot()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 13 |         screenshot.name = "Shared MiniApps preferences"
+ 14 |         screenshot.lifetime = .keepAlways
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIScreenshotProviding.h:22:1: note: calls to instance method 'screenshot()' from outside of its actor context are implicitly asynchronous
+20 |  * the occluded window is captured, the front window will be visible in the screenshot.
+21 |  */
+22 | - (XCUIScreenshot *)screenshot;
+   | `- note: calls to instance method 'screenshot()' from outside of its actor context are implicitly asynchronous
+23 | 
+24 | @end
+
+HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests.swift:16:13: warning: call to main actor-isolated instance method 'terminate()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 14 |         screenshot.lifetime = .keepAlways
+ 15 |         self.add(screenshot)
+ 16 |         app.terminate()
+    |             `- warning: call to main actor-isolated instance method 'terminate()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 17 |     }
+ 18 |     func testSharedNewWindowPreferencePersistsAfterProcessRestart() {
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:84:1: note: calls to instance method 'terminate()' from outside of its actor context are implicitly asynchronous
+ 82 |  * is sent to the process.
+ 83 |  */
+ 84 | - (void)terminate;
+    | `- note: calls to instance method 'terminate()' from outside of its actor context are implicitly asynchronous
+ 85 | 
+ 86 | /*!
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests.swift:13:13: warning: main actor-isolated property 'launchArguments' can not be mutated from a nonisolated context
+11 |         continueAfterFailure = false
+12 |         executionTimeAllowance = 300
+13 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+   |             `- warning: main actor-isolated property 'launchArguments' can not be mutated from a nonisolated context
+14 |         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+15 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:93:51: note: mutation of this property is only permitted within the actor
+ 91 |  * is launched.
+ 92 |  */
+ 93 | @property (nonatomic, copy) NSArray <NSString *> *launchArguments;
+    |                                                   `- note: mutation of this property is only permitted within the actor
+ 94 | 
+ 95 | /*!
+
+HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests.swift:14:13: warning: main actor-isolated property 'launchEnvironment' can not be mutated from a nonisolated context
+12 |         executionTimeAllowance = 300
+13 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+14 |         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+   |             `- warning: main actor-isolated property 'launchEnvironment' can not be mutated from a nonisolated context
+15 |     }
+16 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:102:68: note: mutation of this property is only permitted within the actor
+100 |  * is launched.
+101 |  */
+102 | @property (nonatomic, copy) NSDictionary <NSString *, NSString *> *launchEnvironment;
+    |                                                                    `- note: mutation of this property is only permitted within the actor
+103 | 
+104 | /*!
+
+HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests.swift:19:60: warning: call to main actor-isolated instance method 'screenshot()' in a synchronous nonisolated context [#ActorIsolatedCall]
+17 |     override func tearDownWithError() throws {
+18 |         if testRun?.hasSucceeded == false {
+19 |             let screenshot = XCTAttachment(screenshot: app.screenshot())
+   |                                                            `- warning: call to main actor-isolated instance method 'screenshot()' in a synchronous nonisolated context [#ActorIsolatedCall]
+20 |             screenshot.name = "external-modal-failure"
+21 |             screenshot.lifetime = .keepAlways
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIScreenshotProviding.h:22:1: note: calls to instance method 'screenshot()' from outside of its actor context are implicitly asynchronous
+20 |  * the occluded window is captured, the front window will be visible in the screenshot.
+21 |  */
+22 | - (XCUIScreenshot *)screenshot;
+   | `- note: calls to instance method 'screenshot()' from outside of its actor context are implicitly asynchronous
+23 | 
+24 | @end
+
+HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests.swift:28:13: warning: call to main actor-isolated instance method 'terminate()' in a synchronous nonisolated context [#ActorIsolatedCall]
+26 |             add(tree)
+27 |         }
+28 |         app.terminate()
+   |             `- warning: call to main actor-isolated instance method 'terminate()' in a synchronous nonisolated context [#ActorIsolatedCall]
+29 |     }
+30 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:84:1: note: calls to instance method 'terminate()' from outside of its actor context are implicitly asynchronous
+ 82 |  * is sent to the process.
+ 83 |  */
+ 84 | - (void)terminate;
+    | `- note: calls to instance method 'terminate()' from outside of its actor context are implicitly asynchronous
+ 85 | 
+ 86 | /*!
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests.swift:28:13: warning: main actor-isolated property 'launchArguments' can not be mutated from a nonisolated context
+ 26 |         continueAfterFailure = false
+ 27 |         executionTimeAllowance = 420
+ 28 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    |             `- warning: main actor-isolated property 'launchArguments' can not be mutated from a nonisolated context
+ 29 |         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+ 30 |         app.launch()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:93:51: note: mutation of this property is only permitted within the actor
+ 91 |  * is launched.
+ 92 |  */
+ 93 | @property (nonatomic, copy) NSArray <NSString *> *launchArguments;
+    |                                                   `- note: mutation of this property is only permitted within the actor
+ 94 | 
+ 95 | /*!
+
+HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests.swift:29:13: warning: main actor-isolated property 'launchEnvironment' can not be mutated from a nonisolated context
+ 27 |         executionTimeAllowance = 420
+ 28 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+ 29 |         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+    |             `- warning: main actor-isolated property 'launchEnvironment' can not be mutated from a nonisolated context
+ 30 |         app.launch()
+ 31 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:102:68: note: mutation of this property is only permitted within the actor
+100 |  * is launched.
+101 |  */
+102 | @property (nonatomic, copy) NSDictionary <NSString *, NSString *> *launchEnvironment;
+    |                                                                    `- note: mutation of this property is only permitted within the actor
+103 | 
+104 | /*!
+
+HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests.swift:30:13: warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 28 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+ 29 |         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+ 30 |         app.launch()
+    |             `- warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 31 |     }
+ 32 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:54:1: note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+ 52 |  * at that point.
+ 53 | */
+ 54 | - (void)launch;
+    | `- note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*!
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests.swift:22:13: warning: main actor-isolated property 'launchArguments' can not be mutated from a nonisolated context
+ 20 |         continueAfterFailure = false
+ 21 |         executionTimeAllowance = 360
+ 22 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    |             `- warning: main actor-isolated property 'launchArguments' can not be mutated from a nonisolated context
+ 23 |         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+ 24 |         app.launch()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:93:51: note: mutation of this property is only permitted within the actor
+ 91 |  * is launched.
+ 92 |  */
+ 93 | @property (nonatomic, copy) NSArray <NSString *> *launchArguments;
+    |                                                   `- note: mutation of this property is only permitted within the actor
+ 94 | 
+ 95 | /*!
+
+HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests.swift:23:13: warning: main actor-isolated property 'launchEnvironment' can not be mutated from a nonisolated context
+ 21 |         executionTimeAllowance = 360
+ 22 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+ 23 |         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+    |             `- warning: main actor-isolated property 'launchEnvironment' can not be mutated from a nonisolated context
+ 24 |         app.launch()
+ 25 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:102:68: note: mutation of this property is only permitted within the actor
+100 |  * is launched.
+101 |  */
+102 | @property (nonatomic, copy) NSDictionary <NSString *, NSString *> *launchEnvironment;
+    |                                                                    `- note: mutation of this property is only permitted within the actor
+103 | 
+104 | /*!
+
+HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests.swift:24:13: warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 22 |         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+ 23 |         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+ 24 |         app.launch()
+    |             `- warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 25 |     }
+ 26 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:54:1: note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+ 52 |  * at that point.
+ 53 | */
+ 54 | - (void)launch;
+    | `- note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*!
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
