@@ -1,0 +1,37 @@
+{
+  "schema": "otz-final05-scriptwidget-action-parameters-plan/1",
+  "atUTC": "2026-12-04T02:03:57.504865+00:00",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-otz-final05-scriptwidget-action-parameters-20261204",
+  "base": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "testsCommit": "b3e44b02469213a7ef2920ecc5b970fbef8c3f05",
+  "ownership": "1220823277507811 notes2026-12-04T01:51:32.961Z; FINAL05 assists original generator only; original release11301_seal retains producer dispatch",
+  "changedPaths": [
+    "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+    "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+  ],
+  "node": "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+  "typescript": "/mnt/development/tooling/hanlin-js-contracts-typescript6/node_modules/typescript/lib/typescript.js",
+  "typescriptWrapperVersion": "6.0.2",
+  "actualCompilerVersion": "6.0.3",
+  "compiler149FileSHA256": "8a16e39941681fa9c6a60e86497a5f5488d471a93f0ad5417385b5fa58a92513",
+  "testNamePattern": "freshly generated action parameters|native action parameter bindings",
+  "newMethods": [
+    "freshly generated action parameters retain the real JSON typing contract",
+    "native action parameter bindings reject conversion, payload and registration drift"
+  ],
+  "phases": [
+    {
+      "name": "RED",
+      "source": "b3e44b02469213a7ef2920ecc5b970fbef8c3f05",
+      "reason": "Original generator omits genuine freshly staged declaration; old retained CI log stops before the reported error, so it is not reused as raw regression proof."
+    },
+    {
+      "name": "GREEN",
+      "source": "Next exact generator correction commit",
+      "reason": "Changed real generator output is consumed by original TypeScript; three altered native binding fixtures must be refused."
+    }
+  ],
+  "unexecutedOriginalMethods": "All pre-existing methods excluded by exact name filter; no historical pass is rerun or relabelled.",
+  "protected": "Committed original-api/components/docs/runtime unchanged; no native20/selected14/NodeHost producer/App/Simulator execution.",
+  "remaining": "Original Node401 source-current preparation and same-source validator/native25 stay with existing owners."
+}
