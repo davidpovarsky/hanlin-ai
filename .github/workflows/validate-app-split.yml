@@ -3,6 +3,11 @@ name: Validate standalone MiniApps target
 on:
   workflow_call:
     inputs:
+      sdk_native_locked_inputs:
+        description: Bind prepared SDK assets to the committed native inputs instead of resolving newer upstreams
+        type: boolean
+        required: false
+        default: false
       prepare_miniapps_registration:
         description: Register the original MiniApps bundle using the existing Apple account and read back declared capabilities
         type: boolean
@@ -52,6 +57,11 @@ on:
         default: cross_product
   workflow_dispatch:
     inputs:
+      sdk_native_locked_inputs:
+        description: Bind prepared SDK assets to the committed native inputs instead of resolving newer upstreams
+        type: boolean
+        required: false
+        default: false
       prepare_miniapps_registration:
         description: Register the original MiniApps bundle using the existing Apple account and read back declared capabilities
         type: boolean
@@ -219,6 +229,7 @@ jobs:
       SPLIT_EVIDENCE: ${{ github.workspace }}/build/app-split-evidence
       GH_TOKEN: ${{ github.token }}
       RUNTIME_CORE_ARTIFACT_RUN_ID: ${{ inputs.runtime_bundle_artifact_run_id }}
+      SDK_NATIVE_LOCKED_INPUTS: ${{ inputs.sdk_native_locked_inputs }}
       HOST_PROOF_RUN_ID: ${{ inputs.host_proof_run_id }}
       FOREGROUND_PROOF_RUN_ID: ${{ inputs.paired_product_acceptance && inputs.foreground_proof_run_id || '' }}
       PAIRED_PROOF_REUSE_REQUIRED: ${{ inputs.paired_product_acceptance && inputs.host_proof_run_id != '' && inputs.foreground_proof_run_id != '' }}
@@ -335,9 +346,16 @@ jobs:
         run: |
           set -euo pipefail
           trap 'cp build/acceptance/miniapp-upstreams/resolution.json "$SPLIT_EVIDENCE/upstream-resolution.json" 2>/dev/null || true; git diff --binary > "$SPLIT_EVIDENCE/upstream-inputs.patch"' EXIT
-          node Scripts/MiniApps/resolve-upstreams.mjs --apply --cache="$RUNNER_TEMP/hanlin-miniapp-upstreams" 2>&1 | tee "$SPLIT_EVIDENCE/upstream-resolution.log"
-          tar -czf "$SPLIT_EVIDENCE/adapted-native-source-inputs.tar.gz" -C "$RUNNER_TEMP/hanlin-miniapp-upstreams/candidate-inputs" Packages
-          cp build/acceptance/miniapp-upstreams/resolution.json "$SPLIT_EVIDENCE/upstream-resolution.json"
+          if [ "$SDK_NATIVE_LOCKED_INPUTS" = "true" ]; then
+            python3 Scripts/CI/verify_sdk_native_locked_inputs.py \
+              --expected-head "$GITHUB_SHA" \
+              --output "$SPLIT_EVIDENCE/sdk-native-locked-before.json"
+            cp Scripts/MiniApps/upstream-resolution.json "$SPLIT_EVIDENCE/upstream-locked-source-resolution.json"
+          else
+            node Scripts/MiniApps/resolve-upstreams.mjs --apply --cache="$RUNNER_TEMP/hanlin-miniapp-upstreams" 2>&1 | tee "$SPLIT_EVIDENCE/upstream-resolution.log"
+            tar -czf "$SPLIT_EVIDENCE/adapted-native-source-inputs.tar.gz" -C "$RUNNER_TEMP/hanlin-miniapp-upstreams/candidate-inputs" Packages
+            cp build/acceptance/miniapp-upstreams/resolution.json "$SPLIT_EVIDENCE/upstream-resolution.json"
+          fi
           git diff --binary > "$SPLIT_EVIDENCE/upstream-inputs.patch"
       - name: Generate and bind original Widget fixtures for paired system acceptance
         id: split-widget-fixtures
@@ -475,8 +493,21 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [ "$SDK_NATIVE_LOCKED_INPUTS" = "true" ]; then
+            python3 Scripts/CI/verify_sdk_native_locked_inputs.py \
+              --expected-head "$GITHUB_SHA" \
+              --before "$SPLIT_EVIDENCE/sdk-native-locked-before.json" \
+              --output "$SPLIT_EVIDENCE/sdk-native-locked-after.json"
+          fi
           python3 Scripts/SDK/native_artifacts.py export --root "$GITHUB_WORKSPACE" --output "$SPLIT_EVIDENCE/prepared-native"
           python3 Scripts/SDK/native_artifacts.py verify --catalog "$SPLIT_EVIDENCE/prepared-native/native-artifacts.json" --assets "$SPLIT_EVIDENCE/prepared-native"
+          if [ "$SDK_NATIVE_LOCKED_INPUTS" = "true" ]; then
+            python3 Scripts/CI/verify_sdk_native_locked_inputs.py \
+              --expected-head "$GITHUB_SHA" \
+              --before "$SPLIT_EVIDENCE/sdk-native-locked-before.json" \
+              --catalog "$SPLIT_EVIDENCE/prepared-native/native-artifacts.json" \
+              --output "$SPLIT_EVIDENCE/sdk-native-locked-catalog.json"
+          fi
           cp Scripts/MiniApps/upstream-resolution.json "$SPLIT_EVIDENCE/prepared-native/upstream-resolution.json"
           cp "$SPLIT_EVIDENCE/upstream-inputs.patch" "$SPLIT_EVIDENCE/prepared-native/upstream-inputs.patch"
       - name: Restore verified input timestamps for incremental compilation
