@@ -114,7 +114,14 @@ extension HanlinAppleTabularService {
         if let table = input.table { return try frame(table) }
         let bytes: Data
         if let external {
-            let snapshot = try HanlinAppleResourceAccess.snapshot(external, checkCancellation: { try Task.checkCancellation() })
+            let snapshot: HanlinAppleResourceSnapshot
+            do {
+                snapshot = try HanlinAppleResourceAccess.snapshot(external,
+                    maximumByteCount: HanlinTabularLimits.maximumInputBytes,
+                    checkCancellation: { try Task.checkCancellation() })
+            } catch HanlinAppleDeviceServiceError.invalidRequest("apple_resource_byte_limit_exceeded") {
+                throw HanlinTabularRequest.invalid("input_byte_limit")
+            }
             defer { snapshot.cleanup() }
             switch snapshot.input {
             case .data(let data): bytes = data

@@ -193,13 +193,13 @@ public actor HanlinAppleCloudService {
         }
     }
 
-    private struct StagedAssets {
+    struct StagedAssets {
         var urls: [String: URL] = [:]
         var snapshots: [HanlinAppleResourceSnapshot] = []
         func cleanup() { snapshots.forEach { $0.cleanup() } }
     }
 
-    private func stageAssets(_ mutations: [HanlinAppleCloudMutation], collection: HanlinAppleCloudCollection,
+    static func stageAssets(_ mutations: [HanlinAppleCloudMutation], collection: HanlinAppleCloudCollection,
                              authorized: [String: HanlinAppleResourceInput]) throws -> StagedAssets {
         var staged = StagedAssets()
         do {
@@ -208,7 +208,14 @@ public actor HanlinAppleCloudService {
                 if case .data(let data) = input, data.count > collection.maximumAssetBytes {
                     throw HanlinAppleCloudError.invalidRequest("cloud_asset_size")
                 }
-                let snapshot = try HanlinAppleResourceAccess.fileSnapshot(input, checkCancellation: { try Task.checkCancellation() })
+                let snapshot: HanlinAppleResourceSnapshot
+                do {
+                    snapshot = try HanlinAppleResourceAccess.fileSnapshot(input,
+                        maximumByteCount: collection.maximumAssetBytes,
+                        checkCancellation: { try Task.checkCancellation() })
+                } catch HanlinAppleDeviceServiceError.invalidRequest("apple_resource_byte_limit_exceeded") {
+                    throw HanlinAppleCloudError.invalidRequest("cloud_asset_size")
+                }
                 staged.snapshots.append(snapshot)
                 guard case .fileURL(let url) = snapshot.input,
                       let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize,
@@ -222,7 +229,7 @@ public actor HanlinAppleCloudService {
     private func modify(_ request: HanlinAppleCloudRequest, collection: HanlinAppleCloudCollection,
                         container: CKContainer, database: CKDatabase, stamp: HanlinAppleCloudAccountStamp,
                         authorizedAssets: [String: HanlinAppleResourceInput]) async throws -> HanlinAppleCloudResult {
-        let staged = try stageAssets(request.mutations, collection: collection, authorized: authorizedAssets)
+        let staged = try Self.stageAssets(request.mutations, collection: collection, authorized: authorizedAssets)
         defer { staged.cleanup() }
         let existingIDs = request.mutations.filter { $0.kind != .create }
             .map { HanlinAppleCloudRecordCodec.recordID($0.recordName, collection: collection) }

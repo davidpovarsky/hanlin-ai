@@ -278,6 +278,14 @@ extension HanlinSystemServicesBroker {
         #endif
     }
 
+    private nonisolated static var nfcHostIsInstalled: Bool {
+        #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(CoreNFC) && canImport(UIKit)
+        true
+        #else
+        false
+        #endif
+    }
+
     private nonisolated static func mediaOperation(_ operationID: String) -> HanlinMediaOperation? {
         guard operationID.hasPrefix("media."),
               let operation = HanlinMediaOperation(rawValue: String(operationID.dropFirst("media.".count))) else { return nil }
@@ -298,7 +306,7 @@ extension HanlinSystemServicesBroker {
                 context.appleOperationIDs?.contains($0.operationID) ?? true
             }.map { descriptor in
                 var entry = descriptor
-                let bound = Self.mediaOperation(entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "speechSynthesis", "dataDetection", "visionkit"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
+                let bound = Self.mediaOperation(entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "nfc", "speechSynthesis", "dataDetection", "visionkit"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") || entry.operationID.hasPrefix("health.") ||
@@ -306,13 +314,15 @@ extension HanlinSystemServicesBroker {
                 if bound {
                     let configured = entry.family != "cloudkit" || cloudService != nil || entry.operationID == "cloudkit.collections"
                     let allowed = context.allowsAppleAPI && configured &&
+                        (entry.family != "nfc" || entry.operationID == "nfc.capabilities" || Self.nfcHostIsInstalled) &&
                         (entry.family != "visionkit" || Self.visionKitHostIsInstalled) && (["system.information", "system.network_information", "system.haptics_capabilities", "system.play_haptic_pattern"].contains(entry.operationID)
                         || context.effectiveCapabilities.contains(where: {
                             HanlinHostCapabilityAuthority.canonicalCapabilityID($0) == HanlinHostCapabilityAuthority.canonicalCapabilityID(entry.family)
                         })
                         || context.effectiveCapabilities.contains("all"))
                     let nativeUIContinuation = (entry.family == "message_compose" && entry.operationID != "message_compose.capabilities") ||
-                        (entry.family == "visionkit" && entry.operationID != "visionkit.capabilities")
+                        (entry.family == "visionkit" && entry.operationID != "visionkit.capabilities") ||
+                        (entry.family == "nfc" && entry.operationID != "nfc.capabilities")
                     for consumer in ["agent", "expo", "nativescript"] {
                         entry.exposure[consumer] = allowed && (!nativeUIContinuation || consumer == "agent") ? "exposed" : "notExposed"
                     }
@@ -322,6 +332,7 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "notifications" { entry.toolIDs = ["apple_notifications"] }
                     if entry.family == "contacts" { entry.toolIDs = ["apple_contacts"] }
                     if entry.family == "message_compose" { entry.toolIDs = ["apple_message_compose"] }
+                    if entry.family == "nfc" { entry.toolIDs = ["apple_nfc"] }
                     if entry.family == "visionkit" { entry.toolIDs = ["apple_visionkit"] }
                     if entry.family == "maps" { entry.toolIDs = ["apple_maps"] }
                     if entry.family == "location" { entry.toolIDs = ["apple_location"] }
@@ -510,6 +521,18 @@ extension HanlinSystemServicesBroker {
                 parametersJSON: parametersJSON, inputCount: inputs.count)
             return try await executeSpeechSynthesisRequest(request, context: context, progress: progress)
         }
+        if inputFamily == "nfc" {
+            try requireCapability("nfc", in: context)
+            let request = try Self.nfcRequest(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            guard request.operation == .capabilities else {
+                throw HanlinHostServiceError.invalidCallerContext(
+                    "NFC scanning requires the original visible NativeApp continuation.")
+            }
+            let result = try await nfcCapabilities(context: context)
+            try requireNFCAuthority(operation: .capabilities, context: context)
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
+        }
         if inputFamily == "message_compose" {
             try requireCapability("message_compose", in: context)
             let request = try HanlinAppleMessageComposeHostRequest.decode(operationID: operationID,
@@ -540,6 +563,10 @@ extension HanlinSystemServicesBroker {
         if inputFamily == "pdf" {
             // Typed dispatch knows the family before generic parameter parsing.
             try HanlinApplePDFInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "natural_language" {
+            // The registered operation identifies the original policy before Data.
+            try HanlinAppleNaturalLanguageInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
         }
         if mediaOperation != nil || inputFamily == "media_intelligence" || inputFamily == "photos" {
             // Original typed resources determine the external-only wire branch.

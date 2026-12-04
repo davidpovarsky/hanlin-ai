@@ -11,7 +11,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, messageCompose, maps, location, weather, alarms, vision, visionKit, pdf, naturalLanguage, dataDetection, photos, speech, speechSynthesis, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, screenCapture, tabular, motion, health, catalog }
+    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, messageCompose, nfc, maps, location, weather, alarms, vision, visionKit, pdf, naturalLanguage, dataDetection, photos, speech, speechSynthesis, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, screenCapture, tabular, motion, health, catalog }
     let kind: Kind
 
     var name: String {
@@ -20,6 +20,7 @@ struct AppleNativeTool: NativeTool {
         case .notifications: "apple_notifications"
         case .contacts: "apple_contacts"
         case .messageCompose: "apple_message_compose"
+        case .nfc: "apple_nfc"
         case .maps: "apple_maps"
         case .location: "apple_location"
         case .weather: "apple_weather"
@@ -54,6 +55,7 @@ struct AppleNativeTool: NativeTool {
         case .notifications: "Apple notifications"
         case .contacts: "Apple contacts"
         case .messageCompose: "messageComposeNative.title"
+        case .nfc: "nfcNative.title"
         case .maps: "Apple Maps"
         case .location: "Location"
         case .weather: "Apple Weather"
@@ -89,6 +91,7 @@ struct AppleNativeTool: NativeTool {
         case .notifications: "bell.badge"
         case .contacts: "person.crop.rectangle.stack"
         case .messageCompose: "envelope"
+        case .nfc: "wave.3.right.circle"
         case .maps: "map"
         case .location: "location"
         case .weather: "cloud.sun"
@@ -123,6 +126,7 @@ struct AppleNativeTool: NativeTool {
         case .notifications: "notifications"
         case .contacts: "contacts"
         case .messageCompose: "message_compose"
+        case .nfc: "nfc"
         case .maps: "maps"
         case .location: "location"
         case .weather: "weather"
@@ -218,6 +222,8 @@ struct AppleNativeTool: NativeTool {
             Self.screenCaptureToolDescription
         case .messageCompose:
             Self.messageComposeToolDescription
+        case .nfc:
+            Self.nfcToolDescription
         case .visionKit:
             Self.visionKitToolDescription
         case .tabular:
@@ -332,6 +338,9 @@ struct AppleNativeTool: NativeTool {
         var visionSourceFile: NativeUIFileReference?
         var translationRequest: HanlinTranslationRequest?
         do {
+            if kind == .nfc, argumentsJSON.utf8.count > HanlinAppleNFCBudget.standard.maximumWireBytes + 4_096 {
+                throw HanlinHostServiceError.invalidRequest("The NFC request exceeds its original wire limit.")
+            }
             if kind == .messageCompose, argumentsJSON.utf8.count > HanlinAppleMessageComposeRequest.maximumWireBytes + 4_096 {
                 throw HanlinHostServiceError.invalidRequest("The composition request exceeds its original wire limit.")
             }
@@ -358,6 +367,10 @@ struct AppleNativeTool: NativeTool {
                 // Admit the known PDF envelope with the original trusted policy
                 // before the Tool allocates Data or parses caller JSON.
                 try HanlinApplePDFInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
+            }
+            if kind == .naturalLanguage {
+                // Bound the known family before allocating or parsing its envelope.
+                try HanlinAppleNaturalLanguageInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
             }
             if kind == .media || kind == .mediaIntelligence || kind == .shazam || kind == .photos {
                 // The fixed tool family is known before attachment keys are parsed.
@@ -404,6 +417,13 @@ struct AppleNativeTool: NativeTool {
                     if request.operation != .capabilities {
                         try Task.checkCancellation()
                         return try Self.visionKitSessionRequired(request)
+                    }
+                }
+                if kind == .nfc {
+                    let request = try Self.nfcRequest(operationID: operationID, parameters: parameters)
+                    if request.operation != .capabilities {
+                        try Task.checkCancellation()
+                        return try Self.nfcSessionRequired(request)
                     }
                 }
                 if kind == .messageCompose {
@@ -987,7 +1007,7 @@ struct AppleNativeTool: NativeTool {
         case .visionKit: Self.visionKitComposer
         case .speechSynthesis: Self.speechSynthesisComposer
         case .dataDetection: Self.dataDetectionComposer
-        case .system, .cloud, .catalog: nil
+        case .system, .cloud, .nfc, .catalog: nil
         }
     }
 
@@ -1275,6 +1295,7 @@ struct AppleNativeTool: NativeTool {
                               translationRequest: HanlinTranslationRequest? = nil) async throws -> [NativeUIBlock] {
         if kind == .vision && visionTracking { return try Self.visionTrackingResultBlocks(json: json) }
         if kind == .messageCompose { return try Self.messageComposeResultBlocks(json: json) }
+        if kind == .nfc { return try Self.nfcResultBlocks(json: json) }
         if kind == .visionKit { return try Self.visionKitResultBlocks(json: json) }
         if kind == .speechSynthesis { return try await speechSynthesisResultBlocks(json: json) }
         if kind == .dataDetection { return try await dataDetectionResultBlocks(json: json, context: context) }

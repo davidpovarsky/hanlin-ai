@@ -152,7 +152,14 @@ enum HanlinAppleCloudAssetExportNative {
     static func copy(_ asset: CKAsset, maximumBytes: Int, to outputURL: URL) throws -> Int {
         try Task.checkCancellation()
         guard let url = asset.fileURL else { throw HanlinAppleCloudError.invalidRequest("cloud_asset_unavailable") }
-        let input = try HanlinAppleResourceAccess.fileSnapshot(.fileURL(url), checkCancellation: { try Task.checkCancellation() })
+        let input: HanlinAppleResourceSnapshot
+        do {
+            input = try HanlinAppleResourceAccess.fileSnapshot(.fileURL(url),
+                maximumByteCount: maximumBytes,
+                checkCancellation: { try Task.checkCancellation() })
+        } catch HanlinAppleDeviceServiceError.invalidRequest("apple_resource_byte_limit_exceeded") {
+            throw HanlinAppleCloudError.invalidRequest("cloud_asset_size")
+        }
         defer { input.cleanup() }
         guard case .fileURL(let readable) = input.input,
               let size = try readable.resourceValues(forKeys: [.fileSizeKey]).fileSize,
