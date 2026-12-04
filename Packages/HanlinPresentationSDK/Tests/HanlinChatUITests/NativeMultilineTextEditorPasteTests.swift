@@ -362,7 +362,7 @@ struct NativeMultilineTextEditorPasteTests {
         text: String,
         onPasteImage: ((UIImage) -> Void)? = nil,
         onPasteFile: ((URL) -> Void)? = nil,
-        _ body: (MultilineInnerTextView, HanlinComposerDraft) async throws -> Void
+        _ body: @MainActor (MultilineInnerTextView, HanlinComposerDraft) async throws -> Void
     ) async throws {
         let pasteboard = UIPasteboard.general
         let originalItems = pasteboard.items
