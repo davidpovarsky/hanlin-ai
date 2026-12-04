@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "agent-1c5ba279574c4be1a51f23b600bd450e",
+  "reviewedCommit": "3cfd77a89571451f75fff9870f78ef55596095e4",
+  "decision": "SCOPED_SOURCE_FIXTURE_CLEAR_BEFORE_EXECUTION",
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetTimelineExactStorageTests.swift",
+      "sha256": "5ef57892a0ce2deec2e2a98e85ef973ae061edcb7371899e4c780388ee56ff1d"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+      "sha256": "f6f68170461ccb3eb28a3135ec2c24faebcc58dd5b285fd4728d28f24d67bde9"
+    }
+  ],
+  "findings": [
+    "Three original-pipeline cases cover byte-distinct canonically equal strings, nested JSON/array/null data, and unchanged-byte revision control.",
+    "Fixtures use actual storeArtifact/load/prepare and cold reopened original stores; there is no replacement renderer or storage behavior.",
+    "First rendered text must come from actual pre-write seeded state; second cold invocation must render the persisted replacement bytes.",
+    "Revision 7 to 8 only for a true byte change; unchanged-byte control retains 7. Prior committed nonce and untouched integer state are asserted across both preparations."
+  ],
+  "dependencyQualification": "Nested JSON fixture requires the existing original e06 JSON-Data adapter already integrated by root. The full 487-source native graph and exact overlays must be recorded by the executing owner.",
+  "ownership": "HanlinPreparedWidget.swift remains unchanged f6f681... and exclusively owned by parent/root; reviewer did not mutate source or tests.",
+  "executedByReviewer": [],
+  "notClaimed": [
+    "A product RED",
+    "A native test result",
+    "Full current Platform/App/WidgetKit/system/device acceptance"
+  ],
+  "reviewedAt": "2026-12-04T06:03:33.160861+00:00"
+}

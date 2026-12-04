@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "sourceBase": "2957b9a75483519b1e0324cfbfd0c707eb5dac39",
+  "changedProductPaths": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityOperationQueue.swift"
+  ],
+  "changedTestPaths": [
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinLiveActivityOperationQueueTests.swift"
+  ],
+  "nativePreparation": {
+    "script": "Scripts/SDK/native_artifacts.py",
+    "declaredCount": 16,
+    "inputs": [
+      "RuntimeDependencies.lock.json",
+      "Scripts/Expo/dependency-lock.json",
+      "Scripts/Expo/prepare-ios-dependencies.mjs",
+      "Scripts/Expo/build-original-expo-source.mjs",
+      "Scripts/Expo/build-original-widget-runtime.mjs",
+      "Scripts/Expo/package-lock.json",
+      "Scripts/Expo/babel.config.cjs",
+      "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+      "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+      "Scripts/NativeScript/dependency-lock.json",
+      "Scripts/NativeScript/package-lock.json",
+      "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+      "Scripts/NativeScript/build-metadata-tool.py",
+      "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+      "Scripts/Runtime/prepare-runtime-core.sh"
+    ],
+    "changedInputs": [],
+    "scope": "Exact 16 declared preparation paths; does not establish native binary applicability for the composed parent candidate."
+  },
+  "scriptWidgetDeclaration": {
+    "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+    "sha256": "b059e9ac0e65627969a8e915935ba5c22ac3d8ed5af010af686b0483e4e39994",
+    "declaredSourceCount": 41,
+    "queueOccurrences": [],
+    "scope": "Queue is absent from this exact 41-row declaration inventory. No generated API metadata rewritten."
+  },
+  "nodeSDK": {
+    "originalCollector": {
+      "at": "2026-12-04T05:55:45.749370+00:00",
+      "command": [
+        "/usr/local/bin/node",
+        "--jitless",
+        "--input-type=module",
+        "-e",
+        "import {collectSDKSourceInputs} from './Scripts/MiniApps/stage-sdk.mjs'; const prefix='Packages/HanlinPlatform/Sources/HanlinScriptExtensions'; const files=await collectSDKSourceInputs(prefix,prefix); console.log(JSON.stringify({count:files.length,queue:files.filter(x=>x.path.endsWith('/HanlinLiveActivityOperationQueue.swift'))}));"
+      ],
+      "version": "v24.22.0",
+      "returncode": 0,
+      "stdout": "{\"count\":88,\"queue\":[{\"path\":\"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityOperationQueue.swift\",\"sha256\":\"2b56a381e2af53e401d16389ec51282ee779a39732f0b300f4a760d40195e5f0\"}]}\n",
+      "stderr": "",
+      "collectorSHA256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+      "importSHA256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120",
+      "scope": "Only original exported source inventory collector for the one declared Extensions input root; no SDK staging, compiler, producer, native artifact or full Node archive validation."
+    },
+    "queueIncluded": true,
+    "scope": "Original exported collector for the declared Extensions root emitted 88 files and exact candidate queue hash. The leaf changes Node/SDK sourceInputs; full source fingerprint, original archive 401-row equality and rebuilt Host acceptance NOT_RUN. No new producer requested solely by this receipt."
+  }
+}

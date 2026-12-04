@@ -1,0 +1,128 @@
+{
+  "sha256": "2d4219bbb4db1eb265ca274c008754f3a560185fbf65575f19e6fd71adfcc9c4",
+  "bytes": 70715,
+  "gzipSHA256": "0c2fa218c54ddef1bff15e61824ab1b8ad5ce1d2f8f82dfd8d39a9e3247535a1",
+  "gzipBytes": 15888,
+  "excludedOriginalReceipts": [
+    {
+      "bytes": 656465,
+      "omittedFields": [
+        "processes"
+      ],
+      "path": "evidence/baseline/ENVIRONMENT.json",
+      "reason": "Unrelated host process command lines remain in original local receipt; no modification of original test output or source input receipts.",
+      "sha256": "b6b037988086e3c64af68cc203afc1de4535cd16c78d591c964f3baf35d79011"
+    },
+    {
+      "bytes": 656428,
+      "omittedFields": [
+        "processes"
+      ],
+      "path": "evidence/candidate/ENVIRONMENT.json",
+      "reason": "Unrelated host process command lines remain in original local receipt; no modification of original test output or source input receipts.",
+      "sha256": "639b35621c9f0a15ad692a72ad504a3a0ce13e3eef152cce4131e0821d96368c"
+    }
+  ],
+  "members": [
+    {
+      "bytes": 3616,
+      "path": "run-queue.py",
+      "sha256": "6886cffaf3ccbae308a0f96ae9fbc3bdff499d3c0fc6030ee585d1ac7cf93d09"
+    },
+    {
+      "bytes": 421,
+      "path": "Package.swift",
+      "sha256": "0c6f5fd54f7e7b9fbf0dcd36aebf5c055442ed7ea686ebdb86dc6ab7b7ba2d4e"
+    },
+    {
+      "bytes": 2088,
+      "path": "evidence/PREPARATION.json",
+      "sha256": "bc25f44ae980305bc4975b92ce1804328048c7a7e70d7f4eb7881bd929bedc73"
+    },
+    {
+      "bytes": 532,
+      "path": "evidence/STORAGE-PLAN.json",
+      "sha256": "f50b0af14d5768586fbad447800aa73e03fe91031062996eef3cb70bcb85d89f"
+    },
+    {
+      "bytes": 831,
+      "path": "evidence/baseline/COMMAND.json",
+      "sha256": "b701c06a33f3137fd47b688d3618efc20eafdbc4a99edbe6f2731a13265f0ef3"
+    },
+    {
+      "bytes": 1831,
+      "path": "evidence/baseline/ENVIRONMENT-SCOPE.json",
+      "sha256": "4035943e61130ae21f8c5a7937eda50857b3dce85148600a5689e9ba8ff0a175"
+    },
+    {
+      "bytes": 535,
+      "path": "evidence/baseline/INPUTS.json",
+      "sha256": "9fadd1eb20a07ee165adcb465df071d9f241abc909a49a295828fda6f2226c6d"
+    },
+    {
+      "bytes": 1997,
+      "path": "evidence/baseline/RESULT.json",
+      "sha256": "fc77b91f3138259d95ba771c03d42a9738dfd5ad1530394e81e9aa1211ebd5f0"
+    },
+    {
+      "bytes": 421,
+      "path": "evidence/baseline/inputs/Package.swift",
+      "sha256": "0c6f5fd54f7e7b9fbf0dcd36aebf5c055442ed7ea686ebdb86dc6ab7b7ba2d4e"
+    },
+    {
+      "bytes": 1341,
+      "path": "evidence/baseline/inputs/Sources/HanlinLiveActivityOperationQueue.swift",
+      "sha256": "a60d498fa2674563f99d87d5fb60a75c13732723d997e1c672edb0a9b96b342a"
+    },
+    {
+      "bytes": 11122,
+      "path": "evidence/baseline/inputs/Tests/HanlinLiveActivityOperationQueueTests.swift",
+      "sha256": "2b226db3c22bf4648d16bf6526674a81e112209382ae23b4c64413f1b956ddeb"
+    },
+    {
+      "bytes": 2749,
+      "path": "evidence/baseline/swift-test.log",
+      "sha256": "27efa6fae1d52a094e7677e666f1a72d366d40de0166686faa56c858de92c4e7"
+    },
+    {
+      "bytes": 739,
+      "path": "evidence/candidate/COMMAND.json",
+      "sha256": "b900d6d22d6786ff534fb5cfd7fa4675a61ccc51aa044b9f8f80b9ad671744d1"
+    },
+    {
+      "bytes": 1832,
+      "path": "evidence/candidate/ENVIRONMENT-SCOPE.json",
+      "sha256": "dc1bf1628d847cb99cc6a1abea1328811d488b2bdda5c3e21d52e033d290edf6"
+    },
+    {
+      "bytes": 535,
+      "path": "evidence/candidate/INPUTS.json",
+      "sha256": "cba1f1d6dee7adb29cd58929757276b9bd241df9ab07ef9eb3145e64493a6c48"
+    },
+    {
+      "bytes": 1905,
+      "path": "evidence/candidate/RESULT.json",
+      "sha256": "9ccc8508b78fe628ffba009756296ac1ab16685af6d7a5c21891c0a4a7911e0b"
+    },
+    {
+      "bytes": 421,
+      "path": "evidence/candidate/inputs/Package.swift",
+      "sha256": "0c6f5fd54f7e7b9fbf0dcd36aebf5c055442ed7ea686ebdb86dc6ab7b7ba2d4e"
+    },
+    {
+      "bytes": 3570,
+      "path": "evidence/candidate/inputs/Sources/HanlinLiveActivityOperationQueue.swift",
+      "sha256": "2b56a381e2af53e401d16389ec51282ee779a39732f0b300f4a760d40195e5f0"
+    },
+    {
+      "bytes": 11122,
+      "path": "evidence/candidate/inputs/Tests/HanlinLiveActivityOperationQueueTests.swift",
+      "sha256": "2b226db3c22bf4648d16bf6526674a81e112209382ae23b4c64413f1b956ddeb"
+    },
+    {
+      "bytes": 2383,
+      "path": "evidence/candidate/swift-test.log",
+      "sha256": "94aa3f354409db0c41176df4861ea91ced9cf920f1448f02ba3f9e3667a049c4"
+    }
+  ]
+}

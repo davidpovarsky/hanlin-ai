@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "task": "1220918048685221",
+  "conversationID": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+  "agentID": "agent-1c5ba279574c4be1a51f23b600bd450e",
+  "sourceBase": "2957b9a75483519b1e0324cfbfd0c707eb5dac39",
+  "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityOperationQueue.swift",
+  "sourceSHA256": {
+    "baseline": "a60d498fa2674563f99d87d5fb60a75c13732723d997e1c672edb0a9b96b342a",
+    "candidate": "2b56a381e2af53e401d16389ec51282ee779a39732f0b300f4a760d40195e5f0"
+  },
+  "testPath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinLiveActivityOperationQueueTests.swift",
+  "testSHA256": "2b226db3c22bf4648d16bf6526674a81e112209382ae23b4c64413f1b956ddeb",
+  "historicalTestSHA256": "ef98466a38c9ac8798caa755309b8cfd1027dec2ee8a991ab3399d87f3923dce",
+  "newCases": [
+    "queuedCancellationReturnsBeforePrecedingMutationIsReleased",
+    "cancellationAfterMutationStartsPreservesItsActualResultAndSerialization"
+  ],
+  "baseline": {
+    "job": "job_0a2bb8f7aabd",
+    "result": "1 FAIL / 1 PASS",
+    "actualCommandReturnCode": 1,
+    "startedAt": "2026-12-04T05:50:41.984962+00:00",
+    "endedAt": "2026-12-04T05:50:55.825485+00:00",
+    "maxChildRSSBytes": 344293376,
+    "selection": "Two new cases only",
+    "inputsBefore": {
+      "Package.swift": {
+        "sha256": "0c6f5fd54f7e7b9fbf0dcd36aebf5c055442ed7ea686ebdb86dc6ab7b7ba2d4e",
+        "bytes": 421
+      },
+      "Sources/HanlinLiveActivityOperationQueue.swift": {
+        "sha256": "a60d498fa2674563f99d87d5fb60a75c13732723d997e1c672edb0a9b96b342a",
+        "bytes": 1341
+      },
+      "Tests/HanlinLiveActivityOperationQueueTests.swift": {
+        "sha256": "2b226db3c22bf4648d16bf6526674a81e112209382ae23b4c64413f1b956ddeb",
+        "bytes": 11122
+      }
+    },
+    "inputsAfter": {
+      "Package.swift": {
+        "sha256": "0c6f5fd54f7e7b9fbf0dcd36aebf5c055442ed7ea686ebdb86dc6ab7b7ba2d4e",
+        "bytes": 421
+      },
+      "Sources/HanlinLiveActivityOperationQueue.swift": {
+        "sha256": "a60d498fa2674563f99d87d5fb60a75c13732723d997e1c672edb0a9b96b342a",
+        "bytes": 1341
+      },
+      "Tests/HanlinLiveActivityOperationQueueTests.swift": {
+        "sha256": "2b226db3c22bf4648d16bf6526674a81e112209382ae23b4c64413f1b956ddeb",
+        "bytes": 11122
+      }
+    }
+  },
+  "candidate": {
+    "job": "job_44ce9638f3ab",
+    "result": "5 PASS / 0 FAIL",
+    "actualCommandReturnCode": 0,
+    "startedAt": "2026-12-04T05:51:45.473989+00:00",
+    "endedAt": "2026-12-04T05:51:49.196966+00:00",
+    "maxChildRSSBytes": 244219904,
+    "selection": "Three original affected cases plus same two new cases",
+    "inputsBefore": {
+      "Package.swift": {
+        "sha256": "0c6f5fd54f7e7b9fbf0dcd36aebf5c055442ed7ea686ebdb86dc6ab7b7ba2d4e",
+        "bytes": 421
+      },
+      "Sources/HanlinLiveActivityOperationQueue.swift": {
+        "sha256": "2b56a381e2af53e401d16389ec51282ee779a39732f0b300f4a760d40195e5f0",
+        "bytes": 3570
+      },
+      "Tests/HanlinLiveActivityOperationQueueTests.swift": {
+        "sha256": "2b226db3c22bf4648d16bf6526674a81e112209382ae23b4c64413f1b956ddeb",
+        "bytes": 11122
+      }
+    },
+    "inputsAfter": {
+      "Package.swift": {
+        "sha256": "0c6f5fd54f7e7b9fbf0dcd36aebf5c055442ed7ea686ebdb86dc6ab7b7ba2d4e",
+        "bytes": 421
+      },
+      "Sources/HanlinLiveActivityOperationQueue.swift": {
+        "sha256": "2b56a381e2af53e401d16389ec51282ee779a39732f0b300f4a760d40195e5f0",
+        "bytes": 3570
+      },
+      "Tests/HanlinLiveActivityOperationQueueTests.swift": {
+        "sha256": "2b226db3c22bf4648d16bf6526674a81e112209382ae23b4c64413f1b956ddeb",
+        "bytes": 11122
+      }
+    }
+  },
+  "originalTestPreservation": "Original three test bodies and original helper bodies are byte-preserved; checked against Git base during seal.",
+  "admissionObservation": "Test-only actor-isolated Mirror observes the matching key tail UUID changing from the held predecessor before cancel. Missing metadata or non-admission throws a fixture failure. No production observation API.",
+  "semantics": [
+    "A waiting caller cancels promptly after actual queue admission while predecessor is still held.",
+    "The canceled waiter does not execute its mutation or cancel the predecessor.",
+    "The original serialization tail remains until actual predecessor/operation completion; successors cannot bypass it.",
+    "An already-started operation retains its actual success/error result after cancellation; no fabricated terminal cancellation after possible committed effects.",
+    "Different activities/installations remain independent."
+  ],
+  "scope": "Complete original independent Foundation queue/helper and exact complete original test file, compiled and executed under a private dependency-free selection driver named HanlinScriptExtensions. No replacement behaviors or stub dependencies.",
+  "notEstablished": [
+    "Full HanlinPlatform/HanlinScriptExtensions module acceptance",
+    "ActivityKit or OS system delivery",
+    "Lock Screen/Dynamic Island rendering",
+    "App UI / simulator / physical device / APNs",
+    "New SDK/native/Host artifact producer or release"
+  ],
+  "toolchain": {
+    "host": "Mac1 / host_4b47bdb65d00e49d",
+    "uid": 501,
+    "swift": "Apple Swift 6.4 (swiftlang-6.4.0.34.1)",
+    "xcode": "27.0 / 27A266a",
+    "macOS": "27.0 / 26A428",
+    "jobs": 1
+  },
+  "raw": {
+    "file": "RAW.json.gz.base64",
+    "sha256": "2d4219bbb4db1eb265ca274c008754f3a560185fbf65575f19e6fd71adfcc9c4",
+    "bytes": 70715,
+    "gzipSHA256": "0c2fa218c54ddef1bff15e61824ab1b8ad5ce1d2f8f82dfd8d39a9e3247535a1",
+    "gzipBytes": 15888,
+    "members": 20,
+    "encoding": "base64(gzip(JSON map of exact member bytes)), deterministic gzip mtime=0",
+    "environmentQualification": "All test logs, commands, input and result receipts remain exact. Environment projections omit unrelated whole-host process command lines. Original full environment receipts remain on Mac1; their hashes and omitted field are recorded in each ENVIRONMENT-SCOPE.json."
+  },
+  "ownership": {
+    "claimStory": "1221156421635385",
+    "queueStory": "1221156689779179",
+    "scope": "Only original queue/helper, original tests and proof. Original QL processes preserved. Mac2 prepared queue graph never dispatched; graph explicitly yielded to root for separate Widget work."
+  },
+  "sealedAt": "2026-12-04T05:57:49.620724+00:00",
+  "originalThreeTestsPrefixByteEqual": true,
+  "originalHelpersByteEqual": true,
+  "successorSchedulingQualification": "The canceled waiter admission is explicitly observed. The later successor negative-overlap check grants a 100 ms scheduling opportunity and checks final trace counts, but does not independently observe successor admission before that negative check. It is observed bounded component coverage, not a deterministic scheduler or ActivityKit guarantee."
+}
