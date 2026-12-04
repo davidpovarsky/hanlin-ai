@@ -2210,6 +2210,40 @@
           }
         }
       }
+    },
+    "team.artifacts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artifacts"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוצרים"
+          }
+        }
+      }
+    },
+    "team.workspaceUnavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No workspace is available for the recorded runs."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין סביבת עבודה זמינה להרצות המתועדות."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -1397,7 +1397,12 @@ struct EditModelSheetView: View {
                 if let profile = editedAgentProfile {
                     Section {
                         NavigationLink {
-                            HanlinAgentConfigurationView(profile: agentProfileBinding(profile), existingModel: model)
+                            HanlinAgentConfigurationView(profile: agentProfileBinding(profile), existingModel: model,
+                                historyActions: .init(prepare: prepareAgentVersionChange,
+                                    didSave: didSaveAgentVersion, persistDraft: {
+                                        do { try persistAgentDraftChanges() }
+                                        catch { showAgentDraftError(error); throw error }
+                                    }))
                         } label: {
                             Label(HanlinAgentEditorText.string("Agent configuration"), systemImage: "slider.horizontal.3")
                         }
@@ -1593,6 +1598,32 @@ struct EditModelSheetView: View {
         // Original protected inputs may replace literals with durable references.
         // Keep the form aligned with the exact draft that Save will consume.
         agentProfileBinding(profile).wrappedValue = saved.profile
+        lastPersistedAgentProfile = currentAgentDraft
+    }
+
+    private func prepareAgentVersionChange(_ selection: HanlinAgentEditorHistorySelection) throws -> HanlinAgentProfileHistory {
+        guard agentDraftLoaded, !agentEditorClosed, let profile = currentAgentDraft,
+              let application = HanlinApplicationContextRegistry.context(for: modelContext.container),
+              application.modelContainer.mainContext === modelContext else { throw HanlinHostError.staleContext }
+        let history = try HanlinAgentEditorPersistence.prepareVersionChange(
+            profile: profile, lastPersistedProfile: lastPersistedAgentProfile,
+            row: model, selection: selection, editorHistoryRevision: agentDraftHistoryRevision,
+            editorDraftRevision: agentDraftRevision, context: modelContext)
+        // Staging is already durable even if the following version action fails.
+        // Preserve these new tokens and the original protected draft values.
+        agentDraftHistoryRevision = history.revision
+        agentDraftRevision = history.draft?.revision
+        if let draft = history.draft { agentProfileBinding(profile).wrappedValue = draft.profile }
+        lastPersistedAgentProfile = currentAgentDraft
+        return history
+    }
+
+    private func didSaveAgentVersion(_ current: HanlinAgentProfile, _ history: HanlinAgentProfileHistory) {
+        agentDraftHistoryRevision = history.revision
+        agentDraftRevision = history.draft?.revision
+        // A retained draft keeps its original base revision after Restore. Only
+        // an editor without a draft follows the newly restored live profile.
+        agentProfileBinding(current).wrappedValue = history.draft?.profile ?? current
         lastPersistedAgentProfile = currentAgentDraft
     }
 
