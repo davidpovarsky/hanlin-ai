@@ -74,11 +74,12 @@ struct HanlinAgentCreationReviewView: View {
         }
     }
 
-    private func jsonLink<Value: Encodable>(_ key: String, value: Value,
+    private func jsonLink<Value: Encodable & Hashable>(_ key: String, value: Value,
         projection: HanlinAgentCreationReviewProjection) -> some View {
         NavigationLink(label(key)) {
-            HanlinAgentCreationReviewJSONView(title: label(key),
-                content: Result { try projection.json(value) })
+            HanlinAgentCreationReviewJSONView(title: label(key), review: projection.review, value: value) {
+                try projection.json(value)
+            }
         }
     }
 
@@ -87,8 +88,9 @@ struct HanlinAgentCreationReviewView: View {
     private func jsonLink(_ key: String, value: HanlinJSONValue,
         projection: HanlinAgentCreationReviewProjection) -> some View {
         NavigationLink(label(key)) {
-            HanlinAgentCreationReviewJSONView(title: label(key),
-                content: Result { try projection.json(value) })
+            HanlinAgentCreationReviewJSONView(title: label(key), review: projection.review, value: value) {
+                try projection.json(value)
+            }
         }
     }
 
@@ -274,8 +276,9 @@ struct HanlinAgentCreationReviewView: View {
             if projection.profile.triggers.isEmpty { Text(label("No triggers configured.")).foregroundStyle(.secondary) }
             ForEach(Array(projection.profile.triggers.enumerated()), id: \.offset) { index, trigger in
                 NavigationLink(label("Trigger") + " " + (index + 1).formatted()) {
-                    HanlinAgentCreationReviewJSONView(title: label("Trigger definition"),
-                        content: Result { try projection.json(trigger) })
+                    HanlinAgentCreationReviewJSONView(title: label("Trigger definition"), review: projection.review, value: trigger) {
+                        try projection.json(trigger)
+                    }
                 }
             }
         } header: { Text(label("Automation triggers")) }
@@ -375,24 +378,66 @@ struct HanlinAgentCreationReviewView: View {
 }
 
 @MainActor
-private struct HanlinAgentCreationReviewJSONView: View {
+private struct HanlinAgentCreationReviewJSONView<Value: Hashable>: View {
+    private struct Identity: Hashable {
+        let proposal: HanlinAgentCreationProposal
+        let report: HanlinAgentAuthoringReport
+        let source: HanlinAgentAuthoringSource
+        let value: Value
+    }
+
+    private struct Loaded {
+        let identity: Identity
+        let content: Result<String, Error>
+    }
+
     let title: String
-    let content: Result<String, Error>
+    let review: HanlinGeneratedAgentDraftReview
+    let value: Value
+    private let load: @MainActor () throws -> String
+    @State private var loaded: Loaded?
+
+    init(title: String, review: HanlinGeneratedAgentDraftReview, value: Value,
+         load: @escaping @MainActor () throws -> String) {
+        self.title = title
+        self.review = review
+        self.value = value
+        self.load = load
+    }
+
+    private var identity: Identity {
+        .init(proposal: review.proposal, report: review.report, source: review.source, value: value)
+    }
 
     var body: some View {
         Form {
-            switch content {
-            case .success(let value):
-                Text(verbatim: value)
-                    .font(.body.monospaced())
-                    .textSelection(.enabled)
-                    .environment(\.layoutDirection, .leftToRight)
-            case .failure:
-                Text(HanlinAgentCreationReviewText.string("These details could not be displayed. The original proposal has not changed."))
+            if let loaded, loaded.identity == identity {
+                switch loaded.content {
+                case .success(let value):
+                    Text(verbatim: value)
+                        .font(.body.monospaced())
+                        .textSelection(.enabled)
+                        .environment(\.layoutDirection, .leftToRight)
+                case .failure:
+                    Text(HanlinAgentCreationReviewText.string("These details could not be displayed. The original proposal has not changed."))
+                }
+            } else {
+                ProgressView(HanlinAgentCreationReviewText.string("Preparing details"))
             }
         }
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
+        // Creating a NavigationLink destination does not serialize its payload.
+        // The original review and value key the task; a replaced review cannot
+        // show a cached string or accept a result from the previous task.
+        .task(id: identity) {
+            let requested = identity
+            await Task.yield()
+            guard !Task.isCancelled else { return }
+            let content = Result { try load() }
+            guard !Task.isCancelled else { return }
+            loaded = .init(identity: requested, content: content)
+        }
     }
 }
 
