@@ -197,6 +197,7 @@ def synchronize_required_prepared_archive(archive: Path, source: Path) -> str:
         if (hashlib.sha256(temporary.read_bytes()).hexdigest() != expected_digest
                 or metadata_path.read_bytes() != metadata_bytes):
             raise RuntimeError("Prepared Host proof changed during copy; refusing to replace the target")
+        shutil.copymode(prepared, temporary)
         os.replace(temporary, archive)
     finally:
         temporary.unlink(missing_ok=True)

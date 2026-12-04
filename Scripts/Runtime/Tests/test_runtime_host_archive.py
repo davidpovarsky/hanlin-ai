@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -268,6 +269,18 @@ class RequiredPreparedHostSyncTests(unittest.TestCase):
         self.assertEqual(self.archive.read_bytes(), retained[0])
         self.assertEqual((self.prepared.read_bytes(), self.metadata.read_bytes()), retained)
         self.assertEqual(archive_module.validate_archive(self.archive, self.source, check_sources=True), [])
+
+    def test_required_sync_preserves_the_prepared_archive_mode(self):
+        self.proof()
+        self.write_archive(self.archive, old_dependencies=True)
+        self.prepared.chmod(0o644)
+        self.archive.chmod(0o644)
+        retained = self.prepared.read_bytes(), self.metadata.read_bytes()
+        self.assertEqual(self.sync(), 0)
+        self.assertEqual(stat.S_IMODE(self.archive.stat().st_mode), 0o644)
+        self.assertEqual(stat.S_IMODE(self.prepared.stat().st_mode), 0o644)
+        self.assertEqual(self.archive.read_bytes(), retained[0])
+        self.assertEqual((self.prepared.read_bytes(), self.metadata.read_bytes()), retained)
 
     def test_missing_metadata_refuses_before_copy_or_builder(self):
         self.proof()
