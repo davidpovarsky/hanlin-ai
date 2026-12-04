@@ -673,20 +673,30 @@ final class HanlinAppAgentSessionOwner {
             releasePreparedRun(prepared, request: request)
             throw HanlinHostError.unsupportedProviderCapability
         }
-        let descriptor = await engine.providerDescriptor
-        let native: HanlinNativeStructuredResponse?
-        if presentation != nil, HanlinNativeStructuredResponse.supports(descriptor) {
-            native = .init(messageID: reference.messageID, validateCompleteParts: { [weak self] parts in
-                guard let self, let presentation = self.presentation,
-                      self.session?.identity == session.identity else { throw HanlinHostError.staleContext }
-                try presentation.validateCompleteParts(parts)
-            })
-        } else { native = nil }
-        var effectiveSystemPrompt = systemPrompt
-        if let instructions = presentation?.modelInstructions, !instructions.isEmpty {
-            effectiveSystemPrompt = [systemPrompt, instructions].compactMap { $0 }.joined(separator: "\n\n")
-        }
+        let originalPresentation = presentation
         do {
+            try requirePreparedRun(prepared, request: request, modelContext: modelContext, dataAccess: dataAccess)
+            try originalPresentation?.preparePresentation(session: session.identity,
+                reference: reference, profile: selectedProfile)
+            let descriptor = await engine.providerDescriptor
+            try requirePreparedRun(prepared, request: request, modelContext: modelContext, dataAccess: dataAccess)
+            guard presentation === originalPresentation else { throw HanlinHostError.staleContext }
+            let native: HanlinNativeStructuredResponse?
+            if originalPresentation != nil, HanlinNativeStructuredResponse.supports(descriptor) {
+                native = .init(messageID: reference.messageID,
+                    validateCompleteParts: { [weak self, weak originalPresentation] parts in
+                        guard let self, let originalPresentation,
+                              self.presentation === originalPresentation,
+                              self.session?.identity == session.identity,
+                              self.activeReference == reference,
+                              self.activeUIRunID == reference.uiRunID else { throw HanlinHostError.staleContext }
+                        try originalPresentation.validateCompleteParts(parts)
+                    })
+            } else { native = nil }
+            var effectiveSystemPrompt = systemPrompt
+            if let instructions = originalPresentation?.modelInstructions, !instructions.isEmpty {
+                effectiveSystemPrompt = [systemPrompt, instructions].compactMap { $0 }.joined(separator: "\n\n")
+            }
             try requirePreparedRun(prepared, request: request, modelContext: modelContext, dataAccess: dataAccess)
             if let interaction = request.interaction {
                 guard bindings.contains(where: { $0.session == interaction.origin.session && $0.canonicalRunID == interaction.origin.runID
@@ -701,6 +711,7 @@ final class HanlinAppAgentSessionOwner {
                 structuredResponse: native, presentationReference: referenceData, transport: transport,
                 agentProfile: selectedProfile, fallbackResolver: fallbackResolver)
         } catch {
+            originalPresentation?.discardPreparedPresentation(session: session.identity, reference: reference)
             releasePreparedRun(prepared, request: request)
             throw error
         }
@@ -1291,13 +1302,24 @@ final class HanlinAppAgentSessionOwner {
         guard request.interaction == nil else { throw HanlinHostError.invalidArguments }
         let prepared = try await prepareRun(request: request, modelContext: modelContext,
             configuration: nil, engineFactory: nil, toolAdapter: toolAdapter, dataAccess: dataAccess)
-        defer { releasePreparedRun(prepared, request: request) }
+        let originalPresentation = presentation
+        defer {
+            if let reference = prepared.reference {
+                originalPresentation?.discardPreparedPresentation(session: prepared.session.identity, reference: reference)
+            }
+            releasePreparedRun(prepared, request: request)
+        }
         try requirePreparedRun(prepared, request: request, modelContext: modelContext, dataAccess: dataAccess)
+        if let reference = prepared.reference {
+            try originalPresentation?.preparePresentation(session: prepared.session.identity,
+                reference: reference, profile: profile)
+        }
+        guard presentation === originalPresentation else { throw HanlinHostError.staleContext }
         let result = try await prepared.session.executeHostOperation(logicalToolID: logicalToolID,
             arguments: arguments, invocationID: invocationID, profile: profile,
             presentationReference: prepared.presentationReference,
-            onStarted: { [weak self] event in
-                guard let self else { throw HanlinHostError.staleContext }
+            onStarted: { [weak self, weak originalPresentation] event in
+                guard let self, self.presentation === originalPresentation else { throw HanlinHostError.staleContext }
                 try self.receive(event, uiRunID: request.uiRunID)
             })
         try producerStreamDrained(uiRunID: request.uiRunID)
@@ -1325,6 +1347,9 @@ final class HanlinAppAgentSessionOwner {
 
     private func releasePreparedRun(_ prepared: PreparedRun, request: RequestScope) {
         guard activeUIRunID == request.uiRunID, session === prepared.session else { return }
+        if let reference = prepared.reference, activeReference == reference {
+            presentation?.discardPreparedPresentation(session: prepared.session.identity, reference: reference)
+        }
         finishAttachmentRequest(uiRunID: request.uiRunID)
         activeUIRunID = nil; activeCanonicalRunID = nil; activeReference = nil; activeUserOperation = nil
         childSessions = childSessions.filter { $0.value.isRunning }
@@ -1457,8 +1482,18 @@ final class HanlinAppAgentSessionOwner {
             let priorCompletion = originalSession.onRunCompletion
             originalSession.onRunCompletion = { [weak self] value in
                 priorCompletion?(value)
-                if self?.session?.identity == value.session,
-                   self?.activeCanonicalRunID == value.runID { self?.completion = value }
+                if let self, self.session?.identity == value.session,
+                   self.activeCanonicalRunID == value.runID {
+                    self.completion = value
+                    switch value.outcome {
+                    case .completed: break // Buffered events still own this preparation until drain.
+                    case .cancelled, .failed:
+                        if let reference = self.activeReference,
+                           self.activeUIRunID == reference.uiRunID {
+                            self.presentation?.discardPreparedPresentation(session: value.session, reference: reference)
+                        }
+                    }
+                }
                 self?.presentation?.completed(value)
                 services.onRunCompletion?(value)
             }
@@ -1824,7 +1859,11 @@ final class HanlinAppAgentSessionOwner {
         guard activeUIRunID == uiRunID, let completion, completion.session == session?.identity,
               activeCanonicalRunID == completion.runID else { throw HanlinHostError.staleContext }
         guard case .completed = completion.outcome else { throw HanlinHostError.cancelled }
-        if activeReference != nil { presentation?.producerStreamDrained(runID: completion.runID) }
+        if let reference = activeReference {
+            presentation?.producerStreamDrained(runID: completion.runID)
+            // Completion can precede every UI event, so no presentation row need exist.
+            presentation?.discardPreparedPresentation(session: completion.session, reference: reference)
+        }
         finishAttachmentRequest(uiRunID: uiRunID)
         // Completed child sessions are durable in the original row; release only idle owners.
         childSessions = childSessions.filter { $0.value.isRunning }
