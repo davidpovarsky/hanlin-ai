@@ -118,6 +118,8 @@ public struct HanlinAppleSpeechSynthesisService: Sendable {
         // this observer after the original exclusive commit has succeeded.
         await progress?(.init(stage: "completed", frameCount: receipt.frameCount,
             pcmByteCount: receipt.pcmByteCount, audioSeconds: receipt.durationSeconds))
+        // Inline delivery has no persistent file effect to preserve after cancellation.
+        if request.effectiveOutputMode == .inline { try Task.checkCancellation() }
         return result
         #else
         throw HanlinAppleSpeechSynthesisError.frameworkUnavailable
