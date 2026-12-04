@@ -215,6 +215,187 @@ struct HanlinAgentEditorTests {
         #expect(try saved.agentProfileSnapshot()?.runtime.fallbackModel == canonical)
     }
 
+    @Test func versionMetadataChangeStagesDirtyDraftAndPreservesItsNoteAndSource() throws {
+        let container = try database(), context = container.mainContext
+        let base = base(), original = profile(base)
+        context.insert(base); try context.save()
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: original, base: base, position: 1, context: context)
+        context.insert(row); try context.save()
+        let source = HanlinAgentAuthoringSource(conversationID: UUID(), responseRowID: UUID(),
+            uiRunID: UUID(), canonicalRunID: UUID(), model: original.model)
+        var savedDraft = original; savedDraft.summary = "Previously saved draft"
+        try row.updateAgentVersionHistory(expectedRevision: row.agentVersionHistory().revision) { history, current in
+            history.draft = .init(baseProfileRevision: current.revision, profile: savedDraft, source: source)
+            try history.setState(.published, for: current.revision, current: current, note: "Keep the review note")
+        }
+        try context.save()
+        let before = try row.agentVersionHistory()
+        let reviewed = HanlinAgentEditorHistorySelection(current: original, history: before)
+        var dirty = savedDraft; dirty.instructions = "Unsaved form input"
+        let staged = try HanlinAgentEditorPersistence.prepareVersionChange(
+            profile: dirty, lastPersistedProfile: savedDraft, row: row, selection: reviewed,
+            editorHistoryRevision: before.revision, editorDraftRevision: before.draft?.revision, context: context)
+        #expect(try row.agentProfileSnapshot() == original)
+        #expect(staged.draft?.id == before.draft?.id && staged.draft?.source == source)
+        #expect(staged.draft?.revision == 2 && staged.draft?.baseProfileRevision == original.revision)
+        // The production UI invokes the SDK facade. This partial-schema fixture
+        // exercises the same original row mutation without installing a process runtime.
+        try row.updateAgentVersionHistory(expectedRevision: staged.revision) { history, current in
+            try history.setState(.archived, for: current.revision, current: current,
+                note: staged.metadata(for: current.revision)?.note ?? "")
+        }
+        try context.save()
+        let reopened = try #require(ModelContext(container).fetch(FetchDescriptor<AllModels>()).first { $0.id == row.id })
+        let updated = try reopened.agentVersionHistory()
+        #expect(try reopened.agentProfileSnapshot() == original)
+        #expect(updated.draft == staged.draft && updated.metadata(for: 1)?.note == "Keep the review note")
+        #expect(updated.metadata(for: 1)?.state == .archived)
+        var furtherEdit = dirty; furtherEdit.summary = "Further editor input"
+        let bytes = row.agentProfileHistoryJSON
+        let freshReview = HanlinAgentEditorHistorySelection(current: original, history: updated)
+        #expect(throws: HanlinAgentProfileError.revisionConflict) {
+            try HanlinAgentEditorPersistence.prepareVersionChange(profile: furtherEdit, lastPersistedProfile: dirty,
+                row: row, selection: reviewed, editorHistoryRevision: updated.revision,
+                editorDraftRevision: updated.draft?.revision, context: context)
+        }
+        #expect(throws: HanlinAgentProfileError.revisionConflict) {
+            try HanlinAgentEditorPersistence.prepareVersionChange(profile: furtherEdit, lastPersistedProfile: dirty,
+                row: row, selection: freshReview, editorHistoryRevision: staged.revision,
+                editorDraftRevision: staged.draft?.revision, context: context)
+        }
+        #expect(row.agentProfileHistoryJSON == bytes)
+        let continued = try HanlinAgentEditorPersistence.prepareVersionChange(
+            profile: furtherEdit, lastPersistedProfile: dirty, row: row, selection: freshReview,
+            editorHistoryRevision: updated.revision, editorDraftRevision: updated.draft?.revision, context: context)
+        #expect(continued.draft?.id == updated.draft?.id && continued.draft?.source == source)
+        #expect(continued.draft?.profile == furtherEdit && continued.metadata(for: 1)?.note == "Keep the review note")
+    }
+
+    @Test(arguments: [false, true])
+    func reviewedEqualContentRestoreRecordsLineageAndPreservesTheOriginalDraft(hasDraft: Bool) throws {
+        let container = try database(), context = container.mainContext
+        let base = base(), original = profile(base)
+        context.insert(base); try context.save()
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: original, base: base, position: 1, context: context)
+        context.insert(row); try context.save()
+        let source = HanlinAgentAuthoringSource(conversationID: UUID(), responseRowID: UUID(),
+            uiRunID: UUID(), canonicalRunID: UUID(), model: original.model)
+        try row.setAgentProfile(original, in: context, source: source); try context.save()
+        let current = try #require(row.agentProfileSnapshot())
+        let unchanged = try HanlinAgentProfileDiff.compare(original, current)
+        #expect(current.revision == 2 && unchanged.changes.isEmpty)
+        var editable = current
+        if hasDraft {
+            editable.summary = "Retained editor draft"
+            _ = try HanlinAgentEditorPersistence.stageDraft(editable, row: row,
+                expectedHistoryRevision: row.agentVersionHistory().revision,
+                expectedDraftRevision: nil, context: context)
+        }
+        let before = try row.agentVersionHistory()
+        let reviewed = HanlinAgentEditorHistorySelection(current: current, history: before)
+        let staged = try HanlinAgentEditorPersistence.prepareVersionChange(
+            profile: editable, lastPersistedProfile: editable, row: row, selection: reviewed,
+            editorHistoryRevision: before.revision, editorDraftRevision: before.draft?.revision, context: context)
+        #expect(staged == before)
+        try row.restoreAgentProfile(revision: 1); try context.save()
+        let reopened = try #require(ModelContext(container).fetch(FetchDescriptor<AllModels>()).first { $0.id == row.id })
+        let restored = try #require(reopened.agentProfileSnapshot()), history = try reopened.agentVersionHistory()
+        let comparison = try HanlinAgentProfileDiff.compare(original, restored)
+        #expect(restored.revision == 3 && comparison.changes.isEmpty)
+        #expect(history.metadata(for: 3)?.restoredFromRevision == 1 && history.metadata(for: 3)?.source == nil)
+        #expect(history.metadata(for: 2)?.source == source)
+        #expect(history.snapshots.map(\.revision) == [1, 2])
+        #expect(Array(history.snapshots.prefix(before.snapshots.count)) == before.snapshots)
+        #expect(history.draft == before.draft)
+        if hasDraft {
+            #expect(history.draft?.profile == editable && history.draft?.baseProfileRevision == 2)
+        } else {
+            #expect(history.draft == nil)
+        }
+    }
+
+    @Test(arguments: [false, true])
+    func versionReviewRejectsAnotherWritersHistoryOrProfileBeforeStaging(changesProfile: Bool) throws {
+        let container = try database(), context = container.mainContext
+        let base = base(), original = profile(base)
+        context.insert(base); try context.save()
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: original, base: base, position: 1, context: context)
+        context.insert(row); try context.save()
+        let other = ModelContext(container); other.autosaveEnabled = false
+        let rows = try other.fetch(FetchDescriptor<AllModels>())
+        let stale = try #require(rows.first { $0.id == row.id })
+        let unrelated = try #require(rows.first { $0.id == base.id })
+        let before = try stale.agentVersionHistory()
+        let reviewed = HanlinAgentEditorHistorySelection(current: original, history: before)
+        if changesProfile {
+            var latest = original; latest.summary = "Another window saved this profile"
+            try row.setAgentProfile(latest)
+        } else {
+            try row.updateAgentVersionHistory(expectedRevision: before.revision) { history, current in
+                try history.setState(.published, for: current.revision, current: current, note: "Other window")
+            }
+        }
+        try context.save()
+        let storedProfile = row.agentProfileJSON, storedHistory = row.agentProfileHistoryJSON
+        unrelated.displayName = "Keep this unrelated pending edit"
+        var dirty = original; dirty.instructions = "Still unsaved in the stale editor"
+        #expect(throws: HanlinHostError.storeConflict) {
+            try HanlinAgentEditorPersistence.prepareVersionChange(profile: dirty, lastPersistedProfile: original,
+                row: stale, selection: reviewed, editorHistoryRevision: before.revision,
+                editorDraftRevision: before.draft?.revision, context: other)
+        }
+        #expect(row.agentProfileJSON == storedProfile && row.agentProfileHistoryJSON == storedHistory)
+        #expect(unrelated.displayName == "Keep this unrelated pending edit" && other.hasChanges)
+        #expect(try stale.agentVersionHistory().draft == nil)
+    }
+
+    @Test func versionReviewRejectsInterveningLocalAutosaveWithoutReplacingTheSavedDraft() throws {
+        let container = try database(), context = container.mainContext
+        let base = base(), original = profile(base)
+        context.insert(base); try context.save()
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: original, base: base, position: 1, context: context)
+        context.insert(row); try context.save()
+        let reviewed = HanlinAgentEditorHistorySelection(current: original, history: try row.agentVersionHistory())
+        var draft = original; draft.instructions = "Saved after comparison opened"
+        let staged = try HanlinAgentEditorPersistence.stageDraft(draft, row: row,
+            expectedHistoryRevision: reviewed.historyRevision, expectedDraftRevision: nil, context: context)
+        var dirty = draft; dirty.summary = "New unsaved input"
+        let bytes = row.agentProfileHistoryJSON
+        #expect(throws: HanlinAgentProfileError.revisionConflict) {
+            try HanlinAgentEditorPersistence.prepareVersionChange(profile: dirty, lastPersistedProfile: draft,
+                row: row, selection: reviewed, editorHistoryRevision: staged.revision,
+                editorDraftRevision: staged.draft?.revision, context: context)
+        }
+        #expect(row.agentProfileHistoryJSON == bytes)
+        #expect(try row.agentVersionHistory().draft == staged.draft && row.agentProfileSnapshot() == original)
+    }
+
+    @Test func failedVersionActionKeepsTheSuccessfullyStagedEditorDraft() throws {
+        let container = try database(), context = container.mainContext
+        let base = base(), original = profile(base)
+        context.insert(base); try context.save()
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: original, base: base, position: 1, context: context)
+        context.insert(row); try context.save()
+        let before = try row.agentVersionHistory()
+        let reviewed = HanlinAgentEditorHistorySelection(current: original, history: before)
+        var dirty = original; dirty.instructions = "Retain this input even if the action fails"
+        let staged = try HanlinAgentEditorPersistence.prepareVersionChange(
+            profile: dirty, lastPersistedProfile: original, row: row, selection: reviewed,
+            editorHistoryRevision: before.revision, editorDraftRevision: nil, context: context)
+        #expect(throws: HanlinAgentProfileError.missingRevision(99)) {
+            try row.restoreAgentProfile(revision: 99)
+        }
+        let reopened = try #require(ModelContext(container).fetch(FetchDescriptor<AllModels>()).first { $0.id == row.id })
+        let durable = try reopened.agentVersionHistory()
+        #expect(durable == staged && durable.draft?.profile == dirty)
+        #expect(try reopened.agentProfileSnapshot() == original)
+        let freshReview = HanlinAgentEditorHistorySelection(current: original, history: staged)
+        let preparedAgain = try HanlinAgentEditorPersistence.prepareVersionChange(
+            profile: dirty, lastPersistedProfile: dirty, row: row, selection: freshReview,
+            editorHistoryRevision: staged.revision, editorDraftRevision: staged.draft?.revision, context: context)
+        #expect(preparedAgain == staged)
+    }
+
     @Test func failedCopyPreservesEarlierStagedProfileWriterAndUnrelatedEdits() throws {
         let container = try database(), context = container.mainContext
         let base = base(), unrelated = self.base("unrelated")

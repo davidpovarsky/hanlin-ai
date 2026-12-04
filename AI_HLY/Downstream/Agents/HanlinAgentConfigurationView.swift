@@ -14,6 +14,7 @@ import HanlinMiniAppCore
 struct HanlinAgentConfigurationView: View {
     @Binding var profile: HanlinAgentProfile
     var existingModel: AllModels?
+    var historyActions: HanlinAgentEditorHistoryActions? = nil
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Query private var models: [AllModels]
@@ -188,10 +189,10 @@ struct HanlinAgentConfigurationView: View {
     }
 
     private func replaceDraft(with source: HanlinAgentProfile, preservingTriggerIdentity: Bool = false) {
-        // Imported/template automation is a new disabled identity. Restoring this
-        // same agent's history is an explicit edit of its original definitions.
+        // Imported/template automation is a new disabled identity. Opening this
+        // same agent's version as a draft retains its original definitions.
         var replacement = preservingTriggerIdentity ? source : source.duplicated(id: profile.id)
-        // Import/template/restore edits keep the current identity and revision.
+        // Import/template/version-copy edits keep the current identity and revision.
         // The existing AllModels writer advances the revision only on Save.
         replacement.id = profile.id
         replacement.revision = profile.revision
@@ -413,20 +414,18 @@ struct HanlinAgentConfigurationView: View {
     }
 
     @ViewBuilder private var historySection: some View {
-        if let existingModel, !existingModel.agentProfileHistory.isEmpty {
-            Section(text("Version history")) {
-                ForEach(existingModel.agentProfileHistory.sorted { $0.revision > $1.revision }, id: \.revision) { revision in
-                    Button {
-                        replaceDraft(with: revision, preservingTriggerIdentity: true)
-                    } label: {
-                        VStack(alignment: .leading) {
-                            Text(text("Restore revision") + " \(revision.revision)")
-                            Text(revision.name).font(.caption).foregroundStyle(.secondary)
-                        }
-                    }
-                    .accessibilityIdentifier("hanlin-agent-restore-\(revision.revision)")
+        if let existingModel {
+            Section {
+                NavigationLink {
+                    HanlinAgentVersionHistoryView(model: existingModel, editorRevision: profile.revision,
+                        actions: historyActions, onOpenDraft: {
+                            replaceDraft(with: $0, preservingTriggerIdentity: true)
+                        })
+                } label: {
+                    Label(text("Version history"), systemImage: "clock.arrow.circlepath")
                 }
-                Text(text("Restoring creates a new revision when you save.")).font(.caption).foregroundStyle(.secondary)
+                .disabled(!invalidFields.isEmpty)
+                .accessibilityIdentifier("hanlin-agent-version-history")
             }
         }
     }
