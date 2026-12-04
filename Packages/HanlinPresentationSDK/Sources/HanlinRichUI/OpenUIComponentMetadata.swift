@@ -67,8 +67,8 @@ enum OpenUIComponentMetadataSource {
     }
 
     // Each entry is one authenticated original build, never independent file
-    // allowlists. The successor adds invocation provenance while retaining the
-    // same component schemas/prompts. Older bundled consumers remain valid.
+    // allowlists. Successors retain the same component schemas and prompts.
+    // Older bundled consumers remain valid.
     private static let reviewedResourceTuples: [[String: String]] = [
         [
             "catalog-manifest.json": "96e45bc8bbcef66e46acaf96afc516545001cca4250d5f3d2c06b1ea5ab92b5d",
@@ -81,6 +81,12 @@ enum OpenUIComponentMetadataSource {
             "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
             "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
             "bridge.js": "af79240479c3af2d89027f542df77b0a3926dbff78f64613558fd3cff2979073"
+        ],
+        [
+            "catalog-manifest.json": "f06fdf5ce0e873fe092272bd0fd10e97f4638d236b49966c8a326ec863b89b30",
+            "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+            "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+            "bridge.js": "f1bc06127ba28fca8d9800a70635b0edc0716ad62b1f9786849818d3d1cdb4c9"
         ]
     ]
 

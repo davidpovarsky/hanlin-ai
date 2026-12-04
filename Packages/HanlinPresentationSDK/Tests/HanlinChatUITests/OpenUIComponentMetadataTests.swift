@@ -126,8 +126,14 @@ struct OpenUIComponentMetadataTests {
                 prompt: promptDigest,
                 "bridge.js": "af79240479c3af2d89027f542df77b0a3926dbff78f64613558fd3cff2979073"
             ]
+            let tabsSuccessor = [
+                "catalog-manifest.json": "f06fdf5ce0e873fe092272bd0fd10e97f4638d236b49966c8a326ec863b89b30",
+                prompt: promptDigest,
+                "bridge.js": "f1bc06127ba28fca8d9800a70635b0edc0716ad62b1f9786849818d3d1cdb4c9"
+            ]
             #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(original))
             #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(successor))
+            #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(tabsSuccessor))
             // Each file is authentic, but neither cross-build pair is an
             // authenticated renderer/manifest combination.
             var mixed = original
@@ -139,6 +145,17 @@ struct OpenUIComponentMetadataTests {
             var incomplete = successor
             incomplete.removeValue(forKey: "bridge.js")
             #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(incomplete))
+            for earlier in [original, successor] {
+                var mixedTabs = earlier
+                mixedTabs["bridge.js"] = tabsSuccessor["bridge.js"]
+                #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(mixedTabs))
+                mixedTabs = tabsSuccessor
+                mixedTabs["bridge.js"] = earlier["bridge.js"]
+                #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(mixedTabs))
+            }
+            var incompleteTabs = tabsSuccessor
+            incompleteTabs.removeValue(forKey: "bridge.js")
+            #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(incompleteTabs))
         }
     }
 
