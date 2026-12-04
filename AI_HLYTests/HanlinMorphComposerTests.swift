@@ -47,6 +47,22 @@ struct HanlinMorphComposerTests {
         #expect(keyboard.editorHeight >= HanlinMorphStyle.editorMinimumHeight)
     }
 
+    @Test("Landscape keyboard makes room for a full accessibility line before decorative padding")
+    func landscapeAccessibilityLine() {
+        func layout(_ height: CGFloat) -> HanlinMorphGeometry.Layout {
+            HanlinMorphGeometry.layout(availableHeight: height, accessoryNaturalHeight: 0,
+                capabilitiesHeight: 36, naturalEditorHeight: 59, toolbarHeight: 44,
+                isPanelExpanded: false, isEditorExpanded: false, minimumLineHeight: 80)
+        }
+        let compact = layout(178)
+        #expect(compact.editorHeight >= 80)
+        #expect(compact.editorMaximumHeight >= 80)
+        #expect(compact.inputHeight >= compact.editorHeight + HanlinMorphStyle.inputControlHitSize)
+        let outer = HanlinMorphStyle.topInset + HanlinMorphStyle.bottomInset
+        #expect(compact.hostOverhead + compact.inputHeight + outer * compact.inputSpacingScale <= 178.001)
+        #expect(layout(546).inputSpacingScale == 1)
+    }
+
     @Test("Natural page height is bounded by the reference viewport")
     func heightAndOverflow() {
         let limit = HanlinMorphGeometry.viewportLimit(availableHeight: 500)

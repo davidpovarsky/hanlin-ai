@@ -152,6 +152,15 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         mapScreenshot.lifetime = .keepAlways
         add(mapScreenshot)
 
+        let launcher = app.buttons["hanlin-composer-general-menu"].firstMatch
+        XCTAssertTrue(launcher.isHittable, "The composer toolbar must remain reachable while editing the radius")
+        let keyboard = app.keyboards.firstMatch
+        if keyboard.exists {
+            let keys = keyboard.frame
+            XCTAssertFalse(keys.intersects(launcher.frame), "Keyboard \(keys) covers launcher \(launcher.frame)")
+            XCTAssertFalse(keys.intersects(radius.frame), "Keyboard \(keys) covers radius \(radius.frame)")
+        }
+
         tapInBubble(app.buttons["hanlin-capability-configuration-done"].firstMatch)
         closeBubble()
         let chip = editChip(reference: fixtureReference)

@@ -18,15 +18,14 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         continueAfterFailure = false
         savedArguments = app.launchArguments
         savedEnvironment = app.launchEnvironment
-        savedOrientation = XCUIDevice.shared.orientation
-        XCTAssertTrue([UIDeviceOrientation.portrait, .portraitUpsideDown, .landscapeLeft, .landscapeRight]
-            .contains(savedOrientation), "The runner must expose the device's original orientation.")
     }
 
     @MainActor
     override func tearDown() async throws {
-        capture("Final Dynamic Type application screen")
-        attachRawRuntime(name: "Final actual Dynamic Type readback")
+        if app.state == .runningForeground {
+            capture("Final Dynamic Type application screen")
+            attachRawRuntime(name: "Final actual Dynamic Type readback")
+        }
         // Normal completion restores the draft before each relaunch. If a UI
         // assertion failed, attempt the same original editing route before closing
         // this test's app; do not mutate the database to manufacture restoration.
@@ -77,7 +76,6 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
                               language: String, locale: String, fixtureID: String,
                               draft: String) throws -> EditorReadback {
         app.terminate()
-        XCUIDevice.shared.orientation = .portrait
         app.launchArguments = argumentsWithoutOwnedPreferences() + [
             "-AppleLanguages", "(\(language))", "-AppleLocale", locale,
             "-UIPreferredContentSizeCategoryName", category.rawValue
@@ -95,6 +93,25 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         app.launch()
 
         let input = HanlinSidebarAcceptanceNavigation(app: app).openSeededConversation()
+        // A fresh simulator can report unknown before the first scene mounts.
+        // Preserve the actual starting direction before requesting any rotation.
+        if savedOrientation == .unknown {
+            let device = XCUIDevice.shared.orientation
+            if device.isPortrait || device.isLandscape {
+                savedOrientation = device
+            } else {
+                let start = try observed(input, category: category, swiftUICategory: swiftUICategory)
+                attach(start.runtime, name: "Original mounted scene orientation")
+                switch UIInterfaceOrientation(rawValue: start.runtime.interfaceOrientation) {
+                case .portrait: savedOrientation = .portrait
+                case .portraitUpsideDown: savedOrientation = .portraitUpsideDown
+                case .landscapeLeft: savedOrientation = .landscapeRight
+                case .landscapeRight: savedOrientation = .landscapeLeft
+                default: throw NSError(domain: "HanlinDynamicTypeAcceptance", code: 1, userInfo: [NSLocalizedDescriptionKey: "Neither device nor mounted scene reported its starting orientation"])
+                }
+            }
+        }
+        XCUIDevice.shared.orientation = .portrait
         let initial = try observed(input, category: category, swiftUICategory: swiftUICategory)
         let originalDraft = initial.editor.isPlaceholder ? "" : try XCTUnwrap(input.value as? String)
         draftToRestore = originalDraft
@@ -182,9 +199,10 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         let launcher = app.buttons["hanlin-composer-general-menu"].firstMatch
         waitUntilReachable(launcher)
         assertInside(launcher.frame, window: value.runtime.windowFrame.rect, name: "Original action launcher")
-        XCTAssertLessThanOrEqual(input.frame.maxY, keyboard.frame.minY + 2,
+        let keyboardTop = min(keyboard.frame.minY, value.runtime.keyboardFrame.rect.minY)
+        XCTAssertLessThanOrEqual(input.frame.maxY, keyboardTop + 2,
                                  "The actual keyboard must not cover the original editor.")
-        XCTAssertLessThanOrEqual(launcher.frame.maxY, keyboard.frame.minY + 2,
+        XCTAssertLessThanOrEqual(launcher.frame.maxY, keyboardTop + 2,
                                  "The actual keyboard must not cover the original launcher.")
         attach(value.runtime, name: name + "-runtime")
         capture(name)
@@ -239,19 +257,28 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         let current = editor.isPlaceholder ? "" : try XCTUnwrap(input.value as? String)
         if current == draft { return }
         if !current.isEmpty {
-            // Use the real native edit menu, rather than assuming a caret location
-            // and sending a fixed number of Delete events to a long/RTL draft.
-            input.press(forDuration: 1.1)
-            let predicate = NSPredicate(format: "label IN %@", ["Select All", "בחר הכל", "בחר הכול"])
-            let selectAllButton = app.buttons.matching(predicate).firstMatch
-            let selectAllMenuItem = app.menuItems.matching(predicate).firstMatch
-            let available = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-                [selectAllButton, selectAllMenuItem].contains { $0.exists && $0.isHittable }
-            }, object: app)
-            XCTAssertEqual(XCTWaiter.wait(for: [available], timeout: 5), .completed,
-                           "The original native Select All action must be reachable for exact draft restoration.")
-            let selectAll = selectAllButton.exists && selectAllButton.isHittable ? selectAllButton : selectAllMenuItem
-            selectAll.tap()
+            // Long press can select a single word or show only a loupe. Invoke
+            // UIKit Select All and observe the complete native UTF-16 selection.
+            // On iPad a second tap can already have opened the edit menu.
+            // Its visible action takes precedence over hardware shortcuts.
+            let labels = NSPredicate(format: "label IN %@", ["Select All", "בחר הכל", "בחר הכול", "בחירת הכול"])
+            let actions = [app.menuItems.matching(labels).firstMatch, app.buttons.matching(labels).firstMatch]
+            if let action = actions.first(where: { $0.exists && $0.isHittable }) {
+                action.tap()
+            } else {
+                input.typeKey("a", modifierFlags: .command)
+                if let action = actions.first(where: { $0.exists && $0.isHittable }),
+                   let current = runtime(), correlatedEditor(in: current, input: input)?.allSelected == false {
+                    action.tap()
+                }
+            }
+            let selected = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                guard let runtime = self.runtime(),
+                      let editor = self.correlatedEditor(in: runtime, input: input) else { return false }
+                return editor.firstResponder && editor.allSelected
+            }, object: input)
+            XCTAssertEqual(XCTWaiter.wait(for: [selected], timeout: 10), .completed,
+                           "UIKit must select the entire original draft before replacement.")
         }
         input.typeText(draft.isEmpty ? XCUIKeyboardKey.delete.rawValue : draft)
         let restored = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
@@ -267,7 +294,22 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
     private func waitForSoftwareKeyboard() {
         let keyboard = app.keyboards.firstMatch
         let visible = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            keyboard.exists && keyboard.frame.height > 0 && keyboard.keys.firstMatch.isHittable
+            // iOS 27 exposes the key plane as a leaf. Correlate it with the
+            // UIKit end frame, including the prediction strip.
+            guard keyboard.exists, let runtime = self.runtime() else { return false }
+            let keys = keyboard.frame
+            let reported = runtime.keyboardFrame.rect
+            let visible = keys.intersection(runtime.windowFrame.rect)
+            guard !visible.isEmpty, reported.intersects(visible) else { return false }
+            // The first AX key can be outside the active plane. Require the
+            // plane or a visible key to accept hits and the native editor to
+            // own focus. Exact real typing and per-rotation screenshots follow.
+            guard runtime.editors.contains(where: { $0.firstResponder }) else { return false }
+            guard keyboard.isHittable || keyboard.keys.allElementsBoundByIndex.contains(where: {
+                $0.exists && visible.intersects($0.frame) && $0.isHittable
+            }) else { return false }
+            return reported.intersection(visible).height >= visible.height - 2
+                && reported.intersection(visible).width >= visible.width - 2
         }, object: keyboard)
         XCTAssertEqual(XCTWaiter.wait(for: [visible], timeout: 10), .completed,
                        "A real visible software keyboard is required; hardware-only input is not acceptance.")
@@ -337,8 +379,10 @@ private struct RuntimeReadback: Codable {
     let schema: Int
     let status: String
     let swiftUICategory: String
+    let interfaceOrientation: Int
     let windowCategory: String
     let windowFrame: FrameReadback
+    let keyboardFrame: FrameReadback
     let editors: [EditorReadback]
 }
 
@@ -350,6 +394,7 @@ private struct EditorReadback: Codable {
     let isAccessibilityCategory: Bool
     let adjustsFont: Bool
     let firstResponder: Bool
+    let allSelected: Bool
     let scrollEnabled: Bool
     let isPlaceholder: Bool
     let insetTop: Double

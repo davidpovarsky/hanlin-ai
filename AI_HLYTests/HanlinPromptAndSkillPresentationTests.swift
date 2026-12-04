@@ -8,6 +8,32 @@ import UIKit
 
 @MainActor
 struct HanlinPromptAndSkillPresentationTests {
+    @Test func preferredToolsSharePickerIdentityAndRespectEmbeddedHostArtwork() throws {
+        let weather = HanlinComposerCapabilityDescriptor(
+            reference: .init(kind: .tool, sourceID: "native", capabilityID: "query_weather"),
+            title: "\u{5de}\u{5d6}\u{5d2}", systemImage: "cloud.sun.fill")
+        let skill = HanlinComposerCapabilityDescriptor(
+            reference: .init(kind: .skill, sourceID: "skills", capabilityID: "query_weather"),
+            title: "Different capability", systemImage: "sparkles")
+        let icons = try #require(HanlinToolIconSet.declared(url: nil, asset: "HostLogo"))
+        let key = HanlinToolIdentityKey.mcpTool("sample", "lookup")
+        let host = HanlinSkillToolReference(name: "lookup", title: "Look up", symbol: "book",
+                                            icons: icons, presentationIconKey: key)
+        let plain = HanlinSkillToolReference(name: "query_weather", title: "query_weather")
+        let rows = SkillPreferredToolRows.index(host: [host, plain], catalog: [weather, skill])
+        let native = try #require(rows["query_weather"])
+        #expect(native.composerDisplayName == weather.title)
+        #expect(native.toolIdentityKey == weather.toolIdentityKey)
+        #expect(native.systemImage == weather.systemImage)
+        #expect(rows["lookup"]?.presentationIcons == icons)
+        #expect(rows["lookup"]?.toolIdentityKey == key)
+        #expect(host.id == "lookup")
+        let legacy = HanlinSkillToolReference(name: "old_tool", title: "old_tool")
+        #expect(!legacy.presentation.composerDisplayName.isEmpty)
+        #expect(legacy.presentation.composerDisplayName != legacy.name)
+        #expect(legacy.presentation.toolIdentityKey == HanlinToolIdentityKey.tool("old_tool"))
+    }
+
     @Test func skillArtworkTracksStableIdentityAcrossTranslationsAndRevisions() {
         for skill in SystemSkillsProvider.systemSkills() {
             let id = skill.id.rawValue

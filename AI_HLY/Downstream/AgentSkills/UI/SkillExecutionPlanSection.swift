@@ -72,6 +72,19 @@ struct SkillExecutionPlanSection: View {
     }
 
     var body: some View {
+        let store = SkillStore.shared
+        let _ = store.revision
+        if HanlinSkillCatalog.shared.isInlineSystemInstruction(skillID) {
+            Section(SkillL10n.string("Compatibility")) {
+                statusRow(store.isSkillEnabled(id: skillID) ? SkillL10n.string("Unknown") : "DISABLED")
+                lastTestRow(SkillL10n.string("Not recorded"))
+            }
+        } else {
+            packageSection
+        }
+    }
+
+    private var packageSection: some View {
         Section(SkillL10n.string("Compatibility")) {
             Picker(hanlin: "Action", selection: $path) {
                 Text("Instructions", bundle: HanlinLocalization.bundle).tag("")
@@ -86,9 +99,7 @@ struct SkillExecutionPlanSection: View {
                 .pickerStyle(.menu)
                 .accessibilityIdentifier("hanlin-skill-engine-picker")
             }
-            LabeledContent(SkillL10n.string("Status"), value: status)
-                .accessibilityValue(status)
-                .accessibilityIdentifier("hanlin-skill-detail-compatibility-status")
+            statusRow(status)
             if let plan {
                 LabeledContent(hanlin: "Source", value: String(plan.action.actionFingerprint.prefix(12)))
                 if let binding = plan.binding {
@@ -129,9 +140,7 @@ struct SkillExecutionPlanSection: View {
                     Text("\(finding.confidence.rawValue) · \(finding.reason)", bundle: HanlinLocalization.bundle).foregroundStyle(.secondary)
                 }.font(HanlinTypography.caption)
             }
-            LabeledContent(SkillL10n.string("Last tested"), value: lastTest)
-                .accessibilityValue(lastTest)
-                .accessibilityIdentifier("hanlin-skill-detail-compatibility-last-tested")
+            lastTestRow(lastTest)
             if let receipt {
                 Text("\(receiptIsCurrent ? receipt.status.rawValue : "Historical \(receipt.status.rawValue) — source or engine changed") · \(receipt.result.executionID.uuidString.prefix(8))", bundle: HanlinLocalization.bundle)
                     .font(HanlinTypography.caption).textSelection(.enabled)
@@ -201,6 +210,18 @@ struct SkillExecutionPlanSection: View {
             Button(hanlin: "Allow once") { begin(run: true) }
             Button(hanlin: "Cancel", role: .cancel) {}
         } message: { Text("\(skillID.rawValue) · \(path) · \(engine.rawValue)", bundle: HanlinLocalization.bundle) }
+    }
+
+    private func statusRow(_ value: String) -> some View {
+        LabeledContent(SkillL10n.string("Status"), value: value)
+            .accessibilityValue(value)
+            .accessibilityIdentifier("hanlin-skill-detail-compatibility-status")
+    }
+
+    private func lastTestRow(_ value: String) -> some View {
+        LabeledContent(SkillL10n.string("Last tested"), value: value)
+            .accessibilityValue(value)
+            .accessibilityIdentifier("hanlin-skill-detail-compatibility-last-tested")
     }
 
     private var status: String {

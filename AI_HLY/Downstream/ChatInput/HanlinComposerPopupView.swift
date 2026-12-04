@@ -262,6 +262,7 @@ struct HanlinComposerGeneralActionsView: View {
                     .font(HanlinTypography.subheadline.weight(.medium))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(11)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous))
