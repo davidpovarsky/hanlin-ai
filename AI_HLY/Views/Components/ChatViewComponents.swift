@@ -3977,6 +3977,11 @@ struct BottomSheetView: View {
             isTextFocused = true
             estimatedTokens = estimateTokens(for: message)
         }
+        .alert(Text("错误", bundle: HanlinLocalization.bundle), isPresented: $showErrorAlert) {
+            Button(hanlin: "确定", role: .cancel) {}
+        } message: {
+            Text(errorMessage)
+        }
     }
 
     // MARK: - 输入框区域
