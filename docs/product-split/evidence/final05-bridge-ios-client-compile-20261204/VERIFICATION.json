@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-04T07:09:13.773334+00:00",
+  "task": "1220820444062560",
+  "queueStory": "1221157762433669",
+  "routeUpdateStory": "1221157793665414",
+  "worker": {
+    "project": "Hanlin AI",
+    "conversationID": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+    "agentID": "agent-1c5ba279574c4be1a51f23b600bd450e",
+    "heartbeatRun": "chat-bf867dad6be4468e8f95fb3f736e066e"
+  },
+  "gate": "ORIGINAL_IOS_CLIENT_BUILD_TARGET_PASS",
+  "sourceRevision": "0c2e8be5d591a27c46ec2090a87f1a0022c043db",
+  "rootSourceJoin": "4465771cbafa02a108334ec9e50a88f37ff7a9fa",
+  "packageTree": "45ebc2b37f6687c4af6c502c9f7394ab1596f11c",
+  "package": "Packages/HanlinMiniAppsBridge",
+  "sourceInputs": 17,
+  "originalPackageManifest": true,
+  "originalProjectAndScheme": true,
+  "sourceChanges": [],
+  "replacementDependencies": false,
+  "externalPackages": 0,
+  "sourcePacketSHA256": "53425f0179431577d8c573a1051f4703ca472da24683dd8f9fc5f9031277990e",
+  "sourceJoinSHA256": "0ef152b2fc4aa56ca87b10e465c29f2086798a3628687ff92c4e29f1249c0260",
+  "build": {
+    "sentinelJob": "job_37275e6c7a67",
+    "hostID": "host_a7a5c99a2800101b",
+    "actualBuildCount": 1,
+    "target": "HanlinMiniAppsBridgeCompilation",
+    "scheme": "HanlinMiniAppsBridgeCompilation",
+    "destination": "generic/platform=iOS Simulator",
+    "configuration": "Debug",
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "compiledProducts": [
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinMiniAppsBridgeCompilation"
+    ],
+    "localTargetGraphCount": 6,
+    "result": {
+      "scope": "Unmodified original iOS Bridge/Picker compile-only framework target. No test/App/engine/system invocation, signing, simulator boot or upload.",
+      "sourceRevision": "0c2e8be5d591a27c46ec2090a87f1a0022c043db",
+      "rootJoin": {
+        "revision": "4465771cbafa02a108334ec9e50a88f37ff7a9fa",
+        "worktree": "/mnt/development/projects/worktrees/hanlin-final05-share-20261204",
+        "packageTree": "45ebc2b37f6687c4af6c502c9f7394ab1596f11c",
+        "scopeStatus": "",
+        "wholeCandidateQualification": false
+      },
+      "packageTree": "45ebc2b37f6687c4af6c502c9f7394ab1596f11c",
+      "runCount": 1,
+      "command": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "/usr/bin/xcrun",
+        "xcodebuild",
+        "-project",
+        "/Users/m1/builds/hanlin-final05-bridge-ios-client-20261204/source/Packages/HanlinMiniAppsBridge/Verification/AppleCompilation/BridgeCompilation.xcodeproj",
+        "-scheme",
+        "HanlinMiniAppsBridgeCompilation",
+        "-configuration",
+        "Debug",
+        "-sdk",
+        "iphonesimulator",
+        "-destination",
+        "generic/platform=iOS Simulator",
+        "-derivedDataPath",
+        "/Users/m1/caches/managed/derived/a4c7ca881a8cd1a024fa08b3/bridge-ios-client",
+        "-clonedSourcePackagesDirPath",
+        "/Users/m1/caches/managed/packages/a4c7ca881a8cd1a024fa08b3/bridge-ios-client",
+        "-disableAutomaticPackageResolution",
+        "-skipPackageUpdates",
+        "-jobs",
+        "1",
+        "-resultBundlePath",
+        "/Users/m1/builds/hanlin-final05-bridge-ios-client-20261204/evidence/build/build.xcresult",
+        "CODE_SIGNING_ALLOWED=NO",
+        "CODE_SIGNING_REQUIRED=NO",
+        "build"
+      ],
+      "startedAt": "2026-12-04T07:02:32.946838+00:00",
+      "pid": 47087,
+      "pgid": 47087,
+      "returncode": 0,
+      "finishedAt": "2026-12-04T07:03:07.203065+00:00",
+      "seconds": 34.256750374999996,
+      "peakChildRSSBytes": 511508480,
+      "inputsUnchanged": true,
+      "stdoutSHA256": "39525acbfd044758323bfd12f430dd2c67fffd93bef74518c54c0617efd4994b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifactCount": 7,
+      "newSourceSideFiles": []
+    },
+    "environment": {
+      "at": "2026-12-04T07:02:32.219323+00:00",
+      "uid": 501,
+      "hostname": {
+        "command": [
+          "hostname"
+        ],
+        "returncode": 0,
+        "stdout": "b9c3396a-d75c-4700-870e-9cb7387c97ae\n",
+        "stderr": ""
+      },
+      "pressure": {
+        "command": [
+          "sysctl",
+          "-n",
+          "kern.memorystatus_vm_pressure_level"
+        ],
+        "returncode": 0,
+        "stdout": "1\n",
+        "stderr": ""
+      },
+      "swap": {
+        "command": [
+          "sysctl",
+          "vm.swapusage"
+        ],
+        "returncode": 0,
+        "stdout": "vm.swapusage: total = 7168.00M  used = 5974.38M  free = 1193.62M  (encrypted)\n",
+        "stderr": ""
+      },
+      "vm": {
+        "command": [
+          "vm_stat"
+        ],
+        "returncode": 0,
+        "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     3989.\nPages active:                                 206956.\nPages inactive:                               204482.\nPages speculative:                              1101.\nPages throttled:                                   0.\nPages wired down:                             338170.\nPages purgeable:                                3886.\n\"Translation faults\":                     4237396249.\nPages copy-on-write:                        60994314.\nPages zero filled:                        2532649388.\nPages reactivated:                         373293972.\nPages purged:                               14264324.\nFile-backed pages:                            103487.\nAnonymous pages:                              309052.\nPages stored in compressor:                   817264.\nPages occupied by compressor:                 260350.\nDecompressions:                            367212120.\nCompressions:                              456619463.\nPageins:                                   148989100.\nPageouts:                                     965890.\nSwapins:                                    10830098.\nSwapouts:                                   13026128.\n",
+        "stderr": ""
+      },
+      "freeBytes": 103406411776,
+      "nativeProcessNamesOnly": {
+        "command": [
+          "ps",
+          "-axo",
+          "pid,ppid,pcpu,rss,ucomm"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "xcode": {
+        "command": [
+          "xcodebuild",
+          "-version"
+        ],
+        "returncode": 0,
+        "stdout": "Xcode 27.0\nBuild version 27A266a\n",
+        "stderr": ""
+      },
+      "swift": {
+        "command": [
+          "xcrun",
+          "swift",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+        "stderr": "swift-driver version: 1.168.6 "
+      },
+      "selectedDeveloper": {
+        "command": [
+          "xcode-select",
+          "-p"
+        ],
+        "returncode": 0,
+        "stdout": "/Applications/Xcode.app/Contents/Developer\n",
+        "stderr": ""
+      },
+      "sdk": {
+        "command": [
+          "xcrun",
+          "--sdk",
+          "iphonesimulator",
+          "--show-sdk-path"
+        ],
+        "returncode": 0,
+        "stdout": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk\n",
+        "stderr": ""
+      },
+      "sdkVersion": {
+        "command": [
+          "xcrun",
+          "--sdk",
+          "iphonesimulator",
+          "--show-sdk-version"
+        ],
+        "returncode": 0,
+        "stdout": "27.0\n",
+        "stderr": ""
+      }
+    },
+    "artifacts": [
+      {
+        "path": "Build/Products/Debug-iphonesimulator/HanlinMiniAppsBridge.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+        "bytes": 193612,
+        "sha256": "e6665e0083bc499c471763279d754721029e81a59b2880263e5dff63db421fb0"
+      },
+      {
+        "path": "Build/Products/Debug-iphonesimulator/HanlinMiniAppsBridge.swiftmodule/x86_64-apple-ios-simulator.swiftmodule",
+        "bytes": 193628,
+        "sha256": "2a81e38914df11aeebfe9fc1ac7a0d02de98c482ba0b3ba97d1ca00a2f42fba2"
+      },
+      {
+        "path": "Build/Products/Debug-iphonesimulator/HanlinMiniAppsBridgeCompilation.framework/HanlinMiniAppsBridgeCompilation",
+        "bytes": 3890592,
+        "sha256": "1f770bfa03e84f07f995557d598e98098370404776e6ac12547cd41495478a69",
+        "file": {
+          "command": [
+            "/usr/bin/file",
+            "/Users/m1/caches/managed/derived/a4c7ca881a8cd1a024fa08b3/bridge-ios-client/Build/Products/Debug-iphonesimulator/HanlinMiniAppsBridgeCompilation.framework/HanlinMiniAppsBridgeCompilation"
+          ],
+          "returncode": 0,
+          "stdout": "/Users/m1/caches/managed/derived/a4c7ca881a8cd1a024fa08b3/bridge-ios-client/Build/Products/Debug-iphonesimulator/HanlinMiniAppsBridgeCompilation.framework/HanlinMiniAppsBridgeCompilation: Mach-O universal binary with 2 architectures: [x86_64:current ar archive random library] [arm64]\n/Users/m1/caches/managed/derived/a4c7ca881a8cd1a024fa08b3/bridge-ios-client/Build/Products/Debug-iphonesimulator/HanlinMiniAppsBridgeCompilation.framework/HanlinMiniAppsBridgeCompilation (for architecture x86_64):\tcurrent ar archive\n/Users/m1/caches/managed/derived/a4c7ca881a8cd1a024fa08b3/bridge-ios-client/Build/Products/Debug-iphonesimulator/HanlinMiniAppsBridgeCompilation.framework/HanlinMiniAppsBridgeCompilation (for architecture arm64):\tcurrent ar archive\n",
+          "stderr": ""
+        },
+        "architectures": {
+          "command": [
+            "xcrun",
+            "lipo",
+            "-archs",
+            "/Users/m1/caches/managed/derived/a4c7ca881a8cd1a024fa08b3/bridge-ios-client/Build/Products/Debug-iphonesimulator/HanlinMiniAppsBridgeCompilation.framework/HanlinMiniAppsBridgeCompilation"
+          ],
+          "returncode": 0,
+          "stdout": "x86_64 arm64\n",
+          "stderr": ""
+        }
+      },
+      {
+        "path": "Build/Products/Debug-iphonesimulator/HanlinMiniAppsBridgeCompilation.framework/Modules/HanlinMiniAppsBridgeCompilation.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+        "bytes": 63392,
+        "sha256": "a2d3fceab6054064b2df66763b8af37790b01500bc31242834b652f2138ad24d"
+      },
+      {
+        "path": "Build/Products/Debug-iphonesimulator/HanlinMiniAppsBridgeCompilation.framework/Modules/HanlinMiniAppsBridgeCompilation.swiftmodule/x86_64-apple-ios-simulator.swiftmodule",
+        "bytes": 63452,
+        "sha256": "a30f248e38191b2fb9f92996bf61c1d5323583de0d118fb8a72d648aa680fcb1"
+      },
+      {
+        "path": "Build/Products/Debug-iphonesimulator/HanlinMiniAppsPicker.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+        "bytes": 116420,
+        "sha256": "1a0e5d4f80d935142ff917d4a72861d516b15c60edd87a3f9e93d357427a6e76"
+      },
+      {
+        "path": "Build/Products/Debug-iphonesimulator/HanlinMiniAppsPicker.swiftmodule/x86_64-apple-ios-simulator.swiftmodule",
+        "bytes": 116468,
+        "sha256": "9e2b464a781d059729caf1aee66dc2a69753b137a2e77307b889e2ea2f43f2fd"
+      }
+    ],
+    "warnings": 0,
+    "errors": 0
+  },
+  "priorAdmission": {
+    "hostID": "host_4b47bdb65d00e49d",
+    "sentinelJob": "job_56981f9c0c34",
+    "actualBuildCount": 0,
+    "status": "NOT_DISPATCHED_RESOURCE_ADMISSION",
+    "reason": "Memory pressure2 before xcodebuild. Source and native build directory were not changed; no build failure or repeated run is counted.",
+    "rawSHA256": "1605a712cf58b525ca8c586d01de9e8e9ce8627cbf238be239cec4672d902d93"
+  },
+  "raw": {
+    "file": "RAW.json.gz.base64",
+    "members": 22,
+    "xcresultMembers": 7,
+    "jsonSHA256": "22908f84c056567e70c23787ff7ba71368230858b3cba2bb7debc5e52da9c65e",
+    "jsonBytes": 671031,
+    "gzipSHA256": "6fa164ad4c186f0f74719af003207782cc721c344e37b6ac8f4a3c596293b63e",
+    "gzipBytes": 158511,
+    "encoding": "base64(gzip(JSON)); files[].base64 contains verbatim source, input, environment, command, full stdout/stderr and full xcresult files.",
+    "stdoutBytes": 296717,
+    "stdoutSHA256": "39525acbfd044758323bfd12f430dd2c67fffd93bef74518c54c0617efd4994b"
+  },
+  "scope": {
+    "testsExecuted": 0,
+    "macOSCasesRepeated": 0,
+    "simulatorBooted": false,
+    "signedProductAcceptance": false,
+    "fullAppBuild": false,
+    "crossAppInvocationAcceptance": false,
+    "engineExecution": false,
+    "deviceAcceptance": false,
+    "sdkProducerRun": false,
+    "upload": false
+  },
+  "qualifications": [
+    "This is the complete unchanged original dependency-free Bridge/Picker AppleCompilation framework target. Both actual UIKit-based SwiftUI picker architecture branches compiled against the installed iPhoneSimulator27.0 SDK.",
+    "Xcode27.0/27A266a and Swift6.4 were measured on the actual host; no Xcode27.2 or original published SDK/artifact applicability is inferred.",
+    "All17 source inputs matched the original Git package tree and remained equal before/after. The exact same subtree was verified in root446, not the whole root App source.",
+    "Historical Verification files are copied only to preserve complete source-tree identity. Their prior receipts are not reused for current acceptance.",
+    "The target is explicitly compile-only in its original source. No app/engine is booted and no AppGroup/OS callback/window/native editing/UI behavior or signing/device/TestFlight acceptance is claimed.",
+    "The original framework binary and six module outputs are retained at recorded private Mac2 paths with SHA256. They are validation outputs, not a new SDK catalog or distributable producer.",
+    "Original Mac1 QL and Mac2 Cherri jobs/caches and root Platform graph were untouched. Both worker native lanes were released after observed command completion."
+  ]
+}
