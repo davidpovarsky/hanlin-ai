@@ -3,6 +3,9 @@ import Testing
 import UIKit
 import ImageIO
 import UniformTypeIdentifiers
+import SwiftUI
+import Observation
+import MCP
 import HanlinScriptDeviceServices
 @testable import AI_Hanlin
 
@@ -133,6 +136,371 @@ struct HanlinVisionPresentationTests {
         task.cancel()
         do { _ = try await task.value; Issue.record("A cancelled thumbnail was returned") }
         catch is CancellationError { }
+    }
+
+    // Keep the new real-window and large-image fixtures sequential without
+    // changing the scheduling or bodies of the seven existing Vision methods.
+    @MainActor
+    @Suite("Historical MCP inline images", .serialized)
+    struct LegacyInlineImages {
+        @Test func legacyMCPImageRoundTripPreservesEnvelopeAndEXIFOrientation() async throws {
+            let originalFixture = HanlinVisionPresentationTests()
+            let (url, original) = try originalFixture.orientedTIFF()
+            defer { try? FileManager.default.removeItem(at: url) }
+            let bytes = try Data(contentsOf: url)
+            let block = try inlineMCPBlock(bytes, mime: "image/tiff")
+            #expect(block.imageAnalysis == nil && block.embeddedImageBase64 == nil)
+            #expect(block.imageURL == "data:image/tiff;base64," + bytes.base64EncodedString())
+            let decoded = try await NativeUIImagePreviewDecoder.readLegacyDataURI(try #require(block.imageURL))
+            #expect(decoded.rawPixelWidth == 3 && decoded.rawPixelHeight == 2 && decoded.orientation == 6)
+            let image = try decoded.image()
+            #expect(image.imageOrientation == .right)
+            let expected = UIImage(cgImage: original, scale: 1, orientation: .right)
+            #expect(try originalFixture.renderedRGBA(image, size: CGSize(width: 2, height: 3))
+                == originalFixture.renderedRGBA(expected, size: CGSize(width: 2, height: 3)))
+        }
+
+        @Test func legacyInlineEnvelopeRejectsMalformedTypesAndByteOverflow() async throws {
+            let png = try inlinePNG(.red)
+            let encoded = png.base64EncodedString()
+            let malformed = [
+                "https://example.invalid/image.png", "file:///image.png",
+                "data:image/png," + encoded, "data:image/png;BASE64," + encoded,
+                "data:image/png;charset=utf-8;base64," + encoded,
+                "data:image/png;base64,\n" + encoded, "data:image/png;base64,%%%", "data:image/png;base64,",
+                "data:image/" + String(repeating: "x", count: 256) + ";base64," + encoded
+            ]
+            for value in malformed { try await requireInlineFailure(value, .invalidDataURI) }
+            try await requireInlineFailure("data:image/jpeg;base64," + encoded, .unsupportedImageType)
+            try await requireInlineFailure("data:image/x-hanlin-unknown;base64," + encoded, .unsupportedImageType)
+            let svg = Data(#"<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>"#.utf8)
+            try await requireInlineFailure("data:image/svg+xml;base64," + svg.base64EncodedString(), .unsupportedImageType)
+            try await requireInlineFailure("data:image/png;base64," + Data([1, 2, 3]).base64EncodedString(), .invalidImage)
+
+            // A real PNG plus trailing bytes still has genuine ImageIO metadata.
+            // 4MiB and 4MiB+1 have the SAME Base64 length, exercising the decoded
+            // byte guard independently of the encoded preflight.
+            var exact = png
+            exact.append(Data(repeating: 0, count: 4 * 1_024 * 1_024 - png.count))
+            try requireInlineMetadata(exact, width: 32, height: 24)
+            let admitted = try await NativeUIImagePreviewDecoder.readLegacyDataURI(
+                "data:image/png;base64," + exact.base64EncodedString())
+            #expect(admitted.rawPixelWidth == 32 && admitted.rawPixelHeight == 24)
+            var overflow = exact; overflow.append(0)
+            #expect(overflow.base64EncodedString().count == exact.base64EncodedString().count)
+            try requireInlineMetadata(overflow, width: 32, height: 24)
+            try await requireInlineFailure("data:image/png;base64," + overflow.base64EncodedString(), .inputTooLarge)
+            try await requireInlineFailure("data:image/png;base64," + String(repeating: "A", count: 5_592_412), .inputTooLarge)
+        }
+
+        @Test(.serialized, arguments: InlinePixelBoundary.allCases)
+        func legacyInlinePixelBoundsInspectValidImageMetadata(_ boundary: InlinePixelBoundary) async throws {
+            let (width, height, admitted) = boundary.dimensions
+            let pixels = Data(repeating: 127, count: width * height)
+            let provider = try #require(CGDataProvider(data: pixels as CFData))
+            let image = try #require(CGImage(width: width, height: height, bitsPerComponent: 8,
+                bitsPerPixel: 8, bytesPerRow: width, space: CGColorSpaceCreateDeviceGray(),
+                bitmapInfo: [], provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent))
+            let bytes = NSMutableData()
+            let output = try #require(CGImageDestinationCreateWithData(bytes, UTType.png.identifier as CFString, 1, nil))
+            CGImageDestinationAddImage(output, image, nil)
+            try #require(CGImageDestinationFinalize(output))
+            let data = bytes as Data
+            try #require(data.count <= 4 * 1_024 * 1_024, "Pixel-bound fixtures must first satisfy the byte admission")
+            try requireInlineMetadata(data, width: width, height: height)
+            let uri = "data:image/png;base64," + data.base64EncodedString()
+            if admitted {
+                let preview = try await NativeUIImagePreviewDecoder.readLegacyDataURI(uri)
+                #expect(preview.rawPixelWidth > 0 && preview.rawPixelHeight > 0)
+                #expect(max(preview.rawPixelWidth, preview.rawPixelHeight) <= 2_048)
+                #expect(preview.orientation == 1)
+            } else { try await requireInlineFailure(uri, .imageDimensionsExceeded) }
+        }
+
+        @Test func legacyInlineDecoderHonorsOriginalCancellation() async throws {
+            let uri = "data:image/png;base64," + (try inlinePNG(.blue)).base64EncodedString()
+            let task = Task { try await NativeUIImagePreviewDecoder.readLegacyDataURI(uri) }
+            task.cancel()
+            do { _ = try await task.value; Issue.record("A cancelled legacy inline preview was returned") }
+            catch is CancellationError { }
+        }
+
+        @Test(.serialized, arguments: [true, false])
+        func nativeMCPImagesPreservePriorityAndCurrentSource(compact: Bool) async throws {
+            let redBytes = try inlinePNG(.red), blueBytes = try inlinePNG(.blue)
+            let red = try inlineMCPBlock(redBytes, mime: "image/png")
+            var blue = try inlineMCPBlock(blueBytes, mime: "image/png")
+            blue.id = red.id // A real result may update its payload without changing its occurrence ID.
+            let control = InlineControl(block: red, compact: compact)
+            try await withInlineHost(control) { host in
+                try await host.waitFor(.red)
+                let marker = try #require(host.recorder.marker)
+                control.block = blue
+                try await host.waitFor(.blue)
+                #expect(host.recorder.marker === marker)
+
+                var canonical = blue
+                canonical.embeddedImageBase64 = redBytes.base64EncodedString()
+                canonical.embeddedImageMIMEType = "image/png"
+                control.block = canonical
+                try await host.waitFor(.red)
+                for invalid in ["", "%%%"] {
+                    canonical.embeddedImageBase64 = invalid
+                    control.block = canonical
+                    try await host.waitFor(.white)
+                    try await host.requireStable(.white, for: .milliseconds(600))
+                }
+                control.block = blue
+                try await host.waitFor(.blue)
+
+                // An explicitly present invalid analysis remains the original
+                // analysis error surface; neither canonical nor historical bytes win.
+                canonical.embeddedImageBase64 = redBytes.base64EncodedString()
+                canonical.imageAnalysis = .init(source: .init(pixelWidth: 32, pixelHeight: 24,
+                    originalPixelWidth: 32, originalPixelHeight: 24, orientation: 9, wasDownsampled: false),
+                    operation: "faces", observations: [])
+                control.block = canonical
+                try await host.waitUntil {
+                    host.hasLabel(HanlinVisionImageText.value("visionImage.invalidGeometry"))
+                }
+                control.block = blue
+                try await host.waitFor(.blue)
+
+                host.detach()
+                try await host.waitUntil { host.recorder.disappearances == 1 }
+                try #require(marker.window == nil)
+                control.block = red
+                host.attach()
+                try await host.waitUntil { host.recorder.appearances == 2 }
+                try await host.waitFor(.red)
+                try await host.requireStable(.red, for: .milliseconds(250))
+                #expect(host.recorder.marker === marker && marker.window === host.window)
+                #expect(host.controller.parent === host.container)
+            }
+        }
+
+        enum InlinePixelBoundary: CaseIterable {
+            case dimensionLimit, dimensionOverflow, areaLimit, areaOverflow
+            var dimensions: (Int, Int, Bool) {
+                switch self {
+                case .dimensionLimit: (20_000, 1, true)
+                case .dimensionOverflow: (20_001, 1, false)
+                case .areaLimit: (5_000, 4_000, true)
+                case .areaOverflow: (5_000, 4_001, false)
+                }
+            }
+        }
+
+        private func inlineMCPBlock(_ bytes: Data, mime: String) throws -> NativeUIBlock {
+            let content = MCP.Tool.Content.image(data: bytes.base64EncodedString(), mimeType: mime,
+                annotations: nil, _meta: nil)
+            let rendered = MCPToolBridge.render(.init(content: [content], isError: false), title: "Original MCP image")
+            try #require(rendered.outcome == .succeeded && rendered.uiBlocks.count == 1)
+            let original = try #require(rendered.uiBlocks.first)
+            let restored = try JSONDecoder().decode(NativeUIBlock.self, from: JSONEncoder().encode(original))
+            #expect(restored == original && restored.type == .card)
+            #expect(restored.embeddedImageBase64 == nil && restored.imageAnalysis == nil)
+            return restored
+        }
+
+        private enum InlineColor { case red, blue, white }
+
+        private func inlinePNG(_ color: InlineColor) throws -> Data {
+            let format = UIGraphicsImageRendererFormat(); format.scale = 1; format.opaque = true
+            format.preferredRange = .standard
+            let image = UIGraphicsImageRenderer(size: CGSize(width: 32, height: 24), format: format).image { context in
+                switch color {
+                case .red: UIColor.red.setFill()
+                case .blue: UIColor.blue.setFill()
+                case .white: UIColor.white.setFill()
+                }
+                context.fill(CGRect(x: 0, y: 0, width: 32, height: 24))
+            }
+            return try #require(image.pngData())
+        }
+
+        private func requireInlineFailure(_ uri: String, _ expected: NativeUIImagePreviewDecoder.Failure) async throws {
+            do { _ = try await NativeUIImagePreviewDecoder.readLegacyDataURI(uri); Issue.record("Invalid legacy image was accepted") }
+            catch let failure as NativeUIImagePreviewDecoder.Failure { #expect(failure == expected) }
+        }
+
+        private func requireInlineMetadata(_ bytes: Data, width: Int, height: Int) throws {
+            let source = try #require(CGImageSourceCreateWithData(bytes as CFData, nil))
+            let metadata = try #require(CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any])
+            try #require((metadata[kCGImagePropertyPixelWidth] as? NSNumber)?.intValue == width)
+            try #require((metadata[kCGImagePropertyPixelHeight] as? NSNumber)?.intValue == height)
+            // A corrupt header alone must not qualify the pixel-bound rejection oracle.
+            let proof = try #require(CGImageSourceCreateThumbnailAtIndex(source, 0,
+                [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 8] as CFDictionary))
+            try #require(proof.width > 0 && proof.height > 0)
+        }
+
+        @MainActor @Observable
+        fileprivate final class InlineControl {
+            var block: NativeUIBlock
+            let compact: Bool
+            init(block: NativeUIBlock, compact: Bool) { self.block = block; self.compact = compact }
+        }
+
+        @MainActor private final class InlineRecorder {
+            weak var marker: UIView?
+            var appearances = 0
+            var disappearances = 0
+        }
+
+        private struct InlineFixture: View {
+            let control: InlineControl
+            let recorder: InlineRecorder
+            var body: some View {
+                NativeUIEmbeddedImage(block: control.block, presentationMode: control.compact ? .compact : .expanded)
+                    .frame(width: 160, height: 120)
+                    .background(Color.white)
+                    .background(InlineMarker(recorder: recorder))
+                    .onAppear { recorder.appearances += 1 }
+                    .onDisappear { recorder.disappearances += 1 }
+                    .padding(32)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .preferredColorScheme(.light)
+                    .environment(\.dynamicTypeSize, .large)
+            }
+        }
+
+        private struct InlineMarker: UIViewRepresentable {
+            let recorder: InlineRecorder
+            func makeUIView(context: Context) -> UIView {
+                let view = UIView(); view.isUserInteractionEnabled = false
+                view.accessibilityElementsHidden = true; recorder.marker = view
+                return view
+            }
+            func updateUIView(_ view: UIView, context: Context) { recorder.marker = view }
+        }
+
+        private func withInlineHost(_ control: InlineControl,
+            operation: @MainActor (InlineHost) async throws -> Void) async throws {
+            let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+                .first { $0.activationState == .foregroundActive }, "The original App test host needs a foreground scene")
+            let host = InlineHost(control: control, scene: scene)
+            defer { host.close() }
+            try await operation(host)
+        }
+
+        @MainActor private final class InlineHost {
+            let recorder = InlineRecorder()
+            let window: UIWindow
+            let container = UIViewController()
+            let controller: UIHostingController<InlineFixture>
+            let previousKeyWindow: UIWindow?
+
+            init(control: InlineControl, scene: UIWindowScene) {
+                previousKeyWindow = scene.windows.first { $0.isKeyWindow }
+                window = UIWindow(windowScene: scene); window.frame = scene.coordinateSpace.bounds
+                controller = UIHostingController(rootView: InlineFixture(control: control, recorder: recorder))
+                window.backgroundColor = .white; container.view.backgroundColor = .white
+                controller.view.backgroundColor = .white
+                window.rootViewController = container; window.makeKeyAndVisible(); attach()
+            }
+
+            func attach() {
+                guard controller.parent == nil else { return }
+                container.addChild(controller); controller.beginAppearanceTransition(true, animated: false)
+                controller.view.frame = container.view.bounds
+                controller.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+                container.view.addSubview(controller.view); controller.didMove(toParent: container)
+                controller.endAppearanceTransition(); window.layoutIfNeeded()
+            }
+
+            func detach() {
+                guard controller.parent === container else { return }
+                controller.willMove(toParent: nil); controller.beginAppearanceTransition(false, animated: false)
+                controller.view.removeFromSuperview(); controller.removeFromParent(); controller.endAppearanceTransition()
+            }
+
+            func close() {
+                detach(); window.isHidden = true; window.rootViewController = nil; previousKeyWindow?.makeKey()
+            }
+
+            func waitUntil(_ predicate: () throws -> Bool) async throws {
+                let deadline = ContinuousClock().now.advanced(by: .seconds(3))
+                while try !predicate() {
+                    try #require(ContinuousClock().now < deadline, "The required original native state did not occur")
+                    try await Task.sleep(for: .milliseconds(12))
+                }
+            }
+
+            func waitFor(_ color: InlineColor) async throws {
+                try await waitUntil { recorder.marker?.window === window }
+                try await waitUntil { try sampleMatches(color) }
+            }
+
+            func requireStable(_ color: InlineColor, for duration: Duration) async throws {
+                let deadline = ContinuousClock().now.advanced(by: duration)
+                repeat {
+                    try #require(try sampleMatches(color), "A different original image source became visible")
+                    try await Task.sleep(for: .milliseconds(12))
+                } while ContinuousClock().now < deadline
+            }
+
+            func hasLabel(_ label: String) -> Bool {
+                var visited = Set<ObjectIdentifier>()
+                func contains(_ value: NSObject) -> Bool {
+                    guard visited.insert(ObjectIdentifier(value)).inserted else { return false }
+                    if value.accessibilityLabel == label { return true }
+                    if let view = value as? UIView, view.subviews.contains(where: { contains($0) }) { return true }
+                    for item in value.accessibilityElements ?? [] {
+                        if let object = item as? NSObject, contains(object) { return true }
+                    }
+                    return false
+                }
+                window.layoutIfNeeded(); controller.view.layoutIfNeeded()
+                return contains(controller.view)
+            }
+
+            func sampleMatches(_ color: InlineColor) throws -> Bool {
+                try #require(!window.isHidden && window.isKeyWindow && window.alpha > 0
+                    && window.windowScene?.activationState == .foregroundActive && controller.view.window === window)
+                window.layoutIfNeeded(); controller.view.layoutIfNeeded()
+                let marker = try #require(recorder.marker)
+                let rect = marker.convert(marker.bounds, to: window)
+                try #require(marker.window === window && [rect.minX, rect.minY, rect.width, rect.height].allSatisfy { $0.isFinite }
+                    && rect.width >= 160 && rect.height >= 120 && window.bounds.contains(rect))
+                let format = UIGraphicsImageRendererFormat(); format.scale = 1
+                format.opaque = true; format.preferredRange = .standard
+                var complete = false
+                let image = UIGraphicsImageRenderer(size: window.bounds.size, format: format).image { _ in
+                    complete = window.drawHierarchy(in: CGRect(origin: .zero, size: window.bounds.size), afterScreenUpdates: true)
+                }
+                try #require(complete && image.scale == 1)
+                let bitmap = try #require(image.cgImage)
+                let bounds = CGRect(x: 0, y: 0, width: CGFloat(bitmap.width), height: CGFloat(bitmap.height))
+                let points = [CGPoint(x: rect.midX, y: rect.midY), CGPoint(x: rect.midX - 24, y: rect.midY),
+                    CGPoint(x: rect.midX + 24, y: rect.midY), CGPoint(x: rect.midX, y: rect.midY - 24),
+                    CGPoint(x: rect.midX, y: rect.midY + 24)]
+                let colorSpace = try #require(CGColorSpace(name: CGColorSpace.sRGB))
+                for point in points {
+                    let pixelRect = CGRect(x: (point.x - window.bounds.minX).rounded(.down),
+                        y: (point.y - window.bounds.minY).rounded(.down), width: 1, height: 1)
+                    try #require(bounds.contains(pixelRect))
+                    let pixel = try #require(bitmap.cropping(to: pixelRect))
+                    try #require(pixel.width == 1 && pixel.height == 1)
+                    var rgba = [UInt8](repeating: 0, count: 4)
+                    try rgba.withUnsafeMutableBytes { storage in
+                        let context = try #require(CGContext(data: storage.baseAddress, width: 1, height: 1,
+                            bitsPerComponent: 8, bytesPerRow: 4, space: colorSpace,
+                            bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue))
+                        context.draw(pixel, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+                    }
+                    guard rgba[3] > 240 else { return false }
+                    let r = Int(rgba[0]), g = Int(rgba[1]), b = Int(rgba[2])
+                    switch color {
+                    case .red: if !(r > g + 80 && r > b + 80) { return false }
+                    case .blue: if !(b > r + 80 && b > g + 80) { return false }
+                    case .white: if min(r, min(g, b)) < 240 { return false }
+                    }
+                }
+                return true
+            }
+        }
+
     }
 
     private func orientedTIFF() throws -> (URL, CGImage) {
