@@ -13,22 +13,30 @@ enum HanlinWorkspaceText {
 struct HanlinAgentWorkspaceBrowserView: View {
     let profileID: UUID?
     let original: HanlinWorkspaceConversationOrigin?
+    private let recordedRun: HanlinWorkspaceRecordedRun?
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @State private var center: HanlinWorkspaceBrowserCenter?
     @State private var initializationError: String?
 
-    init(profileID: UUID) { self.profileID = profileID; original = nil }
+    init(profileID: UUID) { self.profileID = profileID; original = nil; recordedRun = nil }
     init(conversation: ChatRecords, conversationID: UUID, owner: HanlinAppAgentSessionOwner,
          modelContext: ModelContext, temporary: Bool) {
-        profileID = nil
+        profileID = nil; recordedRun = nil
         original = .init(conversation: conversation, conversationID: conversationID, owner: owner,
             modelContext: modelContext, temporary: temporary)
     }
 
+    /// Use a run actually returned by the current application's agentWorkspaceRuns.
+    /// Discovery and open revalidate the exact persisted root/run on every refresh.
+    init(rootConversationID: UUID, runID: UUID) {
+        profileID = nil; original = nil
+        recordedRun = .init(rootConversationID: rootConversationID, runID: runID)
+    }
+
     var body: some View {
         Group {
-            if let center { HanlinWorkspaceLibrary(center: center) }
+            if let center, center.recordedRun == recordedRun { HanlinWorkspaceLibrary(center: center) }
             else if let initializationError {
                 ContentUnavailableView(HanlinWorkspaceText.value("workspace.unavailable"),
                     systemImage: "folder.badge.questionmark", description: Text(initializationError))
@@ -36,13 +44,15 @@ struct HanlinAgentWorkspaceBrowserView: View {
         }
         .navigationTitle(HanlinWorkspaceText.value("workspace.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .task {
-            guard center == nil else { return }
+        .task(id: recordedRun) {
+            if let center, center.recordedRun == recordedRun { return }
+            center = nil; initializationError = nil
             guard let application = HanlinApplicationContextRegistry.context(for: modelContext.container) else {
                 initializationError = HanlinWorkspaceText.value("workspace.contextUnavailable")
                 return
             }
-            let value = HanlinWorkspaceBrowserCenter(application: application, profileID: profileID, original: original)
+            let value = HanlinWorkspaceBrowserCenter(application: application, profileID: profileID,
+                original: original, recordedRun: recordedRun)
             center = value; value.refresh()
         }
         .onChange(of: scenePhase) { _, phase in if phase == .active { center?.refresh() } }
@@ -64,20 +74,6 @@ private struct HanlinWorkspaceLibrary: View {
         var id: String { shelf.id + "/" + group.id.uuidString }
     }
 
-    private struct WarningRow: Identifiable {
-        let shelf: HanlinWorkspaceShelf
-        let receipt: HanlinAgentArtifactFileReceipt
-        var id: String { shelf.id + "/" + receipt.file.virtualPath }
-    }
-
-    private var warningRows: [WarningRow] {
-        center.shelves.flatMap { shelf in
-            HanlinWorkspaceArtifactPresentation.exceptionalReceipts(
-                imports: shelf.center.imports, exports: shelf.center.exports
-            ).map { WarningRow(shelf: shelf, receipt: $0) }
-        }
-    }
-
     private var items: [Item] {
         center.shelves.flatMap { shelf in
             HanlinWorkspaceArtifactPresentation.visibleGroups(shelf.center.artifacts,
@@ -95,7 +91,7 @@ private struct HanlinWorkspaceLibrary: View {
 
     var body: some View {
         let visible = items
-        let receipts = warningRows
+        let receipts = center.publicationWarnings
         List {
             if center.error != nil || !center.warnings.isEmpty {
                 Label(text("workspace.partial"), systemImage: "exclamationmark.triangle")
@@ -119,7 +115,7 @@ private struct HanlinWorkspaceLibrary: View {
                 }
             }
             ForEach(receipts) { row in
-                HanlinWorkspaceFileReceiptView(receipt: row.receipt, handle: row.shelf.center.handle)
+                HanlinWorkspaceFileReceiptView(receipt: row.receipt, handle: row.handle)
             }
         }
         .searchable(text: $search, prompt: text("workspace.search"))
@@ -192,7 +188,7 @@ struct HanlinWorkspaceArtifactSummary: View {
 @MainActor
 struct HanlinWorkspaceFileReceiptView: View {
     let receipt: HanlinAgentArtifactFileReceipt
-    let handle: HanlinAgentWorkspaceAccess
+    let handle: HanlinAgentWorkspaceAccess?
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label(HanlinWorkspaceArtifactPresentation.receiptTitle(receipt), systemImage: "doc")
@@ -204,8 +200,13 @@ struct HanlinWorkspaceFileReceiptView: View {
                 Text(HanlinWorkspaceText.value("workspace.fileIndexWarning"))
                     .font(.callout).foregroundStyle(.secondary)
             }
-            NativeRetainedFileRow(reference: receipt.file, onLaunchRequest: nil, showsMetadata: false)
-                .environment(\.nativeUIRetainedFileAccess, .workspace(handle))
+            if let handle {
+                NativeRetainedFileRow(reference: receipt.file, onLaunchRequest: nil, showsMetadata: false)
+                    .environment(\.nativeUIRetainedFileAccess, .workspace(handle))
+            } else {
+                Text(HanlinWorkspaceText.value("workspace.contextUnavailable"))
+                    .font(.callout).foregroundStyle(.secondary)
+            }
         }
     }
 }

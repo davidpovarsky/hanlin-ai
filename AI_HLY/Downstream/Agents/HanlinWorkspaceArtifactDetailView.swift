@@ -88,6 +88,19 @@ struct HanlinWorkspaceArtifactDetailView: View {
                 Section { Text(text("workspace.tombstoneFooter")) }
             }
             if let latest = center.latestVersion(artifact.id) {
+                if artifact.removedAt == nil {
+                    Section {
+                        Button {
+                            Task { @MainActor in
+                                do { try await center.restore(artifact, expectedLatestVersion: latest) }
+                                catch { self.error = HanlinWorkspaceArtifactPresentation.failureMessage(error) }
+                            }
+                        } label: { Label(text("workspace.restoreVersion"), systemImage: "arrow.uturn.backward") }
+                        .disabled(center.pendingRestores.contains(artifact.id))
+                        .accessibilityIdentifier("hanlin-artifact-restore-" + artifact.referenceID)
+                        if center.pendingRestores.contains(artifact.id) { ProgressView(text("workspace.restoring")) }
+                    } footer: { Text(text("workspace.restoreFooter")) }
+                }
                 Section {
                     Button { editor = .version(artifact, expectedLatestVersion: latest) } label: {
                         Label(text("workspace.newVersion"), systemImage: "doc.badge.plus")
@@ -99,6 +112,20 @@ struct HanlinWorkspaceArtifactDetailView: View {
             if !receipts.isEmpty {
                 Section(text("workspace.exportReceipts")) {
                     ForEach(receipts) { HanlinWorkspaceFileReceiptView(receipt: $0.receipt, handle: center.handle) }
+                }
+            }
+
+            let restores = center.restores.filter { $0.originalReference == artifact.referenceID }
+            if !restores.isEmpty {
+                Section(text("workspace.restoreReceipts")) {
+                    ForEach(restores) { item in
+                        HanlinWorkspaceFileReceiptView(receipt: item.receipt, handle: center.handle)
+                        if let restored = item.receipt.artifact {
+                            NavigationLink(text("workspace.openRestoredVersion")) {
+                                HanlinWorkspaceArtifactDetailView(center: center, reference: restored.referenceID)
+                            }
+                        }
+                    }
                 }
             }
 
