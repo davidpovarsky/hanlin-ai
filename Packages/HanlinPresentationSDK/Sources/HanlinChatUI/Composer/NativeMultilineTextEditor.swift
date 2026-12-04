@@ -942,7 +942,7 @@ public final class MultilineInnerTextView: UITextView {
 
         // Only a registered host can consume a staged file. Without one,
         // retain UIKit's ordinary text paste behavior and create no temporary import.
-        guard onPasteFile != nil else {
+        guard let onPasteFile else {
             super.paste(sender)
             return
         }
@@ -971,7 +971,7 @@ public final class MultilineInnerTextView: UITextView {
                 do {
                     try data.write(to: tmpURL)
                     DispatchQueue.main.async {
-                        self.onPasteFile?(tmpURL)
+                        onPasteFile(tmpURL)
                     }
                 } catch {
                     print("写入临时文件失败：\(error)")
