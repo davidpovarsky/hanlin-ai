@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "review": "SCOPED_SOURCE_CLEAR",
+  "reviewer": {
+    "conversationID": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+    "agentID": "agent-1c5ba279574c4be1a51f23b600bd450e",
+    "worker": "bridge_extensions"
+  },
+  "revision": "7e15f1f1ce605c99642dc3424ed4b3fe25f219e9",
+  "sourcePath": "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift",
+  "sourceSHA256": "4488c7417ae9ae741c6f9e08239d876f6b08ac9bb304cb7f19d63fa884f9eb19",
+  "baselineRevision": "789b3519eccf133b76d46963463ce7ceb063684f",
+  "baselineSHA256": "d1df78dcb1bcb45f46f321977d96ab74711a39e0a1b779304fd9a5bfc52500f8",
+  "originalSourceReceipt": {
+    "path": "docs/product-split/evidence/final05-studio-w4-demo-ui-source-20261204/SOURCE-VERIFICATION.json",
+    "sha256": "b711aab1519fce67d540626e4f3d522d0a972ffe9c1f49fd3502699bf8000805"
+  },
+  "reviewMethod": [
+    "Read all five new selector bodies and their install/open/actions/expected-text/reset/save/relaunch/evidence helpers.",
+    "Read all five original App/index entrypoints, model files and script.json manifests at b6a57175c849ab20cd3d909da6f90913f73e4c15. All20 claimed source inputs, including README bytes, independently matched SHA256, byte count and Git blob; README hashes are custody checks, not additional execution evidence.",
+    "Read every original-method diff hunk and five moved helper bodies. Existing visual acceptance assertions are retained; body changes are local-to-private helper name substitutions only.",
+    "Inspected original XCTest setUp: continueAfterFailure=false and explicit en/en_US host locale; original tearDown retains screenshot/tree on failure."
+  ],
+  "checks": [
+    {
+      "family": "expo-form-quiz",
+      "result": "CLEAR",
+      "detail": "Initial Hebrew/no saved state, invalid incomplete submit, exact correct-answer options and 3/3 -> invalidated result ->2/3 ->3/3 match original model. Name code units, submitted state and Hebrew language are checked after acknowledged Save and actual process relaunch."
+    },
+    {
+      "family": "expo-reading-study",
+      "result": "CLEAR",
+      "detail": "Paragraph2, read/unread toggles, bookmark2, font20->22, bounded paragraph5, return bookmark and Hebrew restored values match actual handlers/model."
+    },
+    {
+      "family": "expo-study-dashboard",
+      "result": "CLEAR",
+      "detail": "Sunday30+Tuesday15+Saturday60 =105, original30-minute goal gives2/7 qualifying days; all7 values, last selected day60, daily goal30 and Line selection are checked after original save/reopen. Chart frame is presence only."
+    },
+    {
+      "family": "expo-lights-game",
+      "result": "CLEAR",
+      "detail": "Original Diagonal scramble0/4/8 solves in3; solved controls disable; Undo and replay restore win. Edges selection cancel preserves old state, confirmed selection starts fresh. Partial1 then3/5/7 matches original Edges scramble. Exact9 native labels and move count compare after saved relaunch."
+    },
+    {
+      "family": "nativescript-image-drawing",
+      "result": "CLEAR",
+      "detail": "Original automation identifiers, rotations0/45/90/180, scale100->125, right/up8-unit edits, undo to(8,0), before/after mode, Hebrew bidi isolates, persisted state and intentionally transient history match actual original code. Save disabled on exact restored acknowledged state."
+    },
+    {
+      "family": "shared route",
+      "result": "CLEAR",
+      "detail": "Each selector copies through original Studio gallery into nonce folder, changes only name/hanlinAppID/all localizedNames via native source editor and compares all other manifest fields. Only original files capability is declared. Actual compiler/import/Install/catalogue path is required; missing original example or failure does not skip. Reset confirmation is cancelled. No direct injected store/files/state or existing package replacement."
+    }
+  ],
+  "originalAssertionsPreserved": true,
+  "newSelectors": [
+    "HanlinMiniAppsUITests/testStudioFormQuizValidatesAnswersAndRestoresSavedWork",
+    "HanlinMiniAppsUITests/testStudioReadingDemoRestoresPositionMarksBookmarkAndTextSize",
+    "HanlinMiniAppsUITests/testStudioDashboardUsesEnteredChartValuesAndRestoresSavedWork",
+    "HanlinMiniAppsUITests/testStudioLightsGameSolvesUndoesAndRestoresTheActualBoard",
+    "HanlinMiniAppsUITests/testStudioNativeImageEditorTransformsUndoesAndRestoresSavedState"
+  ],
+  "executionsByReviewer": {
+    "tests": 0,
+    "nativeJobs": 0,
+    "parse": 0,
+    "compiler": 0
+  },
+  "qualifications": [
+    "Source review only. New selectors remain AUTHORED_NOT_RUN; no native XCTest parse/typecheck/App execution gate is inferred here.",
+    "Actual native accessibility hierarchy for Picker/Stepper/control children, installed-SDK applicability, interaction timing and rendering still require execution on the admitted original source.",
+    "Chart frame presence is not a pixel plot oracle. Image status/labels/screenshots are not PNG pixel/alpha/file-byte or drawing-rejection proof.",
+    "Malformed persisted bytes, filesystem errors, cross-package isolation, concurrent windows, upgrades, performance, physical device and TestFlight remain separate gates.",
+    "No runtime/example source, test assertion, SDK/catalogue or producer was modified or rerun by this reviewer."
+  ],
+  "sourceInputs": [
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/script.json",
+      "bytes": 721,
+      "sha256": "78201a5ca9024aeeffadc7e1aff5e78a2d18e675d38af6173a1f79d711167275",
+      "gitBlob": "f84a214e87d81adb9b44a8a455257b6d16d1a31b"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/README.md",
+      "bytes": 5377,
+      "sha256": "b6e42a59ffe62f88004263cfadd3e4b2ff7e261f78d72cc5c3a7dc6204ceeec1",
+      "gitBlob": "f0845085b100b50d90dcaa22800a55e9b5c78e81"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/model.ts",
+      "bytes": 4378,
+      "sha256": "0cbd1af8f40ee15471f5d5565276a3c827f491bf4f665f4682c17caa8836a101",
+      "gitBlob": "af25226cb619c5bb81e3ee75f4f967d49cabbbb3"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/App.tsx",
+      "bytes": 11839,
+      "sha256": "8e78d62bd36730c040682fb65f7a4ce4e2af230e7f6159a00b49e452a5792133",
+      "gitBlob": "a2528f9812de264dfbf6c593718e57a0fb65519d"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/script.json",
+      "bytes": 748,
+      "sha256": "cb2e06e4824d1af96ea1016bbcfa8f0c7bd8cd6547b8c06a39014eac954dca4d",
+      "gitBlob": "97771b419a1e6db8ba62060ce48e37fc4a654629"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/README.md",
+      "bytes": 5535,
+      "sha256": "c593df3d9c5f5dbde451823c6873fe1882b8352572c5bf6ae70adfbf81092e2c",
+      "gitBlob": "e754b04db2cb9c3465d9853b549af5e01463412f"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/model.ts",
+      "bytes": 4574,
+      "sha256": "b096f6c11025c4efb4cd6549b013a719dc03a64f0381dd903c4d43b594980e13",
+      "gitBlob": "d9b7c012f2538fa1c52ad41eb7799562a89a2ad6"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/App.tsx",
+      "bytes": 12673,
+      "sha256": "1b9c9645e7c650f46d0464dda7b0ffc770a55e9076d3afd4f2d93090805c8e64",
+      "gitBlob": "7f10bea4c79b340ac04629026c2309decab84410"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/script.json",
+      "bytes": 785,
+      "sha256": "30ae6f29bfaae3894a8bd03d6e77f1519c540b6f7e743f96acb28d23dff33eb3",
+      "gitBlob": "64d44ff955b52cc2f29944b128c12ee89f2c02ec"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/README.md",
+      "bytes": 5190,
+      "sha256": "e31c90fe8fb5b5c29d7c5344e9e2bdae2c7398388d7c27f36eef59c4a4798da1",
+      "gitBlob": "67facea1f31cb9cb4b87fc78794ef0696400e0a3"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/model.ts",
+      "bytes": 2855,
+      "sha256": "f66ae11623aa9f48912cacf0ed611c842eb0261502480d0e72693af86c7e09c9",
+      "gitBlob": "e171d8f2855116f1cdf912ecb648d67f5afa736e"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/App.tsx",
+      "bytes": 12773,
+      "sha256": "8421c6ff296ac158d73c04c9152bbe658b7439cea0fb94b020f77bf8719142ae",
+      "gitBlob": "516b1b5d5fa8b466c6f58cd0f689cc1690b52d4f"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/script.json",
+      "bytes": 742,
+      "sha256": "ff064ce9f1625b992d23fa93fb92bac845d122aa404d98da9432093a9027afab",
+      "gitBlob": "d7eb1c820d550e528276efd8889bdb55e5b4d944"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/README.md",
+      "bytes": 5257,
+      "sha256": "a7cc669ec67458ad42691d3d5409dbbe12e37897ffe1081113ade8288d2fb0a2",
+      "gitBlob": "2d089dbc6acd58a287b6a652f226c417c9f58caf"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/model.ts",
+      "bytes": 3225,
+      "sha256": "b3c37a5507cf167895c806d9b5ff45697db7c596cf3d654387fee6b2f30b0460",
+      "gitBlob": "bf6da14414a27dced657fce1c630e8e13dfcc139"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/App.tsx",
+      "bytes": 12743,
+      "sha256": "8d044a915b8690de25fc83ace0bd26fa7f0cf04a40c39ddc2691e98b12cea498",
+      "gitBlob": "4d307c050ff8fa06d29782383d484a73b6f830f2"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/script.json",
+      "bytes": 799,
+      "sha256": "3a3f7653954774d3196d5267a066c5aafa4bd54fd1e9a43ba272e64ac1d5dfaa",
+      "gitBlob": "34bfa06ebf55cf4e8ccad87f17f76b2b038152ad"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/README.md",
+      "bytes": 5742,
+      "sha256": "520c2f36b86c2da8839a0d5d8cc7013c643752f13f882b10d54daea4ec73b826",
+      "gitBlob": "c8bd3c00194e837c89d6635345c57750d3cf9874"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/model.ts",
+      "bytes": 4998,
+      "sha256": "d0920de37b580f27bd82c07e95b5a4b5e151f265704f84663478bd866294d844",
+      "gitBlob": "b3b310c12b0cfbbb9b46090b8b49dee10ec6c516"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/index.ts",
+      "bytes": 14377,
+      "sha256": "bb117c46ad1dc0f7aaa0e2f040a74261b589c3acc9820fb90a0f7d03dbee454f",
+      "gitBlob": "47596ea2a7aa448abcfbed635d27fb34e11bf4f3"
+    }
+  ],
+  "reviewedAt": "2026-12-04T07:17:10.222848+00:00"
+}
