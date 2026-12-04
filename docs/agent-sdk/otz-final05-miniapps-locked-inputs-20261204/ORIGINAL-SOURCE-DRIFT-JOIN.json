@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "atUTC": "2026-12-04T02:52:19.174944+00:00",
+  "originSource": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "originRun": 47237753102,
+  "originArtifact": 15791077381,
+  "fullArtifactBytes": 81054694,
+  "fullArtifactSHA256": "982f4532bc64e9da06d87c8a29cb3f0908d6de4f3f61f9cd907f7041e4887998",
+  "retainedCompactZIP": {
+    "path": "/mnt/development/projects/evidence/otz-final05-miniapps-locked-inputs-20261204/original-47237753102-source-drift-proof.zip",
+    "bytes": 54499,
+    "sha256": "b79fd4a06949aa657c5bf829c7e3dab5e652fd253dc291e782f0cd84329cecec"
+  },
+  "originalFixedMembers": [
+    {
+      "path": "CUSTODY.json",
+      "bytes": 19695,
+      "sha256": "5df6b0a0c62efd3fc6d9d8f85ddceed2a9ac5445f0b3b37ee3ec2e73b5ba67cb"
+    },
+    {
+      "path": "upstream-resolution.json",
+      "bytes": 21370,
+      "sha256": "8f6ea7a62826c4622fd93665f84170213104f0d7115eeaf3f1f128b30fa79dbd"
+    },
+    {
+      "path": "upstream-inputs.patch",
+      "bytes": 302490,
+      "sha256": "075ae3139cac8164eecbed1575cc141361d030e2d808c4753098df20a63235fc"
+    },
+    {
+      "path": "foreground-results.json",
+      "bytes": 25171,
+      "sha256": "09bdd729d819872039c75dedee2e30ae80eac7ba3523a217df6a0808ce10deca"
+    }
+  ],
+  "resolverChanges": [
+    {
+      "path": "Scripts/Expo/package.json",
+      "beforeSHA256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+      "afterSHA256": "8263b1819e337ab0ae5c72618dd1cee67631bf439431403fce9446dc51302556"
+    },
+    {
+      "path": "Scripts/Expo/dependency-lock.json",
+      "beforeSHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+      "afterSHA256": "4db1540409d92173be725d907cb80971fa499da8a75f37d65de4d100864e654a"
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "beforeSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+      "afterSHA256": "39b970619cfc146b173dc9b54ba0fb5b283acd52813fd6be24d01f9d1fcd073f"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+      "beforeSHA256": "8e99e562bacbe6354bc23caf6a1233930a1e0d61c3abe0444195dd36164f747d",
+      "afterSHA256": "fe2c198fc06541bd0606a1f6f6a3a2fc6bb3a7d88bd41a6e39d230c3c19ccc5f"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+      "beforeSHA256": "5c28d3e33ecd38d42ddf13e44ddaab9d277d8dfd9b2742bf6d14293675437a8c",
+      "afterSHA256": "cc2c3fba9c89f9b46f431d9be15be51336f4806c669e017ff15667a8d4576a25"
+    },
+    {
+      "path": "Tools/SwiftUIBridge/configuration.json",
+      "beforeSHA256": "a8711bcfc51ae85ee58cf8ebd5a5724c6a142994dcbe3d558e8644d9c48fda8a",
+      "afterSHA256": "7a60525fee1a7744c39058a35b7f7f42e085acf28d80731d61682ec15919d3d4"
+    },
+    {
+      "path": "Generated/SwiftUIBridge/bridge-manifest.ts",
+      "beforeSHA256": "a56c8a16334bfe76ebe6489fc1f018f25f28f7cadba6c1ef11a268e5336f3b37",
+      "afterSHA256": "b984d4a6bc0c96bcb87edf3c8dd3a9862c2cd2818476804415586a538badd192"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+      "beforeSHA256": "a56c8a16334bfe76ebe6489fc1f018f25f28f7cadba6c1ef11a268e5336f3b37",
+      "afterSHA256": "b984d4a6bc0c96bcb87edf3c8dd3a9862c2cd2818476804415586a538badd192"
+    },
+    {
+      "path": "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
+      "beforeSHA256": "659364752ba7b69ef70d90f5aad061f391526cb8b6f135a47bf72f0f19b00e18",
+      "afterSHA256": "ff5e7c586b5c11cbd9fedd202998c73073b0c026999f51619e80790d4ee060ad"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+      "beforeSHA256": "659364752ba7b69ef70d90f5aad061f391526cb8b6f135a47bf72f0f19b00e18",
+      "afterSHA256": "ff5e7c586b5c11cbd9fedd202998c73073b0c026999f51619e80790d4ee060ad"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/package.json",
+      "beforeSHA256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568",
+      "afterSHA256": "e5e8923a81f5c5798dd71284c1211bc4870fcbf2b573b0483b497d368191069c"
+    },
+    {
+      "path": "Fixtures/ExpoSwiftUIProbe/package.json",
+      "beforeSHA256": "7234c13c597bc7c71862cc1562ba3b4c68cea4528e1c8fa20bd512eb7d2510e7",
+      "afterSHA256": "e6be39e4ee4297f9cacaff480b99ba3e2341a944d744292076f2db521e4823c0"
+    },
+    {
+      "path": "Fixtures/ExpoNativeAPIProbe/package.json",
+      "beforeSHA256": "26af91566f2f81a618d2c0858dc2770e610d95894742c749a0a654bd56a8724b",
+      "afterSHA256": "0621b0f082bac9795c1433ad9a37d6cdf463e5205a0390152065d123d7ef35c8"
+    },
+    {
+      "path": "Fixtures/ExpoWidgetsProbe/package.json",
+      "beforeSHA256": "3b187b9ab9e15bee695998de543fbdb8a327c3bfe237a6f9819e5456bb12b66b",
+      "afterSHA256": "bfe3e630ecc85f7d3c62c80d847aef37023754afa8ab157feaac003429275403"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "beforeSHA256": "d8788fc53d7c1c2b59561c63685bdd005aa2b3e23932042c3275978402220529",
+      "afterSHA256": "760b628d637114d451acea302d6e9e050d4d20a5829aeb604f503d57e20c9ef2"
+    },
+    {
+      "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+      "beforeSHA256": "a8c897fe4b3d57b5941848b5a53e7dae052a7e1f5b5935977ba1840443a1a257",
+      "afterSHA256": "bbaa66584bfab5da624be739a38d25925dc0a5932dec7f26006ee9e936116510"
+    },
+    {
+      "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/RenderingModeModifier.swift",
+      "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "afterSHA256": "6b4b3ec4bd7d4a1ec30f25d7fd5353af4a668fce7a104a1f9fcf87ec5a142ba8"
+    },
+    {
+      "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "beforeSHA256": "b3ee81caddf4afcdf772f193625a19a9cfd9c65b0f3c1f0350410231868ac244",
+      "afterSHA256": "6e5bd456a7726acd22f881e508f4b4ad1a418a7f00fe37d1054c651150000b6b"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+      "beforeSHA256": "425e5bae37920bd571a469c273c923471cb9f1cad5a945e7f28bf972fff8b0d1",
+      "afterSHA256": "ac0e675a68b86b977be6e60f09c91e85aa08fa132b8adcff8743b6122c020ecb"
+    },
+    {
+      "path": "Scripts/MiniApps/upstream-resolution.json",
+      "beforeSHA256": "a2491cd97db234c8a88e9e21b34538862a76c5e28f13b17678c4e8870968e1ad",
+      "afterSHA256": "3b9cc64067b266152f245ec70b34756e9fd640f8b5300cac20dce4b6db58226c"
+    }
+  ],
+  "actualDiffPaths": [
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "Fixtures/ExpoNativeAPIProbe/package.json",
+    "Fixtures/ExpoSwiftUIProbe/package.json",
+    "Fixtures/ExpoWidgetsProbe/package.json",
+    "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
+    "Generated/SwiftUIBridge/bridge-manifest.ts",
+    "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+    "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+    "Packages/HanlinExpoUI/package.json",
+    "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+    "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+    "Scripts/Expo/dependency-lock.json",
+    "Scripts/Expo/package-lock.json",
+    "Scripts/Expo/package.json",
+    "Scripts/ExpoNativeAPI/dependency-lock.json",
+    "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+    "Scripts/MiniApps/upstream-resolution.json",
+    "Scripts/NativeScript/package-lock.json",
+    "Tools/SwiftUIBridge/configuration.json",
+    "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json"
+  ],
+  "native16Declared": [
+    "RuntimeDependencies.lock.json",
+    "Scripts/Expo/dependency-lock.json",
+    "Scripts/Expo/prepare-ios-dependencies.mjs",
+    "Scripts/Expo/build-original-expo-source.mjs",
+    "Scripts/Expo/build-original-widget-runtime.mjs",
+    "Scripts/Expo/package-lock.json",
+    "Scripts/Expo/babel.config.cjs",
+    "Scripts/ExpoNativeAPI/dependency-lock.json",
+    "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+    "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+    "Scripts/NativeScript/dependency-lock.json",
+    "Scripts/NativeScript/package-lock.json",
+    "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+    "Scripts/NativeScript/build-metadata-tool.py",
+    "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+    "Scripts/Runtime/prepare-runtime-core.sh"
+  ],
+  "native16TouchedByActualPreparationDiff": [
+    "Scripts/Expo/dependency-lock.json",
+    "Scripts/Expo/package-lock.json",
+    "Scripts/ExpoNativeAPI/dependency-lock.json",
+    "Scripts/NativeScript/package-lock.json"
+  ],
+  "actualPackageLocks": [
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "rawGit73SHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+      "actualPreparedSHA256": "8a9663ed1ea2cde5979116cbf9e15840da729cb7063c24335aa29f76aaa9aa3f",
+      "equal": false
+    },
+    {
+      "path": "Scripts/NativeScript/package-lock.json",
+      "rawGit73SHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+      "actualPreparedSHA256": "c2069130fa605e5bc077ceae438c9f6700157cc043aad2b13defcbf5906b54c4",
+      "equal": false
+    }
+  ],
+  "foregroundReport": {
+    "status": "EXECUTED_PASS",
+    "count": 53,
+    "reuseValidated": false
+  },
+  "boundaries": [
+    "Original already-executed preparation only; no fresh resolver/native/helper invocation",
+    "This exact physical source drift would be rejected by the unchanged original publisher Git-input guard",
+    "The original foreground53 source/compiler/raw lineage verifier remains authoritative for reuse"
+  ]
+}

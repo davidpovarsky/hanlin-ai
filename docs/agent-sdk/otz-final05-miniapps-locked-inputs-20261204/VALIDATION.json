@@ -1,0 +1,197 @@
+{
+  "schema": "otz-final05-original-miniapps-locked-input-routing/v1",
+  "createdAtUTC": "2026-12-04T02:58:06.662791+00:00",
+  "status": "SOURCE_ROUTING_EXECUTED_PASS",
+  "product": {
+    "source": "f899a2bbd3d1ad9f7d9b94814bf6b3145ae3190b",
+    "tree": "08a746910f4cd3e19d8ab97505cc4bfd8820c25e",
+    "parent": "17d3f557487fade67078358f7868a2570ba8d9e3",
+    "publicParentExactTreeCounterpart": "36800eb11b6a30c15b133c338607256e1b46131a",
+    "publicParentTree": "3f43eedaf47b7d5e51eeb45b54646ce1017f14e2",
+    "path": ".github/workflows/validate-app-split.yml",
+    "beforeBlob": "cae165ba64dc2cff2ff386fc2cf070c20b1f54a5",
+    "afterBlob": "2f8b7b5f1f189716e1bac8d92a6a92ec7c535f3c",
+    "afterSHA256": "fd441fd3fcec00b260bfabc65babaec043271afa04ff0db193c1aedbf9879526",
+    "diff": {
+      "insertions": 34,
+      "deletions": 3
+    }
+  },
+  "actualRoutingTests": {
+    "harnessSHA256": "a6c542f41394e52ab42eb1928026e17d7779a0dc4d43f065d74776261a398fb8",
+    "methodCount": 6,
+    "red": {
+      "startedAtUTC": "2026-12-04T02:47:40.498784+00:00",
+      "exit": 1,
+      "failures": 4,
+      "errors": 1,
+      "durationSeconds": 5.179
+    },
+    "green": {
+      "startedAtUTC": "2026-12-04T02:48:30.158115+00:00",
+      "exit": 0,
+      "passed": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "durationSeconds": 3.86
+    },
+    "scope": "Two original workflow shell blocks executed with recording spies for python3/node/git/tar/cp; complete other YAML settings and steps compared. No original verifier, resolver, exporter or native preparation executed in these routing controls.",
+    "defaultTraceSHA256": "6be417e56232bca2c65a420f95acf520c0a833e995d562ff536734f6f0345670",
+    "sourceControlsArchive": {
+      "path": "SOURCE-CONTROLS.tar.xz",
+      "bytes": 13564,
+      "sha256": "bcd3d95b588c14dba0514a7a5b6d168e234b3b2603c467e8742d0c1a145eb903",
+      "members": [
+        {
+          "path": "original-workflow.yml",
+          "bytes": 37220,
+          "sha256": "3a4e3568d5f327a143aa62bc3d4074b486bcf0b2e39e3af11c970737434dd4ba"
+        },
+        {
+          "path": "workflow.patch",
+          "bytes": 4986,
+          "sha256": "2bcf890057de196b7f93531ac51c987b163ff0c5e079634876f0e548d491c2e6"
+        },
+        {
+          "path": "verify_workflow_routing.py",
+          "bytes": 8032,
+          "sha256": "a6c542f41394e52ab42eb1928026e17d7779a0dc4d43f065d74776261a398fb8"
+        },
+        {
+          "path": "red.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "red.stderr.log",
+          "bytes": 5516,
+          "sha256": "c2da6b4a646c12ada34c55cc864fdb5249258249bf3ee2636ee3e50e507b7e27"
+        },
+        {
+          "path": "green.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "green.stderr.log",
+          "bytes": 1186,
+          "sha256": "58715ef000f0420d4504d47ce12dc6e5e36d162f3928244eefb8169682f75284"
+        },
+        {
+          "path": "ROUTING-RUNS.json",
+          "bytes": 12664,
+          "sha256": "c8de2b3c8a9a35f193fbaf77aacdff3f0f06769f081d2f7cddd239ca45f4d17c"
+        },
+        {
+          "path": "green/default-current.json",
+          "bytes": 2644,
+          "sha256": "6be417e56232bca2c65a420f95acf520c0a833e995d562ff536734f6f0345670"
+        },
+        {
+          "path": "green/default-original.json",
+          "bytes": 2644,
+          "sha256": "6be417e56232bca2c65a420f95acf520c0a833e995d562ff536734f6f0345670"
+        },
+        {
+          "path": "green/locked.json",
+          "bytes": 3362,
+          "sha256": "52d2266c169af866e73b50a3d15c82c2fc5f62a257e68bf25d99e18ba8519143"
+        },
+        {
+          "path": "green/reject-after.json",
+          "bytes": 1849,
+          "sha256": "b56395bca8e8662da4c44ca314bbe297d41ae223e08430f338ec94bb694bb997"
+        },
+        {
+          "path": "green/reject-before.json",
+          "bytes": 1006,
+          "sha256": "9163c37d85f8e0198e0e6787d96b8022d531d481b5aaf65c24e682ec67478165"
+        },
+        {
+          "path": "green/reject-catalog.json",
+          "bytes": 2936,
+          "sha256": "3e52d3d049c0ca8d44d3cadc989f2c2bb61a84adeff557266a74e1f31bd017b2"
+        },
+        {
+          "path": "red/default-current.json",
+          "bytes": 2644,
+          "sha256": "6be417e56232bca2c65a420f95acf520c0a833e995d562ff536734f6f0345670"
+        },
+        {
+          "path": "red/default-original.json",
+          "bytes": 2644,
+          "sha256": "6be417e56232bca2c65a420f95acf520c0a833e995d562ff536734f6f0345670"
+        },
+        {
+          "path": "red/locked.json",
+          "bytes": 2643,
+          "sha256": "afbcd42de11c861684e7ede5d03e0cba7bfad94152eb64152d59b7f53b610b1a"
+        },
+        {
+          "path": "red/reject-after.json",
+          "bytes": 2646,
+          "sha256": "f8aad1bd635ce0b046617e0fc4ceb81550124bc1a91b19bf76acb1bf24ce755c"
+        },
+        {
+          "path": "red/reject-before.json",
+          "bytes": 2647,
+          "sha256": "334769f810351b7a8582d524966957b5377759ad85e7870dc82c8508222014a4"
+        },
+        {
+          "path": "red/reject-catalog.json",
+          "bytes": 2648,
+          "sha256": "95927b5421697e33c46aaa4f8fea0cbf2594a3d0dc0e3f3c81549c17e5a962b3"
+        }
+      ]
+    }
+  },
+  "unchangedOriginalVerifier": {
+    "path": "Scripts/CI/verify_sdk_native_locked_inputs.py",
+    "sha256": "3f1748102b4f60ed45131b0bc433e1649f1857e45e4625b8748aea3888c7f49e",
+    "testsRepeated": false,
+    "beforeAfterBinding": "actual GITHUB_SHA and committed 16 native source inputs",
+    "catalogBinding": "same source snapshot and complete original 20 targets",
+    "checkDispatchNotUsed": "Original flag binds the different build-ios26-unsigned-ipa workflow input schema, not this original MiniApps schema."
+  },
+  "originalCommands": [
+    "python3 Scripts/CI/verify_sdk_native_locked_inputs.py --expected-head \"$GITHUB_SHA\" --output \"$SPLIT_EVIDENCE/sdk-native-locked-before.json\"",
+    "python3 Scripts/CI/verify_sdk_native_locked_inputs.py --expected-head \"$GITHUB_SHA\" --before \"$SPLIT_EVIDENCE/sdk-native-locked-before.json\" --output \"$SPLIT_EVIDENCE/sdk-native-locked-after.json\"",
+    "python3 Scripts/SDK/native_artifacts.py export --root \"$GITHUB_WORKSPACE\" --output \"$SPLIT_EVIDENCE/prepared-native\"",
+    "python3 Scripts/SDK/native_artifacts.py verify --catalog \"$SPLIT_EVIDENCE/prepared-native/native-artifacts.json\" --assets \"$SPLIT_EVIDENCE/prepared-native\"",
+    "python3 Scripts/CI/verify_sdk_native_locked_inputs.py --expected-head \"$GITHUB_SHA\" --before \"$SPLIT_EVIDENCE/sdk-native-locked-before.json\" --catalog \"$SPLIT_EVIDENCE/prepared-native/native-artifacts.json\" --output \"$SPLIT_EVIDENCE/sdk-native-locked-catalog.json\""
+  ],
+  "retainedOriginalProducerEvidence": {
+    "run": 47237753102,
+    "source": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "aggregateConclusion": "failure",
+    "publisherEligible": false,
+    "artifact": 15791077381,
+    "artifactBytes": 81054694,
+    "artifactSHA256": "982f4532bc64e9da06d87c8a29cb3f0908d6de4f3f61f9cd907f7041e4887998",
+    "compactArchiveBytes": 54499,
+    "compactArchiveSHA256": "b79fd4a06949aa657c5bf829c7e3dab5e652fd253dc291e782f0cd84329cecec",
+    "sourceJoinSHA256": "65de2093c32d13de0ecac9a43c752d5c38ec2dacfc7a3875c0bd7ef842714cde",
+    "resolverSourceChanges": 20,
+    "gitPatchPaths": 21,
+    "changedNativeRecipeInputs": 4
+  },
+  "review": {
+    "root": "APPROVED source routing diff and actual red/green before publication",
+    "defaultResolverPreserved": true,
+    "nativeAndSigningAndPublisherGuardsPreserved": true,
+    "originalPreparedArtifactRetentionPreserved": true
+  },
+  "boundaries": {
+    "nativeRuns": 0,
+    "workflowDispatches": 0,
+    "producerRuns": 0,
+    "publisherRuns": 0,
+    "installRuns": 0,
+    "fullAppAcceptance": false,
+    "binaryABIAcceptance": false,
+    "testFlightAcceptance": false,
+    "old53SourceReuseQualified": false,
+    "futureAction": "Compose the exact workflow leaf into the frozen original source; the existing sole operator dispatches once with sdk_native_locked_inputs=true. Original source, native, publisher and restore guards still determine execution and reuse."
+  }
+}
