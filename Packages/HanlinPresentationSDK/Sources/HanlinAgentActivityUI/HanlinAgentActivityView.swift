@@ -102,10 +102,11 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
     }
 
     @MainActor
-    private func headerTitle(for phase: AgentActivityHeaderPhase) -> String {
+    private func headerTitle(for phase: AgentActivityHeaderPhase, activities: [AgentDisplayActivity]) -> String {
         switch phase {
         case .working:
-            return String(localized: "Thinking", bundle: HanlinLocalization.bundle)
+            return run.flatMap { AgentActivityTitleBuilder.activeTitle(for: $0, activities: activities) }
+                ?? String(localized: "Thinking", bundle: HanlinLocalization.bundle)
         case .awaitingApproval:
             return String(localized: "Waiting for your confirmation", bundle: HanlinLocalization.bundle)
         case .history:
@@ -226,6 +227,12 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                         ForEach(activities) { activity in
                             if activity.kind == .reasoning {
                                 reasoningRow(activity, run: run)
+                            } else if activity.kind == .narrative {
+                                Text(activity.title)
+                                    .font(HanlinTypography.footnote)
+                                    .foregroundStyle(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .accessibilityIdentifier("hanlin-progress-summary-\(activity.id)")
                             } else {
                                 activityRow(activity, approval: approvals[activity.id],
                                     isCurrent: shimmerOwners.contains(.activity(activity.id)))
@@ -256,7 +263,7 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                         approvalView(pending)
                     }
                 } label: {
-                    HanlinActivityHierarchyHeader(title: delegation == nil ? headerTitle(for: phase) : activityHierarchyTitle,
+                    HanlinActivityHierarchyHeader(title: delegation == nil ? headerTitle(for: phase, activities: activities) : activityHierarchyTitle,
                         symbol: delegation == nil ? "sparkles" : "person.crop.circle", depth: hierarchyDepth,
                         isExpanded: hierarchyIsExpanded,
                         isActive: shimmerOwners.contains(.root), isHistory: phase == .history)
@@ -271,7 +278,7 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                 // The same root status covers the admitted model request before
                 // its first output. It adds no synthetic stored activity or row.
                 HanlinActivityHierarchyHeader(
-                    title: String(localized: "Thinking", bundle: HanlinLocalization.bundle),
+                    title: headerTitle(for: phase, activities: activities),
                     symbol: "sparkles", isExpanded: false, isActive: phase.showsShimmer)
                     .accessibilityIdentifier("hanlin-model-request-status")
             }
@@ -283,10 +290,32 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
 
     @MainActor
     private func reasoningRow(_ activity: AgentDisplayActivity, run: AgentRun) -> some View {
-        let summary = AgentActivityComposer.reasoningDisplayText(for: activity, in: run)
+        let display = AgentActivityComposer.reasoningDisplayText(for: activity, in: run)
+        let stepIDs = Set(activity.sourceStepIDs)
+        let summary = run.steps.filter { stepIDs.contains($0.id) }
+            .sorted { $0.sequence > $1.sequence }
+            .lazy.compactMap(AgentActivityTitleBuilder.semanticSummary).first
         return Group {
-            if !summary.isEmpty {
-                ReasoningDisplayText(text: summary)
+            if !display.isEmpty {
+                // The timeline stays concise. The original permitted public
+                // reasoning remains selectable in its own native disclosure.
+                DisclosureGroup(isExpanded: Binding(
+                    get: { activityIsExpanded(activity.id) },
+                    set: { expanded in
+                        if let state = messageState { state.setExpanded(expanded, activityID: activity.id) }
+                        else if expanded { expandedActivityIDs.insert(activity.id) }
+                        else { expandedActivityIDs.remove(activity.id) }
+                    }
+                )) {
+                    ReasoningDisplayText(text: display)
+                } label: {
+                    HanlinActivityHierarchyHeader(
+                        title: summary ?? String(localized: "Reasoning", bundle: HanlinLocalization.bundle),
+                        symbol: "text.alignleft", depth: hierarchyDepth + 1,
+                        isExpanded: activityIsExpanded(activity.id), isActive: false)
+                }
+                .disclosureGroupStyle(HanlinActivityDisclosureStyle(depth: hierarchyDepth + 1))
+                .accessibilityIdentifier("hanlin-reasoning-details-\(activity.id)")
             }
         }
     }
@@ -375,10 +404,15 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                         isFailure: activity.status == .failed,
                         isCancelled: activity.status == .cancelled,
                         startedAt: activity.startedAt, completedAt: activity.completedAt,
-                        sources: Self.sourceReferences(for: activity), icons: activity.icons,
+                        sources: activity.kind == .search ? [] : Self.sourceReferences(for: activity), icons: activity.icons,
                         presentationIconKey: activity.presentationIconKey)
                 }
                 .disclosureGroupStyle(HanlinActivityDisclosureStyle(depth: hierarchyDepth + 1, isTool: true))
+                if activity.kind == .search, !activityIsExpanded(activity.id) {
+                    // These are sibling controls, never nested inside the
+                    // disclosure label's button. Every domain retains its links.
+                    HanlinSearchSourceDomains(sources: Self.sourceReferences(for: activity))
+                }
             }
         }
         .accessibilityElement(children: .contain)
@@ -397,7 +431,8 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
 
         @MainActor
         var body: some View {
-            let entries = AgentActivityToolProjection.projectToolEntries(from: run, callID: activity.id)
+            let entries = activity.kind == .search ? []
+                : AgentActivityToolProjection.projectToolEntries(from: run, callID: activity.id)
             let sources = HanlinAgentActivityView.sourceReferences(for: activity)
             let showsSources = sources.contains { $0.url != nil }
             return VStack(alignment: .leading, spacing: 8) {
@@ -413,8 +448,19 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                             .font(HanlinTypography.footnote)
                     }
                 }
-                if let input = activity.inputPreview { HanlinAgentActivityView.technicalText(input) }
-                if entries.isEmpty {
+                if activity.kind != .search, let input = activity.inputPreview {
+                    HanlinAgentActivityView.technicalText(input)
+                }
+                if activity.kind == .search {
+                    if !showsSources, activity.status == .completed {
+                        Text("No results", bundle: HanlinLocalization.bundle)
+                            .font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                    }
+                    if let error = activity.errorDescription {
+                        Text(AgentDiagnosticsRedactor.sanitize(error))
+                            .font(HanlinTypography.caption).foregroundStyle(.red).textSelection(.enabled)
+                    }
+                } else if entries.isEmpty {
                     let hasSearchEnvelope = run?.steps.contains {
                         activity.sourceStepIDs.contains($0.id) && $0.output.flatMap { AgentActivityComposer.searchDisplayParts($0) } != nil
                     } == true
@@ -426,7 +472,9 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                             .font(HanlinTypography.caption).foregroundStyle(.red).textSelection(.enabled)
                     }
                 }
-                ForEach(entries) { HanlinAgentActivityView.toolCallDetails($0, showsSources: showsSources && !activity.queries.isEmpty) }
+                if activity.kind != .search {
+                    ForEach(entries) { HanlinAgentActivityView.toolCallDetails($0, showsSources: showsSources && !activity.queries.isEmpty) }
+                }
             }
         }
     }

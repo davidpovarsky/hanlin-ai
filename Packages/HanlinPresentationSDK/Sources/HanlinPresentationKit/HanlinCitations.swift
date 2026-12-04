@@ -20,6 +20,26 @@ public struct HanlinSourceReference: Hashable, Sendable, Identifiable {
     }
 }
 
+/// Display-only grouping. Canonical references, citation anchors and original
+/// destinations remain intact; a domain never replaces a source URL.
+public struct HanlinSourceDomainGroup: Hashable, Sendable, Identifiable {
+    public let id: String
+    public let sources: [HanlinSourceReference]
+
+    public static func make(from sources: [HanlinSourceReference]) -> [Self] {
+        var domains: [String] = []
+        var grouped: [String: [HanlinSourceReference]] = [:]
+        for source in sources {
+            guard let url = source.url,
+                  ["https", "http"].contains(url.scheme?.lowercased() ?? ""),
+                  let host = url.host?.lowercased(), !host.isEmpty else { continue }
+            if grouped[host] == nil { domains.append(host) }
+            grouped[host, default: []].append(source)
+        }
+        return domains.map { .init(id: $0, sources: grouped[$0] ?? []) }
+    }
+}
+
 /// The host validates the original text identity and provider indexing convention
 /// before passing this UTF-16 range. Source proximity never creates an anchor.
 public struct HanlinCitationAnchor: Hashable, Sendable {
