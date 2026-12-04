@@ -41,6 +41,13 @@ public final class HanlinConversationPresentation {
 
     @discardableResult
     public func send() -> Bool { bridge.performSendUser(expectedSessionID: conversationID) }
+    /// Commits a currently mounted form before the original synchronous send.
+    /// Failure preserves the latest draft and is surfaced to the calling host.
+    /// The legacy synchronous send() returns false while this await is needed.
+    @discardableResult
+    public func sendCommittingInput() async throws -> Bool {
+        try await bridge.performSendUserCommittingInput(expectedSessionID: conversationID)
+    }
     @discardableResult
     public func stop() -> Bool { bridge.performCancel(expectedSessionID: conversationID) }
 

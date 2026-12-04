@@ -306,6 +306,74 @@
           }
         }
       }
+    },
+    "composer_input_changed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your draft changed while the form was being saved. Your changes are kept; send again when ready."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הטיוטה השתנתה בזמן שמירת הטופס. השינויים נשמרו; אפשר לשלוח שוב כשהטיוטה מוכנה."
+          }
+        }
+      }
+    },
+    "composer_input_replaced": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This conversation or form changed before sending. Your draft has not been sent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השיחה או הטופס השתנו לפני השליחה. הטיוטה לא נשלחה."
+          }
+        }
+      }
+    },
+    "composer_input_busy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The form is already being saved. Please wait for it to finish."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הטופס כבר בתהליך שמירה. יש להמתין לסיום."
+          }
+        }
+      }
+    },
+    "composer_input_error_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to send yet"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדיין לא ניתן לשלוח"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

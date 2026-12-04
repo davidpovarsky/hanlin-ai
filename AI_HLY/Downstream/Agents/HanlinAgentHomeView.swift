@@ -51,6 +51,7 @@ struct HanlinAgentHomeView: View {
     var conversationID: UUID?
     let mode: Mode
     private let liveContext: LiveContext?
+    private let onInputCommit: ((HanlinComposerInputCommitRegistration) -> Void)?
     let onDraft: (String) -> Void
     var onSend: ((String) -> Void)?
     @Environment(\.modelContext) private var modelContext
@@ -88,10 +89,19 @@ struct HanlinAgentHomeView: View {
     init(profile: HanlinAgentProfile, conversationID: UUID? = nil, mode: Mode = .live,
          liveContext: LiveContext?, onDraft: @escaping (String) -> Void,
          onSend: ((String) -> Void)? = nil) {
+        self.init(profile: profile, conversationID: conversationID, mode: mode,
+                  liveContext: liveContext, onInputCommit: nil, onDraft: onDraft, onSend: onSend)
+    }
+
+    init(profile: HanlinAgentProfile, conversationID: UUID? = nil, mode: Mode = .live,
+         liveContext: LiveContext?,
+         onInputCommit: ((HanlinComposerInputCommitRegistration) -> Void)?,
+         onDraft: @escaping (String) -> Void, onSend: ((String) -> Void)? = nil) {
         self.profile = profile
         self.conversationID = conversationID
         self.mode = mode
         self.liveContext = liveContext
+        self.onInputCommit = onInputCommit
         self.onDraft = onDraft
         self.onSend = onSend
     }
@@ -132,6 +142,8 @@ struct HanlinAgentHomeView: View {
         let context: LiveContext
         let preparation: PreparationID
         let token: UUID
+        /// Retire through the same recipient that received this lifetime.
+        var inputCommitRecipient: ((HanlinComposerInputCommitRegistration) -> Void)? = nil
     }
 
     private enum HomeOpenUI {
@@ -444,28 +456,64 @@ struct HanlinAgentHomeView: View {
 
     private func save(_ live: LivePresentation) async {
         guard !saving else { return }
-        saving = true
-        defer { saving = false }
+        do { _ = try await inputCommit(for: live).perform({}, { true }) }
+        catch { /* The original commit boundary retains and reports its error. */ }
+    }
+
+    private func inputCommit(for live: LivePresentation) -> HanlinComposerInputCommit {
+        let lifetime = lifetime
+        let home = live.home, scope = live.scope, context = live.context
+        let preparation = live.preparation
         let state = live.home.state
-        do {
-            try requireCurrent(live, state: state)
-            guard let renderer = live.home.rendererGeneration else { throw HanlinHostError.staleContext }
-            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-            try await live.scope.commitPendingChanges(for: [live.home.part], validating: {
-                try requireCurrent(live, state: state, renderer: renderer)
-            })
-            try requireCurrent(live, state: state, renderer: renderer)
-            _ = try live.home.saveState()
-            error = nil
-            saved = true
-        } catch {
-            // Keep the same facade, native editor, scope and accepted baseline.
-            // An ACK or CAS failure is never a successful save or a reload.
-            if case .live(let current) = openUI, current.home === live.home {
-                self.error = error.localizedDescription
-                saved = false
+        let saving = $saving, saved = $saved, failure = $error
+        return .init(id: live.token) { [weak lifetime] validateInput, continuation in
+            guard let lifetime, lifetime.isVisible, lifetime.preparation == preparation,
+                  home.state === state else { throw HanlinHostError.staleContext }
+            guard !saving.wrappedValue else { throw HanlinComposerInputCommitError.busy }
+            saving.wrappedValue = true
+            defer { saving.wrappedValue = false }
+            var didSave = false
+            do {
+                let requireCurrent = {
+                    guard lifetime.isVisible, lifetime.preparation == preparation,
+                          home.state === state else { throw HanlinHostError.staleContext }
+                    try context.requireCurrentProfile()
+                    try home.requireCurrent()
+                    try validateInput()
+                }
+                try requireCurrent()
+                guard let renderer = home.rendererGeneration else { throw HanlinHostError.staleContext }
+                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                try await scope.commitPendingChanges(for: [home.part], validating: {
+                    try requireCurrent()
+                    guard home.rendererGeneration == renderer else { throw HanlinHostError.staleContext }
+                })
+                try requireCurrent()
+                guard home.rendererGeneration == renderer else { throw HanlinHostError.staleContext }
+                _ = try home.saveState()
+                didSave = true
+                failure.wrappedValue = nil
+                saved.wrappedValue = true
+                try requireCurrent()
+                guard home.rendererGeneration == renderer else { throw HanlinHostError.staleContext }
+                // The existing send may immediately retire Home. No validation
+                // runs after this admitted synchronous transition has succeeded.
+                return try continuation()
+            } catch {
+                // Keep the original state and the latest Composer draft. If a
+                // later continuation was refused after CAS, retain that true
+                // saved state rather than pretending persistence was undone.
+                if lifetime.isVisible, lifetime.preparation == preparation, home.state === state {
+                    failure.wrappedValue = error.localizedDescription
+                    if !didSave { saved.wrappedValue = false }
+                }
+                throw error
             }
         }
+    }
+
+    private func publishInputCommit(_ live: LivePresentation) {
+        live.inputCommitRecipient?(.available(inputCommit(for: live)))
     }
 
     private func reload(discardingChanges: Bool) {
@@ -478,8 +526,11 @@ struct HanlinAgentHomeView: View {
             // field from the discarded editor must not register in its scope.
             let token = UUID()
             mountToken = token
-            openUI = .live(.init(home: live.home, scope: OpenUICommitScope(), context: live.context,
-                                preparation: live.preparation, token: token))
+            live.inputCommitRecipient?(.retired(live.token))
+            let replacement = LivePresentation(home: live.home, scope: OpenUICommitScope(), context: live.context,
+                preparation: live.preparation, token: token, inputCommitRecipient: live.inputCommitRecipient)
+            openUI = .live(replacement)
+            publishInputCommit(replacement)
             saved = false
             error = nil
         } catch { self.error = error.localizedDescription }
@@ -505,6 +556,7 @@ struct HanlinAgentHomeView: View {
     }
 
     private func invalidate(_ live: LivePresentation) {
+        live.inputCommitRecipient?(.retired(live.token))
         if let renderer = live.home.rendererGeneration { live.home.rendererLifecycle(.invalidated(renderer)) }
         if mountToken == live.token { mountToken = nil }
     }
@@ -564,6 +616,7 @@ struct HanlinAgentHomeView: View {
                     confirmedReplacement = nil
                     try previous.context.requireCurrentProfile()
                     try previous.home.requireCurrent()
+                    publishInputCommit(previous)
                     return
                 }
                 if hasChanges(previous), confirmedReplacement != request {
@@ -617,8 +670,10 @@ struct HanlinAgentHomeView: View {
             }
             let token = UUID()
             mountToken = token
-            openUI = .live(.init(home: home, scope: OpenUICommitScope(), context: liveContext,
-                                preparation: request, token: token))
+            let live = LivePresentation(home: home, scope: OpenUICommitScope(), context: liveContext,
+                preparation: request, token: token, inputCommitRecipient: onInputCommit)
+            openUI = .live(live)
+            publishInputCommit(live)
         } catch is CancellationError {
             return
         } catch {

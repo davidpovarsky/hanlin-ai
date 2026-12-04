@@ -35,6 +35,7 @@ struct HanlinAgentHomeLiveMountTests {
         var drafts: [String] = []
         var savedAtContinuation: MessagePresentationSnapshot?
         var continuationReadError: String?
+        @ObservationIgnored var composerInputCommit: HanlinComposerInputCommit?
         let localMode: LocalMode?
 
         init(localMode: LocalMode? = nil) throws {
@@ -85,6 +86,14 @@ struct HanlinAgentHomeLiveMountTests {
             shown = false
         }
 
+        func inputCommit(_ event: HanlinComposerInputCommitRegistration) {
+            switch event {
+            case .available(let input): composerInputCommit = input
+            case .retired(let id):
+                if composerInputCommit?.id == id { composerInputCommit = nil }
+            }
+        }
+
         static let source = """
         $draft = "Initial home draft"
         field = Input("homeDraft", "Home draft", "text", null, $draft)
@@ -108,6 +117,7 @@ struct HanlinAgentHomeLiveMountTests {
                     } else {
                         HanlinAgentHomeView(profile: fixture.profile, conversationID: fixture.conversationID,
                             liveContext: fixture.context,
+                            onInputCommit: fixture.inputCommit,
                             onDraft: { fixture.drafts.append($0) }, onSend: fixture.send)
                     }
                 }
@@ -177,6 +187,46 @@ struct HanlinAgentHomeLiveMountTests {
             try await eventually { findField(in: host.view)?.text == latest }
             #expect(fixture.sent == ["Continue once from home"], "Reopening must not replay the continuation")
             #expect(try fixture.savedSnapshot()?.values["$draft"] == .string(latest))
+            try expectNoConversationExecution(fixture)
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func originalComposerCallbackFollowsRealHomeInputAcknowledgementAndPersistence() async throws {
+        let fixture = try Fixture()
+        let composer = try HanlinComposerInputCommitFixture(row: fixture.row)
+        defer { composer.retire(); fixture.owner.cancel() }
+        let pendingField = "Save before ordinary send שמור לפני שליחה 🙂"
+        let outgoingDraft = "Original Composer draft טיוטת הודעה"
+        composer.draft.text = outgoingDraft
+        composer.readInputCommit = { [weak fixture] in fixture?.composerInputCommit }
+        composer.beforeAcceptedSend = { [weak fixture] in
+            guard let fixture else { return }
+            do { fixture.savedAtContinuation = try fixture.savedSnapshot() }
+            catch { fixture.continuationReadError = error.localizedDescription }
+            // The original synchronous send callback may immediately make the
+            // Home profile stale. The admitted input commit must already be done.
+            fixture.authorized = false
+            fixture.shown = false
+        }
+        try await withHost(Root(fixture: fixture)) { host in
+            try await eventually {
+                findField(in: host.view)?.text == "Initial home draft" && fixture.composerInputCommit != nil
+            }
+            try edit(pendingField, in: host.view)
+            composer.register()
+            composer.bridge.requestSendUser(expectedSessionID: composer.sessionID)
+            try await eventually { composer.attempts.count == 1 }
+            #expect(composer.attempts[0].text == outgoingDraft)
+            #expect(composer.draft.text.isEmpty && composer.isResponding)
+            #expect(composer.errors.isEmpty && fixture.continuationReadError == nil)
+            #expect(fixture.savedAtContinuation?.values["$draft"] == .string(pendingField))
+            #expect(try fixture.savedSnapshot()?.values["$draft"] == .string(pendingField))
+            #expect(fixture.sent.isEmpty && fixture.drafts.isEmpty,
+                    "This path uses the original Composer callback, not a second Home action")
+            try await eventually { findField(in: host.view) == nil && fixture.composerInputCommit == nil }
+            // The fixture records the bridge callback only: it must not create
+            // a provider/model row or claim a real conversation-engine run.
             try expectNoConversationExecution(fixture)
         }
     }
