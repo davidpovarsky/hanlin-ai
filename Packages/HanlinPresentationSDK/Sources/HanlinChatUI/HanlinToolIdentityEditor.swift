@@ -1,6 +1,7 @@
 import CoreTransferable
 import HanlinLocalization
 import HanlinPlatformContracts
+import HanlinPresentationKit
 import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
@@ -93,9 +94,11 @@ public struct HanlinToolIdentityEditor: View {
                             if HanlinIconStyle.validSymbol(name) {
                                 Button { select(.symbol(name)) } label: {
                                     HanlinIdentitySymbol(key: key, glyph: name, style: style, scheme: scheme)
-                                        .frame(width: 40, height: 40)
+                                        .frame(width: HanlinControlMetrics.minimumHitTarget,
+                                               height: HanlinControlMetrics.minimumHitTarget)
                                         .background(style.background.map(Color.init(iconRGB:)) ?? .clear,
                                                     in: RoundedRectangle(cornerRadius: 9))
+                                        .contentShape(Rectangle())
                                         .environment(\.colorScheme, scheme)
                                 }
                                 .accessibilityAddTraits(style.source == .symbol(name) ? .isSelected : [])
@@ -120,7 +123,12 @@ public struct HanlinToolIdentityEditor: View {
                         #endif
                         .onSubmit(applyEntry)
                         .accessibilityIdentifier("hanlin-icon-source")
-                    Button(action: applyEntry) { Image(systemName: "checkmark").frame(width: 36, height: 36) }
+                    Button(action: applyEntry) {
+                        Image(systemName: "checkmark")
+                            .frame(width: HanlinControlMetrics.minimumHitTarget,
+                                   height: HanlinControlMetrics.minimumHitTarget)
+                            .contentShape(Rectangle())
+                    }
                         .disabled(input.isEmpty)
                         .accessibilityLabel(copy("Apply"))
                 }

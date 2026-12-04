@@ -438,6 +438,87 @@ final class HanlinMorphComposerUITests: XCTestCase {
         XCTAssertEqual(Array(try XCTUnwrap(input.value as? String).utf8), Array(draft.utf8))
     }
 
+    func testEnglishToolbarTargetsKeepPanelAndDraft() throws {
+        try verifyToolbarTargets(hebrew: false)
+    }
+
+    func testHebrewToolbarTargetsKeepPanelAndDraft() throws {
+        try verifyToolbarTargets(hebrew: true)
+    }
+
+    private func verifyToolbarTargets(hebrew: Bool) throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", hebrew ? "(he)" : "(en)",
+                                "-AppleLocale", hebrew ? "he_IL" : "en_US"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_DOCK_ACCEPTANCE_FIXTURES"] = "1"
+        app.launchEnvironment["HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "0"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
+        app.launch()
+        defer { app.terminate() }
+
+        let input = HanlinSidebarAcceptanceNavigation(app: app).openSeededConversation()
+        let window = app.windows.firstMatch
+        XCTAssertTrue(window.waitForExistence(timeout: 5))
+        XCTAssertTrue(input.isHittable)
+        input.tap()
+        let addition = "Toolbar target keeps this draft — שלום " + UUID().uuidString
+        input.typeText(addition)
+        let draft = try XCTUnwrap(input.value as? String)
+        XCTAssertTrue(draft.contains(addition), "The actual editor must receive the unique draft.")
+
+        let plus = app.buttons["hanlin-composer-general-menu"].firstMatch
+        XCTAssertTrue(plus.waitForExistence(timeout: 5))
+        XCTAssertTrue(plus.isHittable)
+        plus.tap()
+        let panel = app.descendants(matching: .any)["morphing-action-panel"].firstMatch
+        XCTAssertTrue(panel.waitForExistence(timeout: 10))
+        let prompts = app.buttons["hanlin-general-prompts-button"].firstMatch
+        tapInComposer(prompts, in: app, requireRowToFit: true)
+        let back = app.buttons["hanlin-general-subpage-back"].firstMatch
+        let close = app.buttons["composer-toolbar-close"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        XCTAssertEqual(back.frame.midX > close.frame.midX, hebrew,
+            "The actual toolbar must use the requested layout direction.")
+
+        func tapAddedTargetArea(_ button: XCUIElement) {
+            XCTAssertTrue(button.exists && button.isEnabled && button.isHittable)
+            let bounds = button.frame
+            XCTAssertTrue([bounds.minX, bounds.minY, bounds.width, bounds.height].allSatisfy(\.isFinite))
+            XCTAssertGreaterThanOrEqual(bounds.width, 44)
+            XCTAssertGreaterThanOrEqual(bounds.height, 44)
+            XCTAssertTrue(window.frame.contains(bounds))
+            XCTAssertTrue(panel.frame.contains(bounds))
+            // This measured point is inside the current native target but
+            // beyond the former centered 30pt label. A center tap is insufficient.
+            let point = CGPoint(x: bounds.midX, y: bounds.midY - 19)
+            let oldLabel = CGRect(x: bounds.midX - 15, y: bounds.midY - 15,
+                                  width: 30, height: 30)
+            XCTAssertTrue(bounds.contains(point) && window.frame.contains(point))
+            XCTAssertFalse(oldLabel.contains(point))
+            window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(
+                dx: point.x - window.frame.minX, dy: point.y - window.frame.minY
+            )).tap()
+        }
+
+        capture(hebrew ? "morph-rtl-toolbar-targets" : "morph-ltr-toolbar-targets", in: app)
+        tapAddedTargetArea(back)
+        XCTAssertTrue(back.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(panel.exists, "The real Back action must keep the original panel open.")
+        XCTAssertTrue(prompts.waitForExistence(timeout: 5))
+        XCTAssertEqual(Array(try XCTUnwrap(input.value as? String).utf8), Array(draft.utf8))
+
+        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        tapAddedTargetArea(close)
+        XCTAssertTrue(panel.waitForNonExistence(timeout: 5), "The real Close action must dismiss the panel.")
+        XCTAssertTrue(plus.exists && plus.isHittable)
+        XCTAssertEqual(Array(try XCTUnwrap(input.value as? String).utf8), Array(draft.utf8))
+        capture(hebrew ? "morph-rtl-toolbar-closed" : "morph-ltr-toolbar-closed", in: app)
+    }
+
     private func verifyNavigation(expectWide: Bool, largeText: Bool = false) throws {
         continueAfterFailure = false
         let app = XCUIApplication()

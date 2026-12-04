@@ -393,7 +393,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                 Button(action: goBack) {
                     Image(systemName: "chevron.backward")
                         .font(HanlinTypography.subheadline.weight(.semibold))
-                        .frame(width: 30, height: 30).contentShape(Rectangle())
+                        .frame(width: HanlinControlMetrics.minimumHitTarget,
+                               height: HanlinControlMetrics.minimumHitTarget)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(azure)
@@ -418,7 +420,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                 }
             } label: {
                 Image(systemName: "chevron.down").font(HanlinTypography.subheadline.weight(.medium))
-                    .frame(width: 30, height: 30).contentShape(Rectangle())
+                    .frame(width: HanlinControlMetrics.minimumHitTarget,
+                           height: HanlinControlMetrics.minimumHitTarget)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .foregroundStyle(azure)
