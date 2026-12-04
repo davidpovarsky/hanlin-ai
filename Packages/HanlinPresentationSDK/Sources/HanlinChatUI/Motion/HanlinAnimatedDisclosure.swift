@@ -271,6 +271,7 @@ public struct HanlinMotionDisclosureStyle: DisclosureGroupStyle {
                         .rotationEffect(.degrees(configuration.isExpanded ? 180 : 0))
                         .animation(motion.disclosureAnimation(expanding: configuration.isExpanded), value: configuration.isExpanded)
                 }
+                .frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)

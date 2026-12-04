@@ -2,7 +2,10 @@ import Foundation
 
 public enum AgentActivityCompositionPolicy {
     public static func isVisibleActivity(_ step: AgentActivityStep) -> Bool {
-        AgentActivityVisibilityPolicy.showsActivity(kind: step.kind.rawValue,
+        if step.kind == .progress || step.kind == .planning {
+            return AgentActivityTitleBuilder.semanticSummary(for: step) != nil
+        }
+        return AgentActivityVisibilityPolicy.showsActivity(kind: step.kind.rawValue,
             toolName: step.subtitle,
             hasIdentity: step.externalID?.isEmpty == false)
     }

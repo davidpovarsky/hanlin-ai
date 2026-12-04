@@ -203,7 +203,7 @@ final class HanlinCoreAIModelImportUITests: XCTestCase {
     }
 
     private func openSidebar() {
-        if app.buttons["hanlin-sidebar-profile"].isHittable { return }
+        if app.buttons["hanlin-vision-tab"].isHittable { return }
         let compact = app.buttons["hanlin-history-open"].firstMatch
         if compact.exists && compact.isHittable { compact.tap() }
         else {
@@ -212,7 +212,7 @@ final class HanlinCoreAIModelImportUITests: XCTestCase {
             XCTAssertTrue(show.waitForExistence(timeout: 10) && show.isHittable)
             show.tap()
         }
-        XCTAssertTrue(app.buttons["hanlin-sidebar-profile"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["hanlin-vision-tab"].waitForExistence(timeout: 10))
     }
 
     private func openOriginalChat() {

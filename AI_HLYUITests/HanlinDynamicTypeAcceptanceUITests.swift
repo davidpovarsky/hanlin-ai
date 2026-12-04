@@ -257,19 +257,13 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         let current = editor.isPlaceholder ? "" : try XCTUnwrap(input.value as? String)
         if current == draft { return }
         if !current.isEmpty {
-            // Long press can select a single word or show only a loupe. Invoke
-            // UIKit Select All and observe the complete native UTF-16 selection.
-            // On iPad a second tap can already have opened the edit menu.
-            // Its visible action takes precedence over hardware shortcuts.
-            let labels = NSPredicate(format: "label IN %@", ["Select All", "בחר הכל", "בחר הכול", "בחירת הכול"])
-            let actions = [app.menuItems.matching(labels).firstMatch, app.buttons.matching(labels).firstMatch]
-            if let action = actions.first(where: { $0.exists && $0.isHittable }) {
-                action.tap()
-            } else {
+            // A second tap can open the native edit menu. At accessibility5,
+            // Select All can be on a later page while Paste fills the first.
+            // Use that menu before sending a shortcut which it can intercept.
+            if !tapNativeSelectAll() {
                 input.typeKey("a", modifierFlags: .command)
-                if let action = actions.first(where: { $0.exists && $0.isHittable }),
-                   let current = runtime(), correlatedEditor(in: current, input: input)?.allSelected == false {
-                    action.tap()
+                if let current = runtime(), correlatedEditor(in: current, input: input)?.allSelected == false {
+                    _ = tapNativeSelectAll()
                 }
             }
             let selected = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
@@ -289,6 +283,24 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         }, object: input)
         XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 10), .completed,
                        "Native editing must produce the exact requested draft.")
+    }
+
+    private func tapNativeSelectAll() -> Bool {
+        let labels = NSPredicate(format: "label IN %@", ["Select All", "בחר הכל", "בחר הכול", "בחירת הכול"])
+        let actions = [app.menuItems.matching(labels).firstMatch, app.buttons.matching(labels).firstMatch]
+        // UIKit's own localized pagination action; no coordinate or generic
+        // Next/More button can accidentally activate a composer control.
+        let moreLabels = NSPredicate(format: "label IN %@", ["Show more items", "הצגת פריטים נוספים"])
+        let nextPages = [app.menuItems.matching(moreLabels).firstMatch, app.buttons.matching(moreLabels).firstMatch]
+        for _ in 0..<4 {
+            if let action = actions.first(where: { $0.exists && $0.isHittable }) {
+                action.tap()
+                return true
+            }
+            guard let next = nextPages.first(where: { $0.exists && $0.isHittable }) else { return false }
+            next.tap()
+        }
+        return false
     }
 
     private func waitForSoftwareKeyboard() {

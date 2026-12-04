@@ -1,5 +1,6 @@
 import HanlinLocalization
 import SwiftUI
+import SwiftData
 
 /// The user reviews the same immutable request the original Host will validate again.
 /// Dismissal, timeout, cancellation and context changes reject the pending request.
@@ -45,11 +46,28 @@ struct HanlinPhase2AcceptanceStatusView: View {
     var retryOnly = false
     @State private var requests = 0
     @State private var retryRequests = 0
+    @Environment(\.modelContext) private var modelContext
+
+    /// Read the container actually mounted in this conversation. Echoing the
+    /// requested environment UUID would not prove that storage was isolated.
+    private var isolatedStoreIdentity: String {
+        let configurations = modelContext.container.configurations
+        guard configurations.count == 1, let configuration = configurations.first,
+              !configuration.isStoredInMemoryOnly, configuration.url.isFileURL,
+              configuration.url.lastPathComponent == "Chat.store",
+              configuration.url.deletingLastPathComponent()
+                .deletingLastPathComponent().lastPathComponent == "Phase2Acceptance",
+              let identifier = UUID(uuidString: configuration.url
+                .deletingLastPathComponent().lastPathComponent) else { return "unavailable" }
+        return identifier.uuidString
+    }
+
     var body: some View {
         HStack {
             if retryOnly {
                 Text(verbatim: "retry-requests=\(retryRequests)")
                     .accessibilityIdentifier("hanlin-retry-request-count")
+                    .accessibilityValue(Text(verbatim: "store=\(isolatedStoreIdentity)"))
             } else {
                 Text("\(requests)", bundle: HanlinLocalization.bundle).accessibilityIdentifier("hanlin-phase2-request-count")
                 Text(conversationID?.uuidString ?? "unavailable").accessibilityIdentifier("hanlin-phase2-chat-id")

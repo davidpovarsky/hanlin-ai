@@ -43,6 +43,7 @@ struct HanlinOpenUIBridgeTests {
         let input: [String: Any] = [
             "program": program, "complete": true, "target": target,
             "state": [String: String](), "catalogID": "openui.original@1",
+            "generation": 1, "updateSequence": 1, "acknowledgedEditSequence": 0,
         ]
         _ = try await webView.callAsyncJavaScript("window.hanlinOpenUI.update(input)",
             arguments: ["input": input], in: nil, contentWorld: .page)

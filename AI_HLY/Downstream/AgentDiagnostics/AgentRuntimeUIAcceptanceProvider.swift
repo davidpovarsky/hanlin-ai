@@ -76,7 +76,10 @@ enum AgentRuntimeUIAcceptanceProvider {
     /// An opt-in, task-owned disk container for authentic cold-reopen UI proof.
     /// Shipping storage and legacy fixture resets retain their existing behavior.
     static var phase2StoreID: UUID? {
-#if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+#if targetEnvironment(simulator)
+        // The original fixture provider is available in Release simulators too.
+        // Honor its explicit store UUID in every simulator configuration so a
+        // Release acceptance run cannot silently fall back to the normal store.
         if isPresentationPreviewEnabled {
             guard !isEnabled, !isLiveProviderEnabled,
                   let value = ProcessInfo.processInfo.environment["HANLIN_PHASE2_STORE_ID"],

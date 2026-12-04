@@ -22,6 +22,7 @@ struct MainTabView: View {
     @State private var requestedConversation: HanlinConversationSelection?
     @State private var showsVision = false
     @State private var companionUnavailable = false
+    @State private var opensCompanionAfterDismissal = false
     @State private var modal: WorkspaceModal? = {
         #if DEBUG || (HANLIN_TESTING && targetEnvironment(simulator))
         let env = ProcessInfo.processInfo.environment
@@ -63,10 +64,19 @@ struct MainTabView: View {
             }
             #endif
         }
-        .fullScreenCover(item: $modal) { destination in
+        .fullScreenCover(item: $modal, onDismiss: {
+            // Finish dismissing Settings before opening the companion or
+            // reporting an unavailable companion in the original workspace.
+            if opensCompanionAfterDismissal {
+                opensCompanionAfterDismissal = false
+                openCompanion()
+            }
+        }) { destination in
             switch destination {
             case .profile:
-                SettingsView(onDone: { modal = nil })
+                SettingsView(onDone: { modal = nil },
+                    onOpenLibrary: { modal = .library },
+                    onOpenMiniApps: openCompanion)
             case .library:
                 HanlinPersonalLibraryView(onOpenProfile: { modal = .profile },
                     onOpenMiniApps: openCompanion, onOpenVision: { showsVision = true },
@@ -124,6 +134,11 @@ struct MainTabView: View {
     }
 
     private func openCompanion() {
+        if modal != nil {
+            opensCompanionAfterDismissal = true
+            modal = nil
+            return
+        }
         openURL(SplitCompanionCatalogRoute.url) { accepted in
             if !accepted { companionUnavailable = true }
         }

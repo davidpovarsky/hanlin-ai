@@ -68,7 +68,6 @@ struct SkillToolLabel: View {
 struct SkillPreferredToolRows: View {
     let names: [String]
     @Environment(\.hanlinSkillTools) private var hostTools
-    @State private var tools: [String: HanlinComposerCapabilityDescriptor]?
 
     init(names: [String]) { self.names = names }
 
@@ -85,16 +84,17 @@ struct SkillPreferredToolRows: View {
     }
 
     var body: some View {
+        // This is derived presentation data, not state owned by the row. Read
+        // the host inside body so observable descriptor changes invalidate the
+        // mounted view, even when the preferred names and row identities stay.
+        // Resolve once for the containing view, preserving the picker's artwork.
+        #if HANLIN_ASSISTANT_CAPABILITIES_SDK
+        let tools = Self.index(host: hostTools(), catalog: [])
+        #else
+        let tools = Self.index(host: hostTools(), catalog: HanlinComposerCapabilities.toolCatalog())
+        #endif
         ForEach(names, id: \.self) { name in
-            SkillToolLabel(tool: tools?[name] ?? HanlinSkillToolReference(name: name, title: "").presentation)
-                .onAppear {
-                    guard tools == nil else { return }
-                    #if HANLIN_ASSISTANT_CAPABILITIES_SDK
-                    tools = Self.index(host: hostTools(), catalog: [])
-                    #else
-                    tools = Self.index(host: hostTools(), catalog: HanlinComposerCapabilities.toolCatalog())
-                    #endif
-                }
+            SkillToolLabel(tool: tools[name] ?? HanlinSkillToolReference(name: name, title: "").presentation)
         }
     }
 }

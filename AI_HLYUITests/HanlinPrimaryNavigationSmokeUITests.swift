@@ -1,6 +1,6 @@
 import XCTest
 
-/// Product navigation accepted by the owner on 2026-11-18. Engine component
+/// Current original sidebar/settings navigation. Engine component
 /// proofs and installed two-process round trips have separate selectors.
 @MainActor
 final class HanlinPrimaryNavigationSmokeUITests: XCTestCase {
@@ -10,6 +10,11 @@ final class HanlinPrimaryNavigationSmokeUITests: XCTestCase {
         continueAfterFailure = false
         app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        // Use the original opt-in conversation fixture to observe the same
+        // workspace and an unsent draft throughout the real destination routes.
+        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_DOCK_ACCEPTANCE_FIXTURES"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
         app.launch()
     }
 
@@ -42,30 +47,46 @@ final class HanlinPrimaryNavigationSmokeUITests: XCTestCase {
         XCTAssertTrue(item("hanlin-personal-library").waitForExistence(timeout: 5))
     }
 
+    private func assertWorkspaceAndDraft(_ draft: String) {
+        XCTAssertTrue(item("hanlin-root-content").waitForExistence(timeout: 10))
+        // A full-screen destination returns to the same sidebar owner. Close
+        // only the original compact history sheet if it is still presented.
+        let historyDone = app.buttons["hanlin-history-done"].firstMatch
+        if historyDone.exists && historyDone.isHittable { historyDone.tap() }
+        XCTAssertTrue(item("hanlin-chat-transcript").waitForExistence(timeout: 10))
+        let input = HanlinSidebarAcceptanceNavigation(app: app).editor
+        XCTAssertTrue(input.waitForExistence(timeout: 10))
+        XCTAssertEqual(input.value as? String, draft, "Navigation must retain the exact unsent draft in the original workspace")
+    }
+
     func testWholeAppPrimaryNavigationSmoke() throws {
-        tap("hanlin-home-tab")
-        XCTAssertTrue(app.navigationBars["Hanlin"].firstMatch.waitForExistence(timeout: 15))
-        // iPadOS 27 exposes the original top bar as Other with direct Button
-        // children; compact layouts may expose a TabBar. Inspect the actual
-        // shared container, including unexpected children, not just two queries.
-        let destinations: Set<String> = ["hanlin-home-tab", "hanlin-library-tab"]
-        let candidates = app.descendants(matching: .any)
-            .containing(.button, identifier: "hanlin-home-tab")
-            .containing(.button, identifier: "hanlin-library-tab")
-            .allElementsBoundByIndex
-        let primary = try XCTUnwrap(candidates.first { container in
-            let identifiers = Set(container.children(matching: .button).allElementsBoundByIndex.map(\.identifier))
-            return destinations.isSubset(of: identifiers)
-        }, "The original Chat and Library controls must share a primary navigation container")
-        let permanentButtons = primary.children(matching: .button)
-        XCTAssertEqual(permanentButtons.count, 2, "Chat and Library are the only permanent destinations")
+        let navigation = HanlinSidebarAcceptanceNavigation(app: app)
+        let input = navigation.openSeededConversation()
+        let draft = "PRIMARY_NAV_UNSENT_" + UUID().uuidString
+        input.tap()
+        input.typeText(draft)
+        XCTAssertEqual(input.value as? String, draft)
+
+        navigation.revealSidebar()
+        // Inspect every button in the actual shared footer, including unexpected
+        // controls. Vision and Settings are the owner's only direct actions.
+        let destinations: Set<String> = ["hanlin-vision-tab", "hanlin-settings-tab"]
+        let primary = item("hanlin-sidebar-actions")
+        XCTAssertTrue(primary.waitForExistence(timeout: 15))
+        let permanentButtons = primary.buttons
+        XCTAssertEqual(permanentButtons.count, 2, "Vision and Settings are the only direct sidebar actions")
         XCTAssertEqual(Set(permanentButtons.allElementsBoundByIndex.map(\.identifier)), destinations)
-        for legacy in ["hanlin-vision-tab", "hanlin-models-tab", "hanlin-apps-tab", "hanlin-settings-tab"] {
-            XCTAssertFalse(primary.descendants(matching: .button)[legacy].exists, "Contextual entry unexpectedly became a permanent tab")
+        for legacy in ["hanlin-home-tab", "hanlin-library-tab", "hanlin-models-tab", "hanlin-apps-tab",
+                       "hanlin-workspace-actions", "hanlin-open-miniapps"] {
+            XCTAssertFalse(primary.descendants(matching: .button)[legacy].exists, "A duplicate navigation action reappeared in the sidebar")
         }
 
-        tap("hanlin-library-tab")
+        navigation.openSettings()
+        revealSettings("hanlin-settings-library")
+        tap("hanlin-settings-library")
         XCTAssertTrue(item("hanlin-personal-library").waitForExistence(timeout: 10))
+        XCTAssertTrue(item("hanlin-settings-list").waitForNonExistence(timeout: 10),
+                      "Library must replace the original Settings presentation")
         for key in ["knowledge", "memory", "prompts", "canvas", "saved"] {
             XCTAssertTrue(item("hanlin-library-" + key).exists)
         }
@@ -85,8 +106,12 @@ final class HanlinPrimaryNavigationSmokeUITests: XCTestCase {
         tap("hanlin-library-saved")
         XCTAssertTrue(app.navigationBars["Saved messages"].firstMatch.waitForExistence(timeout: 10))
         app.buttons["Done"].firstMatch.tap()
+        XCTAssertTrue(item("hanlin-personal-library").waitForExistence(timeout: 10))
+        tap("hanlin-library-done")
+        XCTAssertTrue(item("hanlin-personal-library").waitForNonExistence(timeout: 10))
+        assertWorkspaceAndDraft(draft)
 
-        tap("hanlin-settings-tab")
+        navigation.openSettings()
         XCTAssertTrue(item("hanlin-settings-list").waitForExistence(timeout: 10))
         revealSettings("hanlin-models-tab")
         tap("hanlin-models-tab")
@@ -96,27 +121,32 @@ final class HanlinPrimaryNavigationSmokeUITests: XCTestCase {
         XCTAssertTrue(item("hanlin-mcp-servers-link").isHittable)
         revealSettings("hanlin-skill-center-link")
         XCTAssertTrue(item("hanlin-skill-center-link").isHittable)
-        tap("hanlin-profile-done")
+        navigation.dismissSettings()
+        assertWorkspaceAndDraft(draft)
 
-        tap("hanlin-workspace-actions")
+        navigation.revealSidebar()
         tap("hanlin-vision-tab")
+        let visionClose = item("hanlin-vision-close")
+        XCTAssertTrue(visionClose.waitForExistence(timeout: 10), "Direct Vision must mount the original destination")
         let missingModel = app.alerts.firstMatch
         if missingModel.waitForExistence(timeout: 5) {
             missingModel.buttons.firstMatch.tap()
         } else {
             tap("hanlin-vision-close")
         }
-        XCTAssertTrue(item("hanlin-personal-library").waitForExistence(timeout: 10))
+        XCTAssertTrue(visionClose.waitForNonExistence(timeout: 10))
+        assertWorkspaceAndDraft(draft)
 
         // This fresh, AI-only simulator deliberately has no companion installed.
-        // A missing companion must preserve the original workspace and explain it.
-        tap("hanlin-workspace-actions")
-        tap("hanlin-open-miniapps")
+        // Settings must dismiss before the original missing-companion alert;
+        // the conversation and its unsent draft stay in the original workspace.
+        navigation.openSettings()
+        revealSettings("hanlin-settings-miniapps")
+        tap("hanlin-settings-miniapps")
+        XCTAssertTrue(item("hanlin-settings-list").waitForNonExistence(timeout: 10))
         let missingCompanion = app.alerts["MiniApps unavailable"].firstMatch
         XCTAssertTrue(missingCompanion.waitForExistence(timeout: 10))
         missingCompanion.buttons["OK"].tap()
-        XCTAssertTrue(item("hanlin-personal-library").exists)
-        tap("hanlin-home-tab")
-        XCTAssertTrue(app.navigationBars["Hanlin"].firstMatch.waitForExistence(timeout: 10))
+        assertWorkspaceAndDraft(draft)
     }
 }

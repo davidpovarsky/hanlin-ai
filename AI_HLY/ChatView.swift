@@ -1331,6 +1331,7 @@ struct ChatView: View {
                     // 聊天记录
                     ForEach(chatTemps) { msg in
                         createChatBubble(for: msg)
+                            .hanlinMotionInScrollViewport()
                             .id(msg.id)
                     }
 

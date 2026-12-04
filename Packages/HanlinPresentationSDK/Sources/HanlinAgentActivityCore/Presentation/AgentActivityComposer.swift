@@ -34,26 +34,102 @@ public enum AgentActivityComposer {
     return showsSources ? "" : [parts.query, parts.material].filter { !$0.isEmpty }.joined(separator: "\n\n")
   }
 
+  public enum SearchDisplayState: Hashable, Sendable {
+    case sources([AgentActivitySource])
+    case empty
+    case unavailable
+
+    public var sourceItems: [AgentActivitySource] {
+      if case .sources(let sources) = self { return sources }
+      return []
+    }
+  }
+
+  /// The compact row and its disclosure consume this same safe projection.
+  /// Older decoded receipts may have no sourceItems. Recover only exact web
+  /// destinations from the original recognized envelopes, never their payload.
+  public static func searchDisplayState(for activity: AgentDisplayActivity, in run: AgentRun?) -> SearchDisplayState {
+    guard activity.kind == .search else { return .unavailable }
+    let structured = activity.sources.filter { webSourceURL($0.url) != nil }
+    if !structured.isEmpty { return .sources(structured) }
+    guard let run else { return .unavailable }
+    let stepIDs = Set(activity.sourceStepIDs)
+    let outputs = run.steps.filter { stepIDs.contains($0.id) }.sorted { $0.sequence < $1.sequence }
+      .compactMap(\.output).filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    let recognized = outputs.compactMap(searchDisplayParts)
+    var seen = Set<String>()
+    let sources = recognized.flatMap { parts in
+      parts.material.components(separatedBy: .newlines).compactMap { line -> AgentActivitySource? in
+        guard line.hasPrefix("Source URL: ") else { return nil }
+        let raw = String(line.dropFirst("Source URL: ".count)).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let url = webSourceURL(raw), seen.insert(raw).inserted else { return nil }
+        return AgentActivitySource(id: "legacy-source:" + raw, title: url.host ?? "",
+          url: raw, domain: url.host)
+      }
+    }
+    if !sources.isEmpty { return .sources(sources) }
+    // Missing URLs, opaque payloads and partial receipts do not prove an empty
+    // result. Only the original adapters' explicit terminal empty outcomes do.
+    let emptyMaterials: Set<String> = ["No relevant information found.", "No relevant papers found.",
+      "未找到相关信息。", "未找到相关文献。"]
+    guard activity.status == .completed, activity.errorDescription == nil,
+      activity.sources.isEmpty, !outputs.isEmpty, recognized.count == outputs.count,
+      recognized.allSatisfy({ emptyMaterials.contains($0.material) })
+    else { return .unavailable }
+    return .empty
+  }
+
+  private static func webSourceURL(_ raw: String?) -> URL? {
+    guard let raw, !raw.contains(where: \.isWhitespace), let url = URL(string: raw),
+      ["https", "http"].contains(url.scheme?.lowercased() ?? ""),
+      let host = url.host, !host.isEmpty, host.lowercased() != "search.local",
+      url.user == nil, url.password == nil
+    else { return nil }
+    return url
+  }
+
   public static func compose(_ run: AgentRun) -> AgentDisplayTimeline {
     let meaningful = run.steps
       .sorted { $0.sequence < $1.sequence }
       .filter(AgentActivityCompositionPolicy.isVisibleActivity)
 
     var groups: [[AgentActivityStep]] = []
+    var identities: [String] = []
     var groupIndexByCallID: [String: Int] = [:]
+    var transcriptCallIDs: [UUID: Set<String>] = [:]
+    for item in run.transcriptItems where item.kind == .toolActivity {
+      if let stepID = item.activityStepID, let callID = item.callID, !callID.isEmpty {
+        transcriptCallIDs[stepID, default: []].insert(callID)
+      }
+    }
+    let searchCallIDs = Set(meaningful.filter {
+      $0.kind == .webSearch || $0.presentationProfile?.activity.kind == .search
+    }.compactMap { step -> String? in
+      let linkedIDs = transcriptCallIDs[step.id] ?? []
+      return linkedIDs.count == 1 ? linkedIDs.first : step.toolCallID
+    })
     for step in meaningful {
-      if let callID = step.toolCallID, let index = groupIndexByCallID[callID] {
+      // Use an explicit canonical transcript association when an adapter's
+      // external event ID differs from the original call. Ambiguous links are
+      // never guessed from a query, title, timestamp or source URL.
+      let linkedIDs = transcriptCallIDs[step.id] ?? []
+      let linkedID = linkedIDs.count == 1 ? linkedIDs.first : nil
+      // Search presentation owns this association; preserve the existing
+      // structured projection contract for all other execution families.
+      let callID = linkedID.flatMap { searchCallIDs.contains($0) ? $0 : nil } ?? step.toolCallID
+      if let callID, !callID.isEmpty, let index = groupIndexByCallID[callID] {
         groups[index].append(step)
       } else {
-        if let callID = step.toolCallID { groupIndexByCallID[callID] = groups.count }
+        if let callID, !callID.isEmpty { groupIndexByCallID[callID] = groups.count }
+        identities.append(callID.flatMap { $0.isEmpty ? nil : $0 } ?? lifecycleKey(step))
         groups.append([step])
       }
     }
 
     let approvals = Dictionary(run.approvals.map { ($0.callID, $0) },
       uniquingKeysWith: { _, latest in latest })
-    var activities = groups.compactMap { steps in
-      makeActivity(steps, approval: steps.first?.toolCallID.flatMap { approvals[$0] })
+    var activities = groups.enumerated().compactMap { index, steps in
+      makeActivity(steps, identity: identities[index], approval: approvals[identities[index]])
     }
     activities = removeNarrativeDuplicates(activities)
     activities.removeAll { activity in
@@ -99,10 +175,15 @@ public enum AgentActivityComposer {
     AgentActivityDeduplicator.normalized(step.input)
   }
 
-  private static func makeActivity(_ steps: [AgentActivityStep], approval: AgentToolApproval?) -> AgentDisplayActivity? {
+  private static func makeActivity(_ steps: [AgentActivityStep], identity: String,
+                                   approval: AgentToolApproval?) -> AgentDisplayActivity? {
     guard let first = steps.first else { return nil }
     let kind: AgentDisplayActivityKind
-    if let presentationKind = first.presentationProfile?.activity.kind {
+    if steps.contains(where: { $0.kind == .webSearch || $0.presentationProfile?.activity.kind == .search }) {
+      // A generic invocation can precede the search adapter's typed receipt.
+      // The whole logical call still uses the compact search presentation.
+      kind = .search
+    } else if let presentationKind = first.presentationProfile?.activity.kind {
       kind = presentationKind.displayActivityKind
     } else if let fallbackKind = AgentActivityCompositionPolicy.displayKind(for: first.kind) {
       kind = fallbackKind
@@ -124,15 +205,18 @@ public enum AgentActivityComposer {
       steps.flatMap(\.queryItems) + steps.compactMap { query(from: $0.input) }
     )
     let sources = AgentActivityDeduplicator.uniqueSources(steps.flatMap(\.sourceItems))
-    let input = friendlyInput(steps.compactMap(\.input).first(where: { !$0.isEmpty }))
+    let input = kind == .search ? nil : friendlyInput(steps.compactMap(\.input).first(where: { !$0.isEmpty }))
     if queries.isEmpty, let query = search?.query, !query.isEmpty { queries = [query] }
-    let output = friendlyOutput(search?.material ?? rawOutput)
+    // Search receipts retain their exact canonical payload for model/citation
+    // consumers. Ordinary UI presents queries, sources and outcome only.
+    let output = kind == .search ? nil : friendlyOutput(search?.material ?? rawOutput)
     let error = steps.compactMap(\.errorDescription).last.map(AgentDiagnosticsRedactor.sanitize)
     let title: String
     switch kind {
     case .narrative:
-      let rawNarrative = steps.compactMap(\.userFacingSummary).first ?? first.title
-      title = ProgressSummarySanitizer.sanitize(rawNarrative) ?? String(localized: "Working", bundle: HanlinLocalization.bundle)
+      title = steps.sorted(by: { $0.sequence > $1.sequence })
+        .lazy.compactMap(AgentActivityTitleBuilder.semanticSummary).first
+        ?? String(localized: "Working", bundle: HanlinLocalization.bundle)
     case .reasoning:
       let rawReasoning = first.title
       if ProgressSummarySanitizer.looksLikeRawChainOfThought(rawReasoning) {
@@ -155,7 +239,7 @@ public enum AgentActivityComposer {
       ?? steps.compactMap(\.presentationProfile?.canonicalEmbeddedPresentation).first
 
     return AgentDisplayActivity(
-      id: lifecycleKey(first),
+      id: identity,
       kind: kind,
       systemImage: steps.compactMap(\.presentationProfile).first?.activity.systemImage
         ?? (kind == .search ? "magnifyingglass" : nil),

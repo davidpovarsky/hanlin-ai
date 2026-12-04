@@ -68,7 +68,7 @@ public struct HanlinToolActivityHeader: View {
 
     private static func supportsLiveSurface(_ family: Family) -> Bool {
         switch family {
-        case .webSearch, .sourceSearch, .codeExecution, .command, .map,
+        case .codeExecution, .command, .map,
              .calendarSearch, .calendarRead, .calendarCreate, .calendarUpdate, .calendarDelete, .calendarComplete, .calendarAccess,
              .memorySave, .memoryRecall, .memoryUpdate: true
         // A file percentage, flight path or price requires structured Host
@@ -219,10 +219,7 @@ public struct HanlinToolActivityHeader: View {
         // The adjacent real count and the details retain the complete list.
         HStack(spacing: -7) {
             ForEach(compact ? Array(sources.prefix(8)) : Array(sources.suffix(6))) { source in
-                AsyncImage(url: source.iconURL) { image in image.resizable().scaledToFit() }
-                placeholder: {
-                    Image(systemName: "globe").font(HanlinTypography.caption2).foregroundStyle(.secondary)
-                }
+                HanlinSourceIcon(url: source.iconURL)
                 .frame(width: 17, height: 17)
                 .padding(3)
                 .background(.white, in: Circle())
@@ -269,6 +266,87 @@ public struct HanlinToolActivityHeader: View {
             }
         }
         .frame(maxWidth: .infinity)
+    }
+}
+
+/// Compact, adaptive source controls shared by the original activity renderer.
+/// A native grid wraps domains; links and menus retain exact returned URLs.
+public struct HanlinSearchSourceDomains: View {
+    public let sources: [HanlinSourceReference]
+    @State private var availableWidth: CGFloat = 0
+    @State private var showsAll = false
+    @ScaledMetric(relativeTo: .caption) private var chipWidth: CGFloat = 140
+
+    public init(sources: [HanlinSourceReference]) { self.sources = sources }
+
+    public var body: some View {
+        let groups = HanlinSourceDomainGroup.make(from: sources)
+        let columns = max(1, Int((max(availableWidth, chipWidth) + 6) / (chipWidth + 6)))
+        let capacity = max(2, columns * 2)
+        let visibleCount = showsAll || groups.count <= capacity ? groups.count : capacity - 1
+        let hiddenCount = groups.count - visibleCount
+        if !groups.isEmpty {
+            LazyVGrid(columns: [.init(.adaptive(minimum: availableWidth > 0 ? min(availableWidth, chipWidth) : chipWidth),
+                                    spacing: 6, alignment: .leading)], alignment: .leading, spacing: 6) {
+                ForEach(groups.prefix(visibleCount)) { group in
+                    domainControl(group)
+                }
+                if hiddenCount > 0 {
+                    Button { showsAll = true } label: {
+                        HStack(spacing: 4) {
+                            Text(hiddenCount, format: .number)
+                            Text("More", bundle: HanlinLocalization.bundle)
+                        }
+                        .font(HanlinTypography.caption)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("hanlin-search-more-domains")
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { availableWidth = $0 }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("hanlin-search-source-domains")
+        }
+    }
+
+    @ViewBuilder
+    private func domainControl(_ group: HanlinSourceDomainGroup) -> some View {
+        if group.sources.count == 1, let source = group.sources.first, let url = source.url {
+            Link(destination: url) { domainLabel(group) }
+                .buttonStyle(.plain)
+                .accessibilityLabel(source.title + ", " + group.id)
+        } else {
+            Menu {
+                ForEach(group.sources) { source in
+                    if let url = source.url {
+                        Link(destination: url) { Text(source.title) }
+                    }
+                }
+            } label: { domainLabel(group) }
+                .buttonStyle(.plain)
+                .accessibilityLabel(group.id)
+                .accessibilityValue(Text("Sources: \(group.sources.count)", bundle: HanlinLocalization.bundle))
+        }
+    }
+
+    private func domainLabel(_ group: HanlinSourceDomainGroup) -> some View {
+        HStack(spacing: 5) {
+            HanlinSourceIcon(url: group.sources.first?.iconURL)
+            Text(group.id)
+                .font(HanlinTypography.caption)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .environment(\.layoutDirection, .leftToRight)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.secondary.opacity(0.10), in: Capsule())
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
     }
 }
 #endif
