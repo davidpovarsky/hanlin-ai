@@ -1,0 +1,68 @@
+Building for debugging...
+[Planning deferred tasks]
+[12 / 50]
+[28 / 51] HanlinMiniAppsVisualComponent
+[31 / 91]
+[34 / 91]
+[36 / 91]
+[38 / 91]
+[41 / 91]
+[43 / 91]
+[46 / 91]
+[48 / 91]
+[51 / 91]
+[52 / 91]
+[54 / 91]
+[57 / 91]
+[58 / 91]
+[60 / 91]
+[61 / 91]
+[63 / 91]
+[64 / 91]
+[67 / 91] HanlinMiniAppsVisualComponent
+[69 / 91] HanlinMiniAppsVisualComponent
+[81 / 92]
+[82 / 97]
+[85 / 97] HanlinMiniAppsVisualComponentTests-product
+[86 / 97] HanlinMiniAppsVisualComponentTests-product
+[87 / 97] HanlinMiniAppsVisualComponentTests-product
+[93 / 97] AllIncludingTests
+Build complete! (8,86 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "MiniApps visual source boundary" started.
+◇ Test enumChoicesUseExactJavaScriptStringsRatherThanCanonicalEquivalence() started.
+✘ Test enumChoicesUseExactJavaScriptStringsRatherThanCanonicalEquivalence() recorded an issue at VisualTests.swift:270:9: Expectation failed: !property.accepts(.string(composed))
+↳ JavaScript string enum choices distinguish the original code points.
+↳ !property.accepts(.string(composed)) → true
+↳   property.accepts(.string(composed)) → false
+↳     property → VisualProperty(id: "property-1", name: "title", type: "string", documentation: "", literalKind: "string", value: HanlinMiniAppsVisualComponent.RuntimeJSONValue.string("é"), choices: Optional([HanlinMiniAppsVisualComponent.RuntimeJSONValue.string("é")]), start: 26, length: 4, expectedText: "\"é\"", provenance: HanlinMiniAppsVisualComponent.MiniAppsEditorInspection.VisualProvenance(packageName: "fixture-sdk", packageVersion: "0.0.0-fixture", declarationFile: "fixtures/label.d.ts", sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
+↳       id → "property-1"
+↳       name → "title"
+↳       type → "string"
+↳       documentation → ""
+↳       literalKind → "string"
+↳       value → .string("é")
+↳         string → "é"
+↳       choices → [HanlinMiniAppsVisualComponent.RuntimeJSONValue.string("é")]
+↳         some → [HanlinMiniAppsVisualComponent.RuntimeJSONValue.string("é")]
+↳       start → 26
+↳       length → 4
+↳       expectedText → ""é""
+↳       provenance → VisualProvenance(packageName: "fixture-sdk", packageVersion: "0.0.0-fixture", declarationFile: "fixtures/label.d.ts", sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+↳         packageName → "fixture-sdk"
+↳         packageVersion → "0.0.0-fixture"
+↳         declarationFile → "fixtures/label.d.ts"
+↳         sha256 → "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+↳     .string(composed) → .string("é")
+↳       string → "é"
+✘ Test enumChoicesUseExactJavaScriptStringsRatherThanCanonicalEquivalence() recorded an issue at VisualTests.swift:272:9: Expectation failed: an error was expected but none was thrown and "object(["propertyID": HanlinMiniAppsVisualComponent.RuntimeJSONValue.string("property-1"), "value": HanlinMiniAppsVisualComponent.RuntimeJSONValue.string("é"), "schemaVersion": HanlinMiniAppsVisualComponent.RuntimeJSONValue.number(1.0), "version": HanlinMiniAppsVisualComponent.RuntimeJSONValue.number(7.0), "sourceSHA256": HanlinMiniAppsVisualComponent.RuntimeJSONValue.string("00dd5fd69469014ea5ab80a7fa1cee7b1f6c021ccb1cac2e567d163368422ae5"), "manifestSHA256": HanlinMiniAppsVisualComponent.RuntimeJSONValue.string("bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"), "appleTypesSHA256": HanlinMiniAppsVisualComponent.RuntimeJSONValue.string("cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"), "literalKind": HanlinMiniAppsVisualComponent.RuntimeJSONValue.string("string")])" was returned
+↳ MiniAppsEditorInspection.VisualEditFailure.invalidValue → <not evaluated>
+↳   MiniAppsEditorInspection.VisualEditFailure → <not evaluated>
+↳   invalidValue → <not evaluated>
+✘ Test enumChoicesUseExactJavaScriptStringsRatherThanCanonicalEquivalence() failed after 0.004 seconds with 2 issues.
+✘ Suite "MiniApps visual source boundary" failed after 0.004 seconds with 2 issues.
+✘ Test run with 1 test in 1 suite failed after 0.004 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - HanlinMiniAppsVisualComponentTests (Swift Testing)
