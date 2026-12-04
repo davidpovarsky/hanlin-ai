@@ -69,7 +69,7 @@ public struct HanlinMessageMarkdownView: View {
                            documentParts: documentParts)
             .markdownCodeBlockRenderer(codeBlockRenderer)
             .markdownSelectionHighlight(highlight)
-            .markdownSelectionActivity { id, active in onSelectionActivity?(id, active) }
+            .markdownSelectionActivity { [onSelectionActivity] id, active in onSelectionActivity?(id, active) }
     }
 
     private var codeBlockRenderer: MarkdownCodeBlockRenderer {
