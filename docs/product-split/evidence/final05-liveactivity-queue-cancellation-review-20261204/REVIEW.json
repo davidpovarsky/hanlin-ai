@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-04T06:00:40.852576+00:00",
+  "reviewer": {
+    "conversationID": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+    "agentID": "agent-cc767bdf37084744adcc4116f5d46dca"
+  },
+  "sourceCommit": "fac229269ff696a4d86333ad905a0605156ec412",
+  "qualificationCommit": "3a8c9555ad7f4f1b108b29c6b861e59f01e954bd",
+  "sourceBase": "2957b9a75483519b1e0324cfbfd0c707eb5dac39",
+  "result": "SCOPED_SOURCE_AND_RAW_CUSTODY_CLEAR",
+  "sourceSHA256": "2b56a381e2af53e401d16389ec51282ee779a39732f0b300f4a760d40195e5f0",
+  "testSHA256": "2b226db3c22bf4648d16bf6526674a81e112209382ae23b4c64413f1b956ddeb",
+  "originalTestSHA256": "ef98466a38c9ac8798caa755309b8cfd1027dec2ee8a991ab3399d87f3923dce",
+  "originalTestsAndHelpersPreserved": true,
+  "rawMembersVerified": 20,
+  "rawSHA256": "2d4219bbb4db1eb265ca274c008754f3a560185fbf65575f19e6fd71adfcc9c4",
+  "verificationSHA256": "a9fa177381ef8fb5bc9e65c8935b000ea9c3f97d4a855466930eb395a242b731",
+  "phaseReceipts": {
+    "baseline": {
+      "commandReturnCode": 1,
+      "startedAt": "2026-12-04T05:50:41.984962+00:00",
+      "endedAt": "2026-12-04T05:50:55.825485+00:00",
+      "inputRowsVerified": 3,
+      "logSHA256": "27efa6fae1d52a094e7677e666f1a72d366d40de0166686faa56c858de92c4e7",
+      "result": "1 FAIL / 1 PASS"
+    },
+    "candidate": {
+      "commandReturnCode": 0,
+      "startedAt": "2026-12-04T05:51:45.473989+00:00",
+      "endedAt": "2026-12-04T05:51:49.196966+00:00",
+      "inputRowsVerified": 3,
+      "logSHA256": "94aa3f354409db0c41176df4861ea91ced9cf920f1448f02ba3f9e3667a049c4",
+      "result": "5 PASS"
+    }
+  },
+  "sourceFindings": [
+    "The original actor installs its matching-ID tail before yielding. The actual worker owns tail cleanup after the predecessor and operation drain; returning a canceled caller cannot delete that barrier.",
+    "The private lock serializes continuation registration, pre-admission cancellation, admission and the first terminal outcome. Continuations resume outside the lock. Cancellation winning before begin prevents invocation; cancellation after begin waits for the real operation result.",
+    "Independent keys remain concurrent. Existing public perform semantics and the original queue identity/store are retained; no alternate ActivityKit service was introduced.",
+    "The exact three original tests/helpers remain byte-preserved. The two new tests use the actual helper; admission of the canceled waiter is observed via actor-isolated bookkeeping rather than inferred from Task.yield."
+  ],
+  "qualification": [
+    "The successor overlap assertion uses a bounded100ms scheduling window; admission of that successor is not independently latched. Source review covers the retained predecessor barrier, but this observation is not deterministic coverage of every successor scheduling interleaving.",
+    "All20 archived members and both3-row before/after input manifests were rehashed and matched. Actual source and exact full test inputs were compared to Git. Both original command logs and the complete selection driver were read.",
+    "Whole-host process command listings are intentionally omitted from labeled ENVIRONMENT-SCOPE projections. The original full environment files remain on Mac1 and were not reread; no test/source/input/result member was omitted or transformed.",
+    "No test was rerun by this reviewer. This is complete original Foundation component evidence, not full module, ActivityKit, system delivery, App/UI, device, APNs, SDK/Host artifact or release acceptance."
+  ],
+  "codeChangesByReviewer": false
+}
