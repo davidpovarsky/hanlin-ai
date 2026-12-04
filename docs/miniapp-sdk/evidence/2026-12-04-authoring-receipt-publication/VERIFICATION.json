@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "fa67e7b3a16c2680b17d7e6344c9985e0f36e5ff",
+  "uniqueAddedCases": 2,
+  "baseline": {
+    "passed": 1,
+    "failed": 1,
+    "skipped": 0
+  },
+  "candidate": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sameTestBytesAcrossRuns": true,
+  "original25TestBodiesUnchanged": true,
+  "originalTestSHA256": "e453b524867d6f9ad0e6e15c127eb80460394e1439031648a17a64215071ac48",
+  "candidateInputs": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "sha256": "23e6e41fff6cf3536dc021c40273c4523646a79c7d9c12eacf39d370bf3d1bac",
+      "bytes": 85143
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+      "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+      "bytes": 15917
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+      "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+      "bytes": 4700
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "sha256": "c0488941c09d6de75835f5c2a831508ece2dcf749a0b808ced11dcf95b82c214",
+      "bytes": 38723
+    }
+  ],
+  "raw": {
+    "BASELINE-INPUTS.json": "c9d3ce37702cab17aacabd2a263d602f1a837c91336a0fe3589da64558d23fef",
+    "BASELINE-RESULT.json": "2ef9e50a17d2428f917d5cb3c8a3e408a4f21e95a0fcf30e401dfa354b98321e",
+    "baseline.stdout.tap": "3378b231ba4a061cd921f08bede524ea3e2558d76e4c4834da0405a56a489d99",
+    "baseline.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CANDIDATE-INPUTS.json": "beebbf20455ffe099de7ae91cecc0e37a44de21b4c6ec4b82a436b076ccf45fd",
+    "CANDIDATE-RESULT.json": "76e0840c72679aaf367383fd644474aa8391e059da6c5a6a446ebd32841c2adc",
+    "candidate.stdout.tap": "2e803af07807e88ca8b1b0685f0f6f28243132aa472ada52e85211c329bd2fce",
+    "candidate.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "SOURCE-IMPACT.json": "b4fd13fd637b51fae100dfa183c9a5290e721218a2f4d793281c9000068267fa",
+    "OWNERSHIP.json": "b0fd815ea332a6ff597e42d22f00440e8f3333cd7b88c0f7824739ce8c802ca4"
+  },
+  "scope": "Real original TypeScript6.0.3/Node24.5 JITless/filesystem with explicit fixture SDK descriptor; selected authoring build receipt cases only",
+  "notRun": [
+    "Original25 authoring cases at this successor",
+    "Full Host suite",
+    "Shipping SDK/build/native/provider/app/import/device acceptance"
+  ],
+  "frozenHostSDKOrNativeProducerMutated": false,
+  "rawWhitespacePreserved": "baseline.stdout.tap contains original indented blank diagnostic lines. Git whitespace check excludes only that raw TAP; its exact recorded hash is preserved."
+}

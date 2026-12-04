@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-04T06:10:55.958275+00:00",
+  "baseCommit": "fa67e7b3a16c2680b17d7e6344c9985e0f36e5ff",
+  "changed": [
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs"
+  ],
+  "trackedHostInputPaths": 144,
+  "sourceAndTestAreHostInputs": true,
+  "nativeRecipeInputCount": 16,
+  "nativeRecipeInputs": [
+    "RuntimeDependencies.lock.json",
+    "Scripts/Expo/dependency-lock.json",
+    "Scripts/Expo/prepare-ios-dependencies.mjs",
+    "Scripts/Expo/build-original-expo-source.mjs",
+    "Scripts/Expo/build-original-widget-runtime.mjs",
+    "Scripts/Expo/package-lock.json",
+    "Scripts/Expo/babel.config.cjs",
+    "Scripts/ExpoNativeAPI/dependency-lock.json",
+    "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+    "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+    "Scripts/NativeScript/dependency-lock.json",
+    "Scripts/NativeScript/package-lock.json",
+    "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+    "Scripts/NativeScript/build-metadata-tool.py",
+    "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+    "Scripts/Runtime/prepare-runtime-core.sh"
+  ],
+  "changedNativeRecipeInputs": [],
+  "sourceDefinitions": {
+    "Scripts/Runtime/prepare-runtime-host.sh": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+    "Scripts/Runtime/runtime_host_archive.py": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+    "Scripts/SDK/native_artifacts.py": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+    "Scripts/MiniApps/stage-sdk.mjs": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c"
+  },
+  "basis": [
+    "prepare-runtime-host.sh copies original *.mjs and Tests; current source authoring is included",
+    "runtime_host_archive.py input_hash walks original Host source and Tests, while check_sources compares every top-level mjs byte",
+    "native_artifacts.py INPUTS exact tuple does not contain either changed path; source shape alone is not binary qualification",
+    "native_artifacts.py validate_node_support binds pinned original Host modules and actual archive; old Host bytes cannot be relabeled"
+  ],
+  "frozenArtifactsMutated": false,
+  "producerRun": false,
+  "requirement": "Original owner must admit a later source-bound Host payload through its existing process. This proof does not retarget Host4a, SDK3aeb, App99158 or catalog c43."
+}

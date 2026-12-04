@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "observation": "Read-only target-path check before source/test edits",
+  "worktreesChecked": 119,
+  "dirtyTargetPaths": [],
+  "matchingCurrentAuthoringBlob": [
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204",
+      "status": "",
+      "authoringBlob": "2851199815f114a3e22b0abdabaa7ecf1f11a418"
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-final05-share-20261204",
+      "status": "",
+      "authoringBlob": "2851199815f114a3e22b0abdabaa7ecf1f11a418"
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-final05-ux-20261204",
+      "status": "",
+      "authoringBlob": "2851199815f114a3e22b0abdabaa7ecf1f11a418"
+    }
+  ],
+  "claims": {
+    "globalSHA256": "7674aa265327d1ca05fe2afae1ac47a3f09911514a9de7eab49cdf45c156bf02",
+    "final05LeaseSHA256": "029256b8a9b4897ea22cbe62df39751cc5818a65b006593786a06ba69dd67229"
+  },
+  "asanaClaim": "1221156947469840",
+  "parentAuthorized": "Narrow authoring source/test continuation; frozen Host/SDK unchanged"
+}

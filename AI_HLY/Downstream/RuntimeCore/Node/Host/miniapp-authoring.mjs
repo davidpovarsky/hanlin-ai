@@ -986,9 +986,11 @@ export async function runMiniAppOperation(request, {sdkRoot, compiler} = {}) {
       tsconfig: input.author.tsconfig ?? 'tsconfig.json', sourceRoot: 'source',
       sourceHashes, compiledHashes: await fileHashes(stage, new Set(['source'])), sdk: report.sdk
     });
+    // A failed receipt write must retain the failure result and owned-stage cleanup.
+    await writeJSON(path.join(stage, 'hanlin.validation.json'), {...report, succeeded: true,
+      sourceRoot: 'source', preparedPackagePath: undefined});
     report.preparedPackagePath = stage;
     report.succeeded = true;
-    await writeJSON(path.join(stage, 'hanlin.validation.json'), {...report, sourceRoot: 'source', preparedPackagePath: undefined});
     return report;
   } catch (error) {
     const file = error.filename ?? error.loc?.filename;
