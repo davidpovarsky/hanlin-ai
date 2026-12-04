@@ -766,17 +766,10 @@ struct HanlinComposerGeneralActionsView: View {
                                 identifier: "hanlin-general-toggle-thinking"
                             )
 
-                            if ifThink {
-                                Picker(String(localized: "Thinking Depth", bundle: HanlinLocalization.bundle), selection: $thinkingLength) {
-                                    Text(String(localized: "Default", bundle: HanlinLocalization.bundle)).tag(0)
-                                    Text(String(localized: "Brief", bundle: HanlinLocalization.bundle)).tag(1)
-                                    Text(String(localized: "Medium", bundle: HanlinLocalization.bundle)).tag(2)
-                                    Text(String(localized: "Deep", bundle: HanlinLocalization.bundle)).tag(3)
-                                }
-                                .pickerStyle(.segmented)
+                            if ifThink && capability.supportsThinkingLengthMenu {
+                                HanlinThinkingLevelPicker(selection: $thinkingLength, capability: capability)
                                 .padding(.horizontal, 8)
                                 .padding(.bottom, 4)
-                                .accessibilityIdentifier("hanlin-general-thinking-length-picker")
                             }
                         }
                     }

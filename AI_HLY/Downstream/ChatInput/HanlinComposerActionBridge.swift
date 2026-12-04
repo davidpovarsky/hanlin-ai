@@ -161,7 +161,7 @@ struct HanlinComposerActionBridge {
             )
         }
         if capability.supportsReasoning && ifThink {
-            let suffix = thinkingLengthShortLabel(thinkingLength)
+            let suffix = capability.supportsThinkingLengthMenu ? thinkingLengthShortLabel(thinkingLength) : ""
             let label = suffix.isEmpty
                 ? String(localized: "Deep Thinking", bundle: HanlinLocalization.bundle)
                 : "\(String(localized: "Deep Thinking", bundle: HanlinLocalization.bundle)) · \(suffix)"
