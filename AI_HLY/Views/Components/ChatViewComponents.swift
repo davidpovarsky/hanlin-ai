@@ -26,6 +26,7 @@ import AVFoundation
 import HanlinPlatformContracts
 import HanlinChatUI
 import HanlinPresentationKit
+import HanlinRichUI
 
 
 // Original implementations are shared with standalone SDK consumers.
@@ -2183,7 +2184,7 @@ struct WebView: UIViewRepresentable {
     }
 }
 
-// 地图视图
+// The existing chat wrapper retains provider lookup and its original selection.
 struct MapMessageBubble: View {
     let temporaryRecord: Bool
     let locations: [Location]
@@ -2191,6 +2192,7 @@ struct MapMessageBubble: View {
     let routes: [RouteInfo]?
 
     @State private var fetchedItems: [String: MKMapItem] = [:]
+    @State private var fetchedSource: [Location]?
     @Binding var selectedPoint: MapSelection<MKMapItem>?
 
     init(temporaryRecord: Bool,
@@ -2206,64 +2208,72 @@ struct MapMessageBubble: View {
     }
 
     var body: some View {
-        Map(selection: $selectedPoint) {
-            
-            // 路线信息：如果存在路线数据，则绘制折线
-            if let routes = routes, !routes.isEmpty {
-                ForEach(routes, id: \.distance) { route in
-                    // 将 RouteInfo 的 routePoints 转换为 CLLocationCoordinate2D 数组
-                    let polylineCoordinates = route.routePoints.map {
-                        CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude)
-                    }
-                    MapPolyline(coordinates: polylineCoordinates)
-                        .stroke(Color.hanlinHLBluefont, lineWidth: 5)
+        if let content = mapContent {
+            HanlinMapView(content: content, selection: $selectedPoint,
+                resolvedMapItems: resolvedMapItems(for: content),
+                imageStyle: imageStyle, showsUserLocation: true,
+                markerTint: temporaryRecord ? .primary : Color.hanlinHLBluefont,
+                routeTint: Color.hanlinHLBluefont)
+                .task(id: locations) {
+                    await loadMapItems(for: locations)
                 }
+        } else {
+            Label {
+                Text("Unavailable", tableName: "RuntimeLocalizable",
+                     bundle: HanlinLocalization.bundle)
+            } icon: {
+                Image(systemName: "map")
             }
-            
-            // 标注信息：绘制各地点标注
-            ForEach(locations, id: \.identifier) { location in
-                let mapItem: MKMapItem = {
-                    if let fetched = fetchedItems[location.identifier ?? "Unknown"] {
-                        return fetched
-                    }
-                    let fallback = MKMapItem(
-                        placemark: MKPlacemark(
-                            coordinate: CLLocationCoordinate2D(latitude: location.latitude, longitude: location.longitude)
-                        )
-                    )
-                    fallback.name = location.name
-                    return fallback
-                }()
-                
-                Marker(item: mapItem)
-                    .tint(temporaryRecord ? .primary : Color.hanlinHLBluefont)
-                    .tag(MapSelection(mapItem))
-            }
-            .mapItemDetailSelectionAccessory(.callout)
-            
-            // 用户当前位置标注
-            UserAnnotation()
         }
-        .mapFeatureSelectionAccessory(.callout)
-        .mapStyle(imageStyle ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic))
-        .mapControls {
-            MapUserLocationButton()
-                .buttonBorderShape(.circle)
-            MapCompass()
-            MapScaleView()
-        }
-        .task {
-            // 获取各地点的 MKMapItem
-            for location in locations {
-                if let id = MKMapItem.Identifier(rawValue: location.identifier ?? "Unknown") {
-                    let request = MKMapItemRequest(mapItemIdentifier: id)
-                    do {
-                        let item = try await request.mapItem
-                        fetchedItems[location.identifier ?? "Unknown"] = item
-                    } catch {
-                        print("从 identifier 获取 MapItem 失败:", error)
+    }
+
+    private var mapContent: HanlinMapContent? {
+        try? HanlinMapContent(
+            points: locations.enumerated().map { index, location in
+                .init(id: "location/\(index)", sourceIndex: index,
+                    providerIdentifier: location.identifier, name: location.name,
+                    coordinate: try .init(latitude: location.latitude,
+                                          longitude: location.longitude))
+            },
+            routes: (routes ?? []).enumerated().map { index, route in
+                let geometry: [HanlinMapCoordinate]?
+                if route.routePoints.isEmpty {
+                    geometry = nil
+                } else {
+                    geometry = try route.routePoints.map {
+                        try .init(latitude: $0.latitude, longitude: $0.longitude)
                     }
                 }
+                return .init(id: "route/\(index)", sourceIndex: index,
+                    distance: route.distance, expectedTravelTime: route.expectedTravelTime,
+                    geometry: geometry)
+            })
+    }
+
+    private func resolvedMapItems(for content: HanlinMapContent) -> [String: MKMapItem] {
+        guard fetchedSource == locations else { return [:] }
+        return Dictionary(uniqueKeysWithValues: content.points.compactMap { point in
+            guard let providerID = point.providerIdentifier,
+                  let item = fetchedItems[providerID] else { return nil }
+            return (point.id, item)
+        })
+    }
+
+    private func loadMapItems(for source: [Location]) async {
+        fetchedSource = source
+        fetchedItems = [:]
+        for location in source {
+            guard !Task.isCancelled, fetchedSource == source else { return }
+            // Missing provider identity is not the fabricated identifier "Unknown".
+            guard let providerID = location.identifier,
+                  let id = MKMapItem.Identifier(rawValue: providerID) else { continue }
+            do {
+                let item = try await MKMapItemRequest(mapItemIdentifier: id).mapItem
+                guard !Task.isCancelled, fetchedSource == source else { return }
+                fetchedItems[providerID] = item
+            } catch {
+                guard !Task.isCancelled, fetchedSource == source else { return }
+                // The supplied coordinate/name remain the original display fallback.
             }
         }
     }
