@@ -573,4 +573,198 @@ struct HanlinRetryWriteAuthorityTests {
         }
     }
 
+    @Test(arguments: ["Imported English answer", "\u{05ea}\u{05e9}\u{05d5}\u{05d1}\u{05d4} \u{05de}\u{05d9}\u{05d5}\u{05d1}\u{05d0}\u{05ea} cafe\u{0301}"])
+    func importedRowsAndPreviewAreDurableBeforeVisiblePublication(_ text: String) async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let first = ChatMessages(role: "user", text: "Imported question", record: nil)
+            let last = ChatMessages(role: "assistant", text: String(repeating: text, count: 8), record: nil)
+            var visible = f.messages
+            let before = visible.map(\.id)
+            #expect(try ChatTurnStateOperations.appendImportedMessages([first, last],
+                chatTemps: &visible, record: f.original, context: f.context, temporary: false, scope: scope))
+            #expect(visible.map(\.id) == before + [first.id, last.id])
+            #expect(visible.suffix(2).first === first && visible.last === last)
+            #expect(first.record === f.original && last.record === f.original)
+            #expect(first.modelContext === f.context && last.modelContext === f.context)
+            #expect(try f.persistedIDs(f.original) == Set(before + [first.id, last.id]))
+            #expect(try f.persistedDraft().preview?.utf8.elementsEqual(String(last.text!.prefix(90)).utf8) == true)
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+            #expect(!f.context.hasChanges)
+        }
+    }
+
+    @Test(arguments: AdmissionFailure.allCases)
+    func aClosedImportWriterCannotAttachOrPublishRows(_ failure: AdmissionFailure) async throws {
+        try await withFixture { f in
+            if failure != .empty { try await f.admit() }
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            switch failure {
+            case .empty: break
+            case .expiredSource: f.sourceIsCurrent = false
+            case .replaced: try await f.admit()
+            case .invalidated: f.authority.invalidate()
+            }
+            let imported = ChatMessages(role: "assistant", text: "Do not import", record: nil)
+            var visible = f.messages
+            let before = visible.map(\.id)
+            let beforePreview = try f.persistedDraft().preview
+            do {
+                _ = try ChatTurnStateOperations.appendImportedMessages([imported],
+                    chatTemps: &visible, record: f.original, context: f.context, temporary: false, scope: scope)
+                Issue.record("Import used a closed original writer")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(visible.map(\.id) == before && imported.record == nil && imported.modelContext == nil)
+            #expect(try f.persistedIDs(f.original) == Set(before))
+            #expect(try f.persistedDraft().preview == beforePreview)
+            #expect(!f.context.hasChanges)
+        }
+    }
+
+    @Test
+    func importCannotFlushOrRollBackAnotherConversation() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let imported = ChatMessages(role: "assistant", text: "Not yet accepted", record: nil)
+            var visible = f.messages
+            let before = visible.map(\.id)
+            f.foreign.name = "Keep this unrelated pending edit"
+            do {
+                _ = try ChatTurnStateOperations.appendImportedMessages([imported],
+                    chatTemps: &visible, record: f.original, context: f.context, temporary: false, scope: scope)
+                Issue.record("Import flushed a foreign pending edit")
+            } catch { #expect(error as? HanlinHostError == .unresolvedWrite) }
+            #expect(visible.map(\.id) == before && imported.record == nil && imported.modelContext == nil)
+            #expect(try f.persistedIDs(f.original) == Set(before))
+            #expect(f.foreign.name == "Keep this unrelated pending edit" && f.context.hasChanges)
+            #expect(try f.persistedForeignTitle() == "Other conversation")
+        }
+    }
+
+    @Test(arguments: [0, 1, 2])
+    func importRejectsDuplicateOrAlreadyAttachedObjects(_ variant: Int) async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let imported = ChatMessages(role: "assistant", text: "Fresh original import", record: nil)
+            let rows: [ChatMessages]
+            switch variant {
+            case 0: rows = [imported, imported]
+            case 1: imported.id = f.target.id; rows = [imported]
+            default: rows = [f.foreignMessage]
+            }
+            var visible = f.messages
+            let before = visible.map(\.id)
+            do {
+                _ = try ChatTurnStateOperations.appendImportedMessages(rows,
+                    chatTemps: &visible, record: f.original, context: f.context, temporary: false, scope: scope)
+                Issue.record("Import accepted a duplicate or borrowed row")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(visible.map(\.id) == before && imported.record == nil && imported.modelContext == nil)
+            #expect(f.foreignMessage.record === f.foreign && !f.context.hasChanges)
+            #expect(try f.persistedIDs(f.original) == Set(before))
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+        }
+    }
+
+    @Test
+    func detachedTemporaryImportStaysLocalAndPreservesForeignPendingEdits() async throws {
+        try await withFixture { f in
+            let record = ChatRecords(id: UUID(), name: "Temporary imported conversation", type: "chat")
+            let old = ChatMessages(role: "user", text: "Existing local question", record: record)
+            record.messages = [old]
+            let imported = ChatMessages(role: "assistant", text: "Local imported answer", record: nil)
+            var visible = [old]
+            let scope = HanlinApplicationLegacyWriteAuthority.capture(for: record, in: f.context)
+            f.foreign.name = "Keep pending foreign title"
+            #expect(try ChatTurnStateOperations.appendImportedMessages([imported],
+                chatTemps: &visible, record: record, context: f.context, temporary: true, scope: scope))
+            #expect(visible.count == 2 && visible.last === imported)
+            #expect(record.messages?.count == 2 && imported.record === record)
+            #expect(record.modelContext == nil && imported.modelContext == nil)
+            #expect(record.infoDescription == imported.text && record.lastEdited == imported.timestamp)
+            #expect(f.foreign.name == "Keep pending foreign title" && f.context.hasChanges)
+            #expect(try f.persistedForeignTitle() == "Other conversation")
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+        }
+    }
+
+
+    @Test(arguments: AdmissionFailure.allCases)
+    func aPickerCompletionKeepsTheScopeCapturedBeforePresentation(_ failure: AdmissionFailure) async throws {
+        try await withFixture { f in
+            if failure != .empty { try await f.admit() }
+            let request = ChatTurnStateOperations.ImportRequest(record: f.original, context: f.context,
+                temporary: false, sceneID: f.hostContext.sceneID, suppliedSceneID: f.hostContext.sceneID,
+                scope: f.authority.capturedScope(for: f.original, in: f.context))
+            switch failure {
+            case .empty: break
+            case .expiredSource: f.sourceIsCurrent = false
+            case .replaced: try await f.admit()
+            case .invalidated: f.authority.invalidate()
+            }
+            do {
+                try request.requireCurrent(activeID: request.id, currentOrigin: request.origin, sceneAdmitted: true)
+                Issue.record("Late picker completion refreshed its original scope")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(!f.context.hasChanges)
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+        }
+    }
+
+    @Test(arguments: ["same-ID row", "context", "temporary", "scene", "supplied scene", "replacement request", "retired scene", "router replacement", "route withdrawn", "route changed", "route changed before observer"])
+    func anImportRequestRequiresItsExactCurrentOrigin(_ change: String) async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let originalRoute = HanlinActiveComposerSessionBridge()
+            originalRoute.expectedActiveSessionID = f.original.id
+            let request = ChatTurnStateOperations.ImportRequest(record: f.original, context: f.context,
+                temporary: false, sceneID: f.hostContext.sceneID, suppliedSceneID: f.hostContext.sceneID, route: originalRoute,
+                scope: f.authority.capturedScope(for: f.original, in: f.context))
+            try request.requireCurrent(activeID: request.id, currentOrigin: request.origin, sceneAdmitted: true, expectedActiveSessionID: f.original.id)
+            var record = f.original
+            var context = f.context
+            var temporary = false
+            var sceneID = f.hostContext.sceneID
+            var suppliedSceneID: UUID? = f.hostContext.sceneID
+            var activeID: UUID? = request.id
+            var admitted = true
+            var route = originalRoute
+            var expectedActiveSessionID = f.original.id
+            var replacement: ChatTurnStateOperations.ImportRequest?
+            switch change {
+            case "same-ID row": record = ChatRecords(id: f.original.id!, name: "Replacement object", type: "chat")
+            case "context": context = ModelContext(f.container); context.autosaveEnabled = false
+            case "temporary": temporary = true
+            case "scene": sceneID = UUID()
+            case "supplied scene": suppliedSceneID = UUID()
+            case "replacement request":
+                let next = ChatTurnStateOperations.ImportRequest(record: f.original, context: f.context,
+                    temporary: false, sceneID: f.hostContext.sceneID, suppliedSceneID: f.hostContext.sceneID, route: originalRoute,
+                    scope: f.authority.capturedScope(for: f.original, in: f.context))
+                replacement = next; activeID = next.id
+            case "router replacement": route = HanlinActiveComposerSessionBridge()
+            case "route withdrawn": expectedActiveSessionID = nil
+            case "route changed": expectedActiveSessionID = UUID(); originalRoute.expectedActiveSessionID = expectedActiveSessionID
+            case "route changed before observer": originalRoute.expectedActiveSessionID = UUID()
+            default: admitted = false
+            }
+            let origin = ChatTurnStateOperations.ImportOrigin(record: record, context: context,
+                temporary: temporary, sceneID: sceneID, suppliedSceneID: suppliedSceneID, route: route)
+            #expect(!request.isCurrent(activeID: activeID, currentOrigin: origin, sceneAdmitted: admitted, expectedActiveSessionID: expectedActiveSessionID))
+            do {
+                try request.requireCurrent(activeID: activeID, currentOrigin: origin, sceneAdmitted: admitted, expectedActiveSessionID: expectedActiveSessionID)
+                Issue.record("Late import borrowed a different UI origin")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            if let replacement {
+                try replacement.requireCurrent(activeID: activeID, currentOrigin: replacement.origin, sceneAdmitted: true, expectedActiveSessionID: expectedActiveSessionID)
+            }
+            #expect(!f.context.hasChanges)
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+        }
+    }
+
+
 }

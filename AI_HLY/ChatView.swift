@@ -337,6 +337,9 @@ struct ChatView: View {
     @State private var exportedImage: UIImage? = nil
     @State private var showImageShareSheet: Bool = false
 
+    @State private var pendingChatImport: ChatTurnStateOperations.ImportRequest?
+    @State private var observedImportOrigin: ChatTurnStateOperations.ImportOrigin?
+    @State private var observedImportRouteID: UUID?
     @State private var isShowingImportPicker = false        // 是否显示文件导入选择器
     @State private var importError: String? = nil           // 导入错误信息
     @State private var isShowingImportErrorAlert = false    // 是否显示导入错误弹窗
@@ -1082,7 +1085,9 @@ struct ChatView: View {
             transcriptScrollView.activate(conversationID: effectiveChatSessionID)
         }
         .onChange(of: sessionBridge?.expectedActiveSessionID) { _, current in
+            observedImportRouteID = current
             if sessionBridge != nil, current != effectiveChatSessionID {
+                invalidateChatImport()
                 agentSessionOwner.cancel()
                 discardTemporaryConversationIfUnselected()
             }
@@ -1255,7 +1260,7 @@ struct ChatView: View {
                         }
                         
                         Button(action: {
-                            showImportExplanationAlert = true
+                            beginChatImport()
                         }) {
                             Label(hanlin: "导入聊天记录", systemImage: "square.and.arrow.down")
                         }
@@ -1338,8 +1343,24 @@ struct ChatView: View {
             isPresented: $isShowingImportPicker,
             allowedContentTypes: [.json],
             allowsMultipleSelection: false
-        ) { result in
-            receiveChatImport(result)
+        ) { [request = pendingChatImport] result in
+            receiveChatImport(result, request: request)
+        }
+        .onAppear {
+            let current = currentImportOrigin
+            observedImportRouteID = sessionBridge?.expectedActiveSessionID
+            if observedImportOrigin != current ||
+                (sessionBridge != nil && observedImportRouteID != effectiveChatSessionID) {
+                observedImportOrigin = current
+                invalidateChatImport()
+            }
+        }
+        .onChange(of: currentImportOrigin) { _, current in
+            observedImportOrigin = current
+            invalidateChatImport()
+        }
+        .onChange(of: admitsCurrentExecutionScene) { _, admitted in
+            if !admitted { invalidateChatImport() }
         }
         .alert(isPresented: $isShowingImportErrorAlert) {
             Alert(title: Text("导入错误", bundle: HanlinLocalization.bundle),
@@ -1361,47 +1382,107 @@ struct ChatView: View {
             Text("The conversation was not cleared. Please try again.", bundle: HanlinLocalization.bundle)
         }
         .alert(Text("导入聊天记录说明", bundle: HanlinLocalization.bundle), isPresented: $showImportExplanationAlert) {
-            Button(hanlin: "继续") {
-                isShowingImportPicker = true
+            Button(hanlin: "继续") { [request = pendingChatImport] in
+                presentChatImportPicker(request)
             }
-            Button(hanlin: "取消", role: .cancel) { }
+            Button(hanlin: "取消", role: .cancel) { [request = pendingChatImport] in
+                if pendingChatImport?.id == request?.id { pendingChatImport = nil }
+            }
         } message: {
             Text("请提供 JSON 文件，格式要求与本软件导出的 JSON 文件格式一致，本软件采用 OpenAI 的请求 JSON 格式，包括文本对话和含图片的多模态对话，图片使用 base64 数据。", bundle: HanlinLocalization.bundle)
                     .multilineTextAlignment(.leading)
         }
         .tint(TemporaryRecord ? .primary : nil)
     }
-    private func receiveChatImport(_ result: Result<[URL], Error>) {
-        switch result {
-        case .success(let urls):
-            if let url = urls.first {
-                guard url.startAccessingSecurityScopedResource() else {
-                    importError = "无法访问所选文件的权限。"
-                    isShowingImportErrorAlert = true
-                    return
-                }
-                defer { url.stopAccessingSecurityScopedResource() }
-                do {
-                    let data = try Data(contentsOf: url)
-                    // 尝试先按多模态 JSON 格式解析
-                    if let importedMessages = try? JSONDecoder().decode([ExportMessage].self, from: data) {
-                        importMessages(importedMessages: importedMessages)
-                    }
-                    // 如果失败，再尝试解析纯文本 JSON 格式
-                    else if let simpleMessages = try? JSONDecoder().decode([[String: String]].self, from: data) {
-                        importSimpleMessages(simpleMessages: simpleMessages)
-                    } else {
-                        importError = "文件格式错误，请检查文件是否为导出时的正确格式。"
-                        isShowingImportErrorAlert = true
-                    }
-                } catch {
-                    importError = error.localizedDescription
-                    isShowingImportErrorAlert = true
-                }
-            }
-        case .failure(let error):
+    private var currentImportOrigin: ChatTurnStateOperations.ImportOrigin {
+        .init(record: chatRecord, context: context, temporary: TemporaryRecord,
+            sceneID: sessionScopeID, suppliedSceneID: executionSceneID, route: sessionBridge)
+    }
+
+    private func invalidateChatImport() {
+        pendingChatImport = nil
+        isShowingImportPicker = false
+        showImportExplanationAlert = false
+    }
+
+    private func beginChatImport() {
+        // A retained old menu callback has no ownership of the current alert.
+        guard observedImportOrigin == currentImportOrigin,
+              sessionBridge == nil || sessionBridge?.expectedActiveSessionID == effectiveChatSessionID else { return }
+        guard admitsCurrentExecutionScene,
+              sessionBridge == nil || observedImportRouteID == effectiveChatSessionID,
+              !isResponding, !agentSessionOwner.inlineToolIsRunning else {
+            importError = HanlinHostError.staleContext.localizedDescription
+            isShowingImportErrorAlert = true
+            return
+        }
+        let request = ChatTurnStateOperations.ImportRequest(record: chatRecord, context: context,
+            temporary: TemporaryRecord, sceneID: sessionScopeID, suppliedSceneID: executionSceneID,
+            route: sessionBridge, scope: HanlinApplicationLegacyWriteAuthority.capture(for: chatRecord, in: context))
+        do {
+            try request.requireCurrent(activeID: request.id, currentOrigin: currentImportOrigin,
+                sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedImportRouteID)
+            observedImportOrigin = currentImportOrigin
+            pendingChatImport = request
+            showImportExplanationAlert = true
+        } catch {
             importError = error.localizedDescription
             isShowingImportErrorAlert = true
+        }
+    }
+
+    private func presentChatImportPicker(_ request: ChatTurnStateOperations.ImportRequest?) {
+        guard let request, pendingChatImport?.id == request.id else { return }
+        do {
+            try request.requireCurrent(activeID: pendingChatImport?.id, currentOrigin: observedImportOrigin,
+                sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedImportRouteID)
+            guard !isResponding, !agentSessionOwner.inlineToolIsRunning else { throw HanlinHostError.unresolvedWrite }
+            isShowingImportPicker = true
+        } catch {
+            if request.isCurrent(activeID: pendingChatImport?.id, currentOrigin: observedImportOrigin,
+                                 sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedImportRouteID) {
+                importError = error.localizedDescription
+                isShowingImportErrorAlert = true
+            }
+            if pendingChatImport?.id == request.id { pendingChatImport = nil }
+        }
+    }
+
+    private func receiveChatImport(_ result: Result<[URL], Error>,
+                                   request: ChatTurnStateOperations.ImportRequest?) {
+        // An old modal completion cannot use, clear, or report errors through a
+        // replacement operation. The current origin is a live State witness.
+        guard let request, pendingChatImport?.id == request.id else { return }
+        defer { if pendingChatImport?.id == request.id { pendingChatImport = nil } }
+        guard request.isCurrent(activeID: pendingChatImport?.id, currentOrigin: observedImportOrigin,
+                                sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedImportRouteID) else { return }
+        do {
+            try request.requireCurrent(activeID: pendingChatImport?.id, currentOrigin: observedImportOrigin,
+                sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedImportRouteID)
+            guard !isResponding, !agentSessionOwner.inlineToolIsRunning else { throw HanlinHostError.unresolvedWrite }
+            switch result {
+            case .success(let urls):
+                guard let url = urls.first else { return }
+                guard url.startAccessingSecurityScopedResource() else { throw CocoaError(.fileReadNoPermission) }
+                defer { url.stopAccessingSecurityScopedResource() }
+                let data = try Data(contentsOf: url)
+                if let importedMessages = try? JSONDecoder().decode([ExportMessage].self, from: data) {
+                    try importMessages(importedMessages: importedMessages, request: request)
+                } else if let simpleMessages = try? JSONDecoder().decode([[String: String]].self, from: data) {
+                    try importSimpleMessages(simpleMessages: simpleMessages, request: request)
+                } else {
+                    importError = "文件格式错误，请检查文件是否为导出时的正确格式。"
+                    isShowingImportErrorAlert = true
+                }
+            case .failure(let error):
+                throw error
+            }
+        } catch {
+            if request.isCurrent(activeID: pendingChatImport?.id, currentOrigin: observedImportOrigin,
+                                 sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedImportRouteID) {
+                importError = error.localizedDescription
+                isShowingImportErrorAlert = true
+            }
         }
     }
 
@@ -2911,7 +2992,8 @@ struct ChatView: View {
     }
     
     /// 解析多模态 JSON 格式数据（包括图片）
-    private func importMessages(importedMessages: [ExportMessage]) {
+    private func importMessages(importedMessages: [ExportMessage], request: ChatTurnStateOperations.ImportRequest) throws {
+        var imported: [ChatMessages] = []
         for exportMsg in importedMessages {
             var combinedText = ""
             var images: [UIImage] = []
@@ -2937,25 +3019,17 @@ struct ChatView: View {
                 modelName: "glm-4v-flash_hanlin",
                 modelDisplayName: "Hanlin-GLM4V", // 固定使用 Hanlin-GLM4V
                 timestamp: Date(),
-                record: chatRecord
+                record: nil
             )
-            chatTemps.append(newMessage)
-            context.insert(newMessage)
+            imported.append(newMessage)
         }
-        // 更新会话预览信息
-        if let lastMessage = chatTemps.last {
-            chatRecord.infoDescription = String(lastMessage.text?.prefix(90) ?? "")
-            chatRecord.lastEdited = lastMessage.timestamp
-        }
-        do {
-            try context.save()
-        } catch {
-            print("导入聊天记录保存失败: \(error)")
-        }
+        _ = try ChatTurnStateOperations.appendImportedMessages(imported, chatTemps: &chatTemps,
+            record: request.record, context: request.context, temporary: request.origin.temporary, scope: request.scope)
     }
 
     /// 解析纯文本 JSON 格式数据：数组中每个对象为 { "role": "user"/"assistant", "content": "文本内容" }
-    private func importSimpleMessages(simpleMessages: [[String: String]]) {
+    private func importSimpleMessages(simpleMessages: [[String: String]], request: ChatTurnStateOperations.ImportRequest) throws {
+        var imported: [ChatMessages] = []
         for dict in simpleMessages {
             guard let role = dict["role"], let content = dict["content"] else { continue }
             let newMessage = ChatMessages(
@@ -2967,21 +3041,12 @@ struct ChatView: View {
                 modelName: "glm-4v-flash_hanlin",
                 modelDisplayName: "Hanlin-GLM4V",
                 timestamp: Date(),
-                record: chatRecord
+                record: nil
             )
-            chatTemps.append(newMessage)
-            context.insert(newMessage)
+            imported.append(newMessage)
         }
-        // 同步预览信息
-        if let lastMessage = chatTemps.last {
-            chatRecord.infoDescription = String(lastMessage.text?.prefix(90) ?? "")
-            chatRecord.lastEdited = lastMessage.timestamp
-        }
-        do {
-            try context.save()
-        } catch {
-            print("导入聊天记录保存失败: \(error)")
-        }
+        _ = try ChatTurnStateOperations.appendImportedMessages(imported, chatTemps: &chatTemps,
+            record: request.record, context: request.context, temporary: request.origin.temporary, scope: request.scope)
     }
     
 }
@@ -2992,6 +3057,122 @@ extension Notification.Name {
 
 @MainActor
 enum ChatTurnStateOperations {
+
+    /// One original file-import request spans the explanation and native picker.
+    /// Its scope is captured before either UI suspension and never refreshed.
+    struct ImportOrigin: Equatable {
+        let recordObject: ObjectIdentifier
+        let contextObject: ObjectIdentifier
+        let routeObject: ObjectIdentifier?
+        let conversationID: UUID?
+        let temporary: Bool
+        let sceneID: UUID
+        let suppliedSceneID: UUID?
+
+        init(record: ChatRecords, context: ModelContext, temporary: Bool,
+             sceneID: UUID, suppliedSceneID: UUID?, route: HanlinActiveComposerSessionBridge? = nil) {
+            recordObject = ObjectIdentifier(record)
+            contextObject = ObjectIdentifier(context)
+            routeObject = route.map { ObjectIdentifier($0) }
+            conversationID = record.id
+            self.temporary = temporary
+            self.sceneID = sceneID
+            self.suppliedSceneID = suppliedSceneID
+        }
+    }
+
+    struct ImportRequest {
+        let id = UUID()
+        let record: ChatRecords
+        let context: ModelContext
+        let origin: ImportOrigin
+        let scope: HanlinApplicationLegacyWriteAuthority.MutationScope
+        private weak var originalRoute: HanlinActiveComposerSessionBridge?
+
+        init(record: ChatRecords, context: ModelContext, temporary: Bool,
+             sceneID: UUID, suppliedSceneID: UUID?,
+             route: HanlinActiveComposerSessionBridge? = nil,
+             scope: HanlinApplicationLegacyWriteAuthority.MutationScope) {
+            self.record = record
+            self.context = context
+            self.originalRoute = route
+            origin = .init(record: record, context: context, temporary: temporary,
+                sceneID: sceneID, suppliedSceneID: suppliedSceneID, route: route)
+            self.scope = scope
+        }
+
+        func isCurrent(activeID: UUID?, currentOrigin: ImportOrigin?, sceneAdmitted: Bool,
+                       expectedActiveSessionID: UUID? = nil) -> Bool {
+            guard sceneAdmitted, activeID == id, currentOrigin == origin else { return false }
+            if let routeObject = origin.routeObject {
+                guard let originalRoute, ObjectIdentifier(originalRoute) == routeObject,
+                      expectedActiveSessionID == (origin.conversationID ?? origin.sceneID),
+                      originalRoute.expectedActiveSessionID == (origin.conversationID ?? origin.sceneID)
+                else { return false }
+            }
+            return true
+        }
+
+        func requireCurrent(activeID: UUID?, currentOrigin: ImportOrigin?, sceneAdmitted: Bool,
+                            expectedActiveSessionID: UUID? = nil) throws {
+            guard isCurrent(activeID: activeID, currentOrigin: currentOrigin, sceneAdmitted: sceneAdmitted,
+                            expectedActiveSessionID: expectedActiveSessionID)
+            else { throw HanlinHostError.staleContext }
+            try HanlinConversationMutation.requireOriginal(record, in: context, temporary: origin.temporary)
+            if !(origin.temporary && record.modelContext == nil) {
+                try scope.perform(on: record, in: context) { _ in }
+            }
+        }
+    }
+
+
+    /// Import into the same original row only after its captured writer admits
+    /// the mutation. The visible list is published after the original save.
+    @discardableResult
+    static func appendImportedMessages(
+        _ imported: [ChatMessages],
+        chatTemps: inout [ChatMessages],
+        record: ChatRecords,
+        context: ModelContext,
+        temporary: Bool,
+        scope: HanlinApplicationLegacyWriteAuthority.MutationScope
+    ) throws -> Bool {
+        guard !imported.isEmpty else { return false }
+        try HanlinConversationMutation.requireOriginal(record, in: context, temporary: temporary)
+        let importedIDs = Set(imported.map(\.id))
+        let visibleIDs = Set(chatTemps.map(\.id))
+        guard importedIDs.count == imported.count, importedIDs.isDisjoint(with: visibleIDs),
+              Set(imported.map { ObjectIdentifier($0) }).count == imported.count,
+              imported.allSatisfy({ !$0.isDeleted && $0.modelContext == nil && $0.record == nil })
+        else { throw HanlinHostError.staleContext }
+
+        func updatePreview() {
+            guard let last = imported.last else { return }
+            record.infoDescription = String(last.text?.prefix(90) ?? "")
+            record.lastEdited = last.timestamp
+        }
+        if temporary && record.modelContext == nil {
+            let originalMessages = record.messages ?? []
+            for row in imported { row.record = record }
+            // Explicitly keep the detached inverse exactly once.
+            record.messages = originalMessages + imported
+            updatePreview()
+        } else {
+            try scope.perform(on: record, in: context) { save in
+                for row in imported {
+                    row.record = record
+                    context.insert(row)
+                }
+                updatePreview()
+                try save()
+            }
+        }
+        // Admission/save failure leaves this array unchanged. Never roll back
+        // other pending edits or claim an import completed before durable save.
+        chatTemps.append(contentsOf: imported)
+        return true
+    }
+
     @discardableResult
     static func upsertSearchMessage(
         existing: ChatMessages?,
