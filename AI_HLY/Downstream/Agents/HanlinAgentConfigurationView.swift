@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
 import HanlinHostContracts
+import HanlinAgentCore
 import HanlinPlatformContracts
 import HanlinChatUI
 import HanlinPresentationKit
@@ -133,8 +134,9 @@ struct HanlinAgentConfigurationView: View {
                     HanlinAppleDeveloperPlaygroundView(profile: profile)
                 } label: { Label(ApplePlaygroundText.value("playground.title"), systemImage: "hammer.circle") }
             }
-            HanlinAgentRuntimeSection(runtime: $profile.runtime, models: models, validity: validity)
-            HanlinAgentToolExportSection(exports: $profile.toolExports, agentName: profile.name, validity: validity)
+            HanlinAgentRuntimeSection(runtime: $profile.runtime, profileID: $profile.id, models: models, validity: validity)
+            HanlinAgentToolExportSection(exports: $profile.toolExports, profileID: $profile.id,
+                agentName: profile.name, validity: validity)
             historySection
 
             Section {
@@ -467,6 +469,7 @@ private struct HanlinAgentCapabilityEditor: View {
 @MainActor
 private struct HanlinAgentRuntimeSection: View {
     @Binding var runtime: HanlinAgentRuntimeConfiguration
+    @Binding var profileID: UUID
     let models: [AllModels]
     let validity: (String, Bool) -> Void
     private func text(_ key: String) -> String { HanlinAgentEditorText.string(key) }
@@ -494,8 +497,12 @@ private struct HanlinAgentRuntimeSection: View {
                     }
                 }
             DisclosureGroup(text("Structured response")) {
-                HanlinAgentJSONField(text("Response schema"), key: "responseSchema",
-                    value: $runtime.responseSchema, validity: validity)
+                HanlinAgentSchemaField(text("Response schema"), key: "responseSchema",
+                    value: $runtime.responseSchema,
+                    context: { [profileID.uuidString, "responseSchema"] },
+                    validate: { schema in
+                        _ = try HanlinHostSchemaValidation(schemaJSON: schema.canonicalJSONData(limits: .unbounded))
+                    }, validity: validity)
             }
         } header: { Text(text("Execution")) }
         footer: { Text(text("Leave limits empty to use all supported capacity. Provider, device and system limits still apply.")) }
@@ -505,12 +512,15 @@ private struct HanlinAgentRuntimeSection: View {
 @MainActor
 private struct HanlinAgentToolExportSection: View {
     @Binding var exports: [HanlinAgentToolExport]
+    @Binding var profileID: UUID
     let agentName: String
     let validity: (String, Bool) -> Void
     @State private var editorIDs: [UUID]
 
-    init(exports: Binding<[HanlinAgentToolExport]>, agentName: String, validity: @escaping (String, Bool) -> Void) {
-        self._exports = exports; self.agentName = agentName; self.validity = validity
+    init(exports: Binding<[HanlinAgentToolExport]>, profileID: Binding<UUID>,
+         agentName: String, validity: @escaping (String, Bool) -> Void) {
+        self._exports = exports; self._profileID = profileID
+        self.agentName = agentName; self.validity = validity
         _editorIDs = State(initialValue: exports.wrappedValue.map { _ in UUID() })
     }
 
@@ -550,11 +560,40 @@ private struct HanlinAgentToolExportSection: View {
                             Text(HanlinAgentEditorText.exposure($0)).tag($0)
                         }
                     }
-                    HanlinAgentJSONField(text("Input schema"), key: "input-" + editorID.uuidString,
-                        value: Binding(get: { item.wrappedValue.inputSchema }, set: { if let value = $0 { item.wrappedValue.inputSchema = value } }),
-                        requiredObject: true, validity: validity)
-                    HanlinAgentJSONField(text("Output schema"), key: "output-" + editorID.uuidString,
-                        value: item.outputSchema, validity: validity)
+                    HanlinAgentSchemaField(text("Input schema"), key: "input-" + editorID.uuidString,
+                        value: schemaBinding(index, editorID: editorID, output: false), requiredObject: true,
+                        context: { schemaContext(index, editorID: editorID, output: false) },
+                        isAvailable: { schemaAvailable(index, editorID: editorID) },
+                        validate: { schema in
+                            _ = try HanlinHostSchemaValidation(schemaJSON: schema.canonicalJSONData(limits: .unbounded))
+                        }, validity: validity)
+                    HanlinAgentSchemaField(text("Output schema"), key: "output-" + editorID.uuidString,
+                        value: schemaBinding(index, editorID: editorID, output: true),
+                        context: { schemaContext(index, editorID: editorID, output: true) },
+                        isAvailable: { schemaAvailable(index, editorID: editorID) },
+                        validate: { schema in
+                            _ = try HanlinHostSchemaValidation(schemaJSON: schema.canonicalJSONData(limits: .unbounded))
+                        }, validity: validity)
                 }
+    }
+
+    private func schemaAvailable(_ index: Int, editorID: UUID) -> Bool {
+        exports.indices.contains(index) && editorIDs.indices.contains(index) && editorIDs[index] == editorID
+    }
+
+    private func schemaContext(_ index: Int, editorID: UUID, output: Bool) -> [String] {
+        let identity = schemaAvailable(index, editorID: editorID) ? exports[index].id : ""
+        return [profileID.uuidString, editorID.uuidString, identity, output ? "outputSchema" : "inputSchema"]
+    }
+
+    private func schemaBinding(_ index: Int, editorID: UUID, output: Bool) -> Binding<HanlinJSONValue?> {
+        Binding(get: {
+            guard schemaAvailable(index, editorID: editorID) else { return nil }
+            return output ? exports[index].outputSchema : exports[index].inputSchema
+        }, set: { value in
+            guard schemaAvailable(index, editorID: editorID) else { return }
+            if output { exports[index].outputSchema = value }
+            else if let value { exports[index].inputSchema = value }
+        })
     }
 }
