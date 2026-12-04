@@ -31,8 +31,10 @@ let package = Package(
             "JSON",
             "HanlinExactJSONSchema"
         ]),
+        // Apple SDKs expose SQLite3; Linux and Windows retain the original system module.
         .systemLibrary(name: "CSQLite", pkgConfig: "sqlite3"),
-        .target(name: "HanlinPersistenceAdapters", dependencies: ["HanlinHostContracts", "CSQLite"]),
+        .target(name: "HanlinPersistenceAdapters", dependencies: ["HanlinHostContracts",
+            .target(name: "CSQLite", condition: .when(platforms: [.linux, .windows]))]),
         .target(name: "HanlinSDKTestFixtures", dependencies: ["HanlinHostContracts"], path: "Tests/Fixtures"),
         .executableTarget(name: "HanlinFixtureHost", dependencies: ["HanlinAgentCore", "HanlinPersistenceAdapters", "HanlinSDKTestFixtures"], path: "Examples/FixtureHost"),
         .executableTarget(name: "HanlinSDKPortableProof", dependencies: ["HanlinAgentCore", "HanlinPersistenceAdapters", "HanlinSDKTestFixtures"], path: "Tests/PortableProof"),
@@ -41,7 +43,8 @@ let package = Package(
         .testTarget(name: "HanlinHostConcurrencyTests", dependencies: ["HanlinHostContracts", .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")],
                     swiftSettings: [.enableUpcomingFeature("NonisolatedNonsendingByDefault")]),
         .testTarget(name: "HanlinAgentCoreTests", dependencies: ["HanlinAgentCore", "HanlinPersistenceAdapters", "HanlinSDKTestFixtures", .product(name: "AISDKProvider", package: "swift-ai-sdk")]),
-        .testTarget(name: "HanlinPersistenceAdaptersTests", dependencies: ["HanlinPersistenceAdapters", "HanlinHostContracts", "CSQLite", .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")])
+        .testTarget(name: "HanlinPersistenceAdaptersTests", dependencies: ["HanlinPersistenceAdapters", "HanlinHostContracts",
+            .target(name: "CSQLite", condition: .when(platforms: [.linux, .windows])), .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")])
     ],
     swiftLanguageModes: [.v6]
 )

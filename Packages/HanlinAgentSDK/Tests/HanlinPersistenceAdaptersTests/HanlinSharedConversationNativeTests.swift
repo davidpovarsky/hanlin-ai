@@ -1,6 +1,10 @@
 #if os(macOS)
 import Foundation
+#if canImport(Darwin)
+import SQLite3
+#else
 import CSQLite
+#endif
 import Darwin
 import HanlinHostContracts
 import HanlinPersistenceAdapters

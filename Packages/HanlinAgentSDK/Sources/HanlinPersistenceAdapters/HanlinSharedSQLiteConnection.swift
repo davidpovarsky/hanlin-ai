@@ -1,5 +1,9 @@
 import Foundation
+#if canImport(Darwin)
+import SQLite3
+#else
 import CSQLite
+#endif
 import HanlinHostContracts
 #if canImport(Darwin)
 import Darwin

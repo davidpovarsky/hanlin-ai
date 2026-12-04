@@ -1,4 +1,8 @@
+#if canImport(Darwin)
+import SQLite3
+#else
 import CSQLite
+#endif
 import Foundation
 import HanlinHostContracts
 import HanlinPersistenceAdapters
