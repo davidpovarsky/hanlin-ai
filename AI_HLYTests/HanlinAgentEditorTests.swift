@@ -102,6 +102,34 @@ struct HanlinAgentEditorTests {
         #expect(unrelated.displayName == "Unrelated unsaved edit" && context.hasChanges)
     }
 
+    @Test(arguments: ["legacy-model_repeat_00000000-0000-0000-0000-000000000001", "legacy-model_hanlin"])
+    func legacyAgentMigrationPreservesIdentityAndCanonicalModelAfterReload(rawModel: String) throws {
+        let container = try database(), context = container.mainContext
+        let id = UUID(), rawName = rawModel + "_agent_" + UUID().uuidString
+        let row = AllModels(id: id, name: rawName, displayName: "Existing agent",
+            identity: "agent", position: 0, company: "EDITOR_TEST", systemProvision: false)
+        row.characterDesign = "Existing instructions"
+        row.relatedKnowledge = "original-reference"
+        context.insert(row)
+        try context.save()
+
+        let reader = ModelContext(container)
+        let restored = try #require(reader.fetch(FetchDescriptor<AllModels>()).first)
+        #expect(restored.agentProfileJSON == nil)
+        let profile = try #require(restored.agentProfileSnapshot())
+        #expect(profile.id == id && profile.revision == 1)
+        #expect(profile.model == .init(provider: "EDITOR_TEST", modelID: "legacy-model"))
+        #expect(profile.instructions == "Existing instructions")
+        #expect(profile.knowledgeReferences == ["original-reference"])
+        try restored.persistAgentProfileMigration()
+        try reader.save()
+
+        let migrated = try #require(ModelContext(container).fetch(FetchDescriptor<AllModels>()).first)
+        #expect(migrated.id == id && migrated.name == rawName)
+        #expect(try migrated.agentProfileSnapshot() == profile)
+        #expect(migrated.agentProfileJSON != nil)
+    }
+
     @Test func editingUserAddedBaseModelsKeepsCanonicalRoutingAndCopiedConfiguration() throws {
         let container = try database(), context = container.mainContext
         let first = base("editor-model_repeat_" + UUID().uuidString)
