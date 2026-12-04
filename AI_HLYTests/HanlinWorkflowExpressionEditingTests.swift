@@ -2,7 +2,7 @@ import Foundation
 import Testing
 import HanlinHostContracts
 import HanlinPlatformContracts
-@testable import AI_HLY
+@testable import AI_Hanlin
 
 @MainActor
 struct HanlinWorkflowExpressionEditingTests {
