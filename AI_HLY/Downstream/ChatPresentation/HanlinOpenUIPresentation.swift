@@ -4,6 +4,7 @@ import SwiftData
 import Observation
 import HanlinPresentationKit
 import HanlinRichUI
+import HanlinComponentKit
 import HanlinHostContracts
 import SwiftStreamingMarkdown
 
@@ -275,7 +276,7 @@ final class HanlinAppRichPresentation {
         // The original local-preview policy rejects custom native mappings.
         guard base.policy == .live else { return base }
         let caller = base.nativeComponent
-        return OpenUIRendererConfiguration(
+        let configuration = OpenUIRendererConfiguration(
             resourceDirectory: base.resourceDirectory,
             policy: base.policy,
             onPreviewAction: base.onPreviewAction,
@@ -286,6 +287,7 @@ final class HanlinAppRichPresentation {
                     ?? element.properties["textMarkdown"]?.string ?? "", messageText: messageText,
                     savePersonal: savePersonal, saveKnowledge: saveKnowledge))
             })
+        return HanlinOpenUIComponentOverride.applying(.suiss, to: configuration)
     }
 
     func instructions(conversation: ChatRecords, conversationID: UUID) -> String {
