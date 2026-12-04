@@ -2775,6 +2775,26 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     
                     continuation.yield(StreamData(operationalState: currentLanguagePrefix ? "正在发送请求" : "Sending request"))
                     
+                    // LOCAL shares the original request, Session and conversation lifetime.
+                    if modelInfo.company?.uppercased() == "LOCAL" {
+                        guard !ifToolUse, session.capabilityAttachments.isEmpty,
+                              session.agentProfile?.defaultToolExposure != .direct,
+                              session.agentProfile?.tools.contains(where: { $0.exposure != .disabled }) != true else {
+                            throw HanlinComposerCapabilityError.toolsUnsupported
+                        }
+                        let local = try self.makeLocalTextCandidate(model: modelInfo,
+                            access: self.requireDataAccess(),
+                            temperature: session.agentProfile?.runtime.temperature ?? temperature,
+                            topP: topP, maxTokens: maxTokens)
+                        await self.agentDiagnosticsRecorder?.setAgentEngineKind("local")
+                        try await self.processSDKAgentEngine(runID: currentRunID,
+                            formattedMessages: finalFormattedMessages, modelInfo: modelInfo,
+                            chatConfig: local.configuration, preparedAssistantTools: nil, session: session,
+                            currentLanguage: currentLanguage, currentLanguagePrefix: currentLanguagePrefix,
+                            continuation: continuation, modelCandidate: local.candidate)
+                        return
+                    }
+
                     // 获取与模型厂商匹配的完整 Provider 配置。
                     if HanlinAppleModelCatalogAdapter.isNative(modelInfo) {
                         let nativeConfiguration = try HanlinAppleModelCatalogAdapter.configuration(
@@ -4098,22 +4118,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             supportsImageGen: modelInfo.supportsImageGen
         )
         switch executionRoute {
-        case .localText:
-            await agentDiagnosticsRecorder?.setAgentEngineKind("local")
-            try requireRequestAdmission(epoch: admissionEpoch, ownerAdmission: ownerAdmission,
-                                    lifecycleAdmission: lifecycleAdmission)
-            return try await processLocalModel(messages: messages,
-                                               modelInfo: modelInfo,
-                                               currentLanguage: currentLanguage,
-                                               temperature: temperature,
-                                               topP: topP,
-                                               maxTokens: maxTokens,
-                                               selectedPromptsContent: selectedPromptsContent,
-                                               systemMessage: systemMessage,
-                                               isObservation: isObservation
-            )
-        case .remoteText:
-            if !modelInfo.supportsTextGen {
+        case .localText, .remoteText:
+            if case .remoteText = executionRoute, !modelInfo.supportsTextGen {
                 modelInfo.supportsTextGen = true
                 try? context.save()
             }
@@ -4628,6 +4634,44 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         return try await coordinator.runTeam(bound)
     }
 
+    /// Prepare the original file-backed provider under this actual request lease.
+    /// The Host admission retains its durable catalog and installed-file checks.
+    private func makeLocalTextCandidate(model: AllModels,
+                                        access: HanlinAppAgentSessionOwner.DataAccess,
+                                        temperature: Double? = nil, topP: Double? = nil,
+                                        maxTokens: Int? = nil,
+                                        admissionValidator: (@MainActor @Sendable () throws -> Void)? = nil) throws
+        -> (configuration: HanlinChatModelConfiguration, candidate: HanlinAISDKModelCandidate) {
+        let admission = try HanlinApplicationHostModelAdmission(context: context, id: model.id,
+            requireCurrentHost: { [weak self] in
+                guard let self else { throw HanlinHostError.staleContext }
+                _ = try self.requireDataAccess(expected: access)
+                try admissionValidator?()
+            })
+        guard admission.isLocal else { throw HanlinHostError.unsupportedProviderCapability }
+        let original = try admission.configuration()
+        let configuration = HanlinChatModelConfiguration(
+            modelID: original.modelID, baseModelID: original.baseModelID,
+            displayName: original.displayName, company: original.company, apiType: original.apiType,
+            endpoint: original.endpoint, apiKey: original.apiKey,
+            temperature: temperature ?? original.temperature, topP: topP ?? original.topP,
+            maxTokens: maxTokens ?? original.maxTokens,
+            supportsReasoning: original.supportsReasoning,
+            supportReasoningChange: original.supportReasoningChange,
+            thinkingLength: original.thinkingLength, reasoningEffort: original.reasoningEffort,
+            supportsToolUse: false, supportsTextGen: original.supportsTextGen,
+            systemPrompt: original.systemPrompt, promptCachePolicy: original.promptCachePolicy,
+            updatedAt: original.updatedAt)
+        let requireCurrent: @MainActor @Sendable () throws -> Void = { [admission] in
+            try admission.requireCurrent()
+        }
+        let backend = HanlinApplicationLocalTextBackend(modelURL: configuration.endpoint,
+            supportsReasoning: configuration.supportsReasoning, requireCurrent: requireCurrent,
+            driverFactory: localLLMDriverOverride)
+        return (configuration, try HanlinLocalTextProvider.makeCandidate(configuration: configuration,
+            backend: backend, requireCurrent: requireCurrent))
+    }
+
     /// Shared original model/provider preparation for child agents and application test runs.
     /// Local providers never enter the credential/HTTP branch.
     private func makeProfileAgentEngine(profile: HanlinAgentProfile, model: AllModels,
@@ -4645,6 +4689,12 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                            admissionValidator: (@MainActor @Sendable () throws -> Void)? = nil) async throws
         -> (configuration: HanlinChatModelConfiguration, candidate: HanlinAISDKModelCandidate) {
         try admissionValidator?()
+        if model.company?.uppercased() == "LOCAL" {
+            guard !supportsTools else { throw HanlinComposerCapabilityError.toolsUnsupported }
+            return try makeLocalTextCandidate(model: model, access: access,
+                temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature,
+                admissionValidator: admissionValidator)
+        }
         if HanlinAppleModelCatalogAdapter.isNative(model) {
             let configuration = try HanlinAppleModelCatalogAdapter.configuration(for: model,
                 temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature)
@@ -4746,7 +4796,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     throw HanlinAgentProfileError.invalid("The configured fallback model does not support this input.")
                 }
                 let supportsTools = model.agentCapabilities.supportsNativeToolCalling
-                    && !HanlinAppleModelCatalogAdapter.isNative(model)
+                    && !HanlinAppleModelCatalogAdapter.isNative(model) && model.company?.uppercased() != "LOCAL"
                 guard requirements.toolAliases.isEmpty || supportsTools else {
                     throw HanlinComposerCapabilityError.toolsUnsupported
                 }
@@ -4767,15 +4817,21 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             manager.agentSDKRequest = request
             manager.dataAccess = access
             manager.dataModel = fallback
+            manager.localLLMDriverOverride = self.localLLMDriverOverride
             var targetProfile = profile
             targetProfile.model = fallback
             let supportsTools = model.agentCapabilities.supportsNativeToolCalling
-                && !HanlinAppleModelCatalogAdapter.isNative(model)
+                && !HanlinAppleModelCatalogAdapter.isNative(model) && model.company?.uppercased() != "LOCAL"
             let prepared = try await manager.makeProfileAgentCandidate(profile: targetProfile, model: model,
                 access: access, supportsTools: supportsTools, admissionValidator: validateAdmission)
             try validateAdmission()
+            let validateTargetAdmission: @MainActor @Sendable () throws -> Void = { [manager] in
+                defer { withExtendedLifetime(manager) {} }
+                _ = try manager.requireDataAccess(expected: access)
+                try validateAdmission()
+            }
             return HanlinAgentResolvedFallback(model: fallback, candidate: prepared.candidate,
-                validateAdmission: validateAdmission)
+                validateAdmission: validateTargetAdmission)
         }
     }
 
@@ -4796,7 +4852,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             request: request, modelContext: context)
         try await agentSessionOwner.drainRequestAdmission(admission)
         let access = try bindDataAccess(request: request, model: profile.model)
-        let native = HanlinAppleModelCatalogAdapter.isNative(model)
+        let native = HanlinAppleModelCatalogAdapter.isNative(model) || model.company?.uppercased() == "LOCAL"
         let supportsTools = model.agentCapabilities.supportsNativeToolCalling && !native
         guard supportsTools || (profile.defaultToolExposure != .direct &&
             !profile.tools.contains(where: { $0.exposure != .disabled })) else {
@@ -4812,7 +4868,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
               restoreBaseModelName(from: model.name ?? "") == profile.model.modelID,
               expectedAgentProfile == nil || expectedAgentProfile == profile else { throw HanlinHostError.staleContext }
         try HanlinApplicationModelAccess(context: context).requireSelectable(model)
-        guard HanlinAppleModelCatalogAdapter.isNative(model) == native,
+        guard (HanlinAppleModelCatalogAdapter.isNative(model) || model.company?.uppercased() == "LOCAL") == native,
               (model.agentCapabilities.supportsNativeToolCalling && !native) == supportsTools else {
             throw HanlinHostError.staleContext
         }
@@ -4916,7 +4972,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         // Reuse the immutable, still-current lease; creating another lease would revoke the parent.
         try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
         manager.agentSDKRequest = original; manager.dataAccess = access; manager.dataModel = profile.model
-        let native = HanlinAppleModelCatalogAdapter.isNative(model)
+        let native = HanlinAppleModelCatalogAdapter.isNative(model) || model.company?.uppercased() == "LOCAL"
         let supportsTools = resolveHostOperation != nil || (model.agentCapabilities.supportsNativeToolCalling && !native)
         if !supportsTools, profile.defaultToolExposure == .direct || profile.tools.contains(where: { $0.exposure == .direct }) {
             throw HanlinComposerCapabilityError.toolsUnsupported
@@ -5004,7 +5060,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         currentLanguage: String,
         currentLanguagePrefix: Bool,
         continuation: AsyncThrowingStream<StreamData, Error>.Continuation,
-        requestAdmission: HanlinChatRequestAdmission? = nil
+        requestAdmission: HanlinChatRequestAdmission? = nil,
+        modelCandidate: HanlinAISDKModelCandidate? = nil
     ) async throws {
         let converted = Self.convertFormattedMessagesToSDKMessages(formattedMessages)
         let baseSystemPrompt = converted.baseSystemPrompt
@@ -5106,7 +5163,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         let sessionConfiguration = agentSessionOwner.configurationForPresentation(chatConfig)
         let turnTransport: HanlinAISDKTurnTransport?
-        if HanlinAppleModelCatalogAdapter.isNative(modelInfo) || HanlinCoreAIProvider.isCoreAI(chatConfig) {
+        if modelCandidate != nil || HanlinAppleModelCatalogAdapter.isNative(modelInfo) || HanlinCoreAIProvider.isCoreAI(chatConfig) {
             turnTransport = nil
         } else {
             guard let requestAdmission else { throw HanlinHostError.staleContext }
@@ -5138,6 +5195,10 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         let sdkStream = try await agentSessionOwner.stream(request: originalRequest, modelContext: context,
             configuration: sessionConfiguration, engineFactory: {
+                if let modelCandidate {
+                    guard toolAdapter == nil else { throw HanlinComposerCapabilityError.toolsUnsupported }
+                    return HanlinAISDKAgentEngine(candidate: modelCandidate)
+                }
                 if HanlinAppleModelCatalogAdapter.isNative(modelInfo) {
                     guard toolAdapter == nil else { throw HanlinAppleProviderError.unsupportedTools }
                     return try HanlinAppleOnDeviceProvider.makeEngine(configuration: sessionConfiguration)
@@ -5152,7 +5213,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             dataAccess: try requireDataAccess(), transport: turnTransport,
             agentProfile: session.agentProfile,
             fallbackResolver: makeAgentFallbackResolver(profile: session.agentProfile, request: originalRequest,
-                access: try requireDataAccess()))
+                access: try requireDataAccess()), recreateEngine: modelCandidate != nil)
 
         var currentStepID: UUID?
         var visibleFinalCharacters = 0
