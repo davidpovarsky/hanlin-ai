@@ -102,6 +102,14 @@ struct NativeCapabilityRequest: Identifiable, Hashable, Codable {
             return .supported(NativeCapabilityRequest(.calendarRead, reason: reason, optional: optional))
         case "calendar.write":
             return .supported(NativeCapabilityRequest(.calendarWrite, reason: reason, optional: optional))
+        case "files":
+            // Describe the canonical declaration using the existing native
+            // labels. This projection never grants or restricts Host access.
+            let capability: NativeCapabilityID = switch declaration.risk {
+            case .passive, .read, .sensitiveRead: .filesRead
+            case .write, .destructive, .privileged: .filesWrite
+            }
+            return .supported(NativeCapabilityRequest(capability, reason: reason, optional: optional))
         case "files.read", "filesystem.read", "fileSystem.read", "storage.read":
             return .supported(NativeCapabilityRequest(.filesRead, reason: reason, optional: optional))
         case "files.write", "filesystem.write", "fileSystem.write", "storage.write":
