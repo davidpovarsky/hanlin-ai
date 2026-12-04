@@ -469,14 +469,8 @@ private struct HanlinAgentRuntimeSection: View {
                 value: $runtime.temperature, positive: false, validity: validity)
             TextField(text("Reasoning effort"), text: Binding(
                 get: { runtime.reasoningEffort ?? "" }, set: { runtime.reasoningEffort = $0.isEmpty ? nil : $0 }))
-            Picker(text("Fallback model"), selection: Binding(
-                get: { models.first { $0.identity == "model" && $0.name == runtime.fallbackModel?.modelID
-                    && $0.company == runtime.fallbackModel?.provider }?.id },
-                set: { id in
-                    runtime.fallbackModel = models.first { $0.id == id }.map {
-                        HanlinModelReference(provider: $0.company ?? "", modelID: $0.name ?? "")
-                    }
-                })) {
+            Picker(text("Fallback model"), selection: HanlinAgentEditorFallbackModelSelection.binding(
+                reference: $runtime.fallbackModel, models: models)) {
                     Text(text("None")).tag(nil as UUID?)
                     ForEach(models.filter { $0.identity == "model" && $0.supportsTextGen }) {
                         Text($0.presentationName).tag(Optional($0.id))

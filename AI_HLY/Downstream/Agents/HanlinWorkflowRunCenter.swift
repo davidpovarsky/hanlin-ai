@@ -14,6 +14,13 @@ struct HanlinWorkflowRunEntry: Identifiable, Hashable {
     var id: String { conversationID.uuidString + "/" + (temporary ? "temporary/" : "stored/") + run.id.uuidString }
 }
 
+struct HanlinWorkflowRecordedCopy: Identifiable {
+    let source: HanlinWorkflowRunEntry
+    let profile: HanlinAgentProfile
+    let definition: HanlinAgentWorkflowDefinition
+    var id: UUID { definition.id }
+}
+
 enum HanlinWorkflowRunPresentation {
     static func merged(_ groups: [[HanlinWorkflowRunEntry]]) -> [HanlinWorkflowRunEntry] {
         var entries: [String: HanlinWorkflowRunEntry] = [:]
@@ -27,6 +34,16 @@ enum HanlinWorkflowRunPresentation {
             if $0.run.updatedAt != $1.run.updatedAt { return $0.run.updatedAt > $1.run.updatedAt }
             return $0.id < $1.id
         }
+    }
+
+    static func workspaceRuns(for entry: HanlinWorkflowRunEntry,
+                              from originals: [HanlinAgentWorkspaceRun]) -> [HanlinAgentWorkspaceRun] {
+        guard !entry.temporary else { return [] }
+        var identifiers = Set(entry.run.checkpoints.values.compactMap { $0.receipt?.runID })
+        identifiers.insert(entry.run.parentRunID)
+        // Workflow journal IDs are independent of canonical agent-run identities.
+        // Correlate SDK choices only through the original parent and step receipts.
+        return originals.filter { identifiers.contains($0.id) }
     }
 
     static func canResume(_ run: HanlinAgentWorkflowRun, executing: Bool) -> Bool {
@@ -89,12 +106,18 @@ final class HanlinWorkflowRunCenter {
         self.liveOwner = liveOwner; liveConversationID = conversationID; liveTemporary = temporary
     }
 
-    private func savedProfile() throws -> HanlinAgentProfile {
+    private func savedRow() throws -> AllModels {
         let id = profileID
         let rows = try application.modelContainer.mainContext.fetch(FetchDescriptor<AllModels>(
             predicate: #Predicate { $0.id == id }))
-        guard rows.count == 1, let row = rows.first, row.identity == "agent", !row.isHidden,
-              let profile = try row.agentProfileSnapshot() else { throw HanlinWorkflowRunUIError.profileUnavailable }
+        guard rows.count == 1, let row = rows.first, row.identity == "agent", !row.isHidden, !row.isDeleted else {
+            throw HanlinWorkflowRunUIError.profileUnavailable
+        }
+        return row
+    }
+
+    private func savedProfile() throws -> HanlinAgentProfile {
+        guard let profile = try savedRow().agentProfileSnapshot() else { throw HanlinWorkflowRunUIError.profileUnavailable }
         return profile
     }
 
@@ -163,6 +186,40 @@ final class HanlinWorkflowRunCenter {
     }
 
     func entry(_ id: String) -> HanlinWorkflowRunEntry? { runs.first { $0.id == id } }
+
+    func recordedCopy(of original: HanlinWorkflowRunEntry) throws -> HanlinWorkflowRecordedCopy {
+        refreshHistory()
+        guard let current = entry(original.id), current.run.profile.id == profileID else {
+            throw HanlinHostError.staleContext
+        }
+        if !current.temporary { _ = try application.conversation(current.conversationID) }
+        let profile = try savedProfile()
+        return .init(source: current, profile: profile,
+            definition: try HanlinWorkflowEditing.recordedCopy(of: current.run, for: profile))
+    }
+
+    func saveRecordedCopy(_ definition: HanlinAgentWorkflowDefinition, from review: HanlinWorkflowRecordedCopy) throws {
+        refreshHistory()
+        guard let current = entry(review.source.id), current.run.profile.id == profileID,
+              current.run.definition == review.source.run.definition,
+              current.run.profile == review.source.run.profile,
+              current.run.parentSession == review.source.run.parentSession,
+              review.profile.id == profileID else { throw HanlinHostError.staleContext }
+        if !current.temporary { _ = try application.conversation(current.conversationID) }
+        try HanlinWorkflowEditing.saveRecordedCopy(definition, copyID: review.id,
+            source: current.run, profile: review.profile, row: savedRow(),
+            context: application.modelContainer.mainContext)
+        refresh()
+    }
+
+    func workspaceRuns(for original: HanlinWorkflowRunEntry) throws -> [HanlinAgentWorkspaceRun] {
+        guard let current = entry(original.id), current.run.profile.id == profileID else {
+            throw HanlinHostError.staleContext
+        }
+        guard !current.temporary else { return [] }
+        return HanlinWorkflowRunPresentation.workspaceRuns(for: current,
+            from: try application.agentWorkspaceRuns(conversationID: current.conversationID))
+    }
 
     private func owner(for entry: HanlinWorkflowRunEntry) -> HanlinAppAgentSessionOwner? {
         if entry.conversationID == liveConversationID, entry.temporary == liveTemporary,
