@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-04T07:07:57.913665+00:00",
+  "sourceRevision": "0c2e8be5d591a27c46ec2090a87f1a0022c043db",
+  "rootRevisionAtPreparation": "4465771cbafa02a108334ec9e50a88f37ff7a9fa",
+  "rootRevisionAtReadback": "4465771cbafa02a108334ec9e50a88f37ff7a9fa",
+  "rootScopeStatusAtReadback": "",
+  "packageTree": "45ebc2b37f6687c4af6c502c9f7394ab1596f11c",
+  "sourceFiles": 17,
+  "allPrePostInputsEqual": true,
+  "rawFiles": 22,
+  "xcresultFiles": 7,
+  "rows": [
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+      "mode": "100644",
+      "gitBlob": "927b2801029268b21f42b663452ee4a9f6f2876b",
+      "bytes": 711,
+      "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/README.md",
+      "mode": "100644",
+      "gitBlob": "208727b410c28337b07d81b1830ccf4ee7f73b13",
+      "bytes": 3999,
+      "sha256": "e506bbcee3c9c10ae42d3b961a9b7fecd40e900f6d55a1742bbc042a43cec486"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+      "mode": "100644",
+      "gitBlob": "978373738af860d57132de7a98c1b6ab850b8053",
+      "bytes": 11787,
+      "sha256": "223f857f3467377bbf5e64f15b8bdc92783688af81f96de671fa8494b8fec64d"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+      "mode": "100644",
+      "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+      "bytes": 9297,
+      "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+      "mode": "100644",
+      "gitBlob": "0432ce9d7c48d253b82f348a71f845f2cd6d827e",
+      "bytes": 4280,
+      "sha256": "3d70231249f4429c430bc5d442aac87d817896633da2177f1439be6ec647ef28"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/MiniAppPicker.swift",
+      "mode": "100644",
+      "gitBlob": "9ac28d94a97c4f460f046d7ce9eae4e755068a34",
+      "bytes": 18335,
+      "sha256": "b7b54c73a4b08717123f444c73b6be6880e6342641d44ce82940098c7efd6f7b"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/Resources/en.lproj/Localizable.strings",
+      "mode": "100644",
+      "gitBlob": "04a63692ad44042db1e5341af1fc3a6ccbf9d185",
+      "bytes": 1848,
+      "sha256": "1e7e5001049acf763bb950d8c6bc7906a82300e25ded7904caaefc37c820534e"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/Resources/he.lproj/Localizable.strings",
+      "mode": "100644",
+      "gitBlob": "2dd968c9fc86259f5d0ba0ab12ac5ca50c2662c6",
+      "bytes": 2431,
+      "sha256": "5c12392611d138854e20ca02ac56105501d583378bfad4a3de7d2c3db738d156"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift",
+      "mode": "100644",
+      "gitBlob": "4ab087c720ba65de6abd4bd7e4ae1f35fab83aec",
+      "bytes": 7956,
+      "sha256": "7df0bc183e28ee4b280f018096dd425698b4e796735c0f4f7c8b5ed3db4287bf"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeTests.swift",
+      "mode": "100644",
+      "gitBlob": "15535b3e818c14f643f8ccad8921ce116cbf6a9e",
+      "bytes": 14181,
+      "sha256": "15bcb9245b5f999142d83af99a9fcb22dd74a3842fb9ab232b7204224e96acba"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Verification/AppleCompilation/BridgeCompilation.xcodeproj/project.pbxproj",
+      "mode": "100644",
+      "gitBlob": "bc8ce0950ad57d59b32f2fe73f8153e69c0401d2",
+      "bytes": 4489,
+      "sha256": "c5ba64f0c889c5dfacca3e32c841e6f397a23e394cdeac570947104715c0a2e8"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Verification/AppleCompilation/BridgeCompilation.xcodeproj/xcshareddata/xcschemes/HanlinMiniAppsBridgeCompilation.xcscheme",
+      "mode": "100644",
+      "gitBlob": "5efea91b6a993e1473ae19abc415bff89e447a15",
+      "bytes": 1137,
+      "sha256": "c86649c7b6be80d5a89451fb1e8395bd0c029ecf9bed88c8608560318bb3e42c"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Verification/AppleCompilation/CompilationProbe.swift",
+      "mode": "100644",
+      "gitBlob": "0edcfb94d428a04af3fdf15d3febb4ac483ea4e5",
+      "bytes": 899,
+      "sha256": "7c460732e7972e3194387de304bafa343f81249325a44826cfb65a4c9aafb10a"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Verification/apple-swiftui-20261123-excerpt.txt",
+      "mode": "100644",
+      "gitBlob": "bc2209434c1ed9c559576f1361dcd51d8b6ba84d",
+      "bytes": 1144,
+      "sha256": "4274afefa09cdde7c317da66c65d58d596970aba3e471fe0372cc972d30b71eb"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Verification/apple-swiftui-20261123.json",
+      "mode": "100644",
+      "gitBlob": "f12609271152f51988d287723c98deab86329cda",
+      "bytes": 3486,
+      "sha256": "4aa15164091ef2f6d6b58d5114ba46db94481ffdb17da8cfe116a95564c5ced5"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Verification/portable-manifest-20261123.json",
+      "mode": "100644",
+      "gitBlob": "b8ca9b8523dfb4f03c8ea0fac14727acdda545a7",
+      "bytes": 1330,
+      "sha256": "6f71bdc7f82302ce811f37ec10ff278a9a9b08b01663acddeff49fb533bad4be"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Verification/portable-swift-20261123.txt",
+      "mode": "100644",
+      "gitBlob": "4d6783b55a773e036e03d4c5fa2cf7ca542b7945",
+      "bytes": 2972,
+      "sha256": "5fb7a5af356a554e42820b7acf82ccabf8b62eefb615577c89afb3dac756447f"
+    }
+  ],
+  "scope": "Complete original Bridge package tree and original iOS compile-only target; not fullApp/consumer/runtime/device acceptance."
+}
