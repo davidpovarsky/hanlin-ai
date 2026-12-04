@@ -541,7 +541,7 @@ private struct HanlinAgentVersionReviewView: View {
                 Button(text("Close")) { dismiss() }
             }
         }
-        .confirmationDialog(text("Restore this version?"), isPresented: $confirmsRestore, titleVisibility: .visible) {
+        .confirmationDialog(text("agent_profiles_restore_confirmation_title"), isPresented: $confirmsRestore, titleVisibility: .visible) {
             Button(text("Restore revision") + " \(review.version.profile.revision)") { perform(onRestore) }
             Button(text("Cancel"), role: .cancel) {}
         } message: {
