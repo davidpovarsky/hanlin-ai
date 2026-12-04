@@ -1,0 +1,37 @@
+{
+  "schema": "otz-final05-exporter-independent-source-review/1",
+  "reviewer": "OTZ-FINAL-05-EXPERIENCES",
+  "status": "NO_SOURCE_ISSUE_FOUND_IN_BOUNDED_TWO_FILE_DIFF",
+  "sourceBase": "0da39210a607792feb67ebfd3a25da7a1ec0c548",
+  "sourceWorktree": "/mnt/development/projects/worktrees/hanlin-otz-final05-signed-native-archive-20261204",
+  "sourceSHA256": "c575f418c05bbf2f5f6b05110274045441cab1548eb9931406b907d31164c650",
+  "testSHA256": "7b4009588d9807b8903b5179b4f166ef468f42473282fb1148c48f1861ea633e",
+  "diffSHA256": "37e6e41f53e1d8a2afee9b5ff33eb12e88a43ba861ec19c56ca41c2c73db4ff1",
+  "reviewedPaths": [
+    "Scripts/SDK/native_artifacts.py",
+    "Scripts/SDK/tests/test_native_artifacts.py"
+  ],
+  "observations": [
+    "The only exclusion behavior change retains .artifact-manifest.json; .DS_Store, __MACOSX and AppleDouble exclusions remain unchanged.",
+    "The unchanged original recursive exporter retains bytes, Unix modes and internal symlinks and still rejects duplicate, unsafe, broken or special-file entries. No signature, manifest or timestamp content is reconstructed.",
+    "The existing full roundtrip control now checks both archived and extracted original manifest bytes, unchanged CodeResources bytes, and the manifest SHA256 against files2.hash2. It retains original complete entry metadata/content and archive byte-equality assertions.",
+    "Original RED/GREEN raw stdout/stderr were read and independently matched to recorded hashes. Actual RED missing manifest KeyError; original 12 portable controls GREEN in1.121s suite/1.6916302749887109s command.",
+    "No independent test rerun, native build, signing, repack, install, publisher or source mutation was performed by this reviewer."
+  ],
+  "actualNativeFailureIdentity": {
+    "sdk": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "consumer": "2a763f1e47605d2e13608a604e669fae9ca4cfa7",
+    "job": "job_eefa6fee5d90",
+    "observedTimeUTC": "2026-12-04T00:49:11Z",
+    "toolchain": "27B52",
+    "meaning": "Producer/root-reported original selected14 compile failed. This failure is not attributed to a0da compile."
+  },
+  "remainingGates": [
+    "Original bytes matching the hosted CodeResources sealed manifest SHA2566046eaf754c65c6476cb5c2697ff01b2c4caf11e2ced38b64cc6a564361675c9 must be recovered or produced by the original owner. Different warm stagedAt manifest bytes do not satisfy this seal.",
+    "A repaired original archive/catalog and exact source-bound install/selected14 compiler acceptance remain unproven. Portable archive tests establish no Apple signature or native artifact acceptance.",
+    "Compose this exporter leaf and the tested original LocalTextProvider9583 product/610 evidence through the same active original SDK source owner; do not create a parallel source, producer or consumer ref."
+  ],
+  "testReexecution": false,
+  "nativeAcceptance": false,
+  "artifactPublication": false
+}

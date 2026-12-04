@@ -1,0 +1,103 @@
+{
+  "base": "0da39210a607792feb67ebfd3a25da7a1ec0c548",
+  "candidate": "18d9fb8ef06dec379772ccd85069b092fb446d8e",
+  "inputs": [
+    {
+      "afterBlob": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "beforeBlob": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "path": "RuntimeDependencies.lock.json",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "dc939d165152f098e06f9950e90f227dda9c6ea2",
+      "beforeBlob": "dc939d165152f098e06f9950e90f227dda9c6ea2",
+      "path": "Scripts/Expo/dependency-lock.json",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "cd0c940c28d34c1e742284f8131a6bff46bd14cb",
+      "beforeBlob": "cd0c940c28d34c1e742284f8131a6bff46bd14cb",
+      "path": "Scripts/Expo/prepare-ios-dependencies.mjs",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "2da5e7edded32c1fc672c675560cfef62fba77aa",
+      "beforeBlob": "2da5e7edded32c1fc672c675560cfef62fba77aa",
+      "path": "Scripts/Expo/build-original-expo-source.mjs",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "3530eb4cc4a51f46aacfb6b5543fb72c1ead7f7b",
+      "beforeBlob": "3530eb4cc4a51f46aacfb6b5543fb72c1ead7f7b",
+      "path": "Scripts/Expo/build-original-widget-runtime.mjs",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "88d328637a04350a00f9c955290057e5d0888659",
+      "beforeBlob": "88d328637a04350a00f9c955290057e5d0888659",
+      "path": "Scripts/Expo/package-lock.json",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "6d1a54a276fa677f3f6cef73d7a2e2dccdfd7886",
+      "beforeBlob": "6d1a54a276fa677f3f6cef73d7a2e2dccdfd7886",
+      "path": "Scripts/Expo/babel.config.cjs",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "44f4c40d63b8bb1cbd58153294bf5ce18f49b47d",
+      "beforeBlob": "44f4c40d63b8bb1cbd58153294bf5ce18f49b47d",
+      "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "72e92d593248b42baafba05064cf233bb5cc0616",
+      "beforeBlob": "72e92d593248b42baafba05064cf233bb5cc0616",
+      "path": "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "6458836440c9311566a776b9435a672dd472708b",
+      "beforeBlob": "6458836440c9311566a776b9435a672dd472708b",
+      "path": "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "cbc40071262fe0eaf9c7bffde6afff8594e08d0d",
+      "beforeBlob": "cbc40071262fe0eaf9c7bffde6afff8594e08d0d",
+      "path": "Scripts/NativeScript/dependency-lock.json",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "2f84841471148df59373ef747bb8c8a7630bfefa",
+      "beforeBlob": "2f84841471148df59373ef747bb8c8a7630bfefa",
+      "path": "Scripts/NativeScript/package-lock.json",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "245e8695931aa1e8fff780173c144792f1c2eae2",
+      "beforeBlob": "245e8695931aa1e8fff780173c144792f1c2eae2",
+      "path": "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "d18df9cc24b68ade2a46f3c851c626edbca96a06",
+      "beforeBlob": "d18df9cc24b68ade2a46f3c851c626edbca96a06",
+      "path": "Scripts/NativeScript/build-metadata-tool.py",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "a84d85e723ab7569e1c2ee7e1de8d04965c1d3c6",
+      "beforeBlob": "a84d85e723ab7569e1c2ee7e1de8d04965c1d3c6",
+      "path": "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+      "unchanged": true
+    },
+    {
+      "afterBlob": "85d29101a43f4ae65698042e3468ce36259bed85",
+      "beforeBlob": "85d29101a43f4ae65698042e3468ce36259bed85",
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "unchanged": true
+    }
+  ],
+  "scope": "Exact original declared recipe Git identities only, not native/App/catalog acceptance"
+}

@@ -1,0 +1,15 @@
+{
+  "atUTC": "2026-12-04T00:59:30.258188+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_reexport_preserves_every_unix_member_and_archive_digest",
+    "-v"
+  ],
+  "elapsedSeconds": 0.6192541969940066,
+  "exit": 1,
+  "expectedFailure": "KeyError missing .artifact-manifest.json",
+  "stderrSHA256": "6cefa9c19f62563963ca6e4ae1c8e26681772827e43bff6609d43951f0067b03",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

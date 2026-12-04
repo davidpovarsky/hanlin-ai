@@ -1,0 +1,17 @@
+test_archive_paths_and_symlinks_cannot_escape_installation (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_archive_paths_and_symlinks_cannot_escape_installation) ... ok
+test_archive_roundtrip_preserves_bytes_permissions_and_internal_symlinks (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_archive_roundtrip_preserves_bytes_permissions_and_internal_symlinks) ... ok
+test_catalog_rejects_retargeted_url_and_changed_content_identity (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_catalog_rejects_retargeted_url_and_changed_content_identity) ... ok
+test_corrupt_checksum_stops_before_installing_any_file (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_corrupt_checksum_stops_before_installing_any_file) ... ok
+test_deferred_internal_links_still_reject_a_resolved_escape (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_deferred_internal_links_still_reject_a_resolved_escape) ... ok
+test_directory_mode_restoration_failure_is_refused (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_directory_mode_restoration_failure_is_refused) ... ok
+test_extract_reexport_preserves_every_unix_member_and_archive_digest (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_reexport_preserves_every_unix_member_and_archive_digest) ... ok
+test_extract_restores_directory_modes_independently_of_umask (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_restores_directory_modes_independently_of_umask) ... ok
+test_missing_or_non_native_slices_are_not_publishable (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_missing_or_non_native_slices_are_not_publishable) ... ok
+test_selected_install_does_not_download_unrelated_runtime_or_host_support (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_selected_install_does_not_download_unrelated_runtime_or_host_support) ... ok
+test_versioned_framework_metadata_binary_paths_and_link_chain_roundtrip (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_versioned_framework_metadata_binary_paths_and_link_chain_roundtrip) ... ok
+test_versioned_framework_rejects_foreign_binary_metadata_and_missing_platform (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_versioned_framework_rejects_foreign_binary_metadata_and_missing_platform) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.121s
+
+OK

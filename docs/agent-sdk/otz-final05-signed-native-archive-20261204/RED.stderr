@@ -1,0 +1,23 @@
+test_extract_reexport_preserves_every_unix_member_and_archive_digest (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_reexport_preserves_every_unix_member_and_archive_digest) ... ERROR
+
+======================================================================
+ERROR: test_extract_reexport_preserves_every_unix_member_and_archive_digest (Scripts.SDK.tests.test_native_artifacts.NativeArtifactsTests.test_extract_reexport_preserves_every_unix_member_and_archive_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-otz-final05-signed-native-archive-20261204/Scripts/SDK/tests/test_native_artifacts.py", line 101, in test_extract_reexport_preserves_every_unix_member_and_archive_digest
+    self.assertEqual(left.read(manifest_name), manifest)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read
+    with self.open(name, "r", pwd) as fp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/zipfile/__init__.py", line 1617, in open
+    zinfo = self.getinfo(name)
+            ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/zipfile/__init__.py", line 1545, in getinfo
+    raise KeyError(
+KeyError: "There is no item named 'Native.xcframework/Versions/A/.artifact-manifest.json' in the archive"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.027s
+
+FAILED (errors=1)
