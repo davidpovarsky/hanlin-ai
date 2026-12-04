@@ -109,7 +109,7 @@ struct HanlinA2UIAppCatalogActivationTests {
         }
         #expect(throws: (any Error).self) {
             try HanlinA2UIAppCatalogSelection.resolve(
-                profile: profile(reference: .init("hanlin.native-rich", version: 2)), session: session)
+                profile: profile(reference: .init("hanlin.native-rich", version: 99)), session: session)
         }
         #expect(throws: HanlinA2UIAppCatalogSelection.Failure.missingHost) {
             try HanlinA2UIAppCatalogSelection.resolve(profile: profile(), session: nil)

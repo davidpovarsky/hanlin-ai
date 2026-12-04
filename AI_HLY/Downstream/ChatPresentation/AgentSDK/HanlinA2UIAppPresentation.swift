@@ -38,6 +38,11 @@ struct HanlinA2UIAppCatalogSelection {
                 configuration = try .init(extensions: [
                     HanlinRichCatalog.makeExtension(), HanlinChartCatalog.makeExtension()
                 ])
+            case OpenUICatalogs.nativeRichMapsProfileReference:
+                configuration = try .init(extensions: [
+                    HanlinRichCatalog.makeExtension(), HanlinChartCatalog.makeExtension(),
+                    HanlinMapCatalog.makeExtension()
+                ])
             case PresentationReference("hanlin.standard", version: 1),
                  PresentationReference("hanlin.research", version: 1):
                 configuration = .standard
@@ -49,8 +54,12 @@ struct HanlinA2UIAppCatalogSelection {
         }
         let bytes = try configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)
         var instructions = HanlinMediaCatalog.modelGuidance
-        if reference == OpenUICatalogs.nativeRichProfileReference {
+        if reference == OpenUICatalogs.nativeRichProfileReference
+            || reference == OpenUICatalogs.nativeRichMapsProfileReference {
             instructions += "\n\n" + HanlinRichCatalog.modelGuidance + "\n\n" + HanlinChartCatalog.modelGuidance
+        }
+        if reference == OpenUICatalogs.nativeRichMapsProfileReference {
+            instructions += "\n\n" + HanlinMapCatalog.modelGuidance
         }
         instructions += "\n\nThe following original renderer capabilities are the complete host-approved A2UI configuration for this run. Use only these exact catalog IDs and schemas.\n"
             + String(decoding: bytes, as: UTF8.self)
