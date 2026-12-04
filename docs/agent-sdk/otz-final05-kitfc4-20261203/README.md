@@ -1,0 +1,7 @@
+# Original Hanlin SDK / shared Inspector dependency
+
+The existing Maktabah forward Inspector cohort requires TorahInspectorKit fc4b0aca347e6ad9f9172231b3f06d0fba184fea. The original HanlinTorahTools exact96 constraint cannot coexist with that source in one Swift package graph. This change updates the original package dependency and both original generated full-SDK root outputs. It does not add another package, runtime, dispatcher, producer or local override to the production graph.
+
+The unchanged original generator first reproduced both e09 default outputs byte-for-byte. After the single package pin change, the default full SDK profile remains selectedProducts:null. The original native helper confirms all16 recipe input hashes unchanged. The separately selected14 consumer graph has82targets,4 retained owners,70sourcepaths and23binarytargets. Those selected14 outputs are qualification artifacts and do not replace the full SDK root.
+
+Seven Kit Core files changed. Source review found no incompatible existing HanlinTorahTools call, but stored layouts/defaulted initializer symbols changed. Old96 binary/native results are not credited. The original13 contributor tests and coherent native App/ABI gates remain NOT_RUN. No SDK install, catalog publication, App acceptance or TestFlight result follows from these metadata checks. The earlier standalone missing-Swift-PATH attempt is retained; it failed before generation and was corrected using the installed Swift6.4.3 for the recorded worktree operations.

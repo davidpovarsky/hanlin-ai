@@ -1,0 +1,74 @@
+{
+  "acceptance": {
+    "KitFC4Native13": "NOT_RUN",
+    "MaktabahApp": "NOT_RUN",
+    "MiniAppsSimulator": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "consumerInstall": "NOT_RUN",
+    "consumerVerifySource": "NOT_RUN",
+    "defaultManifestGeneration": "EXECUTED_PASS",
+    "independentSourceReview": "EXECUTED_PASS",
+    "matchingCompilerImport": "NOT_RUN",
+    "originalDeviceProducer": "EXECUTED_PASS",
+    "originalPublisher": "EXECUTED_PASS",
+    "physicalDevice": "NOT_RUN"
+  },
+  "binaryToolchain": {
+    "ExpoUIAndExpoAssetRequireMatchingBinaryModuleImporter": true,
+    "Swift": "6.4.2",
+    "Xcode": "27.2",
+    "build": "27B52",
+    "swiftlang": "6.4.2.1.9"
+  },
+  "catalog": {
+    "blob": "94df60c2e4d7f02e4748c03fcac2a1f4bc2ac987",
+    "bytes": 29918,
+    "path": "docs/native-artifacts.json",
+    "releaseId": 468455140,
+    "releaseTag": "sdk-native-v1-daa3e80bc593c49502bf9a3bddce895e34b9a4abccb14d1182895f9b270c490d",
+    "sha256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b"
+  },
+  "executionHelper": "/root/native_sdk_producer",
+  "kitRevision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "localEquivalentParent": "535598a951dac2fb9e4c3fc09defecf260abf73d",
+  "localProductCommit": "a463fc2103ba2d662a014cc3e175b60c134b68a0",
+  "next": "Publish this exact original distribution tree through the existing root publication route, then pin the consumer to the actual public full SHA and run original install/native_artifacts verify-source. Simulator producer and consumer must use that same literal distribution SHA.",
+  "producer": {
+    "attempt": 3,
+    "conclusion": "success",
+    "nativeJob": 144594564098,
+    "run": 47184938636
+  },
+  "productTree": "bb62ca3834985a1a5e0ee07c0bf227632db3a0fd",
+  "profile": {
+    "applicationSources": 643,
+    "manifestInputs": 26,
+    "products": 56,
+    "selectedProducts": null,
+    "targets": 127
+  },
+  "publicSourceParent": "a4a042d452de08dca1219f424e452fc8ed72a95b",
+  "publisher": {
+    "conclusion": "success",
+    "controlCommit": "2ca6af5a5aebbd1dded6078c5d6de8d3d91a1df4",
+    "job": 144664540712,
+    "run": 47221435521
+  },
+  "rawEvidence": {
+    "producerURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/47184938636",
+    "publisherRaw": "PUBLISHER-TERMINAL-RAW.json",
+    "publisherRawSHA256": "32d3078676d9296587490ee6e209f701837d1a043b086cc72dd16889290d8dad",
+    "publisherURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/47221435521",
+    "root": "/mnt/development/projects/evidence/otz-final05-native-compatibility-20261203"
+  },
+  "schema": "hanlin-original-native-distribution-handoff-v1",
+  "sourceInvariants": {
+    "generatorAndInstallerUnchanged": true,
+    "nativeInputBytesPreserved": true,
+    "nativeInputs": 16,
+    "nodeHostInputCount": 401,
+    "nodeSourceRootsChanged": []
+  },
+  "sourceOwner": "original Hanlin PRO03",
+  "sourceProducerCommit": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059"
+}
