@@ -132,7 +132,7 @@ def validate_foreground(packed, origin_sha, platform, toolchain, compiler_tools)
         raise ValueError('Foreground Swift version or actual compiler fingerprint changed')
     expected = {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in foreground_inputs()}
-    if len(expected) != 35 or report.get('source_sha256') != expected:
+    if len(expected) != 46 or report.get('source_sha256') != expected:
         raise ValueError('Foreground source/test closure or content changed')
     binaries = report.get('binaries', [])
     if len(binaries) != 1 or binaries[0].get('group') != 'foreground':
@@ -297,7 +297,7 @@ def restore_foreground(run_id):
             staged.rename(destination)
         return {'status':'REUSED_VERIFIED_PASS','origin_run':run_id,'origin_sha':run['head_sha'],
                 'current_sha':output('git','rev-parse','HEAD').strip(),'origin_job':job['id'],
-                'artifact_id':artifact['id'],'artifact_sha256':digest,'count':53,'source_files':35,
+                'artifact_id':artifact['id'],'artifact_sha256':digest,'count':53,'source_files':46,
                 'runner_sources':2,'toolchain':report['toolchain'],
                 'scope':'Original native foreground prerequisites only; both products still build and paired UI NOT_RUN'}
 

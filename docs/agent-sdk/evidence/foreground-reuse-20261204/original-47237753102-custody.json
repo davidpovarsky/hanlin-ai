@@ -1,0 +1,119 @@
+{
+    "createdAtUTC":  "2026-12-04T03:17:42.3851422Z",
+    "originalArtifactId":  15791077381,
+    "originalRun":  47237753102,
+    "originalArchive":  "C:\\Users\\DAVID\\AppData\\Local\\Temp\\otz-final05-upstream73-custody-20261204\\artifact-15791077381.zip",
+    "originalBytes":  81054694,
+    "originalSHA256":  "982f4532bc64e9da06d87c8a29cb3f0908d6de4f3f61f9cd907f7041e4887998",
+    "subset":  "C:\\Users\\DAVID\\AppData\\Local\\Temp\\otz-final05-upstream73-custody-20261204\\FOREGROUND53-RAW-SUBSET.zip",
+    "subsetBytes":  31998,
+    "subsetSHA256":  "0cff77258fc304cdc3302b8d3057100087405e5038198a108be7c3c8a6f2c1d2",
+    "members":  [
+                    {
+                        "path":  "app-split-evidence/foreground/foreground-results.json",
+                        "bytes":  25171,
+                        "sha256":  "09bdd729d819872039c75dedee2e30ae80eac7ba3523a217df6a0808ce10deca"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/commands.jsonl",
+                        "bytes":  21383,
+                        "sha256":  "fe1ced4124df2c246222e225e7b48e8324724f1ca3bb956159cbad797369fbd4"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/contracts-provenance.json",
+                        "bytes":  20552,
+                        "sha256":  "df20f0e2d60369824d6c720e42201a97d398d6ec68999b9ad84622366239c1ef"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/core-provenance.json",
+                        "bytes":  6349,
+                        "sha256":  "dd0f563ca7707354a686a31b4fb8afb6f39ed54dea0714d50248fa58a36f66c0"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/foreground-binary-provenance.json",
+                        "bytes":  8609,
+                        "sha256":  "a1bc5aa2ffa4013ed722f4a5cbf494cacd5143f77552254d9736e35cc3718f70"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/manifest.json",
+                        "bytes":  5118,
+                        "sha256":  "4fff2b87a69e82ef8cdc68330b1fc845be770af621cea69acf76b21a9dfecbd7"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/raw-001-toolchain.stderr.log",
+                        "bytes":  30,
+                        "sha256":  "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/raw-001-toolchain.stdout.log",
+                        "bytes":  98,
+                        "sha256":  "4b59da256292ae42e3f04ef6d06ea3e139678613a3cd3d0dc37a6757c0bd290a"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/raw-002-compile-contracts.stderr.log",
+                        "bytes":  98,
+                        "sha256":  "4b59da256292ae42e3f04ef6d06ea3e139678613a3cd3d0dc37a6757c0bd290a"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/raw-002-compile-contracts.stdout.log",
+                        "bytes":  184425,
+                        "sha256":  "71912d0d410e4a9549bb1c08724c5c57cb9d0498c8de6e587f781e26c47d5882"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/raw-003-compile-core.stderr.log",
+                        "bytes":  98,
+                        "sha256":  "4b59da256292ae42e3f04ef6d06ea3e139678613a3cd3d0dc37a6757c0bd290a"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/raw-003-compile-core.stdout.log",
+                        "bytes":  7585,
+                        "sha256":  "cbeee888d055ac8326cf348acdd6b170a92d7f60ac613197cea668e6069439c1"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/raw-004-link-foreground.stderr.log",
+                        "bytes":  98,
+                        "sha256":  "4b59da256292ae42e3f04ef6d06ea3e139678613a3cd3d0dc37a6757c0bd290a"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/raw-004-link-foreground.stdout.log",
+                        "bytes":  46335,
+                        "sha256":  "2cfe63044f374534e379731a034785742aee46eafc1805b13203e90482e5e23e"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/raw-005-tests-foreground.stderr.log",
+                        "bytes":  0,
+                        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/raw-005-tests-foreground.stdout.log",
+                        "bytes":  2090,
+                        "sha256":  "c617624f4096a37fa8807b3c145449ce20cff0eeae45d1d760bfda13b3bae810"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/raw-006-commit-base.stderr.log",
+                        "bytes":  0,
+                        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/raw-006-commit-base.stdout.log",
+                        "bytes":  41,
+                        "sha256":  "679aeb45f1ac70c5b4088da50c0b5722357617b64c2607b71563c422d7beeabc"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/raw-007-working-tree.stderr.log",
+                        "bytes":  0,
+                        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                    },
+                    {
+                        "path":  "app-split-evidence/foreground/raw-origin/raw-007-working-tree.stdout.log",
+                        "bytes":  1405,
+                        "sha256":  "f26823e67afe51413f7e82edc441e93045736b2727132b428a4e06b54abf3d3c"
+                    },
+                    {
+                        "path":  "app-split-evidence/preflight.log",
+                        "bytes":  128111,
+                        "sha256":  "d746720c5e3e21bb26521d753f153f0de9fde99b04fd3fa7386e286342304ea0"
+                    }
+                ],
+    "scope":  "Exact original raw member bytes only; not a target-platform or new native execution acceptance"
+}
