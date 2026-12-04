@@ -1,0 +1,24 @@
+{
+  "id": "job_1b78343277eb",
+  "type": "job_result",
+  "source": "script_run@host_4b47bdb65d00e49d",
+  "severity": "info",
+  "tool": "script_run",
+  "host": "host_4b47bdb65d00e49d",
+  "status": "succeeded",
+  "exit_code": 0,
+  "created_at": 1796363015.6820762,
+  "started_at": "2026-12-04T05:43:35.751774+00:00",
+  "finished_at": "2026-12-04T05:43:38.608923+00:00",
+  "duration_s": 2.86,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 240,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"source\": \"832b613e88aaee0b6f91fe56f34e28fc2f9ae88e\", \"command_count\": 27, \"passed\": 27, \"failed\": [], \"result_path\": \"/Users/m1/builds/hanlin-final05-import-files-source-832b613e-20261204/evidence/RESULT.json\", \"result_sha256\": \"13ccc0c8639463470dc04cfac351a4b4b6eafe07a1395625e9b60b53461eb94a\", \"raw_path\": \"/Users/m1/builds/hanlin-final05-import-files-source-832b613e-20261204/RAW.json\", \"raw_sha256\": \"2bc2806ff676c446badb7372c70c4bb441dc7b7d7e8529ac1adf0122ed972b2c\", \"raw_bytes\": 184951, \"max_child_rss_bytes\": 43384832, \"scope\": \"Apple Swift whole-file grammar for changed source and original EN/HE resources. No typecheck, App build, test execution, VM/OS/SDK/device acceptance.\"}"
+}

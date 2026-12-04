@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-04T05:50:25.590329+00:00",
+  "source_commit": "832b613e88aaee0b6f91fe56f34e28fc2f9ae88e",
+  "source_tree": "ee9d05b80ccd55004eb4e9df33edd8bd9f6ef606",
+  "job": "job_1b78343277eb",
+  "started_at": "2026-12-04T05:43:35.751774+00:00",
+  "finished_at": "2026-12-04T05:43:38.608923+00:00",
+  "returncode": 0,
+  "source_files_git_joined": 27,
+  "raw_members_verified": 36,
+  "raw_bytes": 184951,
+  "raw_sha256": "2bc2806ff676c446badb7372c70c4bb441dc7b7d7e8529ac1adf0122ed972b2c",
+  "result_sha256": "13ccc0c8639463470dc04cfac351a4b4b6eafe07a1395625e9b60b53461eb94a",
+  "whole_swift_files_parsed": 25,
+  "localization_catalogs_compiled": 2,
+  "actual_toolchain": {
+    "xcode": {
+      "command": [
+        "/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "stdout": "Xcode 27.0\nBuild version 27A266a\n",
+      "stderr": ""
+    },
+    "swift": {
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "--version"
+      ],
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 "
+    },
+    "simulator_sdk": {
+      "command": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-path"
+      ],
+      "stdout": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk\n",
+      "stderr": ""
+    }
+  },
+  "max_child_rss_bytes": 43384832,
+  "source_inputs_unchanged": true,
+  "scope": "Apple Swift whole-file grammar for changed source and original EN/HE resources. No typecheck, App build, test execution, VM/OS/SDK/device acceptance.",
+  "not_run": [
+    "current App",
+    "import5",
+    "Host5",
+    "actual callback",
+    "UI/VM/OS/device"
+  ]
+}
