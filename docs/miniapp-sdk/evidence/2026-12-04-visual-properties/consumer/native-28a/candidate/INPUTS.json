@@ -1,0 +1,51 @@
+{
+  "kind": "candidate",
+  "sourceCommit": "28a28cf77016c967a767f2f04a5166bf647a3f3b",
+  "regressionSourceCommit": "28a28cf77016c967a767f2f04a5166bf647a3f3b",
+  "scope": "Extracted actual original pure consumer boundary and complete visual suite; baseline adds only actual exact-string enum regression. Not App/UI/TypeScript producer acceptance.",
+  "sourceFiles": {
+    "model": {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift",
+      "sha256": "4e3753c3108727857821057310c3194b4dfe4d567cc9cac7dea8cb85f9d5dd19",
+      "bodySHA256": "516314d1460a12823c572020a1a93db1adf1db1e71f63bbb302f565a92d6c08b",
+      "bodyBytes": 10268,
+      "fullBodyPreserved": true
+    },
+    "json": {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeModels.swift",
+      "sha256": "b9ea45c988129aa39bae892edc43f1e19bb007986f4fa1ba640b074a889e6283",
+      "bodySHA256": "071b4cca7241f1811b0e28a1990ad7a3dacab699bd15baed427e482fe7653cc4",
+      "bodyBytes": 1457,
+      "fullBodyPreserved": true
+    },
+    "diagnostic": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift",
+      "sha256": "ef40e7b0ee39954a7d704a121adb03a13b1cd02db0cba8c28e47fb0af49a7a33",
+      "bodySHA256": "1dd259e7180791a2f5e974702bb045421b6856b457dbc8072854006549d473e2",
+      "bodyBytes": 1018,
+      "fullBodyPreserved": true
+    },
+    "tests": {
+      "path": "HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift",
+      "sha256": "25c9b712d42b1e8e260556c782e9493675a3c9e1d2b452b128ca7a4b02bfe312",
+      "bodySHA256": "80e2d7e6abda7bec3b8618bab27a9652c067b4ca9933f6075d8e1fba193772bb",
+      "bodyBytes": 16421,
+      "fullBodyPreserved": true
+    }
+  },
+  "files": {
+    "Sources/HanlinMiniAppsVisualComponent/Inspection.swift": "1bfde2c9c22e75be5de3eb4cea542c9181a53c370188328710ee515da95aca0d",
+    "Sources/HanlinMiniAppsVisualComponent/OriginalTypes.swift": "f30fb1ad091975dab2f685130da2503ac16a5a939f89675641309bafac7a1e9a",
+    "Tests/HanlinMiniAppsVisualComponentTests/VisualTests.swift": "a2375e5e21cb22bb5846c0ad495fe4c9b9b5ee0e18354014771ed0281280663d",
+    "Package.swift": "1a3b1be16f1230b2daa3cb80c1cfec5b40d16bcf9b002dce32a4e2020605e2d1"
+  },
+  "testFilter": "MiniAppsStudioVisualEditTests",
+  "expectedCases": 28,
+  "actualProjectSaveDraftRegression": "NOT_RUN; requires original app target",
+  "originalAppSwiftSettings": {
+    "SWIFT_VERSION": "6.0",
+    "SWIFT_DEFAULT_ACTOR_ISOLATION": null,
+    "SWIFT_STRICT_CONCURRENCY": null,
+    "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "DEBUG $(inherited)"
+  }
+}
