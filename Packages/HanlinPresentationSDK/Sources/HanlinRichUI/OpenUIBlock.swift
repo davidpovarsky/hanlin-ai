@@ -40,9 +40,24 @@ public struct OpenUIBlock: View {
                  configuration: OpenUIRendererConfiguration = .bundled,
                  commitScope: OpenUICommitScope, validateState: @escaping @MainActor (MessagePresentationSnapshot) throws -> Void,
                  perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
+        self.init(part: part, state: state, configuration: configuration,
+                  commitScope: commitScope, onRendererLifecycle: nil,
+                  validateState: validateState, perform: perform)
+    }
+
+    /// Binds an existing state owner to the original input commit transport.
+    /// The host retains this scope for the mounted part, commits it before an
+    /// explicit Save, and persists that same state only after a successful ACK.
+    /// No document session, state copy or Host execution authority is created.
+    public init(part: MessageRichPart, state: MessageOpenUIStateStore,
+                configuration: OpenUIRendererConfiguration = .bundled,
+                commitScope: OpenUICommitScope,
+                onRendererLifecycle: (@MainActor (PresentationRendererLifecycleEvent) -> Void)?,
+                validateState: @escaping @MainActor (MessagePresentationSnapshot) throws -> Void,
+                perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
         self.part = part; self.state = state; self.configuration = configuration; self.perform = perform
         self.commitScope = commitScope; self.validateState = validateState
-        self.onRendererLifecycle = nil
+        self.onRendererLifecycle = onRendererLifecycle
     }
     public var body: some View {
         if case .openUI(let program, let target) = part.payload,
