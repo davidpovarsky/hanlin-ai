@@ -1,0 +1,41 @@
+{
+  "source": {
+    "Sources/HanlinNotificationExtension/HanlinNotificationService.swift": {
+      "bytes": 4789,
+      "sha256": "9749f0fe2ce0823ae9faeea39d718283154b110df720bec02f8baa886e6c212d"
+    },
+    "Sources/HanlinNotificationExtension/HanlinNotificationDelivery.swift": {
+      "bytes": 1642,
+      "sha256": "a4b62b10cbb9db99061aa929cda00dc32fb085ea572607daabc58043d7859efd"
+    }
+  },
+  "evidence/build.log": {
+    "lines": 398,
+    "target_lines": [
+      "[144\u2009/\u2009470] HanlinNotificationExtension",
+      "[1005\u2009/\u20091015] HanlinNotificationExtension",
+      "[1008\u2009/\u20091016] HanlinNotificationExtension",
+      "[1011\u2009/\u20091019] HanlinNotificationExtension"
+    ],
+    "tail": [
+      "[1006\u2009/\u20091016]",
+      "[1008\u2009/\u20091016] HanlinNotificationExtension",
+      "[1011\u2009/\u20091019] HanlinNotificationExtension",
+      "Build complete! (106,13 secs)"
+    ]
+  },
+  "evidence/build-current-join.log": {
+    "lines": 26,
+    "target_lines": [
+      "[13\u2009/\u200915] HanlinNotificationExtension"
+    ],
+    "tail": [
+      "[16\u2009/\u200918] HanlinScriptStore",
+      "[17\u2009/\u200919] HanlinScriptStore",
+      "[20\u2009/\u200922] HanlinScriptExtensions",
+      "Build complete! (4,81 secs)"
+    ]
+  },
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n"
+}
