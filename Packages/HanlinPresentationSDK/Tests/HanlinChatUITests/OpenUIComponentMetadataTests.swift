@@ -110,6 +110,38 @@ struct OpenUIComponentMetadataTests {
         #expect(try OpenUIComponentMetadataSource.load(catalog: reference, resourceDirectory: owned) == nil)
     }
 
+    @Test func mixedReviewedResourceTuplesRemainUnavailable() throws {
+        let directory = try #require(OpenUICatalogs.resourceDirectory)
+        for prompt in ["original-prompt.txt", "torah-prompt.txt"] {
+            let promptData = try Data(contentsOf: directory.appending(path: prompt))
+            let promptDigest = SHA256.hash(data: promptData)
+                .map { String(format: "%02x", $0) }.joined()
+            let original = [
+                "catalog-manifest.json": "96e45bc8bbcef66e46acaf96afc516545001cca4250d5f3d2c06b1ea5ab92b5d",
+                prompt: promptDigest,
+                "bridge.js": "0648b7da23b307d60a6c8e7d4836af0ca732dd9c37264bc9f7939eafe33ea59f"
+            ]
+            let successor = [
+                "catalog-manifest.json": "702df002d69ae1bdae1d2f96df6a49dcfc7ac14bec500d8cba5e4346e7bf5156",
+                prompt: promptDigest,
+                "bridge.js": "af79240479c3af2d89027f542df77b0a3926dbff78f64613558fd3cff2979073"
+            ]
+            #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(original))
+            #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(successor))
+            // Each file is authentic, but neither cross-build pair is an
+            // authenticated renderer/manifest combination.
+            var mixed = original
+            mixed["bridge.js"] = successor["bridge.js"]
+            #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(mixed))
+            mixed = successor
+            mixed["bridge.js"] = original["bridge.js"]
+            #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(mixed))
+            var incomplete = successor
+            incomplete.removeValue(forKey: "bridge.js")
+            #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(incomplete))
+        }
+    }
+
     @Test func fieldAndActionMetadataPreservesOriginalProtocolBoundaries() async throws {
         let metadata = try await requiredMetadata(.init("openui.original"))
         let input = try #require(metadata.definition(named: "Input"))
