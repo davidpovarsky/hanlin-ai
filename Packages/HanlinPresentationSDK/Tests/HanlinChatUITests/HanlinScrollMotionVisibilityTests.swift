@@ -111,6 +111,7 @@ struct HanlinScrollMotionVisibilityTests {
         }
     }
 
+    @MainActor
     private final class Host {
         let window: UIWindow
         let control: Control
@@ -120,7 +121,7 @@ struct HanlinScrollMotionVisibilityTests {
         init(rowHeight: CGFloat, branchVisible: Bool = true) throws {
             let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
                 .first { $0.activationState == .foregroundActive })
-            previousKeyWindow = scene.windows.first(where: \.isKeyWindow)
+            previousKeyWindow = scene.windows.first(where: { $0.isKeyWindow })
             control = Control(rowHeight: rowHeight, branchVisible: branchVisible)
             window = UIWindow(windowScene: scene)
             window.frame = CGRect(x: 0, y: 0, width: 320, height: 480)
