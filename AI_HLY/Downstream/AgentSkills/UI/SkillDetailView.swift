@@ -27,7 +27,7 @@ struct SkillDetailView: View {
     @State private var resourceDraftError: String?
     @State private var presentedResourceSkillID: String?
     @State private var binaryMetadataResource: SkillResourceFile?
-    @State private var showFileImporter: Bool = false
+    @State private var resourceImportRequest: SkillResourceImportDraft.Request?
 
     @Environment(\.dismiss) private var dismiss
 
@@ -90,6 +90,7 @@ struct SkillDetailView: View {
             // Shared State lets a suspended callback from an older View value
             // observe a real rebind before it accepts bytes or saves a draft.
             presentedResourceSkillID = current
+            resourceImportRequest = nil
         }
         .task(id: instructionLoadID) {
             guard let descriptor else {
@@ -119,13 +120,20 @@ struct SkillDetailView: View {
         .sheet(item: $binaryMetadataResource) { res in
             binaryMetadataSheet(res)
         }
-        .fileImporter(
-            isPresented: $showFileImporter,
-            allowedContentTypes: [.item],
-            allowsMultipleSelection: false
-        ) { result in
-            handleFileImport(result)
+        .sheet(item: $resourceImportRequest) { request in
+            SkillResourceImportView(
+                request: request,
+                isCurrent: {
+                    resourceImportRequest?.id == request.id
+                        && presentedResourceSkillID.map { Data($0.utf8) } == Data(request.source.skillID.utf8)
+                },
+                inspect: inspectResourceImport,
+                commit: commitResourceImport,
+                onSaved: loadSkillData
+            )
+            .id(request.id)
         }
+        .onDisappear { resourceImportRequest = nil }
         .confirmationDialog(
             SkillL10n.string("Delete Skill"),
             isPresented: $showDeleteConfirm,
@@ -261,7 +269,7 @@ struct SkillDetailView: View {
             if isCustomOrImported {
                 HStack(spacing: 12) {
                     Button {
-                        showFileImporter = true
+                        startResourceImport()
                     } label: {
                         Image(systemName: "square.and.arrow.down")
                             .font(HanlinTypography.caption)
@@ -630,22 +638,58 @@ struct SkillDetailView: View {
         }
     }
 
-    private func handleFileImport(_ result: Result<[URL], Error>) {
-        switch result {
-        case .success(let urls):
-            guard let fileURL = urls.first else { return }
-            let accessed = fileURL.startAccessingSecurityScopedResource()
-            defer { if accessed { fileURL.stopAccessingSecurityScopedResource() } }
-            let relative = "references/\(fileURL.lastPathComponent)"
-            do {
-                try SkillStore.shared.addResourceFile(for: skillID, relativePath: relative, sourceFileURL: fileURL)
-                loadSkillData()
-            } catch {
-                persistenceError = SkillStore.shared.persistenceFailure ?? .init(kind: .write, detail: error.localizedDescription)
-            }
-        case .failure(let error):
-            persistenceError = .init(kind: .write, detail: error.localizedDescription)
+    private func startResourceImport() {
+        guard isCustomOrImported else { return }
+        do {
+            resourceImportRequest = .init(source: try resourceSourceIdentity(), path: nil)
+        } catch {
+            resourceDraftError = SkillResourceImportText.message(error)
         }
+    }
+
+    private func requireCurrentResourceImport(_ request: SkillResourceImportDraft.Request) throws {
+        guard resourceImportRequest?.id == request.id,
+              let presentedResourceSkillID,
+              presentedResourceSkillID.utf8.elementsEqual(request.source.skillID.utf8) else {
+            throw SkillResourceDraft.Failure.changedSource
+        }
+        try SkillResourceDraft.requireSource(request.source, current: resourceSourceIdentity())
+    }
+
+    private func inspectResourceImport(_ request: SkillResourceImportDraft.Request,
+                                       selection: SkillResourceImportDraft.Selection,
+                                       path: String) async throws -> SkillResourceImportDraft.Review {
+        try requireCurrentResourceImport(request)
+        let resolved = try resourceTarget(for: request, path: path)
+        let review = try await SkillResourceImportDraft.inspect(
+            request: request, selection: selection, enteredPath: path,
+            target: resolved.target, safeURL: resolved.safeURL
+        )
+        try Task.checkCancellation()
+        try requireCurrentResourceImport(request)
+        let current = try resourceTarget(for: request, path: review.normalizedPath)
+        try SkillResourceImportDraft.requireTarget(request: request, target: current.target)
+        guard current.target.path.utf8.elementsEqual(review.normalizedPath.utf8),
+              current.target.exists == review.replacesExisting else {
+            throw SkillResourceImportDraft.Failure.changedDestination
+        }
+        return review
+    }
+
+    private func commitResourceImport(_ request: SkillResourceImportDraft.Request,
+                                      selection: SkillResourceImportDraft.Selection,
+                                      review: SkillResourceImportDraft.Review) throws {
+        try requireCurrentResourceImport(request)
+        let current = try resourceTarget(for: request, path: review.normalizedPath)
+        try SkillResourceImportDraft.requireCommit(
+            review, request: request, selection: selection,
+            target: current.target, safeURL: current.safeURL
+        )
+        // Fresh exact source/target/selected bytes and the original Store copy
+        // share one synchronous turn. The original Store owns publication/CAS.
+        try SkillStore.shared.addResourceFile(
+            for: skillID, relativePath: current.target.path, sourceFileURL: selection.payloadURL
+        )
     }
 
     private func deleteResource(_ relativePath: String) {
