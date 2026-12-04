@@ -515,6 +515,53 @@ final class HanlinAppAgentSessionOwner {
         }
     }
 
+    /// Prepare a typed reference for an actual live Session without loading its
+    /// bytes or granting another Session access to the original root resource.
+    func attachmentReference(handle: String, identity: HanlinHostSession) async throws -> HanlinAttachmentReference {
+        let origin = try attachmentRootOrigin(for: identity)
+        let reference = try await AuthorizedAttachmentRegistry.shared.reference(forLegacyHandle: handle,
+            session: origin.session, requestID: origin.uiRunID.uuidString)
+        let current = try attachmentRootOrigin(for: identity)
+        guard current.session == origin.session, current.uiRunID == origin.uiRunID else { throw HanlinHostError.staleContext }
+        return reference
+    }
+
+    /// Reuse the original request-bound FileAccess path, then require the exact
+    /// typed metadata. A reference bound to the same Session but imported for a
+    /// different request cannot borrow the current Owner's resource authority.
+    func attachmentFileAccess(reference: HanlinAttachmentReference,
+                              identity: HanlinHostSession) async throws -> AuthorizedAttachmentRegistry.FileAccess {
+        guard reference.namespace == identity.context.namespace else { throw HanlinHostError.staleContext }
+        let handle = AuthorizedAttachmentRegistry.handle(for: reference.handle)
+        let access = try await attachmentFileAccess(handle: handle, identity: identity)
+        guard access.metadata.handle.utf8.elementsEqual(handle.utf8),
+              access.metadata.mediaType.utf8.elementsEqual(reference.mediaType.utf8),
+              access.metadata.byteCount == reference.byteCount else { throw HanlinHostError.staleContext }
+        return access
+    }
+
+    @MainActor
+    private final class InterventionAttachmentReader: HanlinAttachmentStore {
+        private weak var owner: HanlinAppAgentSessionOwner?
+        private let identity: HanlinHostSession
+        init(owner: HanlinAppAgentSessionOwner, identity: HanlinHostSession) {
+            self.owner = owner; self.identity = identity
+        }
+        func read(_ reference: HanlinAttachmentReference, session: HanlinHostSession) async throws -> Data {
+            guard session == identity, let owner else { throw HanlinHostError.staleContext }
+            let access = try await owner.attachmentFileAccess(reference: reference, identity: identity)
+            return try await access.read()
+        }
+        // This Session receives read authority only. Imports and removal stay
+        // with the original Owner's DataAccess/user-selected resource lifecycle.
+        func importData(_ data: Data, mediaType: String, session: HanlinHostSession) async throws -> HanlinAttachmentReference {
+            throw HanlinHostError.denied
+        }
+        func remove(_ reference: HanlinAttachmentReference, session: HanlinHostSession) async throws {
+            throw HanlinHostError.denied
+        }
+    }
+
     /// Issue the same registry resource to an actual root or live child Session.
     /// A child's own conversation ID never impersonates the original attachment owner.
     func attachmentFileAccess(handle: String, identity: HanlinHostSession) async throws -> AuthorizedAttachmentRegistry.FileAccess {
@@ -1384,7 +1431,8 @@ final class HanlinAppAgentSessionOwner {
             let services = try await applicationConfiguration.hostServices?(identity, originalServices) ?? originalServices
             guard contextGeneration == generation else { throw HanlinHostError.staleContext }
             let originalSession = HanlinAgentSession(identity: identity, host: services.host, engine: originalEngine,
-                store: originalStore, capabilities: services.capabilities, interactions: services.interactions)
+                store: originalStore, capabilities: services.capabilities, interactions: services.interactions,
+                attachmentStore: InterventionAttachmentReader(owner: self, identity: identity))
             try splitCoordinator.register(session: originalSession, modelContext: modelContext)
             store = originalStore; host = originalHost; session = originalSession; engine = originalEngine; modelConfiguration = configuration
             originalHost.splitCoordinator = splitCoordinator
@@ -1700,7 +1748,8 @@ final class HanlinAppAgentSessionOwner {
         let services = try await configuration.hostServices?(identity, original) ?? original
         try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
         let child = HanlinAgentSession(identity: identity, host: services.host, engine: engine, store: childStore,
-            capabilities: services.capabilities, interactions: services.interactions, fallbackResolver: fallbackResolver)
+            capabilities: services.capabilities, interactions: services.interactions, fallbackResolver: fallbackResolver,
+            attachmentStore: InterventionAttachmentReader(owner: self, identity: identity))
         childSessions[identity.id] = child
         child.onProviderToolApproval = { [weak self] approval in
             guard let self, self.contextGeneration == generation, self.childSessions[identity.id]?.identity == identity else { return false }
