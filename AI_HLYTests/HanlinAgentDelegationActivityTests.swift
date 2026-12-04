@@ -179,3 +179,54 @@ struct HanlinAgentDelegationActivityTests {
         #expect(sink.accumulator.run.delegations.first?.status == .running)
     }
 }
+
+extension HanlinAgentDelegationActivityTests {
+    @Test func modelAttemptsTrackOnlyTheOwnedChildAcquisitionWithoutInventingResults() throws {
+        let owner = UUID(), parent = UUID(), first = UUID(), second = UUID()
+        let firstRun = UUID(), secondRun = UUID(), firstSession = try session(), secondSession = try session()
+        let primary = UUID(), fallback = UUID(), other = UUID()
+        let sink = Sink(id: owner)
+        let projection = HanlinAgentDelegationActivityProjection(ownerRunID: owner, eventSink: sink.receive)
+        for (id, identity) in [(first, firstSession), (second, secondSession)] {
+            projection.receive(.started(delegationID: id, parentRunID: parent, profile: profile("Child"),
+                role: "", session: identity, parentToolCallID: nil))
+        }
+        func attempt(_ sequence: UInt64, _ candidate: UUID, _ phase: HanlinModelAttemptEvent.Phase,
+                     _ selection: HanlinModelAttemptEvent.Selection = .primary) -> HanlinAISDKStreamEvent {
+            .modelAttempt(.init(sequence: sequence, candidateID: candidate, selection: selection,
+                step: 0, acquisitionIndex: 1, phase: phase, providerKind: "wire-dialect",
+                modelID: selection == .primary ? "primary-runtime-model" : "fallback-runtime-model"))
+        }
+        projection.receiveProgress(delegationID: first, parentRunID: parent, session: firstSession,
+            runID: firstRun, step: 0, sequence: 0, event: .runStarted)
+        projection.receiveProgress(delegationID: second, parentRunID: parent, session: secondSession,
+            runID: secondRun, step: 0, sequence: 0, event: .runStarted)
+        projection.receiveProgress(delegationID: first, parentRunID: parent, session: firstSession,
+            runID: firstRun, step: 0, sequence: 1, event: attempt(1, primary, .admitted))
+        #expect(sink.accumulator.run.delegations.first?.run?.pendingModelRequestID?.contains(primary.uuidString) == true)
+        projection.receiveProgress(delegationID: first, parentRunID: parent, session: firstSession,
+            runID: firstRun, step: 0, sequence: 2, event: attempt(2, primary, .failed))
+        #expect(sink.accumulator.run.delegations.first?.run?.pendingModelRequestID == nil)
+        projection.receiveProgress(delegationID: second, parentRunID: parent, session: secondSession,
+            runID: secondRun, step: 0, sequence: 1, event: attempt(1, other, .admitted))
+        projection.receiveProgress(delegationID: first, parentRunID: parent, session: firstSession,
+            runID: firstRun, step: 0, sequence: 3, event: attempt(3, fallback, .admitted, .fallback))
+        let pending = try #require(sink.accumulator.run.delegations.first?.run?.pendingModelRequestID)
+        #expect(pending.contains(firstRun.uuidString) && pending.contains(fallback.uuidString))
+        projection.receiveProgress(delegationID: first, parentRunID: parent, session: firstSession,
+            runID: firstRun, step: 0, sequence: 4, event: attempt(2, primary, .failed))
+        projection.receiveProgress(delegationID: first, parentRunID: parent, session: secondSession,
+            runID: firstRun, step: 0, sequence: 5, event: attempt(4, fallback, .failed, .fallback))
+        projection.receiveProgress(delegationID: first, parentRunID: parent, session: firstSession,
+            runID: firstRun, step: 0, sequence: 6, event: attempt(4, fallback, .streamOpened, .fallback))
+        let current = try #require(sink.accumulator.run.delegations.first?.run)
+        #expect(current.pendingModelRequestID == pending && current.status == .running)
+        #expect(current.providerID == "fixture" && current.modelID == "projection")
+        #expect(current.steps.isEmpty && current.transcriptItems.isEmpty && current.finalAnswer == nil)
+        #expect(sink.accumulator.run.delegations.last?.run?.pendingModelRequestID?.contains(other.uuidString) == true)
+        projection.receiveProgress(delegationID: first, parentRunID: parent, session: firstSession,
+            runID: firstRun, step: 0, sequence: 7, event: .textDelta("Actual child output"))
+        #expect(sink.accumulator.run.delegations.first?.run?.pendingModelRequestID == nil)
+        #expect(sink.accumulator.run.delegations.last?.run?.pendingModelRequestID?.contains(other.uuidString) == true)
+    }
+}
