@@ -151,7 +151,8 @@ public enum HanlinWidgetActionExecutor {
                     } else {
                         let execution = try HanlinScriptWidgetRuntime.shared.run(program: program, values: state.values,
                             environment: environment, actionID: action.handler == nil ? nil : action.id,
-                            actionValue: command.desiredValue, nativeRoot: nativeRoot, nativeIdentity: nativeIdentity)
+                            actionValue: command.desiredValue, actionParameters: command.parameters ?? .null,
+                            nativeRoot: nativeRoot, nativeIdentity: nativeIdentity)
                         state.values = execution.values
                     }
                 case .legacy: throw HanlinWidgetActionError.invalidIdentity

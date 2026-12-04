@@ -1,0 +1,34 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite MiniAppCreationTransferTests started.
+◇ Test failedSubmissionCanRetryTheSameRequestWithoutAllowingSubmittedWorkToReplay() started.
+◇ Test originalVersionOneArchiveAndReceiptDecodeWithoutCreationFields() started.
+◇ Test createWakeURLIsCanonicalAndCannotBeClaimedAsRepairOrInstall() started.
+◇ Test creationPersistsOriginalPromptAndEngineWithoutInventingAnArchive() started.
+◇ Test concurrentAcknowledgmentAndLinkPreserveBothOriginalIdentities() started.
+◇ Test concurrentDuplicateInstallationsPublishOnlyOneLinkedArchive() started.
+◇ Test failedAttemptCanBeRepairedWithoutReplacingOriginalBytesOrAcceptingLateOldResult() started.
+◇ Test publishedArchiveRecoversAfterInterruptionBeforeParentLink() started.
+◇ Test sameArchiveRetryReusesIdentityAndDifferentBytesCannotReplacePendingOrInstalled() started.
+◇ Test creationRejectsInvalidEngineEmptyPromptUnknownVersionAndDuplicateIdentity() started.
+◇ Test reverseOrderCompletionKeepsEachCreationAttachedToItsOwnResult() started.
+◇ Test onlyAnAcknowledgedComposerRequestCanPublishItsInstallation() started.
+◇ Test queuedAndReceivedInstallationNeverBecomeCreatedOrInstalled() started.
+◇ Test anInstalledReceiptWithoutAnActualPackageIDCannotCompleteCreation() started.
+✔ Test createWakeURLIsCanonicalAndCannotBeClaimedAsRepairOrInstall() passed after 0.013 seconds.
+✔ Test originalVersionOneArchiveAndReceiptDecodeWithoutCreationFields() passed after 0.013 seconds.
+✔ Test creationPersistsOriginalPromptAndEngineWithoutInventingAnArchive() passed after 0.022 seconds.
+✔ Test failedSubmissionCanRetryTheSameRequestWithoutAllowingSubmittedWorkToReplay() passed after 0.032 seconds.
+✔ Test onlyAnAcknowledgedComposerRequestCanPublishItsInstallation() passed after 0.032 seconds.
+✔ Test concurrentAcknowledgmentAndLinkPreserveBothOriginalIdentities() passed after 0.032 seconds.
+✔ Test creationRejectsInvalidEngineEmptyPromptUnknownVersionAndDuplicateIdentity() passed after 0.039 seconds.
+✔ Test concurrentDuplicateInstallationsPublishOnlyOneLinkedArchive() passed after 0.040 seconds.
+✔ Test publishedArchiveRecoversAfterInterruptionBeforeParentLink() passed after 0.040 seconds.
+✔ Test sameArchiveRetryReusesIdentityAndDifferentBytesCannotReplacePendingOrInstalled() passed after 0.045 seconds.
+✔ Test queuedAndReceivedInstallationNeverBecomeCreatedOrInstalled() passed after 0.045 seconds.
+✔ Test failedAttemptCanBeRepairedWithoutReplacingOriginalBytesOrAcceptingLateOldResult() passed after 0.046 seconds.
+✔ Test reverseOrderCompletionKeepsEachCreationAttachedToItsOwnResult() passed after 0.048 seconds.
+✔ Test anInstalledReceiptWithoutAnActualPackageIDCannotCompleteCreation() passed after 0.052 seconds.
+✔ Suite MiniAppCreationTransferTests passed after 0.053 seconds.
+✔ Test run with 14 tests in 1 suite passed after 0.053 seconds.

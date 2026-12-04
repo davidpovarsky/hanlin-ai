@@ -1,0 +1,14 @@
+{
+  "gate": "updated Delivery syntax only; app target typecheck and interaction NOT_RUN",
+  "sha256": "28a5337120ec17ae62cbaff55bfb63cc71bb63157f158180552e9e99b7a9afa9",
+  "command": [
+    "/usr/bin/xcrun",
+    "swiftc",
+    "-frontend",
+    "-parse",
+    "/Users/m1/builds/hanlin-final05-creation-contract-20261204/app-source/MiniAppAuthoringDelivery.swift"
+  ],
+  "exit": 0,
+  "at": "2026-12-04T02:52:17.177180+00:00",
+  "output": ""
+}

@@ -1,0 +1,18 @@
+{
+  "step": "localization-1",
+  "source": "14b3b3931c09f25d43c7c9a030201526b308cd40",
+  "pid": 43495,
+  "command": [
+    "/usr/bin/xcrun",
+    "xcstringstool",
+    "compile",
+    "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings",
+    "--output-directory",
+    "/Users/m1/builds/hanlin-final05-ui-creation-14b3b393-20261204/LocalizationCompiled/MiniAppsStudio",
+    "--language",
+    "he",
+    "--language",
+    "en"
+  ],
+  "started_at": "2026-12-04T03:09:20.423708+00:00"
+}

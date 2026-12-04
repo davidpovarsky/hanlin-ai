@@ -1,0 +1,105 @@
+{
+  "source_commit": "14b3b3931c09f25d43c7c9a030201526b308cd40",
+  "cwd": "/Users/m1/builds/hanlin-final05-ui-creation-14b3b393-20261204/Source",
+  "actual_target_sources": [
+    "AI_HLYUITests/HanlinPackagePickerSupport.swift",
+    "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift",
+    "HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests.swift",
+    "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests.swift",
+    "HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests.swift",
+    "HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests.swift",
+    "Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift"
+  ],
+  "source_count": 7,
+  "ui_typecheck": [
+    "xcrun",
+    "--sdk",
+    "iphonesimulator",
+    "swiftc",
+    "-typecheck",
+    "-module-name",
+    "HanlinMiniAppsUITests",
+    "-swift-version",
+    "6",
+    "-target",
+    "arm64-apple-ios27.0-simulator",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+    "-Isystem",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib",
+    "-module-alias",
+    "Testing=_Testing_Unavailable",
+    "-F",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+    "-F",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/Developer/Library/Frameworks",
+    "-enable-experimental-feature",
+    "DebugDescriptionMacro",
+    "-enable-testing",
+    "-D",
+    "DEBUG",
+    "AI_HLYUITests/HanlinPackagePickerSupport.swift",
+    "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift",
+    "HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests.swift",
+    "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests.swift",
+    "HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests.swift",
+    "HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests.swift",
+    "Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift"
+  ],
+  "swift_syntax": [
+    [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "-frontend",
+      "-parse",
+      "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift"
+    ],
+    [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "-frontend",
+      "-parse",
+      "AI_HLY/Downstream/ProductSplitIntegration/MiniAppAuthoringDelivery.swift"
+    ],
+    [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "-frontend",
+      "-parse",
+      "AI_HLY/Downstream/SDK/MiniAppRepairCoordinator.swift"
+    ],
+    [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "-frontend",
+      "-parse",
+      "AI_HLY/Downstream/RuntimeCore/Tools/MiniAppAuthoringTool.swift"
+    ],
+    [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "-frontend",
+      "-parse",
+      "AI_HLYTests/MiniAppAuthoringToolTests.swift"
+    ]
+  ],
+  "localization_compile": [
+    [
+      "/usr/bin/xcrun",
+      "xcstringstool",
+      "compile",
+      "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings",
+      "--output-directory",
+      "/Users/m1/builds/hanlin-final05-ui-creation-14b3b393-20261204/LocalizationCompiled/MiniAppsStudio",
+      "--language",
+      "he",
+      "--language",
+      "en"
+    ]
+  ],
+  "environment": {
+    "CLANG_MODULE_CACHE_PATH": "/Users/m1/builds/hanlin-final05-ui-26027257-20261204/ModuleCache",
+    "SWIFT_MODULECACHE_PATH": "/Users/m1/builds/hanlin-final05-ui-26027257-20261204/ModuleCache"
+  },
+  "scope": "Affected creation Swift syntax and Studio strings; actual complete XCTest-only UI target typecheck. No App compilation or UI execution"
+}

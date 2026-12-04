@@ -1,0 +1,32 @@
+{
+  "scope": "ORIGINAL_WIDGET_ACTION_EXECUTOR_REAL_SCRIPTWIDGET_JSC_NOT_WIDGETKIT_UI",
+  "phase": "baseline",
+  "started_at": "2026-12-04T02:40:01.821344+00:00",
+  "pid": 33815,
+  "source_qualification": {
+    "original_platform_files": 487,
+    "unchanged_from_0da": 486,
+    "changed": {
+      "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift": "15e8e558d319a9880b2b03719d812656f93d58b000f650014f96c64eea30d092"
+    },
+    "test_sha256": "0f0b4af85500ac134c9a5bb41fc3258b4b18be4977899a4c0c8d6d89b04d36c0"
+  },
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target",
+    "--cache-path",
+    "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target/cache",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/87d840fa0a4b34d4d03ee8c8/notification-original",
+    "--skip-update",
+    "--disable-automatic-resolution",
+    "--jobs",
+    "2",
+    "--filter",
+    "HanlinWidgetActionParametersTests"
+  ],
+  "returncode": 1,
+  "finished_at": "2026-12-04T02:40:07.411767+00:00"
+}

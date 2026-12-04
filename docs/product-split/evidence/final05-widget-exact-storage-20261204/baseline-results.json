@@ -1,0 +1,34 @@
+{
+  "scope": "ORIGINAL_SCRIPTWIDGET_JSON_STORAGE_REAL_JSC_NOT_WIDGETKIT_UI",
+  "phase": "baseline",
+  "started_at": "2026-12-04T02:54:46.129749+00:00",
+  "pid": 38465,
+  "source_qualification": {
+    "platform_files": 487,
+    "unchanged_from_0da": 485,
+    "changed": {
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift": "0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200",
+      "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift": "15e8e558d319a9880b2b03719d812656f93d58b000f650014f96c64eea30d092"
+    },
+    "test_sha256": "2f7a74f152821dbbe1334fa2274ee5d5e95fde1e5af8954e47661f5736278f50",
+    "previous_test_source_unchanged": true
+  },
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target",
+    "--cache-path",
+    "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target/cache",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/87d840fa0a4b34d4d03ee8c8/notification-original",
+    "--skip-update",
+    "--disable-automatic-resolution",
+    "--jobs",
+    "2",
+    "--filter",
+    "HanlinScriptWidgetExactStorageTests"
+  ],
+  "returncode": 1,
+  "finished_at": "2026-12-04T02:54:55.782202+00:00"
+}

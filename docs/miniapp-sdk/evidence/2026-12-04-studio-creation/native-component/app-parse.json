@@ -1,0 +1,32 @@
+{
+  "command": [
+    "/usr/bin/xcrun",
+    "swiftc",
+    "-frontend",
+    "-parse",
+    "/Users/m1/builds/hanlin-final05-creation-contract-20261204/app-source/MiniAppAuthoringDelivery.swift",
+    "/Users/m1/builds/hanlin-final05-creation-contract-20261204/app-source/MiniAppRepairCoordinator.swift",
+    "/Users/m1/builds/hanlin-final05-creation-contract-20261204/app-source/MiniAppAuthoringTool.swift",
+    "/Users/m1/builds/hanlin-final05-creation-contract-20261204/app-source/MiniAppAuthoringToolTests.swift"
+  ],
+  "exit": 0,
+  "gate": "syntax only; original app target typecheck/interaction NOT_RUN",
+  "inputs": [
+    {
+      "path": "MiniAppAuthoringDelivery.swift",
+      "sha256": "33ebc04142d573cb02123708fa2283a13477de00f1f6cd1c48da64822ecc4287"
+    },
+    {
+      "path": "MiniAppRepairCoordinator.swift",
+      "sha256": "aec90aef520ebe57813574cf33e4d979370f60e6268a3abd1adb043ce041efb4"
+    },
+    {
+      "path": "MiniAppAuthoringTool.swift",
+      "sha256": "28f716975fc1e6ab4ee11edc6b61077e3d7809f01c2163a1c4a4f1deaeb480ce"
+    },
+    {
+      "path": "MiniAppAuthoringToolTests.swift",
+      "sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9"
+    }
+  ]
+}

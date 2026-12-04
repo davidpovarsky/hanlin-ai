@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "18a5069ac8f58b369d7357d19223b8acb131a99d",
+  "testPath": "Packages/HanlinProductSplit/Tests/RegisteredIntegrationTests/MiniAppAuthoringTransferTests.swift",
+  "testSHA256": "0064bbad3980b648854f13450d70784c9383740ebd953dc59a3161367b5377c7",
+  "uniqueCases": [
+    "durableRequestRetainsOriginalBytesAndStructuredReport",
+    "wakeURLDoesNotAcceptAnotherPurposeOrEmbeddedParameters",
+    "installedReceiptSurvivesRestartAndCannotRegressToQueued",
+    "duplicateTransferNeverReplacesOriginalPackage",
+    "missingPayloadAndReservedNameNeverPublishReadyRequest",
+    "creationPersistsOriginalPromptAndEngineWithoutInventingAnArchive",
+    "originalVersionOneArchiveAndReceiptDecodeWithoutCreationFields",
+    "creationRejectsInvalidEngineEmptyPromptUnknownVersionAndDuplicateIdentity",
+    "createWakeURLIsCanonicalAndCannotBeClaimedAsRepairOrInstall",
+    "onlyAnAcknowledgedComposerRequestCanPublishItsInstallation",
+    "queuedAndReceivedInstallationNeverBecomeCreatedOrInstalled",
+    "reverseOrderCompletionKeepsEachCreationAttachedToItsOwnResult",
+    "anInstalledReceiptWithoutAnActualPackageIDCannotCompleteCreation",
+    "sameArchiveRetryReusesIdentityAndDifferentBytesCannotReplacePendingOrInstalled",
+    "failedAttemptCanBeRepairedWithoutReplacingOriginalBytesOrAcceptingLateOldResult",
+    "publishedArchiveRecoversAfterInterruptionBeforeParentLink",
+    "concurrentDuplicateInstallationsPublishOnlyOneLinkedArchive",
+    "concurrentAcknowledgmentAndLinkPreserveBothOriginalIdentities",
+    "failedSubmissionCanRetryTheSameRequestWithoutAllowingSubmittedWorkToReplay"
+  ],
+  "uniquePass": 19,
+  "uniqueFail": 0,
+  "repeatCases": [
+    "creationPersistsOriginalPromptAndEngineWithoutInventingAnArchive",
+    "originalVersionOneArchiveAndReceiptDecodeWithoutCreationFields",
+    "creationRejectsInvalidEngineEmptyPromptUnknownVersionAndDuplicateIdentity",
+    "createWakeURLIsCanonicalAndCannotBeClaimedAsRepairOrInstall",
+    "onlyAnAcknowledgedComposerRequestCanPublishItsInstallation",
+    "queuedAndReceivedInstallationNeverBecomeCreatedOrInstalled",
+    "reverseOrderCompletionKeepsEachCreationAttachedToItsOwnResult",
+    "anInstalledReceiptWithoutAnActualPackageIDCannotCompleteCreation",
+    "sameArchiveRetryReusesIdentityAndDifferentBytesCannotReplacePendingOrInstalled",
+    "failedAttemptCanBeRepairedWithoutReplacingOriginalBytesOrAcceptingLateOldResult",
+    "publishedArchiveRecoversAfterInterruptionBeforeParentLink",
+    "concurrentDuplicateInstallationsPublishOnlyOneLinkedArchive",
+    "concurrentAcknowledgmentAndLinkPreserveBothOriginalIdentities",
+    "failedSubmissionCanRetryTheSameRequestWithoutAllowingSubmittedWorkToReplay"
+  ],
+  "repeatPass": 14,
+  "repeatFail": 0,
+  "artifacts": [
+    {
+      "path": "SOURCE-COMMIT.json",
+      "sha256": "cc47d4a2f29860028252190bc91081812a6b5ed5dc7c35e412b32c055b508190",
+      "bytes": 1345
+    },
+    {
+      "path": "TEST-RECEIPT.json",
+      "sha256": "2f45c5b69d3050d8150492b8df7afbaa7da60fffa5196edc1f8c97edde668575",
+      "bytes": 1722
+    },
+    {
+      "path": "native-component/input.json",
+      "sha256": "10d182cd9d707371c0a7ab12714596091838b42409d5dd49b2782b0f98db34d0",
+      "bytes": 414
+    },
+    {
+      "path": "native-component/results.json",
+      "sha256": "2492c82571e2845e34e7504d470f1012329647ba2669bd2a1e8b6fcf003de0ed",
+      "bytes": 938
+    },
+    {
+      "path": "native-component/original.log",
+      "sha256": "987ca8df6a6ab0c3a26fcd52e853d6d914b8563d23475e4f3546e0d0a54ddf3e",
+      "bytes": 4424
+    },
+    {
+      "path": "native-component/creation.log",
+      "sha256": "46097d93e542cbf19f9d627d8aef6c94682b67483858c7f9f3a4fbfe6c4f1c7b",
+      "bytes": 2949
+    },
+    {
+      "path": "native-component/app-parse.json",
+      "sha256": "d6be56a84ebd7e5e7047b029c05d4028386f9b322a2367c9bd299995a8c6e889",
+      "bytes": 1197
+    },
+    {
+      "path": "native-component/app-parse.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "native-component/delivery-engine-parse.json",
+      "sha256": "1e92517e8e31198b4c8f377e42a237a8513dd6093d7a0439b5cfd7c7cd11c760",
+      "bytes": 437
+    },
+    {
+      "path": "native-component/toolchain.json",
+      "sha256": "a94d29af2897cd1c6cf58ad7adf82e14929673dd52bbc8fdd9fe8a8609474af9",
+      "bytes": 167
+    },
+    {
+      "path": "native-component/Package.swift",
+      "sha256": "d6efdbf8e852deacfdd4282ce97bc5a65ae758ab4eb46f5e74d6abd753d16379",
+      "bytes": 363
+    },
+    {
+      "path": "native-component/run.py",
+      "sha256": "74c6f8b50d119d8c65fdfbbeb1dd0bea1594846d794f829c140b636b1fb3067b",
+      "bytes": 1060
+    }
+  ],
+  "scope": "Original dependency-free Foundation transfer component only; original app-target tests and signed companion interaction NOT_RUN",
+  "at": "2026-12-04T03:06:48.201999+00:00"
+}

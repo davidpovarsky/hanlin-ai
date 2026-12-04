@@ -1,0 +1,39 @@
+{
+  "state": "finished",
+  "componentOnly": true,
+  "runs": [
+    {
+      "name": "original",
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/hanlin-final05-creation-contract-20261204",
+        "--jobs",
+        "1",
+        "--filter",
+        "MiniAppAuthoringTransferTests"
+      ],
+      "exit": 0,
+      "startedAt": "2026-12-04T02:46:03.100693+00:00",
+      "finishedAt": "2026-12-04T02:46:14.993503+00:00"
+    },
+    {
+      "name": "creation",
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/hanlin-final05-creation-contract-20261204",
+        "--skip-build",
+        "--filter",
+        "MiniAppCreationTransferTests"
+      ],
+      "exit": 0,
+      "startedAt": "2026-12-04T02:46:14.993987+00:00",
+      "finishedAt": "2026-12-04T02:46:15.857330+00:00"
+    }
+  ]
+}

@@ -6,36 +6,38 @@ import UIKit
 @MainActor
 enum MiniAppAuthoringDelivery {
     enum DeliveryError: LocalizedError {
-        case companionUnavailable, packageChanged
+        case companionUnavailable, packageChanged, creationNotInstalled
         var errorDescription: String? {
             switch self {
             case .companionUnavailable:
                 "Hanlin MiniApps could not be opened. The package is saved in the delivery queue."
             case .packageChanged:
                 "The package bytes no longer match the saved import request."
+            case .creationNotInstalled:
+                "The MiniApp has not finished installing."
             }
         }
     }
 
-    static func store() throws -> MiniAppAuthoringTransferStore {
+    nonisolated static func store() throws -> MiniAppAuthoringTransferStore {
         let container = FileManager.default.containerURL(
             forSecurityApplicationGroupIdentifier: "group.com.itorah.shared")
         return try .init(transportRoot: SplitAppStorageLayout.transportRoot(appGroupContainer: container))
     }
 
-    static func digest(_ url: URL) throws -> String {
+    nonisolated static func digest(_ url: URL) throws -> String {
         SHA256.hash(data: try Data(contentsOf: url, options: .mappedIfSafe))
             .map { String(format: "%02x", $0) }.joined()
     }
 
-    static func prepareRepair(archive: URL, originalFileName: String, diagnostics: Data) throws -> URL {
+    nonisolated static func prepareRepair(archive: URL, originalFileName: String, diagnostics: Data) throws -> URL {
         let transfer = MiniAppAuthoringTransfer(purpose: .repair,
             originalFileName: originalFileName, archiveSHA256: try digest(archive))
         try store().enqueue(transfer, archive: archive, diagnosticsJSON: diagnostics)
         return transfer.wakeURL
     }
 
-    static func verifiedArchive(_ id: UUID, purpose: MiniAppAuthoringTransfer.Purpose)
+    nonisolated static func verifiedArchive(_ id: UUID, purpose: MiniAppAuthoringTransfer.Purpose)
         throws -> (MiniAppAuthoringTransferStore, MiniAppAuthoringTransfer, URL) {
         let store = try store()
         let transfer = try store.request(id)
@@ -45,13 +47,54 @@ enum MiniAppAuthoringDelivery {
         return (store, transfer, archive)
     }
 
+
+    nonisolated static func prepareCreation(prompt: String, engine: String) throws -> MiniAppCreationRequest {
+        let request = MiniAppCreationRequest(prompt: prompt, engine: engine)
+        try store().enqueueCreation(request)
+        return request
+    }
+
+    /// The original generated archive is available for Studio editing only after
+    /// this creation's exact linked importer acknowledges a real installed ID.
+    nonisolated static func creationArchiveURL(for id: UUID) throws -> URL {
+        let store = try store()
+        _ = try store.creationRequest(id)
+        let receipt = try store.receipt(for: id)
+        guard receipt.status == .installed,
+              let installedID = receipt.installedPackageID,
+              !installedID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              let transferID = receipt.installationTransferID else { throw DeliveryError.creationNotInstalled }
+        let (_, transfer, archive) = try verifiedArchive(transferID, purpose: .install)
+        guard transfer.creationRequestID == id else { throw MiniAppAuthoringTransferStore.StoreError.invalidReceipt }
+        return archive
+    }
+
     /// The tool succeeds at queueing; only the receiver's durable receipt can
     /// report an installation. It uses exactly the regular import/install path.
-    static func importArchive(at url: URL) async throws -> String {
-        let transfer = MiniAppAuthoringTransfer(purpose: .install,
-            originalFileName: url.lastPathComponent, archiveSHA256: try digest(url))
+    static func importArchive(at url: URL, creationRequestID: UUID? = nil,
+                              conversationID: UUID? = nil) async throws -> String {
         let store = try store()
-        try store.enqueue(transfer, archive: url, diagnosticsJSON: Data("{}".utf8))
+        let archiveSHA256 = try digest(url)
+        let transfer: MiniAppAuthoringTransfer
+        if let creationRequestID {
+            _ = try store.creationRequest(creationRequestID)
+            let origin = try store.receipt(for: creationRequestID)
+            guard let conversationID, origin.conversationID == conversationID,
+                  origin.userMessageID != nil else { throw MiniAppAuthoringTransferStore.StoreError.invalidReceipt }
+            if let existing = try store.installation(for: creationRequestID, archiveSHA256: archiveSHA256) {
+                transfer = existing
+                _ = try verifiedArchive(existing.id, purpose: .install)
+            } else {
+                transfer = MiniAppAuthoringTransfer(purpose: .install,
+                    originalFileName: url.lastPathComponent, archiveSHA256: archiveSHA256,
+                    creationRequestID: creationRequestID)
+                try store.enqueue(transfer, archive: url, diagnosticsJSON: Data("{}".utf8))
+            }
+        } else {
+            transfer = MiniAppAuthoringTransfer(purpose: .install,
+                originalFileName: url.lastPathComponent, archiveSHA256: archiveSHA256)
+            try store.enqueue(transfer, archive: url, diagnosticsJSON: Data("{}".utf8))
+        }
         let opened = await withCheckedContinuation { continuation in
             UIApplication.shared.open(transfer.wakeURL, options: [:]) {
                 continuation.resume(returning: $0)
@@ -81,11 +124,12 @@ enum MiniAppAuthoringDelivery {
             "message": message,
             "receipt": try JSONSerialization.jsonObject(with: JSONEncoder().encode(receipt))
         ]
+        if let creationRequestID { payload["creation_request_id"] = creationRequestID.uuidString.lowercased() }
         if let installedID = receipt.installedPackageID { payload["installedPackageID"] = installedID }
         return String(decoding: try JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys]), as: UTF8.self)
     }
 
-    static func status(transferID: UUID) throws -> String {
+    nonisolated static func status(transferID: UUID) throws -> String {
         let receipt = try store().receipt(for: transferID)
         return String(decoding: try JSONEncoder().encode(receipt), as: UTF8.self)
     }
@@ -121,6 +165,14 @@ enum MiniAppAuthoringDelivery {
             else { message = "The import was replaced by another package before installation." }
             try store.record(.init(transferID: id, status: .failed, message: message))
             return
+        }
+        if let creationID = transfer.creationRequestID {
+            let creation = try store.creationRequest(creationID)
+            guard platform.authoringReport?.engine == creation.engine else {
+                try store.record(.init(transferID: id, status: .failed,
+                    message: "The generated package must retain source for the requested \(creation.engine) engine."))
+                return
+            }
         }
         guard platform.canInstallPreview else {
             let description = platform.importDiagnostics.map(\.message).joined(separator: "\n")

@@ -2,6 +2,8 @@ import Foundation
 import HanlinChatUI
 import HanlinLocalization
 import HanlinPlatformContracts
+import HanlinProductSplit
+import HanlinScriptCompiler
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
@@ -17,6 +19,10 @@ struct MiniAppsDeveloperStudio: View {
         NavigationStack {
             List {
                 Section(studioText("Projects")) {
+                    NavigationLink {
+                        MiniAppsStudioCreationView(onShowCatalog: { dismiss() })
+                    } label: { Label(studioText("Create with AI"), systemImage: "sparkles") }
+                    .accessibilityIdentifier("miniapps-studio-create-ai")
                     NavigationLink {
                         MiniAppsStudioLibrary(isCloud: false)
                     } label: { Label(studioText("On this device"), systemImage: "iphone") }
@@ -57,6 +63,408 @@ struct MiniAppsDeveloperStudio: View {
                         .accessibilityIdentifier("miniapps-studio-done")
                 }
             }
+        }
+    }
+}
+
+
+private struct MiniAppsStudioCreationView: View {
+    let onShowCatalog: () -> Void
+    @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
+    @SceneStorage("miniapps.studio.creation.prompt") private var draftPrompt = ""
+    @SceneStorage("miniapps.studio.creation.engine") private var draftEngine = "expo"
+    @SceneStorage("miniapps.studio.creation.selection") private var selectedRequestID = ""
+    @State private var request: MiniAppCreationRequest?
+    @State private var requests: [MiniAppCreationRequest] = []
+    @State private var receipts: [UUID: MiniAppAuthoringTransferReceipt] = [:]
+    @State private var receiptErrors: [UUID: String] = [:]
+    @State private var historyError: String?
+    @State private var hasLoadedHistory = false
+    @State private var error: String?
+    @State private var isOpening = false
+    @State private var sourceOperationID: UUID?
+    @State private var sourceURL: URL?
+
+    private var receipt: MiniAppAuthoringTransferReceipt? {
+        request.flatMap { receipts[$0.id] }
+    }
+    private var previousRequests: [MiniAppCreationRequest] { requests.filter { $0.id != request?.id } }
+    private var pollRequestID: UUID? { scenePhase == .active ? request?.id : nil }
+    private var isBusy: Bool { isOpening || sourceOperationID != nil }
+    private var isInstalled: Bool {
+        receipt?.status == .installed && receipt?.installedPackageID?.isEmpty == false
+    }
+
+    var body: some View {
+        Form {
+            requestFields
+            if let request { requestStatus(request) }
+            if let historyError {
+                Section {
+                    Label(studioText("Requests unavailable"), systemImage: "exclamationmark.triangle")
+                    Text(historyError).font(.caption).textSelection(.enabled)
+                    Button(studioText("Try again")) { reloadHistory() }
+                }
+            }
+            if !previousRequests.isEmpty { requestHistory }
+        }
+        .navigationTitle(studioText("Create with AI"))
+        .accessibilityIdentifier(hasLoadedHistory ? "miniapps-studio-creation" : "miniapps-studio-creation-loading")
+        .disabled(!hasLoadedHistory)
+        .overlay {
+            if !hasLoadedHistory { ProgressView(studioText("Loading requests…")) }
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .toolbar {
+            if request != nil {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(studioText("New request"), systemImage: "plus") {
+                        request = nil
+                        selectedRequestID = ""
+                        error = nil
+                    }
+                    .disabled(isBusy)
+                    .accessibilityIdentifier("miniapps-creation-new")
+                }
+            }
+        }
+        .task { reloadHistory() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { reloadHistory() }
+        }
+        .refreshable { reloadHistory() }
+        .task(id: pollRequestID) {
+            guard let id = pollRequestID else { return }
+            while !Task.isCancelled {
+                refreshReceipt(id)
+                if receipts[id]?.status == .installed { return }
+                do { try await Task.sleep(for: .seconds(2)) } catch { return }
+            }
+        }
+        .task(id: sourceOperationID) {
+            guard let operation = sourceOperationID else { return }
+            defer { if sourceOperationID == operation { sourceOperationID = nil } }
+            guard let request, let receipt = receipts[request.id] else { return }
+            do {
+                let url = try await MiniAppsStudioCreationSource.open(request: request, receipt: receipt)
+                try Task.checkCancellation()
+                // The real editor resolves its original descriptor and sourceRoot.
+                // Do not invent a project when an archive did not retain source.
+                _ = try MiniAppsStudioProject(project: url)
+                sourceURL = url
+            } catch is CancellationError {
+            } catch {
+                guard !Task.isCancelled else { return }
+                self.error = error.localizedDescription
+            }
+        }
+        .navigationDestination(item: $sourceURL) { url in
+            MiniAppsStudioProjectLoader(url: url)
+        }
+        .alert(studioText("Request unavailable"),
+               isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {
+            Button(studioText("OK")) { error = nil }
+        } message: { Text(error ?? "") }
+    }
+
+    private var requestFields: some View {
+        Section {
+            if let request {
+                LabeledContent(studioText("Engine"), value: engineTitle(request.engine))
+                Text(request.prompt).textSelection(.enabled)
+                    .accessibilityIdentifier("miniapps-creation-saved-prompt")
+            } else {
+                Picker(studioText("Engine"), selection: $draftEngine) {
+                    Text(verbatim: "Expo").tag("expo")
+                    Text(verbatim: "NativeScript").tag("nativescript")
+                    Text(verbatim: "ScriptWidget").tag("scriptwidget")
+                }
+                .accessibilityIdentifier("miniapps-creation-engine")
+                TextField(studioText("Describe the MiniApp you want"), text: $draftPrompt, axis: .vertical)
+                    .lineLimit(5...12)
+                    .accessibilityIdentifier("miniapps-creation-prompt")
+                Text(studioText("Hanlin AI will use your selected model and the original MiniApp tools."))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            if !isInstalled {
+                Button {
+                    continueInHanlin()
+                } label: {
+                    if isOpening { ProgressView() }
+                    else {
+                        Label(studioText(request == nil ? "Continue in Hanlin AI" : "Open request in Hanlin AI"),
+                              systemImage: "arrow.up.forward.app")
+                    }
+                }
+                .disabled(isBusy || (request == nil && (draftPrompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    || !["expo", "nativescript", "scriptwidget"].contains(draftEngine))))
+                .accessibilityIdentifier("miniapps-creation-continue")
+            }
+        } header: {
+            Text(studioText(request == nil ? "New MiniApp" : "Saved request"))
+        }
+    }
+
+    @ViewBuilder
+    private func requestStatus(_ request: MiniAppCreationRequest) -> some View {
+        Section(studioText("Progress")) {
+            LabeledContent(studioText("Request status"), value: statusText(receipts[request.id]))
+                .accessibilityIdentifier("miniapps-creation-status")
+            if let failure = receiptErrors[request.id] {
+                Text(studioText("The latest status could not be read."))
+                    .foregroundStyle(.secondary)
+                DisclosureGroup(studioText("Details")) {
+                    Text(failure).font(.caption).textSelection(.enabled)
+                }
+            } else if let receipt = receipts[request.id], let message = receipt.message, !message.isEmpty {
+                DisclosureGroup(studioText("Details")) {
+                    Text(message).font(.caption).textSelection(.enabled)
+                }
+            }
+            if isInstalled {
+                Button(studioText("Edit generated source"), systemImage: "curlybraces") {
+                    sourceOperationID = UUID()
+                }
+                .disabled(isBusy)
+                .accessibilityIdentifier("miniapps-creation-edit-source")
+                if sourceOperationID != nil { ProgressView(studioText("Opening source…")) }
+                Button(studioText("Open catalog"), systemImage: "square.grid.2x2", action: onShowCatalog)
+                    .accessibilityIdentifier("miniapps-creation-open-catalog")
+            }
+            NavigationLink {
+                MiniAppsStudioLibrary(isCloud: false)
+            } label: {
+                Label(studioText("My Projects"), systemImage: "folder")
+            }
+            DisclosureGroup(studioText("Request information")) {
+                LabeledContent(studioText("Created"), value: request.createdAt.formatted())
+                LabeledContent(studioText("Request ID"), value: request.id.uuidString.lowercased())
+                    .textSelection(.enabled)
+                    .accessibilityIdentifier("miniapps-creation-request-id")
+                if let packageID = receipt?.installedPackageID, !packageID.isEmpty {
+                    LabeledContent(studioText("Installed package"), value: packageID)
+                        .textSelection(.enabled)
+                }
+            }
+        }
+    }
+
+    private var requestHistory: some View {
+        Section(studioText("Previous requests")) {
+            ForEach(previousRequests) { previous in
+                Button {
+                    request = previous
+                    selectedRequestID = previous.id.uuidString.lowercased()
+                    refreshReceipt(previous.id)
+                } label: {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(previous.prompt).lineLimit(2)
+                        Text(engineTitle(previous.engine) + " · " + statusText(receipts[previous.id]))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .disabled(isBusy)
+                .accessibilityIdentifier("miniapps-creation-request-" + previous.id.uuidString.lowercased())
+            }
+        }
+    }
+
+    private func continueInHanlin() {
+        guard !isBusy else { return }
+        do {
+            let original: MiniAppCreationRequest
+            if let request {
+                original = request
+            } else {
+                original = try MiniAppAuthoringDelivery.prepareCreation(prompt: draftPrompt, engine: draftEngine)
+                request = original
+                selectedRequestID = original.id.uuidString.lowercased()
+                draftPrompt = ""
+                reloadHistory()
+            }
+            isOpening = true
+            openURL(original.wakeURL) { opened in
+                Task { @MainActor in
+                    isOpening = false
+                    refreshReceipt(original.id)
+                    if !opened && request?.id == original.id {
+                        error = studioText("Hanlin AI could not be opened. Your request is saved; try opening it again.")
+                    }
+                }
+            }
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    private func reloadHistory() {
+        defer { hasLoadedHistory = true }
+        do {
+            let store = try MiniAppAuthoringDelivery.store()
+            requests = try store.creationRequests().sorted { $0.createdAt > $1.createdAt }
+            if request == nil, !selectedRequestID.isEmpty {
+                request = requests.first { $0.id.uuidString.lowercased() == selectedRequestID }
+            }
+            for previous in requests { refreshReceipt(previous.id) }
+            historyError = nil
+        } catch {
+            historyError = error.localizedDescription
+        }
+    }
+
+    private func refreshReceipt(_ id: UUID) {
+        do {
+            receipts[id] = try MiniAppAuthoringDelivery.store().receipt(for: id)
+            receiptErrors[id] = nil
+        } catch {
+            receiptErrors[id] = error.localizedDescription
+        }
+    }
+
+    private func statusText(_ receipt: MiniAppAuthoringTransferReceipt?) -> String {
+        guard let receipt else { return studioText("Status unavailable") }
+        switch receipt.status {
+        case .queued: return studioText("Saved. Ready to open in Hanlin AI.")
+        case .received: return studioText("Received by Hanlin AI")
+        case .submitted: return studioText("Submitted to Hanlin AI")
+        case .installed:
+            return receipt.installedPackageID?.isEmpty == false
+                ? studioText("Installed") : studioText("Waiting for installation confirmation")
+        case .failed: return studioText("The request could not be completed")
+        }
+    }
+
+    private func engineTitle(_ engine: String) -> String {
+        switch engine {
+        case "expo": "Expo"
+        case "nativescript": "NativeScript"
+        case "scriptwidget": "ScriptWidget"
+        default: engine
+        }
+    }
+}
+
+private enum MiniAppsStudioCreationSource {
+    private struct Provenance: Codable, Sendable {
+        let schemaVersion: Int
+        let requestID: UUID
+        let installationTransferID: UUID
+        let installedPackageID: String
+        let archiveSHA256: String
+    }
+
+    private enum Failure: LocalizedError, Sendable {
+        case notInstalled, sourceMissing, sourceChanged, conflictingCopies, metadataConflict
+        nonisolated var errorDescription: String? {
+            switch self {
+            case .notInstalled:
+                studioText("The MiniApp must finish installing before its generated source can be opened.")
+            case .sourceMissing:
+                studioText("This package did not retain an editable source project. Ask Hanlin AI to rebuild it with the original source.")
+            case .sourceChanged:
+                studioText("The generated source no longer matches this request. Your existing projects have been kept.")
+            case .conflictingCopies:
+                studioText("More than one source project matches this request. Open your chosen copy from My Projects.")
+            case .metadataConflict:
+                studioText("The source destination is already in use. Open or rename that project in My Projects before trying again.")
+            }
+        }
+    }
+
+    nonisolated static func open(request: MiniAppCreationRequest,
+                                 receipt: MiniAppAuthoringTransferReceipt) async throws -> URL {
+        let worker = Task.detached(priority: .userInitiated) {
+            try materialize(request: request, receipt: receipt)
+        }
+        return try await withTaskCancellationHandler {
+            let url = try await worker.value
+            try Task.checkCancellation()
+            return url
+        } onCancel: { worker.cancel() }
+    }
+
+    nonisolated private static func materialize(request: MiniAppCreationRequest,
+                                                receipt: MiniAppAuthoringTransferReceipt) throws -> URL {
+        try Task.checkCancellation()
+        guard receipt.transferID == request.id, receipt.status == .installed,
+              let installedID = receipt.installedPackageID, !installedID.isEmpty,
+              let installationID = receipt.installationTransferID else { throw Failure.notInstalled }
+        let transfer = try MiniAppAuthoringDelivery.store().request(installationID)
+        guard transfer.id == installationID, transfer.purpose == .install,
+              transfer.creationRequestID == request.id else { throw Failure.sourceChanged }
+        let root = try RuntimeFileLayout.default.workspace(client: .tools, identifier: "miniapp-studio")
+        let workspace = try MiniAppsDeveloperWorkspace(root: root)
+        let metadataName = ".miniapps-creation.json"
+        func owns(_ value: Provenance) -> Bool {
+            value.schemaVersion == 1 && value.requestID == request.id
+                && value.installationTransferID == installationID
+                && value.installedPackageID == installedID
+                && value.archiveSHA256 == transfer.archiveSHA256
+        }
+        func existingCopy(_ relative: String) throws -> URL {
+            let value = try JSONDecoder().decode(Provenance.self,
+                from: workspace.read(relative + "/" + metadataName).original)
+            guard owns(value) else { throw Failure.sourceChanged }
+            return try workspace.url(for: relative)
+        }
+        var directories = [""]
+        var matches: [URL] = []
+        while let directory = directories.popLast() {
+            try Task.checkCancellation()
+            for entry in try workspace.entries(in: directory) where entry.isDirectory {
+                let folder = try workspace.url(for: entry.path)
+                let metadata = try workspace.url(for: entry.path + "/" + metadataName)
+                if FileManager.default.fileExists(atPath: metadata.path) {
+                    if let value = try? JSONDecoder().decode(Provenance.self,
+                        from: workspace.read(entry.path + "/" + metadataName).original),
+                       value.requestID == request.id {
+                        guard owns(value) else { throw Failure.sourceChanged }
+                        matches.append(folder)
+                    }
+                }
+                if !FileManager.default.fileExists(atPath: folder.appending(path: "hanlin.authoring.json").path)
+                    && !["node_modules", ".git", ".hanlin-build", ".hanlin-authoring"].contains(entry.name) {
+                    directories.append(entry.path)
+                }
+            }
+        }
+        guard matches.count <= 1 else { throw Failure.conflictingCopies }
+        if let existing = matches.first { return existing }
+
+        let destination = "Created-" + request.id.uuidString.lowercased()
+        if FileManager.default.fileExists(atPath: try workspace.url(for: destination).path) {
+            return try existingCopy(destination)
+        }
+        let archive = try MiniAppAuthoringDelivery.creationArchiveURL(for: request.id)
+        let staging = try workspace.url(for: ".creation-staging-" + UUID().uuidString.lowercased())
+        try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: false)
+        defer { try? FileManager.default.removeItem(at: staging) }
+        let center = HanlinPackageCenter()
+        let package = try center.stageAndInspect(sourceURL: archive, stagingParent: staging)
+        defer { try? center.discard(package) }
+        guard package.source.contentSHA256 == transfer.archiveSHA256 else { throw Failure.sourceChanged }
+        let descriptor = package.packageRoot.appending(path: "hanlin.authoring.json")
+        guard FileManager.default.fileExists(atPath: descriptor.path),
+              try descriptor.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else {
+            throw Failure.sourceMissing
+        }
+        let metadata = package.packageRoot.appending(path: metadataName)
+        guard !FileManager.default.fileExists(atPath: metadata.path) else { throw Failure.metadataConflict }
+        let provenance = Provenance(schemaVersion: 1, requestID: request.id,
+            installationTransferID: installationID, installedPackageID: installedID,
+            archiveSHA256: package.source.contentSHA256)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        try encoder.encode(provenance).write(to: metadata, options: .atomic)
+        try Task.checkCancellation()
+        do {
+            let copied = try workspace.copyProject(from: package.packageRoot, named: destination)
+            return try workspace.url(for: copied)
+        } catch MiniAppsDeveloperWorkspace.Failure.alreadyExists {
+            // Another window may have published the same original project after
+            // our scan. Reuse only its matching provenance; never overwrite it.
+            return try existingCopy(destination)
         }
     }
 }
