@@ -165,6 +165,11 @@ struct AppleNativeTool: NativeTool {
         case .cloud: return entries.map(HanlinSystemServicesBroker.cloudHostDescriptor)
         case .screenCapture: return entries.map(HanlinSystemServicesBroker.screenCaptureHostDescriptor)
         case .speechSynthesis: return entries.map(HanlinAppleCapabilityCatalog.speechSynthesisHostDescriptor)
+        case .visionKit:
+            let rooms = HanlinAppleCapabilityCatalog.search(.init(family: "roomplan")).filter {
+                $0.operationID == "roomplan.capabilities" || HanlinSystemServicesBroker.roomPlanHostIsInstalled
+            }
+            return entries + rooms
         case .bluetooth:
             let bluetooth = entries.filter {
                 $0.operationID == "bluetooth.capabilities" || HanlinSystemServicesBroker.bluetoothHostIsInstalled
@@ -240,7 +245,7 @@ struct AppleNativeTool: NativeTool {
         case .bluetooth:
             Self.bluetoothToolDescription + " " + Self.accessorySetupToolDescription
         case .visionKit:
-            Self.visionKitToolDescription
+            Self.visionKitToolDescription + " " + Self.roomPlanToolDescription
         case .tabular:
             "Read authorized CSV or typed tables with original Apple TabularData. Inspect, select, filter, sort, join, group, summarize, handle missing values and export CSV. Each input or right object contains a typed table, csvBase64, or optional csvOptions with a resource in inputAttachments. Handles bind only external sides in left-then-right order. Use no filesystem paths. Scalar strings preserve exact Int64 and distinguish missing values from empty strings; numeric summaries report native precision. Row limits bound previews, not full admitted CSV exports. Original inputs remain unchanged."
         case .motion:
@@ -352,6 +357,7 @@ struct AppleNativeTool: NativeTool {
         var isMediaAudioConversion = false
         var isMediaVideoCodec = false
         var isAccessorySetup = false
+        var isRoomPlan = false
         var systemOperationID: String?
         var visionSourceFile: NativeUIFileReference?
         var translationRequest: HanlinTranslationRequest?
@@ -378,8 +384,12 @@ struct AppleNativeTool: NativeTool {
             if kind == .dataDetection, argumentsJSON.utf8.count > HanlinDataDetectionRequest.maximumRequestBytes + 4_096 {
                 throw HanlinHostServiceError.invalidRequest("The data detection request exceeds its original Host wire limit.")
             }
-            if kind == .visionKit, argumentsJSON.utf8.count > HanlinAppleVisionKitBudget.standard.maximumRequestBytes + 4_096 {
-                throw HanlinHostServiceError.invalidRequest("The scanner request exceeds its original Host wire limit.")
+            if kind == .visionKit {
+                let maximum = max(HanlinAppleVisionKitBudget.standard.maximumRequestBytes,
+                    HanlinAppleRoomPlanBudget.standard.maximumWireBytes) + 4_096
+                guard argumentsJSON.utf8.count <= maximum else {
+                    throw HanlinHostServiceError.invalidRequest("The scanner request exceeds its combined native wire limit.")
+                }
             }
             if kind == .imageEditing {
                 // The fixed tool family is known before its envelope is parsed.
@@ -442,13 +452,26 @@ struct AppleNativeTool: NativeTool {
                       case var .object(parameters) = arguments["parameters"] ?? .object([:]) else {
                     throw HanlinHostServiceError.invalidRequest("Select a supported operationID and provide a parameters object.")
                 }
+                isRoomPlan = kind == .visionKit && operationID.hasPrefix("roomplan.")
+                if kind == .visionKit && !isRoomPlan,
+                   argumentsJSON.utf8.count > HanlinAppleVisionKitBudget.standard.maximumRequestBytes + 4_096 {
+                    throw HanlinHostServiceError.invalidRequest("The scanner request exceeds its original Host wire limit.")
+                }
                 isVisionTracking = kind == .vision && operationID == "vision.track_object"
                 try applyComposer(context.composerConfiguration, operationID: operationID, parameters: &parameters)
                 if kind == .visionKit {
-                    let request = try Self.visionKitRequest(operationID: operationID, parameters: parameters)
-                    if request.operation != .capabilities {
-                        try Task.checkCancellation()
-                        return try Self.visionKitSessionRequired(request)
+                    if isRoomPlan {
+                        let request = try Self.roomPlanRequest(operationID: operationID, parameters: parameters)
+                        if request.operation == .captureRoom {
+                            try Task.checkCancellation()
+                            return try Self.roomPlanSessionRequired(request)
+                        }
+                    } else {
+                        let request = try Self.visionKitRequest(operationID: operationID, parameters: parameters)
+                        if request.operation != .capabilities {
+                            try Task.checkCancellation()
+                            return try Self.visionKitSessionRequired(request)
+                        }
                     }
                 }
                 if kind == .bluetooth {
@@ -739,6 +762,8 @@ struct AppleNativeTool: NativeTool {
                 blocks = try Self.hapticsResultBlocks(operationID: systemOperationID, json: response)
             } else if kind == .bluetooth && isAccessorySetup {
                 blocks = try Self.accessorySetupResultBlocks(json: response)
+            } else if kind == .visionKit && isRoomPlan {
+                blocks = try Self.roomPlanResultBlocks(json: response)
             } else {
                 blocks = try await resultBlocks(json: response, context: context, visionTracking: isVisionTracking,
                     visionRequest: visionRequest, visionSourceFile: visionSourceFile,
@@ -1076,7 +1101,7 @@ struct AppleNativeTool: NativeTool {
         case .screenCapture: Self.screenCaptureComposer
         case .tabular: Self.tabularComposer
         case .messageCompose: Self.messageComposeComposer
-        case .visionKit: Self.visionKitComposer
+        case .visionKit: Self.visionKitAndRoomPlanComposer
         case .speechSynthesis: Self.speechSynthesisComposer
         case .dataDetection: Self.dataDetectionComposer
         case .system, .cloud, .nfc, .bluetooth, .catalog: nil
@@ -1091,7 +1116,7 @@ struct AppleNativeTool: NativeTool {
         }
         guard case let .object(configuration) = value else { return }
         if kind == .visionKit {
-            try Self.applyVisionKitComposer(configuration: configuration, operationID: operationID, parameters: &parameters)
+            try Self.applyVisionKitAndRoomPlanComposer(configuration: configuration, operationID: operationID, parameters: &parameters)
         }
         if kind == .messageCompose {
             try Self.applyMessageComposeComposer(configuration: configuration, operationID: operationID, parameters: &parameters)

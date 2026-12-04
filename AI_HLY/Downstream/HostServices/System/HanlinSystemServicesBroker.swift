@@ -323,13 +323,19 @@ extension HanlinSystemServicesBroker {
             } else {
                 accessorySetupFacts = nil
             }
+            let roomPlanFacts: HanlinAppleRoomPlanCapabilities?
+            if snapshot.contains(where: { $0.family == "roomplan" }) {
+                roomPlanFacts = await HanlinAppleVisionService().roomPlanCapabilities()
+            } else {
+                roomPlanFacts = nil
+            }
             let entries = snapshot.filter {
                 context.appleOperationIDs?.contains($0.operationID) ?? true
             }.map { descriptor in
                 var entry = descriptor
                 let bound = Self.mediaOperation(entry.operationID) != nil ||
                     HanlinAppleMediaAudioConversionHostRequest.operation(for: entry.operationID) != nil ||
-                    HanlinAppleMediaVideoCodecHostRequest.operation(for: entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "nfc", "bluetooth", "accessory_setup", "speechSynthesis", "dataDetection", "visionkit"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
+                    HanlinAppleMediaVideoCodecHostRequest.operation(for: entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "nfc", "bluetooth", "accessory_setup", "speechSynthesis", "dataDetection", "visionkit", "roomplan"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") || entry.operationID.hasPrefix("health.") ||
@@ -343,14 +349,18 @@ extension HanlinSystemServicesBroker {
                         (entry.family != "bluetooth" || entry.operationID == "bluetooth.capabilities" || Self.bluetoothHostIsInstalled) &&
                         (entry.family != "accessory_setup" || entry.operationID == "accessory_setup.capabilities" ||
                          (Self.accessorySetupHostIsInstalled && accessorySetupFacts?.platformSupported == true)) &&
+                        (entry.family != "roomplan" || entry.operationID == "roomplan.capabilities" ||
+                         (Self.roomPlanHostIsInstalled && roomPlanFacts?.platformSupported == true &&
+                          roomPlanFacts?.hardwareSupported == true && roomPlanFacts?.cameraUsageDescriptionPresent == true)) &&
                         (entry.family != "visionkit" || Self.visionKitHostIsInstalled) && (["system.information", "system.network_information", "system.haptics_capabilities", "system.play_haptic_pattern"].contains(entry.operationID)
                         || context.effectiveCapabilities.contains(where: {
                             HanlinHostCapabilityAuthority.canonicalCapabilityID($0) == HanlinHostCapabilityAuthority.canonicalCapabilityID(
-                                entry.family == "accessory_setup" ? "bluetooth" : entry.family)
+                                entry.family == "accessory_setup" ? "bluetooth" : entry.family == "roomplan" ? "camera" : entry.family)
                         })
                         || context.effectiveCapabilities.contains("all"))
                     let nativeUIContinuation = (entry.family == "message_compose" && entry.operationID != "message_compose.capabilities") ||
                         (entry.family == "visionkit" && entry.operationID != "visionkit.capabilities") ||
+                        (entry.family == "roomplan" && entry.operationID != "roomplan.capabilities") ||
                         (entry.family == "nfc" && entry.operationID != "nfc.capabilities") ||
                         (entry.family == "bluetooth" && entry.operationID != "bluetooth.capabilities") ||
                         (entry.family == "accessory_setup" && entry.operationID != "accessory_setup.capabilities")
@@ -365,7 +375,7 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "message_compose" { entry.toolIDs = ["apple_message_compose"] }
                     if entry.family == "nfc" { entry.toolIDs = ["apple_nfc"] }
                     if entry.family == "bluetooth" || entry.family == "accessory_setup" { entry.toolIDs = ["apple_bluetooth"] }
-                    if entry.family == "visionkit" { entry.toolIDs = ["apple_visionkit"] }
+                    if entry.family == "visionkit" || entry.family == "roomplan" { entry.toolIDs = ["apple_visionkit"] }
                     if entry.family == "maps" { entry.toolIDs = ["apple_maps"] }
                     if entry.family == "location" { entry.toolIDs = ["apple_location"] }
                     if entry.family == "weather" { entry.toolIDs = ["apple_weather"] }
@@ -518,6 +528,20 @@ extension HanlinSystemServicesBroker {
             let result = try await HanlinAppleSystemService.networkInformation(request)
             try Task.checkCancellation()
             try requireAppleOperation(operationID, context: context)
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
+        }
+        if inputFamily == "roomplan" {
+            try requireCapability("camera", in: context)
+            let request = try Self.roomPlanRequest(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            guard request.operation == .capabilities else {
+                throw HanlinHostServiceError.invalidCallerContext(
+                    "Room capture requires the original visible NativeApp continuation.")
+            }
+            let result = try await roomPlanCapabilities(context: context)
+            try Task.checkCancellation()
+            try requireAppleOperation(operationID, context: context)
+            try requireCapability("camera", in: context)
             return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
         }
         if inputFamily == "visionkit" {

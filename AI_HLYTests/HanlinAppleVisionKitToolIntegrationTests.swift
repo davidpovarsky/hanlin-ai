@@ -93,7 +93,8 @@ struct HanlinAppleVisionKitToolIntegrationTests {
         #expect(Set(properties.keys) == ["operationID", "parameters"])
         let operation = try #require(properties["operationID"] as? [String: Any])
         let ids = try #require(operation["enum"] as? [String])
-        #expect(Set(ids) == Set(HanlinAppleVisionKitOperation.allCases.map { "visionkit." + $0.rawValue }))
+        #expect(Set(ids) == Set(HanlinAppleVisionKitOperation.allCases.map { "visionkit." + $0.rawValue } +
+            HanlinAppleRoomPlanOperation.allCases.map(\.operationID)))
         let parameters = try #require(properties["parameters"] as? [String: Any])
         let native = try #require(parameters["properties"] as? [String: Any])
         #expect(native["output"] != nil && native["qualityLevel"] != nil && native["textContentType"] != nil)
