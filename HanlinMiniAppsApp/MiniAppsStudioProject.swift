@@ -48,7 +48,7 @@ final class MiniAppsStudioProject {
     private(set) var conflict = false
     var selectedCompletion: String?
     var showsSuggestions = true
-    var isDirty: Bool { document.map { text != $0.text } ?? false }
+    var isDirty: Bool { document.map { !text.utf8.elementsEqual($0.text.utf8) } ?? false }
     var selectedPath: String? { document?.path }
 
     init(project: URL) throws {
@@ -214,6 +214,49 @@ final class MiniAppsStudioProject {
         selection = NSRange(location: range.location + completion.insertText.utf16.count, length: 0)
         edited()
         showsSuggestions = false
+    }
+
+
+    var visualInspection: MiniAppsEditorInspection? {
+        guard let inspection, let path = selectedPath, inspection.version == version,
+              inspection.file.utf8.elementsEqual(path.utf8) else { return nil }
+        return inspection
+    }
+
+    func applyVisual(property: MiniAppsEditorInspection.VisualProperty,
+                     value: RuntimeJSONValue, inspection snapshot: MiniAppsEditorInspection,
+                     source original: String) async throws {
+        guard !isBusy else { throw MiniAppsEditorInspection.VisualEditFailure.unsupported }
+        guard let path = selectedPath, snapshot.file.utf8.elementsEqual(path.utf8), snapshot.version == version,
+              text.utf8.elementsEqual(original.utf8) else {
+            throw MiniAppsEditorInspection.VisualEditFailure.staleSource
+        }
+        let request = try snapshot.visualEditRequest(property: property, value: value,
+                                                     source: original, engine: engine)
+        let revision = version
+        isBusy = true
+        defer { isBusy = false }
+        // The same original language service rechecks the AST, declaration,
+        // SDK identity and user value. It proposes an unsaved single-span edit.
+        let result = try await AppRuntimeCore.shared.node.inspectMiniAppSource(
+            project: authoringRoot, engine: engine, file: path, source: original,
+            position: property.start, version: revision, visualEdit: request)
+        let response = try JSONDecoder().decode(MiniAppsEditorInspection.self,
+                                                from: JSONEncoder().encode(result))
+        try Task.checkCancellation()
+        guard version == revision, let currentPath = selectedPath,
+              currentPath.utf8.elementsEqual(path.utf8), text.utf8.elementsEqual(original.utf8) else {
+            throw MiniAppsEditorInspection.VisualEditFailure.staleSource
+        }
+        let proposal = try snapshot.validatedVisualProposal(response, property: property,
+                                                            source: original, engine: engine)
+        text = proposal.source
+        selection = NSRange(location: proposal.caret, length: 0)
+        edited()
+        showsSuggestions = false
+        // Preserve the original compare-before-save and recovery draft path.
+        // A change on disk remains a recoverable conflict, never an overwrite.
+        try save()
     }
 
     func validate() async {
