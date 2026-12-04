@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "8b67cffb03997f970595c2f51b5612d32f256fbd",
+  "generatedSuccessor": "0bf4fcb84d0c31bcaf83c30f4acd593fe1e50bba",
+  "result": "SCOPED_SOURCE_CLEAR",
+  "scope": "Four original production paths; same bytes at both immutable commits. No mutation, compiler dispatch or test rerun.",
+  "sources": [
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "sha256": "d0197bde1d077ae3f4506fcacb9e9e92536451b4d70ba7f94674000edc8dfb73",
+      "bytes": 22072
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "sha256": "9dc4445df16428faa2e8316077481bc353960edceeb20686a571d87ae9d658eb",
+      "bytes": 27800
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostServicesBroker.swift",
+      "sha256": "df63b2ff8da8816ac525ce062bd99ad7f3bed214ec134f00a19b645ddfa08638",
+      "bytes": 9648
+    },
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "sha256": "f64b50721b12af6c527c0015a52ba9387ad07e62da6da40de0f9181c326c439f",
+      "bytes": 14834
+    }
+  ],
+  "findings": [],
+  "observations": [
+    "Expo original four files cases centralize unchanged decode/area/base64/null/acknowledgment semantics into original broker.invokeHost. write/delete acknowledgment follows awaited original effect; native errors propagate.",
+    "NS files.* uses existing native task registry and host-captured context/session. Payload fields cannot select storage owner; unknown files operation rejects in broker. Original invalidation closes admission, cancels retained tasks and suppresses late callback.",
+    "Existing path validation and physical scope resolver remain authoritative; typed areas are data/documents/state/cache and defaultdata. Missing read null differs from existing empty-file base64 emptystring. Invalid base64 fails native decoding.",
+    "Bound facade captures bridge at creation; malformed/null/missing receipt shapes, invalid ok flag and non-string listing reject. Typed API adds no codec dependency.",
+    "Cooperative Task cancellation checks precede path resolution and actual read/write/delete; no rollback after synchronous committed effect is claimed. Path resolver may prepare directories under existing behavior.",
+    "Original context unions all and canonical ordinary capability policy1220016619489134 is unchanged. No absent-manifest extra grants or approval flows added.",
+    "Original build-host-services generator adds exact source/packaged file fixtures, original negative2345 checks and original packaged facade tests. Root independently owns complete generated/raw/closure digest review."
+  ],
+  "contextReviewed": [
+    {
+      "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift",
+      "sha256": "1f75d9d7d74a607618f2fed648c987a31cdf90870d7e563359d461c787362efc"
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Data/HanlinFileService.swift",
+      "sha256": "2eae61ea41688f033ec5b3e84602facdca1c7470f6bdd8b188cdbcab3f58781a",
+      "scope": "Existing validatePath/physicalURL path and storage scope routing; not independent streamed-publication review."
+    },
+    {
+      "path": "Scripts/NativeScript/build-host-services.mjs",
+      "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08"
+    }
+  ],
+  "boundaries": [
+    "Files use original package/app storage context; not equivalent to separate legacy dataRootDirectory per-window directory routing and no new per-window file isolation claim.",
+    "No actual hosted NS/Expo native file I/O/session tests executed by this review. Existing Platform graph does not validate whole AI_HLY broker/adapter dependencies.",
+    "Facade reported5cases and generated9cases overlap; not14 new tests. Root reads and qualifies their raw proof; this review does not assert rerun.",
+    "Original native producer/frozen SDK source and schemas unchanged by reviewer."
+  ]
+}
