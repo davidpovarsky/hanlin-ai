@@ -564,6 +564,10 @@ extension HanlinSystemServicesBroker {
             // Typed dispatch knows the family before generic parameter parsing.
             try HanlinApplePDFInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
         }
+        if inputFamily == "contacts" {
+            // Apply the original trusted Contacts policy before generic JSON parsing.
+            try HanlinAppleContactsInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
         if inputFamily == "natural_language" {
             // The registered operation identifies the original policy before Data.
             try HanlinAppleNaturalLanguageInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)

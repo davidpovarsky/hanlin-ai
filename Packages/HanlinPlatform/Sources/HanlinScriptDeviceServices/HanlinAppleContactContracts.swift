@@ -237,12 +237,15 @@ public struct HanlinContactFields: Codable, Sendable {
     ]
 
     public func validate() throws {
+        try validate(inputBudget: .standard)
+    }
+
+    public func validate(inputBudget: HanlinAppleContactsInputBudget) throws {
+        try inputBudget.validateFields(self)
         try birthday?.validate()
         try nonGregorianBirthday?.validate()
         for date in dates ?? [] { try date.value.validate() }
-        if let imageBase64, Data(base64Encoded: imageBase64) == nil {
-            throw HanlinAppleDeviceServiceError.invalidRequest("contact_image_base64")
-        }
+        if let imageBase64 { _ = try inputBudget.imageData(imageBase64) }
         if let clearFields, !Set(clearFields).isSubset(of: Self.writableNames.subtracting(["clearFields", "contactType"])) {
             throw HanlinAppleDeviceServiceError.invalidRequest("contact_clear_fields")
         }
@@ -327,6 +330,11 @@ public struct HanlinContactOperationRequest: Codable, Sendable {
     }
 
     public static func decode(_ json: String) throws -> Self {
+        try decode(json, inputBudget: .standard)
+    }
+
+    public static func decode(_ json: String, inputBudget: HanlinAppleContactsInputBudget) throws -> Self {
+        try inputBudget.validateWireByteCount(json.utf8.count)
         let data = Data(json.utf8)
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               !object.values.contains(where: { $0 is NSNull }),
@@ -389,11 +397,18 @@ public struct HanlinContactOperationRequest: Codable, Sendable {
         guard Set(object.keys).isSubset(of: request.operation.requestKeys) else {
             throw HanlinAppleDeviceServiceError.invalidRequest("contact_fields_not_applicable_to_operation")
         }
-        try request.validate()
+        try request.validate(inputBudget: inputBudget)
         return request
     }
 
     public func validate() throws {
+        try validate(inputBudget: .standard)
+    }
+
+    public func validate(inputBudget: HanlinAppleContactsInputBudget) throws {
+        // Preserve the original direct typed path. No JSON is constructed merely
+        // to measure a wire representation that this entry point does not use.
+        try inputBudget.validateInput(self)
         let supplied: [String: Bool] = [
             "identifier": identifier != nil,
             "identifiers": identifiers != nil,
@@ -440,16 +455,18 @@ public struct HanlinContactOperationRequest: Codable, Sendable {
         if operation == .exportVCard, identifiers?.isEmpty ?? true {
             throw HanlinAppleDeviceServiceError.invalidRequest("contact_identifiers_required")
         }
-        if operation == .importVCard,
-           !nonempty(vCardBase64) || Data(base64Encoded: vCardBase64 ?? "") == nil {
-            throw HanlinAppleDeviceServiceError.invalidRequest("contact_vcard_required")
+        if operation == .importVCard {
+            guard nonempty(vCardBase64) else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("contact_vcard_required")
+            }
+            _ = try inputBudget.vCardData(vCardBase64 ?? "")
         }
         guard limit.map({ $0 > 0 }) ?? true, offset.map({ $0 >= 0 }) ?? true,
               birthdayMonth.map({ (1...12).contains($0) }) ?? true,
               birthdayDay.map({ (1...31).contains($0) }) ?? true else {
             throw HanlinAppleDeviceServiceError.invalidRequest("contact_filter_or_pagination")
         }
-        try item?.validate()
+        try item?.validate(inputBudget: inputBudget)
     }
 }
 

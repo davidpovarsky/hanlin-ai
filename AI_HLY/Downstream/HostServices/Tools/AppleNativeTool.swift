@@ -368,6 +368,10 @@ struct AppleNativeTool: NativeTool {
                 // before the Tool allocates Data or parses caller JSON.
                 try HanlinApplePDFInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
             }
+            if kind == .contacts {
+                // Bound the known Contacts envelope before allocating its JSON data.
+                try HanlinAppleContactsInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
+            }
             if kind == .naturalLanguage {
                 // Bound the known family before allocating or parsing its envelope.
                 try HanlinAppleNaturalLanguageInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
