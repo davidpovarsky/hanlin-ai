@@ -73,11 +73,13 @@ struct HanlinA2UIMapContent {
             }
             if properties["selectedId"] != nil {
                 guard let binding = node.dataBinding(for: "selectedId") as DataBinding<JSONValue>?,
-                      case let .path(path) = binding.identity,
-                      let value = binding.value else { return nil }
-                switch value {
-                case let .string(id): selectedId = id
-                case .null: selectedId = nil
+                      case let .path(path) = binding.identity else { return nil }
+                // The original SDK clears a bound value by removing its slot.
+                // Only this optional selection treats that absence as cleared;
+                // coordinates and route values retain their strict typed reads.
+                switch binding.value {
+                case let .string(id)?: selectedId = id
+                case .null?, nil: selectedId = nil
                 default: return nil
                 }
                 selectionPath = path
@@ -106,7 +108,7 @@ struct HanlinA2UIMapContent {
                       let binding = node.dataBinding(for: "selectedId") as DataBinding<JSONValue>?
                 else { return }
                 let value = selected.map { JSONValue.string($0) } ?? .null
-                guard binding.value != value else { return }
+                guard (binding.value ?? .null) != value else { return }
                 binding.set(value)
             })
     }
