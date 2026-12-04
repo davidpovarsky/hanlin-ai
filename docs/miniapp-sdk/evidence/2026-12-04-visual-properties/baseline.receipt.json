@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+    "--jitless",
+    "--test",
+    "--test-reporter=tap",
+    "--test-name-pattern=visual Expo literals|visual NativeScript assignment",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs"
+  ],
+  "exit": 1,
+  "seconds": 22.72932393598603,
+  "startedAt": "2026-12-04T03:31:12.326491+00:00",
+  "finishedAt": "2026-12-04T03:31:35.055869+00:00",
+  "sourceSHA256": {
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs": "6a3273b004edfa7d5969e6b4c7b6fd9bc4084474e81b1c00da4178909cf357de",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs": "6a31140087b8779488c2d4c60c45b6a7378fbb0a7426394282a15f58fc21b6d6"
+  },
+  "node": "24.5.0",
+  "compiler": "6.0.3",
+  "jitless": true,
+  "gate": "original language-service fixture; not native SDK/application acceptance"
+}
