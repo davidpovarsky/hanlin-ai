@@ -132,9 +132,11 @@ public struct PresentationAction: Codable, Hashable, Sendable {
     public let partID: String
     public let name: String
     public let parameters: [String: PresentationValue]
+    public let toolInvocation: PresentationToolInvocationContext?
     public init(identity: PresentationMessageIdentity, partID: String, name: String,
-                parameters: [String: PresentationValue]) {
+                parameters: [String: PresentationValue], toolInvocation: PresentationToolInvocationContext? = nil) {
         self.identity = identity; self.partID = partID; self.name = name; self.parameters = parameters
+        self.toolInvocation = toolInvocation
     }
 }
 

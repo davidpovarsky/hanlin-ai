@@ -400,6 +400,13 @@ def generate(selected_products=None, *, profile=DEFAULT_PROFILE):
         targets=[value for value in targets
                  if re.search(r'name: "([^"]+)"',value)[1] in chosen_targets]
         remote=set().union(*(target_remote.get(name,set()) for name in chosen_targets))
+        # The approved EsuissUI revision depends on Phosphor from 2.1.0.
+        # Preserve its canonical exact constraint without linking a second product.
+        if "uim-swift" in remote:
+            expected = ("https://github.com/phosphor-icons/swift", 'exact: "2.1.0"')
+            if deps.get("swift") != expected:
+                raise ValueError("EsuissUI requires the canonical Phosphor 2.1.0 constraint")
+            remote.add("swift")
         deps={name:value for name,value in deps.items() if name.lower() in remote}
         filesystem={name:value for name,value in filesystem.items() if name in remote}
     retained, local_edges = retained_package_manifests(filesystem, chosen_targets)

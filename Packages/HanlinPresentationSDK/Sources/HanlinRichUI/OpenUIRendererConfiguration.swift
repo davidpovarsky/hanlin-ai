@@ -66,11 +66,17 @@ public struct OpenUINativeElement: Sendable {
 }
 
 @MainActor public struct OpenUINativeActions {
+    private let read: (PresentationValue?) -> PresentationValue?
     private let write: (PresentationValue) -> Void
     private let trigger: () -> Void
-    init(write: @escaping (PresentationValue) -> Void, trigger: @escaping () -> Void) {
-        self.write = write; self.trigger = trigger
+    init(read: @escaping (PresentationValue?) -> PresentationValue? = { $0 },
+         write: @escaping (PresentationValue) -> Void, trigger: @escaping () -> Void) {
+        self.read = read; self.write = write; self.trigger = trigger
     }
+    /// Reads the original owner's synchronous pending value. Existing callers
+    /// without a reader retain their supplied snapshot fallback; this action
+    /// facade does not keep a second field-value store.
+    public func value(fallback: PresentationValue? = nil) -> PresentationValue? { read(fallback) }
     public func setValue(_ value: PresentationValue) { write(value) }
     public func performAction() { trigger() }
 }

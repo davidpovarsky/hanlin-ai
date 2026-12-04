@@ -66,12 +66,36 @@ enum OpenUIComponentMetadataSource {
         let packages: [String: String]
     }
 
-    private static let reviewedHashes = [
-        "catalog-manifest.json": "96e45bc8bbcef66e46acaf96afc516545001cca4250d5f3d2c06b1ea5ab92b5d",
-        "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
-        "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
-        "bridge.js": "0648b7da23b307d60a6c8e7d4836af0ca732dd9c37264bc9f7939eafe33ea59f"
+    // Each entry is one authenticated original build, never independent file
+    // allowlists. The successor adds invocation provenance while retaining the
+    // same component schemas/prompts. Older bundled consumers remain valid.
+    private static let reviewedResourceTuples: [[String: String]] = [
+        [
+            "catalog-manifest.json": "96e45bc8bbcef66e46acaf96afc516545001cca4250d5f3d2c06b1ea5ab92b5d",
+            "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+            "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+            "bridge.js": "0648b7da23b307d60a6c8e7d4836af0ca732dd9c37264bc9f7939eafe33ea59f"
+        ],
+        [
+            "catalog-manifest.json": "702df002d69ae1bdae1d2f96df6a49dcfc7ac14bec500d8cba5e4346e7bf5156",
+            "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+            "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+            "bridge.js": "af79240479c3af2d89027f542df77b0a3926dbff78f64613558fd3cff2979073"
+        ]
     ]
+
+    /// The manifest, selected catalog's prompt and interpreter must come from
+    /// the same reviewed build. Incomplete or mixed receipts are unavailable.
+    static func isReviewedResourceTuple(_ hashes: [String: String]) -> Bool {
+        guard hashes.count == 3, hashes["catalog-manifest.json"] != nil,
+              hashes["bridge.js"] != nil,
+              hashes["original-prompt.txt"] != nil || hashes["torah-prompt.txt"] != nil else {
+            return false
+        }
+        return reviewedResourceTuples.contains { tuple in
+            hashes.allSatisfy { tuple[$0.key] == $0.value }
+        }
+    }
 
     static func load(
         catalog reference: PresentationReference, resourceDirectory: URL
@@ -96,7 +120,7 @@ enum OpenUIComponentMetadataSource {
         for resource in [prompt, "bridge.js"] {
             hashes[resource] = digest(try Data(contentsOf: resourceDirectory.appending(path: resource)))
         }
-        guard hashes.allSatisfy({ reviewedHashes[$0.key] == $0.value }) else { return nil }
+        guard isReviewedResourceTuple(hashes) else { return nil }
 
         let available = Set(catalog.components).intersection(manifest.native)
         let definitions = definitions(catalog: reference).filter { available.contains($0.mapping.typeName) }

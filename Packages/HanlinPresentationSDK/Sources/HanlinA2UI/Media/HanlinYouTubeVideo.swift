@@ -46,3 +46,29 @@ public struct HanlinYouTubeVideo: Hashable, Sendable {
         URL(string: "https://www.youtube.com/watch?v=\(id)")!
     }
 }
+
+
+/// Optional source-supplied preview metadata. No thumbnail URL or caption is
+/// inferred from the video identifier. The original bounded media store remains
+/// responsible for DNS, response validation, image decoding and cancellation.
+public struct HanlinYouTubePreview: Hashable, Sendable {
+    public let posterURL: URL?
+    public let caption: String?
+
+    public init?(posterURL: String? = nil, caption: String? = nil) {
+        if let posterURL, !posterURL.isEmpty {
+            guard posterURL.utf8.count <= 2048,
+                  let admitted = HanlinRemoteMediaURL(posterURL) else { return nil }
+            self.posterURL = admitted.url
+        } else {
+            self.posterURL = nil
+        }
+        if let caption {
+            guard caption.utf8.count <= 2048 else { return nil }
+            let text = caption.trimmingCharacters(in: .whitespacesAndNewlines)
+            self.caption = text.isEmpty ? nil : text
+        } else {
+            self.caption = nil
+        }
+    }
+}

@@ -254,5 +254,45 @@
     "react-dom": "19.3.1",
     "zustand": "4.5.7",
     "zod": "4.6.7"
+  },
+  "invocationMetadata": {
+    "version": 1,
+    "purpose": "original Query/Mutation invocation provenance",
+    "amendmentSHA256": "c4fce0aa4ced53f62b2662d9d3f50acf32edda925956f9847842754857975560",
+    "lockSHA256": "be4f037a6b2030605906d348606b18687d65034c0bae43c51e2022800397e3d9",
+    "modules": {
+      "@openuidev/lang-core": {
+        "version": "1.1.1",
+        "sourceSHA256": "94540fddf2d5ad8b71dcb6d7f265a96032c823ed118110506ea9d7144cd421d1",
+        "amendedSHA256": "3fc5fbd9677eb709e1c4284d72ef15781e8a3f92e9455d8c79e4acdab486af74",
+        "sourceMapSHA256": "38c19e399810f3e22681a781dd4b1628cbb7cb3e427b77b8208d304a1d21b724",
+        "sources": {
+          "../src/runtime/queryManager.ts": "d05df239d5559a3e55db8b217f663bc349646b7765c158ece987a0af63201e45"
+        },
+        "archive": "https://registry.npmjs.org/@openuidev/lang-core/-/lang-core-1.1.1.tgz",
+        "integrity": "sha512-bZFkf0/CBqS551gykL6kHVVOn35ZfoRg73nDELTPPxO3NQOc29SIVznhIeE323xSth23I0pGusSimblNv4bZvg=="
+      },
+      "@openuidev/react-lang": {
+        "version": "1.1.1",
+        "sourceSHA256": "1f4ef65cc887d1367bfa8b910a4566385e85b811ab7061d7a3c519bddedf4f0f",
+        "amendedSHA256": "9b05876edeb1d616ff07bde33a7d1e001281a3ab88e3d0465e324c9e365f6cf3",
+        "sourceMapSHA256": "6687a4654e9dc6855a14e1e0451f66280c8932fbe3d5a85d24b415e3741f5117",
+        "sources": {
+          "../src/Renderer.tsx": "0a73804f287844562a11f50db9d9671763fef86fa2b017d3487376c63db2e90c",
+          "../src/hooks/useOpenUIState.ts": "5a7a1d635a1bb4e4b60b4ab79d7d8893af7f3c635a768ffc740d42b02278e662"
+        },
+        "archive": "https://registry.npmjs.org/@openuidev/react-lang/-/react-lang-1.1.1.tgz",
+        "integrity": "sha512-Mw6aj+pt7HLc6SrFmMglYOPzNUDoLmRcbL+50tw9RLttUaTU/lVASWV4arpcy0TcOy6jJchiZ/K4FKj1eXAQWg=="
+      }
+    },
+    "bridgeSHA256": "af79240479c3af2d89027f542df77b0a3926dbff78f64613558fd3cff2979073",
+    "runtimeModules": {
+      "@openuidev/lang-core": [
+        "@openuidev/lang-core/dist/index.mjs"
+      ],
+      "@openuidev/react-lang": [
+        "@openuidev/react-lang/dist/index.mjs"
+      ]
+    }
   }
 }

@@ -16,10 +16,23 @@ let mounted, native, libraryKey;
 let previousState = {};
 let current;
 let nativeChannel;
+let reactChannel;
 let reactStateAcknowledgement = Promise.resolve();
 // UI arguments remain normalized JSON; the original Host provenance checks apply.
 const plainJSON = value => JSON.parse(JSON.stringify(value));
-const { reactToolProvider } = createHostToolProviders(post);
+function reactProvider(input, key) {
+  if (!reactChannel || reactChannel.generation !== input.generation || reactChannel.key !== key) {
+    const channel = { generation: input.generation, key };
+    reactChannel = channel;
+    const { reactToolProvider } = createHostToolProviders(post, {
+      generation: channel.generation,
+      isCurrent: () => reactChannel === channel && current?.generation === channel.generation &&
+        current?.target === 'react' && (current?.policy ?? 'live') === 'live',
+    });
+    channel.provider = reactToolProvider;
+  }
+  return reactChannel.provider;
+}
 function stateChanged(state, generation, previous = previousState) {
   if (current?.generation !== generation) return;
   const before = encodeState(previous); previousState = state;
@@ -72,7 +85,11 @@ function updateNative(input, key, library) {
       }
       return Promise.resolve(null);
     };
-    const { nativeToolProvider } = createHostToolProviders(emit);
+    const { nativeToolProvider } = createHostToolProviders(emit, {
+      generation,
+      isCurrent: () => nativeChannel === channel && current?.generation === generation &&
+        current?.target === 'swiftui' && (current?.policy ?? 'live') === channel.policy,
+    });
     native = new NativeRuntime({ library, toolProvider: nativeToolProvider, policy, allowsPreviewAction,
       onTree: tree => { if (nativeChannel === channel) emit({ kind: 'tree', tree: encodeState(tree) }).catch(error => reportNative(channel, error)); },
       onState: state => channel.state(state),
@@ -103,19 +120,20 @@ window.hanlinOpenUI = {
     if (policy !== 'live' && policy !== 'localPreview' ||
         policy === 'localPreview' && input.target !== 'swiftui') {
       native?.dispose(); native = undefined; nativeChannel = undefined;
-      mounted?.unmount(); mounted = undefined;
+      mounted?.unmount(); mounted = undefined; reactChannel = undefined;
       current = input;
       report('Local preview supports the bundled native renderer only'); return;
     }
     if (current && (current.policy ?? 'live') !== policy) {
       native?.dispose(); native = undefined; nativeChannel = undefined;
-      mounted?.unmount(); mounted = undefined;
+      mounted?.unmount(); mounted = undefined; reactChannel = undefined;
     }
     current = input;
     const key = input.catalogID ?? 'openui.original@1';
     const library = libraries[key];
     if (!library) { report(`Catalog unavailable: ${key}`); return; }
     if (input.target === 'swiftui') {
+      reactChannel = undefined;
       updateNative(input, key, library);
     } else {
       const restoredState = decodeState(input.state ?? {});
@@ -126,7 +144,7 @@ window.hanlinOpenUI = {
       flushSync(() => mounted.render(<ThemeProvider><Renderer key={input.generation} library={library} response={input.program} isStreaming={!input.complete}
         initialState={restoredState} onStateUpdate={state => stateChanged(state, input.generation)}
         onAction={event => action(event, input.generation)}
-        toolProvider={reactToolProvider} publishObservability={false} /></ThemeProvider>));
+        toolProvider={reactProvider(input, key)} publishObservability={false} /></ThemeProvider>));
       previousState = restoredState;
     }
   },
@@ -167,7 +185,7 @@ window.hanlinOpenUI = {
     if (!current || current.generation !== generation) throw new Error('Presentation replaced');
     return { generation, editSequence };
   },
-  dispose() { native?.dispose(); native = undefined; nativeChannel = undefined; current = undefined; mounted?.unmount(); },
+  dispose() { native?.dispose(); native = undefined; nativeChannel = undefined; reactChannel = undefined; current = undefined; mounted?.unmount(); },
 };
 new ResizeObserver(() => {
   if (current?.target !== 'swiftui') post({ kind: 'height', height: Math.ceil(document.getElementById('root').getBoundingClientRect().height) }).catch(report);
