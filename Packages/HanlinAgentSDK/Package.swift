@@ -31,13 +31,7 @@ let package = Package(
             "JSON",
             "HanlinExactJSONSchema"
         ]),
-        // A linkable Clang target keeps original SQLite imports valid in dynamic package products.
-        .target(
-            name: "CSQLite",
-            sources: ["CSQLite.c"],
-            publicHeadersPath: ".",
-            linkerSettings: [.linkedLibrary("sqlite3")]
-        ),
+        .systemLibrary(name: "CSQLite", pkgConfig: "sqlite3"),
         .target(name: "HanlinPersistenceAdapters", dependencies: ["HanlinHostContracts", "CSQLite"]),
         .target(name: "HanlinSDKTestFixtures", dependencies: ["HanlinHostContracts"], path: "Tests/Fixtures"),
         .executableTarget(name: "HanlinFixtureHost", dependencies: ["HanlinAgentCore", "HanlinPersistenceAdapters", "HanlinSDKTestFixtures"], path: "Examples/FixtureHost"),
