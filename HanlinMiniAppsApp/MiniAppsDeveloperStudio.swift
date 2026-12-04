@@ -907,6 +907,271 @@ private struct MiniAppsStudioArchiveExport: Identifiable, Sendable {
     }
 }
 
+
+private struct MiniAppsStudioPropertiesView: View {
+    @Bindable var project: MiniAppsStudioProject
+    let onPreview: () -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var isLoading = true
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if isLoading {
+                    ProgressView(studioText("Reading source properties…"))
+                } else if let inspection = project.visualInspection,
+                          let visual = inspection.visual {
+                    if let editable = inspection.editableVisual(in: project.text, engine: project.engine),
+                       !editable.properties.isEmpty {
+                        Section(editable.selection?.name ?? studioText("Properties")) {
+                            ForEach(editable.properties) { property in
+                                NavigationLink {
+                                    MiniAppsStudioPropertyEditor(project: project, inspection: inspection,
+                                        source: project.text, property: property)
+                                } label: {
+                                    LabeledContent(property.name, value: studioVisualValue(property.value))
+                                }
+                                .accessibilityIdentifier("miniapps-visual-property-" + property.name)
+                            }
+                        }
+                    } else {
+                        unavailable
+                    }
+                    if !visual.unsupportedProperties.isEmpty {
+                        Section(studioText("Read-only properties")) {
+                            ForEach(Array(visual.unsupportedProperties.enumerated()), id: \.offset) { item in
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Label(item.element.name, systemImage: "lock")
+                                    DisclosureGroup(studioText("Details")) {
+                                        Text(item.element.reason).font(.caption).textSelection(.enabled)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if let reason = visual.reason, !reason.isEmpty {
+                        Section {
+                            DisclosureGroup(studioText("Details")) {
+                                Text(reason).font(.caption).textSelection(.enabled)
+                            }
+                        }
+                    }
+                } else {
+                    unavailable
+                    if let error = project.helpError {
+                        Section {
+                            DisclosureGroup(studioText("Details")) {
+                                Text(error).font(.caption).textSelection(.enabled)
+                            }
+                        }
+                    }
+                }
+            }
+            .accessibilityIdentifier("miniapps-studio-properties")
+            .navigationTitle(studioText("Properties"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(studioText("Done")) { dismiss() }
+                        .accessibilityIdentifier("miniapps-visual-done")
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    Button(action: onPreview) { Image(systemName: "play.fill") }
+                        .accessibilityLabel(studioText("Build and install"))
+                        .accessibilityIdentifier("miniapps-visual-build-install")
+                        .disabled(project.isBusy)
+                }
+            }
+            .task(id: "\(project.version):\(project.selection.location)") {
+                isLoading = true
+                await project.inspect()
+                guard !Task.isCancelled else { return }
+                isLoading = false
+            }
+        }
+    }
+
+    private var unavailable: some View {
+        ContentUnavailableView {
+            Label(studioText("No editable properties at this position"), systemImage: "slider.horizontal.3")
+        } description: {
+            Text(studioText("Select a component or property in the source to edit its supported values."))
+            Text(studioText("Only typed literal values in the selected source can be edited here."))
+        }
+    }
+}
+
+private struct MiniAppsStudioPropertyEditor: View {
+    @Bindable var project: MiniAppsStudioProject
+    private struct Context {
+        let inspection: MiniAppsEditorInspection
+        let source: String
+        let property: MiniAppsEditorInspection.VisualProperty
+    }
+    @State private var context: Context
+    private var inspection: MiniAppsEditorInspection { context.inspection }
+    private var source: String { context.source }
+    private var property: MiniAppsEditorInspection.VisualProperty { context.property }
+    @Environment(\.dismiss) private var dismiss
+    @State private var textValue: String
+    @State private var booleanValue: Bool
+    @State private var selectedValue: RuntimeJSONValue
+    @State private var editRequest: UUID?
+    @State private var errorMessage: String?
+    @State private var errorDetails: String?
+
+    init(project: MiniAppsStudioProject, inspection: MiniAppsEditorInspection,
+         source: String, property: MiniAppsEditorInspection.VisualProperty) {
+        self.project = project
+        // Keep the exact selection that opened this editor, even if SwiftUI
+        // recomputes its parent while another window or request changes source.
+        _context = State(initialValue: Context(inspection: inspection, source: source, property: property))
+        let text: String
+        switch property.value {
+        case .string(let value): text = value
+        case .number(let value): text = String(value)
+        default: text = ""
+        }
+        _textValue = State(initialValue: text)
+        if case .boolean(let value) = property.value {
+            _booleanValue = State(initialValue: value)
+        } else {
+            _booleanValue = State(initialValue: false)
+        }
+        _selectedValue = State(initialValue: property.value)
+    }
+
+    var body: some View {
+        Form {
+            Section(property.name) {
+                valueEditor
+                    .disabled(editRequest != nil || project.isBusy)
+                if property.literalKind == "number", candidate == nil {
+                    Text(studioText("Enter a finite number, using a decimal point if needed."))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                if !property.documentation.isEmpty {
+                    Text(property.documentation).font(.caption).textSelection(.enabled)
+                }
+            }
+            Section {
+                Button(studioText("Apply and save")) { editRequest = UUID() }
+                    .accessibilityIdentifier("miniapps-visual-apply")
+                    .disabled(editRequest != nil || project.isBusy || candidate == nil || candidate == property.value)
+                if editRequest != nil { ProgressView() }
+            }
+            if let errorMessage {
+                Section {
+                    Text(errorMessage).foregroundStyle(.red)
+                        .accessibilityIdentifier("miniapps-visual-error")
+                    if let errorDetails {
+                        DisclosureGroup(studioText("Details")) {
+                            Text(errorDetails).font(.caption).textSelection(.enabled)
+                        }
+                    }
+                }
+            }
+            Section {
+                DisclosureGroup(studioText("Source information")) {
+                    LabeledContent(studioText("Type"), value: property.type)
+                    LabeledContent(studioText("Package"),
+                                   value: property.provenance.packageName + "@" + property.provenance.packageVersion)
+                    LabeledContent(studioText("Declaration"), value: property.provenance.declarationFile)
+                }
+                .textSelection(.enabled)
+            }
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .navigationTitle(property.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .accessibilityIdentifier("miniapps-studio-property-editor")
+        .task(id: editRequest) {
+            guard let request = editRequest, let value = candidate else { return }
+            defer { if editRequest == request { editRequest = nil } }
+            errorMessage = nil
+            errorDetails = nil
+            do {
+                try await project.applyVisual(property: property, value: value,
+                                              inspection: inspection, source: source)
+                guard !Task.isCancelled, editRequest == request else { return }
+                dismiss()
+            } catch is CancellationError {
+            } catch let error as MiniAppsEditorInspection.VisualEditFailure {
+                guard !Task.isCancelled, editRequest == request else { return }
+                switch error {
+                case .staleSource:
+                    errorMessage = studioText("This source changed. Select the property again before applying an edit.")
+                case .unsupported:
+                    errorMessage = studioText("This property is not available for visual editing.")
+                case .invalidValue:
+                    errorMessage = studioText("Choose a value allowed by the original component type.")
+                case .invalidProposal:
+                    errorMessage = studioText("The proposed edit did not match the current source. No changes were applied.")
+                case .rejected(let message):
+                    errorMessage = studioText("The SDK did not accept this value.")
+                    errorDetails = message
+                }
+            } catch {
+                guard !Task.isCancelled, editRequest == request else { return }
+                errorMessage = studioText("The property could not be saved.")
+                errorDetails = error.localizedDescription
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var valueEditor: some View {
+        if let choices = property.choices {
+            Picker(studioText("Value"), selection: $selectedValue) {
+                ForEach(Array(choices.enumerated()), id: \.offset) { entry in
+                    Text(studioVisualValue(entry.element)).tag(entry.element)
+                }
+            }
+            .accessibilityIdentifier("miniapps-visual-value")
+        } else if property.literalKind == "boolean" {
+            Toggle(property.name, isOn: $booleanValue)
+                .accessibilityIdentifier("miniapps-visual-value")
+        } else if property.literalKind == "number" {
+            TextField(studioText("Value"), text: $textValue)
+                .keyboardType(.numbersAndPunctuation)
+                .textInputAutocapitalization(.never).autocorrectionDisabled()
+                .environment(\.layoutDirection, .leftToRight)
+                .accessibilityIdentifier("miniapps-visual-value")
+        } else {
+            TextField(studioText("Value"), text: $textValue, axis: .vertical)
+                .lineLimit(1...6)
+                .textInputAutocapitalization(.never).autocorrectionDisabled()
+                .accessibilityIdentifier("miniapps-visual-value")
+        }
+    }
+
+    private var candidate: RuntimeJSONValue? {
+        let value: RuntimeJSONValue
+        if property.choices != nil { value = selectedValue }
+        else {
+            switch property.literalKind {
+            case "boolean": value = .boolean(booleanValue)
+            case "string": value = .string(textValue)
+            case "number":
+                guard let number = Double(textValue.trimmingCharacters(in: .whitespacesAndNewlines)),
+                      number.isFinite else { return nil }
+                value = .number(number)
+            default: return nil
+            }
+        }
+        return property.accepts(value) ? value : nil
+    }
+}
+
+private func studioVisualValue(_ value: RuntimeJSONValue) -> String {
+    switch value {
+    case .string(let string): string
+    case .number(let number): String(number)
+    case .boolean(let boolean): boolean ? "true" : "false"
+    default: ""
+    }
+}
+
 private struct MiniAppsStudioProjectView: View {
     @Bindable var project: MiniAppsStudioProject
     @Environment(\.scenePhase) private var scenePhase
@@ -919,6 +1184,7 @@ private struct MiniAppsStudioProjectView: View {
     @State private var newPath = ""
     @State private var movingPath: String?
     @State private var showsDiagnostics = false
+    @State private var showsProperties = false
     @State private var exportRequest: UUID?
     @State private var archiveExport: MiniAppsStudioArchiveExport?
     @State private var showsExport = false
@@ -997,6 +1263,9 @@ private struct MiniAppsStudioProjectView: View {
                 Menu {
                     Button(studioText("Save"), systemImage: "square.and.arrow.down") { perform { try project.save() } }
                         .disabled(project.isBusy || isExporting)
+                    Button(studioText("Properties"), systemImage: "slider.horizontal.3") { showsProperties = true }
+                        .disabled(project.isBusy || isExporting)
+                        .accessibilityIdentifier("miniapps-studio-show-properties")
                     Button(studioText("Export package"), systemImage: "square.and.arrow.up") {
                         exportRequest = UUID()
                     }
@@ -1024,7 +1293,8 @@ private struct MiniAppsStudioProjectView: View {
                 .accessibilityIdentifier("miniapps-studio-editor-options")
             }
         }
-        .task(id: "\(project.version):\(project.selection.location):\(project.selectedCompletion ?? "")") {
+        .task(id: "\(project.version):\(project.selection.location):\(project.selectedCompletion ?? ""):\(showsProperties)") {
+            guard !showsProperties else { return }
             do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
             await project.inspect()
         }
@@ -1039,6 +1309,17 @@ private struct MiniAppsStudioProjectView: View {
             NavigationStack { ScriptingPackageImportView(platform: .shared) }
         }
         .sheet(isPresented: $showsDiagnostics) { diagnostics }
+        .sheet(isPresented: $showsProperties) {
+            MiniAppsStudioPropertiesView(project: project) {
+                showsProperties = false
+                Task {
+                    if let archive = await project.build() {
+                        await HanlinScriptingPlatform.shared.importPackage(from: archive)
+                        showsImport = true
+                    }
+                }
+            }
+        }
         .sheet(isPresented: $showsExport, onDismiss: discardExport) {
             if let archiveExport {
                 HanlinDocumentExportController(urls: [archiveExport.file], initialDirectory: nil) { result in
