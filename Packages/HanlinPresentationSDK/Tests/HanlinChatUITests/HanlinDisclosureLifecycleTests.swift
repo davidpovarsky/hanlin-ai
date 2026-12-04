@@ -201,7 +201,7 @@ struct HanlinDisclosureLifecycleTests {
 
         var body: some View {
             VStack(alignment: .leading, spacing: 0) {
-                Color.red.frame(height: 4)
+                Color(.sRGB, red: 1, green: 0, blue: 0, opacity: 1).frame(height: 4)
                 HanlinAnimatedDisclosure(isExpanded: control.expanded, spacing: 6) {
                     Editor(recorder: recorder).frame(height: 160)
                 }
@@ -434,6 +434,18 @@ struct HanlinDisclosureLifecycleTests {
                     return total + (rgba[i] > 220 && rgba[i + 1] < 40 && rgba[i + 2] < 40 ? 1 : 0)
                 }
                 return red > width * 3 / 4
+            }
+            if anchorRows.count < 2 || anchorRows.count > 6 {
+                if let png = UIImage(cgImage: crop).pngData() {
+                    Attachment.record(png, named: "disclosure-missing-native-anchor.png")
+                }
+                let report: [String: Any] = [
+                    "anchorRows": anchorRows, "footerRows": rows,
+                    "width": width, "height": height,
+                    "actualForegroundScene": window.windowScene?.activationState == .foregroundActive
+                ]
+                Attachment.record(try JSONSerialization.data(withJSONObject: report,
+                    options: [.prettyPrinted, .sortedKeys]), named: "disclosure-missing-native-anchor.json")
             }
             try #require(anchorRows.count >= 2 && anchorRows.count <= 6,
                 "The actual native root must expose its independent fixed anchor")
