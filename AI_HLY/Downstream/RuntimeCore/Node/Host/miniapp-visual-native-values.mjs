@@ -46,6 +46,40 @@ export function createMiniAppVisualNativeValues(context) {
     return true;
   };
 
+  // Original type-reference comments preserve unit semantics that the checker
+  // erases when an alias resolves to number. Only authenticated SDK symbols
+  // contribute documentation, and traversal shares the schema budget.
+  const referencedDocumentation = async (symbol, budget) => {
+    const notes = [], seenNodes = new Set(), seenSymbols = new Set([symbol]);
+    const visit = async (node, aliasDepth = 0) => {
+      if (!node || seenNodes.has(node)) return;
+      seenNodes.add(node);
+      if (aliasDepth > structuredValueLimits.schemaDepth || --budget.left < 0) {
+        budget.exceeded = true; return;
+      }
+      if (ts.isTypeReferenceNode(node)) {
+        let referenced = checker.getSymbolAtLocation(node.typeName);
+        if (referenced?.flags & ts.SymbolFlags.Alias) referenced = checker.getAliasedSymbol(referenced);
+        if (!referenced || seenSymbols.has(referenced)) return;
+        seenSymbols.add(referenced);
+        if (!await provenance(referenced)) return;
+        const documentation = ts.displayPartsToString(referenced.getDocumentationComment(checker));
+        if (documentation) notes.push(node.typeName.getText(node.getSourceFile()) + '\n' + documentation);
+        for (const declaration of referenced.getDeclarations() ?? []) {
+          if (ts.isTypeAliasDeclaration(declaration)) await visit(declaration.type, aliasDepth + 1);
+        }
+      }
+      const children = [];
+      ts.forEachChild(node, child => { children.push(child); });
+      for (const child of children) await visit(child, aliasDepth);
+    };
+    for (const declaration of symbol.getDeclarations() ?? []) {
+      if (ts.isTypeAliasDeclaration(declaration)) await visit(declaration.type);
+      else if (ts.isTypeLiteralNode(declaration)) await visit(declaration);
+    }
+    return [...new Set(notes)];
+  };
+
   const append = async ({name, symbol, type, valueNode, spanNode, jsx = false}) => {
     if (engine !== 'nativescript' || jsx) return;
     collected = true;
@@ -96,8 +130,10 @@ export function createMiniAppVisualNativeValues(context) {
         unsupportedTypes.push({type: label, reason: 'The original SDK could not authenticate this concrete alternative.'});
         continue;
       }
+      const directDocumentation = declaration ? ts.displayPartsToString(declaration.getDocumentationComment(checker)) : '';
+      const referenceDocumentation = branchOrigin && declaration ? await referencedDocumentation(declaration, budget) : [];
       const branch = {type: label, schema, provenance: branchOrigin ?? origin,
-        documentation: declaration ? ts.displayPartsToString(declaration.getDocumentationComment(checker)) : ''};
+        documentation: [directDocumentation, ...referenceDocumentation].filter(Boolean).join('\n\n')};
       branch.id = digest(JSON.stringify([visual.sourceSHA256, context.file, context.version, visual.selection,
         name, start, length, origin, branch, 'native-value-alternative']));
       branches.push(branch);

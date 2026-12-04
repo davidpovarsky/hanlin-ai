@@ -34,7 +34,8 @@ async function fixture(t, engine = 'nativescript') {
     'declare global { namespace JSX { interface Element {} interface IntrinsicAttributes {} } }',
     '/** Logical device-independent points. */ export type Dip = {readonly unit: "dip"; readonly value: number; note?: string};',
     '/** Physical pixels. */ export type Px = {readonly unit: "px"; readonly value: number; note?: string};',
-    '/** Normalized fraction: 0.5 means 50 percent. */ export type Percent = {readonly unit: "%"; readonly value: number; note?: string};',
+    '/** Normalized fraction: 0.5 means 50 percent. */ export type PercentageRatio = number;',
+    '/** Explicit percent record. */ export type Percent = {readonly unit: "%"; readonly value: PercentageRatio; note?: string};',
     'export type Length = number | "auto" | "initial" | "inherit" | "unset" | "revert" | "revert-layer" | "min-content" | "max-content" | "fit-content" | `\${number}px` | `\${number}%` | Dip | Px | Percent;',
     'export interface Point { label: string; amount: number; enabled?: boolean; }',
     'export declare class Color { red: number; }',
@@ -120,6 +121,7 @@ test('original NativeScript unions expose all three length records despite many 
     assert.equal(alternative.schema.fields.find(field => field.name === 'value').required, true);
   }
   assert.match(branch(target, '%').documentation, /0.5 means 50 percent/);
+  assert.match(branch(target, '%').documentation, /PercentageRatio/);
 });
 
 test('explicit alternative edits preserve Unicode and every byte outside the authenticated RHS', async t => {
