@@ -8,6 +8,7 @@ import HanlinChatUI
 import HanlinPresentationKit
 import HanlinRichUI
 import HanlinMiniAppCore
+import HanlinScriptDeviceServices
 
 /// Edits the same profile used by the SDK and AllModels. Catalog selection and
 /// configuration reuse the existing composer controls and original providers.
@@ -289,8 +290,17 @@ struct HanlinAgentConfigurationView: View {
                     get: { profile.appleOperationIDs != nil },
                     set: { profile.appleOperationIDs = $0 ? [] : nil }))
                 if profile.appleOperationIDs != nil {
-                    HanlinAgentLineListField(title: text("Apple operation IDs"), values: Binding(
-                        get: { profile.appleOperationIDs ?? [] }, set: { profile.appleOperationIDs = $0 }))
+                    HanlinAgentAppleOperationField(profile: $profile) {
+                        let language = Locale.current.language.languageCode?.identifier ?? "en"
+                        return HanlinAppleCapabilityCatalog.operations.map {
+                            .init(operationID: $0.operationID,
+                                title: $0.title[language] ?? $0.title["en"] ?? $0.operationID,
+                                frameworks: $0.frameworks, requestSchemaJSON: $0.requestSchemaJSON,
+                                implementationStatus: $0.implementationStatus,
+                                runtimeAvailability: $0.runtimeAvailability,
+                                sourcePath: $0.sourcePath, documentationURLs: $0.documentationURLs)
+                        }
+                    }
                 }
             }
             NavigationLink(text("Knowledge sources")) {
