@@ -245,6 +245,40 @@ struct HanlinCoreAIModelCatalogTests {
         }
     }
 
+    @Test("SDK selection and enabling require imported CoreAI resources, never a remote provider row")
+    func sdkReadinessRejectsMissingResources() throws {
+        let container = try ProductionConformanceFixtures.makeContainer()
+        let context = container.mainContext
+        let id = UUID()
+        let row = AllModels(id: id, name: "coreai-" + id.uuidString.lowercased(),
+            displayName: "Missing local export", position: 0, company: "COREAI",
+            systemProvision: false)
+        context.insert(row)
+        try context.save()
+        try #require(!FileManager.default.fileExists(
+            atPath: HanlinCoreAIModelCatalogAdapter.resourceURL(id).path))
+        let access = HanlinApplicationModelAccess(context: context)
+        #expect(throws: HanlinApplicationModelConfigurationError.modelUnavailable(id)) {
+            try access.requireSelectable(row)
+        }
+        #expect(try context.fetchCount(FetchDescriptor<APIKeys>()) == 0)
+
+        row.isHidden = true
+        try context.save()
+        #expect(throws: HanlinApplicationModelConfigurationError.modelUnavailable(id)) {
+            try access.setModelEnabled(true, forModel: id)
+        }
+        #expect(row.isHidden)
+
+        // A provider-shaped metadata row is not evidence of a local model import.
+        context.insert(APIKeys(company: "COREAI", isHidden: false, from: .custom))
+        try context.save()
+        #expect(throws: HanlinApplicationModelConfigurationError.modelUnavailable(id)) {
+            try access.setModelEnabled(true, forModel: id)
+        }
+        #expect(row.isHidden)
+    }
+
     @Test("A failed import leaves original rows, source files and model-directory entries intact")
     func failedImportCannotPublishPartialModel() async throws {
         let source = FileManager.default.temporaryDirectory
@@ -332,6 +366,17 @@ struct HanlinCoreAIOriginalAppTests {
         defer { context.delete(created); context.delete(agentCreated) }
         #expect(catalog[try #require(created.useModel)].id == row.id)
         #expect(catalog[try #require(agentCreated.useModel)].id == agent.id)
+        let access = HanlinApplicationModelAccess(context: context)
+        try access.requireSelectable(row)
+        try access.requireSelectable(agent)
+        #expect(try access.selectModel(row.id, for: created).model.id == row.id)
+        #expect(try access.selectedModel(for: created)?.id == row.id)
+        #expect(try access.selectModel(agent.id, for: agentCreated).model.id == agent.id)
+        #expect(try access.selectedModel(for: agentCreated)?.id == agent.id)
+        _ = try access.setModelEnabled(false, forModel: row.id)
+        #expect(row.isHidden)
+        _ = try access.setModelEnabled(true, forModel: row.id)
+        #expect(!row.isHidden)
         #expect(try context.fetchCount(FetchDescriptor<APIKeys>()) == 0)
         ProductionConformanceURLProtocol.configure(responses: [
             ProductionConformanceFixtures.sseFinalAnswer("NETWORK_FALLBACK_MUST_NOT_RUN")
