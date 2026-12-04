@@ -23,6 +23,18 @@ extension EnvironmentValues {
     }
 }
 
+public extension View {
+    /// Supplies an execution scope owned by an embedding host's real scene.
+    ///
+    /// Apply above HanlinConversationView and route content. Retain one UUID for
+    /// the scene's lifetime, with a distinct UUID for each window. Changing the
+    /// ID requires the original session owner to retire and rebind its scope.
+    /// This supplies identity only; it does not grant session authority.
+    func hanlinAIExecutionScene(_ sceneID: UUID) -> some View {
+        environment(\.hanlinAIExecutionSceneID, sceneID)
+    }
+}
+
 /// State belongs inside the scene's view hierarchy so every actual window gets its own token.
 /// The initial UUID has no IO/authority; SwiftUI retains the State for that content's lifetime.
 @MainActor
