@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-04T03:37:34.920848+00:00",
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios27.0-simulator",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+    "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target/evidence/expo-presentation-toggle/HanlinNativePresentationView.candidate.swift"
+  ],
+  "source_sha256": "2fc21502dad49b6eb888c9c53bec8b504e4990e51deea4515c5975153a276f4e",
+  "scope": "Complete original view source syntax parse only; actual ExpoUI native module typecheck and UI/OS interaction NOT_RUN",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "finished_at": "2026-12-04T03:37:34.970214+00:00"
+}
