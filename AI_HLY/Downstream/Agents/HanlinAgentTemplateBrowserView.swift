@@ -169,7 +169,7 @@ struct HanlinAgentTemplateBrowserView: View {
 
 @MainActor
 private struct HanlinAgentTemplatePreviewView: View {
-    private typealias Selection = HanlinAgentTemplateSelection
+    typealias Selection = HanlinAgentTemplateSelection
     @State private var preview: Selection.Preview
     @State private var error: String?
     @Environment(\.dismiss) private var dismiss
