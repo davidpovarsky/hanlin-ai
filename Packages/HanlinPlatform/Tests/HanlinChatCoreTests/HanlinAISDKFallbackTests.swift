@@ -392,6 +392,38 @@ struct HanlinAISDKFallbackTests {
         }
     }
 
+    @Test(arguments: [HanlinAISDKProviderKind.localLLM, .appleOnDevice])
+    func nativeFallbackKeepsTopPOnlyForOriginalLocalText(_ kind: HanlinAISDKProviderKind) async throws {
+        let primary = Provider("primary", responses: [Self.failed(URLError(.timedOut))])
+        let target = Provider("native", responses: [Self.text("Native target preserved the run")])
+        let observed = Observation()
+        let primaryConfig = Self.configuration("primary", temperature: 0.4, topP: 0.7, supportsTools: false)
+        let local = kind == .localLLM
+        let targetConfig = HanlinChatModelConfiguration(modelID: "native", company: local ? "LOCAL" : "APPLE",
+            apiType: local ? "local-llm" : "apple-on-device", endpoint: URL(filePath: "/controlled-model"),
+            apiKey: "", temperature: 0.8, topP: HanlinChatGenerationDefaults.topP, maxTokens: 200,
+            supportsToolUse: false)
+        await Self.collect(HanlinAISDKAgentEngine(candidate: Self.candidate(primary, id: "primary",
+            configuration: primaryConfig)), into: observed, fallback: { request in
+                observed.resolutions += 1
+                #expect(request.requirements.topP == 0.7)
+                return Self.candidate(target, id: "native", configuration: targetConfig)
+            })
+        let calls = await target.options
+        #expect(observed.resolutions == 1)
+        #expect(await primary.options.count == 1)
+        if local {
+            #expect(observed.error == nil && observed.text == "Native target preserved the run")
+            #expect(calls.count == 1)
+            let call = try #require(calls.first)
+            #expect(call.temperature == 0.4 && call.topP == 0.7 && call.maxOutputTokens == 321)
+        } else {
+            #expect(observed.error is HanlinChatError)
+            #expect(calls.isEmpty)
+            #expect(await target.capabilities == 0)
+        }
+    }
+
     @Test(arguments: [408, 429, 500, 502, 503, 504])
     func eligibleHTTPFailuresUseStrictOriginalRetryClassification(_ status: Int) {
         #expect(HanlinProviderAcquisitionFailureClassifier.classify(Self.failure(status))?.httpStatus == status)

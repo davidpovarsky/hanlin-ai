@@ -54,7 +54,10 @@ public struct HanlinAISDKModelCandidate: Sendable {
         }
         if descriptor.kind == .appleOnDevice || descriptor.kind == .localLLM {
             guard !requirements.hasImageInput else { throw HanlinAISDKError.nativeUnsupportedContent }
-            guard requirements.topP == nil, requirements.responseSchema == nil else {
+            // The original file-backed LocalText driver accepts topP. Apple and CoreAI
+            // use the appleOnDevice bridge, which does not support that control.
+            guard (descriptor.kind == .localLLM || requirements.topP == nil),
+                  requirements.responseSchema == nil else {
                 throw HanlinChatError.invalidRequest("The selected native fallback does not support this response or generation contract.")
             }
         }
