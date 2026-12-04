@@ -83,7 +83,7 @@ private actor RunnerFallbackReadStore: HanlinConversationStore {
         let evidence = HanlinAgentTestExecutionEvidence(kind: .fixture,
             sourceRevision: "original-runner-fallback-tests",
             environmentDescription: "Original Session with injected provider acquisition and original store")
-        let resolver: HanlinAgentFallbackResolver? = suppliesResolver ? { resolution in
+        let resolver: HanlinAgentFallbackResolver? = suppliesResolver ? { @MainActor @Sendable resolution in
             self.resolverRequests.append(resolution)
             #expect(resolution.session == request.session && resolution.profile == request.variant.profile)
             #expect(resolution.model == request.variant.profile.runtime.fallbackModel)
