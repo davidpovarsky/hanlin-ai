@@ -26,7 +26,13 @@ public struct HanlinNativePresentationView: View {
             }
         case let .expo(node, context):
             if let object = node.toAny() as? [String: Any] {
-                let child = HanlinExpoWidgetNative.render(node: object, resources: context.resources) { target, role, label in
+                let child = HanlinExpoWidgetNative.render(node: object, resources: context.resources, toggleBuilder: { target, isOn, label in
+                    guard context.actions.contains(where: { $0.id == target && $0.kind == .expoCallback }) else {
+                        return AnyView(label.disabled(true))
+                    }
+                    return actionBuilder(.init(context: context, actionID: target,
+                        nonce: UUID().uuidString, desiredValue: !isOn), nil, label)
+                }) { target, role, label in
                     guard context.actions.contains(where: { $0.id == target && $0.kind == .expoCallback }) else {
                         return AnyView(label.disabled(true))
                     }
