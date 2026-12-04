@@ -101,6 +101,33 @@ struct HanlinAgentCreationReviewTests {
         #expect(original.proposal.profile.workflows[0] == profile.workflows[0])
     }
 
+
+    @Test func workflowCredentialsCannotEchoThroughOrdinaryReviewFields() throws {
+        let credential = "fixture-workflow-echo-secret-898298ed"
+        var profile = HanlinAgentProfile(name: "Fixture",
+            instructions: "Instructions echo: " + credential,
+            model: .init(provider: "fixture", modelID: "model"))
+        profile.summary = "Summary echo: " + credential
+        profile.workflows = [.init(title: "Workflow", defaultInputs: [
+            "access_token": .string(credential), "safe": .integer(Int64.max)
+        ], outputs: ["note": .template("Output echo: " + credential)])]
+        let finding = HanlinAgentAuthoringReport.Finding(field: "workflows[0]",
+            reference: "fixture-workflow", source: "recorded-source",
+            state: .requiresRuntimeCheck, explanation: "Finding echo: " + credential)
+        let original = review(profile: profile, findings: [finding])
+        let projection = try HanlinAgentCreationReviewProjection(review: original)
+
+        #expect(!projection.text(profile.summary).contains(credential))
+        #expect(!projection.text(profile.instructions).contains(credential))
+        #expect(!projection.text(finding.explanation).contains(credential))
+        #expect(!(try projection.json(projection.profile.workflows[0])).contains(credential))
+        #expect(!(try projection.json(projection.profile)).contains(credential))
+        #expect(projection.review == original)
+        #expect(original.proposal.profile.summary.utf8.elementsEqual(profile.summary.utf8))
+        #expect(original.proposal.profile.workflows[0].defaultInputs["access_token"] == .string(credential))
+        #expect(original.report.findings == [finding])
+    }
+
     @Test func literalTextAndNaturalJSONKeepUnicodeAndIntegerPrecision() throws {
         let projection = try HanlinAgentCreationReviewProjection(review: review())
         let text = "**כותרת** <b>טקסט</b> [reference](example.invalid)"
