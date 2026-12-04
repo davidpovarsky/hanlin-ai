@@ -37,6 +37,28 @@ enum HanlinAgentEditorText {
     }
 }
 
+/// The picker uses row IDs; profiles retain the original provider/model reference.
+@MainActor
+enum HanlinAgentEditorFallbackModelSelection {
+    static func binding(reference: Binding<HanlinModelReference?>, models: [AllModels]) -> Binding<UUID?> {
+        Binding(
+            get: {
+                guard let selected = reference.wrappedValue else { return nil }
+                return models.first {
+                    $0.identity == "model" && $0.company == selected.provider
+                        && restoreBaseModelName(from: $0.name ?? "")
+                            == restoreBaseModelName(from: selected.modelID)
+                }?.id
+            },
+            set: { id in
+                reference.wrappedValue = models.first { $0.id == id }.map {
+                    HanlinModelReference(provider: $0.company ?? "",
+                        modelID: restoreBaseModelName(from: $0.name ?? ""))
+                }
+            })
+    }
+}
+
 struct HanlinAgentProfileDocument: FileDocument {
     static var readableContentTypes: [UTType] { [.json] }
     let data: Data

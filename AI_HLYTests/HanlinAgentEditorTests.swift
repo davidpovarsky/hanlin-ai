@@ -1,5 +1,6 @@
 import Foundation
 import SwiftData
+import SwiftUI
 import Testing
 import HanlinChatCore
 import HanlinHostContracts
@@ -162,6 +163,56 @@ struct HanlinAgentEditorTests {
         #expect(copy.model == draft.model && copy.revision == 1 && copy.id != identity)
         #expect(copy.tools == rebound.tools && copy.knowledgeReferences == rebound.knowledgeReferences)
         #expect(copy.presentationProfileID == rebound.presentationProfileID)
+    }
+
+    @Test(arguments: ["fallback-model", "fallback-model_repeat_00000000-0000-0000-0000-000000000002", "fallback-model_hanlin"])
+    func fallbackPickerPreservesProviderAndCanonicalReferenceAfterReload(rawModel: String) throws {
+        let container = try database(), context = container.mainContext
+        let primary = base(), otherProvider = base(rawModel, company: "OTHER_TEST", position: 1)
+        let fallback = base(rawModel, company: "FALLBACK_TEST", position: 2)
+        context.insert(primary); context.insert(otherProvider); context.insert(fallback)
+        var original = profile(primary)
+        // Earlier editor versions saved the raw row name in fallback references.
+        original.runtime.fallbackModel = .init(provider: "FALLBACK_TEST", modelID: rawModel)
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: original, base: primary,
+            position: 3, context: context)
+        context.insert(row); try context.save()
+        let rowID = row.id, rowName = row.name, fallbackID = fallback.id
+
+        let reader = ModelContext(container)
+        let models = try reader.fetch(FetchDescriptor<AllModels>())
+        let loaded = try #require(models.first { $0.id == rowID })
+        let loadedPrimary = try #require(models.first { $0.id == primary.id })
+        let loadedFallback = try #require(models.first { $0.id == fallbackID })
+        let loadedOtherProvider = try #require(models.first { $0.id == otherProvider.id })
+        var draft = try #require(loaded.agentProfileSnapshot())
+        let selection = HanlinAgentEditorFallbackModelSelection.binding(
+            reference: Binding(get: { draft.runtime.fallbackModel }, set: { draft.runtime.fallbackModel = $0 }),
+            models: [loadedOtherProvider, loadedFallback, loadedPrimary, loaded])
+        #expect(selection.wrappedValue == fallbackID)
+        #expect(draft.runtime.fallbackModel?.modelID == rawModel)
+        selection.wrappedValue = fallbackID
+        let canonical = HanlinModelReference(provider: "FALLBACK_TEST", modelID: "fallback-model")
+        #expect(draft.runtime.fallbackModel == canonical)
+        try HanlinAgentEditorPersistence.save(profile: draft, row: loaded, base: loadedPrimary,
+            copyBase: nil, copyPosition: 4, cacheMutation: .preserve,
+            cachePolicyJSON: nil, copyCachePolicyJSON: nil, context: reader)
+
+        let reloadedModels = try ModelContext(container).fetch(FetchDescriptor<AllModels>())
+        let saved = try #require(reloadedModels.first { $0.id == rowID })
+        var reopened = try #require(saved.agentProfileSnapshot())
+        let restoredSelection = HanlinAgentEditorFallbackModelSelection.binding(
+            reference: Binding(get: { reopened.runtime.fallbackModel }, set: { reopened.runtime.fallbackModel = $0 }),
+            models: reloadedModels)
+        #expect(reopened.id == rowID && reopened.revision == 2)
+        #expect(reopened.runtime.fallbackModel == canonical)
+        #expect(restoredSelection.wrappedValue == fallbackID)
+        #expect(saved.name == rowName)
+        #expect(reloadedModels.first { $0.id == fallbackID }?.name == rawModel)
+        #expect(reloadedModels.first { $0.id == otherProvider.id }?.name == rawModel)
+        restoredSelection.wrappedValue = nil
+        #expect(reopened.runtime.fallbackModel == nil && restoredSelection.wrappedValue == nil)
+        #expect(try saved.agentProfileSnapshot()?.runtime.fallbackModel == canonical)
     }
 
     @Test func failedCopyPreservesEarlierStagedProfileWriterAndUnrelatedEdits() throws {
