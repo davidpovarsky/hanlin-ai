@@ -632,6 +632,12 @@ extension HanlinSystemServicesBroker {
             try requireCapability("cloud", in: context)
             try HanlinAppleCloudRequest.validateWireByteCount(parametersJSON.utf8.count)
         }
+        if inputFamily == "music" {
+            // Use the same trusted policy as direct native Music requests,
+            // before generic parameter Data or canonical JSON is allocated.
+            try requireCapability("music", in: context)
+            try HanlinAppleMusicInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
         if operationID == "notifications.schedule" {
             // Only scheduling uses this policy; read/removal operations retain
             // their original contracts. Admit before generic parameter Data.
