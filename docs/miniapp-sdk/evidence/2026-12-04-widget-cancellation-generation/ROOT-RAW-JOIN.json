@@ -1,0 +1,214 @@
+{
+  "commit": "3487f58c336f8c10d0a81d23d4450133ff6b3a56",
+  "raw_sha256": "4d1e57548ce99c905ca5304c85ca0f2447129fd482f522216b271429cab000f2",
+  "raw_bytes": 114445,
+  "members_verified": 41,
+  "production_baseline_candidate_and_test_exact": true,
+  "members": [
+    {
+      "path": "HanlinScriptWidgetRuntime.baseline.swift",
+      "bytes": 28424,
+      "sha256": "a056b0f95a33dc962c4cf0843369aa599b9351499a2a8206679347a9295a926d"
+    },
+    {
+      "path": "HanlinScriptWidgetRuntime.candidate.swift",
+      "bytes": 28653,
+      "sha256": "3120840d4ff05eb3fd9e4e47f10d9e5b104dc67fec2934df02601278a5b69360"
+    },
+    {
+      "path": "Package.before.swift",
+      "bytes": 2073,
+      "sha256": "678ab784de3d08f3c137ef46d2d28473ea06cb9148a00c82d06c427a4827faa0"
+    },
+    {
+      "path": "Package.resolved",
+      "bytes": 1733,
+      "sha256": "1111cd7220323be9e2091de4a7689c44af71ed3f665ae46b55bef1fc9eb4df1f"
+    },
+    {
+      "path": "Package.swift",
+      "bytes": 2460,
+      "sha256": "86f226de0236816cc5bb12fb08097cb64bca6d334fcdfe8d37123ad22a39e7b0"
+    },
+    {
+      "path": "baseline-driver.log",
+      "bytes": 2364,
+      "sha256": "62bebfb25365a7289e5368f39997866f836a6a7474c2b5dadad6bd0bbba0e050"
+    },
+    {
+      "path": "baseline-launch.json",
+      "bytes": 344,
+      "sha256": "431c2f4799f34d03752a94011652faf2f28ab0609a9be3991d543f38b6945152"
+    },
+    {
+      "path": "baseline-results.json",
+      "bytes": 2550,
+      "sha256": "3421f40a32a7ac2c1272b10eb3de60ed8352671357d13430bcf7a734af658971"
+    },
+    {
+      "path": "baseline.log",
+      "bytes": 3186,
+      "sha256": "779bad7bea1fe29cd960276c0aa1ce52281a12099a7923bee4b01f3bd7cae5e2"
+    },
+    {
+      "path": "candidate-driver.log",
+      "bytes": 2539,
+      "sha256": "5c056f7970d4011e13d002e00fac8368ae3ec4942d45f70a4bd922332f6bcee7"
+    },
+    {
+      "path": "candidate-launch.json",
+      "bytes": 459,
+      "sha256": "41c9aefde02ec5f8be5377c933d2f1cc74d304825cad54c66e319aa777032e5f"
+    },
+    {
+      "path": "candidate-results.json",
+      "bytes": 2731,
+      "sha256": "c56845284c264a809080812e6f9497399e2192aa39ca30803cacd466df114c80"
+    },
+    {
+      "path": "candidate-source.json",
+      "bytes": 173,
+      "sha256": "c7c946c63c5c84f96c3e0445df93c6a85c83eb9dd399aade76cdaa7c9f6d68ff"
+    },
+    {
+      "path": "candidate.log",
+      "bytes": 3142,
+      "sha256": "221200e50b37697de43513196be6cbe4a8b4fd9a641e8c9e2cb89ea9f5f1c15c"
+    },
+    {
+      "path": "fixture-definition.json",
+      "bytes": 738,
+      "sha256": "0adee7a60de26ea26ed90be0f99b82bb6d25ed57b4dc510329fd1fd64aa663d0"
+    },
+    {
+      "path": "fixture-source-boundaries.json",
+      "bytes": 1383,
+      "sha256": "35fad3647bf38cbdbcb78a0c2097b558080547b9da85ef9e083f6f88f580b62e"
+    },
+    {
+      "path": "qualification/platform-source-manifest.json",
+      "bytes": 103732,
+      "sha256": "5b19a7b8515c9f1c9fab5dd12daa49daa8986a68749385034bc317bfe495be45"
+    },
+    {
+      "path": "rejected-global-promise-api-attempt/HanlinScriptWidgetCallerCancellationTests.swift",
+      "bytes": 9763,
+      "sha256": "820fec8cc4da560666e892a36bb7e2e91fd3b90d90c1a3f1072f7dbce1196874"
+    },
+    {
+      "path": "rejected-global-promise-api-attempt/baseline-driver.log",
+      "bytes": 2366,
+      "sha256": "c718b0b775db0cf519b2bcee1f20cf1a437f0b514cb51f86e2ce09d7918ae5ac"
+    },
+    {
+      "path": "rejected-global-promise-api-attempt/baseline-launch.json",
+      "bytes": 346,
+      "sha256": "2f66c129220eb68f8a733991e75e7fd24018b7d51a0878a121a359509fe7d234"
+    },
+    {
+      "path": "rejected-global-promise-api-attempt/baseline-results.json",
+      "bytes": 2552,
+      "sha256": "bdf1ba876f847587e02e618a408774ee85980a96182f1ed3bee0dc39699cecbd"
+    },
+    {
+      "path": "rejected-global-promise-api-attempt/baseline.log",
+      "bytes": 2373,
+      "sha256": "824b00b24019dba22e169fcba0335d2ff32e59b2648817cb8e1a7d48bbe57a4e"
+    },
+    {
+      "path": "rejected-global-promise-api-attempt/fixture-definition.json",
+      "bytes": 667,
+      "sha256": "9ce6472b709955b1c9b5b397081e4f20199d9aa8370f1e135f7a74c1694e5249"
+    },
+    {
+      "path": "rejected-global-promise-api-attempt/run.py",
+      "bytes": 5358,
+      "sha256": "c87bc3f2dfabbd6367d1e5cc75d9fa1106d7b7a23b283b08f69cf6b3832dad00"
+    },
+    {
+      "path": "rejected-loopback-attempt/HanlinScriptWidgetCallerCancellationTests.swift",
+      "bytes": 12476,
+      "sha256": "d7b7e03091b9d206253b52cf6af0750b77da56ad5b7c7797d2cb05e11959253a"
+    },
+    {
+      "path": "rejected-loopback-attempt/baseline-driver.log",
+      "bytes": 2293,
+      "sha256": "26781c2bfcc23bb43b59d5a31ceb07c2d35cac8660e125a80ea898f70702245a"
+    },
+    {
+      "path": "rejected-loopback-attempt/baseline-launch.json",
+      "bytes": 2084,
+      "sha256": "328da876df7b6ea3b32f6790f3f482a58e2f8bd2688f2320ce2645f3ef144013"
+    },
+    {
+      "path": "rejected-loopback-attempt/baseline-results.json",
+      "bytes": 2479,
+      "sha256": "95fee2e8fc3d9b2f972eefc64ebe0c91590ebe44d4f07c6d8be503956343cd72"
+    },
+    {
+      "path": "rejected-loopback-attempt/baseline.log",
+      "bytes": 2229,
+      "sha256": "509ed2248e787b25882000087ed5ee897465e77e1f839189d53dfd7c42b74852"
+    },
+    {
+      "path": "rejected-loopback-attempt/run.py",
+      "bytes": 5287,
+      "sha256": "1989cd385dde07fa9bd4ddf0d485071e47c2115d0c8bc85f33786bdcdcf3ddc2"
+    },
+    {
+      "path": "rejected-loopback-attempt/stage-manifest.json",
+      "bytes": 5842,
+      "sha256": "7b52210b1c0039248684573612e6df47762ea8db3bc34be5edc4a60a8a7fcbd9"
+    },
+    {
+      "path": "rejected-urlprotocol-attempt/HanlinScriptWidgetCallerCancellationTests.swift",
+      "bytes": 13160,
+      "sha256": "12596a0ffacf77b6bce048e07e1cb405e8e1c97651be418d3a788ee23b104925"
+    },
+    {
+      "path": "rejected-urlprotocol-attempt/baseline-driver.log",
+      "bytes": 2330,
+      "sha256": "282954ca19554fd9714678704e995a88ac8d716f3e2d19c5b81b7e62dae8fcdd"
+    },
+    {
+      "path": "rejected-urlprotocol-attempt/baseline-launch.json",
+      "bytes": 346,
+      "sha256": "74991a8091f9cd26c025fc05316f4cf3ab9096dcc4637cbe3deb8cb42ec85a0e"
+    },
+    {
+      "path": "rejected-urlprotocol-attempt/baseline-results.json",
+      "bytes": 2516,
+      "sha256": "e9cfa05c1c78625908ef12c1696a6ebe0e48b8a9fca516a48280727285667f45"
+    },
+    {
+      "path": "rejected-urlprotocol-attempt/baseline.log",
+      "bytes": 2288,
+      "sha256": "295cc9bd0b9df1f93d01d429c376049be245da88d670b395136a9ddd166c8d9d"
+    },
+    {
+      "path": "rejected-urlprotocol-attempt/fixture-correction.json",
+      "bytes": 458,
+      "sha256": "28c9f5ba2866530e45be714c2e5406d726478b4866bb35057ec34d8fbe0a5f6d"
+    },
+    {
+      "path": "rejected-urlprotocol-attempt/run.py",
+      "bytes": 5322,
+      "sha256": "bb1e32f805e8a5112b9695300541b37041fcfe1032331562c6b5623c97eb8b59"
+    },
+    {
+      "path": "run.py",
+      "bytes": 5358,
+      "sha256": "cf1f60fb70f22cb892e10c79b1d383e2cdd4c7676d34ed07b7d4e85f4b1f67d3"
+    },
+    {
+      "path": "test/HanlinScriptWidgetCallerCancellationTests.swift",
+      "bytes": 9920,
+      "sha256": "d99765e20b77eb9a9772f42002dc81983a86962905767a85da5cee37232e3eee"
+    },
+    {
+      "path": "toolchain.json",
+      "bytes": 723,
+      "sha256": "7de13f4b5203048466d90dd815d4ca0642f3dbd0a6780288997b3ab757110f63"
+    }
+  ]
+}
