@@ -10,9 +10,9 @@ struct HanlinWorkflowValueEditor: View {
     private typealias Editing = HanlinWorkflowExpressionEditing
     let title: String
     let references: [HanlinWorkflowExpressionReference]
-    private let apply: (HanlinWorkflowValue) throws -> Void
+    private let apply: (HanlinWorkflowValue, HanlinWorkflowValue) throws -> Void
     @Environment(\.dismiss) private var dismiss
-    @State private var draft: HanlinWorkflowValue
+    @State private var edit: Editing.Draft<HanlinWorkflowValue>
     @State private var savedKinds: [Editing.ValueKind: HanlinWorkflowValue] = [:]
     @State private var newMember = ""
     @State private var renamingMember: String?
@@ -26,9 +26,8 @@ struct HanlinWorkflowValueEditor: View {
 
     init(title: String, value: Binding<HanlinWorkflowValue>,
          references: [HanlinWorkflowExpressionReference] = []) {
-        let expected = value.wrappedValue
-        self.init(title: title, initial: expected, references: references) { candidate in
-            value.wrappedValue = try Editing.committing(candidate, expected: expected,
+        self.init(title: title, initial: value.wrappedValue, references: references) { candidate, baseline in
+            value.wrappedValue = try Editing.committing(candidate, expected: baseline,
                                                        current: value.wrappedValue)
             guard value.wrappedValue == candidate else { throw Editing.EditError.changedValue }
         }
@@ -36,12 +35,17 @@ struct HanlinWorkflowValueEditor: View {
 
     init(title: String, initial: HanlinWorkflowValue,
          references: [HanlinWorkflowExpressionReference],
-         apply: @escaping (HanlinWorkflowValue) throws -> Void) {
+         apply: @escaping (HanlinWorkflowValue, HanlinWorkflowValue) throws -> Void) {
         self.title = title
         self.references = HanlinWorkflowExpressionReference.unique(references)
         self.apply = apply
-        _draft = State(initialValue: initial)
+        _edit = State(initialValue: Editing.Draft(initial: initial))
         _numberText = State(initialValue: Self.numberText(initial))
+    }
+
+    private var draft: HanlinWorkflowValue {
+        get { edit.value }
+        nonmutating set { edit.value = newValue }
     }
 
     private func text(_ key: String) -> String { HanlinWorkflowExpressionText.string(key) }
@@ -75,7 +79,7 @@ struct HanlinWorkflowValueEditor: View {
                 Button(text("Apply")) {
                     do {
                         try Editing.validate(draft)
-                        try apply(draft)
+                        try apply(draft, edit.baseline)
                         dismiss()
                     } catch { self.error = HanlinWorkflowExpressionText.message(for: error) }
                 }
@@ -220,8 +224,8 @@ struct HanlinWorkflowValueEditor: View {
                 if let value = members[key] {
                     NavigationLink {
                         AnyView(HanlinWorkflowValueEditor(title: fieldTitle(key), initial: value,
-                            references: references) { candidate in
-                                guard case .object(var current) = draft, current[key] == value else {
+                            references: references) { candidate, baseline in
+                                guard case .object(var current) = draft, current[key] == baseline else {
                                     throw Editing.EditError.changedValue
                                 }
                                 current[key] = candidate
@@ -267,9 +271,9 @@ struct HanlinWorkflowValueEditor: View {
                 let expected = items[index]
                 NavigationLink {
                     AnyView(HanlinWorkflowValueEditor(title: text("Item") + " " + (index + 1).formatted(),
-                        initial: expected, references: references) { candidate in
+                        initial: expected, references: references) { candidate, baseline in
                             guard case .array(var current) = draft, current.indices.contains(index),
-                                  current[index] == expected else { throw Editing.EditError.changedValue }
+                                  current[index] == baseline else { throw Editing.EditError.changedValue }
                             current[index] = candidate; draft = .array(current)
                         })
                 } label: {

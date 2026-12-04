@@ -126,6 +126,35 @@ struct HanlinWorkflowExpressionEditingTests {
         #expect(changedCondition == .not(originalCondition))
     }
 
+    @Test func retainedDraftUsesOpeningBaselineWithRefreshedApply() throws {
+        let original = HanlinWorkflowValue.reference("/inputs/original")
+        var edit = Editing.Draft(initial: original)
+        edit.value = .template("my retained draft")
+        var current = HanlinWorkflowValue.literal(.string("updated externally"))
+        let refreshedApply: (HanlinWorkflowValue, HanlinWorkflowValue) throws -> Void = { candidate, baseline in
+            current = try Editing.committing(candidate, expected: baseline, current: current)
+        }
+        #expect(throws: Editing.EditError.changedValue) {
+            try refreshedApply(edit.value, edit.baseline)
+        }
+        #expect(edit.baseline == original)
+        #expect(current == .literal(.string("updated externally")))
+
+        let originalCondition = HanlinWorkflowCondition.exists("/inputs/original")
+        var conditionEdit = Editing.Draft(initial: originalCondition)
+        conditionEdit.value = .all([])
+        var currentCondition = HanlinWorkflowCondition.not(originalCondition)
+        let refreshedConditionApply: (HanlinWorkflowCondition, HanlinWorkflowCondition) throws -> Void = {
+            candidate, baseline in
+            currentCondition = try Editing.committing(candidate, expected: baseline, current: currentCondition)
+        }
+        #expect(throws: Editing.EditError.changedValue) {
+            try refreshedConditionApply(conditionEdit.value, conditionEdit.baseline)
+        }
+        #expect(conditionEdit.baseline == originalCondition)
+        #expect(currentCondition == .not(originalCondition))
+    }
+
     @Test func referenceSuggestionsRetainActualContextOnly() {
         let suggestions = [
             HanlinWorkflowExpressionReference(title: "Input", pointer: "/inputs"),

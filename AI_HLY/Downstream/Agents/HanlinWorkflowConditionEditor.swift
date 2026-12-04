@@ -9,17 +9,16 @@ struct HanlinWorkflowConditionEditor: View {
     private typealias Editing = HanlinWorkflowExpressionEditing
     let title: String
     let references: [HanlinWorkflowExpressionReference]
-    private let apply: (HanlinWorkflowCondition) throws -> Void
+    private let apply: (HanlinWorkflowCondition, HanlinWorkflowCondition) throws -> Void
     @Environment(\.dismiss) private var dismiss
-    @State private var draft: HanlinWorkflowCondition
+    @State private var edit: Editing.Draft<HanlinWorkflowCondition>
     @State private var savedKinds: [Editing.ConditionKind: HanlinWorkflowCondition] = [:]
     @State private var error: String?
 
     init(title: String, condition: Binding<HanlinWorkflowCondition>,
          references: [HanlinWorkflowExpressionReference] = []) {
-        let expected = condition.wrappedValue
-        self.init(title: title, initial: expected, references: references) { candidate in
-            condition.wrappedValue = try Editing.committing(candidate, expected: expected,
+        self.init(title: title, initial: condition.wrappedValue, references: references) { candidate, baseline in
+            condition.wrappedValue = try Editing.committing(candidate, expected: baseline,
                                                            current: condition.wrappedValue)
             guard condition.wrappedValue == candidate else { throw Editing.EditError.changedValue }
         }
@@ -27,11 +26,16 @@ struct HanlinWorkflowConditionEditor: View {
 
     init(title: String, initial: HanlinWorkflowCondition,
          references: [HanlinWorkflowExpressionReference],
-         apply: @escaping (HanlinWorkflowCondition) throws -> Void) {
+         apply: @escaping (HanlinWorkflowCondition, HanlinWorkflowCondition) throws -> Void) {
         self.title = title
         self.references = HanlinWorkflowExpressionReference.unique(references)
         self.apply = apply
-        _draft = State(initialValue: initial)
+        _edit = State(initialValue: Editing.Draft(initial: initial))
+    }
+
+    private var draft: HanlinWorkflowCondition {
+        get { edit.value }
+        nonmutating set { edit.value = newValue }
     }
 
     private func text(_ key: String) -> String { HanlinWorkflowExpressionText.string(key) }
@@ -61,7 +65,7 @@ struct HanlinWorkflowConditionEditor: View {
                 Button(text("Apply")) {
                     do {
                         try Editing.validate(draft)
-                        try apply(draft)
+                        try apply(draft, edit.baseline)
                         dismiss()
                     } catch { self.error = HanlinWorkflowExpressionText.message(for: error) }
                 }
@@ -80,8 +84,8 @@ struct HanlinWorkflowConditionEditor: View {
             Section {
                 NavigationLink {
                     HanlinWorkflowValueEditor(title: text("Left value"), initial: left,
-                        references: references) { candidate in
-                            guard case .equals(let current, let other) = draft, current == left else {
+                        references: references) { candidate, baseline in
+                            guard case .equals(let current, let other) = draft, current == baseline else {
                                 throw Editing.EditError.changedValue
                             }
                             draft = .equals(candidate, other)
@@ -91,8 +95,8 @@ struct HanlinWorkflowConditionEditor: View {
                 }
                 NavigationLink {
                     HanlinWorkflowValueEditor(title: text("Right value"), initial: right,
-                        references: references) { candidate in
-                            guard case .equals(let other, let current) = draft, current == right else {
+                        references: references) { candidate, baseline in
+                            guard case .equals(let other, let current) = draft, current == baseline else {
                                 throw Editing.EditError.changedValue
                             }
                             draft = .equals(other, candidate)
@@ -119,8 +123,8 @@ struct HanlinWorkflowConditionEditor: View {
             Section {
                 NavigationLink {
                     AnyView(HanlinWorkflowConditionEditor(title: text("Condition to invert"),
-                        initial: condition, references: references) { candidate in
-                            guard case .not(let current) = draft, current == condition else {
+                        initial: condition, references: references) { candidate, baseline in
+                            guard case .not(let current) = draft, current == baseline else {
                                 throw Editing.EditError.changedValue
                             }
                             draft = .not(candidate)
@@ -141,9 +145,9 @@ struct HanlinWorkflowConditionEditor: View {
                 NavigationLink {
                     AnyView(HanlinWorkflowConditionEditor(
                         title: text("Condition") + " " + (index + 1).formatted(), initial: expected,
-                        references: references) { candidate in
+                        references: references) { candidate, baseline in
                             var current = try currentConditions(all: all)
-                            guard current.indices.contains(index), current[index] == expected else {
+                            guard current.indices.contains(index), current[index] == baseline else {
                                 throw Editing.EditError.changedValue
                             }
                             current[index] = candidate

@@ -5,6 +5,18 @@ import HanlinPlatformContracts
 /// Editor-only operations on the original workflow expressions. Serialization,
 /// reference resolution and execution remain owned by HanlinHostContracts.
 enum HanlinWorkflowExpressionEditing {
+    /// Store this entire snapshot in State. A reconstructed View may receive a
+    /// newer source, but its existing draft must retain the baseline it opened.
+    struct Draft<Value> {
+        let baseline: Value
+        var value: Value
+
+        init(initial: Value) {
+            baseline = initial
+            value = initial
+        }
+    }
+
     enum ValueKind: String, CaseIterable {
         case literal = "Literal value"
         case reference = "Reference"
