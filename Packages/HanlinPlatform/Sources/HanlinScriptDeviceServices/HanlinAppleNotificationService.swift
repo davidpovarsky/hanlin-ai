@@ -1,45 +1,81 @@
 #if os(iOS)
 import Foundation
+import CoreLocation
+import AVFoundation
+import AudioToolbox
 import UserNotifications
 
 public actor HanlinAppleNotificationService {
-    private let center: UNUserNotificationCenter
+    private let suppliedCenter: UNUserNotificationCenter?
 
-    public init(center: UNUserNotificationCenter = .current()) { self.center = center }
+    // Resolve the application-owned singleton only when an operation needs it.
+    // Construction and cancelled/invalid requests must not touch native state.
+    private var center: UNUserNotificationCenter { suppliedCenter ?? .current() }
+
+    public init(center: UNUserNotificationCenter) { self.suppliedCenter = center }
+    public init() { self.suppliedCenter = nil }
 
     public func requestAuthorization() async throws -> Bool {
-        try await center.requestAuthorization(options: [.alert, .badge, .sound])
+        try Task.checkCancellation()
+        let granted = try await center.requestAuthorization(options: [.alert, .badge, .sound])
+        try Task.checkCancellation()
+        return granted
     }
 
     public func schedule(_ notification: HanlinScriptLocalNotification) async throws {
         try Task.checkCancellation()
-        guard !notification.id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-              !notification.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-              notification.badge.map({ $0 >= 0 }) ?? true,
-              notification.interruptionLevel.map({ ["passive", "active", "timeSensitive"].contains($0) }) ?? true else {
-            throw HanlinAppleDeviceServiceError.invalidRequest("notification")
+        // Build and validate before any system prompt. Direct Swift calls and
+        // decoded agent/SDK calls have exactly the same native preconditions.
+        let request = try Self.nativeRequest(notification)
+        if let category = notification.categoryIdentifier {
+            let categories = await center.notificationCategories()
+            try Task.checkCancellation()
+            guard categories.contains(where: { $0.identifier == category }) else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("notification_category_not_registered")
+            }
         }
-        if case let .timeInterval(seconds, repeats) = notification.trigger {
-            try HanlinAppleNotificationTrigger(kind: .timeInterval, seconds: seconds, repeats: repeats).validate()
+        if case .location = notification.trigger {
+            guard CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self) else {
+                throw HanlinAppleDeviceServiceError.unavailable(.location)
+            }
+            // Reuse the existing authorization service; no new monitoring loop,
+            // background tracker or alternate location manager is started.
+            let permission = try await HanlinAppleLocationService().requestAccess()
+            guard permission.granted else { throw HanlinAppleDeviceServiceError.denied(.location) }
         }
         guard try await requestAuthorization() else {
             throw HanlinAppleDeviceServiceError.denied(.notifications)
         }
         try Task.checkCancellation()
+        try await center.add(request)
+    }
+
+    /// Pure native request construction, without authorization or submission.
+    nonisolated static func nativeRequest(_ notification: HanlinScriptLocalNotification) throws -> UNNotificationRequest {
+        try HanlinAppleNotificationScheduleRequest.validate(notification)
         let content = UNMutableNotificationContent()
         content.title = notification.title
         content.subtitle = notification.subtitle
         content.body = notification.body
         content.badge = notification.badge.map(NSNumber.init(value:))
         content.threadIdentifier = notification.threadIdentifier
-        content.sound = notification.silent ? nil : .default
+        content.categoryIdentifier = notification.categoryIdentifier ?? ""
+        if let name = notification.soundName {
+            _ = try soundURL(named: name)
+            content.sound = UNNotificationSound(named: UNNotificationSoundName(rawValue: name))
+        } else {
+            content.sound = notification.silent ? nil : .default
+        }
         content.interruptionLevel = switch notification.interruptionLevel {
         case "passive": .passive
         case "timeSensitive": .timeSensitive
         default: .active
         }
-        if let data = notification.userInfoJSON,
-           let object = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+        if let data = notification.userInfoJSON {
+            // Shape was validated above; never discard malformed userInfo.
+            guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("notification_user_info")
+            }
             content.userInfo = object
         }
         let trigger: UNNotificationTrigger? = switch notification.trigger {
@@ -47,15 +83,64 @@ public actor HanlinAppleNotificationService {
             nil
         case let .timeInterval(seconds, repeats):
             UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: repeats)
-        case let .calendar(values, timeZoneIdentifier, repeats):
+        case let .calendar(_, _, repeats):
             UNCalendarNotificationTrigger(
-                dateMatching: try Self.dateComponents(values, timeZoneIdentifier: timeZoneIdentifier),
+                dateMatching: HanlinAppleNotificationTrigger(nativeValue: notification.trigger).calendarDateComponents(),
                 repeats: repeats
             )
+        case let .location(value, repeats):
+            Self.locationTrigger(value, repeats: repeats)
         }
-        try await center.add(.init(identifier: notification.id, content: content, trigger: trigger))
+        return .init(identifier: notification.id, content: content, trigger: trigger)
     }
 
+    private nonisolated static func locationTrigger(
+        _ value: HanlinAppleNotificationRegion, repeats: Bool
+    ) -> UNLocationNotificationTrigger {
+        let region = CLCircularRegion(center: .init(latitude: value.latitude, longitude: value.longitude),
+                                      radius: value.radiusMeters, identifier: value.identifier)
+        region.notifyOnEntry = value.notifyOnEntry
+        region.notifyOnExit = value.notifyOnExit
+        return UNLocationNotificationTrigger(region: region, repeats: repeats)
+    }
+
+    /// The sound must really exist in a location UserNotifications can load.
+    /// Reading its format does not create an audio engine or activate AVAudioSession.
+    nonisolated static func soundURL(
+        named name: String, bundle: Bundle = .main, soundsDirectory: URL? = nil
+    ) throws -> URL {
+        guard !name.contains("/"), !name.contains("\\"), !name.contains("\0"),
+              ["aiff", "aif", "wav", "caf"].contains((name as NSString).pathExtension.lowercased()) else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("notification_sound_format")
+        }
+        let library = soundsDirectory ?? FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)
+            .first?.appendingPathComponent("Sounds", isDirectory: true)
+        let candidates = [
+            bundle.url(forResource: name, withExtension: nil),
+            library?.appendingPathComponent(name, isDirectory: false)
+        ].compactMap { $0 }
+        let roots = [bundle.resourceURL, library].compactMap { $0?.resolvingSymlinksInPath().standardizedFileURL.path }
+        guard let url = candidates.first(where: { candidate in
+            let resolved = candidate.resolvingSymlinksInPath().standardizedFileURL
+            return roots.contains(where: { resolved.path.hasPrefix($0 + "/") })
+                && (try? resolved.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true
+        }) else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("notification_sound_not_found")
+        }
+        let file: AVAudioFile
+        do { file = try AVAudioFile(forReading: url) }
+        catch { throw HanlinAppleDeviceServiceError.invalidRequest("notification_sound_unreadable") }
+        let format = file.fileFormat.streamDescription.pointee.mFormatID
+        guard [kAudioFormatLinearPCM, kAudioFormatAppleIMA4, kAudioFormatULaw, kAudioFormatALaw].contains(format),
+              file.processingFormat.sampleRate.isFinite, file.processingFormat.sampleRate > 0 else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("notification_sound_format")
+        }
+        let duration = Double(file.length) / file.processingFormat.sampleRate
+        guard duration > 0, duration < 30 else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("notification_sound_duration")
+        }
+        return url
+    }
 
     /// Returns only after UserNotifications accepts the schedule. Future delivery
     /// remains subject to system settings, trigger conditions and device state.
@@ -173,6 +258,15 @@ public actor HanlinAppleNotificationService {
                             timeZoneIdentifier: components.timeZone?.identifier)
             triggerType = "calendar"
             nextDate = calendar.nextTriggerDate()
+        } else if let location = request.trigger as? UNLocationNotificationTrigger,
+                  let region = location.region as? CLCircularRegion {
+            trigger = .init(kind: .location, repeats: location.repeats, region: .init(
+                identifier: region.identifier, latitude: region.center.latitude,
+                longitude: region.center.longitude, radiusMeters: region.radius,
+                notifyOnEntry: region.notifyOnEntry, notifyOnExit: region.notifyOnExit
+            ))
+            triggerType = "location"
+            nextDate = nil
         } else if request.trigger == nil {
             trigger = .init()
             triggerType = "immediate"
@@ -195,37 +289,5 @@ public actor HanlinAppleNotificationService {
         )
     }
 
-    private static func dateComponents(
-        _ values: [String: Int],
-        timeZoneIdentifier: String?
-    ) throws -> DateComponents {
-        var components = DateComponents()
-        if let timeZoneIdentifier {
-            guard let timeZone = TimeZone(identifier: timeZoneIdentifier) else {
-                throw HanlinAppleDeviceServiceError.invalidRequest("notification_time_zone")
-            }
-            components.timeZone = timeZone
-        }
-        components.era = values["era"]
-        components.year = values["year"]
-        components.yearForWeekOfYear = values["yearForWeekOfYear"]
-        components.quarter = values["quarter"]
-        components.month = values["month"]
-        components.weekOfMonth = values["weekOfMonth"]
-        components.weekOfYear = values["weekOfYear"]
-        components.weekday = values["weekday"]
-        components.weekdayOrdinal = values["weekdayOrdinal"]
-        components.day = values["day"]
-        components.hour = values["hour"]
-        components.minute = values["minute"]
-        components.second = values["second"]
-        components.nanosecond = values["nanosecond"]
-        guard Calendar.current.nextDate(
-            after: Date(), matching: components, matchingPolicy: .nextTime
-        ) != nil else {
-            throw HanlinAppleDeviceServiceError.invalidRequest("notification_date_components")
-        }
-        return components
-    }
 }
 #endif

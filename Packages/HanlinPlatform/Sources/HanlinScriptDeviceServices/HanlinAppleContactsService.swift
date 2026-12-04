@@ -235,24 +235,31 @@ public actor HanlinAppleContactsService {
 
     private nonisolated static func keys(includeImage: Bool) -> [CNKeyDescriptor] {
         var keys = [CNContactIdentifierKey, CNContactTypeKey, CNContactNamePrefixKey, CNContactGivenNameKey,
-                    CNContactMiddleNameKey, CNContactFamilyNameKey, CNContactNameSuffixKey, CNContactNicknameKey,
+                    CNContactMiddleNameKey, CNContactFamilyNameKey, CNContactPreviousFamilyNameKey,
+                    CNContactNameSuffixKey, CNContactNicknameKey,
                     CNContactPhoneticGivenNameKey, CNContactPhoneticMiddleNameKey, CNContactPhoneticFamilyNameKey,
-                    CNContactOrganizationNameKey, CNContactDepartmentNameKey, CNContactJobTitleKey,
+                    CNContactOrganizationNameKey, CNContactPhoneticOrganizationNameKey,
+                    CNContactDepartmentNameKey, CNContactJobTitleKey,
                     CNContactPhoneNumbersKey, CNContactEmailAddressesKey, CNContactUrlAddressesKey,
-                    CNContactPostalAddressesKey, CNContactBirthdayKey, CNContactImageDataAvailableKey] as [CNKeyDescriptor]
+                    CNContactPostalAddressesKey, CNContactBirthdayKey, CNContactNonGregorianBirthdayKey,
+                    CNContactDatesKey, CNContactRelationsKey, CNContactSocialProfilesKey,
+                    CNContactInstantMessageAddressesKey, CNContactImageDataAvailableKey] as [CNKeyDescriptor]
         keys.append(CNContactFormatter.descriptorForRequiredKeys(for: .fullName))
         if includeImage { keys.append(CNContactImageDataKey as CNKeyDescriptor) }
         return keys
     }
 
-    private nonisolated static func value(_ contact: CNContact, includeImage: Bool) -> HanlinAppleContactValue {
+    nonisolated static func value(_ contact: CNContact, includeImage: Bool) -> HanlinAppleContactValue {
         var fields = HanlinContactFields()
+        fields.contactType = contact.contactType == .organization ? .organization : .person
         fields.namePrefix = contact.namePrefix; fields.givenName = contact.givenName
         fields.middleName = contact.middleName; fields.familyName = contact.familyName
+        fields.previousFamilyName = contact.previousFamilyName
         fields.nameSuffix = contact.nameSuffix; fields.nickname = contact.nickname
         fields.phoneticGivenName = contact.phoneticGivenName; fields.phoneticMiddleName = contact.phoneticMiddleName
         fields.phoneticFamilyName = contact.phoneticFamilyName
-        fields.organizationName = contact.organizationName; fields.departmentName = contact.departmentName
+        fields.organizationName = contact.organizationName; fields.phoneticOrganizationName = contact.phoneticOrganizationName
+        fields.departmentName = contact.departmentName
         fields.jobTitle = contact.jobTitle
         fields.phones = contact.phoneNumbers.map { .init(label: $0.label, value: $0.value.stringValue) }
         fields.emails = contact.emailAddresses.map { .init(label: $0.label, value: $0.value as String) }
@@ -264,6 +271,20 @@ public actor HanlinAppleContactsService {
         }
         if let birthday = contact.birthday, let month = birthday.month, let day = birthday.day {
             fields.birthday = .init(year: birthday.year, month: month, day: day)
+        }
+        fields.nonGregorianBirthday = contact.nonGregorianBirthday.flatMap(HanlinContactNonGregorianBirthday.init)
+        fields.dates = contact.dates.compactMap { date in
+            let components = date.value as DateComponents
+            guard let month = components.month, let day = components.day else { return nil }
+            return .init(label: date.label, value: .init(year: components.year, month: month, day: day))
+        }
+        fields.relations = contact.contactRelations.map { .init(label: $0.label, value: $0.value.name) }
+        fields.socialProfiles = contact.socialProfiles.map {
+            .init(label: $0.label, urlString: $0.value.urlString, username: $0.value.username,
+                  userIdentifier: $0.value.userIdentifier, service: $0.value.service)
+        }
+        fields.instantMessageAddresses = contact.instantMessageAddresses.map {
+            .init(label: $0.label, username: $0.value.username, service: $0.value.service)
         }
         if includeImage { fields.imageBase64 = contact.imageData?.base64EncodedString() }
         return .init(identifier: contact.identifier,
@@ -280,7 +301,22 @@ public actor HanlinAppleContactsService {
         let fields = contact.fields
         let phones = (fields.phones ?? []).map(\.value).joined(separator: " ")
         let emails = (fields.emails ?? []).map(\.value).joined(separator: " ")
-        let text = [contact.displayName, fields.organizationName ?? "", fields.nickname ?? "", phones, emails].joined(separator: " ")
+        let addresses = (fields.postalAddresses ?? []).flatMap {
+            [$0.street, $0.city, $0.state, $0.postalCode, $0.country, $0.isoCountryCode,
+             $0.subAdministrativeArea, $0.subLocality].compactMap { $0 }
+        }
+        let profileText = (fields.socialProfiles ?? []).flatMap {
+            [$0.urlString, $0.username, $0.userIdentifier, $0.service].compactMap { $0 }
+        }
+        let names = [contact.displayName, fields.namePrefix, fields.givenName, fields.middleName,
+                     fields.familyName, fields.previousFamilyName, fields.nameSuffix, fields.nickname,
+                     fields.phoneticGivenName, fields.phoneticMiddleName, fields.phoneticFamilyName,
+                     fields.organizationName, fields.phoneticOrganizationName, fields.departmentName,
+                     fields.jobTitle].compactMap { $0 }
+        let related = (fields.relations ?? []).map(\.value)
+        let messages = (fields.instantMessageAddresses ?? []).flatMap { [$0.username, $0.service] }
+        let links = (fields.urls ?? []).map(\.value)
+        let text = (names + [phones, emails] + addresses + profileText + related + messages + links).joined(separator: " ")
         return includes(text, request.query) && includes(fields.organizationName ?? "", request.company) &&
             includes(phones, request.phone) && includes(emails, request.email) &&
             (request.birthdayMonth == nil || fields.birthday?.month == request.birthdayMonth) &&
@@ -290,16 +326,19 @@ public actor HanlinAppleContactsService {
     nonisolated static func apply(_ fields: HanlinContactFields, to contact: CNMutableContact) throws {
         try fields.validate()
         let clear = Set(fields.clearFields ?? [])
+        if let value = fields.contactType { contact.contactType = value == .organization ? .organization : .person }
         if let value = fields.namePrefix { contact.namePrefix = value }
         if let value = fields.givenName { contact.givenName = value }
         if let value = fields.middleName { contact.middleName = value }
         if let value = fields.familyName { contact.familyName = value }
+        if let value = fields.previousFamilyName { contact.previousFamilyName = value }
         if let value = fields.nameSuffix { contact.nameSuffix = value }
         if let value = fields.nickname { contact.nickname = value }
         if let value = fields.phoneticGivenName { contact.phoneticGivenName = value }
         if let value = fields.phoneticMiddleName { contact.phoneticMiddleName = value }
         if let value = fields.phoneticFamilyName { contact.phoneticFamilyName = value }
         if let value = fields.organizationName { contact.organizationName = value }
+        if let value = fields.phoneticOrganizationName { contact.phoneticOrganizationName = value }
         if let value = fields.departmentName { contact.departmentName = value }
         if let value = fields.jobTitle { contact.jobTitle = value }
         if let values = fields.phones {
@@ -316,22 +355,38 @@ public actor HanlinAppleContactsService {
                 return .init(label: $0.label, value: value)
             }
         }
-        if let value = fields.birthday {
-            var date = DateComponents()
-            date.year = value.year; date.month = value.month; date.day = value.day
-            contact.birthday = date
+        if let value = fields.birthday { contact.birthday = value.nativeValue }
+        if let value = fields.nonGregorianBirthday { contact.nonGregorianBirthday = value.nativeValue }
+        if let values = fields.dates {
+            contact.dates = values.map { .init(label: $0.label, value: $0.value.nativeValue as NSDateComponents) }
+        }
+        if let values = fields.relations {
+            contact.contactRelations = values.map { .init(label: $0.label, value: CNContactRelation(name: $0.value)) }
+        }
+        if let values = fields.socialProfiles {
+            contact.socialProfiles = values.map {
+                .init(label: $0.label, value: CNSocialProfile(urlString: $0.urlString, username: $0.username,
+                      userIdentifier: $0.userIdentifier, service: $0.service))
+            }
+        }
+        if let values = fields.instantMessageAddresses {
+            contact.instantMessageAddresses = values.map {
+                .init(label: $0.label, value: CNInstantMessageAddress(username: $0.username, service: $0.service))
+            }
         }
         if let image = fields.imageBase64 { contact.imageData = Data(base64Encoded: image) }
         if clear.contains("namePrefix") { contact.namePrefix = "" }
         if clear.contains("givenName") { contact.givenName = "" }
         if clear.contains("middleName") { contact.middleName = "" }
         if clear.contains("familyName") { contact.familyName = "" }
+        if clear.contains("previousFamilyName") { contact.previousFamilyName = "" }
         if clear.contains("nameSuffix") { contact.nameSuffix = "" }
         if clear.contains("nickname") { contact.nickname = "" }
         if clear.contains("phoneticGivenName") { contact.phoneticGivenName = "" }
         if clear.contains("phoneticMiddleName") { contact.phoneticMiddleName = "" }
         if clear.contains("phoneticFamilyName") { contact.phoneticFamilyName = "" }
         if clear.contains("organizationName") { contact.organizationName = "" }
+        if clear.contains("phoneticOrganizationName") { contact.phoneticOrganizationName = "" }
         if clear.contains("departmentName") { contact.departmentName = "" }
         if clear.contains("jobTitle") { contact.jobTitle = "" }
         if clear.contains("phones") { contact.phoneNumbers = [] }
@@ -339,6 +394,11 @@ public actor HanlinAppleContactsService {
         if clear.contains("urls") { contact.urlAddresses = [] }
         if clear.contains("postalAddresses") { contact.postalAddresses = [] }
         if clear.contains("birthday") { contact.birthday = nil }
+        if clear.contains("nonGregorianBirthday") { contact.nonGregorianBirthday = nil }
+        if clear.contains("dates") { contact.dates = [] }
+        if clear.contains("relations") { contact.contactRelations = [] }
+        if clear.contains("socialProfiles") { contact.socialProfiles = [] }
+        if clear.contains("instantMessageAddresses") { contact.instantMessageAddresses = [] }
         if clear.contains("imageBase64") { contact.imageData = nil }
     }
 }
