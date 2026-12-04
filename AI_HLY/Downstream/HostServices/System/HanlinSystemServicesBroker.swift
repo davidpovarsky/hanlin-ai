@@ -644,6 +644,18 @@ extension HanlinSystemServicesBroker {
             try requireCapability("alarms", in: context)
             try HanlinAppleAlarmInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
         }
+        if inputFamily == "maps" {
+            // Apply the original MapKit request policy before generic parsing.
+            // Native search, route and map output limits remain downstream.
+            try requireCapability("maps", in: context)
+            try HanlinAppleMapInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "screen_capture" {
+            // Admit the original capture request before generic parameter Data.
+            // Session ownership and recording cleanup remain in the native route.
+            try requireCapability("screen_capture", in: context)
+            try HanlinAppleScreenCaptureInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
         if operationID == "notifications.schedule" {
             // Only scheduling uses this policy; read/removal operations retain
             // their original contracts. Admit before generic parameter Data.

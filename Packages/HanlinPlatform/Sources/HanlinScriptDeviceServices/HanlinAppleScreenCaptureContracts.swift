@@ -61,16 +61,25 @@ public struct HanlinScreenCaptureRequest: Codable, Sendable {
         self.operation = operation; self.sessionID = sessionID
     }
     public static func decode(_ json: String) throws -> Self {
+        try decode(json, inputBudget: .standard)
+    }
+    public static func decode(_ json: String, inputBudget: HanlinAppleScreenCaptureInputBudget) throws -> Self {
+        try inputBudget.validateWireByteCount(json.utf8.count)
         let data = Data(json.utf8)
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let name = object["operation"] as? String, let operation = HanlinScreenCaptureOperation(rawValue: name) else {
             throw invalid("operation_required")
         }
         try validateObject(object, keys: operation.requestKeys)
+        try inputBudget.validateRawValues(object)
         let result = try JSONDecoder().decode(Self.self, from: data)
-        try result.validate(); return result
+        try result.validate(inputBudget: inputBudget); return result
     }
     public func validate() throws {
+        try validate(inputBudget: .standard)
+    }
+    public func validate(inputBudget: HanlinAppleScreenCaptureInputBudget) throws {
+        try inputBudget.validateRequestValues(self)
         try Self.validateObject(JSONSerialization.jsonObject(with: JSONEncoder().encode(self)) as? [String: Any] ?? [:],
                                 keys: operation.requestKeys)
         if ![.capabilities, .requestSelection, .status].contains(operation), sessionID == nil {

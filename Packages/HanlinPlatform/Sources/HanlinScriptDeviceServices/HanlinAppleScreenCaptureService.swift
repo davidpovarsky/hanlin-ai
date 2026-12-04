@@ -58,9 +58,18 @@ public final class HanlinAppleScreenCaptureService {
                         outputURL: URL? = nil,
                         prepareBackgroundMicrophone: (@MainActor @Sendable () async throws -> HanlinScreenCaptureMicrophoneLease)? = nil)
         async throws -> HanlinScreenCaptureResult {
+        try await execute(request, ownerID: ownerID, outputURL: outputURL,
+                          prepareBackgroundMicrophone: prepareBackgroundMicrophone, inputBudget: .standard)
+    }
+
+    public func execute(_ request: HanlinScreenCaptureRequest, ownerID: String,
+                        outputURL: URL? = nil,
+                        prepareBackgroundMicrophone: (@MainActor @Sendable () async throws -> HanlinScreenCaptureMicrophoneLease)? = nil,
+                        inputBudget: HanlinAppleScreenCaptureInputBudget)
+        async throws -> HanlinScreenCaptureResult {
         // A cancelled owner task must still be able to release its session.
         if request.operation != .stop && request.operation != .cancel { try Task.checkCancellation() }
-        try request.validate()
+        try request.validate(inputBudget: inputBudget)
         guard !ownerID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw HanlinScreenCaptureRequest.invalid("host_owner_required")
         }
