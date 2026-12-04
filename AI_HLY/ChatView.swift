@@ -31,6 +31,7 @@ struct ChatView: View {
     @State private var composerDraft = HanlinComposerDraft()
     @State private var capabilitySendError = ""
     @State private var showsCapabilitySendError = false
+    @State private var retryPersistenceError: String?
 
     // One owner for native edits, restored drafts and send clears. Keeping the
     // value behind the original ChatView's stable reference lets the external
@@ -881,6 +882,14 @@ struct ChatView: View {
         .alert(String(localized: "Attached capability", table: "ComposerCapabilityErrors", bundle: HanlinLocalization.bundle), isPresented: $showsCapabilitySendError) {
             Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) { }
         } message: { Text(capabilitySendError) }
+        .alert(Text(String(localized: "chat_retry_failed_title", table: "ConversationPersistence",
+                           bundle: HanlinLocalization.bundle)),
+            isPresented: Binding(get: { retryPersistenceError != nil },
+                set: { if !$0 { retryPersistenceError = nil } })) {
+            Button(hanlin: "OK", role: .cancel) { retryPersistenceError = nil }
+        } message: {
+            Text(retryPersistenceError ?? "")
+        }
         .background {
             // Observe typing below the transcript. Neither the workspace nor
             // its SwiftData conversation changes for every native keystroke.
@@ -2589,20 +2598,18 @@ struct ChatView: View {
     
     // 重新请求
     private func retryRequest(for message: ChatMessages) {
-        let previousMessages = chatTemps
-        guard ChatTurnStateOperations.cleanupTurnForRetry(
-            targetMessage: message,
-            chatTemps: &chatTemps,
-            context: nil
-        ) else { return }
-        let remainingIDs = Set(chatTemps.map(\.id))
-        let removedMessages = previousMessages.filter { !remainingIDs.contains($0.id) }
-        let ctx = context
-        DispatchQueue.main.async {
-            for removed in removedMessages {
-                ctx.delete(removed)
-            }
-            try? ctx.save()
+        guard !isResponding, !agentSessionOwner.inlineToolIsRunning else { return }
+        // Capture the original writer before changing either persisted rows or
+        // the displayed history. A later admission cannot revive this scope.
+        let writeScope = HanlinApplicationLegacyWriteAuthority.capture(for: chatRecord, in: context)
+        do {
+            guard try ChatTurnStateOperations.cleanupTurnForRetry(
+                targetMessage: message, chatTemps: &chatTemps, record: chatRecord,
+                context: context, temporary: TemporaryRecord, scope: writeScope
+            ) else { return }
+        } catch {
+            retryPersistenceError = error.localizedDescription
+            return
         }
 
         retryMessagesOverride = nil
@@ -2610,7 +2617,7 @@ struct ChatView: View {
         handleMessageSending(ifObservingMode: isObserving)
         isRetry = false
     }
-    
+
     /// Catalog imports/reordering update only the cache and its selected index.
     /// They must not reset the draft, attachments, manual modes or current run.
     private func refreshModelCatalog(_ catalog: [AllModels]) {
@@ -2887,35 +2894,69 @@ enum ChatTurnStateOperations {
         return searchMsg
     }
 
+    /// The original display-only operation remains available to local callers.
+    /// Persisted UI retries use the throwing original-writer overload below.
+    @discardableResult
+    static func cleanupTurnForRetry(
+        targetMessage: ChatMessages,
+        chatTemps: inout [ChatMessages]
+    ) -> Bool {
+        guard let range = retryRange(targetMessage: targetMessage, messages: chatTemps) else { return false }
+        chatTemps.removeSubrange(range)
+        return true
+    }
+
+    /// Complete the original synchronous save before publishing removal or
+    /// starting a new request. No queued deletion can race the following turn.
+    @MainActor
     @discardableResult
     static func cleanupTurnForRetry(
         targetMessage: ChatMessages,
         chatTemps: inout [ChatMessages],
-        context: ModelContext? = nil
-    ) -> Bool {
-        guard let tempIndex = chatTemps.lastIndex(where: { $0.id == targetMessage.id }) else {
-            return false
-        }
-        var groupStart = tempIndex
-        while groupStart > 0 {
-            guard let previous = chatTemps[safe: groupStart - 1] else { break }
-            if previous.role != "user" {
-                groupStart -= 1
-            } else {
-                break
-            }
-        }
+        record: ChatRecords,
+        context: ModelContext,
+        temporary: Bool,
+        scope: HanlinApplicationLegacyWriteAuthority.MutationScope
+    ) throws -> Bool {
+        guard let range = retryRange(targetMessage: targetMessage, messages: chatTemps) else { return false }
+        guard let current = chatTemps.last(where: { $0.id == targetMessage.id }),
+              current === targetMessage else { throw HanlinHostError.staleContext }
+        try HanlinConversationMutation.requireOriginal(record, in: context, temporary: temporary)
+        let removed = Array(chatTemps[range])
+        guard removed.allSatisfy({ row in
+            guard !row.isDeleted else { return false }
+            if row.modelContext === context { return row.record === record }
+            // An original detached error/display row has no persistent write.
+            return row.modelContext == nil && (row.record == nil || row.record === record)
+        }) else { throw HanlinHostError.staleContext }
 
-        let removedMessages = Array(chatTemps.suffix(from: groupStart))
-        if let context {
-            for removed in removedMessages {
-                context.delete(removed)
+        if temporary && record.modelContext == nil {
+            guard removed.allSatisfy({ $0.modelContext == nil }) else { throw HanlinHostError.staleContext }
+            let removedObjects = Set(removed.map { ObjectIdentifier($0) })
+            record.messages = (record.messages ?? []).filter { !removedObjects.contains(ObjectIdentifier($0)) }
+        } else {
+            try scope.perform(on: record, in: context) { save in
+                for row in removed where row.modelContext === context { context.delete(row) }
+                try save()
             }
-            try? context.save()
         }
-        chatTemps.removeSubrange(groupStart..<chatTemps.count)
+        // A failed admission/save leaves the caller's array intact and prevents
+        // retry admission. Other pending edits are never broadly rolled back.
+        chatTemps.removeSubrange(range)
         return true
     }
+
+    private static func retryRange(targetMessage: ChatMessages, messages: [ChatMessages]) -> Range<Int>? {
+        guard let tempIndex = messages.lastIndex(where: { $0.id == targetMessage.id }) else { return nil }
+        var groupStart = tempIndex
+        while groupStart > 0 {
+            guard let previous = messages[safe: groupStart - 1] else { break }
+            if previous.role != "user" { groupStart -= 1 }
+            else { break }
+        }
+        return groupStart..<messages.count
+    }
+
 }
 
 

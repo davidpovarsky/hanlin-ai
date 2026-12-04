@@ -127,7 +127,7 @@ struct HanlinLabelRevealLifecycleTests {
             "This native transition case requires the actual standard OS configuration")
     }
 
-    fileprivate enum Language: String, CaseIterable {
+    enum Language: String, CaseIterable {
         case english, hebrew
         var title: String {
             self == .english ? "Cafe\u{301}  finished\nExact source" : "שָׁלוֹם  הושלם\nExact source"
@@ -136,10 +136,10 @@ struct HanlinLabelRevealLifecycleTests {
         var locale: Locale { Locale(identifier: self == .hebrew ? "he" : "en") }
     }
 
-    fileprivate enum Suppression: String, CaseIterable {
+    enum Suppression: String, CaseIterable {
         case branch, scene, preset
 
-        @MainActor func apply(to control: Control) {
+        @MainActor fileprivate func apply(to control: Control) {
             switch self {
             case .branch: control.branchVisible = false
             case .scene: control.phase = .inactive
@@ -147,7 +147,7 @@ struct HanlinLabelRevealLifecycleTests {
             }
         }
 
-        @MainActor func restore(_ control: Control) {
+        @MainActor fileprivate func restore(_ control: Control) {
             switch self {
             case .branch: control.branchVisible = true
             case .scene: control.phase = .active

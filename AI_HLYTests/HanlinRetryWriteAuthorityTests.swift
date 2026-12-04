@@ -1,0 +1,230 @@
+import Foundation
+import HanlinHostContracts
+import HanlinPersistenceAdapters
+import SwiftData
+import Testing
+@testable import AI_Hanlin
+
+/// Exercise the original UI operation with real SwiftData rows and PR29 permits.
+/// The fixture never installs a runtime or changes a process-global application.
+@MainActor
+@Suite("Original UI retry writer", .serialized)
+struct HanlinRetryWriteAuthorityTests {
+    enum AdmissionFailure: CaseIterable { case empty, expiredSource, replaced, invalidated }
+
+    @MainActor
+    private final class Fixture {
+        let container: ModelContainer
+        let context: ModelContext
+        let original: ChatRecords
+        let foreign: ChatRecords
+        let user: ChatMessages
+        let tool: ChatMessages
+        let target: ChatMessages
+        let laterUser: ChatMessages
+        let laterAssistant: ChatMessages
+        let foreignMessage: ChatMessages
+        let authority: HanlinApplicationLegacyWriteAuthority
+        let configuration: HanlinApplicationConfiguration
+        let hostContext: HanlinHostContext
+        let access: HanlinSharedConversationAccess
+        let sqlite: HanlinSQLiteConversationStore
+        var sourceIsCurrent = true
+
+        init(directory: URL, text: String = "Retry original message") throws {
+            let authority = HanlinApplicationLegacyWriteAuthority()
+            let configuration = HanlinApplicationConfiguration(appIdentifier: "retry-writer-fixture",
+                accountIdentifier: "fixture-account", workspaceIdentifier: "fixture-workspace",
+                storage: .inMemory, legacyWriteAuthority: authority)
+            let container = try ModelContainer(for: ChatRecords.self, ChatMessages.self,
+                configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+            let context = container.mainContext
+            context.autosaveEnabled = false
+            let original = ChatRecords(id: UUID(), name: "Retry conversation", type: "chat")
+            let foreign = ChatRecords(id: UUID(), name: "Other conversation", type: "chat")
+            let user = ChatMessages(role: "user", text: text, record: original)
+            let tool = ChatMessages(role: "tool", text: "Original tool output", record: original)
+            let target = ChatMessages(role: "assistant", text: "Original response", record: original)
+            let laterUser = ChatMessages(role: "user", text: "Later question", record: original)
+            let laterAssistant = ChatMessages(role: "assistant", text: "Later response", record: original)
+            let foreignMessage = ChatMessages(role: "assistant", text: "Other response", record: foreign)
+            context.insert(original); context.insert(foreign)
+            for row in [user, tool, target, laterUser, laterAssistant, foreignMessage] { context.insert(row) }
+            original.messages = [user, tool, target, laterUser, laterAssistant]
+            foreign.messages = [foreignMessage]
+            try context.save()
+            let namespace = try configuration.namespace(conversationID: original.id!, temporary: false)
+            let hostContext = HanlinHostContext(namespace: namespace, sceneID: UUID(), generation: UUID())
+            let access = try HanlinSharedConversationAccess(verifiedContext: hostContext, isTemporary: false, isPrivate: false)
+            self.container = container; self.context = context
+            self.original = original; self.foreign = foreign
+            self.user = user; self.tool = tool; self.target = target
+            self.laterUser = laterUser; self.laterAssistant = laterAssistant; self.foreignMessage = foreignMessage
+            self.authority = authority; self.configuration = configuration
+            self.hostContext = hostContext; self.access = access
+            self.sqlite = try HanlinSQLiteConversationStore(directory: directory, access: access)
+        }
+
+        var messages: [ChatMessages] { [user, tool, target, laterUser, laterAssistant] }
+
+        func admit() async throws {
+            _ = try await authority.admitLegacyWrite(for: original.id!, sceneID: hostContext.sceneID,
+                configuration: configuration, modelContext: context, store: sqlite, access: access) { [weak self] in
+                    guard let self, sourceIsCurrent else { throw HanlinHostError.staleContext }
+                }
+        }
+
+        func persistedIDs(_ record: ChatRecords) throws -> Set<UUID> {
+            let reader = ModelContext(container)
+            reader.autosaveEnabled = false
+            let id = record.id
+            let rows = try reader.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
+            #expect(rows.count == 1)
+            let stored = try #require(rows.first)
+            return withExtendedLifetime(reader) { Set((stored.messages ?? []).map(\.id)) }
+        }
+
+        func persistedForeignTitle() throws -> String? {
+            let reader = ModelContext(container)
+            reader.autosaveEnabled = false
+            let id = foreign.id
+            let rows = try reader.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
+            let stored = try #require(rows.first)
+            return withExtendedLifetime(reader) { stored.name }
+        }
+    }
+
+    private func withFixture(text: String = "Retry original message",
+                             _ operation: (Fixture) async throws -> Void) async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("HanlinRetryWriter-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let fixture = try Fixture(directory: directory, text: text)
+        defer { fixture.authority.invalidate() }
+        try await operation(fixture)
+    }
+
+    @Test(arguments: ["Retry with original English", "ניסיון חוזר עם ההודעה המקורית"])
+    func cleanupIsDurableBeforeTheNextTurnAndHasNoQueuedDeletion(_ text: String) async throws {
+        try await withFixture(text: text) { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            var visible = f.messages
+            #expect(try ChatTurnStateOperations.cleanupTurnForRetry(targetMessage: f.target,
+                chatTemps: &visible, record: f.original, context: f.context, temporary: false, scope: scope))
+            #expect(visible.count == 1 && visible.first === f.user && visible.first?.text == text)
+            #expect(try f.persistedIDs(f.original) == [f.user.id])
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+            #expect(!f.context.hasChanges)
+
+            let next = ChatMessages(role: "assistant", text: "New response after retry", record: f.original)
+            try scope.perform(on: f.original, in: f.context) { save in
+                f.context.insert(next)
+                try save()
+            }
+            await Task.yield()
+            #expect(try f.persistedIDs(f.original) == [f.user.id, next.id])
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+            #expect(!f.context.hasChanges)
+        }
+    }
+
+    @Test(arguments: AdmissionFailure.allCases)
+    func aCapturedClosedWriterCannotPublishRemoval(_ failure: AdmissionFailure) async throws {
+        try await withFixture { f in
+            if failure != .empty { try await f.admit() }
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            switch failure {
+            case .empty: break
+            case .expiredSource: f.sourceIsCurrent = false
+            case .replaced: try await f.admit()
+            case .invalidated: f.authority.invalidate()
+            }
+            var visible = f.messages
+            let before = visible.map(\.id)
+            do {
+                _ = try ChatTurnStateOperations.cleanupTurnForRetry(targetMessage: f.target,
+                    chatTemps: &visible, record: f.original, context: f.context, temporary: false, scope: scope)
+                Issue.record("Retry accepted a closed original writer")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(visible.map(\.id) == before && visible.allSatisfy { !$0.isDeleted })
+            #expect(try f.persistedIDs(f.original) == Set(before))
+            #expect(f.context.deletedModelsArray.isEmpty && !f.context.hasChanges)
+        }
+    }
+
+    @Test
+    func foreignPendingEditsAreNeitherSavedNorRolledBackByRetry() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            f.foreign.name = "Unsaved other title"
+            var visible = f.messages
+            let before = visible.map(\.id)
+            do {
+                _ = try ChatTurnStateOperations.cleanupTurnForRetry(targetMessage: f.target,
+                    chatTemps: &visible, record: f.original, context: f.context, temporary: false, scope: scope)
+                Issue.record("Retry accepted unrelated pending writes")
+            } catch { #expect(error as? HanlinHostError == .unresolvedWrite) }
+            #expect(visible.map(\.id) == before && f.foreign.name == "Unsaved other title")
+            #expect(f.context.hasChanges && f.context.deletedModelsArray.isEmpty)
+            #expect(try f.persistedForeignTitle() == "Other conversation")
+            #expect(try f.persistedIDs(f.original) == Set(before))
+        }
+    }
+
+    @Test(arguments: [false, true])
+    func aForeignOrReparentedMessageCannotJoinTheDeletedTail(_ reparented: Bool) async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            if reparented { f.foreignMessage.record = f.original }
+            var visible = f.messages + [f.foreignMessage]
+            let before = visible.map(\.id)
+            do {
+                _ = try ChatTurnStateOperations.cleanupTurnForRetry(targetMessage: f.target,
+                    chatTemps: &visible, record: f.original, context: f.context, temporary: false, scope: scope)
+                Issue.record("Retry accepted a foreign message")
+            } catch {
+                #expect(error as? HanlinHostError == (reparented ? .unresolvedWrite : .staleContext))
+            }
+            #expect(visible.map(\.id) == before && f.context.deletedModelsArray.isEmpty)
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+            #expect(f.foreignMessage.record === (reparented ? f.original : f.foreign))
+        }
+    }
+
+    @Test
+    func detachedDisplayRowsLeaveWithTheirOriginalPersistedTurn() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let display = ChatMessages(role: "error", text: "Display-only original failure")
+            var visible = f.messages + [display]
+            #expect(try ChatTurnStateOperations.cleanupTurnForRetry(targetMessage: f.target,
+                chatTemps: &visible, record: f.original, context: f.context, temporary: false, scope: scope))
+            #expect(visible.count == 1 && visible.first === f.user)
+            #expect(try f.persistedIDs(f.original) == [f.user.id])
+            #expect(display.modelContext == nil && !display.isDeleted && !f.context.hasChanges)
+        }
+    }
+
+    @Test
+    func anEphemeralRetryNeverTouchesThePersistentContext() async throws {
+        try await withFixture { f in
+            let temporary = ChatRecords(id: UUID(), name: "Temporary", type: "chat")
+            let user = ChatMessages(role: "user", text: "Temporary request", record: temporary)
+            let answer = ChatMessages(role: "assistant", text: "Temporary answer", record: temporary)
+            temporary.messages = [user, answer]
+            var visible = [user, answer]
+            let scope = HanlinApplicationLegacyWriteAuthority.capture(for: temporary, in: f.context)
+            #expect(try ChatTurnStateOperations.cleanupTurnForRetry(targetMessage: answer,
+                chatTemps: &visible, record: temporary, context: f.context, temporary: true, scope: scope))
+            #expect(visible.count == 1 && visible.first === user)
+            #expect((temporary.messages ?? []).map(\.id) == [user.id])
+            #expect(temporary.modelContext == nil && !f.context.hasChanges)
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+        }
+    }
+}

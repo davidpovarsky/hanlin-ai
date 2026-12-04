@@ -44,26 +44,32 @@ enum HanlinConversationMutation {
     }
 
     private static func saveMetadata(_ record: ChatRecords, in context: ModelContext,
-                                     temporary: Bool, update: () -> Void) throws {
+                                      temporary: Bool,
+                                      scope: HanlinApplicationLegacyWriteAuthority.MutationScope? = nil,
+                                      update: () -> Void) throws {
         try requireOriginal(record, in: context, temporary: temporary)
         if temporary && record.modelContext == nil { update(); return }
-        if context.hasChanges { try context.save() }
-        update()
-        do { try context.save() }
-        catch { context.rollback(); throw error }
+        let scope = scope ?? HanlinApplicationLegacyWriteAuthority.capture(for: record, in: context)
+        try scope.perform(on: record, in: context) { save in
+            if context.hasChanges { try save() }
+            update()
+            do { try save() }
+            catch { context.rollback(); throw error }
+        }
     }
 
     @discardableResult
     static func rename(_ record: ChatRecords, title: String, announceChange: Bool,
-                       in context: ModelContext, temporary: Bool = false) throws -> ChatMessages? {
+                       in context: ModelContext, temporary: Bool = false,
+                       scope: HanlinApplicationLegacyWriteAuthority.MutationScope? = nil) throws -> ChatMessages? {
         guard !title.isEmpty else { throw HanlinConversationMutationError.emptyTitle }
         try requireOriginal(record, in: context, temporary: temporary)
         let titleChanged = record.name != title
         guard titleChanged || !record.metadataWasManuallyEdited else { return nil }
-        HanlinConversationAutoMetadata.invalidate(record, in: context)
         let ephemeral = temporary && record.modelContext == nil
         var announcement: ChatMessages?
-        try saveMetadata(record, in: context, temporary: temporary) {
+        try saveMetadata(record, in: context, temporary: temporary, scope: scope) {
+            HanlinConversationAutoMetadata.invalidate(record, in: context)
             if announceChange && titleChanged {
                 let text = String(format: String(localized: "Conversation renamed to %@",
                     bundle: HanlinLocalization.bundle), title)
@@ -111,11 +117,12 @@ enum HanlinConversationMutation {
     @discardableResult
     static func applyGeneratedMetadata(_ metadata: HanlinConversationMetadata,
                                        to record: ChatRecords, expected: MetadataSnapshot,
-                                       in context: ModelContext, temporary: Bool = false) throws -> Bool {
+                                        in context: ModelContext, temporary: Bool = false,
+                                        scope: HanlinApplicationLegacyWriteAuthority.MutationScope? = nil) throws -> Bool {
         try requireOriginal(record, in: context, temporary: temporary)
         guard !record.metadataWasManuallyEdited, MetadataSnapshot(record) == expected,
               HanlinConversationMetadataPolicy.isPlaceholderTitle(record.name) else { return false }
-        try saveMetadata(record, in: context, temporary: temporary) {
+        try saveMetadata(record, in: context, temporary: temporary, scope: scope) {
             record.name = metadata.title
             // Retain a legacy user-selected icon even when its old placeholder title is eligible.
             if record.icon == nil || record.icon == HanlinConversationMetadata.defaultIcon {
@@ -134,16 +141,21 @@ enum HanlinConversationMutation {
     static func delete(_ record: ChatRecords, in context: ModelContext, temporary: Bool = false) throws {
         try requireOriginal(record, in: context, temporary: temporary)
         let id = record.id!
-        HanlinConversationAutoMetadata.invalidate(record, in: context)
-        HanlinConversationRunLease.revoke(container: context.container, conversationID: id)
         if temporary && record.modelContext == nil {
+            HanlinConversationAutoMetadata.invalidate(record, in: context)
+            HanlinConversationRunLease.revoke(container: context.container, conversationID: id)
             record.messages = []
             record.agentSDKRecordData = nil
         } else {
-            if context.hasChanges { try context.save() }
-            context.delete(record)
-            do { try context.save() }
-            catch { context.rollback(); throw error }
+            let scope = HanlinApplicationLegacyWriteAuthority.capture(for: record, in: context)
+            try scope.perform(on: record, in: context) { save in
+                HanlinConversationAutoMetadata.invalidate(record, in: context)
+                HanlinConversationRunLease.revoke(container: context.container, conversationID: id)
+                if context.hasChanges { try save() }
+                context.delete(record)
+                do { try save() }
+                catch { context.rollback(); throw error }
+            }
         }
         publish(id, originalRow: ObjectIdentifier(record), kind: .deleted, in: context.container)
     }
@@ -175,9 +187,10 @@ enum HanlinConversationMutation {
             store = HanlinAppConversationStore(context: context, conversation: record,
                 namespace: namespace, conversationID: id, temporary: temporary)
         }
-        HanlinConversationAutoMetadata.invalidate(record, in: context)
-        HanlinConversationRunLease.revoke(container: context.container, conversationID: id)
-        let replacement = try store.clearHistory(replacementText: replacementText ?? originalClearedText)
+        let replacement = try store.clearHistory(replacementText: replacementText ?? originalClearedText) {
+            HanlinConversationAutoMetadata.invalidate(record, in: context)
+            HanlinConversationRunLease.revoke(container: context.container, conversationID: id)
+        }
         publish(id, originalRow: ObjectIdentifier(record), kind: .historyCleared, messageID: replacement.id, in: context.container)
         return replacement
     }
@@ -272,7 +285,12 @@ enum HanlinConversationAutoMetadata {
         inFlight[key] = token
         defer { if inFlight[key] == token { inFlight.removeValue(forKey: key) } }
         let ephemeral = temporary && record.modelContext == nil
-        if !ephemeral && context.hasChanges { try context.save() }
+        let writeScope = HanlinApplicationLegacyWriteAuthority.capture(for: record, in: context)
+        if !ephemeral {
+            try writeScope.perform(on: record, in: context) { save in
+                if context.hasChanges { try save() }
+            }
+        }
         let expected = HanlinConversationMutation.MetadataSnapshot(record)
         let sources = users.map(Source.init)
         let metadata: HanlinConversationMetadata
@@ -298,7 +316,7 @@ enum HanlinConversationAutoMetadata {
                   sourcesAreCurrent(sources, in: stored) else { return false }
         }
         return try HanlinConversationMutation.applyGeneratedMetadata(metadata, to: record,
-            expected: expected, in: context, temporary: temporary)
+            expected: expected, in: context, temporary: temporary, scope: writeScope)
     }
 
     private static func sourcesAreCurrent(_ sources: [Source], in record: ChatRecords) -> Bool {
