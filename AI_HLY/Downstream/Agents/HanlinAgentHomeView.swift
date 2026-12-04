@@ -180,6 +180,15 @@ struct HanlinAgentHomeView: View {
         .init(profile: profile, conversationID: conversationID, mode: mode, context: liveContext?.identity)
     }
 
+    /// View preservation only: execution still requires the original current
+    /// context. A different conversation/profile must not display this Home.
+    private static func isWithdrawnContext(_ displayed: PreparationID?, from original: PreparationID) -> Bool {
+        guard let displayed else { return false }
+        return original.mode == .live && displayed.mode == .live && original.context != nil &&
+            displayed.context == nil && displayed.profile == original.profile &&
+            displayed.conversationID == original.conversationID
+    }
+
     private var displayedProfile: HanlinAgentProfile {
         if case .live(let live) = openUI,
            live.preparation.context?.conversationID == preparationID.context?.conversationID {
@@ -338,7 +347,8 @@ struct HanlinAgentHomeView: View {
                 .environment(\.openURL, OpenURLAction { _ in .discarded })
         case .live(let live):
             let state = live.home.state
-            if live.preparation.context?.conversationID == preparationID.context?.conversationID {
+            if live.preparation.context?.conversationID == preparationID.context?.conversationID ||
+                Self.isWithdrawnContext(preparationID, from: live.preparation) {
                 OpenUIBlock(part: live.home.part, state: state,
                     configuration: HanlinAppRichPresentation.rendererConfiguration(messageText: live.home.profile.summary),
                     commitScope: live.scope,
@@ -486,14 +496,24 @@ struct HanlinAgentHomeView: View {
             guard !departure.completed else { throw HanlinHostError.staleContext }
             departure.preparing = true
             defer { departure.preparing = false }
-            let requireView = {
-                guard lifetime.isVisible, lifetime.preparation == live.preparation,
+            let requireDisplayedView = {
+                guard lifetime.isVisible,
+                      lifetime.preparation == live.preparation ||
+                        Self.isWithdrawnContext(lifetime.preparation, from: live.preparation),
                       case .live(let current) = presentation.wrappedValue,
                       current.home === home, current.scope === scope, current.token == live.token,
+                      current.departure === departure,
                       home.state === state else { throw HanlinHostError.staleContext }
-                // Intentional release makes home.requireCurrent unavailable.
-                // The original live UI/profile/context must still be current.
-                try live.context.requireCurrentProfile()
+            }
+            let requireView = {
+                try requireDisplayedView()
+                if choice == .save {
+                    guard lifetime.preparation == live.preparation else { throw HanlinHostError.staleContext }
+                    // Save still needs the original full execution freshness.
+                    // Explicit Discard grants only departure of this exact
+                    // displayed form, including after its context was revoked.
+                    try live.context.requireCurrentProfile()
+                }
             }
             let retireRenderer = {
                 departure.retired = true
@@ -518,7 +538,6 @@ struct HanlinAgentHomeView: View {
                         })
                     case .discard:
                         try Task.checkCancellation()
-                        try home.requireCurrent()
                         try validateInput()
                         retireRenderer()
                     }
@@ -527,7 +546,7 @@ struct HanlinAgentHomeView: View {
                     // Join even if the UI task was cancelled after retirement.
                     // This is the original retained release, never a replay.
                     try await Self.retire(home, presentation: presentation, retiring: retiring,
-                                          retirement: retirement, preservingPresentation: true)
+                                          retirement: retirement, preservingPresentation: { true })
                     departure.released = true
                 }
                 try Task.checkCancellation()
@@ -543,8 +562,7 @@ struct HanlinAgentHomeView: View {
                 // Do not misreport that transition as a post-leave failure.
                 return accepted
             } catch {
-                if lifetime.isVisible, lifetime.preparation == live.preparation,
-                   case .live(let current) = presentation.wrappedValue, current.token == live.token {
+                if (try? requireDisplayedView()) != nil {
                     failure.wrappedValue = error.localizedDescription
                     // A destination can refuse after release (for example, the
                     // original New chat insertion). Keep the same blocked form
@@ -652,8 +670,8 @@ struct HanlinAgentHomeView: View {
         if let failure, case .live(let current) = openUI, current.home === live.home { error = failure }
     }
 
-    private func invalidate(_ live: LivePresentation) {
-        live.inputCommitRecipient?(.retired(live.token))
+    private func invalidate(_ live: LivePresentation, preservingInput: Bool = false) {
+        if !preservingInput { live.inputCommitRecipient?(.retired(live.token)) }
         if let renderer = live.home.rendererGeneration { live.home.rendererLifecycle(.invalidated(renderer)) }
         if mountToken == live.token { mountToken = nil }
     }
@@ -662,16 +680,26 @@ struct HanlinAgentHomeView: View {
         try await retire(live.home)
     }
 
-    private func retire(_ home: HanlinApplicationAgentHome) async throws {
+    private func retire(_ home: HanlinApplicationAgentHome, preservingPresentation: Bool = false) async throws {
+        let lifetime = lifetime
+        let original: PreparationID?
+        if case .live(let current) = openUI, current.home === home { original = current.preparation }
+        else { original = nil }
         try await Self.retire(home, presentation: $openUI, retiring: $retiringHome,
-                              retirement: $retirementTask, preservingPresentation: false)
+            retirement: $retirementTask, preservingPresentation: { [weak lifetime] in
+                // A new scope may be withdrawn while an earlier retirement is
+                // already awaiting the SAME task. Decide from the actual live
+                // UI after that await, never from an obsolete View capture.
+                preservingPresentation || (lifetime?.isVisible == true &&
+                    original.map { Self.isWithdrawnContext(lifetime?.preparation, from: $0) } == true)
+            })
     }
 
     private static func retire(_ home: HanlinApplicationAgentHome,
                                presentation: Binding<HomeOpenUI?>,
                                retiring: Binding<HanlinApplicationAgentHome?>,
                                retirement: Binding<Task<Void, Error>?>,
-                               preservingPresentation: Bool) async throws {
+                               preservingPresentation: @MainActor () -> Bool) async throws {
         let task: Task<Void, Error>
         if retiring.wrappedValue === home, let retirementTask = retirement.wrappedValue {
             task = retirementTask
@@ -682,10 +710,12 @@ struct HanlinAgentHomeView: View {
         }
         do {
             try await task.value
-            if !preservingPresentation,
-               case .live(let current) = presentation.wrappedValue, current.home === home {
-                current.inputCommitRecipient?(.retired(current.token))
-                presentation.wrappedValue = nil
+            if case .live(let current) = presentation.wrappedValue, current.home === home {
+                current.departure.released = true
+                if !preservingPresentation() {
+                    current.inputCommitRecipient?(.retired(current.token))
+                    presentation.wrappedValue = nil
+                }
             }
             if retiring.wrappedValue === home { retiring.wrappedValue = nil; retirement.wrappedValue = nil }
         } catch {
@@ -729,6 +759,20 @@ struct HanlinAgentHomeView: View {
                     publishInputCommit(previous)
                     return
                 }
+                if Self.isWithdrawnContext(request, from: previous.preparation) {
+                    // Withdrawing execution scope cannot discard the visible
+                    // native field or turn a pending join into nil-form exit.
+                    // Retire the original renderer and exact facade immediately,
+                    // but retain this displayed form/input for explicit Discard.
+                    invalidate(previous, preservingInput: true)
+                    if !previous.home.isReleased {
+                        try await retire(previous.home, preservingPresentation: true)
+                        try requirePreparation(request, attempt: attempt)
+                    }
+                    pendingReplacement = nil
+                    confirmedReplacement = nil
+                    return
+                }
                 if hasChanges(previous), confirmedReplacement != request {
                     // Keep the original native editor alive until explicit
                     // discard. The changed profile/context already denies its
@@ -737,7 +781,7 @@ struct HanlinAgentHomeView: View {
                     showsReplacementConfirmation = true
                     return
                 }
-                invalidate(previous)
+                invalidate(previous, preservingInput: true)
                 try await retire(previous)
                 try requirePreparation(request, attempt: attempt)
             }

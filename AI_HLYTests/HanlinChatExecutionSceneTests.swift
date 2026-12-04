@@ -1,0 +1,493 @@
+import Foundation
+import Observation
+import SwiftData
+import SwiftUI
+import Testing
+import UIKit
+import HanlinAgentCore
+import HanlinHostContracts
+import HanlinPlatformContracts
+import HanlinPresentationKit
+@testable import AI_Hanlin
+
+enum HanlinChatExecutionSceneEntry: Sendable {
+    case wrapper, sdkResolver, legacyInitializer
+}
+
+/// The original schema, rows and profile writer are used without a provider
+/// request. The fixture supplies only inert host identity and native UI events.
+@MainActor
+final class HanlinChatExecutionSceneFixture {
+    let container: ModelContainer
+    let row: ChatRecords
+    let profile: HanlinAgentProfile
+    let conversationID: UUID
+    let conversationPersistentID: PersistentIdentifier
+    let originalProfileBytes: String?
+
+    init() throws {
+        container = try ModelContainer(for: HanlinApplicationContext.schema,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let context = container.mainContext
+        let base = AllModels(name: "scene-native-form", displayName: "Scene form model", position: 0,
+            company: "SCENE_NATIVE_TEST", systemProvision: false)
+        context.insert(base)
+        context.insert(APIKeys(name: "Scene metadata only", company: "SCENE_NATIVE_TEST",
+            requestURL: "https://example.invalid", isHidden: false, from: .custom,
+            autoProbeCapabilities: false))
+        let requested = HanlinAgentProfile(name: "Original Chat Home",
+            model: .init(provider: "SCENE_NATIVE_TEST", modelID: "scene-native-form"),
+            defaultToolExposure: .disabled,
+            home: .init(kind: .openUI, content: .object(["source": .string(Self.source)])))
+        let agent = try HanlinAgentEditorPersistence.makeRow(profile: requested, base: base,
+            position: 1, context: context)
+        context.insert(agent)
+        profile = try #require(agent.agentProfileSnapshot())
+        originalProfileBytes = agent.agentProfileJSON
+        row = ChatRecords(name: "Original scene conversation", type: "chat", useModel: 1)
+        row.selectedModelID = agent.id
+        row.input = "Original composer draft טיוטה"
+        context.insert(row)
+        context.insert(UserInfo(useMemory: false, useMap: false, useCalendar: false, useSearch: false,
+            useKnowledge: false, useCode: false, useHealth: false, useWeather: false, useCanvas: false))
+        try context.save()
+        conversationID = try #require(row.id)
+        conversationPersistentID = row.persistentModelID
+    }
+
+    func snapshot(sceneID: UUID) throws -> MessagePresentationSnapshot? {
+        // A second context must observe the committed Save, not an unsaved
+        // mutation of the same @Model object displayed by the native Chat.
+        let reader = ModelContext(container)
+        reader.autosaveEnabled = false
+        defer { withExtendedLifetime(reader) {} }
+        let identifier: UUID? = conversationID
+        var fetch = FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == identifier })
+        fetch.fetchLimit = 2
+        let rows = try reader.fetch(fetch)
+        try #require(rows.count == 1)
+        let committed = try #require(rows.first)
+        try #require(committed.persistentModelID == conversationPersistentID)
+        guard let bytes = committed.agentSDKRecordData else { return nil }
+        let record = try JSONDecoder().decode(HanlinConversationRecord.self, from: bytes)
+        let key = HanlinAgentHomeStateKey(profileID: profile.id, profileRevision: profile.revision,
+            conversationID: conversationID, sceneID: sceneID)
+        guard let state = record.agentHomeStates?.first(where: { $0.key == key }) else { return nil }
+        try state.validate(conversationID: conversationID)
+        return try JSONDecoder().decode(MessagePresentationSnapshot.self, from: state.value.canonicalJSONData())
+    }
+
+    func expectNoConversationExecution() throws {
+        #expect(row.messages?.isEmpty ?? true)
+        let models = try container.mainContext.fetch(FetchDescriptor<AllModels>())
+        #expect(models.count == 2)
+        #expect(models.first(where: { $0.id == profile.id })?.agentProfileJSON == originalProfileBytes)
+        #expect(try container.mainContext.fetch(FetchDescriptor<APIKeys>()).count == 1)
+        if let bytes = row.agentSDKRecordData {
+            let record = try JSONDecoder().decode(HanlinConversationRecord.self, from: bytes)
+            #expect(record.entries.isEmpty)
+        }
+    }
+
+    static let source = """
+    $draft = "Initial scene home"
+    field = Input("sceneDraft", "Scene home draft", "text", null, $draft)
+    root = Stack([field])
+    """
+}
+
+// These are internal declarations so Swift's Observation/Testing macro output
+// has the same visibility as the actual argument and fixture types it uses.
+@MainActor @Observable
+final class HanlinChatExecutionSceneMount {
+    let entry: HanlinChatExecutionSceneEntry
+    let bridge = HanlinActiveComposerSessionBridge()
+    let destination: HanlinConversationDestination
+    var sceneID: UUID?
+    var shown = true
+
+    init(_ fixture: HanlinChatExecutionSceneFixture, entry: HanlinChatExecutionSceneEntry, sceneID: UUID?) {
+        self.entry = entry
+        self.sceneID = sceneID
+        destination = .init(conversationID: fixture.conversationID)
+        bridge.expectedActiveSessionID = fixture.conversationID
+    }
+}
+
+@MainActor
+private struct HanlinChatExecutionSceneRoot: View {
+    let fixture: HanlinChatExecutionSceneFixture
+    let mount: HanlinChatExecutionSceneMount
+
+    private var legacyConversation: ChatView {
+        // Preserve the old initializer as a function reference, not just a
+        // trailing call that could silently bind to a new defaulted overload.
+        let original: @MainActor (ChatRecords, HanlinConversationSurface, CGFloat?, CGSize?, UUID?) -> ChatView =
+            ChatView.init(chatRecord:surface:externalComposerBottomInset:availableComposerWorkspaceSize:matchedMessageID:)
+        return original(fixture.row, .full, nil, nil, nil)
+    }
+
+    var body: some View {
+        NavigationStack {
+            if mount.shown {
+                Group {
+                    switch mount.entry {
+                    case .wrapper:
+                        ChatViewWrapper(chatRecord: fixture.row, matchedMessageID: nil)
+                    case .sdkResolver:
+                        HanlinResolvedConversationView(destination: mount.destination)
+                    case .legacyInitializer:
+                        legacyConversation
+                    }
+                }
+                // This is the exact original provider's optional environment
+                // value. A stable modifier keeps hot nil/UUID replacements on
+                // the SAME Chat mount; .id(scene) would hide the lifetime bug.
+                .environment(\.hanlinAIExecutionSceneID, mount.sceneID)
+            }
+        }
+        .modelContainer(fixture.container)
+        .environment(\.hanlinComposerSessionBridge, mount.bridge)
+    }
+}
+
+/// These cases mount the original Chat constructors, not a direct Home fixture.
+/// They do not claim OS SceneStorage restoration, producer drain, a physical
+/// swipe, public SDK artifact ABI, or a real provider request.
+@Suite(.serialized)
+@MainActor
+struct HanlinChatExecutionSceneTests {
+    enum Replacement: Sendable { case otherScene, absent }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [HanlinChatExecutionSceneEntry.wrapper, .sdkResolver])
+    func savedHomeSurvivesActualChatLeaveAndRemountInTheSameHostScene(entry: HanlinChatExecutionSceneEntry) async throws {
+        let fixture = try HanlinChatExecutionSceneFixture(), sceneID = UUID()
+        let mount = HanlinChatExecutionSceneMount(fixture, entry: entry, sceneID: sceneID)
+        try await withHost(HanlinChatExecutionSceneRoot(fixture: fixture, mount: mount)) { host in
+            try await ready(mount, in: host.view)
+            let firstField = try #require(homeField(in: host.view))
+            let firstInput = try #require(mount.bridge.activeEndpoint?.readInputCommit?())
+            let saved = "Saved in the actual Chat נשמר 🙂"
+            try editHome(saved, in: host.view)
+            try await activate("hanlin-agent-home-save", in: host.view)
+            try await eventually { try fixture.snapshot(sceneID: sceneID)?.values["$draft"] == .string(saved) }
+            let composerDraft = "Keep this draft across Chat remount שמור טיוטה"
+            try editComposer(composerDraft, in: host.view)
+            #expect(mount.bridge.activeEndpoint?.currentMessage == composerDraft)
+
+            // The original bridge commits native input and joins Home release
+            // before this actual containing route removes Chat from the tree.
+            try await leave(fixture, mount: mount, in: host.view)
+            var staleContinuations = 0
+            do {
+                _ = try await firstInput.perform({}, { staleContinuations += 1; return true })
+                Issue.record("A retained input callback from the removed Chat was admitted")
+            } catch let error as HanlinHostError { #expect(error == .staleContext) }
+            #expect(staleContinuations == 0)
+
+            mount.shown = true
+            try await ready(mount, in: host.view, expectedHome: saved)
+            let secondField = try #require(homeField(in: host.view))
+            #expect(secondField !== firstField, "The real native Home field must have been recreated")
+            let secondInput = try #require(mount.bridge.activeEndpoint?.readInputCommit?())
+            #expect(secondInput.id != firstInput.id)
+            #expect(mount.bridge.activeEndpoint?.currentMessage == composerDraft)
+            #expect(composerField(in: host.view)?.text == composerDraft)
+            let restored = try #require(fixture.snapshot(sceneID: sceneID))
+            #expect(restored.values["$draft"] == .string(saved))
+            try fixture.expectNoConversationExecution()
+            try await leave(fixture, mount: mount, in: host.view)
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func twoNativeWindowsKeepDistinctOriginalHomeKeysForTheSameConversation() async throws {
+        let fixture = try HanlinChatExecutionSceneFixture(), firstScene = UUID(), secondScene = UUID()
+        let first = HanlinChatExecutionSceneMount(fixture, entry: .wrapper, sceneID: firstScene)
+        let second = HanlinChatExecutionSceneMount(fixture, entry: .sdkResolver, sceneID: secondScene)
+        try await withHost(HanlinChatExecutionSceneRoot(fixture: fixture, mount: first)) { firstHost in
+            try await ready(first, in: firstHost.view)
+            try editHome("First window חלון ראשון", in: firstHost.view)
+            try await activate("hanlin-agent-home-save", in: firstHost.view)
+            try await eventually { try fixture.snapshot(sceneID: firstScene)?.values["$draft"] == .string("First window חלון ראשון") }
+            try await withHost(HanlinChatExecutionSceneRoot(fixture: fixture, mount: second)) { secondHost in
+                #expect(firstHost.view.window !== secondHost.view.window)
+                try await ready(second, in: secondHost.view)
+                #expect(try fixture.snapshot(sceneID: secondScene) == nil)
+                try editHome("Second window חלון שני", in: secondHost.view)
+                try await activate("hanlin-agent-home-save", in: secondHost.view)
+                try await eventually { try fixture.snapshot(sceneID: secondScene)?.values["$draft"] == .string("Second window חלון שני") }
+                let firstState = try #require(fixture.snapshot(sceneID: firstScene))
+                let secondState = try #require(fixture.snapshot(sceneID: secondScene))
+                #expect(firstState.values["$draft"] == .string("First window חלון ראשון"))
+                #expect(secondState.values["$draft"] == .string("Second window חלון שני"))
+                #expect(homeField(in: firstHost.view)?.text == "First window חלון ראשון")
+                try fixture.expectNoConversationExecution()
+                try await leave(fixture, mount: second, in: secondHost.view)
+            }
+            // The other window advanced the record CAS. Do not turn teardown
+            // into a stale save; explicit discard releases the original facade.
+            try await leave(fixture, mount: first, in: firstHost.view, choice: .discard)
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [HanlinChatExecutionSceneEntry.legacyInitializer, .sdkResolver])
+    func absentHostScopeKeepsTheOrdinaryEndpointButDoesNotAdmitRestorableHome(entry: HanlinChatExecutionSceneEntry) async throws {
+        let fixture = try HanlinChatExecutionSceneFixture()
+        let mount = HanlinChatExecutionSceneMount(fixture, entry: entry, sceneID: nil)
+        try await withHost(HanlinChatExecutionSceneRoot(fixture: fixture, mount: mount)) { host in
+            try await eventually {
+                mount.bridge.activeEndpoint?.isReadyToSend == true &&
+                accessibilityElement("hanlin-agent-home-unavailable", in: host.view) != nil
+            }
+            let endpoint = try #require(mount.bridge.activeEndpoint)
+            try endpoint.validateInputOwner?()
+            #expect(endpoint.readInputCommit?() == nil)
+            #expect(accessibilityElement("hanlin-agent-home-save", in: host.view) == nil)
+            #expect(accessibilityElement("hanlin-chat-execution-scene-unavailable", in: host.view) == nil)
+            #expect(endpoint.currentMessage == "Original composer draft טיוטה")
+            #expect(fixture.row.agentSDKRecordData == nil)
+            try fixture.expectNoConversationExecution()
+            // This proves ordinary endpoint admission, not a provider Send.
+            try await leave(fixture, mount: mount, in: host.view)
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [Replacement.otherScene, .absent])
+    func changedHostScopeRetiresOriginalInputAndSendCallbacksWithoutReplacingTheDraft(replacement: Replacement) async throws {
+        let fixture = try HanlinChatExecutionSceneFixture(), originalScene = UUID(), changedScene = UUID()
+        let mount = HanlinChatExecutionSceneMount(fixture, entry: .sdkResolver, sceneID: originalScene)
+        try await withHost(HanlinChatExecutionSceneRoot(fixture: fixture, mount: mount)) { host in
+            try await ready(mount, in: host.view)
+            try editHome("Saved before scope change נשמר", in: host.view)
+            try await activate("hanlin-agent-home-save", in: host.view)
+            try await eventually { try fixture.snapshot(sceneID: originalScene)?.values["$draft"] == .string("Saved before scope change נשמר") }
+            let originalField = try #require(homeField(in: host.view))
+            let unsaved = "Keep the actual uncommitted field ללא שמירה"
+            try editHome(unsaved, in: host.view)
+            try editComposer("Retain this exact draft שמור 🙂", in: host.view)
+            let originalEndpoint = try #require(mount.bridge.activeEndpoint)
+            let originalInput = try #require(originalEndpoint.readInputCommit?())
+            mount.sceneID = replacement == .otherScene ? changedScene : nil
+            try await eventually {
+                guard let current = mount.bridge.activeEndpoint else { return false }
+                return !current.isReadyToSend && current.registrationToken != originalEndpoint.registrationToken &&
+                    accessibilityElement("hanlin-chat-execution-scene-unavailable", in: host.view) != nil
+            }
+            let retiredEndpoint = try #require(mount.bridge.activeEndpoint)
+            #expect(retiredEndpoint.sessionID == fixture.conversationID)
+            #expect(retiredEndpoint.chatRecord === fixture.row)
+            #expect(retiredEndpoint.currentMessage == "Retain this exact draft שמור 🙂")
+            #expect(composerField(in: host.view)?.text == "Retain this exact draft שמור 🙂")
+            #expect(mount.bridge.homeMessage.isEmpty, "The compact Home draft is not a replacement for this Chat draft")
+            #expect(retiredEndpoint.readInputCommit?()?.id == originalInput.id,
+                    "The original form barrier must survive withdrawal until its release and accepted departure")
+            try await eventually { homeField(in: host.view) === originalField }
+            #expect(originalField.text == unsaved)
+            do {
+                try originalEndpoint.validateInputOwner?()
+                Issue.record("The old registration remained valid after the host scope changed")
+            } catch let error as HanlinComposerInputCommitError { #expect(error == .replaced) }
+            var continuations = 0
+            do {
+                _ = try await originalInput.perform({}, { continuations += 1; return true })
+                Issue.record("The old Home input admitted a continuation in a replaced scene")
+            } catch let error as HanlinHostError { #expect(error == .staleContext) }
+            #expect(continuations == 0)
+            originalEndpoint.onSendUser()
+            originalEndpoint.onSendObserve()
+            try fixture.expectNoConversationExecution()
+            let saved = try #require(fixture.snapshot(sceneID: originalScene))
+            #expect(saved.values["$draft"] == .string("Saved before scope change נשמר"))
+            #expect(try fixture.snapshot(sceneID: changedScene) == nil)
+
+            // Returning the original UUID cannot revive a retired mount. A
+            // real producer retirement/join remains an independent prerequisite.
+            mount.sceneID = originalScene
+            try await eventually { accessibilityElement("hanlin-chat-execution-scene-unavailable", in: host.view) != nil }
+            #expect(mount.bridge.activeEndpoint?.isReadyToSend == false)
+            do {
+                try #require(mount.bridge.activeEndpoint).validateInputOwner?()
+                Issue.record("Changing the UUID back revived a retired endpoint")
+            } catch let error as HanlinComposerInputCommitError { #expect(error == .replaced) }
+            try fixture.expectNoConversationExecution()
+
+            // Normal navigation first attempts the original Save, which must
+            // fail after revocation. Only the same explicit Discard may leave,
+            // after the real Home's retained release has completed.
+            var routes = 0
+            let requestedScene = mount.sceneID
+            mount.bridge.requestNavigationWithRecovery(expectedSessionID: fixture.conversationID,
+                validating: {
+                    guard mount.shown, mount.sceneID == requestedScene else { throw HanlinHostError.staleContext }
+                }, perform: { routes += 1; mount.shown = false })
+            try await eventually { mount.bridge.navigationFailure != nil }
+            let failure = try #require(mount.bridge.navigationFailure)
+            #expect(failure.message == HanlinHostError.staleContext.localizedDescription)
+            #expect(routes == 0 && mount.shown && mount.bridge.requiresNavigationPreparation)
+            #expect(mount.bridge.activeEndpoint?.readInputCommit?()?.id == originalInput.id)
+            #expect(homeField(in: host.view) === originalField && originalField.text == unsaved)
+            #expect(try fixture.snapshot(sceneID: originalScene)?.values["$draft"] == .string("Saved before scope change נשמר"))
+            mount.bridge.retryNavigationFailure(id: failure.id, choice: .discard)
+            try await eventually { routes == 1 && mount.bridge.activeEndpoint == nil && homeField(in: host.view) == nil }
+            #expect(!mount.shown && mount.bridge.navigationFailure == nil)
+            #expect(try fixture.snapshot(sceneID: originalScene)?.values["$draft"] == .string("Saved before scope change נשמר"))
+            #expect(try fixture.snapshot(sceneID: changedScene) == nil)
+            try fixture.expectNoConversationExecution()
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func addingScopeToAnAlreadyMountedLegacyHostRequiresRetirementBeforeLiveHome() async throws {
+        let fixture = try HanlinChatExecutionSceneFixture()
+        let mount = HanlinChatExecutionSceneMount(fixture, entry: .sdkResolver, sceneID: nil)
+        try await withHost(HanlinChatExecutionSceneRoot(fixture: fixture, mount: mount)) { host in
+            try await eventually { mount.bridge.activeEndpoint?.isReadyToSend == true }
+            let original = try #require(mount.bridge.activeEndpoint)
+            let supplied = UUID()
+            mount.sceneID = supplied
+            try await eventually {
+                mount.bridge.activeEndpoint?.isReadyToSend == false &&
+                accessibilityElement("hanlin-chat-execution-scene-unavailable", in: host.view) != nil
+            }
+            #expect(mount.bridge.activeEndpoint?.readInputCommit?() == nil)
+            #expect(mount.bridge.activeEndpoint?.currentMessage == original.currentMessage)
+            #expect(try fixture.snapshot(sceneID: supplied) == nil)
+            do {
+                try original.validateInputOwner?()
+                Issue.record("The retained legacy endpoint survived a hot scope installation")
+            } catch let error as HanlinComposerInputCommitError { #expect(error == .replaced) }
+            try fixture.expectNoConversationExecution()
+
+            // No mounted Home exists to join its rowless operation. Ordinary
+            // isResponding == false cannot certify the original producer join.
+            var routes = 0
+            mount.bridge.requestNavigationWithRecovery(expectedSessionID: fixture.conversationID,
+                validating: {}, perform: { routes += 1 })
+            let failure = try #require(mount.bridge.navigationFailure)
+            #expect(failure.message == HanlinComposerInputCommitError.replaced.localizedDescription)
+            mount.bridge.retryNavigationFailure(id: failure.id, choice: .discard)
+            let retried = try #require(mount.bridge.navigationFailure)
+            #expect(retried.id != failure.id && routes == 0 && mount.shown)
+            #expect(mount.bridge.activeEndpoint?.currentMessage == original.currentMessage)
+            #expect(mount.bridge.activeEndpoint?.readInputCommit?() == nil)
+            // Explicit fixture teardown is not a claim that product leave or
+            // hot replacement has acquired the still-pending producer contract.
+            mount.shown = false
+            try await eventually { mount.bridge.activeEndpoint == nil }
+        }
+    }
+
+    private func ready(_ mount: HanlinChatExecutionSceneMount, in view: UIView,
+                       expectedHome: String = "Initial scene home") async throws {
+        try await eventually {
+            mount.bridge.activeEndpoint?.isReadyToSend == true &&
+            mount.bridge.activeEndpoint?.readInputCommit?() != nil && homeField(in: view)?.text == expectedHome
+        }
+    }
+
+    private func leave(_ fixture: HanlinChatExecutionSceneFixture, mount: HanlinChatExecutionSceneMount,
+                       in view: UIView, choice: HanlinComposerInputCommit.LeaveChoice = .save) async throws {
+        let originalScene = mount.sceneID
+        var routes = 0
+        var failures: [String] = []
+        mount.bridge.requestNavigation(expectedSessionID: fixture.conversationID, choice: choice, validating: {
+            guard mount.shown, mount.sceneID == originalScene else { throw HanlinHostError.staleContext }
+        }, perform: {
+            routes += 1
+            mount.shown = false
+        }, onFailure: { failures.append($0.localizedDescription) })
+        try await eventually { routes == 1 || !failures.isEmpty }
+        #expect(failures.isEmpty)
+        #expect(routes == 1)
+        try await eventually { mount.bridge.activeEndpoint == nil && homeField(in: view) == nil }
+    }
+
+    private func editHome(_ text: String, in view: UIView) throws {
+        let field = try #require(homeField(in: view))
+        #expect(field.becomeFirstResponder())
+        field.selectAll(nil)
+        field.insertText(text)
+        #expect(field.text == text)
+    }
+
+    private func editComposer(_ text: String, in view: UIView) throws {
+        let field = try #require(composerField(in: view))
+        #expect(field.becomeFirstResponder())
+        field.selectAll(nil)
+        field.insertText(text)
+        #expect(field.text == text)
+    }
+
+    private func homeField(in view: UIView) -> UITextField? {
+        let fields: [UITextField] = descendants(in: view)
+        return fields.count == 1 ? fields.first : nil
+    }
+
+    private func composerField(in view: UIView) -> UITextView? {
+        let fields: [UITextView] = descendants(in: view)
+        let editors = fields.filter { $0.isEditable && !$0.isHidden && $0.bounds.height > 0 }
+        return editors.count == 1 ? editors.first : nil
+    }
+
+    private func descendants<T: UIView>(in view: UIView) -> [T] {
+        (view as? T).map { [$0] } ?? view.subviews.flatMap { descendants(in: $0) }
+    }
+
+    private func activate(_ identifier: String, in view: UIView) async throws {
+        try await eventually {
+            guard let element = accessibilityElement(identifier, in: view) else { return false }
+            return element.accessibilityTraits.contains(.button) && !element.accessibilityTraits.contains(.notEnabled)
+        }
+        let element = try #require(accessibilityElement(identifier, in: view))
+        #expect(element.accessibilityActivate())
+    }
+
+    private func accessibilityElement(_ identifier: String, in view: UIView) -> NSObject? {
+        var visited: Set<ObjectIdentifier> = []
+        func find(_ object: NSObject) -> NSObject? {
+            guard visited.insert(ObjectIdentifier(object)).inserted else { return nil }
+            if (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier == identifier { return object }
+            if let view = object as? UIView {
+                for child in view.subviews { if let found = find(child) { return found } }
+            }
+            for child in (object.accessibilityElements ?? []) + (object.automationElements ?? []) {
+                if let child = child as? NSObject, let found = find(child) { return found }
+            }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 {
+                for index in 0..<count {
+                    if let child = object.accessibilityElement(at: index) as? NSObject,
+                       let found = find(child) { return found }
+                }
+            }
+            return nil
+        }
+        return find(view)
+    }
+
+    private func eventually(_ predicate: @MainActor () throws -> Bool) async throws {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(10))
+        while try !predicate(), ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(20)) }
+        try #require(try predicate(), "The original Chat/Scene mount did not reach its expected native state")
+    }
+
+    private func withHost<Content: View>(_ content: Content,
+        operation: @MainActor (UIHostingController<Content>) async throws -> Void) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first(where: { $0.activationState == .foregroundActive }))
+        let previous = scene.windows.first { $0.isKeyWindow }
+        let window = UIWindow(windowScene: scene), host = UIHostingController(rootView: content)
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        host.loadViewIfNeeded(); host.view.layoutIfNeeded()
+        defer {
+            host.view.endEditing(true)
+            window.isHidden = true; window.rootViewController = nil
+            previous?.makeKey()
+        }
+        try #require(window.isKeyWindow && !window.isHidden && host.view.window === window,
+            "The original Chat must be mounted in the actual foreground native window")
+        try await operation(host)
+    }
+}
