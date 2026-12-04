@@ -202,12 +202,13 @@ struct HanlinAppleBluetoothToolIntegrationTests {
     }
 
     @Test func multibyteOuterWireOverflowPrecedesMalformedJSONParsing() async {
-        let limit = HanlinAppleBluetoothBudget.standard.maximumWireBytes + 4_096
+        let limit = max(HanlinAppleBluetoothBudget.standard.maximumWireBytes,
+            HanlinAppleAccessorySetupBudget.standard.maximumWireBytes) + 4_096
         let input = String(repeating: "א", count: limit / 2 + 1)
         #expect(input.count < limit && input.utf8.count > limit)
         let result = await AppleNativeTool(kind: .bluetooth).execute(argumentsJSON: input, context: context())
         #expect(result.isError && result.uiBlocks.flatMap(\.actions).isEmpty)
-        #expect(result.modelText.contains("The Bluetooth request exceeds its original wire limit."))
+        #expect(result.modelText.contains("The Bluetooth tool request exceeds its combined native wire limit."))
     }
 
     @Test func hostWireAdmissionUsesTheOriginalByteBudgetBeforeJSON() {
@@ -307,14 +308,26 @@ struct HanlinAppleBluetoothToolIntegrationTests {
         #expect(Set(properties.keys) == ["operationID", "parameters"])
         let operation = try #require(properties["operationID"] as? [String: Any])
         let ids = try #require(operation["enum"] as? [String])
+        // Preserve exact original Bluetooth admission while the same Tool
+        // also advertises the globally registered AccessorySetupKit family.
+        let bluetoothIDs = ids.filter { $0.hasPrefix("bluetooth.") }
         #if os(iOS) && canImport(CoreBluetooth) && canImport(UIKit)
-        #expect(Set(ids) == Set(HanlinAppleBluetoothOperation.allCases.map(\.operationID)))
+        #expect(Set(bluetoothIDs) == Set(HanlinAppleBluetoothOperation.allCases.map(\.operationID)))
         #else
-        #expect(Set(ids) == ["bluetooth.capabilities"])
+        #expect(Set(bluetoothIDs) == ["bluetooth.capabilities"])
         #endif
+        let setupIDs: Set<String>
+        #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AccessorySetupKit) && canImport(UIKit)
+        setupIDs = Set(HanlinAppleAccessorySetupOperation.allCases.map(\.operationID))
+        #else
+        setupIDs = ["accessory_setup.capabilities"]
+        #endif
+        #expect(Set(ids) == Set(bluetoothIDs).union(setupIDs))
+        #expect(ids.count == Set(ids).count)
         let native = try #require(properties["parameters"] as? [String: Any])
         let fields = try #require(native["properties"] as? [String: Any])
-        for key in ["canPresentUI", "userGesturePresent", "appSessionID", "nativeContext", "path", "inputAttachments"] {
+        for key in ["canPresentUI", "userGesturePresent", "appSessionID", "nativeContext", "path", "inputAttachments",
+            "configuration", "productImage", "newName", "grant"] {
             #expect(fields[key] == nil)
         }
         #expect(tool.composer == nil)

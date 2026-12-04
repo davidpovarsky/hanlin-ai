@@ -9,14 +9,19 @@ struct HanlinAppleBluetoothNativeAppView: View {
     var body: some View {
         Group {
             if let session = context.session {
-                BluetoothBoundView(context: context, session: session)
+                if HanlinAppleBluetoothRoute.isAccessorySetupRoute(context.initialRoute) {
+                    HanlinAppleBluetoothAccessorySetupView(context: context, session: session)
+                } else {
+                    BluetoothBoundView(context: context, session: session)
+                }
             } else {
                 ContentUnavailableView(bluetoothText("unavailable"),
                     systemImage: "antenna.radiowaves.left.and.right",
                     description: Text(bluetoothText("sessionEnded")))
             }
         }
-        .navigationTitle(bluetoothText("title"))
+        .navigationTitle(HanlinAppleBluetoothRoute.isAccessorySetupRoute(context.initialRoute)
+            ? RuntimeL10n.appleNative("accessorySetupNative.title") : bluetoothText("title"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -34,6 +39,15 @@ private struct BluetoothBoundView: View {
             if let controller {
                 Form {
                     BluetoothAvailabilitySection(controller: controller)
+                    Section {
+                        NavigationLink {
+                            HanlinAppleBluetoothAccessorySetupView.overview(context: context, session: session)
+                        } label: {
+                            Label(RuntimeL10n.appleNative("accessorySetupNative.title"), systemImage: "plus.circle")
+                        }
+                        .disabled(!controller.canInteract)
+                        .accessibilityIdentifier("hanlin-bluetooth-accessory-setup")
+                    }
                     if let request = controller.initialRequest {
                         Section(bluetoothText("requestedOperation")) {
                             BluetoothRequestSummary(request: request)

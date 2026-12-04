@@ -17884,6 +17884,1791 @@
           }
         }
       }
+    },
+    "accessorySetupNative.accessories": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessories"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אביזרים"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.accessoryAdded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessory addition observed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נצפתה הוספת אביזר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.accessoryChanged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessory change observed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נצפה שינוי באביזר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.accessoryRemoved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessory removal observed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נצפתה הסרת אביזר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.actionSubmitted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action submitted"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעולה נשלחה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.activationObserved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activation observed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נצפתה הפעלה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.ambiguousIdentity": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More than one accessory matches this identifier."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יותר מאביזר אחד תואם למזהה הזה."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.authorization.authorized": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Authorized"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מורשה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.authorization.awaiting_authorization": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awaiting authorization"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ממתין להרשאה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.authorization.unauthorized": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not authorized"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללא הרשאה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.authorization.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ידוע"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.availability": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setup availability"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זמינות ההגדרה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.cleanupUnconfirmed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ending the native session was not confirmed before the cleanup deadline."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיום ההפעלה המקורית לא אושר לפני תום הזמן שהוקצה לניקוי."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.completion": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native completion succeeded"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההשלמה המקורית הצליחה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.completionError": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completion error"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שגיאת השלמה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.completionObserved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completion callback observed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נצפתה תגובת השלמה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.configuredProducts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configured products"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוצרים שהוגדרו"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.contextEnded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access to this screen ended. Accessory identifiers and events are hidden; action and cleanup observations are retained."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגישה למסך הסתיימה. מזהי האביזרים והאירועים הוסתרו; תצפיות הפעולה וסיום הפעולה נשמרו."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.contextError": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Context error"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שגיאת הקשר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.effect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Observed action outcome"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוצאת הפעולה שנצפתה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.effect.failed_outcome_unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completion failed; effect unknown"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההשלמה נכשלה; ההשפעה אינה ידועה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.effect.native_acknowledged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native API acknowledged"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אושרה בממשק המקורי"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.effect.not_submitted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not submitted"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נשלחה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.effect.submitted_outcome_unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Submitted; outcome unknown"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נשלחה; התוצאה אינה ידועה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.effectMeaning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An API acknowledgment reports the setup request. It does not confirm a Bluetooth connection or an action performed by the accessory."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אישור מהממשק המקורי מתייחס לבקשת ההגדרה. הוא אינו מאשר חיבור Bluetooth או פעולה שביצע האביזר."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.event.accessory_added": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessory added"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אביזר נוסף"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.event.accessory_changed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessory changed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אביזר השתנה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.event.accessory_removed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessory removed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אביזר הוסר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.event.activated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session activated"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההפעלה הופעלה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.event.invalidated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session invalidated"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההפעלה הסתיימה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.event.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other native event"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אירוע מקורי אחר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.event.pairing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pairing stage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שלב השיוך"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.event.picker_dismissed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picker dismissed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבוחר נסגר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.event.picker_presented": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picker presented"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבוחר הוצג"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.event.rename": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename stage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שלב שינוי השם"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.event.setup_failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setup failed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההגדרה נכשלה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.events": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Observed events"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אירועים שנצפו"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.explicitAction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose each accessory action explicitly. Opening or returning to this screen does not repeat an action."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור כל פעולה באביזר במפורש. פתיחת המסך או חזרה אליו אינן חוזרות על פעולה."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.foregroundRequired": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start the action from this active, visible screen."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להתחיל את הפעולה מהמסך הזה כשהוא גלוי ופעיל."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.identityNotFound": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The exact requested accessory was not found."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האביזר המדויק שהתבקש לא נמצא."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.invalidRequest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the action and the exact product or accessory identifiers."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבדוק את הפעולה ואת מזהי המוצר או האביזר המדויקים."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.invalidationObserved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session invalidation observed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נצפה סיום ההפעלה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.invalidationRequested": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ending the session requested"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התבקש סיום ההפעלה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.keepAccessory": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep accessory"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השארת האביזר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.loading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening accessory setup"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת הגדרת האביזרים"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.nativeAccessoryState": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native accessory state"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב האביזר המקורי"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.nativeError": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native error"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שגיאה מקורית"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.nativeEventType": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native event type"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוג האירוע המקורי"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.noAccessories": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No accessories were returned."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא הוחזרו אביזרים."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.notObserved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not observed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נצפתה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.operation.accessories": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read accessories"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קריאת אביזרים"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.operation.capabilities": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check availability"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדיקת זמינות"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.operation.remove_accessory": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove accessory"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת אביזר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.operation.rename_accessory": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename accessory"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שינוי שם האביזר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.operation.show_picker": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an accessory"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת אביזר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.passiveCheck": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking availability does not connect to or change an accessory."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדיקת הזמינות אינה מתחברת לאביזר ואינה משנה אותו."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.physicalDeviceRequired": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessory setup requires a supported physical iPhone or iPad."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת אביזרים דורשת iPhone או iPad פיזי נתמך."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.pickerDismissed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picker dismissed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבוחר נסגר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.pickerPresented": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picker presented"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבוחר הוצג"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.platform": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device support"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמיכת המכשיר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.products": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supported products"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוצרים נתמכים"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.profileID": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Product profile"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פרופיל המוצר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.profileSelection": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the configured products to include in Apple's accessory picker."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור את המוצרים המוגדרים שיופיעו בבוחר האביזרים של Apple."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.readAccessories": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read current accessories"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קריאת האביזרים הנוכחיים"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.readExplicit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This reads the accessories returned by Apple for this app."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולה זו קוראת את האביזרים ש־Apple מחזירה עבור האפליקציה."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove accessory"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת אביזר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.removeReview": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the exact accessory before removing its setup for this app. Cancelling a submitted request cannot undo an effect already reported by Apple."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבדוק את האביזר המדויק לפני הסרת ההגדרה שלו לאפליקציה. ביטול בקשה שנשלחה אינו מבטל השפעה שכבר דווחה על ידי Apple."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.removeTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this accessory?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להסיר את האביזר הזה?"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.rename": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename accessory"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שינוי שם האביזר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.requestedAction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original requested action"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעולה המקורית שהתבקשה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.responseLimit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The returned information reached its limit; the result may be incomplete."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המידע שהוחזר הגיע למגבלה; התוצאה עשויה להיות חלקית."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.returnedAccessories": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Returned accessories"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אביזרים שהוחזרו"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.returnedEvents": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Returned events"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אירועים שהוחזרו"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.runRequested": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run original action"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעלת הפעולה המקורית"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.sessionCreated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session created"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נוצרה הפעלה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.showMore": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show more"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת פריטים נוספים"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.showPicker": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an accessory"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת אביזר"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.shown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shown"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוצגים"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.statusUnknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Availability could not be checked for this screen."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן היה לבדוק את הזמינות במסך הזה."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.targetAccessory": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requested accessory identifier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה האביזר שהתבקש"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.termination": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completion status"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב הסיום"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.termination.cancelled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בוטלה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.termination.completed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הושלמה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.termination.context_invalidated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original context ended"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההקשר המקורי הסתיים"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.termination.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נכשלה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.termination.native_invalidated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native session invalidated"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההפעלה המקורית הסתיימה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.termination.response_limit_exceeded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Response limit exceeded"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חריגה ממגבלת התגובה"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.termination.timed_out": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timed out"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הזמן המוגבל הסתיים"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessory setup"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת אביזרים"
+          }
+        }
+      }
+    },
+    "accessorySetupNative.unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessory setup is unavailable."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת אביזרים אינה זמינה."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.unconfigured": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No supported products are configured for accessory setup in this app."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא הוגדרו באפליקציה מוצרים נתמכים להגדרת אביזרים."
+          }
+        }
+      }
+    },
+    "accessorySetupNative.working": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessory action in progress"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולה באביזר מתבצעת"
+          }
+        }
+      }
+    },
+    "accessorySetupTool.configurationProvided": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuration provided"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סופקה תצורה"
+          }
+        }
+      }
+    },
+    "accessorySetupTool.configurationValid": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valid configuration"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תצורה תקינה"
+          }
+        }
+      }
+    },
+    "accessorySetupTool.configured": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessory profiles are configured. Review actions in the Bluetooth screen."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פרופילי האביזרים הוגדרו. ניתן לבדוק פעולות במסך Bluetooth."
+          }
+        }
+      }
+    },
+    "accessorySetupTool.continuation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review this request in the Bluetooth screen. No accessory action has run."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבדוק את הבקשה במסך Bluetooth. לא בוצעה פעולה באביזר."
+          }
+        }
+      }
+    },
+    "accessorySetupTool.hardwareObserved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hardware support observed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זוהתה תמיכת חומרה"
+          }
+        }
+      }
+    },
+    "accessorySetupTool.invalidConfiguration": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app's accessory configuration is incomplete or invalid."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תצורת האביזרים של האפליקציה אינה מלאה או אינה תקינה."
+          }
+        }
+      }
+    },
+    "accessorySetupTool.openScreen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Bluetooth"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת Bluetooth"
+          }
+        }
+      }
+    },
+    "accessorySetupTool.physicalDeviceRequired": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessory setup requires a supported physical iPhone or iPad."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להגדרת אביזרים נדרש iPhone או iPad פיזי נתמך."
+          }
+        }
+      }
+    },
+    "accessorySetupTool.platformSupported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supported platform"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פלטפורמה נתמכת"
+          }
+        }
+      }
+    },
+    "accessorySetupTool.profileCount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configured profiles"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פרופילים שהוגדרו"
+          }
+        }
+      }
+    },
+    "accessorySetupTool.sessionCreated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native session created"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נוצרה הפעלה מקורית"
+          }
+        }
+      }
+    },
+    "accessorySetupTool.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessory setup"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת אביזרים"
+          }
+        }
+      }
+    },
+    "accessorySetupTool.unconfigured": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app has no trusted accessory configuration."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא הוגדרה באפליקציה תצורת אביזרים מהימנה."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

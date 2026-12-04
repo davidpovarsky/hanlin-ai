@@ -166,9 +166,14 @@ struct AppleNativeTool: NativeTool {
         case .screenCapture: return entries.map(HanlinSystemServicesBroker.screenCaptureHostDescriptor)
         case .speechSynthesis: return entries.map(HanlinAppleCapabilityCatalog.speechSynthesisHostDescriptor)
         case .bluetooth:
-            return entries.filter {
+            let bluetooth = entries.filter {
                 $0.operationID == "bluetooth.capabilities" || HanlinSystemServicesBroker.bluetoothHostIsInstalled
             }
+            // Only original global membership can expose this additive family.
+            let setup = HanlinAppleCapabilityCatalog.search(.init(family: "accessory_setup")).filter {
+                $0.operationID == "accessory_setup.capabilities" || HanlinSystemServicesBroker.accessorySetupHostIsInstalled
+            }
+            return bluetooth + setup
         default: return entries
         }
     }
@@ -233,7 +238,7 @@ struct AppleNativeTool: NativeTool {
         case .nfc:
             Self.nfcToolDescription
         case .bluetooth:
-            Self.bluetoothToolDescription
+            Self.bluetoothToolDescription + " " + Self.accessorySetupToolDescription
         case .visionKit:
             Self.visionKitToolDescription
         case .tabular:
@@ -346,12 +351,20 @@ struct AppleNativeTool: NativeTool {
         var isVisionTracking = false
         var isMediaAudioConversion = false
         var isMediaVideoCodec = false
+        var isAccessorySetup = false
         var systemOperationID: String?
         var visionSourceFile: NativeUIFileReference?
         var translationRequest: HanlinTranslationRequest?
         do {
-            if kind == .bluetooth, argumentsJSON.utf8.count > HanlinAppleBluetoothBudget.standard.maximumWireBytes + 4_096 {
-                throw HanlinHostServiceError.invalidRequest("The Bluetooth request exceeds its original wire limit.")
+            if kind == .bluetooth {
+                // The one original Tool admits two native request families.
+                // Bound the shared envelope before Data/JSON allocation; each
+                // selected family retains its stricter native request policy.
+                let maximum = max(HanlinAppleBluetoothBudget.standard.maximumWireBytes,
+                    HanlinAppleAccessorySetupBudget.standard.maximumWireBytes) + 4_096
+                guard argumentsJSON.utf8.count <= maximum else {
+                    throw HanlinHostServiceError.invalidRequest("The Bluetooth tool request exceeds its combined native wire limit.")
+                }
             }
             if kind == .nfc, argumentsJSON.utf8.count > HanlinAppleNFCBudget.standard.maximumWireBytes + 4_096 {
                 throw HanlinHostServiceError.invalidRequest("The NFC request exceeds its original wire limit.")
@@ -439,10 +452,23 @@ struct AppleNativeTool: NativeTool {
                     }
                 }
                 if kind == .bluetooth {
-                    let request = try Self.bluetoothRequest(operationID: operationID, parameters: parameters)
-                    if request.operation != .capabilities {
-                        try Task.checkCancellation()
-                        return try Self.bluetoothSessionRequired(request)
+                    isAccessorySetup = operationID.hasPrefix("accessory_setup.")
+                    if !isAccessorySetup,
+                       argumentsJSON.utf8.count > HanlinAppleBluetoothBudget.standard.maximumWireBytes + 4_096 {
+                        throw HanlinHostServiceError.invalidRequest("The Bluetooth request exceeds its original wire limit.")
+                    }
+                    if isAccessorySetup {
+                        let request = try Self.accessorySetupRequest(operationID: operationID, parameters: parameters)
+                        if request.operation != .capabilities {
+                            try Task.checkCancellation()
+                            return try Self.accessorySetupSessionRequired(request)
+                        }
+                    } else {
+                        let request = try Self.bluetoothRequest(operationID: operationID, parameters: parameters)
+                        if request.operation != .capabilities {
+                            try Task.checkCancellation()
+                            return try Self.bluetoothSessionRequired(request)
+                        }
                     }
                 }
                 if kind == .nfc {
@@ -711,6 +737,8 @@ struct AppleNativeTool: NativeTool {
                 blocks = try Self.networkInformationResultBlocks(json: response)
             } else if kind == .system, let systemOperationID, Self.hapticsOperationIDs.contains(systemOperationID) {
                 blocks = try Self.hapticsResultBlocks(operationID: systemOperationID, json: response)
+            } else if kind == .bluetooth && isAccessorySetup {
+                blocks = try Self.accessorySetupResultBlocks(json: response)
             } else {
                 blocks = try await resultBlocks(json: response, context: context, visionTracking: isVisionTracking,
                     visionRequest: visionRequest, visionSourceFile: visionSourceFile,
