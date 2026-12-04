@@ -313,6 +313,11 @@ public struct HanlinCalendarOperationRequest: Decodable, Sendable {
     public var calendar: HanlinCalendarFields?
 
     public static func decode(_ json: String) throws -> Self {
+        try decode(json, inputBudget: .standard)
+    }
+
+    public static func decode(_ json: String, inputBudget: HanlinAppleCalendarInputBudget) throws -> Self {
+        try inputBudget.validateWireByteCount(json.utf8.count)
         let data = Data(json.utf8)
         do {
             guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
@@ -321,28 +326,30 @@ public struct HanlinCalendarOperationRequest: Decodable, Sendable {
             let allowed: Set<String> = ["operation", "entity_type", "identifier", "external_identifier",
                 "occurrence_date", "calendar_identifiers", "source_identifier", "keyword",
                 "start_date", "end_date", "completed", "limit", "offset", "access", "span", "item", "calendar"]
-            guard Set(object.keys).isSubset(of: allowed) else {
+            guard object.count <= allowed.count, Set(object.keys).isSubset(of: allowed) else {
                 throw HanlinCalendarRequestError.invalidField("unknown calendar argument")
             }
+            try inputBudget.validateRawCollections(object)
             if let fields = object["item"] as? [String: Any] {
                 let itemKeys: Set<String> = ["title", "calendar_identifier", "notes", "location",
                     "url", "time_zone", "start_date", "end_date", "due_date", "start_components",
                     "due_components", "is_all_day", "priority", "is_completed", "completion_date",
                     "availability", "structured_location", "alarms", "recurrence_rules", "clear_fields"]
-                guard Set(fields.keys).isSubset(of: itemKeys),
+                guard fields.count <= itemKeys.count, Set(fields.keys).isSubset(of: itemKeys),
                       !fields.values.contains(where: { $0 is NSNull }) else {
                     throw HanlinCalendarRequestError.invalidField("unknown item field; use clear_fields to clear optional values")
                 }
             }
             if let fields = object["calendar"] as? [String: Any] {
-                guard Set(fields.keys).isSubset(of: ["title", "source_identifier", "color"]),
+                guard fields.count <= 3, Set(fields.keys).isSubset(of: ["title", "source_identifier", "color"]),
                       !fields.values.contains(where: { $0 is NSNull }) else {
                     throw HanlinCalendarRequestError.invalidField("unknown or null calendar field")
                 }
             }
             func check(_ value: Any?, keys: Set<String>, name: String) throws {
                 guard let value else { return }
-                guard let fields = value as? [String: Any], Set(fields.keys).isSubset(of: keys),
+                guard let fields = value as? [String: Any], fields.count <= keys.count,
+                      Set(fields.keys).isSubset(of: keys),
                       !fields.values.contains(where: { $0 is NSNull }) else {
                     throw HanlinCalendarRequestError.invalidField("unsupported or null \(name) field")
                 }
@@ -365,13 +372,18 @@ public struct HanlinCalendarOperationRequest: Decodable, Sendable {
             let decoder = JSONDecoder()
             decoder.keyDecodingStrategy = .convertFromSnakeCase
             let request = try decoder.decode(Self.self, from: data)
-            try request.validate()
+            try request.validate(inputBudget: inputBudget)
             return request
         } catch let error as HanlinCalendarRequestError { throw error }
         catch { throw HanlinCalendarRequestError.invalidField("calendar argument types or operation") }
     }
 
     public func validate() throws {
+        try validate(inputBudget: .standard)
+    }
+
+    public func validate(inputBudget: HanlinAppleCalendarInputBudget) throws {
+        try inputBudget.validateOperation(self)
         if operation.requiresIdentifier, HanlinCalendarDateParser.nonempty(identifier) == nil {
             throw HanlinCalendarRequestError.invalidField("identifier is required for \(operation.rawValue)")
         }
@@ -413,7 +425,7 @@ public struct HanlinCalendarOperationRequest: Decodable, Sendable {
             try item.validate(for: operation)
         }
         _ = try calendarOperationTimestamp(occurrenceDate, field: "occurrence_date")
-        let bounds = try queryBounds()
+        let bounds = try queryBounds(inputBudget: inputBudget)
         try HanlinCalendarDateParser.validateRange(start: bounds.start, end: bounds.end)
         if let start = bounds.start, let end = bounds.end, start >= end {
             throw HanlinCalendarRequestError.invalidDateRange
@@ -451,6 +463,13 @@ public struct HanlinCalendarOperationRequest: Decodable, Sendable {
     /// Date-only bounds include the whole named end day. Timestamp bounds are
     /// exact and half-open. Calendar arithmetic preserves 23/25-hour DST days.
     public func queryBounds(timeZone: TimeZone = .current) throws -> (start: Date?, end: Date?) {
+        try queryBounds(timeZone: timeZone, inputBudget: .standard)
+    }
+
+    public func queryBounds(
+        timeZone: TimeZone = .current, inputBudget: HanlinAppleCalendarInputBudget
+    ) throws -> (start: Date?, end: Date?) {
+        try inputBudget.validateStrings([("start_date", startDate), ("end_date", endDate)])
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
         func value(_ text: String?, end: Bool) throws -> Date? {

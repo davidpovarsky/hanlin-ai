@@ -213,7 +213,7 @@ struct AppleNativeTool: NativeTool {
         case .dataDetection:
             Self.dataDetectionToolDescription
         case .media:
-            Self.mediaToolDescription + " " + Self.mediaAudioConversionToolDescription
+            Self.mediaToolDescription + " " + Self.mediaAudioConversionToolDescription + " " + Self.mediaVideoCodecToolDescription
         case .music:
             "Use original MusicKit for explicit authorization, subscription availability, catalog/library search, supported playlist changes and application-player control. Native account and OS authorization are required as reported; discovery and reads never request permission. Keep catalog versus library identity and only open MusicKit-returned URLs. Never automatically repeat an acknowledged mutation."
         case .shazam:
@@ -345,6 +345,7 @@ struct AppleNativeTool: NativeTool {
         var visionRequest: HanlinVisionOperationRequest?
         var isVisionTracking = false
         var isMediaAudioConversion = false
+        var isMediaVideoCodec = false
         var systemOperationID: String?
         var visionSourceFile: NativeUIFileReference?
         var translationRequest: HanlinTranslationRequest?
@@ -484,8 +485,12 @@ struct AppleNativeTool: NativeTool {
                         parameters: parameters, attachments: arguments["inputAttachments"])
                 }
                 if kind == .media {
+                    isMediaVideoCodec = HanlinAppleMediaVideoCodecHostRequest.operation(for: operationID) != nil
                     isMediaAudioConversion = HanlinAppleMediaAudioConversionHostRequest.operation(for: operationID) != nil
-                    if isMediaAudioConversion {
+                    if isMediaVideoCodec {
+                        attachmentHandles = try Self.validateMediaVideoCodecInputs(operationID: operationID,
+                            parameters: parameters, attachments: arguments["inputAttachments"])
+                    } else if isMediaAudioConversion {
                         attachmentHandles = try Self.validateMediaAudioConversionInputs(operationID: operationID,
                             parameters: parameters, attachments: arguments["inputAttachments"])
                     } else {
@@ -627,6 +632,7 @@ struct AppleNativeTool: NativeTool {
                 let selectedKind = kind
                 let selectedVisionTracking = isVisionTracking
                 let selectedMediaAudioConversion = isMediaAudioConversion
+                let selectedMediaVideoCodec = isMediaVideoCodec
                 let attachments = try await Self.resolveInputs(attachmentHandles, context: context,
                     trackingBudget: selectedVisionTracking ? .standard : nil)
                 let hasVisionImage = arguments["imageAttachment"] != nil
@@ -675,7 +681,7 @@ struct AppleNativeTool: NativeTool {
                             from: Data(leased.value.response.utf8)), result.receipt?.committed == true {
                         nativeResponse = leased.value.response
                     }
-                    if selectedKind == .media,
+                    if selectedKind == .media, !selectedMediaVideoCodec,
                        (selectedMediaAudioConversion ? Self.hasCommittedMediaAudioConversionFile(leased.value.response)
                         : Self.hasCommittedMediaFile(leased.value.response)) {
                         // Preserve a real file-publication receipt on late cancellation
@@ -708,13 +714,14 @@ struct AppleNativeTool: NativeTool {
             } else {
                 blocks = try await resultBlocks(json: response, context: context, visionTracking: isVisionTracking,
                     visionRequest: visionRequest, visionSourceFile: visionSourceFile,
-                    translationRequest: translationRequest, mediaAudioConversion: isMediaAudioConversion)
+                    translationRequest: translationRequest, mediaAudioConversion: isMediaAudioConversion,
+                    mediaVideoCodec: isMediaVideoCodec)
             }
             let partial = (kind == .translation &&
                 (try? JSONDecoder().decode(HanlinTranslationResult.self, from: Data(response.utf8)))?.completionStatus == "partial") ||
                 (kind == .soundAnalysis &&
                 (try? JSONDecoder().decode(HanlinSoundAnalysisResult.self, from: Data(response.utf8)))?.completionStatus == "partial") ||
-                (kind == .media &&
+                (kind == .media && !isMediaVideoCodec &&
                  (isMediaAudioConversion
                   ? blocks.contains(where: { $0.type == .error })
                   : (try? JSONDecoder().decode(HanlinMediaResult.self, from: Data(response.utf8)))?.completionStatus != "completed")) ||
@@ -1330,7 +1337,7 @@ struct AppleNativeTool: NativeTool {
                               visionRequest: HanlinVisionOperationRequest? = nil,
                               visionSourceFile: NativeUIFileReference? = nil,
                               translationRequest: HanlinTranslationRequest? = nil,
-                              mediaAudioConversion: Bool = false) async throws -> [NativeUIBlock] {
+                              mediaAudioConversion: Bool = false, mediaVideoCodec: Bool = false) async throws -> [NativeUIBlock] {
         if kind == .vision && visionTracking { return try Self.visionTrackingResultBlocks(json: json) }
         if kind == .messageCompose { return try Self.messageComposeResultBlocks(json: json) }
         if kind == .nfc { return try Self.nfcResultBlocks(json: json) }
@@ -1340,6 +1347,7 @@ struct AppleNativeTool: NativeTool {
         if kind == .dataDetection { return try await dataDetectionResultBlocks(json: json, context: context) }
         if kind == .tabular { return try await tabularResultBlocks(json: json) }
         if kind == .media {
+            if mediaVideoCodec { return try Self.mediaVideoCodecResultBlocks(json: json) }
             if mediaAudioConversion { return try Self.mediaAudioConversionResultBlocks(json: json) }
             return try Self.mediaResultBlocks(json: json)
         }

@@ -47,7 +47,14 @@ public final class HanlinAppleCalendarService {
 
     /// The original chat calendar/reminder implementation, now shared by SDK hosts.
     public func search(_ request: HanlinCalendarSearchRequest) async throws -> [HanlinSystemEvent] {
+        try await search(request, inputBudget: .standard)
+    }
+
+    public func search(
+        _ request: HanlinCalendarSearchRequest, inputBudget: HanlinAppleCalendarInputBudget
+    ) async throws -> [HanlinSystemEvent] {
         try Task.checkCancellation()
+        try inputBudget.validateSearch(request)
         guard request.hasCriteria else { return [] }
         let calendarGranted = request.searchesCalendar ? try await requestCalendarAuthorization() : false
         let remindersGranted = request.searchesReminders ? try await requestReminderAuthorization() : false
@@ -113,7 +120,14 @@ public final class HanlinAppleCalendarService {
     }
 
     public func write(_ request: HanlinCalendarWriteRequest) async throws -> HanlinSystemEvent {
+        try await write(request, inputBudget: .standard)
+    }
+
+    public func write(
+        _ request: HanlinCalendarWriteRequest, inputBudget: HanlinAppleCalendarInputBudget
+    ) async throws -> HanlinSystemEvent {
         try Task.checkCancellation()
+        try inputBudget.validateWrite(request)
         if request.type == "calendar" {
             guard try await requestCalendarAuthorization() else {
                 throw HanlinAppleDeviceServiceError.denied(.calendar)
@@ -204,6 +218,25 @@ public final class HanlinAppleCalendarService {
         alarmRelativeOffset: TimeInterval? = nil,
         alarmAbsoluteDate: Date? = nil
     ) async throws -> String {
+        try await saveReminder(
+            identifier: identifier, calendarIdentifier: calendarIdentifier, title: title,
+            notes: notes, priority: priority, isCompleted: isCompleted, completionDate: completionDate,
+            dueDateComponentValues: dueDateComponentValues, timeZoneIdentifier: timeZoneIdentifier,
+            alarmRelativeOffset: alarmRelativeOffset, alarmAbsoluteDate: alarmAbsoluteDate,
+            inputBudget: .standard)
+    }
+
+    public func saveReminder(
+        identifier: String?, calendarIdentifier: String?, title: String, notes: String?,
+        priority: Int, isCompleted: Bool, completionDate: Date?,
+        dueDateComponentValues: [String: Int]?, timeZoneIdentifier: String?,
+        alarmRelativeOffset: TimeInterval? = nil, alarmAbsoluteDate: Date? = nil,
+        inputBudget: HanlinAppleCalendarInputBudget
+    ) async throws -> String {
+        try inputBudget.validateReminder(
+            identifier: identifier, calendarIdentifier: calendarIdentifier, title: title,
+            notes: notes, dueDateComponentValues: dueDateComponentValues,
+            timeZoneIdentifier: timeZoneIdentifier)
         let reminder = try await saveReminderRecord(
             identifier: identifier, calendarIdentifier: calendarIdentifier, title: title,
             notes: notes, priority: priority, isCompleted: isCompleted, completionDate: completionDate,
@@ -330,6 +363,13 @@ public final class HanlinAppleCalendarService {
     }
 
     public func removeReminder(identifier: String) async throws {
+        try await removeReminder(identifier: identifier, inputBudget: .standard)
+    }
+
+    public func removeReminder(
+        identifier: String, inputBudget: HanlinAppleCalendarInputBudget
+    ) async throws {
+        try inputBudget.validateIdentifier(identifier)
         try await authorizeReminders()
         guard let reminder = store.calendarItem(withIdentifier: identifier) as? EKReminder else {
             throw HanlinAppleDeviceServiceError.invalidRequest("reminder_identifier")
@@ -338,6 +378,13 @@ public final class HanlinAppleCalendarService {
     }
 
     public func reminder(identifier: String) async throws -> HanlinScriptReminderItem? {
+        try await reminder(identifier: identifier, inputBudget: .standard)
+    }
+
+    public func reminder(
+        identifier: String, inputBudget: HanlinAppleCalendarInputBudget
+    ) async throws -> HanlinScriptReminderItem? {
+        try inputBudget.validateIdentifier(identifier)
         try await authorizeReminders()
         guard let reminder = store.calendarItem(withIdentifier: identifier) as? EKReminder else { return nil }
         return try Self.reminderValue(reminder)
@@ -360,6 +407,15 @@ public final class HanlinAppleCalendarService {
         endDate: Date?,
         calendarIdentifiers: [String]
     ) async throws -> [HanlinScriptReminderItem] {
+        try await reminders(completed: completed, startDate: startDate, endDate: endDate,
+                            calendarIdentifiers: calendarIdentifiers, inputBudget: .standard)
+    }
+
+    public func reminders(
+        completed: Bool?, startDate: Date?, endDate: Date?, calendarIdentifiers: [String],
+        inputBudget: HanlinAppleCalendarInputBudget
+    ) async throws -> [HanlinScriptReminderItem] {
+        try inputBudget.validateCalendarIdentifiers(calendarIdentifiers)
         try HanlinCalendarDateParser.validateRange(start: startDate, end: endDate)
         try await authorizeReminders()
         let calendars = try calendarIdentifiers.map { identifier in

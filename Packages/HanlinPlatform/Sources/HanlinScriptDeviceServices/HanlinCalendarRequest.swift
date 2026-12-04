@@ -32,6 +32,14 @@ public enum HanlinCalendarRequestError: Error, Equatable, Sendable, LocalizedErr
 /// silently changing a bounded query into an unbounded one.
 public enum HanlinCalendarDateParser {
     public static func day(_ value: String?, field: String, timeZone: TimeZone = .current) throws -> Date? {
+        try day(value, field: field, timeZone: timeZone, inputBudget: .standard)
+    }
+
+    public static func day(
+        _ value: String?, field: String, timeZone: TimeZone = .current,
+        inputBudget: HanlinAppleCalendarInputBudget
+    ) throws -> Date? {
+        try inputBudget.validateStrings([(field, value)])
         guard let value = nonempty(value) else { return nil }
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
@@ -45,6 +53,13 @@ public enum HanlinCalendarDateParser {
     }
 
     public static func timestamp(_ value: String?, field: String) throws -> Date? {
+        try timestamp(value, field: field, inputBudget: .standard)
+    }
+
+    public static func timestamp(
+        _ value: String?, field: String, inputBudget: HanlinAppleCalendarInputBudget
+    ) throws -> Date? {
+        try inputBudget.validateStrings([(field, value)])
         guard let value = nonempty(value) else { return nil }
         let formatter = ISO8601DateFormatter()
         formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
@@ -57,6 +72,13 @@ public enum HanlinCalendarDateParser {
     }
 
     public static func integer(_ value: String?, field: String) throws -> Int? {
+        try integer(value, field: field, inputBudget: .standard)
+    }
+
+    public static func integer(
+        _ value: String?, field: String, inputBudget: HanlinAppleCalendarInputBudget
+    ) throws -> Int? {
+        try inputBudget.validateStrings([(field, value)])
         guard let value = nonempty(value) else { return nil }
         guard let integer = Int(value) else { throw HanlinCalendarRequestError.invalidInteger(field) }
         return integer
@@ -109,6 +131,16 @@ public struct HanlinCalendarSearchRequest: Sendable {
 
     public init(keyword: String? = nil, startDate: Date? = nil, endDate: Date? = nil,
                 location: String? = nil, eventType: String? = nil) throws {
+        try self.init(keyword: keyword, startDate: startDate, endDate: endDate,
+                      location: location, eventType: eventType, inputBudget: .standard)
+    }
+
+    public init(keyword: String? = nil, startDate: Date? = nil, endDate: Date? = nil,
+                location: String? = nil, eventType: String? = nil,
+                inputBudget: HanlinAppleCalendarInputBudget) throws {
+        try inputBudget.validateStrings([
+            ("keyword", keyword), ("location", location), ("event_type", eventType)
+        ])
         try HanlinCalendarDateParser.validateRange(start: startDate, end: endDate)
         let type = HanlinCalendarDateParser.nonempty(eventType)?.lowercased() ?? "both"
         guard ["calendar", "reminder", "both"].contains(type) else {
@@ -164,6 +196,19 @@ public struct HanlinCalendarWriteRequest: Sendable {
     public init(type: String, title: String, startDate: Date? = nil, endDate: Date? = nil,
                 dueDate: Date? = nil, location: String? = nil, notes: String? = nil,
                 priority: Int? = nil, reminderMinutes: Int? = nil, now: Date = .now) throws {
+        try self.init(type: type, title: title, startDate: startDate, endDate: endDate,
+                      dueDate: dueDate, location: location, notes: notes, priority: priority,
+                      reminderMinutes: reminderMinutes, now: now, inputBudget: .standard)
+    }
+
+    public init(type: String, title: String, startDate: Date? = nil, endDate: Date? = nil,
+                dueDate: Date? = nil, location: String? = nil, notes: String? = nil,
+                priority: Int? = nil, reminderMinutes: Int? = nil, now: Date = .now,
+                inputBudget: HanlinAppleCalendarInputBudget) throws {
+        try inputBudget.validateStrings([
+            ("type", Optional(type)), ("title", Optional(title)),
+            ("location", location), ("notes", notes)
+        ])
         let type = type.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard type == "calendar" || type == "reminder" else { throw HanlinCalendarRequestError.invalidEventType }
         guard !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {

@@ -7,17 +7,32 @@ import UIKit
 /// The chat and SDK share this EventKit store, permissions, identifiers, and errors.
 extension HanlinAppleCalendarService {
     public func execute(_ request: HanlinCalendarOperationRequest) async throws -> HanlinCalendarOperationResult {
-        try await execute(request, automaticRead: false)
+        try await execute(request, inputBudget: .standard)
+    }
+
+    public func execute(
+        _ request: HanlinCalendarOperationRequest, inputBudget: HanlinAppleCalendarInputBudget
+    ) async throws -> HanlinCalendarOperationResult {
+        try await execute(request, automaticRead: false, inputBudget: inputBudget)
     }
 
     /// Automatic queries use the sealed original arguments and never request
     /// EventKit authorization. A fresh status check runs at native execution.
     public func executeAutomaticRead(_ prepared: HanlinAppleCalendarReadRequest) async throws -> HanlinCalendarOperationResult {
-        try await execute(prepared.request, automaticRead: true)
+        try await executeAutomaticRead(prepared, inputBudget: .standard)
     }
 
-    private func execute(_ request: HanlinCalendarOperationRequest, automaticRead: Bool) async throws -> HanlinCalendarOperationResult {
-        try request.validate()
+    public func executeAutomaticRead(
+        _ prepared: HanlinAppleCalendarReadRequest, inputBudget: HanlinAppleCalendarInputBudget
+    ) async throws -> HanlinCalendarOperationResult {
+        try await execute(prepared.request, automaticRead: true, inputBudget: inputBudget)
+    }
+
+    private func execute(
+        _ request: HanlinCalendarOperationRequest, automaticRead: Bool,
+        inputBudget: HanlinAppleCalendarInputBudget
+    ) async throws -> HanlinCalendarOperationResult {
+        try request.validate(inputBudget: inputBudget)
         try Task.checkCancellation()
         if automaticRead {
             try HanlinAppleCalendarReadRequest(request: request)

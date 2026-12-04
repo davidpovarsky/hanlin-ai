@@ -315,7 +315,8 @@ extension HanlinSystemServicesBroker {
             }.map { descriptor in
                 var entry = descriptor
                 let bound = Self.mediaOperation(entry.operationID) != nil ||
-                    HanlinAppleMediaAudioConversionHostRequest.operation(for: entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "nfc", "bluetooth", "speechSynthesis", "dataDetection", "visionkit"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
+                    HanlinAppleMediaAudioConversionHostRequest.operation(for: entry.operationID) != nil ||
+                    HanlinAppleMediaVideoCodecHostRequest.operation(for: entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "nfc", "bluetooth", "speechSynthesis", "dataDetection", "visionkit"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") || entry.operationID.hasPrefix("health.") ||
@@ -375,10 +376,12 @@ extension HanlinSystemServicesBroker {
                         entry.toolIDs = ["apple_screen_capture"]
                     }
                     if entry.family == "media" {
-                        let receiptSchema: [String: Any]? =
-                            HanlinAppleMediaAudioConversionHostRequest.operation(for: entry.operationID) != nil
-                            ? ["$ref": "#/$defs/HanlinMediaAudioConversionReceipt"] : nil
-                        entry = Self.mediaHostDescriptor(entry, nativeReceiptSchema: receiptSchema)
+                        if HanlinAppleMediaVideoCodecHostRequest.operation(for: entry.operationID) == nil {
+                            let receiptSchema: [String: Any]? =
+                                HanlinAppleMediaAudioConversionHostRequest.operation(for: entry.operationID) != nil
+                                ? ["$ref": "#/$defs/HanlinMediaAudioConversionReceipt"] : nil
+                            entry = Self.mediaHostDescriptor(entry, nativeReceiptSchema: receiptSchema)
+                        }
                         entry.toolIDs = ["apple_media"]
                     }
                     if ["system.information", "system.network_information", "system.haptics_capabilities", "system.play_haptic_pattern"].contains(entry.operationID) { entry.toolIDs = ["apple_system_information"] }
@@ -434,6 +437,12 @@ extension HanlinSystemServicesBroker {
               comparisonInput == nil || (inputFamily == "vision" && !tracksVisionObject),
               !["speech", "sound_analysis", "vision", "shazam", "music_understanding", "media_intelligence"].contains(inputFamily) || inputs.count <= 1 || tracksVisionObject else {
             throw HanlinHostServiceError.invalidRequest("Typed resources do not match the selected Apple operation.")
+        }
+        if HanlinAppleMediaVideoCodecHostRequest.operation(for: operationID) != nil {
+            try requireCapability("media", in: context)
+            let request = try HanlinAppleMediaVideoCodecHostRequest.decode(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            return try await executeMediaVideoCodecRequest(request, context: context)
         }
         if mediaAudioConversion != nil {
             try requireCapability("media", in: context)
@@ -604,6 +613,12 @@ extension HanlinSystemServicesBroker {
         if inputFamily == "contacts" {
             // Apply the original trusted Contacts policy before generic JSON parsing.
             try HanlinAppleContactsInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "calendar" {
+            // The original registered operation and authority are already known.
+            // Admit its parameter bytes before generic Data and JSON parsing.
+            try requireCapability("calendar", in: context)
+            try HanlinAppleCalendarInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
         }
         if operationID == "notifications.schedule" {
             // Only scheduling uses this policy; read/removal operations retain
