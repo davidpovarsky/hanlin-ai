@@ -15,7 +15,7 @@ const saved = 'export const originalSavedSource = true;\n';
 
 // Public SDK declaration fixtures are consumed by the complete ORIGINAL
 // language service. Authored project code is never evaluated by these tests.
-async function fixture(t, engine = 'expo') {
+async function fixture(t, engine = 'expo', {mixedChildren = false, publicExports = false} = {}) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-composition-'));
   t.after(() => fs.rm(root, {recursive: true, force: true}));
   const project = path.join(root, 'project'), sdkRoot = path.join(root, 'sdk');
@@ -24,7 +24,9 @@ async function fixture(t, engine = 'expo') {
   const declarations = [
     'declare global { namespace JSX { interface Element { readonly originalElement: unique symbol; }',
     'interface IntrinsicAttributes {} interface ElementChildrenAttribute { children: {}; } } }',
-    'export declare function Stack(props: {children?: JSX.Element | JSX.Element[] | string; label?: string}): JSX.Element;',
+    'export declare function Stack(props: {children?: '
+      + (mixedChildren ? 'JSX.Element | string | undefined | (JSX.Element | string | undefined)[]'
+        : 'JSX.Element | JSX.Element[] | string') + '; label?: string}): JSX.Element;',
     'export declare function Child(props: {title: string; count?: number}): JSX.Element;',
     'export declare function Leaf(props: {label?: string}): JSX.Element;',
     'export declare function HandlerChild(props: {onAction: (value: number) => void; data: {title: string}}): JSX.Element;',
@@ -43,7 +45,8 @@ async function fixture(t, engine = 'expo') {
   for (const [name, version] of Object.entries(versions)) {
     const pkg = path.join(sdkRoot, 'tooling/node_modules', name);
     await fs.mkdir(pkg, {recursive: true});
-    await fs.writeFile(path.join(pkg, 'package.json'), JSON.stringify({name, version, types: 'index.d.ts'}));
+    await fs.writeFile(path.join(pkg, 'package.json'), JSON.stringify({name, version, types: 'index.d.ts',
+      ...(publicExports && name === '@hanlin/expo-ui' ? {exports: {'.': './index.d.ts'}} : {})}));
     await fs.writeFile(path.join(pkg, 'index.d.ts'), name === '@hanlin/expo-ui' ? declarations
       : 'export declare function Parent(props: {children?: JSX.Element | JSX.Element[]}): JSX.Element;');
   }
@@ -57,7 +60,8 @@ async function fixture(t, engine = 'expo') {
   }));
   await fs.writeFile(path.join(project, 'package.json'), JSON.stringify({name: 'composition-fixture', version: '1.0.0'}));
   await fs.writeFile(path.join(project, 'tsconfig.json'), JSON.stringify({
-    compilerOptions: {strict: true, target: 'ES2022', jsx: 'preserve'}, files: [file]
+    compilerOptions: {strict: true, target: 'ES2022', jsx: 'preserve',
+      ...(publicExports ? {module: 'ESNext', moduleResolution: 'Bundler'} : {})}, files: [file]
   }));
   await fs.writeFile(path.join(project, file), saved);
   const query = (source, extra = {}, selectedCompiler = compiler) => inspectMiniAppSource({
@@ -155,7 +159,9 @@ test('original import producer and JSX factory compose a typed Unicode child wit
 });
 
 test('existing aliases and namespaces preserve nested children and require no import mutation', async t => {
-  const f = await fixture(t);
+  // Mixed JSX children include empty comment expressions. The initial restricted
+  // fixture produced a real relocated TS2322 and was correctly rejected.
+  const f = await fixture(t, 'expo', {mixedChildren: true});
   for (const [imports, name] of [
     ["import {Stack, Child as Renamed} from '@hanlin/expo-ui';", 'Renamed'],
     ["import {Stack} from '@hanlin/expo-ui'; import * as UI from '@hanlin/expo-ui';", 'UI.Child']
@@ -175,7 +181,9 @@ test('existing aliases and namespaces preserve nested children and require no im
 });
 
 test('original import actions can add a public SDK module and can edit imports following the selected parent', async t => {
-  const f = await fixture(t);
+  // Model the retained original @hanlin/expo-ui export map and Bundler mode.
+  // No host path alias or substitute import producer supplies the import.
+  const f = await fixture(t, 'expo', {publicExports: true});
   for (const [source, marker] of [
     ["import {Parent} from '@composition/parent';\nconst view = <Parent/>;", '<Parent'],
     ["const view = <Stack/>;\nimport {Stack} from '@hanlin/expo-ui';", '<Stack']
