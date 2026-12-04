@@ -52,6 +52,10 @@ final class HanlinScriptingPlatform {
         var registerExpoDefines: () -> Void
         var makeExtensionStore: () throws -> HanlinScriptExtensionStore
         var enqueuePublication: (@escaping @MainActor () -> Void) -> Void
+        // Existing application-composition fixtures may suspend these original
+        // await boundaries; no compiler, analyzer or store is replaced.
+        var beforeImportInspection: (@MainActor @Sendable (UUID) async throws -> Void)? = nil
+        var beforeInstallArtifact: (@MainActor @Sendable (UUID) async throws -> Void)? = nil
 
         static var live: Self {
             .init(
@@ -85,6 +89,21 @@ final class HanlinScriptingPlatform {
     private(set) var authoringReport: HanlinMiniAppAuthoringReport?
     private(set) var importAttemptID = UUID()
     private var importOperationID: UUID?
+    // A later preview may replace the visible attempt, but cannot remove
+    // files still read by that attempt's original inspection/install worker.
+    private var importArtifactReaders: Set<UUID> = []
+    private var installingImportAttempts: Set<UUID> = []
+
+    var currentImportAttemptID: UUID? { importOperationID }
+
+    enum ImportInstallationResult: Sendable {
+        case installed(HanlinInstalledPackageID)
+        case rejected(String)
+    }
+
+    func isInstallingImport(_ attemptID: UUID) -> Bool {
+        installingImportAttempts.contains(attemptID)
+    }
     private var retainedImportArchive: URL?
     private var repairWakeURL: URL?
     private var importPresentations: Set<UUID> = []
@@ -118,7 +137,8 @@ final class HanlinScriptingPlatform {
         return rows
     }
 
-    func importDiagnosticJSON() throws -> Data {
+    func importDiagnosticJSON(expectedAttemptID: UUID? = nil) throws -> Data {
+        try requireCurrentImport(expectedAttemptID)
         let report = HanlinMiniAppAuthoringReport(
             engine: authoringReport?.engine ?? preview?.manifest?.hanlinRuntime ?? "unknown",
             operation: "import", succeeded: canInstallPreview,
@@ -129,7 +149,8 @@ final class HanlinScriptingPlatform {
         return try encoder.encode(report)
     }
 
-    func prepareImportRepair() throws -> URL {
+    func prepareImportRepair(expectedAttemptID: UUID? = nil) throws -> URL {
+        try requireCurrentImport(expectedAttemptID)
         if let repairWakeURL { return repairWakeURL }
         guard let archive = stagedPackage?.archiveURL ?? retainedImportArchive else {
             throw MiniAppAuthoringTransferStore.StoreError.missingPayload
@@ -137,10 +158,17 @@ final class HanlinScriptingPlatform {
         let url = try MiniAppAuthoringDelivery.prepareRepair(
             archive: archive,
             originalFileName: preview?.source.originalFileName ?? archive.lastPathComponent,
-            diagnostics: importDiagnosticJSON())
+            diagnostics: importDiagnosticJSON(expectedAttemptID: expectedAttemptID))
         repairWakeURL = url
         return url
     }
+    private func requireCurrentImport(_ expectedAttemptID: UUID?) throws {
+        if let expectedAttemptID, importOperationID != expectedAttemptID {
+            throw NSError(domain: "HanlinMiniApps.Import", code: 1,
+                userInfo: [NSLocalizedDescriptionKey: "This import is no longer current."])
+        }
+    }
+
     private(set) var installedPackages: [HanlinStoredPackageSnapshot] = []
     private(set) var bootstrapError: String?
     private(set) var pendingResumeCommands: [HanlinScriptResumeCommand] = []
@@ -917,35 +945,50 @@ final class HanlinScriptingPlatform {
         return nil
     }
 
-    func importPackage(from sourceURL: URL) async {
-        guard !isTransferringProductData else { return }
+    @discardableResult
+    func importPackage(from sourceURL: URL, attemptID: UUID = UUID()) async -> UUID? {
+        guard !isTransferringProductData, !Task.isCancelled,
+              importOperationID != attemptID, !importArtifactReaders.contains(attemptID) else { return nil }
         activeStoreOperations += 1
         defer { activeStoreOperations -= 1 }
         print("HANLIN_IMPORT_PACKAGE_STARTED: url=\(sourceURL.path(percentEncoded: false))")
         discardPreview()
-        let operationID = UUID()
+        let operationID = attemptID
         importOperationID = operationID
         importAttemptID = operationID
+        importArtifactReaders.insert(operationID)
+        var ownedArchive: URL?
+        var inspectedPackage: HanlinStagedPackage?
+        defer {
+            importArtifactReaders.remove(operationID)
+            if importOperationID != operationID || retainedImportArchive != ownedArchive {
+                discardImportArtifacts(package: inspectedPackage, archive: ownedArchive)
+            }
+        }
         guard let analyzer, let stagingRoot else {
             let message = bootstrapError ?? "Scripting platform is unavailable."
             print("HANLIN_IMPORT_PACKAGE_BOOTSTRAP_GUARD_FAILED: \(message)")
             activity = .failed(message)
-            return
+            return operationID
         }
         activity = .importing
         do {
             let copyRoot = stagingRoot.appending(path: "repair-input-\(operationID.uuidString.lowercased())",
                 directoryHint: .isDirectory)
             try FileManager.default.createDirectory(at: copyRoot, withIntermediateDirectories: true)
-            let ownedArchive = copyRoot.appending(path: sourceURL.lastPathComponent)
+            let archive = copyRoot.appending(path: sourceURL.lastPathComponent)
+            ownedArchive = archive
             let accessed = sourceURL.startAccessingSecurityScopedResource()
             defer { if accessed { sourceURL.stopAccessingSecurityScopedResource() } }
-            try FileManager.default.copyItem(at: sourceURL, to: ownedArchive)
-            retainedImportArchive = ownedArchive
+            try FileManager.default.copyItem(at: sourceURL, to: archive)
+            retainedImportArchive = archive
             let center = packageCenter
-            let result = try await Task.detached(priority: .userInitiated) {
+            let checkpoint = initialization.beforeImportInspection
+            let inspection = Task.detached(priority: .userInitiated) {
+                try await checkpoint?(operationID)
+                try Task.checkCancellation()
                 let staged = try center.stageAndInspect(
-                    sourceURL: ownedArchive,
+                    sourceURL: archive,
                     stagingParent: stagingRoot
                 )
                 do {
@@ -954,11 +997,17 @@ final class HanlinScriptingPlatform {
                     try? center.discard(staged)
                     throw error
                 }
-            }.value
-            guard importOperationID == operationID else {
-                try? center.discard(result.0)
-                return
             }
+            // Cancellation requests the original worker to stop, but its input
+            // remains owned until that worker has actually returned.
+            let result = try await withTaskCancellationHandler {
+                try await inspection.value
+            } onCancel: {
+                inspection.cancel()
+            }
+            inspectedPackage = result.0
+            try Task.checkCancellation()
+            guard importOperationID == operationID else { return nil }
             var checkedReport: HanlinMiniAppAuthoringReport?
             if FileManager.default.fileExists(atPath:
                 result.0.packageRoot.appending(path: "hanlin.authoring.json").path) {
@@ -973,40 +1022,65 @@ final class HanlinScriptingPlatform {
                 }
                 do {
                     checkedReport = try await MiniAppAuthoringService.validate(project: result.0.packageRoot, engine: engine)
+                } catch is CancellationError {
+                    throw CancellationError()
                 } catch {
                     checkedReport = .init(engine: engine, operation: "validate", succeeded: false,
                         diagnostics: [.init(code: "AUTHORING_VALIDATION", category: "error",
                             message: error.localizedDescription)])
                 }
             }
-            guard importOperationID == operationID else {
-                try? center.discard(result.0)
-                return
-            }
+            try Task.checkCancellation()
+            guard importOperationID == operationID else { return nil }
             authoringReport = checkedReport
             stagedPackage = result.0
             preview = result.1
             capabilityApprovals = .init(requests: result.1.requestedCapabilities)
             activity = .previewReady
             print("HANLIN_IMPORT_PACKAGE_PREVIEW: canInstall=\(canInstallPreview) entrypoints=\(result.1.entrypoints.count)")
+            return operationID
+        } catch is CancellationError {
+            discardPreview(expectedAttemptID: operationID)
+            return nil
         } catch {
-            guard importOperationID == operationID else { return }
+            guard importOperationID == operationID else { return nil }
             let message = Self.safeMessage(error)
             print("HANLIN_IMPORT_PACKAGE_CATCH_ERROR: \(message)")
             activity = .failed(message)
+            return operationID
         }
     }
 
-    func installPreview() async {
-        guard !isTransferringProductData else { return }
+    @discardableResult
+    func installPreview(expectedAttemptID: UUID? = nil) async -> ImportInstallationResult {
+        guard !isTransferringProductData else {
+            return .rejected("Package storage is temporarily busy.")
+        }
+        guard let operationID = importOperationID,
+              expectedAttemptID == nil || expectedAttemptID == operationID else {
+            return .rejected("This import is no longer current.")
+        }
+        guard !installingImportAttempts.contains(operationID) else {
+            return .rejected("This package is already being installed.")
+        }
         activeStoreOperations += 1
         defer { activeStoreOperations -= 1 }
-        guard activity != .installing else { return }
         print("HANLIN_INSTALL_PREVIEW_STARTED: canInstall=\(canInstallPreview)")
         guard let preview, canInstallPreview, let stagedPackage,
               let store, let bundler, let stagingRoot else {
-            activity = .failed("This package did not pass Import Preview.")
-            return
+            let message = "This package did not pass Import Preview."
+            activity = .failed(message)
+            return .rejected(message)
+        }
+        let ownedArchive = retainedImportArchive
+        importArtifactReaders.insert(operationID)
+        installingImportAttempts.insert(operationID)
+        defer {
+            installingImportAttempts.remove(operationID)
+            importArtifactReaders.remove(operationID)
+            if importOperationID != operationID {
+                discardImportArtifacts(package: stagedPackage, archive: ownedArchive)
+            }
         }
         activity = .installing
         let artifactRoot = stagingRoot.appending(
@@ -1024,8 +1098,10 @@ final class HanlinScriptingPlatform {
                 throw HanlinScriptExtensionStoreError.appGroupUnavailable
             }
             let publicationStore = extensionStore
+            let checkpoint = initialization.beforeInstallArtifact
             let installed = try await Task.detached(priority: .userInitiated) {
                 defer { try? FileManager.default.removeItem(at: artifactRoot) }
+                try await checkpoint?(operationID)
                 let contexts = Set(preview.entrypoints
                     .filter { ![.hanlinPython, .hanlinNativeScript, .hanlinExpo].contains($0.runtimeProfile)
                         && !($0.kind == .widget && $0.widgetEngine == .scriptwidget)
@@ -1091,10 +1167,9 @@ final class HanlinScriptingPlatform {
                 )
             }.value
             installedPackages = try await store.snapshots()
-            discardPreview()
+            discardPreview(expectedAttemptID: operationID)
             do {
                 try await refreshExtensionSnapshot()
-                activity = .idle
             } catch {
                 print("HANLIN_INSTALL_PREVIEW_PUBLICATION_FAILED: \(error)")
                 let diag = Self.makePublicationDiagnostic(
@@ -1105,11 +1180,13 @@ final class HanlinScriptingPlatform {
                 )
                 widgetPublicationDiagnostics[installed.installedPackageID] = diag
                 lastWidgetStorageDiagnostic = diag
-                activity = .idle
             }
+            return .installed(installed.installedPackageID)
         } catch {
             print("HANLIN_INSTALL_PREVIEW_FAILED: \(error)")
-            activity = .failed(Self.safeMessage(error))
+            let message = Self.safeMessage(error)
+            if importOperationID == operationID { activity = .failed(message) }
+            return .rejected(message)
         }
     }
 
@@ -1119,24 +1196,39 @@ final class HanlinScriptingPlatform {
         capabilityApprovals = updated
     }
 
-    func discardPreview() {
+    @discardableResult
+    func discardPreview(expectedAttemptID: UUID? = nil) -> Bool {
+        guard expectedAttemptID == nil || importOperationID == expectedAttemptID else { return false }
+        let operationID = importOperationID
+        let package = stagedPackage
+        let archive = retainedImportArchive
         importOperationID = nil
         authoringReport = nil
         repairWakeURL = nil
-        if let retainedImportArchive {
-            try? FileManager.default.removeItem(at: retainedImportArchive.deletingLastPathComponent())
-        }
         retainedImportArchive = nil
-        if let stagedPackage { try? packageCenter.discard(stagedPackage) }
         stagedPackage = nil
         preview = nil
         capabilityApprovals = .init(requests: [])
         if case .failed = activity {} else { activity = .idle }
+        if operationID.map({ importArtifactReaders.contains($0) }) != true {
+            discardImportArtifacts(package: package, archive: archive)
+        }
+        return true
     }
 
-    func reportImportFailure(_ error: Error) {
+    private func discardImportArtifacts(package: HanlinStagedPackage?, archive: URL?) {
+        if let archive { try? FileManager.default.removeItem(at: archive.deletingLastPathComponent()) }
+        if let package { try? packageCenter.discard(package) }
+    }
+
+    @discardableResult
+    func reportImportFailure(_ error: Error) -> UUID {
         discardPreview()
+        let operationID = UUID()
+        importOperationID = operationID
+        importAttemptID = operationID
         activity = .failed(Self.safeMessage(error))
+        return operationID
     }
 
     func clearFailure() {

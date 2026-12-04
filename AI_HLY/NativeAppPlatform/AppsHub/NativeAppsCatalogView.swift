@@ -110,8 +110,8 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
             }
             .hanlinPackageFileImporter(isPresented: $showsPackagePicker, platform: scriptingPlatform) { url in
                 importSelection = MiniAppPackageImportSelection(url: url)
-            } onFailure: {
-                importSelection = MiniAppPackageImportSelection(url: nil)
+            } onFailure: { attemptID in
+                importSelection = MiniAppPackageImportSelection(url: nil, attemptID: attemptID)
             }
             .sheet(item: $importSelection, onDismiss: {
                 Task { await refreshCatalog() }
@@ -120,7 +120,10 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                     ScriptingPackageImportView(
                         platform: scriptingPlatform,
                         initialImportURL: selection.url,
-                        onInstalled: { importSelection = nil }
+                        existingImportAttemptID: selection.attemptID,
+                        onInstalled: {
+                            if importSelection?.id == selection.id { importSelection = nil }
+                        }
                     )
                 }
             }
@@ -408,4 +411,5 @@ private struct MiniAppDescriptorDetailView: View {
 private struct MiniAppPackageImportSelection: Identifiable {
     let id = UUID()
     let url: URL?
+    var attemptID: UUID? = nil
 }

@@ -20,12 +20,40 @@ extension UTType {
 struct ScriptingPackageImportView: View {
     let platform: HanlinScriptingPlatform
     var initialImportURL: URL? = nil
+    var existingImportAttemptID: UUID? = nil
     var onInstalled: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @State private var showsImporter = false
     @State private var diagnosticsSelection: MiniAppImportDiagnosticsSelection?
     @State private var importPresentationID = UUID()
     @State private var didImportInitialURL = false
+    @State private var ownedImportAttemptID: UUID?
+    @State private var selectionTask: Task<Void, Never>?
+    @State private var isPreparingImport = false
+    @State private var isInstallingOwnImport = false
+    @State private var installedPackageID: HanlinInstalledPackageID?
+    @State private var installationFailure: String?
+
+    init(platform: HanlinScriptingPlatform, initialImportURL: URL? = nil,
+         existingImportAttemptID: UUID? = nil, onInstalled: (() -> Void)? = nil) {
+        self.platform = platform
+        self.initialImportURL = initialImportURL
+        self.existingImportAttemptID = existingImportAttemptID
+        self.onInstalled = onInstalled
+        _ownedImportAttemptID = State(initialValue: existingImportAttemptID)
+    }
+
+    private var displayedAttemptID: UUID? { ownedImportAttemptID }
+    private var isCurrentAttempt: Bool {
+        guard let displayedAttemptID else { return false }
+        return platform.currentImportAttemptID == displayedAttemptID
+    }
+    private var currentPreview: HanlinImportPreview? { isCurrentAttempt ? platform.preview : nil }
+    private var currentFailure: String? {
+        if let installationFailure { return installationFailure }
+        if isCurrentAttempt, case let .failed(message) = platform.activity { return message }
+        return nil
+    }
     private var stagedDocumentPackages: [URL] {
         guard let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first,
               let contents = try? FileManager.default.contentsOfDirectory(at: documentsURL, includingPropertiesForKeys: nil) else {
@@ -37,9 +65,21 @@ struct ScriptingPackageImportView: View {
     }
 
     var body: some View {
-        @Bindable var platform = platform
         List {
-            if case let .failed(message) = platform.activity {
+            if installedPackageID != nil {
+                Section {
+                    Label(hanlin: "Package installed.", systemImage: "checkmark.circle")
+                        .accessibilityIdentifier("hanlin-import-installed")
+                }
+            } else if displayedAttemptID != nil && !isCurrentAttempt
+                        && !isPreparingImport && !isInstallingOwnImport {
+                Section {
+                    Text("This import is no longer active. Choose the package again.", bundle: HanlinLocalization.bundle)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("hanlin-import-replaced")
+                }
+            }
+            if let message = currentFailure {
                 Section {
                     Label(hanlin: "This package could not be imported.", systemImage: "exclamationmark.triangle")
                         .foregroundStyle(.red)
@@ -55,32 +95,32 @@ struct ScriptingPackageImportView: View {
                 }
             }
 
-            if !platform.importDiagnostics.isEmpty {
+            if isCurrentAttempt, !platform.importDiagnostics.isEmpty, let attemptID = displayedAttemptID {
                 Section {
                     Button {
-                        diagnosticsSelection = .init(id: platform.importAttemptID)
+                        diagnosticsSelection = .init(id: attemptID)
                     } label: {
                         Label(hanlin: "Review package diagnostics", systemImage: "list.bullet.rectangle")
                     }
                     .accessibilityIdentifier("hanlin-import-diagnostics-open")
                 }
             }
-            if let preview = platform.preview {
+            if let preview = currentPreview, let attemptID = displayedAttemptID {
                 Section {
                     Button(hanlin: "Install") {
-                        Task {
-                            await platform.installPreview()
-                            if platform.activity == .idle && platform.preview == nil {
-                                onInstalled?()
-                            }
-                        }
+                        install(attemptID)
                     }
-                        .accessibilityIdentifier("hanlin-package-install")
-                        .disabled(
-                            !platform.canInstallPreview
-                                || platform.activity == .installing
-                        )
-                    Button(hanlin: "Discard", role: .destructive) { platform.discardPreview() }
+                    .accessibilityIdentifier("hanlin-package-install")
+                    .disabled(!platform.canInstallPreview || isInstallingOwnImport
+                        || platform.isInstallingImport(attemptID))
+                    Button(hanlin: "Discard", role: .destructive) {
+                        guard !isInstallingOwnImport, displayedAttemptID == attemptID else { return }
+                        platform.discardPreview(expectedAttemptID: attemptID)
+                        ownedImportAttemptID = nil
+                        installationFailure = nil
+                        diagnosticsSelection = nil
+                    }
+                    .disabled(isInstallingOwnImport || platform.isInstallingImport(attemptID))
                 }
                 ScriptingImportPreviewSections(preview: preview, platform: platform)
             } else {
@@ -90,6 +130,7 @@ struct ScriptingPackageImportView: View {
                     } label: {
                         Label(hanlin: "Import Script Package", systemImage: "doc.badge.plus")
                     }
+                    .disabled(isInstallingOwnImport)
                     .accessibilityIdentifier("hanlin-file-importer")
                     Text("Choose a MiniApp package to review before installing.", bundle: HanlinLocalization.bundle)
                         .font(HanlinTypography.footnote)
@@ -101,7 +142,7 @@ struct ScriptingPackageImportView: View {
                         ForEach(stagedFiles, id: \.self) { fileURL in
                             Button {
                                 print("HANLIN_IMPORT_PACKAGE_TAPPED url=\(fileURL.lastPathComponent)")
-                                Task { await platform.importPackage(from: fileURL) }
+                                selectPackage(fileURL)
                             } label: {
                                 HStack {
                                     Label(fileURL.deletingPathExtension().lastPathComponent, systemImage: "shippingbox")
@@ -110,58 +151,112 @@ struct ScriptingPackageImportView: View {
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.borderless)
+                            .disabled(isInstallingOwnImport)
                             .accessibilityIdentifier(fileURL.deletingPathExtension().lastPathComponent)
                             .accessibilityLabel(fileURL.deletingPathExtension().lastPathComponent)
                         }
                     }
                 }
-
             }
         }
-        // Only the list contents change identity between browse and preview.
-        // Keep this screen's presentation registration and diagnostics sheet
-        // outside that identity so replacing content cannot release its owner.
-        .id(platform.preview == nil ? "browse" : "preview")
-        .onAppear {
-            platform.setImportPresentation(importPresentationID, visible: true)
-            if initialImportURL == nil && platform.activity == .idle && platform.preview != nil {
-                platform.discardPreview()
-            }
+        // Keep presentation ownership outside the list's changing identity.
+        // A window never adopts another window's global preview or result.
+        .id(currentPreview == nil ? "browse" : "preview")
+        .onAppear { platform.setImportPresentation(importPresentationID, visible: true) }
+        .onDisappear {
+            selectionTask?.cancel()
+            platform.setImportPresentation(importPresentationID, visible: false)
         }
-        .onDisappear { platform.setImportPresentation(importPresentationID, visible: false) }
         .task {
             guard let initialImportURL, !didImportInitialURL else { return }
             didImportInitialURL = true
-            await platform.importPackage(from: initialImportURL)
+            selectPackage(initialImportURL)
         }
-        .onChange(of: platform.importAttemptID) { diagnosticsSelection = nil }
+        .onChange(of: existingImportAttemptID) {
+            selectionTask?.cancel()
+            ownedImportAttemptID = existingImportAttemptID
+            isPreparingImport = false
+            installedPackageID = nil
+            installationFailure = nil
+            diagnosticsSelection = nil
+        }
+        .onChange(of: platform.importAttemptID) {
+            if !isCurrentAttempt { diagnosticsSelection = nil }
+        }
         .onChange(of: platform.activity, initial: true) {
+            guard isCurrentAttempt, let attemptID = displayedAttemptID else {
+                diagnosticsSelection = nil
+                return
+            }
             if platform.activity == .idle { diagnosticsSelection = nil }
             else if platform.activity != .importing && platform.activity != .installing,
-               platform.importDiagnostics.contains(where: { $0.category == "error" }) {
-                diagnosticsSelection = .init(id: platform.importAttemptID)
+                    platform.importDiagnostics.contains(where: { $0.category == "error" }) {
+                diagnosticsSelection = .init(id: attemptID)
             }
         }
-        .sheet(item: $diagnosticsSelection) { _ in
-            NavigationStack { MiniAppImportDiagnosticsView(platform: platform) }
+        .sheet(item: $diagnosticsSelection) { selection in
+            NavigationStack {
+                MiniAppImportDiagnosticsView(platform: platform, expectedAttemptID: selection.id)
+            }
         }
         .accessibilityIdentifier("hanlin-package-import-list")
         .navigationTitle(Text("Import Package", bundle: HanlinLocalization.bundle))
         .navigationBarTitleDisplayMode(.inline)
         .overlay {
-            if platform.activity == .importing || platform.activity == .installing {
+            if isPreparingImport || isInstallingOwnImport {
                 ProgressView {
-                    Text(platform.activity == .importing ? "Inspecting…" : "Installing…", bundle: HanlinLocalization.bundle)
+                    Text(isPreparingImport ? "Inspecting…" : "Installing…", bundle: HanlinLocalization.bundle)
                 }
             }
         }
         .hanlinPackageFileImporter(isPresented: $showsImporter, platform: platform) { url in
-            Task { await platform.importPackage(from: url) }
+            selectPackage(url)
+        } onFailure: { attemptID in
+            selectionTask?.cancel()
+            ownedImportAttemptID = attemptID
+            isPreparingImport = false
+            installedPackageID = nil
+            installationFailure = nil
         }
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button(hanlin: "Done") { dismiss() }
                     .accessibilityIdentifier("hanlin-package-import-done")
+            }
+        }
+    }
+
+    private func selectPackage(_ url: URL) {
+        guard !isInstallingOwnImport else { return }
+        selectionTask?.cancel()
+        let attemptID = UUID()
+        ownedImportAttemptID = attemptID
+        installedPackageID = nil
+        installationFailure = nil
+        diagnosticsSelection = nil
+        isPreparingImport = true
+        selectionTask = Task {
+            _ = await platform.importPackage(from: url, attemptID: attemptID)
+            guard ownedImportAttemptID == attemptID else { return }
+            isPreparingImport = false
+            selectionTask = nil
+        }
+    }
+
+    private func install(_ attemptID: UUID) {
+        guard !isInstallingOwnImport, displayedAttemptID == attemptID else { return }
+        isInstallingOwnImport = true
+        installationFailure = nil
+        Task {
+            let result = await platform.installPreview(expectedAttemptID: attemptID)
+            isInstallingOwnImport = false
+            guard displayedAttemptID == attemptID else { return }
+            switch result {
+            case .installed(let packageID):
+                installedPackageID = packageID
+                onInstalled?()
+            case .rejected(let message):
+                installationFailure = message
             }
         }
     }
@@ -176,7 +271,7 @@ extension View {
         isPresented: Binding<Bool>,
         platform: HanlinScriptingPlatform,
         onSelection: @escaping @MainActor (URL) -> Void,
-        onFailure: (@MainActor () -> Void)? = nil
+        onFailure: (@MainActor (UUID) -> Void)? = nil
     ) -> some View {
         fileImporter(
             isPresented: isPresented,
@@ -191,8 +286,8 @@ extension View {
                     let failure = error as NSError
                     guard failure.domain != NSCocoaErrorDomain
                         || failure.code != CocoaError.userCancelled.rawValue else { return }
-                    platform.reportImportFailure(error)
-                    onFailure?()
+                    let attemptID = platform.reportImportFailure(error)
+                    onFailure?(attemptID)
                 }
             }
         }
