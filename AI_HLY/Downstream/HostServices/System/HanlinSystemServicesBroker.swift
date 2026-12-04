@@ -620,6 +620,18 @@ extension HanlinSystemServicesBroker {
             try requireCapability("calendar", in: context)
             try HanlinAppleCalendarInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
         }
+        if inputFamily == "location" {
+            // The registered native family supplies its trusted input policy.
+            // Keep maps on its separate original contract.
+            try requireCapability("location", in: context)
+            try HanlinAppleLocationInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "cloudkit" {
+            // Reuse the original Cloud ceiling before generic parameter Data.
+            // Container, collection and resource authority remain downstream.
+            try requireCapability("cloud", in: context)
+            try HanlinAppleCloudRequest.validateWireByteCount(parametersJSON.utf8.count)
+        }
         if operationID == "notifications.schedule" {
             // Only scheduling uses this policy; read/removal operations retain
             // their original contracts. Admit before generic parameter Data.

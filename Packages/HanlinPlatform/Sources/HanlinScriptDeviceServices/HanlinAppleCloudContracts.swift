@@ -385,8 +385,19 @@ public struct HanlinAppleCloudRequest: Codable, Sendable {
         }
     }
 
+    /// The original raw JSON ceiling, shared by native and Host decoders.
+    public static let maximumRequestJSONBytes = 1_048_576
+
+    /// Validate encoded UTF-8 length before allocating Data or parsing known
+    /// Cloud parameters. This count grants no container or resource authority.
+    public static func validateWireByteCount(_ count: Int) throws {
+        guard count >= 0, count <= maximumRequestJSONBytes else {
+            throw HanlinAppleCloudError.invalidRequest("cloud_request_size")
+        }
+    }
+
     public static func decode(_ json: String) throws -> Self {
-        guard json.utf8.count <= 1_048_576 else { throw HanlinAppleCloudError.invalidRequest("cloud_request_size") }
+        try validateWireByteCount(json.utf8.count)
         return try HanlinAppleJSONValueTransport.decodedDTOData(Self.self, from: Data(json.utf8))
     }
 

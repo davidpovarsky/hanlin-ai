@@ -58,15 +58,39 @@ public struct HanlinLocationOperationRequest: Codable, Sendable {
     }
 
     public static func decode(_ json: String) throws -> Self {
+        try decode(json, inputBudget: .standard)
+    }
+
+    public static func decode(_ json: String, inputBudget: HanlinAppleLocationInputBudget) throws -> Self {
+        try inputBudget.validateWireByteCount(json.utf8.count)
         let data = Data(json.utf8)
         let value = try HanlinAppleWireRequest.decoder().decode(Self.self, from: data)
         try HanlinAppleWireRequest.validateObject(data, keys: value.operation.requestKeys)
-        try value.validate()
+        try value.validate(inputBudget: inputBudget)
         return value
     }
 
     public func validate() throws {
-        try HanlinAppleWireRequest.validateObject(JSONEncoder().encode(self), keys: operation.requestKeys)
+        try validate(inputBudget: .standard)
+    }
+
+    public func validate(inputBudget: HanlinAppleLocationInputBudget) throws {
+        try inputBudget.validateInput(self)
+        // Typed requests already have typed nested coordinates. Check presence
+        // directly instead of allocating an encoded copy of all caller strings.
+        var presentKeys: Set<String> = ["operation"]
+        if address != nil { presentKeys.insert("address") }
+        if localeIdentifier != nil { presentKeys.insert("localeIdentifier") }
+        if coordinate != nil { presentKeys.insert("coordinate") }
+        if destination != nil { presentKeys.insert("destination") }
+        if forceRequest != nil { presentKeys.insert("forceRequest") }
+        if maximumAgeSeconds != nil { presentKeys.insert("maximumAgeSeconds") }
+        if maximumHorizontalAccuracyMeters != nil { presentKeys.insert("maximumHorizontalAccuracyMeters") }
+        if configuration != nil { presentKeys.insert("configuration") }
+        if purposeKey != nil { presentKeys.insert("purposeKey") }
+        guard presentKeys.isSubset(of: operation.requestKeys) else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("unknown_or_nonobject_apple_request")
+        }
         try coordinate?.validate(); try destination?.validate()
         for value in [maximumAgeSeconds, maximumHorizontalAccuracyMeters].compactMap({ $0 }) {
             guard value.isFinite, value >= 0 else {

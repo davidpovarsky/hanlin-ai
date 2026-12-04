@@ -13,8 +13,11 @@ public enum HanlinAppleCloudHostRequest: Sendable {
     case removeSubscription(HanlinAppleCloudCollectionRequest)
 
     public static func decode(operationID: String, parametersJSON: String) throws -> Self {
-        guard operationID.hasPrefix("cloudkit."),
-              case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(
+        guard operationID.hasPrefix("cloudkit.") else {
+            throw HanlinAppleCloudError.invalidRequest("cloud_host_operation_or_parameters")
+        }
+        try HanlinAppleCloudRequest.validateWireByteCount(parametersJSON.utf8.count)
+        guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(
                 Data(parametersJSON.utf8), limits: .unbounded) else {
             throw HanlinAppleCloudError.invalidRequest("cloud_host_operation_or_parameters")
         }

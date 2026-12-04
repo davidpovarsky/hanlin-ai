@@ -10,29 +10,35 @@ public final class HanlinAppleLocationService {
     public init(manager: CLLocationManager = .init()) { self.manager = manager }
 
     public func execute(_ request: HanlinLocationOperationRequest) async throws -> HanlinLocationOperationResult {
+        try await execute(request, inputBudget: .standard)
+    }
+
+    public func execute(_ request: HanlinLocationOperationRequest,
+                        inputBudget: HanlinAppleLocationInputBudget) async throws -> HanlinLocationOperationResult {
         try Task.checkCancellation()
-        try request.validate()
+        try request.validate(inputBudget: inputBudget)
         var result = HanlinLocationOperationResult(operation: request.operation)
         switch request.operation {
         case .authorizationStatus: result.authorization = authorizationStatus()
         case .requestAccess: result.authorization = try await requestAccess()
         case .requestFullAccuracy:
             guard let key = request.purposeKey else { throw HanlinAppleDeviceServiceError.invalidRequest("accuracy_purpose") }
-            result.authorization = try await requestFullAccuracy(purposeKey: key)
+            result.authorization = try await requestFullAccuracy(purposeKey: key, inputBudget: inputBudget)
         case .currentLocation:
             result.location = try await currentLocation(
                 forceRequest: request.forceRequest ?? false,
                 maximumAgeSeconds: request.maximumAgeSeconds ?? 30,
                 maximumHorizontalAccuracyMeters: request.maximumHorizontalAccuracyMeters,
-                configuration: request.configuration ?? .default
+                configuration: request.configuration ?? .default, inputBudget: inputBudget
             )
             result.authorization = authorizationStatus()
         case .geocodeAddress:
-            result.placemarks = try await geocodeAddress(request.address ?? "", localeIdentifier: request.localeIdentifier)
+            result.placemarks = try await geocodeAddress(request.address ?? "", localeIdentifier: request.localeIdentifier,
+                                                       inputBudget: inputBudget)
         case .reverseGeocode:
             guard let coordinate = request.coordinate else { throw HanlinAppleDeviceServiceError.invalidRequest("coordinate") }
             result.placemarks = try await reverseGeocode(latitude: coordinate.latitude, longitude: coordinate.longitude,
-                                                       localeIdentifier: request.localeIdentifier)
+                                                       localeIdentifier: request.localeIdentifier, inputBudget: inputBudget)
         case .distance:
             guard let source = request.coordinate, let destination = request.destination else {
                 throw HanlinAppleDeviceServiceError.invalidRequest("distance_endpoints")
@@ -93,7 +99,14 @@ public final class HanlinAppleLocationService {
     }
 
     public func requestFullAccuracy(purposeKey: String) async throws -> HanlinAppleLocationAuthorization {
+        try await requestFullAccuracy(purposeKey: purposeKey, inputBudget: .standard)
+    }
+
+    public func requestFullAccuracy(purposeKey: String,
+                                    inputBudget: HanlinAppleLocationInputBudget) async throws -> HanlinAppleLocationAuthorization {
         try Task.checkCancellation()
+        try HanlinLocationOperationRequest(operation: .requestFullAccuracy, purposeKey: purposeKey)
+            .validate(inputBudget: inputBudget)
         guard let descriptions = Bundle.main.object(forInfoDictionaryKey: "NSLocationTemporaryUsageDescriptionDictionary") as? [String: String],
               let description = descriptions[purposeKey], !description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw HanlinAppleDeviceServiceError.invalidRequest("missing_location_temporary_accuracy_usage_description")
@@ -126,10 +139,23 @@ public final class HanlinAppleLocationService {
         maximumHorizontalAccuracyMeters: Double? = nil,
         configuration: HanlinAppleLocationConfiguration = .default
     ) async throws -> HanlinScriptLocationValue {
+        try await currentLocation(forceRequest: forceRequest, maximumAgeSeconds: maximumAgeSeconds,
+            maximumHorizontalAccuracyMeters: maximumHorizontalAccuracyMeters, configuration: configuration,
+            inputBudget: .standard)
+    }
+
+    public func currentLocation(
+        forceRequest: Bool = false,
+        maximumAgeSeconds: Double? = nil,
+        maximumHorizontalAccuracyMeters: Double? = nil,
+        configuration: HanlinAppleLocationConfiguration = .default,
+        inputBudget: HanlinAppleLocationInputBudget
+    ) async throws -> HanlinScriptLocationValue {
         try Task.checkCancellation()
         try HanlinLocationOperationRequest(operation: .currentLocation,
             forceRequest: forceRequest, maximumAgeSeconds: maximumAgeSeconds,
-            maximumHorizontalAccuracyMeters: maximumHorizontalAccuracyMeters, configuration: configuration).validate()
+            maximumHorizontalAccuracyMeters: maximumHorizontalAccuracyMeters, configuration: configuration)
+            .validate(inputBudget: inputBudget)
         let state = authorizationStatus()
         guard state.locationServicesEnabled,
               !["denied", "restricted"].contains(state.authorizationStatus) else {
@@ -175,8 +201,14 @@ public final class HanlinAppleLocationService {
     }
 
     public func geocodeAddress(_ address: String, localeIdentifier: String? = nil) async throws -> [HanlinScriptPlacemarkValue] {
+        try await geocodeAddress(address, localeIdentifier: localeIdentifier, inputBudget: .standard)
+    }
+
+    public func geocodeAddress(_ address: String, localeIdentifier: String? = nil,
+                               inputBudget: HanlinAppleLocationInputBudget) async throws -> [HanlinScriptPlacemarkValue] {
         try Task.checkCancellation()
-        try HanlinLocationOperationRequest(operation: .geocodeAddress, address: address, localeIdentifier: localeIdentifier).validate()
+        try HanlinLocationOperationRequest(operation: .geocodeAddress, address: address, localeIdentifier: localeIdentifier)
+            .validate(inputBudget: inputBudget)
         guard let request = MKGeocodingRequest(addressString: address) else {
             throw HanlinAppleDeviceServiceError.invalidRequest("Invalid geocoding address.")
         }
@@ -191,10 +223,16 @@ public final class HanlinAppleLocationService {
     }
 
     public func reverseGeocode(latitude: Double, longitude: Double, localeIdentifier: String? = nil) async throws -> [HanlinScriptPlacemarkValue] {
+        try await reverseGeocode(latitude: latitude, longitude: longitude,
+            localeIdentifier: localeIdentifier, inputBudget: .standard)
+    }
+
+    public func reverseGeocode(latitude: Double, longitude: Double, localeIdentifier: String? = nil,
+                               inputBudget: HanlinAppleLocationInputBudget) async throws -> [HanlinScriptPlacemarkValue] {
         try Task.checkCancellation()
         let coordinate = HanlinAppleCoordinate(latitude: latitude, longitude: longitude)
         try HanlinLocationOperationRequest(operation: .reverseGeocode,
-            localeIdentifier: localeIdentifier, coordinate: coordinate).validate()
+            localeIdentifier: localeIdentifier, coordinate: coordinate).validate(inputBudget: inputBudget)
         guard let request = MKReverseGeocodingRequest(location: .init(latitude: latitude, longitude: longitude)) else {
             throw HanlinAppleDeviceServiceError.invalidRequest("Invalid reverse-geocoding coordinate.")
         }
