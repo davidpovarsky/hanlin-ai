@@ -254,7 +254,7 @@ export function createMiniAppVisualStructuredValues(context) {
     if (comments.length && JSON.stringify(topology(property.value)) !== JSON.stringify(topology(edit.value)))
       return rejected('STRUCTURED_COMMENT_STRUCTURE', 'Use source editing to change this commented value’s structure.');
     const updated = expressionFor(edit.value, expression);
-    const jsx = initializer ? ts.factory.updateJsxExpression(initializer, initializer.dotDotDotToken, updated)
+    const jsx = initializer ? ts.factory.updateJsxExpression(initializer, updated)
       : ts.factory.createJsxExpression(undefined, updated);
     const node = property.mode === 'insert'
       ? ts.factory.createJsxAttribute(ts.factory.createIdentifier(property.name), jsx) : jsx;
