@@ -3,7 +3,7 @@ import HanlinScriptDeviceServices
 
 extension AppleNativeTool {
     static var healthToolDescription: String {
-        "Read actual HealthKit types, units, exact sources, quantity/category samples, scoped native changes, statistics, calendar collections, characteristics, activity summaries and workout records through the original shared Health service. New reads never prompt implicitly. Explicit authorization requests finish Apple's read-authorization flow; read grants remain undisclosed, and empty rows or preferred units never prove a grant. Supply exact native type identifiers, finite dates, compatible unit IDs and caller limits. Native zero, absence, source revisions, timestamps and change anchors are preserved. This tool does not write/delete samples or schedule workouts, infer a diagnosis, fabricate a Health metric deep link, or claim Apple Watch synchronization."
+        "Read actual HealthKit types, units, exact sources, quantity/category samples, scoped native changes, statistics, calendar collections, characteristics, activity summaries and workout records through the original shared Health service. New reads never prompt implicitly. Explicit authorization uses typeIdentifiers for reads and writeTypeIdentifiers for supported writes; read grants remain undisclosed, and empty rows, preferred units or prompt completion never prove a grant. Save supported caller-supplied samples or delete exact verified app-owned UUIDs only with current native sharing authorization for every type. Supply exact native identifiers, finite dates, compatible explicit units and caller limits. Native zero, absence, sources, timestamps and anchors are preserved. Inspect mutationReceipt for the actual native outcome and any late cancellation; a submitted request must not be automatically retried. requestID is correlation only. This tool does not schedule workouts, infer a diagnosis, fabricate a Health metric deep link, or claim Apple Watch synchronization."
     }
 
     /// The original tool schema merges operation fields. Preserve every valid
@@ -17,7 +17,11 @@ extension AppleNativeTool {
 
     static func healthResultIsIncomplete(_ json: String) -> Bool {
         guard let result = try? JSONDecoder().decode(HanlinHealthResult.self, from: Data(json.utf8)) else { return true }
+        if let receipt = result.mutationReceipt {
+            return receipt.outcome != .committed || receipt.cancellationRequestedAfterSubmission
+        }
         return result.completionStatus == "cancelledAfterAuthorizationCompleted"
+            || ["cancelledAfterSubmission", "notCommitted", "unconfirmed"].contains(result.completionStatus)
     }
 
     static func healthResultBlocks(json: String) throws -> [NativeUIBlock] {
@@ -42,6 +46,18 @@ extension AppleNativeTool {
                 .init(key: RuntimeL10n.string("Observation phase"), value: authorization.requestStatusObservedPhase)
             ]
         }
+        if let receipt = result.mutationReceipt {
+            fields += [
+                .init(key: RuntimeL10n.string("Native outcome"), value: receipt.outcome.rawValue),
+                .init(key: RuntimeL10n.string("Cancelled after submission"), value: String(receipt.cancellationRequestedAfterSubmission))
+            ]
+            if receipt.operation == .writeSamples {
+                fields.append(.init(key: RuntimeL10n.string("Confirmed saved samples"), value: String(receipt.confirmedSavedSampleIDs.count)))
+            }
+            if let count = receipt.confirmedDeletedCount {
+                fields.append(.init(key: RuntimeL10n.string("Confirmed deleted samples"), value: count))
+            }
+        }
         if [.querySamples, .queryChanges, .workouts].contains(result.operation) {
             fields.append(.init(key: RuntimeL10n.string("Returned samples"), value: String(result.samples.count)))
             if result.operation == .queryChanges {
@@ -55,7 +71,18 @@ extension AppleNativeTool {
             fields.append(.init(key: RuntimeL10n.string("Continuation"), value: continuation))
         }
         let message: String
-        if healthResultIsIncomplete(json) {
+        if let receipt = result.mutationReceipt {
+            switch receipt.outcome {
+            case .committed:
+                message = receipt.cancellationRequestedAfterSubmission
+                    ? "HealthKit confirmed the mutation after submission. Cancellation did not undo it. The native receipt is retained; do not repeat the mutation automatically."
+                    : "HealthKit confirmed the mutation. The native receipt records the actual saved identifiers or aggregate deletion count."
+            case .notCommitted:
+                message = "HealthKit reported that the atomic sample batch was not saved. The native error is retained; no automatic retry was performed."
+            case .unconfirmed:
+                message = "HealthKit did not confirm the requested mutation. Inspect the retained native completion and error before any further action; do not retry automatically."
+            }
+        } else if result.completionStatus == "cancelledAfterAuthorizationCompleted" {
             message = "The system authorization flow completed before cancellation. HealthKit does not disclose read grants."
         } else if result.completionStatus == "noData" {
             message = "HealthKit returned no readable data in this result page. This is not a zero measurement or an authorization conclusion."

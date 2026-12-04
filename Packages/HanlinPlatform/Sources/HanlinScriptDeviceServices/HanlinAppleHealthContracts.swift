@@ -1,7 +1,8 @@
 import Foundation
 
 /// Operation values are local to the original `health` Apple API family.
-/// Sample mutation and WorkoutKit scheduling are deliberately not exposed here.
+/// Supported sample mutations share the original native actor. WorkoutKit
+/// scheduling is a separate implementation unit and is not exposed here.
 public enum HanlinHealthOperation: String, Codable, CaseIterable, Sendable {
     case capabilities, types, sources, units, workouts
     case authorizationStatus = "authorization_status"
@@ -12,12 +13,19 @@ public enum HanlinHealthOperation: String, Codable, CaseIterable, Sendable {
     case queryStatisticsCollection = "query_statistics_collection"
     case readCharacteristics = "read_characteristics"
     case activitySummaries = "activity_summaries"
+    case writeSamples = "write_samples"
+    case deleteOwnSamples = "delete_own_samples"
+
+    var isMutation: Bool { self == .writeSamples || self == .deleteOwnSamples }
 
     var requestKeys: Set<String> {
         switch self {
         case .capabilities: ["operation"]
         case .types: ["operation", "typeIdentifiers", "kind"]
-        case .authorizationStatus, .requestAuthorization, .readCharacteristics: ["operation", "typeIdentifiers"]
+        case .authorizationStatus, .requestAuthorization: ["operation", "typeIdentifiers", "writeTypeIdentifiers"]
+        case .readCharacteristics: ["operation", "typeIdentifiers"]
+        case .writeSamples: ["operation", "samples", "requestID"]
+        case .deleteOwnSamples: ["operation", "typeIdentifier", "sampleIDs", "requestID"]
         case .units: ["operation", "typeIdentifier"]
         case .sources: ["operation", "typeIdentifier", "query"]
         case .querySamples: ["operation", "typeIdentifier", "query", "unitID"]
@@ -190,6 +198,7 @@ public struct HanlinHealthRequest: Codable, Sendable {
     public var operation: HanlinHealthOperation
     public var typeIdentifier: String?
     public var typeIdentifiers: [String]?
+    public var writeTypeIdentifiers: [String]?
     public var kind: HanlinHealthTypeKind?
     public var query: HanlinHealthQuery?
     public var unitID: HanlinHealthUnitID?
@@ -198,10 +207,15 @@ public struct HanlinHealthRequest: Codable, Sendable {
     public var collection: HanlinHealthCollectionInterval?
     public var calendar: HanlinHealthCalendar?
     public var anchor: String?
+    public var samples: [HanlinHealthWriteSample]?
+    public var sampleIDs: [String]?
+    /// Correlation only; this field does not provide idempotency or permission.
+    public var requestID: String?
 
     public init(operation: HanlinHealthOperation) { self.operation = operation }
     enum CodingKeys: String, CodingKey {
-        case operation, typeIdentifier, typeIdentifiers, kind, query, unitID, statistics, separateBySource, collection, calendar, anchor
+        case operation, typeIdentifier, typeIdentifiers, writeTypeIdentifiers, kind, query, unitID, statistics, separateBySource, collection, calendar, anchor
+        case samples, sampleIDs, requestID
     }
     public init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
@@ -209,6 +223,7 @@ public struct HanlinHealthRequest: Codable, Sendable {
         try HanlinHealthStrictDecoding.keys(decoder, allowed: operation.requestKeys)
         typeIdentifier = try values.decodeIfPresent(String.self, forKey: .typeIdentifier)
         typeIdentifiers = try values.decodeIfPresent([String].self, forKey: .typeIdentifiers)
+        writeTypeIdentifiers = try values.decodeIfPresent([String].self, forKey: .writeTypeIdentifiers)
         kind = try values.decodeIfPresent(HanlinHealthTypeKind.self, forKey: .kind)
         query = try values.decodeIfPresent(HanlinHealthQuery.self, forKey: .query)
         unitID = try values.decodeIfPresent(HanlinHealthUnitID.self, forKey: .unitID)
@@ -217,6 +232,9 @@ public struct HanlinHealthRequest: Codable, Sendable {
         collection = try values.decodeIfPresent(HanlinHealthCollectionInterval.self, forKey: .collection)
         calendar = try values.decodeIfPresent(HanlinHealthCalendar.self, forKey: .calendar)
         anchor = try values.decodeIfPresent(String.self, forKey: .anchor)
+        samples = try values.decodeIfPresent([HanlinHealthWriteSample].self, forKey: .samples)
+        sampleIDs = try values.decodeIfPresent([String].self, forKey: .sampleIDs)
+        requestID = try values.decodeIfPresent(String.self, forKey: .requestID)
         try validate()
     }
     public static func decode(_ json: String) throws -> Self {
@@ -245,14 +263,29 @@ public struct HanlinHealthRequest: Codable, Sendable {
         }
         if let typeIdentifier { try Self.validateIdentifiers([typeIdentifier]) }
         if let typeIdentifiers { try Self.validateIdentifiers(typeIdentifiers) }
+        if let writeTypeIdentifiers { try Self.validateIdentifiers(writeTypeIdentifiers) }
+        if let requestID { try Self.validateIdentifiers([requestID]) }
         try query?.validate(); try collection?.validate(); _ = try calendar?.native()
         if let anchor, anchor.isEmpty || anchor.utf8.count > Self.maximumEncodedAnchorBytes {
             throw HanlinAppleHealthError.invalidAnchor("encoded_size")
         }
         switch operation {
         case .capabilities, .types: break
-        case .authorizationStatus, .requestAuthorization, .readCharacteristics:
+        case .authorizationStatus, .requestAuthorization:
+            guard typeIdentifiers != nil || writeTypeIdentifiers != nil else {
+                throw HanlinAppleHealthError.invalidRequest("explicit_read_or_write_type_identifiers_required")
+            }
+        case .readCharacteristics:
             guard typeIdentifiers != nil else { throw HanlinAppleHealthError.invalidRequest("type_identifiers_required") }
+        case .writeSamples:
+            guard let samples, !samples.isEmpty else { throw HanlinAppleHealthError.invalidRequest("nonempty_write_samples_required") }
+            try Self.validateCount(samples.count)
+            for sample in samples { try sample.validate() }
+        case .deleteOwnSamples:
+            guard typeIdentifier != nil, let sampleIDs else {
+                throw HanlinAppleHealthError.invalidRequest("exact_type_and_sample_ids_required")
+            }
+            _ = try Self.canonicalSampleIDs(sampleIDs)
         case .units:
             guard typeIdentifier != nil else { throw HanlinAppleHealthError.invalidRequest("type_identifier_required") }
         default:
@@ -306,6 +339,126 @@ public struct HanlinHealthRequest: Codable, Sendable {
             throw HanlinAppleHealthError.invalidRequest("nonempty_distinct_exact_identifiers_required")
         }
     }
+    static func canonicalSampleIDs(_ values: [String]) throws -> [UUID] {
+        try validateIdentifiers(values)
+        try validateCount(values.count)
+        let identifiers = try values.map { value -> UUID in
+            guard let identifier = UUID(uuidString: value) else {
+                throw HanlinAppleHealthError.invalidRequest("native_sample_uuid_required")
+            }
+            return identifier
+        }
+        guard Set(identifiers).count == identifiers.count else {
+            throw HanlinAppleHealthError.invalidRequest("distinct_native_sample_uuids_required")
+        }
+        return identifiers
+    }
+}
+
+/// Only verified metadata keys are accepted. Native source/device/sync identity
+/// cannot be supplied or replaced by a caller.
+public struct HanlinHealthWriteMetadata: Codable, Sendable {
+    public var wasUserEntered: Bool?
+    public var foodType: String?
+    public var timeZoneIdentifier: String?
+    public init(wasUserEntered: Bool? = nil, foodType: String? = nil, timeZoneIdentifier: String? = nil) {
+        self.wasUserEntered = wasUserEntered; self.foodType = foodType; self.timeZoneIdentifier = timeZoneIdentifier
+    }
+    enum CodingKeys: String, CodingKey { case wasUserEntered, foodType, timeZoneIdentifier }
+    public init(from decoder: Decoder) throws {
+        try HanlinHealthStrictDecoding.keys(decoder, allowed: ["wasUserEntered", "foodType", "timeZoneIdentifier"])
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        wasUserEntered = try values.decodeIfPresent(Bool.self, forKey: .wasUserEntered)
+        foodType = try values.decodeIfPresent(String.self, forKey: .foodType)
+        timeZoneIdentifier = try values.decodeIfPresent(String.self, forKey: .timeZoneIdentifier)
+    }
+    func validate() throws {
+        if let foodType, foodType.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            throw HanlinAppleHealthError.invalidRequest("food_type_must_be_nonempty")
+        }
+        if let timeZoneIdentifier, TimeZone(identifier: timeZoneIdentifier) == nil {
+            throw HanlinAppleHealthError.invalidRequest("unknown_metadata_time_zone")
+        }
+    }
+}
+
+public struct HanlinHealthWriteSample: Codable, Sendable {
+    public var typeIdentifier: String
+    public var startDate: Date
+    public var endDate: Date
+    public var value: Double?
+    public var unitID: HanlinHealthUnitID?
+    public var categoryValue: Int?
+    public var metadata: HanlinHealthWriteMetadata?
+    public init(typeIdentifier: String, startDate: Date, endDate: Date,
+                value: Double? = nil, unitID: HanlinHealthUnitID? = nil,
+                categoryValue: Int? = nil, metadata: HanlinHealthWriteMetadata? = nil) {
+        self.typeIdentifier = typeIdentifier; self.startDate = startDate; self.endDate = endDate
+        self.value = value; self.unitID = unitID; self.categoryValue = categoryValue; self.metadata = metadata
+    }
+    enum CodingKeys: String, CodingKey { case typeIdentifier, startDate, endDate, value, unitID, categoryValue, metadata }
+    public init(from decoder: Decoder) throws {
+        try HanlinHealthStrictDecoding.keys(decoder, allowed: ["typeIdentifier", "startDate", "endDate", "value", "unitID", "categoryValue", "metadata"])
+        let fields = try decoder.container(keyedBy: CodingKeys.self)
+        typeIdentifier = try fields.decode(String.self, forKey: .typeIdentifier)
+        startDate = try fields.decode(Date.self, forKey: .startDate)
+        endDate = try fields.decode(Date.self, forKey: .endDate)
+        value = try fields.decodeIfPresent(Double.self, forKey: .value)
+        unitID = try fields.decodeIfPresent(HanlinHealthUnitID.self, forKey: .unitID)
+        categoryValue = try fields.decodeIfPresent(Int.self, forKey: .categoryValue)
+        metadata = try fields.decodeIfPresent(HanlinHealthWriteMetadata.self, forKey: .metadata)
+        try validate()
+    }
+    func validate() throws {
+        try HanlinHealthRequest.validateIdentifiers([typeIdentifier])
+        try HanlinHealthRequest.validateDate(startDate); try HanlinHealthRequest.validateDate(endDate)
+        guard endDate >= startDate else { throw HanlinAppleHealthError.invalidRequest("reversed_sample_dates") }
+        if let value {
+            guard value.isFinite, let unitID, unitID != .preferred, categoryValue == nil else {
+                throw HanlinAppleHealthError.invalidRequest("quantity_write_requires_finite_value_and_explicit_unit")
+            }
+        } else {
+            guard categoryValue != nil, unitID == nil else {
+                throw HanlinAppleHealthError.invalidRequest("choose_exactly_one_quantity_or_category_value")
+            }
+        }
+        try metadata?.validate()
+    }
+}
+
+public enum HanlinHealthMutationOutcome: String, Codable, Sendable {
+    case committed, notCommitted, unconfirmed
+}
+
+public struct HanlinHealthNativeFailure: Codable, Sendable {
+    public let domain: String
+    public let code: Int
+    public let message: String
+    init(_ error: any Error) {
+        let value = error as NSError
+        domain = value.domain; code = value.code; message = value.localizedDescription
+    }
+}
+
+public struct HanlinHealthMutationReceipt: Codable, Sendable {
+    public let operation: HanlinHealthOperation
+    public let attemptID: String
+    public let requestID: String?
+    public let submittedAt: HanlinHealthInstant
+    public let completedAt: HanlinHealthInstant
+    /// Actual IDs of constructed native objects; submission is not saving.
+    public let submittedSampleIDs: [String]
+    public let requestedDeletionIDs: [String]
+    public let typeIdentifiers: [String]
+    public let nativeCompletionSucceeded: Bool
+    public let nativeReportedDeletionCount: String?
+    public let outcome: HanlinHealthMutationOutcome
+    public let confirmedSavedSampleIDs: [String]
+    /// Native aggregate count on successful deletion; never invented deleted IDs.
+    public let confirmedDeletedCount: String?
+    public let nativeError: HanlinHealthNativeFailure?
+    public internal(set) var cancellationRequestedAfterSubmission: Bool
+    public let automaticRetryAllowed: Bool
 }
 
 enum HanlinHealthStrictDecoding {
@@ -356,6 +509,7 @@ public struct HanlinHealthCapabilities: Codable, Sendable {
     public let platform: String
     public let applicationContext: String
     public let readUsageDescriptionPresent: Bool
+    public let writeUsageDescriptionPresent: Bool?
     public let readAuthorization: String
     public let implementedOperations: [String]
     public let observedAt: HanlinHealthInstant
@@ -510,6 +664,7 @@ public struct HanlinHealthResult: Codable, Sendable {
     public var capabilities: HanlinHealthCapabilities?
     public var types: [HanlinHealthTypeDescriptor] = []
     public var authorization: HanlinHealthAuthorizationResult?
+    public var mutationReceipt: HanlinHealthMutationReceipt?
     public var sources: [HanlinHealthSource] = []
     public var units: HanlinHealthUnits?
     public var samples: [HanlinHealthSample] = []
@@ -540,6 +695,8 @@ public enum HanlinAppleHealthError: Error, Equatable, Sendable, LocalizedError {
     case invalidAnchor(String)
     case nativeValue(String)
     case authorizationPresentationUnavailable
+    case sharingAuthorizationRequired([String])
+    case ownedSamplesNotResolved([String])
     public var errorDescription: String? {
         switch self {
         case .invalidRequest(let reason): "Invalid Health request: " + reason
@@ -549,6 +706,8 @@ public enum HanlinAppleHealthError: Error, Equatable, Sendable, LocalizedError {
         case .invalidAnchor(let reason): "Invalid Health change anchor: " + reason
         case .nativeValue(let reason): "The native Health response could not be represented: " + reason
         case .authorizationPresentationUnavailable: "Health authorization requires the original foreground application context and its Health usage description."
+        case .sharingAuthorizationRequired(let identifiers): "Current HealthKit sharing authorization is required for: " + identifiers.joined(separator: ", ")
+        case .ownedSamplesNotResolved(let identifiers): "Requested app-owned Health samples could not all be resolved: " + identifiers.joined(separator: ", ")
         }
     }
 }
