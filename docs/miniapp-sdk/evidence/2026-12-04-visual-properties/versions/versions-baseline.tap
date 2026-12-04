@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: visual provenance rejects both missing version authority
+not ok 1 - visual provenance rejects both missing version authority
+  ---
+  duration_ms: 18050.862566
+  type: 'test'
+  location: '/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs:384:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"schemaVersion":1,"engine":"expo","sourceSHA256":"05755634d4fb8123956edd4ebbf6fbf490efc4aefdbf7bee1053958f74857905","status":"supported","properties":[{"id":"c22a4bec86dd586274d8ddc41efd1aa2f209d5a71032d997fe403fa3342e1795","name":"title","type":"string","documentation":"Visible text from the original fixture declaration.","literalKind":"string","value":"original","start":64,"length":10,"expectedText":"\"original\"","provenance":{"packageName":"@fixture/ui","declarationFile":"tooling/node_modules/@fixture/ui/index.d.ts","sha256":"828cf2090a69cb579bb7ab434dda5fcd629a26ff712566f42c3566e646912f49"}}],"unsupportedProperties":[],"selection":{"kind":"expo-jsx","name":"Label","start":51,"length":25,"provenance":{"packageName":"@fixture/ui","declarationFile":"tooling/node_modules/@fixture/ui/index.d.ts","sha256":"828cf2090a69cb579bb7ab434dda5fcd629a26ff712566f42c3566e646912f49"}}}
+    + actual - expected
+    
+    + 'supported'
+    - 'unsupported'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unsupported'
+  actual: 'supported'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs:406:14)
+    async Test.run (node:internal/test_runner/test:1088:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:332:3)
+  ...
+# Subtest: visual provenance rejects inherited manifest entry version authority
+not ok 2 - visual provenance rejects inherited manifest entry version authority
+  ---
+  duration_ms: 10328.54549
+  type: 'test'
+  location: '/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs:384:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"schemaVersion":1,"engine":"expo","sourceSHA256":"05755634d4fb8123956edd4ebbf6fbf490efc4aefdbf7bee1053958f74857905","status":"supported","properties":[{"id":"1b9125a37c31484a707276e3d3c672f71ba956ac72256e1ad22cd21c9f720ebe","name":"title","type":"string","documentation":"Visible text from the original fixture declaration.","literalKind":"string","value":"original","start":64,"length":10,"expectedText":"\"original\"","provenance":{"packageName":"@fixture/ui","packageVersion":"1.0.0-fixture","declarationFile":"tooling/node_modules/@fixture/ui/index.d.ts","sha256":"828cf2090a69cb579bb7ab434dda5fcd629a26ff712566f42c3566e646912f49"}}],"unsupportedProperties":[],"selection":{"kind":"expo-jsx","name":"Label","start":51,"length":25,"provenance":{"packageName":"@fixture/ui","packageVersion":"1.0.0-fixture","declarationFile":"tooling/node_modules/@fixture/ui/index.d.ts","sha256":"828cf2090a69cb579bb7ab434dda5fcd629a26ff712566f42c3566e646912f49"}}}
+    + actual - expected
+    
+    + 'supported'
+    - 'unsupported'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unsupported'
+  actual: 'supported'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs:406:14)
+    async Test.run (node:internal/test_runner/test:1088:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:763:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 33067.001701
