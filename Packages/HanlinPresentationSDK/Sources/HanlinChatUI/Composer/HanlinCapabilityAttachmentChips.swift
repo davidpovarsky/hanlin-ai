@@ -1,6 +1,7 @@
 import SwiftUI
 import HanlinLocalization
 import HanlinPlatformContracts
+import HanlinPresentationKit
 
 /// Explicit message choices, distinct from the host's enabled-capability chips.
 public struct HanlinCapabilityAttachmentChips: View {
@@ -28,7 +29,12 @@ public struct HanlinCapabilityAttachmentChips: View {
                     ForEach(attachments) { attachment in
                         HStack(spacing: 6) {
                             if let onEdit {
-                                Button { onEdit(attachment) } label: { attachmentLabel(attachment) }
+                                Button { onEdit(attachment) } label: {
+                                    attachmentLabel(attachment)
+                                        .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
+                                               minHeight: HanlinControlMetrics.minimumHitTarget)
+                                        .contentShape(Rectangle())
+                                }
                                     .buttonStyle(.plain)
                                     .accessibilityIdentifier("hanlin-capability-edit-\(attachment.id.uuidString)-\(attachment.reference.id)")
                             } else {
@@ -37,7 +43,8 @@ public struct HanlinCapabilityAttachmentChips: View {
                             if let onRemove {
                                 Button { onRemove(attachment.id) } label: {
                                     Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
-                                        .frame(minWidth: 32, minHeight: 40)
+                                        .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
+                                               minHeight: HanlinControlMetrics.minimumHitTarget)
                                         .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
