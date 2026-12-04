@@ -12,8 +12,117 @@ nonisolated func studioText(_ key: String.LocalizationValue) -> String {
     String(localized: key, table: "MiniAppsStudio", bundle: HanlinLocalization.bundle)
 }
 
+
+/// A single user's selected design reference, retained with that scene's draft.
+/// It describes the original OpenUI component; it is never a MiniApp catalog,
+/// renderer registration, source adapter or grant to execute an action.
+struct MiniAppsStudioDesignReference: Codable, Identifiable, Sendable {
+    let schemaVersion: Int
+    let id: UUID
+    let componentName: String
+    let catalogID: String
+    let catalogVersion: Int
+    let sourcePackages: [String: String]
+    let resourceSHA256: [String: String]
+    let requiresParent: Bool
+    let definitionJSON: String
+
+    enum Failure: LocalizedError, Sendable {
+        case unavailable
+        nonisolated var errorDescription: String? {
+            studioText("The design reference could not be restored. Remove it or choose it again.")
+        }
+    }
+
+    private static let requestStart = "\n\n[HANLIN_STUDIO_DESIGN_REFERENCE_V1]\n"
+    private static let requestEnd = "\n[/HANLIN_STUDIO_DESIGN_REFERENCE_V1]"
+    private static let instructions = """
+    Use this original OpenUI component description as a design reference only. \
+    Author the MiniApp with the selected engine's installed original SDK. \
+    This description does not provide an Expo, NativeScript or ScriptWidget source adapter, \
+    runtime action authority or proof of compatible APIs. Respect any required parent context. \
+    Use the existing validate, build and import tools and report the actual installation receipt.
+    """
+
+    func encoded() throws -> String {
+        try validate()
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        return String(decoding: try encoder.encode(self), as: UTF8.self)
+    }
+
+    static func restored(from text: String) throws -> Self? {
+        guard !text.isEmpty else { return nil }
+        do {
+            let reference = try JSONDecoder().decode(Self.self, from: Data(text.utf8))
+            try reference.validate()
+            return reference
+        } catch {
+            throw Failure.unavailable
+        }
+    }
+
+    /// Only explicit Continue calls this. The user's description stays byte
+    /// exact and the original definition/provenance travel in the same durable
+    /// request as its chosen engine; selecting a gallery item queues nothing.
+    func adding(to description: String) throws -> String {
+        description + Self.requestStart + Self.instructions + "\n" + (try encoded()) + Self.requestEnd
+    }
+
+    static func requestContents(_ prompt: String) -> (description: String, reference: Self?) {
+        guard prompt.hasSuffix(requestEnd),
+              let start = prompt.range(of: requestStart, options: .backwards) else {
+            return (prompt, nil)
+        }
+        let body = prompt[start.upperBound..<prompt.index(prompt.endIndex, offsetBy: -requestEnd.count)]
+        let prefix = instructions + "\n"
+        guard body.hasPrefix(prefix),
+              let reference = try? restored(from: String(body.dropFirst(prefix.count))) else {
+            // A user-authored or damaged suffix is still the user's complete
+            // prompt. Never hide or truncate it by treating it as metadata.
+            return (prompt, nil)
+        }
+        return (String(prompt[..<start.lowerBound]), reference)
+    }
+
+    private struct DefinitionIdentity: Decodable {
+        struct Mapping: Decodable {
+            struct Catalog: Decodable { let id: String; let version: Int }
+            let typeName: String
+            let catalog: Catalog
+        }
+        let mapping: Mapping
+    }
+
+    private func validate() throws {
+        let mapping: DefinitionIdentity.Mapping
+        do {
+            mapping = try JSONDecoder().decode(DefinitionIdentity.self, from: Data(definitionJSON.utf8)).mapping
+        } catch {
+            throw Failure.unavailable
+        }
+        guard schemaVersion == 1, catalogVersion > 0,
+              !componentName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              !catalogID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              !sourcePackages.isEmpty,
+              sourcePackages.allSatisfy({ !$0.key.isEmpty && !$0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
+              !resourceSHA256.isEmpty,
+              resourceSHA256.allSatisfy({
+                  !$0.key.isEmpty && $0.value.utf8.count == 64
+                      && $0.value.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) }
+              }),
+              mapping.catalog.version == catalogVersion,
+              mapping.typeName.utf8.elementsEqual(componentName.utf8),
+              mapping.catalog.id.utf8.elementsEqual(catalogID.utf8) else {
+            throw Failure.unavailable
+        }
+    }
+}
+
 struct MiniAppsDeveloperStudio: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var creationReference: MiniAppsStudioDesignReference?
+    @State private var referenceError: String?
 
     var body: some View {
         NavigationStack {
@@ -34,7 +143,7 @@ struct MiniAppsDeveloperStudio: View {
                 }
                 Section(studioText("Tools")) {
                     NavigationLink {
-                        HanlinComponentCatalogView()
+                        componentCatalog
                     } label: { Label(hanlin: "Interface catalogue", systemImage: "square.grid.2x2") }
                     .accessibilityIdentifier("miniapps-studio-component-catalogue")
                     NavigationLink {
@@ -64,17 +173,71 @@ struct MiniAppsDeveloperStudio: View {
                 }
             }
         }
+        .sheet(item: $creationReference) { reference in
+            NavigationStack {
+                MiniAppsStudioCreationView(onShowCatalog: {
+                    creationReference = nil
+                    dismiss()
+                }, initialReference: reference)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(studioText("Done")) { creationReference = nil }
+                            .accessibilityIdentifier("miniapps-creation-reference-done")
+                    }
+                }
+            }
+        }
+        .alert(studioText("Design reference unavailable"),
+               isPresented: Binding(get: { referenceError != nil }, set: { if !$0 { referenceError = nil } })) {
+            Button(studioText("OK")) { referenceError = nil }
+        } message: { Text(referenceError ?? "") }
+    }
+
+    private var componentCatalog: some View {
+        HanlinComponentCatalogView(onUseComponent: { metadata, definition in
+            do {
+                // The callback belongs to the original gallery and carries
+                // only its bundled metadata, never edited preview source/state.
+                guard metadata.schemaVersion == 1,
+                      definition.mapping.format == .openUI,
+                      definition.mapping.catalog == metadata.catalog,
+                      metadata.definition(named: definition.mapping.typeName) == definition else {
+                    throw MiniAppsStudioDesignReference.Failure.unavailable
+                }
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+                let reference = MiniAppsStudioDesignReference(
+                    schemaVersion: 1, id: UUID(),
+                    componentName: definition.mapping.typeName,
+                    catalogID: metadata.catalog.id, catalogVersion: metadata.catalog.version,
+                    sourcePackages: metadata.sourcePackages, resourceSHA256: metadata.resourceSHA256,
+                    requiresParent: metadata.childOnlyComponentNames.contains(definition.mapping.typeName),
+                    definitionJSON: String(decoding: try encoder.encode(definition), as: UTF8.self))
+                _ = try reference.encoded()
+                creationReference = reference
+            } catch {
+                referenceError = error.localizedDescription
+            }
+        })
     }
 }
 
 
 private struct MiniAppsStudioCreationView: View {
     let onShowCatalog: () -> Void
+    let initialReference: MiniAppsStudioDesignReference?
+
+    init(onShowCatalog: @escaping () -> Void, initialReference: MiniAppsStudioDesignReference? = nil) {
+        self.onShowCatalog = onShowCatalog
+        self.initialReference = initialReference
+    }
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     @SceneStorage("miniapps.studio.creation.prompt") private var draftPrompt = ""
     @SceneStorage("miniapps.studio.creation.engine") private var draftEngine = "expo"
     @SceneStorage("miniapps.studio.creation.selection") private var selectedRequestID = ""
+    @SceneStorage("miniapps.studio.creation.reference") private var draftReference = ""
+    @State private var appliedReferenceID: UUID?
     @State private var request: MiniAppCreationRequest?
     @State private var requests: [MiniAppCreationRequest] = []
     @State private var receipts: [UUID: MiniAppAuthoringTransferReceipt] = [:]
@@ -92,6 +255,12 @@ private struct MiniAppsStudioCreationView: View {
     private var previousRequests: [MiniAppCreationRequest] { requests.filter { $0.id != request?.id } }
     private var pollRequestID: UUID? { scenePhase == .active ? request?.id : nil }
     private var isBusy: Bool { isOpening || sourceOperationID != nil }
+    private var restoredDraftReference: MiniAppsStudioDesignReference? {
+        try? MiniAppsStudioDesignReference.restored(from: draftReference)
+    }
+    private var hasInvalidDraftReference: Bool {
+        !draftReference.isEmpty && restoredDraftReference == nil
+    }
     private var isInstalled: Bool {
         receipt?.status == .installed && receipt?.installedPackageID?.isEmpty == false
     }
@@ -99,6 +268,7 @@ private struct MiniAppsStudioCreationView: View {
     var body: some View {
         Form {
             requestFields
+            designReferenceSection
             if let request { requestStatus(request) }
             if let historyError {
                 Section {
@@ -129,7 +299,10 @@ private struct MiniAppsStudioCreationView: View {
                 }
             }
         }
-        .task { reloadHistory() }
+        .task {
+            adoptInitialReference()
+            reloadHistory()
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { reloadHistory() }
         }
@@ -172,8 +345,14 @@ private struct MiniAppsStudioCreationView: View {
         Section {
             if let request {
                 LabeledContent(studioText("Engine"), value: engineTitle(request.engine))
-                Text(request.prompt).textSelection(.enabled)
+                let contents = MiniAppsStudioDesignReference.requestContents(request.prompt)
+                Text(contents.description).textSelection(.enabled)
                     .accessibilityIdentifier("miniapps-creation-saved-prompt")
+                if contents.reference != nil {
+                    DisclosureGroup(studioText("Full request")) {
+                        Text(request.prompt).font(.caption).textSelection(.enabled)
+                    }
+                }
             } else {
                 Picker(studioText("Engine"), selection: $draftEngine) {
                     Text(verbatim: "Expo").tag("expo")
@@ -198,11 +377,81 @@ private struct MiniAppsStudioCreationView: View {
                     }
                 }
                 .disabled(isBusy || (request == nil && (draftPrompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                    || !["expo", "nativescript", "scriptwidget"].contains(draftEngine))))
+                    || !["expo", "nativescript", "scriptwidget"].contains(draftEngine)
+                    || hasInvalidDraftReference)))
                 .accessibilityIdentifier("miniapps-creation-continue")
             }
         } header: {
             Text(studioText(request == nil ? "New MiniApp" : "Saved request"))
+        }
+    }
+
+    @ViewBuilder
+    private var designReferenceSection: some View {
+        if let request {
+            if let reference = MiniAppsStudioDesignReference.requestContents(request.prompt).reference {
+                designReferenceDetails(reference, canRemove: false)
+            }
+        } else if let reference = restoredDraftReference {
+            designReferenceDetails(reference, canRemove: true)
+        } else if hasInvalidDraftReference {
+            Section(studioText("Design reference")) {
+                Label(studioText("The design reference could not be restored. Remove it or choose it again."),
+                      systemImage: "exclamationmark.triangle")
+                    .accessibilityIdentifier("miniapps-creation-reference-error")
+                Button(studioText("Remove reference"), role: .destructive) { draftReference = "" }
+                    .accessibilityIdentifier("miniapps-creation-reference-remove")
+            }
+        }
+    }
+
+    private func designReferenceDetails(_ reference: MiniAppsStudioDesignReference, canRemove: Bool) -> some View {
+        Section(studioText("Design reference")) {
+            Text(verbatim: reference.componentName).font(.headline)
+                .accessibilityIdentifier("miniapps-creation-reference-name")
+            LabeledContent(studioText("Original catalog"),
+                           value: reference.catalogID + "@" + String(reference.catalogVersion))
+                .accessibilityIdentifier("miniapps-creation-reference-catalog")
+            Text(studioText("The component guides the design. Hanlin AI will use the selected engine's SDK."))
+                .font(.caption).foregroundStyle(.secondary)
+            if reference.requiresParent {
+                Text(studioText("This component belongs inside its original parent control."))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            DisclosureGroup(studioText("Source information")) {
+                ForEach(reference.sourcePackages.keys.sorted(), id: \.self) { package in
+                    LabeledContent(package, value: reference.sourcePackages[package] ?? "")
+                }
+                Text(reference.definitionJSON).font(.caption.monospaced()).textSelection(.enabled)
+                ForEach(reference.resourceSHA256.keys.sorted(), id: \.self) { resource in
+                    VStack(alignment: .leading) {
+                        Text(verbatim: resource)
+                        Text(verbatim: reference.resourceSHA256[resource] ?? "")
+                            .font(.caption.monospaced()).textSelection(.enabled)
+                    }
+                }
+            }
+            if canRemove {
+                Button(studioText("Remove reference"), role: .destructive) { draftReference = "" }
+                    .disabled(isBusy)
+                    .accessibilityIdentifier("miniapps-creation-reference-remove")
+            }
+        }
+    }
+
+    private func adoptInitialReference() {
+        guard let initialReference, appliedReferenceID != initialReference.id else { return }
+        do {
+            let encoded = try initialReference.encoded()
+            // A deliberate new gallery selection starts a draft, not a replay
+            // of the previously selected request. Keep the user's typed goal.
+            draftReference = encoded
+            request = nil
+            selectedRequestID = ""
+            appliedReferenceID = initialReference.id
+            error = nil
+        } catch {
+            self.error = error.localizedDescription
         }
     }
 
@@ -259,7 +508,7 @@ private struct MiniAppsStudioCreationView: View {
                     refreshReceipt(previous.id)
                 } label: {
                     VStack(alignment: .leading, spacing: 5) {
-                        Text(previous.prompt).lineLimit(2)
+                        Text(MiniAppsStudioDesignReference.requestContents(previous.prompt).description).lineLimit(2)
                         Text(engineTitle(previous.engine) + " · " + statusText(receipts[previous.id]))
                             .font(.caption).foregroundStyle(.secondary)
                     }
@@ -277,10 +526,13 @@ private struct MiniAppsStudioCreationView: View {
             if let request {
                 original = request
             } else {
-                original = try MiniAppAuthoringDelivery.prepareCreation(prompt: draftPrompt, engine: draftEngine)
+                let reference = try MiniAppsStudioDesignReference.restored(from: draftReference)
+                let prompt = try reference?.adding(to: draftPrompt) ?? draftPrompt
+                original = try MiniAppAuthoringDelivery.prepareCreation(prompt: prompt, engine: draftEngine)
                 request = original
                 selectedRequestID = original.id.uuidString.lowercased()
                 draftPrompt = ""
+                draftReference = ""
                 reloadHistory()
             }
             isOpening = true
