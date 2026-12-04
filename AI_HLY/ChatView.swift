@@ -2478,6 +2478,8 @@ struct ChatView: View {
 
     // 处理消息发送
     private func handleMessageSending(ifObservingMode: Bool, continuationText: String? = nil, richInteraction: HanlinHostInteractionRequest? = nil) {
+        guard observedMutationOrigin == currentMutationOrigin,
+              sessionBridge == nil || sessionBridge?.expectedActiveSessionID == effectiveChatSessionID else { return }
         guard admitsCurrentExecutionScene else {
             inputPreparationError = executionSceneUnavailableMessage
             return
@@ -2545,71 +2547,46 @@ struct ChatView: View {
             return
         }
 
+        // Capture before creating any relationship or changing the stored draft.
+        // The same original scope follows this turn into its stream projection.
+        let originalRecord = chatRecord
+        let originalContext = context
+        let originalTemporary = TemporaryRecord
+        let originalOrigin = currentMutationOrigin
+        let originalOwner = agentSessionOwner
+        let originalConversationID = effectiveChatSessionID
+        let originalSceneID = sessionScopeID
+        let turnWriteScope = HanlinApplicationLegacyWriteAuthority.capture(for: originalRecord, in: originalContext)
         let turnLease: HanlinConversationRunLease
         do {
-            turnLease = try .acquire(container: context.container, conversationID: effectiveChatSessionID)
+            turnLease = try .acquire(container: originalContext.container, conversationID: originalConversationID)
         } catch { return }
         
-        isFeedBack.toggle()
+        // Prepare the existing original rows detached. Rejected admission must
+        // leave the managed relationship, capability draft and visible list intact.
         var userMessage: ChatMessages?
-        showPhotoSourceOptions = false
-        operationalState = ""
-        operationalDescription = ""
-        
-        // 新消息处理
-        if !ifObservingMode {
-            if !isRetry {
-                // 新消息建立
-                userMessage = ChatMessages(
-                    role: "user",
-                    text: continuationText ?? message,
-                    images: continuationText == nil ? selectedImages : [],
-                    reasoning: "",
-                    documents: continuationText == nil ? selectedDocumentURLs.map { $0.absoluteString } : [],
-                    modelName: modelTemp[selectedModelIndex].name,
-                    modelDisplayName: modelTemp[selectedModelIndex].displayName,
-                    timestamp: Date(),
-                    record: chatRecord
-                )
-                if continuationText == nil && !selectedPrompts.isEmpty {
-                    let promptCards = selectedPrompts.map { PromptCard(name: $0.name ?? "无名称", content: $0.content ?? "无内容") }
-                    userMessage?.promptUse = promptCards
-                }
-                userMessage?.capabilityAttachmentsData = capabilityData
-                // 写入用户发送的信息
-                if let userMessage = userMessage, !isObserving, !isRetry {
-                    chatTemps.append(userMessage)
-                    context.insert(userMessage)
-                }
-                if continuationText == nil {
-                    message = ""
-                    if nativeInteraction == nil {
-                        composerDraft.clearCapabilities()
-                        chatRecord.capabilityDraftData = nil
-                    }
-                    selectedImages.removeAll()
-                    selectedDocumentURLs = []
-                    isInputActive = false
-                }
+        if !ifObservingMode, !isRetry, !isObserving {
+            let row = ChatMessages(
+                role: "user",
+                text: continuationText ?? message,
+                images: continuationText == nil ? selectedImages : [],
+                reasoning: "",
+                documents: continuationText == nil ? selectedDocumentURLs.map { $0.absoluteString } : [],
+                modelName: modelTemp[selectedModelIndex].name,
+                modelDisplayName: modelTemp[selectedModelIndex].displayName,
+                timestamp: Date(),
+                record: nil
+            )
+            if continuationText == nil && !selectedPrompts.isEmpty {
+                row.promptUse = selectedPrompts.map { PromptCard(name: $0.name ?? "无名称", content: $0.content ?? "无内容") }
             }
-        } else {
-            message = ""
-            selectedImages.removeAll()
-            selectedDocumentURLs = []
+            row.capabilityAttachmentsData = capabilityData
+            userMessage = row
         }
-        
-        // 传递信息初始化
-        isCancelled = false
-        isObserving = ifObservingMode
-        isResponding = true
-        respondIndex = ifObservingMode ? 2 : 1
-        autoFollowController.beginRun()
-        
-        // 传输数据准备
-        let requestHistory = retryMessagesOverride ?? chatTemps
+        let requestHistory = retryMessagesOverride ?? (chatTemps + [userMessage].compactMap { $0 })
         let messagesToSend = HanlinConversationStreamProjection.requestMessages(
             from: requestHistory, limit: maxMessagesNum)
-        
+
         let thisGroupID = UUID()
         // 创建助手消息占位符，并保存引用以便后续高效更新
         let assistantPlaceholder = ChatMessages(
@@ -2622,9 +2599,8 @@ struct ChatView: View {
             modelDisplayName: modelTemp[selectedModelIndex].displayName,
             groupID: thisGroupID,
             timestamp: Date(),
-            record: chatRecord
+            record: nil
         )
-        chatTemps.append(assistantPlaceholder)
         let groupBeginMessage = assistantPlaceholder
         let agentCoordinator = AgentRunCoordinator(
             groupID: thisGroupID,
@@ -2632,36 +2608,87 @@ struct ChatView: View {
             modelID: requestModelName
         )
         groupBeginMessage.agentRun = agentCoordinator.run
+        do {
+            try ChatTurnStateOperations.stageSendingMessages(user: userMessage, assistant: assistantPlaceholder,
+                chatTemps: &chatTemps, record: originalRecord, context: originalContext,
+                temporary: originalTemporary,
+                clearCapabilityDraft: !ifObservingMode && !isRetry && continuationText == nil && nativeInteraction == nil,
+                scope: turnWriteScope)
+        } catch {
+            turnLease.release()
+            inputPreparationError = error.localizedDescription
+            return
+        }
+
+        // Admission completed before publishing the original composer/run state.
+        // Keep the existing batched stream persistence; do not add a startup save.
+        isFeedBack.toggle()
+        showPhotoSourceOptions = false
+        operationalState = ""
+        operationalDescription = ""
+        if !ifObservingMode {
+            if !isRetry && continuationText == nil {
+                message = ""
+                if nativeInteraction == nil { composerDraft.clearCapabilities() }
+                selectedImages.removeAll()
+                selectedDocumentURLs = []
+                isInputActive = false
+            }
+        } else {
+            message = ""
+            selectedImages.removeAll()
+            selectedDocumentURLs = []
+        }
+        isCancelled = false
+        isObserving = ifObservingMode
+        isResponding = true
+        respondIndex = ifObservingMode ? 2 : 1
+        autoFollowController.beginRun()
                     #if HANLIN_A2UI_POC
                     a2uiPresentation?.synchronizeTools(agentCoordinator.run, isLive: true)
                     #endif
         activeAgentCoordinator = agentCoordinator
         activeAgentRun = agentCoordinator.run
         activeAgentMessage = groupBeginMessage
-        agentSessionOwner.onApprovalEvent = { rowID, approval in
-            guard rowID == groupBeginMessage.id, activeAgentCoordinator === agentCoordinator else { return }
-            agentCoordinator.consume([.toolApprovalChanged(approval)])
-            groupBeginMessage.agentRun = agentCoordinator.run
-            activeAgentRun = agentCoordinator.run
-        }
         
         // 进行API请求
-        // Register the already-created original row, not a second SDK-specific message.
-        context.insert(assistantPlaceholder)
         let originalSDKRequest: HanlinAppAgentSessionOwner.Request?
-        if let conversationID = chatRecord.id {
-            originalSDKRequest = .init(conversation: chatRecord, conversationID: conversationID,
-                sceneID: sessionScopeID, rowID: assistantPlaceholder.id, uiRunID: agentCoordinator.runID,
-                temporary: TemporaryRecord, interaction: nativeInteraction)
+        if let conversationID = originalRecord.id {
+            originalSDKRequest = .init(conversation: originalRecord, conversationID: conversationID,
+                sceneID: originalSceneID, rowID: assistantPlaceholder.id, uiRunID: agentCoordinator.runID,
+                temporary: originalTemporary, interaction: nativeInteraction)
         } else { originalSDKRequest = nil }
-        let requestAPIManager = APIManager(context: context, agentSessionOwner: agentSessionOwner)
-        requestAPIManager.presentationInstructions = richPresentation.instructions(conversation: chatRecord, conversationID: effectiveChatSessionID)
-        _ = richPresentation.state(for: assistantPlaceholder, conversation: chatRecord, conversationID: effectiveChatSessionID, context: context, temporary: TemporaryRecord)
+        let requestAPIManager = APIManager(context: originalContext, agentSessionOwner: originalOwner)
+        requestAPIManager.presentationInstructions = richPresentation.instructions(conversation: originalRecord, conversationID: originalConversationID)
+        _ = richPresentation.state(for: assistantPlaceholder, conversation: originalRecord, conversationID: originalConversationID, context: originalContext, temporary: originalTemporary)
         self.apiManager = requestAPIManager
         
-        let turnProjection = HanlinConversationStreamProjection(record: chatRecord, context: context,
-            messages: chatTemps, assistant: assistantPlaceholder, coordinator: agentCoordinator, lease: turnLease)
+        let turnProjection = HanlinConversationStreamProjection(record: originalRecord, context: originalContext,
+            messages: chatTemps, assistant: assistantPlaceholder, coordinator: agentCoordinator, lease: turnLease,
+            legacyWriteScope: turnWriteScope)
         activeTurnProjection = turnProjection
+        originalOwner.onApprovalEvent = { [weak originalOwner, weak requestAPIManager] rowID, approval in
+            guard let originalOwner, rowID == groupBeginMessage.id, activeTurnProjection === turnProjection,
+                  activeAgentCoordinator === agentCoordinator, !turnLease.isRevoked else { return }
+            do {
+                guard admitsCurrentExecutionScene, observedMutationOrigin == originalOrigin,
+                      currentMutationOrigin == originalOrigin, agentSessionOwner === originalOwner,
+                      sessionBridge == nil || sessionBridge?.expectedActiveSessionID == originalConversationID
+                else { throw HanlinHostError.staleContext }
+                try turnProjection.requireNoPersistenceFailure()
+                agentCoordinator.consume([.toolApprovalChanged(approval)])
+                try ChatTurnStateOperations.updateInlineAgentRun(agentCoordinator.run,
+                    originalRunID: agentCoordinator.runID, source: groupBeginMessage, activity: groupBeginMessage,
+                    chatTemps: chatTemps, record: originalRecord, context: originalContext,
+                    temporary: originalTemporary, scope: turnWriteScope, commit: false)
+                activeAgentRun = agentCoordinator.run
+            } catch {
+                // Preserve the original nonthrowing Owner callback and retain its
+                // first writer failure on the same projection checked at completion.
+                turnProjection.appendPersistenceError(error)
+                requestAPIManager?.cancelCurrentRequest()
+            }
+        }
         turnLease.onRevoke {
             guard activeTurnProjection === turnProjection else { return }
             handleCancellation()
@@ -2671,8 +2698,8 @@ struct ChatView: View {
             defer { turnLease.release() }
             do {
                 let originalToolScope = await MCPRuntimeProvider.shared.requestScope(
-                    chatID: effectiveChatSessionID,
-                    temporary: TemporaryRecord
+                    chatID: originalConversationID,
+                    temporary: originalTemporary
                 )
                 let assistantToolScope = try HanlinComposerCapabilities.scope(originalToolScope, attachments: capabilityAttachments)
                 guard activeAgentCoordinator === agentCoordinator, !Task.isCancelled else { return }
@@ -3222,6 +3249,54 @@ enum ChatTurnStateOperations {
         // other pending edits or claim an import completed before durable save.
         chatTemps.append(contentsOf: imported)
         return true
+    }
+
+
+    /// Admit the original send's first mutations without adding a startup save.
+    /// The existing stream projection retains this exact captured scope and owns
+    /// the original batched persistence boundary.
+    static func stageSendingMessages(
+        user: ChatMessages?,
+        assistant: ChatMessages,
+        chatTemps: inout [ChatMessages],
+        record: ChatRecords,
+        context: ModelContext,
+        temporary: Bool,
+        clearCapabilityDraft: Bool,
+        scope: HanlinApplicationLegacyWriteAuthority.MutationScope
+    ) throws {
+        try HanlinConversationMutation.requireOriginal(record, in: context, temporary: temporary)
+        let added = [user].compactMap { $0 } + [assistant]
+        let addedIDs = Set(added.map(\.id))
+        guard assistant.role == "assistant", user == nil || user?.role == "user",
+              addedIDs.count == added.count,
+              Set(added.map { ObjectIdentifier($0) }).count == added.count,
+              addedIDs.isDisjoint(with: Set(chatTemps.map(\.id))),
+              added.allSatisfy({ !$0.isDeleted && $0.modelContext == nil && $0.record == nil }),
+              chatTemps.allSatisfy({ row in
+                  !row.isDeleted && (
+                    (row.record === record && (row.modelContext == nil || row.modelContext === context)) ||
+                    (row.role == "information" && row.record == nil && row.modelContext == nil))
+              })
+        else { throw HanlinHostError.staleContext }
+
+        let detachedTemporary = temporary && record.modelContext == nil
+        if detachedTemporary {
+            guard chatTemps.allSatisfy({ $0.modelContext == nil }) else { throw HanlinHostError.staleContext }
+            let originalMessages = record.messages ?? []
+            for row in added { row.record = record }
+            record.messages = originalMessages + added
+            if clearCapabilityDraft { record.capabilityDraftData = nil }
+        } else {
+            try scope.perform(on: record, in: context) { _ in
+                for row in added {
+                    row.record = record
+                    context.insert(row)
+                }
+                if clearCapabilityDraft { record.capabilityDraftData = nil }
+            }
+        }
+        chatTemps.append(contentsOf: added)
     }
 
     /// Update only the existing inline action's activity row under the writer

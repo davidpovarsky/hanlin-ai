@@ -41,7 +41,7 @@ struct ChatSavedExcerptsView: View {
             }
             .overlay {
                 if filtered.isEmpty {
-                    ContentUnavailableView(query.isEmpty ? "No saved messages" : "No results", systemImage: "bookmark")
+                    ContentUnavailableView(hanlin: query.isEmpty ? "No saved messages" : "No results", systemImage: "bookmark")
                 }
             }
             .navigationTitle(Text("Saved messages", bundle: HanlinLocalization.bundle))

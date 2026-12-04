@@ -994,4 +994,215 @@ struct HanlinRetryWriteAuthorityTests {
             #expect(stored.id == original.id && stored.status == .running)
         }
     }
+
+
+    @Test(arguments: [false, true])
+    func sendPreparationUsesTheOriginalBatchedSaveBoundary(_ includeUser: Bool) async throws {
+        try await withFixture { f in
+            let draft = Data("original-capability-draft".utf8)
+            f.original.capabilityDraftData = draft
+            try f.context.save()
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let user = includeUser ? ChatMessages(role: "user", text: "שליחה מקורית — original send") : nil
+            let assistant = ChatMessages(role: "assistant", text: "", reasoning: "")
+            let coordinator = AgentRunCoordinator(groupID: assistant.groupID, providerID: "fixture", modelID: "original")
+            assistant.agentRun = coordinator.run
+            var visible = f.messages
+            try ChatTurnStateOperations.stageSendingMessages(user: user, assistant: assistant,
+                chatTemps: &visible, record: f.original, context: f.context, temporary: false,
+                clearCapabilityDraft: includeUser, scope: scope)
+            let expected = Set(f.messages.map(\.id) + [user].compactMap { $0?.id } + [assistant.id])
+            #expect(visible.last === assistant && Set(visible.map(\.id)) == expected)
+            #expect(assistant.record === f.original && assistant.modelContext === f.context)
+            #expect(user == nil || (user?.record === f.original && user?.modelContext === f.context))
+            #expect(f.original.capabilityDraftData == (includeUser ? nil : draft))
+            // The original projection, not the preparation path, saves the batch.
+            #expect(f.context.hasChanges)
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+            #expect(try f.persistedDraft().capabilities == draft)
+            let projection = HanlinConversationStreamProjection(record: f.original, context: f.context,
+                messages: visible, assistant: assistant, coordinator: coordinator, legacyWriteScope: scope)
+            projection.consume(StreamData(content: "Original persisted answer"))
+            try projection.finish()
+            #expect(projection.completionStatus == "completed" && !f.context.hasChanges)
+            #expect(try f.persistedIDs(f.original) == expected)
+            #expect(try f.persistedDraft().capabilities == (includeUser ? nil : draft))
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+        }
+    }
+
+    @Test(arguments: AdmissionFailure.allCases)
+    func sendPreparationCannotAttachRowsOrClearDraftThroughAClosedCapture(_ failure: AdmissionFailure) async throws {
+        try await withFixture { f in
+            let draft = Data("keep-original-draft".utf8)
+            f.original.capabilityDraftData = draft
+            try f.context.save()
+            if failure != .empty { try await f.admit() }
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            switch failure {
+            case .empty: break
+            case .expiredSource: f.sourceIsCurrent = false
+            case .replaced: try await f.admit()
+            case .invalidated: f.authority.invalidate()
+            }
+            let user = ChatMessages(role: "user", text: "Keep typed input")
+            let assistant = ChatMessages(role: "assistant", text: "")
+            var visible = f.messages
+            do {
+                try ChatTurnStateOperations.stageSendingMessages(user: user, assistant: assistant,
+                    chatTemps: &visible, record: f.original, context: f.context, temporary: false,
+                    clearCapabilityDraft: true, scope: scope)
+                Issue.record("Send preparation borrowed a closed writer")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(visible.map(\.id) == f.messages.map(\.id))
+            #expect(user.record == nil && assistant.record == nil)
+            #expect(user.modelContext == nil && assistant.modelContext == nil)
+            #expect(f.original.capabilityDraftData == draft && !f.context.hasChanges)
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+            #expect(try f.persistedDraft().capabilities == draft)
+        }
+    }
+
+    @Test
+    func sendPreparationPreservesForeignPendingEditsAndTheUnsentRows() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            f.foreign.name = "Unsaved independent title"
+            let user = ChatMessages(role: "user", text: "Unsent original question")
+            let assistant = ChatMessages(role: "assistant", text: "")
+            var visible = f.messages
+            let pending = Set(f.context.changedModelsArray.map { ObjectIdentifier($0) })
+            do {
+                try ChatTurnStateOperations.stageSendingMessages(user: user, assistant: assistant,
+                    chatTemps: &visible, record: f.original, context: f.context, temporary: false,
+                    clearCapabilityDraft: true, scope: scope)
+                Issue.record("Send preparation accepted another writer's pending edit")
+            } catch { #expect(error as? HanlinHostError == .unresolvedWrite) }
+            #expect(visible.map(\.id) == f.messages.map(\.id))
+            #expect(user.record == nil && assistant.record == nil)
+            #expect(f.context.insertedModelsArray.isEmpty)
+            #expect(Set(f.context.changedModelsArray.map { ObjectIdentifier($0) }) == pending)
+            #expect(f.foreign.name == "Unsaved independent title")
+            #expect(try f.persistedForeignTitle() == "Other conversation")
+        }
+    }
+
+    @Test(arguments: ["attached", "duplicate new ID", "visible ID", "wrong role", "foreign history"])
+    func sendPreparationRejectsReplayedOrForeignRowsBeforeMutation(_ change: String) async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let user = ChatMessages(role: "user", text: "Original question")
+            var assistant = ChatMessages(role: "assistant", text: "")
+            var visible = f.messages
+            switch change {
+            case "attached": assistant = f.target
+            case "duplicate new ID": assistant.id = user.id
+            case "visible ID": assistant.id = f.target.id
+            case "wrong role": assistant.role = "user"
+            default: visible.append(f.foreignMessage)
+            }
+            let before = visible.map(\.id)
+            let parentBefore = assistant.record
+            let contextBefore = assistant.modelContext
+            do {
+                try ChatTurnStateOperations.stageSendingMessages(user: user, assistant: assistant,
+                    chatTemps: &visible, record: f.original, context: f.context, temporary: false,
+                    clearCapabilityDraft: true, scope: scope)
+                Issue.record("Send preparation accepted reused or foreign rows")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(visible.map(\.id) == before && user.record == nil && user.modelContext == nil)
+            #expect(assistant.record === parentBefore && assistant.modelContext === contextBefore)
+            #expect(!f.context.hasChanges)
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+        }
+    }
+
+    @Test
+    func detachedTemporarySendPreparationDoesNotJoinThePersistentContext() async throws {
+        try await withFixture { f in
+            f.foreign.name = "Preserve unsaved foreign work"
+            let record = ChatRecords(id: UUID(), name: "Temporary", type: "chat")
+            let old = ChatMessages(role: "user", text: "Existing temporary question", record: record)
+            record.messages = [old]
+            record.capabilityDraftData = Data("temporary draft".utf8)
+            let user = ChatMessages(role: "user", text: "New temporary question")
+            let assistant = ChatMessages(role: "assistant", text: "")
+            var visible = [old]
+            let closedScope = f.authority.capturedScope(for: f.original, in: f.context)
+            try ChatTurnStateOperations.stageSendingMessages(user: user, assistant: assistant,
+                chatTemps: &visible, record: record, context: f.context, temporary: true,
+                clearCapabilityDraft: true, scope: closedScope)
+            #expect(visible.count == 3 && visible[1] === user && visible[2] === assistant)
+            #expect(Set((record.messages ?? []).map(\.id)) == Set(visible.map(\.id)))
+            #expect(user.record === record && assistant.record === record && record.capabilityDraftData == nil)
+            #expect([old, user, assistant].allSatisfy { $0.modelContext == nil } && record.modelContext == nil)
+            #expect(f.context.insertedModelsArray.isEmpty)
+            #expect(f.foreign.name == "Preserve unsaved foreign work" && f.context.hasChanges)
+            #expect(try f.persistedForeignTitle() == "Other conversation")
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+        }
+    }
+
+    @Test(arguments: ["admitted", "empty", "expiredSource", "replaced", "invalidated"])
+    func attachedTemporarySendPreparationRequiresTheOriginalCapture(_ admission: String) async throws {
+        try await withFixture { f in
+            if admission != "empty" { try await f.admit() }
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            switch admission {
+            case "expiredSource": f.sourceIsCurrent = false
+            case "replaced": try await f.admit()
+            case "invalidated": f.authority.invalidate()
+            default: break
+            }
+            let assistant = ChatMessages(role: "assistant", text: "")
+            var visible = f.messages
+            do {
+                try ChatTurnStateOperations.stageSendingMessages(user: nil, assistant: assistant,
+                    chatTemps: &visible, record: f.original, context: f.context, temporary: true,
+                    clearCapabilityDraft: false, scope: scope)
+                #expect(admission == "admitted")
+            } catch { #expect(admission != "admitted" && error as? HanlinHostError == .staleContext) }
+            #expect(visible.count == f.messages.count + (admission == "admitted" ? 1 : 0))
+            #expect((assistant.modelContext === f.context) == (admission == "admitted"))
+            #expect((assistant.record === f.original) == (admission == "admitted"))
+            #expect(f.context.hasChanges == (admission == "admitted"))
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+        }
+    }
+
+    @Test(arguments: [AdmissionFailure.expiredSource, .replaced, .invalidated])
+    func theSendProjectionKeepsTheScopeCapturedBeforeItsFirstInsertion(_ failure: AdmissionFailure) async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let user = ChatMessages(role: "user", text: "Original staged question")
+            let assistant = ChatMessages(role: "assistant", text: "", reasoning: "")
+            let coordinator = AgentRunCoordinator(groupID: assistant.groupID, providerID: "fixture", modelID: "original")
+            assistant.agentRun = coordinator.run
+            var visible = f.messages
+            try ChatTurnStateOperations.stageSendingMessages(user: user, assistant: assistant,
+                chatTemps: &visible, record: f.original, context: f.context, temporary: false,
+                clearCapabilityDraft: false, scope: scope)
+            switch failure {
+            case .expiredSource: f.sourceIsCurrent = false
+            case .replaced: try await f.admit()
+            case .invalidated: f.authority.invalidate()
+            case .empty: Issue.record("Unexpected fixture case")
+            }
+            // Construction after a replacement must not borrow that new permit.
+            let projection = HanlinConversationStreamProjection(record: f.original, context: f.context,
+                messages: visible, assistant: assistant, coordinator: coordinator, legacyWriteScope: scope)
+            projection.consume(StreamData(content: "Late text must remain unsaved"))
+            do { try projection.finish(); Issue.record("A prepared send borrowed a later writer") }
+            catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(assistant.text == "" && f.context.hasChanges)
+            #expect(projection.completionStatus == "failed")
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+        }
+    }
 }
