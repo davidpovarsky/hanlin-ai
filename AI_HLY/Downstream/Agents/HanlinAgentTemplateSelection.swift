@@ -54,7 +54,10 @@ enum HanlinAgentTemplateSelection {
             snapshot = try Snapshot(source)
             // Reuse the original creator/SDK privacy implementation. The raw
             // snapshot is used only for comparison and the original Apply path.
+            let originalObject = try JSONSerialization.jsonObject(
+                with: JSONEncoder().encode(source), options: [.fragmentsAllowed])
             let credentials = try HanlinAgentCreatorPrivacy.configurationCredentials(in: source)
+                .union(AgentDiagnosticsRedactor.credentials(in: originalObject))
             let profile = try HanlinAgentCreatorPrivacy.profileTemplate(source)
             self.credentials = credentials
             self.profile = profile
@@ -94,6 +97,34 @@ enum HanlinAgentTemplateSelection {
                 options: [.fragmentsAllowed, .prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
             return String(decoding: output, as: UTF8.self)
         }
+    }
+
+    struct Inventory {
+        let profiles: [HanlinAgentProfile]
+        let unavailableCount: Int
+    }
+
+    /// A presented, cancellable read of the caller's original rows. Failed reads
+    /// are counted rather than silently becoming a successful empty library.
+    /// There is no registry, persistence, migration or provider call here.
+    static func readTemplates<Source>(_ sources: [Source],
+        snapshot: (Source) throws -> HanlinAgentProfile?) async throws -> Inventory {
+        var profiles: [HanlinAgentProfile] = []
+        var unavailableCount = 0
+        for source in sources {
+            try Task.checkCancellation()
+            do {
+                if let value = try snapshot(source) { profiles.append(value) }
+                else { unavailableCount += 1 }
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                unavailableCount += 1
+            }
+            await Task.yield()
+        }
+        try Task.checkCancellation()
+        return Inventory(profiles: profiles, unavailableCount: unavailableCount)
     }
 
     /// The caller reads the selected original row and destination binding afresh,

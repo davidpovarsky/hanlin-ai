@@ -258,6 +258,36 @@ struct HanlinAgentTemplateSelectionTests {
         #expect(source.runtime.temperature?.isNaN == true)
     }
 
+    @Test
+    func partialTemplateReadsKeepValidProfilesAndExposeEveryUnavailableSource() async throws {
+        let source = profile("Readable")
+        let baseline = try Selection.Snapshot(source)
+        enum ReadFailure: Error { case unreadable }
+        var reads: [Int] = []
+        let inventory = try await Selection.readTemplates([0, 1, 2]) { index in
+            reads.append(index)
+            if index == 1 { return nil }
+            if index == 2 { throw ReadFailure.unreadable }
+            return source
+        }
+        #expect(reads == [0, 1, 2])
+        #expect(inventory.profiles.count == 1)
+        #expect(inventory.unavailableCount == 2)
+        #expect(try baseline.matches(#require(inventory.profiles.first)))
+        #expect(try baseline.matches(source))
+    }
+
+    @Test
+    func unavailableInventoryIsDistinctFromAnEmptySavedLibrary() async throws {
+        enum ReadFailure: Error { case unreadable }
+        let unavailable = try await Selection.readTemplates([0, 1]) { _ -> HanlinAgentProfile? in
+            throw ReadFailure.unreadable
+        }
+        let empty = try await Selection.readTemplates([Int]()) { _ -> HanlinAgentProfile? in nil }
+        #expect(unavailable.profiles.isEmpty && unavailable.unavailableCount == 2)
+        #expect(empty.profiles.isEmpty && empty.unavailableCount == 0)
+    }
+
     private func profile(_ name: String) -> HanlinAgentProfile {
         .init(name: name, instructions: "Original instructions",
               model: .init(provider: "fixture-provider", modelID: "fixture-model"))

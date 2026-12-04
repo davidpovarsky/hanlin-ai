@@ -49,10 +49,17 @@ struct HanlinAgentConfigurationView: View {
                                          symbol: profile.icon.isEmpty ? "person.crop.circle" : profile.icon,
                                          onSymbolChange: { profile.icon = $0 })
                 NavigationLink {
-                    HanlinAgentTemplateBrowserView(
-                        templates: templates.compactMap { try? $0.agentProfileSnapshot() },
-                        destination: profile
-                    ) { selected, openingDraft in
+                    HanlinAgentTemplateBrowserView(destination: profile, load: {
+                        let rows = models.filter {
+                            !$0.isDeleted && $0.identity == "agent" && $0.id != profile.id
+                        }.sorted {
+                            $0.presentationName.localizedStandardCompare($1.presentationName) == .orderedAscending
+                        }
+                        return try await HanlinAgentTemplateSelection.readTemplates(rows) { row in
+                            guard !row.isDeleted, row.modelContext === modelContext else { return nil }
+                            return try row.agentProfileSnapshot()
+                        }
+                    }) { selected, openingDraft in
                         let row = models.first {
                             !$0.isDeleted && $0.identity == "agent"
                                 && $0.id == selected.profile.id && $0.modelContext === modelContext
@@ -66,7 +73,9 @@ struct HanlinAgentConfigurationView: View {
                 } label: {
                     Label(HanlinAgentTemplateText.string("Agent templates"), systemImage: "square.on.square")
                 }
-                .disabled(templates.isEmpty)
+                .disabled(!models.contains {
+                    !$0.isDeleted && $0.identity == "agent" && $0.id != profile.id
+                })
                 .accessibilityIdentifier("hanlin-agent-template-browser-open")
             }
 

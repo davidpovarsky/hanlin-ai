@@ -7,7 +7,7 @@ import HanlinLocalization
 @MainActor
 struct HanlinAgentTemplateBrowserView: View {
     typealias Selection = HanlinAgentTemplateSelection
-    let templates: [HanlinAgentProfile]
+    let load: () async throws -> Selection.Inventory
     let apply: (Selection.Snapshot, Selection.Snapshot) throws -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var openingDraft: HanlinAgentProfile
@@ -15,6 +15,8 @@ struct HanlinAgentTemplateBrowserView: View {
     @State private var searchText = ""
     @State private var refreshID = UUID()
     @State private var loadingRequest: UUID?
+    @State private var unavailableCount = 0
+    @State private var hasLoadFailure = false
 
     private struct Entry: Identifiable {
         enum Content {
@@ -32,9 +34,10 @@ struct HanlinAgentTemplateBrowserView: View {
         }
     }
 
-    init(templates: [HanlinAgentProfile], destination: HanlinAgentProfile,
+    init(destination: HanlinAgentProfile,
+         load: @escaping () async throws -> Selection.Inventory,
          apply: @escaping (Selection.Snapshot, Selection.Snapshot) throws -> Void) {
-        self.templates = templates
+        self.load = load
         self.apply = apply
         // The original draft is retained with this browser identity. Rebuilding
         // the parent view must not silently approve replacing a newer draft.
@@ -50,7 +53,23 @@ struct HanlinAgentTemplateBrowserView: View {
                 ProgressView(text("Preparing template previews"))
                     .accessibilityIdentifier("hanlin-agent-template-loading")
             }
-            if let entries {
+            if hasLoadFailure || unavailableCount > 0 {
+                Section {
+                    Label(text("Some saved agents could not be read."), systemImage: "exclamationmark.triangle")
+                        .foregroundStyle(.secondary)
+                    if unavailableCount > 0 {
+                        LabeledContent(text("Unreadable agent profiles"), value: unavailableCount.formatted())
+                    }
+                    Text(text("Your draft is unchanged. Refresh to retry the original saved profiles."))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                .accessibilityIdentifier("hanlin-agent-template-partial-read")
+            }
+            if hasLoadFailure || (entries?.isEmpty == true && unavailableCount > 0) {
+                ContentUnavailableView(text("Saved agent templates unavailable"),
+                    systemImage: "exclamationmark.circle")
+                    .accessibilityIdentifier("hanlin-agent-template-read-unavailable")
+            } else if let entries {
                 if entries.isEmpty {
                     ContentUnavailableView(text("No saved agent templates"),
                         systemImage: "person.crop.rectangle.stack",
@@ -114,10 +133,21 @@ struct HanlinAgentTemplateBrowserView: View {
     private func reload() async {
         let request = UUID()
         loadingRequest = request
-        let sources = templates
         defer { if loadingRequest == request { loadingRequest = nil } }
+        await Task.yield()
+        guard !Task.isCancelled, loadingRequest == request else { return }
+        let inventory: Selection.Inventory
+        do {
+            inventory = try await load()
+        } catch {
+            guard !Task.isCancelled, loadingRequest == request else { return }
+            hasLoadFailure = true
+            unavailableCount = 0
+            entries = []
+            return
+        }
         var prepared: [Entry] = []
-        for source in sources {
+        for source in inventory.profiles {
             guard !Task.isCancelled, loadingRequest == request else { return }
             let content: Entry.Content
             do { content = .available(try Selection.Preview(source)) }
@@ -127,6 +157,8 @@ struct HanlinAgentTemplateBrowserView: View {
         }
         guard !Task.isCancelled, loadingRequest == request else { return }
         entries = prepared
+        unavailableCount = inventory.unavailableCount
+        hasLoadFailure = false
     }
 
     private func use(_ selected: Selection.Snapshot) throws {
