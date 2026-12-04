@@ -30,6 +30,7 @@ struct HanlinWorkflowValueEditor: View {
         self.init(title: title, initial: expected, references: references) { candidate in
             value.wrappedValue = try Editing.committing(candidate, expected: expected,
                                                        current: value.wrappedValue)
+            guard value.wrappedValue == candidate else { throw Editing.EditError.changedValue }
         }
     }
 

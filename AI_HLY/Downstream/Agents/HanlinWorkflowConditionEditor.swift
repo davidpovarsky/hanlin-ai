@@ -21,6 +21,7 @@ struct HanlinWorkflowConditionEditor: View {
         self.init(title: title, initial: expected, references: references) { candidate in
             condition.wrappedValue = try Editing.committing(candidate, expected: expected,
                                                            current: condition.wrappedValue)
+            guard condition.wrappedValue == candidate else { throw Editing.EditError.changedValue }
         }
     }
 
