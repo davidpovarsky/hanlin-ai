@@ -37,7 +37,7 @@ public struct HanlinActivityHierarchyHeader: View {
             HanlinActivityDisclosureArrow(isExpanded: isExpanded)
             Spacer(minLength: 0)
         }
-        .frame(minHeight: depth == 0 ? 46 : 43)
+        .frame(minHeight: depth == 0 ? 46 : 44)
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
     }
