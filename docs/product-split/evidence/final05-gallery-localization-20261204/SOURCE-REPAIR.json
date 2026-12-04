@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-04T07:14:12.130610+00:00",
+  "sourceBefore": "30121394455e74c6467a271ab0dfea60b81ff292",
+  "originalGallery": "6f9dc22071bf96dbcd95c7bb82fec31e962680d4",
+  "task": "1221078484591280",
+  "claim": "1221157874904686",
+  "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+  "beforeSHA256": "45960819a0a490ad53f2072928420ce21a3504c21eb9b5391e6b7b4cc1627fe7",
+  "afterSHA256": "65daebd1c4c6521489c771cba95ed74035962fa0e6f42a384d54c253fb4e1e50",
+  "beforeKeys": 1424,
+  "afterKeys": 1430,
+  "all1424OriginalObjectsPreserved": true,
+  "copiedSource": {
+    "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentPresentation.xcstrings",
+    "sha256": "e764578ad7b58a3b3b3f2b0101e66b1329d95e5c100b6b86cbf20e5d70f9244e",
+    "keys": [
+      "Smooth and relaxed",
+      "Height reveal",
+      "Gentle squeeze",
+      "Quiet fade",
+      "No animations"
+    ],
+    "allFiveObjectsExact": true
+  },
+  "newHeader": {
+    "key": "Chat animations",
+    "en": "Chat animations",
+    "he": "הנפשות בשיחה",
+    "originalTranslationClaim": false
+  },
+  "addedEntries": {
+    "Smooth and relaxed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smooth and relaxed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלקה ונינוחה"
+          }
+        }
+      }
+    },
+    "Height reveal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Height reveal"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשיפה לפי גובה"
+          }
+        }
+      }
+    },
+    "Gentle squeeze": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gentle squeeze"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כיווץ עדין"
+          }
+        }
+      }
+    },
+    "Quiet fade": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quiet fade"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דעיכה שקטה"
+          }
+        }
+      }
+    },
+    "No animations": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No animations"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ללא הנפשות"
+          }
+        }
+      }
+    },
+    "Chat animations": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat animations"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הנפשות בשיחה"
+          }
+        }
+      }
+    }
+  },
+  "otherOriginalCatalogFilesChanged": false,
+  "scope": "Source resource lookup repair; native GenerateStringSymbols and UI NOT_RUN at source seal."
+}
