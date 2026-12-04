@@ -191,7 +191,22 @@ actor ChavrusaShareInbox {
         ) else { return [] }
         let url = container.appending(path: fileName)
         guard FileManager.default.fileExists(atPath: url.path) else { return [] }
-        return try JSONDecoder().decode([ChavrusaSharedItem].self, from: Data(contentsOf: url))
+        let items = try JSONDecoder().decode([ChavrusaSharedItem].self, from: Data(contentsOf: url))
+        let store = try ownedStore()
+        return try items.filter { try !store.isLegacyItemRemoved($0.id) }
+    }
+
+    func removeBatchFromInbox(_ id: UUID) throws {
+        try ownedStore().removeFromInbox(id)
+    }
+
+    func removeLegacyItemFromInbox(_ id: UUID) throws {
+        guard try pendingItems().contains(where: { $0.id == id }) else { return }
+        try ownedStore().removeLegacyItemFromInbox(id)
+    }
+
+    func retryBatch(_ id: UUID) throws -> HanlinShareBatch {
+        try ownedStore().retryBatch(id)
     }
 
     func pendingBatches() throws -> (batches: [HanlinShareBatch], rejected: [UUID?]) {
