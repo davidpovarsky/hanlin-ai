@@ -132,7 +132,7 @@ struct HanlinStepUserInputTests {
                 .init(modelText: "second result", resultReference: nil, isError: false)
             }
         let dynamic: (@MainActor @Sendable () async -> [HanlinAISDKToolDefinition])? = reload
-            ? { observed.activeTool == "first" ? [first] : [second] } : nil
+            ? { @MainActor @Sendable () async -> [HanlinAISDKToolDefinition] in observed.activeTool == "first" ? [first] : [second] } : nil
         await Self.collect(HanlinAISDKAgentEngine(candidate: Self.candidate(provider)), into: observed,
             tools: reload ? [first] : [first, second], dynamicTools: dynamic,
             prepare: { step in
