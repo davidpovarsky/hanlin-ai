@@ -70,6 +70,7 @@ public struct HanlinActivityToggleButton: View {
             }
             .padding(.vertical, 5)
             .padding(.horizontal, 5)
+            .frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget)
             .contentShape(Rectangle())
         }
     }
