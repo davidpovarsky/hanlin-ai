@@ -20,7 +20,7 @@ struct PresentA2UITool: NativeTool {
 
     func openAIToolSchema() -> [String: Any] {
         NativeToolSchema.function(name: name,
-            description: "Display a complete batch of official A2UI 1.0 envelopes in this tool result. Each messages item is one exact JSON envelope. User actions return as a new chat turn; they never directly execute code.\n" + HanlinMediaCatalog.modelGuidance,
+            description: "Display a complete batch of official A2UI 1.0 envelopes in this tool result. Each messages item is one exact JSON envelope. User actions return as a new chat turn; they never directly execute code.\n" + HanlinMediaCatalog.modelGuidance + "\nUse only the exact host-approved renderer capabilities and catalog IDs supplied for this run. A tool argument cannot select or install another configuration.",
             parameters: NativeToolSchema.object(properties: [
                 "messages": NativeToolSchema.stringArray(description: "Complete official JSON envelopes in order.", maximumItems: 64)
             ], required: ["messages"]))
@@ -40,11 +40,15 @@ struct PresentA2UITool: NativeTool {
                 try HanlinChatStructuredPart(messageID: message, partID: part, sequence: UInt64(index),
                     payload: .a2uiMessage(protocolVersion: "1.0", json: bytes))
             }
-            try HanlinA2UICompleteBatchValidator.validate(parts)
+            let selected = try HanlinA2UIAppCatalogSelection.resolve(
+                profile: context.capabilitySession?.agentProfile,
+                session: context.capabilitySession?.hostSession)
+            try HanlinA2UICompleteBatchValidator.validate(parts, catalogs: selected.configuration)
             try Task.checkCancellation()
             return NativeToolResult(modelText: "The official interactive result is displayed in this conversation.",
                 userText: "Interactive content", outcome: .succeeded,
-                embeddedPayload: try .officialA2UI(messages: messages, title: "Interactive content"),
+                embeddedPayload: try .officialA2UI(messages: messages, title: "Interactive content",
+                    catalogs: selected.configuration),
                 isStoreEligible: true)
         } catch {
             return NativeToolResult(modelText: "Interactive content was rejected: \(error.localizedDescription)",
