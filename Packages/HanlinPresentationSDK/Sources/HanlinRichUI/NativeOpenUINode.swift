@@ -10,9 +10,48 @@ struct NativeOpenUINode: View {
     let value: PresentationValue
     let runtime: OpenUIBridgeModel
     let configuration: OpenUIRendererConfiguration
-    @State private var selectedTab = ""
+    @State private var tabsSelection = TabsSelection()
     @State private var galleryMount: GalleryMount?
     @State private var selectedGalleryImage: GalleryPreview?
+
+    /// Local state of the original Tabs view, scoped like React's keyed renderer.
+    /// The content sizes come from the existing JS evaluator, before projection.
+    private struct TabsInput: Equatable {
+        let runtime: ObjectIdentifier
+        let renderer: PresentationRendererGeneration?
+        let nodeID: String
+        let items: [PresentationValue]
+        let contentSizes: [PresentationValue]
+
+        func hasSameMount(as other: Self) -> Bool {
+            runtime == other.runtime && renderer == other.renderer && nodeID == other.nodeID
+        }
+        var firstValue: String { items.first?.object?["props"]?.object?["value"]?.string ?? "" }
+    }
+
+    private struct TabsSelection {
+        var input: TabsInput?
+        var active = ""
+        var userHasInteracted = false
+        var previousContentSizes: [String: Double] = [:]
+
+        mutating func update(_ next: TabsInput) {
+            if input.map({ !$0.hasSameMount(as: next) }) ?? true { self = .init() }
+            input = next
+            if active.isEmpty { active = next.firstValue }
+            guard !userHasInteracted else { return }
+            var candidate: String?
+            var nextSizes: [String: Double] = [:]
+            for metric in next.contentSizes {
+                guard let value = metric.object?["value"]?.string,
+                      let size = metric.object?["size"]?.number, size.isFinite, size >= 0 else { continue }
+                nextSizes[value] = size
+                if size > previousContentSizes[value, default: 0] { candidate = value }
+            }
+            previousContentSizes = nextSizes
+            if let candidate, !candidate.isEmpty { active = candidate }
+        }
+    }
 
     private struct GallerySource: Equatable {
         let value: PresentationValue
@@ -102,19 +141,31 @@ struct NativeOpenUINode: View {
             else { ViewThatFits { HStack { children(props["buttons"]) }; VStack(alignment: .leading) { children(props["buttons"]) } } }
         case "FollowUps": VStack(alignment: .leading, spacing: 8) { children(props["items"]) }
         case "Tabs":
-            let items = array("items")
-            let chosen = selectedTab.isEmpty ? (items.first?.object?["props"]?.object?["value"]?.string ?? "") : selectedTab
+            let items = array("items").filter { $0.object?["props"]?.object?["value"]?.string != nil }
+            let input = TabsInput(runtime: ObjectIdentifier(runtime), renderer: runtime.rendererGeneration,
+                nodeID: id, items: items, contentSizes: node["tabContentSizes"]?.array ?? [])
+            let active = tabsSelection.input?.hasSameMount(as: input) == true ? tabsSelection.active : ""
+            let chosen = active.isEmpty ? input.firstValue : active
             VStack(alignment: .leading) {
-                Picker(hanlin: "Section", selection: Binding(get: { chosen }, set: { selectedTab = $0 })) {
-                    ForEach(Array(items.enumerated()), id: \.offset) { _, item in
-                        let p = item.object?["props"]?.object ?? [:]
-                        Text(p["trigger"]?.string ?? "").tag(p["value"]?.string ?? "")
+                if !items.isEmpty {
+                    Picker(hanlin: "Section", selection: Binding(get: { chosen }, set: { value in
+                        guard let renderer = input.renderer, runtime.rendererGeneration == renderer,
+                              tabsSelection.input == input,
+                              items.contains(where: { $0.object?["props"]?.object?["value"]?.string == value }) else { return }
+                        tabsSelection.userHasInteracted = true
+                        tabsSelection.active = value
+                    })) {
+                        ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                            let p = item.object?["props"]?.object ?? [:]
+                            Text(p["trigger"]?.string ?? "").tag(p["value"]?.string ?? "")
+                        }
+                    }.pickerStyle(.segmented)
+                    if let item = items.first(where: { $0.object?["props"]?.object?["value"]?.string == chosen }) {
+                        children(item.object?["props"]?.object?["content"])
                     }
-                }.pickerStyle(.segmented)
-                if let item = items.first(where: { $0.object?["props"]?.object?["value"]?.string == chosen }) {
-                    children(item.object?["props"]?.object?["content"])
                 }
             }
+            .onChange(of: input, initial: true) { _, next in tabsSelection.update(next) }
         case "Accordion":
             VStack(alignment: .leading) {
                 ForEach(Array(array("items").enumerated()), id: \.offset) { _, item in

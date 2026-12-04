@@ -121,6 +121,14 @@ export class NativeRuntime {
       const el = evaluateElementProps(value, this.evalContext);
       const id = el.statementId ? `${path}/${el.statementId}` : path;
       const form = el.typeName === 'Form' ? el.props.name : formName;
+      // react-ui 0.18.9 TabsRenderer follows growth in the ORIGINAL evaluated
+      // content's JSON.stringify length (UTF-16 units). Native traversal adds
+      // ids/flags and replaces fields, so its serialized tree is not that metric.
+      const tabContentSizes = el.typeName === 'Tabs'
+        ? (el.props.items ?? []).filter(item => item?.props?.value != null).map(item => {
+          const content = JSON.stringify(item.props.content);
+          return { value: item.props.value, size: content === undefined ? null : content.length };
+        }) : undefined;
       const props = {};
       for (const [key, prop] of Object.entries(el.props)) {
         if (key === 'action') {
@@ -170,6 +178,7 @@ export class NativeRuntime {
       }
       const entry = this.actions.get(id);
       return { id, typeName: el.typeName, props, partial: el.partial,
+        ...(tabContentSizes === undefined ? {} : { tabContentSizes }),
         enabled: !this.stream && (!entry || this.permitsAction(entry.action)) };
     }
     if (value instanceof Date) return value;
