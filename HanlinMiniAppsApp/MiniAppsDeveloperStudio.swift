@@ -576,7 +576,7 @@ private struct MiniAppsStudioBrowser: View {
                         .accessibilityIdentifier("miniapps-studio-import-source-folder")
                     Button(studioText("New folder"), systemImage: "folder.badge.plus") {
                         moving = nil
-                        let folderName = studioText("New Folder")
+                        let folderName = studioText("Default folder name")
                         pathText = directory.isEmpty ? folderName : directory + "/" + folderName
                         showsPathPrompt = true
                     }
