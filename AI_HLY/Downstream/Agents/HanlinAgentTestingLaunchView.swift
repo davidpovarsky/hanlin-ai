@@ -305,7 +305,7 @@ private struct HanlinAgentTestingEnvironmentView: View {
             }
             Section {
                 Text(HanlinAgentTestingAppText.string("Configuration identity covers the captured model and runtime settings. The original application resolves current credentials, availability and permissions for each run."))
-                Text(HanlinAgentTestingAppText.string("The current app accepts null fixture inputs. Unimported fixture data or paths remain blocked by the original preparation."))
+                Text(HanlinAgentTestingAppText.string("The app accepts null or version 1 inline attachments with mediaType and exactly one of text or dataBase64. Paths, URLs and existing handles remain blocked."))
                 Text(HanlinAgentTestingAppText.string("This workspace captures the current draft and saved versions without saving changes to the agent."))
             }
         }
