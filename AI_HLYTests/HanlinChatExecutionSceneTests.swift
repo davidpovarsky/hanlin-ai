@@ -6,6 +6,7 @@ import Testing
 import UIKit
 import HanlinAgentCore
 import HanlinHostContracts
+import HanlinLocalization
 import HanlinPlatformContracts
 import HanlinPresentationKit
 @testable import AI_Hanlin
@@ -25,7 +26,7 @@ final class HanlinChatExecutionSceneFixture {
     let conversationPersistentID: PersistentIdentifier
     let originalProfileBytes: String?
 
-    init() throws {
+    init(conversationID: UUID? = nil) throws {
         container = try ModelContainer(for: HanlinApplicationContext.schema,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
         let context = container.mainContext
@@ -45,13 +46,14 @@ final class HanlinChatExecutionSceneFixture {
         profile = try #require(agent.agentProfileSnapshot())
         originalProfileBytes = agent.agentProfileJSON
         row = ChatRecords(name: "Original scene conversation", type: "chat", useModel: 1)
+        if let conversationID { row.id = conversationID }
         row.selectedModelID = agent.id
         row.input = "Original composer draft טיוטה"
         context.insert(row)
         context.insert(UserInfo(useMemory: false, useMap: false, useCalendar: false, useSearch: false,
             useKnowledge: false, useCode: false, useHealth: false, useWeather: false, useCanvas: false))
         try context.save()
-        conversationID = try #require(row.id)
+        self.conversationID = try #require(row.id)
         conversationPersistentID = row.persistentModelID
     }
 
@@ -87,6 +89,22 @@ final class HanlinChatExecutionSceneFixture {
             let record = try JSONDecoder().decode(HanlinConversationRecord.self, from: bytes)
             #expect(record.entries.isEmpty)
         }
+    }
+
+    func expectNoCommittedConversationExecution() throws {
+        let reader = ModelContext(container)
+        reader.autosaveEnabled = false
+        defer { withExtendedLifetime(reader) {} }
+        let identifier: UUID? = conversationID
+        var fetch = FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == identifier })
+        fetch.fetchLimit = 2
+        let rows = try reader.fetch(fetch)
+        try #require(rows.count == 1)
+        let committed = try #require(rows.first)
+        try #require(committed.persistentModelID == conversationPersistentID)
+        #expect(committed.messages?.isEmpty ?? true)
+        #expect(committed.agentSDKRecordData == nil)
+        #expect(try reader.fetchCount(FetchDescriptor<ChatMessages>()) == 0)
     }
 
     static let source = """
@@ -378,6 +396,157 @@ struct HanlinChatExecutionSceneTests {
         }
     }
 
+    @Test(.timeLimit(.minutes(1)))
+    func aCurrentOriginalCancelWithoutARunDoesNotCreateAnInterruptionReceipt() async throws {
+        let fixture = try HanlinChatExecutionSceneFixture()
+        let mount = HanlinChatExecutionSceneMount(fixture, entry: .legacyInitializer, sceneID: nil)
+        try await withHost(HanlinChatExecutionSceneRoot(fixture: fixture, mount: mount)) { host in
+            try await eventually {
+                mount.bridge.activeEndpoint?.isReadyToSend == true &&
+                accessibilityElement("hanlin-agent-home-unavailable", in: host.view) != nil &&
+                composerField(in: host.view) != nil
+            }
+            let original = try #require(mount.bridge.activeEndpoint)
+            let editor = try #require(composerField(in: host.view))
+            let validateOwner = try #require(original.validateInputOwner)
+            try validateOwner()
+            try #require(original.readInputCommit?() == nil && !original.isResponding.wrappedValue)
+            try #require(original.chatTemps.wrappedValue.isEmpty)
+            try fixture.expectNoCommittedConversationExecution()
+
+            let draft = "Keep the actual no-run draft ללא ריצה"
+            try editComposer(draft, in: host.view)
+            let feedback = original.isFeedBack.wrappedValue
+            original.onCancel()
+
+            // This actual State binding is the positive witness that the
+            // original current callback ran; an inert replacement closure
+            // would not satisfy it. No model/provider request was started.
+            #expect(original.isFeedBack.wrappedValue == !feedback)
+            #expect(original.chatTemps.wrappedValue.isEmpty)
+            #expect(original.currentMessage == draft && editor.text == draft)
+            #expect(composerField(in: host.view) === editor)
+            #expect(mount.bridge.activeEndpoint?.registrationToken == original.registrationToken)
+            try fixture.expectNoConversationExecution()
+            try fixture.expectNoCommittedConversationExecution()
+            try await leave(fixture, mount: mount, in: host.view)
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func aRetainedCancelCannotActAfterTheSameChatRetiresItsRegistration() async throws {
+        let fixture = try HanlinChatExecutionSceneFixture()
+        let mount = HanlinChatExecutionSceneMount(fixture, entry: .sdkResolver, sceneID: nil)
+        try await withHost(HanlinChatExecutionSceneRoot(fixture: fixture, mount: mount)) { host in
+            try await eventually {
+                mount.bridge.activeEndpoint?.isReadyToSend == true &&
+                accessibilityElement("hanlin-agent-home-unavailable", in: host.view) != nil &&
+                composerField(in: host.view) != nil
+            }
+            let original = try #require(mount.bridge.activeEndpoint)
+            let editor = try #require(composerField(in: host.view))
+            let draft = "Retain this exact cancellation draft שמור 🙂"
+            try editComposer(draft, in: host.view)
+            try #require(original.readInputCommit?() == nil && !original.isResponding.wrappedValue)
+
+            mount.sceneID = UUID()
+            try await eventually {
+                guard let current = mount.bridge.activeEndpoint else { return false }
+                return current.registrationToken != original.registrationToken && !current.isReadyToSend &&
+                    accessibilityElement("hanlin-chat-execution-scene-unavailable", in: host.view) != nil
+            }
+            let current = try #require(mount.bridge.activeEndpoint)
+            try #require(composerField(in: host.view) === editor)
+            try #require(editor.window === host.view.window)
+            try #require(current.chatRecord === fixture.row && current.sessionID == fixture.conversationID)
+            let feedback = current.isFeedBack.wrappedValue
+
+            original.onCancel()
+
+            // Observe the live original State through both endpoint values.
+            // A removed persistence fallback alone cannot satisfy this guard:
+            // an admitted stale callback would still toggle feedback.
+            #expect(current.isFeedBack.wrappedValue == feedback)
+            #expect(original.isFeedBack.wrappedValue == feedback)
+            #expect(mount.bridge.activeEndpoint?.registrationToken == current.registrationToken)
+            #expect(current.currentMessage == draft && editor.text == draft)
+            #expect(current.chatTemps.wrappedValue.isEmpty)
+            #expect(composerField(in: host.view) === editor)
+            try fixture.expectNoConversationExecution()
+            try fixture.expectNoCommittedConversationExecution()
+
+            // No form owns a completed producer join after this hot retirement.
+            // This is fixture teardown, not successful product navigation.
+            mount.shown = false
+            try await eventually { mount.bridge.activeEndpoint == nil }
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func aRetainedCancelCannotBorrowAnUnchangedTokenAfterSameUUIDOriginReplacement() async throws {
+        let fixture = try HanlinChatExecutionSceneFixture()
+        let replacement = try HanlinChatExecutionSceneFixture(conversationID: fixture.conversationID)
+        try #require(replacement.row !== fixture.row)
+        try #require(replacement.container.mainContext !== fixture.container.mainContext)
+        try #require(replacement.conversationID == fixture.conversationID)
+        let mount = HanlinChatExecutionSceneMount(fixture, entry: .wrapper, sceneID: nil)
+        try await withHost(HanlinChatExecutionSceneRoot(fixture: fixture, mount: mount)) { host in
+            try await eventually {
+                mount.bridge.activeEndpoint?.isReadyToSend == true &&
+                accessibilityElement("hanlin-agent-home-unavailable", in: host.view) != nil &&
+                composerField(in: host.view) != nil
+            }
+            let original = try #require(mount.bridge.activeEndpoint)
+            let editor = try #require(composerField(in: host.view))
+            let bridge = mount.bridge
+            let draft = "Same mounted draft, different original row אותו מזהה"
+            try editComposer(draft, in: host.view)
+            try #require(presentedAlert(in: host) == nil)
+            try #require(original.readInputCommit?() == nil && !original.isResponding.wrappedValue)
+
+            // Replace only real inputs of the same original root/View type.
+            // There is no .id, second Chat or replacement endpoint owner.
+            host.rootView = HanlinChatExecutionSceneRoot(fixture: replacement, mount: mount)
+            let unavailable = String(localized: "execution_scene_retired_message",
+                table: "ExecutionScene", bundle: HanlinLocalization.bundle)
+            let saveFailure = String(localized: "chat_save_failed_title",
+                table: "ConversationPersistence", bundle: HanlinLocalization.bundle)
+            try await eventually {
+                guard let alert = presentedAlert(in: host) else { return false }
+                return alert.title == saveFailure && alert.message == unavailable
+            }
+            // The actual parent's source observer has now retired its writer.
+            // Require unchanged native and registration identities, so a
+            // remount/token rotation cannot masquerade as this specific case.
+            try #require(composerField(in: host.view) === editor)
+            try #require(editor.window === host.view.window)
+            let current = try #require(mount.bridge.activeEndpoint)
+            try #require(host.rootView.mount === mount && mount.bridge === bridge)
+            try #require(current.registrationToken == original.registrationToken)
+            let validateOldRegistration = try #require(original.validateInputOwner)
+            try validateOldRegistration()
+            let feedback = current.isFeedBack.wrappedValue
+
+            original.onCancel()
+
+            #expect(current.isFeedBack.wrappedValue == feedback)
+            #expect(original.isFeedBack.wrappedValue == feedback)
+            #expect(mount.bridge.activeEndpoint?.registrationToken == original.registrationToken)
+            #expect(original.currentMessage == draft && editor.text == draft)
+            #expect(original.chatTemps.wrappedValue.isEmpty)
+            #expect(presentedAlert(in: host)?.title == saveFailure)
+            #expect(presentedAlert(in: host)?.message == unavailable)
+            try fixture.expectNoConversationExecution()
+            try replacement.expectNoConversationExecution()
+            try fixture.expectNoCommittedConversationExecution()
+            try replacement.expectNoCommittedConversationExecution()
+
+            // Source retirement is not a hot-rebind/producer-drain acceptance.
+            mount.shown = false
+            try await eventually { mount.bridge.activeEndpoint == nil }
+        }
+    }
+
     private func ready(_ mount: HanlinChatExecutionSceneMount, in view: UIView,
                        expectedHome: String = "Initial scene home") async throws {
         try await eventually {
@@ -464,6 +633,16 @@ struct HanlinChatExecutionSceneTests {
             return nil
         }
         return find(view)
+    }
+
+    private func presentedAlert(in controller: UIViewController) -> UIAlertController? {
+        if let alert = controller as? UIAlertController { return alert }
+        if let presented = controller.presentedViewController,
+           let alert = presentedAlert(in: presented) { return alert }
+        for child in controller.children {
+            if let alert = presentedAlert(in: child) { return alert }
+        }
+        return nil
     }
 
     private func eventually(_ predicate: @MainActor () throws -> Bool) async throws {

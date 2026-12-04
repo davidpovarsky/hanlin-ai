@@ -555,7 +555,12 @@ struct ChatView: View {
             onSelectModel: selectModel,
             onSendUser: { handleMessageSending(ifObservingMode: false) },
             onSendObserve: { handleMessageSending(ifObservingMode: true) },
-            onCancel: handleCancellation,
+            onCancel: {
+                guard ownsCurrentMutationOrigin else { return }
+                do { try requireCurrentRegistration() }
+                catch { return }
+                handleCancellation()
+            },
             validateSendAcceptance: { [self] in
                 isResponding || chatTemps.contains(where: { $0.role == "user" })
             },
@@ -2900,6 +2905,8 @@ struct ChatView: View {
         let cancelledAPIManager = apiManager
         cancelledAPIManager?.cancelCurrentRequest()
         Task { await cancelledAPIManager?.completeAgentDiagnostics(status: "cancelled") }
+        // Only the original captured turn may persist an interruption. A call
+        // without its projection must not capture a fresh transcript writer.
         if let projection = activeTurnProjection {
             projection.messages = chatTemps
             projection.cancel()
@@ -2908,9 +2915,6 @@ struct ChatView: View {
             #if HANLIN_A2UI_POC
             a2uiPresentation?.synchronizeTools(projection.agentCoordinator.run, isLive: true)
             #endif
-        } else {
-            HanlinConversationStreamProjection.appendCancellation(
-                to: &chatTemps, record: chatRecord, context: context)
         }
         activeTurnProjection = nil
         activeAgentCoordinator = nil
