@@ -47,20 +47,33 @@ extension HanlinAppleCapabilityCatalog {
             "lockScreenSetting": string, "timeSensitiveSetting": string
         ], required: ["authorizationStatus", "alertSetting", "badgeSetting", "soundSetting",
                       "notificationCenterSetting", "lockScreenSetting", "timeSensitiveSetting"])
+        let region = object([
+            "identifier": ["type": "string", "minLength": 1],
+            "latitude": ["type": "number", "minimum": -90, "maximum": 90],
+            "longitude": ["type": "number", "minimum": -180, "maximum": 180],
+            "radiusMeters": ["type": "number", "exclusiveMinimum": 0],
+            "notifyOnEntry": ["type": "boolean", "default": true],
+            "notifyOnExit": ["type": "boolean", "default": false]
+        ], required: ["identifier", "latitude", "longitude", "radiusMeters"])
         let trigger = object([
             "kind": ["type": "string", "enum": HanlinAppleNotificationTrigger.Kind.allCases.map(\.rawValue)],
             "seconds": ["type": "number", "exclusiveMinimum": 0,
                         "description": "Repeating intervals must be at least 60 seconds, as required by iOS."],
             "repeats": ["type": "boolean", "default": false],
             "components": object(Dictionary(uniqueKeysWithValues: HanlinAppleNotificationTrigger.componentNames.map { ($0, integer as Any) })),
-            "timeZoneIdentifier": ["type": "string", "description": "IANA timezone for calendar triggers."]
+            "timeZoneIdentifier": ["type": "string", "description": "IANA timezone for calendar triggers."],
+            "region": region
         ], required: ["kind"])
         let schedule = object([
             "id": ["type": "string", "minLength": 1, "description": "Stable app-owned identifier; scheduling this ID replaces its pending request."],
             "title": ["type": "string", "minLength": 1], "subtitle": string, "body": string,
             "badge": ["type": "integer", "minimum": 0], "silent": ["type": "boolean", "default": false],
             "interruptionLevel": ["type": "string", "enum": ["passive", "active", "timeSensitive"]],
-            "threadIdentifier": string, "userInfo": ["type": "object"], "trigger": trigger
+            "threadIdentifier": string, "userInfo": ["type": "object"], "trigger": trigger,
+            "categoryIdentifier": ["type": "string", "minLength": 1,
+                                   "description": "Identifier of a notification category already registered by the host app; its existing actions are used."],
+            "soundName": ["type": "string", "minLength": 1,
+                          "description": "Existing aiff/wav/caf filename in the host main bundle or app Library/Sounds; supported encoding and duration under 30 seconds are verified. Incompatible with silent=true."]
         ], required: ["id", "title"])
         let snapshot = object([
             "id": string, "title": string, "subtitle": string, "body": string, "badge": integer,
@@ -103,9 +116,21 @@ extension HanlinAppleCapabilityCatalog {
                     "A successful schedule confirms UNUserNotificationCenter accepted the request, not future delivery.",
                     "Removal returns committed=false, meaning=requested: the system has no completion callback; reconcile with pending/delivered reads.",
                     "Time-sensitive delivery requires the host entitlement and the user's system setting.",
-                    "Location/other triggers from native producers are reported by triggerType; this schedule contract currently accepts immediate, timeInterval and calendar."
+                    "Location triggers use UNLocationNotificationTrigger on iOS/iPadOS and require real when-in-use location authorization, enabled location services and supported region monitoring. Only this trigger may request location permission; the host needs NSLocationWhenInUseUsageDescription and foreground context when permission has not been granted.",
+                    "Location monitoring and delivery are controlled by iOS; no continuous screen or background location stream is created, and radius/entry/exit precision follows system policy.",
+                    "Categories and action buttons must already be registered by the host. An unknown category is rejected before requesting permission.",
+                    "Custom sounds must exist in the main bundle or app Library/Sounds, use supported PCM/IMA4/µLaw/aLaw audio and be shorter than 30 seconds. No fallback sound is silently substituted for invalid resources.",
+                    "Swift and decoded requests reject malformed trigger fields, invalid dates and non-object userInfo before requesting permission."
                 ]
             )
+            result.schemaRevision = 2
+            result.frameworks = ["UserNotifications", "CoreLocation", "AVFoundation"]
+            result.documentationURLs = [
+                "https://developer.apple.com/documentation/usernotifications/unusernotificationcenter",
+                "https://developer.apple.com/documentation/usernotifications/unlocationnotificationtrigger",
+                "https://developer.apple.com/documentation/usernotifications/unmutablenotificationcontent/categoryidentifier",
+                "https://developer.apple.com/documentation/usernotifications/unnotificationsound"
+            ]
             result.allowedContexts = ["mainApplication", "appIntent", "backgroundTask"]
             result.presentation = ["activity": "notifications", "result": "notification status/list",
                                    "composer": action == "schedule" ? "schedule parameters" : "notRequired",

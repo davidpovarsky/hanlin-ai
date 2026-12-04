@@ -129,6 +129,7 @@ public enum HanlinScriptLocalNotificationTrigger: Codable, Hashable, Sendable {
     case immediate
     case timeInterval(seconds: Double, repeats: Bool)
     case calendar(components: [String: Int], timeZoneIdentifier: String?, repeats: Bool)
+    case location(region: HanlinAppleNotificationRegion, repeats: Bool)
 }
 
 public struct HanlinScriptLocalNotification: Codable, Hashable, Sendable {
@@ -142,6 +143,8 @@ public struct HanlinScriptLocalNotification: Codable, Hashable, Sendable {
     public let threadIdentifier: String
     public let userInfoJSON: Data?
     public let trigger: HanlinScriptLocalNotificationTrigger
+    public let categoryIdentifier: String?
+    public let soundName: String?
 
     public init(
         id: String,
@@ -153,7 +156,9 @@ public struct HanlinScriptLocalNotification: Codable, Hashable, Sendable {
         interruptionLevel: String? = nil,
         threadIdentifier: String = "",
         userInfoJSON: Data? = nil,
-        trigger: HanlinScriptLocalNotificationTrigger = .immediate
+        trigger: HanlinScriptLocalNotificationTrigger = .immediate,
+        categoryIdentifier: String? = nil,
+        soundName: String? = nil
     ) {
         self.id = id
         self.title = title
@@ -165,6 +170,8 @@ public struct HanlinScriptLocalNotification: Codable, Hashable, Sendable {
         self.threadIdentifier = threadIdentifier
         self.userInfoJSON = userInfoJSON
         self.trigger = trigger
+        self.categoryIdentifier = categoryIdentifier
+        self.soundName = soundName
     }
 }
 

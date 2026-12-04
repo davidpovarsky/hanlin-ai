@@ -214,10 +214,11 @@ public final class HanlinAppleCalendarService {
         if identifier != nil, existing == nil {
             throw HanlinAppleDeviceServiceError.invalidRequest("reminder_identifier")
         }
-        guard let calendar = calendarIdentifier.flatMap({ store.calendar(withIdentifier: $0) })
-                ?? existing?.calendar ?? store.defaultCalendarForNewReminders() else {
-            throw HanlinAppleDeviceServiceError.unavailable(.reminders)
-        }
+        let calendar = try Self.resolveReminderCalendar(
+            identifier: calendarIdentifier, existing: existing?.calendar,
+            lookup: { store.calendar(withIdentifier: $0) },
+            defaultCalendar: { store.defaultCalendarForNewReminders() }
+        )
         guard calendar.allowedEntityTypes.contains(.reminder), calendar.allowsContentModifications else {
             throw HanlinAppleDeviceServiceError.invalidRequest("reminder_calendar")
         }
@@ -240,6 +241,25 @@ public final class HanlinAppleCalendarService {
         try Task.checkCancellation()
         try store.save(reminder, commit: true)
         return reminder.calendarItemIdentifier
+    }
+
+    /// An explicitly requested list must resolve exactly. A stale ID must never
+    /// redirect a write into the existing or default reminders list.
+    nonisolated static func resolveReminderCalendar(
+        identifier: String?, existing: EKCalendar?,
+        lookup: (String) -> EKCalendar?, defaultCalendar: () -> EKCalendar?
+    ) throws -> EKCalendar {
+        if let identifier {
+            guard !identifier.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  let selected = lookup(identifier) else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("reminder_calendar")
+            }
+            return selected
+        }
+        guard let selected = existing ?? defaultCalendar() else {
+            throw HanlinAppleDeviceServiceError.unavailable(.reminders)
+        }
+        return selected
     }
 
     public func removeReminder(identifier: String) async throws {
