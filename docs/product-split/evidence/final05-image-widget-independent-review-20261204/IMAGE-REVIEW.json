@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "agent-1c5ba279574c4be1a51f23b600bd450e",
+  "reviewedCommit": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+  "base": "6da1e8a5b135f3740b517d296ccf9ab69d23d11d",
+  "decision": "SCOPED_SOURCE_AND_CUSTODY_CLEAR",
+  "source": [
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/README.md",
+      "sha256": "520c2f36b86c2da8839a0d5d8cc7013c643752f13f882b10d54daea4ec73b826"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/index.ts",
+      "sha256": "bb117c46ad1dc0f7aaa0e2f040a74261b589c3acc9820fb90a0f7d03dbee454f"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/model.ts",
+      "sha256": "d0920de37b580f27bd82c07e95b5a4b5e151f265704f84663478bd866294d844"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/package.json",
+      "sha256": "1afd6a35ddbded83f27fa826ecc553ce6440db2d4eb5e22057f5e5a766671c06"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/script.json",
+      "sha256": "3a3f7653954774d3196d5267a066c5aafa4bd54fd1e9a43ba272e64ac1d5dfaa"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/storage.ts",
+      "sha256": "8cb889359c0ff6dbe5a387d98e3d92d14fedae4801508b58cb1e14fae99a6a5f"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/tsconfig.json",
+      "sha256": "9aab0800f3d148d07cbc5c48ca3e0c0843b9b920f8a7bcc2365d6af94d343191"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/w4-image-editor-model.test.mjs",
+      "sha256": "67b7553c9c59a21950808242c778b78321b968332b6ef4d3021f72a536633c9f"
+    }
+  ],
+  "preserved": {
+    "Scripts/MiniApps/Examples/nativescript-image-drawing/drawing.ts": {
+      "sameAsParent": true,
+      "sha256": "0d6b26a7908444c8cab5e7e2e777e3d8b134e2dbf1075c52c9dea14e79a89a52"
+    },
+    "Scripts/MiniApps/Examples/index.json": {
+      "sameAsParent": true,
+      "sha256": "3ff4691e1568eeaf43d209aa3a09ac9a59324ef26d5bf4f41d396b4e0da126f7"
+    },
+    "Scripts/MiniApps/Examples/nativescript-image-drawing/hanlin.authoring.json": {
+      "sameAsParent": true,
+      "sha256": "1bf949fb4ba1fd14481df380299652fe9b587aa5c30afdb6621fe23be6c02094"
+    }
+  },
+  "raw": [
+    {
+      "path": "INPUTS.json",
+      "bytes": 18015,
+      "sha256": "7021f0fd62ecee7d69427b3381727751e7e3f2d9d5b80ce01963f84b80e269d7"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 5482,
+      "sha256": "7450ea31c837a6818dea1a7587ff6a65bce50dc6bfd7d48363361f2962569b5a"
+    },
+    {
+      "path": "stdout.tap",
+      "bytes": 1987,
+      "sha256": "dede484e1839ebb3191176cd83320c892eb85cc5a2c29cc5ab47c200c68bad7d"
+    },
+    {
+      "path": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SYNTAX-INPUTS.json",
+      "bytes": 3325,
+      "sha256": "621d1333cad67aa079170de86df70164cd9fbb21b4bfb4e2d0de6d5d2bd4ecd4"
+    },
+    {
+      "path": "SYNTAX-RESULT.json",
+      "bytes": 601,
+      "sha256": "d98bd7c52df106d7aaad247532f0d6b1cd62c3663a251211cbdc5c9b06db0d1b"
+    },
+    {
+      "path": "parse-image-source.mjs",
+      "bytes": 673,
+      "sha256": "c9e6544386b3c0e923c2e33077d930407cb47e516668c40ae5803b768916346f"
+    },
+    {
+      "path": "syntax.stdout.log",
+      "bytes": 716,
+      "sha256": "ed94b86a53de5c67c2a5a2e8598afbc47a29af3d496ac5c04a35b1ddaba49cf8"
+    },
+    {
+      "path": "syntax.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "COLLECTOR-INPUTS.json",
+      "bytes": 423,
+      "sha256": "a59318413ba91062caf2277b04a8aaeb1bc98d006074920f756a396c8a771902"
+    },
+    {
+      "path": "COLLECTOR-RESULT.json",
+      "bytes": 1051,
+      "sha256": "6f677b8714b89bb4b8312413207fc180fbc6a375cbc7835a89fbf180e758e78e"
+    },
+    {
+      "path": "COLLECTED-SOURCE.json",
+      "bytes": 1760,
+      "sha256": "b81f7d8dd3bff1c968a843c48ad74b95122f29d5f3b6747555eab6bfd11fd6d0"
+    },
+    {
+      "path": "collect-image-inputs.mjs",
+      "bytes": 1162,
+      "sha256": "1eaeaea074b8789896dca0be6476ea1b4edd1be963ac7e6d992fe943c77c65ce"
+    },
+    {
+      "path": "collector.stdout.log",
+      "bytes": 38,
+      "sha256": "478554e6823411debb709603018fd800a5df6edb49cb5d4676c8fe1d32f0f0d6"
+    },
+    {
+      "path": "collector.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "custody": {
+    "sourceToPreRun": true,
+    "prePost": true,
+    "inputReceiptToResult": true,
+    "rawCount": 15,
+    "sourceCount": 11,
+    "resultExit": 0,
+    "tapPassCount": 8
+  },
+  "findings": [
+    "The original UIKit drawing.ts and sole gallery Examples/index.json are unchanged; entrypoint index.ts is intentionally extended.",
+    "Per-Page closure captures the original files provider. One in-flight operation prevents overlapping writes through this Page; hidden-page callbacks update their own local state and do not touch native views.",
+    "Corrupt/invalid/unreadable state blocks image edits and ordinary writes; explicit confirmed reset replaces state only after original acknowledgement. Failed reset preserves the previous blocked/ready state and edits.",
+    "State codec validates exact version/source/fields/prototype/geometry bounds; Undo is bounded and preserves current language.",
+    "PNG export calls the frozen native renderer and original ImageSource encoder, writes to the original package document area, and reports success only after the original broker acknowledges it.",
+    "Actual source capabilities follow existing all/direct-access policy; no new store, authorization prompt, provider selector or filesystem root."
+  ],
+  "proofScope": "15 exact proof artifacts independently rehashed; 11 exact source rows equal Git and persisted pre/post model inputs. Original root-executed 8 model cases with TS5.9.3/Node24.5 JITless read from TAP. Four syntax-only parses and original collector are explicitly separate.",
+  "qualifications": [
+    "originalDrawingAndIndexUnchanged names drawing.ts plus gallery Examples/index.json, not the changed application entrypoint index.ts.",
+    "NativeScript Core/UIKit APIs have not been typechecked or exercised by the model-only receipt.",
+    "Actual NativeScript VM, renderer, PNG pixels/alpha, original Host storage/session I/O, UI/RTL/windows, installed app and physical acceptance remain NOT_RUN.",
+    "Same installation windows intentionally share canonical package storage; no per-window isolation claim."
+  ],
+  "executedByReviewer": [],
+  "reviewedAt": "2026-12-04T06:03:33.160048+00:00"
+}
