@@ -387,7 +387,7 @@ struct AgentRoundPresentationTests {
     @Test func missingOrUnsafeResourceFaviconsKeepTheExistingDefault() throws {
         let base = "https://example.com/source"
         let evidence = AgentEvidenceItem(kind: .webPage, title: "Returned page", url: base, wasReturnedToModel: true)
-        let expected = URL(string: "https://example.com/favicon.ico")
+        let expected = URL(string: "https://www.google.com/s2/favicons?domain=example.com&sz=64")
         let withoutResources = HanlinMessageCitations(messageID: UUID(), evidence: [evidence], transcript: [])
         #expect(withoutResources.sources.first?.iconURL == expected)
         for icon in ["", "file:///tmp/icon.png", "data:image/png;base64,AA==",
@@ -396,6 +396,42 @@ struct AgentRoundPresentationTests {
                 resources: [Resource(icon: icon, title: "Returned page", link: base)])
             #expect(citations.sources.count == 1)
             #expect(citations.sources.first?.iconURL == expected)
+        }
+    }
+
+    @Test func sourceFaviconFallbackUsesOnlyTheOriginalHost() throws {
+        let sources = [
+            "https://reader:private-secret@example.com:8443/private/path?token=hidden-query#private-fragment",
+            "http://example.com/different/path?token=another-value",
+            "https://bücher.example/מקור?token=unicode-query#קטע",
+            "https://xn--bcher-kva.example/another/source"
+        ]
+        for raw in sources {
+            let source = try #require(URL(string: raw))
+            let originalHost = try #require(source.host)
+            let icon = try #require(HanlinSourceReference.fallbackIconURL(for: source))
+            let components = try #require(URLComponents(url: icon, resolvingAgainstBaseURL: false))
+            #expect(components.scheme == "https" && components.host == "www.google.com")
+            #expect(components.path == "/s2/favicons")
+            #expect(components.user == nil && components.password == nil &&
+                    components.port == nil && components.fragment == nil)
+            #expect(components.queryItems == [
+                URLQueryItem(name: "domain", value: originalHost),
+                URLQueryItem(name: "sz", value: "64")
+            ], "Use Foundation's actual host encoding, including Unicode/punycode; never the complete source URL.")
+            #expect(!icon.absoluteString.contains("private-secret") &&
+                    !icon.absoluteString.contains("hidden-query") &&
+                    !icon.absoluteString.contains("private/path"))
+        }
+    }
+
+    @Test func sourceFaviconFallbackRejectsMissingUnsupportedAndPlaceholderURLs() throws {
+        #expect(HanlinSourceReference.fallbackIconURL(for: nil) == nil)
+        for raw in ["file:///tmp/source.html", "data:text/plain,source",
+                    "ftp://example.com/source", "/relative/source",
+                    "https://search.local/result", "http://SEARCH.LOCAL/result"] {
+            let source = try #require(URL(string: raw))
+            #expect(HanlinSourceReference.fallbackIconURL(for: source) == nil)
         }
     }
 
