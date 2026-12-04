@@ -1,0 +1,73 @@
+Building for debugging...
+[Planning deferred tasks]
+[12 / 52]
+[29 / 53]
+[33 / 89]
+[36 / 89]
+[37 / 89]
+[40 / 89]
+[42 / 89]
+[45 / 89]
+[48 / 89]
+[50 / 89]
+[52 / 89]
+[55 / 89]
+[57 / 89]
+[58 / 89]
+[60 / 89]
+[61 / 89]
+[62 / 89]
+[63 / 89]
+[65 / 89] HanlinProductSplit
+[79 / 90]
+[80 / 95]
+[83 / 95] RegisteredIntegrationTests-product
+[85 / 95] RegisteredIntegrationTests-product
+[91 / 95] HanlinProductSplit-product
+Build complete! (9,20 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite MiniAppAuthoringTransferTests started.
+◇ Suite MiniAppCreationTransferTests started.
+◇ Test installedReceiptSurvivesRestartAndCannotRegressToQueued() started.
+◇ Test wakeURLDoesNotAcceptAnotherPurposeOrEmbeddedParameters() started.
+◇ Test missingPayloadAndReservedNameNeverPublishReadyRequest() started.
+◇ Test failedAttemptCanBeRepairedWithoutReplacingOriginalBytesOrAcceptingLateOldResult() started.
+◇ Test failedSubmissionCanRetryTheSameRequestWithoutAllowingSubmittedWorkToReplay() started.
+◇ Test duplicateTransferNeverReplacesOriginalPackage() started.
+◇ Test createWakeURLIsCanonicalAndCannotBeClaimedAsRepairOrInstall() started.
+◇ Test creationRejectsInvalidEngineEmptyPromptUnknownVersionAndDuplicateIdentity() started.
+◇ Test originalVersionOneArchiveAndReceiptDecodeWithoutCreationFields() started.
+◇ Test sameArchiveRetryReusesIdentityAndDifferentBytesCannotReplacePendingOrInstalled() started.
+◇ Test publishedArchiveRecoversAfterInterruptionBeforeParentLink() started.
+◇ Test reverseOrderCompletionKeepsEachCreationAttachedToItsOwnResult() started.
+◇ Test concurrentDuplicateInstallationsPublishOnlyOneLinkedArchive() started.
+◇ Test concurrentAcknowledgmentAndLinkPreserveBothOriginalIdentities() started.
+◇ Test queuedAndReceivedInstallationNeverBecomeCreatedOrInstalled() started.
+◇ Test durableRequestRetainsOriginalBytesAndStructuredReport() started.
+◇ Test onlyAnAcknowledgedComposerRequestCanPublishItsInstallation() started.
+◇ Test creationPersistsOriginalPromptAndEngineWithoutInventingAnArchive() started.
+◇ Test anInstalledReceiptWithoutAnActualPackageIDCannotCompleteCreation() started.
+✔ Test wakeURLDoesNotAcceptAnotherPurposeOrEmbeddedParameters() passed after 0.029 seconds.
+✔ Test originalVersionOneArchiveAndReceiptDecodeWithoutCreationFields() passed after 0.029 seconds.
+✔ Test createWakeURLIsCanonicalAndCannotBeClaimedAsRepairOrInstall() passed after 0.029 seconds.
+✔ Test installedReceiptSurvivesRestartAndCannotRegressToQueued() passed after 0.031 seconds.
+✔ Test failedSubmissionCanRetryTheSameRequestWithoutAllowingSubmittedWorkToReplay() passed after 0.031 seconds.
+✔ Test missingPayloadAndReservedNameNeverPublishReadyRequest() passed after 0.032 seconds.
+✔ Test publishedArchiveRecoversAfterInterruptionBeforeParentLink() passed after 0.032 seconds.
+✔ Test duplicateTransferNeverReplacesOriginalPackage() passed after 0.032 seconds.
+✔ Test creationRejectsInvalidEngineEmptyPromptUnknownVersionAndDuplicateIdentity() passed after 0.032 seconds.
+✔ Test durableRequestRetainsOriginalBytesAndStructuredReport() passed after 0.032 seconds.
+✔ Test creationPersistsOriginalPromptAndEngineWithoutInventingAnArchive() passed after 0.033 seconds.
+✔ Suite MiniAppAuthoringTransferTests passed after 0.033 seconds.
+✔ Test onlyAnAcknowledgedComposerRequestCanPublishItsInstallation() passed after 0.037 seconds.
+✔ Test concurrentAcknowledgmentAndLinkPreserveBothOriginalIdentities() passed after 0.042 seconds.
+✔ Test concurrentDuplicateInstallationsPublishOnlyOneLinkedArchive() passed after 0.042 seconds.
+✔ Test sameArchiveRetryReusesIdentityAndDifferentBytesCannotReplacePendingOrInstalled() passed after 0.043 seconds.
+✔ Test reverseOrderCompletionKeepsEachCreationAttachedToItsOwnResult() passed after 0.043 seconds.
+✔ Test queuedAndReceivedInstallationNeverBecomeCreatedOrInstalled() passed after 0.044 seconds.
+✔ Test failedAttemptCanBeRepairedWithoutReplacingOriginalBytesOrAcceptingLateOldResult() passed after 0.045 seconds.
+✔ Test anInstalledReceiptWithoutAnActualPackageIDCannotCompleteCreation() passed after 0.055 seconds.
+✔ Suite MiniAppCreationTransferTests passed after 0.055 seconds.
+✔ Test run with 19 tests in 2 suites passed after 0.056 seconds.
