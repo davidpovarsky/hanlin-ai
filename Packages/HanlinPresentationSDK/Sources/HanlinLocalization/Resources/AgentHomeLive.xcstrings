@@ -1,6 +1,108 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "home_navigation_destination_unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to open the selected destination."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לפתוח את היעד שנבחר."
+          }
+        }
+      }
+    },
+    "home_navigation_exit_failed_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to leave home"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לצאת מדף הבית"
+          }
+        }
+      }
+    },
+    "home_navigation_retry": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניסיון נוסף"
+          }
+        }
+      }
+    },
+    "home_navigation_discard_and_leave": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard home changes and leave"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ויתור על השינויים בדף הבית ויציאה"
+          }
+        }
+      }
+    },
+    "home_navigation_stay": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stay here"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להישאר כאן"
+          }
+        }
+      }
+    },
+    "home_navigation_discard_message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can retry, or discard unsaved home changes and leave. Your message draft is kept."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר לנסות שוב, או לוותר על השינויים שלא נשמרו בדף הבית ולצאת. טיוטת ההודעה נשמרת."
+          }
+        }
+      }
+    },
     "Home actions are available in an open conversation.": {
       "extractionState": "manual",
       "localizations": {

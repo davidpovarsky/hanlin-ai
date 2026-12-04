@@ -20,6 +20,7 @@ import HanlinPresentationKit
 @MainActor
 struct HanlinAgentHomeLiveMountTests {
     enum LocalMode: CaseIterable, Equatable, Sendable { case preview, unbound }
+    enum NativeExit: CaseIterable, Equatable, Sendable { case backButton, edgeGesture, contentGesture }
 
     @MainActor @Observable
     private final class Fixture {
@@ -324,6 +325,171 @@ struct HanlinAgentHomeLiveMountTests {
         }
     }
 
+    @Test(.timeLimit(.minutes(1)), arguments: NativeExit.allCases)
+    func nativeBackAdmissionSavesTheActualFormBeforePoppingAndRestoresUIKit(
+        _ exit: NativeExit
+    ) async throws {
+        let fixture = try Fixture(), composer = try HanlinComposerInputCommitFixture(row: fixture.row)
+        defer { composer.retire(); fixture.owner.cancel() }
+        composer.readInputCommit = { [weak fixture] in fixture?.composerInputCommit }
+        composer.draft.text = "The Composer draft is independent טיוטה"
+        let pending = "Native back commits this field שמירה לפני חזרה 🙂"
+        var requests = 0, routes = 0
+        var snapshotAtPop: MessagePresentationSnapshot?
+        var snapshotError: Error?
+        try await withNavigationHost(content: { stack in
+            Root(fixture: fixture)
+                .background {
+                    HanlinPrimaryChatEdgePop(enabled: true, primaryHiddenBack: false,
+                        preparesLeave: composer.bridge.requiresNavigationPreparation,
+                        shouldPrepareLeave: { composer.bridge.requiresNavigationPreparation },
+                        onGuardedBack: { [weak stack] in
+                            guard let stack, let destination = stack.topViewController,
+                                  stack.viewControllers.count == 2 else { return }
+                            requests += 1
+                            composer.bridge.requestNavigationWithRecovery(expectedSessionID: composer.sessionID,
+                                validating: { [weak stack, weak destination] in
+                                    guard let stack, let destination, stack.topViewController === destination,
+                                          stack.viewIfLoaded?.window != nil else {
+                                        throw HanlinComposerInputCommitError.replaced
+                                    }
+                                    try fixture.context.requireCurrentProfile()
+                                }, perform: { [weak stack] in
+                                    do { snapshotAtPop = try fixture.savedSnapshot() }
+                                    catch { snapshotError = error }
+                                    routes += 1
+                                    stack?.popViewController(animated: false)
+                                })
+                        })
+                        .frame(width: 0, height: 0)
+                        .accessibilityHidden(true)
+                }
+        }) { stack, previous, host in
+            try await eventually { findField(in: host.view) != nil && fixture.composerInputCommit != nil }
+            try edit(pending, in: host.view)
+            #expect(try fixture.savedSnapshot() == nil)
+            let edge = try #require(stack.interactivePopGestureRecognizer)
+            let previousEdgeDelegate = edge.delegate
+            let content = stack.interactiveContentPopGestureRecognizer
+            let previousContentDelegate = content?.delegate
+            let previousBackAction = host.navigationItem.backAction
+            composer.register()
+            try await eventually { host.navigationItem.backAction != nil }
+            let controller = try #require(findBackController(in: host))
+            #expect(edge.delegate === controller)
+            switch exit {
+            case .backButton:
+                let retainedAction = try #require(host.navigationItem.backAction)
+                // Reinstall the actual mounted controller's lease, then send a
+                // retained old action through public UIControl APIs. An old
+                // action cannot borrow this still-visible destination again.
+                controller.restore()
+                controller.installIfVisible()
+                let replacementAction = try #require(host.navigationItem.backAction)
+                #expect(replacementAction.identifier != retainedAction.identifier)
+                let staleSender = UIButton(type: .system)
+                staleSender.addAction(retainedAction, for: .touchUpInside)
+                staleSender.sendActions(for: .touchUpInside)
+                #expect(requests == 0 && routes == 0 && stack.topViewController === host)
+                #expect(try fixture.savedSnapshot() == nil)
+                try await activate(label: "Original history", in: stack.navigationBar)
+            case .edgeGesture, .contentGesture:
+                let recognizer: UIGestureRecognizer
+                if exit == .edgeGesture {
+                    recognizer = edge
+                } else {
+                    recognizer = try #require(stack.interactiveContentPopGestureRecognizer)
+                }
+                #expect(recognizer.delegate === controller)
+                // Exercise the real installed native delegate's pre-transition
+                // admission. This is not a synthesized touch or a swipe PASS.
+                #expect(recognizer.delegate?.gestureRecognizerShouldBegin?(recognizer) == false)
+                #expect(stack.topViewController === host && routes == 0 && requests == 1)
+                #expect(try fixture.savedSnapshot() == nil)
+            }
+            try await eventually { routes == 1 && stack.topViewController === previous }
+            #expect(requests == 1 && snapshotError == nil)
+            #expect(snapshotAtPop?.values["$draft"] == .string(pending))
+            #expect(try fixture.savedSnapshot()?.values["$draft"] == .string(pending))
+            #expect(composer.bridge.navigationFailure == nil)
+            #expect(composer.draft.text == "The Composer draft is independent טיוטה")
+            try await eventually {
+                host.navigationItem.backAction?.identifier == previousBackAction?.identifier
+                    && edge.delegate === previousEdgeDelegate && content?.delegate === previousContentDelegate
+                    && fixture.composerInputCommit == nil
+            }
+
+            // A genuine native reappearance must prepare from the same saved
+            // original Home state; it cannot keep the released disabled mount.
+            stack.pushViewController(host, animated: false)
+            try await eventually {
+                findField(in: host.view)?.text == pending && fixture.composerInputCommit != nil
+            }
+            #expect(requests == 1 && routes == 1 && fixture.sent.isEmpty && fixture.drafts.isEmpty)
+            #expect(composer.attempts.isEmpty)
+            try expectNoConversationExecution(fixture)
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func refusedOriginalCreationKeepsSavedHomeAndExplicitRecoveryWithoutDuplicateRecords() async throws {
+        let fixture = try Fixture(), composer = try HanlinComposerInputCommitFixture(row: fixture.row)
+        defer { composer.retire(); fixture.owner.cancel() }
+        composer.readInputCommit = { [weak fixture] in fixture?.composerInputCommit }
+        composer.draft.text = "Independent draft after failed New chat טיוטה"
+        let pending = "Home is saved even when the destination refuses נשמר"
+        try await withHost(Root(fixture: fixture)) { host in
+            try await eventually { findField(in: host.view) != nil && fixture.composerInputCommit != nil }
+            try edit(pending, in: host.view)
+            let originalInput = try #require(fixture.composerInputCommit?.id)
+            composer.register()
+            var attempts = 0, routes = 0
+            composer.bridge.requestNavigationWithRecovery(expectedSessionID: composer.sessionID,
+                validating: { try fixture.context.requireCurrentProfile() }, perform: {
+                    attempts += 1
+                    // This is the real canonical constructor used by ListView.
+                    // The isolated original schema has no eligible model, so
+                    // it must refuse rather than manufacture a conversation.
+                    _ = try HanlinConversationCreation.create(in: fixture.container.mainContext)
+                    routes += 1
+                })
+            try await eventually { composer.bridge.navigationFailure != nil }
+            let firstFailure = try #require(composer.bridge.navigationFailure)
+            #expect(firstFailure.message == HanlinApplicationError.noChatModelReady.localizedDescription)
+            #expect(attempts == 1 && routes == 0 && fixture.shown && fixture.authorized)
+            #expect(fixture.composerInputCommit?.id == originalInput && composer.bridge.requiresNavigationPreparation)
+            #expect(findField(in: host.view)?.text == pending)
+            #expect(try fixture.savedSnapshot()?.values["$draft"] == .string(pending))
+            let savedRecord = try #require(fixture.row.agentSDKRecordData)
+            #expect(try fixture.container.mainContext.fetchCount(FetchDescriptor<ChatRecords>()) == 1)
+
+            composer.bridge.retryNavigationFailure(id: firstFailure.id, choice: .save)
+            try await eventually { attempts == 2 && composer.bridge.navigationFailure?.id != firstFailure.id }
+            let secondFailure = try #require(composer.bridge.navigationFailure)
+            #expect(routes == 0 && fixture.row.agentSDKRecordData == savedRecord,
+                    "Destination retry cannot repeat the accepted CAS or create a phantom row")
+            #expect(try fixture.container.mainContext.fetchCount(FetchDescriptor<ChatRecords>()) == 1)
+            #expect(fixture.composerInputCommit?.id == originalInput)
+
+            // Stay closes only the route prompt. The released form is still
+            // truthful about recovery; the original explicit Home button owns
+            // preparing a fresh facade from the saved state.
+            composer.bridge.dismissNavigationFailure()
+            try await activate(identifier: "hanlin-agent-home-retry", in: host.view)
+            try await eventually {
+                guard let input = fixture.composerInputCommit else { return false }
+                return input.id != originalInput && findField(in: host.view)?.text == pending
+            }
+            composer.bridge.retryNavigationFailure(id: secondFailure.id, choice: .discard)
+            #expect(attempts == 2 && routes == 0 && composer.bridge.navigationFailure == nil)
+            #expect(try fixture.container.mainContext.fetchCount(FetchDescriptor<ChatRecords>()) == 1)
+            #expect(fixture.row.agentSDKRecordData == savedRecord)
+            #expect(composer.draft.text == "Independent draft after failed New chat טיוטה")
+            #expect(composer.attempts.isEmpty && fixture.sent.isEmpty && fixture.drafts.isEmpty)
+            try expectNoConversationExecution(fixture)
+        }
+    }
+
     @Test(.timeLimit(.minutes(1)), arguments: LocalMode.allCases)
     func originalPreviewAndUnboundHomeRemainLocal(_ mode: LocalMode) async throws {
         let fixture = try Fixture(localMode: mode)
@@ -427,5 +593,38 @@ struct HanlinAgentHomeLiveMountTests {
             previous?.makeKey()
         }
         try await operation(host)
+    }
+
+    private func findBackController(in parent: UIViewController) -> HanlinPrimaryChatEdgePop.Controller? {
+        if let controller = parent as? HanlinPrimaryChatEdgePop.Controller { return controller }
+        for child in parent.children { if let found = findBackController(in: child) { return found } }
+        return nil
+    }
+
+    private func withNavigationHost<Content: View>(
+        content: @MainActor (UINavigationController) -> Content,
+        operation: @MainActor (UINavigationController, UIViewController, UIHostingController<Content>) async throws -> Void
+    ) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let previousWindow = scene.windows.first { $0.isKeyWindow }
+        let window = UIWindow(windowScene: scene), previous = UIViewController()
+        previous.navigationItem.title = "Original history"
+        previous.navigationItem.backBarButtonItem = UIBarButtonItem(title: "Original history",
+            style: .plain, target: nil, action: nil)
+        let stack = UINavigationController(rootViewController: previous)
+        window.rootViewController = stack
+        window.makeKeyAndVisible()
+        stack.loadViewIfNeeded(); stack.view.layoutIfNeeded()
+        let host = UIHostingController(rootView: content(stack))
+        host.navigationItem.title = "Original mounted Home"
+        stack.pushViewController(host, animated: false)
+        host.loadViewIfNeeded(); host.view.layoutIfNeeded()
+        defer {
+            host.view.endEditing(true)
+            stack.setViewControllers([previous], animated: false)
+            window.isHidden = true; window.rootViewController = nil
+            previousWindow?.makeKey()
+        }
+        try await operation(stack, previous, host)
     }
 }

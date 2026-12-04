@@ -509,6 +509,7 @@ struct ChatView: View {
         var ifAudio: Bool
         var ifPlanning: Bool
         var presentationProfile: PresentationProfile?
+        var inputCommitID: UUID?
     }
 
     private var agentBusyBinding: Binding<Bool> {
@@ -532,7 +533,8 @@ struct ChatView: View {
             ifThink: ifThink,
             ifAudio: ifAudio,
             ifPlanning: ifPlanning,
-            presentationProfile: currentPresentationStyle.profile
+            presentationProfile: currentPresentationStyle.profile,
+            inputCommitID: composerInputCommit?.id
         )
     }
 
