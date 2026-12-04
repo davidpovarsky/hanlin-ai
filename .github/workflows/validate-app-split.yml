@@ -470,7 +470,16 @@ jobs:
           node Scripts/Expo/build-probe.mjs
           node Scripts/ExpoNativeAPI/build-probes.mjs
           bash Scripts/Runtime/prepare-runtime-core.sh
-          bash Scripts/Runtime/prepare-runtime-host.sh
+          if [[ '${{ steps.host-proof.outputs.reused }}' == 'true' ]]; then
+            # Preserve the authenticated original prepared docs and their source
+            # attribution. The preparer's --write audits would stamp this HEAD.
+            # Revalidate after native preparation; refusal is fatal, never a
+            # silent replay of the already accepted Host suites.
+            python3 Scripts/Runtime/runtime_host_archive.py reuse build/runtime-host \
+              --node-fingerprint "$(node -p 'JSON.stringify({versions:process.versions,platform:process.platform,arch:process.arch})')"
+          else
+            bash Scripts/Runtime/prepare-runtime-host.sh
+          fi
           cp build/runtime-host/RuntimeHostResources.zip AI_HLY/RuntimeHostResources.zip
           # Check the actual public guide blocks against the exact SDK in the verified shipping ZIP.
           # Static authoring checks do not imply a MiniApp launched or a native service executed.
