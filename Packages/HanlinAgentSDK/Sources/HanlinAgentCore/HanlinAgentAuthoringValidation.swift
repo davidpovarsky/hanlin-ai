@@ -39,9 +39,36 @@ public enum HanlinAgentAuthoringValidation {
                     "The configured model does not declare reasoning support.")
             }
         }
-        if profile.runtime.fallbackModel != nil {
-            add("runtime.fallbackModel", profile.runtime.fallbackModel?.modelID ?? "", "HanlinAgentSession", .unsupported,
-                "Automatic fallback is not connected in this execution path. Choose an actual primary model or create an explicit routed team.")
+        if let fallback = profile.runtime.fallbackModel {
+            let matches = inventory.models.filter { $0.reference == fallback }
+            if matches.count != 1 {
+                add("runtime.fallbackModel", fallback.modelID, "AllModels", .unavailable,
+                    "The selected fallback is missing or ambiguous in the original model catalog.")
+            } else if let model = matches.first {
+                if let reason = model.unavailabilityReason {
+                    add("runtime.fallbackModel", model.id.uuidString, "AllModels", .unavailable, reason)
+                } else {
+                    add("runtime.fallbackModel", model.id.uuidString, "AllModels", .requiresRuntimeCheck,
+                        "The selected fallback is declared. Its original host resolver still checks current credentials, capabilities and admission after an eligible initial acquisition failure.")
+                }
+                if !model.features.contains(.text) {
+                    add("runtime.fallbackModel", model.id.uuidString, "AllModels", .unsupported,
+                        "The selected fallback does not declare text generation.")
+                }
+                if (profile.defaultToolExposure == .direct || profile.tools.contains { $0.exposure == .direct }),
+                   !model.features.contains(.toolUse) {
+                    add("runtime.fallbackModel", model.id.uuidString, "AllModels", .unsupported,
+                        "The selected fallback cannot receive this profile's directly exposed tools.")
+                }
+                if profile.runtime.responseSchema != nil, !model.features.contains(.structuredOutput) {
+                    add("runtime.fallbackModel", model.id.uuidString, "AllModels", .unsupported,
+                        "The selected fallback does not declare the requested structured output contract.")
+                }
+                if profile.runtime.reasoningEffort != nil, !model.features.contains(.reasoning) {
+                    add("runtime.fallbackModel", model.id.uuidString, "AllModels", .unsupported,
+                        "The selected fallback does not declare the requested reasoning support.")
+                }
+            }
         }
 
         func capability(_ reference: HanlinCapabilityReference, field: String, actionID: String? = nil,

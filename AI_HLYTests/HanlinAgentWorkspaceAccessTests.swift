@@ -11,6 +11,7 @@ private final class ArtifactAuthorityFixture {
     var active = true
     var revokeWhenPublishedUnder: URL?
     var publishedLeaf: String?
+    var onPublication: (@MainActor () throws -> Void)?
     var context: HanlinHostCallContext
     init(_ context: HanlinHostCallContext) { self.context = context }
     func resolve() throws -> HanlinHostCallContext {
@@ -18,7 +19,14 @@ private final class ArtifactAuthorityFixture {
         if let root = revokeWhenPublishedUnder, let leaf = publishedLeaf,
            let enumerator = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil) {
             for case let url as URL in enumerator where url.lastPathComponent == leaf {
-                if FileManager.default.fileExists(atPath: url.path) { throw HanlinHostError.staleContext }
+                if FileManager.default.fileExists(atPath: url.path) {
+                    if let action = onPublication {
+                        onPublication = nil; revokeWhenPublishedUnder = nil
+                        try action()
+                        return context
+                    }
+                    throw HanlinHostError.staleContext
+                }
             }
         }
         return context
@@ -141,6 +149,23 @@ struct HanlinAgentWorkspaceAccessTests {
             toolCallID: call.providerCallID, modelContext: nil, isFreeCode: true)
         let runtimeContext = try #require(originalContext)
         let issued = try #require(runtimeContext.agentWorkspaceAccess)
+        var restore = HanlinAgentWorkspaceCommand(operation: .restore)
+        restore.reference = try #require(artifacts.first).referenceID
+        restore.expectedLatestVersion = 1; restore.fileName = "restored.txt"
+        let restoreJSON = String(decoding: try JSONEncoder().encode(restore), as: UTF8.self)
+        let restored = await tool.execute(argumentsJSON: restoreJSON, context: execution)
+        #expect(restored.outcome == .succeeded && !restored.isStoreEligible)
+        let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
+        let restoredResponse = try decoder.decode(HanlinAgentWorkspaceResponse.self, from: Data(restored.modelText.utf8))
+        let restoredReceipt = try decoder.decode(HanlinAgentArtifactFileReceipt.self,
+            from: restoredResponse.result.canonicalJSONData(limits: .unbounded))
+        let restoredURL = try await HanlinFileService.physicalURL(for: restoredReceipt.file.virtualPath,
+            area: .documents, scope: .agent, context: host)
+        defer { try? FileManager.default.removeItem(at: restoredURL.deletingLastPathComponent()) }
+        #expect(restoredReceipt.artifact?.id == artifacts.first?.id && restoredReceipt.artifact?.version == 2)
+        #expect(restoredReceipt.artifact?.provenance.call == call && restoredResponse.effectState == .confirmedCommitted)
+        #expect(try Data(contentsOf: restoredURL) == Data("שמור את הבתים המקוריים".utf8))
+        #expect(try store.artifacts().count == 2)
         let wire = try await issued.invokeWorkspace(payloadJSON: #"{"operation":"list","includeRemoved":true}"#)
         let receipt = try JSONDecoder().decode(HanlinAgentWorkspaceResponse.self, from: Data(wire.utf8))
         #expect(receipt.effectState == .confirmedNoEffect && receipt.authorityCurrent)
@@ -153,6 +178,113 @@ struct HanlinAgentWorkspaceAccessTests {
         let currentOwner = try #require(capabilities.originalHostCallContext()?.agentWorkspace)
         #expect(host.agentWorkspace?.isSameWorkspace(as: currentOwner) == true)
     }
+    @Test(arguments: [false, true])
+    func restoreRetainedVersionPreservesBytesHistoryAndOriginalStore(nativeFile: Bool) async throws {
+        let (_, context, store) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let access = try HanlinAgentWorkspaceAccess(context: context, store: store) { context }
+        let bytes = Data(repeating: 0xa5, count: 131_073)
+        var source = try await access.create(bytes, title: "Original", mimeType: "application/octet-stream")
+        var nativeSource: URL?
+        defer { if let nativeSource { try? FileManager.default.removeItem(at: nativeSource.deletingLastPathComponent()) } }
+        if nativeFile {
+            let exported = try await access.export(reference: source.referenceID, fileName: "original.bin")
+            source = try #require(exported.artifact)
+            nativeSource = try await HanlinFileService.physicalURL(for: exported.file.virtualPath,
+                area: .documents, scope: .agent, context: context)
+        }
+        let second = try await access.create(Data("later version".utf8), title: "Later", mimeType: "text/plain",
+            artifactID: source.id, expectedLatestVersion: 1)
+        let receipt = try await access.restore(reference: source.referenceID, expectedLatestVersion: 2, fileName: "restored.bin")
+        let published = try await HanlinFileService.physicalURL(for: receipt.file.virtualPath,
+            area: .documents, scope: .agent, context: context)
+        defer { try? FileManager.default.removeItem(at: published.deletingLastPathComponent()) }
+        let restored = try #require(receipt.artifact)
+        #expect(receipt.registrationError == nil && restored.id == source.id && restored.version == 3)
+        #expect(restored.sha256 == source.sha256 && restored.byteCount == source.byteCount)
+        #expect(restored.title == source.title && restored.mimeType == source.mimeType && restored.retention == source.retention)
+        #expect(restored.source.kind == .hostFile && restored.dependencies == [source.versionReference])
+        #expect(try Data(contentsOf: published) == bytes)
+        #expect(try access.artifact(reference: source.referenceID) == source)
+        #expect(try access.artifact(reference: second.referenceID) == second)
+        if let nativeSource { #expect(try Data(contentsOf: nativeSource) == bytes) }
+        else { #expect(try await access.read(reference: source.referenceID, limit: Int.max).data == bytes) }
+        let reopenedStore = ToolResultStore(workspace: try #require(context.agentWorkspace))
+        let reopened = try HanlinAgentWorkspaceAccess(context: context, store: reopenedStore) { context }
+        #expect(try reopened.artifact(reference: restored.referenceID) == restored)
+        #expect(try await reopened.read(reference: restored.referenceID, limit: Int.max).data == bytes)
+    }
+
+    @Test func restoreRejectsStaleReviewRemovedSourceAndForeignHandleBeforePublication() async throws {
+        let (_, context, store) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let access = try HanlinAgentWorkspaceAccess(context: context, store: store) { context }
+        let original = try await access.create(Data("retained".utf8), title: "Original", mimeType: "text/plain")
+        _ = try await access.create(Data("newer".utf8), title: "Newer", mimeType: "text/plain",
+            artifactID: original.id, expectedLatestVersion: 1)
+        let directory = try await HanlinFileService.physicalURL(for: "AgentArtifacts", area: .documents, scope: .agent, context: context)
+        let before = (try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? []
+        do {
+            _ = try await access.restore(reference: original.referenceID, expectedLatestVersion: 1, fileName: "stale.txt")
+            Issue.record("A stale review published a restore")
+        } catch HanlinHostError.storeConflict { }
+        var missingReview = HanlinAgentWorkspaceCommand(operation: .restore)
+        missingReview.reference = original.referenceID; missingReview.fileName = "missing.txt"
+        do {
+            _ = try await access.invokeWorkspace(payloadJSON: String(decoding: try JSONEncoder().encode(missingReview), as: UTF8.self))
+            Issue.record("Restore accepted an absent reviewed version")
+        } catch HanlinHostError.invalidArguments { }
+        let (_, otherContext, otherStore) = try fixture()
+        defer { try? FileManager.default.removeItem(at: otherStore.directory) }
+        let otherAccess = try HanlinAgentWorkspaceAccess(context: otherContext, store: otherStore) { otherContext }
+        do {
+            _ = try await otherAccess.restore(reference: original.referenceID, expectedLatestVersion: 2, fileName: "foreign.txt")
+            Issue.record("A different workspace restored the original artifact")
+        } catch HanlinHostError.invalidRecord { }
+        try access.forget(reference: original.referenceID, expectedMetadataRevision: original.metadataRevision)
+        do {
+            _ = try await access.restore(reference: original.referenceID, expectedLatestVersion: 2, fileName: "removed.txt")
+            Issue.record("Removed bytes were restored")
+        } catch HanlinHostError.invalidRecord { }
+        let after = (try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? []
+        #expect(after.sorted() == before.sorted())
+        #expect(try access.artifacts(includeRemoved: true).count == 2)
+    }
+
+    @Test(arguments: [false, true])
+    func committedRestorePreservesReceiptAfterIndexConflictOrRevocation(revoke: Bool) async throws {
+        let (_, context, store) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let authority = ArtifactAuthorityFixture(context)
+        let access = try HanlinAgentWorkspaceAccess(context: context, store: store) { try authority.resolve() }
+        let bytes = Data("retained bytes for restore".utf8)
+        let original = try await access.create(bytes, title: "Original", mimeType: "text/plain")
+        authority.revokeWhenPublishedUnder = try await HanlinFileService.physicalURL(for: "AgentArtifacts",
+            area: .documents, scope: .agent, context: context)
+        authority.publishedLeaf = "restored.txt"
+        if !revoke {
+            authority.onPublication = {
+                _ = try store.storeArtifact(Data("concurrent version".utf8), title: "Concurrent", mimeType: "text/plain",
+                    artifactID: original.id, expectedLatestVersion: 1)
+            }
+        }
+        var command = HanlinAgentWorkspaceCommand(operation: .restore)
+        command.reference = original.referenceID; command.expectedLatestVersion = 1; command.fileName = "restored.txt"
+        let json = try await access.invokeWorkspace(payloadJSON: String(decoding: try JSONEncoder().encode(command), as: UTF8.self))
+        let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
+        let response = try decoder.decode(HanlinAgentWorkspaceResponse.self, from: Data(json.utf8))
+        let receipt = try decoder.decode(HanlinAgentArtifactFileReceipt.self,
+            from: response.result.canonicalJSONData(limits: .unbounded))
+        let published = try await HanlinFileService.physicalURL(for: receipt.file.virtualPath,
+            area: .documents, scope: .agent, context: context)
+        defer { try? FileManager.default.removeItem(at: published.deletingLastPathComponent()) }
+        #expect(response.effectState == .confirmedCommitted && response.authorityCurrent == !revoke)
+        #expect(receipt.artifact == nil && receipt.registrationError != nil && receipt.file.sha256 == original.sha256)
+        #expect(try Data(contentsOf: published) == bytes)
+        #expect(try store.artifacts().count == (revoke ? 1 : 2))
+        #expect(try store.artifact(reference: original.referenceID) == original)
+    }
+
     @Test func nativeImportUsesCurrentSourceAndPreservesPublishedFileOnVersionConflict() async throws {
         let (_, context, store) = try fixture()
         defer { try? FileManager.default.removeItem(at: store.directory) }

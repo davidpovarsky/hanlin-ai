@@ -178,6 +178,7 @@ struct SkillCenterView: View {
     @State private var showImporter: Bool = false
     @State private var showCreator: Bool = false
     @State private var importInitialTab: Int = 0
+    @State private var persistenceError: SkillStore.PersistenceFailure?
 
     var body: some View {
         List {
@@ -264,10 +265,30 @@ struct SkillCenterView: View {
         }
         .onAppear {
             reloadData()
+            persistenceError = SkillStore.shared.persistenceFailure
         }
         .refreshable {
+            reloadSavedSettings()
+        }
+        .alert(SkillL10n.string("Error"), isPresented: Binding(
+            get: { persistenceError != nil },
+            set: { if !$0 { persistenceError = nil } }
+        )) {
+            Button(SkillL10n.string("Reload saved settings")) { reloadSavedSettings() }
+            Button(SkillL10n.string("Close"), role: .cancel) { persistenceError = nil }
+        } message: {
+            Text(SkillL10n.string(persistenceError?.messageKey ?? "Error"))
+        }
+    }
+
+    private func reloadSavedSettings() {
+        do {
+            try SkillStore.shared.retryStateRecovery()
+            persistenceError = nil
             reloadData()
             compatibilityRefreshID = UUID()
+        } catch {
+            persistenceError = SkillStore.shared.persistenceFailure
         }
     }
 
@@ -292,7 +313,11 @@ struct SkillCenterView: View {
             iconName: HanlinComposerCapabilities.skillSymbol(skillID.rawValue),
             refreshID: compatibilityRefreshID
         ) { newValue in
-            SkillStore.shared.setSkillEnabled(id: skillID, enabled: newValue)
+            do {
+                try SkillStore.shared.setSkillEnabledPersisting(id: skillID, enabled: newValue)
+            } catch {
+                persistenceError = SkillStore.shared.persistenceFailure
+            }
             reloadData()
         }
     }
@@ -536,6 +561,10 @@ private struct SkillCenterSkillRow: View {
     private func refreshCompatibility(recheck action: SkillCenterCompatibilityPresentation.Action? = nil) async {
         let identity = loadID
         let selectedSkillID = skillID
+        guard !HanlinSkillCatalog.shared.isInlineSystemInstruction(selectedSkillID) else {
+            compatibility.invalidate()
+            return
+        }
         await compatibility.refresh(
             isEnabled: isEnabled,
             discover: {

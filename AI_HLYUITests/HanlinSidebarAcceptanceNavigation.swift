@@ -63,7 +63,12 @@ struct HanlinSidebarAcceptanceNavigation {
         revealSidebar(file: file, line: line)
         tap(app.buttons["hanlin-settings-tab"].firstMatch, file: file, line: line)
         let settings = app.descendants(matching: .any)["hanlin-settings-list"].firstMatch
-        waitUntilReachable(settings, timeout: 10, file: file, line: line)
+        // The collection is a layout container. Its center can be covered by
+        // one of its own rows. Require the actual row and dismissal controls.
+        XCTAssertTrue(settings.waitForExistence(timeout: 10), file: file, line: line)
+        waitUntilReachable(settings.buttons.firstMatch, timeout: 10, file: file, line: line)
+        waitUntilReachable(app.buttons["hanlin-profile-done"].firstMatch,
+                           timeout: 10, file: file, line: line)
         return settings
     }
 

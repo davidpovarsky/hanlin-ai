@@ -174,6 +174,9 @@ private struct ApplePlaygroundRunsView: View {
     var body: some View {
         NavigationStack {
             List {
+                NavigationLink {
+                    ApplePlaygroundSavedRunsView(scope: session.scope)
+                } label: { Label(text("playground.savedRuns"), systemImage: "clock.arrow.circlepath") }
                 if session.runs.isEmpty {
                     ContentUnavailableView(text("playground.noRuns"), systemImage: "play.circle")
                 }

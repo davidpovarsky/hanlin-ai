@@ -32,6 +32,41 @@ import Testing
         #expect(try HanlinAgentCreatorPrivacy.credentialFindings(in: profile).contains { $0.field == "workflows" && $0.blocksSave })
     }
 
+    @Test func profileFileExportRejectsEmbeddedCredentialsWithoutChangingOriginal() throws {
+        var profile = HanlinAgentProfile(name: "Manual profile", model: .init(provider: "fixture", modelID: "base"))
+        profile.home.content = .object(["nested": .object(["accessToken": .string("private-export-fixture")])])
+        let original = profile
+        #expect(throws: HanlinAgentProfileError.self) {
+            _ = try HanlinAgentProfileDocument(profile: profile)
+        }
+        #expect(profile == original)
+        profile.home.content = .null
+        profile.instructions = "Use Authorization: Bearer private-export-fixture"
+        #expect(throws: HanlinAgentProfileError.self) {
+            _ = try HanlinAgentProfileDocument(profile: profile)
+        }
+        let child = profile.duplicated()
+        profile.instructions = "Delegate to the configured child."
+        profile.teams = [.init(title: "Embedded child", goal: "Review", members: [
+            .init(title: "Child", task: .literal(.string("Review")), dynamicProfile: child)
+        ])]
+        #expect(throws: HanlinAgentProfileError.self) {
+            _ = try HanlinAgentProfileDocument(profile: profile)
+        }
+    }
+
+    @Test func profileFileExportPreservesSafeVersionedConfiguration() throws {
+        var profile = HanlinAgentProfile(name: "Shareable", model: .init(provider: "fixture", modelID: "base"))
+        profile.revision = 4
+        profile.instructions = "Use the installed tools."
+        profile.tools = [.init(attachment: .init(reference: .init(kind: .tool, sourceID: "fixture",
+            capabilityID: "read"), title: "Read", configuration: .object(["enabled": .bool(true)])), exposure: .direct)]
+        profile.presentationProfileID = "hanlin.research"
+        profile.presentationProfileVersion = 1
+        let document = try HanlinAgentProfileDocument(profile: profile)
+        #expect(try HanlinAgentProfile.imported(from: document.data) == profile)
+    }
+
     @Test func currentCapabilityDefaultsAreProjectedWithoutSecretValuesOrChangedReferences() throws {
         let descriptor = HanlinComposerCapabilityDescriptor(reference: .init(kind: .miniApp, sourceID: "installed",
             capabilityID: "assistant", revision: "9"), title: "Installed", configuration: .init(panels: [

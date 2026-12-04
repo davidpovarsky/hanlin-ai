@@ -35,16 +35,9 @@ final class HanlinSimulatorAcceptanceUITests: XCTestCase {
     }
 
     private func openAcceptanceChat() -> XCUIElement {
-        let input = app.descendants(matching: .any)["hanlin-chat-input"].firstMatch
-        if !input.waitForExistence(timeout: 5) {
-            let chat = app.descendants(matching: .any).matching(
-                NSPredicate(format: "label CONTAINS %@ OR identifier CONTAINS %@", "Agent Acceptance Chat", "Agent Acceptance Chat")
-            ).firstMatch
-            XCTAssertTrue(chat.waitForExistence(timeout: 20), "The seeded acceptance conversation must be reachable in the actual app")
-            chat.tap()
-        }
-        XCTAssertTrue(input.waitForExistence(timeout: 20))
-        return input
+        // Home also mounts the persistent editor. Enter the actual seeded
+        // conversation before exercising rotation or the large-text palette.
+        HanlinSidebarAcceptanceNavigation(app: app).openSeededConversation()
     }
 
     private func assertInsideWindow(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
@@ -75,6 +68,10 @@ final class HanlinSimulatorAcceptanceUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 10), .completed, "A landscape viewport is required")
         XCTAssertEqual(input.value as? String, draft)
         assertInsideWindow(input)
+        let capture = XCTAttachment(screenshot: app.screenshot())
+        capture.name = "Landscape chat with preserved draft"
+        capture.lifetime = .keepAlways
+        add(capture)
         XCUIDevice.shared.orientation = .portrait
         let portrait = expectation(for: NSPredicate { _, _ in window.frame.height > window.frame.width }, evaluatedWith: nil)
         XCTAssertEqual(XCTWaiter.wait(for: [portrait], timeout: 10), .completed, "The viewport must return to portrait")

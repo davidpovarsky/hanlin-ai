@@ -262,6 +262,7 @@ struct HanlinComposerGeneralActionsView: View {
                     .font(HanlinTypography.subheadline.weight(.medium))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(11)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous))
@@ -1289,6 +1290,40 @@ struct HanlinComposerToolsRootView: View {
         }
     }
 
+    /// Keep the visible value owned by the durable store. A failed write is
+    /// reported to the existing Composer surface, never published optimistically.
+    static func skillEnabledBinding(
+        id: HanlinSkillID, store: SkillStore,
+        reportFailure: @escaping (SkillStore.PersistenceFailure?) -> Void
+    ) -> Binding<Bool> {
+        Binding(
+            get: { store.isSkillEnabled(id: id) },
+            set: { enabled in
+                do {
+                    try store.setSkillEnabledPersisting(id: id, enabled: enabled)
+                    reportFailure(nil)
+                } catch {
+                    reportFailure(store.persistenceFailure
+                        ?? .init(kind: .write, detail: error.localizedDescription))
+                }
+            }
+        )
+    }
+
+    /// Recovery reads the original saved state; it does not repeat a toggle.
+    static func reloadSkillState(
+        store: SkillStore,
+        reportFailure: (SkillStore.PersistenceFailure?) -> Void
+    ) {
+        do {
+            try store.retryStateRecovery()
+            reportFailure(nil)
+        } catch {
+            reportFailure(store.persistenceFailure
+                ?? .init(kind: .unavailableState, detail: error.localizedDescription))
+        }
+    }
+
     @Bindable var coordinator: HanlinComposerPopupCoordinator
     let chatID: UUID
     let temporaryRecord: Bool
@@ -1311,6 +1346,7 @@ struct HanlinComposerToolsRootView: View {
     @State private var selectionError: String?
     @State private var intentFeedback = HanlinMCPIntentFeedback()
     @State private var skillSearchText: String = ""
+    @State private var skillPersistenceError: SkillStore.PersistenceFailure?
 
     private typealias LiveContext = HanlinComposerRefreshContext
 
@@ -1655,10 +1691,9 @@ struct HanlinComposerToolsRootView: View {
         if !skills.isEmpty {
             Text(title).font(.subheadline.weight(.semibold))
             ForEach(skills) { skill in
-                Toggle(isOn: Binding(
-                    get: { SkillStore.shared.isSkillEnabled(id: skill.id) },
-                    set: { SkillStore.shared.setSkillEnabled(id: skill.id, enabled: $0) }
-                )) {
+                Toggle(isOn: Self.skillEnabledBinding(id: skill.id, store: .shared) {
+                    skillPersistenceError = $0
+                }) {
                     Label {
                         Text(skill.composerDisplayTitle)
                             .font(HanlinTypography.subheadline)
@@ -1670,8 +1705,30 @@ struct HanlinComposerToolsRootView: View {
                 }
                 .tint(accentColor)
                 .frame(minHeight: 44)
+                .disabled(!SkillStore.shared.isStateAvailable)
                 .accessibilityIdentifier("hanlin-skill-toggle-\(skill.id.rawValue)")
             }
+        }
+    }
+
+    @ViewBuilder
+    private var skillPersistenceFeedback: some View {
+        if let failure = SkillStore.shared.persistenceFailure ?? skillPersistenceError {
+            VStack(alignment: .leading, spacing: 8) {
+                Label(SkillL10n.string(failure.messageKey), systemImage: "exclamationmark.triangle")
+                    .font(HanlinTypography.caption)
+                    .foregroundStyle(.red)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("hanlin-composer-skill-persistence-error")
+                Button(SkillL10n.string("Reload saved settings")) {
+                    Self.reloadSkillState(store: .shared) { skillPersistenceError = $0 }
+                }
+                .buttonStyle(.bordered)
+                .tint(accentColor)
+                .frame(minHeight: HanlinControlMetrics.minimumHitTarget)
+                .accessibilityIdentifier("hanlin-composer-skill-reload")
+            }
+            .accessibilityElement(children: .contain)
         }
     }
 
@@ -1692,6 +1749,7 @@ struct HanlinComposerToolsRootView: View {
 
             HanlinComposerPageScroll(intrinsic: embeddedInMorph, showsIndicators: true) {
                 VStack(alignment: .leading, spacing: 6) {
+                    skillPersistenceFeedback
                     let disabled = disabledSkillIDs
                     let matches = filteredSkills
                     skillToggles(matches.filter { !disabled.contains($0.id.rawValue) },
@@ -1711,6 +1769,7 @@ struct HanlinComposerToolsRootView: View {
                                 capabilities: attachable,
                                 attachments: capabilityDraft.capabilityAttachments,
                                 onSelect: { onAttachCapability?($0, $1) })
+                                .disabled(!SkillStore.shared.isStateAvailable)
                         }
                     }
 
@@ -1744,6 +1803,12 @@ struct HanlinComposerToolsRootView: View {
                 .accessibilityIdentifier("hanlin-tools-skills-page")
         }
         .toolbar(.hidden, for: .navigationBar)
+        .onAppear {
+            skillPersistenceError = SkillStore.shared.persistenceFailure
+        }
+        .onChange(of: SkillStore.shared.persistenceFailure) { _, failure in
+            skillPersistenceError = failure
+        }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-tools-skills-page")
     }

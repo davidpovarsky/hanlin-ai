@@ -10,14 +10,15 @@ import Testing
 
 @Suite("Automatic diagnostic journal")
 struct AgentDiagnosticsJournalTests {
-    @Test func deferredTerminalCheckpointPreservesOrderAndCanBeDrained() async throws {
+    @Test(arguments: ["completed", "failed"])
+    func deferredTerminalCheckpointPreservesOrderAndCanBeDrained(status: String) async throws {
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let base = directory.appending(path: "agent-session-deferred")
         let journal = AgentDiagnosticsJournal(baseURL: base, runID: UUID(), groupID: UUID(), full: false)
         journal.stage("before", text: "first", fields: [:])
-        journal.enqueueCheckpoint(status: "completed")
+        journal.enqueueCheckpoint(status: status)
         journal.stage("after", text: "last", fields: [:])
         await journal.drain()
         let events = try String(contentsOf: URL(filePath: base.path + "-stage-events.jsonl"), encoding: .utf8)
@@ -27,7 +28,7 @@ struct AgentDiagnosticsJournalTests {
         }
         #expect(stages.suffix(3).elementsEqual(["before", "checkpoint", "after"]))
         let manifest = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(filePath: base.path + "-manifest.json"))) as? [String: Any]
-        #expect(manifest?["status"] as? String == "completed")
+        #expect(manifest?["status"] as? String == status)
     }
 
     @Test func legacyTraceKeepsTokenCountsButRedactsNestedAndCamelCaseCredentials() throws {

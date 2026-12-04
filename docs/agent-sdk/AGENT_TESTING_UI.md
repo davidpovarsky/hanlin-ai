@@ -65,8 +65,11 @@ The UI creates no production Session, Host, store or substitute namespace.
 
 Evidence kind, source, environment and references remain genuine caller-supplied
 declarations. Merely opening the workspace cannot generate an acceptance claim.
-The current app adapter accepts fixtureInputs == .null; unsupported/unimported
-fixture input remains an original blocked row. This UI does not relax that rule.
+The app adapter accepts null or the documented version 1 inline-attachment
+envelope (see APP_AGENT_TESTING.md). The existing fixture JSON editor and suite
+import/export retain those exact bytes. Unknown fields, raw paths, URLs and
+foreign handles remain blocked by the original preparation; editing a suite
+never grants access or enables a tool.
 The exact app menu/editor hook and native graph are separate owner changes.
 
 Place HanlinAgentTestingView(workspace: workspace) in the caller's original

@@ -94,6 +94,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         print("HANLIN_LIVE_CALC_STORE=" + store)
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_COMPOSER_EDIT_DIAGNOSTICS"] = "1"
+        app.launchEnvironment["HANLIN_COMPACT_KEYBOARD_WITNESS"] = "1"
         let local = ProcessInfo.processInfo.environment["HANLIN_LIVE_LOCAL_CASE"] == "1"
         app.launchEnvironment[local ? "HANLIN_LIVE_LOCAL_ACCEPTANCE" : "HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "1"
         app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = store
@@ -1868,74 +1870,61 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testUI07StopAndRetryRecoveryWithoutDuplicateBubbles() throws {
-        let app = launchAcceptanceApp()
-        openChat(in: app)
-
-        sendPrompt("PROMPT_UI07_FAIL_ONCE", in: app)
-
-        let errorBubble = app.descendants(matching: .any)["hanlin-error-bubble"].firstMatch
-        XCTAssertTrue(errorBubble.waitForExistence(timeout: 20), "Error bubble did not appear on simulated HTTP 500 failure")
-
-        let retryButton = app.buttons["hanlin-error-retry-button"].firstMatch
-        XCTAssertTrue(retryButton.waitForExistence(timeout: 10), "Retry button inside error bubble did not appear")
-        tapElement(retryButton)
-
-        let assistantBubbles = app.otherElements.matching(identifier: "hanlin-assistant-bubble")
-        // Count canonical assistant rows containing the actual native paragraph.
-        // UITextView exposes both an outer and an inner accessibility text node;
-        // neither node duplication nor the sidebar preview is a second message.
-        let recoveredAnswers = assistantBubbles.containing(
-            .textView, identifier: "UI07_RETRY_RECOVERY_COMPLETE"
-        )
-        XCTAssertTrue(recoveredAnswers.firstMatch.waitForExistence(timeout: 30), "Retry did not recover with UI07_RETRY_RECOVERY_COMPLETE")
-
-        XCTAssertFalse(errorBubble.exists, "Stale error bubble must be removed on retry")
-        XCTAssertEqual(assistantBubbles.count, 1, "Assistant bubble must exist exactly once after retry")
-        XCTAssertEqual(recoveredAnswers.count, 1, "Retry must produce exactly 1 assistant bubble without duplicates")
-        let userPrompts = app.descendants(matching: .any).matching(
-            NSPredicate(format: "label CONTAINS 'PROMPT_UI07_FAIL_ONCE'")
-        )
-        XCTAssertEqual(userPrompts.count, 1, "Retry must not duplicate the user prompt bubble")
-
-        attachScreenshot("UI-07_StopAndRetryRecoveryWithoutDuplicateBubbles", in: app)
+        verifyRetryRecovery(hebrew: false)
     }
 
-    /// Same original fail-once provider and recovery path in the real Hebrew app.
     func testHebrewUI07StopAndRetryRecoveryWithoutDuplicateBubbles() throws {
+        verifyRetryRecovery(hebrew: true)
+    }
+
+    private func verifyRetryRecovery(hebrew: Bool) {
         continueAfterFailure = false
-        let app = launchAcceptanceApp(language: "he", locale: "he_IL")
+        let app = launchAcceptanceApp(language: hebrew ? "he" : "en",
+                                      locale: hebrew ? "he_IL" : "en_US", isolatedStore: true, retryWitness: true)
         defer { app.terminate() }
         openChat(in: app)
+        let prefix = hebrew ? "UI-07_Hebrew" : "UI-07_"
+        let counter = app.staticTexts["hanlin-retry-request-count"].firstMatch
+        func requireRequests(_ count: Int) {
+            let expected = "retry-requests=\(count)"
+            let observed = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "label == %@", expected), object: counter)
+            XCTAssertEqual(XCTWaiter.wait(for: [observed], timeout: 5), .completed,
+                           "Expected the fail-once provider to receive exactly \(count) matching requests")
+            XCTAssertEqual(counter.label, expected)
+        }
 
         sendPrompt("PROMPT_UI07_FAIL_ONCE", in: app)
-
-        let errorBubble = app.descendants(matching: .any)["hanlin-error-bubble"].firstMatch
-        XCTAssertTrue(errorBubble.waitForExistence(timeout: 20), "Error bubble did not appear on original fail-once HTTP 400 fixture")
-
-        let retryButton = app.buttons["hanlin-error-retry-button"].firstMatch
-        XCTAssertTrue(retryButton.waitForExistence(timeout: 10), "Retry button inside error bubble did not appear")
-        XCTAssertEqual(retryButton.label, "ניסיון חוזר",
-                       "The real recovery action must use the Hebrew resource, not English fallback")
-        tapElement(retryButton)
+        let errorBubble = app.otherElements["hanlin-error-bubble"].firstMatch
+        XCTAssertTrue(errorBubble.waitForExistence(timeout: 20),
+                      "The original HTTP 400 must promptly expose a recoverable error")
+        XCTAssertTrue(errorBubble.staticTexts.matching(
+            NSPredicate(format: "label CONTAINS 'Simulated transient upstream failure'")
+        ).firstMatch.exists)
+        let retry = errorBubble.buttons["hanlin-error-retry-button"].firstMatch
+        XCTAssertTrue(retry.waitForExistence(timeout: 10))
+        XCTAssertEqual(retry.label, hebrew ? "ניסיון חוזר" : "Request Again")
+        XCTAssertTrue(retry.isHittable)
+        requireRequests(1)
+        attachScreenshot(prefix + "BeforeManualRetry", in: app)
+        retry.tap()
 
         let assistantBubbles = app.otherElements.matching(identifier: "hanlin-assistant-bubble")
-        // Count canonical assistant rows containing the actual native paragraph.
-        // UITextView exposes both an outer and an inner accessibility text node;
-        // neither node duplication nor the sidebar preview is a second message.
+        // Count native message rows, since a paragraph can expose multiple text nodes.
         let recoveredAnswers = assistantBubbles.containing(
             .textView, identifier: "UI07_RETRY_RECOVERY_COMPLETE"
         )
-        XCTAssertTrue(recoveredAnswers.firstMatch.waitForExistence(timeout: 30), "Retry did not recover with UI07_RETRY_RECOVERY_COMPLETE")
-
+        XCTAssertTrue(recoveredAnswers.firstMatch.waitForExistence(timeout: 30),
+                      "The actual Retry tap must recover the original turn")
+        XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 10))
+        requireRequests(2)
         XCTAssertFalse(errorBubble.exists, "Stale error bubble must be removed on retry")
-        XCTAssertEqual(assistantBubbles.count, 1, "Assistant bubble must exist exactly once after retry")
-        XCTAssertEqual(recoveredAnswers.count, 1, "Retry must produce exactly 1 assistant bubble without duplicates")
-        let userPrompts = app.descendants(matching: .any).matching(
-            NSPredicate(format: "label CONTAINS 'PROMPT_UI07_FAIL_ONCE'")
-        )
-        XCTAssertEqual(userPrompts.count, 1, "Retry must not duplicate the user prompt bubble")
-
-        attachScreenshot("UI-07_HebrewStopAndRetryRecoveryWithoutDuplicateBubbles", in: app)
+        XCTAssertEqual(assistantBubbles.count, 1)
+        XCTAssertEqual(recoveredAnswers.count, 1)
+        let prompts = app.descendants(matching: .any).matching(identifier: "hanlin-user-bubble")
+        XCTAssertEqual(prompts.count, 1, "Retry must not duplicate the original prompt")
+        XCTAssertEqual(prompts.firstMatch.label, "PROMPT_UI07_FAIL_ONCE")
+        attachScreenshot(prefix + "StopAndRetryRecoveryWithoutDuplicateBubbles", in: app)
     }
 
     func testUI08ConversationalMCPLifecycleAndSecondTurnReuse() throws {
@@ -2769,13 +2758,14 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     private func launchAcceptanceApp(language: String = "en", locale: String = "en_US",
-                                     isolatedStore: Bool = false) -> XCUIApplication {
+                                     isolatedStore: Bool = false, retryWitness: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
         app.launchEnvironment["HANLIN_COMPOSER_EDIT_DIAGNOSTICS"] = "1"
         app.launchEnvironment["HANLIN_COMPACT_KEYBOARD_WITNESS"] = "1"
         app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        if retryWitness { app.launchEnvironment["HANLIN_RETRY_REQUEST_WITNESS"] = "1" }
         if isolatedStore {
             // A fresh store cannot expose the previous case's rows before fixture seeding.
             app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
@@ -2830,6 +2820,16 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(input.isHittable, "The original editor must be reachable", file: file, line: line)
         guard input.isHittable else { return }
         input.tap()
+        // A visible caret can precede keyboard ownership. The original tap
+        // must focus this exact editor, including with a hardware keyboard.
+        let focus = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "hasKeyboardFocus == YES"), object: input)
+        guard XCTWaiter.wait(for: [focus], timeout: 10) == .completed else {
+            attachScreenshot("prompt-editor-focus-failure", in: app)
+            XCTFail("The selected chat editor did not retain keyboard focus after one tap",
+                    file: file, line: line)
+            return
+        }
         input.typeText(text)
         XCTAssertEqual(input.value as? String, text,
                        "Native editing must preserve the complete prompt before submission", file: file, line: line)

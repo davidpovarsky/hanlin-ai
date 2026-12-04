@@ -147,7 +147,7 @@ extension AllModels {
             guard profile.id == id else { throw HanlinAgentProfileError.identityMismatch }
             return profile
         }
-        let baseName = (name ?? "").components(separatedBy: "_agent_").first ?? ""
+        let baseName = restoreBaseModelName(from: name ?? "")
         let references = (relatedKnowledge ?? "").split(separator: "\n").map(String.init)
         let migrated = HanlinAgentProfile(id: id, name: displayName ?? name ?? "Agent",
             icon: icon ?? "", summary: briefDescription ?? "", instructions: characterDesign ?? "",

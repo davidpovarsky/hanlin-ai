@@ -98,7 +98,7 @@ final class ApplePlaygroundRun: Identifiable {
     }
 }
 
-struct ApplePlaygroundRunReceipt: Encodable, Sendable {
+struct ApplePlaygroundRunReceipt: Codable, Sendable {
     let requestID: UUID
     let startedAt: Date
     let completedAt: Date?
@@ -110,6 +110,155 @@ struct ApplePlaygroundRunReceipt: Encodable, Sendable {
     let output: String
     let runtimeResult: RuntimeExecutionResult?
     let error: String?
+}
+
+/// Read-only history in the original execution workspaces. A retained receipt
+/// describes an observed result; it never restores a run or grants host access.
+struct ApplePlaygroundSavedRun: Identifiable, Sendable {
+    enum Failure: LocalizedError, Equatable {
+        case missingReceipt, invalidReceipt, sourceUnavailable, sourceChanged
+
+        var errorDescription: String? {
+            switch self {
+            case .missingReceipt: ApplePlaygroundText.value("playground.historyMissingReceipt")
+            case .invalidReceipt: ApplePlaygroundText.value("playground.historyInvalidReceipt")
+            case .sourceUnavailable: ApplePlaygroundText.value("playground.historyMissingSource")
+            case .sourceChanged: ApplePlaygroundText.value("playground.historyChangedSource")
+            }
+        }
+    }
+
+    struct Contents: Sendable {
+        let receipt: ApplePlaygroundRunReceipt
+        let receiptText: String
+        let source: String
+    }
+
+    let workspace: MiniAppsDeveloperWorkspace
+    let directory: String
+    let modifiedAt: Date?
+    private(set) var receipt: ApplePlaygroundRunReceipt?
+    private(set) var failure: String?
+    var id: String { workspace.root.appending(path: directory).path }
+    var workspaceName: String { workspace.root.lastPathComponent }
+
+    func read() throws -> Contents {
+        try Task.checkCancellation()
+        let components = directory.split(separator: "/", omittingEmptySubsequences: false)
+        guard components.count == 2, components[0] == "Runs",
+              let requestID = UUID(uuidString: String(components[1])) else { throw Failure.invalidReceipt }
+        let runURL = try workspace.url(for: directory)
+        let receiptPath = directory + "/receipt.json"
+        guard FileManager.default.fileExists(atPath: try workspace.url(for: receiptPath).path) else {
+            throw Failure.missingReceipt
+        }
+        let retained = try workspace.read(receiptPath)
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        let receipt: ApplePlaygroundRunReceipt
+        do { receipt = try decoder.decode(ApplePlaygroundRunReceipt.self, from: retained.original) }
+        catch { throw Failure.invalidReceipt }
+        guard receipt.requestID == requestID,
+              ApplePlaygroundConsumer(rawValue: receipt.consumer) != nil,
+              receipt.state.terminal, let completedAt = receipt.completedAt,
+              completedAt >= receipt.startedAt,
+              receipt.sourcePath.hasPrefix(directory + "/"),
+              receipt.sourcePath != receiptPath else { throw Failure.invalidReceipt }
+        let sourceURL = try workspace.url(for: receipt.sourcePath)
+        guard sourceURL.path.hasPrefix(runURL.path + "/") else { throw Failure.invalidReceipt }
+        guard FileManager.default.fileExists(atPath: sourceURL.path) else { throw Failure.sourceUnavailable }
+        let source = try workspace.read(receipt.sourcePath)
+        let digest = SHA256.hash(data: source.original).map { String(format: "%02x", $0) }.joined()
+        guard digest == receipt.sourceSHA256 else { throw Failure.sourceChanged }
+        try Task.checkCancellation()
+        return .init(receipt: receipt, receiptText: retained.text, source: source.text)
+    }
+
+    struct WorkspaceReadFailure: LocalizedError, Sendable {
+        let workspaceName: String
+        let message: String
+
+        var errorDescription: String? { "\(workspaceName): \(message)" }
+    }
+
+    struct Listing: Sendable {
+        let runs: [ApplePlaygroundSavedRun]
+        let failures: [WorkspaceReadFailure]
+
+        var diagnostic: String? {
+            failures.isEmpty ? nil : failures.map(\.localizedDescription).joined(separator: "\n")
+        }
+    }
+
+    /// Preserve the strict reader for callers that cannot display partial results.
+    static func list(in root: URL) throws -> [Self] {
+        let listing = try scan(in: root)
+        if let failure = listing.failures.first { throw failure }
+        return listing.runs
+    }
+
+    /// Only genuine absence is empty history; access and filesystem errors stay visible.
+    private static func directoryExists(at url: URL) throws -> Bool {
+        do {
+            let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
+            guard attributes[.type] as? FileAttributeType == .typeDirectory else {
+                throw MiniAppsDeveloperWorkspace.Failure.invalidPath
+            }
+            return true
+        } catch {
+            let value = error as NSError
+            let missing = (value.domain == NSCocoaErrorDomain
+                && [NSFileNoSuchFileError, NSFileReadNoSuchFileError].contains(value.code))
+                || (value.domain == NSPOSIXErrorDomain && value.code == 2)
+            guard missing else { throw error }
+            return false
+        }
+    }
+
+    /// A workspace read failure must not hide verified receipts in other workspaces.
+    /// Each source/receipt still passes the original strict path and identity checks.
+    static func scan(in root: URL) throws -> Listing {
+        try Task.checkCancellation()
+        guard try directoryExists(at: root) else {
+            return .init(runs: [], failures: [])
+        }
+        let outer = try MiniAppsDeveloperWorkspace(root: root)
+        var runs: [Self] = []
+        var failures: [WorkspaceReadFailure] = []
+        let names = try FileManager.default.contentsOfDirectory(atPath: outer.root.path)
+            .filter { $0.hasPrefix("developer-playground-") }
+            .sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+        for name in names {
+            try Task.checkCancellation()
+            do {
+                // Enumerating names grants no access: reject links and validate this
+                // candidate through the original workspace before reading its history.
+                let workspaceURL = try outer.url(for: name)
+                guard try directoryExists(at: workspaceURL) else { continue }
+                let workspace = try MiniAppsDeveloperWorkspace(root: workspaceURL)
+                guard try directoryExists(at: workspace.url(for: "Runs")) else { continue }
+                for run in try workspace.entries(in: "Runs") where run.isDirectory {
+                    try Task.checkCancellation()
+                    let date = try workspace.url(for: run.path)
+                        .resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
+                    var saved = Self(workspace: workspace, directory: run.path, modifiedAt: date)
+                    do { saved.receipt = try saved.read().receipt }
+                    catch is CancellationError { throw CancellationError() }
+                    catch { saved.failure = error.localizedDescription }
+                    runs.append(saved)
+                }
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                try Task.checkCancellation()
+                failures.append(.init(workspaceName: name, message: error.localizedDescription))
+            }
+        }
+        return .init(runs: runs.sorted {
+            ($0.receipt?.completedAt ?? $0.modifiedAt ?? .distantPast) >
+                ($1.receipt?.completedAt ?? $1.modifiedAt ?? .distantPast)
+        }, failures: failures)
+    }
 }
 
 /// UI state for the original editor and existing Host/Runtime brokers. Each

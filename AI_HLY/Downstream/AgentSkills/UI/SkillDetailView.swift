@@ -10,13 +10,15 @@ struct SkillDetailView: View {
 
     @State private var descriptor: HanlinSkillDescriptor?
     @State private var record: StoredSkillRecord?
-    @State private var instructionsText: String = ""
+    @State private var instructionsText: String?
+    @State private var isLoadingInstructions = true
     @State private var instructionLoadID = UUID()
-    @State private var isEnabled: Bool = true
+    @State private var persistenceError: SkillStore.PersistenceFailure?
     @State private var isOverride: Bool = false
     @State private var isCustomOrImported: Bool = false
     @State private var resources: [SkillResourceFile] = []
 
+    @State private var showsModelInstructions = false
     @State private var showEditor: Bool = false
     @State private var showDeleteConfirm: Bool = false
     @State private var resourceToDelete: String? = nil
@@ -38,9 +40,27 @@ struct SkillDetailView: View {
             headerSection
             statusSection
             SkillExecutionPlanSection(skillID: skillID, resources: resources)
-            summarySection
-            instructionsSection
+            if isCustomOrImported || isOverride {
+                summarySection
+                instructionsSection
+            }
             preferredToolsSection
+            if !isCustomOrImported && !isOverride {
+                Section {
+                    // Keep the native localized disclosure label. A group-level
+                    // identifier propagates into both independently readable texts.
+                    DisclosureGroup(isExpanded: $showsModelInstructions) {
+                        if showsModelInstructions {
+                            Text(descriptor?.summary.preferredValue() ?? "")
+                                .font(HanlinTypography.subheadline)
+                                .accessibilityIdentifier("hanlin-skill-detail-description")
+                            instructionBody
+                        }
+                    } label: {
+                        Text(SkillL10n.string("Model instructions"))
+                    }
+                }
+            }
             resourcesSection
             sourceMetadataSection
             actionsSection
@@ -50,13 +70,27 @@ struct SkillDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             loadSkillData()
+            persistenceError = SkillStore.shared.persistenceFailure
+        }
+        .alert(SkillL10n.string("Error"), isPresented: Binding(
+            get: { persistenceError != nil },
+            set: { if !$0 { persistenceError = nil } }
+        )) {
+            Button(SkillL10n.string("Reload saved settings")) { reloadSavedSettings() }
+            Button(SkillL10n.string("Close"), role: .cancel) { persistenceError = nil }
+        } message: {
+            Text(SkillL10n.string(persistenceError?.messageKey ?? "Error"))
         }
         .task(id: instructionLoadID) {
-            guard let descriptor else { return }
+            guard let descriptor else {
+                isLoadingInstructions = false
+                return
+            }
             let loadID = instructionLoadID
-            let text = await HanlinSkillCatalog.shared.loadInstructions(for: descriptor)
+            let text = await HanlinSkillCatalog.shared.inspectInstalledInstructions(for: descriptor)
             guard !Task.isCancelled, instructionLoadID == loadID else { return }
             instructionsText = text
+            isLoadingInstructions = false
         }
         .sheet(isPresented: $showEditor) {
             editorSheet
@@ -141,10 +175,13 @@ struct SkillDetailView: View {
                 Text(SkillL10n.string("Enabled"))
                 Spacer()
                 Toggle(hanlin: "", isOn: Binding(
-                    get: { isEnabled },
+                    get: { SkillStore.shared.isSkillEnabled(id: skillID) },
                     set: { newValue in
-                        isEnabled = newValue
-                        SkillStore.shared.setSkillEnabled(id: skillID, enabled: newValue)
+                        do {
+                            try SkillStore.shared.setSkillEnabledPersisting(id: skillID, enabled: newValue)
+                        } catch {
+                            persistenceError = SkillStore.shared.persistenceFailure
+                        }
                         loadSkillData()
                     }
                 ))
@@ -165,6 +202,15 @@ struct SkillDetailView: View {
 
     private var instructionsSection: some View {
         Section(header: Text(SkillL10n.string("Instructions"))) {
+            instructionBody
+        }
+    }
+
+    @ViewBuilder private var instructionBody: some View {
+        if isLoadingInstructions {
+            ProgressView()
+                .accessibilityIdentifier("hanlin-skill-detail-instructions-loading")
+        } else if let instructionsText {
             if instructionsText.isEmpty {
                 Text("No instructions provided.", bundle: HanlinLocalization.bundle)
                     .font(HanlinTypography.footnote)
@@ -175,6 +221,11 @@ struct SkillDetailView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityIdentifier("hanlin-skill-detail-instructions")
             }
+        } else {
+            Text("Unable to load resource.", bundle: HanlinLocalization.bundle)
+                .font(HanlinTypography.footnote)
+                .foregroundColor(.secondary)
+                .accessibilityIdentifier("hanlin-skill-detail-instructions-unavailable")
         }
     }
 
@@ -186,15 +237,7 @@ struct SkillDetailView: View {
                     .font(HanlinTypography.footnote)
                     .foregroundColor(.secondary)
             } else {
-                ForEach(tools, id: \.self) { tool in
-                    HStack {
-                        Image(systemName: "wrench.and.screwdriver")
-                            .font(HanlinTypography.caption)
-                            .foregroundColor(.secondary)
-                        Text(tool)
-                            .font(HanlinTypography.subheadline.monospaced())
-                    }
-                }
+                SkillPreferredToolRows(names: tools)
             }
         }
     }
@@ -567,7 +610,7 @@ struct SkillDetailView: View {
             editingResource = nil
             loadSkillData()
         } catch {
-            editResourceError = error.localizedDescription
+            editResourceError = SkillL10n.string(SkillStore.shared.persistenceFailure?.messageKey ?? error.localizedDescription)
         }
     }
 
@@ -578,7 +621,7 @@ struct SkillDetailView: View {
             try SkillStore.shared.addOrUpdateTextResource(for: skillID, relativePath: fixturePath, content: fixtureContent)
             loadSkillData()
         } catch {
-            print("Failed to import fixture resource: \(error)")
+            persistenceError = SkillStore.shared.persistenceFailure ?? .init(kind: .write, detail: error.localizedDescription)
         }
     }
 
@@ -593,10 +636,10 @@ struct SkillDetailView: View {
                 try SkillStore.shared.addResourceFile(for: skillID, relativePath: relative, sourceFileURL: fileURL)
                 loadSkillData()
             } catch {
-                print("Failed to import resource file: \(error)")
+                persistenceError = SkillStore.shared.persistenceFailure ?? .init(kind: .write, detail: error.localizedDescription)
             }
         case .failure(let error):
-            print("File import failed: \(error)")
+            persistenceError = .init(kind: .write, detail: error.localizedDescription)
         }
     }
 
@@ -607,7 +650,7 @@ struct SkillDetailView: View {
             showAddResource = false
             loadSkillData()
         } catch {
-            addResourceError = error.localizedDescription
+            addResourceError = SkillL10n.string(SkillStore.shared.persistenceFailure?.messageKey ?? error.localizedDescription)
         }
     }
 
@@ -616,13 +659,12 @@ struct SkillDetailView: View {
             try SkillStore.shared.deleteResource(for: skillID, relativePath: relativePath)
             loadSkillData()
         } catch {
-            print("Failed to delete resource: \(error)")
+            persistenceError = SkillStore.shared.persistenceFailure ?? .init(kind: .write, detail: error.localizedDescription)
         }
     }
 
     private func loadSkillData() {
         let store = SkillStore.shared
-        isEnabled = store.isSkillEnabled(id: skillID)
         isOverride = store.hasOverride(for: skillID)
 
         let allRecords = store.allStoredRecords()
@@ -635,17 +677,36 @@ struct SkillDetailView: View {
         descriptor = catalog.allInstalledSkills().first { $0.id == skillID } ?? record?.descriptor
 
         resources = store.listResources(for: skillID)
-        instructionsText = ""
+        instructionsText = nil
+        isLoadingInstructions = true
         instructionLoadID = UUID()
     }
 
+    private func reloadSavedSettings() {
+        do {
+            try SkillStore.shared.retryStateRecovery()
+            persistenceError = nil
+            loadSkillData()
+        } catch {
+            persistenceError = SkillStore.shared.persistenceFailure
+        }
+    }
+
     private func resetOverride() {
-        SkillStore.shared.resetOverride(skillID: skillID)
-        loadSkillData()
+        do {
+            try SkillStore.shared.resetOverridePersisting(skillID: skillID)
+            loadSkillData()
+        } catch {
+            persistenceError = SkillStore.shared.persistenceFailure
+        }
     }
 
     private func deleteSkill() {
-        SkillStore.shared.deleteCustomSkill(skillID: skillID)
-        dismiss()
+        do {
+            try SkillStore.shared.deleteCustomSkillPersisting(skillID: skillID)
+            dismiss()
+        } catch {
+            persistenceError = SkillStore.shared.persistenceFailure
+        }
     }
 }

@@ -326,6 +326,8 @@ struct ChatViewBottom: View {
     var capabilityDraft: HanlinComposerDraft? = nil
     var composerCapabilities: [HanlinComposerCapabilityDescriptor] = []
 
+    @Environment(\.hanlinHostSurface) private var hostSurface
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.hanlinCapabilityCustomPanelProvider) private var capabilityCustomPanels
@@ -404,7 +406,9 @@ struct ChatViewBottom: View {
     @ScaledMetric(relativeTo: .body) var size_30: CGFloat = 30
     @ScaledMetric(relativeTo: .body) var size_40: CGFloat = 40
     @ScaledMetric(relativeTo: .body) var size_44: CGFloat = 44
-    @ScaledMetric(relativeTo: .body) var size_80: CGFloat = 80
+    // A preview opens at full size. Scaling these non-text tiles with the
+    // body font can leave less than one row for the accessible tool list.
+    private let imagePreviewSide: CGFloat = 80
 
     let buttonHeight: CGFloat = 36
 
@@ -864,7 +868,9 @@ struct ChatViewBottom: View {
             naturalEditorHeight: compactEditorHeight,
             toolbarHeight: measuredMorphToolbarHeight,
             isPanelExpanded: morphExpanded.wrappedValue,
-            isEditorExpanded: inputExpanded
+            isEditorExpanded: inputExpanded,
+            minimumLineHeight: NativeMultilineTextEditor.minimumLineHeight(
+                surface: hostSurface, dynamicTypeSize: dynamicTypeSize)
         )
     }
 
@@ -904,6 +910,7 @@ struct ChatViewBottom: View {
                 availableHeight: availableHeight,
                 accessoryHeight: layout.hostOverhead,
                 inputHeight: layout.inputHeight,
+                inputSpacingScale: layout.inputSpacingScale,
                 title: { page in
                     switch page {
                     case nil: return String(localized: "Action Center", bundle: HanlinLocalization.bundle)
@@ -1231,7 +1238,7 @@ struct ChatViewBottom: View {
                                 Image(uiImage: selectedImages[index])
                                     .resizable()
                                     .scaledToFill()
-                                    .frame(width: size_80, height: size_80)
+                                    .frame(width: imagePreviewSide, height: imagePreviewSide)
                                     .clipShape(RoundedRectangle(cornerRadius: 15))
                                     .onTapGesture {
                                         selectedViewImage = selectedImages[index] // 记录当前选中的图片
@@ -1242,9 +1249,14 @@ struct ChatViewBottom: View {
                                     selectedImages.remove(at: index)
                                 }) {
                                     Image(systemName: "xmark.circle.fill")
+                                        .font(.system(size: min(size_20, HanlinControlMetrics.minimumHitTarget)))
                                         .foregroundColor(Color(.hanlinHLRed))
                                         .background(.background)
                                         .clipShape(Circle())
+                                        .frame(width: HanlinControlMetrics.minimumHitTarget,
+                                               height: HanlinControlMetrics.minimumHitTarget)
+                                        // Keep the thumbnail center available for preview.
+                                        .contentShape(Circle())
                                 }
                                 .accessibilityIdentifier("hanlin-remove-image-attachment")
                                 .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -1279,7 +1291,7 @@ struct ChatViewBottom: View {
                                         .symbolEffect(.bounce, value: showImagePicker)
                                 }
                                 .padding(12)
-                                .frame(width: size_80, height: size_80)
+                                .frame(width: imagePreviewSide, height: imagePreviewSide)
                                 .background(TemporaryRecord ? Color.primary.opacity(0.1) : Color.hanlinHLBlue.opacity(0.1))
                                 .cornerRadius(size_20)
                             }
@@ -1494,7 +1506,7 @@ struct ChatViewBottom: View {
         let editorMinimum = inputExpanded ? layout.editorHeight : HanlinMorphStyle.editorMinimumHeight
         let editorMaximum = inputExpanded ? layout.editorHeight : layout.editorMaximumHeight
         let showsExpansionControl = !message.isEmpty
-        return VStack(spacing: HanlinMorphStyle.inputControlsSpacing) {
+        return VStack(spacing: HanlinMorphStyle.inputControlsSpacing * layout.inputSpacingScale) {
             NativeMultilineTextEditor(
                 text: $message,
                 textHeight: $textEditorHeight,
@@ -1545,7 +1557,7 @@ struct ChatViewBottom: View {
             // The corner button never intercepts the native selection/caret area.
             .padding(.trailing, showsExpansionControl ? HanlinMorphStyle.inputControlHitSize : 0)
             .padding(.horizontal, 11)
-            .padding(.top, HanlinMorphStyle.inputTopInset)
+            .padding(.top, HanlinMorphStyle.inputTopInset * layout.inputSpacingScale)
             .overlay(alignment: .topTrailing) {
                 if showsExpansionControl {
                     composerExpandEditorControl
@@ -1573,7 +1585,7 @@ struct ChatViewBottom: View {
                 debounceWorkItem = work
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: work)
             }
-            composerInputControls
+            composerInputControls(spacingScale: layout.inputSpacingScale)
         }
         .frame(minHeight: HanlinMorphStyle.launcherSize)
         .accessibilityElement(children: .contain)
@@ -1585,7 +1597,7 @@ struct ChatViewBottom: View {
     // compresses first; no width, font or keyboard change creates another row.
     private var composerActionSize: CGFloat { HanlinMorphStyle.sendButtonSize }
 
-    private var composerInputControls: some View {
+    private func composerInputControls(spacingScale: CGFloat) -> some View {
         HStack(spacing: HanlinMorphStyle.inputControlsSpacing) {
             composerModelControl
                 .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
@@ -1601,7 +1613,7 @@ struct ChatViewBottom: View {
         .frame(minWidth: 0, maxWidth: .infinity)
         .frame(height: HanlinMorphStyle.inputControlHitSize)
         .padding(.horizontal, HanlinMorphStyle.inputControlsInset)
-        .padding(.bottom, HanlinMorphStyle.inputControlsInset)
+        .padding(.bottom, HanlinMorphStyle.inputControlsInset * spacingScale)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-composer-quick-bar")
         .accessibilityHidden(isWorkspaceObscured)
