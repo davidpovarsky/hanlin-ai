@@ -9,9 +9,11 @@ import HanlinPlatformContracts
 private final class WorkspaceUIAuthorityFixture {
     let context: HanlinHostCallContext
     var active = true
+    var validate: (@MainActor () throws -> Void)?
     init(_ context: HanlinHostCallContext) { self.context = context }
     func resolve() throws -> HanlinHostCallContext {
         guard active else { throw HanlinHostError.staleContext }
+        try validate?()
         return context
     }
 }
@@ -170,6 +172,283 @@ struct HanlinAgentWorkspaceUITests {
         try center.forget(artifact)
         do { _ = try await center.read(artifact, offset: 0, limit: 1); Issue.record("Removed version was read by UI") }
         catch HanlinHostError.staleContext { }
+    }
+
+    @Test func restoreCreatesNewVersionAndRejectsStaleReviewWithoutLosingReceipt() async throws {
+        let (context, store, _, center) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        try await center.create(Data("original".utf8), title: "Original", mimeType: "text/plain",
+            versionOf: nil, expectedLatestVersion: nil, retention: .durable)
+        let first = try #require(center.lastCreated)
+        try await center.create(Data("newer".utf8), title: "Newer", mimeType: "text/plain",
+            versionOf: first, expectedLatestVersion: 1, retention: .durable)
+        let receipt = try await center.restore(first, expectedLatestVersion: 2)
+        let published = try await HanlinFileService.physicalURL(for: receipt.file.virtualPath,
+            area: .documents, scope: .agent, context: context)
+        defer { try? FileManager.default.removeItem(at: published.deletingLastPathComponent()) }
+        let restored = try #require(receipt.artifact)
+        #expect(center.lastCreated == restored && restored.id == first.id && restored.version == 3)
+        #expect(center.restores.count == 1 && center.restores.first?.originalReference == first.referenceID)
+        #expect(center.restores.first?.receipt == receipt && center.pendingRestores.isEmpty)
+        #expect(try await center.read(restored, offset: 0, limit: Int.max).data == Data("original".utf8))
+        do {
+            _ = try await center.restore(first, expectedLatestVersion: 2)
+            Issue.record("A repeated stale restore created another version")
+        } catch HanlinHostError.storeConflict { }
+        center.refresh()
+        #expect(center.restores.count == 1 && center.artifacts.count == 3 && center.pendingRestores.isEmpty)
+        try center.forget(first)
+        do {
+            _ = try await center.restore(first, expectedLatestVersion: 3)
+            Issue.record("UI restored a removed source")
+        } catch HanlinHostError.staleContext { }
+        #expect(center.restores.first?.receipt == receipt && center.latestVersion(first.id) == 3)
+    }
+
+    @Test func publishedRestoreRemainsInLibraryWarningsAfterAuthorityRetires() async throws {
+        let (context, store, authority, center) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        try await center.create(Data("real restored bytes".utf8), title: "Original", mimeType: "text/plain",
+            versionOf: nil, expectedLatestVersion: nil, retention: .durable)
+        let first = try #require(center.lastCreated)
+        let root = try await HanlinFileService.physicalURL(for: "AgentArtifacts", area: .documents, scope: .agent, context: context)
+        let leaf = HanlinWorkspaceArtifactPresentation.suggestedFileName(first)
+        authority.validate = {
+            if let files = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil) {
+                for case let url as URL in files where url.lastPathComponent == leaf {
+                    if FileManager.default.fileExists(atPath: url.path) { throw HanlinHostError.staleContext }
+                }
+            }
+        }
+        let receipt = try await center.restore(first, expectedLatestVersion: 1)
+        let published = try await HanlinFileService.physicalURL(for: receipt.file.virtualPath,
+            area: .documents, scope: .agent, context: context)
+        defer { try? FileManager.default.removeItem(at: published.deletingLastPathComponent()) }
+        center.refresh()
+        #expect(receipt.artifact == nil && receipt.registrationError != nil)
+        #expect(center.artifacts.isEmpty && center.lastCreated == first && center.pendingRestores.isEmpty)
+        let warnings = HanlinWorkspaceArtifactPresentation.exceptionalReceipts(
+            imports: center.imports, exports: center.exports, restores: center.restores)
+        #expect(warnings == [receipt] && center.restores.first?.receipt == receipt)
+        #expect(try Data(contentsOf: published) == Data("real restored bytes".utf8))
+        #expect(try store.artifacts().count == 1)
+    }
+
+    @Test(arguments: ["import", "export", "restore"])
+    func browserRefreshPreservesPublicationWarningsAcrossRenameAndReissue(operation: String) async throws {
+        let (context, store, authority, initial) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let owner = try #require(context.agentWorkspace)
+        let run = HanlinAgentWorkspaceRun(id: UUID(), conversationID: owner.conversationID,
+            profileID: nil, profileName: nil, rowID: nil, isDelegated: false)
+        var entry = HanlinWorkspaceRunEntry(rootConversationID: owner.conversationID,
+            conversationTitle: "Original conversation", run: run, temporary: true)
+        var current = initial.handle
+        var applicationActive = true, discoveryAvailable = true, openingAvailable = true
+        let browser = HanlinWorkspaceBrowserCenter(validatingApplication: {
+            guard applicationActive else { throw HanlinHostError.staleContext }
+        }, discoveringEntries: {
+            guard discoveryAvailable else { throw HanlinHostError.staleContext }
+            return ([entry], [])
+        }, openingEntry: { _ in
+            guard openingAvailable else { throw HanlinHostError.staleContext }
+            return current
+        })
+        browser.refresh()
+        let center = try #require(browser.shelves.first?.center)
+        try await center.create(Data("retained source".utf8), title: "Original", mimeType: "text/plain",
+            versionOf: nil, expectedLatestVersion: nil, retention: .durable)
+        let original = try #require(center.lastCreated)
+        let source = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString + ".txt")
+        defer { try? FileManager.default.removeItem(at: source) }
+        try Data("imported bytes".utf8).write(to: source)
+        let leaf = operation == "restore" ? HanlinWorkspaceArtifactPresentation.suggestedFileName(original)
+            : operation == "import" ? source.lastPathComponent : "exported.txt"
+        let root = try await HanlinFileService.physicalURL(for: "AgentArtifacts", area: .documents, scope: .agent, context: context)
+        authority.validate = {
+            if let files = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil) {
+                for case let url as URL in files where url.lastPathComponent == leaf {
+                    if FileManager.default.fileExists(atPath: url.path) { throw HanlinHostError.staleContext }
+                }
+            }
+        }
+        let receipt: HanlinAgentArtifactFileReceipt
+        switch operation {
+        case "import":
+            let selected = try await HanlinWorkspaceImportedFile.metadata(source)
+            receipt = try await center.importFile(selected,
+                title: "Imported", mimeType: "text/plain", versionOf: nil,
+                expectedLatestVersion: nil, retention: .durable)
+        case "export": receipt = try await center.export(original, fileName: leaf)
+        default: receipt = try await center.restore(original, expectedLatestVersion: 1)
+        }
+        let published = try await HanlinFileService.physicalURL(for: receipt.file.virtualPath,
+            area: .documents, scope: .agent, context: context)
+        defer { try? FileManager.default.removeItem(at: published.deletingLastPathComponent()) }
+        #expect(receipt.artifact == nil && receipt.registrationError != nil)
+        #expect(browser.publicationWarnings.map(\.receipt) == [receipt])
+        #expect(browser.publicationWarnings.allSatisfy { $0.handle == nil })
+        let originalHandle = current
+        authority.validate = nil; authority.active = false
+        current = try HanlinAgentWorkspaceAccess(context: context, store: store) { context }
+        entry = .init(rootConversationID: entry.rootConversationID, conversationTitle: "Renamed conversation",
+            run: run, temporary: true)
+        browser.refresh()
+        #expect(browser.shelves.first?.center === center && browser.shelves.first?.entry.conversationTitle == "Renamed conversation")
+        #expect(center.handle === current && center.handle !== originalHandle)
+        #expect(browser.publicationWarnings.map(\.receipt) == [receipt])
+        #expect(browser.publicationWarnings.allSatisfy { $0.handle === current })
+        #expect(throws: HanlinHostError.staleContext) { _ = try originalHandle.artifacts() }
+        #expect(try await center.read(original, offset: 0, limit: Int.max).data == Data("retained source".utf8))
+        openingAvailable = false
+        browser.refresh()
+        #expect(browser.shelves.isEmpty && browser.publicationWarnings.map(\.receipt) == [receipt])
+        #expect(browser.publicationWarnings.allSatisfy { $0.handle == nil })
+        discoveryAvailable = false
+        browser.refresh()
+        #expect(browser.publicationWarnings.map(\.receipt) == [receipt] && browser.error != nil)
+        #expect(browser.publicationWarnings.allSatisfy { $0.handle == nil })
+        discoveryAvailable = true; openingAvailable = true
+        current = try HanlinAgentWorkspaceAccess(context: context, store: store) { context }
+        browser.refresh()
+        #expect(browser.shelves.first?.center === center && browser.publicationWarnings.allSatisfy { $0.handle === current })
+        let (_, foreignStore, _, foreignCenter) = try fixture()
+        defer { try? FileManager.default.removeItem(at: foreignStore.directory) }
+        #expect(throws: HanlinHostError.staleContext) { try center.reissue(foreignCenter.handle) }
+        #expect(center.handle === current && browser.publicationWarnings.map(\.receipt) == [receipt])
+        applicationActive = false
+        browser.refresh()
+        #expect(browser.shelves.isEmpty && browser.publicationWarnings.isEmpty)
+        applicationActive = true
+        browser.refresh()
+        #expect(browser.shelves.first?.center !== center && browser.publicationWarnings.isEmpty)
+        let expected = Data((operation == "import" ? "imported bytes" : "retained source").utf8)
+        #expect(try Data(contentsOf: published) == expected)
+        #expect(try store.artifacts().count == 1)
+    }
+
+    @Test func inFlightReadKeepsItsOriginalAuthorityWhenCenterIsReissued() async throws {
+        let (context, store, authority, center) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        try await center.create(Data("original authority".utf8), title: "Original", mimeType: "text/plain",
+            versionOf: nil, expectedLatestVersion: nil, retention: .durable)
+        let original = try #require(center.lastCreated)
+        let replacement = try HanlinAgentWorkspaceAccess(context: context, store: store) { context }
+        authority.validate = {
+            authority.validate = nil
+            try center.reissue(replacement)
+            authority.active = false
+        }
+        do {
+            _ = try await center.read(original, offset: 0, limit: Int.max)
+            Issue.record("Reissuing the center authorized a read started with a retired handle")
+        } catch HanlinHostError.staleContext { }
+        #expect(center.handle === replacement)
+        #expect(try await center.read(original, offset: 0, limit: Int.max).data == Data("original authority".utf8))
+    }
+
+    @Test func publishedRestoreReceiptArrivesAfterActualBrowserReissue() async throws {
+        let (context, store, authority, initial) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let owner = try #require(context.agentWorkspace)
+        let run = HanlinAgentWorkspaceRun(id: UUID(), conversationID: owner.conversationID,
+            profileID: nil, profileName: nil, rowID: nil, isDelegated: false)
+        let entry = HanlinWorkspaceRunEntry(rootConversationID: owner.conversationID,
+            conversationTitle: "Original", run: run, temporary: true)
+        var current = initial.handle
+        let replacement = try HanlinAgentWorkspaceAccess(context: context, store: store) { context }
+        let browser = HanlinWorkspaceBrowserCenter(validatingApplication: {},
+            discoveringEntries: { ([entry], []) }, openingEntry: { _ in current })
+        browser.refresh()
+        let center = try #require(browser.shelves.first?.center)
+        try await center.create(Data("real restored bytes".utf8), title: "Original", mimeType: "text/plain",
+            versionOf: nil, expectedLatestVersion: nil, retention: .durable)
+        let original = try #require(center.lastCreated)
+        let root = try await HanlinFileService.physicalURL(for: "AgentArtifacts", area: .documents, scope: .agent, context: context)
+        let leaf = HanlinWorkspaceArtifactPresentation.suggestedFileName(original)
+        authority.validate = {
+            if let files = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil) {
+                for case let url as URL in files where url.lastPathComponent == leaf {
+                    if FileManager.default.fileExists(atPath: url.path) {
+                        authority.validate = nil; authority.active = false
+                        current = replacement
+                        browser.refresh()
+                        throw HanlinHostError.staleContext
+                    }
+                }
+            }
+        }
+        let receipt = try await center.restore(original, expectedLatestVersion: 1)
+        let published = try await HanlinFileService.physicalURL(for: receipt.file.virtualPath,
+            area: .documents, scope: .agent, context: context)
+        defer { try? FileManager.default.removeItem(at: published.deletingLastPathComponent()) }
+        #expect(receipt.artifact == nil && receipt.registrationError != nil)
+        #expect(browser.shelves.first?.center === center && center.handle === replacement)
+        #expect(browser.publicationWarnings.map(\.receipt) == [receipt])
+        #expect(browser.publicationWarnings.first?.handle === replacement)
+        #expect(try Data(contentsOf: published) == Data("real restored bytes".utf8))
+        #expect(try store.artifacts().count == 1)
+    }
+
+    @Test func recordedRunRouteOpensOnlyTheExactDiscoveredRootAndRun() async throws {
+        let (context, store, authority, initial) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        try await initial.create(Data("original run artifact".utf8), title: "Original", mimeType: "text/plain",
+            versionOf: nil, expectedLatestVersion: nil, retention: .durable)
+        let artifact = try #require(initial.lastCreated)
+        let owner = try #require(context.agentWorkspace)
+        let run = HanlinAgentWorkspaceRun(id: UUID(), conversationID: owner.conversationID,
+            profileID: nil, profileName: nil, rowID: nil, isDelegated: false)
+        let selected = HanlinWorkspaceRunEntry(rootConversationID: owner.conversationID,
+            conversationTitle: "Selected", run: run, temporary: true)
+        let foreignRoot = HanlinWorkspaceRunEntry(rootConversationID: UUID(),
+            conversationTitle: "Foreign root", run: run, temporary: true)
+        let otherRun = HanlinWorkspaceRunEntry(rootConversationID: owner.conversationID,
+            conversationTitle: "Other run", run: .init(id: UUID(), conversationID: owner.conversationID,
+                profileID: nil, profileName: nil, rowID: nil, isDelegated: false), temporary: true)
+        var opened: [HanlinWorkspaceRunEntry] = []
+        let browser = HanlinWorkspaceBrowserCenter(validatingApplication: {},
+            discoveringEntries: { ([foreignRoot, otherRun, selected], []) }, openingEntry: { entry in
+                _ = try authority.resolve()
+                opened.append(entry)
+                return initial.handle
+            }, recordedRun: .init(rootConversationID: selected.rootConversationID, runID: run.id))
+        browser.refresh()
+        #expect(browser.entries == [selected] && opened == [selected] && browser.shelves.count == 1)
+        let center = try #require(browser.shelves.first?.center)
+        #expect(try await center.read(artifact, offset: 0, limit: Int.max).data == Data("original run artifact".utf8))
+        #expect(throws: HanlinHostError.staleContext) { _ = try browser.open(foreignRoot) }
+        #expect(throws: HanlinHostError.staleContext) { _ = try browser.open(otherRun) }
+        #expect(opened == [selected])
+        authority.active = false
+        browser.refresh()
+        #expect(browser.shelves.isEmpty && !browser.warnings.isEmpty)
+        #expect(throws: HanlinHostError.staleContext) { _ = try browser.open(selected) }
+        #expect(try store.artifacts().count == 1)
+    }
+
+    @Test(arguments: [false, true])
+    func recordedRunRouteNeverFallsBackForUnknownRunOrForeignRoot(foreignRoot: Bool) throws {
+        let (context, store, _, center) = try fixture()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let owner = try #require(context.agentWorkspace)
+        let run = HanlinAgentWorkspaceRun(id: UUID(), conversationID: owner.conversationID,
+            profileID: nil, profileName: nil, rowID: nil, isDelegated: false)
+        let entry = HanlinWorkspaceRunEntry(rootConversationID: owner.conversationID,
+            conversationTitle: "Available original run", run: run, temporary: true)
+        let selection = HanlinWorkspaceRecordedRun(
+            rootConversationID: foreignRoot ? UUID() : entry.rootConversationID,
+            runID: foreignRoot ? run.id : UUID())
+        var opens = 0
+        let browser = HanlinWorkspaceBrowserCenter(validatingApplication: {},
+            discoveringEntries: { ([entry], []) }, openingEntry: { _ in
+                opens += 1
+                return center.handle
+            }, recordedRun: selection)
+        browser.refresh()
+        #expect(browser.entries.isEmpty && browser.shelves.isEmpty && browser.error != nil && opens == 0)
+        #expect(throws: HanlinHostError.staleContext) { _ = try browser.open(entry) }
+        #expect(opens == 0 && browser.publicationWarnings.isEmpty)
     }
 
     @Test func importedDraftReadsMetadataAndCopiesCurrentBytesOnlyOnSave() async throws {
