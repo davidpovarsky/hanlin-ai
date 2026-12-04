@@ -28,7 +28,7 @@ if (JSON.stringify(invalid.map(d => d.code).sort((a, b) => a - b)) !== JSON.stri
   throw new Error(`NativeScript negative fixture diagnostics drifted: ${invalid.map(d => d.code).join(',')}`);
 }
 const invalidWorkspace = ts.getPreEmitDiagnostics(ts.createProgram([fixture('workspace-invalid')], {...options, noEmit: true}));
-if (JSON.stringify(invalidWorkspace.map(d => d.code).sort((a, b) => a - b)) !== JSON.stringify([2322, 2322, 2345, 2353]))
+if (JSON.stringify(invalidWorkspace.map(d => d.code).sort((a, b) => a - b)) !== JSON.stringify([2322, 2322, 2322, 2339, 2345, 2345, 2345, 2353, 2353]))
   throw new Error(`Workspace negative fixture diagnostics drifted: ${invalidWorkspace.map(d => d.code).join(',')}`);
 const hash = createHash('sha256').update(await readFile(input))
   .update(await readFile(path.join(root, 'Packages/HanlinExpoUI/src/system-surfaces.ts')))
