@@ -136,6 +136,11 @@ struct HanlinA2UIChartCatalogTests {
         }
         #expect(cleared.name == "chart_select" && cleared.context["selected"] == .null)
         #expect(binding.wrappedValue == nil)
+        let clearedModel = try #require(session.surface("chart")).dataModel
+        #expect(clearedModel.get("/selected") == nil,
+                "The original nullable setter removes the source slot.")
+        let clearedContent = try #require(HanlinA2UIDataChartContent(node: node))
+        #expect(clearedContent.selectedId == nil && clearedContent.selectionPath == "/selected")
         binding.wrappedValue = nil
         try update(session, path: "/selected", value: "zero")
         #expect(binding.wrappedValue == "zero")
@@ -205,8 +210,11 @@ struct HanlinA2UIChartCatalogTests {
             #expect(HanlinA2UIDataChartContent(node: node) == nil)
         }
         try update(session, path: "/selected", value: NSNull())
-        #expect(HanlinA2UIDataChartContent(node: node)?.selectedId == nil)
-        #expect(HanlinA2UIDataChartContent(node: node)?.selectionPath == "/selected")
+        let clearedModel = try #require(session.surface("chart")).dataModel
+        #expect(clearedModel.get("/selected") == nil)
+        let clearedContent = try #require(HanlinA2UIDataChartContent(node: node))
+        #expect(clearedContent.selectedId == nil)
+        #expect(clearedContent.selectionPath == "/selected")
         try update(session, path: "/selected", value: "bound")
         #expect(HanlinA2UIDataChartContent(node: node)?.selectedId == "bound")
         var local = component()
@@ -224,9 +232,15 @@ struct HanlinA2UIChartCatalogTests {
         try unresolved.receive(createSurface).get()
         try update(unresolved, path: "/", value: ["label": "Actual label", "amount": 3])
         try replace(unresolved, component: component())
-        let unresolvedNode = try #require(unresolved.surface("chart")?.rootNode)
+        let unresolvedSurface = try #require(unresolved.surface("chart"))
+        let unresolvedNode = try #require(unresolvedSurface.rootNode)
+        #expect(unresolvedSurface.dataModel.get("/selected") == nil)
+        let absentSelection = try #require(HanlinA2UIDataChartContent(node: unresolvedNode))
+        #expect(absentSelection.selectedId == nil && absentSelection.selectionPath == "/selected",
+                "The optional selection may start absent, matching the original setter's clear semantics.")
+        try update(unresolved, path: "/label", value: NSNull())
         #expect(HanlinA2UIDataChartContent(node: unresolvedNode) == nil,
-                "An absent selected value must not be coerced into null or a made-up ID")
+                "An absent required label still makes the original chart source unavailable.")
     }
 
     @Test func sealedAndClosedOriginalSessionsCannotReplayActionsIntoAnotherSession() async throws {
