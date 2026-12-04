@@ -1,0 +1,53 @@
+{
+  "catalogGenerated": false,
+  "elapsedSeconds": 5.31363475,
+  "finished": "2026-12-04T01:48:13.443115+00:00",
+  "frameworkEntries": 12018,
+  "frameworksUnchanged": true,
+  "fullAppPass": false,
+  "logs": {
+    "phase-c-nativeapi.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "phase-c-nativeapi.stdout": {
+      "bytes": 2491,
+      "sha256": "fcca72b03a7a25aced2e4183a357f151faef4cc8d7cb2375c1027041f36382b4"
+    },
+    "phase-c-widget.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "phase-c-widget.stdout": {
+      "bytes": 459,
+      "sha256": "9af1a2141e9be9602e0bfec6d7fc7f906d261e3aa1f6abff8b9cff632902cf60"
+    }
+  },
+  "nativeImportPass": false,
+  "source": "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a",
+  "stages": [
+    {
+      "command": [
+        "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/tools/node-v24.5.0-darwin-arm64/bin/node",
+        "Scripts/Expo/build-original-widget-runtime.mjs"
+      ],
+      "elapsedSeconds": 3.2291077500000003,
+      "returncode": 0,
+      "stage": "widget",
+      "timeout": false
+    },
+    {
+      "command": [
+        "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/tools/node-v24.5.0-darwin-arm64/bin/node",
+        "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs"
+      ],
+      "elapsedSeconds": 1.298213584,
+      "returncode": 0,
+      "stage": "nativeapi",
+      "timeout": false
+    }
+  ],
+  "started": "2026-12-04T01:48:08.129158+00:00",
+  "status": "PASS",
+  "trackedStatusAfter": " M Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json\n"
+}
