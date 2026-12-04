@@ -175,7 +175,7 @@ struct AppleNativeTool: NativeTool {
     private var toolDescription: String {
         switch kind {
         case .system:
-            "Read the actual current OS, application, storage, thermal and power information. Missing optional values mean unavailable, not zero."
+            "Read current native device information or one fresh system network-path observation. Omit operationID for the original device-information call. system.network_information accepts only an optional bounded timeoutSeconds and preserves actual status, cost, constraints, IP/DNS support and interfaces. A satisfied path does not prove Internet or server access; no connection probe or ongoing monitor is started. Missing optional values mean unavailable, not zero."
         case .catalog:
             "Discover implemented native Apple APIs, exact input/output schemas, Swift symbols, consumer bindings, examples, OS and permission requirements, and verification status. Discovery never requests system permission. An exposed API may still require OS authorization."
         case .notifications:
@@ -240,7 +240,7 @@ struct AppleNativeTool: NativeTool {
     func openAIToolSchema() -> [String: Any] {
         let parameters: [String: Any]
         if kind == .system {
-            parameters = NativeToolSchema.object(properties: [:])
+            parameters = Self.systemToolSchema()
         } else if kind == .catalog {
             parameters = NativeToolSchema.object(properties: [
                 "text": NativeToolSchema.string(description: "Text in identifiers, descriptions or keywords."),
@@ -328,6 +328,7 @@ struct AppleNativeTool: NativeTool {
         var nativeResponse: String?
         var visionRequest: HanlinVisionOperationRequest?
         var isVisionTracking = false
+        var systemOperationID: String?
         var visionSourceFile: NativeUIFileReference?
         var translationRequest: HanlinTranslationRequest?
         do {
@@ -348,12 +349,25 @@ struct AppleNativeTool: NativeTool {
                 // Reuse the original trusted input policy for the whole envelope.
                 try HanlinAppleImageInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
             }
+            if kind == .pdf {
+                // Admit the known PDF envelope with the original trusted policy
+                // before the Tool allocates Data or parses caller JSON.
+                try HanlinApplePDFInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
+            }
+            if kind == .media {
+                // The fixed tool family is known before attachment keys are parsed.
+                // The native request later applies the stricter external-only limit.
+                try HanlinAppleMediaInputBudget.standard.validateWireByteCount(
+                    argumentsJSON.utf8.count, externalInputs: false)
+            }
             let response: String
             if kind == .catalog {
                 response = try await AgentHostServicesAdapter.appleCapabilities(queryJSON: argumentsJSON)
             } else if kind == .system {
-                _ = try NativeToolJSON.validatedDictionary(from: argumentsJSON, allowedKeys: [])
-                response = try await AgentHostServicesAdapter.invokeApple(operationID: "system.information")
+                let invocation = try Self.systemToolInvocation(argumentsJSON)
+                systemOperationID = invocation.operationID
+                response = try await AgentHostServicesAdapter.invokeApple(operationID: invocation.operationID,
+                    parametersJSON: invocation.parametersJSON)
             } else {
                 var allowedKeys: Set<String> = ["operationID", "parameters"]
                 if kind == .vision { allowedKeys.formUnion(["imageAttachment", "comparisonImageAttachment", "inputAttachments"]) }
@@ -616,9 +630,14 @@ struct AppleNativeTool: NativeTool {
             // Keep the actual native acknowledgment even if presentation or file
             // retention subsequently fails. Never turn that ambiguity into a replay.
             nativeResponse = response
-            let blocks = try await resultBlocks(json: response, context: context, visionTracking: isVisionTracking,
-                visionRequest: visionRequest, visionSourceFile: visionSourceFile,
-                translationRequest: translationRequest)
+            let blocks: [NativeUIBlock]
+            if kind == .system, systemOperationID == "system.network_information" {
+                blocks = try Self.networkInformationResultBlocks(json: response)
+            } else {
+                blocks = try await resultBlocks(json: response, context: context, visionTracking: isVisionTracking,
+                    visionRequest: visionRequest, visionSourceFile: visionSourceFile,
+                    translationRequest: translationRequest)
+            }
             let partial = (kind == .translation &&
                 (try? JSONDecoder().decode(HanlinTranslationResult.self, from: Data(response.utf8)))?.completionStatus == "partial") ||
                 (kind == .soundAnalysis &&

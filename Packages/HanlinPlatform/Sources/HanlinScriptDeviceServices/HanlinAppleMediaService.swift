@@ -20,8 +20,19 @@ public struct HanlinAppleMediaService: Sendable {
     @concurrent
     public func execute(_ request: HanlinMediaRequest, inputs: [HanlinAppleResourceInput] = [],
                         outputURL: URL? = nil, frameOutputURLs: [URL] = [], progress: ProgressHandler? = nil) async throws -> HanlinMediaResult {
+        try await execute(request, inputs: inputs, outputURL: outputURL, frameOutputURLs: frameOutputURLs,
+            inputBudget: .standard, progress: progress)
+    }
+
+    /// A trusted caller may choose a different policy without putting limits or
+    /// resource authority in JSON. The original native implementation is shared.
+    @concurrent
+    public func execute(_ request: HanlinMediaRequest, inputs: [HanlinAppleResourceInput] = [],
+                        outputURL: URL? = nil, frameOutputURLs: [URL] = [],
+                        inputBudget: HanlinAppleMediaInputBudget,
+                        progress: ProgressHandler? = nil) async throws -> HanlinMediaResult {
         try Task.checkCancellation()
-        try request.validate(externalInputCount: inputs.isEmpty ? nil : inputs.count)
+        try request.validate(externalInputCount: inputs.isEmpty ? nil : inputs.count, inputBudget: inputBudget)
         if request.operation == .extractFrames {
             guard outputURL == nil else { throw HanlinMediaRequest.invalid("frames_require_indexed_output_destinations") }
             if request.effectiveOutputMode == .file {
@@ -62,19 +73,46 @@ public struct HanlinAppleMediaService: Sendable {
                 throw HanlinMediaRequest.invalid("invalid_native_metadata_identifier")
             }
         }
-        let originals = inputs.isEmpty ? request.inputBase64!.map { HanlinAppleResourceInput.data(Data(base64Encoded: $0)!) } : inputs
+        let inputCount = inputs.isEmpty ? request.inputBase64!.count : inputs.count
+        var admission = try HanlinAppleMediaInputAdmission(budget: inputBudget)
         var snapshots: [HanlinAppleResourceSnapshot] = []
         defer { snapshots.reversed().forEach { $0.cleanup() } }
         var assets: [AVURLAsset] = []
-        await progress?(.init(stage: "reading_inputs", completedUnitCount: 0, totalUnitCount: originals.count))
-        for input in originals {
+        await progress?(.init(stage: "reading_inputs", completedUnitCount: 0, totalUnitCount: inputCount))
+        for index in 0..<inputCount {
             try Task.checkCancellation()
-            let snapshot = try HanlinAppleResourceAccess.fileSnapshot(input, checkCancellation: { try Task.checkCancellation() })
+            // Decode one inline source only after prior actual reads have charged
+            // their budgets. Do not materialize a second all-input Data array.
+            let input: HanlinAppleResourceInput
+            if inputs.isEmpty { input = .data(try admission.inlineData(request.inputBase64![index])) }
+            else { input = inputs[index] }
+            let kind: HanlinAppleMediaInputAdmission.SourceKind
+            switch input {
+            case .data(let data):
+                kind = .inline
+                try admission.validateByteCount(data.count, kind: kind)
+            case .fileURL: kind = .file
+            }
+            let maximumByteCount = try admission.maximumNextReadByteCount(for: kind)
+            let snapshot = try HanlinAppleResourceAccess.fileSnapshot(input,
+                maximumByteCount: maximumByteCount, checkCancellation: { try Task.checkCancellation() })
             snapshots.append(snapshot)
             guard case .fileURL(let url) = snapshot.input else { throw HanlinMediaRequest.invalid("native_file_snapshot_required") }
+            // The original helper already bounded the opened source and every
+            // copied chunk. Charge the acquired immutable file's actual length,
+            // without loading its body or trusting the original URL's size cache.
+            let handle = try FileHandle(forReadingFrom: url)
+            let actualLength: UInt64
+            do { actualLength = try handle.seekToEnd(); try handle.close() }
+            catch { try? handle.close(); throw error }
+            guard let actualByteCount = Int(exactly: actualLength) else {
+                throw HanlinMediaRequest.invalid("invalid_snapshot_byte_count")
+            }
+            try admission.recordByteCount(actualByteCount, kind: kind)
+            try Task.checkCancellation()
             let type = try Self.snapshotMIMEType(url, original: input)
             assets.append(Self.nativeAsset(url: url, preciseTiming: request.preciseTiming ?? true, mimeType: type))
-            await progress?(.init(stage: "reading_inputs", completedUnitCount: assets.count, totalUnitCount: originals.count))
+            await progress?(.init(stage: "reading_inputs", completedUnitCount: assets.count, totalUnitCount: inputCount))
         }
         try Task.checkCancellation()
         var result = HanlinMediaResult(operation: request.operation)

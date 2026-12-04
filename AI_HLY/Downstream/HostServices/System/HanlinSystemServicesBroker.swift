@@ -302,11 +302,11 @@ extension HanlinSystemServicesBroker {
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") || entry.operationID.hasPrefix("health.") ||
-                    entry.operationID.hasPrefix("photos.") || entry.operationID.hasPrefix("natural_language.") || entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
+                    entry.operationID.hasPrefix("photos.") || entry.operationID.hasPrefix("natural_language.") || entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || ["system.information", "system.network_information"].contains(entry.operationID)
                 if bound {
                     let configured = entry.family != "cloudkit" || cloudService != nil || entry.operationID == "cloudkit.collections"
                     let allowed = context.allowsAppleAPI && configured &&
-                        (entry.family != "visionkit" || Self.visionKitHostIsInstalled) && (entry.operationID == "system.information"
+                        (entry.family != "visionkit" || Self.visionKitHostIsInstalled) && (["system.information", "system.network_information"].contains(entry.operationID)
                         || context.effectiveCapabilities.contains(where: {
                             HanlinHostCapabilityAuthority.canonicalCapabilityID($0) == HanlinHostCapabilityAuthority.canonicalCapabilityID(entry.family)
                         })
@@ -355,7 +355,7 @@ extension HanlinSystemServicesBroker {
                         entry = Self.mediaHostDescriptor(entry)
                         entry.toolIDs = ["apple_media"]
                     }
-                    if entry.operationID == "system.information" { entry.toolIDs = ["apple_system_information"] }
+                    if ["system.information", "system.network_information"].contains(entry.operationID) { entry.toolIDs = ["apple_system_information"] }
                     entry.exposure["builtinTool"] = allowed && !entry.toolIDs.isEmpty ? "exposed" : "notExposed"
                 }
                 return entry
@@ -422,6 +422,15 @@ extension HanlinSystemServicesBroker {
             try requireAppleOperation(operationID, context: context)
             try requireCapability("vision", in: context)
             return try Self.appleJSON(result)
+        }
+        if operationID == "system.network_information" {
+            // Observe local native path state through the original system service.
+            // Its strict request is admitted before generic parameter Data/JSON.
+            let request = try HanlinAppleNetworkInformationRequest.decode(parametersJSON)
+            let result = try await HanlinAppleSystemService.networkInformation(request)
+            try Task.checkCancellation()
+            try requireAppleOperation(operationID, context: context)
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
         }
         if inputFamily == "visionkit" {
             try requireCapability("camera", in: context)
@@ -493,6 +502,15 @@ extension HanlinSystemServicesBroker {
             // Direct typed dispatch already knows the authorized operation.
             // Bound its parameter string before any Data/JSON allocation here.
             try HanlinAppleImageInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if inputFamily == "pdf" {
+            // Typed dispatch knows the family before generic parameter parsing.
+            try HanlinApplePDFInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
+        if mediaOperation != nil {
+            // Original typed resources determine the external-only wire branch.
+            try HanlinAppleMediaInputBudget.standard.validateWireByteCount(
+                parametersJSON.utf8.count, externalInputs: !inputs.isEmpty)
         }
         let data = Data(parametersJSON.utf8)
         guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded) else {

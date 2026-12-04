@@ -21,23 +21,46 @@ public actor HanlinApplePDFService {
     public func execute(_ request: HanlinPDFOperationRequest,
                         inputs: [HanlinAppleResourceInput] = [],
                         progress: (@Sendable (HanlinApplePDFProgress) -> Void)? = nil) async throws -> HanlinPDFOperationResult {
+        try await execute(request, inputs: inputs, progress: progress, inputBudget: .standard)
+    }
+
+    public func execute(_ request: HanlinPDFOperationRequest,
+                        inputs: [HanlinAppleResourceInput] = [],
+                        progress: (@Sendable (HanlinApplePDFProgress) -> Void)? = nil,
+                        inputBudget: HanlinApplePDFInputBudget) async throws -> HanlinPDFOperationResult {
         try Task.checkCancellation()
-        try request.validate(externalInputCount: inputs.count)
-        let values: [HanlinAppleResourceInput]
-        if let encoded = request.inputsBase64 {
-            values = try encoded.map {
-                guard let data = Data(base64Encoded: $0), !data.isEmpty else {
-                    throw HanlinAppleDeviceServiceError.invalidRequest("invalid_pdf_input_base64")
-                }
-                return .data(data)
-            }
-        } else { values = inputs }
+        try request.validate(externalInputCount: inputs.count, inputBudget: inputBudget)
+        var admission = try HanlinApplePDFInputAdmission(budget: inputBudget)
+        let inputCount = request.inputsBase64?.count ?? inputs.count
         var snapshots: [HanlinAppleResourceSnapshot] = []
         defer { snapshots.forEach { $0.cleanup() } }
-        for (index, input) in values.enumerated() {
-            progress?(.init(operation: request.operation, stage: "readingInputs", completed: index, total: values.count, pageNumber: nil))
-            snapshots.append(try HanlinAppleResourceAccess.snapshot(input, checkCancellation: { try Task.checkCancellation() }))
-            progress?(.init(operation: request.operation, stage: "readingInputs", completed: index + 1, total: values.count, pageNumber: nil))
+        for index in 0..<inputCount {
+            try Task.checkCancellation()
+            let maximum = try admission.maximumNextReadByteCount()
+            progress?(.init(operation: request.operation, stage: "readingInputs", completed: index, total: inputCount, pageNumber: nil))
+            try Task.checkCancellation()
+            // Decode one admitted inline payload at a time; never allocate a
+            // second complete array of Base64-decoded input documents.
+            let input: HanlinAppleResourceInput
+            if let encoded = request.inputsBase64 {
+                input = .data(try admission.inlineData(encoded[index]))
+            } else { input = inputs[index] }
+            let snapshot = try HanlinAppleResourceAccess.snapshot(input, maximumByteCount: maximum,
+                checkCancellation: Task.checkCancellation)
+            snapshots.append(snapshot)
+            try Task.checkCancellation()
+            let byteCount: Int
+            switch snapshot.input {
+            case .data(let data): byteCount = data.count
+            case .fileURL(let url):
+                guard let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize, size >= 0 else {
+                    throw HanlinApplePDFInputBudget.invalid("snapshot_size_unavailable")
+                }
+                byteCount = size
+            }
+            try admission.recordByteCount(byteCount)
+            progress?(.init(operation: request.operation, stage: "readingInputs", completed: index + 1, total: inputCount, pageNumber: nil))
+            try Task.checkCancellation()
         }
         var result = HanlinPDFOperationResult(operation: request.operation)
         if request.operation == .createFromImages {
