@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import AI_Hanlin
 import HanlinPlatformContracts
@@ -441,5 +442,232 @@ struct HanlinUnifiedHostServicesTests {
         #expect(scopedIDA != scopedIDB, "Scoped entity IDs across different packages must never collide")
         #expect(scopedIDA.components(separatedBy: "::").last == actionID)
         #expect(scopedIDB.components(separatedBy: "::").last == actionID)
+    }
+
+    // MARK: - NativeScript / Expo canonical files wire
+
+    @MainActor
+    @Test(.timeLimit(.minutes(1))) func nativeFileWireRoundTripsAcrossExpoWithoutAnExtraGrantGate() async throws {
+        let fixture = try Self.nativeFileFixture()
+        defer { Self.cleanNativeFileFixture(fixture) }
+        let native = fixture.first
+        let expo = ExpoHostServicesAdapter(appID: native.context.appID!,
+            installedPackageID: native.context.installedPackageID, grantedCapabilities: [], canPresentUI: false)
+        #expect(native.context.effectiveCapabilities.contains("all"))
+        #expect(expo.context.storageScope == native.context.storageScope)
+
+        for area in ["data", "documents", "state", "cache"] {
+            let missing = try await Self.nativeFileCall(native, "files.read",
+                values: ["path": "missing.bin", "area": area])
+            #expect(try Self.nativeFileBase64(missing) == nil)
+            let empty = try await Self.nativeFileCall(native, "files.write",
+                values: ["path": "empty.bin", "area": area, "base64": ""])
+            #expect(empty == #"{"ok":true}"#)
+            let emptyRead = try await expo.invoke(operation: "files.read",
+                payloadJSON: Self.nativeFilePayload(["path": "empty.bin", "area": area]))
+            #expect(try Self.nativeFileBase64(emptyRead) == "")
+
+            let bytes = Data((0...255).map(UInt8.init))
+            let write = try await expo.invoke(operation: "files.write", payloadJSON: Self.nativeFilePayload([
+                "path": "bytes.bin", "area": area, "base64": bytes.base64EncodedString(),
+            ]))
+            #expect(write == #"{"ok":true}"#)
+            let read = try await Self.nativeFileCall(native, "files.read",
+                values: ["path": "bytes.bin", "area": area])
+            let encoded = try #require(Self.nativeFileBase64(read))
+            #expect(Data(base64Encoded: encoded) == bytes)
+            let actualURL = fixture.roots[0].appending(path: area.capitalized).appending(path: "bytes.bin")
+            #expect(try Data(contentsOf: actualURL) == bytes)
+            let names = try await Self.nativeFileCall(native, "files.list", values: ["area": area])
+            #expect(try JSONDecoder().decode([String: [String]].self, from: Data(names.utf8))["files"]?.sorted()
+                == ["bytes.bin", "empty.bin"])
+            for path in ["bytes.bin", "empty.bin"] {
+                let deleted = try await Self.nativeFileCall(native, "files.delete",
+                    values: ["path": path, "area": area])
+                #expect(deleted == #"{"ok":true}"#)
+            }
+            let after = try await expo.invoke(operation: "files.list",
+                payloadJSON: Self.nativeFilePayload(["area": area]))
+            #expect(try JSONDecoder().decode([String: [String]].self, from: Data(after.utf8))["files"] == [])
+        }
+    }
+
+    @MainActor
+    @Test(.timeLimit(.minutes(1))) func nativeFileWireKeepsInstalledIdentityAcrossConcurrentProviders() async throws {
+        let fixture = try Self.nativeFileFixture()
+        defer { Self.cleanNativeFileFixture(fixture) }
+        let first = fixture.first, second = fixture.second
+        #expect(first.context.appID == second.context.appID)
+        #expect(first.context.storageScope != second.context.storageScope)
+        let firstBytes = Data("ראשון\u{0000}".utf8).base64EncodedString()
+        let secondBytes = Data([255, 128, 0, 1]).base64EncodedString()
+        // Extra wire fields must never replace the provider's captured identity.
+        async let firstWrite = Self.nativeFileCall(first, "files.write", values: [
+            "path": "same.bin", "area": "state", "base64": firstBytes,
+            "appID": second.context.appID!.rawValue,
+            "installedPackageID": second.context.installedPackageID!.rawValue,
+            "scope": "shared",
+        ])
+        async let secondWrite = Self.nativeFileCall(second, "files.write", values: [
+            "path": "same.bin", "area": "state", "base64": secondBytes,
+            "installedPackageID": first.context.installedPackageID!.rawValue,
+        ])
+        let writes = try await (firstWrite, secondWrite)
+        #expect(writes.0 == #"{"ok":true}"# && writes.1 == #"{"ok":true}"#)
+        async let firstRead = Self.nativeFileCall(first, "files.read",
+            values: ["path": "same.bin", "area": "state"])
+        async let secondRead = Self.nativeFileCall(second, "files.read",
+            values: ["path": "same.bin", "area": "state"])
+        let reads = try await (firstRead, secondRead)
+        #expect(try Self.nativeFileBase64(reads.0) == firstBytes)
+        #expect(try Self.nativeFileBase64(reads.1) == secondBytes)
+    }
+
+    @MainActor
+    @Test(.timeLimit(.minutes(1))) func nativeFileWireRejectsInvalidPayloadWithoutChangingStoredBytes() async throws {
+        let fixture = try Self.nativeFileFixture()
+        defer { Self.cleanNativeFileFixture(fixture) }
+        let native = fixture.first
+        _ = try await Self.nativeFileCall(native, "files.write",
+            values: ["path": "kept.bin", "area": "state", "base64": "AQID"])
+        let absoluteOwnedPath = fixture.roots[0].appending(path: "absolute.bin").path
+        for payload in [
+            ["path": "../escape.bin", "area": "state", "base64": "BA=="],
+            ["path": absoluteOwnedPath, "area": "state", "base64": "BA=="],
+            ["path": "", "area": "state", "base64": "BA=="],
+            ["path": "kept.bin", "area": "global", "base64": "BA=="],
+            ["path": "kept.bin", "area": "state", "base64": "%invalid%"],
+            ["path": "kept.bin", "base64": "BA=="],
+        ] {
+            do {
+                _ = try await Self.nativeFileCall(native, "files.write", values: payload)
+                Issue.record("Invalid files payload was accepted: \(payload)")
+            } catch let error as NativeFileTestError {
+                guard case .native = error else { throw error }
+            }
+        }
+        do {
+            _ = try await Self.nativeFileCall(native, "files.write", payloadJSON: "{")
+            Issue.record("Malformed JSON was accepted by the files wire.")
+        } catch let error as NativeFileTestError {
+            guard case .native = error else { throw error }
+        }
+        let kept = try await Self.nativeFileCall(native, "files.read",
+            values: ["path": "kept.bin", "area": "state"])
+        #expect(try Self.nativeFileBase64(kept) == "AQID")
+        let listing = try await Self.nativeFileCall(native, "files.list", values: ["area": "state"])
+        #expect(try JSONDecoder().decode([String: [String]].self, from: Data(listing.utf8))["files"] == ["kept.bin"])
+        #expect(!FileManager.default.fileExists(atPath: absoluteOwnedPath))
+        #expect(!FileManager.default.fileExists(atPath: fixture.roots[0].appending(path: "escape.bin").path))
+    }
+
+    @MainActor
+    @Test(.timeLimit(.minutes(1))) func invalidatedNativeFileSessionRejectsNewWorkWithoutWriting() async throws {
+        let fixture = try Self.nativeFileFixture()
+        defer { Self.cleanNativeFileFixture(fixture) }
+        let native = fixture.first
+        native.invalidateRuntimeRequests()
+        do {
+            _ = try await Self.nativeFileCall(native, "files.write",
+                values: ["path": "retired.bin", "area": "state", "base64": "AQID"])
+            Issue.record("A retired NativeScript provider accepted a new file write.")
+        } catch let error as NativeFileTestError {
+            #expect(error == .native("NativeScript Host Services session is no longer active."))
+        }
+        let bytes = try await HanlinHostServicesBroker.shared.readFile(
+            virtualPath: "retired.bin", area: .state, context: native.context)
+        #expect(bytes == nil)
+    }
+
+    @MainActor
+    @Test(.timeLimit(.minutes(1))) func cancelledSharedFileWireDoesNotPublishBytes() async throws {
+        let fixture = try Self.nativeFileFixture()
+        defer { Self.cleanNativeFileFixture(fixture) }
+        let context = fixture.first.context
+        let payload = try Self.nativeFilePayload(["path": "cancelled.bin", "area": "state", "base64": "AQID"])
+        let task = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try await HanlinHostServicesBroker.shared.invokeHost(
+                operation: "files.write", payloadJSON: payload, context: context)
+        }
+        do {
+            _ = try await task.value
+            Issue.record("An already-cancelled file operation published bytes.")
+        } catch is CancellationError {
+            // The actual broker, rather than a mocked callback, rejects before I/O.
+        }
+        let bytes = try await HanlinHostServicesBroker.shared.readFile(
+            virtualPath: "cancelled.bin", area: .state, context: context)
+        #expect(bytes == nil)
+    }
+
+    private struct NativeFileFixture {
+        let first: NativeScriptHostServicesAdapter
+        let second: NativeScriptHostServicesAdapter
+        let roots: [URL]
+    }
+
+    private enum NativeFileTestError: Error, Equatable {
+        case native(String)
+        case missingReceipt
+    }
+
+    @MainActor
+    private static func nativeFileFixture() throws -> NativeFileFixture {
+        let nonce = UUID().uuidString.lowercased()
+        let appID = try HanlinAppID(validating: "native-files-\(nonce)")
+        let firstID = try HanlinInstalledPackageID(validating: "native-files-a-\(nonce)")
+        let secondID = try HanlinInstalledPackageID(validating: "native-files-b-\(nonce)")
+        let support = try FileManager.default.url(for: .applicationSupportDirectory,
+            in: .userDomainMask, appropriateFor: nil, create: true)
+        let roots = [firstID, secondID].map {
+            support.appending(path: "HanlinPackages", directoryHint: .isDirectory)
+                .appending(path: $0.rawValue, directoryHint: .isDirectory)
+        }
+        for root in roots {
+            try #require(!FileManager.default.fileExists(atPath: root.path),
+                "Each original native store test requires a fresh nonce namespace.")
+        }
+        return NativeFileFixture(
+            first: NativeScriptHostServicesAdapter(appID: appID, installedPackageID: firstID,
+                grantedCapabilities: [], canPresentUI: false),
+            second: NativeScriptHostServicesAdapter(appID: appID, installedPackageID: secondID,
+                grantedCapabilities: [], canPresentUI: false),
+            roots: roots)
+    }
+
+    @MainActor
+    private static func cleanNativeFileFixture(_ fixture: NativeFileFixture) {
+        fixture.first.invalidateRuntimeRequests()
+        fixture.second.invalidateRuntimeRequests()
+        for root in fixture.roots { try? FileManager.default.removeItem(at: root) }
+    }
+
+    private static func nativeFilePayload(_ values: [String: String]) throws -> String {
+        String(decoding: try JSONEncoder().encode(values), as: UTF8.self)
+    }
+
+    private static func nativeFileBase64(_ receipt: String) throws -> String? {
+        struct ReadReceipt: Decodable { let base64: String? }
+        return try JSONDecoder().decode(ReadReceipt.self, from: Data(receipt.utf8)).base64
+    }
+
+    @MainActor
+    private static func nativeFileCall(_ adapter: NativeScriptHostServicesAdapter, _ operation: String,
+                                       values: [String: String]) async throws -> String {
+        try await nativeFileCall(adapter, operation, payloadJSON: nativeFilePayload(values))
+    }
+
+    @MainActor
+    private static func nativeFileCall(_ adapter: NativeScriptHostServicesAdapter, _ operation: String,
+                                       payloadJSON: String) async throws -> String {
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<String, Error>) in
+            adapter.sendRequest("hanlin.host-services", action: operation, capability: "files",
+                payloadJSON: payloadJSON) { receipt, error in
+                if let error { continuation.resume(throwing: NativeFileTestError.native(error)) }
+                else if let receipt { continuation.resume(returning: receipt) }
+                else { continuation.resume(throwing: NativeFileTestError.missingReceipt) }
+            }
+        }
     }
 }
