@@ -25,6 +25,8 @@ public struct HanlinAgentTestPreparedSession: Sendable {
     public let fixtureMessages: [HanlinAISDKMessage]
     /// Original Host row correlation, when the application owns a presentation row.
     public let presentationReference: String?
+    /// The original host's resolver for the explicitly saved fallback. No resolver is synthesized.
+    public let fallbackResolver: HanlinAgentFallbackResolver?
     public let receiveEvent: @MainActor @Sendable (HanlinAgentEvent) throws -> Void
     /// Optional original artifact-registry inspection, after the original writer drains.
     /// A revoked scope must remain revoked. This callback does not acquire new authority.
@@ -39,12 +41,14 @@ public struct HanlinAgentTestPreparedSession: Sendable {
                 evidence: HanlinAgentTestExecutionEvidence,
                 fixtureMessages: [HanlinAISDKMessage] = [],
                 presentationReference: String? = nil,
+                fallbackResolver: HanlinAgentFallbackResolver? = nil,
                 receiveEvent: @escaping @MainActor @Sendable (HanlinAgentEvent) throws -> Void = { _ in },
                 finish: @escaping @MainActor @Sendable () async -> Void = {},
                 inspectArtifacts: @escaping @MainActor @Sendable (UUID) async throws -> [HanlinAgentTestArtifactObservation] = { _ in [] }) {
         self.init(session: session, store: store, configuredModel: configuredModel,
             configurationID: configurationID, evidence: evidence, fixtureMessages: fixtureMessages,
-            presentationReference: presentationReference, receiveEvent: receiveEvent,
+            presentationReference: presentationReference, fallbackResolver: fallbackResolver,
+            receiveEvent: receiveEvent,
             finishAndDrain: finish, inspectArtifacts: inspectArtifacts)
     }
 
@@ -53,6 +57,7 @@ public struct HanlinAgentTestPreparedSession: Sendable {
                 evidence: HanlinAgentTestExecutionEvidence,
                 fixtureMessages: [HanlinAISDKMessage] = [],
                 presentationReference: String? = nil,
+                fallbackResolver: HanlinAgentFallbackResolver? = nil,
                 receiveEvent: @escaping @MainActor @Sendable (HanlinAgentEvent) throws -> Void = { _ in },
                 finishAndDrain: @escaping @MainActor @Sendable () async throws -> Void,
                 inspectArtifacts: @escaping @MainActor @Sendable (UUID) async throws -> [HanlinAgentTestArtifactObservation] = { _ in [] }) {
@@ -60,6 +65,7 @@ public struct HanlinAgentTestPreparedSession: Sendable {
         self.configurationID = configurationID; self.evidence = evidence
         self.fixtureMessages = fixtureMessages; self.inspectArtifacts = inspectArtifacts
         self.presentationReference = presentationReference; self.receiveEvent = receiveEvent
+        self.fallbackResolver = fallbackResolver
         self.finishAndDrain = finishAndDrain
         self.finish = { _ = try? await finishAndDrain() }
     }
@@ -356,7 +362,8 @@ public final class HanlinAgentTestRunner {
                 systemPrompt: request.variant.profile.instructions,
                 modelReference: request.variant.profile.model,
                 presentationReference: prepared.presentationReference,
-                agentProfile: request.variant.profile)
+                agentProfile: request.variant.profile,
+                fallbackResolver: prepared.fallbackResolver)
             for try await event in stream {
                 guard !cancellationRequested else { throw HanlinHostError.cancelled }
                 try Task.checkCancellation()
@@ -396,6 +403,14 @@ public final class HanlinAgentTestRunner {
                       saved.agentProfileSnapshots?[runID] == request.variant.profile else {
                     throw HanlinAgentTestingError.mismatchedEvidence
                 }
+                // The producer alone persists admission. A drained save can contain an
+                // unconsumed final attempt, but every consumed attempt must match its prefix.
+                // Never substitute streamed metadata for the canonical run's durable evidence.
+                let savedAttempts = saved.modelAttempts?[runID]
+                guard state.modelAttempts.elementsEqual((savedAttempts ?? []).prefix(state.modelAttempts.count)) else {
+                    throw HanlinAgentTestingError.mismatchedEvidence
+                }
+                result.modelAttempts = savedAttempts
                 for entry in saved.entries where entry.runID == runID {
                     switch entry.payload {
                     case .toolResult(_, let receipt):
@@ -546,6 +561,7 @@ private final class ObservationState {
     var receipts: [String: HanlinHostExecutionResult] = [:]
     var artifacts: [HanlinAgentTestArtifactObservation] = []
     var usage: HanlinChatTokenUsage?
+    var modelAttempts: [HanlinModelAttemptEvent] = []
     var completed = false
     var cancelled = false
     var finished = false
@@ -567,6 +583,12 @@ private final class ObservationState {
         nextSequence += 1
         switch event.event {
         case .runStarted: events.append(.runStarted)
+        case .modelAttempt(let attempt):
+            guard attempt.sequence == UInt64(modelAttempts.count) + 1 else {
+                throw HanlinAgentTestingError.mismatchedEvidence
+            }
+            events.append(.modelAttempt)
+            modelAttempts.append(attempt)
         case .stepStarted: events.append(.stepStarted); finalText = ""
         case .textDelta(let text): events.append(.text); finalText += text
         case .structuredPart: events.append(.structuredPart)

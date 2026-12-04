@@ -94,8 +94,17 @@ class NativeArtifactsTests(unittest.TestCase):
                 native.extract_verified(first, native.digest(first), installed, source.name)
                 native.archive_paths(second, [(installed / source.name, native.PurePosixPath(source.name))])
                 with zipfile.ZipFile(first) as left, zipfile.ZipFile(second) as right:
-                    # Preserve the current producer exclusion while comparing every archived member.
-                    self.assertNotIn("Native.xcframework/Versions/A/.artifact-manifest.json", left.namelist())
+                    # Prepared manifests are original sealed resources, even when they
+                    # contain timestamps. Retain their exact bytes and original seal.
+                    manifest_name = "Native.xcframework/Versions/A/.artifact-manifest.json"
+                    seal_name = "Native.xcframework/Versions/A/_CodeSignature/CodeResources"
+                    self.assertEqual(left.read(manifest_name), manifest)
+                    self.assertEqual(left.read(seal_name), (sealed / "CodeResources").read_bytes())
+                    seal = plistlib.loads(left.read(seal_name))
+                    self.assertEqual(hashlib.sha256(left.read(manifest_name)).digest(),
+                                     seal["files2"][".artifact-manifest.json"]["hash2"])
+                    self.assertEqual((installed / source.name / "Versions/A/.artifact-manifest.json").read_bytes(),
+                                     manifest)
                     left_rows = [(item.filename, item.external_attr, item.create_system,
                                   item.date_time, item.compress_type, left.read(item))
                                  for item in left.infolist()]
@@ -295,7 +304,7 @@ class NativeArtifactsTests(unittest.TestCase):
                 return fixture.archives[item["target"]]
             # Slice acceptance remains bound to the genuine frozen Node artifact.
             # The fixture now also carries pinned sources and a valid Host ZIP.
-            with patch.object(native, "download", side_effect=get), patch.object(native, "framework_libraries"):
+            with patch.object(native, "download", side_effect=get):
                 native.install(fixture.catalog, sdk, root / "cache", ["NodeMobile"], True)
             self.assertEqual(requested, ["NodeMobile", "HanlinExpoWidgetRuntimeSupport", "HanlinNodeHostSupport"])
             self.assertTrue((sdk / "AI_HLY/RuntimeHostResources.zip").is_file())

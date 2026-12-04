@@ -159,6 +159,21 @@ def framework_libraries(root: Path, target: str) -> list[dict]:
     return result
 
 
+def verify_framework_identity(root: Path, item: dict) -> None:
+    """Bind installed and staged native slices to the immutable catalog."""
+    expected = item.get("libraries")
+    if (not isinstance(expected, list) or not expected
+            or any(not isinstance(value, dict) or not isinstance(value.get("identifier"), str)
+                   for value in expected)):
+        raise ValueError("Missing native slice identity: " + item["target"])
+    expected_by_id = {value["identifier"]: value for value in expected}
+    actual = framework_libraries(root, item["target"])
+    actual_by_id = {value["identifier"]: value for value in actual}
+    if (len(expected_by_id) != len(expected) or len(actual_by_id) != len(actual)
+            or actual_by_id != expected_by_id):
+        raise ValueError("Native slice identity differs from published catalog: " + item["target"])
+
+
 def source_inputs(root: Path) -> dict[str, str]:
     return {name: digest(root / name) for name in INPUTS if (root / name).is_file()}
 
@@ -417,7 +432,9 @@ def support_paths(root: Path, selected: list[str]) -> tuple[dict[str, list[str]]
     return groups, provenance
 
 def ignored(path: Path) -> bool:
-    return path.name in (".DS_Store", ".artifact-manifest.json", "__MACOSX") or path.name.startswith("._")
+    # Preparation manifests can be sealed by the original XCFramework signature.
+    # Preserve their exact bytes; removing them invalidates that signature.
+    return path.name in (".DS_Store", "__MACOSX") or path.name.startswith("._")
 
 
 def entries(source: Path):
@@ -430,7 +447,7 @@ def entries(source: Path):
 
 
 def archive_paths(output: Path, roots: list[tuple[Path, PurePosixPath]]) -> None:
-    """Stable ZIP layout, file permissions and internal symlinks; no timestamp receipts."""
+    """Stable ZIP metadata; original prepared bytes, permissions and internal symlinks."""
     temp = output.with_suffix(".zip.partial")
     try:
         with zipfile.ZipFile(temp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
@@ -691,6 +708,11 @@ def verify_installed_source(catalog: dict, root: Path, targets: list[str] | None
         raise ValueError("Only a published, readback-verified catalog can be checked")
     revision = verify_source_inputs(catalog, root)
     records = selected_records(catalog, targets, support)
+    for item in records:
+        if item["kind"] == "xcframework":
+            framework = root / item["installPath"]
+            inside(root, framework)
+            verify_framework_identity(framework, item)
     node = any(item["target"] == "HanlinNodeHostSupport" for item in records)
     if node:
         validate_node_support(root, root / "AI_HLY/RuntimeHostResources.zip", revision)
@@ -718,6 +740,10 @@ def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, s
             # archive before recording it, rather than blessing arbitrary bytes.
             cached = bool(owned)
         if cached:
+            if item["kind"] == "xcframework":
+                framework = root / item["installPath"]
+                inside(root, framework)
+                verify_framework_identity(framework, item)
             if item["target"] == "HanlinNodeHostSupport":
                 validate_node_support(root, root / "AI_HLY/RuntimeHostResources.zip", revision)
             continue
@@ -731,7 +757,7 @@ def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, s
             if legacy_widget and widget_source_hashes(root) != staged_widget_hashes:
                 raise ValueError("Refusing to adopt modified legacy Widget resources")
             if item["kind"] == "xcframework":
-                framework_libraries(temp / item["root"], item["target"])
+                verify_framework_identity(temp / item["root"], item)
             if item["target"] == "HanlinNodeHostSupport":
                 validate_node_support(root, temp / item["root"] / "AI_HLY/RuntimeHostResources.zip", revision)
             for name in names:

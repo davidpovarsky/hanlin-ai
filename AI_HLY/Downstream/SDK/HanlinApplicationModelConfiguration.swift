@@ -176,7 +176,8 @@ public extension HanlinApplicationContext {
     func deleteModel(_ id: UUID) throws { try modelAccess.deleteModel(id) }
 
     /// Changes the original catalog visibility, without sending a model request
-    /// or exposing credentials. Enabling requires its provider to be enabled.
+    /// or exposing credentials. Enabling requires the original provider or local runtime
+    /// and imported resources to be available.
     @discardableResult
     func setModelEnabled(_ enabled: Bool, forModel id: UUID) throws -> HanlinApplicationModel {
         try modelAccess.setModelEnabled(enabled, forModel: id)
@@ -348,6 +349,13 @@ struct HanlinApplicationModelAccess {
         }
         if HanlinAppleModelCatalogAdapter.isNative(row) {
             guard HanlinAppleModelCatalogAdapter.isAvailable else {
+                throw HanlinApplicationModelConfigurationError.modelUnavailable(row.id)
+            }
+            return
+        }
+        if HanlinCoreAIModelCatalogAdapter.isNative(row) {
+            guard HanlinCoreAIModelCatalogAdapter.runtimeAvailable,
+                  (try? HanlinCoreAIModelCatalogAdapter.configuration(for: row)) != nil else {
                 throw HanlinApplicationModelConfigurationError.modelUnavailable(row.id)
             }
             return

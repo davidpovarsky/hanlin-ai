@@ -27,7 +27,7 @@ enum HanlinCoreAIModelCatalogAdapter {
         let identity = try resourceIdentity(for: model)
         let resources = try HanlinCoreAIProvider.resourcesDirectory(for: resourceURL(identity))
         return .init(modelID: model.name ?? "", baseModelID: name(for: identity),
-            displayName: model.displayName, company: "APPLE", apiType: HanlinCoreAIProvider.apiType,
+            displayName: model.displayName, company: model.company, apiType: HanlinCoreAIProvider.apiType,
             endpoint: resources, apiKey: "", temperature: temperature, topP: topP,
             maxTokens: maxTokens, reasoningEffort: reasoningEffort,
             supportsToolUse: supportsToolUse ?? model.supportsToolUse)
@@ -126,9 +126,16 @@ enum HanlinCoreAIModelCatalogAdapter {
     static func makeEngine(configuration: HanlinChatModelConfiguration,
         progressHandler: (@Sendable (Double) -> Void)? = nil
     ) async throws -> HanlinAISDKAgentEngine {
+        HanlinAISDKAgentEngine(candidate: try await makeCandidate(configuration: configuration,
+            progressHandler: progressHandler))
+    }
+
+    static func makeCandidate(configuration: HanlinChatModelConfiguration,
+        progressHandler: (@Sendable (Double) -> Void)? = nil
+    ) async throws -> HanlinAISDKModelCandidate {
         #if canImport(HanlinCoreAI)
         if #available(iOS 27.0, macOS 27.0, *) {
-            return try await HanlinCoreAIProvider.makeEngine(configuration: configuration,
+            return try await HanlinCoreAIProvider.makeCandidate(configuration: configuration,
                 progressHandler: progressHandler)
         }
         #endif

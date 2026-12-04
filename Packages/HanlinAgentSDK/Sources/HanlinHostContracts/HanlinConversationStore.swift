@@ -30,7 +30,7 @@ public struct HanlinTranscriptEntry: Codable, Hashable, Sendable {
 }
 
 public struct HanlinConversationRecord: Codable, Hashable, Sendable {
-    public static let currentFormat = 2
+    public static let currentFormat = 3
     public let formatVersion: Int
     public let namespace: HanlinConversationNamespace
     public let conversationID: UUID
@@ -41,24 +41,55 @@ public struct HanlinConversationRecord: Codable, Hashable, Sendable {
     public let agentProfileSnapshots: [UUID: HanlinAgentProfile]?
     public let agentRunLineage: [UUID: HanlinAgentRunLineage]?
     public let workflowRun: HanlinAgentWorkflowRun?
+    /// Producer-admitted model attempts, independently sequenced per actual run.
+    public let modelAttempts: [UUID: [HanlinModelAttemptEvent]]?
+    public let agentHomeStates: [HanlinAgentHomeState]?
     public init(formatVersion: Int = Self.currentFormat, namespace: HanlinConversationNamespace,
                 conversationID: UUID, revision: UInt64, model: HanlinModelReference? = nil,
                 draft: String = "", entries: [HanlinTranscriptEntry] = [],
                 agentProfileSnapshots: [UUID: HanlinAgentProfile]? = nil,
                 agentRunLineage: [UUID: HanlinAgentRunLineage]? = nil,
-                workflowRun: HanlinAgentWorkflowRun? = nil) {
+                workflowRun: HanlinAgentWorkflowRun? = nil,
+                modelAttempts: [UUID: [HanlinModelAttemptEvent]]? = nil,
+                agentHomeStates: [HanlinAgentHomeState]? = nil) {
         self.formatVersion = formatVersion; self.namespace = namespace; self.conversationID = conversationID
         self.revision = revision; self.model = model; self.draft = draft; self.entries = entries
         self.agentProfileSnapshots = agentProfileSnapshots; self.agentRunLineage = agentRunLineage
         self.workflowRun = workflowRun
+        self.modelAttempts = modelAttempts; self.agentHomeStates = agentHomeStates
     }
     public func validate() throws {
-        // Read old metadata records without rewriting them. New saves use the explicit v2 format.
+        // Read v1/v2 metadata without granting new authority. All new writes use
+        // v3 so an older reader fails closed instead of discarding these fields.
         guard (1...Self.currentFormat).contains(formatVersion) else { throw HanlinHostError.unsupportedVersion }
+        guard formatVersion >= 3 || (modelAttempts == nil && agentHomeStates == nil) else {
+            throw HanlinHostError.unsupportedVersion
+        }
         for profile in agentProfileSnapshots?.values ?? Dictionary<UUID, HanlinAgentProfile>().values { try profile.validate() }
+        var homeKeys = Set<HanlinAgentHomeStateKey>()
+        for state in agentHomeStates ?? [] {
+            try state.validate(conversationID: conversationID)
+            guard homeKeys.insert(state.key).inserted else { throw HanlinHostError.invalidRecord }
+        }
+        for attempts in modelAttempts?.values ?? Dictionary<UUID, [HanlinModelAttemptEvent]>().values {
+            var expected: UInt64 = 1
+            for attempt in attempts {
+                guard attempt.sequence == expected, expected < UInt64.max,
+                      attempt.step >= 0, attempt.acquisitionIndex > 0,
+                      !attempt.providerKind.isEmpty, !attempt.modelID.isEmpty else {
+                    throw HanlinHostError.invalidRecord
+                }
+                expected += 1
+            }
+        }
         if let workflowRun {
             try workflowRun.validate()
             guard workflowRun.id == conversationID, workflowRun.parentSession.context.namespace == namespace else {
+                throw HanlinHostError.invalidRecord
+            }
+            // Workflow journals are owned by their original coordinator. Model
+            // attempts belong to child conversation records, never this journal.
+            guard modelAttempts?.isEmpty ?? true, agentHomeStates?.isEmpty ?? true else {
                 throw HanlinHostError.invalidRecord
             }
         }

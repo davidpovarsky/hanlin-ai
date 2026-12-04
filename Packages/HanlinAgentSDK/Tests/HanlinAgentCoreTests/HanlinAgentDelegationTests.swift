@@ -161,8 +161,11 @@ private struct DelegationScriptModel: LanguageModelV3 {
         let parent = try identity(), source = DelegationModelSource(held: true), store = HanlinInMemoryConversationStore()
         var parentProfile = profile("Parent")
         parentProfile.runtime.allowsDynamicChildren = true
+        let childSession = session(parent: parent, source: source, store: store)
+        var invalidations = 0
+        childSession.onSessionInvalidated = { _ in invalidations += 1 }
         let coordinator = HanlinAgentDelegationCoordinator(parent: parent, parentRunID: UUID(),
-            parentProfile: parentProfile) { _ in self.session(parent: parent, source: source, store: store) }
+            parentProfile: parentProfile) { _ in childSession }
         let request = HanlinAgentDelegationRequest(profile: profile(), task: "Wait silently")
         let pending = Task { @MainActor in try await coordinator.run(request) }
         defer { pending.cancel(); Task { await source.release() } }
@@ -170,7 +173,100 @@ private struct DelegationScriptModel: LanguageModelV3 {
         pending.cancel()
         let value = try await pending.value
         #expect(value.outcome == .cancelled)
+        #expect(value.session == childSession.identity && value.runID != nil)
+        #expect(childSession.isInvalidated && invalidations == 1)
         #expect(coordinator.runningDelegationIDs.isEmpty)
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: ["parent", "same-conversation", "foreign-namespace", "busy-same-namespace"]) @MainActor
+    func rejectedFactorySessionPreservesItsActualRunningOwner(kind: String) async throws {
+        let parent = try identity(), source = DelegationModelSource(held: true), store = HanlinInMemoryConversationStore()
+        var parentProfile = profile("Parent")
+        parentProfile.runtime.allowsDynamicChildren = true
+        let returnedIdentity: HanlinHostSession
+        switch kind {
+        case "parent":
+            returnedIdentity = parent
+        case "same-conversation":
+            returnedIdentity = .init(conversationID: parent.conversationID, context: parent.context)
+        case "foreign-namespace":
+            let foreign = try HanlinConversationNamespace(app: "other-delegation", account: "a", workspace: "w", space: "s")
+            returnedIdentity = .init(conversationID: UUID(),
+                context: .init(namespace: foreign, sceneID: parent.context.sceneID, generation: UUID()))
+        default:
+            returnedIdentity = .init(conversationID: UUID(),
+                context: .init(namespace: parent.context.namespace, sceneID: parent.context.sceneID, generation: UUID()))
+        }
+        let config = HanlinChatModelConfiguration(modelID: "delegation", endpoint: URL(filePath: "/fixture"), apiKey: "")
+        let engine = HanlinAISDKAgentEngine(configuration: config, model: .v3(DelegationScriptModel(source: source)))
+        let original = HanlinAgentSession(identity: returnedIdentity,
+            host: SyntheticFixtureHost(context: returnedIdentity.context), engine: engine, store: store)
+        var invalidations = 0
+        original.onSessionInvalidated = { _ in invalidations += 1 }
+        let stream = try await original.stream(messages: [.init(role: .user, text: "Keep the original owner's work running.")],
+            modelReference: parentProfile.model)
+        let observation = Task { @MainActor in
+            var finished = false
+            for try await event in stream {
+                if case .finished = event.event { finished = true }
+            }
+            return finished
+        }
+        defer { observation.cancel(); Task { await source.release() } }
+        await source.waitForRequests(1)
+        let originalRun = try #require(original.currentRunID)
+        let coordinator = HanlinAgentDelegationCoordinator(parent: parent, parentRunID: UUID(),
+            parentProfile: parentProfile) { _ in original }
+        let request = HanlinAgentDelegationRequest(profile: profile("Rejected"), task: "Must not borrow another session.")
+        let rejected = try await coordinator.run(request)
+        #expect(rejected.outcome == .failed)
+        #expect(rejected.error == HanlinHostError.invalidContext.localizedDescription)
+        #expect(rejected.session == nil && rejected.runID == nil)
+        #expect(coordinator.results[request.id]?.outcome == .failed)
+        #expect(coordinator.runningDelegationIDs.isEmpty)
+        #expect(!original.isInvalidated && original.isRunning)
+        #expect(original.currentRunID == originalRun && invalidations == 0)
+        #expect(await source.requests.count == 1)
+        await source.release()
+        #expect(try await observation.value)
+        #expect(!original.isInvalidated && invalidations == 0)
+        let record = try #require(await store.load(returnedIdentity.conversationID, namespace: returnedIdentity.context.namespace))
+        #expect(record.entries.contains { entry in
+            guard entry.runID == originalRun, case .finished = entry.payload else { return false }
+            return true
+        })
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func reusedFactorySessionCannotCancelItsSiblingOrClaimItsCompletedIdentity() async throws {
+        let parent = try identity(), source = DelegationModelSource(held: true), store = HanlinInMemoryConversationStore()
+        var parentProfile = profile("Parent")
+        parentProfile.runtime.allowsDynamicChildren = true
+        let shared = session(parent: parent, source: source, store: store)
+        var invalidations = 0
+        shared.onSessionInvalidated = { _ in invalidations += 1 }
+        let coordinator = HanlinAgentDelegationCoordinator(parent: parent, parentRunID: UUID(),
+            parentProfile: parentProfile) { _ in shared }
+        let firstRequest = HanlinAgentDelegationRequest(profile: profile("Admitted sibling"), task: "Keep running.")
+        let first = Task { @MainActor in try await coordinator.run(firstRequest) }
+        defer { first.cancel(); Task { await source.release() } }
+        await source.waitForRequests(1)
+        let originalRun = try #require(shared.currentRunID)
+        let overlapping = try await coordinator.run(.init(profile: profile("Overlapping reuse"), task: "Must be rejected."))
+        #expect(overlapping.outcome == .failed && overlapping.session == nil && overlapping.runID == nil)
+        #expect(overlapping.error == HanlinHostError.invalidContext.localizedDescription)
+        #expect(shared.isRunning && !shared.isInvalidated && shared.currentRunID == originalRun)
+        #expect(invalidations == 0 && coordinator.runningDelegationIDs == [firstRequest.id])
+        await source.release()
+        let completed = try await first.value
+        #expect(completed.outcome == .completed && completed.session == shared.identity && completed.runID == originalRun)
+        let reused = try await coordinator.run(.init(profile: profile("Completed reuse"), task: "Needs a fresh session."))
+        #expect(reused.outcome == .failed && reused.session == nil && reused.runID == nil)
+        #expect(reused.error == HanlinHostError.invalidContext.localizedDescription)
+        #expect(!shared.isInvalidated && invalidations == 0)
+        #expect(await source.requests.count == 1)
+        #expect(coordinator.results[firstRequest.id]?.outcome == .completed)
+        #expect(coordinator.results.count == 3 && coordinator.runningDelegationIDs.isEmpty)
     }
 
     @Test(.timeLimit(.minutes(1))) @MainActor

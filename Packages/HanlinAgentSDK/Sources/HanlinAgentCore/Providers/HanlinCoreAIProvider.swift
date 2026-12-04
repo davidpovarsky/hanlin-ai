@@ -42,7 +42,7 @@ public enum HanlinCoreAIProvider {
         supportsToolUse: Bool = false
     ) -> HanlinChatModelConfiguration {
         .init(modelID: modelID, baseModelID: modelID, displayName: displayName,
-              company: "APPLE", apiType: apiType, endpoint: resourcesURL, apiKey: "",
+              company: "COREAI", apiType: apiType, endpoint: resourcesURL, apiKey: "",
               temperature: temperature, maxTokens: maxTokens,
               supportsToolUse: supportsToolUse)
     }
@@ -81,16 +81,20 @@ public enum HanlinCoreAIProvider {
     // Check nested tokenizer/asset resources as well as metadata paths. A directory
     // that is inside the export must not hide a symbolic link to an outside file.
     static func validateContainedResources(in directory: URL) throws {
-        var pending = [directory]
-        let prefix = directory.path.hasSuffix("/") ? directory.path : directory.path + "/"
+        let root = directory.standardizedFileURL.resolvingSymlinksInPath()
+        var pending = [root]
+        let prefix = root.path.hasSuffix("/") ? root.path : root.path + "/"
         while let parent = pending.popLast() {
             try Task.checkCancellation()
-            for entry in try FileManager.default.contentsOfDirectory(at: parent,
-                includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey]) {
+            // Foundation may enumerate /private/var URLs for a normalized /var
+            // parent. Anchor each child name to the selected directory instead
+            // of treating those equivalent URL spellings as a scope escape.
+            for name in try FileManager.default.contentsOfDirectory(atPath: parent.path) {
+                let entry = parent.appending(path: name)
                 guard entry.path.hasPrefix(prefix) else {
                     throw HanlinCoreAIProviderError.resourceOutsideBundle(entry.lastPathComponent)
                 }
-                _ = try resourceURL(for: String(entry.path.dropFirst(prefix.count)), in: directory)
+                _ = try resourceURL(for: String(entry.path.dropFirst(prefix.count)), in: root)
                 let values = try entry.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
                 if values.isDirectory == true, values.isSymbolicLink != true { pending.append(entry) }
             }

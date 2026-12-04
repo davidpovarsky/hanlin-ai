@@ -245,6 +245,97 @@ struct HanlinCoreAIModelCatalogTests {
         }
     }
 
+    @Test("SDK selection and enabling require imported CoreAI resources, never a remote provider row")
+    func sdkReadinessRejectsMissingResources() throws {
+        let container = try ProductionConformanceFixtures.makeContainer()
+        let context = container.mainContext
+        let id = UUID()
+        let row = AllModels(id: id, name: "coreai-" + id.uuidString.lowercased(),
+            displayName: "Missing local export", position: 0, company: "COREAI",
+            systemProvision: false)
+        context.insert(row)
+        try context.save()
+        try #require(!FileManager.default.fileExists(
+            atPath: HanlinCoreAIModelCatalogAdapter.resourceURL(id).path))
+        let access = HanlinApplicationModelAccess(context: context)
+        #expect(throws: HanlinApplicationModelConfigurationError.modelUnavailable(id)) {
+            try access.requireSelectable(row)
+        }
+        #expect(try context.fetchCount(FetchDescriptor<APIKeys>()) == 0)
+
+        row.isHidden = true
+        try context.save()
+        #expect(throws: HanlinApplicationModelConfigurationError.modelUnavailable(id)) {
+            try access.setModelEnabled(true, forModel: id)
+        }
+        #expect(row.isHidden)
+
+        // A provider-shaped metadata row is not evidence of a local model import.
+        context.insert(APIKeys(company: "COREAI", isHidden: false, from: .custom))
+        try context.save()
+        #expect(throws: HanlinApplicationModelConfigurationError.modelUnavailable(id)) {
+            try access.setModelEnabled(true, forModel: id)
+        }
+        #expect(row.isHidden)
+    }
+
+    @Test("Every text optimization entry point rejects an unavailable CoreAI model before credentials",
+        arguments: 0..<7)
+    func textOptimizersKeepCoreAIAdmission(operation: Int) async throws {
+        let container = try ProductionConformanceFixtures.makeContainer()
+        let context = container.mainContext
+        let id = UUID(), name = "coreai-" + id.uuidString.lowercased()
+        context.insert(AllModels(id: id, name: name, displayName: "Unavailable local export",
+            position: 0, company: "COREAI", systemProvision: false))
+        context.insert(UserInfo(optimizationTextModel: name))
+        try context.save()
+        try #require(!FileManager.default.fileExists(
+            atPath: HanlinCoreAIModelCatalogAdapter.resourceURL(id).path))
+        let optimizer = SystemOptimizer(context: context)
+        do {
+            switch operation {
+            case 0: _ = try await optimizer.optimizePrompt(inputPrompt: "Keep this local.")
+            case 1: _ = try await optimizer.optimizeContent(inputContent: "Keep this local.")
+            case 2: _ = try await optimizer.optimizeSearchQuestion(inputPrompt: "Local question", recentMessages: "")
+            case 3: _ = try await optimizer.optimizeKnowledgeQuestion(inputPrompt: "Local question", recentMessages: "")
+            case 4: _ = try await optimizer.optimizeImagePrompt(inputPrompt: "A blue cup", recentMessages: "")
+            case 5: _ = try await optimizer.autoFillCharacterPrompt(inputName: "Local helper")
+            default: _ = try await optimizer.translatePrompt(inputPrompt: "Blue")
+            }
+            Issue.record("An unavailable local optimization model was admitted.")
+        } catch let error as HanlinApplicationModelConfigurationError {
+            #expect(error == .modelUnavailable(id))
+        }
+        #expect(try context.fetchCount(FetchDescriptor<APIKeys>()) == 0)
+    }
+
+    @Test("CoreAI optimization cannot claim image input or turn cancellation into a provider fallback")
+    func localOptimizationCapabilitiesAndCancellationStayExplicit() async throws {
+        let container = try ProductionConformanceFixtures.makeContainer()
+        let context = container.mainContext
+        let id = UUID(), name = "coreai-" + id.uuidString.lowercased()
+        context.insert(AllModels(id: id, name: name, displayName: "Local export",
+            position: 0, company: "COREAI", systemProvision: false))
+        context.insert(UserInfo(optimizationTextModel: name, optimizationVisualModel: name))
+        try context.save()
+        let optimizer = SystemOptimizer(context: context)
+        do {
+            _ = try optimizer.coreAIOptimizationConfiguration(isVisual: true, temperature: 0.5)
+            Issue.record("A text-only local model claimed image input.")
+        } catch HanlinCoreAIProviderError.unsupportedCapability(let capability) {
+            #expect(capability == "image input")
+        }
+        let cancelled = Task { @MainActor in
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try await optimizer.optimizePrompt(inputPrompt: "Cancelled local request")
+        }
+        do {
+            _ = try await cancelled.value
+            Issue.record("Cancellation was ignored before local optimization admission.")
+        } catch is CancellationError { }
+        #expect(try context.fetchCount(FetchDescriptor<APIKeys>()) == 0)
+    }
+
     @Test("A failed import leaves original rows, source files and model-directory entries intact")
     func failedImportCannotPublishPartialModel() async throws {
         let source = FileManager.default.temporaryDirectory
@@ -332,6 +423,28 @@ struct HanlinCoreAIOriginalAppTests {
         defer { context.delete(created); context.delete(agentCreated) }
         #expect(catalog[try #require(created.useModel)].id == row.id)
         #expect(catalog[try #require(agentCreated.useModel)].id == agent.id)
+        let access = HanlinApplicationModelAccess(context: context)
+        try access.requireSelectable(row)
+        try access.requireSelectable(agent)
+        #expect(try access.selectModel(row.id, for: created).model.id == row.id)
+        #expect(try access.selectedModel(for: created)?.id == row.id)
+        #expect(try access.selectModel(agent.id, for: agentCreated).model.id == agent.id)
+        #expect(try access.selectedModel(for: agentCreated)?.id == agent.id)
+        _ = try access.setModelEnabled(false, forModel: row.id)
+        #expect(row.isHidden)
+        _ = try access.setModelEnabled(true, forModel: row.id)
+        #expect(!row.isHidden)
+        let optimizationPreference = UserInfo(optimizationTextModel: baseName)
+        context.insert(optimizationPreference)
+        defer { context.delete(optimizationPreference) }
+        try context.save()
+        let optimizer = SystemOptimizer(context: context)
+        let optimization = try #require(optimizer.coreAIOptimizationConfiguration(
+            isVisual: false, temperature: 0.5))
+        #expect(HanlinCoreAIProvider.isCoreAI(optimization))
+        #expect(optimization.endpoint == resources && optimization.apiKey.isEmpty)
+        #expect(optimization.modelID == baseName && !optimization.supportsToolUse)
+        #expect(optimization.temperature == 0.5)
         #expect(try context.fetchCount(FetchDescriptor<APIKeys>()) == 0)
         ProductionConformanceURLProtocol.configure(responses: [
             ProductionConformanceFixtures.sseFinalAnswer("NETWORK_FALLBACK_MUST_NOT_RUN")

@@ -32,7 +32,7 @@ public enum HanlinAISDKProviderFactory {
         let apiType = configuration.apiType?.lowercased() ?? ""
         let kind: HanlinAISDKProviderKind
 
-        if company == "APPLE" || apiType == "apple-on-device" {
+        if company == "APPLE" || apiType == "apple-on-device" || apiType == "coreai-local" {
             kind = .appleOnDevice
         } else if company == "LOCAL" || apiType == "local-llm" {
             kind = .localLLM

@@ -302,7 +302,7 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
         let container = try database(), context = container.mainContext
         let row = ChatRecords(name: "Profile without tools", type: "chat")
         context.insert(row); try context.save()
-        let id = try #require(row.id), owner = HanlinAppAgentSessionOwner(), config = configuration()
+        let id = try #require(row.id), owner = HanlinAppAgentSessionOwner(), config = configuration(company: "fixture")
         let request = HanlinAppAgentSessionOwner.Request(conversation: row, conversationID: id,
             sceneID: UUID(), rowID: UUID(), uiRunID: UUID(), temporary: false, interaction: nil)
         var editableProfile = HanlinAgentProfile(name: "Frozen original agent",
@@ -361,7 +361,7 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
         let container = try database(), context = container.mainContext
         let row = ChatRecords(name: "Original profile selection", type: "chat")
         context.insert(row); try context.save()
-        let id = try #require(row.id), owner = HanlinAppAgentSessionOwner(), config = configuration()
+        let id = try #require(row.id), owner = HanlinAppAgentSessionOwner(), config = configuration(company: "fixture")
         defer { owner.cancel() }
         let request = HanlinAppAgentSessionOwner.Request(conversation: row, conversationID: id,
             sceneID: UUID(), rowID: UUID(), uiRunID: UUID(), temporary: false, interaction: nil)
@@ -1097,8 +1097,8 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
         try ModelContainer(for: ChatRecords.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
     }
 
-    private func configuration() -> HanlinChatModelConfiguration {
-        .init(modelID: "app-component-fixture", endpoint: URL(filePath: "/fixture"), apiKey: "")
+    private func configuration(company: String? = nil) -> HanlinChatModelConfiguration {
+        .init(modelID: "app-component-fixture", company: company, endpoint: URL(filePath: "/fixture"), apiKey: "")
     }
 
     private func factory(_ config: HanlinChatModelConfiguration, queue: AppPartQueue) -> HanlinAISDKAgentEngine {
@@ -2963,7 +2963,7 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
         })
         let owner = HanlinAppAgentSessionOwner(), recorder = AppPresentationRecorder()
         owner.presentation = recorder
-        let config = configuration()
+        let config = configuration(company: "fixture")
         let profile = HanlinAgentProfile(name: "Original interaction profile",
             instructions: "PERSIST_BOTH_ORIGINAL_RUNS",
             model: .init(provider: "fixture", modelID: config.modelID),
@@ -3442,5 +3442,294 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
             #expect(first.call.session == identity && first.call.step == 2)
             #expect(adapter.sdkOutcomeHandlers.isEmpty && adapter.sdkProgressHandlers.isEmpty && adapter.sdkPreDispatchHandlers.isEmpty)
         }
+    }
+}
+
+extension HanlinAppAgentSessionOwnerTests {
+    private func homeAdapter(conversationID: UUID, temporary: Bool,
+                             profile: HanlinAgentProfile) throws -> HanlinAISDKToolAdapter {
+        let authority = try HanlinCanonicalToolAuthority.build(nativeSources: [], mcpTools: [])
+        let executors = AssistantToolBridge.Executors(executeNative: { _, _, _, _ in
+            Issue.record("A metadata-only Home fixture entered a native tool")
+            return NativeToolResult(modelText: "Unexpected native dispatch", outcome: .failed)
+        }, executeScripting: { _, _ in
+            Issue.record("A metadata-only Home fixture entered a script")
+            return NativeToolResult(modelText: "Unexpected script dispatch", outcome: .failed)
+        })
+        return .init(session: .init(chatID: conversationID.uuidString, isTemporaryChat: temporary, agentProfile: profile),
+            preparedTools: .init(authority: authority, executors: executors))
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [false, true])
+    func homeUsesRealConversationWithoutAChatRowAndOriginalStateCAS(temporary: Bool) async throws {
+        let container = try database(), context = container.mainContext
+        let row = ChatRecords(name: "Original Home", type: "chat")
+        if !temporary { context.insert(row); try context.save() }
+        let id = try #require(row.id), scene = UUID(), owner = HanlinAppAgentSessionOwner()
+        defer { owner.cancel() }
+        let profile = HanlinAgentProfile(name: "Home profile", model: .init(provider: "fixture", modelID: "primary"),
+            defaultToolExposure: .disabled)
+        let adapter = try homeAdapter(conversationID: id, temporary: temporary, profile: profile)
+        let binding = try await owner.prepareAgentHome(conversation: row, conversationID: id, sceneID: scene,
+            temporary: temporary, modelContext: context, profile: profile, toolAdapter: adapter, requireCurrentProfile: {})
+        #expect(binding.session == owner.session?.identity)
+        #expect(binding.stateKey.conversationID == id && binding.stateKey.sceneID == scene)
+        #expect(binding.stateKey.profileID == profile.id && binding.stateKey.profileRevision == profile.revision)
+        #expect(row.messages?.isEmpty ?? true)
+        #expect(owner.bindings.isEmpty && owner.session?.isRunning == false)
+        let empty = try owner.agentHomeState(binding)
+        #expect(empty.recordRevision == nil && empty.state == nil)
+        let value = HanlinJSONValue.object(["draft": .string("Saved original form אבג 🙂")])
+        let saved = try owner.saveAgentHomeState(value, binding: binding, replacing: empty.recordRevision)
+        #expect(saved.recordRevision == 0 && saved.state?.value == value)
+        #expect(try owner.agentHomeState(binding) == saved)
+        #expect(throws: HanlinHostError.storeConflict) {
+            try owner.saveAgentHomeState(.null, binding: binding, replacing: empty.recordRevision)
+        }
+        #expect(try owner.agentHomeState(binding) == saved)
+        if temporary {
+            #expect(row.agentSDKRecordData == nil && row.modelContext == nil)
+        } else {
+            let bytes = try #require(row.agentSDKRecordData)
+            let record = try JSONDecoder().decode(HanlinConversationRecord.self, from: bytes)
+            #expect(record.agentHomeStates == [try #require(saved.state)] && record.entries.isEmpty)
+        }
+        #expect(profile.home.content == .object([:]))
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func homeProfileAndSceneBindingsCannotBorrowEachOthersStateAuthority() async throws {
+        let container = try database(), context = container.mainContext
+        let row = ChatRecords(name: "Two genuine scenes", type: "chat")
+        context.insert(row); try context.save()
+        let id = try #require(row.id), first = HanlinAppAgentSessionOwner(), second = HanlinAppAgentSessionOwner()
+        defer { first.cancel(); second.cancel() }
+        let profile = HanlinAgentProfile(name: "Pinned Home", model: .init(provider: "fixture", modelID: "primary"),
+            defaultToolExposure: .disabled)
+        var current = profile
+        let one = try await first.prepareAgentHome(conversation: row, conversationID: id, sceneID: UUID(),
+            temporary: false, modelContext: context, profile: profile,
+            toolAdapter: homeAdapter(conversationID: id, temporary: false, profile: profile),
+            requireCurrentProfile: { guard current == profile else { throw HanlinHostError.staleContext } })
+        let saved = try first.saveAgentHomeState(.string("First window"), binding: one, replacing: nil)
+        let two = try await second.prepareAgentHome(conversation: row, conversationID: id, sceneID: UUID(),
+            temporary: false, modelContext: context, profile: profile,
+            toolAdapter: homeAdapter(conversationID: id, temporary: false, profile: profile), requireCurrentProfile: {})
+        #expect(throws: HanlinHostError.staleContext) { try second.requireAgentHome(one) }
+        let separate = try second.agentHomeState(two)
+        #expect(separate.state == nil && separate.recordRevision == saved.recordRevision)
+        _ = try second.saveAgentHomeState(.string("Second window"), binding: two, replacing: separate.recordRevision)
+        #expect(try first.agentHomeState(one).state?.value == .string("First window"))
+        #expect(throws: HanlinHostError.storeConflict) {
+            try first.saveAgentHomeState(.string("Stale writer"), binding: one, replacing: saved.recordRevision)
+        }
+        current.revision += 1
+        #expect(throws: HanlinHostError.staleContext) { try first.requireAgentHome(one) }
+        #expect(throws: HanlinHostError.staleContext) {
+            try first.saveAgentHomeState(.null, binding: one, replacing: 1)
+        }
+        #expect(try second.agentHomeState(two).state?.value == .string("Second window"))
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func staleHomeReleaseCannotCancelTheNextOriginalChatRun() async throws {
+        let container = try database(), context = container.mainContext
+        let row = ChatRecords(name: "Home to chat", type: "chat")
+        context.insert(row); try context.save()
+        let id = try #require(row.id), scene = UUID(), owner = HanlinAppAgentSessionOwner()
+        let profile = HanlinAgentProfile(name: "Home", model: .init(provider: "fixture", modelID: "primary"),
+            defaultToolExposure: .disabled)
+        let binding = try await owner.prepareAgentHome(conversation: row, conversationID: id, sceneID: scene,
+            temporary: false, modelContext: context, profile: profile,
+            toolAdapter: homeAdapter(conversationID: id, temporary: false, profile: profile), requireCurrentProfile: {})
+        let saved = try owner.saveAgentHomeState(.string("Preserve during next model turn"), binding: binding, replacing: nil)
+        try await owner.releaseAgentHome(binding)
+        let responseID = UUID(), response = ChatMessages(id: responseID, role: "assistant", text: "", record: row)
+        context.insert(response); try context.save()
+        let request = HanlinAppAgentSessionOwner.Request(conversation: row, conversationID: id,
+            sceneID: scene, rowID: responseID, uiRunID: UUID(), temporary: false, interaction: nil)
+        let gate = AppHistoryWriteGate(), config = configuration()
+        let queue = AppPartQueue([try .init(messageID: responseID, partID: UUID(), sequence: 0,
+            payload: .textDelta("The new original chat is still live"))], beforeNext: { await gate.pause() })
+        let source = try await owner.stream(request: request, modelContext: context, configuration: config,
+            engineFactory: { factory(config, queue: queue) }, toolAdapter: nil,
+            messages: [.init(role: .user, text: "Real next chat")], systemPrompt: nil)
+        let consumer = Task { @MainActor in
+            for try await event in source { try owner.receive(event, uiRunID: request.uiRunID) }
+        }
+        defer { consumer.cancel(); gate.release(); owner.cancel() }
+        await gate.waitUntilPaused()
+        let originalRun = try #require(owner.session?.currentRunID)
+        try await owner.releaseAgentHome(binding)
+        try await owner.cancelAgentHomeInvocation(binding, invocationID: UUID())
+        #expect(owner.isCurrentRequest(request.uiRunID) && owner.session?.currentRunID == originalRun)
+        #expect(throws: HanlinHostError.staleContext) { try owner.requireAgentHome(binding) }
+        gate.release()
+        try await consumer.value
+        try owner.producerStreamDrained(uiRunID: request.uiRunID)
+        let record = try JSONDecoder().decode(HanlinConversationRecord.self, from: #require(row.agentSDKRecordData))
+        #expect(record.agentHomeStates == [try #require(saved.state)])
+        #expect(owner.bindings.contains { $0.canonicalRunID == originalRun && $0.reference.messageID == responseID })
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func homeCannotPromoteProfileDisplayIdentityToConversationAuthority() async throws {
+        let container = try database(), context = container.mainContext
+        let row = ChatRecords(name: "Actual existing conversation", type: "chat")
+        context.insert(row); try context.save()
+        let id = try #require(row.id), owner = HanlinAppAgentSessionOwner()
+        defer { owner.cancel() }
+        let profile = HanlinAgentProfile(name: "Display identity", model: .init(provider: "fixture", modelID: "primary"))
+        do {
+            _ = try await owner.prepareAgentHome(conversation: row, conversationID: profile.id, sceneID: UUID(),
+                temporary: false, modelContext: context, profile: profile,
+                toolAdapter: homeAdapter(conversationID: id, temporary: false, profile: profile), requireCurrentProfile: {})
+            Issue.record("A Home profile display identity became a conversation")
+        } catch { #expect(error as? HanlinHostError == .staleContext) }
+        #expect(owner.session == nil && row.agentSDKRecordData == nil)
+        #expect(row.messages?.isEmpty ?? true)
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func rowlessRejectedHomeActionRetainsActualSessionWithoutManufacturingAResponseRow() async throws {
+        let container = try database(), context = container.mainContext
+        let row = ChatRecords(name: "No fabricated row", type: "chat")
+        context.insert(row); try context.save()
+        let id = try #require(row.id), owner = HanlinAppAgentSessionOwner()
+        defer { owner.cancel() }
+        let profile = HanlinAgentProfile(name: "No tools", model: .init(provider: "fixture", modelID: "primary"),
+            defaultToolExposure: .disabled)
+        let binding = try await owner.prepareAgentHome(conversation: row, conversationID: id, sceneID: UUID(),
+            temporary: false, modelContext: context, profile: profile,
+            toolAdapter: homeAdapter(conversationID: id, temporary: false, profile: profile), requireCurrentProfile: {})
+        let catalog = try await owner.agentHomeCatalog(binding)
+        let unknown = HanlinLogicalToolID(providerInstanceID: try .init(validating: "not-installed"),
+            localToolID: try .init(validating: "unavailable-action"))
+        do {
+            _ = try await owner.executeHomeAction(binding, logicalToolID: unknown, catalogRevision: catalog.revision,
+                arguments: .object([:]), invocationID: UUID())
+            Issue.record("A Home action outside the current catalog entered a tool")
+        } catch let failure as HanlinAgentHostOperationFailure {
+            #expect(failure.session == binding.session && failure.effectState == .notDispatched)
+        }
+        try owner.requireAgentHome(binding)
+        #expect(owner.session?.identity == binding.session && owner.session?.isRunning == false)
+        #expect(owner.bindings.isEmpty && (row.messages?.isEmpty ?? true))
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func originalClearHistoryRemovesHomeStateAndRunProvenanceWithCASBarrier() async throws {
+        let container = try database(), context = container.mainContext
+        let row = ChatRecords(name: "Original clear", type: "chat")
+        context.insert(row); try context.save()
+        let id = try #require(row.id), owner = HanlinAppAgentSessionOwner()
+        defer { owner.cancel() }
+        let profile = HanlinAgentProfile(name: "Retained state", model: .init(provider: "fixture", modelID: "primary"),
+            defaultToolExposure: .disabled)
+        let binding = try await owner.prepareAgentHome(conversation: row, conversationID: id, sceneID: UUID(),
+            temporary: false, modelContext: context, profile: profile,
+            toolAdapter: homeAdapter(conversationID: id, temporary: false, profile: profile), requireCurrentProfile: {})
+        _ = try owner.saveAgentHomeState(.string("Delete with history"), binding: binding, replacing: nil)
+        let previous = try JSONDecoder().decode(HanlinConversationRecord.self, from: #require(row.agentSDKRecordData))
+        let run = UUID()
+        let attempt = HanlinModelAttemptEvent(sequence: 1, candidateID: UUID(), selection: .primary,
+            step: 0, acquisitionIndex: 1, phase: .admitted, providerKind: "fixture", modelID: "primary")
+        let store = HanlinAppConversationStore(context: context, conversation: row, namespace: previous.namespace,
+            conversationID: id, temporary: false)
+        try await store.save(.init(namespace: previous.namespace, conversationID: id, revision: previous.revision + 1,
+            modelAttempts: [run: [attempt]], agentHomeStates: previous.agentHomeStates), replacing: previous.revision)
+        _ = try owner.clearHistory(conversation: row, conversationID: id, modelContext: context,
+            temporary: false, replacementText: "Original history cleared")
+        let cleared = try JSONDecoder().decode(HanlinConversationRecord.self, from: #require(row.agentSDKRecordData))
+        #expect(cleared.revision == previous.revision + 2 && cleared.entries.isEmpty)
+        #expect(cleared.agentHomeStates == nil && cleared.modelAttempts == nil)
+        #expect(throws: HanlinHostError.staleContext) { try owner.requireAgentHome(binding) }
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [1, 2])
+    func homeFirstStateSaveUpgradesExistingRecordWithoutDroppingHistory(formatVersion: Int) async throws {
+        let container = try database(), context = container.mainContext
+        let row = ChatRecords(name: "Existing record before Home", type: "chat")
+        context.insert(row); try context.save()
+        let id = try #require(row.id), owner = HanlinAppAgentSessionOwner(), scene = UUID(), run = UUID()
+        defer { owner.cancel() }
+        let profile = HanlinAgentProfile(name: "Existing profile", model: .init(provider: "fixture", modelID: "primary"),
+            defaultToolExposure: .disabled)
+        let binding = try await owner.prepareAgentHome(conversation: row, conversationID: id, sceneID: scene,
+            temporary: false, modelContext: context, profile: profile,
+            toolAdapter: homeAdapter(conversationID: id, temporary: false, profile: profile), requireCurrentProfile: {})
+        let old = HanlinConversationRecord(formatVersion: formatVersion, namespace: binding.session.context.namespace,
+            conversationID: id, revision: 0, model: profile.model, draft: "retain pending draft",
+            entries: [.init(runID: run, step: 0, sequence: 0, payload: .text("exact original history אבג"))],
+            agentProfileSnapshots: [run: profile])
+        row.agentSDKRecordData = try JSONEncoder().encode(old); try context.save()
+        let before = try owner.agentHomeState(binding)
+        #expect(before.recordRevision == 0 && before.state == nil)
+        let saved = try owner.saveAgentHomeState(.object(["form": .string("new form")]), binding: binding,
+            replacing: before.recordRevision)
+        let fresh = ModelContext(container)
+        let reopenedRow = try #require(fresh.fetch(FetchDescriptor<ChatRecords>()).first { $0.id == id })
+        let current = try JSONDecoder().decode(HanlinConversationRecord.self, from: #require(reopenedRow.agentSDKRecordData))
+        #expect(current.formatVersion == 3 && current.revision == 1)
+        #expect(current.draft == old.draft && current.entries == old.entries && current.model == old.model)
+        #expect(current.agentProfileSnapshots == old.agentProfileSnapshots && current.modelAttempts == nil)
+        #expect(current.agentHomeStates == [try #require(saved.state)])
+        #expect(row.messages?.isEmpty ?? true)
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [0, 1, 2])
+    func primaryProviderIdentityRemainsConfiguredAcrossSharedWireDialect(mode: Int) async throws {
+        let container = try database(), context = container.mainContext
+        let row = ChatRecords(name: "Canonical configured provider", type: "chat")
+        context.insert(row)
+        let id = try #require(row.id), responseID = UUID(), scene = UUID()
+        context.insert(ChatMessages(id: responseID, role: "assistant", text: "", record: row)); try context.save()
+        let company = mode == 1 ? "custom-provider-two" : "custom-provider-one"
+        let config = HanlinChatModelConfiguration(modelID: "wire-model", baseModelID: "saved-model", company: company,
+            apiType: "openai", endpoint: URL(string: "https://fixture.invalid/v1")!, apiKey: "fixture-not-live")
+        let other = HanlinChatModelConfiguration(modelID: "wire-model", baseModelID: "saved-model", company: "different-company",
+            apiType: "openai", endpoint: URL(string: "https://fixture.invalid/v1")!, apiKey: "fixture-not-live")
+        #expect(HanlinAISDKProviderFactory.descriptor(for: config).kind == HanlinAISDKProviderFactory.descriptor(for: other).kind)
+        let reference = HanlinModelReference(provider: company, modelID: "saved-model")
+        let profile: HanlinAgentProfile? = mode == 2 ? nil : .init(name: "Frozen primary", model: reference,
+            defaultToolExposure: .disabled)
+        let owner = HanlinAppAgentSessionOwner(); defer { owner.cancel() }
+        let request = HanlinAppAgentSessionOwner.Request(conversation: row, conversationID: id, sceneID: scene,
+            rowID: responseID, uiRunID: UUID(), temporary: false, interaction: nil)
+        let queue = AppPartQueue([try .init(messageID: responseID, partID: UUID(), sequence: 0, payload: .textDelta("original response"))])
+        let stream = try await owner.stream(request: request, modelContext: context, configuration: config,
+            engineFactory: { factory(config, queue: queue) }, toolAdapter: nil,
+            messages: [.init(role: .user, text: "Use this original configured provider")], systemPrompt: nil, agentProfile: profile)
+        for try await event in stream { try owner.receive(event, uiRunID: request.uiRunID) }
+        try owner.producerStreamDrained(uiRunID: request.uiRunID)
+        let stored = try JSONDecoder().decode(HanlinConversationRecord.self, from: #require(row.agentSDKRecordData))
+        #expect(stored.model == reference)
+        if let profile { #expect(stored.agentProfileSnapshots?.values.contains(profile) == true) }
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [false, true])
+    func mismatchingPrimaryProfileCannotStartTheOriginalEngine(wrongModel: Bool) async throws {
+        let container = try database(), context = container.mainContext
+        let row = ChatRecords(name: "Reject wrong configured primary", type: "chat")
+        context.insert(row)
+        let id = try #require(row.id), responseID = UUID()
+        context.insert(ChatMessages(id: responseID, role: "assistant", text: "", record: row)); try context.save()
+        let config = HanlinChatModelConfiguration(modelID: "wire-model", baseModelID: "saved-model", company: "configured-provider",
+            apiType: "openai", endpoint: URL(string: "https://fixture.invalid/v1")!, apiKey: "fixture-not-live")
+        let profile = HanlinAgentProfile(name: "Different saved selection",
+            model: .init(provider: wrongModel ? "configured-provider" : "other-provider",
+                         modelID: wrongModel ? "other-model" : "saved-model"))
+        let owner = HanlinAppAgentSessionOwner(); defer { owner.cancel() }
+        let request = HanlinAppAgentSessionOwner.Request(conversation: row, conversationID: id, sceneID: UUID(),
+            rowID: responseID, uiRunID: UUID(), temporary: false, interaction: nil)
+        var engineCreated = false
+        do {
+            _ = try await owner.stream(request: request, modelContext: context, configuration: config,
+                engineFactory: { engineCreated = true; return factory(config, queue: AppPartQueue([])) }, toolAdapter: nil,
+                messages: [.init(role: .user, text: "Valid input must not mask the identity rejection")],
+                systemPrompt: nil, agentProfile: profile)
+            Issue.record("A mismatched configured primary reached the original engine")
+        } catch { #expect(error as? HanlinHostError == .resultMismatch) }
+        #expect(!engineCreated && owner.session == nil && row.agentSDKRecordData == nil)
     }
 }

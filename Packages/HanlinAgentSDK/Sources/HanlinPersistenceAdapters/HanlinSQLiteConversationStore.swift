@@ -10,6 +10,13 @@ public struct HanlinPublishedTranscriptVersion: Equatable, Sendable {
     fileprivate let cutoverGeneration: Int64?
 }
 
+/// An execution lifetime follows the publication, independently of ordinary record revisions.
+struct HanlinExecutionPublication: Equatable, Sendable {
+    fileprivate let conversationID: UUID
+    fileprivate let publication: Data
+    fileprivate let cutoverGeneration: Int64?
+}
+
 /// One canonical SQLite database shared by authorized applications. Each store is a scoped,
 /// revocable view. WAL and BEGIN IMMEDIATE coordinate separate processes, not just Swift actors.
 public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationStore {
@@ -353,10 +360,37 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
         }
     }
 
-    public func loadExecutionRecord(_ id: UUID) throws -> HanlinConversationRecord? {
+    /// Capture one publication for the original Session adapter. Recovery/export continues
+    /// to use executionRecords, including while an imported conversation is still prepared.
+    func executionPublication(_ id: UUID) throws -> HanlinExecutionPublication {
         try access.withAccess {
             try database.transaction(write: false) {
+                try requireCanonicalWrite(id)
                 _ = try requireSummary(id)
+                return try currentExecutionPublication(id)
+            }
+        }
+    }
+
+    private func currentExecutionPublication(_ id: UUID) throws -> HanlinExecutionPublication {
+        guard let state = try publicationState(id) else { throw HanlinHostError.staleContext }
+        return .init(conversationID: id, publication: state.stamp, cutoverGeneration: state.generation)
+    }
+
+    private func validateExecutionPublication(_ id: UUID, expecting publication: HanlinExecutionPublication?) throws {
+        if let publication, try currentExecutionPublication(id) != publication { throw HanlinHostError.storeConflict }
+    }
+
+    public func loadExecutionRecord(_ id: UUID) throws -> HanlinConversationRecord? {
+        try loadExecutionRecord(id, expecting: nil)
+    }
+
+    func loadExecutionRecord(_ id: UUID, expecting publication: HanlinExecutionPublication?) throws -> HanlinConversationRecord? {
+        try access.withAccess {
+            try database.transaction(write: false) {
+                try requireCanonicalWrite(id)
+                _ = try requireSummary(id)
+                try validateExecutionPublication(id, expecting: publication)
                 return try executionRecord(id, namespace: context.namespace)
             }
         }
@@ -402,6 +436,11 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
     }
 
     public func saveExecutionRecord(_ record: HanlinConversationRecord, replacing revision: UInt64?) throws {
+        try saveExecutionRecord(record, replacing: revision, expecting: nil)
+    }
+
+    func saveExecutionRecord(_ record: HanlinConversationRecord, replacing revision: UInt64?,
+                             expecting publication: HanlinExecutionPublication?) throws {
         try record.validate()
         guard record.namespace == context.namespace else { throw HanlinHostError.staleContext }
         let data = try Self.encode(record)
@@ -410,6 +449,8 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
             try database.transaction(write: true) {
                 try requireCanonicalWrite(record.conversationID)
                 let old = try requireSummary(record.conversationID)
+                // Validate after BEGIN IMMEDIATE, in the same transaction as the CAS mutation.
+                try validateExecutionPublication(record.conversationID, expecting: publication)
                 guard old.memberships.contains(where: { $0.matchesHost(context.namespace) && $0.isActive }) else {
                     throw HanlinHostError.denied
                 }
@@ -444,10 +485,16 @@ public actor HanlinSQLiteConversationStore: HanlinSharedConversationMigrationSto
     /// Deletes only this execution subrecord, leaving a CAS tombstone. It cannot erase another
     /// host's transcript or silently reinterpret "remove membership" as global deletion.
     public func deleteExecutionRecord(_ id: UUID, replacing revision: UInt64) throws {
+        try deleteExecutionRecord(id, replacing: revision, expecting: nil)
+    }
+
+    func deleteExecutionRecord(_ id: UUID, replacing revision: UInt64,
+                               expecting publication: HanlinExecutionPublication?) throws {
         try access.withAccess {
             try database.transaction(write: true) {
                 try requireCanonicalWrite(id)
                 let old = try requireSummary(id)
+                try validateExecutionPublication(id, expecting: publication)
                 guard old.memberships.contains(where: { $0.matchesHost(context.namespace) && $0.isActive }),
                       let record = try executionRecord(id, namespace: context.namespace),
                       record.revision == revision else { throw HanlinHostError.storeConflict }
