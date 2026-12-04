@@ -498,7 +498,7 @@ struct MiniAppsStudioDesignReferenceTests {
     @Test func originalDescriptionDefinitionAndProvenanceSurviveDraftAndRequestRoundTrip() throws {
         let reference = fixture()
         let stored = try reference.encoded()
-        let restored = try #require(MiniAppsStudioDesignReference.restored(from: stored))
+        let restored = try #require(try MiniAppsStudioDesignReference.restored(from: stored))
         #expect(restored.id == reference.id)
         #expect(restored.definitionJSON.utf8.elementsEqual(reference.definitionJSON.utf8))
         #expect(restored.sourcePackages == reference.sourcePackages)
