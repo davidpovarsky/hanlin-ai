@@ -21,6 +21,8 @@ enum NativeCapabilityID: String, Codable, Hashable, CaseIterable {
     case microphone
     case speech
     case translation
+    case music
+    case screenCapture
 
     var title: String {
         switch self {
@@ -42,6 +44,8 @@ enum NativeCapabilityID: String, Codable, Hashable, CaseIterable {
         case .microphone: return "Microphone"
         case .speech: return "Speech"
         case .translation: return "Translation"
+        case .music: return RuntimeL10n.appleNative("musicNative.title")
+        case .screenCapture: return RuntimeL10n.appleNative("Screen capture")
         }
     }
 }
@@ -120,6 +124,10 @@ struct NativeCapabilityRequest: Identifiable, Hashable, Codable {
             return .supported(NativeCapabilityRequest(.speech, reason: reason, optional: optional))
         case "translation":
             return .supported(NativeCapabilityRequest(.translation, reason: reason, optional: optional))
+        case "music":
+            return .supported(NativeCapabilityRequest(.music, reason: reason, optional: optional))
+        case "screen_capture":
+            return .supported(NativeCapabilityRequest(.screenCapture, reason: reason, optional: optional))
         default:
             return .unsupported(
                 NativeCapabilityDiagnostic(

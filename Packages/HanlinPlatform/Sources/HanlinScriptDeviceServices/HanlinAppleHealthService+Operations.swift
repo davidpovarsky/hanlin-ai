@@ -9,9 +9,11 @@ extension HanlinAppleHealthService {
     public nonisolated static func capabilities() -> HanlinHealthCapabilities {
         let context = Bundle.main.bundleURL.pathExtension.lowercased()
         let description = Bundle.main.object(forInfoDictionaryKey: "NSHealthShareUsageDescription") as? String
+        let writeDescription = Bundle.main.object(forInfoDictionaryKey: "NSHealthUpdateUsageDescription") as? String
         return .init(healthDataAvailable: HKHealthStore.isHealthDataAvailable(), platform: "iOS",
             applicationContext: context == "app" ? "application" : context == "appex" ? "extension" : "other",
             readUsageDescriptionPresent: !(description?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true),
+            writeUsageDescriptionPresent: !(writeDescription?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true),
             readAuthorization: "notDisclosed",
             implementedOperations: HanlinHealthOperation.allCases.map { "health." + $0.rawValue },
             observedAt: .init(Date()))
@@ -28,7 +30,7 @@ extension HanlinAppleHealthService {
         try Task.checkCancellation()
         try request.validate()
         guard input == nil && outputURL == nil else {
-            throw HanlinAppleHealthError.invalidRequest("health_read_operations_accept_no_resources")
+            throw HanlinAppleHealthError.invalidRequest("health_data_operations_accept_no_resources")
         }
         try Self.validateNativeRequest(request)
         var result = HanlinHealthResult(operation: request.operation)
@@ -78,14 +80,22 @@ extension HanlinAppleHealthService {
             result = try readCharacteristics(request)
         case .activitySummaries:
             result = try await queryActivitySummaries(request)
+        case .writeSamples:
+            result.mutationReceipt = try await writeSamples(request)
+        case .deleteOwnSamples:
+            result.mutationReceipt = try await deleteOwnSamples(request)
         }
         // Preserve the completed system authorization flow if cancellation arrives
         // late. Completion does not disclose a read grant and cannot be replayed.
-        if request.operation != .requestAuthorization { try Task.checkCancellation() }
+        if request.operation != .requestAuthorization && !request.operation.isMutation { try Task.checkCancellation() }
+        Self.updateMutationCompletion(&result)
         let count = result.samples.count + result.deletedSampleIDs.count + result.buckets.count
             + result.characteristics.count + result.activitySummaries.count + result.sources.count
+        let observedCount = result.mutationReceipt.map {
+            $0.confirmedDeletedCount ?? String($0.confirmedSavedSampleIDs.count)
+        } ?? String(count)
         await progress?(.init(operation: request.operation, stage: result.completionStatus,
-            observedRecordCount: String(count), observedAt: .init(Date())))
+            observedRecordCount: observedCount, observedAt: .init(Date())))
         if request.operation == .requestAuthorization, Task.isCancelled,
            let authorization = result.authorization, authorization.requestCompleted {
             // The progress consumer may suspend after the native receipt. Keep
@@ -96,11 +106,35 @@ extension HanlinAppleHealthService {
                 requestStatusObservedPhase: authorization.requestStatusObservedPhase,
                 requestCompleted: true, cancelledAfterRequestCompleted: true, types: authorization.types)
             result.completionStatus = "cancelledAfterAuthorizationCompleted"
-        } else if request.operation != .requestAuthorization { try Task.checkCancellation() }
+        } else if request.operation != .requestAuthorization && !request.operation.isMutation { try Task.checkCancellation() }
+        Self.updateMutationCompletion(&result)
         return result
     }
 
+    private nonisolated static func updateMutationCompletion(_ result: inout HanlinHealthResult) {
+        guard var receipt = result.mutationReceipt else { return }
+        receipt.cancellationRequestedAfterSubmission = receipt.cancellationRequestedAfterSubmission || Task.isCancelled
+        result.mutationReceipt = receipt
+        if receipt.cancellationRequestedAfterSubmission { result.completionStatus = "cancelledAfterSubmission" }
+        else {
+            switch receipt.outcome {
+            case .committed: result.completionStatus = "completed"
+            case .notCommitted: result.completionStatus = "notCommitted"
+            case .unconfirmed: result.completionStatus = "unconfirmed"
+            }
+        }
+    }
+
     nonisolated static func validateNativeRequest(_ request: HanlinHealthRequest) throws {
+        if let identifiers = request.writeTypeIdentifiers {
+            for identifier in identifiers { _ = try HanlinAppleHealthTypes.writableDefinition(identifier) }
+        }
+        if let samples = request.samples {
+            for sample in samples { try Task.checkCancellation(); try validateWriteSample(sample) }
+        }
+        if request.operation == .deleteOwnSamples {
+            _ = try HanlinAppleHealthTypes.writableDefinition(request.requiredTypeIdentifier())
+        }
         if let identifiers = request.typeIdentifiers {
             for identifier in identifiers {
                 let definition = try HanlinAppleHealthTypes.definition(identifier)
@@ -135,19 +169,27 @@ extension HanlinAppleHealthService {
 
     private func authorization(_ request: HanlinHealthRequest) async throws -> HanlinHealthAuthorizationResult {
         let identifiers = request.typeIdentifiers ?? []
-        let types = try identifiers.map { try HanlinAppleHealthTypes.definition($0).type }
+        let sharingIdentifiers = request.writeTypeIdentifiers ?? []
+        let readTypes = try identifiers.map { try HanlinAppleHealthTypes.definition($0).type }
+        let sharingTypes = try sharingIdentifiers.map { identifier -> HKSampleType in
+            _ = try HanlinAppleHealthTypes.writableDefinition(identifier)
+            return try HanlinAppleHealthTypes.sampleType(identifier)
+        }
+        let types = try Set(identifiers + sharingIdentifiers).sorted().map { try HanlinAppleHealthTypes.definition($0).type }
         try Task.checkCancellation()
-        let status = try await store.statusForAuthorizationRequest(toShare: [], read: Set(types))
+        let status = try await store.statusForAuthorizationRequest(toShare: Set(sharingTypes), read: Set(readTypes))
         try Task.checkCancellation()
         let requested = request.operation == .requestAuthorization
         if requested {
             let capabilities = Self.capabilities()
             let foreground = await MainActor.run { UIApplication.shared.applicationState == .active }
-            guard capabilities.applicationContext == "application", capabilities.readUsageDescriptionPresent, foreground else {
+            guard capabilities.applicationContext == "application", foreground,
+                  readTypes.isEmpty || capabilities.readUsageDescriptionPresent,
+                  sharingTypes.isEmpty || capabilities.writeUsageDescriptionPresent == true else {
                 throw HanlinAppleHealthError.authorizationPresentationUnavailable
             }
             try Task.checkCancellation()
-            try await store.requestAuthorization(toShare: [], read: Set(types))
+            try await store.requestAuthorization(toShare: Set(sharingTypes), read: Set(readTypes))
         }
         let observations = types.map { type -> HanlinHealthAuthorizationItem in
             let sharing: String
@@ -168,7 +210,7 @@ extension HanlinAppleHealthService {
         case .unnecessary: statusString = "unnecessary"
         @unknown default: statusString = "unknown"
         }
-        return .init(requestedReadTypeIdentifiers: identifiers, requestedSharingTypeIdentifiers: [],
+        return .init(requestedReadTypeIdentifiers: identifiers, requestedSharingTypeIdentifiers: sharingIdentifiers,
             requestStatus: statusString, requestStatusObservedPhase: requested ? "beforeRequest" : "currentObservation",
             requestCompleted: requested, cancelledAfterRequestCompleted: requested && Task.isCancelled, types: observations)
     }
@@ -186,13 +228,25 @@ extension HanlinAppleHealthService {
         return value
     }
 
+    /// HealthKit resolves this identity from the actual calling application.
+    /// Command-line and unhosted test contexts cannot manufacture an app source.
+    nonisolated static func currentAppSource() throws -> HKSource {
+        let bundle = Bundle.main
+        guard ["app", "appex"].contains(bundle.bundleURL.pathExtension.lowercased()),
+              let identifier = bundle.bundleIdentifier,
+              !identifier.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw HanlinAppleHealthError.nativeValue("application_source_requires_application_bundle")
+        }
+        return HKSource.default()
+    }
+
     func samplePredicate(type: HKSampleType, query: HanlinHealthQuery) async throws -> NSPredicate {
         var options: HKQueryOptions = []
         if query.strictStartDate { options.insert(.strictStartDate) }
         if query.strictEndDate { options.insert(.strictEndDate) }
         var predicates = [HKQuery.predicateForSamples(withStart: query.startDate, end: query.endDate, options: options)]
         if query.onlyCurrentAppSource {
-            predicates.append(HKQuery.predicateForObjects(from: HKSource.default()))
+            predicates.append(HKQuery.predicateForObjects(from: try Self.currentAppSource()))
         } else if let identifiers = query.sourceBundleIdentifiers {
             try Task.checkCancellation()
             // Resolve real native identities across this type's readable history;
