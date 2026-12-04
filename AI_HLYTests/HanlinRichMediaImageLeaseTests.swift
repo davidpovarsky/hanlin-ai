@@ -290,10 +290,18 @@ struct HanlinRichMediaImageLeaseTests {
                 var fixedButton: NSObject? = try await leaseGalleryButton(fixed.description, in: host.view)
                 try #require(fixedButton?.accessibilityActivate() == true)
                 fixedButton = nil
-                try await leaseGalleryWait { leaseQuickLook(in: host)?.currentPreviewItem?.previewItemURL == fixedFile.url }
+                try await leaseGalleryWait("selected original Quick Look file", evidence: {
+                    ["expectedURL": fixedFile.url.absoluteString,
+                     "actualURL": leaseQuickLook(in: host)?.currentPreviewItem?.previewItemURL?.absoluteString ?? "nil",
+                     "presentedController": String(describing: host.presentedViewController)]
+                }) { leaseQuickLook(in: host)?.currentPreviewItem?.previewItemURL == fixedFile.url }
                 let next = try leaseGalleryItem(id: "current-after-preview", suffix: "after-preview")
                 control.items = [fixed, next]
-                try await leaseGalleryWait {
+                try await leaseGalleryWait("applied item identities while current preview remains", evidence: {
+                    ["expectedIdentity": leaseGalleryIdentityValue([fixed, next]),
+                     "actualIdentity": originalEditor.accessibilityValue ?? "nil",
+                     "editorAttached": String(originalEditor.window === host.view.window)]
+                }) {
                     originalEditor.accessibilityValue == leaseGalleryIdentityValue([fixed, next])
                 }
                 #expect(leaseQuickLook(in: host)?.currentPreviewItem?.previewItemURL == fixedFile.url)
@@ -303,14 +311,20 @@ struct HanlinRichMediaImageLeaseTests {
                 // Removing the selected actual source retires the original URL
                 // selection and modifier; it does not keep an unrelated old file.
                 control.items = [next]
-                try await leaseGalleryWait { host.presentedViewController == nil }
+                try await leaseGalleryWait("removed selected source dismisses preview", evidence: {
+                    ["presentedController": String(describing: host.presentedViewController)]
+                }) { host.presentedViewController == nil }
                 _ = try await leaseGalleryButton(next.description, in: host.view)
                 try await leaseWaitUntil { !FileManager.default.fileExists(atPath: fixedFile.url.path) }
                 #expect(try fixture.files().count == 1)
                 #expect(await fixture.transport.fetchCount(fixed.image) == 1)
                 fixture.clock.advance(301)
                 control.visible = false
-                try await leaseGalleryWait { recorder.disappearances > 0 }
+                try await leaseGalleryWait("original Gallery parent disappearance", evidence: {
+                    ["appearances": String(recorder.appearances),
+                     "disappearances": String(recorder.disappearances),
+                     "requestedVisible": String(control.visible)]
+                }) { recorder.disappearances > 0 }
                 try await leaseWaitUntil { fixture.pending.total == 0 && (try? fixture.files().isEmpty) == true }
                 withExtendedLifetime(retiredButton) {}
             }
@@ -564,15 +578,50 @@ private func withImageLeaseGallery(_ control: ImageLeaseGalleryControl, store: H
 }
 
 @MainActor
-private func leaseGalleryWait(_ condition: @MainActor () -> Bool) async throws {
+private func leaseGalleryWait(_ phase: String,
+    evidence: @MainActor () -> [String: String] = { [:] },
+    _ condition: @MainActor () -> Bool) async throws {
     let clock = ContinuousClock(), deadline = clock.now.advanced(by: .seconds(3))
+    let started = ProcessInfo.processInfo.systemUptime
+    var completed = false
+    print("HANLIN_IMAGE_LEASE_WAIT begin phase=\(phase) uptime=\(started)")
+    defer {
+        let finished = ProcessInfo.processInfo.systemUptime
+        let observed = evidence()
+        print("HANLIN_IMAGE_LEASE_WAIT end phase=\(phase) completed=\(completed) elapsed=\(finished - started) evidence=\(observed)")
+        if !completed {
+            // Preserve observations at this original await boundary, before
+            // the existing host/store cleanup runs. This does not change its
+            // predicate, deadline, action dispatch or production implementation.
+            let report: [String: Any] = ["phase": phase, "startedUptime": started,
+                "finishedUptime": finished, "originalDeadlineSeconds": 3,
+                "completed": completed, "evidence": observed,
+                "scope": "Original mounted Gallery wait diagnostic; no causal result inferred"]
+            do {
+                Attachment.record(try JSONSerialization.data(withJSONObject: report,
+                    options: [.prettyPrinted, .sortedKeys]), named: "image-lease-native-wait-failure.json")
+            } catch { Issue.record("Could not preserve original Gallery wait evidence: \(error)") }
+        }
+    }
     while !condition(), clock.now < deadline { try await Task.sleep(for: .milliseconds(10)) }
-    try #require(condition(), "The actual original Gallery did not reach the expected native state")
+    try #require(condition(), "The actual original Gallery did not reach the expected native state: \(phase)")
+    completed = true
 }
 
 @MainActor
 private func leaseGalleryButton(_ label: String, in view: UIView) async throws -> NSObject {
-    try await leaseGalleryWait {
+    try await leaseGalleryWait("enabled original button: " + label, evidence: {
+        let button = leaseGalleryElement(label: label, in: view)
+        let window = view.window
+        return ["expectedLabel": label, "buttonFound": String(button != nil),
+                "buttonTraits": button.map { String($0.accessibilityTraits.rawValue) } ?? "nil",
+                "buttonFrame": button.map { NSCoder.string(for: $0.accessibilityFrame) } ?? "nil",
+                "viewAttached": String(window != nil),
+                "keyWindow": String(window?.isKeyWindow == true),
+                "windowHidden": String(window?.isHidden == true),
+                "sceneState": String(describing: window?.windowScene?.activationState),
+                "viewFrame": NSCoder.string(for: view.frame)]
+    }) {
         guard let button = leaseGalleryElement(label: label, in: view) else { return false }
         return !button.accessibilityTraits.contains(.notEnabled)
     }
