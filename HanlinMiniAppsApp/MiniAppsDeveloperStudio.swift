@@ -1175,23 +1175,25 @@ private struct MiniAppsStudioPropertiesView: View {
     var body: some View {
         NavigationStack {
             Form {
-                if project.engine == "expo" {
+                if project.engine == "expo" || project.engine == "nativescript" {
                     Section {
-                        Button(studioPropertyInsertionText("Add property"), systemImage: "plus") {
-                            showsPropertyInsertion = true
+                        if project.engine == "expo" {
+                            Button(studioPropertyInsertionText("Add property"), systemImage: "plus") {
+                                showsPropertyInsertion = true
+                            }
+                            .disabled(project.isBusy || isLoading)
+                            .accessibilityIdentifier("miniapps-visual-add-property")
+                            Button(studioCompositionText("Add child component"), systemImage: "square.stack.3d.up.badge.a") {
+                                showsComposition = true
+                            }
+                            .disabled(project.isBusy || isLoading)
+                            .accessibilityIdentifier("miniapps-visual-add-component")
+                            Button(studioStructureText("Manage children"), systemImage: "arrow.up.arrow.down") {
+                                showsStructure = true
+                            }
+                            .disabled(project.isBusy || isLoading)
+                            .accessibilityIdentifier("miniapps-visual-manage-children")
                         }
-                        .disabled(project.isBusy || isLoading)
-                        .accessibilityIdentifier("miniapps-visual-add-property")
-                        Button(studioCompositionText("Add child component"), systemImage: "square.stack.3d.up.badge.a") {
-                            showsComposition = true
-                        }
-                        .disabled(project.isBusy || isLoading)
-                        .accessibilityIdentifier("miniapps-visual-add-component")
-                        Button(studioStructureText("Manage children"), systemImage: "arrow.up.arrow.down") {
-                            showsStructure = true
-                        }
-                        .disabled(project.isBusy || isLoading)
-                        .accessibilityIdentifier("miniapps-visual-manage-children")
                         Button(studioStructuredText("Data and options"), systemImage: "list.bullet.rectangle") {
                             showsStructuredValues = true
                         }
