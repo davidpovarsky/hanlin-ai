@@ -95,6 +95,13 @@ enum HanlinAgentSchemaEditing {
         return candidate
     }
 
+    static func newProperty(named name: String, in schema: HanlinJSONValue) -> Property {
+        .init(name: name, schema: .object(["type": .string("string")]),
+              required: JSONEditing.requiredNames(in: schema).map { names in
+                  names.contains { JSONEditing.sameKey($0, name) }
+              })
+    }
+
     static func property(named name: String, in schema: HanlinJSONValue) -> Property? {
         guard let value = JSONEditing.properties(in: schema)?[name] else { return nil }
         return .init(name: name, schema: value,

@@ -234,9 +234,7 @@ struct HanlinAgentSchemaEditor: View {
                 Button(text("Add property"), systemImage: "plus") {
                     perform {
                         guard let current = schema else { throw Editing.EditError.changedValue }
-                        schema = try Editing.applying(.init(name: newProperty,
-                            schema: .object(["type": .string("string")]),
-                            required: JSONEditing.requiredNames(in: current).map { _ in false }),
+                        schema = try Editing.applying(Editing.newProperty(named: newProperty, in: current),
                             replacing: nil, in: current)
                         newProperty = ""
                     }

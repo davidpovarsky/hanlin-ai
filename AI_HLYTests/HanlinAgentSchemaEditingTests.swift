@@ -265,4 +265,17 @@ struct HanlinAgentSchemaEditingTests {
         #expect(try JSONEditing.equal(current, original))
         #expect(draft.value.schema == .object(["$ref": .string("missing")]))
     }
+    @Test func addingAnAlreadyRequiredNameKeepsItsExistingConstraint() throws {
+        let composed = "\u{00E9}", decomposed = "e\u{0301}"
+        let original: HanlinJSONValue = .object([
+            "type": .string("object"), "required": .array([.string(composed), .string("external")])
+        ])
+        let candidate = Editing.newProperty(named: composed, in: original)
+        #expect(candidate.required == true)
+        let changed = try Editing.applying(candidate, replacing: nil, in: original)
+        #expect(try JSONEditing.equal(JSONEditing.requiredNames(in: changed), [composed, "external"]))
+        #expect(Editing.newProperty(named: decomposed, in: original).required == false)
+        #expect(Editing.newProperty(named: "name", in: .object(["required": .bool(true)])).required == nil)
+    }
+
 }
