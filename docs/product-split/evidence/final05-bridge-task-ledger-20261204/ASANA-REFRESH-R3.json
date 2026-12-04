@@ -1,0 +1,529 @@
+{
+  "timestamp": "2026-12-04T03:44:30Z",
+  "records": [
+    {
+      "id": "1220374212463856",
+      "name": "[P0][MINIAPP-EXT-RUNTIME-E2E] חיבור כלל הרחבות iOS ל-NativeScript/Expo ול-Node/TS/Python/JSC/Shell — אינטגרציה מלאה",
+      "modified_at": "2026-12-04T03:36:59.384Z",
+      "completed": false,
+      "comments_returned": 6,
+      "last_returned_comment": "1221155239910822",
+      "subtasks": [
+        {
+          "gid": "1220374076374967",
+          "name": "[INT-07][CROSS-E2E] Two-engine signed extension acceptance matrix, evidence and release gate"
+        },
+        {
+          "gid": "1220374076374903",
+          "name": "[INT-03][NATIVESCRIPT] Generic runtime.execute + TypeScript/Shell, robust session scheduler and actions"
+        },
+        {
+          "gid": "1220374212455030",
+          "name": "[INT-06][HOST SERVICES] Expose supported iOS device/system services consistently to NS + Expo"
+        },
+        {
+          "gid": "1220374076032268",
+          "name": "[INT-01][AUDIT] מטריצת reachability מלאה: 4 הרחבות × 2 מנועים × 5 runtimes + System APIs"
+        },
+        {
+          "gid": "1220374076182161",
+          "name": "[INT-04][SHARE] Complete Share Extension -> MiniApp action dispatch, attachments and receipts"
+        },
+        {
+          "gid": "1220373923201005",
+          "name": "[INT-02][CORE] Unified MiniApp Invocation Router, typed envelope, durable AppGroup inbox/outbox"
+        },
+        {
+          "gid": "1220374216588741",
+          "name": "[INT-05][NOTIFICATIONS] Notification Service to MiniApp event router and safe deferred execution"
+        }
+      ]
+    },
+    {
+      "id": "1220823275216739",
+      "name": "[MINIAPPS-CROSS-APP][P0] אוצריא + Anytype ↔ Hanlin MiniApps — בורר משותף, החזרת עריכה וחלונות",
+      "modified_at": "2026-12-03T11:11:05.406Z",
+      "completed": false,
+      "comments_returned": 40,
+      "last_returned_comment": "1221126875902494",
+      "subtasks": [
+        {
+          "gid": "1220820444062560",
+          "name": "[MINIAPPS-BRIDGE-02] SDK קל: קטלוג, App Group, callbacks ובורר מועדפים"
+        },
+        {
+          "gid": "1220823277507811",
+          "name": "[MINIAPPS-BRIDGE-03] MiniApps producer — קלט/תוצאות וחלונות לפי invocation"
+        },
+        {
+          "gid": "1220828323110690",
+          "name": "[MINIAPPS-BRIDGE-04] אוצריא — בחירת טקסט ועורך הערות עם חזרה ושמירה"
+        },
+        {
+          "gid": "1220828323142465",
+          "name": "[MINIAPPS-BRIDGE-01] מיפוי המקורות, ממשק Apple ונקודות החיבור"
+        },
+        {
+          "gid": "1220820444037166",
+          "name": "[MINIAPPS-BRIDGE-05] Anytype — סרגל עורך, בחירה ועריכת מסמך אמיתית"
+        },
+        {
+          "gid": "1220828323139535",
+          "name": "[MINIAPPS-BRIDGE-06] אינטגרציה, חתימה משותפת ובדיקות Apple ממוקדות"
+        }
+      ]
+    },
+    {
+      "id": "1220917834401761",
+      "name": "[P0][MINIAPPS-SCRIPTABLE-1.8] השלמת יכולות מערכת, ווידג׳טים, Shortcuts ו־SDK — פערים ואימות מלא",
+      "modified_at": "2026-11-26T18:55:33.552Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": [
+        {
+          "gid": "1220917834527539",
+          "name": "[SCRIPTABLE-1.8-05][P1] Shortcuts — Dictionary/List, קלט ופלט עשירים ופעולות נוחות"
+        },
+        {
+          "gid": "1220918048749109",
+          "name": "[SCRIPTABLE-1.8-01][P0] Long Running ופעולות Shortcuts ברקע"
+        },
+        {
+          "gid": "1220917858139477",
+          "name": "[SCRIPTABLE-1.8-03][P0] Extra Large Portrait וכל גדלי WidgetKit"
+        },
+        {
+          "gid": "1220917858139608",
+          "name": "[SCRIPTABLE-1.8-00][P0] מיפוי השוואה מלא, עדכון בסיס ו-upstream"
+        },
+        {
+          "gid": "1220917858139776",
+          "name": "[SCRIPTABLE-1.8-02][P0] Toggle אינטראקטיבי מקורי ב-Expo Widgets ובדיקת פעולות"
+        },
+        {
+          "gid": "1220917858139353",
+          "name": "[SCRIPTABLE-1.8-09][P1] אמינות WidgetKit, timelines, שמירת תוכן ורענון"
+        },
+        {
+          "gid": "1220917858139541",
+          "name": "[SCRIPTABLE-1.8-06][P1] הרצה מקבילית של Shortcuts ומיני־אפליקציות וחלונות"
+        },
+        {
+          "gid": "1220917894278244",
+          "name": "[SCRIPTABLE-1.8-10][P1] כלי פיתוח, עורך, תיקיות, גלריה ויצירה גרפית — השוואה והשלמה ממוקדת"
+        },
+        {
+          "gid": "1220917943178136",
+          "name": "[SCRIPTABLE-1.8-08][P1] רכיבי ווידג׳ט: Buttons, Refresh, Progress/Gauge/Chart, תצוגה מקדימה"
+        },
+        {
+          "gid": "1220917858139672",
+          "name": "[SCRIPTABLE-1.8-04][P1] רקע שקוף אמיתי, Liquid Glass והתאמת רינדור"
+        },
+        {
+          "gid": "1220917943204408",
+          "name": "[SCRIPTABLE-1.8-11][P0] SDK אחיד, typings, manifest, validator, compiler ו-upstream provenance"
+        },
+        {
+          "gid": "1220918048685221",
+          "name": "[SCRIPTABLE-1.8-07][P1] Live Activities ו-Dynamic Island — אימות מלא בשני המנועים"
+        },
+        {
+          "gid": "1220917894260371",
+          "name": "[SCRIPTABLE-1.8-12][P0] אינטגרציה סופית, מטריצת בדיקות וקבלת מוצר"
+        }
+      ]
+    },
+    {
+      "id": "1220374076374967",
+      "name": "[INT-07][CROSS-E2E] Two-engine signed extension acceptance matrix, evidence and release gate",
+      "modified_at": "2026-11-10T03:59:36.355Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220374076374903",
+      "name": "[INT-03][NATIVESCRIPT] Generic runtime.execute + TypeScript/Shell, robust session scheduler and actions",
+      "modified_at": "2026-11-16T16:05:18.838Z",
+      "completed": false,
+      "comments_returned": 17,
+      "last_returned_comment": "1220541346819772",
+      "subtasks": []
+    },
+    {
+      "id": "1220374212455030",
+      "name": "[INT-06][HOST SERVICES] Expose supported iOS device/system services consistently to NS + Expo",
+      "modified_at": "2026-11-14T18:13:30.655Z",
+      "completed": false,
+      "comments_returned": 1,
+      "last_returned_comment": "1220539466268082",
+      "subtasks": []
+    },
+    {
+      "id": "1220374076032268",
+      "name": "[INT-01][AUDIT] מטריצת reachability מלאה: 4 הרחבות × 2 מנועים × 5 runtimes + System APIs",
+      "modified_at": "2026-12-01T13:20:55.223Z",
+      "completed": true,
+      "comments_returned": 2,
+      "last_returned_comment": "1221055350713258",
+      "subtasks": []
+    },
+    {
+      "id": "1220374076182161",
+      "name": "[INT-04][SHARE] Complete Share Extension -> MiniApp action dispatch, attachments and receipts",
+      "modified_at": "2026-12-04T00:17:29.175Z",
+      "completed": false,
+      "comments_returned": 14,
+      "last_returned_comment": "1221152680575747",
+      "subtasks": []
+    },
+    {
+      "id": "1220373923201005",
+      "name": "[INT-02][CORE] Unified MiniApp Invocation Router, typed envelope, durable AppGroup inbox/outbox",
+      "modified_at": "2026-11-13T10:48:08.494Z",
+      "completed": false,
+      "comments_returned": 6,
+      "last_returned_comment": "1220511829022517",
+      "subtasks": []
+    },
+    {
+      "id": "1220374216588741",
+      "name": "[INT-05][NOTIFICATIONS] Notification Service to MiniApp event router and safe deferred execution",
+      "modified_at": "2026-12-04T03:24:26.243Z",
+      "completed": false,
+      "comments_returned": 5,
+      "last_returned_comment": "1221155238500421",
+      "subtasks": []
+    },
+    {
+      "id": "1220820444062560",
+      "name": "[MINIAPPS-BRIDGE-02] SDK קל: קטלוג, App Group, callbacks ובורר מועדפים",
+      "modified_at": "2026-12-01T12:32:15.873Z",
+      "completed": false,
+      "comments_returned": 4,
+      "last_returned_comment": "1221053505152881",
+      "subtasks": []
+    },
+    {
+      "id": "1220823277507811",
+      "name": "[MINIAPPS-BRIDGE-03] MiniApps producer — קלט/תוצאות וחלונות לפי invocation",
+      "modified_at": "2026-12-04T03:43:35.514Z",
+      "completed": false,
+      "comments_returned": 32,
+      "last_returned_comment": "1221155254848945",
+      "subtasks": []
+    },
+    {
+      "id": "1220828323110690",
+      "name": "[MINIAPPS-BRIDGE-04] אוצריא — בחירת טקסט ועורך הערות עם חזרה ושמירה",
+      "modified_at": "2026-12-04T03:32:21.362Z",
+      "completed": false,
+      "comments_returned": 50,
+      "last_returned_comment": "1221155032236238",
+      "subtasks": [
+        {
+          "gid": "1220933253710763",
+          "name": "MiniApps · שתי החזרות מקוריות, כולל שמירה לאחר פתיחה קרה"
+        }
+      ]
+    },
+    {
+      "id": "1220828323142465",
+      "name": "[MINIAPPS-BRIDGE-01] מיפוי המקורות, ממשק Apple ונקודות החיבור",
+      "modified_at": "2026-11-24T03:19:05.444Z",
+      "completed": true,
+      "comments_returned": 1,
+      "last_returned_comment": "1220859448952201",
+      "subtasks": []
+    },
+    {
+      "id": "1220820444037166",
+      "name": "[MINIAPPS-BRIDGE-05] Anytype — סרגל עורך, בחירה ועריכת מסמך אמיתית",
+      "modified_at": "2026-11-29T01:05:51.871Z",
+      "completed": false,
+      "comments_returned": 25,
+      "last_returned_comment": "1220970925455683",
+      "subtasks": []
+    },
+    {
+      "id": "1220828323139535",
+      "name": "[MINIAPPS-BRIDGE-06] אינטגרציה, חתימה משותפת ובדיקות Apple ממוקדות",
+      "modified_at": "2026-12-04T00:40:53.183Z",
+      "completed": false,
+      "comments_returned": 50,
+      "last_returned_comment": "1221152986917158",
+      "subtasks": []
+    },
+    {
+      "id": "1220933253710763",
+      "name": "MiniApps · שתי החזרות מקוריות, כולל שמירה לאחר פתיחה קרה",
+      "modified_at": "2026-11-26T14:59:05.184Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220917834527539",
+      "name": "[SCRIPTABLE-1.8-05][P1] Shortcuts — Dictionary/List, קלט ופלט עשירים ופעולות נוחות",
+      "modified_at": "2026-11-28T19:25:28.975Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220918048749109",
+      "name": "[SCRIPTABLE-1.8-01][P0] Long Running ופעולות Shortcuts ברקע",
+      "modified_at": "2026-11-28T20:13:45.010Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220917858139477",
+      "name": "[SCRIPTABLE-1.8-03][P0] Extra Large Portrait וכל גדלי WidgetKit",
+      "modified_at": "2026-11-28T23:53:57.607Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220917858139608",
+      "name": "[SCRIPTABLE-1.8-00][P0] מיפוי השוואה מלא, עדכון בסיס ו-upstream",
+      "modified_at": "2026-11-26T17:58:45.470Z",
+      "completed": true,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220917858139776",
+      "name": "[SCRIPTABLE-1.8-02][P0] Toggle אינטראקטיבי מקורי ב-Expo Widgets ובדיקת פעולות",
+      "modified_at": "2026-12-04T03:43:23.078Z",
+      "completed": false,
+      "comments_returned": 2,
+      "last_returned_comment": "1221155241043135",
+      "subtasks": []
+    },
+    {
+      "id": "1220917858139353",
+      "name": "[SCRIPTABLE-1.8-09][P1] אמינות WidgetKit, timelines, שמירת תוכן ורענון",
+      "modified_at": "2026-12-04T02:21:13.615Z",
+      "completed": false,
+      "comments_returned": 1,
+      "last_returned_comment": "1221154427474329",
+      "subtasks": []
+    },
+    {
+      "id": "1220917858139541",
+      "name": "[SCRIPTABLE-1.8-06][P1] הרצה מקבילית של Shortcuts ומיני־אפליקציות וחלונות",
+      "modified_at": "2026-11-28T19:44:01.180Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220917894278244",
+      "name": "[SCRIPTABLE-1.8-10][P1] כלי פיתוח, עורך, תיקיות, גלריה ויצירה גרפית — השוואה והשלמה ממוקדת",
+      "modified_at": "2026-11-29T00:13:43.427Z",
+      "completed": false,
+      "comments_returned": 1,
+      "last_returned_comment": "1220933414787560",
+      "subtasks": []
+    },
+    {
+      "id": "1220917943178136",
+      "name": "[SCRIPTABLE-1.8-08][P1] רכיבי ווידג׳ט: Buttons, Refresh, Progress/Gauge/Chart, תצוגה מקדימה",
+      "modified_at": "2026-12-04T02:47:09.932Z",
+      "completed": false,
+      "comments_returned": 2,
+      "last_returned_comment": "1221154647768497",
+      "subtasks": []
+    },
+    {
+      "id": "1220917858139672",
+      "name": "[SCRIPTABLE-1.8-04][P1] רקע שקוף אמיתי, Liquid Glass והתאמת רינדור",
+      "modified_at": "2026-11-28T23:53:57.571Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220917943204408",
+      "name": "[SCRIPTABLE-1.8-11][P0] SDK אחיד, typings, manifest, validator, compiler ו-upstream provenance",
+      "modified_at": "2026-12-04T03:03:04.196Z",
+      "completed": false,
+      "comments_returned": 6,
+      "last_returned_comment": "1221154713762643",
+      "subtasks": []
+    },
+    {
+      "id": "1220918048685221",
+      "name": "[SCRIPTABLE-1.8-07][P1] Live Activities ו-Dynamic Island — אימות מלא בשני המנועים",
+      "modified_at": "2026-11-28T22:30:26.678Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220917894260371",
+      "name": "[SCRIPTABLE-1.8-12][P0] אינטגרציה סופית, מטריצת בדיקות וקבלת מוצר",
+      "modified_at": "2026-11-30T16:42:59.725Z",
+      "completed": false,
+      "comments_returned": 2,
+      "last_returned_comment": "1220968968963631",
+      "subtasks": []
+    },
+    {
+      "id": "1220033159994170",
+      "name": "[P0][WX-ENGINE-ROUTER] בחירת Expo/ScriptWidget/Legacy לכל חבילת ווידג׳ט ומופע",
+      "modified_at": "2026-11-10T04:00:25.505Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220033290541206",
+      "name": "[P0][WX-DUAL-ENGINE] שילוב Expo Widgets + ScriptWidget כשני רנדררים נייטיביים ב־Hanlin",
+      "modified_at": "2026-11-08T22:12:17.348Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220032933138774",
+      "name": "[P0][WX-SCRIPTWIDGET] הטמעת מנוע ScriptWidget המקורי בתוך WidgetKit.appex",
+      "modified_at": "2026-11-01T18:39:45.306Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220033290521100",
+      "name": "[P0][WX-WIRE-REPAIR] לתקן ולבדוק את חוזה JS→Swift: HanlinValue, validUntil וקריסת פענוח",
+      "modified_at": "2026-11-08T21:50:16.281Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220111258391695",
+      "name": "[P0][WX-DEVICE-87401] invalidArtifactReference / Widget instances empty on signed iPad — diagnose and repair App Group snapshot path",
+      "modified_at": "2026-11-09T11:40:51.544Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220032933223273",
+      "name": "[P0][WX-DUAL-E2E] בדיקות קבלה ו־Release Gate לשני רנדררי WidgetKit",
+      "modified_at": "2026-11-10T04:00:25.503Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220032933199092",
+      "name": "[P1][WX-MODERN-SURFACES] Control Widgets, Live Activities וגדלי WidgetKit בשני המנועים",
+      "modified_at": "2026-11-10T04:00:25.510Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220033290249062",
+      "name": "[P1][WX-MIXED-TREE] ניסוי גשר לרכיבי ScriptWidget בתוך עץ Expo JSX",
+      "modified_at": "2026-10-29T20:10:06.961Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1220032936442364",
+      "name": "[P1][WX-COMPONENT-PARITY] מטריצת רכיבי ScriptWidget מול Expo Widgets וסוגי התצוגה",
+      "modified_at": "2026-10-29T20:08:07.887Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1219603102281334",
+      "name": "[P1][WX-10] WidgetKit: Snapshot, selected package, protection, signing",
+      "modified_at": "2026-10-29T20:09:38.053Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1219602988864690",
+      "name": "[P0][WX-01..04] Expo Widgets Runtime דינמי — POC, SwiftUI, חוזה נתונים ואימות iPad",
+      "modified_at": "2026-10-29T20:10:06.816Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1219602988863631",
+      "name": "[P1][WX-05..06] Swift compiled widget ו־ReadSwiftParityState אמיתיים",
+      "modified_at": "2026-10-17T17:35:21.932Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1219603102281591",
+      "name": "[P1] Widgets — invalid state, cache, lifecycle ללא אישורי Hanlin מיותרים",
+      "modified_at": "2026-10-29T20:09:38.057Z",
+      "completed": false,
+      "comments_returned": 0,
+      "last_returned_comment": null,
+      "subtasks": []
+    },
+    {
+      "id": "1221152680456641",
+      "name": "[MINIAPPS-UX-SHARE-03][P0] פריטים משותפים: מסך משתמש נקי, נתונים היסטוריים וניהול בטוח",
+      "modified_at": "2026-12-04T01:34:56.561Z",
+      "completed": false,
+      "comments_returned": 2,
+      "last_returned_comment": "1221153819335919",
+      "subtasks": []
+    }
+  ],
+  "saturated_comment_pages": [
+    "1220828323110690",
+    "1220828323139535"
+  ],
+  "fresh_milestone_comments": [
+    "1221155238500421",
+    "1221155241043135",
+    "1221155254848945"
+  ],
+  "parent_reported_consumer_story": {
+    "task_id": "1220828323110690",
+    "comment_id": "1221155032236238",
+    "provenance": "Exact story identified by parent; connector response saturated before this story, so full story not independently retrieved here.",
+    "owner": "OTZ-COMPLETION-PRO, after original FINAL04 explicit stop per parent",
+    "scope": "OtzariaMiniAppsReceiptJournal/Persistence and original SQLite tests from e6d694a; investigating canonical-equal/byte-distinct annotation IDs under SQLite BINARY. No duplicate consumer changes by FINAL05 Bridge."
+  }
+}

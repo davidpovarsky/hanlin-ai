@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T03:07:00Z",
+  "generated_at": "2026-12-04T03:47:43Z",
   "project": "Hanlin AI",
   "project_id": "ab08f0b45c8143ea95e4494f746bcbcf",
   "conversation_id": "conv-f5da815c6b6640caba308ea76c3d4cfa",
@@ -139,12 +139,12 @@
     {
       "area": "Studio",
       "owner": "miniapps_ux_studio",
-      "detail": "Original catalog/search/engine filter/copy diagnostics/Hebrew/cancellation fixes delivered in c91a5248. Actual native Studio acceptance remains open; UX now implementing original export."
+      "detail": "UX owns original export controller reuse and visual consumer. The existing HanlinDocumentExportController visibility-only claim is recorded on EXT-RUNTIME; no new picker/coordinator from Bridge."
     },
     {
       "area": "Studio graphical authoring",
       "owner": "miniapps_ux_studio + W1",
-      "detail": "Real component property editing/source generation for Expo/NativeScript is not established by immutable OpenUI/A2UI ComponentDefinition metadata."
+      "detail": "Runtime17663 supplies original TypeScript AST/checker-based literal property inspection/proposal; source reviewed independently, missing-version guard correction owned by runtime. UX consumer integration/native interaction and actual admitted upstream SDK validation remain open."
     },
     {
       "area": "Studio AI creation",
@@ -169,13 +169,13 @@
       "name": "[P0][MINIAPP-EXT-RUNTIME-E2E] חיבור כלל הרחבות iOS ל-NativeScript/Expo ול-Node/TS/Python/JSC/Shell — אינטגרציה מלאה",
       "group": "parents",
       "asana_completed": false,
-      "asana_modified_at": "2026-11-29T07:21:22.973Z",
+      "asana_modified_at": "2026-12-04T03:36:59.384Z",
       "latest_comment_ids": [
-        "1220492327740115",
         "1220508342178504",
         "1220512393871926",
         "1220823319425489",
-        "1220832306945210"
+        "1220832306945210",
+        "1221155239910822"
       ],
       "assessment": "SOURCE_RECONCILED_ACCEPTANCE_OPEN",
       "existing_source": "Original invocation queue, extension ingress, five runtime routing and shared Host services exist; the legacy MiniApp Scripting-JSC/ScriptUI freeze does not freeze shared JSC or ScriptWidget.",
@@ -189,7 +189,7 @@
         "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
         "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationService.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "1747 notification delivery ownership;4b replacement-envelope admission;4aa original Expo presentation Toggle call sites. Runtime routing and Share remain original owners' work."
     },
     {
       "task_id": "1220823275216739",
@@ -395,24 +395,27 @@
       "name": "[INT-05][NOTIFICATIONS] Notification Service to MiniApp event router and safe deferred execution",
       "group": "int",
       "asana_completed": false,
-      "asana_modified_at": "2026-12-04T02:08:47.407Z",
+      "asana_modified_at": "2026-12-04T03:24:26.243Z",
       "latest_comment_ids": [
         "1221153581163528",
         "1221153820741149",
-        "1221154189307308"
+        "1221154189307308",
+        "1221154939871062",
+        "1221155238500421"
       ],
-      "assessment": "NEW_SOURCE_FIX_COMPONENT_AND_TARGET_PASS_OS_OPEN",
+      "assessment": "TWO_SOURCE_FIXES_COMPONENT_TARGET_PROOFS_OS_OPEN",
       "existing_source": "Original notification event envelope/category/media/queue handling retained. Each delivered request now owns its content, callback and cancellable Task.",
-      "verified_evidence": "Commit1747: five exact Swift Testing tests against real UserNotifications PASS/0FAIL/0SKIP. Full production target compile106.13s PASS with487 exact0da Platform files; current ShareStore join compile4.81s PASS. Source-linked evidence5ae2+cec367. No mocks/stubs in those notification tests/target compile.",
-      "remaining": "Actual iOS appex build/signing, OS push/expiry, delivery while host closed, privacy/permissions and device acceptance remain NOT_RUN; source/runtime gate must not be called complete from5component passes.",
+      "verified_evidence": "1747: five real UserNotifications delivery tests and complete original notification SERVICE target macOS compile with current ShareStore join. Separately4b: three unchanged original CONTENT-controller methods, actual request/queue, explicit OS/UI fixtures; baseline3FAIL/1PASS to4PASS. Full content controller parse only. The service-target result does not qualify the content target.",
+      "remaining": "Actual iOS service/content appex typecheck/build/signing, OS push/replacement/action/expiry, delivery while Host closed, privacy/permissions and device gates remain open.",
       "owner": "FINAL05 Bridge/Extensions; original release owner",
       "source_paths": [
         "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationService.swift",
         "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationDelivery.swift",
         "Packages/HanlinAppExtensionsSDK/Tests/HanlinNotificationExtensionTests/HanlinNotificationDeliveryTests.swift",
-        "HanlinMiniAppsExtensions/Notification/NotificationService.swift"
+        "HanlinMiniAppsExtensions/Notification/NotificationService.swift",
+        "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationContentUI/HanlinNotificationContentViewController.swift"
       ],
-      "new_delta": "1747dee85fa171d197ead11639d8f5c0466b7da4: independent delivery ownership, once-only finish, expiry cancellation and late-Task cancellation."
+      "new_delta": "1747 per-delivery ownership/cancellation;4b actual response envelope re-admission after same notification identifier replacement."
     },
     {
       "task_id": "1220820444062560",
@@ -446,13 +449,13 @@
       "name": "[MINIAPPS-BRIDGE-03] MiniApps producer — קלט/תוצאות וחלונות לפי invocation",
       "group": "bridge",
       "asana_completed": false,
-      "asana_modified_at": "2026-12-04T03:03:10.089Z",
+      "asana_modified_at": "2026-12-04T03:43:35.514Z",
       "latest_comment_ids": [
-        "1221058506699818",
-        "1221152679142590",
-        "1221152984764783",
         "1221152966023131",
-        "1221153460648376"
+        "1221153460648376",
+        "1221154938440384",
+        "1221155031039812",
+        "1221155254848945"
       ],
       "assessment": "NEW_SOURCE_FIX_NATIVE_GATE_OPEN",
       "existing_source": "Original input/result/window producer and cold restore paths exist. A stored result now acknowledges only an identical completion, rejecting conflicting or stale-session outcomes.",
@@ -464,7 +467,7 @@
         "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
         "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift"
       ],
-      "new_delta": "2faee8d8c05df4de59a69c225719bcb555549311 rejects conflicting completion without overwriting the original durable result; identical retry stays idempotent."
+      "new_delta": "2faee8d8c05df4de59a69c225719bcb555549311 rejects conflicting completion without overwriting the original durable result; identical retry stays idempotent. New4b/4aa source leaves handed to original producer; canonical collector proves Node receipt membership. No new native25 or SDK producer run."
     },
     {
       "task_id": "1220828323110690",
@@ -472,25 +475,25 @@
       "name": "[MINIAPPS-BRIDGE-04] אוצריא — בחירת טקסט ועורך הערות עם חזרה ושמירה",
       "group": "bridge",
       "asana_completed": false,
-      "asana_modified_at": "2026-12-03T22:42:01.124Z",
+      "asana_modified_at": "2026-12-04T03:32:21.362Z",
       "latest_comment_ids": [
-        "1220936041626508",
         "1220936182431935",
         "1220936597544651",
         "1221126875890820",
-        "1221143208087883"
+        "1221143208087883",
+        "1221155032236238"
       ],
       "assessment": "CONSUMER_IMPLEMENTATION_AND_ACCEPTANCE_OWNED_EXTERNALLY",
       "existing_source": "Original Hanlin Bridge contract supports real text selection, edited result and durable callback consumption; Otzaria consumer implementation belongs to its active owners.",
       "verified_evidence": "Task and nested cold-save handoffs reviewed; Hanlin source evidence does not prove Otzaria transaction save or consumer UI acceptance.",
       "remaining": "Current original SDK source/ABI admission; two actual consumer returns, reverse-order callbacks and actual edit save after cold reopen. Coordinate exact remaining diffs with OTZ-FINAL04/05 rather than duplicate their source.",
-      "owner": "OTZ-FINAL04/05 consumer owners",
+      "owner": "OTZ-COMPLETION-PRO current consumer receipt/Persistence work, coordinated with OTZ-FINAL04/05",
       "source_paths": [
         "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
         "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
         "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/MiniAppPicker.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "Parent reports story1221155032236238 allocating original SQLite receipt-ID comparison repair after prior owner stopped; consumer implementation is not duplicated here. Connector50-comment limit prevents claiming full latest story independently read."
     },
     {
       "task_id": "1220828323142465",
@@ -675,21 +678,27 @@
       "name": "[SCRIPTABLE-1.8-02][P0] Toggle אינטראקטיבי מקורי ב-Expo Widgets ובדיקת פעולות",
       "group": "scriptable",
       "asana_completed": false,
-      "asana_modified_at": "2026-11-28T21:47:02.321Z",
-      "latest_comment_ids": [],
-      "assessment": "SOURCE_IMPLEMENTED_INTERACTION_GATE_OPEN",
+      "asana_modified_at": "2026-12-04T03:43:23.078Z",
+      "latest_comment_ids": [
+        "1221155014004236",
+        "1221155241043135"
+      ],
+      "assessment": "EXPO_PRESENTATION_TOGGLE_SOURCE_FIXED_COMPONENT_PASS_SYSTEM_OPEN",
       "existing_source": "Original Expo HanlinWidgetToggle persists desired value/callback through existing action routing; active ScriptWidget original interactive elements remain intact.",
-      "verified_evidence": "Current code and historicalP4/targeted component receipts reviewed; those source-qualified tests are not OS placed-widget or VoiceOver proof. New component proof is scoped to the original 487-source Platform graph with explicit Share/executor/Session overlays.",
-      "remaining": "Actual widget Toggle/Button interaction, desired-value state, invalid install/generation, cold host and accessibility for current source.",
+      "verified_evidence": "Historical WidgetKit receipts remain source-scoped. New4aa: unchanged original ExpoWidgets.bundle cad96de7 and actual JSC/store/executor. Two frozen parameterized tests across four native presentation kinds:4 Toggle noCallback failures/4 Button passes before;8/8cases pass after. View source parse only.",
+      "remaining": "Actual placed-widget and native Snippet/Translation/Keyboard/Notification UI interactions, typecheck with admitted ExpoUI, VoiceOver, invalid-install/generation and cold Host/system acceptance remain separate open gates.",
       "owner": "FINAL05 Widget/native QA",
       "source_paths": [
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinWidgetToggle.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift",
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinExpoWidgetState.swift",
-        "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift"
+        "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+        "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift"
       ],
-      "new_delta": "e2396a8/b69fc0d: original executor actionParameters fixed and verified by 2 real-JSC cases. e06c64e1: declared null/array storage fixed in existing adapter with 3 cases. Actual WidgetKit OS execution remains open."
+      "new_delta": "e2396/b69 actionParameters and e06 declared JSON storage retained.4aa supplies existing native toggleBuilder and desired Boolean to original Expo runtime; true→true→false, nonce replay, reopen and sibling-session isolation verified."
     },
     {
       "task_id": "1220917858139353",
@@ -821,7 +830,7 @@
       "assessment": "DECLARED_STORAGE_CONTRACT_FIXED_CURRENT_SDK_ADMISSION_OPEN",
       "existing_source": "Original SDK73ff publish run47221435521/job144664540712 succeeded; source/catalog remain canonical. Runtime worker owns current compiler/validator residual fixes.",
       "verified_evidence": "Original release468455140 and catalogc43be9d4… are fixed inputs; do not rerun successful producer. Separate consumer archive missing sealed .artifact-manifest.json and current recipe applicability issues are documented.",
-      "remaining": "Original owner must prepare Node Host and generated provenance for the single final source, then qualify actual consumers/ABI/lockfiles. Neither Widget leaf is a native16 recipe; this does not admit the whole candidate or historical archive.",
+      "remaining": "Original owner must prepare one coherent Node Host/generated provenance and qualify actual consumers/ABI/lockfiles, including five changed Widget/notification/native-presentation Swift leaves. Native16 unchanged only within each reviewed isolated leaf; not full candidate admission.",
       "owner": "Original PRO03/release11301 + FINAL05 runtime_sdk",
       "source_paths": [
         "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
@@ -1178,7 +1187,7 @@
       "new_delta": "No new product change allocated by this row."
     }
   ],
-  "revision": "POST_LEDGER_ORIGINAL_SOURCE_FIXES_R2",
+  "revision": 3,
   "prior_ledger": {
     "commit": "9d2a1cea5014a949fa8ebfc4ef4a1f691bb8b0b3",
     "sha256": "09e175e024cd29d6ce7467aabf082b729efe249f8faa279591ee19700a07c56e",
@@ -1186,16 +1195,17 @@
     "note": "The original 48-file source inventory remains point-in-time evidence, not the entire latest candidate."
   },
   "latest_asana_refresh": {
-    "timestamp": "2026-12-04T03:04:00Z",
+    "timestamp": "2026-12-04T03:44:30Z",
     "tasks": 44,
     "comment_limit": 50,
     "source": "asana.get_task",
     "saturated_comment_pages": [
+      "1220828323110690",
       "1220828323139535"
     ],
-    "comment_note": "Connector has no comment pagination. Integration task reaches 50-comment limit. Complete current task notes and parent messages retained; unseen comments are not claimed."
+    "comment_note": "Connector has no comment pagination. Both OTZ consumer and Apple integration now reach 50 returned comments. Complete current notes and separately identified parent owner messages supplement them; unseen comments are not claimed."
   },
-  "worker_current_source": "e06c64e1f4bf246f638aed34a3548104e864a7d7",
+  "worker_current_source": "4aa21373941a563d07f582cad5e8e7040201a096",
   "post_ledger_product_changes": [
     {
       "commit": "2158217fb9cd8d63a9b9be3367def6602a4edf1e",
@@ -1217,6 +1227,18 @@
       "commit": "e06c64e1f4bf246f638aed34a3548104e864a7d7",
       "area": "ScriptWidget exact JSON storage",
       "status": "Existing JSON-Data adapter accepts declared null/arrays across cold invocation. Frozen baseline2 CFNull failures plus1 passing binary control; candidate3 PASS. macOS component only."
+    },
+    {
+      "commit": "4b348abd3e0eeca9f0c4999b06cdf3fa7ff9c023",
+      "area": "Notification response admission",
+      "status": "Original controller always admits the response notification envelope even if identifier reused. Original method-body regression with real request/queue and explicit OS/UI fixtures: RED3FAIL/1PASS to GREEN4PASS. Whole controller syntax parse only. Parent reviewed24rawmembers and integrated; no iOS OS interaction credit.",
+      "evidence": "docs/product-split/evidence/final05-notification-response-admission-20261204"
+    },
+    {
+      "commit": "4aa21373941a563d07f582cad5e8e7040201a096",
+      "area": "Expo Toggle native presentations",
+      "status": "Two original call sites connect existing toggleBuilder and desired Boolean. Real original Expo bundle/JSC/store regression: 4 Toggle FAIL +4 Button PASS to 8/8 concrete cases PASS in2 parameterized tests. Same frozen source. Native view parse only; UI/system gates open. Handed parent for intake.",
+      "evidence": "docs/product-split/evidence/final05-expo-presentation-toggle-20261204"
     }
   ],
   "original_sdk_successor": {
@@ -1225,6 +1247,23 @@
     "generator_evidence": "a9f2b9cbc71b79515988440b55be43815f06be05",
     "locked_native_route": "25a06ae610c1f629192c76fca12a7ed309f0e749",
     "locked_route_evidence": "b48d086bc896c537ad7cc923abbb018318fe0203",
-    "status": "Source leaves delivered. Sole original dispatcher awaits one coherent frozen source. Node SDK fingerprints both new Widget Swift leaves. No new full producer/native25/source-current SDK release claimed."
+    "status": "Source leaves delivered; original sole producer coordinates one coherent frozen successor. Widget executor/Session, notification content controller and both native presentation Swift files are confirmed Node SDK fingerprint inputs. None of these Swift leaves is native16; this isolated source fact does not admit the full candidate, historical archive or native25."
+  },
+  "prior_revision": {
+    "commit": "71629ce28f8b56d77c0f11e6b2a67fefb828f618",
+    "sha256": "bbe8bb44f6f2eb894cc2c33a4fe4b8841ca855208c31d809429556a519e88ba1"
+  },
+  "parent_integration_update": {
+    "reported_prefix": "420128",
+    "published_prefix": "2eaa",
+    "source": "Parent message 2026-12-04 03:41 UTC",
+    "scope": "Parent independently reviewed/rehashed notification4b and integrated it. Expo4aa handed off, pending parent review. The original 48-file inventory remains pinned to 9330; not requalified as full current candidate."
+  },
+  "consumer_ownership_update": {
+    "task_id": "1220828323110690",
+    "comment_id": "1221155032236238",
+    "provenance": "Exact story identified by parent; connector response saturated before this story, so full story not independently retrieved here.",
+    "owner": "OTZ-COMPLETION-PRO, after original FINAL04 explicit stop per parent",
+    "scope": "OtzariaMiniAppsReceiptJournal/Persistence and original SQLite tests from e6d694a; investigating canonical-equal/byte-distinct annotation IDs under SQLite BINARY. No duplicate consumer changes by FINAL05 Bridge."
   }
 }
