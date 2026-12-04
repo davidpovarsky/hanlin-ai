@@ -56,7 +56,10 @@ export async function inspectMiniAppComponentOutline({
     const visual = result?.visual;
     const selection = visual?.selection;
     const kind = engine === 'expo' ? 'expo-jsx' : 'nativescript-property';
+    // A failed inspection can retain an earlier selection after authenticating
+    // its declaration. It must not become a completed outline item.
     if (visual?.sourceSHA256 !== outline.sourceSHA256 || visual.engine !== engine
+        || visual.reasonCode === 'INSPECTION_FAILED'
         || selection?.kind !== kind || selection.start !== candidate.start
         || selection.length !== candidate.length || !selection.provenance) {
       outline.unsupportedNodeCount += 1;
