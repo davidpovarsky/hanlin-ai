@@ -53,6 +53,8 @@ struct ChatView: View {
     @Environment(\.scenePhase) private var chatScenePhase
     // 输入与会话状态相关
     @State private var composerDraft = HanlinComposerDraft()
+    @State private var draftWriter: HanlinDraftPersistence.CapturedWriter?
+    @State private var draftPersistenceActivation = UUID()
     @State private var capabilitySendError = ""
     @State private var showsCapabilitySendError = false
     @State private var persistenceFailure: (title: String, message: String)?
@@ -385,10 +387,14 @@ struct ChatView: View {
         let feedbackEnabled = (try? context.fetch(FetchDescriptor<UserInfo>()).first?.outPutFeedBack) ?? true
         
         // 同步参数设置
-        message = chatRecord.input ?? ""
-        composerDraft.capabilityAttachments = chatRecord.capabilityDraftData.flatMap {
-            try? JSONDecoder().decode([HanlinCapabilityAttachment].self, from: $0)
-        } ?? []
+        // Reappearance must not overwrite an unsaved or failed original draft,
+        // including an intentionally empty draft. Only this mount hydrates once.
+        if draftWriter == nil {
+            message = chatRecord.input ?? ""
+            composerDraft.capabilityAttachments = chatRecord.capabilityDraftData.flatMap {
+                try? JSONDecoder().decode([HanlinCapabilityAttachment].self, from: $0)
+            } ?? []
+        }
         temperature = chatRecord.temperature
         topP = chatRecord.topP
         maxTokens = chatRecord.maxTokens
@@ -1004,7 +1010,16 @@ struct ChatView: View {
         .background {
             // Observe typing below the transcript. Neither the workspace nor
             // its SwiftData conversation changes for every native keystroke.
-            HanlinDraftPersistence(draft: composerDraft, record: chatRecord, temporary: TemporaryRecord)
+            HanlinDraftPersistence(draft: composerDraft, record: chatRecord, temporary: TemporaryRecord,
+                writer: draftWriter, activationID: draftPersistenceActivation,
+                origin: draftPersistenceOrigin, sceneAdmitted: admitsCurrentExecutionScene,
+                onFailure: { [currentWriter = $draftWriter, failure = $persistenceFailure] writerID, error in
+                    guard currentWriter.wrappedValue?.id == writerID,
+                          currentWriter.wrappedValue?.isRetired == false else { return }
+                    failure.wrappedValue = (
+                        String(localized: "chat_save_failed_title", table: "ConversationPersistence",
+                               bundle: HanlinLocalization.bundle), error.localizedDescription)
+                })
             HanlinModelCatalogObserver(onChange: refreshModelCatalog)
         }
         .onAppear {
@@ -1018,6 +1033,7 @@ struct ChatView: View {
             if admitsCurrentExecutionScene {
                 composerRegistrationToken = UUID()
                 handleOnAppear()
+                prepareDraftPersistence()
                 // Inline and external composers share the mounted chat's send endpoint.
                 // Imported first turns must also dispatch in the wide iPad layout.
                 sessionBridge?.register(endpoint: makeExternalComposerEndpoint())
@@ -1067,9 +1083,20 @@ struct ChatView: View {
             }
         }
         .onChange(of: executionSceneID) { _, _ in
+            draftWriter?.retire()
             retireChangedExecutionScene()
         }
+        .onChange(of: draftPersistenceOrigin) { _, current in
+            if let draftWriter, draftWriter.origin != current {
+                draftWriter.retire()
+                // This is the live source observer, never an obsolete task callback.
+                persistenceFailure = (
+                    String(localized: "chat_save_failed_title", table: "ConversationPersistence",
+                           bundle: HanlinLocalization.bundle), executionSceneUnavailableMessage)
+            }
+        }
         .onChange(of: TemporaryRecord) { _, newValue in
+            draftWriter?.invalidatePending()
             if isResponding { handleCancellation() }
             agentSessionOwner.cancel()
             sessionBridge?.setTemporaryChat(newValue, for: effectiveChatSessionID)
@@ -1105,6 +1132,7 @@ struct ChatView: View {
                 NotificationCenter.default.post(name: .hideTabBar, object: false) // 显示 TabBar
             }
             openHistory()
+            draftWriter?.pause()
             discardTemporaryConversationIfUnselected()
         }
     }
@@ -2378,13 +2406,36 @@ struct ChatView: View {
         }
     }
 
+    private var draftPersistenceOrigin: ChatTurnStateOperations.MutationOrigin {
+        // Temporary mode is a live user choice, not a replacement source identity.
+        .init(record: chatRecord, context: context, temporary: false,
+            sceneID: sessionScopeID, suppliedSceneID: executionSceneID, route: sessionBridge)
+    }
+
+    private func prepareDraftPersistence() {
+        let origin = draftPersistenceOrigin
+        if draftWriter == nil {
+            draftWriter = HanlinDraftPersistence.CapturedWriter(draft: composerDraft, record: chatRecord,
+                context: context, origin: origin,
+                scope: HanlinApplicationLegacyWriteAuthority.capture(for: chatRecord, in: context))
+        }
+        do {
+            try draftWriter?.resume(draft: composerDraft, record: chatRecord, context: context,
+                origin: origin, sceneAdmitted: admitsCurrentExecutionScene)
+            // A task that entered before same-origin resume must be restarted.
+            draftPersistenceActivation = UUID()
+        } catch {
+            persistenceFailure = (
+                String(localized: "chat_save_failed_title", table: "ConversationPersistence",
+                       bundle: HanlinLocalization.bundle), error.localizedDescription)
+        }
+    }
+
     private func openHistory() {
         // Keep the original preview rules, but publish all draft fields through
         // the same captured writer before the background/disappearance returns.
         guard !chatRecord.isDeleted else { return }
-        let writeScope = HanlinApplicationLegacyWriteAuthority.capture(for: chatRecord, in: context)
         let text = message
-        let attachments = composerDraft.capabilitySnapshot
         var preview: String?
         if !text.isEmpty {
             preview = "[\(String(localized: "Draft", bundle: HanlinLocalization.bundle))] \(text)"
@@ -2409,9 +2460,10 @@ struct ChatView: View {
             }
         }
         do {
-            _ = try HanlinDraftPersistence.persistOriginalDraft(text: text, attachments: attachments,
-                record: chatRecord, in: context, scope: writeScope, temporary: TemporaryRecord,
-                preview: preview)
+            guard let draftWriter else { throw HanlinHostError.staleContext }
+            _ = try draftWriter.flushLatest(draft: composerDraft, record: chatRecord, context: context,
+                origin: draftPersistenceOrigin, sceneAdmitted: admitsCurrentExecutionScene,
+                temporary: TemporaryRecord, preview: preview)
         } catch {
             persistenceFailure = (
                 String(localized: "chat_save_failed_title", table: "ConversationPersistence",
