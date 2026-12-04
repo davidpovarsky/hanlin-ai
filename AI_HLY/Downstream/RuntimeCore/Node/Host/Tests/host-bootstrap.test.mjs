@@ -254,3 +254,31 @@ test('An optional module initialization failure settles its admitted job and pre
   assert.equal((await host.request('/health')).body.ok, true);
   assert.equal((await host.request('/v1/runtime')).body.executions, 0);
 });
+
+
+for (const mode of ['generated', 'uppercase']) test('Install HTTP progress uses the admitted journal identity: ' + mode, async t => {
+  const host = await startHost(t, {failingModule: 'package-installer.mjs'});
+  const expected = mode === 'generated' ? undefined : randomUUID();
+  const admitted = await host.request('/v1/install', {
+    ...(expected ? {executionID: expected.toUpperCase(), operationID: expected.toUpperCase()} : {}),
+    serverID: randomUUID(), source: {kind: 'file', path: path.join(host.sandbox, 'unused.tgz')}, detached: true,
+  });
+  assert.equal(admitted.status, 200);
+  const id = admitted.body.executionID;
+  if (expected) assert.equal(id, expected);
+  await host.entered('package-installer.mjs');
+  const progress = await host.request('/v1/install/status/' + id);
+  assert.equal(progress.status, 200);
+  assert.equal(progress.body.progress.operationID, id);
+  assert.equal(progress.body.progress.phase, 'resolving');
+  await host.release('package-installer.mjs');
+  const terminal = await waitFor(async () => {
+    const {body} = await host.job(id);
+    return body.state === 'failed' ? body : false;
+  }, 'The same original journal must retain the controlled import failure');
+  assert.match(terminal.error, /fixture module initialization failed/);
+  assert.equal(terminal.progress.operationID, id);
+  const persisted = JSON.parse(await fs.readFile(path.join(host.root, 'jobs', 'node', id, 'job.json'), 'utf8'));
+  assert.equal(persisted.executionID, id);
+  assert.equal(persisted.progress.operationID, id);
+});
