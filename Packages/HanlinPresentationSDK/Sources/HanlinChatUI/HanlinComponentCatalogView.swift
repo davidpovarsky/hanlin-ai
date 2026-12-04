@@ -91,6 +91,9 @@ public struct HanlinComponentCatalogView: View {
                     LabeledContent(hanlin: "Page inset", value: "\(Int(HanlinControlMetrics.pageInset)) pt")
                 }
             }
+            #if canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
+            HanlinComponentPreviewCatalogSection(query: query)
+            #endif
         }
         .font(HanlinTypography.body)
         .navigationTitle(Text("Interface catalogue", bundle: HanlinLocalization.bundle))
