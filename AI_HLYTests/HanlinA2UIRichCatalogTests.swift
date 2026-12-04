@@ -27,7 +27,9 @@ struct HanlinA2UIRichCatalogTests {
         let catalogs = try #require(version["inlineCatalogs"] as? [[String: Any]])
         let rich = try #require(catalogs.first { $0["catalogId"] as? String == HanlinRichCatalog.catalogID })
         #expect((rich["components"] as? [String: Any])?.keys.sorted() == installed.componentNames)
-        #expect((rich["functions"] as? [String: Any])?.keys.sorted() == ["@index"])
+        // The original v1 serializer omits reserved system functions from inline schemas.
+        #expect(native.functions.keys.sorted() == ["@index"])
+        #expect(rich["functions"] == nil)
 
         let standard = HanlinA2UISession(onEvent: { _ in })
         defer { standard.close() }
