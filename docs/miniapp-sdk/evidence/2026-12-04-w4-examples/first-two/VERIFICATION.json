@@ -106,7 +106,12 @@
     "skipLibCheck": false,
     "baseline": "New examples, no prior implementation; no RED regression claim",
     "rawReporter": "Node spec stdout, preserved exactly",
-    "candidateModelHashesMatchRun": true
+    "sourceAttribution": {
+      "preRunSourceDigestSnapshot": "NOT_RECORDED",
+      "digestTiming": "Full model/source and toolchain digest receipts were recorded after the run",
+      "continuity": "Operator-observed: real model/json-state/test files were authored in the isolated worktree and remained unchanged through execution and sealing",
+      "independentBoundary": "Raw counts and sealed postimages are independently reviewable; do not describe this receipt as a pre/post cryptographic input comparison"
+    }
   },
   "uiGate": {
     "scope": "Final candidate TSX syntax parse only",
