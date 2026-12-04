@@ -26,15 +26,11 @@ class ForegroundProofTests(unittest.TestCase):
     platform = 'ProductName: macOS\nProductVersion: 27.0.1\nBuildVersion: 26A434\narm64\nXcode 27.2\nBuild version 27B52\n'
 
     def setUp(self):
-        origin = ROOT/'docs/agent-sdk/evidence/miniapps-native-45133337462'
-        self.files = {self.prefix+'foreground-results.json': (origin/'foreground-results.json').read_bytes()}
-        for source in (origin/'foreground-origin').iterdir():
-            if source.is_file():
-                self.files[self.prefix+'raw-origin/'+source.name] = source.read_bytes()
-        for source in (ROOT/'docs/agent-sdk/evidence/foreground-reuse-20261123/original-raw').iterdir():
-            if source.is_file():
-                self.files[self.prefix+'raw-origin/'+source.name] = source.read_bytes()
-        self.files['app-split-evidence/preflight.log'] = (self.platform+'original SDK list follows\n').encode()
+        origin = ROOT/'docs/agent-sdk/evidence/foreground-reuse-20261204/original-47237753102.zip'
+        self.assertEqual(hashlib.sha256(origin.read_bytes()).hexdigest(),
+                         '0cff77258fc304cdc3302b8d3057100087405e5038198a108be7c3c8a6f2c1d2')
+        with zipfile.ZipFile(origin) as packed:
+            self.files = {entry.filename: packed.read(entry) for entry in packed.infolist()}
         self.report = json.loads(self.files[self.prefix+'foreground-results.json'])
         self.origin_sha = self.report['commit_base_at_execution']
         self.toolchain = self.report['toolchain']
@@ -77,6 +73,7 @@ class ForegroundProofTests(unittest.TestCase):
     def test_original_raw_foreground53_is_admitted(self):
         report,payload,_ = self.validate()
         self.assertEqual(report['count'],53)
+        self.assertEqual(len(report['source_sha256']),46)
         self.assertEqual(len(payload),20)
 
     def test_changed_source_digest_invalidates(self):
@@ -88,6 +85,32 @@ class ForegroundProofTests(unittest.TestCase):
         self.report_change(lambda r:r['source_sha256'].pop(next(iter(r['source_sha256']))))
         with self.assertRaisesRegex(ValueError,'source/test closure'):
             self.validate()
+
+    def test_extra_reported_source_invalidates(self):
+        self.report_change(lambda r:r['source_sha256'].__setitem__(
+            'Packages/HanlinPlatform/Sources/HanlinPlatformContracts/UnreviewedForegroundInput.swift', '0'*64))
+        with self.assertRaisesRegex(ValueError,'source/test closure'):
+            self.validate()
+
+    def test_changed_current_membership_invalidates(self):
+        for change in ('missing', 'extra'):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as temporary:
+                current = Path(temporary)
+                for source in guard.foreground_inputs():
+                    destination = current/source.relative_to(ROOT)
+                    destination.parent.mkdir(parents=True,exist_ok=True)
+                    destination.write_bytes(source.read_bytes())
+                for name in ('run_portable.py','provenance.py'):
+                    destination = current/'Scripts/ProductSplit'/name
+                    destination.parent.mkdir(parents=True,exist_ok=True)
+                    destination.write_bytes((ROOT/'Scripts/ProductSplit'/name).read_bytes())
+                contracts = current/'Packages/HanlinPlatform/Sources/HanlinPlatformContracts'
+                if change == 'missing':
+                    next(contracts.glob('*.swift')).unlink()
+                else:
+                    (contracts/'UnreviewedForegroundInput.swift').write_text('// unreviewed input\n')
+                with patch.object(guard,'ROOT',current), self.assertRaisesRegex(ValueError,'source/test closure'):
+                    self.validate()
 
     def test_changed_runner_invalidates(self):
         self.report_change(lambda r:r['runner_sources'][0].update(sha256='0'*64))
