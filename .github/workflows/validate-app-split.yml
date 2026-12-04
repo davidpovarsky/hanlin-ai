@@ -512,9 +512,126 @@ jobs:
           cp "$SPLIT_EVIDENCE/upstream-inputs.patch" "$SPLIT_EVIDENCE/prepared-native/upstream-inputs.patch"
       - name: Restore verified input timestamps for incremental compilation
         if: ${{ !inputs.signing_preflight_only }}
-        continue-on-error: true
+        continue-on-error: ${{ inputs.paired_product_acceptance || inputs.signed_release_archives || inputs.host_proof_run_id == '' || inputs.foreground_proof_run_id == '' }}
         shell: bash
-        run: python3 Scripts/CI/xcode_cache_inputs.py --repository "$GITHUB_WORKSPACE" restore --manifest "$SPLIT_DERIVED_DATA/CacheMetadata/xcode-build-inputs.json"
+        env:
+          SPLIT_CACHE_ADMISSION_REQUIRED: ${{ !inputs.paired_product_acceptance && !inputs.signed_release_archives && inputs.host_proof_run_id != '' && inputs.foreground_proof_run_id != '' }}
+          SPLIT_SOURCEPACKAGES_CACHE_HIT: ${{ steps.split-sourcepackages.outputs.cache-hit }}
+          SPLIT_DERIVED_CACHE_HIT: ${{ steps.split-derived.outputs.cache-hit }}
+        run: |
+          if [ "$SPLIT_CACHE_ADMISSION_REQUIRED" = 'false' ]; then
+            exec python3 Scripts/CI/xcode_cache_inputs.py --repository "$GITHUB_WORKSPACE" restore --manifest "$SPLIT_DERIVED_DATA/CacheMetadata/xcode-build-inputs.json"
+          fi
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, runpy, subprocess, sys
+          root = pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          evidence = pathlib.Path(os.environ['SPLIT_EVIDENCE'])
+          custody = evidence/'cache-admission'
+          custody.mkdir(parents=True, exist_ok=True)
+          manifest = pathlib.Path(os.environ['SPLIT_DERIVED_DATA'])/'CacheMetadata/xcode-build-inputs.json'
+          report = {'status':'REJECTED', 'scope':'Explicit dual-origin standalone cache admission only',
+                    'current_sha':os.environ['GITHUB_SHA'], 'allowed_metadata_deltas':[],
+                    'sourcepackages_cache_hit':os.environ.get('SPLIT_SOURCEPACKAGES_CACHE_HIT',''),
+                    'derived_cache_hit':os.environ.get('SPLIT_DERIVED_CACHE_HIT','')}
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+          def preserve(path, name):
+              raw = path.read_bytes()
+              (custody/name).write_bytes(raw)
+              report[name] = {'bytes':len(raw), 'sha256':hashlib.sha256(raw).hexdigest()}
+              return raw
+          def records(payload, name, digest_key):
+              rows = payload.get(name)
+              require(isinstance(rows,list) and bool(rows), 'Missing or empty '+name)
+              paths = []
+              for row in rows:
+                  fields = {'path', digest_key, 'mtimeNanoseconds'} | ({'size'} if name == 'files' else set())
+                  require(isinstance(row,dict) and set(row) == fields, 'Invalid '+name+' record fields')
+                  path = row['path']
+                  require(isinstance(path,str) and bool(path) and not pathlib.PurePosixPath(path).is_absolute()
+                          and pathlib.PurePosixPath(path).as_posix() == path and '..' not in path.split('/'),
+                          'Invalid '+name+' path')
+                  require(isinstance(row[digest_key],str) and re.fullmatch(r'[0-9a-f]{64}',row[digest_key]),
+                          'Invalid '+name+' digest')
+                  require(type(row['mtimeNanoseconds']) is int and row['mtimeNanoseconds'] >= 0,
+                          'Invalid '+name+' timestamp')
+                  if name == 'files':
+                      require(type(row['size']) is int and row['size'] >= 0, 'Invalid file size')
+                  paths.append(path)
+              require(len(paths) == len(set(paths)), 'Duplicate '+name+' paths')
+              return set(paths)
+          try:
+              # Preserve the old bytes before the following capture step can replace them.
+              raw_manifest = preserve(manifest,'restored-manifest.json') if manifest.is_file() else None
+              raw_host = preserve(evidence/'host-reuse.json','host-reuse.json')
+              require(os.environ.get('SPLIT_CACHE_ADMISSION_REQUIRED') == 'true', 'Invalid admission mode')
+              require(report['sourcepackages_cache_hit'] == report['derived_cache_hit'] == 'true',
+                      'Both exact cache hits are required; fallback or cold compilation is not admitted')
+              require(raw_manifest is not None and not manifest.is_symlink(), 'Original cached manifest is missing/invalid')
+              host = json.loads(raw_host)
+              require(isinstance(host,dict) and host.get('status') == 'REUSED_VERIFIED_PASS', 'Host proof is not admitted')
+              require(host.get('origin_run') == os.environ['HOST_PROOF_RUN_ID']
+                      and re.fullmatch(r'[1-9][0-9]*',host['origin_run']), 'Host origin run mismatch')
+              require(isinstance(host.get('origin_sha'),str) and re.fullmatch(r'[0-9a-f]{40}',host['origin_sha']),
+                      'Invalid authenticated Host source')
+              require(type(host.get('origin_job')) is int and host['origin_job'] > 0
+                      and type(host.get('artifact_id')) is int and host['artifact_id'] > 0
+                      and isinstance(host.get('artifact_sha256'),str)
+                      and re.fullmatch(r'sha256:[0-9a-f]{64}',host['artifact_sha256']), 'Incomplete Host artifact lineage')
+              report.update(origin_run=host['origin_run'], origin_sha=host['origin_sha'],
+                            origin_job=host['origin_job'], artifact_id=host['artifact_id'],
+                            artifact_sha256=host['artifact_sha256'])
+              helper = root/'Scripts/CI/xcode_cache_inputs.py'
+              # run_path loads the original API without adding __pycache__ to captured directory membership.
+              cache = runpy.run_path(str(helper))
+              payload = json.loads(raw_manifest)
+              require(isinstance(payload,dict) and set(payload) == {'schemaVersion','repositoryHead','files','directories'},
+                      'Invalid manifest structure')
+              require(type(payload['schemaVersion']) is int and payload['schemaVersion'] in cache['SUPPORTED_SCHEMA_VERSIONS'],
+                      'Unsupported original cache manifest schema')
+              require(payload['repositoryHead'] == host['origin_sha'], 'Cache head is not the authenticated Host source')
+              files = records(payload,'files','sha256')
+              directories = records(payload,'directories','entriesSha256')
+              # These are the unchanged capture step's roots; no metadata delta is waived.
+              roots = ['AI_HLY','AI_HLYTests','AI_HLYUITests','HanlinMiniAppsApp','HanlinMiniAppsUITests',
+                       'HanlinMiniAppsTests','Packages','AI_HLY.xcodeproj','Vendor','Config.xcconfig','RuntimeDependencies.lock.json']
+              current_files = {path.relative_to(root).as_posix() for path in cache['input_files'](root,roots,set())}
+              current_directories = {path.relative_to(root).as_posix() for path in cache['input_directories'](root,roots+['.'])}
+              report.update(manifest_files=len(files), manifest_directories=len(directories),
+                            current_files=len(current_files), current_directories=len(current_directories),
+                            missing_files=sorted(files-current_files), added_files=sorted(current_files-files),
+                            missing_directories=sorted(directories-current_directories),
+                            added_directories=sorted(current_directories-directories))
+              require(files == current_files and directories == current_directories,
+                      'Original cache manifest membership differs from current capture closure')
+              completed = subprocess.run([sys.executable,str(helper),'--repository',str(root),
+                                          'restore','--manifest',str(manifest)], cwd=root, capture_output=True)
+              (custody/'restore.stdout.log').write_bytes(completed.stdout)
+              (custody/'restore.stderr.log').write_bytes(completed.stderr)
+              report['restore_exit'] = completed.returncode
+              require(completed.returncode == 0, 'Original restore verifier failed')
+              require(manifest.read_bytes() == raw_manifest, 'Original cached manifest changed during admission')
+              match = re.fullmatch(
+                  r'XCODE_CACHE_INPUTS restore status=complete restored=(\d+) changed=(\d+) missing=(\d+) invalid=(\d+) '
+                  r'directoriesRestored=(\d+) directoriesChanged=(\d+) directoriesMissing=(\d+) directoriesInvalid=(\d+) '
+                  r'head=([0-9a-f]{40})\n?', completed.stdout.decode())
+              require(match is not None and not completed.stderr, 'Incomplete or unexpected original restore result')
+              keys = ['restored','changed','missing','invalid','directoriesRestored','directoriesChanged',
+                      'directoriesMissing','directoriesInvalid']
+              report.update(zip(keys,map(int,match.groups()[:8])))
+              require(match.group(9) == host['origin_sha'], 'Original restore result source mismatch')
+              require(report['restored'] == len(files) and report['directoriesRestored'] == len(directories)
+                      and all(report[key] == 0 for key in keys if key not in {'restored','directoriesRestored'}),
+                      'Changed, missing, invalid or incomplete original compiler inputs')
+              report['status'] = 'ADMITTED'
+          except Exception as error:
+              report['reason'] = str(error)
+          (custody/'admission.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report))
+          if report['status'] != 'ADMITTED':
+              raise SystemExit('Required cache admission failed before capture/native compilation; original evidence retained.')
+          PY
       - name: Capture exact standalone compiler inputs
         if: ${{ !inputs.signing_preflight_only }}
         id: split-inputs

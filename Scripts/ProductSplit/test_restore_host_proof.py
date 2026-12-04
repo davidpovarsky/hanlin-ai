@@ -1,11 +1,15 @@
 """Negative controls for authenticated proof reuse; no native tests are rerun here."""
 from pathlib import Path
+import ast
 import copy
 import hashlib
 import importlib.util
 import io
 import json
 import os
+import re
+import runpy
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -471,6 +475,234 @@ class DistinctOriginWorkflowTests(unittest.TestCase):
         self.assertEqual(self.workflow_environment('PAIRED_PROOF_REUSE_REQUIRED'),
                          "${{ inputs.host_proof_run_id != '' && inputs.foreground_proof_run_id != '' }}")
 
+
+
+class StandaloneContinuationCacheTests(unittest.TestCase):
+    """Constructed cache controls; no hosted cache or native execution is claimed."""
+    step_name = 'Restore verified input timestamps for incremental compilation'
+    origin_sha = '3aeb0fd6fbe13fe101665626a38efb8191318c16'
+    required_expression = ("${{ !inputs.paired_product_acceptance && !inputs.signed_release_archives "
+                           "&& inputs.host_proof_run_id != '' && inputs.foreground_proof_run_id != '' }}")
+    optional_expression = ("${{ inputs.paired_product_acceptance || inputs.signed_release_archives "
+                           "|| inputs.host_proof_run_id == '' || inputs.foreground_proof_run_id == '' }}")
+
+    @classmethod
+    def step(cls, name):
+        workflow = (ROOT/'.github/workflows/validate-app-split.yml').read_text()
+        block = workflow.split('      - name: '+name+'\n', 1)[1].split('\n      - name:', 1)[0]
+        lines = block.splitlines()
+        run = next(i for i, line in enumerate(lines) if line.startswith('        run:'))
+        inline = lines[run].split(':', 1)[1].strip()
+        script = '\n'.join(line[10:] if line.startswith('          ') else line
+                           for line in lines[run+1:])+'\n' if inline == '|' else inline+'\n'
+        return block, script
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.repository = Path(self.temporary.name)/'repository'
+        self.repository.mkdir()
+        self.evidence = self.repository/'build/app-split-evidence'
+        self.evidence.mkdir(parents=True)
+        self.manifest = self.repository/'build/AppSplitDerivedData/CacheMetadata/xcode-build-inputs.json'
+        self.manifest.parent.mkdir(parents=True)
+        helper = self.repository/'Scripts/CI/xcode_cache_inputs.py'
+        helper.parent.mkdir(parents=True)
+        helper.write_bytes((ROOT/'Scripts/CI/xcode_cache_inputs.py').read_bytes())
+        self.cache = runpy.run_path(str(helper))
+        self.input = self.repository/'AI_HLY/CacheProbe.swift'
+        self.input.parent.mkdir()
+        self.input.write_text('struct CacheProbe {}\n')
+        (self.repository/'AI_HLY/EmptyDirectory').mkdir()
+        _, capture = self.step('Capture exact standalone compiler inputs')
+        self.capture = shlex.split(capture.replace('\\\n', ''))
+        command = [sys.executable, *self.capture[1:]]
+        command = [str(self.repository) if item == '$GITHUB_WORKSPACE' else
+                   str(self.manifest) if item == '$SPLIT_DERIVED_DATA/CacheMetadata/xcode-build-inputs.json' else
+                   self.origin_sha if item == '$GITHUB_SHA' else item for item in command]
+        result = subprocess.run(command, cwd=self.repository, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.original_manifest = self.manifest.read_bytes()
+        self.host = {'status':'REUSED_VERIFIED_PASS', 'origin_run':'47264940363',
+                     'origin_sha':self.origin_sha, 'origin_job':144813162459,
+                     'artifact_id':15811244836, 'artifact_sha256':'sha256:'+'f'*64}
+        self.host_path = self.evidence/'host-reuse.json'
+        self.write_host()
+        self.environment = dict(os.environ, GITHUB_WORKSPACE=str(self.repository),
+                                GITHUB_SHA='1'*40, SPLIT_EVIDENCE=str(self.evidence),
+                                SPLIT_DERIVED_DATA=str(self.manifest.parents[1]),
+                                HOST_PROOF_RUN_ID='47264940363', FOREGROUND_PROOF_RUN_ID='47237753102',
+                                SPLIT_CACHE_ADMISSION_REQUIRED='true',
+                                SPLIT_SOURCEPACKAGES_CACHE_HIT='true', SPLIT_DERIVED_CACHE_HIT='true')
+        self.downstream = self.evidence/'constructed-downstream-marker'
+
+    def write_host(self):
+        self.host_path.write_text(json.dumps(self.host)+'\n')
+
+    def change_manifest(self, change):
+        payload = json.loads(self.original_manifest)
+        change(payload)
+        self.manifest.write_text(json.dumps(payload)+'\n')
+
+    def invoke(self, **environment):
+        _, script = self.step(self.step_name)
+        result = subprocess.run(['bash', '--noprofile', '--norc', '-e', '-o', 'pipefail', '-c',
+                                 script+'\nprintf reached > "$SPLIT_EVIDENCE/constructed-downstream-marker"\n'],
+                                cwd=self.repository, env=dict(self.environment, **environment),
+                                capture_output=True, text=True)
+        return result
+
+    def rejected(self, **environment):
+        self.downstream.unlink(missing_ok=True)
+        result = self.invoke(**environment)
+        self.assertNotEqual(result.returncode, 0, result.stdout+result.stderr)
+        self.assertFalse(self.downstream.exists(), 'Failed cache admission reached downstream work')
+        return result
+
+    def test_guard_is_synchronous_and_default_and_paired_behavior_is_preserved(self):
+        workflow = (ROOT/'.github/workflows/validate-app-split.yml').read_text()
+        block, script = self.step(self.step_name)
+        self.assertIn('continue-on-error: '+self.optional_expression, block)
+        self.assertIn('SPLIT_CACHE_ADMISSION_REQUIRED: '+self.required_expression, block)
+        self.assertIn('SPLIT_SOURCEPACKAGES_CACHE_HIT: ${{ steps.split-sourcepackages.outputs.cache-hit }}', block)
+        self.assertIn('SPLIT_DERIVED_CACHE_HIT: ${{ steps.split-derived.outputs.cache-hit }}', block)
+        self.assertLess(workflow.index('- name: '+self.step_name),
+                        workflow.index('- name: Capture exact standalone compiler inputs'))
+        self.assertLess(workflow.index('- name: Capture exact standalone compiler inputs'),
+                        workflow.index('- name: Execute actual standalone target XCUITests'))
+        self.assertIn('exec python3 Scripts/CI/xcode_cache_inputs.py --repository "$GITHUB_WORKSPACE" '
+                      'restore --manifest "$SPLIT_DERIVED_DATA/CacheMetadata/xcode-build-inputs.json"', script)
+        # Evaluate the actual two simple expressions over the complete Boolean/input truth table.
+        for paired in (False, True):
+            for signed in (False, True):
+                for host in ('', '47264940363'):
+                    for foreground in ('', '47237753102'):
+                        inputs = {'paired_product_acceptance':paired, 'signed_release_archives':signed,
+                                  'host_proof_run_id':host, 'foreground_proof_run_id':foreground}
+                        def evaluate(expression):
+                            body = expression[3:-2].strip()
+                            body = re.sub(r'inputs\.([a-z_]+)', lambda m:repr(inputs[m.group(1)]), body)
+                            body = body.replace('&&', ' and ').replace('||', ' or ')
+                            body = re.sub(r'!(?!=)', ' not ', body)
+                            return bool(eval(body, {'__builtins__':{}}, {}))
+                        expected = not paired and not signed and bool(host) and bool(foreground)
+                        self.assertEqual(evaluate(self.required_expression), expected)
+                        self.assertEqual(evaluate(self.optional_expression), not expected)
+
+    def test_exact_cache_pass_preserves_origin_manifest_and_original_verifier_output(self):
+        original_host = self.host_path.read_bytes()
+        old = json.loads(self.original_manifest)['files'][0]['mtimeNanoseconds']
+        os.utime(self.input, ns=(old+1000000, old+1000000))
+        result = self.invoke()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(self.downstream.exists())
+        custody = self.evidence/'cache-admission'
+        self.assertEqual((custody/'restored-manifest.json').read_bytes(), self.original_manifest)
+        self.assertEqual((custody/'host-reuse.json').read_bytes(), original_host)
+        self.assertEqual(self.manifest.read_bytes(), self.original_manifest, 'Guard must not capture/overwrite')
+        decision = json.loads((custody/'admission.json').read_text())
+        self.assertEqual(decision['status'], 'ADMITTED')
+        self.assertEqual(decision['origin_sha'], self.origin_sha)
+        self.assertEqual(decision['restored'], len(json.loads(self.original_manifest)['files']))
+        self.assertEqual(decision['directoriesRestored'], len(json.loads(self.original_manifest)['directories']))
+        self.assertIn('status=complete', (custody/'restore.stdout.log').read_text())
+        self.assertEqual((custody/'restore.stderr.log').read_bytes(), b'')
+        self.assertEqual(self.input.stat().st_mtime_ns, old)
+        self.assertFalse((self.repository/'Scripts/CI/__pycache__').exists())
+
+    def test_guard_uses_the_unchanged_capture_roots_and_original_helper(self):
+        _, script = self.step(self.step_name)
+        python = script.split("python3 - <<'PY'\n", 1)[1].rsplit('\nPY', 1)[0]
+        assignments = [node for node in ast.walk(ast.parse(python)) if isinstance(node,ast.Assign)
+                       and any(isinstance(target,ast.Name) and target.id == 'roots' for target in node.targets)]
+        self.assertEqual(len(assignments), 1)
+        actual = self.cache['parser']().parse_args(self.capture[2:])
+        self.assertEqual(ast.literal_eval(assignments[0].value), actual.paths)
+        self.assertEqual(actual.directory_root, ['.'])
+        self.assertIn("cache = runpy.run_path(str(helper))", python)
+        self.assertIn("cache['input_files'](root,roots,set())", python)
+        self.assertIn("cache['input_directories'](root,roots+['.'])", python)
+
+    def test_missing_or_fallback_cache_hits_fail_before_compilation(self):
+        for key in ('SPLIT_SOURCEPACKAGES_CACHE_HIT', 'SPLIT_DERIVED_CACHE_HIT'):
+            for value in ('', 'false', 'TRUE'):
+                with self.subTest(key=key, value=value):
+                    self.rejected(**{key:value})
+
+    def test_missing_manifest_is_fatal_in_required_mode(self):
+        self.manifest.unlink()
+        self.rejected()
+
+    def test_legacy_restore_still_allows_no_manifest(self):
+        self.manifest.unlink()
+        result = self.invoke(SPLIT_CACHE_ADMISSION_REQUIRED='false')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('status=no-manifest', result.stdout)
+        self.assertFalse((self.evidence/'cache-admission').exists())
+
+    def test_malformed_or_unsupported_manifest_is_fatal(self):
+        for value in ('{', json.dumps({'schemaVersion':999}), '[]'):
+            with self.subTest(value=value):
+                self.manifest.write_text(value)
+                self.rejected()
+
+    def test_host_proof_status_run_and_source_are_bound(self):
+        original = dict(self.host)
+        for key, value in [('status','INVALIDATED'), ('origin_run','47237753102'),
+                           ('origin_sha','2'*40), ('origin_sha','not-a-sha'),
+                           ('artifact_sha256','unverified')]:
+            with self.subTest(key=key):
+                self.host = dict(original, **{key:value})
+                self.write_host()
+                self.rejected()
+        self.host_path.unlink()
+        self.rejected()
+
+    def test_empty_duplicate_or_partial_manifest_is_not_admitted(self):
+        for change in (lambda p:p.update(files=[]), lambda p:p['files'].append(p['files'][0]),
+                       lambda p:p['directories'].pop(), lambda p:p.update(directories=[])):
+            self.change_manifest(change)
+            self.rejected()
+
+    def test_invalid_file_record_and_repository_escape_are_rejected(self):
+        for field, value in [('path','../outside.swift'), ('sha256','invalid'), ('size',True),
+                             ('mtimeNanoseconds',-1)]:
+            with self.subTest(field=field):
+                self.change_manifest(lambda p:p['files'][0].update({field:value}))
+                self.rejected()
+
+    def test_changed_compiled_input_is_rejected_by_original_restore(self):
+        self.input.write_text('struct ChangedInput {}\n')
+        self.rejected()
+        raw = (self.evidence/'cache-admission/restore.stdout.log').read_text()
+        self.assertIn('changed=1', raw)
+
+    def test_missing_compiled_input_is_rejected(self):
+        self.input.unlink()
+        self.rejected()
+
+    def test_added_compiled_input_is_rejected_without_partial_cache_admission(self):
+        (self.input.parent/'New.swift').write_text('struct AddedInput {}\n')
+        self.rejected()
+
+    def test_directory_membership_change_is_not_ignored(self):
+        # The original helper deliberately excludes ZIP file bytes, but includes directory entries.
+        (self.input.parent/'new-resource.zip').write_bytes(b'constructed directory-membership control')
+        self.rejected()
+        raw = (self.evidence/'cache-admission/restore.stdout.log').read_text()
+        self.assertIn('directoriesChanged=1', raw)
+
+    def test_missing_directory_is_rejected(self):
+        (self.input.parent/'EmptyDirectory').rmdir()
+        self.rejected()
+
+    def test_original_restore_process_failure_is_fatal_and_retained(self):
+        # An unrepresentable timestamp reaches the unchanged helper's os.utime failure.
+        self.change_manifest(lambda p:p['files'][0].update(mtimeNanoseconds=10**40))
+        self.rejected()
+        self.assertIn('OverflowError', (self.evidence/'cache-admission/restore.stderr.log').read_text())
+        decision = json.loads((self.evidence/'cache-admission/admission.json').read_text())
+        self.assertNotEqual(decision['restore_exit'], 0)
 
 
 if __name__ == '__main__':
