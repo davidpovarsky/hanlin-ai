@@ -1,6 +1,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
 import HanlinHostContracts
+import HanlinAgentCore
 import HanlinPlatformContracts
 
 @MainActor
@@ -68,7 +69,7 @@ struct HanlinAgentTeamLibraryView: View {
         .toolbar { EditButton() }
         .sheet(item: $editing) { selection in
             NavigationStack {
-                HanlinTeamDefinitionEditor(initial: selection.draft, owner: profile,
+                HanlinTeamDefinitionEditor(initial: selection.draft, owner: $profile,
                     capabilities: capabilities, models: models) { candidate in
                         profile.teams = try HanlinTeamEditing.upserting(candidate,
                             replacing: selection.original, in: profile.teams, ownerID: profile.id)
@@ -105,7 +106,7 @@ struct HanlinAgentTeamLibraryView: View {
 
 @MainActor
 private struct HanlinTeamDefinitionEditor: View {
-    let owner: HanlinAgentProfile
+    @Binding var owner: HanlinAgentProfile
     let capabilities: [HanlinComposerCapabilityDescriptor]
     let models: [AllModels]
     let save: (HanlinAgentTeamDefinition) throws -> Void
@@ -114,16 +115,20 @@ private struct HanlinTeamDefinitionEditor: View {
     @State private var invalidFields: Set<String> = []
     @State private var error: String?
 
-    init(initial: HanlinAgentTeamDefinition, owner: HanlinAgentProfile,
+    init(initial: HanlinAgentTeamDefinition, owner: Binding<HanlinAgentProfile>,
          capabilities: [HanlinComposerCapabilityDescriptor], models: [AllModels],
          save: @escaping (HanlinAgentTeamDefinition) throws -> Void) {
-        _draft = State(initialValue: initial); self.owner = owner
+        _draft = State(initialValue: initial); self._owner = owner
         self.capabilities = capabilities; self.models = models; self.save = save
     }
     private func text(_ key: String) -> String { HanlinTeamText.value(key) }
     private func validity(_ key: String, _ valid: Bool) {
         if valid, key.hasSuffix("/") { invalidFields = invalidFields.filter { !$0.hasPrefix(key) } }
         else if valid { invalidFields.remove(key) } else { invalidFields.insert(key) }
+    }
+
+    private var inputSchemaContext: [String]? {
+        try? HanlinTeamSchemaEditing.inputContext(owner: owner, definition: draft)
     }
 
     var body: some View {
@@ -139,7 +144,7 @@ private struct HanlinTeamDefinitionEditor: View {
             } footer: { Text(text("schedulingFooter")) }
             Section {
                 NavigationLink {
-                    HanlinTeamMembersEditor(definition: $draft, owner: owner,
+                    HanlinTeamMembersEditor(definition: $draft, owner: $owner,
                         capabilities: capabilities, models: models, validity: validity)
                 } label: { LabeledContent(text("members"), value: draft.members.count.formatted()) }
                 if draft.members.contains(where: { $0.dynamicProfile != nil }), !owner.runtime.allowsDynamicChildren {
@@ -147,8 +152,13 @@ private struct HanlinTeamDefinitionEditor: View {
                 }
             }
             Section(text("inputSchema")) {
-                HanlinWorkflowCodableField(text("inputSchema"), key: "team-input-schema",
-                    value: $draft.inputSchema, validity: validity)
+                HanlinAgentSchemaField(text("inputSchema"), key: "team-input-schema",
+                    value: Binding(get: { draft.inputSchema }, set: { if let value = $0 { draft.inputSchema = value } }),
+                    requiredObject: true, context: { inputSchemaContext ?? [] },
+                    isAvailable: { inputSchemaContext != nil },
+                    validate: { schema in
+                        _ = try HanlinHostSchemaValidation(schemaJSON: schema.canonicalJSONData(limits: .unbounded))
+                    }, validity: validity)
             }
             Section {
                 Toggle(text("automaticOutputs"), isOn: Binding(
