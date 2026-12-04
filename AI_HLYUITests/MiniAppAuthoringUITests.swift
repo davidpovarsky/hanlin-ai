@@ -103,7 +103,6 @@ final class MiniAppAuthoringUITests: XCTestCase {
         if mini.buttons["hanlin-package-import-done"].exists {
             mini.buttons["hanlin-package-import-done"].tap()
         }
-        if mini.buttons["hanlin-apps-add-done"].exists { mini.buttons["hanlin-apps-add-done"].tap() }
         let search = mini.searchFields["Search Apps"].firstMatch
         if !search.isHittable { mini.swipeDown() }
         XCTAssertTrue(search.waitForExistence(timeout: 15))
@@ -129,12 +128,7 @@ final class MiniAppAuthoringUITests: XCTestCase {
 
     private func importPackage(_ name: String) {
         tap(mini.buttons["hanlin-apps-add"].firstMatch)
-        tap(mini.buttons["hanlin-import-script-package"].firstMatch)
-        let file = mini.buttons[name].firstMatch
-        let list = item(mini, "hanlin-package-import-list")
-        XCTAssertTrue(list.waitForExistence(timeout: 20))
-        reveal(file, in: list)
-        tap(file)
+        mini.hanlinSelectPackageArchive(name)
     }
 
     private func reveal(_ element: XCUIElement, in container: XCUIElement) {
