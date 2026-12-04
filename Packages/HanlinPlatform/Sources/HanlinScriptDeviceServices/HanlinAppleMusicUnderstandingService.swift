@@ -85,13 +85,12 @@ extension HanlinAppleMusicUnderstandingService {
         }
     }
 
-    static func time(_ value: CMTime) -> HanlinMusicAnalysisTime {
-        .init(value: value.value, timescale: value.timescale, epoch: value.epoch,
-              flags: value.flags.rawValue, seconds: value.seconds.isFinite ? value.seconds : nil)
+    static func time(_ value: CMTime) -> HanlinMediaTime {
+        HanlinAppleMediaService.time(value)
     }
 
-    static func range(_ value: CMTimeRange) -> HanlinMusicAnalysisRange {
-        .init(start: time(value.start), duration: time(value.duration))
+    static func range(_ value: CMTimeRange) -> HanlinMediaTimeRange {
+        HanlinAppleMediaService.range(value)
     }
 
     static func timed(_ value: MusicUnderstandingSession.TimedValue<Float>) -> HanlinMusicTimedScalar {

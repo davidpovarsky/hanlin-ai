@@ -8,9 +8,9 @@ extension HanlinAppleCapabilityCatalog {
             "specialValue": ["type": "string", "enum": ["positive_infinity", "negative_infinity", "not_a_number"]]
         ])
         let time = object([
-            "value": ["type": "integer"], "timescale": ["type": "integer"], "epoch": ["type": "integer"],
-            "flags": ["type": "integer", "minimum": 0], "seconds": number
-        ], required: ["value", "timescale", "epoch", "flags"])
+            "value": string, "timescale": ["type": "integer"], "epoch": string,
+            "flags": ["type": "integer", "minimum": 0], "kind": string, "seconds": number
+        ], required: ["value", "timescale", "epoch", "flags", "kind"])
         let range = object(["start": time, "duration": time], required: ["start", "duration"])
         let timed = object(["time": time, "value": scalar], required: ["time", "value"])
         let ranged = object(["range": range, "value": scalar], required: ["range", "value"])
@@ -58,7 +58,7 @@ extension HanlinAppleCapabilityCatalog {
                     "Exactly one inline audio value or original host-authorized resource is required. Original file snapshot coordination, MIME hints and native external-reference restrictions are reused; paths/URLs are not accepted in JSON.",
                     "No microphone, recording, playback engine, model download manager or persistent analysis store is introduced. Protected media is rejected.",
                     "Each request owns its original native MusicUnderstandingSession. Task cancellation invokes native session.cancel(); input snapshots remain alive until actual native completion or failure.",
-                    "Exact CMTime value/timescale/epoch/flags are retained. Non-finite scalar values such as silent-audio loudness are explicitly tagged; they are never serialized as invalid JSON or replaced with zero.",
+                    "Original HanlinMediaTime/Range contracts retain exact CMTime value/timescale/epoch/flags/kind; Int64 value and epoch remain JSON strings for Swift/JavaScript parity. Non-finite scalar values such as silent-audio loudness are explicitly tagged; they are never serialized as invalid JSON or replaced with zero.",
                     "This family returns final analysis values. Incremental loudness-event exposure, original host/agent/SDK/UI binding and device-specific model acceptance are separate remaining gates."
                 ])
             entry.frameworks = ["MusicUnderstanding", "AVFoundation", "CoreMedia"]

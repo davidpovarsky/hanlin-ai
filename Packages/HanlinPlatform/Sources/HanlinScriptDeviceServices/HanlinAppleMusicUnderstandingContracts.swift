@@ -81,32 +81,18 @@ public struct HanlinMusicAnalysisScalar: Codable, Sendable, Equatable {
     }
 }
 
-/// Preserve exact CMTime fields; seconds is a convenience only when finite.
-public struct HanlinMusicAnalysisTime: Codable, Sendable, Equatable {
-    public var value: Int64
-    public var timescale: Int32
-    public var epoch: Int64
-    public var flags: UInt32
-    public var seconds: Double?
-}
-
-public struct HanlinMusicAnalysisRange: Codable, Sendable, Equatable {
-    public var start: HanlinMusicAnalysisTime
-    public var duration: HanlinMusicAnalysisTime
-}
-
 public struct HanlinMusicTimedScalar: Codable, Sendable, Equatable {
-    public var time: HanlinMusicAnalysisTime
+    public var time: HanlinMediaTime
     public var value: HanlinMusicAnalysisScalar
 }
 
 public struct HanlinMusicRangedScalar: Codable, Sendable, Equatable {
-    public var range: HanlinMusicAnalysisRange
+    public var range: HanlinMediaTimeRange
     public var value: HanlinMusicAnalysisScalar
 }
 
 public struct HanlinMusicInstrumentActivity: Codable, Sendable, Equatable {
-    public var ranges: [String: [HanlinMusicAnalysisRange]]
+    public var ranges: [String: [HanlinMediaTimeRange]]
     public var activity: [String: [HanlinMusicTimedScalar]]
 }
 
@@ -118,19 +104,19 @@ public struct HanlinMusicLoudness: Codable, Sendable, Equatable {
 }
 
 public struct HanlinMusicRhythm: Codable, Sendable, Equatable {
-    public var beats: [HanlinMusicAnalysisTime]
-    public var bars: [HanlinMusicAnalysisTime]
+    public var beats: [HanlinMediaTime]
+    public var bars: [HanlinMediaTime]
     public var beatsPerMinute: HanlinMusicAnalysisScalar?
 }
 
 public struct HanlinMusicStructure: Codable, Sendable, Equatable {
-    public var sections: [HanlinMusicAnalysisRange]
-    public var segments: [HanlinMusicAnalysisRange]
-    public var phrases: [HanlinMusicAnalysisRange]
+    public var sections: [HanlinMediaTimeRange]
+    public var segments: [HanlinMediaTimeRange]
+    public var phrases: [HanlinMediaTimeRange]
 }
 
 public struct HanlinMusicKeyRange: Codable, Sendable, Equatable {
-    public var range: HanlinMusicAnalysisRange
+    public var range: HanlinMediaTimeRange
     public var tonic: String
     public var mode: String
 }

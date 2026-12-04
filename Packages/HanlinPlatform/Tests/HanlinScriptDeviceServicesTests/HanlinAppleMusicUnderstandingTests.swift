@@ -120,12 +120,18 @@ struct HanlinAppleMusicUnderstandingTests {
     func exactNativeTimingRetainsInvalidAndRationalTimeStates() throws {
         let original = CMTime(value: 1, timescale: 3, flags: [.valid, .hasBeenRounded], epoch: 4)
         let value = HanlinAppleMusicUnderstandingService.time(original)
-        #expect(value.value == 1 && value.timescale == 3 && value.epoch == 4)
+        #expect(value.value == "1" && value.timescale == 3 && value.epoch == "4")
         #expect(value.flags == original.flags.rawValue && value.seconds == original.seconds)
         let invalid = HanlinAppleMusicUnderstandingService.time(.invalid)
         #expect(invalid.seconds == nil)
         #expect(invalid.flags == CMTime.invalid.flags.rawValue)
         _ = try JSONEncoder().encode(invalid)
+        let large = CMTime(value: 9_007_199_254_740_993, timescale: 30, flags: [.valid], epoch: 9_007_199_254_740_995)
+        let exact = HanlinAppleMusicUnderstandingService.time(large)
+        let json = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(exact)) as? [String: Any])
+        #expect(json["value"] as? String == "9007199254740993")
+        #expect(json["epoch"] as? String == "9007199254740995")
+        #expect(exact == HanlinAppleMediaService.time(large))
     }
 
     @available(macOS 27.0, iOS 27.0, *)
