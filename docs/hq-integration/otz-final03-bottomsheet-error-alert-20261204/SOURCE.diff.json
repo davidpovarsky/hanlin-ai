@@ -1,0 +1,6 @@
+{
+  "encoding": "UTF-8",
+  "bytes": 681,
+  "sha256": "0c8cf7742c6ea5adc062186a4be02a725489dbd0490e17716817d9c02fec9468",
+  "content": "diff --git a/AI_HLY/Views/Components/ChatViewComponents.swift b/AI_HLY/Views/Components/ChatViewComponents.swift\nindex e8048220755..a0373dac03e 100644\n--- a/AI_HLY/Views/Components/ChatViewComponents.swift\n+++ b/AI_HLY/Views/Components/ChatViewComponents.swift\n@@ -3977,6 +3977,11 @@ struct BottomSheetView: View {\n             isTextFocused = true\n             estimatedTokens = estimateTokens(for: message)\n         }\n+        .alert(Text(\"错误\", bundle: HanlinLocalization.bundle), isPresented: $showErrorAlert) {\n+            Button(hanlin: \"确定\", role: .cancel) {}\n+        } message: {\n+            Text(errorMessage)\n+        }\n     }\n \n     // MARK: - 输入框区域\n"
+}

@@ -1,0 +1,183 @@
+{
+  "schema": "otz-final03-original-bottomsheet-error-alert/1",
+  "status": "SOURCE_FIX_COMMITTED_NATIVE_NOT_RUN",
+  "approvalStory": "1221153246891865",
+  "originalOwner": "Original PRO03 / same SDK producer successor; no parallel producer",
+  "sourceParent": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "sourceParentTree": "71e86a7b46285a68045a16577964de19f507e1b4",
+  "sourceCommit": "9ea317ee50088751583f795171f3fdb342fef6c8",
+  "sourceTree": "fdad024cc2fa1cd7f1c136519004834ef7d8dbcc",
+  "path": "AI_HLY/Views/Components/ChatViewComponents.swift",
+  "before": {
+    "bytes": 213810,
+    "sha256": "70a0d9faad5188b7bd5afece8b8a733c9ea92ec1171ff498242043f5f7bd19b3",
+    "blob": "e8048220755c0b81fd518c3934576539f2858582"
+  },
+  "after": {
+    "bytes": 214025,
+    "sha256": "3fbeb82e2c72c3bcbeb7dbf0f1ba07cae3fd1131de9db9e58bda4414a3c02533",
+    "blob": "a0373dac03e8551d4759eef6bb1499ee7a28f717"
+  },
+  "change": {
+    "addedLines": 5,
+    "removedLines": 0,
+    "insertionAfterOriginalLine": 3979,
+    "allOtherBytesUnchanged": true,
+    "sameOriginalNativePatternLines": [
+      1490,
+      1491,
+      1492,
+      1493,
+      1494
+    ],
+    "genericTitleAvoidsTranslationOnlyMislabel": true
+  },
+  "catalog": {
+    "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+    "sourceSHA": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "bytes": 707289,
+    "sha256": "e7d0f5fb2b21c607089b361b439f54355be686e29a8011ac2edef13b3aa2c514",
+    "sourceLanguage": "zh-Hans",
+    "totalKeys": 1377,
+    "selectedEntries": {
+      "错误": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Error"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Error"
+            }
+          }
+        }
+      },
+      "确定": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Confirm"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "אישור"
+            }
+          }
+        }
+      }
+    },
+    "selectedEntriesCanonicalSHA256": "d6a94dd0e3266e77f26eb3f6e5bba7e9f0bfcc0faf89c3ed1c33dd9a1f6e4bff",
+    "existingHebrewTitleValue": "Error",
+    "existingHebrewConfirmValue": "אישור",
+    "catalogChanged": false,
+    "qualification": "Uses an existing generic localized key. The original Hebrew entry for the generic title remains the English value Error; this one-file binding does not claim a localization-data improvement."
+  },
+  "preserved": {
+    "clearConfirmationDistinctBinding": "showAlert",
+    "errorPresentationBinding": "showErrorAlert",
+    "clearFunctionBlockSHA256": "f060ca445999bcf1713afee18f3a8921fb85c7dc9ad4b5319845d1eedb14a4db",
+    "failurePaths": [
+      {
+        "kind": "optimization catch",
+        "beforeLines": [
+          4189,
+          4190
+        ],
+        "afterLines": [
+          4194,
+          4195
+        ],
+        "unchangedBlockSHA256": "ff3f4310825e0df4ddf169a3867da4c8f3dcee95e335900fdf54063f8d724331",
+        "showErrorAlertWasAlreadySet": true
+      },
+      {
+        "kind": "translation catch",
+        "beforeLines": [
+          4218,
+          4219
+        ],
+        "afterLines": [
+          4223,
+          4224
+        ],
+        "unchangedBlockSHA256": "ff3f4310825e0df4ddf169a3867da4c8f3dcee95e335900fdf54063f8d724331",
+        "showErrorAlertWasAlreadySet": true
+      },
+      {
+        "kind": "OCR image missing",
+        "beforeLines": [
+          4237,
+          4238
+        ],
+        "afterLines": [
+          4242,
+          4243
+        ],
+        "unchangedBlockSHA256": "c251d3fa3e2751714cf62f8d84de2e7a7f3d1faf9433feef2cffe7758f30bf22",
+        "showErrorAlertWasAlreadySet": true
+      },
+      {
+        "kind": "OCR catch",
+        "beforeLines": [
+          4254,
+          4255
+        ],
+        "afterLines": [
+          4259,
+          4260
+        ],
+        "unchangedBlockSHA256": "5085d3dc5b655d7462f68e251cc2f4785db4dd7c9d1e44cba6f1b357751343f2",
+        "showErrorAlertWasAlreadySet": true
+      }
+    ],
+    "SDKGraphPinInstallProducer": true,
+    "originalModelStateAndCallbacks": true,
+    "allOtherProductPaths": true
+  },
+  "validation": {
+    "kind": "semantic source and exact diff review",
+    "committedDiffCheckExit": 0,
+    "committedDiffCheckStdout": "",
+    "committedDiffCheckStderr": "",
+    "changedProductPaths": [
+      "AI_HLY/Views/Components/ChatViewComponents.swift"
+    ],
+    "mirroredImplementationTestsAdded": false,
+    "testsRun": 0,
+    "nativeBuildRun": false,
+    "nativeUIRun": false
+  },
+  "remaining": "Original owner must include this source leaf in its same successor; accepted73ff binary/UI evidence is not automatically acceptance for the modified BottomSheet. FrozenSDK99 inventory anchors remain unchanged.",
+  "diffSHA256": "0c8cf7742c6ea5adc062186a4be02a725489dbd0490e17716817d9c02fec9468",
+  "transport": "Two Sentinel transport errors preceded mutation; established RDC SSH readback verified destination absent before one actual commit invocation. No blind replay or remote ref change.",
+  "reviewer": "/root/sharedsettings_registration",
+  "generatedAtUTC": "2026-12-04T01:11:09.921176+00:00",
+  "independentReview": {
+    "reviewer": "/root",
+    "status": "PASSED_SEMANTIC_SOURCE_REVIEW",
+    "reportedEvidenceJob": "job_ad177045844d4a0294dc0827b847ff99",
+    "sourceHead": "9ea317ee50088751583f795171f3fdb342fef6c8",
+    "checks": [
+      "Removing exact new5line alert reproduces entire original213810B from214025B postimage",
+      "Exactly4 pre-existing BottomSheet showErrorAlert assignments preserved",
+      "Separate clear-confirmation unchanged",
+      "AfterSHA3fbeb82e2c72c3bcbeb7dbf0f1ba07cae3fd1131de9db9e58bda4414a3c02533 and Gitbloba0373dac03e8551d4759eef6bb1499ee7a28f717 read back",
+      "Worktree clean at source leaf during independent review"
+    ],
+    "nativeAcceptance": false,
+    "attribution": "Independent root read-only review reported directly to this worker; root retains original tool output."
+  },
+  "proofSerializationRecovery": {
+    "failedCommand": "git diff --cached --check on added raw SOURCE.diff documentation",
+    "exit": 2,
+    "reason": "Unified diff blank context line contains its required leading space, which the new-document whitespace check rejected. Product source diff-check already passed.",
+    "recovery": "Preserve exact raw SOURCE.diff in external evidence; encode identical bytes as JSON string in documentation; do not strip or alter raw proof."
+  }
+}
