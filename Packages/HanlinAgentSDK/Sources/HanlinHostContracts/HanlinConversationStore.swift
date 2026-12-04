@@ -13,6 +13,8 @@ public enum HanlinTranscriptPayload: Codable, Hashable, Sendable {
     case presentationReference(version: Int, opaqueReference: String)
     case workflowEvent(HanlinWorkflowJournalEvent)
     case workflowHostReceipt(HanlinWorkflowHostReceipt)
+    /// Original user intervention history, never restored live execution authority.
+    case agentIntervention(HanlinAgentInterventionEvent)
     case finished(reason: String)
     case cancelled
     case failed(code: HanlinHostError)
@@ -30,7 +32,7 @@ public struct HanlinTranscriptEntry: Codable, Hashable, Sendable {
 }
 
 public struct HanlinConversationRecord: Codable, Hashable, Sendable {
-    public static let currentFormat = 3
+    public static let currentFormat = 4
     public let formatVersion: Int
     public let namespace: HanlinConversationNamespace
     public let conversationID: UUID
@@ -59,8 +61,8 @@ public struct HanlinConversationRecord: Codable, Hashable, Sendable {
         self.modelAttempts = modelAttempts; self.agentHomeStates = agentHomeStates
     }
     public func validate() throws {
-        // Read v1/v2 metadata without granting new authority. All new writes use
-        // v3 so an older reader fails closed instead of discarding these fields.
+        // Read v1/v2/v3 metadata without granting new authority. New writes use
+        // v4 so an older reader cannot silently discard intervention causality.
         guard (1...Self.currentFormat).contains(formatVersion) else { throw HanlinHostError.unsupportedVersion }
         guard formatVersion >= 3 || (modelAttempts == nil && agentHomeStates == nil) else {
             throw HanlinHostError.unsupportedVersion
@@ -95,8 +97,47 @@ public struct HanlinConversationRecord: Codable, Hashable, Sendable {
         }
         var last: UInt64?
         var structured = [UUID: HanlinChatStructuredPartSequence]()
+        var interventionSequence = [UUID: UInt64]()
+        var interventions = [UUID: HanlinAgentInterventionEvent]()
+        var interventionScopes = [UUID: HanlinAgentInterventionScope]()
+        var terminatedRuns = Set<UUID>()
         for entry in entries {
             guard entry.step >= 0, last.map({ entry.sequence > $0 }) ?? true else { throw HanlinHostError.invalidRecord }
+            if case .agentIntervention(let event) = entry.payload {
+                guard formatVersion >= 4 else { throw HanlinHostError.unsupportedVersion }
+                let request = event.request, scope = request.scope
+                guard workflowRun == nil, scope.runID == entry.runID,
+                      scope.session.context.namespace == namespace,
+                      scope.session.conversationID == conversationID,
+                      interventionScopes[entry.runID].map({ $0 == scope }) ?? true else {
+                    throw HanlinHostError.invalidRecord
+                }
+                // A retained crash-pending event is not evidence of execution.
+                // Once the original run has terminated, only truthful closure of
+                // an earlier pending request is possible; never new admission.
+                guard !terminatedRuns.contains(entry.runID) || event.status == .cancelled else {
+                    throw HanlinHostError.invalidRecord
+                }
+                let previousSequence = interventionSequence[entry.runID] ?? 0
+                guard previousSequence < UInt64.max, event.sequence == previousSequence + 1 else {
+                    throw HanlinHostError.invalidRecord
+                }
+                let previous = interventions[request.id]
+                if previous == nil {
+                    guard request.expectedSequence == previousSequence else { throw HanlinHostError.invalidRecord }
+                }
+                try event.validateTransition(after: previous)
+                if let appliedStep = event.appliedStep {
+                    guard appliedStep == entry.step else { throw HanlinHostError.invalidRecord }
+                }
+                interventionSequence[entry.runID] = event.sequence
+                interventionScopes[entry.runID] = scope
+                interventions[request.id] = event
+            }
+            switch entry.payload {
+            case .finished, .cancelled, .failed: terminatedRuns.insert(entry.runID)
+            default: break
+            }
             if case .workflowHostReceipt(let receipt) = entry.payload {
                 guard receipt.session.context.namespace == namespace, receipt.runID == entry.runID,
                       receipt.invocationID == conversationID || receipt.session.conversationID == conversationID,
@@ -117,6 +158,16 @@ public struct HanlinConversationRecord: Codable, Hashable, Sendable {
                 structured[entry.runID] = ordering
             }
             last = entry.sequence
+        }
+    }
+
+    /// Read-only original control events. This does not recreate a lost stream,
+    /// attachment grant or pending execution after process restoration.
+    public func interventionEvents(runID: UUID) throws -> [HanlinAgentInterventionEvent] {
+        try validate()
+        return entries.compactMap { entry in
+            guard entry.runID == runID, case .agentIntervention(let event) = entry.payload else { return nil }
+            return event
         }
     }
 

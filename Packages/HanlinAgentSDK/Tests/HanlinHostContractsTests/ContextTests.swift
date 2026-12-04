@@ -44,7 +44,7 @@ import Testing
         let restored = try JSONDecoder().decode(HanlinConversationRecord.self, from: bytes)
         try restored.validate()
         #expect(restored == original && restored.formatVersion == 1)
-        #expect(HanlinConversationRecord.currentFormat == 2)
+        #expect(HanlinConversationRecord.currentFormat == 4)
     }
 
     @Test func canonicalStructuredReplayKeepsExactBytesGlobalOrderAndDeduplicates() throws {
