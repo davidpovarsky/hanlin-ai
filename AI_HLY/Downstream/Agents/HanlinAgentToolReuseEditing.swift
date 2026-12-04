@@ -17,6 +17,7 @@ enum HanlinAgentToolReuseEditing {
         var snapshot: HanlinAgentTemplateSelection.Snapshot { preview.snapshot }
         var profile: HanlinAgentProfile { snapshot.profile }
 
+        @MainActor
         init(_ profile: HanlinAgentProfile) throws {
             // A saved source must satisfy its original contract. An unfinished
             // destination is deliberately not validated by this browser.
