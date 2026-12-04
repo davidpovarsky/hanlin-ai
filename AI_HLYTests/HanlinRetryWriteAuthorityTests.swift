@@ -68,13 +68,13 @@ struct HanlinRetryWriteAuthorityTests {
 
         var messages: [ChatMessages] { [user, tool, target, laterUser, laterAssistant] }
 
-        func persistedDraft() throws -> (text: String?, capabilities: Data?) {
+        func persistedDraft() throws -> (text: String?, capabilities: Data?, preview: String?) {
             let reader = ModelContext(container)
             reader.autosaveEnabled = false
             let id = original.id
             let rows = try reader.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
-            let stored = try #require(rows.first)
-            return withExtendedLifetime(reader) { (stored.input, stored.capabilityDraftData) }
+            let stored = try #require(rows.count == 1 ? rows.first : nil)
+            return withExtendedLifetime(reader) { (stored.input, stored.capabilityDraftData, stored.infoDescription) }
         }
 
         func admit() async throws {
@@ -480,4 +480,97 @@ struct HanlinRetryWriteAuthorityTests {
             #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
         }
     }
+    @Test
+    func historyDeparturePersistsDraftCapabilitiesAndPreviewTogether() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let attachment = HanlinCapabilityAttachment(
+                reference: .init(kind: .tool, sourceID: "departure-fixture", capabilityID: "inspect", revision: "1"),
+                title: "Selected original tool", actionID: "inspect",
+                configuration: .object(["query": .string("Latest unsent value")]),
+                presentationIconKey: "magnifyingglass")
+            let text = "\u{05d8}\u{05d9}\u{05d5}\u{05d8}\u{05d4} before leaving"
+            let preview = "[Draft] " + text
+            #expect(try HanlinDraftPersistence.persistOriginalDraft(text: text, attachments: [attachment],
+                record: f.original, in: f.context, scope: scope, preview: preview))
+            let saved = try f.persistedDraft()
+            #expect(saved.text?.utf8.elementsEqual(text.utf8) == true && saved.preview == preview)
+            let data = try #require(saved.capabilities)
+            #expect(try JSONDecoder().decode([HanlinCapabilityAttachment].self, from: data) == [attachment])
+            #expect(try !HanlinDraftPersistence.persistOriginalDraft(text: text, attachments: [attachment],
+                record: f.original, in: f.context, scope: scope, preview: preview))
+
+            let composedPreview = "caf\u{00e9}"
+            let decomposedPreview = "cafe\u{0301}"
+            #expect(try HanlinDraftPersistence.persistOriginalDraft(text: text, attachments: [attachment],
+                record: f.original, in: f.context, scope: scope, preview: composedPreview))
+            #expect(try HanlinDraftPersistence.persistOriginalDraft(text: text, attachments: [attachment],
+                record: f.original, in: f.context, scope: scope, preview: decomposedPreview))
+            #expect(try f.persistedDraft().preview?.utf8.elementsEqual(decomposedPreview.utf8) == true)
+            #expect(!f.context.hasChanges && f.original.input == text)
+        }
+    }
+
+    @Test
+    func matchingPendingDraftValuesStillRequireAnActualGuardedSave() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let text = "Matching but not yet committed"
+            let preview = "[Draft] " + text
+            f.original.input = text
+            f.original.infoDescription = preview
+            #expect(f.context.hasChanges)
+            #expect(try f.persistedDraft().text != text)
+            #expect(try HanlinDraftPersistence.persistOriginalDraft(text: text, attachments: [],
+                record: f.original, in: f.context, scope: scope, preview: preview))
+            let saved = try f.persistedDraft()
+            #expect(saved.text == text && saved.preview == preview && saved.capabilities == nil)
+            #expect(!f.context.hasChanges)
+            #expect(try !HanlinDraftPersistence.persistOriginalDraft(text: text, attachments: [],
+                record: f.original, in: f.context, scope: scope, preview: preview))
+        }
+    }
+
+    @Test(arguments: AdmissionFailure.allCases)
+    func departurePreviewCannotAcquireAReplacementWriter(_ failure: AdmissionFailure) async throws {
+        try await withFixture { f in
+            if failure != .empty { try await f.admit() }
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let before = try f.persistedDraft()
+            switch failure {
+            case .empty: break
+            case .expiredSource: f.sourceIsCurrent = false
+            case .replaced: try await f.admit()
+            case .invalidated: f.authority.invalidate()
+            }
+            do {
+                _ = try HanlinDraftPersistence.persistOriginalDraft(text: "Unaccepted departure", attachments: [],
+                    record: f.original, in: f.context, scope: scope, preview: "Unaccepted preview")
+                Issue.record("Departure persisted through a retired writer")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            let after = try f.persistedDraft()
+            #expect(after.text == before.text && after.capabilities == before.capabilities && after.preview == before.preview)
+            #expect(f.original.input == before.text && f.original.infoDescription == before.preview)
+            #expect(!f.context.hasChanges)
+        }
+    }
+
+    @Test
+    func ephemeralDeparturePreservesItsDraftWithoutFlushingPersistentEdits() async throws {
+        try await withFixture { f in
+            let temporary = ChatRecords(id: UUID(), name: "Temporary departure", type: "chat")
+            f.foreign.name = "Keep unrelated pending title"
+            let scope = HanlinApplicationLegacyWriteAuthority.capture(for: temporary, in: f.context)
+            #expect(try HanlinDraftPersistence.persistOriginalDraft(text: "Ephemeral unsent text", attachments: [],
+                record: temporary, in: f.context, scope: scope, temporary: true, preview: "[Draft] Ephemeral unsent text"))
+            #expect(temporary.modelContext == nil && temporary.input == "Ephemeral unsent text")
+            #expect(temporary.infoDescription == "[Draft] Ephemeral unsent text")
+            #expect(f.foreign.name == "Keep unrelated pending title" && f.context.hasChanges)
+            #expect(try f.persistedForeignTitle() == "Other conversation")
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+        }
+    }
+
 }

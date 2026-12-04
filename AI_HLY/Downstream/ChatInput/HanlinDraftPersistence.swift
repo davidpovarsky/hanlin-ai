@@ -55,17 +55,36 @@ struct HanlinDraftPersistence: View {
         attachments: [HanlinCapabilityAttachment],
         record: ChatRecords,
         in context: ModelContext,
-        scope: HanlinApplicationLegacyWriteAuthority.MutationScope
+        scope: HanlinApplicationLegacyWriteAuthority.MutationScope,
+        temporary: Bool = false,
+        preview: String? = nil
     ) throws -> Bool {
-        try HanlinConversationMutation.requireOriginal(record, in: context)
+        try HanlinConversationMutation.requireOriginal(record, in: context, temporary: temporary)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
         let data = attachments.isEmpty ? nil : try encoder.encode(attachments)
         let sameText = record.input.map { $0.utf8.elementsEqual(text.utf8) } == true
-        guard !sameText || record.capabilityDraftData != data else { return false }
-        try scope.perform(on: record, in: context) { save in
+        let samePreview = preview.map { value in
+            record.infoDescription.map { $0.utf8.elementsEqual(value.utf8) } == true
+        } ?? true
+        // Matching in-memory values are not proof of a prior successful save.
+        // Retry this original row's pending changes through the same authority.
+        let originalObject = ObjectIdentifier(record)
+        let originalHasPendingChanges = (context.changedModelsArray + context.insertedModelsArray)
+            .contains { ObjectIdentifier($0) == originalObject }
+        guard !sameText || record.capabilityDraftData != data || !samePreview
+                || originalHasPendingChanges else { return false }
+        func update() {
             record.input = text
             record.capabilityDraftData = data
+            if let preview { record.infoDescription = preview }
+        }
+        if temporary && record.modelContext == nil {
+            update()
+            return true
+        }
+        try scope.perform(on: record, in: context) { save in
+            update()
             try save()
         }
         return true

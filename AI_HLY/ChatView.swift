@@ -2123,47 +2123,49 @@ struct ChatView: View {
     }
 
     private func openHistory() {
-        // A disappearing/deleted view must not mutate a detached original row.
-        guard (try? HanlinConversationMutation.requireOriginal(chatRecord, in: context,
-            temporary: TemporaryRecord)) != nil else { return }
-        // 如果输入框有草稿内容，则优先保存草稿
-        if !message.isEmpty {
-            chatRecord.infoDescription = "[\(String(localized: "Draft", bundle: HanlinLocalization.bundle))] \(message)"
-            chatRecord.input = message
-        } else {
-            chatRecord.input = ""
-            if let lastMessage = chatTemps.last {
-            if let text = lastMessage.text,
-               !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                // 如果最后一条消息有文字，则保存文字预览
-                let previewText = markdownToPlainText(text)
+        // Keep the original preview rules, but publish all draft fields through
+        // the same captured writer before the background/disappearance returns.
+        guard !chatRecord.isDeleted else { return }
+        let writeScope = HanlinApplicationLegacyWriteAuthority.capture(for: chatRecord, in: context)
+        let text = message
+        let attachments = composerDraft.capabilitySnapshot
+        var preview: String?
+        if !text.isEmpty {
+            preview = "[\(String(localized: "Draft", bundle: HanlinLocalization.bundle))] \(text)"
+        } else if let lastMessage = chatTemps.last {
+            if let lastText = lastMessage.text,
+               !lastText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                preview = markdownToPlainText(lastText)
                     .trimmingCharacters(in: .whitespacesAndNewlines)
                     .replacingOccurrences(of: "\n", with: " ")
                     .replacingOccurrences(of: "\r", with: " ")
                     .replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
-                
-                chatRecord.infoDescription = "\(previewText)"
             } else if !lastMessage.imageArray.isEmpty {
-                // 如果最后一条消息没有文字但有图像，则使用倒数第二条消息的文字
                 if chatTemps.count >= 2 {
-                    let secondLastMessage = chatTemps[chatTemps.count - 2]
-                    let previewText = secondLastMessage.text?.replacingOccurrences(of: "\n", with: " ").prefix(80)
-                    chatRecord.infoDescription = "[\(String(localized: "Image", bundle: HanlinLocalization.bundle))] \(previewText ?? "")"
+                    let previous = chatTemps[chatTemps.count - 2]
+                    let previousText = previous.text?.replacingOccurrences(of: "\n", with: " ").prefix(80)
+                    preview = "[\(String(localized: "Image", bundle: HanlinLocalization.bundle))] \(previousText ?? "")"
                 } else {
-                    chatRecord.infoDescription = "[\(String(localized: "Image", bundle: HanlinLocalization.bundle))]"
+                    preview = "[\(String(localized: "Image", bundle: HanlinLocalization.bundle))]"
                 }
-                } else {
-                    chatRecord.infoDescription = ""
-                }
+            } else {
+                preview = ""
             }
         }
         do {
-            try context.save()
+            _ = try HanlinDraftPersistence.persistOriginalDraft(text: text, attachments: attachments,
+                record: chatRecord, in: context, scope: writeScope, temporary: TemporaryRecord,
+                preview: preview)
         } catch {
+            persistenceFailure = (
+                String(localized: "chat_save_failed_title", table: "ConversationPersistence",
+                       bundle: HanlinLocalization.bundle),
+                error.localizedDescription
+            )
             print("Failed to save chat record updates: \(error)")
         }
     }
-    
+
     private func newConversation() {
         if isResponding { handleCancellation() }
         let clearedText = HanlinConversationMutation.originalClearedText
