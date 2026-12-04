@@ -1,0 +1,909 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only source/table dependency audit; no localization resource edited and no native/generated test executed.",
+  "root": "4465771cbafa02a108334ec9e50a88f37ff7a9fa",
+  "original": "6f9dc22071bf96dbcd95c7bb82fec31e962680d4",
+  "sourceHashes": {
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift": "4c16deabf4d74d9dc9d7390a90bf787103121c8ab4294961b545e200a354dcb0",
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift": "adf0d68869ce5b5301d84bf6a73e6828154fe0114089405a5774dd0235867377"
+  },
+  "tableHashes": {
+    "4465771cbafa02a108334ec9e50a88f37ff7a9fa": {
+      "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings": "45960819a0a490ad53f2072928420ce21a3504c21eb9b5391e6b7b4cc1627fe7",
+      "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings": "ABSENT"
+    },
+    "6f9dc22071bf96dbcd95c7bb82fec31e962680d4": {
+      "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings": "0110b01f270400f97e1373009aca4b3dcba86bbe551be86a13639936679fbfb3",
+      "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings": "f3b927150ec71b352c8fdd053e0c8f5ca4718210e74c15cd0affaf264df27b5d"
+    }
+  },
+  "catalogLookups": [
+    {
+      "key": "Accent",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "צבע הדגשה",
+      "originalHE": "צבע הדגשה",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Action",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "פעולה",
+      "originalHE": "פעולה",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Appearance",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "מראה",
+      "originalHE": "מראה",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Body · עברית · English · 中文",
+      "table": "Localizable",
+      "inOriginal": false,
+      "inRoot": false,
+      "rootHE": null,
+      "originalHE": null,
+      "inSearchMatches": true
+    },
+    {
+      "key": "Callout",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "טקסט מודגש",
+      "originalHE": "טקסט מודגש",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Caption",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "כיתוב",
+      "originalHE": "כיתוב",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Chat animations",
+      "table": "Localizable",
+      "inOriginal": false,
+      "inRoot": false,
+      "rootHE": null,
+      "originalHE": null,
+      "inSearchMatches": true
+    },
+    {
+      "key": "Enabled",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "מופעל",
+      "originalHE": "מופעל",
+      "inSearchMatches": true
+    },
+    {
+      "key": "First",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "ראשון",
+      "originalHE": "ראשון",
+      "inSearchMatches": true
+    },
+    {
+      "key": "First action",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "פעולה ראשונה",
+      "originalHE": "פעולה ראשונה",
+      "inSearchMatches": false
+    },
+    {
+      "key": "Gentle squeeze",
+      "table": "Localizable",
+      "inOriginal": false,
+      "inRoot": false,
+      "rootHE": null,
+      "originalHE": null,
+      "inSearchMatches": true
+    },
+    {
+      "key": "Headline",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "כותרת מודגשת",
+      "originalHE": "כותרת מודגשת",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Height reveal",
+      "table": "Localizable",
+      "inOriginal": false,
+      "inRoot": false,
+      "rootHE": null,
+      "originalHE": null,
+      "inSearchMatches": true
+    },
+    {
+      "key": "Inline search",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "חיפוש בתוך הרכיב",
+      "originalHE": "חיפוש בתוך הרכיב",
+      "inSearchMatches": false
+    },
+    {
+      "key": "Interface catalogue",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "קטלוג הממשק",
+      "originalHE": "קטלוג הממשק",
+      "inSearchMatches": false
+    },
+    {
+      "key": "Large title",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "כותרת גדולה",
+      "originalHE": "כותרת גדולה",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Menu",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "תפריט",
+      "originalHE": "תפריט",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Metadata",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "פרטים נוספים",
+      "originalHE": "פרטים נוספים",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Minimum touch target",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "שטח מגע מזערי",
+      "originalHE": "שטח מגע מזערי",
+      "inSearchMatches": true
+    },
+    {
+      "key": "No animations",
+      "table": "Localizable",
+      "inOriginal": false,
+      "inRoot": false,
+      "rootHE": null,
+      "originalHE": null,
+      "inSearchMatches": true
+    },
+    {
+      "key": "Page inset",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "שולי עמוד",
+      "originalHE": "שולי עמוד",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Primary text",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "טקסט ראשי",
+      "originalHE": "טקסט ראשי",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Quiet fade",
+      "table": "Localizable",
+      "inOriginal": false,
+      "inRoot": false,
+      "rootHE": null,
+      "originalHE": null,
+      "inSearchMatches": true
+    },
+    {
+      "key": "Search",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "חיפוש",
+      "originalHE": "חיפוש",
+      "inSearchMatches": false
+    },
+    {
+      "key": "Second",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "שני",
+      "originalHE": "שני",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Second action",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "פעולה שנייה",
+      "originalHE": "פעולה שנייה",
+      "inSearchMatches": false
+    },
+    {
+      "key": "Secondary text",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "טקסט משני",
+      "originalHE": "טקסט משני",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Section heading",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "כותרת מקטע",
+      "originalHE": "כותרת מקטע",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Selection",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "בחירה",
+      "originalHE": "בחירה",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Smooth and relaxed",
+      "table": "Localizable",
+      "inOriginal": false,
+      "inRoot": false,
+      "rootHE": null,
+      "originalHE": null,
+      "inSearchMatches": true
+    },
+    {
+      "key": "Subsection heading",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "כותרת משנה",
+      "originalHE": "כותרת משנה",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Supporting text",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "טקסט הסבר",
+      "originalHE": "טקסט הסבר",
+      "inSearchMatches": true
+    },
+    {
+      "key": "System controls",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "פקדי מערכת",
+      "originalHE": "פקדי מערכת",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Title",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "כותרת",
+      "originalHE": "כותרת",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Typography",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "טיפוגרפיה",
+      "originalHE": "טיפוגרפיה",
+      "inSearchMatches": true
+    },
+    {
+      "key": "Value",
+      "table": "Localizable",
+      "inOriginal": true,
+      "inRoot": true,
+      "rootHE": "ערך",
+      "originalHE": "ערך",
+      "inSearchMatches": true
+    }
+  ],
+  "previewLookups": [
+    {
+      "key": "Apply",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Apply"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "החלה"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "Bundled source",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Bundled source"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "המקור הכלול בחבילה"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "Component details",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Component details"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "פרטי הרכיב"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "Descriptive properties. The original renderer validates inputs and actions.",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Descriptive properties. The original renderer validates inputs and actions."
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "מאפיינים לתיאור הרכיב. מנגנון התצוגה המקורי מאמת קלט ופעולות."
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "Last local action",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Last local action"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "הפעולה המקומית האחרונה"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "Local preview. Changes stay in this screen.",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Local preview. Changes stay in this screen."
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "תצוגה מקדימה מקומית. השינויים נשארים במסך זה."
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "Metadata unavailable for this component.",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Metadata unavailable for this component."
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "מטא־דאטה אינו זמין לרכיב זה."
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "No local action received",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "No local action received"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "טרם התקבלה פעולה מקומית"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "Original state",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Original state"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "המצב המקורי"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "Preview source",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Preview source"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "מקור התצוגה המקדימה"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "Preview unavailable",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Preview unavailable"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "תצוגה מקדימה אינה זמינה"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "Reset",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Reset"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "איפוס"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "Share source",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Share source"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "שיתוף המקור"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "Source exceeds the 64 KB preview limit.",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Source exceeds the 64 KB preview limit."
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "המקור חורג ממגבלת התצוגה המקדימה של 64 KB."
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "This bundled component does not yet have a local example.",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "This bundled component does not yet have a local example."
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "לרכיב זה עדיין אין דוגמה מקומית."
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "This option is rendered inside its original parent control.",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "This option is rendered inside its original parent control."
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "אפשרות זו מוצגת בתוך רכיב האב המקורי שלה."
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "Use as design reference",
+      "table": "ComponentCatalog",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Use as design reference"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "שימוש כרפרנס לעיצוב"
+            }
+          },
+          "zh-Hans": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "用作设计参考"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "originalMotionEntrySources": {
+    "4465771cbafa02a108334ec9e50a88f37ff7a9fa": {
+      "grepRC": 0,
+      "stderr": "",
+      "hits": [
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentPresentation.xcstrings",
+          "sha256": "e764578ad7b58a3b3b3f2b0101e66b1329d95e5c100b6b86cbf20e5d70f9244e",
+          "sourceLanguage": "en",
+          "entries": {
+            "Gentle squeeze": {
+              "extractionState": "manual",
+              "localizations": {
+                "en": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "Gentle squeeze"
+                  }
+                },
+                "he": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "כיווץ עדין"
+                  }
+                }
+              }
+            },
+            "Height reveal": {
+              "extractionState": "manual",
+              "localizations": {
+                "en": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "Height reveal"
+                  }
+                },
+                "he": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "חשיפה לפי גובה"
+                  }
+                }
+              }
+            },
+            "No animations": {
+              "extractionState": "manual",
+              "localizations": {
+                "en": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "No animations"
+                  }
+                },
+                "he": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "ללא הנפשות"
+                  }
+                }
+              }
+            },
+            "Quiet fade": {
+              "extractionState": "manual",
+              "localizations": {
+                "en": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "Quiet fade"
+                  }
+                },
+                "he": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "דעיכה שקטה"
+                  }
+                }
+              }
+            },
+            "Smooth and relaxed": {
+              "extractionState": "manual",
+              "localizations": {
+                "en": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "Smooth and relaxed"
+                  }
+                },
+                "he": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "חלקה ונינוחה"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "6f9dc22071bf96dbcd95c7bb82fec31e962680d4": {
+      "grepRC": 0,
+      "stderr": "",
+      "hits": [
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentPresentation.xcstrings",
+          "sha256": "e764578ad7b58a3b3b3f2b0101e66b1329d95e5c100b6b86cbf20e5d70f9244e",
+          "sourceLanguage": "en",
+          "entries": {
+            "Gentle squeeze": {
+              "extractionState": "manual",
+              "localizations": {
+                "en": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "Gentle squeeze"
+                  }
+                },
+                "he": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "כיווץ עדין"
+                  }
+                }
+              }
+            },
+            "Height reveal": {
+              "extractionState": "manual",
+              "localizations": {
+                "en": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "Height reveal"
+                  }
+                },
+                "he": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "חשיפה לפי גובה"
+                  }
+                }
+              }
+            },
+            "No animations": {
+              "extractionState": "manual",
+              "localizations": {
+                "en": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "No animations"
+                  }
+                },
+                "he": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "ללא הנפשות"
+                  }
+                }
+              }
+            },
+            "Quiet fade": {
+              "extractionState": "manual",
+              "localizations": {
+                "en": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "Quiet fade"
+                  }
+                },
+                "he": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "דעיכה שקטה"
+                  }
+                }
+              }
+            },
+            "Smooth and relaxed": {
+              "extractionState": "manual",
+              "localizations": {
+                "en": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "Smooth and relaxed"
+                  }
+                },
+                "he": {
+                  "stringUnit": {
+                    "state": "translated",
+                    "value": "חלקה ונינוחה"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "findings": [
+    "Five motion preset translations already exist in original AgentPresentation.xcstrings; CatalogView currently uses the default Localizable table, so those entries are not resolved by its call sites.",
+    "Chat animations has no matching entry in the searched production xcstrings tables at either root446 or original6f9. A new default-table entry is required; its wording must not be attributed to an existing translation.",
+    "Body · עברית · English · 中文 is an intentional multilingual typography sample present in the root preimage as well, without a string-table entry. Preserve its multilingual example text.",
+    "All 17 Preview catalogText/String(localized:) keys exist with English and Hebrew in original ComponentCatalog table.",
+    "Dynamic component names, JSON, program/source, errors and the bilingual original OpenUI sample programs are data or diagnostics, not additional static table keys."
+  ],
+  "counts": {
+    "catalogUniqueKeys": 36,
+    "catalogKeysWithExistingDefaultHE": 29,
+    "catalogKeysMissingDefault": 7,
+    "motionPresetsReusableFromOriginalOtherTable": 5,
+    "previewUniqueKeys": 17,
+    "previewKeysMissingOriginalComponentTable": 0
+  },
+  "native": "NOT_RUN",
+  "assembledAtUTC": "2026-12-04T07:01:15.279570+00:00"
+}
