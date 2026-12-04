@@ -686,7 +686,9 @@ actor NodeRuntimeService {
                               position: Int, version: Int, completionName: String? = nil,
                               runtimeKind: RuntimeKind? = nil,
                               visualEdit: RuntimeJSONValue? = nil,
-                              includeComponentOutline: Bool = false) async throws -> RuntimeJSONValue {
+                              includeComponentOutline: Bool = false,
+                              includeVisualBindings: Bool = false,
+                              visualBindingEdit: RuntimeJSONValue? = nil) async throws -> RuntimeJSONValue {
         let workspace = try fileLayout.validatedWorkspace(project)
         var body: [String: Any] = ["operation": "editor", "engine": engine, "projectRoot": workspace.path,
                                   "file": file, "source": source, "position": position, "version": version,
@@ -694,6 +696,10 @@ actor NodeRuntimeService {
         if let completionName { body["completionName"] = completionName }
         if let runtimeKind { body["runtimeKind"] = runtimeKind.rawValue }
         if includeComponentOutline { body["includeComponentOutline"] = true }
+        if includeVisualBindings { body["includeVisualBindings"] = true }
+        if let visualBindingEdit {
+            body["visualBindingEdit"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(visualBindingEdit))
+        }
         if let visualEdit {
             body["visualEdit"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(visualEdit))
         }

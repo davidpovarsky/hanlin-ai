@@ -1166,6 +1166,7 @@ private struct MiniAppsStudioPropertiesView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var isLoading = true
     @State private var showsComponents = false
+    @State private var showsBindings = false
 
     var body: some View {
         NavigationStack {
@@ -1235,6 +1236,13 @@ private struct MiniAppsStudioPropertiesView: View {
                     .accessibilityIdentifier("miniapps-visual-components")
                     .disabled(project.isBusy)
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(studioBindingsText("Bindings & Events"), systemImage: "link") {
+                        showsBindings = true
+                    }
+                    .accessibilityIdentifier("miniapps-visual-bindings")
+                    .disabled(project.isBusy)
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button(action: onPreview) { Image(systemName: "play.fill") }
                         .accessibilityLabel(studioText("Build and install"))
@@ -1244,6 +1252,9 @@ private struct MiniAppsStudioPropertiesView: View {
             }
             .sheet(isPresented: $showsComponents) {
                 MiniAppsStudioComponentOutlineView(project: project)
+            }
+            .sheet(isPresented: $showsBindings) {
+                MiniAppsStudioBindingsView(project: project)
             }
             .task(id: "\(project.version):\(project.selection.location)") {
                 isLoading = true
