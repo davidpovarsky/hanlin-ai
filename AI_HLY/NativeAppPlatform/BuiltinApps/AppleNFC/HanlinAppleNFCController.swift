@@ -28,6 +28,7 @@ final class HanlinAppleNFCController {
     @ObservationIgnored private var isVisible = false
     @ObservationIgnored private var isForeground = false
     @ObservationIgnored private var isActive = false
+    @ObservationIgnored private var needsPassiveRefresh = false
 
     var canInteract: Bool { !session.isClosed && isVisible && isForeground && isActive && !isWorking }
     var canStart: Bool {
@@ -76,6 +77,7 @@ final class HanlinAppleNFCController {
 
     func refreshAvailability() {
         guard !session.isClosed, isVisible, isForeground, !isWorking else { return }
+        needsPassiveRefresh = false
         do { capabilities = try readCapabilities(); errorMessage = nil }
         catch { capabilities = nil; errorMessage = Self.message(for: error) }
     }
@@ -83,9 +85,14 @@ final class HanlinAppleNFCController {
     func presentationChanged(visible: Bool, foreground: Bool, active: Bool) {
         isVisible = visible; isForeground = foreground; isActive = active
         if !visible || !foreground { invalidate() }
+        else { refreshAfterPresentationRestoration() }
         // Core NFC owns its system sheet. Foreground-inactive is allowed for
         // the one existing operation; only a new explicit start needs active.
     }
+
+    /// Called synchronously by the current View after the original operation joins.
+    /// This observes availability only; the sealed request is never replayed.
+    func operationDidJoin() { refreshAfterPresentationRestoration() }
 
     /// Only the visible Scan/Write button calls this. Launch, refresh, scene
     /// activation and a returned route never start or replay a native session.
@@ -156,6 +163,7 @@ final class HanlinAppleNFCController {
     }
 
     private func invalidate() {
+        needsPassiveRefresh = true
         revokedGeneration = generation
         task?.cancel()
         capabilities = nil
@@ -163,6 +171,16 @@ final class HanlinAppleNFCController {
             self.completedReceipt = HanlinSystemServicesBroker.nfcReceipt(
                 completedReceipt, afterContextFailure: HanlinAppleNFCRoute.Failure.invalidSession)
         }
+    }
+
+    private func refreshAfterPresentationRestoration() {
+        guard needsPassiveRefresh, canInteract else { return }
+        needsPassiveRefresh = false
+        // The current View owns this passive observation after cancelled cleanup.
+        // Keep any operation error and native receipt; manual Refresh reports a
+        // new availability error through the original explicit refresh path.
+        do { capabilities = try readCapabilities() }
+        catch { capabilities = nil }
     }
 
     private static func message(for error: any Error) -> String {
