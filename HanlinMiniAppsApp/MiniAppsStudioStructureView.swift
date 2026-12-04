@@ -74,7 +74,10 @@ struct MiniAppsStudioStructureView: View {
                 }
             }
             .sheet(item: $draft) { value in
-                MiniAppsStudioStructurePreview(project: project, draft: value)
+                MiniAppsStudioStructurePreview(project: project, draft: value, onApplied: {
+                    draft = nil
+                    dismiss()
+                })
             }
             .task(id: request) {
                 isLoading = true
@@ -170,14 +173,16 @@ struct MiniAppsStudioStructureView: View {
 @MainActor
 private struct MiniAppsStudioStructurePreview: View {
     @Bindable var project: MiniAppsStudioProject
+    let onApplied: @MainActor () -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var draft: StudioStructureDraft
     @State private var applyID: UUID?
     @State private var errorMessage: String?
     @State private var errorDetails: String?
 
-    init(project: MiniAppsStudioProject, draft: StudioStructureDraft) {
+    init(project: MiniAppsStudioProject, draft: StudioStructureDraft, onApplied: @escaping @MainActor () -> Void) {
         self.project = project
+        self.onApplied = onApplied
         // Preserve the source that opened this preview across parent refreshes.
         _draft = State(initialValue: draft)
     }
@@ -243,7 +248,7 @@ private struct MiniAppsStudioStructurePreview: View {
                     try await project.applyVisualStructure(childID: draft.row.id, action: draft.action,
                         snapshot: draft.context.snapshot, source: draft.context.source)
                     try Task.checkCancellation()
-                    dismiss()
+                    onApplied()
                 } catch is CancellationError {
                 } catch MiniAppsVisualStructure.Failure.rejected(let message) {
                     guard !Task.isCancelled else { return }
