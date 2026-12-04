@@ -160,7 +160,7 @@ enum HanlinWorkflowInterfaceEditing {
 
     static func newProperty(named name: String, in schema: HanlinJSONValue) -> Property {
         .init(name: name, schema: .object(["type": .string("string")]),
-              required: requiredNames(in: schema).map { _ in false }, defaultInput: nil)
+              required: requiredNames(in: schema).map { names in names.contains { sameKey($0, name) } }, defaultInput: nil)
     }
 
 
