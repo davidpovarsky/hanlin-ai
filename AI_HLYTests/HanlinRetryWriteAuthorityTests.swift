@@ -1,6 +1,7 @@
 import Foundation
 import HanlinHostContracts
 import HanlinPersistenceAdapters
+import HanlinPlatformContracts
 import SwiftData
 import Testing
 @testable import AI_Hanlin
@@ -66,6 +67,15 @@ struct HanlinRetryWriteAuthorityTests {
         }
 
         var messages: [ChatMessages] { [user, tool, target, laterUser, laterAssistant] }
+
+        func persistedDraft() throws -> (text: String?, capabilities: Data?) {
+            let reader = ModelContext(container)
+            reader.autosaveEnabled = false
+            let id = original.id
+            let rows = try reader.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
+            let stored = try #require(rows.first)
+            return withExtendedLifetime(reader) { (stored.input, stored.capabilityDraftData) }
+        }
 
         func admit() async throws {
             _ = try await authority.admitLegacyWrite(for: original.id!, sceneID: hostContext.sceneID,
@@ -364,6 +374,110 @@ struct HanlinRetryWriteAuthorityTests {
             #expect(!f.context.hasChanges)
             #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
             #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+        }
+    }
+
+    @Test
+    func originalDraftPreservesRawUnicodeAndCapabilityEditsWithoutRepeatedSaves() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let composed = "\u{05d8}\u{05d9}\u{05d5}\u{05d8}\u{05d4} caf\u{00e9}"
+            let decomposed = "\u{05d8}\u{05d9}\u{05d5}\u{05d8}\u{05d4} cafe\u{0301}"
+            #expect(composed == decomposed && !composed.utf8.elementsEqual(decomposed.utf8))
+            let capability = HanlinCapabilityAttachment(
+                reference: .init(kind: .tool, sourceID: "draft-fixture", capabilityID: "review", revision: "1"),
+                title: "Original selected capability", actionID: "inspect",
+                configuration: .object(["prompt": .string("Original value")]),
+                presentationIconKey: "magnifyingglass")
+            #expect(try HanlinDraftPersistence.persistOriginalDraft(text: composed, attachments: [capability],
+                record: f.original, in: f.context, scope: scope))
+            #expect(try HanlinDraftPersistence.persistOriginalDraft(text: decomposed, attachments: [capability],
+                record: f.original, in: f.context, scope: scope))
+            let first = try f.persistedDraft()
+            #expect(first.text?.utf8.elementsEqual(decomposed.utf8) == true)
+            let encoded = try #require(first.capabilities)
+            #expect(try JSONDecoder().decode([HanlinCapabilityAttachment].self, from: encoded) == [capability])
+            #expect(try !HanlinDraftPersistence.persistOriginalDraft(text: decomposed, attachments: [capability],
+                record: f.original, in: f.context, scope: scope))
+            #expect(!f.context.hasChanges)
+
+            var edited = capability
+            edited.setValue(.string("Edited value"), forKey: "prompt")
+            #expect(try HanlinDraftPersistence.persistOriginalDraft(text: decomposed, attachments: [edited],
+                record: f.original, in: f.context, scope: scope))
+            let editedData = try #require(try f.persistedDraft().capabilities)
+            #expect(try JSONDecoder().decode([HanlinCapabilityAttachment].self, from: editedData) == [edited])
+            #expect(capability.value(forKey: "prompt") == .string("Original value"))
+            #expect(try HanlinDraftPersistence.persistOriginalDraft(text: decomposed, attachments: [],
+                record: f.original, in: f.context, scope: scope))
+            #expect(try f.persistedDraft().capabilities == nil)
+            #expect(try !HanlinDraftPersistence.persistOriginalDraft(text: decomposed, attachments: [],
+                record: f.original, in: f.context, scope: scope))
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+            #expect(!f.context.hasChanges)
+        }
+    }
+
+    @Test(arguments: AdmissionFailure.allCases)
+    func aDraftCapturedBeforeSuspensionCannotAcquireAReplacementWriter(_ failure: AdmissionFailure) async throws {
+        try await withFixture { f in
+            if failure != .empty { try await f.admit() }
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let before = try f.persistedDraft()
+            await Task.yield()
+            switch failure {
+            case .empty: break
+            case .expiredSource: f.sourceIsCurrent = false
+            case .replaced: try await f.admit()
+            case .invalidated: f.authority.invalidate()
+            }
+            do {
+                _ = try HanlinDraftPersistence.persistOriginalDraft(text: "Late captured draft", attachments: [],
+                    record: f.original, in: f.context, scope: scope)
+                Issue.record("An expired draft acquired a current writer")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            let after = try f.persistedDraft()
+            #expect(after.text == before.text && after.capabilities == before.capabilities)
+            #expect(f.original.input == before.text && f.original.capabilityDraftData == before.capabilities)
+            #expect(!f.context.hasChanges)
+        }
+    }
+
+    @Test
+    func aDraftCannotFlushOrRollBackAnUnrelatedPendingEdit() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let before = try f.persistedDraft()
+            f.foreign.name = "Unrelated pending edit"
+            do {
+                _ = try HanlinDraftPersistence.persistOriginalDraft(text: "Current draft", attachments: [],
+                    record: f.original, in: f.context, scope: scope)
+                Issue.record("Draft save flushed another conversation")
+            } catch { #expect(error as? HanlinHostError == .unresolvedWrite) }
+            let after = try f.persistedDraft()
+            #expect(after.text == before.text && after.capabilities == before.capabilities)
+            #expect(f.original.input == before.text && f.original.capabilityDraftData == before.capabilities)
+            #expect(f.foreign.name == "Unrelated pending edit" && f.context.hasChanges)
+            #expect(try f.persistedForeignTitle() == "Other conversation")
+        }
+    }
+
+    @Test
+    func aDetachedDraftCannotBeSavedIntoThePersistentContext() async throws {
+        try await withFixture { f in
+            let temporary = ChatRecords(id: UUID(), name: "Temporary draft", type: "chat")
+            temporary.input = "Keep this local text"
+            let scope = HanlinApplicationLegacyWriteAuthority.capture(for: temporary, in: f.context)
+            do {
+                _ = try HanlinDraftPersistence.persistOriginalDraft(text: "Incorrect persistent draft", attachments: [],
+                    record: temporary, in: f.context, scope: scope)
+                Issue.record("A detached draft entered the persistent writer")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(temporary.input == "Keep this local text" && temporary.modelContext == nil)
+            #expect(!f.context.hasChanges)
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
         }
     }
 }
