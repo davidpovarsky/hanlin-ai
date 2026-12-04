@@ -11,7 +11,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, screenCapture, tabular, motion, health, catalog }
+    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, messageCompose, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, speechSynthesis, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, screenCapture, tabular, motion, health, catalog }
     let kind: Kind
 
     var name: String {
@@ -19,6 +19,7 @@ struct AppleNativeTool: NativeTool {
         case .system: "apple_system_information"
         case .notifications: "apple_notifications"
         case .contacts: "apple_contacts"
+        case .messageCompose: "apple_message_compose"
         case .maps: "apple_maps"
         case .location: "apple_location"
         case .weather: "apple_weather"
@@ -28,6 +29,7 @@ struct AppleNativeTool: NativeTool {
         case .naturalLanguage: "apple_natural_language"
         case .photos: "apple_photos"
         case .speech: "apple_speech"
+        case .speechSynthesis: "apple_speech_synthesis"
         case .translation: "apple_translation"
         case .soundAnalysis: "apple_sound_analysis"
         case .media: "apple_media"
@@ -49,6 +51,7 @@ struct AppleNativeTool: NativeTool {
         case .system: "Device information"
         case .notifications: "Apple notifications"
         case .contacts: "Apple contacts"
+        case .messageCompose: "messageComposeNative.title"
         case .maps: "Apple Maps"
         case .location: "Location"
         case .weather: "Apple Weather"
@@ -58,6 +61,7 @@ struct AppleNativeTool: NativeTool {
         case .naturalLanguage: "Language analysis"
         case .photos: "Photos and albums"
         case .speech: "Speech recognition"
+        case .speechSynthesis: "Speech synthesis"
         case .translation: "Apple translation"
         case .soundAnalysis: "Sound analysis"
         case .media: "Audio and video"
@@ -80,6 +84,7 @@ struct AppleNativeTool: NativeTool {
         case .system: "iphone"
         case .notifications: "bell.badge"
         case .contacts: "person.crop.rectangle.stack"
+        case .messageCompose: "envelope"
         case .maps: "map"
         case .location: "location"
         case .weather: "cloud.sun"
@@ -89,6 +94,7 @@ struct AppleNativeTool: NativeTool {
         case .naturalLanguage: "textformat.abc"
         case .photos: "photo.on.rectangle.angled"
         case .speech: "waveform"
+        case .speechSynthesis: "waveform.badge.plus"
         case .translation: "character.bubble"
         case .soundAnalysis: "waveform.path"
         case .media: "film.stack"
@@ -110,6 +116,7 @@ struct AppleNativeTool: NativeTool {
         case .system: "system"
         case .notifications: "notifications"
         case .contacts: "contacts"
+        case .messageCompose: "message_compose"
         case .maps: "maps"
         case .location: "location"
         case .weather: "weather"
@@ -119,6 +126,7 @@ struct AppleNativeTool: NativeTool {
         case .naturalLanguage: "natural_language"
         case .photos: "photos"
         case .speech: "speech"
+        case .speechSynthesis: "speechSynthesis"
         case .translation: "translation"
         case .soundAnalysis: "sound_analysis"
         case .media: "media"
@@ -140,6 +148,7 @@ struct AppleNativeTool: NativeTool {
         switch kind {
         case .cloud: return entries.map(HanlinSystemServicesBroker.cloudHostDescriptor)
         case .screenCapture: return entries.map(HanlinSystemServicesBroker.screenCaptureHostDescriptor)
+        case .speechSynthesis: return entries.map(HanlinAppleCapabilityCatalog.speechSynthesisHostDescriptor)
         default: return entries
         }
     }
@@ -179,6 +188,8 @@ struct AppleNativeTool: NativeTool {
             "Discover actual Apple Translation languages, pair availability and installed-session readiness; translate one text or an ordered streaming batch, with caller identifiers and UTF-16 formatting spans. Installed mode requires sourceLanguage and uses installed native models without a download prompt. Interactive operations, including explicit prepare_languages, require an active system-supplied TranslationSession in the original native translation screen. A returned open-screen action is not an executed translation or model download. Partial batches contain only actual completed native responses and must not be described as fully completed."
         case .soundAnalysis:
             "Inspect Apple's actual sound classifier labels and native window constraints; analyze an authorized audio file or caller-owned PCM buffers using SoundAnalysis. Choose window duration, overlap, identifiers, confidence and result counts. Exact native window times and frame positions are preserved; progress contains only observed classifications. Use audioAttachment or parameters.audioBase64 for a file. PCM supports finite chunks; the same Swift service supports AsyncSequence input. No microphone or recording session starts implicitly. includeWindows:false streams observations without retaining every window in the final result. Partial failure retains actual native observations and is not a complete success."
+        case .speechSynthesis:
+            Self.speechSynthesisToolDescription
         case .media:
             Self.mediaToolDescription
         case .music:
@@ -195,6 +206,8 @@ struct AppleNativeTool: NativeTool {
             Self.cloudToolDescription
         case .screenCapture:
             Self.screenCaptureToolDescription
+        case .messageCompose:
+            Self.messageComposeToolDescription
         case .tabular:
             "Read authorized CSV or typed tables with original Apple TabularData. Inspect, select, filter, sort, join, group, summarize, handle missing values and export CSV. Each input or right object contains a typed table, csvBase64, or optional csvOptions with a resource in inputAttachments. Handles bind only external sides in left-then-right order. Use no filesystem paths. Scalar strings preserve exact Int64 and distinguish missing values from empty strings; numeric summaries report native precision. Row limits bound previews, not full admitted CSV exports. Original inputs remain unchanged."
         case .motion:
@@ -206,7 +219,7 @@ struct AppleNativeTool: NativeTool {
         case .pdf:
             "Read, search, OCR, render, create, combine, split, reorder, rotate, bookmark, annotate, create/fill forms and export actual PDFs through native PDFKit and shared Vision. Supply ordered scoped inputAttachments or parameters.inputsBase64. Page numbers/ranges are one-based; PDF coordinates use points and bottom-left origin. Every edit returns a new document; source files remain unchanged. Native encryption and permissions are enforced; explicitly choose output encryption when needed. Passwords are write-only inputs and are masked in diagnostics. Actual output files can be previewed or shared through the original native UI; complete response bytes remain in the original result store."
         case .vision:
-            "Analyze actual images with Apple Vision: OCR and text candidates, barcode payloads, rectangles, image classes, faces and landmarks, people, body/hand poses, saliency, foreground/background masks, segmentation and image similarity. Use a scoped imageAttachment handle from this chat or parameters.imageBase64; comparison accepts its own scoped handle or bytes. Coordinates are normalized in the oriented image with a top-left origin. Returned confidence and availability come from the installed Vision revision. Output images and full results are retained through the original result store."
+            "Analyze actual images with Apple Vision: OCR and text candidates, barcode payloads, rectangles, image classes, faces and landmarks, people, body/hand poses, saliency, foreground/background masks, segmentation and image similarity. Use a scoped imageAttachment handle from this chat or parameters.imageBase64; comparison accepts its own scoped handle or bytes. Coordinates are normalized in the oriented image with a top-left origin. Returned confidence and availability come from the installed Vision revision. Output images and full results are retained through the original result store. vision.track_object follows one native object across an ordered image sequence using inputAttachments or parameters.inputsBase64 and explicit initialBounds. Native tracked/lost/missing outcomes preserve real observations; the confidence threshold classifies without discarding them. Trusted frame, byte and pixel budgets cannot be raised by JSON; tracking does not capture a camera or predict missing geometry."
         case .contacts:
             "Search, read, create, patch and delete real Contacts records; manage groups and membership; inspect containers; import/export vCard. Use actual returned identifiers. Omitted patch fields stay unchanged; empty arrays clear. Limited system access is respected. Never infer a committed change from a search or from an ID alone."
         }
@@ -255,6 +268,8 @@ struct AppleNativeTool: NativeTool {
                     description: "An existing image attachment handle authorized for this chat. Alternative to parameters.imageBase64; supply exactly one for image operations.")
                 envelopeProperties["comparisonImageAttachment"] = NativeToolSchema.string(
                     description: "A second authorized image attachment for vision.compare_images. Alternative to parameters.comparisonImageBase64.")
+                envelopeProperties["inputAttachments"] = NativeToolSchema.stringArray(
+                    description: "Ordered authorized image handles only for vision.track_object, as an alternative to parameters.inputsBase64. Preserve every frame and its order. Single-image and comparison handles cannot be combined with tracking.")
             }
             if kind == .mediaIntelligence {
                 envelopeProperties["videoAttachment"] = NativeToolSchema.string(
@@ -300,9 +315,16 @@ struct AppleNativeTool: NativeTool {
     func execute(argumentsJSON: String, context: NativeToolExecutionContext) async -> NativeToolResult {
         var nativeResponse: String?
         var visionRequest: HanlinVisionOperationRequest?
+        var isVisionTracking = false
         var visionSourceFile: NativeUIFileReference?
         var translationRequest: HanlinTranslationRequest?
         do {
+            if kind == .messageCompose, argumentsJSON.utf8.count > HanlinAppleMessageComposeRequest.maximumWireBytes + 4_096 {
+                throw HanlinHostServiceError.invalidRequest("The composition request exceeds its original wire limit.")
+            }
+            if kind == .speechSynthesis, argumentsJSON.utf8.count > 262_144 + 4_096 {
+                throw HanlinHostServiceError.invalidRequest("The speech synthesis request exceeds its original Host wire limit.")
+            }
             let response: String
             if kind == .catalog {
                 response = try await AgentHostServicesAdapter.appleCapabilities(queryJSON: argumentsJSON)
@@ -311,7 +333,7 @@ struct AppleNativeTool: NativeTool {
                 response = try await AgentHostServicesAdapter.invokeApple(operationID: "system.information")
             } else {
                 var allowedKeys: Set<String> = ["operationID", "parameters"]
-                if kind == .vision { allowedKeys.formUnion(["imageAttachment", "comparisonImageAttachment"]) }
+                if kind == .vision { allowedKeys.formUnion(["imageAttachment", "comparisonImageAttachment", "inputAttachments"]) }
                 if kind == .pdf || kind == .photos || kind == .media || kind == .cloud || kind == .tabular { allowedKeys.insert("inputAttachments") }
                 if kind == .speech || kind == .soundAnalysis || kind == .shazam || kind == .musicUnderstanding { allowedKeys.insert("audioAttachment") }
                 if kind == .imageEditing { allowedKeys.formUnion(["imageAttachment", "overlayImageAttachments"]) }
@@ -323,7 +345,15 @@ struct AppleNativeTool: NativeTool {
                       case var .object(parameters) = arguments["parameters"] ?? .object([:]) else {
                     throw HanlinHostServiceError.invalidRequest("Select a supported operationID and provide a parameters object.")
                 }
+                isVisionTracking = kind == .vision && operationID == "vision.track_object"
                 try applyComposer(context.composerConfiguration, operationID: operationID, parameters: &parameters)
+                if kind == .messageCompose {
+                    let request = try Self.messageComposeRequest(operationID: operationID, parameters: parameters)
+                    if request.operation != .capabilities {
+                        try Task.checkCancellation()
+                        return try Self.messageComposeSessionRequired(request)
+                    }
+                }
                 if kind == .screenCapture {
                     let request = try Self.screenCaptureRequest(operationID: operationID, parameters: parameters)
                     if request.operation == .requestSelection {
@@ -333,6 +363,9 @@ struct AppleNativeTool: NativeTool {
                 }
                 if kind == .music, operationID == "music.request_authorization" {
                     return try Self.musicAuthorizationSessionRequired(operationID: operationID, parameters: parameters)
+                }
+                if kind == .speechSynthesis {
+                    try Self.validateSpeechSynthesisInputs(operationID: operationID, parameters: parameters, inputCount: 0)
                 }
                 var attachmentHandles: [String] = []
                 if kind == .tabular {
@@ -396,26 +429,35 @@ struct AppleNativeTool: NativeTool {
                     }
                 }
                 if kind == .vision {
-                    // Validate the native contract before any authorized file is read.
-                    // Discovery and wrong-operation fields never consume attachment bytes.
-                    var validation = parameters
-                    let operation = String(operationID.dropFirst("vision.".count))
-                    if let supplied = validation["operation"], supplied != .string(operation) {
-                        throw HanlinHostServiceError.invalidRequest("Vision operationID and operation parameter disagree.")
-                    }
-                    validation["operation"] = .string(operation)
-                    _ = try HanlinVisionOperationRequest.decode(
-                        String(decoding: try HanlinJSONValue.object(validation).canonicalJSONData(limits: .unbounded), as: UTF8.self),
-                        externalImageProvided: arguments["imageAttachment"] != nil,
-                        externalComparisonProvided: arguments["comparisonImageAttachment"] != nil)
-                    for (handleKey, dataKey) in [("imageAttachment", "imageBase64"),
-                                                  ("comparisonImageAttachment", "comparisonImageBase64")] {
-                        if let value = arguments[handleKey] {
-                            guard case let .string(handle) = value, !handle.isEmpty, parameters[dataKey] == nil else {
-                                throw HanlinHostServiceError.invalidRequest("Use exactly one authorized image attachment or base64 image per input.")
+                    if isVisionTracking {
+                        attachmentHandles = try Self.validateVisionTrackingInputs(operationID: operationID,
+                            parameters: parameters, attachments: arguments["inputAttachments"],
+                            singleImage: arguments["imageAttachment"], comparisonImage: arguments["comparisonImageAttachment"])
+                    } else {
+                        guard arguments["inputAttachments"] == nil else {
+                            throw HanlinHostServiceError.invalidRequest("Ordered frame attachments are only accepted by vision.track_object.")
+                        }
+                        // Validate the native contract before any authorized file is read.
+                        // Discovery and wrong-operation fields never consume attachment bytes.
+                        var validation = parameters
+                        let operation = String(operationID.dropFirst("vision.".count))
+                        if let supplied = validation["operation"], supplied != .string(operation) {
+                            throw HanlinHostServiceError.invalidRequest("Vision operationID and operation parameter disagree.")
+                        }
+                        validation["operation"] = .string(operation)
+                        _ = try HanlinVisionOperationRequest.decode(
+                            String(decoding: try HanlinJSONValue.object(validation).canonicalJSONData(limits: .unbounded), as: UTF8.self),
+                            externalImageProvided: arguments["imageAttachment"] != nil,
+                            externalComparisonProvided: arguments["comparisonImageAttachment"] != nil)
+                        for (handleKey, dataKey) in [("imageAttachment", "imageBase64"),
+                                                      ("comparisonImageAttachment", "comparisonImageBase64")] {
+                            if let value = arguments[handleKey] {
+                                guard case let .string(handle) = value, !handle.isEmpty, parameters[dataKey] == nil else {
+                                    throw HanlinHostServiceError.invalidRequest("Use exactly one authorized image attachment or base64 image per input.")
+                                }
+                                try Task.checkCancellation()
+                                attachmentHandles.append(handle)
                             }
-                            try Task.checkCancellation()
-                            attachmentHandles.append(handle)
                         }
                     }
                 }
@@ -448,7 +490,7 @@ struct AppleNativeTool: NativeTool {
                     attachmentHandles.append(contentsOf: handles)
                 }
                 let parametersJSON = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
-                if kind == .vision {
+                if kind == .vision && !isVisionTracking {
                     var effective = parameters
                     effective["operation"] = .string(String(operationID.dropFirst("vision.".count)))
                     visionRequest = try HanlinVisionOperationRequest.decode(String(decoding:
@@ -472,20 +514,30 @@ struct AppleNativeTool: NativeTool {
                 }
                 let sink = context.progressHandler
                 let selectedKind = kind
-                let attachments = try await Self.resolveInputs(attachmentHandles, context: context)
+                let selectedVisionTracking = isVisionTracking
+                let attachments = try await Self.resolveInputs(attachmentHandles, context: context,
+                    trackingBudget: selectedVisionTracking ? .standard : nil)
                 let hasVisionImage = arguments["imageAttachment"] != nil
                 let hasVisionComparison = arguments["comparisonImageAttachment"] != nil
                 let hostContext = HanlinHostCallContext.forAgent()
                 let leased = try await Self.withAttachmentLeases(attachments) { resources in
-                    let inputs = selectedKind == .vision
+                    let inputs = selectedKind == .vision && !selectedVisionTracking
                         ? (hasVisionImage ? Array(resources.prefix(1)) : []) : resources
-                    let comparison = selectedKind == .vision && hasVisionComparison ? resources.last : nil
+                    let comparison = selectedKind == .vision && !selectedVisionTracking && hasVisionComparison ? resources.last : nil
                     let result = try await AgentHostServicesAdapter.invokeApple(
                         operationID: operationID, parametersJSON: parametersJSON, context: hostContext,
                         inputs: inputs, comparisonInput: comparison, progress: { encoded in
-                            guard let sink else { return }
+                            if !selectedVisionTracking, sink == nil { return }
                             do { try await Self.requireCurrentAttachments(attachments) }
-                            catch { return }
+                            catch {
+                                if selectedVisionTracking {
+                                    // This awaited receiver runs in the original native
+                                    // tracking task. Stop it before another frame is read.
+                                    withUnsafeCurrentTask { $0?.cancel() }
+                                }
+                                return
+                            }
+                            guard let sink else { return }
                             await Self.deliverNativeProgress(encoded, kind: selectedKind, sink: sink)
                         })
                     var output = LeasedNativeOutput(response: result)
@@ -518,6 +570,9 @@ struct AppleNativeTool: NativeTool {
                     if selectedKind == .cloud {
                         nativeResponse = Self.cloudWriteReceiptAfterRevocation(leased.value.response)
                     }
+                    if selectedKind == .speechSynthesis, Self.hasCommittedSpeechSynthesisFile(leased.value.response) {
+                        nativeResponse = leased.value.response
+                    }
                     throw HanlinHostServiceError.capabilityNotGranted("The original attachment scope ended during native processing.")
                 }
                 response = leased.value.response
@@ -530,7 +585,7 @@ struct AppleNativeTool: NativeTool {
             // Keep the actual native acknowledgment even if presentation or file
             // retention subsequently fails. Never turn that ambiguity into a replay.
             nativeResponse = response
-            let blocks = try await resultBlocks(json: response, context: context,
+            let blocks = try await resultBlocks(json: response, context: context, visionTracking: isVisionTracking,
                 visionRequest: visionRequest, visionSourceFile: visionSourceFile,
                 translationRequest: translationRequest)
             let partial = (kind == .translation &&
@@ -542,7 +597,8 @@ struct AppleNativeTool: NativeTool {
                 (kind == .motion && Self.motionResultIsIncomplete(response)) ||
                 (kind == .health && Self.healthResultIsIncomplete(response)) ||
                 (kind == .cloud && Self.cloudResultIsIncomplete(response)) ||
-                (kind == .screenCapture && Self.screenCaptureResultIsIncomplete(response))
+                (kind == .screenCapture && Self.screenCaptureResultIsIncomplete(response)) ||
+                (kind == .speechSynthesis && Self.speechSynthesisResultIsIncomplete(response))
             return NativeToolResult(
                 modelText: response, userText: blocks.first?.body ?? title, uiBlocks: blocks,
                 outcome: partial ? .failed : .succeeded,
@@ -600,14 +656,25 @@ struct AppleNativeTool: NativeTool {
         let authorityValidAfterAccess: Bool
     }
 
-    private static func resolveInputs(_ handles: [String], context: NativeToolExecutionContext) async throws -> [ResolvedInput] {
+    private static func resolveInputs(_ handles: [String], context: NativeToolExecutionContext,
+                                      trackingBudget: HanlinAppleVisionTrackingBudget? = nil) async throws -> [ResolvedInput] {
         var inputs: [ResolvedInput] = []
+        var admittedTrackingBytes = 0
         for handle in handles {
             try Task.checkCancellation()
             if let file = try await context.resolveAttachmentFile(handle: handle) {
+                if let trackingBudget {
+                    try HanlinAppleVisionTrackingHostRequest.admitResourceBytes(file.metadata.byteCount,
+                        totalBytes: &admittedTrackingBytes, budget: trackingBudget)
+                }
                 inputs.append(.file(file))
             } else {
-                inputs.append(.bytes(try await context.resolveAttachment(handle: handle)))
+                let bytes = try await context.resolveAttachment(handle: handle)
+                if let trackingBudget {
+                    try HanlinAppleVisionTrackingHostRequest.admitResourceBytes(bytes.count,
+                        totalBytes: &admittedTrackingBytes, budget: trackingBudget)
+                }
+                inputs.append(.bytes(bytes))
             }
         }
         return inputs
@@ -803,7 +870,11 @@ struct AppleNativeTool: NativeTool {
                 .init(key: "recognitionLanguages", title: RuntimeL10n.string("Recognition languages"), kind: .text),
                 .init(key: "automaticallyDetectsLanguage", title: RuntimeL10n.string("Detect text language"), kind: .toggle),
                 .init(key: "maximumImageDimension", title: RuntimeL10n.string("Maximum image dimension"), kind: .number, minimum: 1),
-                .init(key: "minimumConfidence", title: RuntimeL10n.string("Minimum confidence"), kind: .number, minimum: 0, maximum: 1)
+                .init(key: "minimumConfidence", title: RuntimeL10n.string("Minimum confidence"), kind: .number, minimum: 0, maximum: 1),
+                .init(key: "trackingInitialX", title: RuntimeL10n.appleNative("Initial object x"), kind: .number, minimum: 0, maximum: 1),
+                .init(key: "trackingInitialY", title: RuntimeL10n.appleNative("Initial object y"), kind: .number, minimum: 0, maximum: 1),
+                .init(key: "trackingInitialWidth", title: RuntimeL10n.appleNative("Initial object width"), kind: .number, minimum: 0, maximum: 1),
+                .init(key: "trackingInitialHeight", title: RuntimeL10n.appleNative("Initial object height"), kind: .number, minimum: 0, maximum: 1)
             ])])
         case .pdf:
             .init(panels: [.init(id: "pdf-options", title: RuntimeL10n.string("PDF settings"), fields: [
@@ -870,6 +941,8 @@ struct AppleNativeTool: NativeTool {
         case .mediaIntelligence: nil
         case .screenCapture: Self.screenCaptureComposer
         case .tabular: Self.tabularComposer
+        case .messageCompose: Self.messageComposeComposer
+        case .speechSynthesis: Self.speechSynthesisComposer
         case .system, .cloud, .catalog: nil
         }
     }
@@ -881,6 +954,12 @@ struct AppleNativeTool: NativeTool {
             throw HanlinHostServiceError.invalidRequest("Invalid Apple tool composer configuration.")
         }
         guard case let .object(configuration) = value else { return }
+        if kind == .messageCompose {
+            try Self.applyMessageComposeComposer(configuration: configuration, operationID: operationID, parameters: &parameters)
+        }
+        if kind == .speechSynthesis {
+            try Self.applySpeechSynthesisComposer(configuration: configuration, operationID: operationID, parameters: &parameters)
+        }
         try Self.applyAppleDiscoveryComposer(kind: kind, configuration: configuration,
             operationID: operationID, parameters: &parameters)
         if kind == .screenCapture {
@@ -1030,6 +1109,9 @@ struct AppleNativeTool: NativeTool {
             }
         }
         if kind == .vision {
+            if operationID == "vision.track_object" {
+                try Self.applyVisionTrackingComposer(configuration: configuration, parameters: &parameters)
+            }
             let action = String(operationID.dropFirst("vision.".count))
             if let operation = HanlinVisionOperation(rawValue: action) {
                 if ![.supportedLanguages, .supportedSymbologies].contains(operation),
@@ -1157,10 +1239,13 @@ struct AppleNativeTool: NativeTool {
             systemImage: "person.crop.circle.badge.checkmark", route: HanlinAppleContactsRoute.accessRoute())
     }
 
-    private func resultBlocks(json: String, context: NativeToolExecutionContext,
+    private func resultBlocks(json: String, context: NativeToolExecutionContext, visionTracking: Bool = false,
                               visionRequest: HanlinVisionOperationRequest? = nil,
                               visionSourceFile: NativeUIFileReference? = nil,
                               translationRequest: HanlinTranslationRequest? = nil) async throws -> [NativeUIBlock] {
+        if kind == .vision && visionTracking { return try Self.visionTrackingResultBlocks(json: json) }
+        if kind == .messageCompose { return try Self.messageComposeResultBlocks(json: json) }
+        if kind == .speechSynthesis { return try await speechSynthesisResultBlocks(json: json) }
         if kind == .tabular { return try await tabularResultBlocks(json: json) }
         if kind == .media { return try Self.mediaResultBlocks(json: json) }
         if kind == .motion { return try Self.motionResultBlocks(json: json) }
@@ -1630,8 +1715,12 @@ struct AppleNativeTool: NativeTool {
     private static func deliverNativeProgress(_ encoded: String, kind: Kind,
                                                sink: @MainActor @Sendable (String) -> Void) {
         let data = Data(encoded.utf8)
-        if kind == .media {
+        if kind == .speechSynthesis {
+            deliverSpeechSynthesisProgress(encoded, sink: sink)
+        } else if kind == .media {
             deliverMediaProgress(encoded, sink: sink)
+        } else if kind == .vision {
+            deliverVisionTrackingProgress(encoded, sink: sink)
         } else if kind == .motion {
             deliverMotionProgress(encoded, sink: sink)
         } else if kind == .health {

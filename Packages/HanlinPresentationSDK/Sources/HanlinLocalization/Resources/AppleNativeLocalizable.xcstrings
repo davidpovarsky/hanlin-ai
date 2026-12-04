@@ -188,6 +188,23 @@
         }
       }
     },
+    "Apple returned no object observation for this frame.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple returned no object observation for this frame."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple לא החזירה תצפית על האובייקט בתמונה הזאת."
+          }
+        }
+      }
+    },
     "Application music player": {
       "extractionState": "manual",
       "localizations": {
@@ -235,6 +252,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "קטלוג שמע"
+          }
+        }
+      }
+    },
+    "Audio format": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio format"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פורמט שמע"
+          }
+        }
+      }
+    },
+    "Audio formats": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio formats"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פורמטי שמע"
+          }
+        }
+      }
+    },
+    "Audio frames": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio frames"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסגרות שמע"
+          }
+        }
+      }
+    },
+    "Audio output": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio output"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פלט שמע"
+          }
+        }
+      }
+    },
+    "Available": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זמין"
           }
         }
       }
@@ -324,6 +425,23 @@
         }
       }
     },
+    "Bounds use the oriented image with a normalized top-left origin. Low-confidence observations remain unchanged.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bounds use the oriented image with a normalized top-left origin. Low-confidence observations remain unchanged."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גבולות האובייקט מוצגים ביחס לכיוון התמונה, בטווח מנורמל שמתחיל בפינה השמאלית העליונה. תצפיות ברמת ביטחון נמוכה נשמרות כפי שהתקבלו."
+          }
+        }
+      }
+    },
     "Bytes": {
       "extractionState": "manual",
       "localizations": {
@@ -337,6 +455,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "בתים"
+          }
+        }
+      }
+    },
+    "Calculated using native double-precision arithmetic.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculated using native double-precision arithmetic."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחושב באמצעות החשבון המקורי בדיוק כפול."
+          }
+        }
+      }
+    },
+    "Calculated using native single-precision arithmetic.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculated using native single-precision arithmetic."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחושב באמצעות החשבון המקורי בדיוק יחיד."
           }
         }
       }
@@ -494,6 +644,23 @@
         }
       }
     },
+    "Channels": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Channels"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערוצים"
+          }
+        }
+      }
+    },
     "Cloud library enabled": {
       "extractionState": "manual",
       "localizations": {
@@ -541,6 +708,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "CloudKit"
+          }
+        }
+      }
+    },
+    "Column types": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Column types"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוגי העמודות"
+          }
+        }
+      }
+    },
+    "Columns": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Columns"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עמודות"
+          }
+        }
+      }
+    },
+    "Comma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comma"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פסיק"
           }
         }
       }
@@ -868,6 +1083,23 @@
         }
       }
     },
+    "Default speech rate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default speech rate"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מהירות הדיבור המוגדרת במערכת"
+          }
+        }
+      }
+    },
     "Deleted records": {
       "extractionState": "manual",
       "localizations": {
@@ -915,6 +1147,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "משך"
+          }
+        }
+      }
+    },
+    "Empty text": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty text"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טקסט ריק"
+          }
+        }
+      }
+    },
+    "Enhanced voice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enhanced voice"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קול באיכות משופרת"
           }
         }
       }
@@ -970,6 +1235,22 @@
         }
       }
     },
+    "Exported CSV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exported CSV"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ CSV שיוצא"
+          }
+        }
+      }
+    },
     "File size": {
       "extractionState": "manual",
       "localizations": {
@@ -1004,6 +1285,38 @@
         }
       }
     },
+    "First CSV delimiter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First CSV delimiter"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מפריד בקובץ CSV הראשון"
+          }
+        }
+      }
+    },
+    "First CSV has a header row": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First CSV has a header row"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שורת כותרת בקובץ CSV הראשון"
+          }
+        }
+      }
+    },
     "Frame": {
       "extractionState": "manual",
       "localizations": {
@@ -1017,6 +1330,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "פריים"
+          }
+        }
+      }
+    },
+    "Frame %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame %lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמונה %lld"
+          }
+        }
+      }
+    },
+    "Frame dimensions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame dimensions"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ממדי התמונה"
           }
         }
       }
@@ -1106,6 +1453,40 @@
         }
       }
     },
+    "Generated speech": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generated speech"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הדיבור שנוצר"
+          }
+        }
+      }
+    },
+    "Generating speech audio": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generating speech audio"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יוצר שמע של דיבור"
+          }
+        }
+      }
+    },
     "Host configuration": {
       "extractionState": "manual",
       "localizations": {
@@ -1191,6 +1572,91 @@
         }
       }
     },
+    "Include audio in the result": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include audio in the result"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כלילת שמע בתוצאה"
+          }
+        }
+      }
+    },
+    "Initial object height": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Initial object height"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גובה התחלתי של האובייקט"
+          }
+        }
+      }
+    },
+    "Initial object width": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Initial object width"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רוחב התחלתי של האובייקט"
+          }
+        }
+      }
+    },
+    "Initial object x": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Initial object x"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיקום X התחלתי של האובייקט"
+          }
+        }
+      }
+    },
+    "Initial object y": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Initial object y"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיקום Y התחלתי של האובייקט"
+          }
+        }
+      }
+    },
     "Input access ended. Actual write receipts are retained; record payloads and file actions are withheld.": {
       "extractionState": "manual",
       "localizations": {
@@ -1204,6 +1670,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "הגישה לקלט הסתיימה. אישורי הכתיבה נשמרו; תוכן הרשומות ופעולות הקבצים אינם מוצגים."
+          }
+        }
+      }
+    },
+    "Installed voices": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installed voices"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קולות מותקנים"
           }
         }
       }
@@ -1242,6 +1725,22 @@
         }
       }
     },
+    "Integer summaries may round large values. Exact integer minimum and maximum are shown separately.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Integer summaries may round large values. Exact integer minimum and maximum are shown separately."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיכומים של מספרים שלמים עשויים לעגל ערכים גדולים. המינימום והמקסימום השלמים המדויקים מוצגים בנפרד."
+          }
+        }
+      }
+    },
     "Integrated loudness": {
       "extractionState": "manual",
       "localizations": {
@@ -1255,6 +1754,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "עוצמת קול כוללת"
+          }
+        }
+      }
+    },
+    "Language": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שפה"
           }
         }
       }
@@ -1310,6 +1826,23 @@
         }
       }
     },
+    "Maximum audio duration": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum audio duration"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משך שמע מרבי"
+          }
+        }
+      }
+    },
     "Maximum image pixels": {
       "extractionState": "manual",
       "localizations": {
@@ -1327,6 +1860,38 @@
         }
       }
     },
+    "Maximum input rows": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum input rows"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר שורות קלט מרבי"
+          }
+        }
+      }
+    },
+    "Maximum input size": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum input size"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גודל קלט מרבי"
+          }
+        }
+      }
+    },
     "Maximum query duration": {
       "extractionState": "manual",
       "localizations": {
@@ -1340,6 +1905,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "משך שאילתה מרבי"
+          }
+        }
+      }
+    },
+    "Maximum text length": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum text length"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אורך טקסט מרבי"
           }
         }
       }
@@ -1374,6 +1956,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "משך שאילתה מזערי"
+          }
+        }
+      }
+    },
+    "Missing value": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing value"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערך חסר"
+          }
+        }
+      }
+    },
+    "Missing values": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing values"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערכים חסרים"
           }
         }
       }
@@ -1973,6 +2587,23 @@
         }
       }
     },
+    "Native speech synthesis completed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native speech synthesis completed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירת הדיבור הושלמה"
+          }
+        }
+      }
+    },
     "Native time state": {
       "extractionState": "manual",
       "localizations": {
@@ -2041,6 +2672,23 @@
         }
       }
     },
+    "No installed standard voices match this language.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No installed standard voices match this language."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נמצאו קולות רגילים מותקנים המתאימים לשפה הזאת."
+          }
+        }
+      }
+    },
     "No instrument observations were returned.": {
       "extractionState": "manual",
       "localizations": {
@@ -2105,6 +2753,107 @@
           "stringUnit": {
             "state": "translated",
             "value": "השירות המקורי לא החזיר מדידות."
+          }
+        }
+      }
+    },
+    "No rows": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No rows"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין שורות"
+          }
+        }
+      }
+    },
+    "Object height": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Object height"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גובה האובייקט"
+          }
+        }
+      }
+    },
+    "Object tracking": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Object tracking"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מעקב אחר אובייקט"
+          }
+        }
+      }
+    },
+    "Object width": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Object width"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רוחב האובייקט"
+          }
+        }
+      }
+    },
+    "Object x": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Object x"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיקום X של האובייקט"
+          }
+        }
+      }
+    },
+    "Object y": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Object y"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיקום Y של האובייקט"
           }
         }
       }
@@ -2330,6 +3079,23 @@
         }
       }
     },
+    "Other native voice quality": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other native voice quality"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "איכות קול אחרת"
+          }
+        }
+      }
+    },
     "Output dimensions": {
       "extractionState": "manual",
       "localizations": {
@@ -2500,6 +3266,22 @@
         }
       }
     },
+    "Precision details are included in the complete result.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precision details are included in the complete result."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פרטי הדיוק נכללים בתוצאה המלאה."
+          }
+        }
+      }
+    },
     "Predicted current offset": {
       "extractionState": "manual",
       "localizations": {
@@ -2517,6 +3299,23 @@
         }
       }
     },
+    "Premium voice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium voice"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קול באיכות גבוהה"
+          }
+        }
+      }
+    },
     "Prepared for playback": {
       "extractionState": "manual",
       "localizations": {
@@ -2530,6 +3329,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "מוכן לניגון"
+          }
+        }
+      }
+    },
+    "Preparing the installed voice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing the installed voice"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מכין את הקול המותקן"
+          }
+        }
+      }
+    },
+    "Present values": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Present values"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערכים קיימים"
           }
         }
       }
@@ -2564,6 +3396,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "תצוגה מקדימה"
+          }
+        }
+      }
+    },
+    "Preview row limit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview row limit"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר שורות בתצוגה מקדימה"
+          }
+        }
+      }
+    },
+    "Processed %lld of %lld frames": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processed %lld of %lld frames"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עובדו %lld מתוך %lld תמונות"
+          }
+        }
+      }
+    },
+    "Processed frames": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processed frames"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמונות שעובדו"
           }
         }
       }
@@ -2993,6 +3875,22 @@
         }
       }
     },
+    "Returned rows": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Returned rows"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שורות שהוחזרו"
+          }
+        }
+      }
+    },
     "Returned slices": {
       "extractionState": "manual",
       "localizations": {
@@ -3061,6 +3959,56 @@
         }
       }
     },
+    "Row": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Row"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שורה"
+          }
+        }
+      }
+    },
+    "Sample rate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sample rate"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קצב דגימה"
+          }
+        }
+      }
+    },
+    "Save an audio file": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save an audio file"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירת קובץ שמע"
+          }
+        }
+      }
+    },
     "Save latest frame": {
       "extractionState": "manual",
       "localizations": {
@@ -3108,6 +4056,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "תוצרים שנשמרו"
+          }
+        }
+      }
+    },
+    "Saving generated speech": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving generated speech"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שומר את הדיבור שנוצר"
           }
         }
       }
@@ -3248,6 +4213,38 @@
         }
       }
     },
+    "Second CSV delimiter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second CSV delimiter"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מפריד בקובץ CSV השני"
+          }
+        }
+      }
+    },
+    "Second CSV has a header row": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second CSV has a header row"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שורת כותרת בקובץ CSV השני"
+          }
+        }
+      }
+    },
     "Seconds to save, up to 15": {
       "extractionState": "manual",
       "localizations": {
@@ -3346,6 +4343,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "סוגי הניתוח שנבחרו"
+          }
+        }
+      }
+    },
+    "Semicolon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semicolon"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נקודה ופסיק"
           }
         }
       }
@@ -3571,6 +4584,22 @@
         }
       }
     },
+    "Sort ascending": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort ascending"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיון בסדר עולה"
+          }
+        }
+      }
+    },
     "Source duration": {
       "extractionState": "manual",
       "localizations": {
@@ -3618,6 +4647,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "מדיית המקור"
+          }
+        }
+      }
+    },
+    "Speech rate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech rate"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מהירות הדיבור"
+          }
+        }
+      }
+    },
+    "Speech settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech settings"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות דיבור"
+          }
+        }
+      }
+    },
+    "Speech synthesis": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech synthesis"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירת דיבור"
+          }
+        }
+      }
+    },
+    "Speech volume": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech volume"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עוצמת הדיבור"
+          }
+        }
+      }
+    },
+    "Standard voice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard voice"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קול רגיל"
           }
         }
       }
@@ -3775,6 +4889,120 @@
         }
       }
     },
+    "Tab": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tab"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טאב"
+          }
+        }
+      }
+    },
+    "Table operations": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table operations"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולות בטבלה"
+          }
+        }
+      }
+    },
+    "Table preview": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table preview"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תצוגה מקדימה של הטבלה"
+          }
+        }
+      }
+    },
+    "Table settings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table settings"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות טבלה"
+          }
+        }
+      }
+    },
+    "Tabular data": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabular data"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נתונים בטבלאות"
+          }
+        }
+      }
+    },
+    "The audio was generated, but file publication or indexing did not finish. Its native receipt is retained; do not repeat synthesis automatically.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The audio was generated, but file publication or indexing did not finish. Its native receipt is retained; do not repeat synthesis automatically."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השמע נוצר, אך שמירת הגישה לקובץ או הוספתו לרשימת התוצרים לא הושלמו. אישור היצירה נשמר; אין ליצור אותו שוב באופן אוטומטי."
+          }
+        }
+      }
+    },
+    "The generated audio is ready to preview or share.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The generated audio is ready to preview or share."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השמע שנוצר מוכן לתצוגה מקדימה או לשיתוף."
+          }
+        }
+      }
+    },
     "The native asset is saved.": {
       "extractionState": "manual",
       "localizations": {
@@ -3928,6 +5156,22 @@
         }
       }
     },
+    "The preview contains part of the result. CSV export includes the complete admitted table.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The preview contains part of the result. CSV export includes the complete admitted table."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התצוגה המקדימה כוללת חלק מהתוצאה. ייצוא CSV כולל את מלוא הטבלה שעברה את בדיקות הקלט."
+          }
+        }
+      }
+    },
     "This application": {
       "extractionState": "manual",
       "localizations": {
@@ -3979,6 +5223,39 @@
         }
       }
     },
+    "Total rows": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total rows"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סך כל השורות"
+          }
+        }
+      }
+    },
+    "Tracking status": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracking status"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב המעקב"
+          }
+        }
+      }
+    },
     "Type": {
       "extractionState": "manual",
       "localizations": {
@@ -4009,6 +5286,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "לא זמין"
+          }
+        }
+      }
+    },
+    "Vertical bar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertical bar"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קו אנכי"
           }
         }
       }
@@ -4060,6 +5353,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "קטעים בולטים בסרטון"
+          }
+        }
+      }
+    },
+    "Voice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קול"
+          }
+        }
+      }
+    },
+    "Voice language": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice language"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שפת הקול"
+          }
+        }
+      }
+    },
+    "Voice pitch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice pitch"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גובה הקול"
           }
         }
       }
@@ -4553,6 +5897,941 @@
           "stringUnit": {
             "state": "translated",
             "value": "איש הקשר אינו זמין"
+          }
+        }
+      }
+    },
+    "messageComposeNative.attachmentHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the files to attach to this message."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחרו את הקבצים לצירוף להודעה הזו."
+          }
+        }
+      }
+    },
+    "messageComposeNative.attachmentRejected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The native composer did not accept an attachment. No partial draft was opened."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלון ההכנה המקורי לא קיבל קובץ מצורף. לא נפתחה טיוטה חלקית."
+          }
+        }
+      }
+    },
+    "messageComposeNative.attachmentTooLarge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attachments can be up to 10 MiB each and 25 MiB in total."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גודל הקבצים המצורפים מוגבל ל־10 MiB לקובץ ול־25 MiB בסך הכול."
+          }
+        }
+      }
+    },
+    "messageComposeNative.attachmentUnsupported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected attachment type is not supported by the native composer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוג הקובץ שנבחר אינו נתמך בחלון ההכנה המקורי."
+          }
+        }
+      }
+    },
+    "messageComposeNative.attachmentsUnsupported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device cannot include attachments in a message."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המכשיר אינו תומך בהוספת קבצים מצורפים להודעה."
+          }
+        }
+      }
+    },
+    "messageComposeNative.availability": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Composer availability"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זמינות חלונות ההכנה"
+          }
+        }
+      }
+    },
+    "messageComposeNative.available": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זמין"
+          }
+        }
+      }
+    },
+    "messageComposeNative.bcc": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bcc"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עותק מוסתר"
+          }
+        }
+      }
+    },
+    "messageComposeNative.cc": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cc"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עותק"
+          }
+        }
+      }
+    },
+    "messageComposeNative.channel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compose as"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוג הודעה"
+          }
+        }
+      }
+    },
+    "messageComposeNative.deliveryHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceptance for sending is not delivery confirmation. Review before starting another message."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבלה לשליחה אינה אישור מסירה. יש לבדוק את התוצאה לפני פתיחת הודעה נוספת."
+          }
+        }
+      }
+    },
+    "messageComposeNative.description": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepare and review a draft in Apple's native mail or message composer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנה ובדיקה של טיוטה בחלון הדואר או ההודעות המקורי של Apple."
+          }
+        }
+      }
+    },
+    "messageComposeNative.emptyDraftHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter recipients and content in the native composer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר להזין נמענים ותוכן בחלון ההכנה המקורי."
+          }
+        }
+      }
+    },
+    "messageComposeNative.invalidRequest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the recipients, subject, content and attachment details."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדקו את הנמענים, הנושא, התוכן ופרטי הקבצים המצורפים."
+          }
+        }
+      }
+    },
+    "messageComposeNative.invalidRoute": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This composition request is not valid."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בקשת ההכנה אינה תקינה."
+          }
+        }
+      }
+    },
+    "messageComposeNative.loading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טוען…"
+          }
+        }
+      }
+    },
+    "messageComposeNative.mail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דואר אלקטרוני"
+          }
+        }
+      }
+    },
+    "messageComposeNative.mailUnavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email composition is not available on this device with the current account setup."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנת דואר אינה זמינה במכשיר עם הגדרות החשבון הנוכחיות."
+          }
+        }
+      }
+    },
+    "messageComposeNative.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הודעה"
+          }
+        }
+      }
+    },
+    "messageComposeNative.messageUnavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message composition is not available on this device."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנת הודעות אינה זמינה במכשיר זה."
+          }
+        }
+      }
+    },
+    "messageComposeNative.missingAttachment": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose all requested attachments before opening the composer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור את כל הקבצים המצורפים לפני פתיחת חלון ההכנה."
+          }
+        }
+      }
+    },
+    "messageComposeNative.openComposer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open native composer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת חלון ההכנה המקורי"
+          }
+        }
+      }
+    },
+    "messageComposeNative.operationFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The native composer could not be prepared. Review availability and your attachments."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן להכין את החלון המקורי. בדקו את הזמינות ואת הקבצים המצורפים."
+          }
+        }
+      }
+    },
+    "messageComposeNative.outcome.cancelled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Composition cancelled"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההכנה בוטלה"
+          }
+        }
+      }
+    },
+    "messageComposeNative.outcome.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The native composer reported a failure"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלון ההכנה המקורי דיווח על כשל"
+          }
+        }
+      }
+    },
+    "messageComposeNative.outcome.interrupted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Composition closed before a native result was received"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלון ההכנה נסגר לפני שהתקבלה תוצאה מקורית"
+          }
+        }
+      }
+    },
+    "messageComposeNative.outcome.prepared": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draft prepared for native review"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הטיוטה הוכנה לבדיקה בממשק המקורי"
+          }
+        }
+      }
+    },
+    "messageComposeNative.outcome.saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draft saved by the native composer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הטיוטה נשמרה בחלון ההכנה המקורי"
+          }
+        }
+      }
+    },
+    "messageComposeNative.outcome.sent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accepted for sending by the native composer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההודעה התקבלה לשליחה בחלון המקורי"
+          }
+        }
+      }
+    },
+    "messageComposeNative.outcome.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The composition outcome could not be confirmed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לאמת את תוצאת ההכנה"
+          }
+        }
+      }
+    },
+    "messageComposeNative.preparing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing attachments…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מכין קבצים מצורפים…"
+          }
+        }
+      }
+    },
+    "messageComposeNative.recipients": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אל"
+          }
+        }
+      }
+    },
+    "messageComposeNative.refresh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh availability"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רענון זמינות"
+          }
+        }
+      }
+    },
+    "messageComposeNative.removeSelection": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove selection"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת הבחירה"
+          }
+        }
+      }
+    },
+    "messageComposeNative.result": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Composition result"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוצאת ההכנה"
+          }
+        }
+      }
+    },
+    "messageComposeNative.reviewHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the complete content in the native composer before sending."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדקו את התוכן המלא בחלון ההכנה המקורי לפני שליחה."
+          }
+        }
+      }
+    },
+    "messageComposeNative.selectAttachment": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose attachment"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת קובץ מצורף"
+          }
+        }
+      }
+    },
+    "messageComposeNative.sessionEnded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This session has ended. Open Mail and Messages again to continue."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההפעלה הסתיימה. פתחו שוב את דואר והודעות כדי להמשיך."
+          }
+        }
+      }
+    },
+    "messageComposeNative.subject": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subject"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נושא"
+          }
+        }
+      }
+    },
+    "messageComposeNative.subjectUnsupported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device cannot include a subject in a message."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המכשיר אינו תומך בהוספת נושא להודעה."
+          }
+        }
+      }
+    },
+    "messageComposeNative.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review and compose with Apple"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדיקה והכנה עם Apple"
+          }
+        }
+      }
+    },
+    "messageComposeNative.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail and Messages"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דואר והודעות"
+          }
+        }
+      }
+    },
+    "messageComposeNative.unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unavailable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא זמין"
+          }
+        }
+      }
+    },
+    "messageComposeNative.userActionHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You choose whether to send, save or cancel in Apple's native composer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אתם בוחרים אם לשלוח, לשמור או לבטל בחלון ההכנה המקורי של Apple."
+          }
+        }
+      }
+    },
+    "messageComposeTool.attachments": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message attachments"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבצים מצורפים להודעה"
+          }
+        }
+      }
+    },
+    "messageComposeTool.bodyFormat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email body format"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פורמט תוכן הדואר"
+          }
+        }
+      }
+    },
+    "messageComposeTool.clearSubject": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear the subject"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניקוי הנושא"
+          }
+        }
+      }
+    },
+    "messageComposeTool.continuation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Mail and Messages to review the draft and choose your attachments. Then open Apple's composer to send, save or cancel. No message has been submitted."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתחו את דואר והודעות כדי לבדוק את הטיוטה ולבחור קבצים מצורפים. לאחר מכן פתחו את חלון ההכנה של Apple כדי לשלוח, לשמור או לבטל. לא נמסרה הודעה לשליחה."
+          }
+        }
+      }
+    },
+    "messageComposeTool.fromMessage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your message"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי ההודעה שלכם"
+          }
+        }
+      }
+    },
+    "messageComposeTool.html": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTML"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTML"
+          }
+        }
+      }
+    },
+    "messageComposeTool.openScreen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review in Mail and Messages"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדיקה בדואר והודעות"
+          }
+        }
+      }
+    },
+    "messageComposeTool.plainText": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plain text"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טקסט רגיל"
+          }
+        }
+      }
+    },
+    "messageComposeTool.replaceSubject": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the subject below"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שימוש בנושא שלהלן"
+          }
+        }
+      }
+    },
+    "messageComposeTool.settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Composition settings"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות הכנת הודעה"
+          }
+        }
+      }
+    },
+    "messageComposeTool.subjectMode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subject setting"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת נושא"
           }
         }
       }
@@ -5101,6 +7380,22 @@
         }
       }
     },
+    "rows": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rows"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שורות"
+          }
+        }
+      }
+    },
     "screenCapture.output.active": {
       "extractionState": "manual",
       "localizations": {
@@ -5339,594 +7634,53 @@
         }
       }
     },
-    "Tabular data": {
+    "speechSynthesis.operation.capabilities": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tabular data"
+            "value": "Available speech synthesis capabilities"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "נתונים בטבלאות"
+            "value": "יכולות יצירת הדיבור הזמינות"
           }
         }
       }
     },
-    "Table settings": {
+    "speechSynthesis.operation.synthesize": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Table settings"
+            "value": "Create speech audio"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הגדרות טבלה"
+            "value": "יצירת קובץ דיבור"
           }
         }
       }
     },
-    "Preview row limit": {
+    "speechSynthesis.operation.voices": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preview row limit"
+            "value": "Installed voice list"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מספר שורות בתצוגה מקדימה"
-          }
-        }
-      }
-    },
-    "Sort ascending": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sort ascending"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מיון בסדר עולה"
-          }
-        }
-      }
-    },
-    "First CSV has a header row": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "First CSV has a header row"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "שורת כותרת בקובץ CSV הראשון"
-          }
-        }
-      }
-    },
-    "First CSV delimiter": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "First CSV delimiter"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מפריד בקובץ CSV הראשון"
-          }
-        }
-      }
-    },
-    "Second CSV has a header row": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Second CSV has a header row"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "שורת כותרת בקובץ CSV השני"
-          }
-        }
-      }
-    },
-    "Second CSV delimiter": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Second CSV delimiter"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מפריד בקובץ CSV השני"
-          }
-        }
-      }
-    },
-    "Comma": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comma"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פסיק"
-          }
-        }
-      }
-    },
-    "Semicolon": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Semicolon"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "נקודה ופסיק"
-          }
-        }
-      }
-    },
-    "Tab": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tab"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "טאב"
-          }
-        }
-      }
-    },
-    "Vertical bar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vertical bar"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "קו אנכי"
-          }
-        }
-      }
-    },
-    "Empty text": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Empty text"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "טקסט ריק"
-          }
-        }
-      }
-    },
-    "Missing value": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Missing value"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ערך חסר"
-          }
-        }
-      }
-    },
-    "Row": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Row"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "שורה"
-          }
-        }
-      }
-    },
-    "Total rows": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Total rows"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "סך כל השורות"
-          }
-        }
-      }
-    },
-    "Returned rows": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Returned rows"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "שורות שהוחזרו"
-          }
-        }
-      }
-    },
-    "Columns": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Columns"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "עמודות"
-          }
-        }
-      }
-    },
-    "Table preview": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Table preview"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "תצוגה מקדימה של הטבלה"
-          }
-        }
-      }
-    },
-    "No rows": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No rows"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "אין שורות"
-          }
-        }
-      }
-    },
-    "Column types": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Column types"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "סוגי העמודות"
-          }
-        }
-      }
-    },
-    "Available": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Available"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "זמין"
-          }
-        }
-      }
-    },
-    "Maximum input rows": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maximum input rows"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מספר שורות קלט מרבי"
-          }
-        }
-      }
-    },
-    "Maximum input size": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maximum input size"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "גודל קלט מרבי"
-          }
-        }
-      }
-    },
-    "Table operations": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Table operations"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פעולות בטבלה"
-          }
-        }
-      }
-    },
-    "Present values": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Present values"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ערכים קיימים"
-          }
-        }
-      }
-    },
-    "Missing values": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Missing values"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ערכים חסרים"
-          }
-        }
-      }
-    },
-    "The preview contains part of the result. CSV export includes the complete admitted table.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The preview contains part of the result. CSV export includes the complete admitted table."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "התצוגה המקדימה כוללת חלק מהתוצאה. ייצוא CSV כולל את מלוא הטבלה שעברה את בדיקות הקלט."
-          }
-        }
-      }
-    },
-    "Exported CSV": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exported CSV"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "קובץ CSV שיוצא"
-          }
-        }
-      }
-    },
-    "rows": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "rows"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "שורות"
-          }
-        }
-      }
-    },
-    "tabular.type.integer": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Integer"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מספר שלם"
-          }
-        }
-      }
-    },
-    "tabular.type.boolean": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Boolean"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ערך בוליאני"
-          }
-        }
-      }
-    },
-    "tabular.type.float": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Floating-point number"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מספר עשרוני"
-          }
-        }
-      }
-    },
-    "tabular.type.double": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Double-precision number"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מספר עשרוני בדיוק כפול"
-          }
-        }
-      }
-    },
-    "tabular.type.date": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Date (Unix seconds)"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "תאריך (שניות Unix)"
-          }
-        }
-      }
-    },
-    "tabular.type.string": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Text"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "טקסט"
-          }
-        }
-      }
-    },
-    "tabular.type.data": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Binary data (base64)"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "נתונים בינאריים (base64)"
+            "value": "רשימת קולות מותקנים"
           }
         }
       }
@@ -5947,102 +7701,6 @@
         }
       }
     },
-    "tabular.operation.inspect": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inspect table"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת טבלה"
-          }
-        }
-      }
-    },
-    "tabular.operation.select": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select columns"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "בחירת עמודות"
-          }
-        }
-      }
-    },
-    "tabular.operation.filter": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Filter rows"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "סינון שורות"
-          }
-        }
-      }
-    },
-    "tabular.operation.sort": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sort rows"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מיון שורות"
-          }
-        }
-      }
-    },
-    "tabular.operation.join": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Join tables"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "חיבור טבלאות"
-          }
-        }
-      }
-    },
-    "tabular.operation.statistics": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Numeric summary"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "סיכום מספרי"
-          }
-        }
-      }
-    },
     "tabular.operation.drop_missing": {
       "localizations": {
         "en": {
@@ -6055,38 +7713,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "הסרת שורות עם ערכים חסרים"
-          }
-        }
-      }
-    },
-    "tabular.operation.fill_missing": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fill missing values"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מילוי ערכים חסרים"
-          }
-        }
-      }
-    },
-    "tabular.operation.group_counts": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Count groups"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ספירה לפי קבוצות"
           }
         }
       }
@@ -6107,130 +7733,130 @@
         }
       }
     },
-    "tabular.stat.mean": {
+    "tabular.operation.fill_missing": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mean"
+            "value": "Fill missing values"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "ממוצע"
+            "value": "מילוי ערכים חסרים"
           }
         }
       }
     },
-    "tabular.stat.standardDeviation": {
+    "tabular.operation.filter": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Standard deviation"
+            "value": "Filter rows"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "סטיית תקן"
+            "value": "סינון שורות"
           }
         }
       }
     },
-    "tabular.stat.minimum": {
+    "tabular.operation.group_counts": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Minimum"
+            "value": "Count groups"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מינימום"
+            "value": "ספירה לפי קבוצות"
           }
         }
       }
     },
-    "tabular.stat.maximum": {
+    "tabular.operation.inspect": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maximum"
+            "value": "Inspect table"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מקסימום"
+            "value": "הצגת טבלה"
           }
         }
       }
     },
-    "tabular.stat.median": {
+    "tabular.operation.join": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Median"
+            "value": "Join tables"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "חציון"
+            "value": "חיבור טבלאות"
           }
         }
       }
     },
-    "tabular.stat.firstQuartile": {
+    "tabular.operation.select": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "First quartile"
+            "value": "Select columns"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "רבעון ראשון"
+            "value": "בחירת עמודות"
           }
         }
       }
     },
-    "tabular.stat.thirdQuartile": {
+    "tabular.operation.sort": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Third quartile"
+            "value": "Sort rows"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "רבעון שלישי"
+            "value": "מיון שורות"
           }
         }
       }
     },
-    "tabular.stat.exactIntegerMinimum": {
+    "tabular.operation.statistics": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exact integer minimum"
+            "value": "Numeric summary"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מינימום שלם מדויק"
+            "value": "סיכום מספרי"
           }
         }
       }
@@ -6251,66 +7877,293 @@
         }
       }
     },
-    "Integer summaries may round large values. Exact integer minimum and maximum are shown separately.": {
+    "tabular.stat.exactIntegerMinimum": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Integer summaries may round large values. Exact integer minimum and maximum are shown separately."
+            "value": "Exact integer minimum"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "סיכומים של מספרים שלמים עשויים לעגל ערכים גדולים. המינימום והמקסימום השלמים המדויקים מוצגים בנפרד."
+            "value": "מינימום שלם מדויק"
           }
         }
       }
     },
-    "Calculated using native single-precision arithmetic.": {
+    "tabular.stat.firstQuartile": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calculated using native single-precision arithmetic."
+            "value": "First quartile"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מחושב באמצעות החשבון המקורי בדיוק יחיד."
+            "value": "רבעון ראשון"
           }
         }
       }
     },
-    "Calculated using native double-precision arithmetic.": {
+    "tabular.stat.maximum": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calculated using native double-precision arithmetic."
+            "value": "Maximum"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מחושב באמצעות החשבון המקורי בדיוק כפול."
+            "value": "מקסימום"
           }
         }
       }
     },
-    "Precision details are included in the complete result.": {
+    "tabular.stat.mean": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Precision details are included in the complete result."
+            "value": "Mean"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "פרטי הדיוק נכללים בתוצאה המלאה."
+            "value": "ממוצע"
+          }
+        }
+      }
+    },
+    "tabular.stat.median": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Median"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חציון"
+          }
+        }
+      }
+    },
+    "tabular.stat.minimum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimum"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מינימום"
+          }
+        }
+      }
+    },
+    "tabular.stat.standardDeviation": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard deviation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סטיית תקן"
+          }
+        }
+      }
+    },
+    "tabular.stat.thirdQuartile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Third quartile"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רבעון שלישי"
+          }
+        }
+      }
+    },
+    "tabular.type.boolean": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boolean"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערך בוליאני"
+          }
+        }
+      }
+    },
+    "tabular.type.data": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Binary data (base64)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נתונים בינאריים (base64)"
+          }
+        }
+      }
+    },
+    "tabular.type.date": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date (Unix seconds)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תאריך (שניות Unix)"
+          }
+        }
+      }
+    },
+    "tabular.type.double": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double-precision number"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר עשרוני בדיוק כפול"
+          }
+        }
+      }
+    },
+    "tabular.type.float": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floating-point number"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר עשרוני"
+          }
+        }
+      }
+    },
+    "tabular.type.integer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Integer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר שלם"
+          }
+        }
+      }
+    },
+    "tabular.type.string": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טקסט"
+          }
+        }
+      }
+    },
+    "visionTracking.status.lost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lost"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המעקב אבד"
+          }
+        }
+      }
+    },
+    "visionTracking.status.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No observation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא התקבלה תצפית"
+          }
+        }
+      }
+    },
+    "visionTracking.status.tracked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracked"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נמצא במעקב"
           }
         }
       }

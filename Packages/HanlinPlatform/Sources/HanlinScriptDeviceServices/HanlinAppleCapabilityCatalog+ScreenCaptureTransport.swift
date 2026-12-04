@@ -23,6 +23,12 @@ extension HanlinAppleCapabilityCatalog {
                     "artifact": ["type": "object"], "registrationError": ["type": "string"], "publicationDurable": ["type": "boolean"]]],
                 "registrationError": ["type": "string"], "namingError": ["type": "string"], "automaticRetryAllowed": ["const": false]]]]
         schema["properties"] = properties
+        // Host output receipts can introduce references absent from the native
+        // operation's already-pruned response (notably cancellation). Resolve
+        // their complete original family definitions after adding hostOutputs.
+        let originalDefinitions = schema["$defs"] as? [String: Any] ?? [:]
+        let definitions = screenCaptureDefinitions.merging(originalDefinitions) { _, original in original }
+        schema["$defs"] = reachableDefinitions(in: schema, definitions: definitions)
         if let data = try? JSONSerialization.data(withJSONObject: schema, options: [.sortedKeys]) {
             entry.responseSchemaJSON = String(decoding: data, as: UTF8.self)
         }

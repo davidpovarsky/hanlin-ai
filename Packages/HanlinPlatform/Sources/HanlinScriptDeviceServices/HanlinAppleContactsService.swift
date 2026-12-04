@@ -39,7 +39,10 @@ public actor HanlinAppleContactsService {
         // A unified lookup may resolve a linked or replaced record. Do not show
         // another identifier merely because it has the same name or linkage.
         try request.validateNativeContact(contact, requiredKeys: keysToFetch)
-        return contact
+        let snapshot = try HanlinAppleContactPresentationTransfer.archive(contact)
+        try Task.checkCancellation()
+        try Self.requireNativePresentationAuthorization(CNContactStore.authorizationStatus(for: .contacts))
+        return try HanlinAppleContactPresentationTransfer.restore(snapshot)
     }
 
     nonisolated static func requireNativePresentationAuthorization(_ status: CNAuthorizationStatus) throws {

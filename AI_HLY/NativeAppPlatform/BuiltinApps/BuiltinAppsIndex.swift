@@ -19,6 +19,9 @@ enum BuiltinAppsIndex {
         #endif
         #if os(iOS) && !targetEnvironment(macCatalyst)
         modules.append(HanlinAppleContactsNativeAppModule())
+        #if canImport(MessageUI)
+        modules.append(HanlinAppleMessageComposeNativeAppModule())
+        #endif
         modules.append(HanlinAppleMusicNativeAppModule())
         modules.append(HanlinAppleScreenCaptureNativeAppModule())
         #endif

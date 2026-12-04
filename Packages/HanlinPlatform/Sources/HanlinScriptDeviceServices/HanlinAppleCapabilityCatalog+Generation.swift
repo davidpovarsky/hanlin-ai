@@ -4,7 +4,14 @@ extension HanlinAppleCapabilityCatalog {
     /// Generates transport types from the same request/response schemas used by
     /// discovery. Local JSON Schema definitions become reusable named types.
     public static func typeScriptDeclarations() throws -> String {
-        let entries = try operations.map { entry in
+        try typeScriptDeclarations(for: operations)
+    }
+
+    /// Generates the same transport declarations for an explicit native catalog
+    /// selection or installed Host projection. This never registers new APIs or
+    /// changes their execution, consumer exposure, or authorization.
+    public static func typeScriptDeclarations(for descriptors: [HanlinAppleCapabilityDescriptor]) throws -> String {
+        let entries = try descriptors.map { entry in
             let request = try JSONSerialization.jsonObject(with: Data(entry.requestSchemaJSON.utf8)) as? [String: Any] ?? [:]
             let response = try JSONSerialization.jsonObject(with: Data(entry.responseSchemaJSON.utf8)) as? [String: Any] ?? [:]
             return (entry: entry, request: request, response: response)

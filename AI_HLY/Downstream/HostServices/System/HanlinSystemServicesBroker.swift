@@ -290,7 +290,7 @@ extension HanlinSystemServicesBroker {
                 context.appleOperationIDs?.contains($0.operationID) ?? true
             }.map { descriptor in
                 var entry = descriptor
-                let bound = Self.mediaOperation(entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
+                let bound = Self.mediaOperation(entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "speechSynthesis"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") || entry.operationID.hasPrefix("health.") ||
@@ -302,14 +302,16 @@ extension HanlinSystemServicesBroker {
                             HanlinHostCapabilityAuthority.canonicalCapabilityID($0) == HanlinHostCapabilityAuthority.canonicalCapabilityID(entry.family)
                         })
                         || context.effectiveCapabilities.contains("all"))
+                    let messageContinuation = entry.family == "message_compose" && entry.operationID != "message_compose.capabilities"
                     for consumer in ["agent", "expo", "nativescript"] {
-                        entry.exposure[consumer] = allowed ? "exposed" : "notExposed"
+                        entry.exposure[consumer] = allowed && (!messageContinuation || consumer == "agent") ? "exposed" : "notExposed"
                     }
                     for consumer in ["agentFreeCode", "node", "typescript", "python", "jsc"] {
-                        entry.exposure[consumer] = allowed && context.allowsAppleFreeCode ? "exposed" : "notExposed"
+                        entry.exposure[consumer] = allowed && !messageContinuation && context.allowsAppleFreeCode ? "exposed" : "notExposed"
                     }
                     if entry.family == "notifications" { entry.toolIDs = ["apple_notifications"] }
                     if entry.family == "contacts" { entry.toolIDs = ["apple_contacts"] }
+                    if entry.family == "message_compose" { entry.toolIDs = ["apple_message_compose"] }
                     if entry.family == "maps" { entry.toolIDs = ["apple_maps"] }
                     if entry.family == "location" { entry.toolIDs = ["apple_location"] }
                     if entry.family == "weather" { entry.toolIDs = ["apple_weather"] }
@@ -319,6 +321,10 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "natural_language" { entry.toolIDs = ["apple_natural_language"] }
                     if entry.family == "photos" { entry.toolIDs = ["apple_photos"] }
                     if entry.family == "speech" { entry.toolIDs = ["apple_speech"] }
+                    if entry.family == "speechSynthesis" {
+                        entry = HanlinAppleCapabilityCatalog.speechSynthesisHostDescriptor(entry)
+                        entry.toolIDs = ["apple_speech_synthesis"]
+                    }
                     if entry.family == "translation" { entry.toolIDs = ["apple_translation"] }
                     if entry.family == "sound_analysis" { entry.toolIDs = ["apple_sound_analysis"] }
                     if entry.family == "motion" { entry.toolIDs = ["apple_motion"] }
@@ -384,10 +390,49 @@ extension HanlinSystemServicesBroker {
         try Task.checkCancellation()
         let inputFamily = String(operationID.prefix { $0 != "." })
         let mediaOperation = Self.mediaOperation(operationID)
+        let tracksVisionObject = operationID == "vision.track_object"
         guard inputs.isEmpty || mediaOperation != nil || ["speech", "sound_analysis", "pdf", "photos", "vision", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "tabular"].contains(inputFamily),
-              comparisonInput == nil || inputFamily == "vision",
-              !["speech", "sound_analysis", "vision", "shazam", "music_understanding", "media_intelligence"].contains(inputFamily) || inputs.count <= 1 else {
+              comparisonInput == nil || (inputFamily == "vision" && !tracksVisionObject),
+              !["speech", "sound_analysis", "vision", "shazam", "music_understanding", "media_intelligence"].contains(inputFamily) || inputs.count <= 1 || tracksVisionObject else {
             throw HanlinHostServiceError.invalidRequest("Typed resources do not match the selected Apple operation.")
+        }
+        if tracksVisionObject {
+            try requireCapability("vision", in: context)
+            let request = try HanlinAppleVisionTrackingHostRequest.decode(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            let result = try await HanlinAppleVisionService().trackObject(request, inputs: inputs,
+                streamingProgress: { event in
+                    if let progress, let encoded = try? Self.appleJSON([
+                        "completedFrames": event.completedFrames, "totalFrames": event.totalFrames
+                    ]) { await progress(encoded) }
+                })
+            try Task.checkCancellation()
+            try requireAppleOperation(operationID, context: context)
+            try requireCapability("vision", in: context)
+            return try Self.appleJSON(result)
+        }
+        if inputFamily == "speechSynthesis" {
+            let request = try HanlinAppleSpeechSynthesisHostRequest.decode(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            return try await executeSpeechSynthesisRequest(request, context: context, progress: progress)
+        }
+        if inputFamily == "message_compose" {
+            try requireCapability("message_compose", in: context)
+            let request = try HanlinAppleMessageComposeHostRequest.decode(operationID: operationID,
+                parametersJSON: parametersJSON)
+            guard request.operation == .capabilities else {
+                throw HanlinHostServiceError.invalidCallerContext(
+                    "Message composition requires the original visible NativeApp continuation.")
+            }
+            #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(MessageUI)
+            let result = await HanlinAppleMessageComposeService.capabilities()
+            try Task.checkCancellation()
+            try requireAppleOperation(operationID, context: context)
+            try requireCapability("message_compose", in: context)
+            return try Self.appleJSON(result)
+            #else
+            throw HanlinHostServiceError.invalidCallerContext("Native MessageUI is unavailable on this platform.")
+            #endif
         }
         let data = Data(parametersJSON.utf8)
         guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded) else {

@@ -1,0 +1,15 @@
+# Original speech synthesis Host transport metadata
+
+The native speech synthesis response is a closed object. The original Host supplements a committed file result with hostOutputs containing its unchanged native receipt, optional issued NativeUIFileReference, optional artifact registration receipt, an optional registration error, and automaticRetryAllowed:false. The native response schema previously did not describe that actual additive field.
+
+The public HanlinAppleCapabilityCatalog.speechSynthesisHostDescriptor(_:) projection applies only to the exact speechSynthesis.synthesize operation in the speechSynthesis family. It reuses the original response properties.output object verbatim for nativeReceipt. Original request, response fields, required keys, native schema closure, availability and authority metadata remain unchanged. One Host receipt is permitted when hostOutputs exists; the original Host emits no field for inline or native-only results. An absent publication locator remains representable after a native commit.
+
+The file/artifact shapes describe existing original Host types and do not issue access or grant authority from JSON. The original Tool continues checking identity against the native receipt, bounded size/hash/type, retry prohibition and publication consistency. This schema projection does not compare arbitrary field values to each other, execute synthesis, request a permission, register the family globally or change the FileService.
+
+## Source and acceptance boundaries
+
+Source inspected: original broker and Tool in root9239cb2b3c11f44fb5e58e4390e9c949378ebb26, byte-identical to4ac9d68ffd4008accb7a689dbb5b3b2af8544afc including the missing-receipt guard from88736a9f29e7034f5c92f6d4effa66a0561511e5.
+
+The focused seven-method/eleven-execution suite uses the original family array directly. It checks native schema/authority preservation, exact operation/family admission, unchanged passive operations, absent/malformed native descriptor handling, exact reuse of the inline native receipt object, optional publication metadata, and idempotence. It exports actual original Swift DTO encoding and the projected schemas with five positive and fifteen malformed structural fixtures. Extreme decimal-string counts are transport fixtures, not a claim that corresponding audio was synthesized. No old native33 or Host25 suite is repeated.
+
+The original generator overload from root commit fe383fe530e226e2e3a6a40e22d39e1fff91de04 is an explicit source dependency. The same original emitter now receives the three native family descriptors after this Host projection; its no-argument entry still delegates to the original global operations. There is no temporary global registration or second generator. The native exporter produces the declarations plus five positive and ten negative TypeScript checks for the installed original Expo and NativeScript compilers. Native/JSON/TypeScript execution evidence is recorded separately from grammar checks and original App/visible audio presentation/device/release gates.
