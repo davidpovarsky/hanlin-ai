@@ -5,22 +5,27 @@ import HanlinScriptDeviceServices
 
 extension AppleNativeTool {
     /// The existing tool keeps its empty legacy system-information invocation.
-    /// Optional operation selection adds the original native Network service.
+    /// Each additional operation uses its original native request contract.
     static func systemToolSchema() -> [String: Any] {
         let nativeParameters = (try? HanlinAppleCapabilityCatalog.networkInformation.requestSchemaObject())
             ?? NativeToolSchema.object(properties: [:])
+        let hapticsParameters = HanlinAppleCapabilityCatalog.hapticsDescriptors.map {
+            (try? $0.requestSchemaObject()) ?? NativeToolSchema.object(properties: [:])
+        }
         return NativeToolSchema.object(properties: [
             "operationID": NativeToolSchema.string(
-                description: "Optional native operation. Omit for the original system.information request.",
-                enumValues: ["system.information", "system.network_information"]),
-            "parameters": nativeParameters
+                description: "Optional native operation. Omit for the original system.information request. Haptic playback is explicit, finite and foreground only.",
+                enumValues: ["system.information", "system.network_information"] + hapticsOperationIDs),
+            "parameters": ["anyOf": [nativeParameters] + hapticsParameters]
         ])
     }
 
     static func systemToolInvocation(_ argumentsJSON: String) throws
         -> (operationID: String, parametersJSON: String) {
         // The fixed system tool is known before any Data/JSON allocation.
-        guard argumentsJSON.utf8.count <= HanlinAppleNetworkInformationRequest.maximumWireBytes + 4_096 else {
+        let nativeLimit = max(HanlinAppleNetworkInformationRequest.maximumWireBytes,
+                              HanlinAppleHapticsBudget.standard.maximumRequestBytes)
+        guard argumentsJSON.utf8.count <= nativeLimit + 4_096 else {
             throw HanlinHostServiceError.invalidRequest("The system request exceeds its native wire allowance.")
         }
         guard case let .object(arguments) = try HanlinJSONValue.decodeCanonicalJSON(
@@ -32,8 +37,8 @@ extension AppleNativeTool {
         let operationID: String
         if let selected = arguments["operationID"] {
             guard case let .string(value) = selected,
-                  ["system.information", "system.network_information"].contains(value) else {
-                throw HanlinHostServiceError.invalidRequest("Select an implemented system information operation.")
+                  (["system.information", "system.network_information"] + hapticsOperationIDs).contains(value) else {
+                throw HanlinHostServiceError.invalidRequest("Select an implemented native system operation.")
             }
             operationID = value
         } else {
@@ -45,10 +50,14 @@ extension AppleNativeTool {
             guard parameters.isEmpty else {
                 throw HanlinHostServiceError.invalidRequest("system.information takes no parameters.")
             }
-        } else {
+        } else if operationID == "system.network_information" {
             // The original strict request owns timeout, unknown-key and wire validation.
             // No operation, endpoint, interface or authority is injected into it.
             _ = try HanlinAppleNetworkInformationRequest.decode(parametersJSON)
+        } else if operationID == "system.haptics_capabilities" {
+            try HanlinAppleHapticPatternRequest.validateCapabilitiesJSON(parametersJSON)
+        } else {
+            _ = try HanlinAppleHapticPatternRequest.decode(parametersJSON)
         }
         return (operationID, parametersJSON)
     }

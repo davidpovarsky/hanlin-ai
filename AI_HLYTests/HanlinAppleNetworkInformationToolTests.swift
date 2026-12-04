@@ -68,10 +68,14 @@ struct HanlinAppleNetworkInformationToolTests {
         let properties = try #require(schema["properties"] as? [String: Any])
         #expect(Set(properties.keys) == ["operationID", "parameters"])
         let operation = try #require(properties["operationID"] as? [String: Any])
-        #expect(operation["enum"] as? [String] == ["system.information", "system.network_information"])
+        #expect(operation["enum"] as? [String] == ["system.information", "system.network_information",
+            "system.haptics_capabilities", "system.play_haptic_pattern"])
         let required = schema["required"] as? [String] ?? []
         #expect(required.isEmpty)
-        let actual = try #require(properties["parameters"] as? [String: Any])
+        let parameters = try #require(properties["parameters"] as? [String: Any])
+        let alternatives = try #require(parameters["anyOf"] as? [[String: Any]])
+        #expect(alternatives.count == 3)
+        let actual = try #require(alternatives.first)
         let expected = try HanlinAppleCapabilityCatalog.networkInformation.requestSchemaObject()
         #expect(try JSONSerialization.data(withJSONObject: actual, options: [.sortedKeys])
             == JSONSerialization.data(withJSONObject: expected, options: [.sortedKeys]))

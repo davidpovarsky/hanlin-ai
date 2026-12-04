@@ -302,11 +302,11 @@ extension HanlinSystemServicesBroker {
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") || entry.operationID.hasPrefix("health.") ||
-                    entry.operationID.hasPrefix("photos.") || entry.operationID.hasPrefix("natural_language.") || entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || ["system.information", "system.network_information"].contains(entry.operationID)
+                    entry.operationID.hasPrefix("photos.") || entry.operationID.hasPrefix("natural_language.") || entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || ["system.information", "system.network_information", "system.haptics_capabilities", "system.play_haptic_pattern"].contains(entry.operationID)
                 if bound {
                     let configured = entry.family != "cloudkit" || cloudService != nil || entry.operationID == "cloudkit.collections"
                     let allowed = context.allowsAppleAPI && configured &&
-                        (entry.family != "visionkit" || Self.visionKitHostIsInstalled) && (["system.information", "system.network_information"].contains(entry.operationID)
+                        (entry.family != "visionkit" || Self.visionKitHostIsInstalled) && (["system.information", "system.network_information", "system.haptics_capabilities", "system.play_haptic_pattern"].contains(entry.operationID)
                         || context.effectiveCapabilities.contains(where: {
                             HanlinHostCapabilityAuthority.canonicalCapabilityID($0) == HanlinHostCapabilityAuthority.canonicalCapabilityID(entry.family)
                         })
@@ -355,7 +355,7 @@ extension HanlinSystemServicesBroker {
                         entry = Self.mediaHostDescriptor(entry)
                         entry.toolIDs = ["apple_media"]
                     }
-                    if ["system.information", "system.network_information"].contains(entry.operationID) { entry.toolIDs = ["apple_system_information"] }
+                    if ["system.information", "system.network_information", "system.haptics_capabilities", "system.play_haptic_pattern"].contains(entry.operationID) { entry.toolIDs = ["apple_system_information"] }
                     entry.exposure["builtinTool"] = allowed && !entry.toolIDs.isEmpty ? "exposed" : "notExposed"
                 }
                 return entry
@@ -422,6 +422,30 @@ extension HanlinSystemServicesBroker {
             try requireAppleOperation(operationID, context: context)
             try requireCapability("vision", in: context)
             return try Self.appleJSON(result)
+        }
+        if ["system.haptics_capabilities", "system.play_haptic_pattern"].contains(operationID) {
+            try requireCapability("system", in: context)
+            guard inputs.isEmpty else {
+                throw HanlinHostServiceError.invalidRequest("Haptic operations do not accept external file inputs.")
+            }
+            if operationID == "system.haptics_capabilities" {
+                try HanlinAppleHapticPatternRequest.validateCapabilitiesJSON(parametersJSON)
+                let result = try HanlinAppleSystemService.hapticsCapabilities()
+                try Task.checkCancellation()
+                try requireAppleOperation(operationID, context: context)
+                return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
+            }
+            let request = try HanlinAppleHapticPatternRequest.decode(parametersJSON)
+            let result = try await HanlinAppleSystemService.playHapticPattern(request,
+                checkCurrent: { [self] in
+                    try requireAppleOperation(operationID, context: context)
+                    try requireCapability("system", in: context)
+                })
+            // The original service enforces real application foreground state.
+            // Feedback presents no UI and never manufactures presentation authority.
+            // Preserve attempted/accepted native effects, including late context or
+            // cleanup errors; the caller must never automatically replay them.
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
         }
         if operationID == "system.network_information" {
             // Observe local native path state through the original system service.
@@ -503,14 +527,23 @@ extension HanlinSystemServicesBroker {
             // Bound its parameter string before any Data/JSON allocation here.
             try HanlinAppleImageInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
         }
+        if inputFamily == "vision" && !tracksVisionObject {
+            // Tracking retains its original earlier typed Host decoder and route.
+            try HanlinAppleVisionInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
         if inputFamily == "pdf" {
             // Typed dispatch knows the family before generic parameter parsing.
             try HanlinApplePDFInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
         }
-        if mediaOperation != nil {
+        if mediaOperation != nil || inputFamily == "media_intelligence" {
             // Original typed resources determine the external-only wire branch.
             try HanlinAppleMediaInputBudget.standard.validateWireByteCount(
                 parametersJSON.utf8.count, externalInputs: !inputs.isEmpty)
+        }
+        if inputFamily == "shazam" {
+            // External audio can coexist with an inline custom catalog.
+            try HanlinAppleMediaInputBudget.standard.validateWireByteCount(
+                parametersJSON.utf8.count, externalInputs: false)
         }
         let data = Data(parametersJSON.utf8)
         guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded) else {

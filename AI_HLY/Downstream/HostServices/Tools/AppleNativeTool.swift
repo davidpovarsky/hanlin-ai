@@ -175,7 +175,7 @@ struct AppleNativeTool: NativeTool {
     private var toolDescription: String {
         switch kind {
         case .system:
-            "Read current native device information or one fresh system network-path observation. Omit operationID for the original device-information call. system.network_information accepts only an optional bounded timeoutSeconds and preserves actual status, cost, constraints, IP/DNS support and interfaces. A satisfied path does not prove Internet or server access; no connection probe or ongoing monitor is started. Missing optional values mean unavailable, not zero."
+            "Read current native device information, one fresh network-path observation, or actual Core Haptics hardware support; explicitly play a finite haptic-only pattern through the original native System service. Omit operationID for the original device-information call. system.network_information accepts only an optional bounded timeoutSeconds and preserves actual status, cost, constraints, IP/DNS support and interfaces. A satisfied path does not prove Internet or server access; no connection probe or ongoing monitor is started. Haptic playback requires the actual application foreground and the original selected operation's typed parameters. Preserve native submission, first terminal outcome, completion and separate context/cleanup errors. No automatic replay, custom audio, loop or invented permission is supported. Native completion does not prove feedback was physically felt. Missing optional values mean unavailable, not zero."
         case .catalog:
             "Discover implemented native Apple APIs, exact input/output schemas, Swift symbols, consumer bindings, examples, OS and permission requirements, and verification status. Discovery never requests system permission. An exposed API may still require OS authorization."
         case .notifications:
@@ -349,14 +349,20 @@ struct AppleNativeTool: NativeTool {
                 // Reuse the original trusted input policy for the whole envelope.
                 try HanlinAppleImageInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
             }
+            if kind == .vision {
+                // This original tool also admits Tracking; preserve both native
+                // family ceilings before selecting their stricter request decoder.
+                try HanlinAppleVisionInputBudget.standard.validateToolEnvelopeWireByteCount(argumentsJSON.utf8.count)
+            }
             if kind == .pdf {
                 // Admit the known PDF envelope with the original trusted policy
                 // before the Tool allocates Data or parses caller JSON.
                 try HanlinApplePDFInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
             }
-            if kind == .media {
+            if kind == .media || kind == .mediaIntelligence || kind == .shazam {
                 // The fixed tool family is known before attachment keys are parsed.
-                // The native request later applies the stricter external-only limit.
+                // Media/video requests later apply the stricter external-only limit.
+                // Shazam can retain an inline custom catalog with external audio.
                 try HanlinAppleMediaInputBudget.standard.validateWireByteCount(
                     argumentsJSON.utf8.count, externalInputs: false)
             }
@@ -633,6 +639,8 @@ struct AppleNativeTool: NativeTool {
             let blocks: [NativeUIBlock]
             if kind == .system, systemOperationID == "system.network_information" {
                 blocks = try Self.networkInformationResultBlocks(json: response)
+            } else if kind == .system, let systemOperationID, Self.hapticsOperationIDs.contains(systemOperationID) {
+                blocks = try Self.hapticsResultBlocks(operationID: systemOperationID, json: response)
             } else {
                 blocks = try await resultBlocks(json: response, context: context, visionTracking: isVisionTracking,
                     visionRequest: visionRequest, visionSourceFile: visionSourceFile,
@@ -644,6 +652,7 @@ struct AppleNativeTool: NativeTool {
                 (try? JSONDecoder().decode(HanlinSoundAnalysisResult.self, from: Data(response.utf8)))?.completionStatus == "partial") ||
                 (kind == .media &&
                 (try? JSONDecoder().decode(HanlinMediaResult.self, from: Data(response.utf8)))?.completionStatus != "completed") ||
+                (kind == .system && systemOperationID == "system.play_haptic_pattern" && Self.hapticsResultIsIncomplete(response)) ||
                 (kind == .motion && Self.motionResultIsIncomplete(response)) ||
                 (kind == .health && Self.healthResultIsIncomplete(response)) ||
                 (kind == .cloud && Self.cloudResultIsIncomplete(response)) ||
