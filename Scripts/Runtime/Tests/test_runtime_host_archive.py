@@ -1,11 +1,19 @@
 from __future__ import annotations
 import hashlib
 import importlib.util
+import io
 import json
+import os
 from pathlib import Path
+import shutil
+import stat
+import subprocess
+import sys
 import tempfile
+import textwrap
 import unittest
 import zipfile
+from contextlib import redirect_stdout
 from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location("host_archive", Path(__file__).parents[1] / "runtime_host_archive.py")
@@ -195,6 +203,224 @@ class RuntimeHostArchiveTests(unittest.TestCase):
                 new.writestr(entry,b"export declare const original: any;" if entry.filename=="MiniAppSDK/expo/types.d.ts" else old.read(entry))
         with patch.object(archive_module, "miniapp_sdk_inputs", return_value={"sha256":"current"}):
             self.assertTrue(any("SDK source digest mismatch" in e for e in archive_module.validate_archive(tampered,self.source)))
+
+
+class RequiredPreparedHostSyncTests(unittest.TestCase):
+    """Constructed ZIP/proof controls, using the real validator and current Node.
+
+    The metadata below is a test fixture, never evidence of Host/native execution.
+    Only the external Host builder is intercepted; the fingerprint and ZIP/source
+    verification execute normally. No provider, npm, native suite or audit runs.
+    """
+
+    setUp = RuntimeHostArchiveTests.setUp
+    write_archive = RuntimeHostArchiveTests.write_archive
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fingerprint = subprocess.check_output([
+            "node", "-p", "JSON.stringify({versions:process.versions,platform:process.platform,arch:process.arch})"
+        ], text=True)
+
+    def proof(self, fingerprint=None, **archive_options):
+        output = self.root / "build/runtime-host"
+        output.mkdir(parents=True, exist_ok=True)
+        self.prepared = output / "RuntimeHostResources.zip"
+        self.metadata = output / "host-metadata.json"
+        self.write_archive(self.prepared, **archive_options)
+        with patch.object(archive_module, "REPOSITORY", self.root):
+            data = {"sourceInputsHash": archive_module.input_hash(self.source, fingerprint or self.fingerprint),
+                    "archiveSha256": hashlib.sha256(self.prepared.read_bytes()).hexdigest(),
+                    "tests": "passed", "jitlessArchiveSmoke": "passed"}
+        self.metadata.write_text(json.dumps(data))
+        return data
+
+    def sync(self, mode="1", fingerprint=None):
+        arguments = [str(SPEC.origin), "sync", str(self.archive), "--source-root", str(self.source)]
+        if fingerprint is not None:
+            arguments += ["--node-fingerprint", fingerprint]
+        actual_run = subprocess.run
+        def external(command, **kwargs):
+            self.assertEqual(command[0], "node", "The required path must never invoke the Host builder/audits")
+            return actual_run(command, **kwargs)
+        with patch.dict(os.environ, {"HANLIN_REQUIRE_PREPARED_HOST_REUSE": mode}), \
+                patch.object(archive_module, "REPOSITORY", self.root), \
+                patch.object(sys, "argv", arguments), \
+                patch.object(archive_module.subprocess, "run", side_effect=external), \
+                redirect_stdout(io.StringIO()):
+            return archive_module.main()
+
+    def assert_refused_without_copy(self, *, mode="1", fingerprint=None):
+        self.write_archive(self.archive)
+        before_target = self.archive.read_bytes()
+        before_proof = {path.name: path.read_bytes() for path in (self.root / "build/runtime-host").glob("*")}
+        with patch.object(archive_module.shutil, "copyfile", wraps=shutil.copyfile) as copy:
+            with self.assertRaisesRegex(RuntimeError, "required|Required"):
+                self.sync(mode=mode, fingerprint=fingerprint)
+            copy.assert_not_called()
+        self.assertEqual(self.archive.read_bytes(), before_target)
+        self.assertEqual({path.name: path.read_bytes() for path in (self.root / "build/runtime-host").glob("*")}, before_proof)
+
+    def test_nested_sync_restores_exact_prepared_bytes_after_bundle_overwrite(self):
+        self.proof()
+        self.write_archive(self.archive, old_dependencies=True)
+        retained = self.prepared.read_bytes(), self.metadata.read_bytes()
+        self.assertEqual(self.sync(), 0)
+        self.assertEqual(self.archive.read_bytes(), retained[0])
+        self.assertEqual((self.prepared.read_bytes(), self.metadata.read_bytes()), retained)
+        self.assertEqual(archive_module.validate_archive(self.archive, self.source, check_sources=True), [])
+
+    def test_required_sync_preserves_the_prepared_archive_mode(self):
+        self.proof()
+        self.write_archive(self.archive, old_dependencies=True)
+        self.prepared.chmod(0o644)
+        self.archive.chmod(0o644)
+        retained = self.prepared.read_bytes(), self.metadata.read_bytes()
+        self.assertEqual(self.sync(), 0)
+        self.assertEqual(stat.S_IMODE(self.archive.stat().st_mode), 0o644)
+        self.assertEqual(stat.S_IMODE(self.prepared.stat().st_mode), 0o644)
+        self.assertEqual(self.archive.read_bytes(), retained[0])
+        self.assertEqual((self.prepared.read_bytes(), self.metadata.read_bytes()), retained)
+
+    def test_missing_metadata_refuses_before_copy_or_builder(self):
+        self.proof()
+        self.metadata.unlink()
+        self.assert_refused_without_copy()
+
+    def test_missing_archive_refuses_before_copy_or_builder(self):
+        self.proof()
+        self.prepared.unlink()
+        self.assert_refused_without_copy()
+
+    def test_stale_source_refuses_before_copy_or_builder(self):
+        self.proof()
+        (self.source / "host.mjs").write_text("export default 'changed';")
+        self.assert_refused_without_copy()
+
+    def test_corrupt_retained_bytes_refuse_before_copy_or_builder(self):
+        self.proof()
+        self.prepared.write_bytes(b"corrupt retained archive")
+        self.assert_refused_without_copy()
+
+    def test_matching_hash_without_required_package_fails_full_verifier(self):
+        self.proof(missing_package=True)
+        self.assert_refused_without_copy()
+
+    def test_incomplete_jitless_proof_refuses_before_copy_or_builder(self):
+        data = self.proof()
+        data["jitlessArchiveSmoke"] = "failed"
+        self.metadata.write_text(json.dumps(data))
+        self.assert_refused_without_copy()
+
+    def test_current_node_is_required_even_if_a_different_fingerprint_is_supplied(self):
+        different = json.loads(self.fingerprint)
+        different["versions"]["node"] += ".different-control"
+        different = json.dumps(different)
+        self.proof(fingerprint=different)
+        self.assert_refused_without_copy(fingerprint=different)
+
+    def test_changed_helper_invalidates_its_own_prior_proof(self):
+        helper = self.root / "helper-inputs" / "runtime_host_archive.py"
+        helper.parent.mkdir()
+        for name in ("runtime_host_archive.py", "prepare-runtime-host.sh",
+                     "generate-yarn-unicode-patch.mjs", "generate-yarn-multiline-patch.mjs"):
+            shutil.copyfile(Path(SPEC.origin).with_name(name), helper.with_name(name))
+        shutil.copytree(Path(SPEC.origin).with_name("HostGrammarTools"), helper.with_name("HostGrammarTools"))
+        with patch.object(archive_module, "__file__", str(helper)):
+            self.proof()
+            helper.write_bytes(helper.read_bytes() + b"\n# Changed helper source control\n")
+            self.assert_refused_without_copy()
+
+    def test_invalid_required_mode_refuses_before_copy_or_builder(self):
+        self.proof()
+        self.assert_refused_without_copy(mode="unexpected")
+
+    def test_atomic_replace_failure_preserves_target_and_retained_proof(self):
+        self.proof()
+        self.write_archive(self.archive, old_dependencies=True)
+        before = self.archive.read_bytes(), self.prepared.read_bytes(), self.metadata.read_bytes()
+        before_names = set(self.root.iterdir())
+        with patch.object(archive_module.os, "replace", side_effect=OSError("atomic replacement control")):
+            with self.assertRaisesRegex(OSError, "atomic replacement control"):
+                self.sync()
+        self.assertEqual((self.archive.read_bytes(), self.prepared.read_bytes(), self.metadata.read_bytes()), before)
+        self.assertEqual(set(self.root.iterdir()), before_names)
+
+    def test_changed_copy_cannot_replace_target(self):
+        self.proof()
+        self.write_archive(self.archive, old_dependencies=True)
+        before = self.archive.read_bytes(), self.prepared.read_bytes(), self.metadata.read_bytes()
+        actual_copy = shutil.copyfile
+        def corrupt_copy(source, target):
+            actual_copy(source, target)
+            Path(target).write_bytes(b"corrupted during copy control")
+        with patch.object(archive_module.shutil, "copyfile", side_effect=corrupt_copy):
+            with self.assertRaisesRegex(RuntimeError, "copy|copied"):
+                self.sync()
+        self.assertEqual((self.archive.read_bytes(), self.prepared.read_bytes(), self.metadata.read_bytes()), before)
+
+    def test_default_sync_remains_available_without_any_prepared_proof(self):
+        self.write_archive(self.archive)
+        before = self.archive.read_bytes()
+        self.assertEqual(self.sync(mode=""), 0)
+        self.assertEqual(self.archive.read_bytes(), before)
+
+
+def workflow_step(name):
+    workflow = (Path(SPEC.origin).parents[2] / ".github/workflows/validate-app-split.yml").read_text()
+    step = workflow.split("      - name: " + name + "\n", 1)[1].split("\n      - name:", 1)[0]
+    run = step.split("        run: ", 1)[1]
+    script = textwrap.dedent(run.split("\n", 1)[1]) if run.startswith("|\n") else run.strip() + "\n"
+    return step, script
+
+
+class PreparedHostSyncWorkflowTests(unittest.TestCase):
+    """Execute the changed Bash preparation fragment with declared npm/Core ports."""
+
+    def execute(self, reused, *, npm_exit=0, core_exit=0):
+        _, script = workflow_step("Prepare existing native dependencies and Runtime host")
+        start = script.index("node Scripts/ExpoNativeAPI/build-probes.mjs\n") + len("node Scripts/ExpoNativeAPI/build-probes.mjs\n")
+        end = script.index("if [[ '${{ steps.host-proof.outputs.reused }}' == 'true' ]]; then", start)
+        fragment = script[start:end]
+        fragment = fragment.replace("${{ steps.host-proof.outputs.reused == 'true' && '1' || '' }}", "1" if reused == "true" else "")
+        fragment = fragment.replace("${{ steps.host-proof.outputs.reused }}", reused)
+        with tempfile.TemporaryDirectory() as temporary:
+            program = '''set -euo pipefail
+npm() { printf 'GRAMMAR'; printf ' <%s>' "$@"; printf '\\n'; return "$NPM_EXIT"; }
+bash() { printf 'CORE <%s> MODE <%s>\\n' "$*" "${HANLIN_REQUIRE_PREPARED_HOST_REUSE-}"; return "$CORE_EXIT"; }
+{
+''' + fragment + "printf 'DOWNSTREAM\\n'\n} 2>&1 | tee \"$SPLIT_EVIDENCE/native-dependencies.log\"\n"
+            return subprocess.run(["bash", "--noprofile", "--norc", "-c", program], capture_output=True, text=True,
+                                  cwd=temporary, env=dict(os.environ, NPM_EXIT=str(npm_exit), CORE_EXIT=str(core_exit),
+                                                         SPLIT_EVIDENCE=temporary, HANLIN_REQUIRE_PREPARED_HOST_REUSE=""))
+
+    def test_authenticated_reuse_installs_original_grammar_before_required_nested_sync(self):
+        result = self.execute("true")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("GRAMMAR <ci> <--prefix>", result.stdout)
+        self.assertIn("/Scripts/Runtime/HostGrammarTools> <--ignore-scripts> <--workspaces=false> <--no-audit> <--no-fund>", result.stdout)
+        self.assertIn("CORE <Scripts/Runtime/prepare-runtime-core.sh> MODE <1>", result.stdout)
+        self.assertLess(result.stdout.index("GRAMMAR"), result.stdout.index("CORE"))
+
+    def test_fresh_or_unrequested_host_retains_default_core_mode(self):
+        for reused in ("false", "", "unexpected"):
+            with self.subTest(reused=reused):
+                result = self.execute(reused)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertNotIn("GRAMMAR", result.stdout)
+                self.assertIn("CORE <Scripts/Runtime/prepare-runtime-core.sh> MODE <>", result.stdout)
+                self.assertIn("DOWNSTREAM", result.stdout)
+
+    def test_grammar_failure_is_terminal_before_core(self):
+        result = self.execute("true", npm_exit=61)
+        self.assertEqual(result.returncode, 61, result.stdout + result.stderr)
+        self.assertNotIn("CORE", result.stdout)
+        self.assertNotIn("DOWNSTREAM", result.stdout)
+
+    def test_required_nested_sync_failure_propagates_through_original_pipeline(self):
+        result = self.execute("true", core_exit=62)
+        self.assertEqual(result.returncode, 62, result.stdout + result.stderr)
+        self.assertNotIn("DOWNSTREAM", result.stdout)
 
 
 if __name__ == "__main__":
