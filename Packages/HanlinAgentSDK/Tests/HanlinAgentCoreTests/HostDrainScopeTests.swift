@@ -13,6 +13,9 @@ private actor DrainScopeHost: HanlinHostCancellationDrainSource {
     private var invocations: [String: HanlinHostInvocation] = [:]
     private var held: [String: CheckedContinuation<Void, Never>] = [:]
     private var entryWaiters: [String: [CheckedContinuation<Void, Never>]] = [:]
+    private var heldDrains: [String: [CheckedContinuation<Void, Never>]] = [:]
+    private var drainEntryWaiters: [String: [CheckedContinuation<Void, Never>]] = [:]
+    private var cancellationWaiters: [String: [CheckedContinuation<Void, Never>]] = [:]
     private(set) var cancelled: [HanlinToolInvocationID] = []
     private(set) var drained: [HanlinToolInvocationID] = []
     private(set) var watchdogFired = false
@@ -43,19 +46,39 @@ private actor DrainScopeHost: HanlinHostCancellationDrainSource {
     func release(_ provider: String) { held.removeValue(forKey: provider)?.resume() }
     func releaseForWatchdog() {
         watchdogFired = true
-        let continuations = Array(held.values)
+        let continuations = Array(held.values) + heldDrains.values.flatMap { $0 }
         held.removeAll()
+        heldDrains.removeAll()
         for continuation in continuations { continuation.resume() }
     }
     func cancel(_ id: HanlinToolInvocationID) {
         cancelled.append(id)
         if let original = invocations.values.first(where: { $0.request.id == id }) {
             release(original.providerCallID)
+            for waiter in cancellationWaiters.removeValue(forKey: original.providerCallID) ?? [] { waiter.resume() }
         }
     }
-    func drainCancelledInvocation(_ id: HanlinToolInvocationID) -> HanlinHostExecutionResult? {
+    func waitUntilCancelled(_ provider: String) async {
+        if let invocation = invocations[provider], cancelled.contains(invocation.request.id) { return }
+        await withCheckedContinuation { cancellationWaiters[provider, default: []].append($0) }
+    }
+    func waitUntilDrainHeld(_ provider: String) async {
+        if heldDrains[provider]?.isEmpty == false { return }
+        await withCheckedContinuation { drainEntryWaiters[provider, default: []].append($0) }
+    }
+    func releaseDrain(_ provider: String) {
+        for continuation in heldDrains.removeValue(forKey: provider) ?? [] { continuation.resume() }
+    }
+    func drainCancelledInvocation(_ id: HanlinToolInvocationID) async -> HanlinHostExecutionResult? {
         drained.append(id)
-        return invocations.values.first(where: { $0.request.id == id }).map(receipt)
+        guard let invocation = invocations.values.first(where: { $0.request.id == id }) else { return nil }
+        if invocation.providerCallID.hasSuffix("/drain-held") {
+            await withCheckedContinuation { continuation in
+                heldDrains[invocation.providerCallID, default: []].append(continuation)
+                for waiter in drainEntryWaiters.removeValue(forKey: invocation.providerCallID) ?? [] { waiter.resume() }
+            }
+        }
+        return receipt(invocation)
     }
     func open(_ destination: HanlinHostDestination) throws -> HanlinHostNavigationResult {
         throw HanlinHostError.denied
@@ -196,5 +219,110 @@ private actor DrainScopeHost: HanlinHostCancellationDrainSource {
         let receipts = await dispatcher.drainOriginalWorkers(runID: run, session: original)
         #expect(receipts.count == 1 && receipts.first?.resultID == event.resultID)
         #expect(await host.drained == [event.call.invocationID])
+    }
+}
+
+
+extension HostDrainScopeTests {
+    @Test(arguments: [false, true])
+    func completedDrainDoesNotHideLaterAdmission(stop: Bool) async throws {
+        let (original, _) = try identities(changeContext: false)
+        let host = DrainScopeHost(context: original.context)
+        let dispatcher = HanlinHostDispatcher(host: host)
+        let run = UUID()
+        let first = try await execute(original, run: run, provider: "first", host: host, dispatcher: dispatcher)
+        let initial = await dispatcher.drainOriginalWorkers(runID: run, session: original)
+        #expect(initial.map(\.resultID) == [first.resultID])
+        let second = try await execute(original, run: run, provider: "later", host: host, dispatcher: dispatcher)
+        let receipts: [HanlinHostResultEvent]
+        if stop {
+            receipts = await dispatcher.cancelAndDrain(runID: run, session: original)
+        } else {
+            receipts = await dispatcher.drainOriginalWorkers(runID: run, session: original)
+        }
+        #expect(Set(receipts.map(\.resultID)) == [first.resultID, second.resultID])
+        #expect(Set(await host.drained) == [first.call.invocationID, second.call.invocationID])
+        let repeated = await dispatcher.drainOriginalWorkers(runID: run, session: original)
+        #expect(Set(repeated.map(\.resultID)) == [first.resultID, second.resultID])
+        #expect(await host.drained.count == 2)
+    }
+}
+
+extension HostDrainScopeTests {
+    @Test(.timeLimit(.minutes(1)), arguments: [false, true])
+    func admissionDuringNativeDrainIsJoinedExactlyOnce(stop: Bool) async throws {
+        let (original, _) = try identities(changeContext: false)
+        let host = DrainScopeHost(context: original.context)
+        let dispatcher = HanlinHostDispatcher(host: host)
+        let run = UUID()
+        let first = try await execute(original, run: run, provider: "first/drain-held", host: host, dispatcher: dispatcher)
+        let initialDrain = Task { await dispatcher.drainOriginalWorkers(runID: run, session: original) }
+        let watchdog = Task {
+            do { try await Task.sleep(for: .seconds(10)) } catch { return }
+            await host.releaseForWatchdog()
+        }
+        defer {
+            watchdog.cancel()
+            Task { await host.releaseDrain("first/drain-held") }
+        }
+        await host.waitUntilDrainHeld("first/drain-held")
+        let second = try await execute(original, run: run, provider: "later", host: host, dispatcher: dispatcher)
+        await host.releaseDrain("first/drain-held")
+        let initial = await initialDrain.value
+        #expect(Set(initial.map(\.resultID)) == [first.resultID, second.resultID])
+        #expect(Set(await host.drained) == [first.call.invocationID, second.call.invocationID])
+        #expect(await host.drained.count == 2)
+        let repeated: [HanlinHostResultEvent]
+        if stop {
+            repeated = await dispatcher.cancelAndDrain(runID: run, session: original)
+        } else {
+            repeated = await dispatcher.drainOriginalWorkers(runID: run, session: original)
+        }
+        #expect(Set(repeated.map(\.resultID)) == [first.resultID, second.resultID])
+        #expect(await host.drained.count == 2)
+        watchdog.cancel()
+        await watchdog.value
+        #expect(!(await host.watchdogFired))
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func stopAfterLaterAdmissionSharesThePendingNativeJoin() async throws {
+        let (original, _) = try identities(changeContext: false)
+        let host = DrainScopeHost(context: original.context)
+        let dispatcher = HanlinHostDispatcher(host: host)
+        let run = UUID()
+        let first = try await execute(original, run: run, provider: "first/drain-held", host: host, dispatcher: dispatcher)
+        let initialDrain = Task { await dispatcher.drainOriginalWorkers(runID: run, session: original) }
+        let watchdog = Task {
+            do { try await Task.sleep(for: .seconds(10)) } catch { return }
+            await host.releaseForWatchdog()
+        }
+        defer {
+            watchdog.cancel()
+            Task { await host.releaseDrain("first/drain-held") }
+        }
+        await host.waitUntilDrainHeld("first/drain-held")
+        let later = Task {
+            try await execute(original, run: run, provider: "later/held", host: host, dispatcher: dispatcher)
+        }
+        await host.waitUntilHeld("later/held")
+        let stop = Task { await dispatcher.cancelAndDrain(runID: run, session: original) }
+        await host.waitUntilCancelled("later/held")
+        do {
+            _ = try await later.value
+            Issue.record("The stopped later invocation delivered a live result")
+        } catch { #expect(error as? HanlinHostError == .cancelled) }
+        await host.releaseDrain("first/drain-held")
+        let stopped = await stop.value
+        let initial = await initialDrain.value
+        watchdog.cancel()
+        await watchdog.value
+        #expect(!(await host.watchdogFired))
+        #expect(stopped.count == 2 && initial.count == 2)
+        #expect(stopped.contains { $0.resultID == first.resultID })
+        #expect(Set(stopped.map(\.resultID)) == Set(initial.map(\.resultID)))
+        #expect(Set(await host.drained) == Set(stopped.map(\.call.invocationID)))
+        #expect(await host.drained.count == 2)
+        #expect(await host.cancelled.count == 1)
     }
 }
