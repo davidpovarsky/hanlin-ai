@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-04T07:06:43.924007+00:00",
+  "baseRevision": "789b3519eccf133b76d46963463ce7ceb063684f",
+  "sourcePath": "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift",
+  "sourceSHA256": "4488c7417ae9ae741c6f9e08239d876f6b08ac9bb304cb7f19d63fa884f9eb19",
+  "sourceBytes": 169827,
+  "newSelectors": [
+    "HanlinMiniAppsUITests/testStudioFormQuizValidatesAnswersAndRestoresSavedWork",
+    "HanlinMiniAppsUITests/testStudioReadingDemoRestoresPositionMarksBookmarkAndTextSize",
+    "HanlinMiniAppsUITests/testStudioDashboardUsesEnteredChartValuesAndRestoresSavedWork",
+    "HanlinMiniAppsUITests/testStudioLightsGameSolvesUndoesAndRestoresTheActualBoard",
+    "HanlinMiniAppsUITests/testStudioNativeImageEditorTransformsUndoesAndRestoresSavedState"
+  ],
+  "priorVisualFixturePreservation": {
+    "outsideAffectedMethodByteIdentical": true,
+    "fiveExistingHelpersMovedWithoutBehaviorChange": true,
+    "existingVisualMethodOnlyLocalToPrivateHelperRenaming": true,
+    "existingAssertionsPreserved": true
+  },
+  "originalExampleSourceInputs": [
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/script.json",
+      "bytes": 721,
+      "sha256": "78201a5ca9024aeeffadc7e1aff5e78a2d18e675d38af6173a1f79d711167275"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/README.md",
+      "bytes": 5377,
+      "sha256": "b6e42a59ffe62f88004263cfadd3e4b2ff7e261f78d72cc5c3a7dc6204ceeec1"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/model.ts",
+      "bytes": 4378,
+      "sha256": "0cbd1af8f40ee15471f5d5565276a3c827f491bf4f665f4682c17caa8836a101"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/App.tsx",
+      "bytes": 11839,
+      "sha256": "8e78d62bd36730c040682fb65f7a4ce4e2af230e7f6159a00b49e452a5792133"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/script.json",
+      "bytes": 748,
+      "sha256": "cb2e06e4824d1af96ea1016bbcfa8f0c7bd8cd6547b8c06a39014eac954dca4d"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/README.md",
+      "bytes": 5535,
+      "sha256": "c593df3d9c5f5dbde451823c6873fe1882b8352572c5bf6ae70adfbf81092e2c"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/model.ts",
+      "bytes": 4574,
+      "sha256": "b096f6c11025c4efb4cd6549b013a719dc03a64f0381dd903c4d43b594980e13"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/App.tsx",
+      "bytes": 12673,
+      "sha256": "1b9c9645e7c650f46d0464dda7b0ffc770a55e9076d3afd4f2d93090805c8e64"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/script.json",
+      "bytes": 785,
+      "sha256": "30ae6f29bfaae3894a8bd03d6e77f1519c540b6f7e743f96acb28d23dff33eb3"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/README.md",
+      "bytes": 5190,
+      "sha256": "e31c90fe8fb5b5c29d7c5344e9e2bdae2c7398388d7c27f36eef59c4a4798da1"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/model.ts",
+      "bytes": 2855,
+      "sha256": "f66ae11623aa9f48912cacf0ed611c842eb0261502480d0e72693af86c7e09c9"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/App.tsx",
+      "bytes": 12773,
+      "sha256": "8421c6ff296ac158d73c04c9152bbe658b7439cea0fb94b020f77bf8719142ae"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/script.json",
+      "bytes": 742,
+      "sha256": "ff064ce9f1625b992d23fa93fb92bac845d122aa404d98da9432093a9027afab"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/README.md",
+      "bytes": 5257,
+      "sha256": "a7cc669ec67458ad42691d3d5409dbbe12e37897ffe1081113ade8288d2fb0a2"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/model.ts",
+      "bytes": 3225,
+      "sha256": "b3c37a5507cf167895c806d9b5ff45697db7c596cf3d654387fee6b2f30b0460"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/App.tsx",
+      "bytes": 12743,
+      "sha256": "8d044a915b8690de25fc83ace0bd26fa7f0cf04a40c39ddc2691e98b12cea498"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/script.json",
+      "bytes": 799,
+      "sha256": "3a3f7653954774d3196d5267a066c5aafa4bd54fd1e9a43ba272e64ac1d5dfaa"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/README.md",
+      "bytes": 5742,
+      "sha256": "520c2f36b86c2da8839a0d5d8cc7013c643752f13f882b10d54daea4ec73b826"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/model.ts",
+      "bytes": 4998,
+      "sha256": "d0920de37b580f27bd82c07e95b5a4b5e151f265704f84663478bd866294d844"
+    },
+    {
+      "revision": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/index.ts",
+      "bytes": 14377,
+      "sha256": "bb117c46ad1dc0f7aaa0e2f040a74261b589c3acc9820fb90a0f7d03dbee454f"
+    }
+  ],
+  "route": [
+    "Original Studio library and original installed SDK gallery",
+    "Independent nonce directory copied by shipping UI",
+    "Native text editor changes only name, hanlinAppID and all localizedNames",
+    "Original source compiler, validator, inspection, explicit Install and real catalogue reopen",
+    "Actual demo actions, explicit acknowledged Save and process relaunch with exact state checks"
+  ],
+  "dataSafety": [
+    "Per-test UUID package ID prevents replacing an existing original example installation",
+    "All nonidentity manifest fields and capabilities compared before save",
+    "No direct fixture file injection, store replacement, package deletion or global reset",
+    "Reset is cancelled in every case; existing work outside the nonce package is untouched"
+  ],
+  "evidenceCapturedWhenExecuted": [
+    "Unique example, source copy, display name and hanlinAppID attachment",
+    "Native screenshots and original accessibility trees at meaningful states",
+    "Actual labels, control enablement, calculation and persisted-state assertions"
+  ],
+  "gates": {
+    "diffCheck": "PASS",
+    "scopeAndOriginalBodyPreservation": "PASS",
+    "nativeSwiftParse": "NOT_RUN",
+    "nativeXCTestTypecheck": "NOT_RUN",
+    "originalSDKBuildImportUI": "NOT_RUN",
+    "AppExecution": "NOT_RUN",
+    "physicalDevice": "NOT_RUN"
+  },
+  "limits": [
+    "A future selector run requires the admitted original SDK containing the exact five projects; SDK73ff is not assumed current",
+    "Source selectors are not native acceptance or full Swift/Expo/NativeScript family parity",
+    "PNG bytes/alpha/pixels, filesystem fault and malformed persisted bytes, host/package cross-scope isolation, concurrent windows, upgrade, performance and device remain separate original acceptance gates",
+    "Dashboard checks actual native chart presence and original value readouts, not a pixel-level plot oracle",
+    "Image source retains original actual UIKit guard routine; this added UI case does not reinterpret a status label as eight rejected-input or PNG file evidence"
+  ]
+}
