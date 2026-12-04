@@ -1,0 +1,260 @@
+import Foundation
+import HanlinChatUI
+import HanlinLocalization
+import Observation
+import SwiftUI
+import Testing
+import UIKit
+@testable import AI_Hanlin
+
+/// Exercises the original app-internal control and its actual public UIKit AX actions.
+/// Programmatic AX calls do not qualify touch dragging, keyboard hardware or spoken VoiceOver.
+@MainActor
+@Suite("Original vertical Thinking control", .serialized)
+struct HanlinThinkingLevelPickerTests {
+    enum Language: String, CaseIterable {
+        case english = "en"
+        case hebrew = "he"
+    }
+
+    @MainActor
+    @Observable
+    private final class Control {
+        var selection = 1
+        var writes: [Int] = []
+        var enabled = true
+        var mounted = true
+        var width: CGFloat = 300
+        var largeType = false
+        var capability = HanlinComposerActionBridge.capabilitySnapshot(for: AllModels(
+            name: "thinking-control-fixture", displayName: "Thinking fixture", position: 0,
+            company: "OPENAI", supportsReasoning: true, supportReasoningChange: true))
+    }
+
+    @MainActor
+    private final class Recorder {
+        // Keep the actual native objects alive; an allocator address cannot fake identity.
+        var markers: [UIView] = []
+    }
+
+    @MainActor
+    private struct Marker: UIViewRepresentable {
+        let recorder: Recorder
+        func makeUIView(context: Context) -> UIView {
+            let view = UIView()
+            recorder.markers.append(view)
+            return view
+        }
+        func updateUIView(_ view: UIView, context: Context) {}
+    }
+
+    @MainActor
+    private struct MountedControl: View {
+        let control: Control
+        let recorder: Recorder
+        let language: Language
+
+        var body: some View {
+            VStack {
+                if control.mounted {
+                    HanlinThinkingLevelPicker(selection: Binding(
+                        get: { control.selection },
+                        set: { control.selection = $0; control.writes.append($0) }),
+                        capability: control.capability)
+                        .background(Marker(recorder: recorder))
+                }
+            }
+            .frame(width: control.width)
+            .disabled(!control.enabled)
+            .environment(\.locale, Locale(identifier: language.rawValue))
+            .environment(\.layoutDirection, language == .hebrew ? .rightToLeft : .leftToRight)
+            .dynamicTypeSize(control.largeType ? .accessibility3 : .large)
+            .chatMotionPreferences()
+        }
+    }
+
+    @Test(arguments: Language.allCases)
+    func nativeAdjustmentsKeepOriginalBindingAndRetireUnavailableActions(_ language: Language) async throws {
+        let control = Control(), recorder = Recorder()
+        try await withHost(MountedControl(control: control, recorder: recorder, language: language)) { host, window in
+            try await eventually {
+                guard let element = element(in: host.view) else { return false }
+                return element.accessibilityTraits.contains(.adjustable)
+                    && element.accessibilityValue == label("Brief", language: language)
+                    && recorder.markers.first?.window === window
+            }
+            let marker = try #require(recorder.markers.first)
+            try #require(recorder.markers.count == 1)
+            let native = try #require(element(in: host.view))
+            #expect(native.accessibilityLabel == label("Thinking Depth", language: language))
+            #expect(control.selection == 1 && control.writes.isEmpty)
+
+            native.accessibilityIncrement()
+            try await eventually { control.selection == 2 && element(in: host.view)?.accessibilityValue == label("Medium", language: language) }
+            let second = try #require(element(in: host.view))
+            second.accessibilityIncrement()
+            try await eventually { control.selection == 3 && element(in: host.view)?.accessibilityValue == label("Deep", language: language) }
+            let upper = try #require(element(in: host.view))
+            upper.accessibilityIncrement()
+            #expect(control.selection == 3 && control.writes == [2, 3])
+            upper.accessibilityDecrement()
+            try await eventually { control.selection == 2 }
+            #expect(control.writes == [2, 3, 2])
+
+            // An external/restored value is not silently coerced on rendering.
+            control.selection = 97
+            try await eventually { element(in: host.view)?.accessibilityValue == "97" }
+            #expect(control.writes == [2, 3, 2])
+            let unknown = try #require(element(in: host.view))
+            unknown.accessibilityDecrement()
+            try await eventually { control.selection == 0 && element(in: host.view)?.accessibilityValue == label("Default", language: language) }
+            let lower = try #require(element(in: host.view))
+            lower.accessibilityDecrement()
+            #expect(control.selection == 0 && control.writes == [2, 3, 2, 0])
+
+            control.width = 220
+            control.largeType = true
+            try await eventually {
+                guard let element = element(in: host.view) else { return false }
+                return element.accessibilityFrame.width > 0 && element.accessibilityFrame.width <= 221
+                    && element.accessibilityValue == label("Default", language: language)
+            }
+            #expect(recorder.markers.count == 1 && recorder.markers.first === marker)
+            #expect(marker.window === window && host.view.window === window)
+
+            control.enabled = false
+            try await eventually { element(in: host.view)?.accessibilityTraits.contains(.notEnabled) == true }
+            let disabled = try #require(element(in: host.view))
+            let beforeDisabled = control.writes
+            disabled.accessibilityIncrement()
+            #expect(control.selection == 0 && control.writes == beforeDisabled)
+            control.enabled = true
+            try await eventually { element(in: host.view)?.accessibilityTraits.contains(.notEnabled) == false }
+            let enabled = try #require(element(in: host.view))
+            enabled.accessibilityIncrement()
+            try await eventually { control.selection == 1 }
+
+            let retained = try #require(element(in: host.view))
+            control.mounted = false
+            try await eventually { element(in: host.view) == nil && marker.window == nil }
+            let beforeRetired = control.writes
+            retained.accessibilityIncrement()
+            #expect(control.selection == 1 && control.writes == beforeRetired)
+            control.mounted = true
+            try await eventually { element(in: host.view) != nil && recorder.markers.count == 2 }
+            let replacementMarker = try #require(recorder.markers.last)
+            #expect(replacementMarker !== marker && replacementMarker.window === window)
+            let replacement = try #require(element(in: host.view))
+            replacement.accessibilityIncrement()
+            try await eventually { control.selection == 2 }
+
+            // Consume the original snapshot's capability, not a fixture-only availability table.
+            let unavailable = HanlinComposerActionBridge.capabilitySnapshot(for: AllModels(
+                name: "thinking-control-unavailable", displayName: "Unavailable effort fixture", position: 0,
+                company: "ANTHROPIC", supportsReasoning: true, supportReasoningChange: true))
+            try #require(!unavailable.supportsThinkingLengthMenu)
+            let previouslyAvailable = try #require(element(in: host.view))
+            control.capability = unavailable
+            try await eventually { element(in: host.view) == nil }
+            let beforeUnavailable = control.writes
+            previouslyAvailable.accessibilityDecrement()
+            #expect(control.selection == 2 && control.writes == beforeUnavailable)
+            #expect(window.isKeyWindow && !window.isHidden && host.view.window === window)
+        }
+    }
+
+    @Test
+    func measuredStopsHandleUnequalRowHeightsAndFiniteProjection() {
+        let stops = [HanlinThinkingStop(value: 0, center: 22), .init(value: 1, center: 91),
+                     .init(value: 2, center: 217), .init(value: 3, center: 391)]
+        #expect(HanlinThinkingStop.nearest(to: 101, in: stops) == 1)
+        #expect(HanlinThinkingStop.nearest(to: 250, in: stops) == 2)
+        #expect(HanlinThinkingStop.nearest(to: -500, in: stops) == 0)
+        #expect(HanlinThinkingStop.nearest(to: 900, in: stops) == 3)
+        #expect(HanlinThinkingStop.nearest(to: -.greatestFiniteMagnitude, in: stops) == 0)
+        #expect(HanlinThinkingStop.nearest(to: .greatestFiniteMagnitude, in: stops) == 3)
+        #expect(HanlinThinkingStop.nearest(to: .nan, in: stops) == nil)
+        #expect(HanlinThinkingStop.nearest(to: .infinity, in: stops) == nil)
+        #expect(HanlinThinkingStop.nearest(to: 20, in: []) == nil)
+        #expect(HanlinThinkingStop.nearest(to: 20, in: [.init(value: 0, center: .nan)]) == nil)
+    }
+
+    @Test
+    func thinkingChipOmitsAnUnavailableEffortWithoutDisablingReasoning() throws {
+        func snapshot(_ company: String) -> HanlinComposerActionBridge.ModelCapabilitySnapshot {
+            HanlinComposerActionBridge.capabilitySnapshot(for: AllModels(name: "fixture",
+                displayName: "Fixture", position: 0, company: company,
+                supportsReasoning: true, supportReasoningChange: true))
+        }
+        func chips(_ capability: HanlinComposerActionBridge.ModelCapabilitySnapshot) -> [HanlinComposerActiveChip] {
+            HanlinComposerActionBridge.activeModeChips(capability: capability,
+                ifSearch: false, ifKnowledge: false, ifThink: true, thinkingLength: 3,
+                ifPlanning: false, ifAudio: false, ifToolUse: false,
+                activeMCPServerCount: 0, selectedImageSize: "")
+        }
+        let offered = snapshot("OPENAI"), unavailable = snapshot("ANTHROPIC")
+        try #require(offered.supportsThinkingLengthMenu && !unavailable.supportsThinkingLengthMenu)
+        let offeredChip = chips(offered).first { $0.kind == .thinking }
+        let unavailableChip = chips(unavailable).first { $0.kind == .thinking }
+        let actualOffered = try #require(offeredChip), actualUnavailable = try #require(unavailableChip)
+        #expect(actualOffered.title.contains(HanlinComposerActionBridge.thinkingLengthShortLabel(3)))
+        #expect(actualUnavailable.title == String(localized: "Deep Thinking", bundle: HanlinLocalization.bundle))
+        #expect(actualUnavailable.isRemovable && actualUnavailable.kind == .thinking)
+    }
+
+    private func label(_ key: String.LocalizationValue, language: Language) -> String {
+        String(localized: key, bundle: HanlinLocalization.bundle, locale: Locale(identifier: language.rawValue))
+    }
+
+    private func element(in view: UIView) -> NSObject? {
+        var visited: Set<ObjectIdentifier> = []
+        func find(_ object: NSObject) -> NSObject? {
+            guard visited.insert(ObjectIdentifier(object)).inserted else { return nil }
+            if (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier
+                == "hanlin-general-thinking-length-picker" { return object }
+            if let view = object as? UIView {
+                for child in view.subviews { if let found = find(child) { return found } }
+            }
+            for child in (object.accessibilityElements ?? []) + (object.automationElements ?? []) {
+                if let child = child as? NSObject, let found = find(child) { return found }
+            }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 {
+                for index in 0..<count {
+                    if let child = object.accessibilityElement(at: index) as? NSObject,
+                       let found = find(child) { return found }
+                }
+            }
+            return nil
+        }
+        return find(view)
+    }
+
+    private func eventually(_ predicate: @MainActor () -> Bool) async throws {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(10))
+        while !predicate(), ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(20)) }
+        try #require(predicate(), "Original Thinking control did not expose the required native state.")
+    }
+
+    private func withHost<Content: View>(_ content: Content,
+        operation: @MainActor (UIHostingController<Content>, UIWindow) async throws -> Void) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive })
+        let previous = scene.windows.first { $0.isKeyWindow }
+        let window = UIWindow(windowScene: scene), host = UIHostingController(rootView: content)
+        window.frame = scene.coordinateSpace.bounds
+        window.rootViewController = host
+        host.loadViewIfNeeded()
+        window.makeKeyAndVisible()
+        window.layoutIfNeeded()
+        host.view.layoutIfNeeded()
+        defer {
+            window.endEditing(true)
+            window.isHidden = true
+            window.rootViewController = nil
+            previous?.makeKey()
+        }
+        try #require(window.isKeyWindow && !window.isHidden && host.view.window === window)
+        try await operation(host, window)
+    }
+}
