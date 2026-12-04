@@ -158,12 +158,26 @@ actor ChavrusaShareInbox {
     /// Test input only: real original App Group/store APIs; not an OS share-sheet claim.
     func seedDraftAcceptanceIfRequested(_ nonce: UUID) throws {
         let environment = ProcessInfo.processInfo.environment
-        guard Bundle.main.bundleIdentifier == "com.itorah.chavrusachat",
+        guard ["com.itorah.chavrusachat", "com.itorah.hanlinminiapps"].contains(Bundle.main.bundleIdentifier ?? ""),
               environment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] == "1",
               environment["HANLIN_PHASE2_STORE_ID"] == nonce.uuidString else { return }
         let marker = "SHARE_DRAFT_" + nonce.uuidString
         let store = try ownedStore()
-        if try store.scan().batches.contains(where: { $0.items.contains(where: { $0.text == marker }) }) { return }
+        // Remember the original input batch across relaunch, including after
+        // removal from the visible inbox. A UI fixture must never recreate data
+        // that the real user-facing removal flow has already hidden.
+        let seedKey = "HanlinShareAcceptanceBatch." + nonce.uuidString
+        if let savedID = UserDefaults.standard.string(forKey: seedKey) {
+            guard let id = UUID(uuidString: savedID),
+                  try store.batch(id).items.contains(where: { $0.text == marker }) else {
+                throw HanlinShareInboxError.invalidBatch
+            }
+            return
+        }
+        if let existing = try store.scan().batches.first(where: { $0.items.contains(where: { $0.text == marker }) }) {
+            UserDefaults.standard.set(existing.id.uuidString, forKey: seedKey)
+            return
+        }
         let id = try store.begin()
         let source = FileManager.default.temporaryDirectory.appending(path: "share-source-" + nonce.uuidString + ".txt")
         defer { try? FileManager.default.removeItem(at: source); try? store.abort(id) }
@@ -175,6 +189,7 @@ actor ChavrusaShareInbox {
             .text("https://example.org/hanlin-share?case=" + nonce.uuidString,
                   ordinal: 1, typeIdentifier: UTType.url.identifier, isURL: true), file
         ])
+        UserDefaults.standard.set(id.uuidString, forKey: seedKey)
     }
 #endif
 
