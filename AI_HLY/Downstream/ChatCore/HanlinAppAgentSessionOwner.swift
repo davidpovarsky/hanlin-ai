@@ -45,7 +45,9 @@ final class HanlinAppAgentSessionOwner {
     @ObservationIgnored private var historyGeneration: UUID?
     @ObservationIgnored private var dataAccessBinding: DataAccessBinding?
     @ObservationIgnored private var homeBinding: HomeOwnerBinding?
+    @ObservationIgnored private var homePreparation: HomePreparationWork?
     @ObservationIgnored private var homeOperation: HomeOperation?
+    @TaskLocal private static var homePreparationExecutions: [HomePreparationExecution] = []
     @ObservationIgnored private var inlineOrigins: [String: HanlinHostInteractionOrigin] = [:]
     @ObservationIgnored private var inlineToolTail: Task<Void, Never>?
     @ObservationIgnored private var inlineToolTasks: [UUID: Task<String, Error>] = [:]
@@ -64,7 +66,7 @@ final class HanlinAppAgentSessionOwner {
         let parentRunID: UUID
         let access: DataAccess
         let uiRunID: UUID
-        let rowID: UUID
+        let rowID: UUID?
         let sceneID: UUID
         let conversationID: UUID
         let temporary: Bool
@@ -283,7 +285,7 @@ final class HanlinAppAgentSessionOwner {
     }
 
     /// Chat keeps its required real row. Home shares admission without minting one.
-    fileprivate struct RequestScope {
+    struct RequestScope {
         let conversation: ChatRecords
         let conversationID: UUID
         let sceneID: UUID
@@ -299,7 +301,7 @@ final class HanlinAppAgentSessionOwner {
             temporary = request.temporary; interaction = request.interaction; homeBindingID = nil
         }
 
-        init(conversation: ChatRecords, conversationID: UUID, sceneID: UUID, temporary: Bool,
+        fileprivate init(conversation: ChatRecords, conversationID: UUID, sceneID: UUID, temporary: Bool,
              homeBindingID: UUID, uiRunID: UUID) {
             self.conversation = conversation; self.conversationID = conversationID; self.sceneID = sceneID
             self.temporary = temporary; self.homeBindingID = homeBindingID; self.uiRunID = uiRunID
@@ -339,7 +341,7 @@ final class HanlinAppAgentSessionOwner {
                 conversation: request.conversation, conversationID: request.conversationID, temporary: request.temporary)
         }
         let hasLiveWork = (starting && startingGeneration == revocationGeneration)
-            || activeUIRunID != nil || session?.isRunning == true || !inlineToolTasks.isEmpty
+            || homePreparation != nil || activeUIRunID != nil || session?.isRunning == true || !inlineToolTasks.isEmpty
         if hasLiveWork {
             // A manager can retire only its captured original request. Another owner/request
             // remains protected by the original admission and canonical-writer checks.
@@ -383,6 +385,7 @@ final class HanlinAppAgentSessionOwner {
 
     func drainRequestAdmission(_ admission: RequestAdmission) async throws {
         try requireRequestAdmission(admission)
+        try requireExternalPreparationDrain()
         try await pendingInvalidation?.value
         try requireRequestAdmission(admission)
     }
@@ -408,7 +411,7 @@ final class HanlinAppAgentSessionOwner {
 
     private func prepareDataAccess(request: RequestScope, modelContext: ModelContext) throws -> DataAccess {
         try Task.checkCancellation()
-        guard !starting, activeUIRunID == nil else { throw HanlinHostError.duplicateInvocation }
+        guard homePreparation == nil, !starting, activeUIRunID == nil else { throw HanlinHostError.duplicateInvocation }
         if request.homeBindingID == nil { homeBinding = nil }
         let namespace = try Self.namespace(conversationID: request.conversationID, temporary: request.temporary, modelContext: modelContext)
         if let session {
@@ -432,7 +435,7 @@ final class HanlinAppAgentSessionOwner {
         try requireDataAccess(access, request: RequestScope(request), modelContext: modelContext)
     }
 
-    private func requireDataAccess(_ access: DataAccess, request: RequestScope, modelContext: ModelContext) throws {
+    func requireDataAccess(_ access: DataAccess, request: RequestScope, modelContext: ModelContext) throws {
         try Task.checkCancellation()
         guard let binding = dataAccessBinding, binding.access == access,
               binding.context === modelContext, binding.request.conversation === request.conversation,
@@ -675,6 +678,56 @@ final class HanlinAppAgentSessionOwner {
         }
     }
 
+    /// A view of this owner's admitted preparation. It expires before installation
+    /// and cannot authorize a later Host call or manufacture a chat response row.
+    @MainActor
+    struct HomePreparation {
+        let request: RequestScope
+        let access: DataAccess
+        let profile: HanlinAgentProfile
+        private let validate: @MainActor () throws -> Void
+
+        fileprivate init(request: RequestScope, access: DataAccess, profile: HanlinAgentProfile,
+                         validate: @escaping @MainActor () throws -> Void) {
+            self.request = request; self.access = access; self.profile = profile; self.validate = validate
+        }
+
+        func requireCurrent() throws { try validate() }
+    }
+
+    /// Captured only inside the original Host's actual callback. Every later use
+    /// revalidates this exact call and epoch instead of adopting the next operation.
+    @MainActor
+    struct HomeOperationScope {
+        let request: RequestScope
+        let access: DataAccess
+        let profile: HanlinAgentProfile
+        let call: HanlinHostCallIdentity
+        fileprivate let binding: HomeBinding
+        fileprivate let operationID: UUID
+        fileprivate let modelContext: ModelContext
+
+        fileprivate init(request: RequestScope, access: DataAccess, profile: HanlinAgentProfile,
+                         call: HanlinHostCallIdentity, binding: HomeBinding, operationID: UUID,
+                         modelContext: ModelContext) {
+            self.request = request; self.access = access; self.profile = profile; self.call = call
+            self.binding = binding; self.operationID = operationID; self.modelContext = modelContext
+        }
+    }
+
+    private struct HomePreparationWork {
+        let id: UUID
+        let lease: HanlinConversationRunLease
+        let task: Task<HanlinAISDKToolAdapter, Error>
+    }
+
+    @MainActor
+    private final class HomePreparationExecution {
+        let owner: ObjectIdentifier
+        var isExecuting = false
+        init(owner: ObjectIdentifier) { self.owner = owner }
+    }
+
     private struct HomeOwnerBinding {
         let binding: HomeBinding
         let conversation: ChatRecords
@@ -691,19 +744,27 @@ final class HanlinAppAgentSessionOwner {
         let invocationID: UUID
         let uiRunID: UUID
         let task: Task<HanlinAgentHostOperationResult, Error>
+        var lease: HanlinConversationRunLease?
     }
 
     func prepareAgentHome(conversation: ChatRecords, conversationID: UUID, sceneID: UUID,
                           temporary: Bool, modelContext: ModelContext, profile: HanlinAgentProfile,
                           toolAdapter: HanlinAISDKToolAdapter,
                           requireCurrentProfile: @escaping @MainActor () throws -> Void) async throws -> HomeBinding {
+        try await prepareAgentHome(conversation: conversation, conversationID: conversationID, sceneID: sceneID,
+            temporary: temporary, modelContext: modelContext, profile: profile,
+            prepareToolAdapter: { _ in toolAdapter }, requireCurrentProfile: requireCurrentProfile)
+    }
+
+    func prepareAgentHome(conversation: ChatRecords, conversationID: UUID, sceneID: UUID,
+                          temporary: Bool, modelContext: ModelContext, profile: HanlinAgentProfile,
+                          prepareToolAdapter: @escaping @MainActor (HomePreparation) async throws -> HanlinAISDKToolAdapter,
+                          requireCurrentProfile: @escaping @MainActor () throws -> Void) async throws -> HomeBinding {
         try profile.validate()
         try requireCurrentProfile()
-        guard homeOperation == nil, !starting, activeUIRunID == nil, session?.isRunning != true else {
+        guard homePreparation == nil, homeOperation == nil, !starting,
+              activeUIRunID == nil, session?.isRunning != true else {
             throw HanlinHostError.duplicateInvocation
-        }
-        guard toolAdapter.session.agentProfile == nil || toolAdapter.session.agentProfile == profile else {
-            throw HanlinHostError.staleContext
         }
         homeBinding = nil
         let id = UUID()
@@ -713,21 +774,133 @@ final class HanlinAppAgentSessionOwner {
         try await drainRequestAdmission(admission)
         try requireCurrentProfile()
         let access = try prepareDataAccess(request: scope, modelContext: modelContext)
-        let lease = try HanlinConversationRunLease.acquire(owner: self)
-        defer { lease.release() }
-        let prepared = try await prepareRun(request: scope, modelContext: modelContext,
-            configuration: nil, engineFactory: nil, toolAdapter: toolAdapter, dataAccess: access)
-        defer { releasePreparedRun(prepared, request: scope) }
-        guard !lease.isRevoked else { throw HanlinHostError.staleContext }
-        try requirePreparedRun(prepared, request: scope, modelContext: modelContext, dataAccess: access)
-        try requireCurrentProfile()
-        try requirePreparedRun(prepared, request: scope, modelContext: modelContext, dataAccess: access)
-        let binding = HomeBinding(session: prepared.session.identity,
-            stateKey: .init(profileID: profile.id, profileRevision: profile.revision,
-                            conversationID: conversationID, sceneID: sceneID), id: id)
-        homeBinding = .init(binding: binding, conversation: conversation, context: modelContext,
-            temporary: temporary, profile: profile, adapter: toolAdapter, requireCurrentProfile: requireCurrentProfile)
-        return binding
+        let lease: HanlinConversationRunLease
+        do { lease = try HanlinConversationRunLease.acquire(owner: self) }
+        catch {
+            if dataAccessBinding?.access == access {
+                finishAttachmentRequest(uiRunID: scope.uiRunID)
+                dataAccessBinding = nil
+            }
+            throw error
+        }
+        defer {
+            if homePreparation?.id == id { homePreparation = nil }
+            lease.release()
+        }
+        let preparation = HomePreparation(request: scope, access: access, profile: profile, validate: { [weak self] in
+            guard let self, self.homePreparation?.id == id, !lease.isRevoked else { throw HanlinHostError.staleContext }
+            try self.requireRequestAdmission(admission)
+            try self.requireDataAccess(access, request: scope, modelContext: modelContext)
+            try requireCurrentProfile()
+            guard self.homePreparation?.id == id, !lease.isRevoked else { throw HanlinHostError.staleContext }
+            try self.requireRequestAdmission(admission)
+            try self.requireDataAccess(access, request: scope, modelContext: modelContext)
+        })
+        let execution = HomePreparationExecution(owner: ObjectIdentifier(self))
+        let executions = Self.homePreparationExecutions + [execution]
+        let builder = Task { @MainActor in
+            execution.isExecuting = true
+            defer { execution.isExecuting = false }
+            return try await Self.$homePreparationExecutions.withValue(executions) {
+                try preparation.requireCurrent()
+                return try await prepareToolAdapter(preparation)
+            }
+        }
+        homePreparation = .init(id: id, lease: lease, task: builder)
+        lease.onRevoke { [weak self] in
+            guard self?.homePreparation?.id == id else { return }
+            self?.homePreparation?.task.cancel()
+        }
+        do {
+            let toolAdapter = try await withTaskCancellationHandler {
+                try await builder.value
+            } onCancel: { [weak self] in
+                builder.cancel()
+                Task { @MainActor in
+                    guard self?.homePreparation?.id == id else { return }
+                    self?.cancel()
+                }
+            }
+            try preparation.requireCurrent()
+            guard toolAdapter.session.agentProfile == nil || toolAdapter.session.agentProfile == profile else {
+                throw HanlinHostError.staleContext
+            }
+            // The builder has joined. Internal Session replacement may now rotate
+            // the revocation generation without cancelling its own preparation.
+            homePreparation = nil
+            let prepared = try await prepareRun(request: scope, modelContext: modelContext,
+                configuration: nil, engineFactory: nil, toolAdapter: toolAdapter, dataAccess: access)
+            defer { releasePreparedRun(prepared, request: scope) }
+            guard !lease.isRevoked else { throw HanlinHostError.staleContext }
+            try requirePreparedRun(prepared, request: scope, modelContext: modelContext, dataAccess: access)
+            try requireCurrentProfile()
+            guard !lease.isRevoked else { throw HanlinHostError.staleContext }
+            try requirePreparedRun(prepared, request: scope, modelContext: modelContext, dataAccess: access)
+            let binding = HomeBinding(session: prepared.session.identity,
+                stateKey: .init(profileID: profile.id, profileRevision: profile.revision,
+                                conversationID: conversationID, sceneID: sceneID), id: id)
+            homeBinding = .init(binding: binding, conversation: conversation, context: modelContext,
+                temporary: temporary, profile: profile, adapter: toolAdapter, requireCurrentProfile: requireCurrentProfile)
+            // Each actual Home operation obtains a fresh epoch. Never retain the
+            // preparation's data grant as authority for an executable callback.
+            if dataAccessBinding?.access == access {
+                finishAttachmentRequest(uiRunID: scope.uiRunID)
+                dataAccessBinding = nil
+            }
+            return binding
+        } catch {
+            let failure = error
+            if homePreparation?.id == id { homePreparation = nil }
+            // A late failed builder cannot retire a newer operation or its epoch.
+            if dataAccessBinding?.access == access { try await invalidateAndDrain() }
+            throw failure
+        }
+    }
+
+    func agentHomeProfile(_ binding: HomeBinding) throws -> HanlinAgentProfile {
+        try requireAgentHome(binding)
+        guard let original = homeBinding, original.binding.id == binding.id else { throw HanlinHostError.staleContext }
+        return original.profile
+    }
+
+    func captureAgentHomeOperation(_ binding: HomeBinding, capabilitySession: AssistantCapabilitySession,
+                                   callID: String, modelContext: ModelContext) throws -> HomeOperationScope {
+        try requireAgentHome(binding)
+        guard let original = homeBinding, original.context === modelContext,
+              original.adapter.session === capabilitySession, capabilitySession.hostSession == binding.session,
+              let invocation = HanlinAISDKToolAdapter.originalHostInvocation,
+              invocation.providerCallID == callID, invocation.session == binding.session,
+              let call = capabilitySession.hostCallIdentities[callID],
+              call == HanlinHostCallIdentity(session: invocation.session, runID: invocation.runID,
+                  step: invocation.step, providerCallID: invocation.providerCallID,
+                  invocationID: invocation.request.id, logicalToolID: invocation.request.logicalToolID),
+              let operation = homeOperation, operation.bindingID == binding.id,
+              let current = dataAccessBinding, current.request.homeBindingID == binding.id,
+              current.request.rowID == nil, current.request.uiRunID == operation.uiRunID else {
+            throw HanlinHostError.staleContext
+        }
+        let scope = HomeOperationScope(request: current.request, access: current.access, profile: original.profile,
+            call: call, binding: binding, operationID: operation.id, modelContext: modelContext)
+        try requireAgentHomeOperation(scope)
+        return scope
+    }
+
+    func requireAgentHomeOperation(_ scope: HomeOperationScope) throws {
+        try requireAgentHome(scope.binding)
+        guard let original = homeBinding, original.profile == scope.profile,
+              original.context === scope.modelContext,
+              let operation = homeOperation, operation.id == scope.operationID,
+              operation.bindingID == scope.binding.id, operation.uiRunID == scope.request.uiRunID,
+              !operation.task.isCancelled, operation.lease?.isRevoked == false,
+              scope.request.homeBindingID == scope.binding.id, scope.request.rowID == nil,
+              activeUIRunID == scope.request.uiRunID, activeCanonicalRunID == scope.call.runID,
+              session?.identity == scope.call.session, session?.currentRunID == scope.call.runID,
+              scope.call.session == scope.binding.session,
+              scope.call.providerCallID == "workflow:" + operation.invocationID.uuidString.lowercased(),
+              original.adapter.session.hostCallIdentities[scope.call.providerCallID] == scope.call else {
+            throw HanlinHostError.staleContext
+        }
+        try requireDataAccess(scope.access, request: scope.request, modelContext: scope.modelContext)
     }
 
     func requireAgentHome(_ binding: HomeBinding) throws {
@@ -761,6 +934,106 @@ final class HanlinAppAgentSessionOwner {
         let catalog = try await session.hostCatalog(for: original.profile)
         try requireAgentHome(binding)
         return catalog
+    }
+
+    /// Read-only recovery of the original Host acknowledgment. None of these
+    /// values is a live invocation, retry permission, or a new result identity.
+    struct HomeInvocationReceipt: Sendable {
+        enum Status: String, Sendable { case missing, pending, ambiguous, retained }
+        let invocationID: UUID
+        let recordRevision: UInt64?
+        let status: Status
+        let result: HanlinHostResultEvent?
+        let workflowReceipt: HanlinWorkflowHostReceipt?
+        let output: HanlinJSONValue?
+        var effectState: HanlinHostEffectState { result?.result.effectState ?? .uncertain }
+    }
+
+    func agentHomeInvocationReceipt(_ binding: HomeBinding, invocationID: UUID) async throws -> HomeInvocationReceipt {
+        try requireAgentHome(binding)
+        // A running operation may still be committing its original acknowledgment.
+        // Do not race its writer or describe that intermediate state as no effect.
+        guard homeOperation == nil, !starting, activeUIRunID == nil, session?.isRunning == false else {
+            throw HanlinHostError.unresolvedWrite
+        }
+        let catalog = try await agentHomeCatalog(binding)
+        try requireAgentHome(binding)
+        guard homeOperation == nil, !starting, activeUIRunID == nil, session?.isRunning == false,
+              let original = homeBinding, let store else { throw HanlinHostError.unresolvedWrite }
+        let record = try store.canonicalHistorySnapshot()
+        try requireAgentHome(binding)
+        func unresolved(_ status: HomeInvocationReceipt.Status) -> HomeInvocationReceipt {
+            .init(invocationID: invocationID, recordRevision: record?.revision, status: status,
+                  result: nil, workflowReceipt: nil, output: nil)
+        }
+        guard let record else { return unresolved(.missing) }
+        guard record.namespace == binding.session.context.namespace,
+              record.conversationID == binding.session.conversationID, record.workflowRun == nil else {
+            throw HanlinHostError.invalidRecord
+        }
+        let providerCallID = "workflow:" + invocationID.uuidString.lowercased()
+        var calls: [HanlinTranscriptEntry] = []
+        var identities: [(entry: HanlinTranscriptEntry, resultID: UUID, call: HanlinHostCallIdentity)] = []
+        var receipts: [(entry: HanlinTranscriptEntry, receipt: HanlinHostExecutionResult)] = []
+        var acknowledgments: [(entry: HanlinTranscriptEntry, receipt: HanlinWorkflowHostReceipt)] = []
+        for entry in record.entries {
+            switch entry.payload {
+            case .toolCall(let id, _, _) where id == providerCallID: calls.append(entry)
+            case .hostResultIdentity(let id, let call) where call.providerCallID == providerCallID:
+                identities.append((entry, id, call))
+            case .toolResult(let id, let receipt) where id == providerCallID:
+                receipts.append((entry, receipt))
+            case .workflowHostReceipt(let receipt) where receipt.invocationID == invocationID:
+                acknowledgments.append((entry, receipt))
+            default: break
+            }
+        }
+        let runs = Set(calls.map(\.runID) + identities.map(\.entry.runID)
+            + receipts.map(\.entry.runID) + acknowledgments.map(\.entry.runID))
+        guard !runs.isEmpty else { return unresolved(.missing) }
+        guard runs.count == 1, let run = runs.first, calls.count == 1,
+              identities.count <= 1, receipts.count <= 1, acknowledgments.count <= 1 else {
+            return unresolved(.ambiguous)
+        }
+        // Full frozen profile and current catalog permission authorize the read.
+        // Historical Session/scene provenance is preserved, never relabeled on reopen.
+        guard record.agentProfileSnapshots?[run] == original.profile else { throw HanlinHostError.denied }
+        guard let identity = identities.first, let receipt = receipts.first else {
+            return unresolved(acknowledgments.isEmpty ? .pending : .ambiguous)
+        }
+        let call = identity.call
+        guard call.runID == run, call.session.context.namespace == record.namespace,
+              call.session.conversationID == record.conversationID,
+              calls[0].step == call.step, identity.entry.step == call.step, receipt.entry.step == call.step,
+              receipt.receipt.context == call.session.context,
+              receipt.receipt.result.invocationID == call.invocationID,
+              receipt.receipt.result.logicalToolID == call.logicalToolID else { return unresolved(.ambiguous) }
+        guard catalog.tools.filter({ $0.route.logicalToolID == call.logicalToolID }).count == 1 else {
+            throw HanlinHostError.denied
+        }
+        let result = try HanlinHostResultEvent(resultID: identity.resultID, call: call, result: receipt.receipt)
+        var output: HanlinJSONValue?
+        let acknowledgment = acknowledgments.first?.receipt
+        if let acknowledgment {
+            guard acknowledgment.session == call.session, acknowledgment.runID == run,
+                  acknowledgment.operationID == call.logicalToolID.providerInstanceID.rawValue + ":" + call.logicalToolID.localToolID.rawValue,
+                  acknowledgment.effectState == receipt.receipt.effectState,
+                  case .completed = receipt.receipt.result.outcome else { return unresolved(.ambiguous) }
+            output = acknowledgment.output
+        } else if receipt.receipt.effectState == .confirmedCommitted || receipt.receipt.effectState == .confirmedNoEffect,
+                  case .completed = receipt.receipt.result.outcome,
+                  let reference = receipt.receipt.reconciliationReference {
+            // This is the original scoped result-store lookup also used by workflow
+            // reconciliation. No caller path/URL or new live Host call is accepted.
+            let workspace = HanlinHostCallContext.forAgent(session: call.session,
+                profileID: original.profile.id, temporary: original.temporary).agentWorkspace
+            if let workspace, let retained = ToolResultStore(workspace: workspace).fullPayload(for: reference) {
+                output = (try? HanlinJSONValue.decodeCanonicalJSON(Data(retained.utf8), limits: .unbounded)) ?? .string(retained)
+            }
+        }
+        try requireAgentHome(binding)
+        return .init(invocationID: invocationID, recordRevision: record.revision, status: .retained,
+                     result: result, workflowReceipt: acknowledgment, output: output)
     }
 
     /// Resolves one authored attachment/action through the existing prepared
@@ -852,6 +1125,8 @@ final class HanlinAppAgentSessionOwner {
             let access = try self.prepareDataAccess(request: scope, modelContext: original.context)
             let lease = try HanlinConversationRunLease.acquire(owner: self)
             defer { lease.release() }
+            guard self.homeOperation?.id == id else { throw HanlinHostError.staleContext }
+            self.homeOperation?.lease = lease
             lease.onRevoke { [weak self] in
                 guard self?.homeOperation?.id == id else { return }
                 self?.homeOperation?.task.cancel()
@@ -881,7 +1156,8 @@ final class HanlinAppAgentSessionOwner {
             try self.producerStreamDrained(uiRunID: uiRunID)
             return result
         }
-        homeOperation = .init(id: id, bindingID: binding.id, invocationID: invocationID, uiRunID: uiRunID, task: work)
+        homeOperation = .init(id: id, bindingID: binding.id, invocationID: invocationID, uiRunID: uiRunID,
+                              task: work, lease: nil)
         return try await withTaskCancellationHandler { try await work.value } onCancel: { [weak self] in
             work.cancel()
             Task { @MainActor in try? await self?.cancelAgentHomeInvocation(binding, invocationID: invocationID) }
@@ -951,6 +1227,7 @@ final class HanlinAppAgentSessionOwner {
                 if session === original, activeUIRunID == request.uiRunID {
                     try await invalidateAndDrain()
                 } else if session == nil, lastRetiredSession == original.identity, let pendingInvalidation {
+                    try requireExternalPreparationDrain()
                     try await pendingInvalidation.value
                 } else {
                     throw HanlinHostError.staleContext
@@ -1025,7 +1302,8 @@ final class HanlinAppAgentSessionOwner {
                             localeIdentifier: String? = nil, recreateEngine: Bool = false) async throws -> PreparedRun {
         let userOperation = RuntimeUserOperation.current
         try Task.checkCancellation()
-        guard !starting, activeUIRunID == nil else { throw HanlinHostError.duplicateInvocation }
+        try requireExternalPreparationDrain()
+        guard homePreparation == nil, !starting, activeUIRunID == nil else { throw HanlinHostError.duplicateInvocation }
         if request.homeBindingID == nil { homeBinding = nil }
         guard childSessions.values.allSatisfy({ !$0.isRunning }),
               workflowCoordinators.values.allSatisfy({ !$0.coordinator.isRunning }) else { throw HanlinHostError.unresolvedWrite }
@@ -1040,6 +1318,7 @@ final class HanlinAppAgentSessionOwner {
             conversation: request.conversation, conversationID: request.conversationID, temporary: request.temporary)
         let registration = HanlinConversationRunLease.register(owner: self,
             container: modelContext.container, conversationID: request.conversationID)
+        try requireExternalPreparationDrain()
         try await pendingInvalidation?.value
         try Task.checkCancellation()
         guard revocationGeneration == admissionGeneration, !registration.isRevoked,
@@ -1063,6 +1342,7 @@ final class HanlinAppAgentSessionOwner {
         if !matches || recreateEngine {
             guard request.interaction == nil else { throw HanlinHostError.staleContext }
             let invalidationGeneration = await invalidate(preservingDataAccess: dataAccess, preservingStart: admissionGeneration)
+            try requireExternalPreparationDrain()
             try await pendingInvalidation?.value
             try Task.checkCancellation()
             guard revocationGeneration == invalidationGeneration, !registration.isRevoked else { throw HanlinHostError.staleContext }
@@ -1212,7 +1492,7 @@ final class HanlinAppAgentSessionOwner {
         return session
     }
 
-    private func requireDelegationParent(_ parent: HanlinAgentSession, request: Request,
+    private func requireDelegationParent(_ parent: HanlinAgentSession, request: RequestScope,
                                          modelContext: ModelContext, access: DataAccess) throws {
         try requireDataAccess(access, request: request, modelContext: modelContext)
         guard activeUIRunID == request.uiRunID, contextGeneration != nil,
@@ -1225,6 +1505,11 @@ final class HanlinAppAgentSessionOwner {
     /// the same original request. A delegated child uses its actual owned Session,
     /// while its data lease remains tied to the parent conversation and scene.
     func requireModelResolution(_ resolution: HanlinAgentFallbackRequest, request: Request,
+                                access: DataAccess, modelContext: ModelContext) throws {
+        try requireModelResolution(resolution, request: RequestScope(request), access: access, modelContext: modelContext)
+    }
+
+    func requireModelResolution(_ resolution: HanlinAgentFallbackRequest, request: RequestScope,
                                 access: DataAccess, modelContext: ModelContext) throws {
         try requireDataAccess(access, request: request, modelContext: modelContext)
         guard activeUIRunID == request.uiRunID, let root = session, !root.isInvalidated,
@@ -1248,6 +1533,15 @@ final class HanlinAppAgentSessionOwner {
     func delegationCoordinator(parent: HanlinAgentSession, profile: HanlinAgentProfile,
                                authorizedToolAgentIDs: Set<UUID>, coordinationID: UUID? = nil,
                                request: Request, modelContext: ModelContext, access: DataAccess,
+                               factory: @escaping HanlinAgentDelegationCoordinator.SessionFactory) throws -> HanlinAgentDelegationCoordinator {
+        try delegationCoordinator(parent: parent, profile: profile, authorizedToolAgentIDs: authorizedToolAgentIDs,
+            coordinationID: coordinationID, request: RequestScope(request), modelContext: modelContext,
+            access: access, factory: factory)
+    }
+
+    func delegationCoordinator(parent: HanlinAgentSession, profile: HanlinAgentProfile,
+                               authorizedToolAgentIDs: Set<UUID>, coordinationID: UUID? = nil,
+                               request: RequestScope, modelContext: ModelContext, access: DataAccess,
                                factory: @escaping HanlinAgentDelegationCoordinator.SessionFactory) throws -> HanlinAgentDelegationCoordinator {
         try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
         guard let runID = parent.currentRunID else { throw HanlinHostError.staleContext }
@@ -1282,6 +1576,11 @@ final class HanlinAppAgentSessionOwner {
 
     func workflowStore(id: UUID, parent: HanlinAgentSession, request: Request,
                        modelContext: ModelContext, access: DataAccess) throws -> HanlinAppConversationStore {
+        try workflowStore(id: id, parent: parent, request: RequestScope(request), modelContext: modelContext, access: access)
+    }
+
+    func workflowStore(id: UUID, parent: HanlinAgentSession, request: RequestScope,
+                       modelContext: ModelContext, access: DataAccess) throws -> HanlinAppConversationStore {
         try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
         guard id != request.conversationID, id != parent.identity.conversationID else { throw HanlinHostError.invalidContext }
         return HanlinAppConversationStore(context: modelContext, conversation: request.conversation,
@@ -1290,6 +1589,14 @@ final class HanlinAppAgentSessionOwner {
     }
 
     func workflowCoordinator(id: UUID, parent: HanlinAgentSession, request: Request,
+                             modelContext: ModelContext, access: DataAccess,
+                             valueProtection: HanlinWorkflowValueProtection? = nil,
+                             performer: @escaping HanlinAgentWorkflowCoordinator.Performer) throws -> HanlinAgentWorkflowCoordinator {
+        try workflowCoordinator(id: id, parent: parent, request: RequestScope(request), modelContext: modelContext,
+            access: access, valueProtection: valueProtection, performer: performer)
+    }
+
+    func workflowCoordinator(id: UUID, parent: HanlinAgentSession, request: RequestScope,
                              modelContext: ModelContext, access: DataAccess,
                              valueProtection: HanlinWorkflowValueProtection? = nil,
                              performer: @escaping HanlinAgentWorkflowCoordinator.Performer) throws -> HanlinAgentWorkflowCoordinator {
@@ -1338,6 +1645,11 @@ final class HanlinAppAgentSessionOwner {
 
     func workflowRuns(parent: HanlinAgentSession, request: Request,
                       modelContext: ModelContext, access: DataAccess) throws -> [HanlinAgentWorkflowRun] {
+        try workflowRuns(parent: parent, request: RequestScope(request), modelContext: modelContext, access: access)
+    }
+
+    func workflowRuns(parent: HanlinAgentSession, request: RequestScope,
+                      modelContext: ModelContext, access: DataAccess) throws -> [HanlinAgentWorkflowRun] {
         try requireDelegationParent(parent, request: request, modelContext: modelContext, access: access)
         let store = HanlinAppConversationStore(context: modelContext, conversation: request.conversation,
             namespace: access.namespace, conversationID: request.conversationID, temporary: request.temporary)
@@ -1345,6 +1657,15 @@ final class HanlinAppAgentSessionOwner {
     }
 
     func makeDelegatedSession(parent: HanlinAgentSession, request: Request, modelContext: ModelContext,
+                              access: DataAccess, engine: HanlinAISDKAgentEngine?,
+                              childConversationID: UUID, adapter: HanlinAISDKToolAdapter?,
+                              fallbackResolver: HanlinAgentFallbackResolver? = nil) async throws -> HanlinAgentSession {
+        try await makeDelegatedSession(parent: parent, request: RequestScope(request), modelContext: modelContext,
+            access: access, engine: engine, childConversationID: childConversationID,
+            adapter: adapter, fallbackResolver: fallbackResolver)
+    }
+
+    func makeDelegatedSession(parent: HanlinAgentSession, request: RequestScope, modelContext: ModelContext,
                               access: DataAccess, engine: HanlinAISDKAgentEngine?,
                               childConversationID: UUID, adapter: HanlinAISDKToolAdapter?,
                               fallbackResolver: HanlinAgentFallbackResolver? = nil) async throws -> HanlinAgentSession {
@@ -1529,6 +1850,7 @@ final class HanlinAppAgentSessionOwner {
     @discardableResult
     private func revokeSessionAuthority() -> UUID {
         if let activeUIRunID { finishAttachmentRequest(uiRunID: activeUIRunID) }
+        cancelHomePreparation()
         let generation = UUID()
         revocationGeneration = generation
         consent.revoke()
@@ -1548,13 +1870,40 @@ final class HanlinAppAgentSessionOwner {
         return generation
     }
 
+    private func cancelHomePreparation() {
+        guard let original = homePreparation else { return }
+        homePreparation = nil
+        original.task.cancel()
+        original.lease.revoke()
+        let previous = pendingInvalidation
+        pendingInvalidation = Task { @MainActor in
+            let previousResult = await previous?.result
+            // Preparation has no tool/model dispatch. Its caller observes its
+            // own error, while retirement still joins the exact cancelled builder.
+            _ = await original.task.result
+            try previousResult?.get()
+        }
+    }
+
     func invalidate() async { _ = await invalidate(preservingDataAccess: nil) }
+
+    private var isExecutingOwnHomePreparation: Bool {
+        Self.homePreparationExecutions.contains { $0.owner == ObjectIdentifier(self) && $0.isExecuting }
+    }
+
+    private func requireExternalPreparationDrain() throws {
+        guard !isExecutingOwnHomePreparation else { throw HanlinHostError.unresolvedWrite }
+    }
 
     /// Destructive cleanup and terminal reporting must observe the retained original
     /// writer result. Capture the exact cancellation chain before the first suspension.
     func invalidateAndDrain() async throws {
+        let reentrantPreparation = isExecutingOwnHomePreparation
         cancel()
         let retirement = pendingInvalidation
+        // Revocation and the external join are retained. An active builder cannot
+        // await a retirement task whose original dependency is that same builder.
+        guard !reentrantPreparation else { throw HanlinHostError.unresolvedWrite }
         try await retirement?.value
     }
 
@@ -1563,6 +1912,7 @@ final class HanlinAppAgentSessionOwner {
         // Any external revoke/cancel still clears the lease synchronously, and stream
         // checks its exact epoch again after this suspension.
         let originalSession = session
+        let reentrantPreparation = isExecutingOwnHomePreparation
         if dataAccessBinding?.access != access {
             if let binding = dataAccessBinding { finishAttachmentRequest(uiRunID: binding.request.uiRunID) }
             dataAccessBinding = nil
@@ -1576,7 +1926,9 @@ final class HanlinAppAgentSessionOwner {
         session = nil; host = nil; engine = nil; modelConfiguration = nil; completion = nil
         enqueueInvalidation(originalSession)
         // Keep any failure on the task so a subsequent stream cannot admit it.
-        _ = await pendingInvalidation?.result
+        // The nonthrowing invalidation API still revokes and queues all retirement.
+        // Only its own active builder must leave that exact join to an external caller.
+        if !reentrantPreparation { _ = await pendingInvalidation?.result }
         return generation
     }
 

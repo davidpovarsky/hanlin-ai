@@ -556,14 +556,14 @@ struct HanlinCompactChatWorkspace: View {
             },
             onSendUser: {
                 if let activeID = activeChatID {
-                    _ = sessionBridge.performSendUser(expectedSessionID: activeID)
+                    sessionBridge.requestSendUser(expectedSessionID: activeID)
                 } else {
                     sendHomeDraft()
                 }
             },
             onSendObserve: {
                 if let activeID = activeChatID {
-                    _ = sessionBridge.performSendObserve(expectedSessionID: activeID)
+                    sessionBridge.requestSendObserve(expectedSessionID: activeID)
                 }
             },
             onCancel: {

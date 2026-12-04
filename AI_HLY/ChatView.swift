@@ -57,6 +57,42 @@ struct ChatView: View {
         chatRecord.id ?? sessionScopeID
     }
 
+    /// Supplies the actual selected Chat scope. A compact draft with no real row
+    /// never creates a second Session or model request merely to render Home.
+    private func agentHomeContext(for profile: HanlinAgentProfile) -> HanlinAgentHomeView.LiveContext? {
+        guard let conversationID = chatRecord.id,
+              modelTemp.indices.contains(selectedModelIndex) else { return nil }
+        let conversation = chatRecord
+        let modelContext = context
+        let sceneID = sessionScopeID
+        let bridge = sessionBridge
+        let temporary = TemporaryRecord || bridge?.isTemporaryChat(conversationID) == true
+        let selectionID = modelTemp[selectedModelIndex].id
+        let models = $modelTemp
+        let selection = $selectedModelIndex
+        let currentScene = $sessionScopeID
+        let currentTemporary = $TemporaryRecord
+        let responding = $isResponding
+        return .init(owner: agentSessionOwner, conversation: conversation, conversationID: conversationID,
+            sceneID: sceneID, temporary: temporary, modelContext: modelContext, selectionID: selectionID,
+            requireCurrentProfile: { [weak conversation, weak modelContext] in
+                guard let conversation, let modelContext,
+                      conversation.id == conversationID, !conversation.isDeleted,
+                      conversation.modelContext === modelContext || (temporary && conversation.modelContext == nil),
+                      currentScene.wrappedValue == sceneID, !responding.wrappedValue,
+                      (currentTemporary.wrappedValue || bridge?.isTemporaryChat(conversationID) == true) == temporary,
+                      models.wrappedValue.indices.contains(selection.wrappedValue),
+                      models.wrappedValue[selection.wrappedValue].id == selectionID,
+                      !models.wrappedValue[selection.wrappedValue].isDeleted,
+                      models.wrappedValue[selection.wrappedValue].agentProfile == profile else {
+                    throw HanlinHostError.staleContext
+                }
+                if let bridge, bridge.expectedActiveSessionID != conversationID {
+                    throw HanlinHostError.staleContext
+                }
+            })
+    }
+
     @State private var chatTitle = String(localized: "新群聊", bundle: HanlinLocalization.bundle)                 // 群聊标题
     @State private var isEditingTitle = false              // 是否正在编辑群聊标题
     @State private var newChatTitle = ""                   // 编辑群聊标题时的临时变量
@@ -246,6 +282,8 @@ struct ChatView: View {
     @Environment(\.hanlinComposerSessionBridge) private var sessionBridge
 
     @State private var composerRegistrationToken = UUID()
+    @State private var composerInputCommit: HanlinComposerInputCommit?
+    @State private var inputPreparationError: String?
     @State private var measuredWorkspaceSize: CGSize = .zero
     @State private var chatTemps: [ChatMessages] = []
     @State private var modelTemp: [AllModels] = []
@@ -374,7 +412,14 @@ struct ChatView: View {
     }
 
     private func makeExternalComposerEndpoint() -> HanlinActiveComposerSessionBridge.Endpoint {
-        HanlinActiveComposerSessionBridge.Endpoint(
+        let registration = composerRegistrationToken
+        let currentRegistration = $composerRegistrationToken
+        let currentInput = $composerInputCommit
+        let currentModels = $modelTemp, currentModelIndex = $selectedModelIndex
+        let preparationError = $inputPreparationError
+        let conversationID = effectiveChatSessionID
+        let record = chatRecord, bridge = sessionBridge
+        return HanlinActiveComposerSessionBridge.Endpoint(
             sessionID: effectiveChatSessionID,
             registrationToken: composerRegistrationToken,
             isReadyToSend: !loadHistoryMessages && !modelTemp.isEmpty,
@@ -427,7 +472,23 @@ struct ChatView: View {
             },
             readCurrentMessageState: { [composerDraft] in composerDraft.snapshot },
             capabilityDraft: composerDraft,
-            presentationProfile: currentPresentationStyle.profile
+            presentationProfile: currentPresentationStyle.profile,
+            readInputCommit: { currentInput.wrappedValue },
+            validateInputOwner: { [weak record, weak bridge] in
+                guard currentRegistration.wrappedValue == registration,
+                      record?.id == conversationID else { throw HanlinComposerInputCommitError.replaced }
+                if let expected = bridge?.expectedActiveSessionID, expected != conversationID {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+            },
+            readCurrentSelectedModelID: {
+                let models = currentModels.wrappedValue, index = currentModelIndex.wrappedValue
+                return models.indices.contains(index) ? models[index].id : nil
+            },
+            onInputPreparationFailure: { error in
+                guard currentRegistration.wrappedValue == registration else { return }
+                preparationError.wrappedValue = error.localizedDescription
+            }
         )
     }
 
@@ -858,6 +919,14 @@ struct ChatView: View {
         } message: {
             Text(modelSelectionError ?? "")
         }
+        .alert(Text(String(localized: "composer_input_error_title", table: "AgentHomeLive",
+                           bundle: HanlinLocalization.bundle)),
+            isPresented: Binding(get: { inputPreparationError != nil },
+                set: { if !$0 { inputPreparationError = nil } })) {
+            Button(hanlin: "OK", role: .cancel) { inputPreparationError = nil }
+        } message: {
+            Text(inputPreparationError ?? "")
+        }
         .onChange(of: chatScenePhase) { _, phase in
             if phase != .active, !TemporaryRecord {
                 openHistory()
@@ -891,6 +960,8 @@ struct ChatView: View {
                 agentSessionOwner.cancel()
             }
             sessionBridge?.unregister(sessionID: effectiveChatSessionID, token: composerRegistrationToken)
+            // Retire direct/SDK composer callbacks as well as bridge registrations.
+            composerRegistrationToken = UUID()
             if horizontalSizeClass == .compact || isExternalCompactComposerHost {
                 NotificationCenter.default.post(name: .hideTabBar, object: false) // 显示 TabBar
             }
@@ -1323,9 +1394,16 @@ struct ChatView: View {
                        modelTemp.indices.contains(selectedModelIndex),
                        let profile = modelTemp[selectedModelIndex].agentProfile {
                         HanlinAgentHomeView(profile: profile, conversationID: effectiveChatSessionID,
+                            liveContext: agentHomeContext(for: profile),
+                            onInputCommit: { [currentInput = $composerInputCommit] event in
+                                switch event {
+                                case .available(let input): currentInput.wrappedValue = input
+                                case .retired(let id):
+                                    if currentInput.wrappedValue?.id == id { currentInput.wrappedValue = nil }
+                                }
+                            },
                             onDraft: { message = $0; isInputActive = true },
                             onSend: { message = $0; handleMessageSending(ifObservingMode: false) })
-                            .id(profile.id)
                     }
 
                     // 聊天记录

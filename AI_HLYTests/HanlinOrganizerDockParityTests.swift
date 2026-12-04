@@ -1291,6 +1291,85 @@ struct PendingFirstTurnTests {
         #expect(bridge.homeIfThink == true)
     }
 
+
+    @Test("Cancelled or failed first-turn handoffs preserve newer Home choices", arguments: [false, true])
+    func recoveredFirstTurnPreservesNewHomeSettings(cancelled: Bool) throws {
+        let bridge = HanlinActiveComposerSessionBridge()
+        let models = [
+            AllModels(name: "gpt-4o-mini", displayName: "GPT-4o Mini", position: 0, company: "OPENAI"),
+            AllModels(name: "gpt-4o", displayName: "GPT-4o", position: 1, company: "OPENAI")
+        ]
+        bridge.homeMessage = "Original Home turn"
+        bridge.homeSelectedURLs = ["https://example.com/original"]
+        bridge.homeIfSearch = true
+        bridge.homeIfKnowledge = true
+        bridge.homeIfToolUse = false
+        bridge.homeIfThink = true
+        bridge.homeThinkingLength = 1024
+        bridge.homeIfPlanning = true
+        bridge.homeIfAudio = true
+        bridge.homeSelectedImageSize = "portrait"
+        bridge.homeImageReversePrompt = "Original image prompt"
+        let targetID = UUID()
+        var creations = 0
+        let returnedID = bridge.beginHomeFirstTurn(availableModels: models) { modelID in
+            creations += 1
+            #expect(modelID == models[0].id)
+            return ChatRecords(id: targetID, name: "New Chat", type: "chat", lastEdited: Date())
+        }
+        let original = try #require(bridge.pendingFirstTurn)
+        #expect(returnedID == targetID)
+        #expect(original.status == .awaitingEndpoint(targetChatID: targetID))
+        #expect(bridge.homeMessage.isEmpty)
+        #expect(bridge.homeSelectedURLs.isEmpty)
+        // Handoff clears payload only; preferences remain live for the next draft.
+        #expect(bridge.homeIfSearch)
+        #expect(bridge.homeSelectedImageSize == "portrait")
+
+        bridge.homeMessage = "טיוטה חדשה"
+        bridge.homeSelectedURLs = ["https://example.com/new"]
+        bridge.homeSelectedModelIndex = 1
+        bridge.homeIfSearch = false
+        bridge.homeIfKnowledge = false
+        bridge.homeIfToolUse = true
+        bridge.homeIfThink = false
+        bridge.homeThinkingLength = 2048
+        bridge.homeIfPlanning = false
+        bridge.homeIfAudio = false
+        bridge.homeSelectedImageSize = "landscape"
+        bridge.homeImageReversePrompt = "הנחיה חדשה"
+        if cancelled {
+            bridge.cancelPendingFirstTurn(reason: "Left the pending conversation")
+        } else {
+            bridge.failPendingFirstTurn(reason: "Target became unavailable")
+        }
+
+        let finished = try #require(bridge.pendingFirstTurn)
+        #expect(creations == 1)
+        #expect(finished.submissionID == original.submissionID)
+        #expect(finished.status == (cancelled
+            ? .cancelled(reason: "Left the pending conversation")
+            : .failed(reason: "Target became unavailable")))
+        #expect(!finished.isPendingHandoff)
+        #expect(!finished.isAccepted)
+        #expect(finished.text == "Original Home turn")
+        #expect(finished.selectedURLs == ["https://example.com/original"])
+        #expect(finished.selectedModelIndex == 0)
+        #expect(finished.ifSearch)
+        #expect(bridge.homeMessage == "טיוטה חדשה")
+        #expect(bridge.homeSelectedURLs == ["https://example.com/new"])
+        #expect(bridge.homeSelectedModelIndex == 1)
+        #expect(!bridge.homeIfSearch)
+        #expect(!bridge.homeIfKnowledge)
+        #expect(bridge.homeIfToolUse)
+        #expect(!bridge.homeIfThink)
+        #expect(bridge.homeThinkingLength == 2048)
+        #expect(!bridge.homeIfPlanning)
+        #expect(!bridge.homeIfAudio)
+        #expect(bridge.homeSelectedImageSize == "landscape")
+        #expect(bridge.homeImageReversePrompt == "הנחיה חדשה")
+    }
+
     @Test("6.4 Invalid or hidden homeSelectedModelIndex is strictly refused without silent fallback")
     func invalidHomeSelectedModelIndexRefused() {
         let bridge = HanlinActiveComposerSessionBridge()
