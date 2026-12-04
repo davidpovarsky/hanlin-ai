@@ -152,6 +152,7 @@ final class HanlinComponentPreviewSession {
 @MainActor
 struct HanlinComponentPreviewCatalogSection: View {
     let query: String
+    let onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?
     @State private var catalogs: [ComponentCatalogDescriptor] = []
     @State private var loadError: String?
 
@@ -170,7 +171,8 @@ struct HanlinComponentPreviewCatalogSection: View {
                     Section {
                         ForEach(names, id: \.self) { name in
                             NavigationLink {
-                                HanlinComponentPreviewDetail(catalog: catalog, component: name)
+                                HanlinComponentPreviewDetail(catalog: catalog, component: name,
+                                    onUseComponent: onUseComponent)
                             } label: {
                                 HStack {
                                     Text(verbatim: name)
@@ -203,6 +205,7 @@ struct HanlinComponentPreviewCatalogSection: View {
 private struct HanlinComponentPreviewDetail: View {
     let catalog: ComponentCatalogDescriptor
     let component: String
+    let onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?
     @State private var source = ""
     @State private var session: HanlinComponentPreviewSession?
     @State private var loadError: String?
@@ -296,6 +299,26 @@ private struct HanlinComponentPreviewDetail: View {
                     .accessibilityIdentifier("hanlin-catalog-component-metadata")
                 catalogText("Descriptive properties. The original renderer validates inputs and actions.")
                     .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                if let onUseComponent, metadata.catalog == catalog.reference {
+                    Button {
+                        // Re-read the current loaded metadata at activation.
+                        // A previous detail's selection is never a fallback.
+                        guard let currentMetadata = self.metadata,
+                              currentMetadata.catalog == catalog.reference,
+                              let selectedDefinition = currentMetadata.definition(named: component) else { return }
+                        onUseComponent(currentMetadata, selectedDefinition)
+                    } label: {
+                        Label {
+                            catalogText("Use as design reference")
+                                .fixedSize(horizontal: false, vertical: true)
+                        } icon: {
+                            Image(systemName: "doc.badge.plus")
+                        }
+                        .frame(minHeight: HanlinControlMetrics.minimumHitTarget)
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("hanlin-catalog-use-component")
+                }
                 DisclosureGroup {
                     code(HanlinComponentPreviewSession.json(metadata.sourcePackages))
                     code(HanlinComponentPreviewSession.json(metadata.resourceSHA256))

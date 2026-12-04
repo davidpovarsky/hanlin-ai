@@ -1,6 +1,7 @@
 import HanlinLocalization
 import SwiftUI
 import HanlinPresentationKit
+import HanlinRichUI
 
 /// A native, live catalogue of the exact tokens used by the app and chat SDK.
 /// Sample controls own local state and never call tools or modify preferences.
@@ -14,7 +15,17 @@ public struct HanlinComponentCatalogView: View {
     @State private var previewExpanded = true
     @Environment(\.locale) private var locale
 
-    public init() {}
+    private let onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?
+
+    /// Preserves the original read-only gallery initializer.
+    public init() { onUseComponent = nil }
+
+    /// Sends the selected original OpenUI definition and its authenticated
+    /// provenance only after an explicit user action. The host decides how to
+    /// use that design reference; the gallery never starts authoring.
+    public init(onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?) {
+        self.onUseComponent = onUseComponent
+    }
 
     public var body: some View {
         List {
@@ -92,7 +103,7 @@ public struct HanlinComponentCatalogView: View {
                 }
             }
             #if canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
-            HanlinComponentPreviewCatalogSection(query: query)
+            HanlinComponentPreviewCatalogSection(query: query, onUseComponent: onUseComponent)
             #endif
         }
         .font(HanlinTypography.body)
