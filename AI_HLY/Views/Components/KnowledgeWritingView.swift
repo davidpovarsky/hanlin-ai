@@ -11,6 +11,7 @@ import MarkdownUI
 import SwiftData
 
 struct KnowledgeWritingView: View {
+    private typealias KnowledgeSnapshot = HanlinKnowledgeEmbeddingSnapshot
     @Environment(\.modelContext) private var modelContext
     var knowledgeRecord: KnowledgeRecords
     var fromSheet: Bool = false
@@ -57,6 +58,11 @@ struct KnowledgeWritingView: View {
     @State private var isFeedBack: Bool = false
     @State private var isSelect: Bool = false
     @State private var saveTask: Task<Void, Never>? = nil
+    @State private var pendingSaveID: UUID? = nil
+    @State private var draftBaseline: KnowledgeSnapshot.DraftBaseline
+    @State private var presentedBinding: KnowledgeSnapshot.Binding? = nil
+    @State private var ignoredReloadText: KnowledgeSnapshot.ExactText? = nil
+    @State private var canReloadDraft = false
     
     @State private var isViewLoaded = false
     @State private var isEditMode = true
@@ -65,6 +71,8 @@ struct KnowledgeWritingView: View {
     @State private var newKnowledgeTitle: String = ""
     
     @State private var isEmbedding = false
+    @State private var embeddingTask: Task<Void, Never>? = nil
+    @State private var activeEmbeddingSnapshot: KnowledgeSnapshot? = nil
     @State private var embeddingCompleted = false
     @State private var selectedEmbeddingModel: EmbeddingModel? = nil
     @State private var embeddingModels: [EmbeddingModel] = getEmbeddingModelList()
@@ -73,7 +81,14 @@ struct KnowledgeWritingView: View {
     init(knowledgeRecord: KnowledgeRecords, fromSheet: Bool = false) {
         self.knowledgeRecord = knowledgeRecord
         self.fromSheet = fromSheet
-        _message = State(initialValue: knowledgeRecord.content ?? "")
+        let originalContent = knowledgeRecord.content ?? ""
+        let originalBinding = KnowledgeSnapshot.Binding(
+            recordID: knowledgeRecord.id,
+            recordIdentity: ObjectIdentifier(knowledgeRecord),
+            contextIdentity: knowledgeRecord.modelContext.map { ObjectIdentifier($0) }
+        )
+        _message = State(initialValue: originalContent)
+        _draftBaseline = State(initialValue: .init(binding: originalBinding, content: originalContent))
     }
 
     var body: some View {
@@ -81,17 +96,14 @@ struct KnowledgeWritingView: View {
             // MARK: — 编辑区
             textEditorSection()
                 .padding(.horizontal, 12)
-                .onChange(of: message) {
-                    saveTask?.cancel()
-                    saveTask = Task {
-                        try? await Task.sleep(nanoseconds: 1_000_000_000)
-                        if Task.isCancelled { return }
-                        knowledgeRecord.content = message
-                        knowledgeRecord.lastEdited = Date()
-                        knowledgeRecord.isEmbedding = false
-                        embeddingCompleted = false
-                        try? modelContext.save()
+                .onChange(of: KnowledgeSnapshot.ExactText(message)) { _, newValue in
+                    if ignoredReloadText == newValue {
+                        ignoredReloadText = nil
+                        return
                     }
+                    ignoredReloadText = nil
+                    invalidateEmbeddingForInputChange()
+                    scheduleDraftSave()
                 }
             
             // MARK: — 按钮区（叠加在编辑区上方）
@@ -166,6 +178,7 @@ struct KnowledgeWritingView: View {
         .toolbar(.hidden, for: .tabBar)
         // MARK: — 生命周期 & 导航
         .onAppear {
+            bindCurrentKnowledgePresentation()
             estimatedTokens = estimateTokens(for: message)
             NotificationCenter.default.post(name: .hideTabBar, object: true)
             isEditMode = message.isEmpty
@@ -182,14 +195,40 @@ struct KnowledgeWritingView: View {
             selectedEmbeddingModel = selectedEmbeddingModel ?? visibleEmbeddingModels.first
         }
         .onDisappear {
-            saveTask?.cancel()
-            saveTask = Task {
-                try? await Task.sleep(nanoseconds: 1_000_000_000)
-                if Task.isCancelled { return }
-                knowledgeRecord.content = message
-                try? modelContext.save()
-            }
+            cancelPendingDraftSave()
+            cancelEmbeddingRun()
+            _ = saveVisibleDraft(showFailure: false)
             NotificationCenter.default.post(name: .hideTabBar, object: fromSheet ? true : false)
+        }
+        .onChange(of: knowledgeBinding) { _, binding in
+            bindCurrentKnowledgePresentation()
+            if draftBaseline.binding != binding {
+                presentKnowledgeFailure(
+                    hasLiveKnowledgeRecord ? "knowledge.lifecycle.conflict" : "knowledge.lifecycle.unavailable",
+                    allowsReload: hasLiveKnowledgeRecord
+                )
+            }
+        }
+        .onChange(of: selectedEmbeddingModel?.id) { _, _ in
+            invalidateEmbeddingForInputChange()
+        }
+        .alert(lifecycleText("knowledge.lifecycle.error.title"), isPresented: $showErrorAlert) {
+            if canReloadDraft {
+                Button(lifecycleText("knowledge.lifecycle.reload"), role: .destructive) {
+                    reloadCurrentKnowledgeDraft()
+                }
+            }
+            Button(
+                lifecycleText(canReloadDraft ? "knowledge.lifecycle.keepDraft" : "knowledge.lifecycle.dismiss"),
+                role: .cancel
+            ) {
+                canReloadDraft = false
+            }
+        } message: {
+            Text(errorMessage)
+        }
+        .onChange(of: showErrorAlert) { _, isPresented in
+            if !isPresented { canReloadDraft = false }
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -218,6 +257,10 @@ struct KnowledgeWritingView: View {
             }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
+                    if isEditMode {
+                        cancelPendingDraftSave()
+                        guard saveVisibleDraft() else { return }
+                    }
                     withAnimation {
                         isEditMode.toggle()
                         isViewLoaded = isEditMode
@@ -870,29 +913,220 @@ struct KnowledgeWritingView: View {
         .animation(.spring(response: 0.5, dampingFraction: 0.7), value: showPhotoSourceOptions)
     }
     
+    private var knowledgeBinding: KnowledgeSnapshot.Binding {
+        .init(
+            recordID: knowledgeRecord.id,
+            recordIdentity: ObjectIdentifier(knowledgeRecord),
+            contextIdentity: ObjectIdentifier(modelContext)
+        )
+    }
+
+    private var hasLiveKnowledgeRecord: Bool {
+        !knowledgeRecord.isDeleted &&
+            knowledgeRecord.modelContext === modelContext &&
+            !modelContext.deletedModelsArray.contains {
+                ($0 as? KnowledgeRecords) === knowledgeRecord
+            }
+    }
+
+    private func lifecycleText(_ key: String) -> String {
+        NSLocalizedString(
+            key, tableName: "KnowledgeEmbeddingLifecycle",
+            bundle: HanlinLocalization.bundle, comment: ""
+        )
+    }
+
+    private func presentKnowledgeFailure(_ key: String, allowsReload: Bool = false) {
+        guard presentedBinding == knowledgeBinding else { return }
+        errorMessage = lifecycleText(key)
+        canReloadDraft = allowsReload
+        showErrorAlert = true
+    }
+
+    private func cancelPendingDraftSave() {
+        guard presentedBinding == knowledgeBinding else { return }
+        clearPendingDraftSave()
+    }
+
+    private func clearPendingDraftSave() {
+        pendingSaveID = nil
+        saveTask?.cancel()
+        saveTask = nil
+    }
+
+    private func cancelEmbeddingRun() {
+        guard presentedBinding == knowledgeBinding else { return }
+        clearEmbeddingRun()
+    }
+
+    private func invalidateEmbeddingForInputChange() {
+        guard presentedBinding == knowledgeBinding else { return }
+        guard let snapshot = activeEmbeddingSnapshot else {
+            embeddingCompleted = false
+            return
+        }
+        // A delayed change notification must not cancel a newer run which
+        // already captured and saved this exact input and model.
+        if !snapshot.isCurrent(in: currentEmbeddingState(isCancelled: false)) {
+            clearEmbeddingRun()
+        }
+    }
+
+    private func clearEmbeddingRun() {
+        activeEmbeddingSnapshot = nil
+        embeddingTask?.cancel()
+        embeddingTask = nil
+        isEmbedding = false
+        embeddingCompleted = false
+    }
+
+    private func bindCurrentKnowledgePresentation() {
+        let binding = knowledgeBinding
+        guard presentedBinding != binding else { return }
+        // Only real appearance/rebind callbacks update this shared identity.
+        // Old task and disappear captures cannot claim a newer presentation.
+        clearPendingDraftSave()
+        clearEmbeddingRun()
+        presentedBinding = binding
+    }
+
+    private func scheduleDraftSave() {
+        guard presentedBinding == knowledgeBinding else { return }
+        cancelPendingDraftSave()
+        let saveID = UUID()
+        let binding = knowledgeBinding
+        pendingSaveID = saveID
+        saveTask = Task {
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            guard !Task.isCancelled,
+                  pendingSaveID == saveID,
+                  presentedBinding == binding else { return }
+            _ = saveVisibleDraft()
+            if pendingSaveID == saveID {
+                pendingSaveID = nil
+                saveTask = nil
+            }
+        }
+    }
+
+    @discardableResult
+    private func saveVisibleDraft(showFailure: Bool = true) -> Bool {
+        guard presentedBinding == knowledgeBinding else { return false }
+        let state = KnowledgeSnapshot.DraftState(
+            binding: knowledgeBinding,
+            presentedBinding: presentedBinding,
+            persistedContent: knowledgeRecord.content ?? "",
+            visibleContent: message,
+            isLiveRecord: hasLiveKnowledgeRecord
+        )
+        do {
+            let savedBaseline = try draftBaseline.saving(in: state) {
+                if KnowledgeSnapshot.ExactText(state.persistedContent) !=
+                    KnowledgeSnapshot.ExactText(state.visibleContent) {
+                    knowledgeRecord.content = state.visibleContent
+                    knowledgeRecord.lastEdited = Date()
+                    knowledgeRecord.isEmbedding = false
+                    embeddingCompleted = false
+                }
+                // Equality may be a retry after a failed save. Always persist.
+                try modelContext.save()
+            }
+            draftBaseline = savedBaseline
+            return true
+        } catch KnowledgeSnapshot.DraftBaseline.SaveError.changed {
+            cancelEmbeddingRun()
+            if showFailure {
+                presentKnowledgeFailure("knowledge.lifecycle.conflict", allowsReload: true)
+            }
+        } catch KnowledgeSnapshot.DraftBaseline.SaveError.unavailable {
+            cancelEmbeddingRun()
+            if showFailure {
+                presentKnowledgeFailure(
+                    hasLiveKnowledgeRecord ? "knowledge.lifecycle.conflict" : "knowledge.lifecycle.unavailable",
+                    allowsReload: hasLiveKnowledgeRecord
+                )
+            }
+        } catch {
+            cancelEmbeddingRun()
+            if showFailure {
+                presentKnowledgeFailure("knowledge.lifecycle.save.failed")
+            }
+        }
+        return false
+    }
+
+    private func reloadCurrentKnowledgeDraft() {
+        cancelPendingDraftSave()
+        cancelEmbeddingRun()
+        guard presentedBinding == knowledgeBinding, hasLiveKnowledgeRecord else {
+            presentKnowledgeFailure("knowledge.lifecycle.unavailable")
+            return
+        }
+        let currentContent = knowledgeRecord.content ?? ""
+        let replacement = KnowledgeSnapshot.ExactText(currentContent)
+        ignoredReloadText = KnowledgeSnapshot.ExactText(message) == replacement ? nil : replacement
+        // Explicit reload opens a new draft from the current original record.
+        // It does not save or claim that pending context changes are persisted.
+        draftBaseline = .init(binding: knowledgeBinding, content: currentContent)
+        message = currentContent
+        canReloadDraft = false
+        showErrorAlert = false
+    }
+
+    private func currentEmbeddingState(isCancelled: Bool) -> KnowledgeSnapshot.CurrentState {
+        .init(
+            activeRunID: activeEmbeddingSnapshot?.runID,
+            binding: knowledgeBinding,
+            presentedBinding: presentedBinding,
+            persistedContent: knowledgeRecord.content ?? "",
+            visibleContent: message,
+            selectedModelID: selectedEmbeddingModel?.id,
+            isLiveRecord: hasLiveKnowledgeRecord,
+            isCancelled: isCancelled
+        )
+    }
+
     private func startEmbedding() {
-        guard !knowledgeRecord.isEmbedding else { return }
+        guard !isEmbedding else { return }
+        cancelPendingDraftSave()
+        guard saveVisibleDraft(), !knowledgeRecord.isEmbedding else { return }
+        guard let model = selectedEmbeddingModel else {
+            presentKnowledgeFailure("knowledge.lifecycle.model.missing")
+            return
+        }
+        guard let apiInfo = allApiKeys.first(where: { $0.company == model.company }) else {
+            presentKnowledgeFailure("knowledge.lifecycle.provider.missing")
+            return
+        }
+
+        let snapshot = KnowledgeSnapshot(
+            runID: UUID(), binding: knowledgeBinding, content: message, modelID: model.id
+        )
+        activeEmbeddingSnapshot = snapshot
         isEmbedding = true
+        embeddingCompleted = false
 
-        Task {
+        embeddingTask = Task {
+            defer {
+                if snapshot.ownsRun(in: currentEmbeddingState(isCancelled: Task.isCancelled)) {
+                    activeEmbeddingSnapshot = nil
+                    embeddingTask = nil
+                    isEmbedding = false
+                }
+            }
             do {
-                let content = knowledgeRecord.content ?? ""
-                let refinedChunks = HanlinKnowledgeChunking.chunks(from: content)
-
-                // 模型和 API Key 校验
-                guard let model = selectedEmbeddingModel else {
-                    throw NSError(domain: "EmbeddingAPI", code: -4,
-                                  userInfo: [NSLocalizedDescriptionKey: "请先选择嵌入模型"])
+                guard snapshot.isCurrent(in: currentEmbeddingState(isCancelled: Task.isCancelled)) else {
+                    return
                 }
-                guard let apiInfo = allApiKeys.first(where: { $0.company == selectedEmbeddingModel?.company }) else {
-                    throw NSError(domain: "SummaryView", code: 404,
-                                  userInfo: [NSLocalizedDescriptionKey: "无法获取 API Key"])
-                }
+                let refinedChunks = HanlinKnowledgeChunking.chunks(from: snapshot.content)
 
-                // 每批最多 10 个 chunk
+                // Each batch still uses the original provider API and limits.
                 let batchSize = 10
                 var embeddings: [[Float]] = []
                 for i in stride(from: 0, to: refinedChunks.count, by: batchSize) {
+                    guard snapshot.isCurrent(in: currentEmbeddingState(isCancelled: Task.isCancelled)) else {
+                        return
+                    }
                     let end = min(i + batchSize, refinedChunks.count)
                     let batch = Array(refinedChunks[i..<end])
                     let batchEmbeddings = try await generateEmbeddings(
@@ -901,44 +1135,67 @@ struct KnowledgeWritingView: View {
                         apiKey: try HanlinAppProviderCredentials.shared.resolve(apiInfo) ?? "",
                         apiURL: model.requestURL
                     )
+                    guard snapshot.isCurrent(in: currentEmbeddingState(isCancelled: Task.isCancelled)) else {
+                        return
+                    }
                     embeddings.append(contentsOf: batchEmbeddings)
                 }
 
-                // 清除旧的 chunk 并保存新的嵌入结果
-                if let oldChunks = knowledgeRecord.chunks {
-                    for chunk in oldChunks {
-                        modelContext.delete(chunk)
+                // No await separates this admission from the original mutation.
+                // The original API already rejects partial batch counts; this
+                // final defensive count check now also precedes every deletion.
+                let decision = try snapshot.publishing(
+                    in: currentEmbeddingState(isCancelled: Task.isCancelled),
+                    chunkCount: refinedChunks.count,
+                    embeddingCount: embeddings.count
+                ) {
+                    if let oldChunks = knowledgeRecord.chunks {
+                        for chunk in oldChunks {
+                            modelContext.delete(chunk)
+                        }
+                        knowledgeRecord.chunks?.removeAll()
+                    } else {
+                        knowledgeRecord.chunks = []
                     }
-                    knowledgeRecord.chunks?.removeAll()
-                } else {
-                    knowledgeRecord.chunks = []
+
+                    for (index, chunk) in refinedChunks.enumerated() {
+                        let vector = embeddings[index]
+                        let chunkModel = KnowledgeChunk(
+                            text: chunk,
+                            vector: vector,
+                            knowledgeRecord: knowledgeRecord
+                        )
+                        knowledgeRecord.chunks?.append(chunkModel)
+                    }
+
+                    knowledgeRecord.isEmbedding = true
+                    knowledgeRecord.lastEdited = Date()
+                    do {
+                        try modelContext.save()
+                    } catch {
+                        // A failed original save must not leave a success badge.
+                        // Pending model changes remain under SwiftData authority.
+                        knowledgeRecord.isEmbedding = false
+                        throw error
+                    }
                 }
-                
-                // 安全检查 embeddings 和 refinedChunks 数量匹配
-                guard embeddings.count == refinedChunks.count else {
-                    print("嵌入失败：embeddings 数量 (\(embeddings.count)) 与 chunks 数量 (\(refinedChunks.count)) 不匹配")
-                    isEmbedding = false
+                switch decision {
+                case .publish:
+                    if snapshot.ownsRun(in: currentEmbeddingState(isCancelled: Task.isCancelled)) {
+                        embeddingCompleted = true
+                    }
+                case .superseded:
+                    break
+                case .incomplete:
+                    presentKnowledgeFailure("knowledge.lifecycle.result.incomplete")
+                }
+            } catch {
+                guard snapshot.isCurrent(in: currentEmbeddingState(isCancelled: Task.isCancelled)) else {
                     return
                 }
-                
-                for (index, chunk) in refinedChunks.enumerated() {
-                    let vector = embeddings[index]
-                    let chunkModel = KnowledgeChunk(
-                        text: chunk,
-                        vector: vector,
-                        knowledgeRecord: knowledgeRecord
-                    )
-                    knowledgeRecord.chunks?.append(chunkModel)
-                }
-
-                knowledgeRecord.isEmbedding = true
-                knowledgeRecord.lastEdited = Date()
-                try modelContext.save()
-                embeddingCompleted = true
-            } catch {
-                print("嵌入失败：\(error)")
+                embeddingCompleted = false
+                presentKnowledgeFailure("knowledge.lifecycle.index.failed")
             }
-            isEmbedding = false
         }
     }
 }
