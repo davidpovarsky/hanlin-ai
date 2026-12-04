@@ -23,8 +23,7 @@ open class HanlinNotificationService: UNNotificationServiceExtension, @unchecked
 
     private static let logger = Logger(subsystem: "com.hanlin.ai", category: "NotificationIngress")
     private let stateLock = NSLock()
-    private var contentHandler: ((UNNotificationContent) -> Void)?
-    private var bestAttemptContent: UNMutableNotificationContent?
+    private var deliveries: [UUID: HanlinNotificationDelivery] = [:]
 
     open override func didReceive(
         _ request: UNNotificationRequest,
@@ -37,41 +36,46 @@ open class HanlinNotificationService: UNNotificationServiceExtension, @unchecked
         if let category = hostConfiguration.notificationCategoryIdentifier {
             content.categoryIdentifier = category
         }
-        stateLock.withLock {
-            self.contentHandler = contentHandler
-            bestAttemptContent = content
-        }
+        let deliveryID = UUID()
+        let delivery = HanlinNotificationDelivery(content: content, handler: contentHandler)
+        stateLock.withLock { deliveries[deliveryID] = delivery }
 
-        persistMiniAppEvent(in: content)
+        persistMiniAppEvent(in: content, delivery: delivery)
 
         guard let value = content.userInfo["media-url"] as? String,
               let remoteURL = URL(string: value) else {
-            deliverBestAttempt()
+            finish(deliveryID)
             return
         }
-        Task { [weak self] in
-            guard let self else { return }
+        let task = Task { [weak self, delivery] in
+            guard let self else { delivery.finish(); return }
             if let attachment = try? await self.attachment(from: remoteURL) {
-                self.stateLock.withLock {
-                    self.bestAttemptContent?.attachments = [attachment]
-                }
+                delivery.update { $0.attachments = [attachment] }
             }
-            self.deliverBestAttempt()
+            self.finish(deliveryID)
         }
+        delivery.attach(task)
     }
 
     open override func serviceExtensionTimeWillExpire() {
-        deliverBestAttempt()
+        let pending = stateLock.withLock {
+            let pending = Array(deliveries.values)
+            deliveries.removeAll()
+            return pending
+        }
+        // Cancel actual download work and deliver each request's own best content.
+        pending.forEach { $0.finish() }
     }
 
-    private func persistMiniAppEvent(in content: UNMutableNotificationContent) {
+    private func persistMiniAppEvent(in content: UNMutableNotificationContent,
+                                     delivery: HanlinNotificationDelivery) {
         guard content.userInfo[HanlinNotificationEvent.userInfoKey] != nil else { return }
-        let delivery: [String: String]
+        let metadata: [String: String]
         do {
             guard let event = try HanlinNotificationEvent.decode(userInfo: content.userInfo) else { return }
             let store = try HanlinScriptExtensionStore(hostConfiguration: hostConfiguration)
             let receipt = try HanlinNotificationInvocation.enqueue(event, in: store)
-            delivery = ["invocationID": receipt.invocationID.uuidString.lowercased(),
+            metadata = ["invocationID": receipt.invocationID.uuidString.lowercased(),
                         "status": receipt.status.rawValue]
         } catch {
             let reason: String
@@ -82,12 +86,10 @@ open class HanlinNotificationService: UNNotificationServiceExtension, @unchecked
             default: reason = "storageUnavailable"
             }
             // An ingress rejection is not an invented action-result receipt.
-            delivery = ["ingressStatus": "rejected", "reason": reason]
+            metadata = ["ingressStatus": "rejected", "reason": reason]
             Self.logger.error("notification_event_rejected: \(reason, privacy: .public)")
         }
-        stateLock.withLock {
-            bestAttemptContent?.userInfo[HanlinNotificationEvent.deliveryInfoKey] = delivery
-        }
+        delivery.update { $0.userInfo[HanlinNotificationEvent.deliveryInfoKey] = metadata }
     }
 
     private func attachment(from remoteURL: URL) async throws -> UNNotificationAttachment {
@@ -100,15 +102,8 @@ open class HanlinNotificationService: UNNotificationServiceExtension, @unchecked
         return try UNNotificationAttachment(identifier: "media", url: destination)
     }
 
-    private func deliverBestAttempt() {
-        let delivery = stateLock.withLock {
-            let delivery = (contentHandler, bestAttemptContent)
-            contentHandler = nil
-            bestAttemptContent = nil
-            return delivery
-        }
-
-        guard let contentHandler = delivery.0, let bestAttemptContent = delivery.1 else { return }
-        contentHandler(bestAttemptContent)
+    private func finish(_ deliveryID: UUID) {
+        let delivery = stateLock.withLock { deliveries.removeValue(forKey: deliveryID) }
+        delivery?.finish()
     }
 }
