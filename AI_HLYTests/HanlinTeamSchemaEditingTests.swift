@@ -78,7 +78,7 @@ struct HanlinTeamSchemaEditingTests {
         case 1: owner.revision += 1
         case 2: owner.name = "Changed owner"
         case 3: owner.instructions = "Changed instructions"
-        case 4: owner.model.modelID = "another-model"
+        case 4: owner.model = .init(provider: owner.model.provider, modelID: "another-model")
         case 5: owner.workflows[0].defaultInputs["fresh"] = .integer(8)
         case 6: owner.teams[0].goal = "Changed saved team"
         default: owner.runtime.responseSchema = .bool(false)
