@@ -212,8 +212,8 @@ struct HanlinAgentToolReuseEditingTests {
         #expect(!selected.instructions.contains(secret))
         #expect(!selected.source.preview.summary.contains(secret))
         #expect(!selected.matches(secret))
-        #expect(!(try #require(selected.detailJSON(.inputSchema))).contains(secret))
-        #expect(!(try #require(selected.detailJSON(.sourceConfiguration))).contains(secret))
+        #expect(!(try #require(try selected.detailJSON(.inputSchema))).contains(secret))
+        #expect(!(try #require(try selected.detailJSON(.sourceConfiguration))).contains(secret))
         let draft = destination()
         let result = try Editing.appending(selected, destination: .init(draft),
             currentSource: selected, currentDestination: draft, exposure: .deferred)
@@ -228,7 +228,7 @@ struct HanlinAgentToolReuseEditingTests {
             "description": .string("e\u{0301}")])
         source.toolExports[0].outputSchema = nil
         let selected = try candidate(source)
-        let input = try #require(selected.detailJSON(.inputSchema))
+        let input = try #require(try selected.detailJSON(.inputSchema))
         #expect(input.contains(String(Int64.max)))
         let reread = try HanlinJSONValue.decodeCanonicalJSON(Data(input.utf8), limits: .unbounded)
         #expect(try reread.canonicalJSONData(limits: .unbounded)
