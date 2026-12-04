@@ -1,4 +1,5 @@
 import Foundation
+import HanlinLocalization
 import HanlinScriptDeviceServices
 import HanlinAgentActivityCore
 

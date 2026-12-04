@@ -1,4 +1,5 @@
 import Foundation
+import HanlinLocalization
 import UniformTypeIdentifiers
 import HanlinScriptDeviceServices
 

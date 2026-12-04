@@ -179,6 +179,9 @@ public struct HanlinScreenCaptureRecording: Codable, Sendable {
     public var mimeType: String?
     public var byteCount: Int
     public var durationSeconds: Double
+    /// Optional for decoding older receipts. Native writers now fingerprint the
+    /// completed staging file before its acknowledged exclusive publication.
+    public var sha256: String?
 }
 
 public struct HanlinScreenCaptureResult: Codable, Sendable {

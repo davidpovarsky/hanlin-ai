@@ -144,11 +144,24 @@ extension HanlinSystemServicesBroker {
             hostConfiguration: "configured", automaticRetryAllowed: false))
     }
 
+    nonisolated static var cloudResponseValuePaths: [[HanlinAppleJSONValueTransport.PathComponent]] {
+        HanlinAppleCapabilityCatalog.cloudTransportValuePaths
+    }
+
+    /// HanlinJSONValue Codable is tagged storage. Only the declared response
+    /// fields cross the ordinary JSON boundary; original file/artifact DTOs and
+    /// their date coding remain intact.
+    nonisolated static func cloudJSON(_ value: HanlinAppleCloudHostResponse) throws -> String {
+        String(decoding: try HanlinAppleJSONValueTransport.encode(value, valuePaths: cloudResponseValuePaths), as: UTF8.self)
+    }
+
+    nonisolated static func decodeCloudResponse(_ data: Data) throws -> HanlinAppleCloudHostResponse {
+        try HanlinAppleJSONValueTransport.decode(HanlinAppleCloudHostResponse.self, from: data,
+                                                valuePaths: cloudResponseValuePaths)
+    }
+
     nonisolated static func cloudJSON<Value: Encodable>(_ value: Value) throws -> String {
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
-        encoder.outputFormatting = [.sortedKeys]
-        return String(decoding: try encoder.encode(value), as: UTF8.self)
+        String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(value), as: UTF8.self)
     }
 
     nonisolated static func cloudValue<Value: Encodable>(_ value: Value) throws -> HanlinJSONValue {
@@ -228,42 +241,7 @@ extension HanlinSystemServicesBroker {
     }
 
     nonisolated static func cloudHostDescriptor(_ descriptor: HanlinAppleCapabilityDescriptor) -> HanlinAppleCapabilityDescriptor {
-        var entry = descriptor
-        guard entry.family == "cloudkit" || entry.operationID.hasPrefix("cloudkit.") else { return entry }
-        if entry.operationID == "cloudkit.export_asset",
-           var request = try? entry.requestSchemaObject(),
-           var properties = request["properties"] as? [String: Any] {
-            properties.removeValue(forKey: "outputResourceID")
-            request["properties"] = properties
-            request["required"] = (request["required"] as? [String] ?? []).filter { $0 != "outputResourceID" }
-            if let data = try? JSONSerialization.data(withJSONObject: request, options: [.sortedKeys]) {
-                entry.requestSchemaJSON = String(decoding: data, as: UTF8.self)
-            }
-        }
-        let native = (try? JSONSerialization.jsonObject(with: Data(entry.responseSchemaJSON.utf8))) as? [String: Any] ?? ["type": "object"]
-        let response: [String: Any] = [
-            "type": "object", "additionalProperties": false,
-            "required": ["operationID", "nativeResult", "completionStatus", "hostConfiguration", "hostOutputs", "automaticRetryAllowed"],
-            "properties": [
-                "operationID": ["const": entry.operationID], "nativeResult": native,
-                "completionStatus": ["enum": ["completed", "partial"]],
-                "hostConfiguration": ["enum": ["configured", "notConfigured"]],
-                "hostOutputs": ["type": "array", "items": ["type": "object"]],
-                "sharingPresentation": ["enum": ["notPresented", "presented", "presentationFailed"]],
-                "presentationError": ["type": "string"], "payloadWithheldAfterRevocation": ["type": "boolean"],
-                "automaticRetryAllowed": ["const": false]
-            ]
-        ]
-        if let data = try? JSONSerialization.data(withJSONObject: response, options: [.sortedKeys]) {
-            entry.responseSchemaJSON = String(decoding: data, as: UTF8.self)
-        }
-        entry.limitations.append(
-            "The original Host returns an additive operationID/nativeResult receipt envelope. Operational calls require its explicitly injected entitled service; unconfigured collections returns an honest empty list. No schema or container is installed from arguments.")
-        entry.limitations.append(
-            "Asset input resources follow unique sorted mutation.assets handle order and retain the original attachment authority. Export uses original scoped new-file storage; no raw output path or model output resource ID is accepted.")
-        entry.limitations.append(
-            "prepare_share requires the original active UI context and an injected trusted presenter before native access. A later presentation or artifact failure retains native receipts and never permits automatic replay. Actual signed account, UI and device acceptance is separate.")
-        return entry
+        HanlinAppleCapabilityCatalog.cloudTransportDescriptor(descriptor)
     }
 }
 

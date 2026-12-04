@@ -1,4 +1,5 @@
 import Foundation
+import HanlinLocalization
 import HanlinPlatformContracts
 import HanlinScriptDeviceServices
 
@@ -191,8 +192,7 @@ extension AppleNativeTool {
     }
 
     private static func cloudResponse(_ json: String) throws -> HanlinAppleCloudHostResponse {
-        let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
-        return try decoder.decode(HanlinAppleCloudHostResponse.self, from: Data(json.utf8))
+        try HanlinSystemServicesBroker.decodeCloudResponse(Data(json.utf8))
     }
 
     private static func cloudFieldText(_ value: HanlinJSONValue) -> String {

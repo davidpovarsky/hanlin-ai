@@ -133,7 +133,8 @@ extension HanlinAppleCapabilityCatalog {
         ], required: ["artifact", "sequence", "presentationTimeValue", "presentationTimeScale", "sourceOrientation", "sha256"])
         definitions["HanlinScreenCaptureRecording"] = object([
             "fileURL": ["type": "string", "format": "uri"], "typeIdentifier": string, "mimeType": string,
-            "byteCount": positive, "durationSeconds": nonnegative
+            "byteCount": positive, "durationSeconds": nonnegative,
+            "sha256": ["type": "string", "pattern": "^[0-9a-f]{64}$"]
         ], required: ["fileURL", "typeIdentifier", "byteCount", "durationSeconds"])
         return definitions
     }

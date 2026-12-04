@@ -18,20 +18,26 @@ public actor HanlinSystemServicesBroker {
     /// Encoded native progress values travel through the existing call's sink.
     /// This does not create an execution, owner, or second progress registry.
     public typealias ProgressHandler = @Sendable (String) async -> Void
-    private let contactsService = HanlinAppleContactsService()
+    let contactsService = HanlinAppleContactsService()
     private let weatherService = HanlinAppleWeatherService()
 
     let cloudService: HanlinAppleCloudService?
     let cloudSharingPresenter: HanlinCloudSharingPresenter?
+    var screenCaptureRecordingLease: HanlinAppleScreenCaptureHostOutputLease?
+    let prepareScreenCaptureBackgroundMicrophone:
+        (@MainActor @Sendable () async throws -> HanlinScreenCaptureMicrophoneLease)?
 
     public init(cloudService: HanlinAppleCloudService? = nil,
-                cloudSharingPresenter: HanlinCloudSharingPresenter? = nil) {
+                cloudSharingPresenter: HanlinCloudSharingPresenter? = nil,
+                prepareScreenCaptureBackgroundMicrophone:
+                    (@MainActor @Sendable () async throws -> HanlinScreenCaptureMicrophoneLease)? = nil) {
         self.cloudService = cloudService
         self.cloudSharingPresenter = cloudSharingPresenter
+        self.prepareScreenCaptureBackgroundMicrophone = prepareScreenCaptureBackgroundMicrophone
     }
     
     // Helper to check capabilities
-    nonisolated private func requireCapability(_ cap: String, in context: HanlinHostCallContext) throws {
+    nonisolated func requireCapability(_ cap: String, in context: HanlinHostCallContext) throws {
         let canonical = HanlinHostCapabilityAuthority.canonicalCapabilityID(cap)
         guard context.effectiveCapabilities.contains("all") || context.effectiveCapabilities.contains(where: {
             HanlinHostCapabilityAuthority.canonicalCapabilityID($0) == canonical
@@ -284,7 +290,7 @@ extension HanlinSystemServicesBroker {
                 context.appleOperationIDs?.contains($0.operationID) ?? true
             }.map { descriptor in
                 var entry = descriptor
-                let bound = Self.mediaOperation(entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
+                let bound = Self.mediaOperation(entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") || entry.operationID.hasPrefix("health.") ||
@@ -321,6 +327,10 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "cloudkit" {
                         entry = Self.cloudHostDescriptor(entry)
                         entry.toolIDs = ["apple_cloud"]
+                    }
+                    if entry.family == "screen_capture" {
+                        entry = Self.screenCaptureHostDescriptor(entry)
+                        entry.toolIDs = ["apple_screen_capture"]
                     }
                     if entry.family == "media" {
                         entry = Self.mediaHostDescriptor(entry)
@@ -381,6 +391,16 @@ extension HanlinSystemServicesBroker {
         let data = Data(parametersJSON.utf8)
         guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded) else {
             throw HanlinHostServiceError.invalidRequest("Apple API parameters must be a JSON object.")
+        }
+        if operationID.hasPrefix("screen_capture.") {
+            try requireCapability("screen_capture", in: context)
+            let action = String(operationID.dropFirst("screen_capture.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("Screen operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            return try await executeScreenCaptureRequest(HanlinScreenCaptureRequest.decode(json), context: context)
         }
         if operationID.hasPrefix("cloudkit.") {
             try requireCapability("cloud", in: context)
@@ -692,7 +712,7 @@ extension HanlinSystemServicesBroker {
         }
     }
 
-    private nonisolated func requireAppleOperation(_ operationID: String, context: HanlinHostCallContext) throws {
+    nonisolated func requireAppleOperation(_ operationID: String, context: HanlinHostCallContext) throws {
         guard context.allowsAppleAPI, context.appleOperationIDs?.contains(operationID) ?? true else {
             throw HanlinHostServiceError.capabilityNotGranted(operationID)
         }

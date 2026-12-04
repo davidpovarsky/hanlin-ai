@@ -17,6 +17,11 @@ enum BuiltinAppsIndex {
         #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(Translation)
         modules.append(HanlinAppleTranslationNativeAppModule())
         #endif
+        #if os(iOS) && !targetEnvironment(macCatalyst)
+        modules.append(HanlinAppleContactsNativeAppModule())
+        modules.append(HanlinAppleMusicNativeAppModule())
+        modules.append(HanlinAppleScreenCaptureNativeAppModule())
+        #endif
         return modules
     }
 }

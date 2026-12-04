@@ -387,8 +387,7 @@ public struct HanlinAppleCloudRequest: Codable, Sendable {
 
     public static func decode(_ json: String) throws -> Self {
         guard json.utf8.count <= 1_048_576 else { throw HanlinAppleCloudError.invalidRequest("cloud_request_size") }
-        let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
-        return try decoder.decode(Self.self, from: Data(json.utf8))
+        return try HanlinAppleJSONValueTransport.decodedDTOData(Self.self, from: Data(json.utf8))
     }
 
     public func encode(to encoder: Encoder) throws {

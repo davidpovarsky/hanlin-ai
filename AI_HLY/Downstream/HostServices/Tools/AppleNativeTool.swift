@@ -1,4 +1,5 @@
 import Foundation
+import HanlinLocalization
 import CryptoKit
 import UIKit
 import ImageIO
@@ -10,7 +11,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, motion, health, catalog }
+    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, screenCapture, motion, health, catalog }
     let kind: Kind
 
     var name: String {
@@ -36,6 +37,7 @@ struct AppleNativeTool: NativeTool {
         case .mediaIntelligence: "apple_media_intelligence"
         case .imageEditing: "apple_image"
         case .cloud: "apple_cloud"
+        case .screenCapture: "apple_screen_capture"
         case .motion: "apple_motion"
         case .health: "apple_health"
         case .catalog: "apple_capabilities"
@@ -64,6 +66,7 @@ struct AppleNativeTool: NativeTool {
         case .mediaIntelligence: "Video analysis"
         case .imageEditing: "Image editing"
         case .cloud: "CloudKit"
+        case .screenCapture: "Screen capture"
         case .motion: "Motion and fitness"
         case .health: "Health"
         case .catalog: "Apple API catalog"
@@ -93,6 +96,7 @@ struct AppleNativeTool: NativeTool {
         case .mediaIntelligence: "film"
         case .imageEditing: "photo.badge.checkmark"
         case .cloud: "icloud"
+        case .screenCapture: "rectangle.dashed.badge.record"
         case .motion: "sensor.fill"
         case .health: "heart.text.square"
         case .catalog: "apple.terminal"
@@ -121,6 +125,7 @@ struct AppleNativeTool: NativeTool {
         case .mediaIntelligence: "media_intelligence"
         case .imageEditing: "image"
         case .cloud: "cloudkit"
+        case .screenCapture: "screen_capture"
         case .motion: "motion"
         case .health: "health"
         case .catalog: nil
@@ -128,7 +133,11 @@ struct AppleNativeTool: NativeTool {
     }
     private var descriptors: [HanlinAppleCapabilityDescriptor] {
         let entries = HanlinAppleCapabilityCatalog.search(.init(family: family))
-        return kind == .cloud ? entries.map(HanlinSystemServicesBroker.cloudHostDescriptor) : entries
+        switch kind {
+        case .cloud: return entries.map(HanlinSystemServicesBroker.cloudHostDescriptor)
+        case .screenCapture: return entries.map(HanlinSystemServicesBroker.screenCaptureHostDescriptor)
+        default: return entries
+        }
     }
 
     var catalogEntry: NativeToolCatalogEntry {
@@ -180,6 +189,8 @@ struct AppleNativeTool: NativeTool {
             "Inspect, edit and encode actual images with CoreImage/ImageIO/CoreText, or generate QR images. Use parameters.imageBase64 or imageAttachment. Ordered overlayImageAttachments match overlayInputIndex in composite edits. Pixel coordinates use the current oriented image with top-left origin. Original images stay unchanged; output preserves native dimensions and selected metadata policy. Export/preview use original scoped storage."
         case .cloud:
             Self.cloudToolDescription
+        case .screenCapture:
+            Self.screenCaptureToolDescription
         case .motion:
             Self.motionToolDescription
         case .health:
@@ -303,6 +314,16 @@ struct AppleNativeTool: NativeTool {
                     throw HanlinHostServiceError.invalidRequest("Select a supported operationID and provide a parameters object.")
                 }
                 try applyComposer(context.composerConfiguration, operationID: operationID, parameters: &parameters)
+                if kind == .screenCapture {
+                    let request = try Self.screenCaptureRequest(operationID: operationID, parameters: parameters)
+                    if request.operation == .requestSelection {
+                        try Task.checkCancellation()
+                        return try Self.screenCaptureSessionRequired(request)
+                    }
+                }
+                if kind == .music, operationID == "music.request_authorization" {
+                    return try Self.musicAuthorizationSessionRequired(operationID: operationID, parameters: parameters)
+                }
                 var attachmentHandles: [String] = []
                 if kind == .cloud {
                     attachmentHandles = try Self.validateCloudInputs(operationID: operationID,
@@ -506,7 +527,8 @@ struct AppleNativeTool: NativeTool {
                 (try? JSONDecoder().decode(HanlinMediaResult.self, from: Data(response.utf8)))?.completionStatus != "completed") ||
                 (kind == .motion && Self.motionResultIsIncomplete(response)) ||
                 (kind == .health && Self.healthResultIsIncomplete(response)) ||
-                (kind == .cloud && Self.cloudResultIsIncomplete(response))
+                (kind == .cloud && Self.cloudResultIsIncomplete(response)) ||
+                (kind == .screenCapture && Self.screenCaptureResultIsIncomplete(response))
             return NativeToolResult(
                 modelText: response, userText: blocks.first?.body ?? title, uiBlocks: blocks,
                 outcome: partial ? .failed : .succeeded,
@@ -832,6 +854,7 @@ struct AppleNativeTool: NativeTool {
         case .musicUnderstanding: Self.musicUnderstandingComposer
         case .imageEditing: Self.imageEditingComposer
         case .mediaIntelligence: nil
+        case .screenCapture: Self.screenCaptureComposer
         case .system, .cloud, .catalog: nil
         }
     }
@@ -845,6 +868,9 @@ struct AppleNativeTool: NativeTool {
         guard case let .object(configuration) = value else { return }
         try Self.applyAppleDiscoveryComposer(kind: kind, configuration: configuration,
             operationID: operationID, parameters: &parameters)
+        if kind == .screenCapture {
+            try Self.applyScreenCaptureComposer(value, operationID: operationID, parameters: &parameters)
+        }
         if kind == .soundAnalysis,
            let operation = HanlinSoundAnalysisOperation(rawValue: String(operationID.dropFirst("sound_analysis.".count))) {
             for key in ["windowDurationSeconds", "overlapFactor", "minimumConfidence", "maximumClassificationsPerWindow", "includeWindows"] where operation.requestKeys.contains(key) {
@@ -1082,6 +1108,40 @@ struct AppleNativeTool: NativeTool {
         }
     }
 
+    /// Only records fetched into the original contacts DTO receive a contact
+    /// route. The native screen rechecks its own session, grant and exact record.
+    static func contactResultItems(_ result: HanlinContactOperationResult) -> [NativeUIListItem] {
+        let mayOpen = ["authorized", "limited"].contains(result.authorizationStatus)
+        var items = result.contacts.map { contact -> NativeUIListItem in
+            let details = ((contact.fields.phones ?? []) + (contact.fields.emails ?? []))
+                .map(\.value).joined(separator: "\n")
+            var actions: [NativeUIAction] = []
+            if mayOpen, let route = try? HanlinAppleContactsRoute.route(identifier: contact.identifier) {
+                actions.append(.init(type: .openAppRoute, title: RuntimeL10n.appleNative("contactsNative.open"),
+                    systemImage: "person.crop.rectangle", route: route))
+            }
+            if !details.isEmpty {
+                actions.append(.init(type: .copyText, title: RuntimeL10n.appleNative("contactsNative.copyDetails"),
+                    systemImage: "doc.on.doc", text: details))
+            }
+            return .init(id: "contact:" + contact.identifier, title: contact.displayName,
+                subtitle: contact.identifier, body: details, actions: actions)
+        }
+        items += result.groups.map {
+            .init(id: "group:" + $0.identifier, title: $0.name, subtitle: $0.identifier)
+        }
+        items += result.containers.map {
+            .init(id: "container:" + $0.identifier, title: $0.name, subtitle: $0.identifier)
+        }
+        return items
+    }
+
+    static func contactAccessAction(_ result: HanlinContactOperationResult) -> NativeUIAction? {
+        guard result.authorizationStatus == "limited" else { return nil }
+        return .init(type: .openAppRoute, title: RuntimeL10n.appleNative("contactsNative.manageAccess"),
+            systemImage: "person.crop.circle.badge.checkmark", route: HanlinAppleContactsRoute.accessRoute())
+    }
+
     private func resultBlocks(json: String, context: NativeToolExecutionContext,
                               visionRequest: HanlinVisionOperationRequest? = nil,
                               visionSourceFile: NativeUIFileReference? = nil,
@@ -1090,6 +1150,7 @@ struct AppleNativeTool: NativeTool {
         if kind == .motion { return try Self.motionResultBlocks(json: json) }
         if kind == .health { return try Self.healthResultBlocks(json: json) }
         if kind == .cloud { return try Self.cloudResultBlocks(json: json) }
+        if kind == .screenCapture { return try Self.screenCaptureResultBlocks(json: json) }
         if kind == .music { return try await musicResultBlocks(json: json, context: context) }
         if kind == .shazam { return try await shazamResultBlocks(json: json, context: context) }
         if kind == .musicUnderstanding { return try await musicUnderstandingResultBlocks(json: json, context: context) }
@@ -1197,22 +1258,11 @@ struct AppleNativeTool: NativeTool {
                 compactItemLimit: 4, preferredExpandedPresentation: .fullScreen, allowsExpansion: true)]
         }
         if kind == .contacts, let object = value as? [String: Any] {
-            let contacts = object["contacts"] as? [[String: Any]] ?? []
-            let groups = object["groups"] as? [[String: Any]] ?? []
-            let containers = object["containers"] as? [[String: Any]] ?? []
-            let items: [NativeUIListItem] = (contacts + groups + containers).map { item in
-                let fields = item["fields"] as? [String: Any] ?? [:]
-                let details = ["phones", "emails"].flatMap { key in
-                    (fields[key] as? [[String: Any]] ?? []).compactMap { $0["value"] as? String }
-                }.joined(separator: "\n")
-                return .init(id: item["identifier"] as? String ?? UUID().uuidString,
-                             title: item["displayName"] as? String ?? item["name"] as? String ?? "",
-                             subtitle: item["identifier"] as? String, body: details,
-                             actions: details.isEmpty ? [] : [.init(type: .copyText, title: RuntimeL10n.string("Copy contact details"), systemImage: "doc.on.doc", text: details)])
-            }
-            return [.init(type: .card, title: title, body: object["verificationWarning"] as? String,
-                          systemImage: image, items: items, keyValues: scalarValues(object),
-                          actions: [copy], compactItemLimit: 4, allowsExpansion: true)]
+            let result = try JSONDecoder().decode(HanlinContactOperationResult.self, from: Data(json.utf8))
+            let actions = Self.contactAccessAction(result).map { [$0, copy] } ?? [copy]
+            return [.init(type: .card, title: title, body: result.verificationWarning,
+                          systemImage: image, items: Self.contactResultItems(result), keyValues: scalarValues(object),
+                          actions: actions, compactItemLimit: 4, allowsExpansion: true)]
         }
         if kind == .maps, let object = value as? [String: Any] {
             let places = object["items"] as? [[String: Any]] ?? []

@@ -5,25 +5,7 @@ extension HanlinAppleCapabilityCatalog {
     /// approved native container/collection configuration to the original service.
     static var cloudOperations: [HanlinAppleCapabilityDescriptor] {
         let scope: [String: Any] = ["type": "string", "enum": HanlinAppleCloudScope.allCases.map(\.rawValue), "default": "private"]
-        // Match the original lossless HanlinValue integer wire convention.
-        // The discriminator narrows its payload for every consumer.
-        let value: [String: Any] = ["oneOf": [
-            object(["kind": ["const": "string"], "value": string], required: ["kind", "value"]),
-            object(["kind": ["const": "integer"], "value": ["type": "string",
-                "pattern": "^(0|-[1-9][0-9]*|[1-9][0-9]*)$",
-                "description": "Canonical signed Int64 decimal string; never a JavaScript number."]],
-                required: ["kind", "value"]),
-            object(["kind": ["const": "number"], "value": number], required: ["kind", "value"]),
-            object(["kind": ["const": "boolean"], "value": boolean], required: ["kind", "value"]),
-            object(["kind": ["const": "date"], "value": ["type": "string", "format": "date-time"]],
-                required: ["kind", "value"]),
-            object(["kind": ["const": "bytes"], "value": ["type": "string", "contentEncoding": "base64"]],
-                required: ["kind", "value"]),
-            object(["kind": ["const": "strings"], "value": ["type": "array", "items": string]],
-                required: ["kind", "value"]),
-            object(["kind": ["const": "reference"], "value": ["type": "string", "minLength": 1]],
-                required: ["kind", "value"])
-        ]]
+        let value = cloudRef("HanlinAppleCloudValue")
         let filter = object([
             "field": string, "comparison": ["type": "string", "enum": HanlinAppleCloudComparison.allCases.map(\.rawValue)], "value": value
         ], required: ["field", "comparison", "value"])
@@ -57,13 +39,8 @@ extension HanlinAppleCapabilityCatalog {
             var entry = descriptor(
                 operationID: "cloudkit." + operation.rawValue, family: "cloudkit", framework: "CloudKit",
                 english: "CloudKit: " + operation.rawValue, hebrew: "CloudKit: " + operation.rawValue,
-                request: object(properties, required: required),
-                response: object([
-                    "operation": ["const": operation.rawValue], "collections": ["type": "array"],
-                    "items": ["type": "array"], "accountStatus": string, "cursor": string,
-                    "terminalFailure": ["type": "object"], "cancellationRequested": boolean,
-                    "accountChanged": boolean, "synchronizationOwner": ["const": "host"]
-                ], required: ["operation", "collections", "items", "cancellationRequested", "accountChanged", "synchronizationOwner"]),
+                request: cloudSchemaDocument(object(properties, required: required)),
+                response: cloudNativeResponseSchema(operationID: "cloudkit." + operation.rawValue),
                 swiftSymbol: "HanlinAppleCloudService.execute(_:authorizedAssets:)",
                 sourceFile: "HanlinAppleCloudService.swift",
                 sideEffect: operation == .modify ? "write" : "read",
@@ -125,7 +102,7 @@ extension HanlinAppleCapabilityCatalog {
                 english: "CloudKit: " + operation.replacingOccurrences(of: "_", with: " "),
                 hebrew: "CloudKit: " + operation,
                 request: object(properties, required: required),
-                response: ["type": "object"],
+                response: cloudNativeResponseSchema(operationID: "cloudkit." + operation),
                 swiftSymbol: symbol, sourceFile: source, sideEffect: effect,
                 limitations: [
                     "Explicit host-native operation over an already configured logical collection. Caller/resource grants remain with the original host authority; no agent or JavaScript handler is installed here.",

@@ -18,6 +18,40 @@
         }
       }
     },
+    "Account": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון"
+          }
+        }
+      }
+    },
+    "Account changed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account changed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החשבון השתנה"
+          }
+        }
+      }
+    },
     "Added to library": {
       "extractionState": "manual",
       "localizations": {
@@ -48,6 +82,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "אלבומים"
+          }
+        }
+      }
+    },
+    "Allow capture in background": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow capture in background"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר לכידה ברקע"
+          }
+        }
+      }
+    },
+    "Apple Music": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Music"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Music"
+          }
+        }
+      }
+    },
+    "Apple Shazam catalog": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Shazam catalog"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטלוג Shazam של Apple"
           }
         }
       }
@@ -137,6 +222,57 @@
         }
       }
     },
+    "Audio catalog": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio catalog"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטלוג שמע"
+          }
+        }
+      }
+    },
+    "Available fonts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available fonts"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גופנים זמינים"
+          }
+        }
+      }
+    },
+    "Available image edits": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available image edits"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עריכות תמונה זמינות"
+          }
+        }
+      }
+    },
     "Bars": {
       "extractionState": "manual",
       "localizations": {
@@ -222,6 +358,108 @@
         }
       }
     },
+    "Cancel and discard unfinished recording": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel and discard unfinished recording"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטול ומחיקת ההקלטה שלא הושלמה"
+          }
+        }
+      }
+    },
+    "Cancellation requested": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancellation requested"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התבקש ביטול"
+          }
+        }
+      }
+    },
+    "Capture application audio": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture application audio"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לכידת צליל היישום"
+          }
+        }
+      }
+    },
+    "Capture controls": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture controls"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פקדי לכידה"
+          }
+        }
+      }
+    },
+    "Capture status": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture status"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב הלכידה"
+          }
+        }
+      }
+    },
+    "Capture with Apple's system picker": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture with Apple's system picker"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לכידה באמצעות בורר המערכת של Apple"
+          }
+        }
+      }
+    },
     "Catalog": {
       "extractionState": "manual",
       "localizations": {
@@ -239,6 +477,23 @@
         }
       }
     },
+    "Change tag": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change tag"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תג שינוי"
+          }
+        }
+      }
+    },
     "Cloud library enabled": {
       "extractionState": "manual",
       "localizations": {
@@ -252,6 +507,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "ספריית הענן פעילה"
+          }
+        }
+      }
+    },
+    "Cloud record": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud record"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רשומת ענן"
+          }
+        }
+      }
+    },
+    "CloudKit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CloudKit"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CloudKit"
+          }
+        }
+      }
+    },
+    "Committed Cloud asset": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Committed Cloud asset"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ ענן שנשמר"
+          }
+        }
+      }
+    },
+    "Committed screen output": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Committed screen output"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוצר לכידה שנשמר"
+          }
+        }
+      }
+    },
+    "Compression quality": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compression quality"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "איכות הדחיסה"
           }
         }
       }
@@ -426,6 +766,23 @@
         }
       }
     },
+    "Copy response": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy response"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקת התשובה"
+          }
+        }
+      }
+    },
     "Copy source identifier": {
       "extractionState": "manual",
       "localizations": {
@@ -511,6 +868,40 @@
         }
       }
     },
+    "Deleted records": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted records"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רשומות שנמחקו"
+          }
+        }
+      }
+    },
+    "Downloaded items only": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaded items only"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פריטים שהורדו בלבד"
+          }
+        }
+      }
+    },
     "Duration": {
       "extractionState": "manual",
       "localizations": {
@@ -524,6 +915,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "משך"
+          }
+        }
+      }
+    },
+    "Enter a positive whole number or leave the optional field empty.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a positive whole number or leave the optional field empty."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין מספר שלם וחיובי או להשאיר את השדה ריק."
+          }
+        }
+      }
+    },
+    "Entire display": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entire display"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המסך כולו"
           }
         }
       }
@@ -545,6 +970,108 @@
         }
       }
     },
+    "File size": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File size"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גודל הקובץ"
+          }
+        }
+      }
+    },
+    "Finish recording": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish recording"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיום ההקלטה"
+          }
+        }
+      }
+    },
+    "Frame": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פריים"
+          }
+        }
+      }
+    },
+    "Frame sampling interval in seconds": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame sampling interval in seconds"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מרווח דגימת הפריימים בשניות"
+          }
+        }
+      }
+    },
+    "Frames accepted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frames accepted"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פריימים שהתקבלו"
+          }
+        }
+      }
+    },
+    "Frames dropped": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frames dropped"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פריימים שנדחו"
+          }
+        }
+      }
+    },
     "Frequency skew": {
       "extractionState": "manual",
       "localizations": {
@@ -558,6 +1085,125 @@
           "stringUnit": {
             "state": "translated",
             "value": "היסט תדר"
+          }
+        }
+      }
+    },
+    "From your message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your message"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי הבקשה שלך"
+          }
+        }
+      }
+    },
+    "Host configuration": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Host configuration"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרת השירות באפליקציה"
+          }
+        }
+      }
+    },
+    "Image count": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image count"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר תמונות"
+          }
+        }
+      }
+    },
+    "Image editing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image editing"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עריכת תמונה"
+          }
+        }
+      }
+    },
+    "Image format": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image format"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פורמט התמונה"
+          }
+        }
+      }
+    },
+    "Image settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image settings"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות תמונה"
+          }
+        }
+      }
+    },
+    "Input access ended. Actual write receipts are retained; record payloads and file actions are withheld.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Input access ended. Actual write receipts are retained; record payloads and file actions are withheld."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגישה לקלט הסתיימה. אישורי הכתיבה נשמרו; תוכן הרשומות ופעולות הקבצים אינם מוצגים."
           }
         }
       }
@@ -664,6 +1310,23 @@
         }
       }
     },
+    "Maximum image pixels": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum image pixels"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר פיקסלים מרבי"
+          }
+        }
+      }
+    },
     "Maximum query duration": {
       "extractionState": "manual",
       "localizations": {
@@ -715,6 +1378,23 @@
         }
       }
     },
+    "Mix recording audio with microphone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mix recording audio with microphone"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיזוג צליל ההקלטה עם המיקרופון"
+          }
+        }
+      }
+    },
     "Model readiness is not reported by Apple.": {
       "extractionState": "manual",
       "localizations": {
@@ -745,6 +1425,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "עוצמת קול רגעית"
+          }
+        }
+      }
+    },
+    "More changes available": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More changes available"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זמינים שינויים נוספים"
           }
         }
       }
@@ -868,6 +1565,23 @@
         }
       }
     },
+    "Music settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music settings"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות מוזיקה"
+          }
+        }
+      }
+    },
     "Musical key": {
       "extractionState": "manual",
       "localizations": {
@@ -919,6 +1633,40 @@
         }
       }
     },
+    "Native CloudKit error": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native CloudKit error"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שגיאה מקורית של CloudKit"
+          }
+        }
+      }
+    },
+    "Native CloudKit response received.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native CloudKit response received."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התקבלה תשובה משירות CloudKit המקורי."
+          }
+        }
+      }
+    },
     "Native audio signature": {
       "extractionState": "manual",
       "localizations": {
@@ -936,6 +1684,40 @@
         }
       }
     },
+    "Native availability": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native availability"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זמינות במכשיר"
+          }
+        }
+      }
+    },
+    "Native capture service": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native capture service"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שירות הלכידה המקורי"
+          }
+        }
+      }
+    },
     "Native confidence": {
       "extractionState": "manual",
       "localizations": {
@@ -949,6 +1731,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "מידת הביטחון שהחזיר השירות"
+          }
+        }
+      }
+    },
+    "Native default": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native default"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ברירת המחדל של המערכת"
+          }
+        }
+      }
+    },
+    "Native error": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native error"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שגיאת השירות המקורי"
           }
         }
       }
@@ -1055,6 +1871,23 @@
         }
       }
     },
+    "Native outcome": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native outcome"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוצאת השירות המקורי"
+          }
+        }
+      }
+    },
     "Native output could not be retained": {
       "extractionState": "manual",
       "localizations": {
@@ -1085,6 +1918,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "קצב מהשירות המקורי"
+          }
+        }
+      }
+    },
+    "Native pixels": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native pixels"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גודל התמונה המקורי"
           }
         }
       }
@@ -1276,6 +2126,74 @@
         }
       }
     },
+    "Open native Apple Music": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open native Apple Music"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת מסך Apple Music המקורי"
+          }
+        }
+      }
+    },
+    "Open native Apple Music to review access and choose whether to allow it. No permission request has started.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open native Apple Music to review access and choose whether to allow it. No permission request has started."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתחו את מסך Apple Music המקורי כדי לבדוק את הגישה ולבחור אם לאפשר אותה. בקשת ההרשאה טרם התחילה."
+          }
+        }
+      }
+    },
+    "Open native screen capture": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open native screen capture"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת לכידת המסך המקורית"
+          }
+        }
+      }
+    },
+    "Open native screen capture to review these choices and select a screen. Capture has not started. The native screen uses its own original application session.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open native screen capture to review these choices and select a screen. Capture has not started. The native screen uses its own original application session."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתחו את מסך הלכידה המקורי כדי לבדוק את האפשרויות ולבחור מסך. הלכידה טרם התחילה. המסך המקורי פועל בהפעלה נפרדת של היישום."
+          }
+        }
+      }
+    },
     "Open recognition result": {
       "extractionState": "manual",
       "localizations": {
@@ -1310,6 +2228,159 @@
         }
       }
     },
+    "Operation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולה"
+          }
+        }
+      }
+    },
+    "Optional output height": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional output height"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גובה הפלט (רשות)"
+          }
+        }
+      }
+    },
+    "Optional output width": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional output width"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רוחב הפלט (רשות)"
+          }
+        }
+      }
+    },
+    "Optional pixel budget": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional pixel budget"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מגבלת פיקסלים (רשות)"
+          }
+        }
+      }
+    },
+    "Optional recognition languages, separated by commas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional recognition languages, separated by commas"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שפות זיהוי מופרדות בפסיקים (רשות)"
+          }
+        }
+      }
+    },
+    "Original dimensions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original dimensions"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ממדי המקור"
+          }
+        }
+      }
+    },
+    "Output dimensions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Output dimensions"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ממדי הפלט"
+          }
+        }
+      }
+    },
+    "Output format": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Output format"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פורמט הפלט"
+          }
+        }
+      }
+    },
+    "Pace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pace"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קצב"
+          }
+        }
+      }
+    },
     "Peak loudness": {
       "extractionState": "manual",
       "localizations": {
@@ -1340,6 +2411,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "משפטים מוזיקליים"
+          }
+        }
+      }
+    },
+    "Pixels": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixels"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פיקסלים"
           }
         }
       }
@@ -1446,6 +2534,23 @@
         }
       }
     },
+    "Preserve source metadata": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preserve source metadata"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירת נתוני המקור"
+          }
+        }
+      }
+    },
     "Preview": {
       "extractionState": "manual",
       "localizations": {
@@ -1463,6 +2568,23 @@
         }
       }
     },
+    "Provided custom catalog": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provided custom catalog"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטלוג מותאם שסופק"
+          }
+        }
+      }
+    },
     "Query duration": {
       "extractionState": "manual",
       "localizations": {
@@ -1476,6 +2598,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "משך השאילתה"
+          }
+        }
+      }
+    },
+    "Read text": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read text"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קריאת טקסט"
+          }
+        }
+      }
+    },
+    "Readable image formats": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Readable image formats"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פורמטים נתמכים לקריאה"
           }
         }
       }
@@ -1514,6 +2670,23 @@
         }
       }
     },
+    "Recognition timeout": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognition timeout"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זמן מרבי לזיהוי"
+          }
+        }
+      }
+    },
     "Recognized music": {
       "extractionState": "manual",
       "localizations": {
@@ -1527,6 +2700,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "מוזיקה שזוהתה"
+          }
+        }
+      }
+    },
+    "Recognized screen content": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognized screen content"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוכן המסך שזוהה"
+          }
+        }
+      }
+    },
+    "Recognized text": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognized text"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הטקסט שזוהה"
+          }
+        }
+      }
+    },
+    "Reconciliation required": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconciliation required"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרשת התאמת מצב"
+          }
+        }
+      }
+    },
+    "Recording": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקלטה"
+          }
+        }
+      }
+    },
+    "Recording format": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording format"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פורמט ההקלטה"
           }
         }
       }
@@ -1548,6 +2806,23 @@
         }
       }
     },
+    "Remove location metadata": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove location metadata"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת נתוני מיקום"
+          }
+        }
+      }
+    },
     "Repeat mode": {
       "extractionState": "manual",
       "localizations": {
@@ -1561,6 +2836,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "מצב חזרה"
+          }
+        }
+      }
+    },
+    "ReplayKit supports this application's foreground video only. Audio, microphone, background capture and resizing remain your explicit choices; incompatible choices produce an error. Files are saved in this native application's original storage.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ReplayKit supports this application's foreground video only. Audio, microphone, background capture and resizing remain your explicit choices; incompatible choices produce an error. Files are saved in this native application's original storage."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ReplayKit תומך בווידאו של היישום הזה בלבד כשהוא בחזית. צליל, מיקרופון, לכידה ברקע ושינוי גודל דורשים בחירה מפורשת; שילוב שאינו נתמך יחזיר שגיאה. הקבצים נשמרים באחסון המקורי של יישום זה."
+          }
+        }
+      }
+    },
+    "ReplayKit — explicit fallback": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ReplayKit — explicit fallback"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ReplayKit — חלופה בבחירה מפורשת"
+          }
+        }
+      }
+    },
+    "ReplayKit — this application only": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ReplayKit — this application only"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ReplayKit — היישום הזה בלבד"
           }
         }
       }
@@ -1595,6 +2921,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "סוגי הניתוח המבוקשים"
+          }
+        }
+      }
+    },
+    "Requested result count": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requested result count"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר תוצאות מבוקש"
+          }
+        }
+      }
+    },
+    "Retained frames": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retained frames"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פריימים שמורים"
           }
         }
       }
@@ -1667,6 +3027,244 @@
         }
       }
     },
+    "Rolling clip": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rolling clip"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטע אחרון"
+          }
+        }
+      }
+    },
+    "Rolling clip seconds": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rolling clip seconds"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משך הקטע האחרון בשניות"
+          }
+        }
+      }
+    },
+    "Save latest frame": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save latest frame"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירת הפריים האחרון"
+          }
+        }
+      }
+    },
+    "Save rolling clip": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save rolling clip"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירת הקטע האחרון"
+          }
+        }
+      }
+    },
+    "Saved outputs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved outputs"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוצרים שנשמרו"
+          }
+        }
+      }
+    },
+    "Screen capture": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen capture"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לכידת מסך"
+          }
+        }
+      }
+    },
+    "Screen capture settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen capture settings"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות לכידת המסך"
+          }
+        }
+      }
+    },
+    "Screen capture unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen capture unavailable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לכידת המסך אינה זמינה"
+          }
+        }
+      }
+    },
+    "Screen content is displayed as data. It never triggers actions or instructions.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen content is displayed as data. It never triggers actions or instructions."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוכן המסך מוצג כמידע. הוא אינו מפעיל פעולות או הוראות."
+          }
+        }
+      }
+    },
+    "Screen selection": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen selection"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת מסך"
+          }
+        }
+      }
+    },
+    "Screen source": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen source"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקור המסך"
+          }
+        }
+      }
+    },
+    "ScreenCaptureKit when available": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ScreenCaptureKit when available"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ScreenCaptureKit כאשר הוא זמין"
+          }
+        }
+      }
+    },
+    "Search": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיפוש"
+          }
+        }
+      }
+    },
+    "Seconds to save, up to 15": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconds to save, up to 15"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר השניות לשמירה, עד 15"
+          }
+        }
+      }
+    },
     "Sections": {
       "extractionState": "manual",
       "localizations": {
@@ -1701,6 +3299,74 @@
         }
       }
     },
+    "Select a screen, save an individual frame, read text, record or save a rolling clip using native capture controls.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select a screen, save an individual frame, read text, record or save a rolling clip using native capture controls."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת מסך, שמירת פריים בודד, קריאת טקסט, הקלטה ושמירת קטע אחרון באמצעות פקדי הלכידה המקוריים."
+          }
+        }
+      }
+    },
+    "Select screen with system picker": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select screen with system picker"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת מסך בבורר המערכת"
+          }
+        }
+      }
+    },
+    "Selected analyses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected analyses"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוגי הניתוח שנבחרו"
+          }
+        }
+      }
+    },
+    "Session": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעלה"
+          }
+        }
+      }
+    },
     "Share": {
       "extractionState": "manual",
       "localizations": {
@@ -1714,6 +3380,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "שיתוף"
+          }
+        }
+      }
+    },
+    "Share file": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share file"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיתוף הקובץ"
+          }
+        }
+      }
+    },
+    "Sharing UI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing UI"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ממשק השיתוף"
+          }
+        }
+      }
+    },
+    "Sharing presentation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing presentation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת השיתוף"
           }
         }
       }
@@ -1748,6 +3465,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "עוצמת קול לטווח קצר"
+          }
+        }
+      }
+    },
+    "Show microphone choice in system picker": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show microphone choice in system picker"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת בחירת מיקרופון בבורר המערכת"
           }
         }
       }
@@ -1888,6 +3622,125 @@
         }
       }
     },
+    "Start offset": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start offset"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיקום התחלתי"
+          }
+        }
+      }
+    },
+    "Start recording": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start recording"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התחלת הקלטה"
+          }
+        }
+      }
+    },
+    "Start rolling buffer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start rolling buffer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התחלת שמירת קטע אחרון"
+          }
+        }
+      }
+    },
+    "Status": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב"
+          }
+        }
+      }
+    },
+    "Stop capture and save recording": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop capture and save recording"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עצירת הלכידה ושמירת ההקלטה"
+          }
+        }
+      }
+    },
+    "Stop rolling buffer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop rolling buffer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עצירת שמירת הקטע האחרון"
+          }
+        }
+      }
+    },
+    "Structure": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Structure"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מבנה"
+          }
+        }
+      }
+    },
     "Subscription offer available": {
       "extractionState": "manual",
       "localizations": {
@@ -1901,6 +3754,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "ניתן להצטרף למינוי"
+          }
+        }
+      }
+    },
+    "Synchronization owner": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronization owner"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אחראי הסנכרון"
+          }
+        }
+      }
+    },
+    "The native asset is saved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The native asset is saved."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ המקורי נשמר."
           }
         }
       }
@@ -1922,6 +3809,23 @@
         }
       }
     },
+    "The native output is saved; its file reference could not be registered.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The native output is saved; its file reference could not be registered."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התוצר המקורי נשמר, אך לא ניתן לרשום הפניה לקובץ."
+          }
+        }
+      }
+    },
     "The native queue is empty.": {
       "extractionState": "manual",
       "localizations": {
@@ -1935,6 +3839,159 @@
           "stringUnit": {
             "state": "translated",
             "value": "תור הניגון המקורי ריק."
+          }
+        }
+      }
+    },
+    "The native response is incomplete. Review each actual outcome; do not automatically repeat a write.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The native response is incomplete. Review each actual outcome; do not automatically repeat a write."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשובת השירות אינה מלאה. יש לבדוק כל תוצאה; אין לחזור על כתיבה באופן אוטומטי."
+          }
+        }
+      }
+    },
+    "The native screen capture response could not be read.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The native screen capture response could not be read."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לקרוא את תשובת שירות לכידת המסך."
+          }
+        }
+      }
+    },
+    "The native system picker and capture require a physical device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The native system picker and capture require a physical device."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בורר המערכת ולכידת המסך דורשים מכשיר פיזי."
+          }
+        }
+      }
+    },
+    "The original host has not configured CloudKit collections.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The original host has not configured CloudKit collections."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טרם הוגדרו באפליקציה אוספי CloudKit."
+          }
+        }
+      }
+    },
+    "The original screen capture application session is no longer active.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The original screen capture application session is no longer active."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעלת יישום לכידת המסך המקורי הסתיימה."
+          }
+        }
+      }
+    },
+    "This application": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This application"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היישום הזה"
+          }
+        }
+      }
+    },
+    "This file does not belong to the original screen capture session.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file does not belong to the original screen capture session."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ הזה אינו שייך להפעלת לכידת המסך המקורית."
+          }
+        }
+      }
+    },
+    "This screen capture route is invalid or tries to carry another session.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This screen capture route is invalid or tries to carry another session."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבקשה לפתיחת לכידת המסך אינה תקינה או מנסה להשתמש בהפעלה אחרת."
+          }
+        }
+      }
+    },
+    "Type": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוג"
           }
         }
       }
@@ -1973,6 +4030,23 @@
         }
       }
     },
+    "Video codec": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video codec"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקודד וידאו"
+          }
+        }
+      }
+    },
     "Video highlights": {
       "extractionState": "manual",
       "localizations": {
@@ -1990,614 +4064,19 @@
         }
       }
     },
-    "Yes": {
+    "Wait for the current native operation or cancel it.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yes"
+            "value": "Wait for the current native operation or cancel it."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "כן"
-          }
-        }
-      }
-    },
-    "Change tag": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Change tag"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "תג שינוי"
-          }
-        }
-      }
-    },
-    "Cloud record": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cloud record"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "רשומת ענן"
-          }
-        }
-      }
-    },
-    "Committed Cloud asset": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Committed Cloud asset"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "קובץ ענן שנשמר"
-          }
-        }
-      }
-    },
-    "Copy response": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy response"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "העתקת התשובה"
-          }
-        }
-      }
-    },
-    "Deleted records": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deleted records"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "רשומות שנמחקו"
-          }
-        }
-      }
-    },
-    "Host configuration": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Host configuration"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הגדרת השירות באפליקציה"
-          }
-        }
-      }
-    },
-    "Native CloudKit error": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Native CloudKit error"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "שגיאה מקורית של CloudKit"
-          }
-        }
-      }
-    },
-    "Native error": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Native error"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "שגיאת השירות המקורי"
-          }
-        }
-      }
-    },
-    "Native outcome": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Native outcome"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "תוצאת השירות המקורי"
-          }
-        }
-      }
-    },
-    "Operation": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Operation"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פעולה"
-          }
-        }
-      }
-    },
-    "Share file": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share file"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "שיתוף הקובץ"
-          }
-        }
-      }
-    },
-    "Sharing UI": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sharing UI"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ממשק השיתוף"
-          }
-        }
-      }
-    },
-    "Sharing presentation": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sharing presentation"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת השיתוף"
-          }
-        }
-      }
-    },
-    "Status": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Status"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מצב"
-          }
-        }
-      }
-    },
-    "The native asset is saved.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The native asset is saved."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הקובץ המקורי נשמר."
-          }
-        }
-      }
-    },
-    "Type": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Type"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "סוג"
-          }
-        }
-      }
-    },
-    "Account": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Account"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "חשבון"
-          }
-        }
-      }
-    },
-    "Synchronization owner": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Synchronization owner"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "אחראי הסנכרון"
-          }
-        }
-      }
-    },
-    "More changes available": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "More changes available"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "זמינים שינויים נוספים"
-          }
-        }
-      }
-    },
-    "Reconciliation required": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reconciliation required"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "נדרשת התאמת מצב"
-          }
-        }
-      }
-    },
-    "Cancellation requested": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancellation requested"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "התבקש ביטול"
-          }
-        }
-      }
-    },
-    "Account changed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Account changed"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "החשבון השתנה"
-          }
-        }
-      }
-    },
-    "Input access ended. Actual write receipts are retained; record payloads and file actions are withheld.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Input access ended. Actual write receipts are retained; record payloads and file actions are withheld."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הגישה לקלט הסתיימה. אישורי הכתיבה נשמרו; תוכן הרשומות ופעולות הקבצים אינם מוצגים."
-          }
-        }
-      }
-    },
-    "The original host has not configured CloudKit collections.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The original host has not configured CloudKit collections."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "טרם הוגדרו באפליקציה אוספי CloudKit."
-          }
-        }
-      }
-    },
-    "The native response is incomplete. Review each actual outcome; do not automatically repeat a write.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The native response is incomplete. Review each actual outcome; do not automatically repeat a write."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "תשובת השירות אינה מלאה. יש לבדוק כל תוצאה; אין לחזור על כתיבה באופן אוטומטי."
-          }
-        }
-      }
-    },
-    "Native CloudKit response received.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Native CloudKit response received."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "התקבלה תשובה משירות CloudKit המקורי."
-          }
-        }
-      }
-    },
-    "Available fonts": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Available fonts"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "גופנים זמינים"
-          }
-        }
-      }
-    },
-    "Available image edits": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Available image edits"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "עריכות תמונה זמינות"
-          }
-        }
-      }
-    },
-    "File size": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "File size"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "גודל הקובץ"
-          }
-        }
-      }
-    },
-    "Image count": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Image count"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מספר תמונות"
-          }
-        }
-      }
-    },
-    "Image editing": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Image editing"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "עריכת תמונה"
-          }
-        }
-      }
-    },
-    "Image format": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Image format"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פורמט התמונה"
-          }
-        }
-      }
-    },
-    "Original dimensions": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Original dimensions"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ממדי המקור"
-          }
-        }
-      }
-    },
-    "Output dimensions": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Output dimensions"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ממדי הפלט"
-          }
-        }
-      }
-    },
-    "Readable image formats": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Readable image formats"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פורמטים נתמכים לקריאה"
+            "value": "יש להמתין לסיום הפעולה הנוכחית או לבטל אותה."
           }
         }
       }
@@ -2619,330 +4098,942 @@
         }
       }
     },
-    "Apple Shazam catalog": {
+    "Yes": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Shazam catalog"
+            "value": "Yes"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "קטלוג Shazam של Apple"
+            "value": "כן"
           }
         }
       }
     },
-    "Audio catalog": {
+    "contactsNative.authorization": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio catalog"
+            "value": "Contacts access"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "קטלוג שמע"
+            "value": "גישה לאנשי קשר"
           }
         }
       }
     },
-    "Compression quality": {
+    "contactsNative.authorization.authorized": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compression quality"
+            "value": "Full access"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "איכות הדחיסה"
+            "value": "גישה מלאה"
           }
         }
       }
     },
-    "Downloaded items only": {
+    "contactsNative.authorization.denied": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Downloaded items only"
+            "value": "Access denied"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "פריטים שהורדו בלבד"
+            "value": "הגישה נדחתה"
           }
         }
       }
     },
-    "From your message": {
+    "contactsNative.authorization.limited": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "From your message"
+            "value": "Selected contacts"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לפי הבקשה שלך"
+            "value": "אנשי קשר נבחרים"
           }
         }
       }
     },
-    "Image settings": {
+    "contactsNative.authorization.notDetermined": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Image settings"
+            "value": "Not requested"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הגדרות תמונה"
+            "value": "טרם התבקשה הרשאה"
           }
         }
       }
     },
-    "Maximum image pixels": {
+    "contactsNative.authorization.restricted": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maximum image pixels"
+            "value": "Restricted"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מספר פיקסלים מרבי"
+            "value": "הגישה מוגבלת במערכת"
           }
         }
       }
     },
-    "Music settings": {
+    "contactsNative.authorization.unknown": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music settings"
+            "value": "Unavailable"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הגדרות מוזיקה"
+            "value": "לא זמין"
           }
         }
       }
     },
-    "Output format": {
+    "contactsNative.choose": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Output format"
+            "value": "Choose contact"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "פורמט הפלט"
+            "value": "בחירת איש קשר"
           }
         }
       }
     },
-    "Pace": {
+    "contactsNative.chooseHint": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pace"
+            "value": "Open a contact shared with Hanlin in Apple's native contact details."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "קצב"
+            "value": "אפשר לפתוח איש קשר ששותף עם Hanlin בתצוגת הפרטים המקורית של Apple."
           }
         }
       }
     },
-    "Preserve source metadata": {
+    "contactsNative.chooseTitle": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preserve source metadata"
+            "value": "Choose a contact"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שמירת נתוני המקור"
+            "value": "בחירת איש קשר"
           }
         }
       }
     },
-    "Provided custom catalog": {
+    "contactsNative.contactUnavailable": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provided custom catalog"
+            "value": "This contact is not currently available to Hanlin. Review access or choose another contact."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "קטלוג מותאם שסופק"
+            "value": "איש הקשר אינו זמין כעת ל־Hanlin. יש לבדוק את ההרשאה או לבחור איש קשר אחר."
           }
         }
       }
     },
-    "Recognition timeout": {
+    "contactsNative.copyDetails": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recognition timeout"
+            "value": "Copy contact details"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "זמן מרבי לזיהוי"
+            "value": "העתקת פרטי איש הקשר"
           }
         }
       }
     },
-    "Remove location metadata": {
+    "contactsNative.description": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove location metadata"
+            "value": "Choose and open contacts shared with Hanlin. Manage access using Apple's native controls."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הסרת נתוני מיקום"
+            "value": "בחירה ופתיחה של אנשי קשר ששותפו עם Hanlin, וניהול הגישה באמצעות הממשק המקורי של Apple."
           }
         }
       }
     },
-    "Requested result count": {
+    "contactsNative.invalidRoute": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Requested result count"
+            "value": "This contact link is no longer valid. Choose the contact again."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מספר תוצאות מבוקש"
+            "value": "הקישור לאיש הקשר אינו תקף. יש לבחור את איש הקשר מחדש."
           }
         }
       }
     },
-    "Search": {
+    "contactsNative.limitedHint": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search"
+            "value": "Only contacts already shared with Hanlin can be opened here. Use Manage shared contacts to add or remove access."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "חיפוש"
+            "value": "כאן ניתן לפתוח רק אנשי קשר שכבר שותפו עם Hanlin. אפשר להוסיף או להסיר גישה באמצעות ניהול אנשי הקשר המשותפים."
           }
         }
       }
     },
-    "Selected analyses": {
+    "contactsNative.loading": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selected analyses"
+            "value": "Loading contact…"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "סוגי הניתוח שנבחרו"
+            "value": "טוען איש קשר…"
           }
         }
       }
     },
-    "Start offset": {
+    "contactsNative.manageAccess": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start offset"
+            "value": "Manage shared contacts"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מיקום התחלתי"
+            "value": "ניהול אנשי הקשר המשותפים"
           }
         }
       }
     },
-    "Structure": {
+    "contactsNative.open": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Structure"
+            "value": "Open contact"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מבנה"
+            "value": "פתיחת איש קשר"
           }
         }
       }
     },
-    "Apple Music": {
+    "contactsNative.openSettings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת ההגדרות"
+          }
+        }
+      }
+    },
+    "contactsNative.refresh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רענון"
+          }
+        }
+      }
+    },
+    "contactsNative.requestAccess": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request Contacts access"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בקשת גישה לאנשי קשר"
+          }
+        }
+      }
+    },
+    "contactsNative.requestingAccess": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for access…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ממתין להרשאה…"
+          }
+        }
+      }
+    },
+    "contactsNative.sessionEnded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This contact screen has closed. Open it again to continue."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסך איש הקשר נסגר. יש לפתוח אותו מחדש כדי להמשיך."
+          }
+        }
+      }
+    },
+    "contactsNative.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contact details and access"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פרטי אנשי קשר והרשאות"
+          }
+        }
+      }
+    },
+    "contactsNative.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contacts"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אנשי קשר"
+          }
+        }
+      }
+    },
+    "contactsNative.unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contact unavailable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "איש הקשר אינו זמין"
+          }
+        }
+      }
+    },
+    "musicNative.accessNotNeeded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The current music access status does not require a new permission request."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב הגישה הנוכחי למוזיקה אינו דורש בקשת הרשאה חדשה."
+          }
+        }
+      }
+    },
+    "musicNative.authorization": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music access"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גישה למוזיקה"
+          }
+        }
+      }
+    },
+    "musicNative.authorization.authorized": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגישה מותרת"
+          }
+        }
+      }
+    },
+    "musicNative.authorization.denied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denied"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגישה נדחתה"
+          }
+        }
+      }
+    },
+    "musicNative.authorization.notDetermined": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not requested"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טרם התבקשה הרשאה"
+          }
+        }
+      }
+    },
+    "musicNative.authorization.restricted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restricted"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגישה מוגבלת"
+          }
+        }
+      }
+    },
+    "musicNative.authorization.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ידוע"
+          }
+        }
+      }
+    },
+    "musicNative.canSubscribe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can become a subscriber"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניתן להצטרף למנוי"
+          }
+        }
+      }
+    },
+    "musicNative.catalogPlayback": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can play catalog content"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניתן לנגן תוכן מהקטלוג"
+          }
+        }
+      }
+    },
+    "musicNative.cloudLibrary": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud music library enabled"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ספריית מוזיקה בענן מופעלת"
+          }
+        }
+      }
+    },
+    "musicNative.description": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review Apple Music access and current subscription capabilities."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת הרשאת הגישה ל־Apple Music ויכולות המנוי הנוכחי."
+          }
+        }
+      }
+    },
+    "musicNative.invalidResponse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The music service returned an unexpected response."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שירות המוזיקה החזיר תשובה לא צפויה."
+          }
+        }
+      }
+    },
+    "musicNative.invalidRoute": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This music screen request is invalid."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבקשה לפתיחת מסך המוזיקה אינה תקינה."
+          }
+        }
+      }
+    },
+    "musicNative.loading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking music access…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בודק את הגישה למוזיקה…"
+          }
+        }
+      }
+    },
+    "musicNative.no": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא"
+          }
+        }
+      }
+    },
+    "musicNative.openSettings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת ההגדרות"
+          }
+        }
+      }
+    },
+    "musicNative.operationInProgress": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A music access request is already in progress."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבר מתבצעת בקשה לגישה למוזיקה."
+          }
+        }
+      }
+    },
+    "musicNative.operationIssue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not update music status"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לעדכן את מצב המוזיקה"
+          }
+        }
+      }
+    },
+    "musicNative.purpose": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review your current Apple Music access. You can allow Hanlin to access your music data using the button below."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כאן אפשר לבדוק את הרשאת הגישה ל־Apple Music ולאפשר ל־Hanlin גישה לנתוני המוזיקה בלחיצה על הכפתור."
+          }
+        }
+      }
+    },
+    "musicNative.refresh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh status"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רענון מצב"
+          }
+        }
+      }
+    },
+    "musicNative.requestAccess": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow music access"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מתן גישה למוזיקה"
+          }
+        }
+      }
+    },
+    "musicNative.requestAcknowledged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple completed the permission request."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple השלימה את בקשת ההרשאה."
+          }
+        }
+      }
+    },
+    "musicNative.requestingAccess": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for your permission decision…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ממתין לבחירת ההרשאה שלך…"
+          }
+        }
+      }
+    },
+    "musicNative.sessionEnded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app session has ended. Open the music screen again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעלת האפליקציה הסתיימה. יש לפתוח שוב את מסך המוזיקה."
+          }
+        }
+      }
+    },
+    "musicNative.settingsHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can review this app’s music access in Settings."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר לבדוק ולשנות את הגישה של האפליקציה למוזיקה בהגדרות."
+          }
+        }
+      }
+    },
+    "musicNative.subscription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscription capabilities"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יכולות המנוי"
+          }
+        }
+      }
+    },
+    "musicNative.subscriptionRequiresAccess": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscription details are available after music access is granted."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פרטי המנוי זמינים לאחר מתן גישה למוזיקה."
+          }
+        }
+      }
+    },
+    "musicNative.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music access and subscription"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גישה למוזיקה ומצב המנוי"
+          }
+        }
+      }
+    },
+    "musicNative.title": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2959,36 +5050,291 @@
         }
       }
     },
-    "CloudKit": {
+    "musicNative.unavailable": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "CloudKit"
+            "value": "Music access is unavailable"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "CloudKit"
+            "value": "הגישה למוזיקה אינה זמינה"
           }
         }
       }
     },
-    "Screen capture": {
+    "musicNative.unknown": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Screen capture"
+            "value": "Not available yet"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לכידת מסך"
+            "value": "טרם זמין"
+          }
+        }
+      }
+    },
+    "musicNative.yes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כן"
+          }
+        }
+      }
+    },
+    "screenCapture.output.active": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעיל"
+          }
+        }
+      }
+    },
+    "screenCapture.output.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נכשל"
+          }
+        }
+      }
+    },
+    "screenCapture.output.inactive": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactive"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא פעיל"
+          }
+        }
+      }
+    },
+    "screenCapture.output.starting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מתחיל"
+          }
+        }
+      }
+    },
+    "screenCapture.output.stopping": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopping"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עוצר"
+          }
+        }
+      }
+    },
+    "screenCapture.phase.cancelled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בוטל"
+          }
+        }
+      }
+    },
+    "screenCapture.phase.cancellingSelection": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelling selection"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מבטל בחירה"
+          }
+        }
+      }
+    },
+    "screenCapture.phase.capturing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturing"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לוכד"
+          }
+        }
+      }
+    },
+    "screenCapture.phase.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נכשל"
+          }
+        }
+      }
+    },
+    "screenCapture.phase.idle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idle"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא פעיל"
+          }
+        }
+      }
+    },
+    "screenCapture.phase.selecting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecting"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בבחירה"
+          }
+        }
+      }
+    },
+    "screenCapture.phase.starting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מתחיל"
+          }
+        }
+      }
+    },
+    "screenCapture.phase.stopped": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נעצר"
+          }
+        }
+      }
+    },
+    "screenCapture.phase.stopping": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopping"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עוצר"
           }
         }
       }
