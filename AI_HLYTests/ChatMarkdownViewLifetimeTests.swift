@@ -1,0 +1,258 @@
+import Foundation
+import HanlinLocalization
+import SwiftStreamingMarkdown
+import SwiftUI
+import Testing
+import UIKit
+@testable import AI_Hanlin
+
+/// Covers the App's original wrapper, including its source-scoped callbacks.
+/// The SDK consumer has its own gate; this does not replace or rerun that gate.
+@MainActor
+@Suite("Original App Markdown callback lifetime", .serialized)
+struct ChatMarkdownViewLifetimeTests {
+    @Test(arguments: [false, true])
+    func originalWrapperReleasesEmbeddedOwnerAndPreservesCallbacks(documentSelection: Bool) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive },
+            "An actual foreground App test-host scene is required.")
+        let previousKeyWindow = scene.windows.first { $0.isKeyWindow }
+        let window = UIWindow(windowScene: scene)
+        window.frame = scene.coordinateSpace.bounds
+        let container = UIViewController()
+        let host = UIHostingController(rootView: AnyView(EmptyView()))
+        window.rootViewController = container
+        container.loadViewIfNeeded()
+        container.addChild(host)
+        host.loadViewIfNeeded()
+        host.view.translatesAutoresizingMaskIntoConstraints = false
+        container.view.addSubview(host.view)
+        host.didMove(toParent: container)
+        NSLayoutConstraint.activate([
+            host.view.leadingAnchor.constraint(equalTo: container.view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
+            host.view.trailingAnchor.constraint(equalTo: container.view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
+            host.view.topAnchor.constraint(equalTo: container.view.safeAreaLayoutGuide.topAnchor, constant: 16),
+            host.view.bottomAnchor.constraint(equalTo: container.view.safeAreaLayoutGuide.bottomAnchor, constant: -16)
+        ])
+        defer {
+            host.rootView = AnyView(EmptyView())
+            host.view.endEditing(true)
+            host.willMove(toParent: nil)
+            host.view.removeFromSuperview()
+            host.removeFromParent()
+            window.isHidden = true
+            window.rootViewController = nil
+            previousKeyWindow?.makeKey()
+        }
+
+        let source = ChatExcerptSource(chatRecordID: UUID(), messageID: UUID(), groupID: UUID(),
+                                       runID: UUID(), title: "Original App source")
+        let probe = NativeProbe()
+        let actions = ActionLog()
+        let callbacks = CallbackLog()
+        // The synchronous installer retains no View/owner in this async frame.
+        installOriginalWrapper(in: host, source: source, documentSelection: documentSelection,
+                               probe: probe, actions: actions, callbacks: callbacks)
+        window.makeKeyAndVisible()
+        let deadline = ContinuousClock.now.advanced(by: .seconds(2))
+        repeat {
+            window.layoutIfNeeded()
+            container.view.layoutIfNeeded()
+            host.view.layoutIfNeeded()
+            if callbacks.rendered > 0 && (documentSelection || probe.button?.window === window) { break }
+            try await Task.sleep(for: .milliseconds(20))
+        } while ContinuousClock.now < deadline
+
+        try #require(window.isKeyWindow && !window.isHidden && host.view.window === window)
+        let paragraph = try #require(textViews(in: host.view).first {
+            $0.textStorage.string.contains("Original App before")
+                && (documentSelection || !attachments(in: $0).isEmpty)
+        }, "The actual App wrapper must create its original native Markdown paragraph.")
+        let originalAttachments = attachments(in: paragraph)
+        try #require(paragraph.window === window)
+        let button: UIButton?
+        if documentSelection {
+            // The original selection projection expands rich slots into their
+            // copy text; it intentionally does not mount the embedded control.
+            try #require(originalAttachments.isEmpty && probe.button == nil)
+            #expect(paragraph.isScrollEnabled)
+            #expect(paragraph.textStorage.string.contains("Original embedded copy"))
+            button = nil
+        } else {
+            let nativeButton = try #require(probe.button, "The normal App document must mount its native rich child.")
+            try #require(nativeButton.window === window && nativeButton.bounds.width > 0 && nativeButton.bounds.height > 0)
+            try #require(originalAttachments.count == 1)
+            button = nativeButton
+        }
+        try #require(callbacks.rendered > 0 && !callbacks.renderedMessageIDs.isEmpty)
+        #expect(callbacks.renderedMessageIDs.allSatisfy { $0 == source.messageID })
+        #expect(probe.ownerIsAlive)
+        button?.sendActions(for: .touchUpInside)
+        let expectedActionCount = documentSelection ? 0 : 1
+        #expect(actions.calls == expectedActionCount)
+
+        // Exercise the real native delegate/menu callbacks. This is not a claim
+        // about the visual edit menu, touch gestures or spoken accessibility.
+        try exerciseOriginalSelection(in: paragraph, documentSelection: documentSelection, callbacks: callbacks)
+
+        // Retain the native document/attachment/control after the real App View
+        // retires. An unrelated callback must not retain its embedded renderer.
+        host.rootView = AnyView(EmptyView())
+        for _ in 0..<8 {
+            container.view.layoutIfNeeded()
+            host.view.layoutIfNeeded()
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        #expect(paragraph.window == nil && button?.window == nil)
+        #expect(!probe.ownerIsAlive, "Retired App callback wrappers must release the embedded action owner.")
+        button?.sendActions(for: .touchUpInside)
+        #expect(actions.calls == expectedActionCount, "The retained original control must not reach a retired renderer.")
+        withExtendedLifetime((paragraph, originalAttachments, button)) {}
+    }
+
+    private func installOriginalWrapper(
+        in host: UIHostingController<AnyView>, source: ChatExcerptSource, documentSelection: Bool,
+        probe: NativeProbe, actions: ActionLog, callbacks: CallbackLog
+    ) {
+        let owner = ActionOwner(log: actions)
+        probe.owner = owner
+        host.rootView = AnyView(
+            ChatMarkdownView(
+                text: "Original App before and after שלום 👋🏽",
+                documentParts: [
+                    .init(id: "before", sourcePrefix: "before:", markdown: "Original App before\n\n"),
+                    .init(id: "original-app-action", selectionText: "Original embedded copy"),
+                    .init(id: "after", sourcePrefix: "after:", markdown: "\n\nOriginal App after שלום 👋🏽")
+                ],
+                embeddedBlockRenderer: { id in
+                    guard id == "original-app-action" else { return nil }
+                    return AnyView(NativeActionButton(owner: owner, probe: probe).frame(minHeight: 44))
+                },
+                savePersonal: { callbacks.personal.append($0) },
+                saveKnowledge: { callbacks.knowledge.append($0) },
+                onRendered: { callbacks.rendered += 1 },
+                documentSelectionMode: documentSelection,
+                onSelectionChanged: { callbacks.changed.append($0) },
+                allowsRemoteImages: false
+            )
+            .environment(\.chatExcerptSource, source)
+            .environment(\.chatMarkdownDidRender, { callbacks.renderedMessageIDs.append($0) })
+            .environment(\.chatMarkdownSelectionActivity, { id, active in callbacks.activity.append((id, active)) })
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        )
+    }
+
+    private func exerciseOriginalSelection(
+        in paragraph: UITextView, documentSelection: Bool, callbacks: CallbackLog
+    ) throws {
+        let quote = "שלום 👋🏽"
+        let renderedBlock = "Original App after שלום 👋🏽"
+        let expectedRange = (renderedBlock as NSString).range(of: quote, options: .literal)
+        let range = (paragraph.textStorage.string as NSString).range(of: quote, options: .literal)
+        try #require(range.location != NSNotFound && range.length == quote.utf16.count)
+        try #require(range.location > expectedRange.location,
+                     "The actual native document selection must follow another source block.")
+        try #require(paragraph.becomeFirstResponder() && paragraph.isFirstResponder)
+        paragraph.selectedRange = range
+        let delegate = try #require(paragraph.delegate)
+        delegate.textViewDidChangeSelection?(paragraph)
+        let changed = try #require(callbacks.changed.last)
+        #expect(changed.text.utf16.elementsEqual(quote.utf16))
+        // The original selection model supplies this block's local coordinate
+        // space, not the native document's global offset across prior content.
+        #expect(changed.renderedText.utf16.elementsEqual(renderedBlock.utf16))
+        #expect(changed.range == expectedRange && changed.isExactRenderedRange)
+        let sourceBlockID = try #require(changed.sourceBlockID)
+        #expect(sourceBlockID.hasPrefix("after:"))
+        #expect(callbacks.activity.last?.1 == true)
+
+        let menu = try #require(delegate.textView?(paragraph, editMenuForTextIn: range, suggestedActions: []))
+        let menuActions = actions(in: menu)
+        let personal = try #require(menuActions.first {
+            $0.title == String(localized: "Save for myself", bundle: HanlinLocalization.bundle)
+        })
+        let knowledge = try #require(menuActions.first {
+            $0.title == String(localized: "Save to knowledge", bundle: HanlinLocalization.bundle)
+        })
+        // Dispatch the actual menu UIActions through UIKit; no private action
+        // handler or substitute selection callback is injected into the View.
+        let personalControl = UIButton(type: .system)
+        personalControl.addAction(personal, for: .touchUpInside)
+        personalControl.sendActions(for: .touchUpInside)
+        let knowledgeControl = UIButton(type: .system)
+        knowledgeControl.addAction(knowledge, for: .touchUpInside)
+        knowledgeControl.sendActions(for: .touchUpInside)
+        try #require(callbacks.personal.count == 1 && callbacks.knowledge.count == 1)
+        let saved = try #require(callbacks.personal.first)
+        #expect(saved.text.utf16.elementsEqual(quote.utf16))
+        #expect(saved.renderedText.utf16.elementsEqual(changed.renderedText.utf16))
+        #expect(saved.range == expectedRange && saved.isExactRenderedRange)
+        #expect(saved.sourceBlockID == (documentSelection ? "hanlin-message:" + sourceBlockID : sourceBlockID))
+        #expect(callbacks.knowledge[0].utf16.elementsEqual(quote.utf16))
+        // This synchronous scope releases the menu, actions and temporary
+        // dispatch controls before the native lifetime assertions run.
+    }
+
+    private func actions(in menu: UIMenu) -> [UIAction] {
+        menu.children.flatMap { element in
+            if let action = element as? UIAction { return [action] }
+            if let submenu = element as? UIMenu { return actions(in: submenu) }
+            return []
+        }
+    }
+
+    private func textViews(in view: UIView) -> [UITextView] {
+        (view as? UITextView).map { [$0] } ?? view.subviews.flatMap { textViews(in: $0) }
+    }
+
+    private func attachments(in view: UITextView) -> [NSTextAttachment] {
+        var result: [NSTextAttachment] = []
+        view.textStorage.enumerateAttribute(.attachment, in: NSRange(location: 0, length: view.textStorage.length)) {
+            value, _, _ in if let attachment = value as? NSTextAttachment { result.append(attachment) }
+        }
+        return result
+    }
+
+    @MainActor private final class NativeProbe {
+        weak var owner: ActionOwner?
+        weak var button: UIButton?
+        var ownerIsAlive: Bool { owner != nil }
+    }
+
+    @MainActor private final class ActionLog {
+        var calls = 0
+    }
+
+    @MainActor private final class CallbackLog {
+        var rendered = 0
+        var renderedMessageIDs: [UUID] = []
+        var personal: [ChatTextQuote] = []
+        var knowledge: [String] = []
+        var changed: [ChatTextQuote] = []
+        var activity: [(UUID, Bool)] = []
+    }
+
+    @MainActor private final class ActionOwner {
+        let log: ActionLog
+        init(log: ActionLog) { self.log = log }
+    }
+
+    private struct NativeActionButton: UIViewRepresentable {
+        weak var owner: ActionOwner?
+        let probe: NativeProbe
+
+        func makeUIView(context: Context) -> UIButton {
+            let button = UIButton(type: .system)
+            var configuration = UIButton.Configuration.bordered()
+            configuration.title = "Original App retained action"
+            button.configuration = configuration
+            button.accessibilityIdentifier = "hanlin-app-markdown-retained-action"
+            button.addAction(UIAction { [weak owner] _ in owner?.log.calls += 1 }, for: .touchUpInside)
+            probe.button = button
+            return button
+        }
+
+        func updateUIView(_ uiView: UIButton, context: Context) {}
+    }
+}

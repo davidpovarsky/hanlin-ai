@@ -66,16 +66,16 @@ struct ChatMarkdownView: View {
     }
 
     private var renderedHandler: @MainActor @Sendable () -> Void {
-        {
+        { [onRendered, messageID = source?.messageID, markdownDidRender] in
             onRendered?()
-            if let messageID = source?.messageID { markdownDidRender?(messageID) }
+            if let messageID { markdownDidRender?(messageID) }
         }
     }
 
     private var selectionActionHandler: @MainActor @Sendable (String, MarkdownTextSelection) -> Void {
-        { actionID, selection in
+        { [savePersonal = scopedSavePersonal, saveKnowledge] actionID, selection in
             if actionID == "hanlin.savePersonal" {
-                scopedSavePersonal?(ChatTextQuote(text: selection.text, renderedText: selection.renderedText,
+                savePersonal?(ChatTextQuote(text: selection.text, renderedText: selection.renderedText,
                     range: selection.range, sourceBlockID: selection.sourceBlockID))
             } else if actionID == "hanlin.saveKnowledge" {
                 saveKnowledge?(selection.text)
@@ -84,11 +84,11 @@ struct ChatMarkdownView: View {
     }
 
     private var selectionActivityHandler: @MainActor @Sendable (UUID, Bool) -> Void {
-        { activityID, active in selectionActivity?(activityID, active) }
+        { [selectionActivity] activityID, active in selectionActivity?(activityID, active) }
     }
 
     private var selectionChangedHandler: @MainActor (MarkdownTextSelection) -> Void {
-        { selection in
+        { [onSelectionChanged] selection in
             onSelectionChanged?(ChatTextQuote(text: selection.text, renderedText: selection.renderedText,
                 range: selection.range, sourceBlockID: selection.sourceBlockID))
         }

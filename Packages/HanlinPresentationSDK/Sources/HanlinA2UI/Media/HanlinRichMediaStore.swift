@@ -19,6 +19,8 @@ public actor HanlinRichMediaStore {
     public struct LinkMetadata: Sendable {
         public let source: URL
         public let title: String
+        /// Optional display metadata supplied by the fetched page, not verified publisher identity.
+        public let siteName: String?
         public let summary: String
         public let thumbnail: URL?
         public let created: Date
@@ -31,9 +33,13 @@ public actor HanlinRichMediaStore {
 
     private enum Kind: Hashable, Sendable { case image, document }
     private struct Request: Hashable, Sendable { let url: URL; let kind: Kind }
+    private enum Payload: Sendable {
+        case image(ImageFile)
+        case document(LinkMetadata)
+    }
     private struct Pending: Sendable {
         let id: UUID
-        let task: Task<Data, any Error>
+        let task: Task<Payload, any Error>
         var consumers: Set<UUID>
     }
     private var pending: [Request: Pending] = [:]
@@ -42,48 +48,59 @@ public actor HanlinRichMediaStore {
     private let ttl: TimeInterval = 300
     private let maximumCacheBytes = 48 * 1024 * 1024
     private let maximumCacheEntries = 20
-    private let directory = FileManager.default.temporaryDirectory
-        .appending(path: "HanlinRichMedia", directoryHint: .isDirectory)
+    private let directory: URL
+    private let imageData: @Sendable (URL) async throws -> Data
+    private let documentData: @Sendable (URL) async throws -> Data
+    private let thumbnailData: @Sendable (Data) async throws -> Data
+    private let metadataFromData: @Sendable (Data, URL) async throws -> LinkMetadata
+    private let pendingConsumersDidChange: (@Sendable (URL, Bool, Int) -> Void)?
 
     private init() {
+        directory = FileManager.default.temporaryDirectory
+            .appending(path: "HanlinRichMedia", directoryHint: .isDirectory)
+        imageData = { try await Self.fetch($0, kind: .image) }
+        documentData = { try await Self.fetch($0, kind: .document) }
+        thumbnailData = { try await Self.thumbnail($0) }
+        metadataFromData = { try await Self.parseMetadata($0, source: $1) }
+        pendingConsumersDidChange = nil
         // This actor is a singleton. A new process has no live preview lease from
         // its predecessor; remove only this feature's disposable cache.
         try? FileManager.default.removeItem(at: directory)
     }
 
+    // Internal fixture seam: production keeps the original transport/decoder
+    // above. Tests use a unique directory and synchronously observe admission,
+    // then suspend those operations to exercise the real actor and file writes.
+    init(cacheDirectory: URL,
+         imageData: @escaping @Sendable (URL) async throws -> Data,
+         documentData: @escaping @Sendable (URL) async throws -> Data,
+         thumbnailData: @escaping @Sendable (Data) async throws -> Data,
+         metadataFromData: (@Sendable (Data, URL) async throws -> LinkMetadata)? = nil,
+         pendingConsumersDidChange: (@Sendable (URL, Bool, Int) -> Void)? = nil) {
+        directory = cacheDirectory
+        self.imageData = imageData
+        self.documentData = documentData
+        self.thumbnailData = thumbnailData
+        self.metadataFromData = metadataFromData ?? { try await Self.parseMetadata($0, source: $1) }
+        self.pendingConsumersDidChange = pendingConsumersDidChange
+    }
+
     public func image(for url: URL) async throws -> ImageFile {
         if let cached = images[url], Date().timeIntervalSince(cached.created) < ttl,
            FileManager.default.fileExists(atPath: cached.url.path) { return cached }
-        let encoded = try await data(for: url, kind: .image)
-        try Task.checkCancellation()
-        // A concurrent caller may already have installed the identical result.
-        if let cached = images[url], Date().timeIntervalSince(cached.created) < ttl,
-           FileManager.default.fileExists(atPath: cached.url.path) { return cached }
-        let thumbnail = try await Self.thumbnail(encoded)
-        try Task.checkCancellation()
-        evictImages(adding: thumbnail.count)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let file = directory.appending(path: UUID().uuidString + ".jpg")
-        try thumbnail.write(to: file, options: [.atomic, .completeFileProtectionUnlessOpen])
-        let result = ImageFile(url: file, bytes: thumbnail.count, created: Date())
-        images[url] = result
+        guard case .image(let result) = try await payload(for: url, kind: .image)
+        else { throw Failure.unavailable }
         return result
     }
 
     public func metadata(for url: URL) async throws -> LinkMetadata {
         if let cached = links[url], Date().timeIntervalSince(cached.created) < ttl { return cached }
-        let html = try await data(for: url, kind: .document)
-        try Task.checkCancellation()
-        let result = try await Self.parseMetadata(html, source: url)
-        if links.count >= maximumCacheEntries,
-           let oldest = links.min(by: { $0.value.created < $1.value.created })?.key {
-            links.removeValue(forKey: oldest)
-        }
-        links[url] = result
+        guard case .document(let result) = try await payload(for: url, kind: .document)
+        else { throw Failure.unavailable }
         return result
     }
 
-    private func data(for url: URL, kind: Kind) async throws -> Data {
+    private func payload(for url: URL, kind: Kind) async throws -> Payload {
         guard HanlinRemoteMediaURL(url.absoluteString) != nil else { throw Failure.invalidSource }
         let key = Request(url: url, kind: kind)
         let consumer = UUID()
@@ -94,17 +111,18 @@ public actor HanlinRichMediaStore {
             request = existing
         } else {
             guard pending.count < 4 else { throw Failure.busy }
-            request = Pending(id: UUID(), task: Task { try await Self.fetch(url, kind: kind) },
+            request = Pending(id: UUID(), task: Task { try await self.load(url, kind: kind) },
                               consumers: [consumer])
             pending[key] = request
         }
+        pendingConsumersDidChange?(url, kind == .image, request.consumers.count)
         defer { release(key, requestID: request.id, consumer: consumer) }
         return try await withTaskCancellationHandler {
             let result = try await request.task.value
             try Task.checkCancellation()
             return result
         } onCancel: {
-            // URLSession is cancelled only when its final visible consumer leaves.
+            // Cancel this fetch/decode/parse transaction only after its last consumer leaves.
             Task { await self.release(key, requestID: request.id, consumer: consumer) }
         }
     }
@@ -116,6 +134,43 @@ public actor HanlinRichMediaStore {
             request.task.cancel()
             pending.removeValue(forKey: key)
         } else { pending[key] = request }
+        pendingConsumersDidChange?(key.url, key.kind == .image, request.consumers.count)
+    }
+
+    private func load(_ url: URL, kind: Kind) async throws -> Payload {
+        switch kind {
+        case .document:
+            let data = try await documentData(url)
+            try Task.checkCancellation()
+            let result = try await metadataFromData(data, url)
+            try Task.checkCancellation()
+            // Parsing and publication belong to the same Pending transaction.
+            // A cancelled old parser cannot publish over its replacement.
+            if links.count >= maximumCacheEntries,
+               let oldest = links.min(by: { $0.value.created < $1.value.created })?.key {
+                links.removeValue(forKey: oldest)
+            }
+            links[url] = result
+            return .document(result)
+        case .image:
+            let encoded = try await imageData(url)
+            try Task.checkCancellation()
+            let thumbnail = try await thumbnailData(encoded)
+            try Task.checkCancellation()
+            // The same Pending task owns decoding and this actor-isolated
+            // publication. A second consumer cannot install an untracked file.
+            if let cached = images[url], Date().timeIntervalSince(cached.created) < ttl,
+               FileManager.default.fileExists(atPath: cached.url.path) {
+                return .image(cached)
+            }
+            evictImages(adding: thumbnail.count)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            let file = directory.appending(path: UUID().uuidString + ".jpg")
+            try thumbnail.write(to: file, options: [.atomic, .completeFileProtectionUnlessOpen])
+            let result = ImageFile(url: file, bytes: thumbnail.count, created: Date())
+            images[url] = result
+            return .image(result)
+        }
     }
 
     private func evictImages(adding bytes: Int) {
@@ -201,7 +256,7 @@ public actor HanlinRichMediaStore {
     }
 
     @concurrent
-    private static func parseMetadata(_ data: Data, source: URL) async throws -> LinkMetadata {
+    static func parseMetadata(_ data: Data, source: URL) async throws -> LinkMetadata {
         // Reuse Hanlin's already-pinned HTML parser. It executes no page scripts
         // and fetches no linked resource while parsing these bounded bytes.
         let document = try SwiftSoup.parse(String(decoding: data, as: UTF8.self), source.absoluteString)
@@ -211,11 +266,14 @@ public actor HanlinRichMediaStore {
         else { title = try document.title() }
         let description = try document.select("meta[property=og:description]").first()?.attr("content")
             ?? document.select("meta[name=description]").first()?.attr("content") ?? ""
+        let rawSiteName = try document.select("meta[property=og:site_name]").first()?.attr("content")
+        let siteName = rawSiteName?.trimmingCharacters(in: .whitespacesAndNewlines)
         let image = try document.select("meta[property=og:image]").first()?.attr("content")
         let imageURL = image.flatMap { URL(string: $0, relativeTo: source)?.absoluteURL }
             .flatMap { HanlinRemoteMediaURL($0.absoluteString)?.url }
         return LinkMetadata(source: source,
             title: String((title.isEmpty ? (source.host ?? "") : title).prefix(512)),
+            siteName: siteName.flatMap { $0.isEmpty ? nil : String($0.prefix(256)) },
             summary: String(description.prefix(2048)), thumbnail: imageURL, created: Date())
     }
 

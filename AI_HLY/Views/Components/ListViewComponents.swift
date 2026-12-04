@@ -258,12 +258,14 @@ struct ChatRowView: View {
 struct ChatViewWrapper: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.hanlinAIReceivingWindowID) private var receivingWindowID
+    @Environment(\.hanlinAIExecutionSceneID) private var executionSceneID
     private let splitCoordinator = HanlinAppSplitOriginCoordinator.shared
     var chatRecord: ChatRecords
     var matchedMessageID: UUID?
 
     var body: some View {
-        ChatView(chatRecord: chatRecord, matchedMessageID: matchedMessageID)
+        ChatView(chatRecord: chatRecord, matchedMessageID: matchedMessageID,
+            executionSceneID: executionSceneID)
             .task(id: splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID)?.id) {
                 guard let request = splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID),
                       request.chat == chatRecord.id else { return }

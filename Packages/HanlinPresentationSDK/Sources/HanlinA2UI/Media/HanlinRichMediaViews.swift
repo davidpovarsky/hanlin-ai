@@ -148,6 +148,15 @@ public struct HanlinSourceCard: View {
             }
             Text(title).font(HanlinTypography.headline).textSelection(.enabled)
             if !summary.isEmpty { Text(summary).font(HanlinTypography.subheadline).lineLimit(4).textSelection(.enabled) }
+            if let siteName = metadata?.siteName {
+                LabeledContent {
+                    Text(verbatim: siteName).textSelection(.enabled)
+                } label: {
+                    Text(hanlinRichMediaString("Site"))
+                }
+                .font(HanlinTypography.caption)
+                .foregroundStyle(.secondary)
+            }
             Link(destination: descriptor.source) {
                 Label(descriptor.source.host ?? hanlinRichMediaString("Open source"), systemImage: "link")
                     .font(HanlinTypography.caption)

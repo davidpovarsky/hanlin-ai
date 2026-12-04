@@ -483,6 +483,30 @@
           }
         }
       }
+    },
+    "Site": {
+      "extractionState": "manual",
+      "comment": "The site name declared by the fetched link-preview page. Display metadata; not a verified publisher claim.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אתר"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网站"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

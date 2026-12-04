@@ -39,6 +39,7 @@ public struct HanlinActivityTitle: View {
             .font(font)
             .foregroundStyle(active ? (appearance.activeTitle ?? .gray) : baseColor)
             .chatShimmer(isActive: active, startedAt: startedAt, stoppedAt: stoppedAt)
+            .hanlinLabelReveal(isActive: active)
     }
 }
 

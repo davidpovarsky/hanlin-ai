@@ -2,6 +2,11 @@ import Foundation
 import HanlinPresentationKit
 
 public enum OpenUICatalogs {
+    /// Explicit native Rich/Charts opt-in. Existing profiles and defaults retain v1 semantics.
+    public static let nativeRichProfileReference = PresentationReference("hanlin.native-rich", version: 1)
+    /// Explicit new Maps opt-in; native-rich@1 retains its published Rich/Charts admission.
+    public static let nativeRichMapsProfileReference = PresentationReference("hanlin.native-rich", version: 2)
+
     public static func original() throws -> ComponentCatalogDescriptor { try catalog("original", prompt: "original-prompt") }
     public static func torah() throws -> ComponentCatalogDescriptor { try catalog("torah", prompt: "torah-prompt") }
 
@@ -19,8 +24,14 @@ public enum OpenUICatalogs {
             catalogIDs: [original.reference], capabilities: capabilities)
         let scholar = PresentationProfile(id: "hanlin.research", shellID: "hanlin.research",
             catalogIDs: [torah.reference], capabilities: capabilities, sourcePresentation: .sidebar)
+        let nativeRich = PresentationProfile(id: nativeRichProfileReference.id,
+            version: nativeRichProfileReference.version, shellID: "hanlin.standard",
+            catalogIDs: [original.reference], capabilities: capabilities)
+        let nativeRichMaps = PresentationProfile(id: nativeRichMapsProfileReference.id,
+            version: nativeRichMapsProfileReference.version, shellID: "hanlin.standard",
+            catalogIDs: [original.reference], capabilities: capabilities)
         return .init(appID: appID, defaultProfile: research ? scholar.reference : standard.reference,
-            availableProfiles: [standard, scholar], catalogProviders: [original, torah],
+            availableProfiles: [standard, scholar, nativeRich, nativeRichMaps], catalogProviders: [original, torah],
             shells: [.init(id: "hanlin.standard", title: "Hanlin"),
                      .init(id: "hanlin.research", title: "Research", usesSourcesSidebar: true)],
             hostCapabilities: capabilities)

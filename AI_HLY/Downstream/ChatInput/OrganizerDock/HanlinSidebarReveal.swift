@@ -10,16 +10,19 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
     let reservesBackGesture: Bool
     let aboveDockedKeyboard: Bool
     let onPrimaryBack: (() -> Void)?
+    let isEnabled: Binding<Bool>
+    private var enabled: Bool { isEnabled.wrappedValue }
     let sidebar: Sidebar
     let content: (EdgeInsets) -> Content
 
     init(isPresented: Binding<Bool>, reservesBackGesture: Bool, aboveDockedKeyboard: Bool = false,
-         onPrimaryBack: (() -> Void)? = nil,
+         onPrimaryBack: (() -> Void)? = nil, isEnabled: Binding<Bool> = .constant(true),
          @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder content: @escaping (EdgeInsets) -> Content) {
         _isPresented = isPresented
         self.reservesBackGesture = reservesBackGesture
         self.aboveDockedKeyboard = aboveDockedKeyboard
         self.onPrimaryBack = onPrimaryBack
+        self.isEnabled = isEnabled
         self.sidebar = sidebar()
         self.content = content
     }
@@ -47,7 +50,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 .ignoresSafeArea(.container, edges: aboveDockedKeyboard ? [.top, .horizontal] : .all)
         }
         .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("hanlin-sidebar-reveal")
+        .accessibilityIdentifier(enabled ? "hanlin-sidebar-reveal" : "hanlin-wide-workspace-surface")
     }
 
     private func surface(insets: EdgeInsets, bottomInset: CGFloat) -> some View {
@@ -56,15 +59,16 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
             let sidebarWidth = min(310, width * 0.78)
             let direction = HanlinSidebarDragPolicy.openingSign(for: contentDirection)
             let physicalLeading: Alignment = direction > 0 ? .leading : .trailing
-            let progress = HanlinSidebarDragPolicy.progress(
-                isPresented: isPresented, translation: translation, width: sidebarWidth)
+            let presented = enabled && isPresented
+            let progress = enabled ? HanlinSidebarDragPolicy.progress(
+                isPresented: presented, translation: translation, width: sidebarWidth) : 0
 
             ZStack(alignment: physicalLeading) {
                 // Keep the conversation mounted, but detach the inactive native
                 // sidebar. A retained NavigationStack can leave its UIKit bar in
                 // front of live chat controls even when its SwiftUI subtree is
                 // disabled. The removal transition completes the closing motion.
-                if isPresented || progress > 0 {
+                if presented || progress > 0 {
                     sidebar
                         .environment(\.layoutDirection, contentDirection)
                         .frame(width: sidebarWidth, height: geometry.size.height)
@@ -74,9 +78,9 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                                      anchor: UnitPoint(x: direction > 0 ? 1 : 0, y: 0.5))
                         .offset(x: reduceMotion ? 0 : direction * 22 * (1 - progress))
                         .opacity(reduceMotion ? 1 : 0.72 + 0.28 * progress)
-                        .disabled(!isPresented)
-                        .allowsHitTesting(isPresented)
-                        .accessibilityHidden(!isPresented)
+                        .disabled(!presented)
+                        .allowsHitTesting(presented)
+                        .accessibilityHidden(!presented)
                         .zIndex(0)
                         .transition(reduceMotion ? .identity : .opacity)
                 }
@@ -87,10 +91,10 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                         .environment(\.layoutDirection, contentDirection)
                         // Keep the original subtree mounted while preventing a
                         // tap on the exposed strip from sending or editing a chat.
-                        .disabled(isPresented)
-                        .allowsHitTesting(!isPresented)
-                        .accessibilityHidden(isPresented)
-                    if isPresented {
+                        .disabled(presented)
+                        .allowsHitTesting(!presented)
+                        .accessibilityHidden(presented)
+                    if presented {
                         Color.clear
                             .contentShape(Rectangle())
                             .onTapGesture { settle(presented: false) }
@@ -116,20 +120,22 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
             // above follows the language; product subtrees keep native RTL/LTR.
             .gesture(HanlinSidebarPan(
                 configuration: .init(
-                    isEnabled: scenePhase == .active,
-                    isPresented: isPresented,
+                    isEnabled: enabled && scenePhase == .active,
+                    isPresented: presented,
                     reservesBackGesture: reservesBackGesture,
                     contentDirection: contentDirection,
                     size: CGSize(width: width, height: geometry.size.height),
                     sidebarWidth: sidebarWidth,
-                    hasPrimaryBack: onPrimaryBack != nil),
+                    hasPrimaryBack: enabled && onPrimaryBack != nil),
                 onPrimaryBack: onPrimaryBack,
                 onChanged: { delta in
+                    guard enabled else { return }
                     var transaction = Transaction()
                     transaction.disablesAnimations = true
                     withTransaction(transaction) { translation = delta }
                 },
                 onEnded: { delta, velocity, cancelled in
+                    guard enabled else { return }
                     settle(presented: HanlinSidebarDragPolicy.destination(
                         isPresented: isPresented, translation: delta,
                         velocity: velocity, width: sidebarWidth, cancelled: cancelled))
@@ -138,6 +144,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
             .animation(settlingAnimation, value: isPresented)
             .onChange(of: geometry.size.width) { _, _ in resetTranslation() }
             .onChange(of: contentDirection) { _, _ in resetTranslation() }
+            .onChange(of: enabled) { _, _ in resetTranslation() }
             .onChange(of: scenePhase) { _, phase in
                 if phase != .active { resetTranslation() }
             }

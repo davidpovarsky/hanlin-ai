@@ -125,6 +125,11 @@ final class HanlinComponentPreviewSession {
             payload: .openUI(program: program, target: .swiftui), isComplete: true)
     }
 
+    /// OpenUI source uses exact UTF-8 bytes, not canonical String equality.
+    func hasSameSourceBytes(as candidate: String) -> Bool {
+        program.utf8.elementsEqual(candidate.utf8)
+    }
+
     func receive(_ action: PresentationAction) throws {
         guard action.identity == state.identity, action.partID == part.id,
               action.name == "action",
@@ -343,7 +348,7 @@ private struct HanlinComponentPreviewDetail: View {
                 .frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget)
         }
         .buttonStyle(.borderedProminent)
-        .disabled(source == session.program || source.utf8.count > 64_000)
+        .disabled(session.hasSameSourceBytes(as: source) || source.utf8.count > 64_000)
         Button {
             guard let example else { return }
             source = example.program
