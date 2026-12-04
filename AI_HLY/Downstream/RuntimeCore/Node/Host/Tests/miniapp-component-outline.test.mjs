@@ -13,7 +13,7 @@ const digest = value => createHash('sha256').update(value, 'utf8').digest('hex')
 
 // Explicit type-only SDK fixture. Queries use the complete ORIGINAL language
 // service and visual-property authority; these are not native/UI product passes.
-async function fixture(t, engine = 'expo') {
+async function fixture(t, engine = 'expo', queryCompiler = compiler) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-component-outline-'));
   t.after(() => fs.rm(root, {recursive: true, force: true}));
   const project = path.join(root, 'project'), sdkRoot = path.join(root, 'sdk');
@@ -40,7 +40,7 @@ async function fixture(t, engine = 'expo') {
   const query = (source, extra = {}) => inspectMiniAppSource({
     projectRoot: project, engine, file, source, position: 0, version: 7,
     includeComponentOutline: true, ...extra
-  }, {sdkRoot, compiler});
+  }, {sdkRoot, compiler: queryCompiler});
   return {query, project, sdkRoot, pkg, file};
 }
 const expo = "import {Group, Label} from '@outline/components';\n";
@@ -153,4 +153,50 @@ test('outline authenticates every repeated component and records query cost', as
   assert.equal(new Set(outline.nodes.map(n => n.id)).size, 41);
   assert.ok(outline.nodes.slice(1).every(n => n.parentID === outline.nodes[0].id && n.editablePropertyCount === 1));
   t.diagnostic(JSON.stringify({componentCount: 41, elapsedMilliseconds: elapsed, compiler: compiler.version}));
+});
+
+
+test('outline omits incomplete original inspections while preserving valid descendants', async t => {
+  let failures = 0;
+  // Deliberate compiler-failure injection AFTER the original program has
+  // authenticated the SDK component. No parser, declaration, or selection is
+  // replaced: this reaches inspectVisualMiniApp's real exception handler.
+  const faultCompiler = {
+    ...compiler,
+    createLanguageService(...arguments_) {
+      const service = compiler.createLanguageService(...arguments_);
+      const originalGetProgram = service.getProgram.bind(service);
+      let injected = false;
+      service.getProgram = (...arguments_) => {
+        const program = originalGetProgram(...arguments_);
+        if (program && !injected) {
+          injected = true;
+          const checker = program.getTypeChecker();
+          const originalContextualType = checker.getContextualType.bind(checker);
+          checker.getContextualType = (node, ...arguments_) => {
+            if (compiler.isJsxAttributes(node) && node.parent.tagName?.getText() === 'Group') {
+              failures += 1;
+              throw new Error('Injected contextual type failure after SDK identity');
+            }
+            return originalContextualType(node, ...arguments_);
+          };
+        }
+        return program;
+      };
+      return service;
+    }
+  };
+  const f = await fixture(t, 'expo', faultCompiler);
+  const source = expo + 'const view = <Group title="failed"><Label title="kept"/></Group>;';
+  const failed = await f.query(source, {
+    position: source.indexOf('Group title'), includeComponentOutline: false
+  });
+  assert.equal(failed.visual.reasonCode, 'INSPECTION_FAILED');
+  assert.equal(failed.visual.selection.name, 'Group');
+  const outline = (await f.query(source)).componentOutline;
+  assert.equal(failures, 2);
+  assert.deepEqual(outline.nodes.map(n => n.name), ['Label']);
+  assert.equal(outline.nodes[0].parentID, undefined);
+  assert.equal(outline.nodes[0].editablePropertyCount, 1);
+  assert.equal(outline.unsupportedNodeCount, 1);
 });
