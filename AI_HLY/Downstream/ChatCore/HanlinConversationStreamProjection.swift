@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinHostContracts
 import Foundation
 import SwiftData
 
@@ -12,6 +13,8 @@ final class HanlinConversationStreamProjection {
     let groupBeginMessage: ChatMessages
     let agentCoordinator: AgentRunCoordinator
     private let lease: HanlinConversationRunLease?
+    private let writeScope: HanlinApplicationLegacyWriteAuthority.MutationScope
+    private(set) var persistenceFailure: Error?
     var messages: [ChatMessages]
     var assistantMessage: ChatMessages
     var searchMessage: ChatMessages?
@@ -28,8 +31,10 @@ final class HanlinConversationStreamProjection {
     private(set) var completionStatus = "completed"
 
     init(record: ChatRecords, context: ModelContext, messages: [ChatMessages],
-         assistant: ChatMessages, coordinator: AgentRunCoordinator, lease: HanlinConversationRunLease? = nil) {
+         assistant: ChatMessages, coordinator: AgentRunCoordinator, lease: HanlinConversationRunLease? = nil,
+         legacyWriteScope: HanlinApplicationLegacyWriteAuthority.MutationScope? = nil) {
         self.lease = lease
+        writeScope = legacyWriteScope ?? HanlinApplicationLegacyWriteAuthority.capture(for: record, in: context)
         chatRecord = record
         self.context = context
         self.messages = messages
@@ -42,6 +47,50 @@ final class HanlinConversationStreamProjection {
 
     func consume(_ data: StreamData, hasCanonicalParts: Bool = false) {
         guard lease?.isRevoked != true else { return }
+        do {
+            try mutate { save in
+                try consumeRows(data, hasCanonicalParts: hasCanonicalParts, saving: save)
+            }
+        } catch {
+            // Keep the original nonthrowing stream callback. The first failure is
+            // retained for finish and the original producer's throwing drain.
+        }
+    }
+
+    /// Cancellation may finish the UI before the actual producer/store tail.
+    /// Its owner must join that tail and then check this same projection before
+    /// treating a legacy writer as clean for cutover.
+    func requireNoPersistenceFailure() throws {
+        if let persistenceFailure { throw persistenceFailure }
+    }
+
+    private func mutate(_ mutation: (_ save: () throws -> Void) throws -> Void) throws {
+        try requireNoPersistenceFailure()
+        do {
+            try writeScope.perform(on: chatRecord, in: context) { save in
+                // The mutable display array is not authority to modify a row
+                // from another conversation or ModelContext.
+                let targets = [groupBeginMessage, assistantMessage] + [searchMessage].compactMap { $0 }
+                guard targets.allSatisfy(isOriginalRow), messages.allSatisfy({ row in
+                    isOriginalRow(row) || (row.role == "information" && row.record == nil && row.modelContext == nil)
+                }) else { throw HanlinHostError.staleContext }
+                try mutation(save)
+            }
+        } catch {
+            persistenceFailure = error
+            completionStatus = "failed"
+            operationalState = ""
+            operationalDescription = ""
+            throw error
+        }
+    }
+
+    private func isOriginalRow(_ row: ChatMessages) -> Bool {
+        row.record === chatRecord && (row.modelContext == nil || row.modelContext === context)
+    }
+
+    private func consumeRows(_ data: StreamData, hasCanonicalParts: Bool,
+                             saving save: () throws -> Void) throws {
         let rawAgentEvents = eventAdapter.events(from: data)
 
         let agentEvents = agentProjection.deduplicateEvents(rawAgentEvents)
@@ -117,6 +166,7 @@ final class HanlinConversationStreamProjection {
         if let imageText = data.image_text, !imageText.isEmpty {
             if let index = messages.lastIndex(where: { !$0.imageArray.isEmpty && ($0.images_text?.isEmpty ?? true) }),
                index < messages.count {
+                guard isOriginalRow(messages[index]) else { throw HanlinHostError.staleContext }
                 messages[index].images_text = imageText
                 updated = true
             }
@@ -126,6 +176,7 @@ final class HanlinConversationStreamProjection {
         if let documentText = data.document_text, !documentText.isEmpty {
             if let index = messages.lastIndex(where: { $0.documents != nil && ($0.document_text?.isEmpty ?? true) }),
                index < messages.count {
+                guard isOriginalRow(messages[index]) else { throw HanlinHostError.staleContext }
                 messages[index].document_text = documentText
                 updated = true
             }
@@ -190,20 +241,11 @@ final class HanlinConversationStreamProjection {
 
         // 画布信息
         if let canvasInfo = data.canvas_info {
-            do {
-                // 调用保存接口，将未保存的 canvasInfo 持久化到 chatRecord
-                _ = try CanvasServices.saveCanvas(
-                    canvasInfo,
-                    to: chatRecord,
-                    in: context
-                )
-                assistantMessage.showCanvas = true
-                updated = true
-            } catch {
-                // 保存失败时的处理
-                print("保存画布失败：\(error)")
-                // 可根据需要弹 alert 或者设置一个 error 状态供 UI 展示
-            }
+            // This is already inside the original authority transaction. Use
+            // the same guarded save, not a nested admission or raw context save.
+            _ = try CanvasServices.applyCanvas(canvasInfo, to: chatRecord, saving: save)
+            assistantMessage.showCanvas = true
+            updated = true
         }
 
         // 语音信息
@@ -311,7 +353,16 @@ final class HanlinConversationStreamProjection {
     /// with the caller; every persisted payload is finalized here once.
     func finish(hasCanonicalParts: Bool = false, hasStructuredContent: Bool = false) throws {
         defer { lease?.release() }
+        try requireNoPersistenceFailure()
         guard lease?.isRevoked != true else { throw CancellationError() }
+        try mutate { save in
+            try finishRows(hasCanonicalParts: hasCanonicalParts,
+                           hasStructuredContent: hasStructuredContent, saving: save)
+        }
+    }
+
+    private func finishRows(hasCanonicalParts: Bool, hasStructuredContent: Bool,
+                            saving save: () throws -> Void) throws {
         agentCoordinator.consume(eventAdapter.completionEvents())
         var completionSeenBlocks = Set<String>()
         ClassicChatAgentProjection.syncAgentRunProjection(agentCoordinator.run,
@@ -351,7 +402,7 @@ final class HanlinConversationStreamProjection {
             assistantMessage.modelName = "system"
             assistantMessage.modelDisplayName = "system"
             context.insert(groupBeginMessage)
-            try context.save()
+            try save()
             return
         }
         completionStatus = "completed"
@@ -379,16 +430,20 @@ final class HanlinConversationStreamProjection {
                 chatRecord.lastEdited = assistantMessage.timestamp
             }
         }
-        try context.save()
+        try save()
     }
 
     func appendPersistenceError(_ error: Error) {
         guard lease?.isRevoked != true else { return }
+        if persistenceFailure == nil { persistenceFailure = error }
         let text = currentLanguage.hasPrefix("zh")
             ? "⚠️ 数据同步失败: \(error.localizedDescription)，本轮问答不会被同步。"
             : "⚠️ Data synchronization failed: \(error.localizedDescription). This round of Q&A will not be synchronized."
         messages.append(ChatMessages(role: "information", text: text,
-            modelDisplayName: "system", timestamp: Date(), record: chatRecord))
+            modelDisplayName: "system", timestamp: Date()))
+        // An error notice is display-only. Attaching it to the managed record
+        // would itself mutate the source after the write was denied.
+        completionStatus = "failed"
         operationalState = ""
         operationalDescription = ""
     }
@@ -396,6 +451,11 @@ final class HanlinConversationStreamProjection {
     func fail(_ error: Error) {
         defer { lease?.release() }
         guard lease?.isRevoked != true else { return }
+        do { try mutate { save in try failRows(error, saving: save) } }
+        catch { appendPersistenceError(error) }
+    }
+
+    private func failRows(_ error: Error, saving save: () throws -> Void) throws {
         completionStatus = "failed"
         agentCoordinator.fail(error)
         groupBeginMessage.agentRun = agentCoordinator.run
@@ -409,12 +469,17 @@ final class HanlinConversationStreamProjection {
         context.insert(groupBeginMessage)
         // Persist the original error projection in the same save as the failed
         // run status; the old view saved before setting the visible error text.
-        try? context.save()
+        try save()
     }
 
     func cancel() {
         defer { lease?.release() }
         guard lease?.isRevoked != true else { return }
+        do { try mutate { save in try cancelRows(saving: save) } }
+        catch { appendPersistenceError(error) }
+    }
+
+    private func cancelRows(saving save: () throws -> Void) throws {
         completionStatus = "cancelled"
         agentCoordinator.cancel()
         groupBeginMessage.agentRun = agentCoordinator.run
@@ -429,17 +494,39 @@ final class HanlinConversationStreamProjection {
         }
         operationalState = ""
         operationalDescription = ""
-        Self.appendCancellation(to: &messages, record: chatRecord, context: context)
+        try Self.appendCancellationRows(to: &messages, record: chatRecord, context: context, saving: save)
     }
 
     static func appendCancellation(to messages: inout [ChatMessages], record: ChatRecords, context: ModelContext) {
         guard !record.isDeleted else { return }
+        let scope = HanlinApplicationLegacyWriteAuthority.capture(for: record, in: context)
+        do { try appendCancellation(to: &messages, record: record, context: context, legacyWriteScope: scope) }
+        catch {
+            // Preserve this original nonthrowing UI entry point without silently
+            // representing a rejected cancellation receipt as persisted.
+            let text = String(localized: "Data synchronization failed", bundle: HanlinLocalization.bundle)
+                + ": " + error.localizedDescription
+            messages.append(ChatMessages(role: "information", text: text,
+                modelDisplayName: "system", timestamp: Date()))
+        }
+    }
+
+    static func appendCancellation(to messages: inout [ChatMessages], record: ChatRecords, context: ModelContext,
+                                   legacyWriteScope: HanlinApplicationLegacyWriteAuthority.MutationScope) throws {
+        try legacyWriteScope.perform(on: record, in: context) { save in
+            guard !record.isDeleted else { throw HanlinHostError.staleContext }
+            try appendCancellationRows(to: &messages, record: record, context: context, saving: save)
+        }
+    }
+
+    private static func appendCancellationRows(to messages: inout [ChatMessages], record: ChatRecords,
+                                               context: ModelContext, saving save: () throws -> Void) throws {
         let information = ChatMessages(role: "information",
             text: "🛑 \(String(localized: "Response interrupted", bundle: HanlinLocalization.bundle))",
             modelName: "system", modelDisplayName: "system", timestamp: Date(), record: record)
         messages.append(information)
         context.insert(information)
-        try? context.save()
+        try save()
     }
 
     static func requestMessages(from messages: [ChatMessages], limit: Int) -> [RequestMessage] {

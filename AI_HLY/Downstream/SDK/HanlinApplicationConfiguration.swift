@@ -104,6 +104,9 @@ public struct HanlinApplicationConfiguration {
     public let runtime: HanlinApplicationRuntimeConfiguration
     public let systemIntegrations: HanlinApplicationSystemIntegrations
     public let hostServices: HanlinApplicationHostServicesFactory?
+    /// Optional original PR29 writer participation. Non-nil closes managed
+    /// writes until an exact original source/store/access admission succeeds.
+    public let legacyWriteAuthority: HanlinApplicationLegacyWriteAuthority?
 
     public init(appIdentifier: String, accountIdentifier: String = "default",
                 workspaceIdentifier: String = "default", storage: Storage = .applicationSupport,
@@ -111,7 +114,8 @@ public struct HanlinApplicationConfiguration {
                 credentials: HanlinApplicationCredentials? = nil,
                 runtime: HanlinApplicationRuntimeConfiguration? = nil,
                 systemIntegrations: HanlinApplicationSystemIntegrations = .init(),
-                hostServices: HanlinApplicationHostServicesFactory? = nil) {
+                hostServices: HanlinApplicationHostServicesFactory? = nil,
+                legacyWriteAuthority: HanlinApplicationLegacyWriteAuthority? = nil) {
         self.appIdentifier = appIdentifier
         self.accountIdentifier = accountIdentifier
         self.workspaceIdentifier = workspaceIdentifier
@@ -123,6 +127,7 @@ public struct HanlinApplicationConfiguration {
         self.runtime = runtime ?? .applicationSupport(appIdentifier: appIdentifier)
         self.systemIntegrations = systemIntegrations
         self.hostServices = hostServices
+        self.legacyWriteAuthority = legacyWriteAuthority
     }
 
     /// Preserves the original app's durable namespace, credentials and runtime.
