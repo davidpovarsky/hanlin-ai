@@ -11,10 +11,9 @@ struct HanlinAppleMusicDiscoveryPresentation {
     var locale: Locale = .current
 
     static func decode<T: Decodable>(_ json: String, as type: T.Type = T.self) throws -> T {
-        let decoder = JSONDecoder()
-        // The original Apple broker encodes native MusicKit dates as ISO 8601.
-        decoder.dateDecodingStrategy = .iso8601
-        return try decoder.decode(type, from: Data(json.utf8))
+        // Match the original Host DTO codec, including native subsecond dates
+        // and its compatibility fallback for earlier whole-second ISO values.
+        try HanlinAppleJSONValueTransport.decodedDTOData(type, from: Data(json.utf8))
     }
 
     static func sourceFile(_ json: String) throws -> NativeUIFileReference? {

@@ -205,6 +205,80 @@ struct HanlinAppleMusicDiscoveryToolTests {
         #expect(all(rendered).flatMap(\.items).allSatisfy { $0.url == nil && $0.imageURL == nil })
     }
 
+    @Test(arguments: [-0.125, 0.000123, 0.125, 1.875])
+    func musicDateTransportPreservesNativeFractions(seconds: Double) throws {
+        var input: HanlinMusicResult = try dto([
+            "operation": "catalog_item", "acknowledged": false,
+            "warnings": ["Native warning"], "pages": [],
+            "item": musicItem(source: "catalog", url: "https://music.apple.com/il/song/native/456")
+        ])
+        var item = try #require(input.item)
+        let release = Date(timeIntervalSinceReferenceDate: seconds)
+        let added = Date(timeIntervalSinceReferenceDate: seconds + 3_600)
+        item.releaseDate = release
+        item.libraryAddedDate = added
+        item.hasLyrics = false
+        input.item = item
+
+        let encoded = try HanlinAppleJSONValueTransport.encodedDTOData(input)
+        let decoded: HanlinMusicResult = try HanlinAppleMusicDiscoveryPresentation.decode(
+            String(decoding: encoded, as: UTF8.self))
+        let returned = try #require(decoded.item)
+        let returnedRelease = try #require(returned.releaseDate)
+        let returnedAdded = try #require(returned.libraryAddedDate)
+        #expect(abs(returnedRelease.timeIntervalSince(release)) < 0.000_001)
+        #expect(abs(returnedAdded.timeIntervalSince(added)) < 0.000_001)
+        #expect(returned.reference == item.reference)
+        #expect(returned.url == item.url && returned.hasLyrics == false)
+        #expect(returned.durationSeconds == item.durationSeconds)
+        #expect(decoded.warnings == input.warnings && decoded.acknowledged == false)
+        let rendered = ui.music(decoded)
+        #expect(rendered.first?.footnote == "Native warning")
+        #expect(actions(rendered).filter { $0.type == .openURL }.map(\.url) == [item.url])
+
+        // Keep the original defect observable: the old whole-second encoder
+        // loses a represented native fraction before presentation receives it.
+        let legacy = JSONEncoder()
+        legacy.dateEncodingStrategy = .iso8601
+        let legacyDecoded: HanlinMusicResult = try HanlinAppleMusicDiscoveryPresentation.decode(
+            String(decoding: try legacy.encode(input), as: UTF8.self))
+        let legacyDate = try #require(legacyDecoded.item?.releaseDate)
+        #expect(abs(legacyDate.timeIntervalSince(release)) > 0.000_01)
+    }
+
+    @Test(arguments: ["2001-01-01T00:00:00Z", "2026-12-04T12:30:00+02:00"])
+    func musicDateTransportRetainsLegacyISOInput(text: String) throws {
+        var item = musicItem(source: "library", url: nil)
+        item["releaseDate"] = text
+        let data = try JSONSerialization.data(withJSONObject: [
+            "operation": "library_item", "acknowledged": false,
+            "warnings": [], "pages": [], "item": item
+        ] as [String: Any])
+        let legacy = JSONDecoder()
+        legacy.dateDecodingStrategy = .iso8601
+        let expected = try legacy.decode(HanlinMusicResult.self, from: data)
+        let decoded: HanlinMusicResult = try HanlinAppleMusicDiscoveryPresentation.decode(
+            String(decoding: data, as: UTF8.self))
+        #expect(decoded.item?.releaseDate == expected.item?.releaseDate)
+        #expect(decoded.item?.libraryAddedDate == nil)
+        #expect(decoded.item?.reference == expected.item?.reference)
+        #expect(actions(ui.music(decoded)).allSatisfy { $0.type != .openURL })
+    }
+
+    @Test(arguments: [false, true])
+    func musicDateTransportRejectsMalformedOrNumericDates(numeric: Bool) throws {
+        var item = musicItem(source: "catalog", url: nil)
+        item["releaseDate"] = numeric ? 123.5 as Any : "not-a-date" as Any
+        let data = try JSONSerialization.data(withJSONObject: [
+            "operation": "catalog_item", "acknowledged": false,
+            "warnings": [], "pages": [], "item": item
+        ] as [String: Any])
+        #expect(throws: (any Error).self) {
+            let _: HanlinMusicResult = try HanlinAppleMusicDiscoveryPresentation.decode(
+                String(decoding: data, as: UTF8.self))
+        }
+    }
+
     private func dto<T: Decodable>(_ value: [String: Any]) throws -> T {
         try HanlinAppleMusicDiscoveryPresentation.decode(String(decoding: JSONSerialization.data(withJSONObject: value), as: UTF8.self))
     }

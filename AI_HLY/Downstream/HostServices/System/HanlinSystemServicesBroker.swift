@@ -700,7 +700,8 @@ extension HanlinSystemServicesBroker {
             if request.operation == .requestAuthorization, !context.canPresentUI {
                 throw HanlinHostServiceError.invalidCallerContext("Music authorization requires the original active application UI context.")
             }
-            return try await Self.appleJSON(HanlinAppleMusicService().execute(request))
+            let result = try await HanlinAppleMusicService().execute(request)
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
         }
         if operationID.hasPrefix("shazam.") {
             try requireCapability("shazam", in: context)
