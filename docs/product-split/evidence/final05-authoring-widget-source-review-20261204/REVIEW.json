@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "reviewer": {
+    "conversationID": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+    "agentID": "agent-1c5ba279574c4be1a51f23b600bd450e",
+    "worker": "HANLIN-FINAL-05 bridge/extensions"
+  },
+  "reviews": [
+    {
+      "subject": "Authoring receipt publication",
+      "revision": "fe29df4632d5efc4aa0faf4747adb3515ace446b",
+      "parent": "fa67e7b3a16c2680b17d7e6344c9985e0f36e5ff",
+      "status": "SCOPED_SOURCE_AND_CUSTODY_CLEAR",
+      "source": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "sourceSHA256": "23e6e41fff6cf3536dc021c40273c4523646a79c7d9c12eacf39d370bf3d1bac",
+      "verificationSHA256": "22dc2c5f2259621b7877b0a519aec30d5b28dd96331cb69abbe7b2f92d450b78",
+      "findings": [
+        "The existing validation receipt write now succeeds before report.preparedPackagePath and report.succeeded are published.",
+        "Existing catch diagnostics and ownsStage && !succeeded cleanup remain unchanged. Actual EISDIR failure cannot expose the owned staging directory as successful.",
+        "The appended positive control checks a relocatable receipt without absolute staging/source paths; existing 25 test bodies are unchanged."
+      ],
+      "custody": {
+        "rawReferencesVerified": [
+          {
+            "path": "BASELINE-INPUTS.json",
+            "sha256": "c9d3ce37702cab17aacabd2a263d602f1a837c91336a0fe3589da64558d23fef",
+            "bytes": 1582
+          },
+          {
+            "path": "BASELINE-RESULT.json",
+            "sha256": "2ef9e50a17d2428f917d5cb3c8a3e408a4f21e95a0fcf30e401dfa354b98321e",
+            "bytes": 2610
+          },
+          {
+            "path": "baseline.stdout.tap",
+            "sha256": "3378b231ba4a061cd921f08bede524ea3e2558d76e4c4834da0405a56a489d99",
+            "bytes": 2128
+          },
+          {
+            "path": "baseline.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          {
+            "path": "CANDIDATE-INPUTS.json",
+            "sha256": "beebbf20455ffe099de7ae91cecc0e37a44de21b4c6ec4b82a436b076ccf45fd",
+            "bytes": 1582
+          },
+          {
+            "path": "CANDIDATE-RESULT.json",
+            "sha256": "76e0840c72679aaf367383fd644474aa8391e059da6c5a6a446ebd32841c2adc",
+            "bytes": 2613
+          },
+          {
+            "path": "candidate.stdout.tap",
+            "sha256": "2e803af07807e88ca8b1b0685f0f6f28243132aa472ada52e85211c329bd2fce",
+            "bytes": 615
+          },
+          {
+            "path": "candidate.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          {
+            "path": "SOURCE-IMPACT.json",
+            "sha256": "b4fd13fd637b51fae100dfa183c9a5290e721218a2f4d793281c9000068267fa",
+            "bytes": 2482
+          },
+          {
+            "path": "OWNERSHIP.json",
+            "sha256": "b0fd815ea332a6ff597e42d22f00440e8f3333cd7b88c0f7824739ce8c802ca4",
+            "bytes": 1066
+          }
+        ],
+        "candidateGitInputsVerified": 4,
+        "old25TestPrefixUnchanged": true,
+        "originalPreAndPostInputsEqual": true,
+        "frozenAddedTestsUnchanged": true,
+        "observedRuns": "Original operator baseline 1 FAIL / 1 PASS; candidate 2 PASS, actual compiler and filesystem with Node24.5 JITless and TS6.0.3. Read logs; no reviewer rerun.",
+        "scopeLimit": "Fixture SDK descriptor. Full Host/SDK/native/provider/App/import/device acceptance and prior25 execution were not established by this leaf."
+      }
+    },
+    {
+      "subject": "Widget timeline exact storage production",
+      "revision": "7c641659448c72d92baf72e6399aa6f913039e98",
+      "status": "SCOPED_SOURCE_CLEAR",
+      "source": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+      "sourceSHA256": "ce6ffa10ae66d327e6a7b697b7074ece7ef37a6029edd1b219e804328d5bd8d1",
+      "findings": [
+        "Existing transaction now compares two results from the original HanlinScriptExtensionStore.encoded serializer as Data; exact canonical-equivalent but byte-distinct strings no longer disappear through Swift Equatable.",
+        "No new encoding/schema/storage or renderer. Existing sorted-key and date encoding, transactional mutation, revision overflow guard, render retention and nonce paths remain unchanged.",
+        "The frozen 3cfd77 fixture source was already reviewed separately in a46096a. No additional reviewer execution."
+      ],
+      "scopeLimit": "This review establishes source semantics only. Root owns and separately sealed RAW30 of its original graph 2 FAIL / 1 PASS to 3 PASS; this reviewer has not independently decoded RAW30 and does not claim its custody here."
+    }
+  ],
+  "reviewerExecutedTests": false,
+  "recordedAt": "2026-12-04T06:32:13.641556+00:00"
+}
