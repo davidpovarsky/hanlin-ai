@@ -40,10 +40,20 @@ public struct HanlinSourcesList: View {
                 Button { open(source) } label: {
                     HStack(spacing: 12) {
                         HanlinSourceIcon(url: source.iconURL)
-                        Text(source.title).foregroundStyle(.primary).multilineTextAlignment(.leading)
-                            .transformEnvironment(\.font) { font in
-                                if let sourceFont = appearance.sourceFont { font = sourceFont }
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(source.title).foregroundStyle(.primary).multilineTextAlignment(.leading)
+                                .transformEnvironment(\.font) { font in
+                                    if let sourceFont = appearance.sourceFont { font = sourceFont }
+                                }
+                            if let address = source.displayAddress {
+                                Text(verbatim: address)
+                                    .font(appearance.metadataFont ?? HanlinTypography.caption)
+                                    .foregroundStyle(.secondary)
+                                    .multilineTextAlignment(.leading)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .environment(\.layoutDirection, .leftToRight)
                             }
+                        }
                     }.padding(.vertical, 4)
                 }.buttonStyle(.plain)
                     .listRowBackground(Color.clear)

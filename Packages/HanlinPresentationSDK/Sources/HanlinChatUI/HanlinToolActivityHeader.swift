@@ -317,12 +317,17 @@ public struct HanlinSearchSourceDomains: View {
         if group.sources.count == 1, let source = group.sources.first, let url = source.url {
             Link(destination: url) { domainLabel(group) }
                 .buttonStyle(.plain)
-                .accessibilityLabel(source.title + ", " + group.id)
+                .accessibilityLabel(source.title + ", " + (source.displayAddress ?? group.id))
         } else {
             Menu {
                 ForEach(group.sources) { source in
                     if let url = source.url {
-                        Link(destination: url) { Text(source.title) }
+                        Link(destination: url) {
+                            Text(source.title)
+                            if let address = source.displayAddress { Text(verbatim: address) }
+                        }
+                        .accessibilityLabel(Text(verbatim: source.title))
+                        .accessibilityValue(Text(verbatim: source.displayAddress ?? group.id))
                     }
                 }
             } label: { domainLabel(group) }
