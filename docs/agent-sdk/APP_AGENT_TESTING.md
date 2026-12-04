@@ -39,11 +39,49 @@ in force. Testing an historical profile does not grant an exception to an
 existing tool's current-authority requirement. A selected tool with an incapable
 model is an explicit preparation failure.
 
-This application's initial adapter accepts `fixtureInputs == .null`. It fails
-closed for unimported fixture identifiers or paths. A host with attachment
-fixtures uses the standalone SDK host-preparation closure and its original
-authorized importer; arbitrary paths never acquire authority by appearing in a
-test definition. This limitation is reported as blocked, not a passing case.
+## Fixture inputs
+
+The application accepts `null` (no fixtures) or its version 1 inline-attachment
+envelope. This is an App-specific contract for the original SDK's host-owned
+`fixtureInputs`; it does not change the SDK test-definition schema.
+
+```json
+{
+  "schemaVersion": 1,
+  "attachments": [
+    {"mediaType": "text/plain", "text": "Declared fixture contents"},
+    {"mediaType": "application/octet-stream", "dataBase64": "AP8B/g=="}
+  ]
+}
+```
+
+The envelope has exactly `schemaVersion` and `attachments`. Every attachment has
+`mediaType` and exactly one of `text` (literal UTF-8 bytes) or `dataBase64`
+(canonical Base64). Empty bytes and an empty attachment array are valid. Unknown
+keys/versions, malformed or noncanonical Base64 and ambiguous byte fields fail
+before conversation allocation. Existing suite JSON limits remain in force;
+this adapter adds no independent record/byte quota.
+
+The original factory captures those bytes before allocating the row. After
+APIManager admits the real request lease, it calls the original owner's
+`registerAttachmentData`. The existing registry validates MIME/image data,
+applies its actual budget and binds fresh handles to that request and namespace.
+Only actual registered metadata becomes fixture-message text. Valid images also
+use the original typed image part. Text/binary attachment content remains in the
+original registry for the profile's selected attachment tools; it is not silently
+concatenated into the prompt or promoted to system instructions. Tools and their
+permissions are never enabled by a fixture.
+
+The original runner keeps the case prompt as the final user message. Its existing
+case fingerprint includes the exact inline payload. Each matrix row imports
+fresh request-scoped handles; normal finish, failure and cancellation revoke
+them through the original owner. A partial import failure uses the same joined
+allocation cleanup and preserves unrelated conversations.
+
+A path, URL or existing handle in a serialized definition is never opened or
+granted authority. Native file fixtures still require the host's original
+authorized file importer. Standalone SDK host-preparation callers retain that
+route and their own declared fixture contract.
 
 ## Lifetime and cancellation
 
