@@ -424,8 +424,8 @@ private struct HanlinRichDocumentInsertion: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
                         Task { @MainActor in
+                          guard !isSaving else { return }
                           isSaving = true
-                          defer { isSaving = false }
                           do {
                             let body: String
                             if [.checklist, .form].contains(template) {
@@ -439,7 +439,10 @@ private struct HanlinRichDocumentInsertion: View {
                                 action: actions.first { $0.id == actionID },
                                 editLabel: String(localized: "Edit content", bundle: HanlinLocalization.bundle)))
                             dismiss()
-                          } catch { self.error = error.localizedDescription }
+                          } catch {
+                            self.error = error.localizedDescription
+                            isSaving = false
+                          }
                         }
                     } label: { localized("Add") }
                     .disabled(isSaving)
