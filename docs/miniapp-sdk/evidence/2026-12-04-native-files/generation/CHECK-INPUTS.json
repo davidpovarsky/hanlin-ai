@@ -1,0 +1,144 @@
+{
+  "at": "2026-12-04T05:14:20.837851+00:00",
+  "inputReceiptSHA256": "46144eb4f721dd6e0515b11d5b4a2fcee3b163d290bb0be50089973ed03fc7b1",
+  "writeReceiptSHA256": "ec22bdedad7d9a6c4978c3c01bb321b42e60c098ceccf176f1c8cae0b4f4f1c7",
+  "inputs": [
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "sha256": "f64b50721b12af6c527c0015a52ba9387ad07e62da6da40de0f9181c326c439f",
+      "bytes": 14834
+    },
+    {
+      "path": "Scripts/NativeScript/build-host-services.mjs",
+      "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+      "bytes": 7189
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "sha256": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432",
+      "bytes": 3491
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c",
+      "bytes": 6692
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+      "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b",
+      "bytes": 8503
+    },
+    {
+      "path": "Scripts/NativeScript/host-service-actions.test.mjs",
+      "sha256": "50aeb5deb5080898a3dbbac6dc248c18e89831aa31c16782de5ef12744d59538",
+      "bytes": 4764
+    },
+    {
+      "path": "Scripts/NativeScript/host-service-files.test.mjs",
+      "sha256": "0058eec64cd2df86d3230a0a7c40a5291ad7a87d3debf8e2dbf2f06635a16c25",
+      "bytes": 5349
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/assistant.ts",
+      "sha256": "0c0d2964715e4da0f8418c5925fad3171c6776c64ba310a7be4b54c662965198",
+      "bytes": 1378
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/files-invalid.ts",
+      "sha256": "3b7517a66c63c72dc5ea2121eedf30c7293bd3d16068250ae62fbcbee9a91935",
+      "bytes": 212
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/files-packaged.ts",
+      "sha256": "841ab229884594edd5c433d1811c857b898b86a87ecada7ad5996c0513346318",
+      "bytes": 994
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/files.ts",
+      "sha256": "c307bfd468cd4a2aae5efe2d5bf2efc63400612473fab7cbcdfc57992d76f018",
+      "bytes": 541
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/invalid.ts",
+      "sha256": "47f20182b5dfe1051d380453ad6b467adf3b439fd07e433500f4a87d5b7cfd8d",
+      "bytes": 312
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/live-activities.ts",
+      "sha256": "5d9427bad52584fa0f022658376f2496434e826b144c56e500ce4720bac42efb",
+      "bytes": 1869
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/packaged.ts",
+      "sha256": "2ecbea98e79b0b11a693f3b759460057665b5a1dc404e5b9e45ab0ca1ad98aae",
+      "bytes": 1787
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/valid.ts",
+      "sha256": "d07969601e7289e2f1cebc2d65304322996fd24de4505e9d18aa2674e9c86d8e",
+      "bytes": 728
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/workspace-invalid.ts",
+      "sha256": "3f8b284e287d2de363c8308b8e93179c3206ec23e7d3c86eca13246643d80d8c",
+      "bytes": 1431
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/workspace.ts",
+      "sha256": "e8fb198a206446862a9553f133a7a896204ad1b0be9cfdbe12fc801ae898650b",
+      "bytes": 1937
+    }
+  ],
+  "outputs": [
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+      "sha256": "c441ab83a115394d1c21524114d013b4589ede9de48052bd42eac92735e4a0f1",
+      "bytes": 6566
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+      "sha256": "8c4e05c05db18c094fd6a58dfa471ad0971856a17711bea577091ccb92f59628",
+      "bytes": 2934
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "sha256": "c74b210d8aa5cfc2ff3b22461e9d14901b4a0d0f141a0d28d429d1f0e25964df",
+      "bytes": 8118
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "sha256": "9a08a9d4bd13dedce0ff0446739a89155f3a9b610067fb1fe27361147deb3399",
+      "bytes": 10124
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+      "sha256": "99bbd9064883c32761286630e9cc4fe39a314e6d706b0a90dae9f674367bc625",
+      "bytes": 3578
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+      "sha256": "0a18d99b1fa993bc6899413af48f7fe803567541d1612c4f12a1c6709713a271",
+      "bytes": 4566
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/package.json",
+      "sha256": "c42e3fe3eb38b7289ba3cf49ca0b56bcbd7ac2d27d68955f27e3d5e33e642a7e",
+      "bytes": 147
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+      "sha256": "5b4dbd93c313cb0eff2dc9425fd1a239887b4de54ff8d46a715fb877a2e7a9bf",
+      "bytes": 3788
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+      "sha256": "714c15df829da564d16539a56cbf6672b9f172d5b2900249b8893aa3221cb03b",
+      "bytes": 159
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+      "sha256": "ab2fb5e77dff9ebfba65dc211d7183e1b0ffe0f38225e290cc48c87cbdfd8873",
+      "bytes": 5106
+    }
+  ]
+}

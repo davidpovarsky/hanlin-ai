@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-04T05:15:13.697420+00:00",
+  "argv": [
+    "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+    "--jitless",
+    "/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/build-host-services.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/worktrees/hanlin-pro03-host-fd154-20261204/Scripts/NativeScript/node_modules/typescript/lib/typescript.js",
+    "--check"
+  ],
+  "env": {
+    "NODE_OPTIONS": "--jitless"
+  },
+  "exitCode": 0,
+  "inputsUnchanged": true,
+  "generatedOutputsUnchanged": true,
+  "scope": "Original generated facade/declaration/package fixture/Node regression check; native execution NOT_RUN",
+  "raw": {
+    "INPUTS.json": "46144eb4f721dd6e0515b11d5b4a2fcee3b163d290bb0be50089973ed03fc7b1",
+    "WRITE-RESULT.json": "ec22bdedad7d9a6c4978c3c01bb321b42e60c098ceccf176f1c8cae0b4f4f1c7",
+    "CHECK-INPUTS.json": "98309cf0b0e4cf95940894c3d9d1d97f6d5f826a7306f8272b8a27994cc4a8e9",
+    "check.stdout.log": "35667c54787537c3e79c6312c97320d2da43db60f20654a1fd45092d33f2069d",
+    "check.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

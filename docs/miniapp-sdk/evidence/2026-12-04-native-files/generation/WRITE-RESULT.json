@@ -1,0 +1,74 @@
+{
+  "at": "2026-12-04T05:13:18.047915+00:00",
+  "argv": [
+    "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+    "--jitless",
+    "/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/build-host-services.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/worktrees/hanlin-pro03-host-fd154-20261204/Scripts/NativeScript/node_modules/typescript/lib/typescript.js",
+    "--write"
+  ],
+  "env": {
+    "NODE_OPTIONS": "--jitless"
+  },
+  "exitCode": 0,
+  "inputHashesUnchanged": true,
+  "outputs": [
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+      "sha256": "c441ab83a115394d1c21524114d013b4589ede9de48052bd42eac92735e4a0f1",
+      "bytes": 6566
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+      "sha256": "8c4e05c05db18c094fd6a58dfa471ad0971856a17711bea577091ccb92f59628",
+      "bytes": 2934
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "sha256": "c74b210d8aa5cfc2ff3b22461e9d14901b4a0d0f141a0d28d429d1f0e25964df",
+      "bytes": 8118
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "sha256": "9a08a9d4bd13dedce0ff0446739a89155f3a9b610067fb1fe27361147deb3399",
+      "bytes": 10124
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+      "sha256": "99bbd9064883c32761286630e9cc4fe39a314e6d706b0a90dae9f674367bc625",
+      "bytes": 3578
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+      "sha256": "0a18d99b1fa993bc6899413af48f7fe803567541d1612c4f12a1c6709713a271",
+      "bytes": 4566
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/package.json",
+      "sha256": "c42e3fe3eb38b7289ba3cf49ca0b56bcbd7ac2d27d68955f27e3d5e33e642a7e",
+      "bytes": 147
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+      "sha256": "5b4dbd93c313cb0eff2dc9425fd1a239887b4de54ff8d46a715fb877a2e7a9bf",
+      "bytes": 3788
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+      "sha256": "714c15df829da564d16539a56cbf6672b9f172d5b2900249b8893aa3221cb03b",
+      "bytes": 159
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+      "sha256": "ab2fb5e77dff9ebfba65dc211d7183e1b0ffe0f38225e290cc48c87cbdfd8873",
+      "bytes": 5106
+    }
+  ],
+  "scope": "Original local source generator only; no SDK/Host/native producer",
+  "raw": {
+    "INPUTS.json": "46144eb4f721dd6e0515b11d5b4a2fcee3b163d290bb0be50089973ed03fc7b1",
+    "write.stdout.log": "7f655f532fc99ed42bc980f3062eea39147697d1bf6d6a3cfd8aeaeabf55e6d3",
+    "write.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

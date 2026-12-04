@@ -1,0 +1,90 @@
+{
+  "base": "738cf74d8889a6f17755a8ac5c5af2287103d990",
+  "files": [
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+      "beforeSHA256": "80c885936c48d1e1046e69d6eba048b0b4f45084b75f42cd1413fcd972f5b68c",
+      "afterSHA256": "c441ab83a115394d1c21524114d013b4589ede9de48052bd42eac92735e4a0f1",
+      "bytes": 6566,
+      "changed": true,
+      "bodyUnchangedAfterOriginalBanner": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+      "beforeSHA256": "5710840f3c8f015c2bad0c7466686ec30162972009b93bf4f9f074f4e50e826e",
+      "afterSHA256": "8c4e05c05db18c094fd6a58dfa471ad0971856a17711bea577091ccb92f59628",
+      "bytes": 2934,
+      "changed": true,
+      "bodyUnchangedAfterOriginalBanner": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "beforeSHA256": "ca992a93e2d08b655928f50e18070e336696054e9b90a4684a43c28d41b61adf",
+      "afterSHA256": "c74b210d8aa5cfc2ff3b22461e9d14901b4a0d0f141a0d28d429d1f0e25964df",
+      "bytes": 8118,
+      "changed": true,
+      "bodyUnchangedAfterOriginalBanner": false
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "beforeSHA256": "98c72360d6c540e010138aa8a2f674b2685204c925880ea6e2a7c65550a807d7",
+      "afterSHA256": "9a08a9d4bd13dedce0ff0446739a89155f3a9b610067fb1fe27361147deb3399",
+      "bytes": 10124,
+      "changed": true,
+      "bodyUnchangedAfterOriginalBanner": false
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+      "beforeSHA256": "fbb93c77f3d330c4ab54a45f6aeb227952531e28d51c0a618de347e5bb0a152d",
+      "afterSHA256": "99bbd9064883c32761286630e9cc4fe39a314e6d706b0a90dae9f674367bc625",
+      "bytes": 3578,
+      "changed": true,
+      "bodyUnchangedAfterOriginalBanner": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+      "beforeSHA256": "98594278a09ae9e45f1b54fc2f82e142f7c6b97aac4ad26a734a4d290ba97e4b",
+      "afterSHA256": "0a18d99b1fa993bc6899413af48f7fe803567541d1612c4f12a1c6709713a271",
+      "bytes": 4566,
+      "changed": true,
+      "bodyUnchangedAfterOriginalBanner": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/package.json",
+      "beforeSHA256": "c42e3fe3eb38b7289ba3cf49ca0b56bcbd7ac2d27d68955f27e3d5e33e642a7e",
+      "afterSHA256": "c42e3fe3eb38b7289ba3cf49ca0b56bcbd7ac2d27d68955f27e3d5e33e642a7e",
+      "bytes": 147,
+      "changed": false,
+      "bodyUnchangedAfterOriginalBanner": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+      "beforeSHA256": "d68f8a4c53733df5976f787e3ab47c5c199dabe15d79770f5abf3af02a3b026e",
+      "afterSHA256": "5b4dbd93c313cb0eff2dc9425fd1a239887b4de54ff8d46a715fb877a2e7a9bf",
+      "bytes": 3788,
+      "changed": true,
+      "bodyUnchangedAfterOriginalBanner": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+      "beforeSHA256": "86d7129a49cef8bc1dff9098c6359ba0d4b95883179542e87dd1866d5d52ce92",
+      "afterSHA256": "714c15df829da564d16539a56cbf6672b9f172d5b2900249b8893aa3221cb03b",
+      "bytes": 159,
+      "changed": true,
+      "bodyUnchangedAfterOriginalBanner": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+      "beforeSHA256": "47eaf96dcce6981b5e4c53b8f4cf83b98ef07460266c33a4cd7de80f91dc56ca",
+      "afterSHA256": "ab2fb5e77dff9ebfba65dc211d7183e1b0ffe0f38225e290cc48c87cbdfd8873",
+      "bytes": 5106,
+      "changed": true,
+      "bodyUnchangedAfterOriginalBanner": true
+    }
+  ],
+  "semanticChanges": [
+    "index.d.ts",
+    "index.mjs"
+  ],
+  "otherModulesRetainOriginalBodies": true
+}
