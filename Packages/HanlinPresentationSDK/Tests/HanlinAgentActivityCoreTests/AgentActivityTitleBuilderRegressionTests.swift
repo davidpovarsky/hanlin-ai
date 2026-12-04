@@ -129,6 +129,92 @@ struct AgentActivityTitleBuilderRegressionTests {
         #expect(run == before, "Display grouping must preserve the canonical events and provider payload")
     }
 
+
+    @Test func legacyDecodedSearchDestinationsUseTheActualCompactDisplayProjection() throws {
+        let first = "https://example.org/Mir?chapter=A%2FB#First"
+        let second = "https://example.org/mir?chapter=a%2Fb#Second"
+        let material = "[1] Original title\nSource URL: \(first)\nPrivate tool payload\n\n"
+            + "## [2] Other title\n\nSource URL: \(second)\nSource URL: \(first)\n"
+            + "Source URL: javascript:alert(1)\nSource URL: file:///tmp/private\n"
+            + "Source URL: https://secret:password@example.org/private\nSource URL: https://search.local/placeholder"
+        let envelopes = [
+            "Search keywords: Mir ישיבה\n\nWeb materials: cite each supported sentence after its punctuation using [source](the exact Source URL):\n",
+            "Search keywords: Mir ישיבה\n\narXiv papers: cite each supported sentence after its punctuation using [source](the exact Source URL):\n\n",
+            "搜索关键词：历史\n\n网络资料：请在完整句子后的标点后用 [source](原始来源URL) 引用对应来源：\n\n",
+            "搜索关键词：历史\n\narXiv 文献资料：请在完整句子后的标点后用 [source](原始来源URL) 引用对应来源：\n\n"
+        ]
+        for envelope in envelopes {
+            let original = AgentActivityStep(externalID: "call:legacy", sequence: 1, kind: .webSearch,
+                title: "Search", status: .completed, output: envelope + material)
+            var json = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(original)) as? [String: Any])
+            json.removeValue(forKey: "sourceItems")
+            let decoded = try JSONDecoder().decode(AgentActivityStep.self,
+                from: JSONSerialization.data(withJSONObject: json))
+            #expect(decoded.sourceItems.isEmpty, "The original persisted older receipt has no structured links")
+            let run = AgentRun(groupID: UUID(), steps: [decoded])
+            let before = run
+            let activity = try #require(AgentActivityComposer.compose(run).activities.first)
+            let state = AgentActivityComposer.searchDisplayState(for: activity, in: run)
+            guard case .sources(let sources) = state else {
+                Issue.record("The compact search path must retain recognized legacy destinations")
+                continue
+            }
+            #expect(sources.compactMap(\.url) == [first, second], "Exact case, escaping and fragments belong to the destination")
+            #expect(sources.map(\.title) == ["example.org", "example.org"], "Raw material and internal instructions are not labels")
+            #expect(state == AgentActivityComposer.searchDisplayState(for: activity, in: run), "Cold projection has stable source identity")
+            #expect(activity.inputPreview == nil && activity.outputPreview == nil)
+            #expect(run == before && run.steps[0].output == envelope + material)
+        }
+    }
+
+    @Test func compactSearchPrefersStructuredSourcesAndNeverBorrowsAnotherCallsOutput() throws {
+        let actual = AgentActivitySource(id: "real", title: "Verified source", url: "https://real.example/a")
+        let step = AgentActivityStep(externalID: "call:structured", sequence: 1, kind: .webSearch,
+            title: "Search", status: .completed, output: "Private provider payload", sourceItems: [actual])
+        let other = AgentActivityStep(externalID: "call:other", sequence: 2, kind: .webSearch,
+            title: "Search", status: .completed,
+            output: "Search keywords: query\n\nWeb materials: cite each supported sentence after its punctuation using [source](the exact Source URL):\nSource URL: https://other.example/b")
+        let run = AgentRun(groupID: UUID(), steps: [step, other])
+        let activity = try #require(AgentActivityComposer.compose(run).activities.first { $0.id == "structured" })
+        #expect(AgentActivityComposer.searchDisplayState(for: activity, in: run) == .sources([actual]))
+        var missing = activity
+        missing.sources = []
+        #expect(AgentActivityComposer.searchDisplayState(for: missing, in: run) == .unavailable)
+        #expect(AgentActivityComposer.searchDisplayState(for: missing, in: nil) == .unavailable)
+        for invalidURL in ["https://secret:password@example.org/private", "file:///tmp/private",
+                           "javascript:alert(1)", "https://search.local/placeholder"] {
+            missing.sources = [.init(title: "Invalid structured source", url: invalidURL)]
+            let state = AgentActivityComposer.searchDisplayState(for: missing, in: run)
+            #expect(state == .unavailable)
+            #expect(state.sourceItems.isEmpty, "The consumed search projection must not reintroduce rejected structured links")
+        }
+        #expect(AgentActivityComposer.SearchDisplayState.empty.sourceItems.isEmpty)
+    }
+
+    @Test func compactSearchDistinguishesExplicitEmptyFromUnavailableOrUnstructuredResults() throws {
+        let envelope = "Search keywords: query\n\nWeb materials: cite each supported sentence after its punctuation using [source](the exact Source URL):\n"
+        for material in ["No relevant information found.", "No relevant papers found.", "未找到相关信息。", "未找到相关文献。"] {
+            let step = AgentActivityStep(sequence: 1, kind: .webSearch, title: "Search",
+                status: .completed, output: envelope + material)
+            let run = AgentRun(groupID: UUID(), steps: [step])
+            let activity = try #require(AgentActivityComposer.compose(run).activities.first)
+            #expect(AgentActivityComposer.searchDisplayState(for: activity, in: run) == .empty)
+            var running = activity
+            running.status = .running
+            #expect(AgentActivityComposer.searchDisplayState(for: running, in: run) == .unavailable)
+        }
+        for output in [nil, "", "No results", "{\"count\":0,\"private\":\"payload\"}",
+                       "Source URL: https://unrecognized.example/a", envelope,
+                       envelope + "Real material whose source is unavailable."] as [String?] {
+            let step = AgentActivityStep(sequence: 1, kind: .webSearch, title: "Search",
+                status: .completed, output: output)
+            let run = AgentRun(groupID: UUID(), steps: [step])
+            let activity = try #require(AgentActivityComposer.compose(run).activities.first)
+            #expect(AgentActivityComposer.searchDisplayState(for: activity, in: run) == .unavailable)
+            #expect(activity.inputPreview == nil && activity.outputPreview == nil)
+        }
+    }
+
     @Test func domainGroupsRetainEveryOriginalDestinationAndRejectNonWebURLs() {
         let first = HanlinSourceReference(id: "a", title: "First", url: URL(string: "https://example.org/a"))
         let second = HanlinSourceReference(id: "b", title: "Second", url: URL(string: "https://example.org/b?x=1"))

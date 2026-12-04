@@ -411,7 +411,8 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                 if activity.kind == .search, !activityIsExpanded(activity.id) {
                     // These are sibling controls, never nested inside the
                     // disclosure label's button. Every domain retains its links.
-                    HanlinSearchSourceDomains(sources: Self.sourceReferences(for: activity))
+                    HanlinSearchSourceDomains(sources: Self.sourceReferences(for: activity,
+                        searchState: AgentActivityComposer.searchDisplayState(for: activity, in: run)))
                 }
             }
         }
@@ -433,7 +434,9 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
         var body: some View {
             let entries = activity.kind == .search ? []
                 : AgentActivityToolProjection.projectToolEntries(from: run, callID: activity.id)
-            let sources = HanlinAgentActivityView.sourceReferences(for: activity)
+            let searchState = activity.kind == .search
+                ? AgentActivityComposer.searchDisplayState(for: activity, in: run) : nil
+            let sources = HanlinAgentActivityView.sourceReferences(for: activity, searchState: searchState)
             let showsSources = sources.contains { $0.url != nil }
             return VStack(alignment: .leading, spacing: 8) {
                 if !activity.queries.isEmpty {
@@ -452,9 +455,20 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                     HanlinAgentActivityView.technicalText(input)
                 }
                 if activity.kind == .search {
-                    if !showsSources, activity.status == .completed {
-                        Text("No results", bundle: HanlinLocalization.bundle)
-                            .font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                    if activity.status == .completed, activity.errorDescription == nil {
+                        switch searchState {
+                        case .some(.empty):
+                            Text("No results", bundle: HanlinLocalization.bundle)
+                                .font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                                .accessibilityIdentifier("hanlin-search-no-results")
+                        case .some(.unavailable):
+                            Text("Search result details are unavailable.", tableName: "SearchActivity",
+                                bundle: HanlinLocalization.bundle)
+                                .font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                                .accessibilityIdentifier("hanlin-search-results-unavailable")
+                        default:
+                            EmptyView()
+                        }
                     }
                     if let error = activity.errorDescription {
                         Text(AgentDiagnosticsRedactor.sanitize(error))
@@ -669,8 +683,12 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
     }
 
     @MainActor
-    private static func sourceReferences(for activity: AgentDisplayActivity) -> [HanlinSourceReference] {
-        activity.sources.compactMap { source in
+    private static func sourceReferences(for activity: AgentDisplayActivity,
+                                         searchState: AgentActivityComposer.SearchDisplayState? = nil) -> [HanlinSourceReference] {
+        // A search state is authoritative, including empty/unavailable. Only
+        // non-search rows use the original activity's unprojected source list.
+        let sources = searchState?.sourceItems ?? activity.sources
+        return sources.compactMap { source in
             guard let rawURL = source.url, let url = URL(string: rawURL),
                   ["https", "http"].contains(url.scheme?.lowercased() ?? ""),
                   let host = url.host, host.lowercased() != "search.local" else { return nil }

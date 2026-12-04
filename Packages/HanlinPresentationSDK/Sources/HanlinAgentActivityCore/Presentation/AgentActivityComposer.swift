@@ -34,6 +34,60 @@ public enum AgentActivityComposer {
     return showsSources ? "" : [parts.query, parts.material].filter { !$0.isEmpty }.joined(separator: "\n\n")
   }
 
+  public enum SearchDisplayState: Hashable, Sendable {
+    case sources([AgentActivitySource])
+    case empty
+    case unavailable
+
+    public var sourceItems: [AgentActivitySource] {
+      if case .sources(let sources) = self { return sources }
+      return []
+    }
+  }
+
+  /// The compact row and its disclosure consume this same safe projection.
+  /// Older decoded receipts may have no sourceItems. Recover only exact web
+  /// destinations from the original recognized envelopes, never their payload.
+  public static func searchDisplayState(for activity: AgentDisplayActivity, in run: AgentRun?) -> SearchDisplayState {
+    guard activity.kind == .search else { return .unavailable }
+    let structured = activity.sources.filter { webSourceURL($0.url) != nil }
+    if !structured.isEmpty { return .sources(structured) }
+    guard let run else { return .unavailable }
+    let stepIDs = Set(activity.sourceStepIDs)
+    let outputs = run.steps.filter { stepIDs.contains($0.id) }.sorted { $0.sequence < $1.sequence }
+      .compactMap(\.output).filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    let recognized = outputs.compactMap(searchDisplayParts)
+    var seen = Set<String>()
+    let sources = recognized.flatMap { parts in
+      parts.material.components(separatedBy: .newlines).compactMap { line -> AgentActivitySource? in
+        guard line.hasPrefix("Source URL: ") else { return nil }
+        let raw = String(line.dropFirst("Source URL: ".count)).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let url = webSourceURL(raw), seen.insert(raw).inserted else { return nil }
+        return AgentActivitySource(id: "legacy-source:" + raw, title: url.host ?? "",
+          url: raw, domain: url.host)
+      }
+    }
+    if !sources.isEmpty { return .sources(sources) }
+    // Missing URLs, opaque payloads and partial receipts do not prove an empty
+    // result. Only the original adapters' explicit terminal empty outcomes do.
+    let emptyMaterials: Set<String> = ["No relevant information found.", "No relevant papers found.",
+      "未找到相关信息。", "未找到相关文献。"]
+    guard activity.status == .completed, activity.errorDescription == nil,
+      activity.sources.isEmpty, !outputs.isEmpty, recognized.count == outputs.count,
+      recognized.allSatisfy({ emptyMaterials.contains($0.material) })
+    else { return .unavailable }
+    return .empty
+  }
+
+  private static func webSourceURL(_ raw: String?) -> URL? {
+    guard let raw, !raw.contains(where: \.isWhitespace), let url = URL(string: raw),
+      ["https", "http"].contains(url.scheme?.lowercased() ?? ""),
+      let host = url.host, !host.isEmpty, host.lowercased() != "search.local",
+      url.user == nil, url.password == nil
+    else { return nil }
+    return url
+  }
+
   public static func compose(_ run: AgentRun) -> AgentDisplayTimeline {
     let meaningful = run.steps
       .sorted { $0.sequence < $1.sequence }
