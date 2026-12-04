@@ -469,7 +469,12 @@ jobs:
           node Scripts/Expo/prepare-types.mjs
           node Scripts/Expo/build-probe.mjs
           node Scripts/ExpoNativeAPI/build-probes.mjs
-          bash Scripts/Runtime/prepare-runtime-core.sh
+          if [ '${{ steps.host-proof.outputs.reused }}' = 'true' ]; then
+            grammar_root="$PWD/Scripts/Runtime/HostGrammarTools"
+            npm ci --prefix "$grammar_root" --ignore-scripts --workspaces=false --no-audit --no-fund
+          fi
+          HANLIN_REQUIRE_PREPARED_HOST_REUSE='${{ steps.host-proof.outputs.reused == 'true' && '1' || '' }}' \
+            bash Scripts/Runtime/prepare-runtime-core.sh
           if [[ '${{ steps.host-proof.outputs.reused }}' == 'true' ]]; then
             # Preserve the authenticated original prepared docs and their source
             # attribution. The preparer's --write audits would stamp this HEAD.
