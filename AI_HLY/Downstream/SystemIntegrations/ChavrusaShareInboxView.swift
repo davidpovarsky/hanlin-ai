@@ -13,6 +13,7 @@ struct ChavrusaShareInboxView: View {
     @State private var legacyItems: [ChavrusaSharedItem] = []
     @State private var hasUnreadableItems = false
     @State private var loadFailed = false
+    @State private var hasLoaded = false
     @State private var previewFile: URL?
     @State private var receipts: [UUID: HanlinInvocationReceipt] = [:]
     @State private var commands: [UUID: HanlinScriptResumeCommand] = [:]
@@ -35,9 +36,18 @@ struct ChavrusaShareInboxView: View {
 
     var body: some View {
         List {
-            if batches.isEmpty && legacyItems.isEmpty && !loadFailed {
+            if !hasLoaded && !loadFailed {
                 Section {
-                    Text("No shared items yet", bundle: HanlinLocalization.bundle).foregroundStyle(.secondary)
+                    ProgressView {
+                        Text("Loading shared items…", bundle: HanlinLocalization.bundle)
+                    }
+                }
+            }
+            if hasLoaded && batches.isEmpty && legacyItems.isEmpty && !loadFailed && !hasUnreadableItems {
+                Section {
+                    Text("No shared items yet", bundle: HanlinLocalization.bundle)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("hanlin-share-empty")
                 }
             }
             if loadFailed || hasUnreadableItems {
@@ -378,6 +388,7 @@ struct ChavrusaShareInboxView: View {
     }
 
     private func reload() async {
+        defer { hasLoaded = true }
         do {
             let scan = try await ChavrusaShareInbox.shared.pendingBatches()
             batches = scan.batches.sorted { $0.createdAt > $1.createdAt }
