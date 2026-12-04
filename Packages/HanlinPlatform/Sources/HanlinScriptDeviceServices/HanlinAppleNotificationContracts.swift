@@ -27,6 +27,11 @@ public struct HanlinAppleNotificationRegion: Codable, Hashable, Sendable {
     }
 
     public func validate() throws {
+        try validate(inputBudget: .standard)
+    }
+
+    public func validate(inputBudget: HanlinAppleNotificationInputBudget) throws {
+        try inputBudget.validateRegion(self)
         guard !identifier.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               latitude.isFinite, (-90...90).contains(latitude),
               longitude.isFinite, (-180...180).contains(longitude),
@@ -85,6 +90,11 @@ public struct HanlinAppleNotificationTrigger: Codable, Hashable, Sendable {
     }
 
     public func validate() throws {
+        try validate(inputBudget: .standard)
+    }
+
+    public func validate(inputBudget: HanlinAppleNotificationInputBudget) throws {
+        try inputBudget.validateTrigger(self)
         if let zone = timeZoneIdentifier, TimeZone(identifier: zone) == nil {
             throw HanlinAppleDeviceServiceError.invalidRequest("notification_time_zone")
         }
@@ -125,7 +135,7 @@ public struct HanlinAppleNotificationTrigger: Codable, Hashable, Sendable {
             guard seconds == nil, components == nil, timeZoneIdentifier == nil, let region else {
                 throw HanlinAppleDeviceServiceError.invalidRequest("notification_location_trigger_fields")
             }
-            try region.validate()
+            try region.validate(inputBudget: inputBudget)
         }
     }
 
@@ -167,11 +177,22 @@ public struct HanlinAppleNotificationScheduleRequest: Sendable {
     /// Swift and wire consumers enter the same validation path before the service
     /// can request any permission or submit a native notification.
     public init(notification: HanlinScriptLocalNotification) throws {
-        try Self.validate(notification)
+        try self.init(notification: notification, inputBudget: .standard)
+    }
+
+    public init(notification: HanlinScriptLocalNotification,
+                inputBudget: HanlinAppleNotificationInputBudget) throws {
+        try Self.validate(notification, inputBudget: inputBudget)
         self.notification = notification
     }
 
     public static func validate(_ notification: HanlinScriptLocalNotification) throws {
+        try validate(notification, inputBudget: .standard)
+    }
+
+    public static func validate(_ notification: HanlinScriptLocalNotification,
+                                inputBudget: HanlinAppleNotificationInputBudget) throws {
+        try inputBudget.validateNotification(notification)
         guard !notification.id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               !notification.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               notification.badge.map({ $0 >= 0 }) ?? true,
@@ -189,7 +210,7 @@ public struct HanlinAppleNotificationScheduleRequest: Sendable {
                 throw HanlinAppleDeviceServiceError.invalidRequest("notification_sound_name")
             }
         }
-        try HanlinAppleNotificationTrigger(nativeValue: notification.trigger).validate()
+        try HanlinAppleNotificationTrigger(nativeValue: notification.trigger).validate(inputBudget: inputBudget)
         if let data = notification.userInfoJSON {
             guard let value = try? JSONSerialization.jsonObject(with: data),
                   value is [String: Any] else {
@@ -199,6 +220,12 @@ public struct HanlinAppleNotificationScheduleRequest: Sendable {
     }
 
     public static func decode(_ json: String) throws -> Self {
+        try decode(json, inputBudget: .standard)
+    }
+
+    public static func decode(_ json: String,
+                              inputBudget: HanlinAppleNotificationInputBudget) throws -> Self {
+        try inputBudget.validateWireByteCount(json.utf8.count)
         let data = Data(json.utf8)
         guard let values = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             throw HanlinAppleDeviceServiceError.invalidRequest("notification_object")
@@ -244,7 +271,7 @@ public struct HanlinAppleNotificationScheduleRequest: Sendable {
         }
         let payload = try JSONDecoder().decode(Payload.self, from: data)
         let trigger = payload.trigger ?? .init()
-        try trigger.validate()
+        try trigger.validate(inputBudget: inputBudget)
         var userInfo: Data?
         if let object = values["userInfo"] {
             guard let dictionary = object as? [String: Any], JSONSerialization.isValidJSONObject(dictionary) else {
@@ -258,7 +285,7 @@ public struct HanlinAppleNotificationScheduleRequest: Sendable {
             interruptionLevel: payload.interruptionLevel, threadIdentifier: payload.threadIdentifier ?? "",
             userInfoJSON: userInfo, trigger: trigger.nativeValue,
             categoryIdentifier: payload.categoryIdentifier, soundName: payload.soundName
-        ))
+        ), inputBudget: inputBudget)
     }
 }
 

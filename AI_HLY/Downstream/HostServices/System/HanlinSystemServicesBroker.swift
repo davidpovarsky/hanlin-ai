@@ -582,6 +582,11 @@ extension HanlinSystemServicesBroker {
             // Apply the original trusted Contacts policy before generic JSON parsing.
             try HanlinAppleContactsInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
         }
+        if operationID == "notifications.schedule" {
+            // Only scheduling uses this policy; read/removal operations retain
+            // their original contracts. Admit before generic parameter Data.
+            try HanlinAppleNotificationInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
         if inputFamily == "natural_language" {
             // The registered operation identifies the original policy before Data.
             try HanlinAppleNaturalLanguageInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
