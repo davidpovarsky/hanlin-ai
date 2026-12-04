@@ -10,7 +10,69 @@ struct NativeOpenUINode: View {
     let value: PresentationValue
     let runtime: OpenUIBridgeModel
     let configuration: OpenUIRendererConfiguration
-    @State private var selectedTab = ""
+    @State private var tabsSelection = TabsSelection()
+    @State private var galleryMount: GalleryMount?
+    @State private var selectedGalleryImage: GalleryPreview?
+
+    /// Local state of the original Tabs view, scoped like React's keyed renderer.
+    /// The content sizes come from the existing JS evaluator, before projection.
+    private struct TabsInput: Equatable {
+        let runtime: ObjectIdentifier
+        let renderer: PresentationRendererGeneration?
+        let nodeID: String
+        let items: [PresentationValue]
+        let contentSizes: [PresentationValue]
+
+        func hasSameMount(as other: Self) -> Bool {
+            runtime == other.runtime && renderer == other.renderer && nodeID == other.nodeID
+        }
+        var firstValue: String { items.first?.object?["props"]?.object?["value"]?.string ?? "" }
+    }
+
+    private struct TabsSelection {
+        var input: TabsInput?
+        var active = ""
+        var userHasInteracted = false
+        var previousContentSizes: [String: Double] = [:]
+
+        mutating func update(_ next: TabsInput) {
+            if input.map({ !$0.hasSameMount(as: next) }) ?? true { self = .init() }
+            input = next
+            if active.isEmpty { active = next.firstValue }
+            guard !userHasInteracted else { return }
+            var candidate: String?
+            var nextSizes: [String: Double] = [:]
+            for metric in next.contentSizes {
+                guard let value = metric.object?["value"]?.string,
+                      let size = metric.object?["size"]?.number, size.isFinite, size >= 0 else { continue }
+                nextSizes[value] = size
+                if size > previousContentSizes[value, default: 0] { candidate = value }
+            }
+            previousContentSizes = nextSizes
+            if let candidate, !candidate.isEmpty { active = candidate }
+        }
+    }
+
+    private struct GallerySource: Equatable {
+        let value: PresentationValue
+        let runtime: ObjectIdentifier
+        let policy: OpenUIRendererPolicy
+        let renderer: PresentationRendererGeneration?
+        let isReady: Bool
+    }
+
+    private struct GalleryMount: Equatable {
+        let id = UUID()
+        let source: GallerySource
+    }
+
+    /// The original AsyncImage already owns acquisition. Retain only its loaded
+    /// image while this local presentation is open; do not resolve another URL.
+    private struct GalleryPreview: Identifiable {
+        let id = UUID()
+        let image: Image
+        let alt: String
+    }
     private var node: [String: PresentationValue] { value.object ?? [:] }
     private var props: [String: PresentationValue] {
         var result = node["props"]?.object ?? [:]
@@ -79,19 +141,31 @@ struct NativeOpenUINode: View {
             else { ViewThatFits { HStack { children(props["buttons"]) }; VStack(alignment: .leading) { children(props["buttons"]) } } }
         case "FollowUps": VStack(alignment: .leading, spacing: 8) { children(props["items"]) }
         case "Tabs":
-            let items = array("items")
-            let chosen = selectedTab.isEmpty ? (items.first?.object?["props"]?.object?["value"]?.string ?? "") : selectedTab
+            let items = array("items").filter { $0.object?["props"]?.object?["value"]?.string != nil }
+            let input = TabsInput(runtime: ObjectIdentifier(runtime), renderer: runtime.rendererGeneration,
+                nodeID: id, items: items, contentSizes: node["tabContentSizes"]?.array ?? [])
+            let active = tabsSelection.input?.hasSameMount(as: input) == true ? tabsSelection.active : ""
+            let chosen = active.isEmpty ? input.firstValue : active
             VStack(alignment: .leading) {
-                Picker(hanlin: "Section", selection: Binding(get: { chosen }, set: { selectedTab = $0 })) {
-                    ForEach(Array(items.enumerated()), id: \.offset) { _, item in
-                        let p = item.object?["props"]?.object ?? [:]
-                        Text(p["trigger"]?.string ?? "").tag(p["value"]?.string ?? "")
+                if !items.isEmpty {
+                    Picker(hanlin: "Section", selection: Binding(get: { chosen }, set: { value in
+                        guard let renderer = input.renderer, runtime.rendererGeneration == renderer,
+                              tabsSelection.input == input,
+                              items.contains(where: { $0.object?["props"]?.object?["value"]?.string == value }) else { return }
+                        tabsSelection.userHasInteracted = true
+                        tabsSelection.active = value
+                    })) {
+                        ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                            let p = item.object?["props"]?.object ?? [:]
+                            Text(p["trigger"]?.string ?? "").tag(p["value"]?.string ?? "")
+                        }
+                    }.pickerStyle(.segmented)
+                    if let item = items.first(where: { $0.object?["props"]?.object?["value"]?.string == chosen }) {
+                        children(item.object?["props"]?.object?["content"])
                     }
-                }.pickerStyle(.segmented)
-                if let item = items.first(where: { $0.object?["props"]?.object?["value"]?.string == chosen }) {
-                    children(item.object?["props"]?.object?["content"])
                 }
             }
+            .onChange(of: input, initial: true) { _, next in tabsSelection.update(next) }
         case "Accordion":
             VStack(alignment: .leading) {
                 ForEach(Array(array("items").enumerated()), id: \.offset) { _, item in
@@ -362,11 +436,7 @@ struct NativeOpenUINode: View {
                 children(Self.dataTableValue(columns: sourceColumns, row: row.sourceIndex, column: column.sourceIndex))
             }
         case "ImageGallery":
-            ScrollView(.horizontal) { HStack(alignment: .top) {
-                ForEach(Array(array("images").enumerated()), id: \.offset) { _, item in
-                    image(url: item.object?["src"]?.string ?? "", alt: item.object?["alt"]?.string ?? "").frame(width: 220)
-                }
-            } }
+            imageGallery
         case "EntityList":
             VStack(alignment: .leading, spacing: 8) {
                 ForEach(Array(array("rows").enumerated()), id: \.offset) { _, item in
@@ -391,6 +461,71 @@ struct NativeOpenUINode: View {
         case "Sources":
             VStack(alignment: .leading) { ForEach(Array(array("references").enumerated()), id: \.offset) { _, ref in Text(ref.displayText).font(HanlinTypography.caption) } }
         default: EmptyView()
+        }
+    }
+
+    private var imageGallery: some View {
+        let source = GallerySource(value: value, runtime: ObjectIdentifier(runtime), policy: configuration.policy,
+                                   renderer: runtime.rendererGeneration, isReady: runtime.isReady)
+        let mount = galleryMount
+        let currentMount = $galleryMount
+        let selection = $selectedGalleryImage
+        return ScrollView(.horizontal) { HStack(alignment: .top) {
+            ForEach(Array(array("images").enumerated()), id: \.offset) { index, item in
+                let alt = item.object?["alt"]?.string ?? ""
+                image(url: item.object?["src"]?.string ?? "", alt: alt,
+                      previewIdentifier: "openui-native-gallery-image-\(id)-\(index)") { [weak runtime] loadedImage in
+                    // Retained native controls must belong to this source and
+                    // this actual appearance, including an equal-source remount.
+                    guard let mount, mount.source == source,
+                          currentMount.wrappedValue == mount, source.policy == .live, source.isReady,
+                          let renderer = source.renderer, let runtime, runtime.isReady,
+                          runtime.rendererGeneration == renderer else { return }
+                    selection.wrappedValue = GalleryPreview(image: loadedImage, alt: alt)
+                }
+                .frame(width: 220)
+                .disabled(source.policy != .live || !source.isReady || source.renderer == nil || mount?.source != source)
+            }
+        } }
+        .onAppear {
+            selection.wrappedValue = nil
+            currentMount.wrappedValue = GalleryMount(source: source)
+        }
+        .onChange(of: source) { _, next in
+            selection.wrappedValue = nil
+            if currentMount.wrappedValue != nil {
+                currentMount.wrappedValue = GalleryMount(source: next)
+            }
+        }
+        .onDisappear {
+            currentMount.wrappedValue = nil
+            selection.wrappedValue = nil
+        }
+        .sheet(item: selection) { preview in
+            VStack(spacing: 12) {
+                HStack {
+                    Spacer()
+                    Button {
+                        guard selection.wrappedValue?.id == preview.id else { return }
+                        selection.wrappedValue = nil
+                    } label: {
+                        Label {
+                            Text("Close", bundle: HanlinLocalization.bundle)
+                        } icon: { Image(systemName: "xmark") }
+                        .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
+                               minHeight: HanlinControlMetrics.minimumHitTarget)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("openui-native-gallery-preview-close")
+                }
+                preview.image.resizable().scaledToFit()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .accessibilityLabel(preview.alt.isEmpty
+                        ? Text("Image", bundle: HanlinLocalization.bundle) : Text(verbatim: preview.alt))
+                    .accessibilityIdentifier("openui-native-gallery-preview-image")
+            }
+            .padding()
+            .frame(idealWidth: 720, idealHeight: 560)
         }
     }
 
@@ -556,15 +691,32 @@ struct NativeOpenUINode: View {
         return result
     }
 
-    @ViewBuilder private func image(url: String, alt: String) -> some View {
+    @ViewBuilder private func image(url: String, alt: String,
+                                   previewIdentifier: String? = nil,
+                                   openPreview: (@MainActor (Image) -> Void)? = nil) -> some View {
         if configuration.policy == .localPreview {
             // No URL is resolved or loaded in preview, including local file URLs.
             Text(alt).foregroundStyle(.secondary).accessibilityLabel(alt)
         } else {
             AsyncImage(url: URL(string: url)) { phase in
-                if let image = phase.image { image.resizable().scaledToFit() }
+                if let image = phase.image {
+                    if let openPreview, let previewIdentifier {
+                        Button { openPreview(image) } label: {
+                            image.resizable().scaledToFit()
+                                .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
+                                       minHeight: HanlinControlMetrics.minimumHitTarget)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(alt.isEmpty
+                            ? Text("Image", bundle: HanlinLocalization.bundle) : Text(verbatim: alt))
+                        .accessibilityHint(Text("Open full-size image", tableName: "RichMediaUI",
+                                                bundle: HanlinLocalization.bundle))
+                        .accessibilityIdentifier(previewIdentifier)
+                    } else { image.resizable().scaledToFit() }
+                }
                 else { Text(alt).foregroundStyle(.secondary) }
-            }.accessibilityLabel(alt)
+            }.accessibilityLabel(alt.isEmpty && openPreview != nil
+                ? Text("Image", bundle: HanlinLocalization.bundle) : Text(verbatim: alt))
         }
     }
 }

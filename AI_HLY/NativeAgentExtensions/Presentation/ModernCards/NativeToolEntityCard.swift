@@ -63,7 +63,7 @@ struct NativeToolEntityCard: View {
     }
 
     private var hasMoreContent: Bool {
-        block.hasExpandableContent
+        (block.allowsExpansion ?? true) && block.hasExpandableContent
     }
 
     private var defaultTitle: String {

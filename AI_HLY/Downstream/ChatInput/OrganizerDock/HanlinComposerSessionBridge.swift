@@ -211,6 +211,10 @@ final class HanlinActiveComposerSessionBridge {
         // copy from the previous SwiftUI render (including a just-mounted form).
         var readInputCommit: (() -> HanlinComposerInputCommit?)? = nil
         var validateInputOwner: (() throws -> Void)? = nil
+        // Leaving a still-displayed original form does not grant permission to
+        // save or execute in a revoked context. Legacy endpoints keep their
+        // existing validator unless they supply this narrower UI witness.
+        var validateNavigationOwner: (() throws -> Void)? = nil
         var readCurrentSelectedModelID: (() -> UUID?)? = nil
         var onInputPreparationFailure: ((Error) -> Void)? = nil
 
@@ -541,10 +545,40 @@ final class HanlinActiveComposerSessionBridge {
         fulfillPendingFirstTurnIfReady()
     }
 
+    /// Replace only this exact mounted UI owner. In particular, an unavailable
+    /// Scene must not restore an older cached draft or borrow a newer token.
+    @discardableResult
+    func replaceOwnedUnavailableEndpoint(_ endpoint: Endpoint, replacing token: UUID) -> Bool {
+        guard !endpoint.isReadyToSend,
+              expectedActiveSessionID == nil || expectedActiveSessionID == endpoint.sessionID,
+              let current = activeEndpoint, current.registrationToken == token,
+              current.sessionID == endpoint.sessionID, current.chatRecord === endpoint.chatRecord else { return false }
+        cancelNavigationPreparation()
+        activeEndpoint = endpoint
+        snapshotDraft(from: endpoint)
+        return true
+    }
+
+    /// A genuine reappearance may restore an unavailable UI projection only
+    /// into an empty registry whose router still explicitly selects that Chat.
+    /// It never admits execution or restores cached values over current input.
+    @discardableResult
+    func registerUnavailableEndpointIfVacant(_ endpoint: Endpoint) -> Bool {
+        guard !endpoint.isReadyToSend, activeEndpoint == nil,
+              expectedActiveSessionID == endpoint.sessionID else { return false }
+        activeEndpoint = endpoint
+        snapshotDraft(from: endpoint)
+        return true
+    }
+
     func update(endpoint: Endpoint) {
         guard let current = activeEndpoint,
               current.sessionID == endpoint.sessionID,
-              current.registrationToken == endpoint.registrationToken else {
+              current.registrationToken == endpoint.registrationToken,
+              current.chatRecord === endpoint.chatRecord else {
+            // A retained old mount cannot overwrite the newer same-chat
+            // owner's cached draft even when it cannot replace its endpoint.
+            if activeEndpoint?.sessionID == endpoint.sessionID { return }
             // Even when not the compact external activeEndpoint (e.g. wide split view), keep per-chat draft snapshot fresh
             if expectedActiveSessionID == nil || expectedActiveSessionID == endpoint.sessionID {
                 snapshotDraft(from: endpoint)
@@ -808,7 +842,11 @@ final class HanlinActiveComposerSessionBridge {
                           current.chatRecord === endpoint.chatRecord else {
                         throw HanlinComposerInputCommitError.replaced
                     }
-                    try endpoint.validateInputOwner?()
+                    if let validateNavigationOwner = endpoint.validateNavigationOwner {
+                        try validateNavigationOwner()
+                    } else {
+                        try endpoint.validateInputOwner?()
+                    }
                 } else if activeEndpoint != nil {
                     throw HanlinComposerInputCommitError.replaced
                 }

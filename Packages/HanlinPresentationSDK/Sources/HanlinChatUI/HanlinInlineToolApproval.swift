@@ -75,7 +75,9 @@ public struct HanlinInlineToolApproval: View {
                             .foregroundStyle(ink.opacity(0.88))
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    .frame(minHeight: 26).contentShape(Rectangle())
+                    .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
+                           minHeight: HanlinControlMetrics.minimumHitTarget)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("hanlin-tool-consent-review-toggle")
@@ -142,6 +144,9 @@ public struct HanlinInlineToolApproval: View {
                             .font(HanlinTypography.caption.weight(.medium))
                             .foregroundStyle(ink)
                             .fixedSize(horizontal: false, vertical: true)
+                            .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
+                                   minHeight: HanlinControlMetrics.minimumHitTarget, alignment: .leading)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("hanlin-tool-consent-visible-request")
@@ -167,31 +172,43 @@ public struct HanlinInlineToolApproval: View {
     }
 
     private var actions: some View {
-        HStack(spacing: 7) {
-            Button(role: .cancel) { submit(false) } label: {
-                Text("Deny", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption.weight(.medium))
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 9).frame(minHeight: 36)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("hanlin-tool-consent-deny")
-            Button { submit(true) } label: {
-                Text(LocalizedStringKey(remembersDecision ? "Allow and remember" : "Allow once"), bundle: HanlinLocalization.bundle)
-                    .font(HanlinTypography.caption.weight(.semibold))
-                    .foregroundStyle(ink)
-                    .padding(.horizontal, 13).frame(minHeight: 36)
-                    .background(allowButtonFill, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .stroke(blue.opacity(0.14), lineWidth: 0.7))
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .disabled(!canAllow)
-            .accessibilityIdentifier(remembersDecision ? "hanlin-tool-consent-allow-remember" : "hanlin-tool-consent-allow-once")
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 7) { actionButtons }
+                .fixedSize(horizontal: true, vertical: false)
+            VStack(alignment: .trailing, spacing: 7) { actionButtons }
         }
-        .fixedSize(horizontal: true, vertical: false)
         .disabled(decisionSubmitted)
+    }
+
+    @ViewBuilder
+    private var actionButtons: some View {
+        Button(role: .cancel) { submit(false) } label: {
+            Text("Deny", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption.weight(.medium))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 9)
+                .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
+                       minHeight: HanlinControlMetrics.minimumHitTarget)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("hanlin-tool-consent-deny")
+        Button { submit(true) } label: {
+            Text(LocalizedStringKey(remembersDecision ? "Allow and remember" : "Allow once"), bundle: HanlinLocalization.bundle)
+                .font(HanlinTypography.caption.weight(.semibold))
+                .foregroundStyle(ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 13)
+                .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
+                       minHeight: HanlinControlMetrics.minimumHitTarget)
+                .background(allowButtonFill, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .stroke(blue.opacity(0.14), lineWidth: 0.7))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!canAllow)
+        .accessibilityIdentifier(remembersDecision ? "hanlin-tool-consent-allow-remember" : "hanlin-tool-consent-allow-once")
     }
 
     private func submit(_ allowed: Bool) {

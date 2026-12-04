@@ -5,6 +5,7 @@ import A2UISwiftUI
 import HanlinLocalization
 import HanlinPresentationKit
 import HanlinRichUI
+import OrderedJSON
 import SwiftUI
 
 /// Reads the original resolved Node without evaluating expressions or replacing
@@ -59,11 +60,12 @@ struct HanlinA2UIDataChartContent {
         }
         if properties["selectedId"] != nil {
             guard let binding = node.dataBinding(for: "selectedId") as DataBinding<JSONValue>?,
-                  case let .path(path) = binding.identity,
-                  let value = binding.value else { return nil }
-            switch value {
-            case let .string(id): selectedId = id
-            case .null: selectedId = nil
+                  case let .path(path) = binding.identity else { return nil }
+            // The original SDK clears this optional selection by removing its slot.
+            // Absence means no selection; malformed bound values still reject.
+            switch binding.value {
+            case let .string(id)?: selectedId = id
+            case .null?, nil: selectedId = nil
             default: return nil
             }
             selectionPath = path
@@ -94,7 +96,7 @@ struct HanlinA2UIDataChartContent {
                 let projection = HanlinDataChartProjection(kind: current.kind, points: current.points)
                 guard selected == nil || projection.point(id: selected) != nil else { return }
                 let value = selected.map { JSONValue.string($0) } ?? .null
-                guard binding.value != value else { return }
+                guard (binding.value ?? .null) != value else { return }
                 // The SDK setter writes its original model synchronously. The
                 // original action resolves its declared context at trigger time.
                 // No route, metadata or authority is derived from the point label.

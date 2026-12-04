@@ -43,7 +43,7 @@ struct HanlinMessageCitations: Sendable {
                 .lazy.compactMap { AgentEvidenceDeduplicator.normalizedURL($0) }
                 .compactMap { resourceIconsByURL[$0] }.first
             return .init(id: item.id, title: item.title, url: url,
-                iconURL: suppliedIcon ?? url?.host.flatMap { URL(string: "https://\($0)/favicon.ico") },
+                iconURL: suppliedIcon ?? HanlinSourceReference.fallbackIconURL(for: url),
                 alternateURLs: (item.alternateURLs ?? []).compactMap(URL.init(string:)))
         }
     }

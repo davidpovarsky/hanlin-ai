@@ -41,34 +41,55 @@ public struct HanlinAnimatedDisclosure<Content: View>: View {
     }
 
     @Environment(\.chatMotion) private var motion
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.hanlinActivityBranchVisible) private var branchIsVisible
     @State private var mounted = false
+    @State private var isPresented = false
+    @State private var animatesProgress = false
     @State private var progress: CGFloat = 0
     @State private var nativeContentHidden = true
     @State private var transitionGeneration: UInt = 0
 
+    private var allowsAnimation: Bool {
+        isPresented && scenePhase == .active && branchIsVisible && motion.isAnimated
+    }
+
+    private var usesAnimatedProgress: Bool { allowsAnimation && animatesProgress }
+
     public var body: some View {
-        ChatDisclosureLayout(progress: progress, spacing: spacing) {
+        ChatDisclosureLayout(progress: progress, usesAnimatedProgress: usesAnimatedProgress,
+            isExpanded: isExpanded, spacing: spacing) {
             if mounted {
                 retainedContent
                     .transition(.identity)
             }
         }
-        .opacity(motion.collapsedOpacity + (1 - motion.collapsedOpacity) * Double(progress))
+        .modifier(ChatDisclosureOpacity(progress: progress, usesAnimatedProgress: usesAnimatedProgress,
+            isExpanded: isExpanded, collapsedOpacity: motion.collapsedOpacity))
         .clipped()
         .contentShape(Rectangle())
         .allowsHitTesting(isExpanded)
-        .onAppear { settle() }
-        .onChange(of: isExpanded) { _, _ in transition() }
-        .onChange(of: motion.isAnimated) { _, animated in
-            if !animated { settle() }
+        .onAppear {
+            isPresented = true
+            settle()
         }
+        .onDisappear {
+            isPresented = false
+            settle()
+        }
+        .onChange(of: isExpanded) { _, _ in transition() }
+        .onChange(of: allowsAnimation) { _, allowed in
+            if !allowed { settle() }
+        }
+        .onChange(of: motion) { _, _ in settle() }
     }
 
     private var disclosureContent: some View {
         VStack(alignment: .leading, spacing: 6, content: content)
             // A zero-height clip alone leaves retained selectable text in AX.
             // Keep the existing measured subtree, hiding its render endpoint.
-            .modifier(ChatDisclosureContentVisibility(progress: progress))
+            .modifier(ChatDisclosureContentVisibility(progress: progress,
+                usesAnimatedProgress: usesAnimatedProgress, isExpanded: isExpanded))
             // Suppress retained descendants at their own AX boundary.
             // Hiding the container alone leaves native-backed children exposed.
             .accessibilityElement(children: isExpanded ? .contain : .ignore)
@@ -91,24 +112,29 @@ public struct HanlinAnimatedDisclosure<Content: View>: View {
         transaction.disablesAnimations = true
         withTransaction(transaction) {
             transitionGeneration &+= 1
+            animatesProgress = false
             nativeContentHidden = !isExpanded
-            mounted = isExpanded
+            // A policy/lifecycle interruption must not discard native editing
+            // state. First collapsed mount stays empty; already created content
+            // keeps the same hosting graph and the original hidden AX boundary.
+            mounted = mounted || isExpanded
             progress = isExpanded ? 1 : 0
         }
     }
 
     private func transition() {
-        guard motion.isAnimated else { settle(); return }
+        guard allowsAnimation else { settle(); return }
         // Keep the animatable ChatDisclosureLayout mounted at progress == 0 so
         // first expand starts immediately without an extra child onAppear turn.
         animateToTarget()
     }
 
     private func animateToTarget() {
-        guard motion.isAnimated else { settle(); return }
+        guard allowsAnimation else { settle(); return }
         let expanding = isExpanded
         transitionGeneration &+= 1
         let generation = transitionGeneration
+        animatesProgress = true
         // Restore the same native subtree before its opening animation begins.
         if expanding { nativeContentHidden = false }
         // Reuse the measured content across animated collapse and reversal.
@@ -120,11 +146,34 @@ public struct HanlinAnimatedDisclosure<Content: View>: View {
             progress = expanding ? 1 : 0
         } completion: {
             // A reversal or an immediate settle invalidates an older completion.
-            guard !expanding, transitionGeneration == generation else { return }
+            guard transitionGeneration == generation else { return }
             var transaction = Transaction(animation: nil)
             transaction.disablesAnimations = true
-            withTransaction(transaction) { nativeContentHidden = true }
+            withTransaction(transaction) {
+                animatesProgress = false
+                nativeContentHidden = !expanding
+            }
         }
+    }
+}
+
+/// The nonanimatable lifecycle gate settles the next committed frame even when
+/// SwiftUI is still retiring an earlier interpolation of the same target value.
+private nonisolated struct ChatDisclosureOpacity: ViewModifier, Animatable {
+    var progress: CGFloat
+    let usesAnimatedProgress: Bool
+    let isExpanded: Bool
+    let collapsedOpacity: Double
+
+    var animatableData: CGFloat {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    func body(content: Content) -> some View {
+        let fraction = usesAnimatedProgress
+            ? ChatDisclosureGeometry.fraction(Double(progress)) : (isExpanded ? 1.0 : 0.0)
+        content.opacity(collapsedOpacity + (1 - collapsedOpacity) * fraction)
     }
 }
 
@@ -133,6 +182,8 @@ public struct HanlinAnimatedDisclosure<Content: View>: View {
 /// using the target state here would change the entire collapse's fade curve.
 private nonisolated struct ChatDisclosureContentVisibility: ViewModifier, Animatable {
     var progress: CGFloat
+    let usesAnimatedProgress: Bool
+    let isExpanded: Bool
 
     var animatableData: CGFloat {
         get { progress }
@@ -140,7 +191,9 @@ private nonisolated struct ChatDisclosureContentVisibility: ViewModifier, Animat
     }
 
     func body(content: Content) -> some View {
-        content.opacity(ChatDisclosureGeometry.fraction(Double(progress)) > 0 ? 1 : 0)
+        let fraction = usesAnimatedProgress
+            ? ChatDisclosureGeometry.fraction(Double(progress)) : (isExpanded ? 1.0 : 0.0)
+        content.opacity(fraction > 0 ? 1 : 0)
     }
 }
 
@@ -270,6 +323,7 @@ public struct HanlinMotionDisclosureStyle: DisclosureGroupStyle {
                         .foregroundStyle(.secondary)
                         .rotationEffect(.degrees(configuration.isExpanded ? 180 : 0))
                         .animation(motion.disclosureAnimation(expanding: configuration.isExpanded), value: configuration.isExpanded)
+                        .accessibilityHidden(true)
                 }
                 .frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget)
                 .contentShape(Rectangle())
@@ -287,10 +341,16 @@ public struct HanlinMotionDisclosureStyle: DisclosureGroupStyle {
 /// height, then place the child at that full height during collapse/reversal.
 private struct ChatDisclosureLayout: Layout {
     var progress: CGFloat
+    let usesAnimatedProgress: Bool
+    let isExpanded: Bool
     let spacing: CGFloat
     var animatableData: CGFloat {
         get { progress }
         set { progress = newValue }
+    }
+
+    private var revealedProgress: CGFloat {
+        usesAnimatedProgress ? progress : (isExpanded ? 1 : 0)
     }
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
@@ -299,7 +359,7 @@ private struct ChatDisclosureLayout: Layout {
         let natural = subview.sizeThatFits(ProposedViewSize(width: proposedWidth, height: nil))
         let width = proposedWidth ?? CGFloat(ChatDisclosureGeometry.extent(Double(natural.width)))
         let height = ChatDisclosureGeometry.revealedHeight(naturalHeight: Double(natural.height),
-            spacing: Double(spacing), progress: Double(progress))
+            spacing: Double(spacing), progress: Double(revealedProgress))
         return CGSize(width: width, height: CGFloat(height))
     }
 
@@ -309,7 +369,7 @@ private struct ChatDisclosureLayout: Layout {
         let natural = subview.sizeThatFits(ProposedViewSize(width: width, height: nil))
         let naturalHeight = CGFloat(ChatDisclosureGeometry.extent(Double(natural.height)))
         let gap = CGFloat(ChatDisclosureGeometry.extent(Double(spacing))
-            * ChatDisclosureGeometry.fraction(Double(progress)))
+            * ChatDisclosureGeometry.fraction(Double(revealedProgress)))
         let originX = bounds.minX.isFinite ? bounds.minX : 0
         let originY = bounds.minY.isFinite ? bounds.minY : 0
         // Preserve V17's full natural child height throughout the reveal. The

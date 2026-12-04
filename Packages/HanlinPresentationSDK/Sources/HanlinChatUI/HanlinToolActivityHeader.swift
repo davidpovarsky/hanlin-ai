@@ -43,6 +43,9 @@ public struct HanlinToolActivityHeader: View {
     @State private var liveOpacity: Double
     @State private var startedAt: Date
     @State private var stoppedAt: Date?
+    @State private var isPresented = false
+    @State private var animatesTransition = false
+    @State private var transitionGeneration: UInt = 0
 
     @Environment(\.hanlinChatAppearance) private var appearance
     private var blue: Color { appearance.toolAccent ?? Color(red: 0.28, green: 0.49, blue: 0.80) }
@@ -78,47 +81,77 @@ public struct HanlinToolActivityHeader: View {
     }
 
     private var showsLiveSurface: Bool { active && Self.supportsLiveSurface(family) }
-    private var animates: Bool {
-        active && branchIsVisible && motion.isAnimated && !reduceMotion && !voiceOver && scenePhase == .active
+    private var allowsMotion: Bool {
+        isPresented && branchIsVisible && motion.isAnimated
+            && !reduceMotion && !voiceOver && scenePhase == .active
     }
+    private var animates: Bool { active && allowsMotion }
 
     public var body: some View {
-        ZStack(alignment: .leading) {
-            compactTitle
-                .opacity(1 - liveOpacity)
-                .accessibilityHidden(liveSurfaceMounted && liveOpacity > 0.5)
-            if liveSurfaceMounted {
-                liveSurface
-                    .opacity(liveOpacity)
-                    .accessibilityHidden(liveOpacity <= 0.5)
-            }
-        }
+        HanlinToolActivityCrossfade(progress: liveOpacity,
+            usesAnimatedProgress: allowsMotion && animatesTransition,
+            showsLiveSurface: showsLiveSurface, liveSurfaceMounted: liveSurfaceMounted,
+            compactTitle: compactTitle, liveSurface: liveSurface)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .task(id: showsLiveSurface) {
-            if showsLiveSurface {
-                stoppedAt = nil
-                liveSurfaceMounted = true
-                withAnimation(motion.resultAnimation) { liveOpacity = 1 }
-            } else {
-                guard liveSurfaceMounted else { return }
-                // Capture the current clock position, fade it in place, then
-                // unmount. There is no final lap or zero-width collapse.
-                stoppedAt = completedAt ?? Date()
-                if !motion.isAnimated || reduceMotion || voiceOver || !branchIsVisible {
-                    liveOpacity = 0
-                    liveSurfaceMounted = false
-                    return
-                }
-                withAnimation(motion.resultAnimation) { liveOpacity = 0 }
-                do { try await Task.sleep(for: .seconds(motion.resultDuration)) }
-                catch { return }
-                guard !Task.isCancelled else { return }
-                liveSurfaceMounted = false
-            }
+        .onAppear {
+            isPresented = true
+            settle()
         }
+        .onDisappear {
+            isPresented = false
+            settle()
+        }
+        .onChange(of: showsLiveSurface) { _, _ in transition() }
+        .onChange(of: allowsMotion) { _, allowed in
+            if !allowed { settle() }
+        }
+        .onChange(of: motion) { _, _ in settle() }
         .onChange(of: animates) { _, running in
             if running { stoppedAt = nil }
             else if stoppedAt == nil { stoppedAt = completedAt ?? Date() }
+        }
+    }
+
+    private func settle() {
+        var transaction = Transaction(animation: nil)
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            transitionGeneration &+= 1
+            animatesTransition = false
+            liveSurfaceMounted = showsLiveSurface
+            liveOpacity = showsLiveSurface ? 1 : 0
+            if animates { stoppedAt = nil }
+            else if stoppedAt == nil { stoppedAt = completedAt ?? Date() }
+        }
+    }
+
+    private func transition() {
+        guard allowsMotion, motion.resultDuration > 0 else { settle(); return }
+        let presentsLiveSurface = showsLiveSurface
+        guard presentsLiveSurface || liveSurfaceMounted else { settle(); return }
+        transitionGeneration &+= 1
+        let generation = transitionGeneration
+        animatesTransition = true
+        if presentsLiveSurface {
+            liveSurfaceMounted = true
+            stoppedAt = nil
+        } else {
+            // Freeze the existing activity clock while its actual result fades
+            // in. The native completion owns unmounting; there is no sleep timer.
+            stoppedAt = completedAt ?? Date()
+        }
+        withAnimation(motion.resultAnimation, completionCriteria: .removed) {
+            liveOpacity = presentsLiveSurface ? 1 : 0
+        } completion: {
+            // Reversal, policy changes and disappearance retire this completion.
+            guard transitionGeneration == generation else { return }
+            var transaction = Transaction(animation: nil)
+            transaction.disablesAnimations = true
+            withTransaction(transaction) {
+                animatesTransition = false
+                liveSurfaceMounted = presentsLiveSurface
+                liveOpacity = presentsLiveSurface ? 1 : 0
+            }
         }
     }
 
@@ -269,6 +302,37 @@ public struct HanlinToolActivityHeader: View {
     }
 }
 
+/// Preserve the original two surfaces in one stable native interpolation. The
+/// lifecycle gate is nonanimatable, so even an already-targeted fade settles in
+/// the next committed frame without replacing the call's content identity.
+private nonisolated struct HanlinToolActivityCrossfade<CompactTitle: View, LiveSurface: View>: View, Animatable {
+    var progress: Double
+    let usesAnimatedProgress: Bool
+    let showsLiveSurface: Bool
+    let liveSurfaceMounted: Bool
+    let compactTitle: CompactTitle
+    let liveSurface: LiveSurface
+
+    var animatableData: Double {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    var body: some View {
+        let fraction = usesAnimatedProgress ? min(1, max(0, progress)) : (showsLiveSurface ? 1.0 : 0.0)
+        ZStack(alignment: .leading) {
+            compactTitle
+                .opacity(1 - fraction)
+                .accessibilityHidden(liveSurfaceMounted && showsLiveSurface)
+            if liveSurfaceMounted {
+                liveSurface
+                    .opacity(fraction)
+                    .accessibilityHidden(!showsLiveSurface)
+            }
+        }
+    }
+}
+
 /// Compact, adaptive source controls shared by the original activity renderer.
 /// A native grid wraps domains; links and menus retain exact returned URLs.
 public struct HanlinSearchSourceDomains: View {
@@ -317,12 +381,17 @@ public struct HanlinSearchSourceDomains: View {
         if group.sources.count == 1, let source = group.sources.first, let url = source.url {
             Link(destination: url) { domainLabel(group) }
                 .buttonStyle(.plain)
-                .accessibilityLabel(source.title + ", " + group.id)
+                .accessibilityLabel(source.title + ", " + (source.displayAddress ?? group.id))
         } else {
             Menu {
                 ForEach(group.sources) { source in
                     if let url = source.url {
-                        Link(destination: url) { Text(source.title) }
+                        Link(destination: url) {
+                            Text(source.title)
+                            if let address = source.displayAddress { Text(verbatim: address) }
+                        }
+                        .accessibilityLabel(Text(verbatim: source.title))
+                        .accessibilityValue(Text(verbatim: source.displayAddress ?? group.id))
                     }
                 }
             } label: { domainLabel(group) }

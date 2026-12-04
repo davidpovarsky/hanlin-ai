@@ -146,6 +146,14 @@ public enum HanlinMorphGeometry {
     public static func isBackSwipe(horizontal: CGFloat, vertical: CGFloat) -> Bool {
         horizontal < -65 && abs(horizontal) > abs(vertical) * 1.2
     }
+
+    /// The original threshold uses the reference's leftward RTL movement.
+    /// Resolve physical movement from the same leading edge in either layout.
+    public static func isBackSwipe(horizontal: CGFloat, vertical: CGFloat,
+                                   layoutDirection: LayoutDirection) -> Bool {
+        isBackSwipe(horizontal: layoutDirection == .rightToLeft ? horizontal : -horizontal,
+                    vertical: vertical)
+    }
 }
 
 /// Reference shell with caller-supplied, live content. This view owns no draft,
@@ -175,6 +183,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     @State private var measuredToolbarHeight: CGFloat = 44
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
 
     public init(
         isExpanded: Binding<Bool>,
@@ -382,9 +391,11 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         HStack(spacing: 10) {
             if activePage != nil {
                 Button(action: goBack) {
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.backward")
                         .font(HanlinTypography.subheadline.weight(.semibold))
-                        .frame(width: 30, height: 30).contentShape(Rectangle())
+                        .frame(width: HanlinControlMetrics.minimumHitTarget,
+                               height: HanlinControlMetrics.minimumHitTarget)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(azure)
@@ -409,7 +420,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                 }
             } label: {
                 Image(systemName: "chevron.down").font(HanlinTypography.subheadline.weight(.medium))
-                    .frame(width: 30, height: 30).contentShape(Rectangle())
+                    .frame(width: HanlinControlMetrics.minimumHitTarget,
+                           height: HanlinControlMetrics.minimumHitTarget)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .foregroundStyle(azure)
@@ -438,13 +451,16 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     private var edgeBackGesture: some Gesture {
         DragGesture(minimumDistance: 10, coordinateSpace: .local)
             .onChanged { value in
-                let dx = value.translation.width
+                let dx = layoutDirection == .rightToLeft
+                    ? value.translation.width : -value.translation.width
                 if dx < 0 && abs(dx) > abs(value.translation.height) * 1.2 {
-                    swipeOffset = max(-180, dx)
+                    let offset = max(-180, dx)
+                    swipeOffset = layoutDirection == .rightToLeft ? offset : -offset
                 }
             }
             .onEnded { value in
-                if HanlinMorphGeometry.isBackSwipe(horizontal: value.translation.width, vertical: value.translation.height) {
+                if HanlinMorphGeometry.isBackSwipe(horizontal: value.translation.width,
+                    vertical: value.translation.height, layoutDirection: layoutDirection) {
                     goBack()
                 } else {
                     withAnimation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.84)) {

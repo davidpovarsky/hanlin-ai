@@ -446,7 +446,19 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                 ForEach(sources) { source in
                     if let url = source.url {
                         Link(destination: url) {
-                            Label { Text(source.title) } icon: { HanlinSourceIcon(url: source.iconURL) }
+                            Label {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(source.title)
+                                    if let address = source.displayAddress {
+                                        Text(verbatim: address)
+                                            .font(HanlinTypography.caption)
+                                            .foregroundStyle(.secondary)
+                                            .multilineTextAlignment(.leading)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                            .environment(\.layoutDirection, .leftToRight)
+                                    }
+                                }
+                            } icon: { HanlinSourceIcon(url: source.iconURL) }
                         }
                             .font(HanlinTypography.footnote)
                     }
@@ -692,12 +704,8 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
             guard let rawURL = source.url, let url = URL(string: rawURL),
                   ["https", "http"].contains(url.scheme?.lowercased() ?? ""),
                   let host = url.host, host.lowercased() != "search.local" else { return nil }
-            var icon = URLComponents()
-            // Use the existing resource favicon service; many verified
-            // sources have no icon at the historical /favicon.ico path.
-            icon.scheme = "https"; icon.host = "www.google.com"; icon.path = "/s2/favicons"
-            icon.queryItems = [.init(name: "domain", value: host), .init(name: "sz", value: "64")]
-            return HanlinSourceReference(id: source.id, title: source.displayTitle, url: url, iconURL: icon.url)
+            return HanlinSourceReference(id: source.id, title: source.displayTitle, url: url,
+                iconURL: HanlinSourceReference.fallbackIconURL(for: url))
         }
     }
 

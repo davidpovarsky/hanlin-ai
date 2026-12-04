@@ -2,6 +2,7 @@
 import SwiftUI
 import UIKit
 import HanlinPresentationKit
+import HanlinLocalization
 
 // Original Hanlin chat activity controls; app and acceptance hosts use these bodies.
 public struct LoadingGradientText: View {
@@ -67,12 +68,14 @@ public struct HanlinActivityToggleButton: View {
                     .foregroundColor(Color(.systemGray))
                     .rotationEffect(.degrees(isExpanded ? 180 : 0))
                     .animation(motion.disclosureAnimation(expanding: isExpanded), value: isExpanded)
+                    .accessibilityHidden(true)
             }
             .padding(.vertical, 5)
             .padding(.horizontal, 5)
             .frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget)
             .contentShape(Rectangle())
         }
+        .accessibilityValue(isExpanded ? Text("Expanded", bundle: HanlinLocalization.bundle) : Text("Collapsed", bundle: HanlinLocalization.bundle))
     }
 }
 #endif

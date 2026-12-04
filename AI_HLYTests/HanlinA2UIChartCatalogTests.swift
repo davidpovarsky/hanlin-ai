@@ -92,7 +92,8 @@ struct HanlinA2UIChartCatalogTests {
             try replace(session, component: frame)
             let current = try #require(HanlinA2UIDataChartContent(node: node))
             #expect(current.kind == kind && node.identity == identity)
-            let catalogs = session.catalogConfiguration.nativeCatalogs(locale: Locale(identifier: "he"))
+            let catalogs = Dictionary(uniqueKeysWithValues:
+                session.catalogConfiguration.nativeCatalogs(locale: Locale(identifier: "he")).map { ($0.id, $0) })
             #expect(Surface.implementation(for: node, using: catalogs)?.name == "DataChart")
             #expect(Surface.render(node: node, using: catalogs) != nil)
         }
@@ -111,7 +112,8 @@ struct HanlinA2UIChartCatalogTests {
         let content = try #require(HanlinA2UIDataChartContent(node: node))
         // This is the production binding used only by the native chart's
         // explicit select/clear setter, with an admitted leaf context.
-        let binding = try #require(content.selectionBinding(node: node, canInteract: { true }))
+        let candidateBinding = content.selectionBinding(node: node, canInteract: { true })
+        let binding = try #require(candidateBinding)
         #expect(binding.wrappedValue == nil)
         _ = HanlinDataChartProjection(kind: content.kind, points: content.points, hiddenGroupIDs: ["source"])
         #expect(observed.withLock { $0.isEmpty })
@@ -134,6 +136,11 @@ struct HanlinA2UIChartCatalogTests {
         }
         #expect(cleared.name == "chart_select" && cleared.context["selected"] == .null)
         #expect(binding.wrappedValue == nil)
+        let clearedModel = try #require(session.surface("chart")).dataModel
+        #expect(clearedModel.get("/selected") == nil,
+                "The original nullable setter removes the source slot.")
+        let clearedContent = try #require(HanlinA2UIDataChartContent(node: node))
+        #expect(clearedContent.selectedId == nil && clearedContent.selectionPath == "/selected")
         binding.wrappedValue = nil
         try update(session, path: "/selected", value: "zero")
         #expect(binding.wrappedValue == "zero")
@@ -203,8 +210,11 @@ struct HanlinA2UIChartCatalogTests {
             #expect(HanlinA2UIDataChartContent(node: node) == nil)
         }
         try update(session, path: "/selected", value: NSNull())
-        #expect(HanlinA2UIDataChartContent(node: node)?.selectedId == nil)
-        #expect(HanlinA2UIDataChartContent(node: node)?.selectionPath == "/selected")
+        let clearedModel = try #require(session.surface("chart")).dataModel
+        #expect(clearedModel.get("/selected") == nil)
+        let clearedContent = try #require(HanlinA2UIDataChartContent(node: node))
+        #expect(clearedContent.selectedId == nil)
+        #expect(clearedContent.selectionPath == "/selected")
         try update(session, path: "/selected", value: "bound")
         #expect(HanlinA2UIDataChartContent(node: node)?.selectedId == "bound")
         var local = component()
@@ -213,7 +223,8 @@ struct HanlinA2UIChartCatalogTests {
         try replace(session, component: local)
         let content = try #require(HanlinA2UIDataChartContent(node: node))
         #expect(content.selectionPath == nil && content.action == nil)
-        #expect(content.selectionBinding(node: node, canInteract: { true }) == nil,
+        let localOnlyBinding = content.selectionBinding(node: node, canInteract: { true })
+        #expect(localOnlyBinding == nil,
                 "The shared native chart retains its own local selection without a declared binding")
 
         let unresolved = try makeSession()
@@ -221,9 +232,15 @@ struct HanlinA2UIChartCatalogTests {
         try unresolved.receive(createSurface).get()
         try update(unresolved, path: "/", value: ["label": "Actual label", "amount": 3])
         try replace(unresolved, component: component())
-        let unresolvedNode = try #require(unresolved.surface("chart")?.rootNode)
+        let unresolvedSurface = try #require(unresolved.surface("chart"))
+        let unresolvedNode = try #require(unresolvedSurface.rootNode)
+        #expect(unresolvedSurface.dataModel.get("/selected") == nil)
+        let absentSelection = try #require(HanlinA2UIDataChartContent(node: unresolvedNode))
+        #expect(absentSelection.selectedId == nil && absentSelection.selectionPath == "/selected",
+                "The optional selection may start absent, matching the original setter's clear semantics.")
+        try update(unresolved, path: "/label", value: NSNull())
         #expect(HanlinA2UIDataChartContent(node: unresolvedNode) == nil,
-                "An absent selected value must not be coerced into null or a made-up ID")
+                "An absent required label still makes the original chart source unavailable.")
     }
 
     @Test func sealedAndClosedOriginalSessionsCannotReplayActionsIntoAnotherSession() async throws {
@@ -233,7 +250,8 @@ struct HanlinA2UIChartCatalogTests {
         try load(session)
         let node = try #require(session.surface("chart")?.rootNode)
         let content = try #require(HanlinA2UIDataChartContent(node: node))
-        let binding = try #require(content.selectionBinding(node: node, canInteract: { true }))
+        let candidateBinding = content.selectionBinding(node: node, canInteract: { true })
+        let binding = try #require(candidateBinding)
         binding.wrappedValue = "bound"
         session.seal() // Retire even the original event callback already queued on MainActor.
         try await Task.sleep(for: .milliseconds(100))
@@ -245,7 +263,8 @@ struct HanlinA2UIChartCatalogTests {
         let replacementNode = try #require(replacement.surface("chart")?.rootNode)
         #expect(replacementNode.id == node.id && replacementNode.identity != node.identity)
         binding.wrappedValue = "zero"
-        let wrongOwner = try #require(content.selectionBinding(node: replacementNode, canInteract: { true }))
+        let wrongOwnerCandidate = content.selectionBinding(node: replacementNode, canInteract: { true })
+        let wrongOwner = try #require(wrongOwnerCandidate)
         wrongOwner.wrappedValue = "bound"
         #expect(HanlinA2UIDataChartContent(node: replacementNode)?.selectedId == nil)
         replacement.seal()
