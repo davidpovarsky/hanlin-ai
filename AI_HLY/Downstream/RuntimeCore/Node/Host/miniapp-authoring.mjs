@@ -12,6 +12,7 @@ import {createMiniAppVisualPropertyInsertion} from './miniapp-visual-property-in
 import {createMiniAppVisualComposition} from './miniapp-visual-composition.mjs';
 import {createMiniAppVisualStructure} from './miniapp-visual-structure.mjs';
 import {createMiniAppVisualStructuredValues} from './miniapp-visual-structured-values.mjs';
+import {createMiniAppVisualNativeValues} from './miniapp-visual-native-values.mjs';
 
 const engines = new Set(['expo', 'nativescript', 'scriptwidget']);
 const ignoredDirectories = new Set(['node_modules', '.git', '.hanlin-build', '.hanlin-authoring']);
@@ -1139,13 +1140,14 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
     visual, provenance, isWritable, ...structureContext, validateProposal: validateBindingProposal
   }) : undefined;
   const structuredValues = includeVisualStructuredValues || structuredValuesEdit !== undefined
-    ? createMiniAppVisualStructuredValues({
+    ? (input.engine === 'nativescript' ? createMiniAppVisualNativeValues : createMiniAppVisualStructuredValues)({
       ts, checker, sourceFile, source, file: bindingFile, version, engine: input.engine,
       compilerVersion: ts.version, manifestSHA256: sdk.manifestSHA256, appleTypesSHA256,
       visual, provenance, isWritable, primitiveType, validateProposal: validateBindingProposal
     }) : undefined;
   const append = async ({name, symbol, valueNode, spanNode, implicit = false, jsx = false, quoted = false, type}) => {
     await bindings?.append({name, symbol, type, valueNode, spanNode, implicit, jsx});
+    if (!jsx) await structuredValues?.append?.({name, symbol, type, valueNode, spanNode, jsx});
     const reject = (reasonCode, reason) => visual.unsupportedProperties.push({name, reasonCode, reason});
     const value = literal(valueNode, sourceFile, quoted);
     if (!value) { reject('DYNAMIC_EXPRESSION', 'Only an existing string, finite number or boolean literal can be edited.'); return; }
