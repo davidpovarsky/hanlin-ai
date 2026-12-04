@@ -115,25 +115,64 @@ final class HanlinApplicationAgentTriggers {
     }
 
     @discardableResult
-    func receive(_ event: HanlinAgentTriggerEvent, onlyTrigger: UUID? = nil) throws -> [UUID] {
+    func receive(_ event: HanlinAgentTriggerEvent, onlyTrigger: UUID? = nil,
+                 onlyOwner: UUID? = nil, missedSchedule: Bool = false) throws -> [UUID] {
         try prepare(); try event.validate()
         let event = try normalizedCloudEvent(event)
+        defer { reschedule() }
+        do {
+            let result = try Self.admit(event, onlyTrigger: onlyTrigger, onlyOwner: onlyOwner,
+                missedSchedule: missedSchedule, owners: rows(),
+                target: { try target($0, owner: $1) }, save: { try save($0, row: $1) })
+            if let rejection = result.rejection {
+                lastError = AgentDiagnosticsRedactor.sanitize(rejection.localizedDescription)
+            }
+            return result.admitted
+        } catch {
+            lastError = AgentDiagnosticsRedactor.sanitize(error.localizedDescription)
+            throw error
+        }
+    }
+
+    /// One admission path serves live events and focused original-row persistence tests.
+    /// An owner is acknowledged only after its queue is durable; other owners still progress.
+    static func admit(_ event: HanlinAgentTriggerEvent, onlyTrigger: UUID? = nil,
+                      onlyOwner: UUID? = nil, missedSchedule: Bool = false, owners: [AllModels],
+                      target: (HanlinAgentTriggerDefinition, HanlinAgentProfile) throws -> HanlinAgentProfile,
+                      save: (HanlinAgentTriggerQueue, AllModels) throws -> Void) throws -> (admitted: [UUID], rejection: Error?) {
+        if missedSchedule {
+            guard event.kind == .scheduled, onlyOwner != nil, onlyTrigger != nil else {
+                throw HanlinHostError.invalidArguments
+            }
+        }
         var admitted: [UUID] = []
-        var firstError: Error?
-        for ownerRow in try rows() {
+        var firstRejection: Error?
+        var firstFailure: Error?
+        for ownerRow in owners where onlyOwner == nil || ownerRow.id == onlyOwner {
             do {
                 guard let owner = try ownerRow.agentProfileSnapshot() else { continue }
                 var queue = try ownerRow.agentTriggerQueue()
                 let old = queue
+                var ownerAdmissions: [UUID] = []
                 for trigger in owner.triggers where onlyTrigger == nil || trigger.id == onlyTrigger {
                     do {
                         guard try trigger.matches(event) else { continue }
-                        let profile = try target(trigger, owner: owner)
-                        if let id = try queue.ingest(event, trigger: trigger, ownerProfileID: owner.id, profile: profile) {
-                            admitted.append(id)
+                        let profile = try target(trigger, owner)
+                        var candidate = queue
+                        if let id = try candidate.ingest(event, trigger: trigger, ownerProfileID: owner.id, profile: profile) {
+                            if missedSchedule {
+                                guard let index = candidate.deliveries.firstIndex(where: { $0.id == id }),
+                                      candidate.deliveries[index].isPending, candidate.deliveries[index].attempts == 0,
+                                      candidate.deliveries[index].effectState == .notDispatched,
+                                      candidate.deliveries[index].canonicalRunID == nil else { throw HanlinHostError.staleContext }
+                                // A skipped instant must never be durably visible to drain() as runnable.
+                                candidate.deliveries[index].state = .missed
+                            }
+                            queue = candidate
+                            ownerAdmissions.append(id)
                         }
                     } catch {
-                        if firstError == nil { firstError = error }
+                        if firstRejection == nil { firstRejection = error }
                         var rejected = queue.rejections ?? []
                         if !rejected.contains(where: { $0.eventID == event.id && $0.triggerID == trigger.id }) {
                             rejected.append(.init(triggerID: trigger.id, eventID: event.id,
@@ -142,12 +181,14 @@ final class HanlinApplicationAgentTriggers {
                         queue.rejections = rejected
                     }
                 }
-                if queue != old { try save(queue, row: ownerRow) }
-            } catch { if firstError == nil { firstError = error } }
+                if queue != old { try save(queue, ownerRow) }
+                admitted.append(contentsOf: ownerAdmissions)
+            } catch { if firstFailure == nil { firstFailure = error } }
         }
-        if let firstError { lastError = AgentDiagnosticsRedactor.sanitize(firstError.localizedDescription) }
-        reschedule()
-        return admitted
+        // The event source must retry a failed durable admission. Already committed owners
+        // retain their original event IDs, so that retry cannot duplicate their deliveries.
+        if let firstFailure { throw firstFailure }
+        return (admitted, firstRejection)
     }
 
     private func normalizedCloudEvent(_ event: HanlinAgentTriggerEvent) throws -> HanlinAgentTriggerEvent {
@@ -543,17 +584,35 @@ final class HanlinApplicationAgentTriggers {
     }
 
     private func admitScheduled(_ due: Date, trigger: HanlinAgentTriggerDefinition, owner: AllModels, missed: Bool) throws {
+        try Self.admitScheduled(due, trigger: trigger, owner: owner, missed: missed,
+            receive: { try receive($0, onlyTrigger: trigger.id, onlyOwner: owner.id, missedSchedule: missed) },
+            markMissed: { id in try update(id, ownerID: owner.id) { $0.state = .missed } },
+            save: { try save($0, row: $1) })
+    }
+
+    /// The cursor follows durable event admission and any missed-delivery receipt.
+    static func admitScheduled(_ due: Date, trigger: HanlinAgentTriggerDefinition, owner: AllModels, missed: Bool,
+                               receive: (HanlinAgentTriggerEvent) throws -> [UUID],
+                               markMissed: (UUID) throws -> Void,
+                               save: (HanlinAgentTriggerQueue, AllModels) throws -> Void) throws {
         let event = HanlinAgentTriggerEvent(id: "scheduled:" + trigger.id.uuidString + ":" + String(due.timeIntervalSince1970.bitPattern),
             kind: .scheduled, sourceID: trigger.sourceID ?? trigger.id.uuidString, occurredAt: due,
             payload: .object(["scheduledAt": .string(ISO8601DateFormatter().string(from: due)),
                 "timeZone": .string(trigger.schedule?.timeZoneIdentifier ?? TimeZone.current.identifier)]))
-        let ids = try receive(event, onlyTrigger: trigger.id)
+        _ = try receive(event)
         if missed {
-            for id in ids { try update(id, ownerID: owner.id) { $0.state = .missed } }
+            // A previous admission may have committed before its missed receipt did.
+            // Retry the original undispatched delivery even when event deduplication returns no ID.
+            let pending = try owner.agentTriggerQueue().deliveries.filter {
+                $0.ownerProfileID == owner.id && $0.trigger.id == trigger.id &&
+                    $0.event.id == event.id && $0.eventIDs.contains(event.id) && $0.isPending &&
+                    $0.attempts == 0 && $0.effectState == .notDispatched && $0.canonicalRunID == nil
+            }
+            for delivery in pending { try markMissed(delivery.id) }
         }
         var queue = try owner.agentTriggerQueue()
         queue.scheduleCursors[trigger.id] = due
-        try save(queue, row: owner)
+        try save(queue, owner)
     }
 
     private func nextDue() throws -> Date? {
