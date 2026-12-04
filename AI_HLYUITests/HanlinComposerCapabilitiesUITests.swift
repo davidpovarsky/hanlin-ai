@@ -260,7 +260,12 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         let chip = editChip(reference: reference)
         XCTAssertTrue(chip.waitForExistence(timeout: 5),
                       "The selected production tool must retain its provider-scoped identity")
-        chip.tap()
+        let editPrefix = "hanlin-capability-edit-"
+        let editSuffix = "-" + reference
+        XCTAssertTrue(chip.identifier.hasPrefix(editPrefix) && chip.identifier.hasSuffix(editSuffix))
+        let attachmentID = try XCTUnwrap(UUID(uuidString: String(
+            chip.identifier.dropFirst(editPrefix.count).dropLast(editSuffix.count))))
+        tapAttachmentTargetEdge(chip, vertical: true)
         XCTAssertTrue(configurationDone.waitForExistence(timeout: 5))
         revealInBubble(map)
         XCTAssertEqual(map.label, areaTitle)
@@ -275,11 +280,46 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         tapInBubble(configurationDone)
         closeBubble()
         expectValue(draft, in: input)
-        removeAttachments()
+        let remove = app.buttons["hanlin-capability-remove-" + attachmentID.uuidString].firstMatch
+        XCTAssertTrue(remove.waitForExistence(timeout: 5))
+        let removeButtons = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'hanlin-capability-remove-'"))
+        XCTAssertEqual(removeButtons.count, 1, "The production form must retain its one original attachment")
+        tapAttachmentTargetEdge(remove, vertical: false)
+        XCTAssertTrue(remove.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(removeButtons.count, 0, "The selected capability chips must be removable")
         XCTAssertFalse(editChip(reference: reference).exists)
         expectValue(draft, in: input)
         XCTAssertEqual(toolActivities.count, activityCount,
                        "Removing the attachment must not execute the tool or send the draft")
+    }
+
+    /// Tap inside the actual native target beyond its former minimum label
+    /// rectangle. This verifies real editing/removal, not only AX dimensions.
+    private func tapAttachmentTargetEdge(_ control: XCUIElement, vertical: Bool) {
+        XCTAssertTrue(control.isHittable)
+        let frame = control.frame
+        XCTAssertTrue([frame.minX, frame.minY, frame.width, frame.height].allSatisfy(\.isFinite))
+        XCTAssertGreaterThanOrEqual(frame.width, 44)
+        XCTAssertGreaterThanOrEqual(frame.height, 44)
+        let window = app.windows.firstMatch
+        XCTAssertTrue(window.exists)
+        let viewport = window.frame
+        XCTAssertTrue(viewport.contains(frame), "Attachment target \(frame) outside window \(viewport)")
+        let point = vertical
+            ? CGPoint(x: frame.midX, y: frame.minY + 1)
+            : CGPoint(x: frame.maxX - 1, y: frame.midY)
+        XCTAssertTrue(frame.contains(point) && viewport.contains(point))
+        let previousMinimum = CGRect(x: vertical ? frame.minX : frame.midX - 16,
+                                     y: frame.midY - 20,
+                                     width: vertical ? frame.width : 32, height: 40)
+        XCTAssertFalse(previousMinimum.contains(point),
+                       "The test must tap beyond the former 40pt edit / 32pt remove label minimum")
+        let keyboard = app.keyboards.firstMatch
+        if keyboard.exists {
+            XCTAssertFalse(keyboard.frame.contains(point), "Keyboard covers attachment edge point \(point)")
+        }
+        window.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: point.x - viewport.minX, dy: point.y - viewport.minY)).tap()
     }
 
     // SwiftUI merges the configuration stack into its parent's AX container.
