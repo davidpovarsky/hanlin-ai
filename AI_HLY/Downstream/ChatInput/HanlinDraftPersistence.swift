@@ -1,5 +1,7 @@
 import SwiftData
 import SwiftUI
+import HanlinChatUI
+import HanlinHostContracts
 import HanlinPlatformContracts
 
 /// This small view is the only observer that persists draft keystrokes. Keeping
@@ -10,41 +12,201 @@ struct HanlinDraftPersistence: View {
     let draft: HanlinComposerDraft
     let record: ChatRecords
     let temporary: Bool
+    let writer: CapturedWriter?
+    let activationID: UUID
+    let origin: ChatTurnStateOperations.MutationOrigin
+    let sceneAdmitted: Bool
+    let onFailure: @MainActor (UUID, any Error) -> Void
     @Environment(\.modelContext) private var context
 
     private struct SaveKey: Equatable {
+        let writerID: UUID?
+        let activationID: UUID
+        let origin: ChatTurnStateOperations.MutationOrigin
+        let draftObject: ObjectIdentifier
         let revision: UUID
-        let conversationID: UUID?
         let temporary: Bool
+        let sceneAdmitted: Bool
         let attachments: [HanlinCapabilityAttachment]
+        // String equality is canonically equivalent; encoded bytes retain exact edits.
+        let capabilityBytes: Data?
     }
 
     var body: some View {
         Color.clear
             .frame(width: 0, height: 0)
             .accessibilityHidden(true)
-            .task(id: SaveKey(revision: draft.snapshot.revision,
-                              conversationID: record.id, temporary: temporary,
-                              attachments: draft.capabilitySnapshot)) {
-                guard !temporary else { return }
+            .task(id: SaveKey(writerID: writer?.id, activationID: activationID, origin: origin,
+                              draftObject: ObjectIdentifier(draft), revision: draft.snapshot.revision,
+                              temporary: temporary, sceneAdmitted: sceneAdmitted,
+                              attachments: draft.capabilitySnapshot,
+                              capabilityBytes: try? Self.capabilityData(for: draft.capabilitySnapshot))) {
+                guard !Task.isCancelled, !temporary, let writer else { return }
+                do {
+                    guard let pending = try writer.begin(draft: draft, record: record, context: context,
+                        origin: origin, sceneAdmitted: sceneAdmitted, temporary: temporary) else { return }
+                    defer { writer.finish(pending) }
+                    try await Task.sleep(for: .milliseconds(500))
+                    try Task.checkCancellation()
+                    _ = try writer.save(pending, draft: draft, record: record, context: context,
+                        origin: origin, sceneAdmitted: sceneAdmitted, temporary: temporary)
+                } catch is CancellationError {
+                    // SwiftUI cancels obsolete delays; it never flushes an obsolete snapshot.
+                } catch {
+                    guard !Task.isCancelled,
+                          writer.acceptsCallbacks(draft: draft, record: record, context: context,
+                              origin: origin, sceneAdmitted: sceneAdmitted) else { return }
+                    onFailure(writer.id, error)
+                }
+            }
+    }
+
+    /// The original observer and synchronous departure share one immutable
+    /// capture. SwiftUI still owns the task; this is not another task queue/store.
+    @MainActor
+    final class CapturedWriter {
+        struct Pending {
+            fileprivate let id = UUID()
+            fileprivate let writerID: UUID
+            fileprivate let revision: UUID
+            fileprivate let text: String
+            fileprivate let attachments: [HanlinCapabilityAttachment]
+            fileprivate let capabilityBytes: Data?
+            fileprivate let temporary: Bool
+        }
+
+        let id = UUID()
+        let origin: ChatTurnStateOperations.MutationOrigin
+        private weak var originalDraft: HanlinComposerDraft?
+        private weak var originalRecord: ChatRecords?
+        private weak var originalContext: ModelContext?
+        private let scope: HanlinApplicationLegacyWriteAuthority.MutationScope
+        private var pendingID: UUID?
+        private var mounted = false
+        private(set) var isRetired = false
+        private(set) var failure: (any Error)?
+        var hasPendingWrite: Bool { pendingID != nil }
+
+        init(draft: HanlinComposerDraft, record: ChatRecords, context: ModelContext,
+             origin: ChatTurnStateOperations.MutationOrigin,
+             scope: HanlinApplicationLegacyWriteAuthority.MutationScope) {
+            originalDraft = draft; originalRecord = record; originalContext = context
+            self.origin = origin; self.scope = scope
+        }
+
+        func matches(draft: HanlinComposerDraft, record: ChatRecords, context: ModelContext,
+                     origin: ChatTurnStateOperations.MutationOrigin) -> Bool {
+            originalDraft === draft && originalRecord === record && originalContext === context
+                && self.origin == origin && record.id == origin.conversationID
+        }
+
+        func resume(draft: HanlinComposerDraft, record: ChatRecords, context: ModelContext,
+                    origin: ChatTurnStateOperations.MutationOrigin, sceneAdmitted: Bool) throws {
+            try requireBinding(draft: draft, record: record, context: context,
+                               origin: origin, sceneAdmitted: sceneAdmitted)
+            mounted = true
+        }
+
+        func pause() { mounted = false; pendingID = nil }
+        func invalidatePending() { pendingID = nil }
+
+        func retire() {
+            isRetired = true
+            pause()
+            if failure == nil { failure = HanlinHostError.staleContext }
+        }
+
+        func acceptsCallbacks(draft: HanlinComposerDraft, record: ChatRecords, context: ModelContext,
+                              origin: ChatTurnStateOperations.MutationOrigin, sceneAdmitted: Bool) -> Bool {
+            mounted && !isRetired && sceneAdmitted
+                && matches(draft: draft, record: record, context: context, origin: origin)
+        }
+
+        func begin(draft: HanlinComposerDraft, record: ChatRecords, context: ModelContext,
+                   origin: ChatTurnStateOperations.MutationOrigin, sceneAdmitted: Bool,
+                   temporary: Bool) throws -> Pending? {
+            guard !temporary, acceptsCallbacks(draft: draft, record: record, context: context,
+                origin: origin, sceneAdmitted: sceneAdmitted) else { return nil }
+            do {
+                try HanlinConversationMutation.requireOriginal(record, in: context, temporary: temporary)
+                try scope.perform(on: record, in: context) { _ in }
                 let snapshot = draft.snapshot
                 let attachments = draft.capabilitySnapshot
-                let conversationID = record.id
-                // Capture once before the existing debounce; replacement cannot revive this writer.
-                let writeScope = HanlinApplicationLegacyWriteAuthority.capture(for: record, in: context)
-                do { try await Task.sleep(for: .milliseconds(500)) }
-                catch { return }
-                guard !Task.isCancelled,
-                      record.modelContext === context,
-                      record.id == conversationID,
-                      draft.snapshot.revision == snapshot.revision,
-                      draft.capabilitySnapshot == attachments else { return }
-                do {
-                    _ = try Self.persistOriginalDraft(text: snapshot.text, attachments: attachments,
-                        record: record, in: context, scope: writeScope)
-                }
-                catch { print("Failed to save chat draft: \(error)") }
+                let pending = Pending(writerID: id, revision: snapshot.revision, text: snapshot.text,
+                    attachments: attachments, capabilityBytes: try HanlinDraftPersistence.capabilityData(for: attachments),
+                    temporary: temporary)
+                pendingID = pending.id
+                return pending
+            } catch { throw remember(error) }
+        }
+
+        @discardableResult
+        func save(_ pending: Pending, draft: HanlinComposerDraft, record: ChatRecords, context: ModelContext,
+                  origin: ChatTurnStateOperations.MutationOrigin, sceneAdmitted: Bool,
+                  temporary: Bool) throws -> Bool {
+            // A finished/paused/superseded callback has no model access or error ownership.
+            guard pending.writerID == id, pendingID == pending.id,
+                  acceptsCallbacks(draft: draft, record: record, context: context,
+                      origin: origin, sceneAdmitted: sceneAdmitted) else { return false }
+            do {
+                try requireBinding(draft: draft, record: record, context: context,
+                                   origin: origin, sceneAdmitted: sceneAdmitted)
+                guard temporary == pending.temporary, !temporary,
+                      draft.snapshot.revision == pending.revision,
+                      try HanlinDraftPersistence.capabilityData(for: draft.capabilitySnapshot) == pending.capabilityBytes
+                else { return false }
+                let changed = try HanlinDraftPersistence.persistOriginalDraft(
+                    text: pending.text, attachments: pending.attachments,
+                    record: record, in: context, scope: scope, temporary: temporary)
+                // Only an actual guarded successful save/no-op recovers an earlier failure.
+                failure = nil
+                return changed
+            } catch { throw remember(error) }
+        }
+
+        func finish(_ pending: Pending) {
+            if pending.writerID == id, pendingID == pending.id { pendingID = nil }
+        }
+
+        /// Invalidate the delayed snapshot, then synchronously persist the latest
+        /// ORIGINAL draft, including edits made before SwiftUI starts its next task.
+        /// A route selecting another conversation does not change this old binding.
+        @discardableResult
+        func flushLatest(draft: HanlinComposerDraft, record: ChatRecords, context: ModelContext,
+                         origin: ChatTurnStateOperations.MutationOrigin, sceneAdmitted: Bool,
+                         temporary: Bool, preview: String? = nil) throws -> Bool {
+            pendingID = nil
+            do {
+                try requireBinding(draft: draft, record: record, context: context,
+                                   origin: origin, sceneAdmitted: sceneAdmitted)
+                let changed = try HanlinDraftPersistence.persistOriginalDraft(
+                    text: draft.snapshot.text, attachments: draft.capabilitySnapshot,
+                    record: record, in: context, scope: scope, temporary: temporary, preview: preview)
+                failure = nil
+                return changed
+            } catch { throw remember(error) }
+        }
+
+        private func requireBinding(draft: HanlinComposerDraft, record: ChatRecords, context: ModelContext,
+                                    origin: ChatTurnStateOperations.MutationOrigin, sceneAdmitted: Bool) throws {
+            guard !isRetired, sceneAdmitted,
+                  matches(draft: draft, record: record, context: context, origin: origin) else {
+                retire()
+                throw HanlinHostError.staleContext
             }
+        }
+
+        private func remember(_ error: any Error) -> any Error {
+            if failure == nil { failure = error }
+            return failure ?? error
+        }
+    }
+
+    private static func capabilityData(for attachments: [HanlinCapabilityAttachment]) throws -> Data? {
+        guard !attachments.isEmpty else { return nil }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        return try encoder.encode(attachments)
     }
 
     /// The original debounced observer and its synchronous save share one
@@ -60,9 +222,7 @@ struct HanlinDraftPersistence: View {
         preview: String? = nil
     ) throws -> Bool {
         try HanlinConversationMutation.requireOriginal(record, in: context, temporary: temporary)
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.sortedKeys]
-        let data = attachments.isEmpty ? nil : try encoder.encode(attachments)
+        let data = try capabilityData(for: attachments)
         let sameText = record.input.map { $0.utf8.elementsEqual(text.utf8) } == true
         let samePreview = preview.map { value in
             record.infoDescription.map { $0.utf8.elementsEqual(value.utf8) } == true
@@ -72,21 +232,24 @@ struct HanlinDraftPersistence: View {
         let originalObject = ObjectIdentifier(record)
         let originalHasPendingChanges = (context.changedModelsArray + context.insertedModelsArray)
             .contains { ObjectIdentifier($0) == originalObject }
-        guard !sameText || record.capabilityDraftData != data || !samePreview
-                || originalHasPendingChanges else { return false }
+        let needsUpdate = !sameText || record.capabilityDraftData != data || !samePreview
+            || originalHasPendingChanges
         func update() {
             record.input = text
             record.capabilityDraftData = data
             if let preview { record.infoDescription = preview }
         }
         if temporary && record.modelContext == nil {
+            guard needsUpdate else { return false }
             update()
             return true
         }
-        try scope.perform(on: record, in: context) { save in
+        // Even a byte-identical no-op must validate this captured authority.
+        return try scope.perform(on: record, in: context) { save in
+            guard needsUpdate else { return false }
             update()
             try save()
+            return true
         }
-        return true
     }
 }

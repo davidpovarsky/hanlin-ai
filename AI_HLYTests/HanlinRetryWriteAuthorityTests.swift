@@ -1,6 +1,7 @@
 import Foundation
 import HanlinAgentActivityCore
 import HanlinHostContracts
+import HanlinChatUI
 import HanlinPersistenceAdapters
 import HanlinPlatformContracts
 import SwiftData
@@ -1205,4 +1206,299 @@ struct HanlinRetryWriteAuthorityTests {
             #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
         }
     }
+    // The original observer/departure now share one captured writer. These cases
+    // exercise its real SwiftData/PR29 boundary, not SwiftUI timing or App gestures.
+    private func capturedDraftWriter(_ f: Fixture, text: String) throws -> (
+        draft: HanlinComposerDraft, origin: ChatTurnStateOperations.MutationOrigin,
+        writer: HanlinDraftPersistence.CapturedWriter
+    ) {
+        let draft = HanlinComposerDraft(text: text)
+        let origin = ChatTurnStateOperations.MutationOrigin(record: f.original, context: f.context,
+            temporary: false, sceneID: f.hostContext.sceneID, suppliedSceneID: f.hostContext.sceneID)
+        let writer = HanlinDraftPersistence.CapturedWriter(draft: draft, record: f.original,
+            context: f.context, origin: origin,
+            scope: f.authority.capturedScope(for: f.original, in: f.context))
+        try writer.resume(draft: draft, record: f.original, context: f.context,
+            origin: origin, sceneAdmitted: true)
+        return (draft, origin, writer)
+    }
+
+    @Test
+    func departureFlushIncludesLatestUnqueuedTextCapabilitiesAndIntentionalEmptyDraft() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let (draft, origin, writer) = try capturedDraftWriter(f, text: "Earlier delayed text")
+            let begun = try writer.begin(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false)
+            let pending = try #require(begun)
+            // No next SwiftUI task has started for these last edits.
+            let latest = "טיוטה 👋🏽 cafe\u{0301}"
+            draft.text = latest
+            let attachment = HanlinCapabilityAttachment(
+                reference: .init(kind: .tool, sourceID: "draft-exit", capabilityID: "inspect", revision: "1"),
+                title: "Original pending capability", actionID: "inspect",
+                configuration: .object(["query": .string(latest)]), presentationIconKey: "magnifyingglass")
+            draft.attach(attachment)
+            #expect(try writer.flushLatest(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false, preview: "[Draft] " + latest))
+            let stored = try f.persistedDraft()
+            #expect(stored.text?.utf8.elementsEqual(latest.utf8) == true)
+            #expect(stored.preview?.utf8.elementsEqual(("[Draft] " + latest).utf8) == true)
+            let encoded = try #require(stored.capabilities)
+            #expect(try JSONDecoder().decode([HanlinCapabilityAttachment].self, from: encoded) == [attachment])
+            #expect(!writer.hasPendingWrite && writer.failure == nil)
+            #expect(try !writer.save(pending, draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false))
+            #expect(try f.persistedDraft().text?.utf8.elementsEqual(latest.utf8) == true)
+
+            draft.text = ""
+            draft.clearCapabilities()
+            #expect(try writer.flushLatest(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false, preview: ""))
+            let empty = try f.persistedDraft()
+            #expect(empty.text == "" && empty.capabilities == nil && empty.preview == "")
+            writer.pause()
+            try writer.resume(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true)
+            #expect(draft.text == "" && draft.capabilitySnapshot.isEmpty)
+            #expect(!f.context.hasChanges)
+        }
+    }
+
+    @Test(arguments: AdmissionFailure.allCases)
+    func capturedDraftDepartureNeverBorrowsAReplacementAuthority(_ failure: AdmissionFailure) async throws {
+        try await withFixture { f in
+            if failure != .empty { try await f.admit() }
+            let (draft, origin, writer) = try capturedDraftWriter(f, text: "Unsent original capture")
+            let before = try f.persistedDraft()
+            switch failure {
+            case .empty: break
+            case .expiredSource: f.sourceIsCurrent = false
+            case .replaced: try await f.admit()
+            case .invalidated: f.authority.invalidate()
+            }
+            do {
+                _ = try writer.flushLatest(draft: draft, record: f.original, context: f.context,
+                    origin: origin, sceneAdmitted: true, temporary: false, preview: "Must not publish")
+                Issue.record("The original draft borrowed a fresh authority at departure")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(writer.failure as? HanlinHostError == .staleContext)
+            #expect(draft.text == "Unsent original capture" && !writer.hasPendingWrite)
+            let after = try f.persistedDraft()
+            #expect(after.text == before.text && after.capabilities == before.capabilities && after.preview == before.preview)
+            #expect(f.original.input == before.text && !f.context.hasChanges)
+            if failure == .empty || failure == .replaced {
+                try await f.admit()
+                writer.pause()
+                try writer.resume(draft: draft, record: f.original, context: f.context,
+                    origin: origin, sceneAdmitted: true)
+                do {
+                    _ = try writer.flushLatest(draft: draft, record: f.original, context: f.context,
+                        origin: origin, sceneAdmitted: true, temporary: false)
+                    Issue.record("Same-origin reappearance recaptured a replacement permit")
+                } catch { #expect(error as? HanlinHostError == .staleContext) }
+                #expect(try f.persistedDraft().text == before.text)
+            }
+        }
+    }
+
+    @Test
+    func obsoleteDraftTaskCannotPublishOrClearTheNextPendingAttempt() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let (draft, origin, writer) = try capturedDraftWriter(f, text: "Obsolete")
+            let firstValue = try writer.begin(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false)
+            let first = try #require(firstValue)
+            draft.text = "Current original text"
+            let nextValue = try writer.begin(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false)
+            let next = try #require(nextValue)
+            writer.finish(first)
+            #expect(writer.hasPendingWrite)
+            #expect(try !writer.save(first, draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false))
+            #expect(try f.persistedDraft().text != "Obsolete")
+            #expect(try writer.save(next, draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false))
+            writer.finish(next)
+            #expect(!writer.hasPendingWrite && writer.failure == nil)
+            #expect(try f.persistedDraft().text == "Current original text")
+
+            writer.pause()
+            draft.text = "Retained while covered"
+            #expect(!writer.acceptsCallbacks(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true))
+            let paused = try writer.begin(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false)
+            #expect(paused == nil && writer.failure == nil)
+            try writer.resume(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true)
+            let resumedValue = try writer.begin(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false)
+            let resumed = try #require(resumedValue)
+            #expect(try writer.save(resumed, draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false))
+            writer.finish(resumed)
+            #expect(try f.persistedDraft().text == "Retained while covered")
+            #expect(!f.context.hasChanges)
+        }
+    }
+
+    @Test(arguments: ["record", "context", "draft", "scene", "suppliedScene"])
+    func replacementDraftSourcePermanentlyRetiresTheOriginalCapture(_ replacement: String) async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let (draft, origin, writer) = try capturedDraftWriter(f, text: "Keep original unsent text")
+            let newRecord = replacement == "record"
+                ? ChatRecords(id: f.original.id, name: "Same UUID replacement", type: "chat") : f.original
+            let newContext = replacement == "context" ? ModelContext(f.container) : f.context
+            let newDraft = replacement == "draft" ? HanlinComposerDraft(text: draft.text) : draft
+            let newOrigin = ChatTurnStateOperations.MutationOrigin(record: newRecord, context: newContext,
+                temporary: false, sceneID: replacement == "scene" ? UUID() : origin.sceneID,
+                suppliedSceneID: replacement == "suppliedScene" ? nil : origin.suppliedSceneID)
+            do {
+                try writer.resume(draft: newDraft, record: newRecord, context: newContext,
+                    origin: newOrigin, sceneAdmitted: true)
+                Issue.record("A replacement source reused the old draft capture")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(writer.isRetired && writer.failure as? HanlinHostError == .staleContext)
+            #expect(!writer.acceptsCallbacks(draft: newDraft, record: newRecord, context: newContext,
+                origin: newOrigin, sceneAdmitted: true))
+            // An obsolete task has no error-recipient ownership and cannot revive the old source.
+            let obsolete = try writer.begin(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false)
+            #expect(obsolete == nil)
+            do {
+                try writer.resume(draft: draft, record: f.original, context: f.context,
+                    origin: origin, sceneAdmitted: true)
+                Issue.record("Returning the old identity revived a retired writer")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(draft.text == "Keep original unsent text")
+            #expect(try f.persistedDraft().text != draft.text && !f.context.hasChanges)
+            withExtendedLifetime((newRecord, newContext, newDraft)) {}
+        }
+    }
+
+    @Test
+    func failedDraftSaveRetainsUnsentTextAndRecoversOnlyThroughTheSameRealWriter() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let (draft, origin, writer) = try capturedDraftWriter(f, text: "Keep failed draft")
+            let pendingValue = try writer.begin(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false)
+            let pending = try #require(pendingValue)
+            let before = try f.persistedDraft()
+            f.foreign.name = "Other owner's pending edit"
+            do {
+                _ = try writer.save(pending, draft: draft, record: f.original, context: f.context,
+                    origin: origin, sceneAdmitted: true, temporary: false)
+                Issue.record("The debounce flushed another owner's pending data")
+            } catch { #expect(error as? HanlinHostError == .unresolvedWrite) }
+            writer.finish(pending)
+            #expect(writer.failure as? HanlinHostError == .unresolvedWrite)
+            #expect(draft.text == "Keep failed draft" && f.original.input == before.text)
+            #expect(try f.persistedForeignTitle() == "Other conversation")
+            writer.pause()
+            try writer.resume(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true)
+            #expect(writer.failure as? HanlinHostError == .unresolvedWrite)
+            #expect(try !writer.save(pending, draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false))
+            #expect(f.foreign.name == "Other owner's pending edit" && f.context.hasChanges)
+
+            // The fixture's OTHER owner explicitly commits its own sole pending row.
+            // Production never rolls back or flushes that row on behalf of the draft.
+            #expect(f.context.changedModelsArray.count == 1)
+            #expect(f.context.changedModelsArray.first.map { ObjectIdentifier($0) } == ObjectIdentifier(f.foreign))
+            try f.context.save()
+            draft.text = "Recovered original טיוטה"
+            #expect(try writer.flushLatest(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false))
+            #expect(writer.failure == nil && !writer.hasPendingWrite)
+            #expect(try f.persistedDraft().text == draft.text)
+            #expect(try f.persistedForeignTitle() == "Other owner's pending edit")
+            #expect(!f.context.hasChanges)
+        }
+    }
+
+    @Test(arguments: AdmissionFailure.allCases)
+    func anUnchangedDraftStillValidatesItsCapturedAuthority(_ failure: AdmissionFailure) async throws {
+        try await withFixture { f in
+            f.original.input = "Already stored original text"
+            try f.context.save()
+            if failure != .empty { try await f.admit() }
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            switch failure {
+            case .empty: break
+            case .expiredSource: f.sourceIsCurrent = false
+            case .replaced: try await f.admit()
+            case .invalidated: f.authority.invalidate()
+            }
+            do {
+                _ = try HanlinDraftPersistence.persistOriginalDraft(text: "Already stored original text",
+                    attachments: [], record: f.original, in: f.context, scope: scope)
+                Issue.record("Matching values bypassed the captured writer validation")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(!f.context.hasChanges)
+            #expect(try f.persistedDraft().text == "Already stored original text")
+        }
+    }
+
+    @Test
+    func temporaryModeInvalidatesOnlyTheDelayAndNeverRecapturesAnAttachedWriter() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let (draft, origin, writer) = try capturedDraftWriter(f, text: "Original mode draft")
+            let pendingValue = try writer.begin(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false)
+            let pending = try #require(pendingValue)
+            writer.invalidatePending()
+            let temporaryPending = try writer.begin(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: true)
+            #expect(temporaryPending == nil && !writer.isRetired)
+            #expect(try !writer.save(pending, draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: true))
+            // Preserve the original attached-row departure policy and authority.
+            #expect(try writer.flushLatest(draft: draft, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: true))
+            #expect(try f.persistedDraft().text == "Original mode draft")
+            try await f.admit()
+            draft.text = "Must not borrow the replacement"
+            do {
+                _ = try writer.flushLatest(draft: draft, record: f.original, context: f.context,
+                    origin: origin, sceneAdmitted: true, temporary: true)
+                Issue.record("Temporary mode borrowed a new attached writer")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(try f.persistedDraft().text == "Original mode draft")
+            #expect(!f.context.hasChanges)
+        }
+    }
+
+    @Test
+    func detachedTemporaryDraftStaysInMemoryAcrossTheOriginalCapturedFlush() async throws {
+        try await withFixture { f in
+            let record = ChatRecords(id: UUID(), name: "Original detached temporary draft", type: "chat")
+            let draft = HanlinComposerDraft(text: "Only this temporary draft")
+            let origin = ChatTurnStateOperations.MutationOrigin(record: record, context: f.context,
+                temporary: false, sceneID: UUID(), suppliedSceneID: nil)
+            let writer = HanlinDraftPersistence.CapturedWriter(draft: draft, record: record, context: f.context,
+                origin: origin, scope: HanlinApplicationLegacyWriteAuthority.capture(for: record, in: f.context))
+            try writer.resume(draft: draft, record: record, context: f.context,
+                origin: origin, sceneAdmitted: true)
+            f.foreign.name = "Preserve this unrelated pending change"
+            #expect(try writer.flushLatest(draft: draft, record: record, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: true, preview: "Ephemeral preview"))
+            #expect(record.modelContext == nil && record.input == draft.text && record.infoDescription == "Ephemeral preview")
+            #expect(try f.persistedForeignTitle() == "Other conversation")
+            #expect(f.foreign.name == "Preserve this unrelated pending change" && f.context.hasChanges)
+            do {
+                _ = try writer.flushLatest(draft: draft, record: record, context: f.context,
+                    origin: origin, sceneAdmitted: true, temporary: false)
+                Issue.record("A mode change attached a detached temporary draft")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(record.modelContext == nil && record.input == draft.text)
+        }
+    }
+
 }

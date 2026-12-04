@@ -172,7 +172,8 @@ struct HanlinA2UIRichCatalogTests {
         #expect(nodes.map(\.type) == ["Mermaid", "Diff"])
         #expect(nodes.map { HanlinA2UICodePreview(node: $0, kind: $0.type.lowercased(), onTrace: nil).source } == [diagram, diff])
         let identities = nodes.map(\.identity)
-        let catalogs = session.catalogConfiguration.nativeCatalogs(locale: Locale(identifier: "he"))
+        let catalogs = Dictionary(uniqueKeysWithValues:
+            session.catalogConfiguration.nativeCatalogs(locale: Locale(identifier: "he")).map { ($0.id, $0) })
         for node in nodes {
             #expect(Surface.implementation(for: node, using: catalogs)?.name == node.type)
             #expect(Surface.render(node: node, using: catalogs) != nil)
@@ -259,7 +260,8 @@ struct HanlinA2UIRichCatalogTests {
         #expect(original.video.sourceURL.absoluteString == "https://www.youtube.com/watch?v=abcDEF123_-")
         #expect(original.preview.posterURL?.absoluteString == "https://example.com/poster-one.png")
         #expect(original.preview.caption == "תיאור מהמקור")
-        let catalogs = session.catalogConfiguration.nativeCatalogs(locale: Locale(identifier: "he"))
+        let catalogs = Dictionary(uniqueKeysWithValues:
+            session.catalogConfiguration.nativeCatalogs(locale: Locale(identifier: "he")).map { ($0.id, $0) })
         #expect(Surface.implementation(for: node, using: catalogs)?.name == "YouTubePreview")
         #expect(Surface.render(node: node, using: catalogs) != nil)
 
