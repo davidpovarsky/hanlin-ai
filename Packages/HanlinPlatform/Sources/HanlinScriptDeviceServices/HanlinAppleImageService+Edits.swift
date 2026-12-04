@@ -8,6 +8,13 @@ import ImageIO
 extension HanlinAppleImageService {
     static func apply(_ edit: HanlinAppleImageEdit, image: CIImage,
                       overlays: [HanlinAppleResourceInput], budget: Int?) throws -> CIImage {
+        var inputAdmission = try HanlinAppleImageInputAdmission(budget: .standard)
+        return try apply(edit, image: image, overlays: overlays, budget: budget, inputAdmission: &inputAdmission)
+    }
+
+    static func apply(_ edit: HanlinAppleImageEdit, image: CIImage,
+                      overlays: [HanlinAppleResourceInput], budget: Int?,
+                      inputAdmission: inout HanlinAppleImageInputAdmission) throws -> CIImage {
         switch edit.kind {
         case .crop:
             return normalized(image.cropped(to: try nativeRect(edit.rect!, image: image)))
@@ -54,9 +61,10 @@ extension HanlinAppleImageService {
                 "inputTopLeft": vectors[0], "inputTopRight": vectors[1], "inputBottomRight": vectors[2], "inputBottomLeft": vectors[3]]))
         case .composite:
             let rect = try nativeRect(edit.rect!, image: image)
-            let input: HanlinAppleResourceInput = edit.overlayInputIndex.map { overlays[$0] }
-                ?? .data(Data(base64Encoded: edit.overlayImageBase64!)!)
-            let snapshot = try HanlinAppleResourceAccess.snapshot(input, checkCancellation: Task.checkCancellation)
+            let input: HanlinAppleResourceInput
+            if let index = edit.overlayInputIndex { input = overlays[index] }
+            else { input = .data(try inputAdmission.inlineData(edit.overlayImageBase64!, invalidReason: "invalid_overlay_base64")) }
+            let snapshot = try admittedSnapshot(input, admission: &inputAdmission)
             defer { snapshot.cleanup() }
             let source = try imageSource(snapshot.input)
             guard CGImageSourceGetCount(source) == 1 else { throw HanlinImageOperationRequest.invalid("overlay_must_be_single_frame") }

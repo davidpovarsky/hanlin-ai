@@ -66,6 +66,49 @@ public actor HanlinAppleWeatherService {
             populateMinute(forecast.minuteForecast, request: request, converter: converter, into: &result)
             result.alerts = forecast.weatherAlerts?.map(converter.alert)
             result.availability = converter.availability(forecast.availability)
+        case .dailySummary:
+            let native: (DailyWeatherSummary<DayTemperatureSummary>, DailyWeatherSummary<DayPrecipitationSummary>)
+            if let start = request.startDate, let end = request.endDate {
+                native = try await service.dailySummary(for: location, forDaysIn: DateInterval(start: start, end: end),
+                                                        including: .temperature, .precipitation)
+            } else {
+                native = try await service.dailySummary(for: location, including: .temperature, .precipitation)
+            }
+            try Task.checkCancellation()
+            converter.populateDailySummary(temperature: native.0, precipitation: native.1,
+                                           request: request, into: &result)
+        case .hourlyStatistics:
+            let native: HourlyWeatherStatistics<HourTemperatureStatistics>
+            if let start = request.startDate, let end = request.endDate {
+                native = try await service.hourlyStatistics(for: location, forHoursIn: DateInterval(start: start, end: end),
+                                                            including: .temperature)
+            } else {
+                native = try await service.hourlyStatistics(for: location, including: .temperature)
+            }
+            try Task.checkCancellation()
+            converter.populateHourlyStatistics(native, request: request, into: &result)
+        case .dailyStatistics:
+            let native: (DailyWeatherStatistics<DayTemperatureStatistics>, DailyWeatherStatistics<DayPrecipitationStatistics>)
+            if let start = request.startDate, let end = request.endDate {
+                native = try await service.dailyStatistics(for: location, forDaysIn: DateInterval(start: start, end: end),
+                                                           including: .temperature, .precipitation)
+            } else {
+                native = try await service.dailyStatistics(for: location, including: .temperature, .precipitation)
+            }
+            try Task.checkCancellation()
+            converter.populateDailyStatistics(temperature: native.0, precipitation: native.1,
+                                              request: request, into: &result)
+        case .monthlyStatistics:
+            let native: (MonthlyWeatherStatistics<MonthTemperatureStatistics>, MonthlyWeatherStatistics<MonthPrecipitationStatistics>)
+            if let start = request.startDate, let end = request.endDate {
+                native = try await service.monthlyStatistics(for: location, forMonthsIn: DateInterval(start: start, end: end),
+                                                             including: .temperature, .precipitation)
+            } else {
+                native = try await service.monthlyStatistics(for: location, including: .temperature, .precipitation)
+            }
+            try Task.checkCancellation()
+            converter.populateMonthlyStatistics(temperature: native.0, precipitation: native.1,
+                                                request: request, into: &result)
         case .attribution: break
         }
         try Task.checkCancellation()
@@ -98,7 +141,7 @@ public actor HanlinAppleWeatherService {
         result.truncated["minute"] = values.truncated
     }
 
-    private static func page<T>(_ values: [T], request: HanlinWeatherOperationRequest) -> (items: [T], total: Int, truncated: Bool) {
+    static func page<T>(_ values: [T], request: HanlinWeatherOperationRequest) -> (items: [T], total: Int, truncated: Bool) {
         let offset = min(request.offset ?? 0, values.count)
         let remaining = values.dropFirst(offset)
         let items = Array(remaining.prefix(request.limit ?? remaining.count))

@@ -453,6 +453,19 @@ extension HanlinSystemServicesBroker {
             // generic ISO8601 encoder is not the transport for this typed family.
             return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
         }
+        if inputFamily == "speech" {
+            try requireCapability("speech", in: context)
+            // The authorized method is known before generic parameter parsing.
+            // The shared decoder applies PCM-only admission before Data/JSON;
+            // existing file operations retain their original wire behavior.
+            let request = try HanlinAppleSpeechHostRequest.decode(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            let result = try await HanlinAppleSpeechService().execute(request,
+                input: inputs.first, progress: { event in
+                if let progress, let encoded = try? Self.appleJSON(event) { await progress(encoded) }
+            })
+            return try Self.appleJSON(result)
+        }
         if inputFamily == "speechSynthesis" {
             let request = try HanlinAppleSpeechSynthesisHostRequest.decode(operationID: operationID,
                 parametersJSON: parametersJSON, inputCount: inputs.count)
@@ -475,6 +488,11 @@ extension HanlinSystemServicesBroker {
             #else
             throw HanlinHostServiceError.invalidCallerContext("Native MessageUI is unavailable on this platform.")
             #endif
+        }
+        if inputFamily == "image" {
+            // Direct typed dispatch already knows the authorized operation.
+            // Bound its parameter string before any Data/JSON allocation here.
+            try HanlinAppleImageInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
         }
         let data = Data(parametersJSON.utf8)
         guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded) else {
@@ -653,23 +671,14 @@ extension HanlinSystemServicesBroker {
             let result = try await service.execute(HanlinLocationOperationRequest.decode(json))
             return try Self.appleJSON(result)
         }
-        if operationID.hasPrefix("speech.") || operationID.hasPrefix("translation.") {
-            let family = operationID.hasPrefix("speech.") ? "speech" : "translation"
-            try requireCapability(family, in: context)
-            let action = String(operationID.dropFirst(family.count + 1))
+        if operationID.hasPrefix("translation.") {
+            try requireCapability("translation", in: context)
+            let action = String(operationID.dropFirst("translation.".count))
             if let supplied = parameters["operation"], supplied != .string(action) {
                 throw HanlinHostServiceError.invalidRequest("Apple operationID and operation parameter disagree.")
             }
             parameters["operation"] = .string(action)
             let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
-            if family == "speech" {
-                let result = try await HanlinAppleSpeechService().execute(
-                    HanlinSpeechOperationRequest.decode(json, externalAudioProvided: !inputs.isEmpty),
-                    input: inputs.first, progress: { event in
-                    if let progress, let encoded = try? Self.appleJSON(event) { await progress(encoded) }
-                })
-                return try Self.appleJSON(result)
-            }
             // Interactive sessions are supplied by executeTranslation on the
             // existing NativeApp host; this headless route never opens a window.
             let result = try await HanlinAppleTranslationService().execute(HanlinTranslationRequest.decode(json), progress: { event in
@@ -762,7 +771,9 @@ extension HanlinSystemServicesBroker {
             parameters["operation"] = .string(action)
             let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
             let result = try await weatherService.execute(HanlinWeatherOperationRequest.decode(json))
-            return try Self.appleJSON(result)
+            // Preserve the native historical/baseline/metadata Date values
+            // through the original DTO codec, including fractional seconds.
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
         }
         switch operationID {
         case "system.information":

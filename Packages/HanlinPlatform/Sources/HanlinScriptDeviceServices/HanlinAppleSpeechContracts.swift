@@ -6,25 +6,33 @@ public enum HanlinSpeechOperation: String, Codable, CaseIterable, Sendable {
     case reservedLocales = "reserved_locales", reserveLocale = "reserve_locale", releaseLocale = "release_locale"
     case installAssets = "install_assets", endModelRetention = "end_model_retention"
     case transcribeFile = "transcribe_file", detectActivity = "detect_activity"
+    case streamFormat = "stream_format", transcribePCM = "transcribe_pcm", detectActivityPCM = "detect_activity_pcm"
 
     public var requiresAudio: Bool { self == .transcribeFile || self == .detectActivity }
+    public var requiresPCM: Bool { self == .transcribePCM || self == .detectActivityPCM }
+    public var isPCMOperation: Bool { requiresPCM || self == .streamFormat }
     public var mayChangeSystemState: Bool {
         [.requestAuthorization, .reserveLocale, .releaseLocale, .installAssets, .endModelRetention].contains(self)
     }
     public var requestKeys: Set<String> {
         let analyzer = ["modelRetention", "priority", "ignoresResourceLimits", "audioTrackID"]
+        let modern = ["engine", "locale", "contextualStrings", "transcriptionOptions", "reportingOptions", "attributeOptions", "contentHints"]
+        let streamingAnalyzer = ["modelRetention", "priority", "ignoresResourceLimits"]
         let keys: [String]
         switch self {
         case .authorizationStatus, .requestAuthorization, .reservedLocales, .endModelRetention: keys = []
         case .supportedLocales: keys = ["engine"]
-        case .availability: keys = ["engine", "locale"]
+        case .availability: keys = ["engine", "locale", "companionEngine"]
         case .assetStatus, .installAssets: keys = ["engine", "locale"]
         case .reserveLocale, .releaseLocale: keys = ["locale"]
         case .transcribeFile:
             keys = ["audioBase64", "engine", "locale", "contextualStrings", "taskHint",
                     "requiresOnDeviceRecognition", "addsPunctuation", "reportPartialResults", "includeVoiceAnalytics",
                     "transcriptionOptions", "reportingOptions", "attributeOptions", "contentHints"] + analyzer
-        case .detectActivity: keys = ["audioBase64", "sensitivity"] + analyzer
+        case .detectActivity: keys = ["audioBase64", "sensitivity", "companionEngine", "locale"] + analyzer
+        case .streamFormat: keys = ["engine", "locale", "sensitivity", "pcmFormat", "companionEngine"]
+        case .transcribePCM: keys = modern + streamingAnalyzer + ["pcmFormat", "chunks"]
+        case .detectActivityPCM: keys = ["sensitivity", "pcmFormat", "chunks", "companionEngine", "locale"] + streamingAnalyzer
         }
         return Set(keys + ["operation"])
     }
@@ -53,8 +61,11 @@ public enum HanlinSpeechSensitivity: String, Codable, CaseIterable, Sendable { c
 public struct HanlinSpeechOperationRequest: Codable, Sendable {
     public var operation: HanlinSpeechOperation
     public var engine: HanlinSpeechEngine?
+    public var companionEngine: HanlinSpeechEngine?
     public var locale: String?
     public var audioBase64: String?
+    public var pcmFormat: HanlinSoundPCMFormat?
+    public var chunks: [HanlinSoundPCMChunk]?
     public var contextualStrings: [String]?
     public var taskHint: HanlinSpeechTaskHint?
     public var requiresOnDeviceRecognition: Bool?
@@ -72,23 +83,83 @@ public struct HanlinSpeechOperationRequest: Codable, Sendable {
     public var sensitivity: HanlinSpeechSensitivity?
 
     public init(operation: HanlinSpeechOperation) { self.operation = operation }
-    public var effectiveEngine: HanlinSpeechEngine { operation == .detectActivity ? .detector : (engine ?? .transcriber) }
+    public var effectiveEngine: HanlinSpeechEngine { [.detectActivity, .detectActivityPCM].contains(operation) ? .detector : (engine ?? .transcriber) }
+
+    /// Bounded finite PCM transport entry point. Hosts select this decoder from
+    /// the already-admitted operation ID, before allocating/parsing JSON data.
+    /// The existing file decoder keeps its original file-size behavior.
+    public static func decodePCM(_ json: String, externalPCMProvided: Bool = false) throws -> Self {
+        guard json.utf8.count <= HanlinAppleSpeechStreamLimits.standard.maximumWireBytes else {
+            throw invalid("pcm_wire_byte_limit_exceeded")
+        }
+        let request = try decodeData(Data(json.utf8), externalAudioProvided: false,
+                                     externalPCMProvided: externalPCMProvided)
+        guard request.operation.isPCMOperation else { throw invalid("pcm_operation_required") }
+        return request
+    }
 
     public static func decode(_ json: String, externalAudioProvided: Bool = false) throws -> Self {
-        let data = Data(json.utf8)
+        try decodeData(Data(json.utf8), externalAudioProvided: externalAudioProvided, externalPCMProvided: false)
+    }
+
+    private static func decodeData(_ data: Data, externalAudioProvided: Bool,
+                                   externalPCMProvided: Bool) throws -> Self {
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let name = object["operation"] as? String, let operation = HanlinSpeechOperation(rawValue: name) else {
             throw invalid("operation_required")
         }
+        if operation.isPCMOperation && data.count > HanlinAppleSpeechStreamLimits.standard.maximumWireBytes {
+            throw invalid("pcm_wire_byte_limit_exceeded")
+        }
         guard Set(object.keys).isSubset(of: operation.requestKeys) else { throw invalid("unexpected_operation_parameter") }
         guard !object.values.contains(where: { $0 is NSNull }) else { throw invalid("explicit_null_parameter") }
+        if let format = object["pcmFormat"] as? [String: Any] {
+            try validateObject(format, keys: ["sampleRate", "channelCount", "commonFormat", "interleaved"])
+        }
+        if let chunks = object["chunks"] as? [[String: Any]] {
+            for chunk in chunks { try validateObject(chunk, keys: ["framePosition", "frameCount", "planes"]) }
+        }
         let request = try JSONDecoder().decode(Self.self, from: data)
-        try request.validate(externalAudioProvided: externalAudioProvided)
+        try request.validate(externalAudioProvided: externalAudioProvided, externalPCMProvided: externalPCMProvided)
         return request
     }
 
-    public func validate(externalAudioProvided: Bool = false) throws {
-        let object = try JSONSerialization.jsonObject(with: JSONEncoder().encode(self)) as? [String: Any] ?? [:]
+    public func validate(externalAudioProvided: Bool = false, externalPCMProvided: Bool = false) throws {
+        // Validate PCM bounds before encoding a typed request for the existing
+        // strict operation-key check; no native objects or model calls occur.
+        if operation.requiresPCM {
+            guard !externalAudioProvided else { throw Self.invalid("file_input_not_applicable_to_pcm") }
+            if externalPCMProvided {
+                guard pcmFormat == nil, chunks == nil else { throw Self.invalid("duplicate_pcm_input") }
+            } else {
+                guard let pcmFormat, let chunks, !chunks.isEmpty else {
+                    throw Self.invalid("pcm_format_and_nonempty_chunks_required")
+                }
+                var admission = try HanlinAppleSpeechPCMAdmission(format: pcmFormat)
+                for chunk in chunks { try admission.admit(chunk) }
+            }
+        } else if externalPCMProvided { throw Self.invalid("pcm_input_not_applicable") }
+        if operation == .streamFormat, let pcmFormat {
+            _ = try HanlinAppleSpeechPCMAdmission(format: pcmFormat)
+        }
+        if operation.isPCMOperation {
+            let limit = HanlinAppleSpeechStreamLimits.standard.maximumContextBytes
+            var bytes = locale?.utf8.count ?? 0
+            guard bytes <= limit, (contextualStrings?.count ?? 0) <= 1_024 else {
+                throw Self.invalid("pcm_context_limit_exceeded")
+            }
+            for value in contextualStrings ?? [] {
+                guard value.utf8.count <= limit - bytes else { throw Self.invalid("pcm_context_limit_exceeded") }
+                bytes += value.utf8.count
+            }
+            try Self.unique(transcriptionOptions); try Self.unique(reportingOptions)
+            try Self.unique(attributeOptions); try Self.unique(contentHints)
+        }
+        let encoded = try JSONEncoder().encode(self)
+        if operation.isPCMOperation && encoded.count > HanlinAppleSpeechStreamLimits.standard.maximumWireBytes {
+            throw Self.invalid("pcm_wire_byte_limit_exceeded")
+        }
+        let object = try JSONSerialization.jsonObject(with: encoded) as? [String: Any] ?? [:]
         guard Set(object.keys).isSubset(of: operation.requestKeys) else { throw Self.invalid("unexpected_operation_parameter") }
         if let locale, locale.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { throw Self.invalid("empty_locale") }
         if operation.requiresAudio {
@@ -96,18 +167,33 @@ public struct HanlinSpeechOperationRequest: Codable, Sendable {
             if let audioBase64, Data(base64Encoded: audioBase64)?.isEmpty != false { throw Self.invalid("invalid_audio_base64") }
         } else if externalAudioProvided { throw Self.invalid("audio_input_not_applicable") }
 
-        if [.reserveLocale, .releaseLocale, .transcribeFile].contains(operation) ||
-           ([.assetStatus, .installAssets].contains(operation) && effectiveEngine != .detector) {
+        if [.reserveLocale, .releaseLocale, .transcribeFile, .transcribePCM].contains(operation) ||
+           ([.assetStatus, .installAssets, .streamFormat].contains(operation) && effectiveEngine != .detector) {
             guard locale != nil else { throw Self.invalid("locale_required") }
         }
         if operation == .supportedLocales && effectiveEngine == .detector { throw Self.invalid("detector_has_no_locale") }
-        if [.availability, .assetStatus, .installAssets].contains(operation) && effectiveEngine == .detector && locale != nil {
+        if [.availability, .assetStatus, .installAssets, .streamFormat].contains(operation) && effectiveEngine == .detector && locale != nil && companionEngine == nil {
             throw Self.invalid("detector_has_no_locale")
         }
         if [.assetStatus, .installAssets].contains(operation) && effectiveEngine == .legacy {
             throw Self.invalid("legacy_assets_managed_by_system")
         }
-        if operation == .transcribeFile {
+        if let companionEngine {
+            guard effectiveEngine == .detector,
+                  [.availability, .streamFormat, .detectActivity, .detectActivityPCM].contains(operation),
+                  [.transcriber, .dictation].contains(companionEngine) else {
+                throw Self.invalid("companion_requires_detector_and_native_transcriber")
+            }
+            guard locale != nil else { throw Self.invalid("companion_locale_required") }
+        }
+        if [.detectActivity, .detectActivityPCM].contains(operation), companionEngine == nil {
+            throw HanlinAppleSpeechError.detectorRequiresTranscriber
+        }
+        if operation.isPCMOperation && effectiveEngine == .legacy { throw Self.invalid("pcm_requires_speech_analyzer") }
+        if operation == .streamFormat, effectiveEngine != .detector, sensitivity != nil {
+            throw Self.invalid("sensitivity_requires_detector")
+        }
+        if operation == .transcribeFile || operation == .transcribePCM {
             guard effectiveEngine != .detector else { throw Self.invalid("detector_does_not_transcribe") }
             if let values = contextualStrings, values.contains(where: { $0.isEmpty }) { throw Self.invalid("empty_contextual_string") }
             let legacyKeys: Set<String> = ["taskHint", "requiresOnDeviceRecognition", "addsPunctuation", "reportPartialResults", "includeVoiceAnalytics"]
@@ -130,6 +216,11 @@ public struct HanlinSpeechOperationRequest: Codable, Sendable {
         if let audioTrackID, audioTrackID == 0 { throw Self.invalid("nonzero_audio_track_id_required") }
         try Self.unique(transcriptionOptions); try Self.unique(reportingOptions)
         try Self.unique(attributeOptions); try Self.unique(contentHints)
+    }
+
+    private static func validateObject(_ object: [String: Any], keys: Set<String>) throws {
+        guard Set(object.keys).isSubset(of: keys) else { throw invalid("unexpected_operation_parameter") }
+        guard !object.values.contains(where: { $0 is NSNull }) else { throw invalid("explicit_null_parameter") }
     }
 
     private static func unique<T: Hashable>(_ values: [T]?) throws {
@@ -199,6 +290,7 @@ public struct HanlinAppleSpeechProgress: Codable, Sendable {
 public struct HanlinSpeechOperationResult: Codable, Sendable {
     public var operation: HanlinSpeechOperation
     public var engine: HanlinSpeechEngine?
+    public var companionEngine: HanlinSpeechEngine?
     public var requestedLocale: String?
     public var effectiveLocale: String?
     public var authorizationStatus: String?
@@ -217,6 +309,83 @@ public struct HanlinSpeechOperationResult: Codable, Sendable {
     public var activity: [HanlinAppleSpeechActivity] = []
     public var metadata: HanlinAppleSpeechMetadata?
     public var audioDurationSeconds: Double?
+    /// The actual native-compatible format; no conversion is performed.
+    public var pcmFormat: HanlinSoundPCMFormat?
+    public var streamingLimits: HanlinAppleSpeechStreamLimits?
+    /// True when Apple's format-independent module returns its documented
+    /// wildcard instead of a concrete format. Supply a caller PCM preference.
+    public var requiresPCMFormatPreference: Bool?
+    /// Detector discovery can report native formats/assets without a companion;
+    /// analysis is unavailable until an explicit companion and locale exist.
+    public var requiresCompanionTranscriber: Bool?
+    public var inputStartFrame: String?
+    public var inputEndFrame: String?
+    public var inputFrameCount: String?
+    public var inputChunkCount: Int?
+    public var inputByteCount: Int?
     public var warnings: [String] = []
     public init(operation: HanlinSpeechOperation) { self.operation = operation }
+}
+
+
+/// Explicit transport/retention bounds for modern PCM calls only. These are
+/// Hanlin admission limits, not claimed Apple model or hardware limits.
+public struct HanlinAppleSpeechStreamLimits: Codable, Sendable, Equatable {
+    public var maximumWireBytes: Int
+    public var maximumInputBytes: Int
+    public var maximumChunkBytes: Int
+    public var maximumChunks: Int
+    public var maximumContextBytes: Int
+    public var maximumResultEvents: Int
+    public var maximumResultBytes: Int
+    public static let standard = Self(maximumWireBytes: 24 * 1_024 * 1_024,
+        maximumInputBytes: 16 * 1_024 * 1_024, maximumChunkBytes: 256 * 1_024,
+        maximumChunks: 2_048, maximumContextBytes: 64 * 1_024, maximumResultEvents: 4_096, maximumResultBytes: 4 * 1_024 * 1_024)
+}
+
+/// Value-only validation shared by finite requests and native stream admission.
+/// A copy can be tested without constructing any native analyzer or model.
+struct HanlinAppleSpeechPCMAdmission: Sendable {
+    let format: HanlinSoundPCMFormat
+    let timescale: Int32
+    private(set) var chunkCount = 0
+    private(set) var byteCount = 0
+    private(set) var frameCount: Int64 = 0
+    private(set) var startFrame: Int64?
+    private(set) var endFrame: Int64?
+
+    init(format: HanlinSoundPCMFormat) throws {
+        try format.validate()
+        guard let timescale = Int32(exactly: format.sampleRate), timescale > 0 else {
+            throw HanlinSpeechOperationRequest.invalid("pcm_requires_integral_sample_rate_in_int32_range")
+        }
+        self.format = format; self.timescale = timescale
+    }
+
+    mutating func admit(_ chunk: HanlinSoundPCMChunk) throws {
+        try chunk.validate(format: format)
+        guard let position = chunk.nativeFramePosition, position >= 0,
+              endFrame == nil || position == endFrame else {
+            throw HanlinSpeechOperationRequest.invalid("pcm_frames_must_be_nonnegative_and_contiguous")
+        }
+        let limits = HanlinAppleSpeechStreamLimits.standard
+        var bytes = 0
+        for plane in chunk.planes {
+            guard plane.count <= limits.maximumChunkBytes - bytes else {
+                throw HanlinSpeechOperationRequest.invalid("pcm_chunk_byte_limit_exceeded")
+            }
+            bytes += plane.count
+        }
+        guard chunkCount < limits.maximumChunks else {
+            throw HanlinSpeechOperationRequest.invalid("pcm_chunk_count_limit_exceeded")
+        }
+        guard bytes <= limits.maximumInputBytes - byteCount else {
+            throw HanlinSpeechOperationRequest.invalid("pcm_input_byte_limit_exceeded")
+        }
+        let total = frameCount.addingReportingOverflow(Int64(chunk.frameCount))
+        guard !total.overflow else { throw HanlinSpeechOperationRequest.invalid("pcm_frame_count_overflow") }
+        if startFrame == nil { startFrame = position }
+        endFrame = position + Int64(chunk.frameCount)
+        frameCount = total.partialValue; chunkCount += 1; byteCount += bytes
+    }
 }

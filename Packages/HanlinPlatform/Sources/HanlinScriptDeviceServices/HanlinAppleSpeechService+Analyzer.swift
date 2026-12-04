@@ -15,10 +15,11 @@ extension HanlinAppleSpeechService {
         var native: any SpeechModule {
             switch self { case .transcriber(let module, _): module; case .dictation(let module, _): module; case .detector(let module): module }
         }
-        func collect(progress: ProgressHandler?) async throws -> AnalyzerOutput {
+        func collect(progress: ProgressHandler?, budget: StreamingSharedResultBudget? = nil,
+                     retainFinalResults: Bool = true) async throws -> AnalyzerOutput {
             switch self {
             case .transcriber(let module, _):
-                let segments = try await HanlinAppleSpeechService.collectTranscriptions(module.results, progress: progress) {
+                let segments = try await HanlinAppleSpeechService.collectTranscriptions(module.results, progress: progress, budget: budget, retainFinalResults: retainFinalResults) {
                     .init(text: String($0.text.characters), isFinal: $0.isFinal,
                         audioRange: HanlinAppleSpeechService.timeRange($0.range),
                         finalizationTimeSeconds: HanlinAppleSpeechService.seconds($0.resultsFinalizationTime),
@@ -27,7 +28,7 @@ extension HanlinAppleSpeechService {
                 }
                 return .init(segments: segments, activity: [])
             case .dictation(let module, _):
-                let segments = try await HanlinAppleSpeechService.collectTranscriptions(module.results, progress: progress) {
+                let segments = try await HanlinAppleSpeechService.collectTranscriptions(module.results, progress: progress, budget: budget, retainFinalResults: retainFinalResults) {
                     .init(text: String($0.text.characters), isFinal: $0.isFinal,
                         audioRange: HanlinAppleSpeechService.timeRange($0.range),
                         finalizationTimeSeconds: HanlinAppleSpeechService.seconds($0.resultsFinalizationTime),
@@ -41,8 +42,9 @@ extension HanlinAppleSpeechService {
                     try Task.checkCancellation()
                     let row = HanlinAppleSpeechActivity(audioRange: HanlinAppleSpeechService.timeRange(value.range),
                         isFinal: value.isFinal, speechDetected: value.speechDetected)
+                    try await budget?.admit(row)
                     await progress?(.init(stage: "detectingSpeech", activity: row))
-                    if row.isFinal { activity.append(row) }
+                    if row.isFinal && retainFinalResults { activity.append(row) }
                 }
                 return .init(segments: [], activity: activity)
             }
@@ -111,27 +113,45 @@ extension HanlinAppleSpeechService {
         }
     }
 
+    struct AnalyzerModuleSet: Sendable {
+        let primary: AnalyzerModule
+        let companion: AnalyzerModule?
+        var locale: String? { companion?.locale ?? primary.locale }
+        var nativeModules: [any SpeechModule] {
+            [primary.native] + (companion.map { [$0.native] } ?? [])
+        }
+    }
+
+    static func moduleSet(_ request: HanlinSpeechOperationRequest, forAnalysis: Bool) async throws -> AnalyzerModuleSet {
+        if forAnalysis { try requireSupportedAnalyzerConfiguration(request) }
+        let primary = try await module(request)
+        guard let engine = request.companionEngine else { return .init(primary: primary, companion: nil) }
+        // This is the same original module factory. Companion transcription is
+        // not requested output, so no optional reporting/attribute work is asked
+        // for, and its actual results are drained without text retention.
+        var configuration = HanlinSpeechOperationRequest(operation: .transcribePCM)
+        configuration.engine = engine; configuration.locale = request.locale
+        configuration.transcriptionOptions = []; configuration.reportingOptions = []
+        configuration.attributeOptions = []
+        let companion = try await module(configuration)
+        return .init(primary: primary, companion: companion)
+    }
+
     static func analyze(_ request: HanlinSpeechOperationRequest, audioURL: URL,
                         progress: ProgressHandler?) async throws -> HanlinSpeechOperationResult {
-        let selected = try await module(request)
-        let status = await AssetInventory.status(forModules: [selected.native])
+        try requireSupportedAnalyzerConfiguration(request)
+        let selected = try await moduleSet(request, forAnalysis: true)
+        let status = await AssetInventory.status(forModules: selected.nativeModules)
         guard status == .installed else { throw HanlinAppleSpeechError.assetsRequired(assetStatus(status)) }
-        let analyzer = SpeechAnalyzer(modules: [selected.native], options: try analyzerOptions(request))
-        let context = AnalysisContext()
-        if let strings = request.contextualStrings { context.contextualStrings[.general] = strings }
-        try await analyzer.setContext(context)
         let asset = AVURLAsset(url: audioURL)
         let duration = try await asset.load(.duration)
-        var result = HanlinSpeechOperationResult(operation: request.operation)
-        result.engine = request.effectiveEngine; result.requestedLocale = request.locale
-        result.effectiveLocale = selected.locale; result.assetStatus = assetStatus(status)
-        result.audioDurationSeconds = seconds(duration)
-        result.requiresOnDeviceRecognition = true
-        return try await withTaskCancellationHandler {
-            async let collected = selected.collect(progress: progress)
-            do {
-                await progress?(.init(stage: "analyzing"))
-                let end: CMTime?
+        let analyzer = SpeechAnalyzer(modules: selected.nativeModules, options: try analyzerOptions(request))
+        let output = try await runAnalyzerSession(analyzer: analyzer, selected: selected,
+            progress: progress, boundedPCM: false, prepare: {
+                let context = AnalysisContext()
+                if let strings = request.contextualStrings { context.contextualStrings[.general] = strings }
+                try await analyzer.setContext(context)
+            }, input: {
                 if #available(iOS 27.0, macOS 27.0, *) {
                     let provider: AssetInputSequenceProvider
                     if let trackID = request.audioTrackID {
@@ -140,40 +160,36 @@ extension HanlinAppleSpeechService {
                             throw HanlinSpeechOperationRequest.invalid("audio_track_not_found")
                         }
                         provider = try await AssetInputSequenceProvider.provider(from: asset, track: track,
-                            compatibleWith: [selected.native], priority: taskPriority(request.priority))
+                            compatibleWith: selected.nativeModules, priority: taskPriority(request.priority))
                     } else {
                         provider = try await AssetInputSequenceProvider.provider(from: asset,
-                            compatibleWith: [selected.native], priority: taskPriority(request.priority))
+                            compatibleWith: selected.nativeModules, priority: taskPriority(request.priority))
                     }
-                    end = try await analyzer.analyzeSequence(provider.analyzerInputs)
+                    return try await analyzer.analyzeSequence(provider.analyzerInputs)
                 } else {
                     guard request.audioTrackID == nil else { throw HanlinAppleSpeechError.requiresOS27("audioTrackID") }
                     let file = try AVAudioFile(forReading: audioURL)
-                    end = try await analyzer.analyzeSequence(from: file)
+                    return try await analyzer.analyzeSequence(from: file)
                 }
-                guard let end else { throw HanlinSpeechOperationRequest.invalid("audio_contains_no_samples") }
-                try await analyzer.finalizeAndFinish(through: end)
-                let output = try await collected
-                try Task.checkCancellation()
-                result.segments = output.segments; result.activity = output.activity
-                if request.operation == .transcribeFile {
-                    // Native attributed segments already contain their own
-                    // language-specific whitespace and punctuation.
-                    result.text = output.segments.map(\.text).joined()
-                }
-                await progress?(.init(stage: "finished", fractionCompleted: 1))
-                return result
-            } catch {
-                await analyzer.cancelAndFinishNow()
-                _ = try? await collected
-                throw error
-            }
-        } onCancel: {
-            Task { await analyzer.cancelAndFinishNow() }
+            })
+        try Task.checkCancellation()
+        var result = HanlinSpeechOperationResult(operation: request.operation)
+        result.engine = request.effectiveEngine; result.companionEngine = request.companionEngine
+        result.requestedLocale = request.locale; result.effectiveLocale = selected.locale
+        result.assetStatus = assetStatus(status); result.audioDurationSeconds = seconds(duration)
+        result.requiresOnDeviceRecognition = true
+        result.segments = output.segments; result.activity = output.activity
+        if request.operation == .transcribeFile {
+            result.text = output.segments.map(\.text).joined()
+        } else {
+            result.warnings.append("Apple currently documents detector results as VAD error reporting; successful native processing can return no activity rows. Companion transcription is drained without being retained or shown.")
         }
+        await progress?(.init(stage: "finished", fractionCompleted: 1))
+        try Task.checkCancellation()
+        return result
     }
 
-    private static func analyzerOptions(_ request: HanlinSpeechOperationRequest) throws -> SpeechAnalyzer.Options {
+    static func analyzerOptions(_ request: HanlinSpeechOperationRequest) throws -> SpeechAnalyzer.Options {
         let retention: SpeechAnalyzer.Options.ModelRetention
         switch request.modelRetention ?? .whileInUse {
         case .whileInUse: retention = .whileInUse
@@ -195,17 +211,19 @@ extension HanlinAppleSpeechService {
     }
 
     private static func collectTranscriptions<S: AsyncSequence & Sendable>(
-        _ sequence: S, progress: ProgressHandler?,
+        _ sequence: S, progress: ProgressHandler?, budget: StreamingSharedResultBudget? = nil,
+        retainFinalResults: Bool = true,
         transform: @Sendable (S.Element) -> HanlinAppleSpeechTranscriptSegment
     ) async throws -> [HanlinAppleSpeechTranscriptSegment] where S.Element: Sendable {
         var final: [HanlinAppleSpeechTranscriptSegment] = []
         for try await item in sequence {
             try Task.checkCancellation()
             let value = transform(item)
+            try await budget?.admit(value)
             await progress?(.init(stage: "transcribing", transcript: value))
             // A volatile result revises its time range. Only native final
             // segments enter the final transcript, avoiding duplicated words.
-            if value.isFinal { final.append(value) }
+            if value.isFinal && retainFinalResults { final.append(value) }
         }
         return final
     }

@@ -112,6 +112,17 @@ public struct HanlinAppleImageEdit: Codable, Sendable {
     public init(kind: HanlinImageEditKind) { self.kind = kind }
 
     func validate(externalOverlayCount: Int) throws {
+        var admission = try HanlinAppleImageInputAdmission(budget: .standard)
+        try validate(externalOverlayCount: externalOverlayCount, inputAdmission: &admission)
+    }
+
+    func validate(externalOverlayCount: Int, inputAdmission: inout HanlinAppleImageInputAdmission) throws {
+        guard externalOverlayCount >= 0 else {
+            throw HanlinImageOperationRequest.invalid("unused_or_missing_authorized_overlay")
+        }
+        if let overlayImageBase64 {
+            try inputAdmission.validateEncodedByteCount(overlayImageBase64.utf8.count)
+        }
         try HanlinImageOperationRequest.validateObject(
             JSONSerialization.jsonObject(with: JSONEncoder().encode(self)) as? [String: Any] ?? [:], keys: kind.keys)
         try rect?.validate(); try color?.validate()
@@ -147,8 +158,8 @@ public struct HanlinAppleImageEdit: Codable, Sendable {
             guard rect != nil, (overlayImageBase64 != nil) != (overlayInputIndex != nil) else {
                 throw HanlinImageOperationRequest.invalid("exactly_one_overlay_source_and_rectangle_required")
             }
-            if let overlayImageBase64, Data(base64Encoded: overlayImageBase64)?.isEmpty != false {
-                throw HanlinImageOperationRequest.invalid("invalid_overlay_base64")
+            if let overlayImageBase64 {
+                _ = try inputAdmission.decodeInline(overlayImageBase64, invalidReason: "invalid_overlay_base64")
             }
             if let overlayInputIndex, !(0..<externalOverlayCount).contains(overlayInputIndex) {
                 throw HanlinImageOperationRequest.invalid("authorized_overlay_index_out_of_range")
@@ -212,6 +223,14 @@ public struct HanlinImageOperationRequest: Codable, Sendable {
 
     public static func decode(_ json: String, externalImageProvided: Bool = false,
                               externalOverlayCount: Int = 0) throws -> Self {
+        try decode(json, externalImageProvided: externalImageProvided,
+            externalOverlayCount: externalOverlayCount, inputBudget: .standard)
+    }
+
+    public static func decode(_ json: String, externalImageProvided: Bool = false,
+                              externalOverlayCount: Int = 0,
+                              inputBudget: HanlinAppleImageInputBudget) throws -> Self {
+        try inputBudget.validateWireByteCount(json.utf8.count)
         let data = Data(json.utf8)
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let name = object["operation"] as? String, let operation = HanlinImageOperation(rawValue: name) else {
@@ -240,24 +259,43 @@ public struct HanlinImageOperationRequest: Codable, Sendable {
         if let encoding = object["encoding"] as? [String: Any] { try nested(encoding["backgroundColor"], keys: colorKeys) }
         try nested(object["metadata"], keys: ["preserveSource", "removeLocation", "imageDescription", "artist", "copyright", "dateTimeOriginal", "userComment", "dpi"])
         let request = try JSONDecoder().decode(Self.self, from: data)
-        try request.validate(externalImageProvided: externalImageProvided, externalOverlayCount: externalOverlayCount)
+        try request.validate(externalImageProvided: externalImageProvided,
+            externalOverlayCount: externalOverlayCount, inputBudget: inputBudget)
         return request
     }
 
     public func validate(externalImageProvided: Bool = false, externalOverlayCount: Int = 0) throws {
-        try Self.validateObject(JSONSerialization.jsonObject(with: JSONEncoder().encode(self)) as? [String: Any] ?? [:], keys: operation.requestKeys)
+        try validate(externalImageProvided: externalImageProvided,
+            externalOverlayCount: externalOverlayCount, inputBudget: .standard)
+    }
+
+    public func validate(externalImageProvided: Bool = false, externalOverlayCount: Int = 0,
+                         inputBudget: HanlinAppleImageInputBudget) throws {
+        guard externalOverlayCount >= 0 else { throw Self.invalid("unused_or_missing_authorized_overlay") }
+        try inputBudget.validateSourceValues(self)
+        var admission = try HanlinAppleImageInputAdmission(budget: inputBudget)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.withoutEscapingSlashes]
+        let data = try encoder.encode(self)
+        try inputBudget.validateWireByteCount(data.count)
+        try Self.validateObject(JSONSerialization.jsonObject(with: data) as? [String: Any] ?? [:], keys: operation.requestKeys)
         if operation == .metadata || operation == .render {
             guard externalImageProvided != (imageBase64 != nil) else { throw Self.invalid("exactly_one_image_source_required") }
-            if let imageBase64, Data(base64Encoded: imageBase64)?.isEmpty != false { throw Self.invalid("invalid_image_base64") }
+            if let imageBase64 { _ = try admission.decodeInline(imageBase64, invalidReason: "invalid_image_base64") }
         } else if externalImageProvided { throw Self.invalid("unexpected_image_source") }
         if let imageIndex, imageIndex < 0 { throw Self.invalid("nonnegative_image_index_required") }
         if let orientation, !(1...8).contains(orientation) { throw Self.invalid("exif_orientation_1_to_8_required") }
         if let maximumPixelCount, maximumPixelCount <= 0 { throw Self.invalid("positive_pixel_budget_required") }
         try encoding?.validate()
         if let dpi = metadata?.dpi, !dpi.isFinite || dpi <= 0 { throw Self.invalid("positive_dpi_required") }
-        for edit in edits ?? [] { try edit.validate(externalOverlayCount: externalOverlayCount) }
+        for edit in edits ?? [] {
+            try edit.validate(externalOverlayCount: externalOverlayCount, inputAdmission: &admission)
+        }
         let used = Set((edits ?? []).compactMap(\.overlayInputIndex))
-        guard externalOverlayCount >= 0, used == Set(0..<externalOverlayCount) else { throw Self.invalid("unused_or_missing_authorized_overlay") }
+        guard used.count == externalOverlayCount,
+              used.allSatisfy({ (0..<externalOverlayCount).contains($0) }) else {
+            throw Self.invalid("unused_or_missing_authorized_overlay")
+        }
         if operation == .generateQR {
             guard let message, !message.isEmpty else { throw Self.invalid("qr_message_required") }
             if let moduleScale, moduleScale < 1 { throw Self.invalid("positive_integer_qr_scale_required") }

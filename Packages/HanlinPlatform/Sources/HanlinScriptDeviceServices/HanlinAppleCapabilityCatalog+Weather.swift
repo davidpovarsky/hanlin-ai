@@ -3,7 +3,7 @@ import Foundation
 extension HanlinAppleCapabilityCatalog {
     static var weatherOperations: [HanlinAppleCapabilityDescriptor] {
         let timestamp: [String: Any] = ["type": "string", "format": "date-time"]
-        let definitions: [String: Any] = [
+        var definitions: [String: Any] = [
             "HanlinAppleWeatherMeasurement": object(["value": number, "unit": string], required: ["value", "unit"]),
             "HanlinAppleWeatherMetadata": object(["date": timestamp, "expirationDate": timestamp, "coordinate": coordinateSchema], required: ["date", "expirationDate", "coordinate"]),
             "HanlinAppleWeatherAttribution": object(["serviceName": string, "legalPageURL": string, "squareMarkURL": string, "combinedMarkDarkURL": string, "combinedMarkLightURL": string, "legalAttributionText": string], required: ["serviceName", "legalPageURL", "squareMarkURL", "combinedMarkDarkURL", "combinedMarkLightURL", "legalAttributionText"]),
@@ -22,6 +22,47 @@ extension HanlinAppleCapabilityCatalog {
             "HanlinAppleWeatherMinute": object(["date": timestamp, "precipitation": string, "precipitationChance": number, "precipitationIntensity": ["$ref": "#/$defs/HanlinAppleWeatherMeasurement"]], required: ["date", "precipitation", "precipitationChance", "precipitationIntensity"]),
             "HanlinAppleWeatherAlert": object(["detailsURL": string, "source": string, "summary": string, "region": string, "severity": string, "metadata": ["$ref": "#/$defs/HanlinAppleWeatherMetadata"]], required: ["detailsURL", "source", "summary", "severity", "metadata"])
         ]
+        let measurement: [String: Any] = ["$ref": "#/$defs/HanlinAppleWeatherMeasurement"]
+        let dayIndex: [String: Any] = ["type": "integer", "description": "WeatherKit day-of-year index in UTC; no observation date is inferred."]
+        let hourIndex: [String: Any] = ["type": "integer", "description": "WeatherKit hour-of-year index in UTC, including leap-year hours."]
+        let monthIndex: [String: Any] = ["type": "integer", "description": "WeatherKit Gregorian calendar month index."]
+        let historyDefinitions: [String: Any] = [
+            "HanlinAppleWeatherDayTemperatureSummary": object(["date": timestamp, "lowTemperature": measurement, "highTemperature": measurement],
+                required: ["date", "lowTemperature", "highTemperature"]),
+            "HanlinAppleWeatherDayPrecipitationSummary": object(["date": timestamp, "precipitationAmount": measurement, "snowfallAmount": measurement],
+                required: ["date", "precipitationAmount", "snowfallAmount"]),
+            "HanlinAppleWeatherDayTemperatureStatistics": object(["day": dayIndex, "averageLowTemperature": measurement, "averageHighTemperature": measurement],
+                required: ["day", "averageLowTemperature", "averageHighTemperature"]),
+            "HanlinAppleWeatherDayPrecipitationStatistics": object(["day": dayIndex, "averagePrecipitationProbability": number, "averagePrecipitationAmount": measurement, "averageSnowfallAmount": measurement],
+                required: ["day", "averagePrecipitationProbability", "averagePrecipitationAmount", "averageSnowfallAmount"]),
+            "HanlinAppleWeatherTemperaturePercentiles": object(["p10": measurement, "p50": measurement, "p90": measurement],
+                required: ["p10", "p50", "p90"]),
+            "HanlinAppleWeatherHourTemperatureStatistics": object(["hour": hourIndex, "percentiles": ["$ref": "#/$defs/HanlinAppleWeatherTemperaturePercentiles"]],
+                required: ["hour", "percentiles"]),
+            "HanlinAppleWeatherMonthTemperatureStatistics": object(["month": monthIndex, "averageLowTemperature": measurement, "averageHighTemperature": measurement],
+                required: ["month", "averageLowTemperature", "averageHighTemperature"]),
+            "HanlinAppleWeatherMonthPrecipitationStatistics": object(["month": monthIndex, "averagePrecipitationProbability": number, "averagePrecipitationAmount": measurement, "averageSnowfallAmount": measurement],
+                required: ["month", "averagePrecipitationProbability", "averagePrecipitationAmount", "averageSnowfallAmount"]),
+            "HanlinAppleWeatherDailySummary": object([
+                "temperature": ["type": "array", "items": ["$ref": "#/$defs/HanlinAppleWeatherDayTemperatureSummary"]],
+                "precipitation": ["type": "array", "items": ["$ref": "#/$defs/HanlinAppleWeatherDayPrecipitationSummary"]]
+            ], required: ["temperature", "precipitation"]),
+            "HanlinAppleWeatherDailyStatistics": object([
+                "temperature": ["type": "array", "items": ["$ref": "#/$defs/HanlinAppleWeatherDayTemperatureStatistics"]],
+                "precipitation": ["type": "array", "items": ["$ref": "#/$defs/HanlinAppleWeatherDayPrecipitationStatistics"]],
+                "temperatureBaselineStartDate": timestamp, "precipitationBaselineStartDate": timestamp
+            ], required: ["temperature", "precipitation", "temperatureBaselineStartDate", "precipitationBaselineStartDate"]),
+            "HanlinAppleWeatherHourlyStatistics": object([
+                "temperature": ["type": "array", "items": ["$ref": "#/$defs/HanlinAppleWeatherHourTemperatureStatistics"]],
+                "baselineStartDate": timestamp
+            ], required: ["temperature", "baselineStartDate"]),
+            "HanlinAppleWeatherMonthlyStatistics": object([
+                "temperature": ["type": "array", "items": ["$ref": "#/$defs/HanlinAppleWeatherMonthTemperatureStatistics"]],
+                "precipitation": ["type": "array", "items": ["$ref": "#/$defs/HanlinAppleWeatherMonthPrecipitationStatistics"]],
+                "temperatureBaselineStartDate": timestamp, "precipitationBaselineStartDate": timestamp
+            ], required: ["temperature", "precipitation", "temperatureBaselineStartDate", "precipitationBaselineStartDate"])
+        ]
+        definitions.merge(historyDefinitions) { original, _ in original }
         let response = object([
             "operation": string, "coordinate": coordinateSchema,
             "units": ["type": "string", "enum": HanlinAppleWeatherUnitSystem.allCases.map(\.rawValue)],
@@ -29,6 +70,10 @@ extension HanlinAppleCapabilityCatalog {
             "hourly": ["type": "array", "items": ["$ref": "#/$defs/HanlinAppleWeatherHour"]], "daily": ["type": "array", "items": ["$ref": "#/$defs/HanlinAppleWeatherDay"]],
             "minute": ["type": "array", "items": ["$ref": "#/$defs/HanlinAppleWeatherMinute"]], "alerts": ["type": "array", "items": ["$ref": "#/$defs/HanlinAppleWeatherAlert"]],
             "availability": ["$ref": "#/$defs/HanlinAppleWeatherAvailability"],
+            "dailySummary": ["$ref": "#/$defs/HanlinAppleWeatherDailySummary"],
+            "hourlyStatistics": ["$ref": "#/$defs/HanlinAppleWeatherHourlyStatistics"],
+            "dailyStatistics": ["$ref": "#/$defs/HanlinAppleWeatherDailyStatistics"],
+            "monthlyStatistics": ["$ref": "#/$defs/HanlinAppleWeatherMonthlyStatistics"],
             "metadata": ["type": "object", "additionalProperties": ["$ref": "#/$defs/HanlinAppleWeatherMetadata"]],
             "totalCounts": ["type": "object", "additionalProperties": integer],
             "truncated": ["type": "object", "additionalProperties": boolean]
@@ -49,7 +94,11 @@ extension HanlinAppleCapabilityCatalog {
             (.alerts, "Read unchanged official weather alerts and their sources", "התראות מזג אוויר רשמיות עם המקור והנוסח המקורי"),
             (.availability, "Read WeatherKit dataset availability", "בדיקת זמינות נתוני WeatherKit"),
             (.attribution, "Read Apple Weather attribution and legal links", "ייחוס Apple Weather וקישורי המקור"),
-            (.forecast, "Read the full current, hourly, daily and minute forecast", "תחזית מלאה: מצב נוכחי, שעות, ימים ודקות")
+            (.forecast, "Read the full current, hourly, daily and minute forecast", "תחזית מלאה: מצב נוכחי, שעות, ימים ודקות"),
+            (.dailySummary, "Read observed daily temperature and precipitation summaries", "סיכומים יומיים של טמפרטורה ומשקעים שנמדדו"),
+            (.hourlyStatistics, "Read historical hourly temperature percentiles", "אחוזוני טמפרטורה היסטוריים לפי שעה"),
+            (.dailyStatistics, "Read historical daily temperature and precipitation statistics", "סטטיסטיקה היסטורית יומית של טמפרטורה ומשקעים"),
+            (.monthlyStatistics, "Read historical monthly temperature and precipitation statistics", "סטטיסטיקה היסטורית חודשית של טמפרטורה ומשקעים")
         ]
         return specs.map { operation, english, hebrew in
             var request = properties.filter { operation.requestKeys.contains($0.key) }
@@ -66,14 +115,31 @@ extension HanlinAppleCapabilityCatalog {
             case .availability: responseFields.insert("availability")
             case .attribution: responseFields.remove("coordinate")
             case .forecast: responseFields.formUnion(["current", "hourly", "daily", "minute", "alerts", "availability"])
+            case .dailySummary: responseFields.insert("dailySummary")
+            case .hourlyStatistics: responseFields.insert("hourlyStatistics")
+            case .dailyStatistics: responseFields.insert("dailyStatistics")
+            case .monthlyStatistics: responseFields.insert("monthlyStatistics")
             }
             var responseProperties = (response["properties"] as? [String: Any] ?? [:]).filter { responseFields.contains($0.key) }
             responseProperties["operation"] = ["type": "string", "const": operation.rawValue]
             operationResponse["properties"] = responseProperties
+            switch operation {
+            case .dailySummary, .hourlyStatistics, .dailyStatistics, .monthlyStatistics:
+                var fields = operationResponse["required"] as? [String] ?? []
+                fields.append(operation.rawValue)
+                operationResponse["required"] = fields
+            default: break
+            }
             operationResponse["$defs"] = reachableDefinitions(in: operationResponse, definitions: definitions)
+            var requestSchema = object(request, required: required)
+            switch operation {
+            case .dailySummary, .hourlyStatistics, .dailyStatistics, .monthlyStatistics:
+                requestSchema["dependentRequired"] = ["startDate": ["endDate"], "endDate": ["startDate"]]
+            default: break
+            }
             var record = descriptor(
                 operationID: "weather." + operation.rawValue, family: "weather", framework: "WeatherKit",
-                english: english, hebrew: hebrew, request: object(request, required: required), response: operationResponse,
+                english: english, hebrew: hebrew, request: requestSchema, response: operationResponse,
                 swiftSymbol: "HanlinAppleWeatherService.execute(_: HanlinWeatherOperationRequest) async throws -> HanlinWeatherOperationResult",
                 sourceFile: "HanlinAppleWeatherService.swift",
                 limitations: [
@@ -84,7 +150,11 @@ extension HanlinAppleCapabilityCatalog {
                     "Hourly/daily interval parameters must be supplied as an ordered pair with explicit time zones.",
                     "An optional caller limit/offset applies independently to each forecast array; omitted returns all native data.",
                     "Present Apple Weather marks and legal attribution, and preserve complete alert text, source and detailsURL.",
-                    "Historical statistics, summaries, changes and trends are separate operations still to be implemented."
+                    "History operations use native WeatherKit summaries/statistics, not reconstructed forecasts. Daily/hourly statistics retain native UTC period indices; monthly statistics retain Gregorian month indices.",
+                    "Statistical baselines are retained independently for temperature and precipitation; arrays are not joined or filled. Metadata, totalCounts and truncated use operation.dataset keys.",
+                    "Optional history dates are passed unchanged to Apple's interval API. Without dates, Apple's native default query is used; provider horizons and regional/account limitations remain authoritative.",
+                    "Apple caps explicit daily summaries, daily statistics and monthly statistics intervals at one year after the start. Pagination truncation describes the returned native records, not coverage outside the provider's range.",
+                    "Weather changes and historical comparisons remain separate, unimplemented operations."
                 ]
             )
             record.requiredEntitlements = ["com.apple.developer.weatherkit"]

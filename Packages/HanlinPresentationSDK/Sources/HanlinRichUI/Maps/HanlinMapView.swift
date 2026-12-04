@@ -25,8 +25,10 @@ public struct HanlinMapView: View {
     private let markerTint: Color
     private let routeTint: Color
     private let externalSelection: Binding<MapSelection<MKMapItem>?>?
+    private var pointIDSelection: Binding<String?>? = nil
     @State private var localSelection: MapSelection<MKMapItem>?
     @State private var snapshot: Snapshot
+    @State private var selectionMountID: UUID?
 
     public init(content: HanlinMapContent,
                 selection: Binding<MapSelection<MKMapItem>?>? = nil,
@@ -42,6 +44,24 @@ public struct HanlinMapView: View {
         externalSelection = selection
         _snapshot = State(initialValue: Snapshot(content: content,
             resolvedMapItems: resolvedMapItems, previous: nil))
+    }
+
+    /// Local source-point selection for data-bound hosts. The original native
+    /// item initializer remains unchanged. Neither this binding nor source
+    /// reconciliation invokes an action; hosts use explicit, approved controls.
+    ///
+    /// A native item can select a source ID only when exactly one current
+    /// occurrence owns it. Shared item identity never guesses an occurrence.
+    public init(content: HanlinMapContent,
+                selectedPointID: Binding<String?>,
+                resolvedMapItems: [String: MKMapItem] = [:],
+                imageStyle: Bool = false, showsUserLocation: Bool = false,
+                markerTint: Color = .accentColor, routeTint: Color = .accentColor) {
+        self.init(content: content, selection: nil,
+                  resolvedMapItems: resolvedMapItems, imageStyle: imageStyle,
+                  showsUserLocation: showsUserLocation,
+                  markerTint: markerTint, routeTint: routeTint)
+        pointIDSelection = selectedPointID
     }
 
     public var body: some View {
@@ -60,7 +80,21 @@ public struct HanlinMapView: View {
                     resolvedMapItems: resolvedMapItems, previous: snapshot)
                 // Reconcile only a selection of our own old marker. A native map
                 // feature remains MapKit's selection. No action is dispatched.
-                if let selected = selection.wrappedValue?.value,
+                if let pointIDSelection {
+                    if let id = pointIDSelection.wrappedValue {
+                        let old = snapshot.markers.first { $0.point.id == id }
+                        let next = replacement.markers.first { $0.point.id == id }
+                        if next == nil
+                            || (old != nil && old?.point != next?.point)
+                            || replacement.item(forPointID: id) == nil {
+                            pointIDSelection.wrappedValue = nil
+                        }
+                    }
+                    if let selected = localSelection?.value,
+                       !replacement.markers.contains(where: { $0.item === selected }) {
+                        localSelection = nil
+                    }
+                } else if let selected = selection.wrappedValue?.value,
                    !replacement.markers.contains(where: { $0.item === selected }) {
                     let previousOwners = snapshot.markers.filter { $0.item === selected }
                     if previousOwners.count == 1, let old = previousOwners.first {
@@ -73,6 +107,13 @@ public struct HanlinMapView: View {
                     }
                 }
                 snapshot = replacement
+            }
+            .onAppear { selectionMountID = UUID() }
+            .onDisappear { selectionMountID = nil }
+            .onChange(of: pointIDSelection != nil) {
+                // A binding-mode change retires the old point-ID callbacks even
+                // when the same native Map and source remain mounted.
+                if selectionMountID != nil { selectionMountID = UUID() }
             }
     }
 
@@ -88,7 +129,35 @@ public struct HanlinMapView: View {
     }
 
     private var selection: Binding<MapSelection<MKMapItem>?> {
-        externalSelection ?? $localSelection
+        if let externalSelection { return externalSelection }
+        guard let pointIDSelection else { return $localSelection }
+        let capturedMountID = selectionMountID
+        return Binding(
+            get: {
+                if let id = pointIDSelection.wrappedValue {
+                    return snapshot.item(forPointID: id).map { MapSelection($0) }
+                }
+                // Keep a native feature's local callout without manufacturing a
+                // source-point identity. Retired/ambiguous source items stay nil.
+                return localSelection?.value == nil ? localSelection : nil
+            },
+            set: { value in
+                // A retained binding cannot reinterpret an old source after the
+                // original component has installed a different native snapshot.
+                guard let capturedMountID, selectionMountID == capturedMountID,
+                      snapshot.matches(content: content, resolvedMapItems: resolvedMapItems) else { return }
+                // A current binding can still receive a delayed value for an old
+                // native item. Reject it before changing either local or caller
+                // state. Current shared items remain unrepresentable; genuine nil
+                // and native features retain their normal local-selection path.
+                if let item = value?.value,
+                   !snapshot.markers.contains(where: { $0.item === item }) { return }
+                localSelection = value
+                let id = value?.value.flatMap { snapshot.uniquePointID(for: $0) }
+                if pointIDSelection.wrappedValue != id {
+                    pointIDSelection.wrappedValue = id
+                }
+            })
     }
 
     private var map: some View {
@@ -137,6 +206,23 @@ public struct HanlinMapView: View {
     private struct Snapshot {
         let content: HanlinMapContent
         let markers: [MarkerValue]
+
+        func uniquePointID(for item: MKMapItem) -> String? {
+            let owners = markers.filter { $0.item === item }
+            return owners.count == 1 ? owners.first?.point.id : nil
+        }
+
+        func item(forPointID id: String) -> MKMapItem? {
+            guard let marker = markers.first(where: { $0.point.id == id }),
+                  uniquePointID(for: marker.item) == id else { return nil }
+            return marker.item
+        }
+
+        func matches(content: HanlinMapContent, resolvedMapItems: [String: MKMapItem]) -> Bool {
+            self.content == content && markers.allSatisfy {
+                $0.suppliedItem === resolvedMapItems[$0.point.id]
+            }
+        }
 
         init(content: HanlinMapContent, resolvedMapItems: [String: MKMapItem],
              previous: Snapshot?) {

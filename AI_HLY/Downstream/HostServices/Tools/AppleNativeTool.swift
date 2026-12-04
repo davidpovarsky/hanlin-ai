@@ -185,13 +185,13 @@ struct AppleNativeTool: NativeTool {
         case .location:
             "Inspect/request system location authorization, current location with caller-defined freshness and accuracy, forward/reverse geocoding and distance. An authorization request returns its actual outcome. Geocoding and location requests support cancellation."
         case .weather:
-            "Read native WeatherKit current, hourly, daily and minute forecasts, alerts, availability, units, attribution and source metadata. Unavailable regional data remains absent with availability status. Retain the returned Apple Weather attribution and legal links."
+            "Read native WeatherKit current, hourly, daily and minute forecasts, alerts, availability, historical daily summaries and hourly/daily/monthly statistics. Historical temperature and precipitation datasets retain independent order, baseline dates, metadata and paging. Hour/day statistics use native UTC year indices; month statistics use Gregorian month indices, not invented observation dates. Preserve actual measurement units, unavailable regional data, Apple Weather attribution and legal links. Entitled native service availability is required; no synthetic weather or unverified Weather-app destination is supplied."
         case .alarms:
             "Schedule native AlarmKit alarms and countdown timers; inspect authorization and actual saved IDs/states; pause, resume, snooze, stop or cancel. Fixed dates preserve their instant; relative clock schedules use the device time zone. Provide a stable UUID for each new alarm. An OS acknowledgment means acceptance, not proof of delivery. Only this application’s alarms are accessible; never replace an existing UUID implicitly."
         case .naturalLanguage:
             "Analyze actual text locally with Apple NaturalLanguage: identify languages and hypotheses, tokenize and locate units, label syntax/names/lemmas/sentiment, compile/query gazetteers, inspect native embeddings, calculate vectors/distances/neighbors, discover contextual models, explicitly request system model assets, and return contextual token vectors. Text offsets are UTF-16 and validated against the original string. Models and assets report actual availability; no automatic downloads or invented vectors. Native contextual sequence limits are reported. Counts are caller-controlled."
         case .speech:
-            "Use Apple's shared native Speech service to inspect authorization, supported and installed locales, recognition availability and asset status; explicitly reserve, release, install or end model retention; transcribe actual audio or detect speech activity. Choose the real legacy, transcriber or dictation engine and locale. Use parameters.audioBase64 or a scoped audioAttachment supplied by this caller. No arbitrary path or URL is accepted. Partial transcripts and asset progress are actual native events. No model download, microphone capture or cloud fallback occurs implicitly. Native asset/permission acknowledgments survive late cancellation; do not automatically repeat them."
+            "Use Apple's shared native Speech service to inspect authorization, supported and installed locales, actual engine availability, native PCM format and streaming limits; explicitly reserve, release, install or end model retention; transcribe authorized files or finite caller-owned PCM chunks. Speech activity detection requires an explicit companionEngine (transcriber or dictation) and locale. Preserve detector identity and require installed combined assets in the actual consumer. Files use parameters.audioBase64 or a scoped audioAttachment; PCM operations reject file attachments and use exact native-format contiguous chunks with the original documented bounds. No arbitrary path or URL is accepted. Partial transcripts, empty detector event lists and asset progress retain actual native meaning. No microphone, resampling, model installation or cloud fallback occurs implicitly. Native asset/permission acknowledgments survive late cancellation; never automatically repeat them."
         case .translation:
             "Discover actual Apple Translation languages, pair availability and installed-session readiness; translate one text or an ordered streaming batch, with caller identifiers and UTF-16 formatting spans. Installed mode requires sourceLanguage and uses installed native models without a download prompt. Interactive operations, including explicit prepare_languages, require an active system-supplied TranslationSession in the original native translation screen. A returned open-screen action is not an executed translation or model download. Partial batches contain only actual completed native responses and must not be described as fully completed."
         case .soundAnalysis:
@@ -343,6 +343,11 @@ struct AppleNativeTool: NativeTool {
             if kind == .visionKit, argumentsJSON.utf8.count > HanlinAppleVisionKitBudget.standard.maximumRequestBytes + 4_096 {
                 throw HanlinHostServiceError.invalidRequest("The scanner request exceeds its original Host wire limit.")
             }
+            if kind == .imageEditing {
+                // The fixed tool family is known before its envelope is parsed.
+                // Reuse the original trusted input policy for the whole envelope.
+                try HanlinAppleImageInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
+            }
             let response: String
             if kind == .catalog {
                 response = try await AgentHostServicesAdapter.appleCapabilities(queryJSON: argumentsJSON)
@@ -421,15 +426,13 @@ struct AppleNativeTool: NativeTool {
                         parameters: parameters, primary: arguments["imageAttachment"], overlays: arguments["overlayImageAttachments"])
                 }
                 if kind == .speech {
-                    var validation = parameters
-                    let operation = String(operationID.dropFirst("speech.".count))
-                    if let supplied = validation["operation"], supplied != .string(operation) {
-                        throw HanlinHostServiceError.invalidRequest("Speech operationID and operation parameter disagree.")
-                    }
-                    validation["operation"] = .string(operation)
-                    _ = try HanlinSpeechOperationRequest.decode(
-                        String(decoding: try HanlinJSONValue.object(validation).canonicalJSONData(limits: .unbounded), as: UTF8.self),
-                        externalAudioProvided: arguments["audioAttachment"] != nil)
+                    // The original outer Tool envelope has already selected an
+                    // admitted method. Reject PCM file inputs before resolving
+                    // any attachment and reuse the bounded native Host decoder.
+                    _ = try HanlinAppleSpeechHostRequest.decode(operationID: operationID,
+                        parametersJSON: String(decoding: try HanlinJSONValue.object(parameters)
+                            .canonicalJSONData(limits: .unbounded), as: UTF8.self),
+                        inputCount: arguments["audioAttachment"] == nil ? 0 : 1)
                     if let value = arguments["audioAttachment"] {
                         guard case let .string(handle) = value, !handle.isEmpty, parameters["audioBase64"] == nil else {
                             throw HanlinHostServiceError.invalidRequest("Use exactly one authorized audio attachment or base64 audio.")
@@ -788,33 +791,7 @@ struct AppleNativeTool: NativeTool {
                 .init(key: "maximumClassificationsPerWindow", title: RuntimeL10n.string("Classifications per window"), kind: .number, minimum: 0),
                 .init(key: "includeWindows", title: RuntimeL10n.string("Keep analyzed windows in the result"), kind: .toggle)
             ])])
-        case .speech:
-            .init(panels: [.init(id: "speech-options", title: RuntimeL10n.string("Speech settings"), fields: [
-                .init(key: "locale", title: RuntimeL10n.string("Recognition locale"), kind: .text),
-                .init(key: "engine", title: RuntimeL10n.string("Speech engine"), kind: .choice,
-                    defaultValue: .string("model"), options: [
-                        .init(id: "model", title: RuntimeL10n.string("From your message")),
-                        .init(id: "transcriber", title: RuntimeL10n.string("Speech transcriber")),
-                        .init(id: "dictation", title: RuntimeL10n.string("Speech dictation")),
-                        .init(id: "legacy", title: RuntimeL10n.string("Legacy speech recognition"))
-                    ]),
-                .init(key: "requiresOnDeviceRecognition", title: RuntimeL10n.string("Keep legacy recognition on device"), kind: .toggle),
-                .init(key: "reportPartialResults", title: RuntimeL10n.string("Show partial transcripts"), kind: .toggle),
-                .init(key: "modelRetention", title: RuntimeL10n.string("Speech model retention"), kind: .choice,
-                    defaultValue: .string("model"), options: [
-                        .init(id: "model", title: RuntimeL10n.string("From your message")),
-                        .init(id: "whileInUse", title: RuntimeL10n.string("While analyzing")),
-                        .init(id: "lingering", title: RuntimeL10n.string("Keep briefly after analysis")),
-                        .init(id: "processLifetime", title: RuntimeL10n.string("Until this app process ends"))
-                    ]),
-                .init(key: "sensitivity", title: RuntimeL10n.string("Speech detection sensitivity"), kind: .choice,
-                    defaultValue: .string("model"), options: [
-                        .init(id: "model", title: RuntimeL10n.string("From your message")),
-                        .init(id: "low", title: RuntimeL10n.string("Low")),
-                        .init(id: "medium", title: RuntimeL10n.string("Medium")),
-                        .init(id: "high", title: RuntimeL10n.string("High"))
-                    ])
-            ])])
+        case .speech: Self.speechComposer
         case .translation:
             .init(panels: [.init(id: "translation-options", title: RuntimeL10n.string("Translation settings"), fields: [
                 .init(key: "sourceLanguage", title: RuntimeL10n.string("Source language code"), kind: .text),
@@ -1007,28 +984,8 @@ struct AppleNativeTool: NativeTool {
                 if let value = configuration[key] { parameters[key] = value }
             }
         }
-        if kind == .speech,
-           let operation = HanlinSpeechOperation(rawValue: String(operationID.dropFirst("speech.".count))) {
-            for key in ["engine", "locale", "modelRetention", "sensitivity"] where operation.requestKeys.contains(key) {
-                if let value = configuration[key] {
-                    if case let .string(text) = value, text.isEmpty || text == "model" { continue }
-                    parameters[key] = value
-                }
-            }
-            if operation == .transcribeFile, parameters["engine"] == .string("legacy"),
-               let value = configuration["requiresOnDeviceRecognition"] { parameters["requiresOnDeviceRecognition"] = value }
-            if operation == .transcribeFile, case let .bool(partial)? = configuration["reportPartialResults"] {
-                if parameters["engine"] == .string("legacy") {
-                    parameters["reportPartialResults"] = .bool(partial)
-                } else {
-                    guard case var .array(options) = parameters["reportingOptions"] ?? .array([]) else {
-                        throw HanlinHostServiceError.invalidRequest("Speech reportingOptions must be an array.")
-                    }
-                    options.removeAll { $0 == .string("volatileResults") }
-                    if partial { options.append(.string("volatileResults")) }
-                    parameters["reportingOptions"] = .array(options)
-                }
-            }
+        if kind == .speech {
+            try Self.applySpeechComposer(configuration: configuration, operationID: operationID, parameters: &parameters)
         }
         if kind == .translation,
            let operation = HanlinTranslationOperation(rawValue: String(operationID.dropFirst("translation.".count))) {
@@ -1355,7 +1312,7 @@ struct AppleNativeTool: NativeTool {
                     values.append(.init(key: fieldTitle(key), value: locales.joined(separator: ", ")))
                 }
             }
-            var children: [NativeUIBlock] = []
+            var children = Self.speechStreamingDetailBlocks(result)
             if let metadata = object["metadata"] as? [String: Any] {
                 children.append(.init(type: .keyValueList, title: RuntimeL10n.string("Speech metadata"),
                     keyValues: scalarValues(metadata), allowsExpansion: true))
@@ -1478,6 +1435,12 @@ struct AppleNativeTool: NativeTool {
                 actions.insert(.init(type: .openURL, title: RuntimeL10n.string("Weather data attribution"), systemImage: "info.circle", url: url), at: 0)
             }
             var children: [NativeUIBlock] = []
+            if ["dailySummary", "hourlyStatistics", "dailyStatistics", "monthlyStatistics"]
+                .contains(object["operation"] as? String ?? "") {
+                let result = try HanlinAppleJSONValueTransport.decodedDTOData(
+                    HanlinWeatherOperationResult.self, from: Data(json.utf8))
+                children = try Self.weatherHistoryDetailBlocks(result)
+            }
             if let current = object["current"] as? [String: Any] {
                 children.append(.init(type: .keyValueList, title: current["condition"] as? String,
                                       systemImage: current["symbolName"] as? String, keyValues: scalarValues(current), allowsExpansion: true))

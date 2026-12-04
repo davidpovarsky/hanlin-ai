@@ -8437,6 +8437,210 @@
         }
       }
     },
+    "speechTool.companionEngine": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech detection companion"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מנוע מסייע לזיהוי פעילות דיבור"
+          }
+        }
+      }
+    },
+    "speechTool.detector": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech activity detector"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מזהה פעילות דיבור"
+          }
+        }
+      }
+    },
+    "speechTool.interleaved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interleaved audio"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערוצי שמע משולבים"
+          }
+        }
+      }
+    },
+    "speechTool.maximumChunkBytes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum chunk size"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גודל מקטע מרבי"
+          }
+        }
+      }
+    },
+    "speechTool.maximumChunks": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum chunks"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר מקטעים מרבי"
+          }
+        }
+      }
+    },
+    "speechTool.maximumContextBytes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum recognition context"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גודל הקשר זיהוי מרבי"
+          }
+        }
+      }
+    },
+    "speechTool.maximumInputBytes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum PCM input"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קלט PCM מרבי"
+          }
+        }
+      }
+    },
+    "speechTool.maximumResultBytes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum result data"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גודל נתוני תוצאה מרבי"
+          }
+        }
+      }
+    },
+    "speechTool.maximumResultEvents": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum result events"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר אירועי תוצאה מרבי"
+          }
+        }
+      }
+    },
+    "speechTool.maximumWireBytes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum request size"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גודל בקשה מרבי"
+          }
+        }
+      }
+    },
+    "speechTool.pcmFormat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PCM audio format"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פורמט שמע PCM"
+          }
+        }
+      }
+    },
+    "speechTool.streamingLimits": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streaming limits"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מגבלות הזרמה"
+          }
+        }
+      }
+    },
     "tabular.operation.capabilities": {
       "localizations": {
         "en": {
@@ -8865,57 +9069,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "טקסט"
-          }
-        }
-      }
-    },
-    "visionTracking.status.lost": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lost"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "המעקב אבד"
-          }
-        }
-      }
-    },
-    "visionTracking.status.missing": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No observation"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "לא התקבלה תצפית"
-          }
-        }
-      }
-    },
-    "visionTracking.status.tracked": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tracked"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "נמצא במעקב"
           }
         }
       }
@@ -10025,53 +10178,19 @@
         }
       }
     },
-    "visionKitTool.jpegQuality": {
+    "visionKitTool.barcodeSymbologies": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "JPEG quality (0–1)"
+            "value": "Supported barcode types"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "איכות JPEG ‏(0–1)"
-          }
-        }
-      }
-    },
-    "visionKitTool.textAndBarcodes": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Text and barcodes"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "טקסט וברקודים"
-          }
-        }
-      }
-    },
-    "visionKitTool.languagesCommaSeparated": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recognition languages, separated by commas"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "שפות לזיהוי, מופרדות בפסיקים"
+            "value": "סוגי ברקודים נתמכים"
           }
         }
       }
@@ -10093,6 +10212,261 @@
         }
       }
     },
+    "visionKitTool.chooseList": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a list"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת רשימה"
+          }
+        }
+      }
+    },
+    "visionKitTool.continuation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the scan options in the native scanner screen, then open the camera. Live recognition starts only when you tap Start."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבדוק את אפשרויות הסריקה במסך הסורק המקורי, ואז לפתוח את המצלמה. הזיהוי בזמן אמת מתחיל רק לאחר לחיצה על התחלה."
+          }
+        }
+      }
+    },
+    "visionKitTool.disabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבוי"
+          }
+        }
+      }
+    },
+    "visionKitTool.enabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מופעל"
+          }
+        }
+      }
+    },
+    "visionKitTool.guidance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanning guidance"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכוונה בסריקה"
+          }
+        }
+      }
+    },
+    "visionKitTool.highFrameRate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High frame rate tracking"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מעקב בקצב פריימים גבוה"
+          }
+        }
+      }
+    },
+    "visionKitTool.highlighting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highlight recognized items"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הדגשת פריטים שזוהו"
+          }
+        }
+      }
+    },
+    "visionKitTool.jpegQuality": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG quality (0–1)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "איכות JPEG ‏(0–1)"
+          }
+        }
+      }
+    },
+    "visionKitTool.languagesCommaSeparated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognition languages, separated by commas"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שפות לזיהוי, מופרדות בפסיקים"
+          }
+        }
+      }
+    },
+    "visionKitTool.liveSupported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live scanner support"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמיכה בסריקה בזמן אמת"
+          }
+        }
+      }
+    },
+    "visionKitTool.multipleItems": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognize multiple items"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זיהוי כמה פריטים"
+          }
+        }
+      }
+    },
+    "visionKitTool.nativeDefaults": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use native defaults"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ברירות המחדל של הסורק"
+          }
+        }
+      }
+    },
+    "visionKitTool.openScreen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review scan options"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדיקת אפשרויות הסריקה"
+          }
+        }
+      }
+    },
+    "visionKitTool.pinchToZoom": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinch to zoom"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שינוי גודל בצביטה"
+          }
+        }
+      }
+    },
+    "visionKitTool.textAndBarcodes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text and barcodes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טקסט וברקודים"
+          }
+        }
+      }
+    },
     "visionKitTool.textContentType": {
       "extractionState": "manual",
       "localizations": {
@@ -10106,6 +10480,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "סינון טקסט"
+          }
+        }
+      }
+    },
+    "visionKitTool.textContentType.currency": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Currency amounts"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכומים כספיים"
           }
         }
       }
@@ -10229,240 +10620,563 @@
         }
       }
     },
-    "visionKitTool.textContentType.currency": {
+    "visionTracking.status.lost": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Currency amounts"
+            "value": "Lost"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "סכומים כספיים"
+            "value": "המעקב אבד"
           }
         }
       }
     },
-    "visionKitTool.multipleItems": {
+    "visionTracking.status.missing": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recognize multiple items"
+            "value": "No observation"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "זיהוי כמה פריטים"
+            "value": "לא התקבלה תצפית"
           }
         }
       }
     },
-    "visionKitTool.highFrameRate": {
+    "visionTracking.status.tracked": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "High frame rate tracking"
+            "value": "Tracked"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מעקב בקצב פריימים גבוה"
+            "value": "נמצא במעקב"
           }
         }
       }
     },
-    "visionKitTool.pinchToZoom": {
+    "weatherHistory.averageHighTemperature": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pinch to zoom"
+            "value": "Average high temperature"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שינוי גודל בצביטה"
+            "value": "ממוצע הטמפרטורה הגבוהה"
           }
         }
       }
     },
-    "visionKitTool.guidance": {
+    "weatherHistory.averageLowTemperature": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scanning guidance"
+            "value": "Average low temperature"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הכוונה בסריקה"
+            "value": "ממוצע הטמפרטורה הנמוכה"
           }
         }
       }
     },
-    "visionKitTool.highlighting": {
+    "weatherHistory.averagePrecipitation": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Highlight recognized items"
+            "value": "Average precipitation amount"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הדגשת פריטים שזוהו"
+            "value": "כמות משקעים ממוצעת"
           }
         }
       }
     },
-    "visionKitTool.enabled": {
+    "weatherHistory.averageSnowfall": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On"
+            "value": "Average snowfall amount"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מופעל"
+            "value": "כמות שלג ממוצעת"
           }
         }
       }
     },
-    "visionKitTool.disabled": {
+    "weatherHistory.baselineStart": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Off"
+            "value": "Baseline starts"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "כבוי"
+            "value": "תחילת תקופת הבסיס"
           }
         }
       }
     },
-    "visionKitTool.continuation": {
+    "weatherHistory.dailyPrecipitationStatistics": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review the scan options in the native scanner screen, then open the camera. Live recognition starts only when you tap Start."
+            "value": "Daily precipitation statistics"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "יש לבדוק את אפשרויות הסריקה במסך הסורק המקורי, ואז לפתוח את המצלמה. הזיהוי בזמן אמת מתחיל רק לאחר לחיצה על התחלה."
+            "value": "סטטיסטיקת משקעים לפי יום"
           }
         }
       }
     },
-    "visionKitTool.openScreen": {
+    "weatherHistory.dailyPrecipitationSummary": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review scan options"
+            "value": "Daily precipitation history"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בדיקת אפשרויות הסריקה"
+            "value": "היסטוריית משקעים יומית"
           }
         }
       }
     },
-    "visionKitTool.liveSupported": {
+    "weatherHistory.dailyTemperatureStatistics": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Live scanner support"
+            "value": "Daily temperature statistics"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "תמיכה בסריקה בזמן אמת"
+            "value": "סטטיסטיקת טמפרטורה לפי יום"
           }
         }
       }
     },
-    "visionKitTool.barcodeSymbologies": {
+    "weatherHistory.dailyTemperatureSummary": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supported barcode types"
+            "value": "Daily temperature history"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "סוגי ברקודים נתמכים"
+            "value": "היסטוריית טמפרטורה יומית"
           }
         }
       }
     },
-    "visionKitTool.nativeDefaults": {
+    "weatherHistory.dataDate": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use native defaults"
+            "value": "Data date"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "ברירות המחדל של הסורק"
+            "value": "תאריך הנתונים"
           }
         }
       }
     },
-    "visionKitTool.chooseList": {
+    "weatherHistory.dayOfYear": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose a list"
+            "value": "Day of year (UTC)"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בחירת רשימה"
+            "value": "יום בשנה (UTC)"
+          }
+        }
+      }
+    },
+    "weatherHistory.expires": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expires"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בתוקף עד"
+          }
+        }
+      }
+    },
+    "weatherHistory.gregorianMonth": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gregorian month"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חודש בלוח הגרגוריאני"
+          }
+        }
+      }
+    },
+    "weatherHistory.highTemperature": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High temperature"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טמפרטורה גבוהה"
+          }
+        }
+      }
+    },
+    "weatherHistory.hourOfYear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hour of year (UTC)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שעה בשנה (UTC)"
+          }
+        }
+      }
+    },
+    "weatherHistory.hourlyTemperatureStatistics": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hourly temperature statistics"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סטטיסטיקת טמפרטורה לפי שעה"
+          }
+        }
+      }
+    },
+    "weatherHistory.latitude": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latitude"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קו רוחב"
+          }
+        }
+      }
+    },
+    "weatherHistory.longitude": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longitude"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קו אורך"
+          }
+        }
+      }
+    },
+    "weatherHistory.lowTemperature": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low temperature"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טמפרטורה נמוכה"
+          }
+        }
+      }
+    },
+    "weatherHistory.monthlyPrecipitationStatistics": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly precipitation statistics"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סטטיסטיקת משקעים לפי חודש"
+          }
+        }
+      }
+    },
+    "weatherHistory.monthlyTemperatureStatistics": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly temperature statistics"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סטטיסטיקת טמפרטורה לפי חודש"
+          }
+        }
+      }
+    },
+    "weatherHistory.percentile10": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10th percentile"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אחוזון 10"
+          }
+        }
+      }
+    },
+    "weatherHistory.percentile50": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50th percentile"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אחוזון 50"
+          }
+        }
+      }
+    },
+    "weatherHistory.percentile90": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90th percentile"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אחוזון 90"
+          }
+        }
+      }
+    },
+    "weatherHistory.precipitationAmount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precipitation amount"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כמות משקעים"
+          }
+        }
+      }
+    },
+    "weatherHistory.precipitationProbability": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average precipitation probability (0–1)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתברות ממוצעת למשקעים (0–1)"
+          }
+        }
+      }
+    },
+    "weatherHistory.returnedRecords": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Returned records"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רשומות שהוחזרו"
+          }
+        }
+      }
+    },
+    "weatherHistory.snowfallAmount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snowfall amount"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כמות שלג"
+          }
+        }
+      }
+    },
+    "weatherHistory.totalRecords": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total records"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סך הרשומות"
+          }
+        }
+      }
+    },
+    "weatherHistory.truncated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Result is truncated"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התוצאה חלקית"
           }
         }
       }

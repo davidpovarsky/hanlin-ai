@@ -16,13 +16,26 @@ public struct HanlinAppleImageService: Sendable {
                         input: HanlinAppleResourceInput? = nil,
                         overlayInputs: [HanlinAppleResourceInput] = [],
                         outputURL: URL? = nil) async throws -> HanlinImageOperationResult {
+        try await execute(request, input: input, overlayInputs: overlayInputs,
+            outputURL: outputURL, inputBudget: .standard)
+    }
+
+    public func execute(_ request: HanlinImageOperationRequest,
+                        input: HanlinAppleResourceInput? = nil,
+                        overlayInputs: [HanlinAppleResourceInput] = [],
+                        outputURL: URL? = nil,
+                        inputBudget: HanlinAppleImageInputBudget) async throws -> HanlinImageOperationResult {
         try Task.checkCancellation()
-        try request.validate(externalImageProvided: input != nil, externalOverlayCount: overlayInputs.count)
+        try request.validate(externalImageProvided: input != nil,
+            externalOverlayCount: overlayInputs.count, inputBudget: inputBudget)
         if outputURL != nil, request.operation != .render && request.operation != .generateQR {
             throw HanlinImageOperationRequest.invalid("output_not_applicable")
         }
         let worker = Task.detached(priority: .userInitiated) {
-            try autoreleasepool { try Self.perform(request, input: input, overlays: overlayInputs, outputURL: outputURL) }
+            try autoreleasepool {
+                try Self.perform(request, input: input, overlays: overlayInputs,
+                    outputURL: outputURL, inputBudget: inputBudget)
+            }
         }
         // Core Image/ImageIO do not expose an interrupt for these synchronous
         // operations. Cancellation is checked between stages and before commit;
@@ -34,8 +47,10 @@ public struct HanlinAppleImageService: Sendable {
                               "CIPerspectiveCorrection", "CIColorMatrix", "CIQRCodeGenerator"]
 
     private static func perform(_ request: HanlinImageOperationRequest, input: HanlinAppleResourceInput?,
-                                overlays: [HanlinAppleResourceInput], outputURL: URL?) throws -> HanlinImageOperationResult {
+                                overlays: [HanlinAppleResourceInput], outputURL: URL?,
+                                inputBudget: HanlinAppleImageInputBudget) throws -> HanlinImageOperationResult {
         try Task.checkCancellation()
+        var inputAdmission = try HanlinAppleImageInputAdmission(budget: inputBudget)
         var result = HanlinImageOperationResult(operation: request.operation)
         if request.operation == .capabilities {
             result.capabilities = .init(readableTypeIdentifiers: (CGImageSourceCopyTypeIdentifiers() as? [String] ?? []).sorted(),
@@ -56,8 +71,10 @@ public struct HanlinAppleImageService: Sendable {
         } else {
             let resource: HanlinAppleResourceInput
             if let input { resource = input }
-            else { resource = .data(Data(base64Encoded: request.imageBase64!)!) }
-            let snapshot = try HanlinAppleResourceAccess.snapshot(resource, checkCancellation: Task.checkCancellation)
+            else {
+                resource = .data(try inputAdmission.inlineData(request.imageBase64!, invalidReason: "invalid_image_base64"))
+            }
+            let snapshot = try admittedSnapshot(resource, admission: &inputAdmission)
             defer { snapshot.cleanup() }
             let source = try imageSource(snapshot.input)
             let index = request.imageIndex ?? 0
@@ -83,7 +100,8 @@ public struct HanlinAppleImageService: Sendable {
 
         for edit in request.edits ?? [] {
             try Task.checkCancellation()
-            image = try apply(edit, image: image, overlays: overlays, budget: request.maximumPixelCount)
+            image = try apply(edit, image: image, overlays: overlays, budget: request.maximumPixelCount,
+                inputAdmission: &inputAdmission)
             try validateExtent(image.extent, budget: request.maximumPixelCount)
         }
         image = normalized(image)
@@ -162,6 +180,33 @@ public struct HanlinAppleImageService: Sendable {
         }
         guard let source, CGImageSourceGetCount(source) > 0 else { throw HanlinImageOperationRequest.invalid("invalid_or_unsupported_image") }
         return source
+    }
+
+    /// The existing resource coordinator owns every snapshot and its bounded
+    /// copy. Only the actual call-owned input size is charged, once per read.
+    static func admittedSnapshot(_ input: HanlinAppleResourceInput,
+                                 admission: inout HanlinAppleImageInputAdmission) throws -> HanlinAppleResourceSnapshot {
+        try Task.checkCancellation()
+        let maximum = try admission.maximumNextReadByteCount()
+        let snapshot = try HanlinAppleResourceAccess.snapshot(input, maximumByteCount: maximum,
+            checkCancellation: Task.checkCancellation)
+        do {
+            try Task.checkCancellation()
+            let count: Int
+            switch snapshot.input {
+            case .data(let data): count = data.count
+            case .fileURL(let url):
+                guard let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize, size >= 0 else {
+                    throw HanlinImageOperationRequest.invalid("snapshot_size_unavailable")
+                }
+                count = size
+            }
+            try admission.recordByteCount(count)
+            return snapshot
+        } catch {
+            snapshot.cleanup()
+            throw error
+        }
     }
 
     static func normalized(_ image: CIImage) -> CIImage {
