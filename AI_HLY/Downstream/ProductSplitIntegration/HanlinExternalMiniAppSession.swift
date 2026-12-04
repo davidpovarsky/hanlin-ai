@@ -255,6 +255,9 @@ final class HanlinExternalMiniAppSession {
         let mailbox = try mailbox()
         if let saved = try mailbox.result(id: requestID) {
             result = saved
+            // Completion acknowledges the exact durable outcome, not merely
+            // the presence of any result for this invocation.
+            guard saved == receipt else { throw MiniAppBridgeError.conflictingResult }
         } else {
             try mailbox.complete(receipt)
             result = receipt
