@@ -1,0 +1,1042 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only Git/source membership analysis. No SDK staging/generation, producer, archive extraction, replay, compiler or native job.",
+  "workerSource": "fe29df4632d5efc4aa0faf4747adb3515ace446b",
+  "sources": [
+    "Scripts/MiniApps/stage-sdk.mjs",
+    "Scripts/Runtime/prepare-runtime-host.sh",
+    "Scripts/Runtime/runtime_host_archive.py",
+    "Scripts/SDK/native_artifacts.py",
+    "Packages/HanlinPresentationSDK/Package.swift"
+  ],
+  "sdk": {
+    "explicitInputsSource": "stage-sdk.mjs sdkInputs lines78–114",
+    "recursiveRootsSource": "inputReceipt lines192–201",
+    "extensionRoot": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+    "excludedComponents": [
+      "node_modules",
+      "Tests",
+      "evidence",
+      ".git"
+    ],
+    "effect": "HanlinPreparedWidget.swift and HanlinLiveActivityOperationQueue.swift are included as recursive source inputs; queue tests are excluded."
+  },
+  "host": {
+    "directRoot": "AI_HLY/Downstream/RuntimeCore/Node/Host",
+    "module": "miniapp-authoring.mjs",
+    "test": "Tests/miniapp-authoring.test.mjs",
+    "copy": "prepare-runtime-host.sh copies root *.mjs and Tests, runs original npm tests, removes Tests before creating ZIP.",
+    "fingerprint": "runtime_host_archive.py input_hash combines the SDK inputSHA256, normalized Node fingerprint, physical Host recursive files excluding node_modules/.git/.DS_Store, six build/grammar recipe inputs, and actual network fixture files.",
+    "validation": "validate_archive checks SDK inputSHA256, embedded resources, exact root .mjs inventory/bytes and dependency/patch locks.",
+    "countQualification": "144 is the observed Git-tracked Host subtree count in the prior source-impact proof, not the original producer's401 physical recipe inputs. Physical401 inventory/equality and complete current fingerprint were not reconstructed or evaluated here."
+  },
+  "nativeRecipe": {
+    "declaredCount": 16,
+    "scope": "Each exact leaf preserves all16 original INPUTS blobs relative to its own parent. This is not ABI validation or proof the composed candidate matches a frozen native catalog."
+  },
+  "scriptWidgetDeclaration": {
+    "declaredRows": 41,
+    "scope": "Each exact leaf's native-api.json is unchanged from its own parent; none of these changed production/test paths occurs in its41 source rows. Parent branches have different generated metadata hashes, so no whole-branch equivalence or regenerated metadata is claimed."
+  },
+  "localization": {
+    "target": "HanlinLocalization",
+    "package": "Packages/HanlinPresentationSDK/Package.swift",
+    "rule": "resources: [.process(\"Resources\")]",
+    "changes": "0331 and fa408 rename semantic lookup keys and corresponding caller strings while preserving localized display values. These are real app/resource changes and may affect generated symbols; no Swift ABI/native target compatibility claim."
+  },
+  "nodeProjection": {
+    "rule": "native_artifacts.py node_sdk_source_files takes first two path components of the actual archive sourceInputs, projects complete pinned Git roots, and invokes original archive validation.",
+    "scope": "A broad projected root is not the same as actual SDK fingerprint membership. ChavrusaShareInboxView under AI_HLY/Downstream may be materialized by that broad projection but is not selected by stage-sdk inputReceipt. No archive manifest was opened for this audit, so the exact frozen archive root inventory is conditional."
+  },
+  "knownCarrierCorrection": {
+    "carrier": "a46096a55820139eb993e2fc31a002d6044355f6",
+    "effect": "Evidence/review-only carrier; actual queue product leaf is fac229269ff696a4d86333ad905a0605156ec412."
+  },
+  "frozenBoundaries": {
+    "originalHostSHA256": "4a13405252351d3a3f846300cbf35d4bc10801d0fd1d984dae74f1260e7e6375",
+    "originalSDKSourceLabel": "3aeb",
+    "originalAppSourceLabel": "99158",
+    "catalogSHA256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b",
+    "modified": false
+  },
+  "notRun": [
+    "Full current input_hash / original physical401 inventory comparison",
+    "Native ABI/module interface/binary slice validation",
+    "Current archive source/SDK/packaged validation",
+    "SDK staging/generation/producer/publish",
+    "App build/system/device acceptance"
+  ],
+  "recordedAt": "2026-12-04T06:28:28.059216+00:00",
+  "leaves": [
+    {
+      "commit": "7c641659448c72d92baf72e6399aa6f913039e98",
+      "parent": "3cfd77a89571451f75fff9870f78ef55596095e4",
+      "productAndTestChanges": [
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+          "parentSHA256": "f6f68170461ccb3eb28a3135ec2c24faebcc58dd5b285fd4728d28f24d67bde9",
+          "leafSHA256": "ce6ffa10ae66d327e6a7b697b7074ece7ef37a6029edd1b219e804328d5bd8d1",
+          "parentGitBlob": "efc6b3780536d72fe33f34c8e2294d10975ff6f5",
+          "leafGitBlob": "8382557eb1eeaaa4bc6f628bb6de7898313ad478",
+          "membership": {
+            "nativePreparation16": false,
+            "scriptWidgetDeclared41": false,
+            "sdkFingerprint": {
+              "included": true,
+              "rule": "recursive HanlinScriptExtensions root"
+            },
+            "directHostFingerprint": false,
+            "packagedHostModule": false,
+            "packagedHostTest": false,
+            "nativeAppOrPackageSource": true,
+            "nativeLocalizationResource": false
+          }
+        }
+      ],
+      "declaredNativeInputs": [
+        {
+          "path": "RuntimeDependencies.lock.json",
+          "parentSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+          "leafSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/dependency-lock.json",
+          "parentSHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+          "leafSHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/prepare-ios-dependencies.mjs",
+          "parentSHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+          "leafSHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/build-original-expo-source.mjs",
+          "parentSHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+          "leafSHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/build-original-widget-runtime.mjs",
+          "parentSHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+          "leafSHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/package-lock.json",
+          "parentSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+          "leafSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/babel.config.cjs",
+          "parentSHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+          "leafSHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+          "parentSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+          "leafSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+          "parentSHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+          "leafSHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+          "parentSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+          "leafSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/dependency-lock.json",
+          "parentSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+          "leafSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/package-lock.json",
+          "parentSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+          "leafSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+          "parentSHA256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+          "leafSHA256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/build-metadata-tool.py",
+          "parentSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+          "leafSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+          "parentSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+          "leafSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Runtime/prepare-runtime-core.sh",
+          "parentSHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+          "leafSHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+          "equal": true
+        }
+      ],
+      "declaredNativeInputsChanged": 0,
+      "recipeFiles": {
+        "Scripts/MiniApps/stage-sdk.mjs": {
+          "parentSHA256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+          "leafSHA256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+          "unchanged": true
+        },
+        "Scripts/Runtime/prepare-runtime-host.sh": {
+          "parentSHA256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+          "leafSHA256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+          "unchanged": true
+        },
+        "Scripts/Runtime/runtime_host_archive.py": {
+          "parentSHA256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+          "leafSHA256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+          "unchanged": true
+        },
+        "Scripts/SDK/native_artifacts.py": {
+          "parentSHA256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+          "leafSHA256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+          "unchanged": true
+        },
+        "Packages/HanlinPresentationSDK/Package.swift": {
+          "parentSHA256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "leafSHA256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "unchanged": true
+        }
+      },
+      "scriptWidgetDeclaredMetadata": {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "sha256": "3a58fc8f598f4eb0af25ac6b7aedd94c2e257e4e517a6c09516408306f43512d",
+        "topKeys": [
+          "schemaVersion",
+          "globals",
+          "nativeObjectCount",
+          "nativeMethodCount",
+          "bindings",
+          "sources",
+          "originalCatalog",
+          "nativeAwaitable",
+          "unavailableOriginalRendererGlobals",
+          "note"
+        ],
+        "changedPathExactStringOccurrences": [],
+        "commit": "7c641659448c72d92baf72e6399aa6f913039e98",
+        "declarationSourceRows": 41,
+        "firstRow": {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+          "sha256": "3120840d4ff05eb3fd9e4e47f10d9e5b104dc67fec2934df02601278a5b69360"
+        },
+        "unchangedInLeaf": true,
+        "parentSHA256": "3a58fc8f598f4eb0af25ac6b7aedd94c2e257e4e517a6c09516408306f43512d",
+        "leafSHA256": "3a58fc8f598f4eb0af25ac6b7aedd94c2e257e4e517a6c09516408306f43512d"
+      }
+    },
+    {
+      "commit": "fac229269ff696a4d86333ad905a0605156ec412",
+      "parent": "2957b9a75483519b1e0324cfbfd0c707eb5dac39",
+      "productAndTestChanges": [
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityOperationQueue.swift",
+          "parentSHA256": "a60d498fa2674563f99d87d5fb60a75c13732723d997e1c672edb0a9b96b342a",
+          "leafSHA256": "2b56a381e2af53e401d16389ec51282ee779a39732f0b300f4a760d40195e5f0",
+          "parentGitBlob": "5a116877f6b186992fa67c5a9648fad5634ec7d9",
+          "leafGitBlob": "a7d0d0f228793fcc478ec8a78b515dc91cb9b82c",
+          "membership": {
+            "nativePreparation16": false,
+            "scriptWidgetDeclared41": false,
+            "sdkFingerprint": {
+              "included": true,
+              "rule": "recursive HanlinScriptExtensions root"
+            },
+            "directHostFingerprint": false,
+            "packagedHostModule": false,
+            "packagedHostTest": false,
+            "nativeAppOrPackageSource": true,
+            "nativeLocalizationResource": false
+          }
+        },
+        {
+          "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinLiveActivityOperationQueueTests.swift",
+          "parentSHA256": "ef98466a38c9ac8798caa755309b8cfd1027dec2ee8a991ab3399d87f3923dce",
+          "leafSHA256": "2b226db3c22bf4648d16bf6526674a81e112209382ae23b4c64413f1b956ddeb",
+          "parentGitBlob": "a40a7a6c46e01153e59c96b3918248e73917f2a9",
+          "leafGitBlob": "57b999e92519be16c68c8c81e8922064bb1f5c60",
+          "membership": {
+            "nativePreparation16": false,
+            "scriptWidgetDeclared41": false,
+            "sdkFingerprint": {
+              "included": false,
+              "rule": "Tests excluded/not a declared SDK root"
+            },
+            "directHostFingerprint": false,
+            "packagedHostModule": false,
+            "packagedHostTest": false,
+            "nativeAppOrPackageSource": true,
+            "nativeLocalizationResource": false
+          }
+        }
+      ],
+      "declaredNativeInputs": [
+        {
+          "path": "RuntimeDependencies.lock.json",
+          "parentSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+          "leafSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/dependency-lock.json",
+          "parentSHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+          "leafSHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/prepare-ios-dependencies.mjs",
+          "parentSHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+          "leafSHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/build-original-expo-source.mjs",
+          "parentSHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+          "leafSHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/build-original-widget-runtime.mjs",
+          "parentSHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+          "leafSHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/package-lock.json",
+          "parentSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+          "leafSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/babel.config.cjs",
+          "parentSHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+          "leafSHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+          "parentSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+          "leafSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+          "parentSHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+          "leafSHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+          "parentSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+          "leafSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/dependency-lock.json",
+          "parentSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+          "leafSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/package-lock.json",
+          "parentSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+          "leafSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+          "parentSHA256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+          "leafSHA256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/build-metadata-tool.py",
+          "parentSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+          "leafSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+          "parentSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+          "leafSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Runtime/prepare-runtime-core.sh",
+          "parentSHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+          "leafSHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+          "equal": true
+        }
+      ],
+      "declaredNativeInputsChanged": 0,
+      "recipeFiles": {
+        "Scripts/MiniApps/stage-sdk.mjs": {
+          "parentSHA256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+          "leafSHA256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+          "unchanged": true
+        },
+        "Scripts/Runtime/prepare-runtime-host.sh": {
+          "parentSHA256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+          "leafSHA256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+          "unchanged": true
+        },
+        "Scripts/Runtime/runtime_host_archive.py": {
+          "parentSHA256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+          "leafSHA256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+          "unchanged": true
+        },
+        "Scripts/SDK/native_artifacts.py": {
+          "parentSHA256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+          "leafSHA256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+          "unchanged": true
+        },
+        "Packages/HanlinPresentationSDK/Package.swift": {
+          "parentSHA256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "leafSHA256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "unchanged": true
+        }
+      },
+      "scriptWidgetDeclaredMetadata": {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "sha256": "b059e9ac0e65627969a8e915935ba5c22ac3d8ed5af010af686b0483e4e39994",
+        "topKeys": [
+          "schemaVersion",
+          "globals",
+          "nativeObjectCount",
+          "nativeMethodCount",
+          "bindings",
+          "sources",
+          "originalCatalog",
+          "nativeAwaitable",
+          "unavailableOriginalRendererGlobals",
+          "note"
+        ],
+        "changedPathExactStringOccurrences": [],
+        "commit": "fac229269ff696a4d86333ad905a0605156ec412",
+        "declarationSourceRows": 41,
+        "firstRow": {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+          "sha256": "fa62de1025c7ae06406794e9c397e3f64ed0e32a8fb0fc3584e43fa2e28bd066"
+        },
+        "unchangedInLeaf": true,
+        "parentSHA256": "b059e9ac0e65627969a8e915935ba5c22ac3d8ed5af010af686b0483e4e39994",
+        "leafSHA256": "b059e9ac0e65627969a8e915935ba5c22ac3d8ed5af010af686b0483e4e39994"
+      }
+    },
+    {
+      "commit": "fe29df4632d5efc4aa0faf4747adb3515ace446b",
+      "parent": "fa67e7b3a16c2680b17d7e6344c9985e0f36e5ff",
+      "productAndTestChanges": [
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+          "parentSHA256": "e453b524867d6f9ad0e6e15c127eb80460394e1439031648a17a64215071ac48",
+          "leafSHA256": "c0488941c09d6de75835f5c2a831508ece2dcf749a0b808ced11dcf95b82c214",
+          "parentGitBlob": "a5742c629dc59b859798dfc8c425bdb7b7a0d182",
+          "leafGitBlob": "8cacf616adee20851cf579b4099dd743632d65bd",
+          "membership": {
+            "nativePreparation16": false,
+            "scriptWidgetDeclared41": false,
+            "sdkFingerprint": {
+              "included": false,
+              "rule": "Tests excluded/not a declared SDK root"
+            },
+            "directHostFingerprint": true,
+            "packagedHostModule": false,
+            "packagedHostTest": false,
+            "nativeAppOrPackageSource": false,
+            "nativeLocalizationResource": false
+          }
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "parentSHA256": "b969a731f0504c68757ffd34d0446acb071e9626230316e059b02df3d8ba58dc",
+          "leafSHA256": "23e6e41fff6cf3536dc021c40273c4523646a79c7d9c12eacf39d370bf3d1bac",
+          "parentGitBlob": "2851199815f114a3e22b0abdabaa7ecf1f11a418",
+          "leafGitBlob": "43e68474d52bbcb6324bb40bfe626d08e7f3d45f",
+          "membership": {
+            "nativePreparation16": false,
+            "scriptWidgetDeclared41": false,
+            "sdkFingerprint": {
+              "included": false,
+              "rule": "Not in explicit SDK inputs or recursive SDK roots"
+            },
+            "directHostFingerprint": true,
+            "packagedHostModule": true,
+            "packagedHostTest": false,
+            "nativeAppOrPackageSource": false,
+            "nativeLocalizationResource": false
+          }
+        }
+      ],
+      "declaredNativeInputs": [
+        {
+          "path": "RuntimeDependencies.lock.json",
+          "parentSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+          "leafSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/dependency-lock.json",
+          "parentSHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+          "leafSHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/prepare-ios-dependencies.mjs",
+          "parentSHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+          "leafSHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/build-original-expo-source.mjs",
+          "parentSHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+          "leafSHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/build-original-widget-runtime.mjs",
+          "parentSHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+          "leafSHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/package-lock.json",
+          "parentSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+          "leafSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/babel.config.cjs",
+          "parentSHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+          "leafSHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+          "parentSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+          "leafSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+          "parentSHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+          "leafSHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+          "parentSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+          "leafSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/dependency-lock.json",
+          "parentSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+          "leafSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/package-lock.json",
+          "parentSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+          "leafSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+          "parentSHA256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+          "leafSHA256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/build-metadata-tool.py",
+          "parentSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+          "leafSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+          "parentSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+          "leafSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Runtime/prepare-runtime-core.sh",
+          "parentSHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+          "leafSHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+          "equal": true
+        }
+      ],
+      "declaredNativeInputsChanged": 0,
+      "recipeFiles": {
+        "Scripts/MiniApps/stage-sdk.mjs": {
+          "parentSHA256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+          "leafSHA256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+          "unchanged": true
+        },
+        "Scripts/Runtime/prepare-runtime-host.sh": {
+          "parentSHA256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+          "leafSHA256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+          "unchanged": true
+        },
+        "Scripts/Runtime/runtime_host_archive.py": {
+          "parentSHA256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+          "leafSHA256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+          "unchanged": true
+        },
+        "Scripts/SDK/native_artifacts.py": {
+          "parentSHA256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+          "leafSHA256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+          "unchanged": true
+        },
+        "Packages/HanlinPresentationSDK/Package.swift": {
+          "parentSHA256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "leafSHA256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "unchanged": true
+        }
+      },
+      "scriptWidgetDeclaredMetadata": {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "sha256": "b059e9ac0e65627969a8e915935ba5c22ac3d8ed5af010af686b0483e4e39994",
+        "topKeys": [
+          "schemaVersion",
+          "globals",
+          "nativeObjectCount",
+          "nativeMethodCount",
+          "bindings",
+          "sources",
+          "originalCatalog",
+          "nativeAwaitable",
+          "unavailableOriginalRendererGlobals",
+          "note"
+        ],
+        "changedPathExactStringOccurrences": [],
+        "commit": "fe29df4632d5efc4aa0faf4747adb3515ace446b",
+        "declarationSourceRows": 41,
+        "firstRow": {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+          "sha256": "fa62de1025c7ae06406794e9c397e3f64ed0e32a8fb0fc3584e43fa2e28bd066"
+        },
+        "unchangedInLeaf": true,
+        "parentSHA256": "b059e9ac0e65627969a8e915935ba5c22ac3d8ed5af010af686b0483e4e39994",
+        "leafSHA256": "b059e9ac0e65627969a8e915935ba5c22ac3d8ed5af010af686b0483e4e39994"
+      }
+    },
+    {
+      "commit": "0331b16025f48c984f80ae70af6a2a4878dce52b",
+      "parent": "5bdbc7902b0d0428809415c4da29007749b3a05d",
+      "productAndTestChanges": [
+        {
+          "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+          "parentSHA256": "41fd39f65fce8062a5b4851256e9d88d0765cb12b7db86b050fdbf8e726fdb09",
+          "leafSHA256": "ce4058f1a6fcf36b70997fbe1534d64ffea96b1f2c76e844af228d0facf7fd49",
+          "parentGitBlob": "d17a6936e4ffe67682f82c2690922489bf5240b6",
+          "leafGitBlob": "6f57c21488337bea06c88e74fe64e2bb46e014c7",
+          "membership": {
+            "nativePreparation16": false,
+            "scriptWidgetDeclared41": false,
+            "sdkFingerprint": {
+              "included": false,
+              "rule": "Not in explicit SDK inputs or recursive SDK roots"
+            },
+            "directHostFingerprint": false,
+            "packagedHostModule": false,
+            "packagedHostTest": false,
+            "nativeAppOrPackageSource": true,
+            "nativeLocalizationResource": false
+          }
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+          "parentSHA256": "7dbb6f59f5f19295911bae191b55cd118c6ae7c8c71b1a65b8d7aeea5db217f6",
+          "leafSHA256": "45960819a0a490ad53f2072928420ce21a3504c21eb9b5391e6b7b4cc1627fe7",
+          "parentGitBlob": "f841308ec3b8a61c6165dd667c25acf547ed6d0e",
+          "leafGitBlob": "97144327dc9a4fcb4739de205bed7e127b4012e8",
+          "membership": {
+            "nativePreparation16": false,
+            "scriptWidgetDeclared41": false,
+            "sdkFingerprint": {
+              "included": false,
+              "rule": "Not in explicit SDK inputs or recursive SDK roots"
+            },
+            "directHostFingerprint": false,
+            "packagedHostModule": false,
+            "packagedHostTest": false,
+            "nativeAppOrPackageSource": false,
+            "nativeLocalizationResource": true
+          }
+        }
+      ],
+      "declaredNativeInputs": [
+        {
+          "path": "RuntimeDependencies.lock.json",
+          "parentSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+          "leafSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/dependency-lock.json",
+          "parentSHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+          "leafSHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/prepare-ios-dependencies.mjs",
+          "parentSHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+          "leafSHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/build-original-expo-source.mjs",
+          "parentSHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+          "leafSHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/build-original-widget-runtime.mjs",
+          "parentSHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+          "leafSHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/package-lock.json",
+          "parentSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+          "leafSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/babel.config.cjs",
+          "parentSHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+          "leafSHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+          "parentSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+          "leafSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+          "parentSHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+          "leafSHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+          "parentSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+          "leafSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/dependency-lock.json",
+          "parentSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+          "leafSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/package-lock.json",
+          "parentSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+          "leafSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+          "parentSHA256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+          "leafSHA256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/build-metadata-tool.py",
+          "parentSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+          "leafSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+          "parentSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+          "leafSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Runtime/prepare-runtime-core.sh",
+          "parentSHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+          "leafSHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+          "equal": true
+        }
+      ],
+      "declaredNativeInputsChanged": 0,
+      "recipeFiles": {
+        "Scripts/MiniApps/stage-sdk.mjs": {
+          "parentSHA256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+          "leafSHA256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+          "unchanged": true
+        },
+        "Scripts/Runtime/prepare-runtime-host.sh": {
+          "parentSHA256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+          "leafSHA256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+          "unchanged": true
+        },
+        "Scripts/Runtime/runtime_host_archive.py": {
+          "parentSHA256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+          "leafSHA256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+          "unchanged": true
+        },
+        "Scripts/SDK/native_artifacts.py": {
+          "parentSHA256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+          "leafSHA256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+          "unchanged": true
+        },
+        "Packages/HanlinPresentationSDK/Package.swift": {
+          "parentSHA256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "leafSHA256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "unchanged": true
+        }
+      },
+      "scriptWidgetDeclaredMetadata": {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "sha256": "3a58fc8f598f4eb0af25ac6b7aedd94c2e257e4e517a6c09516408306f43512d",
+        "topKeys": [
+          "schemaVersion",
+          "globals",
+          "nativeObjectCount",
+          "nativeMethodCount",
+          "bindings",
+          "sources",
+          "originalCatalog",
+          "nativeAwaitable",
+          "unavailableOriginalRendererGlobals",
+          "note"
+        ],
+        "changedPathExactStringOccurrences": [],
+        "commit": "0331b16025f48c984f80ae70af6a2a4878dce52b",
+        "declarationSourceRows": 41,
+        "firstRow": {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+          "sha256": "3120840d4ff05eb3fd9e4e47f10d9e5b104dc67fec2934df02601278a5b69360"
+        },
+        "unchangedInLeaf": true,
+        "parentSHA256": "3a58fc8f598f4eb0af25ac6b7aedd94c2e257e4e517a6c09516408306f43512d",
+        "leafSHA256": "3a58fc8f598f4eb0af25ac6b7aedd94c2e257e4e517a6c09516408306f43512d"
+      }
+    },
+    {
+      "commit": "fa408d4cadcb59d3fbc8823a8c88fab679e28888",
+      "parent": "5396f2f495ab110db78f4a0b0d6639eeb30ab094",
+      "productAndTestChanges": [
+        {
+          "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+          "parentSHA256": "2f706587c0d362ba303c9e7c0b3f3017380302e5d0a9b4e053f06999137ecf9e",
+          "leafSHA256": "0eced588cff8e879d65c6448e9efeb9188db53cdf6794821476d2adb1d982a34",
+          "parentGitBlob": "07124968087578b29aea60e300db48c5e0b5ac98",
+          "leafGitBlob": "0b6505618f738d0df7635920a1fde23310a1f0e3",
+          "membership": {
+            "nativePreparation16": false,
+            "scriptWidgetDeclared41": false,
+            "sdkFingerprint": {
+              "included": false,
+              "rule": "Not in explicit SDK inputs or recursive SDK roots"
+            },
+            "directHostFingerprint": false,
+            "packagedHostModule": false,
+            "packagedHostTest": false,
+            "nativeAppOrPackageSource": true,
+            "nativeLocalizationResource": false
+          }
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings",
+          "parentSHA256": "bc71ada9c8e6630246d101a94ba5edfef6479b1ca0febb4e092471b38a11ef43",
+          "leafSHA256": "2c2a6ab894f5ade7d5036943210eae841f4e0960eb95f11f396d68aa11504797",
+          "parentGitBlob": "23dd962ab7cad83fb5bd78bd818ddd86f2edc1a2",
+          "leafGitBlob": "d27c6ec2f8fde2beea23a2456f7923850a4d479f",
+          "membership": {
+            "nativePreparation16": false,
+            "scriptWidgetDeclared41": false,
+            "sdkFingerprint": {
+              "included": false,
+              "rule": "Not in explicit SDK inputs or recursive SDK roots"
+            },
+            "directHostFingerprint": false,
+            "packagedHostModule": false,
+            "packagedHostTest": false,
+            "nativeAppOrPackageSource": false,
+            "nativeLocalizationResource": true
+          }
+        }
+      ],
+      "declaredNativeInputs": [
+        {
+          "path": "RuntimeDependencies.lock.json",
+          "parentSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+          "leafSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/dependency-lock.json",
+          "parentSHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+          "leafSHA256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/prepare-ios-dependencies.mjs",
+          "parentSHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+          "leafSHA256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/build-original-expo-source.mjs",
+          "parentSHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+          "leafSHA256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/build-original-widget-runtime.mjs",
+          "parentSHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+          "leafSHA256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/package-lock.json",
+          "parentSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+          "leafSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Expo/babel.config.cjs",
+          "parentSHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+          "leafSHA256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+          "parentSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+          "leafSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+          "parentSHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+          "leafSHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+          "equal": true
+        },
+        {
+          "path": "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+          "parentSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+          "leafSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/dependency-lock.json",
+          "parentSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+          "leafSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/package-lock.json",
+          "parentSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+          "leafSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+          "parentSHA256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+          "leafSHA256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/build-metadata-tool.py",
+          "parentSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+          "leafSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+          "equal": true
+        },
+        {
+          "path": "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+          "parentSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+          "leafSHA256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+          "equal": true
+        },
+        {
+          "path": "Scripts/Runtime/prepare-runtime-core.sh",
+          "parentSHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+          "leafSHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+          "equal": true
+        }
+      ],
+      "declaredNativeInputsChanged": 0,
+      "recipeFiles": {
+        "Scripts/MiniApps/stage-sdk.mjs": {
+          "parentSHA256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+          "leafSHA256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+          "unchanged": true
+        },
+        "Scripts/Runtime/prepare-runtime-host.sh": {
+          "parentSHA256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+          "leafSHA256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+          "unchanged": true
+        },
+        "Scripts/Runtime/runtime_host_archive.py": {
+          "parentSHA256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+          "leafSHA256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+          "unchanged": true
+        },
+        "Scripts/SDK/native_artifacts.py": {
+          "parentSHA256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+          "leafSHA256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+          "unchanged": true
+        },
+        "Packages/HanlinPresentationSDK/Package.swift": {
+          "parentSHA256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "leafSHA256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "unchanged": true
+        }
+      },
+      "scriptWidgetDeclaredMetadata": {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "sha256": "cfa2bedf4d19fc2f36052b8c33699c950a37ce48d1743b303e7bc09ec6fe43b8",
+        "topKeys": [
+          "schemaVersion",
+          "globals",
+          "nativeObjectCount",
+          "nativeMethodCount",
+          "bindings",
+          "sources",
+          "originalCatalog",
+          "nativeAwaitable",
+          "unavailableOriginalRendererGlobals",
+          "note"
+        ],
+        "changedPathExactStringOccurrences": [],
+        "commit": "fa408d4cadcb59d3fbc8823a8c88fab679e28888",
+        "declarationSourceRows": 41,
+        "firstRow": {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+          "sha256": "a056b0f95a33dc962c4cf0843369aa599b9351499a2a8206679347a9295a926d"
+        },
+        "unchangedInLeaf": true,
+        "parentSHA256": "cfa2bedf4d19fc2f36052b8c33699c950a37ce48d1743b303e7bc09ec6fe43b8",
+        "leafSHA256": "cfa2bedf4d19fc2f36052b8c33699c950a37ce48d1743b303e7bc09ec6fe43b8"
+      }
+    }
+  ]
+}

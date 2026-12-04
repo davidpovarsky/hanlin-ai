@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-04T06:36:14.840180+00:00",
+  "sourceHEAD": "fe29df4632d5efc4aa0faf4747adb3515ace446b",
+  "sourceTree": "ed61fea6c69fd8ada8f72418c51d888ccbc3af3e",
+  "files": [
+    {
+      "path": "ASANA-SNAPSHOT-INDEX.json",
+      "sha256": "4b3c7d361af7cf43701d5370edc7dbfdd2135708b7136c4649e633e59c4a2f1b",
+      "bytes": 36417
+    },
+    {
+      "path": "README.md",
+      "sha256": "21cf1cac60957c130f1fa3dda8cf68a9bc0a947136c06a18ae104dc94e1a7606",
+      "bytes": 11846
+    },
+    {
+      "path": "SOURCE-MEMBERSHIP.json",
+      "sha256": "f74796bb51a64294100e351c6a28a25211c027ba94a71a1d398c6bd2e3417489",
+      "bytes": 50208
+    },
+    {
+      "path": "TASK-LEDGER.json",
+      "sha256": "0b3b08adbc13f367c725f076fbdfb881ae5e152774a9e9faaa54983aecf81f98",
+      "bytes": 153317
+    }
+  ],
+  "checks": {
+    "tasksUnique36": true,
+    "sdkChildrenComplete11": true,
+    "historicalScopedCompleted9Preserved": true,
+    "allEvidenceReferencesResolve": true,
+    "historicalLedgerBytesPreserved": true,
+    "fiveLeafNativeInputs80EqualPairs": true,
+    "fiveLeafDeclared41MetadataUnchanged": true,
+    "fullBoundedAsanaSnapshotHashReadback": true
+  },
+  "scope": "Evidence-only read-only source/task reconciliation; no test, compiler, generator, producer, archive, native job or acceptance gate was executed. This evidence subtree is excluded by original SDK source collector."
+}

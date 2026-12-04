@@ -1,0 +1,2897 @@
+{
+  "schema_version": 2,
+  "recorded_at": "2026-12-04T06:34:30.998770+00:00",
+  "owner": {
+    "conversation_id": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+    "agent_id": "agent-d747d8c92aeb473a800158f8c4d600c6",
+    "task": "/root/runtime_sdk",
+    "heartbeat_run": "chat-0aa3f433f14f4f8ca18bad96741539bf"
+  },
+  "historical_ledger": {
+    "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/runtime/TASK-LEDGER.json",
+    "sha256": "e6cfa80ced0e871d96f1df948a91282527a67d2ccc8519731fb828ba0109fa02",
+    "bytes": 82630,
+    "preserved": true
+  },
+  "scope": {
+    "tasks": 36,
+    "open": 27,
+    "historical_scoped_completed": 9,
+    "sdk_immediate_children": 11,
+    "sdk_children_scoped_completed": 9,
+    "all_sdk_children_mapped": true,
+    "full_project_census_claim": false,
+    "comments_limit": 3,
+    "nested_scope": "All11 SDK children mapped. Runtime nested autonomy and Translation child mapped. All7 EXT child IDs identified; bridge owner maintains complete44-task EXT/Widget matrix.",
+    "refresh": "2026-12-04 06:18–06:30",
+    "refresh_qualification": "Approximate operator window; individual task/comment timestamps below are exact API values."
+  },
+  "source_bindings": {
+    "public_stage6": {
+      "commit": "0c2e8be5d591a27c46ec2090a87f1a0022c043db",
+      "tree": "ee9d05b80ccd55004eb4e9df33edd8bd9f6ef606",
+      "parent_verified_source_equivalent_local": "832b613e88aaee0b6f91fe56f34e28fc2f9ae88e",
+      "pr": "https://github.com/davidpovarsky/hanlin-ai/pull/38",
+      "publication": "Parent reported exact fetch/readback equality05:34:42; tree resolved independently here."
+    },
+    "worker_following_source": {
+      "commit": "fe29df4632d5efc4aa0faf4747adb3515ace446b",
+      "tree": "ed61fea6c69fd8ada8f72418c51d888ccbc3af3e",
+      "branch": "hanlin/final05-runtime-20261204",
+      "qualification": "Isolated worker tree; not the current composed parent tree or a published/native-admitted app."
+    },
+    "following_leaves": [
+      "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "fa67e7b3a16c2680b17d7e6344c9985e0f36e5ff",
+      "fe29df4632d5efc4aa0faf4747adb3515ace446b"
+    ],
+    "separate_original_gallery_publication": "6f9dc22071bf96dbcd95c7bb82fec31e962680d4"
+  },
+  "evidence": {
+    "sdk73ff-publish": {
+      "status": "HISTORICAL_PUBLISHED_SUCCESS; CURRENT_NATIVE_ADMISSION_OPEN",
+      "source": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+      "release": "468455140",
+      "run": "47221435521",
+      "job": "144664540712",
+      "catalog_sha256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b",
+      "qualification": "Original successful publish is not repeated. Later run47237753102 failed before native launch, guide/API fix owned release11301_seal. Catalog digest does not identify Host ZIP.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false,
+      "latest_attempt_pointer": "original-producer-latest"
+    },
+    "sdk19-native": {
+      "status": "HISTORICAL_SOURCE_BOUND_PASS",
+      "actual_native_source": "d4a0b115b106d4250ea40ad66153d5156847a07c",
+      "sdk_producer": "a2c8a1b1be746461272ba77254603304567c309d",
+      "carrier": "7f46e9d00fa6b3ef1867c6f174a79b0151a36bcc",
+      "proof": "8ac230b386674528805feaf330c4ccf85fe088ce",
+      "results": "Paired52 = MiniApps25 + AI27 PASS; separate NS five-runtime selector1 PASS, five engines; 0FAIL/0SKIP. Neither carrier nor current source is relabeled as executed.",
+      "paths": [
+        "docs/miniapp-sdk/evidence/original52-final-pass-attempt19-20261125",
+        "docs/miniapp-sdk/evidence/nativescript-five-runtime-pass-attempt19-20261125",
+        "docs/miniapp-sdk/evidence/sdk04-current-export-coverage-attempt19-20261125"
+      ],
+      "receipt_sha256": "bc4cee646635399d243e90b2ba77d636522dd463d47fbd95657c7a4a8d3d7a14",
+      "native_current": "NOT_RUN_BY_THIS_WORKER; dependency/source equivalence not admitted",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "sdk01-02-06": {
+      "status": "HISTORICAL_SCOPED_COMPLETION",
+      "source": "999599c242c064564c40866a1979c463f1d0e95f",
+      "paths": [
+        "docs/miniapp-sdk/evidence/complete-sdk-reconciliation-20261124/receipt.json",
+        "docs/miniapp-sdk/evidence/acceptance-criteria-map-20261124.json",
+        "docs/miniapp-sdk/evidence/apple-modern-contracts-20261124/receipt.json",
+        "docs/miniapp-sdk/evidence/tenth-host-authoring-20261124/receipt.json"
+      ],
+      "qualification": "Exact task criteria were closed; does not close parent or physical release.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "sdk05": {
+      "status": "HISTORICAL_SCOPED_COMPLETION",
+      "source": "df07b8da7933e66180df8bfa8838a8617b6be00d",
+      "path": "docs/miniapp-sdk/evidence/sdk05-current-shipping-20261124/receipt.json",
+      "sha256": "f8c940f0ae15dd3ec5a8778a5028c937da4e6ef3f7c3b37ed8a095eb9b623ecf",
+      "results": "Four validator projects0 diagnostics; original SDK-only builds retain their compiler/source identities.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "upstream-10": {
+      "status": "HISTORICAL_SCOPED_COMPLETION",
+      "proof": "9e49579f8e73ab15336300ac0933b348e87dfeb0",
+      "path": "docs/miniapp-sdk/evidence/primary-sdk-attempt10-20261125/receipt.json",
+      "sha256": "6abde3960cc6283dfc624377e94c4af89568ca89e5bcf27cfe15251a4d699bfc",
+      "focused_proof": "bff06a5998e9d584c9a5de2bd9aa187dc9cb4dd0",
+      "qualification": "Both original consumers, embedded metadata and SDK-only bootstrap/render/events; no current native applicability claim.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "repair-19": {
+      "status": "HISTORICAL_REAL_REPAIR_PASS",
+      "source": "d4a0b115b106d4250ea40ad66153d5156847a07c",
+      "sdk_producer": "a2c8a1b1be746461272ba77254603304567c309d",
+      "finalized": "2026-11-25T17:17:19.591333Z",
+      "result": "OriginalRepair1 1PASS/0FAIL/0SKIP, TS2322 repaired via actual tools, strictTS5.9.3, archive imported, actual installed receipt and native42 displayed. Only modelHTTP replies controlled.",
+      "archive_sha256": "2f0f5c55d583a55fbba85d2a7010e55c1f0290ac935c59e3a65e8f5c96228d40",
+      "task": "1220832299334064",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "scriptwidget-source": {
+      "status": "HISTORICAL_ORIGINAL_PROVENANCE",
+      "upstream": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+      "host_adapter_source": "68f04194f00222558c44d5a832e7617a96f62574",
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-revision-provenance-20261125",
+      "qualification": "101 original rows plus2 host adapter derivations; 31byte-identical/70adapted/2adapter. Original native focused services in AI27; not all hardware/providers.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "runtime-native-historical": {
+      "status": "HISTORICAL_EMBEDDED_PASS",
+      "source": "4784dd99c3e5892ef726e7a3cce6587eb7847997",
+      "run": "42926628418",
+      "result": "Host143PASS/1unchangedSKIP; embeddedJITless/WASM interpreter imports/memory/traps/externref/nesting/GC, Workers and128FDcycles pass.",
+      "artifact": "13813704965",
+      "artifact_sha256": "f329036ba1ed870b9afb43ed164418f987505361d2a3276bfef1a89826cab850",
+      "qualification": "Historical Asana evidence only; current fd154/0da recipe+Node401 differs. Do not relabel as current binaries.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "runtime-device-open": {
+      "status": "HISTORICAL_SIGNED_DELIVERY_PHYSICAL_OPEN",
+      "source": "7fa8fe26257c20f57846702fd13db515a0441bfc",
+      "run": "42728397166",
+      "build": "93401",
+      "proof": "2f38a3ec",
+      "path": "docs/voice-recording/TESTFLIGHT_93401_DELIVERY.md",
+      "qualification": "Historical TestFlightVALID/IN_BETA_TESTING, UUID/manifest/checksum verified; deviceHTTPS/suspend and capability acceptance explicitly open. No duplicate delivery.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "runtime-host-0456": {
+      "status": "HISTORICAL_ORIGINAL_PHASES_PASS",
+      "source": "0456adbe395cde2fb986cf058c4a9497c38d1d21",
+      "result": "188PASS/0FAIL/0SKIP; actual long job305328.930458ms. Original32testfiles/assertions/deadlines; bounded --test-concurrency=2. Prep/pack/packed-validation/JITless/seal/reuse all0.",
+      "label": "ORIGINAL_PHASES_WITH_BOUNDED_TEST_CONCURRENCY",
+      "host_zip_sha256": "f66369f3e94d3c1d815a7c137a3ff85818e13615e062fd052f57717c25377f08",
+      "host_receipt_sha256": "c9fa587465f9854ca09a15dc8519ea4d4d45a1d9d069d778b910649d33f1b8c9",
+      "path": "/mnt/development/projects/evidence/hanlin-two-wave-native-20261126/handoff/host-sdk-0456adbe-pass",
+      "comment": "1220939856777349",
+      "qualification": "Not rerun; no attribution to current changedHost or app/system/device release.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "runtime-route-source": {
+      "status": "CURRENT_SOURCE_REVIEW_ONLY",
+      "source": "0da39210a607792feb67ebfd3a25da7a1ec0c548",
+      "observations": [
+        "Expo unknown kind rejects before any backend; actual failures/cancellation remain errors.",
+        "NativeScript typed generic runtime bridge includesNode/TS/Python/JSC/Shell; session callback captures provider and uses CFRunLoopPerformBlock.",
+        "canPresentUI independent of effective capability policy; actual unavailable UI/system error is preserved."
+      ],
+      "native_selectors": [
+        "HanlinUnifiedHostServicesE2ETests/expoLegacyUnknownRuntimeRejectsInsteadOfExecutingJavaScriptCore",
+        "HanlinUnifiedHostServicesE2ETests/expoLegacyRuntimeNamesReachAllFiveActualBackends",
+        "HanlinUnifiedHostServicesE2ETests/expoLegacyPythonFailureDoesNotBecomeOKOrExposeStderrToModuleLogging",
+        "HanlinUnifiedHostServicesE2ETests/expoStructuredInvokeUsesTheSharedReceiptBoundaryAndRejectsUnknownKinds",
+        "HanlinUnifiedHostServicesE2ETests/actualNativeScriptImportsTheGeneratedTypedFacadeAndCallsEveryEngine",
+        "NativeScriptMainRunLoopCallbackTests/testBackgroundCompletionReentersRunLoopInsideMainQueueSynchronousCall"
+      ],
+      "qualification": "Selectors exist in original source. No new native run by this worker. NS5 test is an extension of HanlinUnifiedHostServicesE2ETests, not suite NativeScriptRuntimeWireTests.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "final05-compiler": {
+      "status": "EXECUTED_SOURCE_REGRESSION_PASS",
+      "commit": "b40d2b7f8b20a5a7d9202aaf89e09500c6a64de2",
+      "paths": [
+        "retention-baseline.receipt.json",
+        "retention-baseline-alias.receipt.json",
+        "retention-candidate-jitless.receipt.json",
+        "authoring-complete.receipt.json",
+        "compiler-commit.json"
+      ],
+      "results": [
+        "4new regression PASS under Node24.5.0 --jitless; first two RED baseline fail and harness55s timeout retained, other two separate RED baseline including ENAMETOOLONG.",
+        "Full25authoring tests PASS/0FAIL/0SKIP under Node24.5.0 defaultV8 (notJITless), originalTS6.0.3."
+      ],
+      "qualification": "Original dependencies unchanged, no native producer invoked; new Host archive applicability remains open.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "final05-operation": {
+      "status": "EXECUTED_SOURCE_REGRESSION_PASS",
+      "commit": "4a2c54dadb5618b9ab7d4555454211bf9b94073c",
+      "paths": [
+        "operation-identity-baseline.receipt.json",
+        "operation-http-baseline.receipt.json",
+        "operation-http-transport-baseline.receipt.json",
+        "operation-identity-candidate.receipt.json",
+        "operation-complete-jitless.receipt.json",
+        "operation-commit.json",
+        "dependency-reuse.json"
+      ],
+      "result": "5new regressions PASS; five originalaffected testfiles44PASS/0FAIL/1SKIP, Node24.5.0 --jitless with original node-fetch3.3.2 preload. RealHTTP>32MiBUnicode/cancellation/journal recovery/install/lifecycle included.",
+      "qualification": "Missingdependency/Undici baseline setup failures retained, then two genuine HTTP RED cases established. Opt-in300ssoak SKIP preserved; original labsoak not repeated.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "pro02-bootstrap": {
+      "status": "SOURCE_INTEGRATED_HISTORICAL_PARTIAL_NATIVE",
+      "commit": "4a97a9eb4f938d065f65af333cfa85642369eef8",
+      "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/PRO-02/miniapps/BOOTSTRAP-HANDOFF-4a97a9eb.md",
+      "result": "Lazy original Host package/capability/lifecycle imports integrated. Historical24=23PASS/1FAIL; sole externalmodal blocked Nodebootstrap before modal.",
+      "remaining_selector": "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests/testExternalInvocationSurvivesNestedFullScreenModal",
+      "qualification": "Need original fixture/callback verifier and exact coldlaunch; no newPASS implied.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "pro02-contracts": {
+      "status": "SOURCE_INTEGRATED_TEST_CONTRACT_FIX",
+      "commit": "2a6258a81aaf809f7b08127d219d1c23788a9e70",
+      "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/PRO-02/miniapps-runtime/HANDOFF.md",
+      "qualification": "Tests aligned to actual NativeAPIownership policy; no restoration of removed redundant grants.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "searchable-assertions": {
+      "status": "SOURCE_ASSERTION_REPAIR_ONLY",
+      "path": "docs/miniapp-sdk/evidence/sdk04-searchable-assertions-20261124.json",
+      "qualification": "AI test now exact fullhanlin/query and submit1, previous partialha/count0 alternatives removed. This receipt itself says nativeNOT_RUN; separate SDK19 standalone result is historical proof.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "rnhost-history": {
+      "status": "HISTORICAL_WORKAROUND_NOT_GENERAL_ABI_PROOF",
+      "path": "docs/expo-nativeapi/RESULTS.md",
+      "run": "40718390537",
+      "qualification": "matchContents runtime dynamic_cast failure avoided by explicitRNHostViewdimensions. Currenttask explicitly requires bounded investigation; no currentcrash established.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "optional-full-sdk": {
+      "status": "OWNER_DEFERRED_OPTIONAL",
+      "task": "1220550226632132",
+      "owner_instruction_date": "2026-11-16",
+      "qualification": "FullAppleSDK metadata/BEScrollViewDelegate not prerequisite to ordinaryMiniApps/Skills/Studio.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "expo-integration-history": {
+      "status": "HISTORICAL_SOURCE_MERGE_COMPLETE",
+      "commit": "333352ac251767b8b42e6ccdf37dbcdc7ae49149",
+      "task": "1220016722330173",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "triple-simulation-history": {
+      "status": "SIMULATION_ONLY",
+      "task": "1220032936451246",
+      "qualification": "Latest comment virtualmerge ofChat9bf36a0/Runtime5a0168f/Expo333352a, notcurrentmain acceptance.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "translation-history": {
+      "status": "ORIGINAL_OWNER_SOURCE_HANDOFF",
+      "task": "1220085834918243",
+      "ui_commit": "1b5c4d01dc1f38a133cc289c2a9eb207bb97a0e9",
+      "producer": "aaa1a882cc7e5c8401da727b509c500da58a6d66",
+      "integrated": "f5ab6b9c03620eceb90d52930dde40a9dc08bdd4",
+      "qualification": "Original sessioncancel bound; native acceptance belongsoriginalChat/Apple/extensionowners.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "runtime05-remediation": {
+      "status": "SOURCE_AUDIT_IN_ASANA",
+      "task": "1220547780571007",
+      "qualification": "Currentfilessame at4ed3/f096; plan/recheck/receipt wired. Manager-action UIhook remainsmissingperlatestcomment; FINAL04owns.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false,
+      "superseded_by": "runtime05-current-owner-audit; historical missing-hook wording is not a verified current source gap."
+    },
+    "final05-workspace": {
+      "status": "EXECUTED_SOURCE_REGRESSION_PASS",
+      "commit": "122566f8a3ad62d42ca5e08cc0a1cf2e9fb20f79",
+      "paths": [
+        "workspace-baseline.receipt.json",
+        "workspace-candidate.receipt.json",
+        "workspace-host-suite.receipt.json",
+        "workspace-commit.json",
+        "workspace-review.diff"
+      ],
+      "results": "Actual authenticated HTTP RED4FAIL/1PASS; candidate5PASS; original two affected HostHTTP/CLI/bootstrap files18PASS/0FAIL/0SKIP, Node24.5.0 JITless,23.39s. Missing/nonstring/empty workspace rejected before execution, failed journal/nooutput/healthyHost; external/relative/symlink explicit paths retain success.",
+      "asana_claim": "1221154098815687",
+      "asana_completion": "1221154357918520",
+      "qualification": "No newnative acceptance, unchangeddeps, no producer/soak. Parent owns authenticated source-identical publication and original PRO03 owns Hostrefresh/native gates.",
+      "historical_snapshot": "2026-12-04T02:03 source ledger",
+      "current_candidate_attribution": false
+    },
+    "final05-creation": {
+      "source": "18a5069ac8f58b369d7357d19223b8acb131a99d",
+      "path": "docs/miniapp-sdk/evidence/2026-12-04-studio-creation",
+      "result": "19 unique original Foundation transfer component cases PASS;14 repeated executions separately recorded.",
+      "notEstablished": "Actual App ingress/composer/live provider/build/install/native UI acceptance."
+    },
+    "final05-visual-properties": {
+      "source": "17663cab + f2466e9",
+      "paths": [
+        "docs/miniapp-sdk/evidence/2026-12-04-visual-properties/VERIFICATION.json",
+        "docs/miniapp-sdk/evidence/2026-12-04-visual-properties/versions/VERIFICATION.json",
+        "docs/miniapp-sdk/evidence/2026-12-04-visual-properties/consumer/REVIEW.json"
+      ],
+      "result": "Original AST/checker portable suite21; strict-version followup9 PASS =7 new negative cases plus2 positive cases, not all new. Original Swift consumer component28 cases passed on its own source receipt.",
+      "notEstablished": "Current admitted upstream SDK example acceptance, App/UI/runtime/install behavior."
+    },
+    "final05-native-files": {
+      "sources": [
+        "8b67cffb03997f970595c2f51b5612d32f256fbd",
+        "0bf4fcb84d0c31bcaf83c30f4acd593fe1e50bba",
+        "6da1e8a5b135f3740b517d296ccf9ab69d23d11d"
+      ],
+      "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files",
+      "result": "Five actual JS facade cases RED5 FAIL→5 PASS with explicit native wire fixture. Original generator write/check succeeded;9 affected cases include same5 plus4 originals, not9 new. Strict TS negative cases retained.",
+      "nativeGate": "Five authored real original Host composition selectors NOT_RUN; no native facade/IO/VM proof from fixtures."
+    },
+    "final05-w4-first-two": {
+      "sources": [
+        "e38046c256656d2f994ee2253b438252b0fdbf46",
+        "11da0135c3ea432c24d8bd9f1a2202b2d935e192"
+      ],
+      "path": "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/first-two",
+      "result": "11 model cases PASS; syntax/source-declaration inspection separate.",
+      "custody": "Exact pre-run model byte snapshot NOT_RECORDED; report only operator-observed source continuity, preserved correction11da. No retroactive source-binding claim.",
+      "notEstablished": "App/SDK/native build/runtime/storage/UI."
+    },
+    "final05-w4-dashboard-game": {
+      "source": "37d093dace3d1dc6bb903235650922f9f1a66e7f",
+      "path": "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/dashboard-game",
+      "result": "12 model cases PASS;22 exact source/test pre/post identities match sealedGit. Original upstream declarations inspected.",
+      "notEstablished": "App/SDK/native build/runtime/storage/UI."
+    },
+    "final05-w4-image": {
+      "source": "b6a57175c849ab20cd3d909da6f90913f73e4c15",
+      "path": "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/image-editor",
+      "result": "Root executed8 strict TS5.9.3/Node24.5 JITless model cases ONCE:8 PASS0 FAIL0 SKIP;11 exact pre/post inputs. Four-file syntax and9-file original collector separate.",
+      "resultSHA256": "7450ea31c837a6818dea1a7587ff6a65bce50dc6bfd7d48363361f2962569b5a",
+      "verificationSHA256": "9975891edfa2c04482c2d5e8c5eb98af11efce1a207bf0d2b2299bc8ceacffe7",
+      "independentReview": "a46096a55820139eb993e2fc31a002d6044355f6",
+      "notEstablished": "NativeScript VM, native drawing/PNG, actual Host files, SDK API typecheck/build/install/RTL/device."
+    },
+    "final05-examples-propagation": {
+      "source": "1dce959f6b3e68284f01600a4192161642fff01b",
+      "path": "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/propagation",
+      "result": "Original collector/copy exported9 original-index projects and78 exact source rows at6c809 source (40 new files for4Expo projects). This predates the image extension; no claim current full SDK copy has run.",
+      "notEstablished": "Current shipping SDK/Studio gallery inclusion, SDK producer, native acceptance."
+    },
+    "final05-receipt-publication": {
+      "source": "fe29df4632d5efc4aa0faf4747adb3515ace446b",
+      "path": "docs/miniapp-sdk/evidence/2026-12-04-authoring-receipt-publication",
+      "result": "Same2 actual compiler/filesystem cases RED1 FAIL1 PASS→GREEN2 PASS0 FAIL0 SKIP under Node24.5 JITless/TS6.0.3. Real EISDIR, owned-stage cleanup, source/prior-package preservation, successful durable receipt and actual revalidation. Original25 tests not rerun.",
+      "verificationSHA256": "22dc2c5f2259621b7877b0a519aec30d5b28dd96331cb69abbe7b2f92d450b78",
+      "notEstablished": "Current Host archive/native App/SDK/release admission."
+    },
+    "final05-gallery-draft-review": {
+      "review": "fa67e7b3a16c2680b17d7e6344c9985e0f36e5ff",
+      "reviewedSource": "466faba355b39a479f62d1034f830e1f28648a07",
+      "path": "docs/product-split/evidence/final05-studio-reference-review-20261204/REVIEW.json",
+      "result": "Read-only source/custody CLEAR. No reviewer test rerun.",
+      "laterGate": "Original Mac1 job_3ccce6e17ce1 failed localization symbol generation before13newcases. fa408 and0331 are subsequent narrow source fixes; no followup native PASS asserted."
+    },
+    "original-gallery-callback": {
+      "source": "6f9dc22071bf96dbcd95c7bb82fec31e962680d4",
+      "tree": "e7a53723a54434b1c908da1e772f33dbe82d9bb8",
+      "asanaStory": "1221157205926951",
+      "result": "Original FINAL01 reports exact3-path public source readback and syntax/resource qualifications. This worker read original handoff; parent handles independent Git intake.",
+      "notEstablished": "Actual touch/layout/VoiceOver/consumer UI or generated-runtime conversion."
+    },
+    "runtime05-current-owner-audit": {
+      "source": "66bb635c37242441bd6a052dbec2f4534c26d0a1",
+      "asanaStory": "1221156737259009",
+      "receiptSHA256": "f2cd8911332f892f4eba1b40f3aaa70b7f767f75ce518f794458ceb10c6bf26c",
+      "result": "Original FINAL04 source audit reports no independent current Runtime05 defect; node facts20 unchanged, wrapper expectation52, no rerun. Original App5methods12invocations NOT_RUN.",
+      "supersedes": "Historical missing-manager-hook statement is not current verified source absence."
+    },
+    "original-producer-latest": {
+      "asanaStory": "1221156947581339",
+      "run": "47264940363",
+      "sourceLabel": "3aeb",
+      "result": "Original operator reports native prepare/export completed, later UI failed; publisher SUCCESS remains blocked. Exact UI failure log/cause pending original operator.",
+      "frozenHostSHA256": "4a13405252351d3a3f846300cbf35d4bc10801d0fd1d984dae74f1260e7e6375",
+      "frozenAppSourceLabel": "99158",
+      "qualification": "No producer repeated, no archive downloaded/extracted, no following-source current-SDK admission implied."
+    }
+  },
+  "entries": [
+    {
+      "task_id": "1220373592380175",
+      "name": "[P0][MINIAPP-SDK] ספריות מקוריות, APIs, טיפוסים, בנייה וייבוא — Expo, NativeScript, ScriptWidget",
+      "asana_completed": false,
+      "asana_modified_at": "2026-12-04T05:45:53.623Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220373592380175",
+      "area": "SDK parent",
+      "code_paths": [
+        "Scripts/MiniApps/stage-sdk.mjs",
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "AI_HLY/Downstream/RuntimeCore/Core/MiniAppAuthoringService.swift"
+      ],
+      "source_observation": "All 11 immediate SDK children are mapped. Nine historically scoped completions remain completed. Original SDK/compiler/type/manifest systems are extended rather than replaced. FINAL05 now includes real creation transport, AST/checker-backed visual edits, canonical NativeScript files, five W4 sample families at source level, and durable compiler-receipt publication.",
+      "accepted_evidence": [
+        "sdk73ff-publish",
+        "sdk19-native",
+        "final05-compiler",
+        "original-producer-latest",
+        "final05-creation",
+        "final05-visual-properties",
+        "final05-native-files",
+        "final05-receipt-publication"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Admit exact following-source Host/SDK/native closure through original PRO03. SDK73ff remains historical success; no current shipping SDK directory is admitted for the following-stage deltas.",
+        "Original run47264940363/3aeb completed native prepare/export then failed UI; publisher SUCCESS and exact UI-failure disposition remain original-owner gates.",
+        "Actual standalone/consumer SDK authoring, install/open/action/persistence, both engines and affected system/native/device gates remain separate. W4 source breadth is not five-family product acceptance."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [
+        "1221155803176108",
+        "1221156116484545",
+        "1221156689096334"
+      ],
+      "child_ids": [
+        "1220849081007269",
+        "1220829472845488",
+        "1220832299334064",
+        "1220373832827086",
+        "1220373592513501",
+        "1220373832815088",
+        "1220373635419168",
+        "1220373483148840",
+        "1220373832827017",
+        "1220373608755846",
+        "1220373483150660"
+      ],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220373483148840",
+      "name": "[SDK-01][AUDIT] מיפוי מקור סמכותי וגרסאות Host/Runtime/Bridge לשני המנועים",
+      "asana_completed": true,
+      "asana_modified_at": "2026-11-24T10:43:11.767Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/task/1220373483148840",
+      "area": "SDK01 audit",
+      "code_paths": [
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "docs/miniapp-sdk/source-inventory.json",
+        "docs/miniapp-sdk/MANIFEST_REFERENCE.md"
+      ],
+      "source_observation": "Scoped completed: source/version/export/manifest reachability audit, not runtime coverage of every export.",
+      "accepted_evidence": [
+        "sdk01-02-06"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Reconcile updated generated audit documents with original producer output/current source; no need to recreate the audit system."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [
+        "1220491218350489",
+        "1220492323099535"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220373483150660",
+      "name": "[SDK-02][CONTRACT] מניפסטים, גרסאות ויכולות — חוזה חבילה בר־בדיקה",
+      "asana_completed": true,
+      "asana_modified_at": "2026-11-24T10:43:11.719Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/task/1220373483150660",
+      "area": "SDK02 contract",
+      "code_paths": [
+        "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinPackageCenter.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift"
+      ],
+      "source_observation": "Scoped completed contract and negative cases; active modern contracts preserved independently of legacy Scripting freeze.",
+      "accepted_evidence": [
+        "sdk01-02-06"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Current host-bound extension envelopes/exposures must remain aligned with original INT owners; imported package/device gates not implied by scoped closure."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [
+        "1220510131836274",
+        "1220511263337437",
+        "1220851625115597"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220373608755846",
+      "name": "[SDK-03][NATIVESCRIPT] TypeScript SDK מלא ומדויק ל-Core ו-Direct Native iOS APIs",
+      "asana_completed": true,
+      "asana_modified_at": "2026-11-25T20:32:15.725Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/task/1220373608755846",
+      "area": "SDK03 NativeScript",
+      "code_paths": [
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+        "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift",
+        "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift"
+      ],
+      "source_observation": "Original NativeScript/Core/direct native typed facade and five-runtime session-bound route remain. FINAL05 adds files read/write/delete/list through the same canonical Expo/NativeScript broker using captured original host context; original all/direct-access policy is preserved. Existing missing reads return null and zero-byte files remain empty base64. Original native Workspace restore dependency closure was consumed before original type generation.",
+      "accepted_evidence": [
+        "sdk19-native",
+        "runtime-route-source",
+        "final05-native-files"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Five new original Host composition selectors are authored and NOT_RUN; original generated five-runtime and main-runloop selectors also require admitted App/Host inputs.",
+        "Facade fixture and strict TypeScript results do not prove NativeScript VM, Foundation I/O, physical APIs or package/window behavior. Original package/app authority is not the legacy per-window dataRootDirectory."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [
+        "1220541306708095",
+        "1220541303235997",
+        "1220541303372968"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220373832827086",
+      "name": "[SDK-04][EXPO] TypeScript SDK מלא, Expo SwiftUI, Generated Bridge ו-native-api",
+      "asana_completed": true,
+      "asana_modified_at": "2026-11-25T20:32:16.009Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/task/1220373832827086",
+      "area": "SDK04 Expo",
+      "code_paths": [
+        "Packages/HanlinExpoUI/src/manual-components.tsx",
+        "Packages/HanlinExpoUI/src/generated/views.tsx",
+        "Packages/HanlinExpoUI/src/host-services.ts",
+        "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoUIModule.swift"
+      ],
+      "source_observation": "Original Expo adapters/direct native API remain; invalid runtime kinds reject before execution instead of falling back to JSC. Four existing Expo files wire cases now delegate the same canonical broker without changing their wire semantics. New examples use actual original @expo/ui58.0.29 declarations, not a replacement renderer.",
+      "accepted_evidence": [
+        "sdk19-native",
+        "runtime-route-source",
+        "final05-native-files",
+        "final05-w4-first-two",
+        "final05-w4-dashboard-game"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Current native exported adapter, storage and Host-service acceptance requires exact admitted inputs. Historical adapter counts remain source-qualified, not a count of actual OS effects.",
+        "Current four Expo W4 examples still need exact prepared-SDK typecheck/build/install/run/actions/persistence/RTL/invalid-state and physical gates."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [
+        "1220500902262475",
+        "1220539611089600"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220373832827017",
+      "name": "[SDK-05][DOCS+EXAMPLES] מדריך מחברים ותבניות importable ל-NativeScript ול-Expo",
+      "asana_completed": true,
+      "asana_modified_at": "2026-11-24T11:57:07.192Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/task/1220373832827017",
+      "area": "SDK05 docs/examples",
+      "code_paths": [
+        "Scripts/MiniApps/check-authoring-examples.mjs",
+        "Scripts/MiniApps/authoring-examples.json",
+        "Scripts/MiniApps/miniapp.mjs"
+      ],
+      "source_observation": "Historical documentation/SDK-only authoring scope remains completed. Original Button actionParameters guide/type repair was delivered by its owner and source-proof accepted; it is no longer listed as an outstanding missing API. Four real Expo sample projects were added to the original index, and the original NativeScript image drawing sample was expanded without changing its native drawing regression.",
+      "accepted_evidence": [
+        "sdk05",
+        "sdk73ff-publish",
+        "final05-w4-first-two",
+        "final05-w4-dashboard-game",
+        "final05-w4-image",
+        "final05-examples-propagation"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "The affected original authoring-example validation requires a current admitted SDK path/source/compiler receipt; the old validation extraction with overrides is not a current shipping SDK.",
+        "Original collector/copy source proof establishes inclusion, not a released gallery. The historical73ff artifact does not contain these later examples."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220373592513501",
+      "name": "[SDK-06][VALIDATOR] כלי CLI אחיד: validate + compile + package + diagnostics",
+      "asana_completed": true,
+      "asana_modified_at": "2026-12-04T06:19:10.923Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/task/1220373592513501",
+      "area": "SDK06 validator/compiler",
+      "code_paths": [
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "Scripts/MiniApps/miniapp.mjs",
+        "AI_HLY/Downstream/RuntimeCore/Tools/MiniAppAuthoringTool.swift"
+      ],
+      "source_observation": "Original real TypeScript/Metro/NativeScript pipeline, diagnostics and archive validation retained. FINAL05 fixes retained-source/output alias recursion and external-source escape, extends original inspection with exact-source/provenance-qualified typed literal proposals, and fixes a genuine EISDIR false-success bug: succeeded/preparedPackagePath publish only after actual durable receipt write.",
+      "accepted_evidence": [
+        "sdk01-02-06",
+        "final05-compiler",
+        "final05-visual-properties",
+        "final05-receipt-publication"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Portable compiler/model tests are source-bound; actual current Host archive must carry following-source JS and admitted original dependencies before Studio/SDK/import/repair product acceptance.",
+        "No remaining compiler product defect is asserted solely from a task remaining open. Historical SDK06 completion is preserved; new source is a following-stage repair."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [
+        "1221156947469840",
+        "1221156949254136",
+        "1221157217324480"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220373832815088",
+      "name": "[SDK-07][CI+FIXTURES] בדיקות golden, negative, import/install/relaunch ו-conformance",
+      "asana_completed": false,
+      "asana_modified_at": "2026-11-29T07:21:22.971Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/task/1220373832815088",
+      "area": "SDK07 CI/conformance",
+      "code_paths": [
+        ".github/workflows",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift",
+        "AI_HLYTests/NativeScriptRuntimeWireTests.swift",
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+      ],
+      "source_observation": "Original conformance, negative, real import, SDK-only and UI suites remain. Focused new defects have source-bound RED/GREEN receipts without weaker assertions; existing opt-in soak SKIP remains explicit. Five native Host file selectors and actual Studio/create/edit/install selectors are authored; they are not counted as run.",
+      "accepted_evidence": [
+        "sdk19-native",
+        "final05-compiler",
+        "final05-operation",
+        "pro02-bootstrap",
+        "original-producer-latest",
+        "final05-native-files",
+        "final05-gallery-draft-review"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Original run47264940363 failed UI after native export; obtain the exact original failure and repair only the proven affected source.",
+        "UX original gallery draft component job_3ccce6e17ce1 failed GenerateStringSymbols before13cases due New folder/New Folder collision. Sourcefa408 fixes the key; subsequent original resource gate also exposed Shared Items confirmation collision, with narrow root0331 fix. Candidate original component/App gate still needs its actual result; syntax/resource-only evidence is not App acceptance.",
+        "Affected App build/test/runtime, engine, live provider, simulator/device/upgrade gates remain distinct. Do not rerun original labs or relabel historical inputs."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [
+        "1220852623195542",
+        "1220834281404212",
+        "1220885470131525"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220373635419168",
+      "name": "[SDK-08][RELEASE GATE] תוצר SDK מגרסת Host ואימות באייפד",
+      "asana_completed": false,
+      "asana_modified_at": "2026-11-29T07:21:22.898Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/task/1220373635419168",
+      "area": "SDK08 release",
+      "code_paths": [
+        "Scripts/MiniApps/stage-sdk.mjs",
+        "Scripts/Runtime/runtime_host_archive.py",
+        "Scripts/Runtime/runtime_native_identity.py"
+      ],
+      "source_observation": "SDK73ff release468455140/run47221435521 remains historical successful original publication. Later producer attempts are separately identified. Stage6 PR38 source was fetch/readback verified; image/receipt continuation leaves are private reviewed source until parent publishes them.",
+      "accepted_evidence": [
+        "sdk73ff-publish",
+        "original-producer-latest"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Original PRO03 retains existing producer, main, signed artifacts, catalog c43 and release route. Current 3aeb producer publisher SUCCESS is blocked after UI failure, while App991/Host4a frozen inputs remain unchanged.",
+        "Following-source consumer source/ABI/lock/manifest admission and actual install/upgrade/device validation remain open. No duplicate TestFlight/upload or current Xcode qualification is claimed."
+      ],
+      "owner": "Original PRO-03 / original publisher; FINAL-05 supplies isolated changes",
+      "latest_bounded_comment_ids": [
+        "1220885562508368"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220849081007269",
+      "name": "[MINIAPP-SCRIPTWIDGET] שילוב שירותי ה־API המקוריים והטיפוסים העדכניים",
+      "asana_completed": true,
+      "asana_modified_at": "2026-11-25T20:32:16.027Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220849081007269",
+      "area": "ScriptWidget original API/types",
+      "code_paths": [
+        "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+        "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal"
+      ],
+      "source_observation": "Original ScriptWidget remains active and is not the frozen legacy engine. Original guide/type repair, actual actionParameters executor delivery, JSON null/array storage and cancellation continuation leaves are handled by their original owners and source-qualified proof; no duplicate API implementation or generator exists.",
+      "accepted_evidence": [
+        "sdk19-native",
+        "scriptwidget-source"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Use bridge owner's current44-task ledger for exact native ScriptWidget scopes; component cases do not close WidgetKit/system/app/physical acceptance.",
+        "Current following-source SDK provenance and consumed service declarations require original producer admission; historical upstream service provenance remains separately qualified."
+      ],
+      "owner": "FINAL-05 bridge_extensions; release11301_seal for current guide/API fix",
+      "latest_bounded_comment_ids": [
+        "1220846184187106",
+        "1220846197858523"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220829472845488",
+      "name": "[MINIAPP-UPSTREAM] ספריות מקוריות ועדכון בבנייה — Expo, NativeScript, ScriptWidget",
+      "asana_completed": true,
+      "asana_modified_at": "2026-11-25T18:34:31.385Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220829472845488",
+      "area": "Upstream original libraries",
+      "code_paths": [
+        "Scripts/MiniApps/resolve-upstreams.mjs",
+        "Scripts/MiniApps/refresh-original-sources.mjs",
+        "Scripts/MiniApps/upstream-resolution.json",
+        "Packages/HanlinExpoUI/package.json",
+        "Packages/HanlinNativeScriptRuntime/Package.swift"
+      ],
+      "source_observation": "Original resolution/locks/preparation maintained; scoped completed after ExpoAsset and NativeScript Core metadata omission repairs. No replacement SDK or engine.",
+      "accepted_evidence": [
+        "upstream-10",
+        "original-producer-latest"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Original exporter seal preservation fixes were delivered by original owners; run47264940363 native export completed but later UI failed. Original PRO03 is qualifying the actual signed Hermes container and its original slices.",
+        "A directory with validation-only generated overrides and an old manifest is not an admitted shipping SDK; no fresh upstream/source/ABI/lock applicability is inferred."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [
+        "1220833413019525",
+        "1220834582919765",
+        "1220885510229372"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220832299334064",
+      "name": "[MINIAPP-REPAIR] Sheet שגיאות מסודר + שליחה לסוכן ותיקון חבילה",
+      "asana_completed": true,
+      "asana_modified_at": "2026-11-25T17:32:18.771Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220832299334064",
+      "area": "Repair handoff",
+      "code_paths": [
+        "AI_HLY/Downstream/RuntimeCore/Tools/MiniAppAuthoringTool.swift",
+        "AI_HLY/Downstream/SDK/MiniAppRepairCoordinator.swift",
+        "Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift"
+      ],
+      "source_observation": "Original repair route remains; original versioned transfer now also carries genuine create requests with active engine, durable claim/submitted/installed receipts and exact installation-transfer linkage. Receiving coordinator mounts the original composer and uses existing write/validate/build/import tools. Original Delivery importer now binds its own attempt/result, not unrelated mutable importer state.",
+      "accepted_evidence": [
+        "repair-19",
+        "final05-compiler",
+        "final05-creation",
+        "final05-receipt-publication"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "19 unique actual Foundation component cases passed on exact transfer source;14 repeated executions are explicitly separate. This does not prove original app ingress/composer/live-provider installation.",
+        "Current importer composition and actual standalone create/repair/import/retain-source/reopen/native UI acceptance remains open with UX; no fake repair archive/new provider/store is used."
+      ],
+      "owner": "FINAL-05 miniapps_ux_studio + existing composer owners",
+      "latest_bounded_comment_ids": [
+        "1220846173031173"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220369388989551",
+      "name": "[P0][RUNTIME-AUTONOMY-V3] סביבת סוכן פתוחה — Python/npm/WASM/Shell; לביצוע לאחר העבודה הנוכחית",
+      "asana_completed": false,
+      "asana_modified_at": "2026-12-04T02:01:47.879Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220369388989551",
+      "area": "Runtime autonomy",
+      "code_paths": [
+        "AI_HLY/Downstream/RuntimeCore/Core/AppRuntimeCore.swift",
+        "AI_HLY/Downstream/RuntimeCore/Core/RuntimeQueuedExecution.swift",
+        "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift",
+        "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift",
+        "AI_HLY/Downstream/RuntimeCore/Python/PythonRuntimeService.swift",
+        "AI_HLY/Downstream/RuntimeCore/Shell/ShellRuntimeService.swift",
+        "AI_HLY/Downstream/RuntimeCore/JavaScriptCore/JavaScriptCoreRuntimeService.swift",
+        "RuntimeDependencies.lock.json",
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/host.mjs",
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs"
+      ],
+      "source_observation": "Original shared five-runtime services, lifecycle/queue/journal/background continuation/network/storage/import paths and pinned original RuntimeCore remain present. FINAL05 fixes operation identity/callback ownership and rejects undeclared workspace before path.resolve, preventing accidental Host-cwd execution. Legacy Scripting-JSC/ScriptUI stays frozen; shared runtimes remain active.",
+      "accepted_evidence": [
+        "runtime-native-historical",
+        "runtime-host-0456",
+        "final05-operation",
+        "final05-workspace"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Current embedded original RuntimeCore/source/Host applicability and actual device HTTPS/FD/suspend/concurrency/cancellation gates remain open where no equivalent original receipt exists.",
+        "Historical c562bf RuntimeAutonomyV3Tests passive-boundaries harness is not an ancestor of the initial base; exact intake/equivalence is pending, not proof of a missing runtime feature and not current108-test acceptance."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [
+        "1220769726891147",
+        "1221154098815687",
+        "1221154357918520"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220016668944519",
+      "name": "[P0][NODE-HTTPS] לאבחן ולתקן fetch/Undici ו־File Descriptor בסביבת Node המוטמעת ב־iPad",
+      "asana_completed": false,
+      "asana_modified_at": "2026-11-10T01:31:47.164Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220016668944519",
+      "area": "Node HTTPS/FD",
+      "code_paths": [
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/fetch-compatibility.mjs",
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-conformance.test.mjs",
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/network-diagnostics.test.mjs",
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/warning-diagnostics.test.mjs",
+        "Scripts/Runtime/Tests/wasm-interpreter-probe.mjs"
+      ],
+      "source_observation": "Original JITless-compatible node-fetch transport retained; own authentic HTTP tests needed original preload because stock Node24.5 JITless Undici requires WASM. No fake HTTPS or V8 fallback introduced.",
+      "accepted_evidence": [
+        "runtime-native-historical",
+        "runtime-device-open",
+        "final05-operation"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Current embedded iPad HTTPS/FD/suspend assertions require source-bound native/device evidence; historical signed93401 delivery did not close device QA."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220016619489134",
+      "name": "[P0][CAPABILITY-POLICY] לבטל חסימות ואישורי Hanlin מיותרים ל־Native API, רשת ומנועי ריצה",
+      "asana_completed": false,
+      "asana_modified_at": "2026-11-10T04:00:25.776Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220016619489134",
+      "area": "Capability policy",
+      "code_paths": [
+        "AI_HLY/Downstream/RuntimeCore/Core/RuntimePolicy.swift",
+        "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift"
+      ],
+      "source_observation": "Personal host effective capabilities union all; actual OS availability and canPresentUI remain separate. No new Hanlin grant prompts or permission layer added.",
+      "accepted_evidence": [
+        "runtime-device-open",
+        "runtime-route-source",
+        "pro02-contracts"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Current existing-permission/runtime/device acceptance; cross-window Apple presenter ownership belongs to FINAL03 investigation, not assumed broken."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [],
+      "child_ids": [
+        "1220369388989551"
+      ],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220016667564639",
+      "name": "[P0][EXPO-SEARCHABLE] לתקן ולוודא הצגת List ו־onSubmit בשדה Searchable הנייטיבי",
+      "asana_completed": false,
+      "asana_modified_at": "2026-10-29T13:31:29.182Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220016667564639",
+      "area": "Expo Searchable",
+      "code_paths": [
+        "Packages/HanlinExpoUI/src/manual-components.tsx",
+        "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoUIModule.swift",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift"
+      ],
+      "source_observation": "Direct child rendering and legacy Slot compatibility are now present. Current testStandaloneExpoManualInputLayoutAndDataAdapters checks native query/submit; ModularSearch uses same real Searchable. October description predates later scoped acceptance.",
+      "accepted_evidence": [
+        "sdk19-native",
+        "searchable-assertions"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Affected current standalone UI must show content, exact native onSubmit and original Sefaria load; physical upgrade gate remains open. No reproduced source bug in current Searchable."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220016619531243",
+      "name": "[P0][EXPO-PROBE-INSTALL] לתקן את הייבוא/ההתקנה של ExpoSwiftUIProbeA לפני בדיקת Searchable",
+      "asana_completed": false,
+      "asana_modified_at": "2026-10-29T13:31:28.295Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220016619531243",
+      "area": "Expo Probe import",
+      "code_paths": [
+        "Fixtures/ExpoSwiftUIProbe",
+        "Fixtures/ExpoNativeAPIProbe",
+        "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinPackageCenter.swift",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift"
+      ],
+      "source_observation": "Original real probe packages/build/validation/import paths exist and later SDK-only/adapter cases passed at SDK19; old40840239523 pre-Searchable failure remains historical.",
+      "accepted_evidence": [
+        "sdk19-native",
+        "upstream-10"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Current exact fixture/Host/SDK manifest compatibility and actual import decisions must be bound to fresh candidate; do not reattribute old failure or Metro-only success."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220016722447095",
+      "name": "[P1][RNHOSTVIEW] לאמת את שורש EXC_BAD_ACCESS ב־ExpoModulesCore בלי להסתפק בעקיפת matchContents",
+      "asana_completed": false,
+      "asana_modified_at": "2026-10-29T13:25:39.269Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220016722447095",
+      "area": "RNHostView sizing",
+      "code_paths": [
+        "Fixtures/ExpoNativeAPIProbe/App.tsx",
+        "Fixtures/ExpoSwiftUIProbe/GeneratedViewsProbe.tsx",
+        "AI_HLYUITests/HanlinExpoNativeAPIIntegrationUITests.swift",
+        "docs/expo-nativeapi/RESULTS.md"
+      ],
+      "source_observation": "Current native-api fixture mounts actual UILabel/UISwitch/controller with explicit dimensions and no RNHostView matchContents. Different upstream <Host matchContents> around EmptyView is not RNHostView. No current crash reproduced.",
+      "accepted_evidence": [
+        "rnhost-history"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Remaining actual investigation: original ABI/layout matchContents variants and boundaries, including simulator/device when applicable. Explicit-size workaround alone does not prove general dynamic_cast ABI root cause."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220016587511252",
+      "name": "[P1][EXPO-UI-SLOTS] לבדוק רכיבי Presentation/Inspector/Slot נוספים לאחר תיקון Searchable",
+      "asana_completed": false,
+      "asana_modified_at": "2026-10-29T13:31:29.150Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220016587511252",
+      "area": "Expo Presentation/Inspector slots",
+      "code_paths": [
+        "Packages/HanlinExpoUI/src/manual-components.tsx",
+        "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoUIModule.swift",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift"
+      ],
+      "source_observation": "Manual native Presentation/Inspector plus generated GroupBox slot tests are present; current selectors include presentation/dismissal and generated slots. No current missing-body defect reproduced.",
+      "accepted_evidence": [
+        "sdk19-native"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Current exact native child content/events/nesting/dismissal/lifecycle and physical limits remain open; no framework rewrite based on October suspicion."
+      ],
+      "owner": "FINAL-05 / original PRO-03 for native integration",
+      "latest_bounded_comment_ids": [],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1219603102281398",
+      "name": "[P1][WX-07..09] NativeScript widget/intent + Translation MiniApp",
+      "asana_completed": false,
+      "asana_modified_at": "2026-11-10T04:00:25.581Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1219603102281398",
+      "area": "NS Widget/Intent/Translation",
+      "code_paths": [
+        "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift"
+      ],
+      "source_observation": "NativeScript system actions remain separate from Expo Widgets/ScriptWidget renderers. Existing extension snapshot source paths and generic runtime routing preserved.",
+      "accepted_evidence": [
+        "runtime-route-source"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Widget/intent JSON, translation entry, system callback/lifecycle/invalidation require bridge/extension matrix; not proved by foreground NS/Expo SDK cases."
+      ],
+      "owner": "FINAL-05 bridge_extensions; FINAL03 Apple services",
+      "latest_bounded_comment_ids": [],
+      "child_ids": [
+        "1220085834918243"
+      ],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1219603102281750",
+      "name": "[P0][Intents] תקינות NativeScript resume/replay ללא חסימות הרשאה פנימיות",
+      "asana_completed": false,
+      "asana_modified_at": "2026-10-29T13:29:59.505Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1219603102281750",
+      "area": "NativeScript resume/replay",
+      "code_paths": [
+        "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m"
+      ],
+      "source_observation": "Bound bridge and session callback ownership retained. Correctness must reject stale/uninstalled/replayed actions without adding repeated permission prompts.",
+      "accepted_evidence": [
+        "runtime-route-source",
+        "sdk19-native"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Current extension owner must validate generation/replay/uninstall/resume against durable router and exact engine sessions; standalone foreground pass does not close system acceptance."
+      ],
+      "owner": "FINAL-05 bridge_extensions with runtime_sdk",
+      "latest_bounded_comment_ids": [],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220546710400478",
+      "name": "[P0][SKILL-RUNTIME-05] Skill Compatibility/Readiness + Execution Planner — engine selection Native/iSH",
+      "asana_completed": false,
+      "asana_modified_at": "2026-12-04T06:01:00.933Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220546710400478",
+      "area": "Runtime05 planner/shared-engine boundary",
+      "code_paths": [
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift",
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeService.swift",
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-jobs.mjs",
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/host.mjs"
+      ],
+      "source_observation": "FINAL04 retains original SkillRuntimePlanner/eligibility. FINAL05 actual shared Host execution-jobs correction preserves authenticated request bytes and claimed callback identity. FINAL04 current audit at66bb635 reports27paths/24byte-identical, original Node facts20 unchanged, wrapper expected count52, and no independent current Runtime05 source defect.",
+      "accepted_evidence": [
+        "final05-operation",
+        "runtime05-current-owner-audit"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "FINAL04 owns original planned App gate5methods/12invocations NOT_RUN. Current Host/native admission for FINAL05 engine deltas remains separate.",
+        "No duplicate planner/manager/AST or source-defect assertion based only on historic remediation comments."
+      ],
+      "owner": "FINAL04 planner; FINAL05 shared engine",
+      "latest_bounded_comment_ids": [
+        "1221153560259862",
+        "1221155012417359",
+        "1221156737259009"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220550226632132",
+      "name": "[P3][BACKLOG / OPTIONAL] NativeScript — הרחבת Full-SDK Metadata ופתרון BEScrollViewDelegate (לא חוסם Skills)",
+      "asana_completed": false,
+      "asana_modified_at": "2026-11-16T00:56:28.037Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220550226632132",
+      "area": "Optional Full Apple SDK",
+      "code_paths": [
+        "Packages/HanlinNativeScriptRuntime/Package.swift"
+      ],
+      "source_observation": "Explicit owner-deferred optional Full-SDK/BEScrollViewDelegate expansion; not a prerequisite for current ordinary MiniApps/Skills/Studio.",
+      "accepted_evidence": [
+        "optional-full-sdk"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "No active implementation required by current owner instruction. If base runtime fails, reproduce separate mandatory bug; do not automatically regenerate whole Apple SDK."
+      ],
+      "owner": "Deferred optional",
+      "latest_bounded_comment_ids": [],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220016722330173",
+      "name": "[P0][EXPO-INTEGRATION] מיזוג 4 ענפי Expo הושלם — CI / QA / Release Gate פתוחים",
+      "asana_completed": false,
+      "asana_modified_at": "2026-10-29T20:09:38.060Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220016722330173",
+      "area": "Expo historical four-branch integration",
+      "code_paths": [
+        "Packages/HanlinExpoRuntime",
+        "Packages/HanlinExpoUI"
+      ],
+      "source_observation": "Historical integration333352ac251767b8b42e6ccdf37dbcdc7ae49149 already exists. Open old task does not authorize repeating merge.",
+      "accepted_evidence": [
+        "expo-integration-history"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Current PRO03 integration/source gate only; no duplicate historical branch merge."
+      ],
+      "owner": "Original PRO03 / FINAL05 source",
+      "latest_bounded_comment_ids": [],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220032936451246",
+      "name": "[P0][INTEGRATION-TRIPLE] סימולציית מיזוג Chat/Runtime/Expo והכרעה ב־13 קונפליקטים מול main",
+      "asana_completed": false,
+      "asana_modified_at": "2026-12-01T12:32:12.691Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220032936451246",
+      "area": "Historical triple integration",
+      "code_paths": [
+        "RuntimeDependencies.lock.json"
+      ],
+      "source_observation": "Historical virtual merge-tree simulation and old conflict set are not accepted integration. Original base0da was advanced through parent's isolated PR38 stage6 source0c2; no worker main merge or duplicate historical branch merge occurred.",
+      "accepted_evidence": [
+        "triple-simulation-history"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Original main/release owner coordinates current heads and actual source applicability. Reviewed private following-stage leaves require explicit source-identical publication/intake."
+      ],
+      "owner": "Original PRO03",
+      "latest_bounded_comment_ids": [
+        "1221053505136526"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220085834918243",
+      "name": "[P1][WX-TRANSLATION-COMPACT] אותו צ׳אט מקורי בהרחבת התרגום — Compact וצבע דינמי",
+      "asana_completed": false,
+      "asana_modified_at": "2026-12-01T17:22:10.849Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220085834918243",
+      "area": "Translation original compact Chat",
+      "code_paths": [
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift"
+      ],
+      "source_observation": "Current instruction is consume original compact Chat, original session cancellation and dynamic accent, not a separate Chat engine.",
+      "accepted_evidence": [
+        "translation-history"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Original owners' native translation stop/replace/done/input callback acceptance; current source reconciliation stays coordinated with FINAL01/03 and bridge."
+      ],
+      "owner": "FINAL01/FINAL03; FINAL05 bridge consumer",
+      "latest_bounded_comment_ids": [
+        "1221066560704372"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220374212463856",
+      "name": "[P0][MINIAPP-EXT-RUNTIME-E2E] חיבור כלל הרחבות iOS ל-NativeScript/Expo ול-Node/TS/Python/JSC/Shell — אינטגרציה מלאה",
+      "asana_completed": false,
+      "asana_modified_at": "2026-12-04T05:25:38.530Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220374212463856",
+      "area": "EXT Runtime parent",
+      "code_paths": [
+        "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
+        "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift"
+      ],
+      "source_observation": "All seven immediate children are identified. Bridge sibling maintains the full current44-task extension/widget matrix; this ledger maps shared Runtime/SDK and INT03/INT06 overlaps. All five runtime routes and unsupported-kind rejection already exist; canonical NS files is an additive shared-service leaf.",
+      "accepted_evidence": [
+        "runtime-route-source",
+        "sdk19-native"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Use current bridge44-task ledger for durable router/system/lifecycle/Widget acceptance; no system gate is closed by portable facade tests.",
+        "No duplicate original renderer, store, router, policy or native job."
+      ],
+      "owner": "FINAL-05 bridge_extensions",
+      "latest_bounded_comment_ids": [
+        "1221155558119011",
+        "1221156050154927",
+        "1221156369813897"
+      ],
+      "child_ids": [
+        "1220374076374967",
+        "1220374076374903",
+        "1220374212455030",
+        "1220374076032268",
+        "1220374076182161",
+        "1220373923201005",
+        "1220374216588741"
+      ],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220917943204408",
+      "name": "[SCRIPTABLE-1.8-11][P0] SDK אחיד, typings, manifest, validator, compiler ו-upstream provenance",
+      "asana_completed": false,
+      "asana_modified_at": "2026-12-04T03:03:04.196Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220917943204408",
+      "area": "Scriptable1.8 unified SDK",
+      "code_paths": [
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "Scripts/MiniApps/stage-sdk.mjs",
+        "Scripts/MiniApps/scriptwidget/original-api.d.ts"
+      ],
+      "source_observation": "Unified original SDK/compiler and active engines remain. Original ScriptWidget JSON null/arrays cold-store correction is source-bound to actual3-case JSC RED/GREEN; original actionParameters and cancellation work is bridge-owned. Historical long-job305s/188cases remains historical and was not rerun.",
+      "accepted_evidence": [
+        "runtime-host-0456",
+        "final05-compiler",
+        "sdk73ff-publish"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Original producer guide/type repair is delivered source, while current admitted consumer/SDK and complete app/system/physical matrix remain separate open gates."
+      ],
+      "owner": "FINAL05 / original producer",
+      "latest_bounded_comment_ids": [
+        "1220936872396043",
+        "1220939856777349",
+        "1221154713762643"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220547780571007",
+      "name": "[QUESTION] Composer — חוזה Runtime-05 לתצוגת Skill Center",
+      "asana_completed": false,
+      "asana_modified_at": "2026-12-01T12:34:10.606Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220547780571007",
+      "area": "Composer Runtime05 question",
+      "code_paths": [
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeService.swift",
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift"
+      ],
+      "source_observation": "Historical question describes a missing SkillCenter remediation-manager UI hook. Later FINAL04 Runtime05 audit1221156737259009 reports original plan/recheck/receipts and no independent current defect. The historical statement is not promoted to a verified present source gap without owner's exact source comparison.",
+      "accepted_evidence": [
+        "runtime05-remediation",
+        "runtime05-current-owner-audit"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "FINAL04 must reconcile the historical manager-hook question against its current66bb source/App selector gate. This worker does not take planner/SkillCenter ownership or implement a second manager."
+      ],
+      "owner": "FINAL04",
+      "latest_bounded_comment_ids": [
+        "1220548381517194",
+        "1220548596546462",
+        "1221053705138050"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220546608350406",
+      "name": "[P1][SKILL-AST-04] זיהוי תלויות לא מוצהרות מ-Skills — Tree-sitter Bash upstream + Python/TS AST קיימים",
+      "asana_completed": false,
+      "asana_modified_at": "2026-11-16T16:05:18.799Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220546608350406",
+      "area": "Skill AST04",
+      "code_paths": [
+        "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeAnalysis.swift"
+      ],
+      "source_observation": "Skill AST/planner belongs to FINAL04; current shared runtimes remain enabled.",
+      "accepted_evidence": [
+        "runtime05-remediation"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Current AST/installation/plan requirements owned FINAL04; no duplicate compiler/parser. "
+      ],
+      "owner": "FINAL04",
+      "latest_bounded_comment_ids": [],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1219603005958898",
+      "name": "[P1][§7] חשיפות Expo App Intent/Live Activity: fail-closed אמיתי",
+      "asana_completed": false,
+      "asana_modified_at": "2026-11-10T04:00:25.523Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1219603005958898",
+      "area": "Expo AppIntent/LiveActivity",
+      "code_paths": [
+        "Packages/HanlinExpoUI/src/host-services.ts",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift"
+      ],
+      "source_observation": "Foreground Expo facade alone is not proof of OS AppIntent or LiveActivity lifecycle. Existing original integration must be consumed.",
+      "accepted_evidence": [
+        "sdk19-native"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Bridge owner must reconcile old unsupported status with current original route and actual system acceptance."
+      ],
+      "owner": "FINAL05 bridge_extensions / FINAL03",
+      "latest_bounded_comment_ids": [],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1219603013663215",
+      "name": "[P1] Translation UI והעדר false-success בכל Runtime",
+      "asana_completed": false,
+      "asana_modified_at": "2026-11-10T04:00:25.546Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1219603013663215",
+      "area": "Translation false-success",
+      "code_paths": [
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift"
+      ],
+      "source_observation": "Generic system/runtime calls preserve actual errors/cancellation. Translation-system completion must be verified at original consumer boundary.",
+      "accepted_evidence": [
+        "runtime-route-source"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Original translation owner validates real results to correct caller, replace/done/cancel and no false success."
+      ],
+      "owner": "FINAL03 / FINAL05 bridge_extensions",
+      "latest_bounded_comment_ids": [],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220374076374903",
+      "name": "[INT-03][NATIVESCRIPT] Generic runtime.execute + TypeScript/Shell, robust session scheduler and actions",
+      "asana_completed": false,
+      "asana_modified_at": "2026-11-16T16:05:18.838Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/task/1220374076374903",
+      "area": "INT03 NativeScript generic runtime",
+      "code_paths": [
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+        "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m",
+        "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift"
+      ],
+      "source_observation": "Original generic five-runtime NativeScript facade and captured session provider, task/cancel registry and native runloop callbacks exist despite stale missing descriptions. Canonical files route is now added through existing provider/admission/registry; unknown files operations reject and wire payload cannot choose host identity.",
+      "accepted_evidence": [
+        "runtime-route-source",
+        "sdk19-native",
+        "final05-native-files"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Actual original NativeScript five-runtime import/runloop tests plus5new Host file selectors require current admitted native App source; all5new selectors remain NOT_RUN.",
+        "Portable JS wire fixtures do not prove engine callback/IO cancellation or extension behavior."
+      ],
+      "owner": "FINAL05 runtime_sdk + bridge_extensions",
+      "latest_bounded_comment_ids": [
+        "1220541058072026",
+        "1220541346739452",
+        "1220541346819772"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1220374212455030",
+      "name": "[INT-06][HOST SERVICES] Expose supported iOS device/system services consistently to NS + Expo",
+      "asana_completed": false,
+      "asana_modified_at": "2026-11-14T18:13:30.655Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/task/1220374212455030",
+      "area": "INT06 shared Host services",
+      "code_paths": [
+        "Packages/HanlinExpoUI/src/host-services.ts",
+        "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift"
+      ],
+      "source_observation": "Original Host/System API reuse preserves distinction among all/direct-access capability policy, canPresentUI and actual OS availability. Expo files cases and new NS files route delegate one existing canonical broker; no new approval layer, workspace broadening or global store.",
+      "accepted_evidence": [
+        "runtime-route-source",
+        "sdk19-native",
+        "final05-native-files"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Original Host5 new actual composition selectors are authored NOT_RUN. Current API/extension/background/permission/hardware matrix remains bridge/Apple owner responsibility.",
+        "Cancellation is cooperative around actual resolution/IO; no rollback after a synchronous filesystem commit is promised."
+      ],
+      "owner": "FINAL03 services + FINAL05 adapters",
+      "latest_bounded_comment_ids": [
+        "1220539466268082"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1221078484607767",
+      "area": "W4 Studio and five real demo families",
+      "owner": "FINAL05 Runtime/SDK and UX; original FINAL01 components; original PRO03 admission",
+      "code_paths": [
+        "Scripts/MiniApps/Examples/index.json",
+        "Scripts/MiniApps/Examples",
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift",
+        "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift",
+        "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+        "Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift"
+      ],
+      "source_observation": "Original Studio now consumes genuine creation receipts and retained-source archive, original AST/checker-based existing literal properties with exact UTF8/UTF16/source/SDK provenance, original build/install preview, import/export/save and native original gallery. Four real Expo source projects add form+quiz, reading/study, dashboard/chart and Lights game; existing original NS image sample adds editing/persisted state/PNG export, preserving native drawing regression. Gallery design-reference consumer466f uses explicit Continue and unchanged original delivery; original callback6f9 is now publicly delivered.",
+      "accepted_evidence": [
+        "final05-creation",
+        "final05-visual-properties",
+        "final05-w4-first-two",
+        "final05-w4-dashboard-game",
+        "final05-w4-image",
+        "final05-examples-propagation",
+        "final05-gallery-draft-review"
+      ],
+      "remaining_confirmed_source_work": [
+        "Advanced direct component insertion, state/event binding and theme editing across actual supported runtimes remain a separate source scope. The design reference is original metadata, not an automatic OpenUI→Expo/NativeScript conversion.",
+        "The current image sample edits its built-in source image; user photo/camera/system sharing are not implemented or claimed. Whether expanded image import is required beyond current W4 family acceptance must follow the owner's exact next requirement."
+      ],
+      "remaining_acceptance_or_investigation": [
+        "Current admitted SDK/API typecheck/build/install/open/run/actions/persistence/invalid-input/host-isolation/RTL for all5families is NOT_RUN. Model/collector/syntax results do not close W4.",
+        "Original Studio App/live-provider/callback/retained-source/draft-save/reopen/upgrade/physical gates remain open; current original localization generation component must finish from exact fa408+0331 source.",
+        "Original components/licenses/metadata/Swift renderer/profiles remain FINAL01-owned; no new renderer/catalog/provider/store."
+      ],
+      "name": "[W4][P0] Hanlin MiniApps — קטלוג רכיבים, Bridge, יצירת אפליקציות ו־Studio חזותי",
+      "asana_completed": false,
+      "asana_modified_at": "2026-12-04T06:16:49.658Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221078484607767",
+      "latest_bounded_comment_ids": [
+        "1221156422130766",
+        "1221156656087614",
+        "1221156976887260"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    },
+    {
+      "task_id": "1221078484591280",
+      "area": "W6 original gallery consumer and cross-host gates",
+      "owner": "FINAL01 original gallery; FINAL05 consumer; original PRO03 composition",
+      "code_paths": [
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings",
+        "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift"
+      ],
+      "source_observation": "Original callback is publicly delivered at6f9dc22071bf96dbcd95c7bb82fec31e962680d4, treee7a53723a54434b1c908da1e772f33dbe82d9bb8. Existing init() retained; additive MainActor metadata+definition callback rereads current matching original catalog. Explicit44pt action lives inside Component details disclosure. Consumer466f preserves per-scene draft and actual source reference without automatic enqueue or conversion.",
+      "accepted_evidence": [
+        "final05-gallery-draft-review",
+        "original-gallery-callback"
+      ],
+      "remaining_confirmed_source_work": [],
+      "remaining_acceptance_or_investigation": [
+        "Original callback syntax/resource qualifications are not actual control/layout/VoiceOver/App/cross-host gates. Consumer2realUIselectors remain NOT_RUN.",
+        "Original source metadata222a/f5d8 dependency is required; any generated invocation bridge13c52 additionally requires original authenticated metadata52e9b357b230985344f657bca15dfd42eb108ac8. Only consume complete original closure.",
+        "Light/dark/RTL/Dynamic Type/Reduce Motion/performance/screenshots/host-integration and physical acceptance remain exact independent gates."
+      ],
+      "name": "[W6][P0] גלריה משותפת, QA, אינטגרציה וקבלת מוצר לשלושת המארחים",
+      "asana_completed": false,
+      "asana_modified_at": "2026-12-04T06:23:07.882Z",
+      "task_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221078484591280",
+      "latest_bounded_comment_ids": [
+        "1221156712126889",
+        "1221156690286476",
+        "1221157205926951"
+      ],
+      "child_ids": [],
+      "scope_qualification": "Implementation/source evidence and native/runtime/release acceptance are separate; source observations may combine public stage6 and explicitly identified following-source leaves, never a claim they are one tested app."
+    }
+  ],
+  "code_identities": {
+    ".github/workflows": {
+      "public_stage6": {
+        "mode": "040000",
+        "kind": "tree",
+        "gitObject": "b95e9eeeaa17db31b951d07ca8fd70f8260c7ea1",
+        "path": ".github/workflows",
+        "scope": "Directory Git tree identity, not an executed package/build."
+      },
+      "worker_following_source": {
+        "mode": "040000",
+        "kind": "tree",
+        "gitObject": "b95e9eeeaa17db31b951d07ca8fd70f8260c7ea1",
+        "path": ".github/workflows",
+        "scope": "Directory Git tree identity, not an executed package/build."
+      }
+    },
+    "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "e2e15af59b5f37e4b9f93db8bbab5ff3224f0f86",
+        "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+        "sha256": "9dc4445df16428faa2e8316077481bc353960edceeb20686a571d87ae9d658eb",
+        "bytes": 27800
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "e2e15af59b5f37e4b9f93db8bbab5ff3224f0f86",
+        "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+        "sha256": "9dc4445df16428faa2e8316077481bc353960edceeb20686a571d87ae9d658eb",
+        "bytes": 27800
+      }
+    },
+    "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "144aec559729e9ba83c497f57c1f6345aebfbca4",
+        "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift",
+        "sha256": "1f75d9d7d74a607618f2fed648c987a31cdf90870d7e563359d461c787362efc",
+        "bytes": 9275
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "144aec559729e9ba83c497f57c1f6345aebfbca4",
+        "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift",
+        "sha256": "1f75d9d7d74a607618f2fed648c987a31cdf90870d7e563359d461c787362efc",
+        "bytes": 9275
+      }
+    },
+    "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "961ee060bb02d10835e5631b7009ee06e98caa85",
+        "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
+        "sha256": "21d1efbec005cf40a1aabfdaebbc942e669f070a8992d85d4ee15c093521e53c",
+        "bytes": 8336
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "961ee060bb02d10835e5631b7009ee06e98caa85",
+        "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
+        "sha256": "21d1efbec005cf40a1aabfdaebbc942e669f070a8992d85d4ee15c093521e53c",
+        "bytes": 8336
+      }
+    },
+    "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "5c6246846baa20c4880d8467d7667106981d57c4",
+        "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift",
+        "sha256": "38ea9cf373f082c93701f58fa801bde577ed4d278134970e524877a2862bb515",
+        "bytes": 1555
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "5c6246846baa20c4880d8467d7667106981d57c4",
+        "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift",
+        "sha256": "38ea9cf373f082c93701f58fa801bde577ed4d278134970e524877a2862bb515",
+        "bytes": 1555
+      }
+    },
+    "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "f2d57f67df387992936b113c0f63c06a66868d78",
+        "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift",
+        "sha256": "63f573ba078b841c4582da142704d576fe9b41d51e30460de71c66706c90fde5",
+        "bytes": 37159
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "f2d57f67df387992936b113c0f63c06a66868d78",
+        "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift",
+        "sha256": "63f573ba078b841c4582da142704d576fe9b41d51e30460de71c66706c90fde5",
+        "bytes": 37159
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Core/AppRuntimeCore.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "5f22dd8ca1f2d52c390c8df45ac40c57b16f647a",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/AppRuntimeCore.swift",
+        "sha256": "2a881551d543a6b3853d1f19e88c618f13ed788bd41436fa8bb5482c201a9490",
+        "bytes": 6454
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "5f22dd8ca1f2d52c390c8df45ac40c57b16f647a",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/AppRuntimeCore.swift",
+        "sha256": "2a881551d543a6b3853d1f19e88c618f13ed788bd41436fa8bb5482c201a9490",
+        "bytes": 6454
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Core/MiniAppAuthoringService.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "390ea69f83a5539130e4f2d50770b69b6f1a2bda",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/MiniAppAuthoringService.swift",
+        "sha256": "89af851f29f0f8511b55df581c767460ffaf52b587dc9fc71c681d33ac6fdcdd",
+        "bytes": 5148
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "390ea69f83a5539130e4f2d50770b69b6f1a2bda",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/MiniAppAuthoringService.swift",
+        "sha256": "89af851f29f0f8511b55df581c767460ffaf52b587dc9fc71c681d33ac6fdcdd",
+        "bytes": 5148
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift",
+        "sha256": "45af1982217198bb8bb75f5a5a8dba8aa888aad3d1c9152154af660a0c49e142",
+        "bytes": 9933
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift",
+        "sha256": "45af1982217198bb8bb75f5a5a8dba8aa888aad3d1c9152154af660a0c49e142",
+        "bytes": 9933
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Core/RuntimePolicy.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "935c5e9183066adb7ef317ec96acb1260bcc9bab",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimePolicy.swift",
+        "sha256": "309fc48f6c36658d7011b60902a34b1442e01ff181423f51d53052b4d8465547",
+        "bytes": 1746
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "935c5e9183066adb7ef317ec96acb1260bcc9bab",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimePolicy.swift",
+        "sha256": "309fc48f6c36658d7011b60902a34b1442e01ff181423f51d53052b4d8465547",
+        "bytes": 1746
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Core/RuntimeQueuedExecution.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "a175c1260d60f6e5a5f987ffa77220a2cd9c3d4b",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeQueuedExecution.swift",
+        "sha256": "5e2a7a65493346d5c3589ecdafbca8c020505464c6efbf65a2e4c73afea18019",
+        "bytes": 2362
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "a175c1260d60f6e5a5f987ffa77220a2cd9c3d4b",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeQueuedExecution.swift",
+        "sha256": "5e2a7a65493346d5c3589ecdafbca8c020505464c6efbf65a2e4c73afea18019",
+        "bytes": 2362
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeAnalysis.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "87ca50ee029b503c2b43850b05d9f824aea9d26f",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeAnalysis.swift",
+        "sha256": "1f062bd2c518ef946e3d31abe5bdcc12db5628b82efe6e371524fc26b4866c7b",
+        "bytes": 3416
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "87ca50ee029b503c2b43850b05d9f824aea9d26f",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeAnalysis.swift",
+        "sha256": "1f062bd2c518ef946e3d31abe5bdcc12db5628b82efe6e371524fc26b4866c7b",
+        "bytes": 3416
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift",
+        "sha256": "f7769614f1b5ec3bd6f564cc56a8db6a6b39568952b3fcf3bd967789d78e0c1b",
+        "bytes": 7842
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift",
+        "sha256": "f7769614f1b5ec3bd6f564cc56a8db6a6b39568952b3fcf3bd967789d78e0c1b",
+        "bytes": 7842
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeService.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "81a8f47a9d0ee8db8dfb4ab2c8e23276c2a19467",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeService.swift",
+        "sha256": "3bce2cae10dc40724d4efe0e6baeaae1b2ba3b65e3da2447e183b14042911947",
+        "bytes": 18313
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "81a8f47a9d0ee8db8dfb4ab2c8e23276c2a19467",
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeService.swift",
+        "sha256": "3bce2cae10dc40724d4efe0e6baeaae1b2ba3b65e3da2447e183b14042911947",
+        "bytes": 18313
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/JavaScriptCore/JavaScriptCoreRuntimeService.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "a857ff0b95102662c38a3aaaa9cf231f84b567db",
+        "path": "AI_HLY/Downstream/RuntimeCore/JavaScriptCore/JavaScriptCoreRuntimeService.swift",
+        "sha256": "5884a6e831f812de05c744f1abb5257188d24a1ef5ffd3173c82287f23a43761",
+        "bytes": 13874
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "a857ff0b95102662c38a3aaaa9cf231f84b567db",
+        "path": "AI_HLY/Downstream/RuntimeCore/JavaScriptCore/JavaScriptCoreRuntimeService.swift",
+        "sha256": "5884a6e831f812de05c744f1abb5257188d24a1ef5ffd3173c82287f23a43761",
+        "bytes": 13874
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-conformance.test.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "6135391c96f4de97ae79f8b12c3d037aca1a930d",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-conformance.test.mjs",
+        "sha256": "4057560be54e16a5c1a3193852ff15534c352bdf02ba80ad1258a3c0a5ff8dfe",
+        "bytes": 1549
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "6135391c96f4de97ae79f8b12c3d037aca1a930d",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-conformance.test.mjs",
+        "sha256": "4057560be54e16a5c1a3193852ff15534c352bdf02ba80ad1258a3c0a5ff8dfe",
+        "bytes": 1549
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "7ab0ed0e710134deb56bf9f7f0d1179ba05f7293",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs",
+        "sha256": "dcefef013c3a86fba4a8419a8aa42114f415419cff88342de309d7d727f98140",
+        "bytes": 16520
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "7ab0ed0e710134deb56bf9f7f0d1179ba05f7293",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs",
+        "sha256": "dcefef013c3a86fba4a8419a8aa42114f415419cff88342de309d7d727f98140",
+        "bytes": 16520
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "a5742c629dc59b859798dfc8c425bdb7b7a0d182",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "sha256": "e453b524867d6f9ad0e6e15c127eb80460394e1439031648a17a64215071ac48",
+        "bytes": 35868
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "8cacf616adee20851cf579b4099dd743632d65bd",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "sha256": "c0488941c09d6de75835f5c2a831508ece2dcf749a0b808ced11dcf95b82c214",
+        "bytes": 38723
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/network-diagnostics.test.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "4bc9b53ec5983aa60235c4cd8e734d47dd01b009",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/network-diagnostics.test.mjs",
+        "sha256": "8d0c8edfc99e5ca37f75b7bcceb68f04fb0b637c2be7f1d4749ad48a3f5faba5",
+        "bytes": 2160
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "4bc9b53ec5983aa60235c4cd8e734d47dd01b009",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/network-diagnostics.test.mjs",
+        "sha256": "8d0c8edfc99e5ca37f75b7bcceb68f04fb0b637c2be7f1d4749ad48a3f5faba5",
+        "bytes": 2160
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/warning-diagnostics.test.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "92fe0e801683011b50c2970fcd7424d01a5811c4",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/warning-diagnostics.test.mjs",
+        "sha256": "40a6a53c243c06a01bf64b341ac535c6131b143c76fb1d598030fd0708ef28c1",
+        "bytes": 2148
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "92fe0e801683011b50c2970fcd7424d01a5811c4",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/warning-diagnostics.test.mjs",
+        "sha256": "40a6a53c243c06a01bf64b341ac535c6131b143c76fb1d598030fd0708ef28c1",
+        "bytes": 2148
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-jobs.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "b84392284d82610eb34132474c4227f66fb1f3cc",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-jobs.mjs",
+        "sha256": "2a0f274b8a7e63512fdd53df3f713abfa717a8e6cec8c373d96ed131d3bb98b6",
+        "bytes": 27376
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "b84392284d82610eb34132474c4227f66fb1f3cc",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-jobs.mjs",
+        "sha256": "2a0f274b8a7e63512fdd53df3f713abfa717a8e6cec8c373d96ed131d3bb98b6",
+        "bytes": 27376
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/fetch-compatibility.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "287c3105e93e7fbf05f3d7a1c3d1967340a0ebbc",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/fetch-compatibility.mjs",
+        "sha256": "e1c2bdbe192a2d9b3f0e0aed7141796d91a730d76ce8746015eef1e4a5fff483",
+        "bytes": 2341
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "287c3105e93e7fbf05f3d7a1c3d1967340a0ebbc",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/fetch-compatibility.mjs",
+        "sha256": "e1c2bdbe192a2d9b3f0e0aed7141796d91a730d76ce8746015eef1e4a5fff483",
+        "bytes": 2341
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/host.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "0be3b0b7d35b1b4ce0a54f2f2747668188af3428",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/host.mjs",
+        "sha256": "a1bf74d62317fcfb96dac86dbd0b1919e0473962d431f08e08aa5f6a718c953f",
+        "bytes": 45339
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "0be3b0b7d35b1b4ce0a54f2f2747668188af3428",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/host.mjs",
+        "sha256": "a1bf74d62317fcfb96dac86dbd0b1919e0473962d431f08e08aa5f6a718c953f",
+        "bytes": 45339
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "2851199815f114a3e22b0abdabaa7ecf1f11a418",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "sha256": "b969a731f0504c68757ffd34d0446acb071e9626230316e059b02df3d8ba58dc",
+        "bytes": 85034
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "43e68474d52bbcb6324bb40bfe626d08e7f3d45f",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "sha256": "23e6e41fff6cf3536dc021c40273c4523646a79c7d9c12eacf39d370bf3d1bac",
+        "bytes": 85143
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "ee7d04b57abaa34e55f25607465a1cd621be229c",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift",
+        "sha256": "55771f56c94a2afa37f96130dc8253b3873ddad7a3043ba8ac7842cc8ddd15bf",
+        "bytes": 53611
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "ee7d04b57abaa34e55f25607465a1cd621be229c",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift",
+        "sha256": "55771f56c94a2afa37f96130dc8253b3873ddad7a3043ba8ac7842cc8ddd15bf",
+        "bytes": 53611
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Python/PythonRuntimeService.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "89176148e1d307eb0d456e3541bd5fc0db292576",
+        "path": "AI_HLY/Downstream/RuntimeCore/Python/PythonRuntimeService.swift",
+        "sha256": "56e81b9ddf6b927d5d88d19b2df2be4fd9820e91632812ed722ea4650bb52d7f",
+        "bytes": 20756
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "89176148e1d307eb0d456e3541bd5fc0db292576",
+        "path": "AI_HLY/Downstream/RuntimeCore/Python/PythonRuntimeService.swift",
+        "sha256": "56e81b9ddf6b927d5d88d19b2df2be4fd9820e91632812ed722ea4650bb52d7f",
+        "bytes": 20756
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Shell/ShellRuntimeService.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "216b921a8e0a292b3c2fd8cd979b760bf633db8b",
+        "path": "AI_HLY/Downstream/RuntimeCore/Shell/ShellRuntimeService.swift",
+        "sha256": "6f9f7baf8f60b17a8ec31b79249e7c5c854aa90eae32c06dc4bfc5b10271d0da",
+        "bytes": 22376
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "216b921a8e0a292b3c2fd8cd979b760bf633db8b",
+        "path": "AI_HLY/Downstream/RuntimeCore/Shell/ShellRuntimeService.swift",
+        "sha256": "6f9f7baf8f60b17a8ec31b79249e7c5c854aa90eae32c06dc4bfc5b10271d0da",
+        "bytes": 22376
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/Tools/MiniAppAuthoringTool.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "dc1d18705e1916870e09b04c3d648008c85b54bd",
+        "path": "AI_HLY/Downstream/RuntimeCore/Tools/MiniAppAuthoringTool.swift",
+        "sha256": "28f716975fc1e6ab4ee11edc6b61077e3d7809f01c2163a1c4a4f1deaeb480ce",
+        "bytes": 13224
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "dc1d18705e1916870e09b04c3d648008c85b54bd",
+        "path": "AI_HLY/Downstream/RuntimeCore/Tools/MiniAppAuthoringTool.swift",
+        "sha256": "28f716975fc1e6ab4ee11edc6b61077e3d7809f01c2163a1c4a4f1deaeb480ce",
+        "bytes": 13224
+      }
+    },
+    "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "0c0d38e422df27e9dcf486105ea4b01ea208c9ff",
+        "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift",
+        "sha256": "4e3753c3108727857821057310c3194b4dfe4d567cc9cac7dea8cb85f9d5dd19",
+        "bytes": 17734
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "954bc47623c8a06980bcd22364574c0e3c470480",
+        "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift",
+        "sha256": "bb1e8f08c2193a3f823a15bd57156282f05a141893de50c2bd8d382c07d874c1",
+        "bytes": 8912
+      }
+    },
+    "AI_HLY/Downstream/SDK/MiniAppRepairCoordinator.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "b75999187707e771a8e3ca0a812cef26110a7b87",
+        "path": "AI_HLY/Downstream/SDK/MiniAppRepairCoordinator.swift",
+        "sha256": "aec90aef520ebe57813574cf33e4d979370f60e6268a3abd1adb043ce041efb4",
+        "bytes": 13570
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "b75999187707e771a8e3ca0a812cef26110a7b87",
+        "path": "AI_HLY/Downstream/SDK/MiniAppRepairCoordinator.swift",
+        "sha256": "aec90aef520ebe57813574cf33e4d979370f60e6268a3abd1adb043ce041efb4",
+        "bytes": 13570
+      }
+    },
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "4f5806217d368be21667b23a80b3976dd3023c5a",
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51",
+        "bytes": 194610
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "1da5a0fe65d3349d5b488589e89c540a44b7a02a",
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "sha256": "95462e6af22b2745cc10e7b53ec09473708acfb7deef478d6169190e2cd18ee6",
+        "bytes": 189943
+      }
+    },
+    "AI_HLYTests/NativeScriptRuntimeWireTests.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "ab113355ec8b87b34bc07216806b08f005dc1c36",
+        "path": "AI_HLYTests/NativeScriptRuntimeWireTests.swift",
+        "sha256": "c184923313576d396bbf3ee44759a42905145990011352383ca9935f134597db",
+        "bytes": 23501
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "ab113355ec8b87b34bc07216806b08f005dc1c36",
+        "path": "AI_HLYTests/NativeScriptRuntimeWireTests.swift",
+        "sha256": "c184923313576d396bbf3ee44759a42905145990011352383ca9935f134597db",
+        "bytes": 23501
+      }
+    },
+    "AI_HLYUITests/HanlinExpoNativeAPIIntegrationUITests.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "7f60ea619b3065d76ac2bd41b8f453c70d856e9f",
+        "path": "AI_HLYUITests/HanlinExpoNativeAPIIntegrationUITests.swift",
+        "sha256": "13fa021201424d0c3ad1f11ccb169a5cb0a64ee2ef3c9c12a04907490527bfed",
+        "bytes": 19318
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "7f60ea619b3065d76ac2bd41b8f453c70d856e9f",
+        "path": "AI_HLYUITests/HanlinExpoNativeAPIIntegrationUITests.swift",
+        "sha256": "13fa021201424d0c3ad1f11ccb169a5cb0a64ee2ef3c9c12a04907490527bfed",
+        "bytes": 19318
+      }
+    },
+    "Fixtures/ExpoNativeAPIProbe": {
+      "public_stage6": {
+        "mode": "040000",
+        "kind": "tree",
+        "gitObject": "f9a1aed6784f98c1e0096f46d869e9f089c2c577",
+        "path": "Fixtures/ExpoNativeAPIProbe",
+        "scope": "Directory Git tree identity, not an executed package/build."
+      },
+      "worker_following_source": {
+        "mode": "040000",
+        "kind": "tree",
+        "gitObject": "f9a1aed6784f98c1e0096f46d869e9f089c2c577",
+        "path": "Fixtures/ExpoNativeAPIProbe",
+        "scope": "Directory Git tree identity, not an executed package/build."
+      }
+    },
+    "Fixtures/ExpoNativeAPIProbe/App.tsx": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "78b53ba215e7a6fcf9cde77d6495846b53b76d98",
+        "path": "Fixtures/ExpoNativeAPIProbe/App.tsx",
+        "sha256": "9539992cda271d40cdee1deef1afefdb27531c253db811f3b09b0e55f9fd036e",
+        "bytes": 6633
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "78b53ba215e7a6fcf9cde77d6495846b53b76d98",
+        "path": "Fixtures/ExpoNativeAPIProbe/App.tsx",
+        "sha256": "9539992cda271d40cdee1deef1afefdb27531c253db811f3b09b0e55f9fd036e",
+        "bytes": 6633
+      }
+    },
+    "Fixtures/ExpoSwiftUIProbe": {
+      "public_stage6": {
+        "mode": "040000",
+        "kind": "tree",
+        "gitObject": "50890663a8eaf47cd9bf79e805b4a92634687009",
+        "path": "Fixtures/ExpoSwiftUIProbe",
+        "scope": "Directory Git tree identity, not an executed package/build."
+      },
+      "worker_following_source": {
+        "mode": "040000",
+        "kind": "tree",
+        "gitObject": "50890663a8eaf47cd9bf79e805b4a92634687009",
+        "path": "Fixtures/ExpoSwiftUIProbe",
+        "scope": "Directory Git tree identity, not an executed package/build."
+      }
+    },
+    "Fixtures/ExpoSwiftUIProbe/GeneratedViewsProbe.tsx": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "372d6d46c5ba774ae0fa5743ec9d4ad1d056585d",
+        "path": "Fixtures/ExpoSwiftUIProbe/GeneratedViewsProbe.tsx",
+        "sha256": "c3be93227141ac5d52ed52d02272eb631b6923d76fb66c4d02b024bb09ef3878",
+        "bytes": 7237
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "372d6d46c5ba774ae0fa5743ec9d4ad1d056585d",
+        "path": "Fixtures/ExpoSwiftUIProbe/GeneratedViewsProbe.tsx",
+        "sha256": "c3be93227141ac5d52ed52d02272eb631b6923d76fb66c4d02b024bb09ef3878",
+        "bytes": 7237
+      }
+    },
+    "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "039e66c925dea904b8792ab216246974496669a1",
+        "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+        "sha256": "e16c2570ac4fb5cd1555e5c7b5f072d63ad7cbe48264f544d171e360f89dfde2",
+        "bytes": 72681
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "189c9e65469192e5b20d2ce5888b3a89c3c98364",
+        "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+        "sha256": "e7ba266506c6461791a019d9fb8ea25e5e7736cc887b26df9e5335345ff1a681",
+        "bytes": 29715
+      }
+    },
+    "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "fd5b388b1c5626c190145096dfd79fa777a1f9d9",
+        "path": "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift",
+        "sha256": "04b0514ae4fd6b4390aa53fd32620bbd2ad7fda399fb83351ba6341ecedc6141",
+        "bytes": 135987
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "a7bbdd3e66dee147bbbc090502b8aa7300e790d4",
+        "path": "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift",
+        "sha256": "0aadff7e6242ca68078a58d5268f900cbece36f509588d80cc031336d6ed51ee",
+        "bytes": 106705
+      }
+    },
+    "Packages/HanlinExpoRuntime": {
+      "public_stage6": {
+        "mode": "040000",
+        "kind": "tree",
+        "gitObject": "8e0bc9ff6dc85a51c526278a28c7a2d46d7f1757",
+        "path": "Packages/HanlinExpoRuntime",
+        "scope": "Directory Git tree identity, not an executed package/build."
+      },
+      "worker_following_source": {
+        "mode": "040000",
+        "kind": "tree",
+        "gitObject": "8e0bc9ff6dc85a51c526278a28c7a2d46d7f1757",
+        "path": "Packages/HanlinExpoRuntime",
+        "scope": "Directory Git tree identity, not an executed package/build."
+      }
+    },
+    "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoUIModule.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "fa2a220b9e65f6c663a07be5c32264c811712414",
+        "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoUIModule.swift",
+        "sha256": "3ad8217ce87005fab1fe3dc256e7d7680ced7c330f7cd9dc5561f1a5e5905e09",
+        "bytes": 21367
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "fa2a220b9e65f6c663a07be5c32264c811712414",
+        "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoUIModule.swift",
+        "sha256": "3ad8217ce87005fab1fe3dc256e7d7680ced7c330f7cd9dc5561f1a5e5905e09",
+        "bytes": 21367
+      }
+    },
+    "Packages/HanlinExpoUI": {
+      "public_stage6": {
+        "mode": "040000",
+        "kind": "tree",
+        "gitObject": "34cf6dfba41c354cae6b5e3ea8e9cf4d82dfd745",
+        "path": "Packages/HanlinExpoUI",
+        "scope": "Directory Git tree identity, not an executed package/build."
+      },
+      "worker_following_source": {
+        "mode": "040000",
+        "kind": "tree",
+        "gitObject": "34cf6dfba41c354cae6b5e3ea8e9cf4d82dfd745",
+        "path": "Packages/HanlinExpoUI",
+        "scope": "Directory Git tree identity, not an executed package/build."
+      }
+    },
+    "Packages/HanlinExpoUI/package.json": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "ebb835c8b080e4769db7640768d62b8acf84225d",
+        "path": "Packages/HanlinExpoUI/package.json",
+        "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568",
+        "bytes": 457
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "ebb835c8b080e4769db7640768d62b8acf84225d",
+        "path": "Packages/HanlinExpoUI/package.json",
+        "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568",
+        "bytes": 457
+      }
+    },
+    "Packages/HanlinExpoUI/src/generated/views.tsx": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "3561833a4e718ef76e3cd24b2c498496fd595db3",
+        "path": "Packages/HanlinExpoUI/src/generated/views.tsx",
+        "sha256": "7c3bf97da0a680dc80d1a1d19f915b67778e17f42021355c5d99ea4f99c85c74",
+        "bytes": 2798
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "3561833a4e718ef76e3cd24b2c498496fd595db3",
+        "path": "Packages/HanlinExpoUI/src/generated/views.tsx",
+        "sha256": "7c3bf97da0a680dc80d1a1d19f915b67778e17f42021355c5d99ea4f99c85c74",
+        "bytes": 2798
+      }
+    },
+    "Packages/HanlinExpoUI/src/host-services.ts": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "b79fd604c54a9214686c7fffc49f40106f2b3650",
+        "path": "Packages/HanlinExpoUI/src/host-services.ts",
+        "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+        "bytes": 10449
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "b79fd604c54a9214686c7fffc49f40106f2b3650",
+        "path": "Packages/HanlinExpoUI/src/host-services.ts",
+        "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+        "bytes": 10449
+      }
+    },
+    "Packages/HanlinExpoUI/src/manual-components.tsx": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "5623377bb989109630ffe335275e2785613af54d",
+        "path": "Packages/HanlinExpoUI/src/manual-components.tsx",
+        "sha256": "b95b387fce797a3c0ffe8c258e1fe0b411e76956e6cd50ae9235267f5b638da6",
+        "bytes": 11834
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "5623377bb989109630ffe335275e2785613af54d",
+        "path": "Packages/HanlinExpoUI/src/manual-components.tsx",
+        "sha256": "b95b387fce797a3c0ffe8c258e1fe0b411e76956e6cd50ae9235267f5b638da6",
+        "bytes": 11834
+      }
+    },
+    "Packages/HanlinNativeScriptRuntime/Package.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "7f20d5e4b9d025814ccc4ba7b6bad3559a154335",
+        "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+        "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+        "bytes": 1217
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "7f20d5e4b9d025814ccc4ba7b6bad3559a154335",
+        "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+        "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+        "bytes": 1217
+      }
+    },
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "7bbc804da241fe31d6e860eaedd064a192b97e49",
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m",
+        "sha256": "28909ea2c10145989c4605613f0ac6cc0185a5b34397bab70f8253291a004b3d",
+        "bytes": 35889
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "7bbc804da241fe31d6e860eaedd064a192b97e49",
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m",
+        "sha256": "28909ea2c10145989c4605613f0ac6cc0185a5b34397bab70f8253291a004b3d",
+        "bytes": 35889
+      }
+    },
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "0a633a29328da45d8c7a08b3527b45e04c23174b",
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+        "sha256": "c74b210d8aa5cfc2ff3b22461e9d14901b4a0d0f141a0d28d429d1f0e25964df",
+        "bytes": 8118
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "0a633a29328da45d8c7a08b3527b45e04c23174b",
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+        "sha256": "c74b210d8aa5cfc2ff3b22461e9d14901b4a0d0f141a0d28d429d1f0e25964df",
+        "bytes": 8118
+      }
+    },
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "076a96d28ea2f0f90f65b44af1833aaf731facd1",
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+        "sha256": "9a08a9d4bd13dedce0ff0446739a89155f3a9b610067fb1fe27361147deb3399",
+        "bytes": 10124
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "076a96d28ea2f0f90f65b44af1833aaf731facd1",
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+        "sha256": "9a08a9d4bd13dedce0ff0446739a89155f3a9b610067fb1fe27361147deb3399",
+        "bytes": 10124
+      }
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinPackageCenter.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "a26cdc64de696ec7b53f90d8929fcbca9e17d35f",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinPackageCenter.swift",
+        "sha256": "cd98b6ffb24ec4c0463d021a30204b68bcb96f1bd8dc3e2749ca5862f21dac2b",
+        "bytes": 12371
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "a26cdc64de696ec7b53f90d8929fcbca9e17d35f",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinPackageCenter.swift",
+        "sha256": "cd98b6ffb24ec4c0463d021a30204b68bcb96f1bd8dc3e2749ca5862f21dac2b",
+        "bytes": 12371
+      }
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "eabb73fff70ad99f2b880e8145c5d67fc82a4d31",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+        "sha256": "7e3a1ff682abef2b319a4c428c9da6a4069989872cdbab777479e2eced0d1306",
+        "bytes": 60758
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "eabb73fff70ad99f2b880e8145c5d67fc82a4d31",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+        "sha256": "7e3a1ff682abef2b319a4c428c9da6a4069989872cdbab777479e2eced0d1306",
+        "bytes": 60758
+      }
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "ffa43fd4f3c6eeaf45bfc8a5f09fd6e91e3cd44f",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift",
+        "sha256": "58e32d6a11c114f229f54a5456541b478fb81d7d8f51e458ddfbdcf0dc3d96f0",
+        "bytes": 5004
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "ffa43fd4f3c6eeaf45bfc8a5f09fd6e91e3cd44f",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinScriptRuntimeContracts.swift",
+        "sha256": "58e32d6a11c114f229f54a5456541b478fb81d7d8f51e458ddfbdcf0dc3d96f0",
+        "bytes": 5004
+      }
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal": {
+      "public_stage6": {
+        "mode": "040000",
+        "kind": "tree",
+        "gitObject": "aa94c38256185ffbfd89b475b0843fda4f204177",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+        "scope": "Directory Git tree identity, not an executed package/build."
+      },
+      "worker_following_source": {
+        "mode": "040000",
+        "kind": "tree",
+        "gitObject": "0c9890ef5b9dfbdab34f05a9b99e3064103900c7",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+        "scope": "Directory Git tree identity, not an executed package/build."
+      }
+    },
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "5307d3f9b51358050486c9d9c08535756b9e4a82",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift",
+        "sha256": "88e23d82060089fd86a1e10d3f451e04896113adcd1950ce1b93a2fba8305f6c",
+        "bytes": 3653
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "5307d3f9b51358050486c9d9c08535756b9e4a82",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift",
+        "sha256": "88e23d82060089fd86a1e10d3f451e04896113adcd1950ce1b93a2fba8305f6c",
+        "bytes": 3653
+      }
+    },
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift": {
+      "public_stage6": {
+        "status": "ABSENT_AT_THIS_REVISION"
+      },
+      "worker_following_source": {
+        "status": "ABSENT_AT_THIS_REVISION"
+      }
+    },
+    "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings": {
+      "public_stage6": {
+        "status": "ABSENT_AT_THIS_REVISION"
+      },
+      "worker_following_source": {
+        "status": "ABSENT_AT_THIS_REVISION"
+      }
+    },
+    "Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "89078914b06cd8d8a2e699a8ff43c0012d1e3aa1",
+        "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift",
+        "sha256": "e420a7682ff1a1a09a8e7d78ebbb6c9a94b1bfaf185a3f559e7e0b63f2ab23b3",
+        "bytes": 21858
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "89078914b06cd8d8a2e699a8ff43c0012d1e3aa1",
+        "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift",
+        "sha256": "e420a7682ff1a1a09a8e7d78ebbb6c9a94b1bfaf185a3f559e7e0b63f2ab23b3",
+        "bytes": 21858
+      }
+    },
+    "RuntimeDependencies.lock.json": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+        "path": "RuntimeDependencies.lock.json",
+        "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+        "bytes": 7967
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+        "path": "RuntimeDependencies.lock.json",
+        "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+        "bytes": 7967
+      }
+    },
+    "Scripts/Audit/audit-miniapp-sdk.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+        "path": "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+        "bytes": 22009
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+        "path": "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+        "bytes": 22009
+      }
+    },
+    "Scripts/MiniApps/Examples": {
+      "public_stage6": {
+        "mode": "040000",
+        "kind": "tree",
+        "gitObject": "603848725e7a21103fea962b1140404cfaf81809",
+        "path": "Scripts/MiniApps/Examples",
+        "scope": "Directory Git tree identity, not an executed package/build."
+      },
+      "worker_following_source": {
+        "mode": "040000",
+        "kind": "tree",
+        "gitObject": "0ec5c99e8a45f566f125c268fbbdd4f51f81cdbf",
+        "path": "Scripts/MiniApps/Examples",
+        "scope": "Directory Git tree identity, not an executed package/build."
+      }
+    },
+    "Scripts/MiniApps/Examples/index.json": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "3dae2ad27eff962278c4ab335ea96eab46af0bdf",
+        "path": "Scripts/MiniApps/Examples/index.json",
+        "sha256": "3ff4691e1568eeaf43d209aa3a09ac9a59324ef26d5bf4f41d396b4e0da126f7",
+        "bytes": 1682
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "3dae2ad27eff962278c4ab335ea96eab46af0bdf",
+        "path": "Scripts/MiniApps/Examples/index.json",
+        "sha256": "3ff4691e1568eeaf43d209aa3a09ac9a59324ef26d5bf4f41d396b4e0da126f7",
+        "bytes": 1682
+      }
+    },
+    "Scripts/MiniApps/authoring-examples.json": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "abede8e4acb0ba43aeb3b90458de78a83da24c7c",
+        "path": "Scripts/MiniApps/authoring-examples.json",
+        "sha256": "3ff3b2272bb77eb22fcc3df81063aab3994ec555b1e78562ee9e256b3cd0aa26",
+        "bytes": 4606
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "abede8e4acb0ba43aeb3b90458de78a83da24c7c",
+        "path": "Scripts/MiniApps/authoring-examples.json",
+        "sha256": "3ff3b2272bb77eb22fcc3df81063aab3994ec555b1e78562ee9e256b3cd0aa26",
+        "bytes": 4606
+      }
+    },
+    "Scripts/MiniApps/check-authoring-examples.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "fcdcae15164f73380f43e16775bbc5f8453800e4",
+        "path": "Scripts/MiniApps/check-authoring-examples.mjs",
+        "sha256": "419f295ee6f0e7dcbf9cee42560ef1e8760010ae07b1d6767a0f6017fc7b317a",
+        "bytes": 17675
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "fcdcae15164f73380f43e16775bbc5f8453800e4",
+        "path": "Scripts/MiniApps/check-authoring-examples.mjs",
+        "sha256": "419f295ee6f0e7dcbf9cee42560ef1e8760010ae07b1d6767a0f6017fc7b317a",
+        "bytes": 17675
+      }
+    },
+    "Scripts/MiniApps/generate-scriptwidget-service-types.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "ec6369a88b2651f854e31fe50439f82f48a47e8c",
+        "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "sha256": "5b1fb83e86b7993d98d333ce9c3af31da5b657b94d571b035f8dcc75217d2d47",
+        "bytes": 14899
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "28dfae8dfe4bb1badfe0c3154f19156d20dec49a",
+        "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "sha256": "b964f54c355f4ac37f45a4e9a96c5308b8677f451a3217e83be20925f95acf6d",
+        "bytes": 14586
+      }
+    },
+    "Scripts/MiniApps/miniapp.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "782e44105c78e31460f0ad4a0fae6a8941568595",
+        "path": "Scripts/MiniApps/miniapp.mjs",
+        "sha256": "1c256c00392c626a54ebee2abe3ededaa792c5bfa6dd9b6c5aceb89be84e5b30",
+        "bytes": 4101
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "782e44105c78e31460f0ad4a0fae6a8941568595",
+        "path": "Scripts/MiniApps/miniapp.mjs",
+        "sha256": "1c256c00392c626a54ebee2abe3ededaa792c5bfa6dd9b6c5aceb89be84e5b30",
+        "bytes": 4101
+      }
+    },
+    "Scripts/MiniApps/refresh-original-sources.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "fb0a196f446632c28a0bbd3a371aaa798eee72a8",
+        "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+        "sha256": "2c05b6b7273e13fac12c520e3e33659c2ba67c572bc50d884e2d897911cf6987",
+        "bytes": 31046
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "fb0a196f446632c28a0bbd3a371aaa798eee72a8",
+        "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+        "sha256": "2c05b6b7273e13fac12c520e3e33659c2ba67c572bc50d884e2d897911cf6987",
+        "bytes": 31046
+      }
+    },
+    "Scripts/MiniApps/resolve-upstreams.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+        "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+        "sha256": "2e2c0e7673d4d360e0b874fcc8eb50609a0dda554d37b1657bf282060bad8515",
+        "bytes": 30118
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+        "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+        "sha256": "2e2c0e7673d4d360e0b874fcc8eb50609a0dda554d37b1657bf282060bad8515",
+        "bytes": 30118
+      }
+    },
+    "Scripts/MiniApps/scriptwidget/original-api.d.ts": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "fb1805eace0ae57e3f32d68ff27bb47c50c62f60",
+        "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+        "sha256": "a934caa95793a2411f7504c38663b08ae3f92b6588c39dc97f95fdbbcb19a03d",
+        "bytes": 21160
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "fb1805eace0ae57e3f32d68ff27bb47c50c62f60",
+        "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+        "sha256": "a934caa95793a2411f7504c38663b08ae3f92b6588c39dc97f95fdbbcb19a03d",
+        "bytes": 21160
+      }
+    },
+    "Scripts/MiniApps/scriptwidget/service-types.d.ts": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "3ab3ff7848240f561f0a87d94a7d4886b8e1b579",
+        "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+        "sha256": "3707e0789f902ca0f6d73a441bfc198a83860f6be8e2675ce7cb38eca2ec6c02",
+        "bytes": 6885
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "3ab3ff7848240f561f0a87d94a7d4886b8e1b579",
+        "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+        "sha256": "3707e0789f902ca0f6d73a441bfc198a83860f6be8e2675ce7cb38eca2ec6c02",
+        "bytes": 6885
+      }
+    },
+    "Scripts/MiniApps/stage-sdk.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "98882a8ce4fe6e5eb2208897e0c1f962826da2be",
+        "path": "Scripts/MiniApps/stage-sdk.mjs",
+        "sha256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+        "bytes": 27535
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "98882a8ce4fe6e5eb2208897e0c1f962826da2be",
+        "path": "Scripts/MiniApps/stage-sdk.mjs",
+        "sha256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+        "bytes": 27535
+      }
+    },
+    "Scripts/MiniApps/upstream-resolution.json": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "6a9440bd9ceb0d531da6210b08df08e53b5c7fbe",
+        "path": "Scripts/MiniApps/upstream-resolution.json",
+        "sha256": "a2491cd97db234c8a88e9e21b34538862a76c5e28f13b17678c4e8870968e1ad",
+        "bytes": 15092
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "6a9440bd9ceb0d531da6210b08df08e53b5c7fbe",
+        "path": "Scripts/MiniApps/upstream-resolution.json",
+        "sha256": "a2491cd97db234c8a88e9e21b34538862a76c5e28f13b17678c4e8870968e1ad",
+        "bytes": 15092
+      }
+    },
+    "Scripts/Runtime/Tests/wasm-interpreter-probe.mjs": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "eb26f53669387a4c85c02f75ddffe6ae4f4c0682",
+        "path": "Scripts/Runtime/Tests/wasm-interpreter-probe.mjs",
+        "sha256": "2bcf1552ad2b874b686b83d9beb045b7ce19a438bc0a7409754b59849e9ec9b9",
+        "bytes": 8318
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "eb26f53669387a4c85c02f75ddffe6ae4f4c0682",
+        "path": "Scripts/Runtime/Tests/wasm-interpreter-probe.mjs",
+        "sha256": "2bcf1552ad2b874b686b83d9beb045b7ce19a438bc0a7409754b59849e9ec9b9",
+        "bytes": 8318
+      }
+    },
+    "Scripts/Runtime/runtime_host_archive.py": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "22e41aecb0e080c6c47af756f33a35b59929d531",
+        "path": "Scripts/Runtime/runtime_host_archive.py",
+        "sha256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+        "bytes": 11341
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "22e41aecb0e080c6c47af756f33a35b59929d531",
+        "path": "Scripts/Runtime/runtime_host_archive.py",
+        "sha256": "c446a8bcd0bebb30193eab35e6588662d9c989c4e656be020259a94428c0c8c6",
+        "bytes": 11341
+      }
+    },
+    "Scripts/Runtime/runtime_native_identity.py": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "63a340ddfaff66f517e118ab9fabf90847d62632",
+        "path": "Scripts/Runtime/runtime_native_identity.py",
+        "sha256": "2b0430d2bfc8c1e362d3a5f764280459ad14551714613eecc47fae4d36409ff2",
+        "bytes": 3239
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "63a340ddfaff66f517e118ab9fabf90847d62632",
+        "path": "Scripts/Runtime/runtime_native_identity.py",
+        "sha256": "2b0430d2bfc8c1e362d3a5f764280459ad14551714613eecc47fae4d36409ff2",
+        "bytes": 3239
+      }
+    },
+    "docs/expo-nativeapi/RESULTS.md": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "2dcb143a68dddb3eba226f2cacd8d4443615345d",
+        "path": "docs/expo-nativeapi/RESULTS.md",
+        "sha256": "a18d1dc605c03b89ea32effea29e503301e781e68a44f51e7b1c5b9209c03e44",
+        "bytes": 15702
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "2dcb143a68dddb3eba226f2cacd8d4443615345d",
+        "path": "docs/expo-nativeapi/RESULTS.md",
+        "sha256": "a18d1dc605c03b89ea32effea29e503301e781e68a44f51e7b1c5b9209c03e44",
+        "bytes": 15702
+      }
+    },
+    "docs/miniapp-sdk/MANIFEST_REFERENCE.md": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "5976696251acd15db7572e18fb28a7454adecf0e",
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "sha256": "858cab05f85fdcee24cba920d4f76533ddb622a94d1d510e46bdeb5b2da15932",
+        "bytes": 145539
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "5976696251acd15db7572e18fb28a7454adecf0e",
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "sha256": "858cab05f85fdcee24cba920d4f76533ddb622a94d1d510e46bdeb5b2da15932",
+        "bytes": 145539
+      }
+    },
+    "docs/miniapp-sdk/source-inventory.json": {
+      "public_stage6": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "75dd0816b3686a50828d756649fef3e9eb13b02c",
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "sha256": "63e36f98a4fa2c8eca06000f6255506fc57347fe6f04982ddcc5ea8deec79100",
+        "bytes": 590059
+      },
+      "worker_following_source": {
+        "mode": "100644",
+        "kind": "blob",
+        "gitObject": "75dd0816b3686a50828d756649fef3e9eb13b02c",
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "sha256": "63e36f98a4fa2c8eca06000f6255506fc57347fe6f04982ddcc5ea8deec79100",
+        "bytes": 590059
+      }
+    }
+  },
+  "source_membership_receipt": {
+    "path": "SOURCE-MEMBERSHIP.json",
+    "sha256": "f74796bb51a64294100e351c6a28a25211c027ba94a71a1d398c6bd2e3417489"
+  },
+  "asana_snapshot_index": {
+    "path": "ASANA-SNAPSHOT-INDEX.json",
+    "sha256": "4b3c7d361af7cf43701d5370edc7dbfdd2135708b7136c4649e633e59c4a2f1b"
+  },
+  "actual_open_boundaries": [
+    "Source complete within tested fixes does not mean whole task or product acceptance. Original tasks with historical scoped completion retain that state.",
+    "Current original SDK/Host/archive/native applicability is pending; no following-source SDK directory is admitted. Original3aeb native export completed then UI failed; exact original UI log/cause is still pending.",
+    "No full physical401/archive inventory or ABI equality calculated here. Native16 and declared41 membership are separate from the real original SDK→Host source fingerprint.",
+    "Real Studio live-provider creation/import/edit/save/preview,5sample-family runtime/build/install/persistence/RTL,5authoredHostfile selectors, extension/system/device/8401upgrade remain exact independent gates.",
+    "Original Runtime05 App5methods12invocations and c562 historical runtime-harness intake remain with existing owners; no missing current feature is inferred solely from old open status.",
+    "RNHostView general ABI/layout investigation remains open; explicit sizing does not establish matchContents root cause.",
+    "Advanced direct visual component insertion/state/events/theme support remains source scope. Original gallery design reference and literal editing subset are not that full feature.",
+    "Original PRO03 owns main/release/artifact admission; original lab keeps its runs. No duplicate producer, TestFlight, native task, soak or current-Xcode claim."
+  ],
+  "rules": [
+    "Historical executed sources are never relabeled as current candidate.",
+    "Current source review is not native/device acceptance.",
+    "Closed scoped tasks remain closed; parent/CI/release and expanded newrequirements remain open.",
+    "Legacy Scripting-JSC/ScriptUI frozen; sharedRuntimeCore and ScriptWidget active.",
+    "No duplicate73ff producer/runtime-core-v1/TestFlight/labsoak. OriginalPRO03 owns release/main."
+  ]
+}

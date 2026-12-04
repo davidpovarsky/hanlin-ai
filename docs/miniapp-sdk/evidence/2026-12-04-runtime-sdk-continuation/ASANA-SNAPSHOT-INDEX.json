@@ -1,0 +1,889 @@
+{
+  "recordedAt": "2026-12-04T06:30:41.487945+00:00",
+  "rawSHA256": "08ab8fcc8cf7b43716dc6e24830f2dcbb8cf9635991424725448dd068445c887",
+  "rawBytes": 771568,
+  "gzipSHA256": "a734d133988be0253f57e3c39b7a902de89c55aae6cb821d8f3278ceec5c3b4b",
+  "gzipBytes": 270264,
+  "base64Bytes": 360352,
+  "tasks": [
+    {
+      "task_id": "1220373592380175",
+      "name": "[P0][MINIAPP-SDK] ספריות מקוריות, APIs, טיפוסים, בנייה וייבוא — Expo, NativeScript, ScriptWidget",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-12-04T05:45:53.623Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220373592380175",
+      "children": [
+        {
+          "task_id": "1220849081007269",
+          "name": "[MINIAPP-SCRIPTWIDGET] שילוב שירותי ה־API המקוריים והטיפוסים העדכניים",
+          "completed": null
+        },
+        {
+          "task_id": "1220829472845488",
+          "name": "[MINIAPP-UPSTREAM] ספריות מקוריות ועדכון בבנייה — Expo, NativeScript, ScriptWidget",
+          "completed": null
+        },
+        {
+          "task_id": "1220832299334064",
+          "name": "[MINIAPP-REPAIR] Sheet שגיאות מסודר + שליחה לסוכן ותיקון חבילה",
+          "completed": null
+        },
+        {
+          "task_id": "1220373832827086",
+          "name": "[SDK-04][EXPO] TypeScript SDK מלא, Expo SwiftUI, Generated Bridge ו-native-api",
+          "completed": null
+        },
+        {
+          "task_id": "1220373592513501",
+          "name": "[SDK-06][VALIDATOR] כלי CLI אחיד: validate + compile + package + diagnostics",
+          "completed": null
+        },
+        {
+          "task_id": "1220373832815088",
+          "name": "[SDK-07][CI+FIXTURES] בדיקות golden, negative, import/install/relaunch ו-conformance",
+          "completed": null
+        },
+        {
+          "task_id": "1220373635419168",
+          "name": "[SDK-08][RELEASE GATE] תוצר SDK מגרסת Host ואימות באייפד",
+          "completed": null
+        },
+        {
+          "task_id": "1220373483148840",
+          "name": "[SDK-01][AUDIT] מיפוי מקור סמכותי וגרסאות Host/Runtime/Bridge לשני המנועים",
+          "completed": null
+        },
+        {
+          "task_id": "1220373832827017",
+          "name": "[SDK-05][DOCS+EXAMPLES] מדריך מחברים ותבניות importable ל-NativeScript ול-Expo",
+          "completed": null
+        },
+        {
+          "task_id": "1220373608755846",
+          "name": "[SDK-03][NATIVESCRIPT] TypeScript SDK מלא ומדויק ל-Core ו-Direct Native iOS APIs",
+          "completed": null
+        },
+        {
+          "task_id": "1220373483150660",
+          "name": "[SDK-02][CONTRACT] מניפסטים, גרסאות ויכולות — חוזה חבילה בר־בדיקה",
+          "completed": null
+        }
+      ],
+      "notesSHA256": "d511234d50292866cd76cfa296040d5cb1f5eb593b068058c66f5f6751b42a38",
+      "notesBytes": 62866,
+      "comments": [
+        {
+          "id": "1221155803176108",
+          "created_at": "2026-12-04T04:43:59.032Z",
+          "textSHA256": "ca112a3ab90566a1c758e4d84f71fde219f2bfa1ee740adfdb9a9e101c55382a",
+          "textBytes": 3161
+        },
+        {
+          "id": "1221156116484545",
+          "created_at": "2026-12-04T05:11:01.027Z",
+          "textSHA256": "2214dca65090f61654e4c0a20608faf23274d4e28c1dc4bad2480ae75c4e6773",
+          "textBytes": 2360
+        },
+        {
+          "id": "1221156689096334",
+          "created_at": "2026-12-04T05:45:53.623Z",
+          "textSHA256": "a3dc7b4b312b8cf8b4cc5c9658e2ed8d6a235f3b270a827f8a4d8e28a943ea72",
+          "textBytes": 2550
+        }
+      ]
+    },
+    {
+      "task_id": "1220373483148840",
+      "name": "[SDK-01][AUDIT] מיפוי מקור סמכותי וגרסאות Host/Runtime/Bridge לשני המנועים",
+      "completed": true,
+      "completed_at": "2026-11-24T10:43:11.685Z",
+      "modified_at": "2026-11-24T10:43:11.767Z",
+      "url": "https://app.asana.com/1/1219597879016953/task/1220373483148840",
+      "children": [],
+      "notesSHA256": "2c5d19c1ec0a22ee2c7f96376de3e88792df5e41d8cde6cd73a55839f4013e04",
+      "notesBytes": 13858,
+      "comments": [
+        {
+          "id": "1220491218350489",
+          "created_at": "2026-11-12T17:29:01.883Z",
+          "textSHA256": "c9e5c85ab00ff67c4f4f55c1b1f50b24a0b2279d491a9bc8880f1e2f9faae88c",
+          "textBytes": 1067
+        },
+        {
+          "id": "1220492323099535",
+          "created_at": "2026-11-12T17:57:18.161Z",
+          "textSHA256": "6e0f3a4ed3c1eec09c869ed5628e8cc4ad37a017b20363b501382ad31c58bebb",
+          "textBytes": 1204
+        }
+      ]
+    },
+    {
+      "task_id": "1220373483150660",
+      "name": "[SDK-02][CONTRACT] מניפסטים, גרסאות ויכולות — חוזה חבילה בר־בדיקה",
+      "completed": true,
+      "completed_at": "2026-11-24T10:43:11.659Z",
+      "modified_at": "2026-11-24T10:43:11.719Z",
+      "url": "https://app.asana.com/1/1219597879016953/task/1220373483150660",
+      "children": [],
+      "notesSHA256": "37aecfd17b3742e1fc33e183b07eda9f035d231b9bc56c9338f419fb34647e7d",
+      "notesBytes": 15160,
+      "comments": [
+        {
+          "id": "1220510131836274",
+          "created_at": "2026-11-13T09:29:44.754Z",
+          "textSHA256": "95c0ccc3597902dc1869101c467d8147ae430218b0a9983715ea7655ce6f3a8c",
+          "textBytes": 751
+        },
+        {
+          "id": "1220511263337437",
+          "created_at": "2026-11-13T10:18:59.432Z",
+          "textSHA256": "4c6c4ad09fd96c781d064cab4cde52e7b66b708fa35ec5fb25008bbabbab38b0",
+          "textBytes": 1004
+        },
+        {
+          "id": "1220851625115597",
+          "created_at": "2026-11-24T00:10:08.011Z",
+          "textSHA256": "50b611b02651cf7655b5d43ec9397ce22c2ba69cc9b7177739ae09957a31a30e",
+          "textBytes": 1117
+        }
+      ]
+    },
+    {
+      "task_id": "1220373608755846",
+      "name": "[SDK-03][NATIVESCRIPT] TypeScript SDK מלא ומדויק ל-Core ו-Direct Native iOS APIs",
+      "completed": true,
+      "completed_at": "2026-11-25T20:32:15.654Z",
+      "modified_at": "2026-11-25T20:32:15.725Z",
+      "url": "https://app.asana.com/1/1219597879016953/task/1220373608755846",
+      "children": [],
+      "notesSHA256": "f61708acfcf4acf95337c2dd200c597c6a5f42d1412dfb0cd461160297040dbd",
+      "notesBytes": 50629,
+      "comments": [
+        {
+          "id": "1220541306708095",
+          "created_at": "2026-11-14T22:55:02.720Z",
+          "textSHA256": "d26e2fdf7ae0db7b6d2a1840cf6cf2cb0565abae30bb20125902b47266b42c45",
+          "textBytes": 1335
+        },
+        {
+          "id": "1220541303235997",
+          "created_at": "2026-11-14T23:07:41.778Z",
+          "textSHA256": "04d16cd44ba986e5528b6da0f15e3b8a26e64380fd079ceacd3af2f5fa127f33",
+          "textBytes": 2229
+        },
+        {
+          "id": "1220541303372968",
+          "created_at": "2026-11-14T23:10:27.236Z",
+          "textSHA256": "cf6d8e8eac4cd89808fca1787026b9f83be2fd756a17d0806810659d4316191d",
+          "textBytes": 1715
+        }
+      ]
+    },
+    {
+      "task_id": "1220373832827086",
+      "name": "[SDK-04][EXPO] TypeScript SDK מלא, Expo SwiftUI, Generated Bridge ו-native-api",
+      "completed": true,
+      "completed_at": "2026-11-25T20:32:15.950Z",
+      "modified_at": "2026-11-25T20:32:16.009Z",
+      "url": "https://app.asana.com/1/1219597879016953/task/1220373832827086",
+      "children": [],
+      "notesSHA256": "0168a4a893a1e81a37f683ba1eb9be64afd4bc68208c48e27d587f79c3c55934",
+      "notesBytes": 36372,
+      "comments": [
+        {
+          "id": "1220500902262475",
+          "created_at": "2026-11-12T23:05:26.043Z",
+          "textSHA256": "75e9bdb1358cf3620132f140484e036fa576f93fb9f37c58d2f392918cefe899",
+          "textBytes": 1166
+        },
+        {
+          "id": "1220539611089600",
+          "created_at": "2026-11-14T18:13:22.423Z",
+          "textSHA256": "608a7126a3cea764dfd70e79315efdee4e9fb602a0419d840dc870907e37906a",
+          "textBytes": 1821
+        }
+      ]
+    },
+    {
+      "task_id": "1220373832827017",
+      "name": "[SDK-05][DOCS+EXAMPLES] מדריך מחברים ותבניות importable ל-NativeScript ול-Expo",
+      "completed": true,
+      "completed_at": "2026-11-24T11:56:19.175Z",
+      "modified_at": "2026-11-24T11:57:07.192Z",
+      "url": "https://app.asana.com/1/1219597879016953/task/1220373832827017",
+      "children": [],
+      "notesSHA256": "330e915920ca84d6449830417041d7574a19d248f2b78bdcfca85bb749b1b858",
+      "notesBytes": 13648,
+      "comments": []
+    },
+    {
+      "task_id": "1220373592513501",
+      "name": "[SDK-06][VALIDATOR] כלי CLI אחיד: validate + compile + package + diagnostics",
+      "completed": true,
+      "completed_at": "2026-11-24T10:43:11.664Z",
+      "modified_at": "2026-12-04T06:19:10.923Z",
+      "url": "https://app.asana.com/1/1219597879016953/task/1220373592513501",
+      "children": [],
+      "notesSHA256": "07193ad115e2944ebfe09c9fd010ad3a5c054dcc2e4e71c0a1ef039532745bc8",
+      "notesBytes": 14312,
+      "comments": [
+        {
+          "id": "1221156947469840",
+          "created_at": "2026-12-04T06:03:58.187Z",
+          "textSHA256": "168e02b678f6f567f8bbd837dfb49c2a3bfd9f9cb147ebaca4b6369b2e67c0d9",
+          "textBytes": 1979
+        },
+        {
+          "id": "1221156949254136",
+          "created_at": "2026-12-04T06:13:43.838Z",
+          "textSHA256": "9b377ce12d6c5b6847f1391c5ba4a0118ba871c6a0072b7a92aeef24f7e239ab",
+          "textBytes": 2591
+        },
+        {
+          "id": "1221157217324480",
+          "created_at": "2026-12-04T06:19:10.922Z",
+          "textSHA256": "99911448354163f17963caa25ac9d54c05194e3a4400625fc1d41afa0d1ffd6a",
+          "textBytes": 702
+        }
+      ]
+    },
+    {
+      "task_id": "1220373832815088",
+      "name": "[SDK-07][CI+FIXTURES] בדיקות golden, negative, import/install/relaunch ו-conformance",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-11-29T07:21:22.971Z",
+      "url": "https://app.asana.com/1/1219597879016953/task/1220373832815088",
+      "children": [],
+      "notesSHA256": "f67269c993f5d68711266ddab010536da1f591c539f7f4de39b6d6b6b7fb589f",
+      "notesBytes": 48415,
+      "comments": [
+        {
+          "id": "1220852623195542",
+          "created_at": "2026-11-23T23:12:28.935Z",
+          "textSHA256": "c0602ee714d7ae77e46b3acc0332555f8400d00a864a58ebc473be2d123ebcc2",
+          "textBytes": 1031
+        },
+        {
+          "id": "1220834281404212",
+          "created_at": "2026-11-24T00:04:06.923Z",
+          "textSHA256": "76d5311579cbb4456e43a6536cc50a7b3e64bb449998c747b57c6ac157bb0be3",
+          "textBytes": 998
+        },
+        {
+          "id": "1220885470131525",
+          "created_at": "2026-11-25T00:42:41.125Z",
+          "textSHA256": "0ff8b553cc7c2e57aba7cf21093022aa052244f50cc4a10d76648535aa68db29",
+          "textBytes": 431
+        }
+      ]
+    },
+    {
+      "task_id": "1220373635419168",
+      "name": "[SDK-08][RELEASE GATE] תוצר SDK מגרסת Host ואימות באייפד",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-11-29T07:21:22.898Z",
+      "url": "https://app.asana.com/1/1219597879016953/task/1220373635419168",
+      "children": [],
+      "notesSHA256": "e11a39372164f89fbec0759ac7ae40c91e785745b1280ab169017f27d39a99fb",
+      "notesBytes": 49911,
+      "comments": [
+        {
+          "id": "1220885562508368",
+          "created_at": "2026-11-25T00:42:44.056Z",
+          "textSHA256": "2cf55aaeed8e4039165156b8162d13fc93c66d597592a72ff2996b88239dc1e4",
+          "textBytes": 471
+        }
+      ]
+    },
+    {
+      "task_id": "1220849081007269",
+      "name": "[MINIAPP-SCRIPTWIDGET] שילוב שירותי ה־API המקוריים והטיפוסים העדכניים",
+      "completed": true,
+      "completed_at": "2026-11-25T20:32:15.952Z",
+      "modified_at": "2026-11-25T20:32:16.027Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220849081007269",
+      "children": [],
+      "notesSHA256": "cc3f67bb179f2bb9aceed143dc1c204fc9b3252da4ab16289f2cbf389349b713",
+      "notesBytes": 11794,
+      "comments": [
+        {
+          "id": "1220846184187106",
+          "created_at": "2026-11-23T22:41:54.877Z",
+          "textSHA256": "37da52c145bd380f3d5f7e38469d5128cff38ed17e1e939a384f5c299bdfb57d",
+          "textBytes": 647
+        },
+        {
+          "id": "1220846197858523",
+          "created_at": "2026-11-23T23:17:54.176Z",
+          "textSHA256": "f98d5c16555f123b24071d10ab4b5cd8a0c9ad578b764ddc53798a60e81aa1d6",
+          "textBytes": 862
+        }
+      ]
+    },
+    {
+      "task_id": "1220829472845488",
+      "name": "[MINIAPP-UPSTREAM] ספריות מקוריות ועדכון בבנייה — Expo, NativeScript, ScriptWidget",
+      "completed": true,
+      "completed_at": "2026-11-25T03:42:10.691Z",
+      "modified_at": "2026-11-25T18:34:31.385Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220829472845488",
+      "children": [],
+      "notesSHA256": "daf69cd04eb126c98532ce419b1597cb75be8d2cea1cb07574421b3b2d6f6483",
+      "notesBytes": 13345,
+      "comments": [
+        {
+          "id": "1220833413019525",
+          "created_at": "2026-11-23T23:30:21.548Z",
+          "textSHA256": "f4feaba67cda8f033fd1401c5001d7e7db133314c160ca8d050cc99e41c12ed6",
+          "textBytes": 1187
+        },
+        {
+          "id": "1220834582919765",
+          "created_at": "2026-11-24T00:19:17.012Z",
+          "textSHA256": "93c596c8b1adb39945cd5765ce27534675732b9d2164ea861ff99bfe79bc8626",
+          "textBytes": 1018
+        },
+        {
+          "id": "1220885510229372",
+          "created_at": "2026-11-25T00:42:38.973Z",
+          "textSHA256": "2fa9fe51880c4d46f8791abea926c7aaf97e916b9eb7ecd04b86055c2e629578",
+          "textBytes": 489
+        }
+      ]
+    },
+    {
+      "task_id": "1220832299334064",
+      "name": "[MINIAPP-REPAIR] Sheet שגיאות מסודר + שליחה לסוכן ותיקון חבילה",
+      "completed": true,
+      "completed_at": "2026-11-25T17:32:18.702Z",
+      "modified_at": "2026-11-25T17:32:18.771Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220832299334064",
+      "children": [],
+      "notesSHA256": "8de946912b980105e7e66147fc706772dca0ec59790ebbec9022f65a4c8041a9",
+      "notesBytes": 18241,
+      "comments": [
+        {
+          "id": "1220846173031173",
+          "created_at": "2026-11-23T22:13:21.680Z",
+          "textSHA256": "88f23749df9f52127d8283e07b545eb7d680540379dc31549889bbe8467e8844",
+          "textBytes": 1509
+        }
+      ]
+    },
+    {
+      "task_id": "1220369388989551",
+      "name": "[P0][RUNTIME-AUTONOMY-V3] סביבת סוכן פתוחה — Python/npm/WASM/Shell; לביצוע לאחר העבודה הנוכחית",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-12-04T02:01:47.879Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220369388989551",
+      "children": [],
+      "notesSHA256": "7d8c8e2b9bf715d0b64071b495c1a7cfc3bd9957e0d20ecfda7853d537ed85b0",
+      "notesBytes": 40319,
+      "comments": [
+        {
+          "id": "1220769726891147",
+          "created_at": "2026-11-22T17:21:07.014Z",
+          "textSHA256": "ef08ff79c46d9a4934daaefcadfa1690559a908ff2b21306881bed22d8099c41",
+          "textBytes": 654
+        },
+        {
+          "id": "1221154098815687",
+          "created_at": "2026-12-04T01:58:24.585Z",
+          "textSHA256": "e16d21fcf52eb4823be27ae52505cecdfb3e6ac934ab22d6081ddaccc40508bd",
+          "textBytes": 1889
+        },
+        {
+          "id": "1221154357918520",
+          "created_at": "2026-12-04T02:01:47.878Z",
+          "textSHA256": "82e1ee9672c749900baa98a845f7dfe3fa74e22393d3d68e22e8d5f4000d3589",
+          "textBytes": 1832
+        }
+      ]
+    },
+    {
+      "task_id": "1220016668944519",
+      "name": "[P0][NODE-HTTPS] לאבחן ולתקן fetch/Undici ו־File Descriptor בסביבת Node המוטמעת ב־iPad",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-11-10T01:31:47.164Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220016668944519",
+      "children": [],
+      "notesSHA256": "140cdc241cb5369d5a4a6f3e27c439ed7e6740f819fa5af66ebb9fa40b328be8",
+      "notesBytes": 8604,
+      "comments": []
+    },
+    {
+      "task_id": "1220016619489134",
+      "name": "[P0][CAPABILITY-POLICY] לבטל חסימות ואישורי Hanlin מיותרים ל־Native API, רשת ומנועי ריצה",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-11-10T04:00:25.776Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220016619489134",
+      "children": [
+        {
+          "task_id": "1220369388989551",
+          "name": "[P0][RUNTIME-AUTONOMY-V3] סביבת סוכן פתוחה — Python/npm/WASM/Shell; לביצוע לאחר העבודה הנוכחית",
+          "completed": null
+        }
+      ],
+      "notesSHA256": "bc7ea8e6c4f2689e83cec558ec5335bd272e9a53aecd5ce97e8d5ca320d75224",
+      "notesBytes": 10379,
+      "comments": []
+    },
+    {
+      "task_id": "1220016667564639",
+      "name": "[P0][EXPO-SEARCHABLE] לתקן ולוודא הצגת List ו־onSubmit בשדה Searchable הנייטיבי",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-10-29T13:31:29.182Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220016667564639",
+      "children": [],
+      "notesSHA256": "f57dc9f9e3b0f6ca20edac0df34418f88ace9a1bb7e35b5e9502b63ddb62750f",
+      "notesBytes": 1901,
+      "comments": []
+    },
+    {
+      "task_id": "1220016619531243",
+      "name": "[P0][EXPO-PROBE-INSTALL] לתקן את הייבוא/ההתקנה של ExpoSwiftUIProbeA לפני בדיקת Searchable",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-10-29T13:31:28.295Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220016619531243",
+      "children": [],
+      "notesSHA256": "637108770e8c87c84603546506768fdcfc7063493b097c2c46715cc2d04a4dc9",
+      "notesBytes": 1273,
+      "comments": []
+    },
+    {
+      "task_id": "1220016722447095",
+      "name": "[P1][RNHOSTVIEW] לאמת את שורש EXC_BAD_ACCESS ב־ExpoModulesCore בלי להסתפק בעקיפת matchContents",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-10-29T13:25:39.269Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220016722447095",
+      "children": [],
+      "notesSHA256": "e155d94ed703c37ad2d21ec4887daa80e8e66ff5c3ae2550c29571d88b40f810",
+      "notesBytes": 1227,
+      "comments": []
+    },
+    {
+      "task_id": "1220016587511252",
+      "name": "[P1][EXPO-UI-SLOTS] לבדוק רכיבי Presentation/Inspector/Slot נוספים לאחר תיקון Searchable",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-10-29T13:31:29.150Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220016587511252",
+      "children": [],
+      "notesSHA256": "fb0a5e29dd4247a135416b952e78f37a6e0a00173fdda34cd5817755d0f10ab3",
+      "notesBytes": 1049,
+      "comments": []
+    },
+    {
+      "task_id": "1219603102281398",
+      "name": "[P1][WX-07..09] NativeScript widget/intent + Translation MiniApp",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-11-10T04:00:25.581Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1219603102281398",
+      "children": [
+        {
+          "task_id": "1220085834918243",
+          "name": "[P1][WX-TRANSLATION-COMPACT] אותו צ׳אט מקורי בהרחבת התרגום — Compact וצבע דינמי",
+          "completed": null
+        }
+      ],
+      "notesSHA256": "4b8d64eac6d5fcd0e1695fbf299bc977be823e883d8bddc74f46a83d9216aa41",
+      "notesBytes": 3760,
+      "comments": []
+    },
+    {
+      "task_id": "1219603102281750",
+      "name": "[P0][Intents] תקינות NativeScript resume/replay ללא חסימות הרשאה פנימיות",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-10-29T13:29:59.505Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1219603102281750",
+      "children": [],
+      "notesSHA256": "e5e1d1d072c4b4b33b92b56c256f335c27deb358b0c40f0e7b77fa3a8ca02e02",
+      "notesBytes": 2828,
+      "comments": []
+    },
+    {
+      "task_id": "1220546710400478",
+      "name": "[P0][SKILL-RUNTIME-05] Skill Compatibility/Readiness + Execution Planner — engine selection Native/iSH",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-12-04T06:01:00.933Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220546710400478",
+      "children": [],
+      "notesSHA256": "8f8881b261b7474c2323aa04aa8e19cde63b340af45462861fe66f676099dfa6",
+      "notesBytes": 27918,
+      "comments": [
+        {
+          "id": "1221153560259862",
+          "created_at": "2026-12-04T01:05:04.546Z",
+          "textSHA256": "29e126431e7a6ff514a07adc11c483f59f53de614c87b5087b2343cbbf609b40",
+          "textBytes": 1298
+        },
+        {
+          "id": "1221155012417359",
+          "created_at": "2026-12-04T03:19:30.437Z",
+          "textSHA256": "7cfa0e3ebe846e6d3e3ec628e3d66266435508daf9a7ec36bfb1593f6b6b0fd4",
+          "textBytes": 1647
+        },
+        {
+          "id": "1221156737259009",
+          "created_at": "2026-12-04T06:01:00.932Z",
+          "textSHA256": "5059416b1fa08b657439103db70776a067e8f88c172edcbbf3a770edcf9382b2",
+          "textBytes": 2832
+        }
+      ]
+    },
+    {
+      "task_id": "1220550226632132",
+      "name": "[P3][BACKLOG / OPTIONAL] NativeScript — הרחבת Full-SDK Metadata ופתרון BEScrollViewDelegate (לא חוסם Skills)",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-11-16T00:56:28.037Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220550226632132",
+      "children": [],
+      "notesSHA256": "7eaf0ccaf76be274b7693e64a64ef5cced3c173ee811fc27e67deb310186cf93",
+      "notesBytes": 2508,
+      "comments": []
+    },
+    {
+      "task_id": "1220016722330173",
+      "name": "[P0][EXPO-INTEGRATION] מיזוג 4 ענפי Expo הושלם — CI / QA / Release Gate פתוחים",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-10-29T20:09:38.060Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220016722330173",
+      "children": [],
+      "notesSHA256": "1a00e2d5713f8a304a1f63b955759c1e72a7f8f169a0d0fec47ddb539a04bcd7",
+      "notesBytes": 5524,
+      "comments": []
+    },
+    {
+      "task_id": "1220032936451246",
+      "name": "[P0][INTEGRATION-TRIPLE] סימולציית מיזוג Chat/Runtime/Expo והכרעה ב־13 קונפליקטים מול main",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-12-01T12:32:12.691Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220032936451246",
+      "children": [],
+      "notesSHA256": "924a09fe09968102b1f8546c3fcb3815271bd7626eac0b3dc9a05d2597c7f59d",
+      "notesBytes": 2147,
+      "comments": [
+        {
+          "id": "1221053505136526",
+          "created_at": "2026-12-01T12:32:12.690Z",
+          "textSHA256": "0cdbc8cadb6855f492c93697c4e957c9810d0316c23a458b1d774890307b5d3a",
+          "textBytes": 802
+        }
+      ]
+    },
+    {
+      "task_id": "1220085834918243",
+      "name": "[P1][WX-TRANSLATION-COMPACT] אותו צ׳אט מקורי בהרחבת התרגום — Compact וצבע דינמי",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-12-01T17:22:10.849Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220085834918243",
+      "children": [],
+      "notesSHA256": "78addd5c55e523dabc3843deb2793aa07edaccc68f84df0dd7f6b742de74e2f2",
+      "notesBytes": 3467,
+      "comments": [
+        {
+          "id": "1221066560704372",
+          "created_at": "2026-12-01T17:22:10.848Z",
+          "textSHA256": "4f7ff8fc79392fa89a735f999f90db2222b9a4af9e28d095fafed51015cfde76",
+          "textBytes": 1766
+        }
+      ]
+    },
+    {
+      "task_id": "1220374212463856",
+      "name": "[P0][MINIAPP-EXT-RUNTIME-E2E] חיבור כלל הרחבות iOS ל-NativeScript/Expo ול-Node/TS/Python/JSC/Shell — אינטגרציה מלאה",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-12-04T05:25:38.530Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220374212463856",
+      "children": [
+        {
+          "task_id": "1220374076374967",
+          "name": "[INT-07][CROSS-E2E] Two-engine signed extension acceptance matrix, evidence and release gate",
+          "completed": null
+        },
+        {
+          "task_id": "1220374076374903",
+          "name": "[INT-03][NATIVESCRIPT] Generic runtime.execute + TypeScript/Shell, robust session scheduler and actions",
+          "completed": null
+        },
+        {
+          "task_id": "1220374212455030",
+          "name": "[INT-06][HOST SERVICES] Expose supported iOS device/system services consistently to NS + Expo",
+          "completed": null
+        },
+        {
+          "task_id": "1220374076032268",
+          "name": "[INT-01][AUDIT] מטריצת reachability מלאה: 4 הרחבות × 2 מנועים × 5 runtimes + System APIs",
+          "completed": null
+        },
+        {
+          "task_id": "1220374076182161",
+          "name": "[INT-04][SHARE] Complete Share Extension -> MiniApp action dispatch, attachments and receipts",
+          "completed": null
+        },
+        {
+          "task_id": "1220373923201005",
+          "name": "[INT-02][CORE] Unified MiniApp Invocation Router, typed envelope, durable AppGroup inbox/outbox",
+          "completed": null
+        },
+        {
+          "task_id": "1220374216588741",
+          "name": "[INT-05][NOTIFICATIONS] Notification Service to MiniApp event router and safe deferred execution",
+          "completed": null
+        }
+      ],
+      "notesSHA256": "37c577621b288df1b72310c153012289e2adee7a5f43658a6076c4c2a831e977",
+      "notesBytes": 63934,
+      "comments": [
+        {
+          "id": "1221155558119011",
+          "created_at": "2026-12-04T04:35:18.347Z",
+          "textSHA256": "0e34ee06e3a91809f526fd1a152b5cff24cd5e24a7e851f31397005c5ba890c2",
+          "textBytes": 3129
+        },
+        {
+          "id": "1221156050154927",
+          "created_at": "2026-12-04T04:53:22.929Z",
+          "textSHA256": "840c172ccda6f7070a491253b4250fc1911b107de700f198c522ec0b7098a16b",
+          "textBytes": 1249
+        },
+        {
+          "id": "1221156369813897",
+          "created_at": "2026-12-04T05:25:38.530Z",
+          "textSHA256": "15425c3ec31acb9379023014465fbca2319f070080870c26b963585cce2cb1a7",
+          "textBytes": 2823
+        }
+      ]
+    },
+    {
+      "task_id": "1220917943204408",
+      "name": "[SCRIPTABLE-1.8-11][P0] SDK אחיד, typings, manifest, validator, compiler ו-upstream provenance",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-12-04T03:03:04.196Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220917943204408",
+      "children": [],
+      "notesSHA256": "e3a7c4ec169c5bd5e1c33913984d1f3641d68c23a2004fdf08aa142a5a5f4f61",
+      "notesBytes": 60391,
+      "comments": [
+        {
+          "id": "1220936872396043",
+          "created_at": "2026-11-26T18:11:57.163Z",
+          "textSHA256": "07b29e80f15b3a36b93103a72dc01f0119c5db267a625620037f7bd3da8f850f",
+          "textBytes": 1603
+        },
+        {
+          "id": "1220939856777349",
+          "created_at": "2026-11-26T22:49:53.019Z",
+          "textSHA256": "60c10eedf4cefb7977319a12b9e8848505dd6e782e1b48aecaf4bf1119de0135",
+          "textBytes": 2048
+        },
+        {
+          "id": "1221154713762643",
+          "created_at": "2026-12-04T03:03:04.196Z",
+          "textSHA256": "f26d0bd733497dcccb0021b4c2ae2c44242d700e738ef78c4d81ac242a6550f5",
+          "textBytes": 2695
+        }
+      ]
+    },
+    {
+      "task_id": "1220547780571007",
+      "name": "[QUESTION] Composer — חוזה Runtime-05 לתצוגת Skill Center",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-12-01T12:34:10.606Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220547780571007",
+      "children": [],
+      "notesSHA256": "6fd5217de824d61acea63539bbc5df32bb4c14f8e3afd64be26be6bd7db40c3b",
+      "notesBytes": 2392,
+      "comments": [
+        {
+          "id": "1220548381517194",
+          "created_at": "2026-11-15T22:20:25.866Z",
+          "textSHA256": "afa10bd02dace621fa99a3d9a1e3a0f834ad6897c6c8c9887b57834330a89d0d",
+          "textBytes": 665
+        },
+        {
+          "id": "1220548596546462",
+          "created_at": "2026-11-15T22:29:39.887Z",
+          "textSHA256": "bd1e8a802e898fc6452f332cffee210503fabe128203e631d717a7dd903ba1f7",
+          "textBytes": 2264
+        },
+        {
+          "id": "1221053705138050",
+          "created_at": "2026-12-01T12:34:10.606Z",
+          "textSHA256": "681e60c3f166e26f925a9ce4ab6145a85fa165effb55121b879f967866bf810d",
+          "textBytes": 1077
+        }
+      ]
+    },
+    {
+      "task_id": "1220546608350406",
+      "name": "[P1][SKILL-AST-04] זיהוי תלויות לא מוצהרות מ-Skills — Tree-sitter Bash upstream + Python/TS AST קיימים",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-11-16T16:05:18.799Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220546608350406",
+      "children": [],
+      "notesSHA256": "b3afbb93e1baaa815741132b5afa0c798c1c7ecada0fe35a1f3ca486ad82b9c1",
+      "notesBytes": 15462,
+      "comments": []
+    },
+    {
+      "task_id": "1219603005958898",
+      "name": "[P1][§7] חשיפות Expo App Intent/Live Activity: fail-closed אמיתי",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-11-10T04:00:25.523Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1219603005958898",
+      "children": [],
+      "notesSHA256": "0f9fc169c126d1ef816760349a71eb30d5d68b156f2d2181110a3460aecc59bb",
+      "notesBytes": 2949,
+      "comments": []
+    },
+    {
+      "task_id": "1219603013663215",
+      "name": "[P1] Translation UI והעדר false-success בכל Runtime",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-11-10T04:00:25.546Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1219603013663215",
+      "children": [],
+      "notesSHA256": "0601a7cbb61a9335297ebb0a594c8b563566101a42a80d1906c98b99a5a9e001",
+      "notesBytes": 2382,
+      "comments": []
+    },
+    {
+      "task_id": "1220374076374903",
+      "name": "[INT-03][NATIVESCRIPT] Generic runtime.execute + TypeScript/Shell, robust session scheduler and actions",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-11-16T16:05:18.838Z",
+      "url": "https://app.asana.com/1/1219597879016953/task/1220374076374903",
+      "children": [],
+      "notesSHA256": "63b41cf83304278cb06871bf7a8c1ce43109ec7ba46058218984ad5874597b11",
+      "notesBytes": 42182,
+      "comments": [
+        {
+          "id": "1220541058072026",
+          "created_at": "2026-11-14T22:39:46.807Z",
+          "textSHA256": "45a402c6e3eaf66f4616d701b4bf0a04ca909e6d6f9a68b7e561437b44762590",
+          "textBytes": 1113
+        },
+        {
+          "id": "1220541346739452",
+          "created_at": "2026-11-14T23:07:46.062Z",
+          "textSHA256": "e85615a894c82f39b39fc51437a6052df6264f2552ef6b1db7706926d2851adc",
+          "textBytes": 2099
+        },
+        {
+          "id": "1220541346819772",
+          "created_at": "2026-11-14T23:10:31.174Z",
+          "textSHA256": "cf6d8e8eac4cd89808fca1787026b9f83be2fd756a17d0806810659d4316191d",
+          "textBytes": 1715
+        }
+      ]
+    },
+    {
+      "task_id": "1220374212455030",
+      "name": "[INT-06][HOST SERVICES] Expose supported iOS device/system services consistently to NS + Expo",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-11-14T18:13:30.655Z",
+      "url": "https://app.asana.com/1/1219597879016953/task/1220374212455030",
+      "children": [],
+      "notesSHA256": "5ce90ba9a738d6a9e3cd843805b8761e9d4d2dccefaf7121e628d7255b889f30",
+      "notesBytes": 1640,
+      "comments": [
+        {
+          "id": "1220539466268082",
+          "created_at": "2026-11-14T18:13:30.654Z",
+          "textSHA256": "608a7126a3cea764dfd70e79315efdee4e9fb602a0419d840dc870907e37906a",
+          "textBytes": 1821
+        }
+      ]
+    },
+    {
+      "task_id": "1221078484607767",
+      "name": "[W4][P0] Hanlin MiniApps — קטלוג רכיבים, Bridge, יצירת אפליקציות ו־Studio חזותי",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-12-04T06:16:49.658Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221078484607767",
+      "children": [],
+      "notesSHA256": "63260cb147b5d45ad7f4d00e150c3a20da6f08cba377365ff760e95b1048920b",
+      "notesBytes": 2556,
+      "comments": [
+        {
+          "id": "1221156422130766",
+          "created_at": "2026-12-04T05:32:47.084Z",
+          "textSHA256": "4f8d715b60546646afd17758f63769230cc14a835d4d9bd801aaefbfc020bae8",
+          "textBytes": 1604
+        },
+        {
+          "id": "1221156656087614",
+          "created_at": "2026-12-04T05:56:45.504Z",
+          "textSHA256": "d502c17826f69e432e1d6e79e73f3d0aa73f90ac064944003d4a8d42439facae",
+          "textBytes": 2353
+        },
+        {
+          "id": "1221156976887260",
+          "created_at": "2026-12-04T06:16:49.658Z",
+          "textSHA256": "01a9f4d3789bc847bddf2b645342df6f9b024a9d745a6c7ed4c82aa33b8e637a",
+          "textBytes": 1718
+        }
+      ]
+    },
+    {
+      "task_id": "1221078484591280",
+      "name": "[W6][P0] גלריה משותפת, QA, אינטגרציה וקבלת מוצר לשלושת המארחים",
+      "completed": false,
+      "completed_at": null,
+      "modified_at": "2026-12-04T06:23:07.882Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221078484591280",
+      "children": [],
+      "notesSHA256": "f39138e71327a266da0b6f9632be34ff7ab3070985edfbee738f3d00940c3c33",
+      "notesBytes": 2241,
+      "comments": [
+        {
+          "id": "1221156712126889",
+          "created_at": "2026-12-04T05:51:39.946Z",
+          "textSHA256": "8f328edfd77ddaced3aa92bae6251e7112523a39e2dd649162847779850490a8",
+          "textBytes": 1404
+        },
+        {
+          "id": "1221156690286476",
+          "created_at": "2026-12-04T05:53:54.776Z",
+          "textSHA256": "c7e9e9c681a69fb978256bae703fb7fbebd717134ca4e387977be38c18ad06ef",
+          "textBytes": 945
+        },
+        {
+          "id": "1221157205926951",
+          "created_at": "2026-12-04T06:23:07.882Z",
+          "textSHA256": "589b13527f05779d0c6272941bcc0cff8805a9286f58a6065b84d5448881fc34",
+          "textBytes": 2936
+        }
+      ]
+    }
+  ],
+  "scope": "Exact36-task bounded refresh; up to3 comments/task, all immediate children requested. No full project/history census.",
+  "externalRawPath": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/runtime/ledger-continuation-20261204T0630/ASANA-REFRESH.json.gz",
+  "rawSnapshotCommitted": false
+}
