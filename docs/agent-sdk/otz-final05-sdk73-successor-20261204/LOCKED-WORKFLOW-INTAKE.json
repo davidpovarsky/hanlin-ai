@@ -1,0 +1,83 @@
+{
+  "at_utc": "2026-12-04T03:02:56.347621+00:00",
+  "base": "95a0591f00062d408e72e8df2be4e0b767fbd042",
+  "rows": [
+    {
+      "local": "7b80d3aaa42b03908a6222d04350db2476adb9fe",
+      "local_parent": "95a0591f00062d408e72e8df2be4e0b767fbd042",
+      "tree": "808d868cf2a94dd29487ddd7e45ecc8993fc6094",
+      "source": "f899a2bbd3d1ad9f7d9b94814bf6b3145ae3190b",
+      "message": "Bind original MiniApps SDK artifacts to opted-in committed native inputs\n\n(cherry picked from commit f899a2bbd3d1ad9f7d9b94814bf6b3145ae3190b)",
+      "entries": [
+        {
+          "path": ".github/workflows/validate-app-split.yml",
+          "mode": "100644",
+          "sha": "2f8b7b5f1f189716e1bac8d92a6a92ec7c535f3c",
+          "type": "blob",
+          "preimage": "cae165ba64dc2cff2ff386fc2cf070c20b1f54a5",
+          "status": "M"
+        }
+      ]
+    },
+    {
+      "local": "a6aee5e76e329260a48926d0ce04017455d93a43",
+      "local_parent": "7b80d3aaa42b03908a6222d04350db2476adb9fe",
+      "tree": "fbb55dffc0c9bdc319311aae69dff9390a87fc5c",
+      "source": "8c79b1cc2e2b3c1a994840ea9275ec6d678fbf99",
+      "message": "docs(ci): retain original MiniApps locked-input routing evidence\n\n(cherry picked from commit 8c79b1cc2e2b3c1a994840ea9275ec6d678fbf99)",
+      "entries": [
+        {
+          "path": "docs/agent-sdk/otz-final05-miniapps-locked-inputs-20261204/ORIGINAL-SOURCE-DRIFT-JOIN.json",
+          "mode": "100644",
+          "sha": "3a9e91d464af849b4d33197c48ff154dec6e84f3",
+          "type": "blob",
+          "preimage": "0000000000000000000000000000000000000000",
+          "status": "A"
+        },
+        {
+          "path": "docs/agent-sdk/otz-final05-miniapps-locked-inputs-20261204/README.md",
+          "mode": "100644",
+          "sha": "1bf8fb508a8c67f60993a334f5ea20ae2000aa8e",
+          "type": "blob",
+          "preimage": "0000000000000000000000000000000000000000",
+          "status": "A"
+        },
+        {
+          "path": "docs/agent-sdk/otz-final05-miniapps-locked-inputs-20261204/SOURCE-CONTROLS.tar.xz",
+          "mode": "100644",
+          "sha": "c87be250efb9f310a1e1ba023ae237dbc4255872",
+          "type": "blob",
+          "preimage": "0000000000000000000000000000000000000000",
+          "status": "A"
+        },
+        {
+          "path": "docs/agent-sdk/otz-final05-miniapps-locked-inputs-20261204/VALIDATION.json",
+          "mode": "100644",
+          "sha": "24e13b4f706f270dfa80a2f437be5b100429eadf",
+          "type": "blob",
+          "preimage": "0000000000000000000000000000000000000000",
+          "status": "A"
+        }
+      ]
+    },
+    {
+      "local": "5bebd2f70330429ec960d865746c61377d3a1dee",
+      "local_parent": "a6aee5e76e329260a48926d0ce04017455d93a43",
+      "tree": "aaf9603ca0d74a091c98f35b7d54ae080e681a0f",
+      "source": "5309821f295c9f13b7739be1db8c87d7445c3003",
+      "message": "docs(ci): retain exact original source-drift artifact\n\n(cherry picked from commit 5309821f295c9f13b7739be1db8c87d7445c3003)",
+      "entries": [
+        {
+          "path": "docs/agent-sdk/otz-final05-miniapps-locked-inputs-20261204/original-47237753102-source-drift-proof.zip",
+          "mode": "100644",
+          "sha": "679a2d29bdd8bb115e6e9d24cc2e9b591a804344",
+          "type": "blob",
+          "preimage": "0000000000000000000000000000000000000000",
+          "status": "A"
+        }
+      ]
+    }
+  ],
+  "status": "clean",
+  "scope": "Original MiniApps locked-input workflow and actual source-controls/raw-drift evidence only; no producer dispatched."
+}

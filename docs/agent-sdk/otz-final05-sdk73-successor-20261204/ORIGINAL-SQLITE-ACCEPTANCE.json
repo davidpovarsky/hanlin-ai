@@ -1,0 +1,239 @@
+{
+  "commit": "0916bcd57fb0853324e9f096f477674bd7935bf3",
+  "atUTC": "2026-12-04T02:11:19.545264+00:00",
+  "base": "6b0a40c56f5280aa07485eead7cf651fefc4abc3",
+  "patchSHA256": "199da3fceea15942c3b827353078adcbb2e2baeeacc336b3879cb568ec2a963a",
+  "nativeToolchain": {
+    "xcode": "27.2 (27B52)",
+    "swift": "6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+  },
+  "gate": "Original source correction and bounded component/PIF acceptance only",
+  "nativeMethods": 7,
+  "nativeExpandedCases": 9,
+  "nativeResultSHA256": "15dedaaf8b35823e723335b3973d06ae749b03ff9f3287fb93cb4be639a0f08b",
+  "dynamicPIFRegression": [
+    {
+      "guid": "PACKAGE-TARGET:HanlinPersistenceAdapters--2F7E82B1E9C686D4-dynamic",
+      "before": {
+        "path": "baseline-consumer-derived/Build/Intermediates.noindex/XCBuildData/PIFCache/target/TARGET@v12_hash=df5c177c2ed1afc2ec7c021938c23e9f-json",
+        "sha256": "402b319f09e7626d9a81ffb49624bf7444704893d67fa1ca3a507032ea259ee3",
+        "guid": "PACKAGE-TARGET:HanlinPersistenceAdapters--2F7E82B1E9C686D4-dynamic",
+        "name": "HanlinPersistenceAdapters",
+        "productType": "com.apple.product-type.framework",
+        "productReference": {
+          "guid": "PRODUCTREF-PACKAGE-TARGET:HanlinPersistenceAdapters--2F7E82B1E9C686D4-dynamic",
+          "name": "$(WRAPPER_NAME)",
+          "type": "file"
+        },
+        "sqliteLinkEdges": [
+          {
+            "phase": "com.apple.buildphase.frameworks",
+            "file": {
+              "guid": "PACKAGE-TARGET:HanlinPersistenceAdapters--2F7E82B1E9C686D4-dynamic::BUILDPHASE_1::2",
+              "platformFilters": [],
+              "targetReference": "PACKAGE-TARGET:CSQLite"
+            }
+          }
+        ],
+        "sqliteDependencies": [
+          {
+            "guid": "PACKAGE-TARGET:CSQLite",
+            "platformFilters": []
+          }
+        ]
+      },
+      "after": {
+        "path": "candidate-consumer-derived/Build/Intermediates.noindex/XCBuildData/PIFCache/target/TARGET@v12_hash=f98358998b077efc535103ceeac1596a-json",
+        "sha256": "8e1505cd01b6ee0bb690e1c0d727cc739e414b42301d53a1a339bd285813f9b9",
+        "guid": "PACKAGE-TARGET:HanlinPersistenceAdapters--2F7E82B1E9C686D4-dynamic",
+        "name": "HanlinPersistenceAdapters",
+        "productType": "com.apple.product-type.framework",
+        "productReference": {
+          "guid": "PRODUCTREF-PACKAGE-TARGET:HanlinPersistenceAdapters--2F7E82B1E9C686D4-dynamic",
+          "name": "$(WRAPPER_NAME)",
+          "type": "file"
+        },
+        "sqliteLinkEdges": [
+          {
+            "phase": "com.apple.buildphase.frameworks",
+            "file": {
+              "guid": "PACKAGE-TARGET:HanlinPersistenceAdapters--2F7E82B1E9C686D4-dynamic::BUILDPHASE_1::2",
+              "platformFilters": [
+                {
+                  "environment": "gnu",
+                  "platform": "linux"
+                },
+                {
+                  "environment": "musl",
+                  "platform": "linux"
+                },
+                {
+                  "environment": "msvc",
+                  "platform": "windows"
+                }
+              ],
+              "targetReference": "PACKAGE-TARGET:CSQLite"
+            }
+          }
+        ],
+        "sqliteDependencies": [
+          {
+            "guid": "PACKAGE-TARGET:CSQLite",
+            "platformFilters": [
+              {
+                "environment": "gnu",
+                "platform": "linux"
+              },
+              {
+                "environment": "musl",
+                "platform": "linux"
+              },
+              {
+                "environment": "msvc",
+                "platform": "windows"
+              }
+            ]
+          }
+        ]
+      },
+      "appleLinkApplicableBefore": true,
+      "appleLinkApplicableAfter": false
+    },
+    {
+      "guid": "PACKAGE-TARGET:SQLiteTransitiveProbe--1DA08C5195B85A98-dynamic",
+      "before": {
+        "path": "baseline-consumer-derived/Build/Intermediates.noindex/XCBuildData/PIFCache/target/TARGET@v12_hash=e5468f52f5c645d41db576969a00a1f3-json",
+        "sha256": "19ab6439622bbd1d8cbe8ae50c087962a4195dbaad2a88ed68cba6826a32856b",
+        "guid": "PACKAGE-TARGET:SQLiteTransitiveProbe--1DA08C5195B85A98-dynamic",
+        "name": "SQLiteTransitiveProbe",
+        "productType": "com.apple.product-type.framework",
+        "productReference": {
+          "guid": "PRODUCTREF-PACKAGE-TARGET:SQLiteTransitiveProbe--1DA08C5195B85A98-dynamic",
+          "name": "$(WRAPPER_NAME)",
+          "type": "file"
+        },
+        "sqliteLinkEdges": [
+          {
+            "phase": "com.apple.buildphase.frameworks",
+            "file": {
+              "guid": "PACKAGE-TARGET:SQLiteTransitiveProbe--1DA08C5195B85A98-dynamic::BUILDPHASE_1::2",
+              "platformFilters": [],
+              "targetReference": "PACKAGE-TARGET:CSQLite"
+            }
+          }
+        ],
+        "sqliteDependencies": [
+          {
+            "guid": "PACKAGE-TARGET:CSQLite",
+            "platformFilters": []
+          }
+        ]
+      },
+      "after": {
+        "path": "candidate-consumer-derived/Build/Intermediates.noindex/XCBuildData/PIFCache/target/TARGET@v12_hash=ae1d183f6ae7163d79614392cd535847-json",
+        "sha256": "b850a0d692572009aeb4b34cc20df368875c879b6c90c249242aa065d4e20093",
+        "guid": "PACKAGE-TARGET:SQLiteTransitiveProbe--1DA08C5195B85A98-dynamic",
+        "name": "SQLiteTransitiveProbe",
+        "productType": "com.apple.product-type.framework",
+        "productReference": {
+          "guid": "PRODUCTREF-PACKAGE-TARGET:SQLiteTransitiveProbe--1DA08C5195B85A98-dynamic",
+          "name": "$(WRAPPER_NAME)",
+          "type": "file"
+        },
+        "sqliteLinkEdges": [
+          {
+            "phase": "com.apple.buildphase.frameworks",
+            "file": {
+              "guid": "PACKAGE-TARGET:SQLiteTransitiveProbe--1DA08C5195B85A98-dynamic::BUILDPHASE_1::2",
+              "platformFilters": [
+                {
+                  "environment": "gnu",
+                  "platform": "linux"
+                },
+                {
+                  "environment": "musl",
+                  "platform": "linux"
+                },
+                {
+                  "environment": "msvc",
+                  "platform": "windows"
+                }
+              ],
+              "targetReference": "PACKAGE-TARGET:CSQLite"
+            }
+          }
+        ],
+        "sqliteDependencies": [
+          {
+            "guid": "PACKAGE-TARGET:CSQLite",
+            "platformFilters": [
+              {
+                "environment": "gnu",
+                "platform": "linux"
+              },
+              {
+                "environment": "musl",
+                "platform": "linux"
+              },
+              {
+                "environment": "msvc",
+                "platform": "windows"
+              }
+            ]
+          }
+        ]
+      },
+      "appleLinkApplicableBefore": true,
+      "appleLinkApplicableAfter": false
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/Users/m1/builds/hanlin-final02-sqlite-apple-link-6b0/CandidateDerivedData/Build/Products/Debug-iphonesimulator/PackageFrameworks/SQLiteTransitiveProbe.framework/SQLiteTransitiveProbe",
+      "bytes": 25227048,
+      "sha256": "6073c5564d5063a1ccfed6e90ca911fd56631d3bd406b4eb5c9a85fde5a83b98",
+      "otool": "/Users/m1/builds/hanlin-final02-sqlite-apple-link-6b0/CandidateDerivedData/Build/Products/Debug-iphonesimulator/PackageFrameworks/SQLiteTransitiveProbe.framework/SQLiteTransitiveProbe (architecture x86_64):\n\t@rpath/SQLiteTransitiveProbe.framework/SQLiteTransitiveProbe (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n/Users/m1/builds/hanlin-final02-sqlite-apple-link-6b0/CandidateDerivedData/Build/Products/Debug-iphonesimulator/PackageFrameworks/SQLiteTransitiveProbe.framework/SQLiteTransitiveProbe (architecture arm64):\n\t@rpath/SQLiteTransitiveProbe.framework/SQLiteTransitiveProbe (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n",
+      "linksAppleSQLite": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-final02-sqlite-apple-link-6b0/CandidateDerivedData/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinPersistenceAdapters.framework/HanlinPersistenceAdapters",
+      "bytes": 25226264,
+      "sha256": "27553e3de8043d7200755a0774093af8af5082055b7fee3333c089635c8739ff",
+      "otool": "/Users/m1/builds/hanlin-final02-sqlite-apple-link-6b0/CandidateDerivedData/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinPersistenceAdapters.framework/HanlinPersistenceAdapters (architecture x86_64):\n\t@rpath/HanlinPersistenceAdapters.framework/HanlinPersistenceAdapters (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n/Users/m1/builds/hanlin-final02-sqlite-apple-link-6b0/CandidateDerivedData/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinPersistenceAdapters.framework/HanlinPersistenceAdapters (architecture arm64):\n\t@rpath/HanlinPersistenceAdapters.framework/HanlinPersistenceAdapters (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n",
+      "linksAppleSQLite": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-final02-sqlite-apple-link-6b0/candidate-consumer-derived/Build/Products/Debug-iphonesimulator/TransitiveHostProbe.framework/TransitiveHostProbe",
+      "bytes": 23054608,
+      "sha256": "502563bd7df90aad2912d3646746855d6de6e20c5a2ef0b1585e89fa5b4330b8",
+      "otool": "/Users/m1/builds/hanlin-final02-sqlite-apple-link-6b0/candidate-consumer-derived/Build/Products/Debug-iphonesimulator/TransitiveHostProbe.framework/TransitiveHostProbe (architecture x86_64):\n\t/Library/Frameworks/TransitiveHostProbe.framework/TransitiveHostProbe (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n/Users/m1/builds/hanlin-final02-sqlite-apple-link-6b0/candidate-consumer-derived/Build/Products/Debug-iphonesimulator/TransitiveHostProbe.framework/TransitiveHostProbe (architecture arm64):\n\t/Library/Frameworks/TransitiveHostProbe.framework/TransitiveHostProbe (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n",
+      "linksAppleSQLite": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-final02-sqlite-apple-link-6b0/candidate-consumer-derived/Build/Products/Debug-iphonesimulator/PersistenceHostProbe.framework/PersistenceHostProbe",
+      "bytes": 23053944,
+      "sha256": "67f213202e3d982721db65f6e292d24fbbe2ee23922986368e5a5e5af6eac3fd",
+      "otool": "/Users/m1/builds/hanlin-final02-sqlite-apple-link-6b0/candidate-consumer-derived/Build/Products/Debug-iphonesimulator/PersistenceHostProbe.framework/PersistenceHostProbe (architecture x86_64):\n\t/Library/Frameworks/PersistenceHostProbe.framework/PersistenceHostProbe (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n/Users/m1/builds/hanlin-final02-sqlite-apple-link-6b0/candidate-consumer-derived/Build/Products/Debug-iphonesimulator/PersistenceHostProbe.framework/PersistenceHostProbe (architecture arm64):\n\t/Library/Frameworks/PersistenceHostProbe.framework/PersistenceHostProbe (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n",
+      "linksAppleSQLite": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-final02-sqlite-apple-link-6b0/NativeScratch/out/Products/Debug/HanlinSharedStoreProcessProof",
+      "bytes": 12642832,
+      "sha256": "fa86c84a9c2d3c52ffe2ebec8416e24e83346c234f32650cde2ced6da19f4767",
+      "otool": "/Users/m1/builds/hanlin-final02-sqlite-apple-link-6b0/NativeScratch/out/Products/Debug/HanlinSharedStoreProcessProof:\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4, weak)\n\t/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.40.3, weak)\n",
+      "linksAppleSQLite": true
+    }
+  ],
+  "assertionsUnchanged": true,
+  "productionLogicSchemaModulemapUnchanged": true,
+  "baselineOutcome": "Both minimal baselines build PASS; Xcode project baseline reproduces exact unfiltered dynamic PIF declaration, not full Pinkha build failure.",
+  "candidateOutcome": "Direct and transitive dynamic component builds plus automatic-product framework consumer build PASS. Same Xcode PIF dynamic edges are platform-excluded on Apple; original CSQLite module/condition retained for linux/gnu, linux/musl, windows/msvc.",
+  "consumerGate": {
+    "PinkhaFullApp": "NOT_RUN \u2014 original Pinkha owner after public corrected source and original PRO03 provenance",
+    "AI_HanlinFullGraph": "NOT_RUN \u2014 existing original producer",
+    "LinuxSwift": "NOT_RUN \u2014 no installed compiler; original module map and dependency preserved, no installation",
+    "WindowsSwift": "NOT_RUN \u2014 source and platform condition preserved",
+    "PhysicalDevice": "NOT_RUN"
+  },
+  "provenanceNote": "73ff catalog and native artifacts are not credited to these changed source/graph inputs. Original producer must decide exact successor/applicability. No generator, installed package, PIF cache or signed artifact changed."
+}

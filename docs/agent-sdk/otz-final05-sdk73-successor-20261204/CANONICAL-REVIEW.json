@@ -1,0 +1,103 @@
+{
+  "schema": "otz-final05-sqlite-selected0916-independent-review/1",
+  "reviewedAtUTC": "2026-12-04T02:47:19.164Z",
+  "reviewer": {
+    "agent": "OTZ-FINAL-05-EXPERIENCES",
+    "id": "agent-a2ae65e5142d46a19bdcecd146cf7b12"
+  },
+  "status": "APPROVED_SOURCE_SELECTION_AND_ORIGINAL_GENERATED_DELTA_ONLY",
+  "source": {
+    "root": "/mnt/development/projects/worktrees/hanlin-otz-final05-sdk73-successor-20261204",
+    "head": "17d3f557487fade67078358f7868a2570ba8d9e3",
+    "tree": "3f43eedaf47b7d5e51eeb45b54646ce1017f14e2",
+    "generatedChangesUncommittedAtReview": true,
+    "statusObserved": " M Package.swift\n M docs/agent-sdk/unified-package-manifest.json\n"
+  },
+  "selection": {
+    "ownershipTransferStory": "1221154458915180",
+    "selectedOriginal": "0916bcd57fb0853324e9f096f477674bd7935bf3",
+    "unselectedAlternative": "b4e3a67d52a3c76b3fea943d08c881e3adccd32a",
+    "recommendation": "Select the original four-file0916 delta. It preserves original pkgConfig/custom-prefix discovery for Linux and Windows while Apple imports SQLite3 and excludes CSQLite dependency edges. Existing b4 component success does not prove a full-App advantage that would justify losing portable discovery or adding an untested new portability repair.",
+    "originalPatch": "/mnt/development/projects/evidence/hanlin-final02-convdf8ea2ae/sqlite-apple-link/source.patch",
+    "originalPatchSHA256": "199da3fceea15942c3b827353078adcbb2e2baeeacc336b3879cb568ec2a963a",
+    "originalAcceptance": "/mnt/development/projects/evidence/hanlin-final02-convdf8ea2ae/sqlite-apple-link/native/SQLITE-ACCEPTANCE.json",
+    "originalAcceptanceReadCompletely": true,
+    "sourcePatchReadCompletely": true,
+    "ownerSelectionReceipt": "/mnt/development/projects/evidence/otz-final05-sdk73-successor-20261204/SQLITE-OWNER-SELECTION.json",
+    "ownerSelectionSHA256": "b078db7892bdf1dcad0e2973994fed066c572720b062d783b4112d63a42ae29f",
+    "originalAcceptanceSHA256": "684ed1233ec318014b114b5a85c03672c8ef28b66049478c4e33c449b797874d",
+    "originalAcceptanceBytes": 24627
+  },
+  "independentSourceChecks": {
+    "actualSourceHeadAndTreeVerified": true,
+    "onlyTwoGeneratedFilesDirty": true,
+    "actualGitDiffEqualsSavedDiff": true,
+    "exactTwoConditions": true,
+    "rootPackageRemovingOnlyTwoConditionsEqualsEntireOriginal": true,
+    "conditionTargets": [
+      "HanlinPersistenceAdapters",
+      "HanlinPersistenceAdaptersTests"
+    ],
+    "conditionPlatforms": [
+      "linux",
+      "windows"
+    ],
+    "originalSystemLibraryAndPkgConfigPreserved": true,
+    "unselectedClangTranslationUnitAbsent": true,
+    "receiptOtherKeysAndAllOtherInputsExactlyUnchanged": true,
+    "onlyReceiptInputChanged": "Packages/HanlinAgentSDK/Package.swift",
+    "newInputSHA256": "e6aea62bf34b58a51d3acd971c7256919e622bfceb6935cf880d10074ee380e8",
+    "scope": {
+      "products": 56,
+      "targets": 127,
+      "applicationSourceCount": 643,
+      "inputs": 26,
+      "retainedPackages": 4,
+      "selectedProducts": null
+    }
+  },
+  "postimages": {
+    "Package.swift": {
+      "bytes": 93732,
+      "sha256": "28d3e57a4f938c2bdbff0a5a1fdf2958fef044a29740e4651e0be4759f66183d"
+    },
+    "docs/agent-sdk/unified-package-manifest.json": {
+      "bytes": 6645,
+      "sha256": "641144caa91842ad799c797709fa52eb536dbd0e6abe3de81e37eba4ea6155fa"
+    }
+  },
+  "originalExecution": {
+    "terminal": "/mnt/development/projects/evidence/otz-final05-sdk73-successor-20261204/canonical-selected0916/TERMINAL.json",
+    "terminalSHA256": "07269f714574178720c20a272c4a79a3069aa8a72bce6867e5a4b2a67ecaff6b",
+    "generateExit": 0,
+    "generateSeconds": 12.419495316047687,
+    "checkExit": 0,
+    "checkSeconds": 4.580726353975479,
+    "inputsBefore": 873,
+    "inputsAfter": 873,
+    "inputSnapshot": "/mnt/development/projects/evidence/otz-final05-sdk73-successor-20261204/canonical-selected0916/INPUTS.json",
+    "inputSnapshotSHA256": "7ae8e2a6af5955e340c85665fd736f45e65e1d9c5752f095b5949cfe68a6bf53",
+    "originalExecutionReadNotRerun": true
+  },
+  "generatedDiff": {
+    "path": "/mnt/development/projects/evidence/otz-final05-sdk73-successor-20261204/canonical-selected0916/GENERATED.diff",
+    "bytes": 2114,
+    "sha256": "c76ab9b0532c2e20f66145262952fc738efcabe22e227d82b6c510fccab7bb2e"
+  },
+  "risksAndLimits": [
+    "Original0916 evidence contains7methods/9cases and dynamic component builds. Both minimal baselines also pass, so it is not proof of the original full Pinkha/AI_Hanlin failure being fixed.",
+    "The original PIF CSQLite reference remains with Linux/Windows filters. Full aggregate PIF/App behavior still requires the original current-source App gate.",
+    "Linux/Windows portable discovery is preserved by source; platform compiler execution was not claimed by the original receipt.",
+    "The alternative b4/30 proof and prior Clang generation remain UNSELECTED historical evidence. They are not selected0916 graph or full-App acceptance.",
+    "Original selected14 qualification, refreshed NodeHost custody, genuine publication/install and full App/native acceptance remain with their existing owners."
+  ],
+  "operations": {
+    "rootSourceWrites": 0,
+    "generatorRuns": 0,
+    "testRuns": 0,
+    "buildRuns": 0,
+    "producerDispatches": 0,
+    "PRs": 0,
+    "externalReceiptCreateOnly": true
+  }
+}

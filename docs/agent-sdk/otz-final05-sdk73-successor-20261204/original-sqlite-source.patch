@@ -1,0 +1,68 @@
+diff --git a/Packages/HanlinAgentSDK/Package.swift b/Packages/HanlinAgentSDK/Package.swift
+index 6d2262bd483..0265036bb33 100644
+--- a/Packages/HanlinAgentSDK/Package.swift
++++ b/Packages/HanlinAgentSDK/Package.swift
+@@ -31,8 +31,10 @@ let package = Package(
+             "JSON",
+             "HanlinExactJSONSchema"
+         ]),
++        // Apple SDKs expose SQLite3; Linux and Windows retain the original system module.
+         .systemLibrary(name: "CSQLite", pkgConfig: "sqlite3"),
+-        .target(name: "HanlinPersistenceAdapters", dependencies: ["HanlinHostContracts", "CSQLite"]),
++        .target(name: "HanlinPersistenceAdapters", dependencies: ["HanlinHostContracts",
++            .target(name: "CSQLite", condition: .when(platforms: [.linux, .windows]))]),
+         .target(name: "HanlinSDKTestFixtures", dependencies: ["HanlinHostContracts"], path: "Tests/Fixtures"),
+         .executableTarget(name: "HanlinFixtureHost", dependencies: ["HanlinAgentCore", "HanlinPersistenceAdapters", "HanlinSDKTestFixtures"], path: "Examples/FixtureHost"),
+         .executableTarget(name: "HanlinSDKPortableProof", dependencies: ["HanlinAgentCore", "HanlinPersistenceAdapters", "HanlinSDKTestFixtures"], path: "Tests/PortableProof"),
+@@ -41,7 +43,8 @@ let package = Package(
+         .testTarget(name: "HanlinHostConcurrencyTests", dependencies: ["HanlinHostContracts", .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")],
+                     swiftSettings: [.enableUpcomingFeature("NonisolatedNonsendingByDefault")]),
+         .testTarget(name: "HanlinAgentCoreTests", dependencies: ["HanlinAgentCore", "HanlinPersistenceAdapters", "HanlinSDKTestFixtures", .product(name: "AISDKProvider", package: "swift-ai-sdk")]),
+-        .testTarget(name: "HanlinPersistenceAdaptersTests", dependencies: ["HanlinPersistenceAdapters", "HanlinHostContracts", "CSQLite", .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")])
++        .testTarget(name: "HanlinPersistenceAdaptersTests", dependencies: ["HanlinPersistenceAdapters", "HanlinHostContracts",
++            .target(name: "CSQLite", condition: .when(platforms: [.linux, .windows])), .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")])
+     ],
+     swiftLanguageModes: [.v6]
+ )
+diff --git a/Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedSQLiteConnection.swift b/Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedSQLiteConnection.swift
+index 3c8ab049296..f284aeab92f 100644
+--- a/Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedSQLiteConnection.swift
++++ b/Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedSQLiteConnection.swift
+@@ -1,5 +1,9 @@
+ import Foundation
++#if canImport(Darwin)
++import SQLite3
++#else
+ import CSQLite
++#endif
+ import HanlinHostContracts
+ #if canImport(Darwin)
+ import Darwin
+diff --git a/Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinLegacyCutoverTests.swift b/Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinLegacyCutoverTests.swift
+index 048614f7b16..072b3fc153c 100644
+--- a/Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinLegacyCutoverTests.swift
++++ b/Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinLegacyCutoverTests.swift
+@@ -1,4 +1,8 @@
++#if canImport(Darwin)
++import SQLite3
++#else
+ import CSQLite
++#endif
+ import Foundation
+ import HanlinHostContracts
+ import HanlinPersistenceAdapters
+diff --git a/Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinSharedConversationNativeTests.swift b/Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinSharedConversationNativeTests.swift
+index 8507d6a64fe..581e28b5de9 100644
+--- a/Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinSharedConversationNativeTests.swift
++++ b/Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinSharedConversationNativeTests.swift
+@@ -1,6 +1,10 @@
+ #if os(macOS)
+ import Foundation
++#if canImport(Darwin)
++import SQLite3
++#else
+ import CSQLite
++#endif
+ import Darwin
+ import HanlinHostContracts
+ import HanlinPersistenceAdapters

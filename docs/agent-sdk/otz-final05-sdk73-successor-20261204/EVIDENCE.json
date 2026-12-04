@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "source_base_local": "5bebd2f70330429ec960d865746c61377d3a1dee",
+  "source_base_public": "0606a244bdd4e9656d8a0d8bef302e27a9d0a241",
+  "source_tree": "aaf9603ca0d74a091c98f35b7d54ae080e681a0f",
+  "created_utc": "2026-12-04T03:07:39.469344+00:00",
+  "files": [
+    {
+      "path": "SQLITE-OWNER-SELECTION.json",
+      "source": "/mnt/development/projects/evidence/otz-final05-sdk73-successor-20261204/SQLITE-OWNER-SELECTION.json",
+      "bytes": 7171,
+      "sha256": "b078db7892bdf1dcad0e2973994fed066c572720b062d783b4112d63a42ae29f"
+    },
+    {
+      "path": "SELECTED-CANONICAL-COMMIT.json",
+      "source": "/mnt/development/projects/evidence/otz-final05-sdk73-successor-20261204/SELECTED-CANONICAL-COMMIT.json",
+      "bytes": 1297,
+      "sha256": "9b869e21438aefcde5507f8bd6ef2d204b5b510ca2b45c71cd8394bfcd7b5d0a"
+    },
+    {
+      "path": "CANONICAL-GENERATION.json",
+      "source": "/mnt/development/projects/evidence/otz-final05-sdk73-successor-20261204/canonical-selected0916/TERMINAL.json",
+      "bytes": 3398,
+      "sha256": "07269f714574178720c20a272c4a79a3069aa8a72bce6867e5a4b2a67ecaff6b"
+    },
+    {
+      "path": "CANONICAL-REVIEW.json",
+      "source": "/mnt/development/projects/evidence/otz-final05-sdk73-composed-review-20261204/SQLITE-SELECTED0916-REVIEW.json",
+      "bytes": 5303,
+      "sha256": "b89ae180e194260381fed20e3281f2d880ae7cc6caf9d208f9fdb3fec4e8eb08"
+    },
+    {
+      "path": "ORIGINAL-SQLITE-ACCEPTANCE.json",
+      "source": "/mnt/development/projects/evidence/hanlin-final02-convdf8ea2ae/sqlite-apple-link/native/SQLITE-ACCEPTANCE.json",
+      "bytes": 24627,
+      "sha256": "684ed1233ec318014b114b5a85c03672c8ef28b66049478c4e33c449b797874d"
+    },
+    {
+      "path": "ORIGINAL-SQLITE-CUSTODY.json",
+      "source": "/mnt/development/projects/evidence/hanlin-final02-convdf8ea2ae/sqlite-apple-link/NATIVE-CUSTODY.json",
+      "bytes": 742,
+      "sha256": "cd1b98a60e05bcadb580b87399f347045bc60ff453bc44c1863f261e1cc71a0e"
+    },
+    {
+      "path": "original-sqlite-native-evidence.tar.gz",
+      "source": "/mnt/development/projects/evidence/hanlin-final02-convdf8ea2ae/sqlite-apple-link/sqlite-apple-native-evidence.tar.gz",
+      "bytes": 207996,
+      "sha256": "bfa7938adcb2508d9a2538579f518b92d4101dfc2dfd98a4f6fe408654c720b8"
+    },
+    {
+      "path": "original-sqlite-source.patch",
+      "source": "/mnt/development/projects/evidence/hanlin-final02-convdf8ea2ae/sqlite-apple-link/source.patch",
+      "bytes": 4158,
+      "sha256": "199da3fceea15942c3b827353078adcbb2e2baeeacc336b3879cb568ec2a963a"
+    },
+    {
+      "path": "PUBLIC-SOURCE-MAP-CHECKPOINT.json",
+      "source": "/mnt/development/projects/evidence/otz-final05-sdk73-successor-20261204/PUBLIC-SOURCE-MAP.json",
+      "bytes": 4474,
+      "sha256": "3d68aa5b394a9e2b2215f7a0f2d98ac0c22c10f40c8cc9d7b6a9e83ccdf4d624"
+    },
+    {
+      "path": "LOCKED-WORKFLOW-INTAKE.json",
+      "source": "/mnt/development/projects/evidence/otz-final05-sdk73-successor-20261204/LOCKED-WORKFLOW-INTAKE.json",
+      "bytes": 3529,
+      "sha256": "9d640fcbb7267f98a98d4e338ac3bcead3494c03988ca232ec8a612bc7d951a8"
+    },
+    {
+      "path": "canonical-inputs-and-outputs.zip",
+      "source": "Exact selected original generator inputs/preimages/raw outputs; no replay",
+      "bytes": 95707,
+      "sha256": "1e6d1c52d71a1da481ace6bed479693d8b52ea0ea55d87fd665ffb08740adc8f"
+    }
+  ],
+  "qualification_scope": "Original0916 native proof is not composed73 native PASS. Canonical generation/check actually executed on selected73 source. NoApp/native14/producer/catalog/TestFlight/liveidentity acceptance."
+}

@@ -1,0 +1,121 @@
+{
+  "atUTC": "2026-12-04T02:40:49.608266+00:00",
+  "ownershipTransferStory": "1221154458915180",
+  "selectedOriginal": "0916bcd57fb0853324e9f096f477674bd7935bf3",
+  "unselectedAlternative": "b4e3a67d52a3c76b3fea943d08c881e3adccd32a",
+  "decision": "Choose original destination-conditioned SQLite3/CSQLite delta to retain portable pkgConfig discovery; no new helper or engine. Both minimal baselines pass; full App/PIF remains open. Alternative30/native proof is not attributed to selected source.",
+  "reviewers": [
+    "OTZ-FINAL-05 ROOT",
+    "/root/host_shared_mcp",
+    "/root/miniapps_presentation_guides"
+  ],
+  "before": "71ce3495d06bd01ce83d6df03af57603b57adf3d",
+  "commits": [
+    {
+      "operation": "ordinary revert of our isolated two-file alternative",
+      "exit": 0,
+      "stdout": "[hanlin/otz-final05-sdk73-successor-20261204 689f2757259] Revert \"fix(persistence): make original CSQLite wrapper linkable by dynamic products\"\n Date: Fri Dec 4 02:40:49 2026 +0000\n Committer: root <root@development-server.us-central1-c.c.development-server-516317.internal>\nYour name and email address were configured automatically based\non your username and hostname. Please check that they are accurate.\nYou can suppress this message by setting them explicitly. Run the\nfollowing command and follow the instructions in your editor to edit\nyour configuration file:\n\n    git config --global --edit\n\nAfter doing this, you may fix the identity used for this commit with:\n\n    git commit --amend --reset-author\n\n 2 files changed, 1 insertion(+), 8 deletions(-)\n delete mode 100644 Packages/HanlinAgentSDK/Sources/CSQLite/CSQLite.c\n",
+      "stderr": "",
+      "local": "689f27572594b06c82366003396f09960129051e",
+      "tree": "313eff713aeb0056363984d6e971c33b2adaa303",
+      "message": "Revert \"fix(persistence): make original CSQLite wrapper linkable by dynamic products\"\n\nThis reverts commit 71ce3495d06bd01ce83d6df03af57603b57adf3d.",
+      "entries": [
+        {
+          "path": "Packages/HanlinAgentSDK/Package.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6d2262bd483772180516f033e8f461ab7ec690cc",
+          "bytes": 3581,
+          "sha256": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c"
+        },
+        {
+          "path": "Packages/HanlinAgentSDK/Sources/CSQLite/CSQLite.c",
+          "mode": "100644",
+          "type": "blob",
+          "sha": null
+        }
+      ]
+    },
+    {
+      "operation": "ordinary original-owner cherry-pick with source attribution",
+      "exit": 0,
+      "stdout": "Auto-merging Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedSQLiteConnection.swift\nAuto-merging Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinLegacyCutoverTests.swift\n[hanlin/otz-final05-sdk73-successor-20261204 17d3f557487] fix(persistence): use Apple SQLite module with scoped portable dependency\n Date: Fri Dec 4 02:10:33 2026 +0000\n Committer: root <root@development-server.us-central1-c.c.development-server-516317.internal>\nYour name and email address were configured automatically based\non your username and hostname. Please check that they are accurate.\nYou can suppress this message by setting them explicitly. Run the\nfollowing command and follow the instructions in your editor to edit\nyour configuration file:\n\n    git config --global --edit\n\nAfter doing this, you may fix the identity used for this commit with:\n\n    git commit --amend --reset-author\n\n 4 files changed, 17 insertions(+), 2 deletions(-)\n",
+      "stderr": "",
+      "local": "17d3f557487fade67078358f7868a2570ba8d9e3",
+      "tree": "3f43eedaf47b7d5e51eeb45b54646ce1017f14e2",
+      "message": "fix(persistence): use Apple SQLite module with scoped portable dependency\n\n(cherry picked from commit 0916bcd57fb0853324e9f096f477674bd7935bf3)",
+      "entries": [
+        {
+          "path": "Packages/HanlinAgentSDK/Package.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0265036bb339587f71e57d4fa3383193af5fc1a9",
+          "bytes": 3824,
+          "sha256": "e6aea62bf34b58a51d3acd971c7256919e622bfceb6935cf880d10074ee380e8"
+        },
+        {
+          "path": "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedSQLiteConnection.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d6904fe81a2eb921f25c5e7f7f06ebf0d811561b",
+          "bytes": 15169,
+          "sha256": "b76ac140a0e26e8ce2bc44d6d79544227f5d8d23b0de13eba3c535be1f2017e3"
+        },
+        {
+          "path": "Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinLegacyCutoverTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "74e0acbecf909e365e0203b9ed33724f3cafd268",
+          "bytes": 14662,
+          "sha256": "1e30d461b5f29837d19cea512f33bc0ceb6a00f50f8683ab7d7d62184282f5fe"
+        },
+        {
+          "path": "Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinSharedConversationNativeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "581e28b5de92ce325ba1527b8b1ee44a02479fb1",
+          "bytes": 10909,
+          "sha256": "7beeebaa60d5a6c0faf814100165a099565b9f49e7a2c85009c2e71b8e6218d9"
+        }
+      ]
+    }
+  ],
+  "sourceChecks": [
+    {
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "beforeSHA256": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
+      "afterSHA256": "e6aea62bf34b58a51d3acd971c7256919e622bfceb6935cf880d10074ee380e8",
+      "afterBlob": "0265036bb339587f71e57d4fa3383193af5fc1a9",
+      "afterBytes": 3824,
+      "futureBodyTransplanted": false
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedSQLiteConnection.swift",
+      "beforeSHA256": "95d37171cde179382bfad67e5b362d2dc5454710d2738644628515e682b8791f",
+      "afterSHA256": "b76ac140a0e26e8ce2bc44d6d79544227f5d8d23b0de13eba3c535be1f2017e3",
+      "afterBlob": "d6904fe81a2eb921f25c5e7f7f06ebf0d811561b",
+      "afterBytes": 15169,
+      "futureBodyTransplanted": false
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinLegacyCutoverTests.swift",
+      "beforeSHA256": "ddf3bcb69622310e3321180d28ad0d11b307ce9663fb2db5604b2ba9d716b210",
+      "afterSHA256": "1e30d461b5f29837d19cea512f33bc0ceb6a00f50f8683ab7d7d62184282f5fe",
+      "afterBlob": "74e0acbecf909e365e0203b9ed33724f3cafd268",
+      "afterBytes": 14662,
+      "futureBodyTransplanted": false
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinSharedConversationNativeTests.swift",
+      "beforeSHA256": "d3c25b64970b8d38f89c0c623c1fccd6632c54fada9fcf9c17aed543527d2ad8",
+      "afterSHA256": "7beeebaa60d5a6c0faf814100165a099565b9f49e7a2c85009c2e71b8e6218d9",
+      "afterBlob": "581e28b5de92ce325ba1527b8b1ee44a02479fb1",
+      "afterBytes": 10909,
+      "futureBodyTransplanted": false
+    }
+  ],
+  "after": "17d3f557487fade67078358f7868a2570ba8d9e3",
+  "tree": "3f43eedaf47b7d5e51eeb45b54646ce1017f14e2",
+  "sourceOnly": true,
+  "newNativeTests": 0
+}

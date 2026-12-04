@@ -1,0 +1,89 @@
+{
+  "startedUTC": "2026-12-04T02:41:42.636500+00:00",
+  "source": "17d3f557487fade67078358f7868a2570ba8d9e3",
+  "pid": 267605,
+  "commands": [
+    {
+      "name": "GENERATE",
+      "argv": [
+        "/usr/bin/python3",
+        "Scripts/SDK/generate_manifest.py"
+      ],
+      "startedUTC": "2026-12-04T02:41:43.498332+00:00",
+      "finishedUTC": "2026-12-04T02:41:55.917794+00:00",
+      "seconds": 12.419495316047687,
+      "exit": 0,
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/otz-final05-sdk73-successor-20261204/canonical-selected0916/GENERATE.stdout",
+        "bytes": 5889,
+        "sha256": "102ae7c5a24a9cc5871c89139e983c355c84b751fd05f88e987e0eea899d9a2a"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/evidence/otz-final05-sdk73-successor-20261204/canonical-selected0916/GENERATE.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "CHECK",
+      "argv": [
+        "/usr/bin/python3",
+        "Scripts/SDK/generate_manifest.py",
+        "--check"
+      ],
+      "startedUTC": "2026-12-04T02:41:55.918009+00:00",
+      "finishedUTC": "2026-12-04T02:42:00.498703+00:00",
+      "seconds": 4.580726353975479,
+      "exit": 0,
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/otz-final05-sdk73-successor-20261204/canonical-selected0916/CHECK.stdout",
+        "bytes": 5889,
+        "sha256": "102ae7c5a24a9cc5871c89139e983c355c84b751fd05f88e987e0eea899d9a2a"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/evidence/otz-final05-sdk73-successor-20261204/canonical-selected0916/CHECK.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "status": "GENERATED_AND_ORIGINAL_CHECK_PASS",
+  "continuation": "Original0916 selected under ownership transfer1221154458915180; prior Clang graph is unselected and retained separately. Changed source requires original canonical regeneration.",
+  "freeBefore": 1289568256,
+  "inputsBefore": 873,
+  "before": {
+    "Package.swift": {
+      "bytes": 93634,
+      "sha256": "77bc8f64029b1be7352857b7064abf59475e6824d2ae5aeed94a6f54c9e22510"
+    },
+    "docs/agent-sdk/unified-package-manifest.json": {
+      "bytes": 6645,
+      "sha256": "da571f409bf9a3a18feb4ba058fa06cb9a0534d36b82aeee5370a7a51af50b5c"
+    }
+  },
+  "inputsAfter": 873,
+  "receiptScope": {
+    "products": 56,
+    "targets": 127,
+    "applicationSourceCount": 643,
+    "inputs": 26,
+    "retainedPackages": 4,
+    "onlyChangedInput": "Packages/HanlinAgentSDK/Package.swift",
+    "oldSHA256": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
+    "newSHA256": "e6aea62bf34b58a51d3acd971c7256919e622bfceb6935cf880d10074ee380e8"
+  },
+  "after": {
+    "Package.swift": {
+      "bytes": 93732,
+      "sha256": "28d3e57a4f938c2bdbff0a5a1fdf2958fef044a29740e4651e0be4759f66183d"
+    },
+    "docs/agent-sdk/unified-package-manifest.json": {
+      "bytes": 6645,
+      "sha256": "641144caa91842ad799c797709fa52eb536dbd0e6abe3de81e37eba4ea6155fa"
+    }
+  },
+  "diffSHA256": "c76ab9b0532c2e20f66145262952fc738efcabe22e227d82b6c510fccab7bb2e",
+  "finishedUTC": "2026-12-04T02:42:00.671965+00:00",
+  "freeAfter": 1288843264,
+  "gitStatus": " M Package.swift\n M docs/agent-sdk/unified-package-manifest.json\n"
+}

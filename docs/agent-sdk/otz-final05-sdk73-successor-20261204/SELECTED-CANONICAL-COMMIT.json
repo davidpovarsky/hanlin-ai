@@ -1,0 +1,24 @@
+{
+  "local": "95a0591f00062d408e72e8df2be4e0b767fbd042",
+  "tree": "e07da1e8db6476673d7c71dc39a50adc207de18b",
+  "parent": "17d3f557487fade67078358f7868a2570ba8d9e3",
+  "message": "Regenerate canonical SDK graph for the original SQLite platform dependency\n\nUse the unchanged original generator and --check on selected original0916. Preserve all56products/127targets/643application sources and26 provenance inputs; only both CSQLite dependency platform conditions and the exact original AgentSDK manifest hash change. Portable pkgConfig and the existing modulemap remain intact.\n\nGeneration and check passed on873 unchanged inputs under Swift6.4.3. This is source graph qualification, not selected14, full App, ABI or release acceptance.",
+  "entries": [
+    {
+      "path": "Package.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a48b2534d02e8ac49f412151e786f4043a2523a3",
+      "bytes": 93732,
+      "sha256": "28d3e57a4f938c2bdbff0a5a1fdf2958fef044a29740e4651e0be4759f66183d"
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f23a8226220583b6860f8c04207f502b576e996b",
+      "bytes": 6645,
+      "sha256": "641144caa91842ad799c797709fa52eb536dbd0e6abe3de81e37eba4ea6155fa"
+    }
+  ]
+}
