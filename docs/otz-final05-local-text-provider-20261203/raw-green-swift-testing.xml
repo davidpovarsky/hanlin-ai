@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="0.000160583"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.6458e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.025e-05"/>
+    <testsuite name="TestResults" errors="0" tests="6" failures="0" skipped="0" time="0.12491325">
+        <testcase classname="HanlinAgentCoreTests.HanlinLocalTextProviderTests" name="defaultAndExplicitNoToolsChoicesReachOriginalLocalBackend()" time="0.012127792"/>
+        <testcase classname="HanlinAgentCoreTests.HanlinLocalTextProviderTests" name="originalSessionSuppressesLocalToolsThenRetainsRemoteToolContinuation()" time="0.029136666"/>
+        <testcase classname="HanlinAgentCoreTests.HanlinLocalTextProviderTests" name="changedHostLeaseRefusesLateLocalOutputAndStillDrains()" time="0.011760042"/>
+        <testcase classname="HanlinAgentCoreTests.HanlinLocalTextProviderTests" name="cancelKeepsOriginalRunOwnedUntilLocalDriverActuallyReturns()" time="0.1244815"/>
+        <testcase classname="HanlinAgentCoreTests.HanlinLocalTextProviderTests" name="toolRequestsRemainRejectedBeforeOriginalLocalBackendStarts()" time="0.011350834"/>
+        <testcase classname="HanlinAgentCoreTests.HanlinLocalTextProviderTests" name="localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles()" time="0.01115775"/>
+    </testsuite>
+</testsuites>

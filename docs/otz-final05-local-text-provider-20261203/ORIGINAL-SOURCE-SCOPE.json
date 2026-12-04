@@ -1,0 +1,175 @@
+{
+  "schema": "otz-final05-original-local-provider-source-scope/1",
+  "baseSDK": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "testOnly": {
+    "local": "5ecc3539577f07a93bf6b9ac7f41111e78952acb",
+    "public": "5ae00c5934b694b88a41628bc89dbe7f828201ac",
+    "tree": "ff9595b4a1e0755aecf32ef11b870305875f1695"
+  },
+  "fixed": {
+    "local": "d9d8bf95dd65cf27b0925351dbe26c2edbb66098",
+    "public": "9583cf8d7583af46573f79cd4a544eebc0674f7a",
+    "tree": "3421d0ab5e3fb7442b307c3aade425b8b38b764e"
+  },
+  "changedPaths": [
+    "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift",
+    "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinLocalTextProviderTests.swift"
+  ],
+  "native16": {
+    "receiptPath": "/mnt/development/projects/evidence/otz-final05-native-compatibility-20261203/E09-PREPARED-INPUT16-JOIN.json",
+    "receiptSHA256": "fff2081cc80d9bbf013a13d6de219ce52413b723a345fc3aa42c8bd1c7590d30",
+    "inputs": [
+      "RuntimeDependencies.lock.json",
+      "Scripts/Expo/babel.config.cjs",
+      "Scripts/Expo/build-original-expo-source.mjs",
+      "Scripts/Expo/build-original-widget-runtime.mjs",
+      "Scripts/Expo/dependency-lock.json",
+      "Scripts/Expo/package-lock.json",
+      "Scripts/Expo/prepare-ios-dependencies.mjs",
+      "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+      "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+      "Scripts/NativeScript/build-metadata-tool.py",
+      "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+      "Scripts/NativeScript/dependency-lock.json",
+      "Scripts/NativeScript/package-lock.json",
+      "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+      "Scripts/Runtime/prepare-runtime-core.sh"
+    ],
+    "changedPathIntersection": []
+  },
+  "node401": {
+    "receiptPath": "/mnt/development/projects/evidence/otz-final05-native-compatibility-20261203/NODE-HOST-KIT-FORWARD-SCOPE.json",
+    "receiptSHA256": "e44409059a8511fc2b2a5372968b9f58e50ec9a94808f3abaf97d88c19602a5c",
+    "originalSourceRoots": [
+      "AI_HLY/Downstream",
+      "Packages/HanlinAppExtensionsSDK",
+      "Packages/HanlinExpoNativeAPI",
+      "Packages/HanlinExpoNativeAPIJS",
+      "Packages/HanlinExpoRuntime",
+      "Packages/HanlinExpoUI",
+      "Packages/HanlinNativeScriptRuntime",
+      "Packages/HanlinPlatform",
+      "Scripts/CI",
+      "Scripts/Expo",
+      "Scripts/ExpoNativeAPI",
+      "Scripts/MiniApps",
+      "Scripts/NativeScript",
+      "Scripts/ProductSplit",
+      "Tools/SwiftUIBridge",
+      "docs/hanlin-expo-runtime.md",
+      "docs/hanlin-nativescript-guide.md",
+      "docs/miniapp-sdk",
+      "docs/widget-engines"
+    ],
+    "sourceInputCount": 401,
+    "sourceInputSHA256": "ea41cbaa4eb6cf08161a79dda54e3df6546ec640bc8960df1edfeb8a39789983",
+    "changedPathIntersection": []
+  },
+  "sourceReview": {
+    "rootApproved": true,
+    "productDelta": "Explicitly qualify LanguageModelV3ToolChoice.none; preserve original provider request guard and lifecycle",
+    "testDelta": "Two methods in original test suite; nil/auto/none reach original backend, required/named-tool/tools remain refused; four original cancellation/lease methods unchanged",
+    "repeatNativeInventory": false,
+    "repeatProducer": false,
+    "selectedApplicationProfileRequalificationRequired": true
+  },
+  "nativeRun": {
+    "status": "STARTED_NOT_ACCEPTED",
+    "host": "host_4b47bdb65d00e49d",
+    "jobID": "job_f4687b9f1c5b",
+    "root": "/Users/m1/builds/otz-final05-local-text-none-20261203",
+    "toolchain": "Xcode27.0/27A266a Apple Swift6.4.0.34.1",
+    "jobs": 1,
+    "originalNestedPackage": "Packages/HanlinAgentSDK",
+    "redMethodsExpected": 1,
+    "greenMethodsExpected": 6,
+    "sourceAndLocksBeforeAfter": true,
+    "consumerRepinned": false,
+    "native27BABIClaim": false,
+    "fullAppClaim": false
+  },
+  "admissionCapacity": {
+    "mac1": {
+      "at": "2026-12-04T00:11:21.306718+00:00",
+      "cpuCount": 10,
+      "diskFree": 75752194048,
+      "uptime": "1:11  up 9 days, 13:42, 1 user, load averages: 4.06 6.23 47.39",
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 49%",
+      "swap": "vm.swapusage: total = 7168.00M  used = 6294.38M  free = 873.62M  (encrypted)",
+      "buildProcessCount": 2,
+      "buildProcesses": [
+        {
+          "pid": 34699,
+          "ppid": 34696,
+          "cpu": 0,
+          "mem": 0,
+          "elapsed": "12:04:05",
+          "name": "swift-test"
+        },
+        {
+          "pid": 87204,
+          "ppid": 1,
+          "cpu": 0,
+          "mem": 0.1,
+          "elapsed": "01-20:48:48",
+          "name": "node"
+        }
+      ],
+      "xcodes": [
+        {
+          "path": "/Applications/Xcode.app",
+          "version": "27.0",
+          "build": "27A266a"
+        }
+      ]
+    },
+    "mac2": {
+      "at": "2026-12-04T00:11:18.694920+00:00",
+      "cpuCount": 10,
+      "diskFree": 156988796928,
+      "uptime": "1:11  up  8:18, 0 users, load averages: 5.38 10.31 66.87",
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 50%",
+      "swap": "vm.swapusage: total = 4096.00M  used = 2851.12M  free = 1244.88M  (encrypted)",
+      "buildProcessCount": 3,
+      "buildProcesses": [
+        {
+          "pid": 27772,
+          "ppid": 27767,
+          "cpu": 0,
+          "mem": 0.2,
+          "elapsed": "21:51",
+          "name": "xcodebuild"
+        },
+        {
+          "pid": 50746,
+          "ppid": 50741,
+          "cpu": 0.5,
+          "mem": 2,
+          "elapsed": "01:13",
+          "name": "xcodebuild"
+        },
+        {
+          "pid": 53110,
+          "ppid": 51057,
+          "cpu": 95.8,
+          "mem": 1,
+          "elapsed": "00:01",
+          "name": "swift-frontend"
+        }
+      ],
+      "xcodes": [
+        {
+          "path": "/Applications/Xcode.app",
+          "version": "27.0",
+          "build": "27A266a"
+        },
+        {
+          "path": "/Applications/Xcode_27.2.app",
+          "version": "27.2",
+          "build": "27B52"
+        }
+      ]
+    }
+  }
+}

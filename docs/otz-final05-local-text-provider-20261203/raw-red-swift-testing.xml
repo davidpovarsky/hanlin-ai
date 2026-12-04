@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="0.000218834"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="8.2417e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.1709e-05"/>
+    <testsuite name="TestResults" errors="0" tests="1" failures="1" skipped="0" time="0.002491542">
+        <testcase classname="HanlinAgentCoreTests.HanlinLocalTextProviderTests" name="defaultAndExplicitNoToolsChoicesReachOriginalLocalBackend()" time="0.002137166">
+            <failure message="Caught error: .unsupportedProviderCapability (error)"/>
+        </testcase>
+    </testsuite>
+</testsuites>

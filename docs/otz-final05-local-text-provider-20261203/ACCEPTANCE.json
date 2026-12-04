@@ -1,0 +1,72 @@
+{
+  "schema": "otz-final05-original-local-provider-acceptance/1",
+  "recordedAtUTC": "2026-12-04T00:23:43.643064+00:00",
+  "baseSDK": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "sourceBranch": "hanlin/otz-final05-local-text-none-20261203",
+  "red": {
+    "localCommit": "5ecc3539577f07a93bf6b9ac7f41111e78952acb",
+    "publicCommit": "5ae00c5934b694b88a41628bc89dbe7f828201ac",
+    "tree": "ff9595b4a1e0755aecf32ef11b870305875f1695",
+    "actualMethods": 1,
+    "expectedFailures": 1,
+    "exit": 1,
+    "reason": "explicit LanguageModelV3ToolChoice.none refused with unsupportedProviderCapability",
+    "xmlSHA256": "34d1f496f8ad8b6b975681091b8c833638285f401f6bec829984a57668d39f64"
+  },
+  "green": {
+    "localCommit": "d9d8bf95dd65cf27b0925351dbe26c2edbb66098",
+    "publicCommit": "9583cf8d7583af46573f79cd4a544eebc0674f7a",
+    "tree": "3421d0ab5e3fb7442b307c3aade425b8b38b764e",
+    "actualMethods": 6,
+    "failed": 0,
+    "skipped": 0,
+    "exit": 0,
+    "suiteDurationSeconds": 0.124,
+    "buildDurationSeconds": 3.91,
+    "commandDurationSeconds": 6.804,
+    "xmlSHA256": "2ebf2529279f910cb94b4454b3efc22f57d354d0172424099cad32e32fe7bf30"
+  },
+  "execution": {
+    "host": "scaleway-mac / host_4b47bdb65d00e49d",
+    "toolchain": "Xcode27.0/27A266a, Apple Swift6.4.0.34.1",
+    "package": "Packages/HanlinAgentSDK",
+    "originalSourceInputs": 702,
+    "bothOriginalLocksPreserved": true,
+    "actualDependencyCheckoutsMatchSixPins": true,
+    "jobs": 1,
+    "initialJob": "job_f4687b9f1c5b",
+    "continuationJob": "job_7e679e93322b",
+    "redInvocations": 1,
+    "greenInvocations": 1,
+    "macRoot": "/Users/m1/builds/otz-final05-local-text-none-20261203",
+    "originalMethodBodiesPreserved": 4,
+    "newMethods": 2
+  },
+  "collectorCorrection": {
+    "originalWrapperStatus": "NOT_PASSED because it expected red.xml",
+    "actualNativeOutput": "red-swift-testing.xml",
+    "originalRawFailureRetained": true,
+    "redRepeated": false,
+    "testOraclesChanged": false,
+    "continuation": "Verified actual native RED XML/source/locks, then ran GREEN once on same owned cache"
+  },
+  "scope": {
+    "originalProviderRequestAndLifecycleSemantics": true,
+    "actualLocalLLMModelInference": false,
+    "native27BArtifactABI": false,
+    "wholeMaktabahApp": false,
+    "iOSSimulatorOrDevice": false,
+    "sharedSettingsNative8": false,
+    "testFlight": false,
+    "consumerSDKRepinned": false,
+    "selectedApplicationProfileRequalificationRequired": true
+  },
+  "rawEvidence": {
+    "archive": "provider-red-green-evidence.tar.xz",
+    "bytes": 63416,
+    "sha256": "38cd34498733758d7e6406ee42946ebc705d71f4d96b1ab2f9c300bf42b40e0f",
+    "manifestFilesVerified": 37,
+    "googleReadback": "/mnt/development/projects/evidence/otz-final05-local-text-none-20261203",
+    "manifestSHA256": "7278a2bf7239c86a915cd68f3aa5d4a440cb086fde49f2d96312a5cfce66d7fd"
+  }
+}
