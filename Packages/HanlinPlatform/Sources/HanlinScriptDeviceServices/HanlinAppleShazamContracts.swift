@@ -74,6 +74,13 @@ public struct HanlinShazamRequest: Codable, Sendable {
               let operation = HanlinShazamOperation(rawValue: raw) else { throw invalid("operation_required") }
         try validateObject(object, keys: operation.requestKeys)
         if let references = object["references"] {
+            guard let nativeReferences = references as? NSArray else { throw invalid("invalid_references") }
+            // Enforce the original input count before the element-wise Swift
+            // bridge and row validation. An external audio input keeps its slot.
+            let reservedInputs = externalAudioProvided ? 1 : 0
+            guard nativeReferences.count <= inputBudget.maximumInputCount - reservedInputs else {
+                throw HanlinMediaRequest.invalid("input_count_limit_exceeded")
+            }
             guard let rows = references as? [[String: Any]] else { throw invalid("invalid_references") }
             for row in rows {
                 try validateObject(row, keys: ["identifier", "signatureBase64", "title", "subtitle", "artist"])
