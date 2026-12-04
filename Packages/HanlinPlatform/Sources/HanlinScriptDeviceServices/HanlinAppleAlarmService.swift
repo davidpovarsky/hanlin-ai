@@ -36,8 +36,13 @@ public final class HanlinAppleAlarmService {
     }
 
     public func execute(_ request: HanlinAlarmOperationRequest) async throws -> HanlinAlarmOperationResult {
+        try await execute(request, inputBudget: .standard)
+    }
+
+    public func execute(_ request: HanlinAlarmOperationRequest,
+                        inputBudget: HanlinAppleAlarmInputBudget) async throws -> HanlinAlarmOperationResult {
         try Task.checkCancellation()
-        try request.validate()
+        try request.validate(inputBudget: inputBudget)
         if request.operation == .authorizationStatus {
             return .init(operation: request.operation, authorizationStatus: Self.authorizationStatus)
         }
@@ -77,7 +82,7 @@ public final class HanlinAppleAlarmService {
             // Native schedule may replace a same-ID alarm. Never silently overwrite
             // another running operation; replacement is explicit cancel + schedule.
             guard try !manager.alarms.contains(where: { $0.id == id }) else { throw HanlinAppleAlarmError.alreadyExists(id) }
-            let configuration = try Self.configuration(request)
+            let configuration = try Self.configuration(request, inputBudget: inputBudget)
             try Task.checkCancellation()
             let alarm = try await manager.schedule(id: id, configuration: configuration)
             result.alarms = [Self.value(alarm)]
@@ -193,7 +198,12 @@ public final class HanlinAppleAlarmService {
     }
 
     static func configuration(_ request: HanlinAlarmOperationRequest) throws -> AlarmManager.AlarmConfiguration<HanlinAppleAlarmMetadata> {
-        try request.validate()
+        try configuration(request, inputBudget: .standard)
+    }
+
+    static func configuration(_ request: HanlinAlarmOperationRequest,
+                              inputBudget: HanlinAppleAlarmInputBudget) throws -> AlarmManager.AlarmConfiguration<HanlinAppleAlarmMetadata> {
+        try request.validate(inputBudget: inputBudget)
         guard let title = request.title else { throw HanlinAppleDeviceServiceError.invalidRequest("alarm_title_required") }
         let locale = request.localeIdentifier ?? Locale.current.identifier
         let hebrew = Locale(identifier: locale).language.languageCode?.identifier == "he"

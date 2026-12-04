@@ -638,6 +638,12 @@ extension HanlinSystemServicesBroker {
             try requireCapability("music", in: context)
             try HanlinAppleMusicInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
         }
+        if inputFamily == "alarms" {
+            // Admit the registered Alarm request with its original policy,
+            // before generic parameter Data or canonical JSON is allocated.
+            try requireCapability("alarms", in: context)
+            try HanlinAppleAlarmInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
         if operationID == "notifications.schedule" {
             // Only scheduling uses this policy; read/removal operations retain
             // their original contracts. Admit before generic parameter Data.
