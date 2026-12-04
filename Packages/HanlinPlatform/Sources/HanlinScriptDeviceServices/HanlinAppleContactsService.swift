@@ -21,6 +21,37 @@ public actor HanlinAppleContactsService {
         }
     }
 
+    /// Fetches one exact native contact for the original visible Contacts UI.
+    /// Required keys are native Apple descriptors, never decoded wire values.
+    /// Unlike execute(_:), this path can never request system authorization.
+    public func contactForNativePresentation(
+        _ request: HanlinAppleContactPresentationRequest,
+        keysToFetch: sending [CNKeyDescriptor]
+    ) throws -> sending CNContact {
+        try Task.checkCancellation()
+        try Self.requireNativePresentationAuthorization(CNContactStore.authorizationStatus(for: .contacts))
+        guard !keysToFetch.isEmpty else {
+            throw HanlinAppleContactPresentationError.missingRequiredKeys
+        }
+        let contact = try store.unifiedContact(withIdentifier: request.identifier, keysToFetch: keysToFetch)
+        try Task.checkCancellation()
+        try Self.requireNativePresentationAuthorization(CNContactStore.authorizationStatus(for: .contacts))
+        // A unified lookup may resolve a linked or replaced record. Do not show
+        // another identifier merely because it has the same name or linkage.
+        try request.validateNativeContact(contact, requiredKeys: keysToFetch)
+        return contact
+    }
+
+    nonisolated static func requireNativePresentationAuthorization(_ status: CNAuthorizationStatus) throws {
+        switch status {
+        case .authorized, .limited: return
+        case .notDetermined, .restricted, .denied:
+            throw HanlinAppleDeviceServiceError.denied(.contacts)
+        @unknown default:
+            throw HanlinAppleDeviceServiceError.denied(.contacts)
+        }
+    }
+
     public func execute(_ request: HanlinContactOperationRequest) async throws -> HanlinContactOperationResult {
         try Task.checkCancellation()
         try request.validate()

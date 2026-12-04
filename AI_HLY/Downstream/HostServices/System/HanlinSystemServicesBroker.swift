@@ -18,13 +18,13 @@ public actor HanlinSystemServicesBroker {
     /// Encoded native progress values travel through the existing call's sink.
     /// This does not create an execution, owner, or second progress registry.
     public typealias ProgressHandler = @Sendable (String) async -> Void
-    private let contactsService = HanlinAppleContactsService()
+    let contactsService = HanlinAppleContactsService()
     private let weatherService = HanlinAppleWeatherService()
 
     public init() {}
     
     // Helper to check capabilities
-    nonisolated private func requireCapability(_ cap: String, in context: HanlinHostCallContext) throws {
+    nonisolated func requireCapability(_ cap: String, in context: HanlinHostCallContext) throws {
         let canonical = HanlinHostCapabilityAuthority.canonicalCapabilityID(cap)
         guard context.effectiveCapabilities.contains("all") || context.effectiveCapabilities.contains(where: {
             HanlinHostCapabilityAuthority.canonicalCapabilityID($0) == canonical
@@ -608,7 +608,7 @@ extension HanlinSystemServicesBroker {
         }
     }
 
-    private nonisolated func requireAppleOperation(_ operationID: String, context: HanlinHostCallContext) throws {
+    nonisolated func requireAppleOperation(_ operationID: String, context: HanlinHostCallContext) throws {
         guard context.allowsAppleAPI, context.appleOperationIDs?.contains(operationID) ?? true else {
             throw HanlinHostServiceError.capabilityNotGranted(operationID)
         }
