@@ -28,7 +28,13 @@ struct HanlinAgentCreationReviewProjection {
         self.review = review
         // These are the existing creator/SDK display redactors, never a new
         // credential detector, validation policy, or persistent profile writer.
+        // Workflow defaults, triggers and routing configurations can carry
+        // credentials echoed in ordinary text. Let the original SDK discover
+        // those values from the complete original Codable profile.
+        let originalProfile = try JSONSerialization.jsonObject(
+            with: JSONEncoder().encode(review.proposal.profile), options: [.fragmentsAllowed])
         credentials = try HanlinAgentCreatorPrivacy.configurationCredentials(in: review.proposal.profile)
+            .union(AgentDiagnosticsRedactor.credentials(in: originalProfile))
         profile = try HanlinAgentCreatorPrivacy.profileTemplate(review.proposal.profile)
         let states: [HanlinAgentAuthoringReport.Finding.State] = [
             .unavailable, .invalid, .unsupported, .requiresRuntimeCheck, .declared
