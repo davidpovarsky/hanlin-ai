@@ -103,6 +103,9 @@ private struct BluetoothBoundView: View {
             }
         }
         .onChange(of: scenePhase) { _, _ in updatePresentation() }
+        .onChange(of: controller?.isWorking) { _, working in
+            if working == false { controller?.operationDidJoin() }
+        }
         .onChange(of: session.isClosed) { _, closed in
             if closed { controller?.cancel() }
         }

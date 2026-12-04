@@ -111,6 +111,7 @@ final class HanlinAppleBluetoothNativeAppController {
     private var isVisible = false
     private var isForeground = false
     private var isActive = false
+    private var needsPassiveRefresh = false
 
     @ObservationIgnored private let session: NativeAppSession
     @ObservationIgnored private let readCapabilities: CapabilitiesProvider
@@ -170,6 +171,7 @@ final class HanlinAppleBluetoothNativeAppController {
 
     func refreshAvailability() {
         guard !session.isClosed, isVisible, isForeground, !isWorking else { return }
+        needsPassiveRefresh = false
         do { capabilities = try readCapabilities(); errorMessage = nil }
         catch { capabilities = nil; errorMessage = Self.message(for: error) }
     }
@@ -177,8 +179,22 @@ final class HanlinAppleBluetoothNativeAppController {
     func presentationChanged(visible: Bool, foreground: Bool, active: Bool) {
         isVisible = visible; isForeground = foreground; isActive = active
         if !visible || !foreground { invalidate() }
+        else { refreshPendingAvailability() }
         // The native authorization sheet may make the scene inactive. Only a
         // new explicit action requires active; background still cancels the call.
+    }
+
+    /// The original View calls this after isWorking becomes false. A cancelled
+    /// native task cannot perform Host discovery from its own defer; the live
+    /// presentation refreshes passive facts after that task has joined.
+    func operationDidJoin() { refreshPendingAvailability() }
+
+    private func refreshPendingAvailability() {
+        guard needsPassiveRefresh, canInteract else { return }
+        needsPassiveRefresh = false
+        // Preserve any operation error and the actual, possibly redacted receipt.
+        do { capabilities = try readCapabilities() }
+        catch { capabilities = nil }
     }
 
     func beginInitialRequest() {
@@ -214,7 +230,10 @@ final class HanlinAppleBluetoothNativeAppController {
                     self.generation = nil; self.revokedGeneration = nil
                     self.isWorking = false; self.activeOperation = nil
                     // This is a passive status read, never another native operation.
-                    if !self.session.isClosed, self.isVisible, self.isForeground {
+                    if Task.isCancelled {
+                        self.needsPassiveRefresh = true
+                    } else if !self.session.isClosed, self.isVisible, self.isForeground {
+                        self.needsPassiveRefresh = false
                         do { self.capabilities = try self.readCapabilities() }
                         catch { self.capabilities = nil }
                     }
@@ -290,6 +309,7 @@ final class HanlinAppleBluetoothNativeAppController {
     }
 
     private func invalidate() {
+        needsPassiveRefresh = true
         revokedGeneration = generation
         task?.cancel(); capabilities = nil
         if let completedReceipt {
