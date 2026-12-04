@@ -1,0 +1,36 @@
+
+> @hanlin/external-gateway@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ OAuth resource metadata and missing auth challenge expose no native content (133.738689ms)
+✔ trusted introspection rejects revoked, expired, wrong-audience, wrong-issuer and missing account claims (201.91591ms)
+✔ real legacy initialize and modern discover share one native registry (296.5327ms)
+✔ MCP protocol/header disagreement, untrusted Host and Origin are rejected before native dispatch (51.942311ms)
+✔ device binding, scene replacement, UInt64 capability revision and selection opt-in fail closed (97.602961ms)
+✔ tenant and account isolation hides routes and refuses foreign revocation/results (81.297579ms)
+✔ native read traverses actual HTTP poll/result and preserves full authoritative receipt (137.931323ms)
+✔ write opt-in and OAuth write scope both restrict catalog; stale revision never reaches native (114.145389ms)
+✔ delivered write is never replayed, changed input conflicts, and receipt lookup is metadata only (320.272581ms)
+✔ disconnect after delivery reports uncertain; late receipt reconciles without reviving output or route (129.317859ms)
+✔ deadline after delivery returns uncertainty and enqueues cancellation exactly once (327.314654ms)
+✔ lease expiry becomes offline with no phantom connected route (53.85774ms)
+✔ wrong-scope native result is rejected and client revocation suppresses pending private output (93.284187ms)
+✔ duplicate keys, deep/oversized input, external schema references and undeclared args are rejected (95.008775ms)
+✔ exact original numeric argument bytes survive the MCP adapter (92.444706ms)
+✔ schema internal references retain native scope inside wrapper (118.144802ms)
+✔ rate limits are bounded and production verifier cannot use HTTP or missing credentials (70.032784ms)
+✔ durable reservation survives restart and records interrupted writes without payloads (79.108624ms)
+✔ raw argument extraction rejects escaped duplicate names and retains nested JSON exactly (0.830352ms)
+✔ UUID casing interoperates with Foundation and two live scenes require the chosen route (149.850461ms)
+✔ native uncertain outcome cannot be rendered as successful or replayed (106.857801ms)
+✔ exclusive ledger admission prevents a second process from rewriting active delivery (1044.313434ms)
+✔ native transport-only failure is sanitized, does not invent a receipt, and can reconcile later (176.191417ms)
+✔ receiptless success and unmarked native failure remain rejected (98.642406ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4733.784572

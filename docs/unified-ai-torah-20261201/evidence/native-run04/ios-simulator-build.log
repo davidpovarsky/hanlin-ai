@@ -1,0 +1,186 @@
+Fetching https://github.com/apple/swift-argument-parser from cache
+Fetching https://github.com/weichsel/ZIPFoundation.git from cache
+Fetching https://github.com/SwiftyJSON/SwiftyJSON.git from cache
+Fetching https://github.com/davidpovarsky/swift-ai-sdk.git from cache
+Fetching https://github.com/open-telemetry/opentelemetry-swift-core.git from cache
+Fetching https://github.com/apple/swift-atomics.git from cache
+Fetched https://github.com/davidpovarsky/swift-ai-sdk.git from cache (0.06s)
+Fetched https://github.com/apple/swift-atomics.git from cache (0.07s)
+Fetched https://github.com/weichsel/ZIPFoundation.git from cache (0.07s)
+Fetched https://github.com/SwiftyJSON/SwiftyJSON.git from cache (0.07s)
+Fetched https://github.com/open-telemetry/opentelemetry-swift-core.git from cache (0.07s)
+Fetched https://github.com/apple/swift-argument-parser from cache (0.08s)
+Creating working copy for https://github.com/apple/swift-atomics.git
+Creating working copy for https://github.com/davidpovarsky/swift-ai-sdk.git
+Creating working copy for https://github.com/apple/swift-argument-parser
+Creating working copy for https://github.com/weichsel/ZIPFoundation.git
+Creating working copy for https://github.com/SwiftyJSON/SwiftyJSON.git
+Creating working copy for https://github.com/open-telemetry/opentelemetry-swift-core.git
+Working copy of https://github.com/apple/swift-argument-parser resolved at 1.8.2
+Working copy of https://github.com/weichsel/ZIPFoundation.git resolved at 0.9.19
+Working copy of https://github.com/open-telemetry/opentelemetry-swift-core.git resolved at 2.6.0
+Working copy of https://github.com/SwiftyJSON/SwiftyJSON.git resolved at 5.0.1
+Working copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1
+Working copy of https://github.com/davidpovarsky/swift-ai-sdk.git resolved at abf0921c6e89e6521cc2b510ff11016b45a0ef08
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 745]
+[Planning deferred tasks]
+[163 / 345]
+[169 / 345]
+[174 / 350] AISDKProvider
+[179 / 433] OpenTelemetryApi
+[185 / 445]
+[192 / 457]
+[198 / 457]
+[206 / 457]
+[210 / 457]
+[211 / 457]
+[216 / 457]
+[220 / 457]
+[227 / 457]
+[231 / 457]
+[232 / 457]
+[237 / 457]
+[239 / 457] JSON
+[252 / 457] OpenTelemetryApi
+[266 / 457] OpenTelemetryApi
+[276 / 457] OpenTelemetrySdk
+[277 / 457] OpenTelemetryApi
+[279 / 457] OpenTelemetryApi
+[281 / 457] JSON
+[282 / 457] OpenTelemetryApi
+[284 / 457] JSON
+[288 / 457] JSON
+[290 / 457] HanlinPlatformContracts
+[292 / 457] HanlinPlatformContracts
+[293 / 457] HanlinPlatformContracts
+[297 / 457] HanlinPlatformContracts
+[298 / 457] HanlinPlatformContracts-product
+[299 / 457] HanlinPlatformContracts-product
+[301 / 457] HanlinHostContracts
+[302 / 457] EventSourceParser
+[304 / 457] AISDKProvider
+[305 / 457] AISDKProvider
+[308 / 457] AISDKZodAdapter
+[309 / 457] AISDKProvider
+[311 / 457] AISDKProvider-product
+[313 / 457] AISDKProvider
+[314 / 457] AISDKProvider
+[315 / 457]
+[319 / 457] EventSourceParser
+[320 / 458]
+[321 / 459] AISDKProvider
+[325 / 479] JSONRegexRuntime
+[327 / 502] AISDKZodAdapter
+[329 / 502] OpenTelemetrySdk
+[332 / 502] AISDKZodAdapter
+[343 / 502] OpenTelemetrySdk
+[345 / 502] OpenTelemetrySdk
+[352 / 502] OpenTelemetrySdk
+[354 / 502] OpenTelemetrySdk
+[357 / 502] JSONRegexRuntime
+[357 / 502] OpenTelemetrySdk
+[366 / 502] OpenTelemetrySdk
+[370 / 502] HanlinHostContracts
+[372 / 502] HanlinHostContracts-product
+[374 / 502] HanlinHostContracts-product
+[378 / 502] HanlinHostContracts
+[379 / 502] HanlinHostContracts
+[379 / 502] HanlinExactJSONSchema
+[381 / 502] AISDKZodAdapter
+[384 / 502] AISDKZodAdapter
+[390 / 502] AISDKZodAdapter
+[393 / 502] OpenTelemetryApi-product
+[398 / 504] AISDKProvider-product
+[398 / 504] HanlinExactJSONSchema
+[402 / 526] AISDKProviderUtils
+[402 / 526] HanlinExactJSONSchema
+[404 / 526] HanlinExactJSONSchema
+[406 / 526] HanlinExactJSONSchema
+[413 / 526] HanlinExactJSONSchema
+[418 / 526] HanlinExactJSONSchema
+[426 / 526] AISDKProviderUtils
+[426 / 526] HanlinExactJSONSchema
+[429 / 526] AISDKProviderUtils
+[430 / 526] OpenAIProvider
+[433 / 526] AISDKProviderUtils-product
+[434 / 526] AISDKJSONSchema
+[436 / 528]
+[441 / 552] GoogleProvider
+[443 / 574] OpenAICompatibleProvider
+[444 / 574] GoogleProvider
+[459 / 574] OpenAIProvider
+[468 / 574] OpenAIProvider
+[474 / 574] OpenAIProvider
+[476 / 574] OpenAIProvider-product
+[477 / 574] OpenAIProvider-product
+[478 / 574] OpenAIProvider
+[480 / 574] OpenAICompatibleProvider
+[482 / 574] OpenAICompatibleProvider
+[484 / 574] OpenAICompatibleProvider
+[485 / 574] OpenAICompatibleProvider
+[486 / 574] OpenAICompatibleProvider-product
+[488 / 574] OpenAICompatibleProvider
+[493 / 574] HanlinExactJSONSchema
+[494 / 574] GoogleProvider-product
+[498 / 574] GoogleProvider
+[502 / 574] GatewayProvider
+[503 / 574] GatewayProvider
+[505 / 574] GatewayProvider
+[507 / 574] GatewayProvider
+[508 / 574] GatewayProvider
+[511 / 574] GatewayProvider
+[514 / 576] AISDKProviderUtils
+[519 / 576] OpenAICompatibleProvider
+[525 / 591] AnthropicProvider
+[528 / 591] AISDKJSONSchema
+[535 / 591] AnthropicProvider
+[538 / 591] AnthropicProvider
+[545 / 591] AnthropicProvider-product
+[546 / 591] AnthropicProvider-product
+[550 / 592] SwiftAISDK
+[554 / 604] SwiftAISDK
+[555 / 604] SwiftAISDK
+[556 / 604] SwiftAISDK
+[556 / 604] AnthropicProvider
+[558 / 604] SwiftAISDK
+[564 / 604] SwiftAISDK
+[565 / 604] SwiftAISDK
+[566 / 604] SwiftAISDK-product
+[567 / 604] SwiftAISDK-product
+[568 / 604] HanlinChatCore
+[571 / 605] AnthropicProvider
+[574 / 617] HanlinChatCore
+[576 / 617] SwiftAISDK
+[583 / 617] HanlinChatCore
+[584 / 617] SwiftAISDK
+[585 / 617] HanlinChatCore-product
+[587 / 617] HanlinChatCore
+[589 / 617] HanlinChatCore
+[590 / 618] HanlinChatCore
+[590 / 618] HanlinAgentCore
+[593 / 635]
+[595 / 635]
+[597 / 635]
+[601 / 635] HanlinAgentCore
+[602 / 635] HanlinAgentCore
+[605 / 635] HanlinAgentCore
+[613 / 635] SwiftAISDK
+[614 / 635] HanlinAgentCore-product
+[616 / 635] HanlinExternalBridge
+[617 / 636]
+[621 / 647] HanlinExternalBridge
+[623 / 647] HanlinExternalBridge
+[629 / 647] HanlinExternalBridge
+[634 / 647] HanlinExternalBridge
+[638 / 648] HanlinExternalBridge
+[640 / 648] HanlinExternalBridgeUI
+[649 / 679]
+[657 / 679]
+[662 / 679]
+[663 / 679]
+[669 / 679] HanlinExternalBridgeUI
+[671 / 679] HanlinExternalBridgeUI
+[677 / 679] HanlinExternalBridgeUI
+Build complete! (42,44 secs)

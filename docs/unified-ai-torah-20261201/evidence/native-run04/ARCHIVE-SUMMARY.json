@@ -1,0 +1,23 @@
+{
+  "status": "VERIFIED_OFFLOAD_AND_RESTORE_OK",
+  "sourceSHA": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+  "at": "2026-12-02T02:23:35.514382+00:00",
+  "bytes": 41091,
+  "sha256": "a0fa4f36639b15d2a2051ffcb5aa49d38a63e2b1fe7c72f2ffdd703189650526",
+  "verifiedMembers": [
+    "run04/macos-tests.log",
+    "run04/macos-tests-swift-testing.xml",
+    "run04/ios-simulator-build.log",
+    "run04/result.json",
+    "run04/ios-artifact-platform.json",
+    "run04/transfer-receipt.json",
+    "source-a5fdf1643069.json",
+    "NATIVE-VALIDATION.json",
+    "run04-runner.py"
+  ],
+  "localDeleted": false,
+  "cleanupRequired": false,
+  "fullReceiptSHA256": "d768d9a208243ad9b63cc4cf7a5428808c4538f86bd5070ae4ffadeb5059d218",
+  "memberCount": 9,
+  "retention": "Owned Mac source and warm scratch retained; no cleanup or other-owner changes."
+}

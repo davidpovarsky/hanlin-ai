@@ -1,0 +1,75 @@
+{
+  "status": "PACKAGE_NATIVE_GATES_PASS",
+  "sourceSHA": "a5fdf16430697e5e8394bc29c3395797f492fea0",
+  "packageTrees": {
+    "Packages/HanlinExternalBridge": "d730f90e3b260303287fbb16999b2b10028d8368",
+    "Packages/HanlinAgentSDK": "edc841df0824a315596532302c3b7f62e632d8b6",
+    "Packages/HanlinPlatform": "646605449ced5f9261769d809477c7d339dffd47"
+  },
+  "sourceManifest": "/mnt/development/projects/evidence/hanlin-external-bridge-20261202/native/source-a5fdf1643069.json",
+  "sourceManifestSHA256": "da168829e62f1a292906beedab79cc9670a1c1d569960883a574b2a168273ad6",
+  "sourceFilesVerifiedBeforeAndAfter": 708,
+  "rootLockSHA256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "macOSMethodsPassed": 54,
+  "testClassCounts": {
+    "HanlinExternalBridgeUITests": 11,
+    "HanlinExternalBridgeTests.HanlinBridgeOAuthValidationTests": 14,
+    "HanlinExternalBridgeTests.HanlinExternalHostBridgeTests": 16,
+    "HanlinExternalBridgeTests.HanlinExternalBridgeClientTests": 5,
+    "HanlinExternalBridgeTests.HanlinBridgeSecurityRaceTests": 8
+  },
+  "macOSExit": 0,
+  "macOSSeconds": 11.121,
+  "iOSExit": 0,
+  "iOSSeconds": 44.597,
+  "iOSTriple": "arm64-apple-ios27.0-simulator",
+  "iOSSDK": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+  "iOSArtifactPlatform": {
+    "uiModules": [
+      "/Users/m1/builds/hanlin-external-bridge-20261202/.build/ios-simulator/out/Products/Debug-iphonesimulator/HanlinExternalBridgeUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule"
+    ],
+    "statusStripObject": "/Users/m1/builds/hanlin-external-bridge-20261202/.build/ios-simulator/out/Intermediates.noindex/HanlinExternalBridge.build/Debug-iphonesimulator/HanlinExternalBridgeUI-t.build/Objects-normal/arm64/HanlinBridgeStatusStrip.o",
+    "objectBuildVersion": [
+      "      cmd LC_BUILD_VERSION\n  cmdsize 24\n platform 7\n    minos 27.0\n      sdk 27.0\n   ntools 0\nLoad command 2"
+    ],
+    "ownedScratchSizes": "1070512\t/Users/m1/builds/hanlin-external-bridge-20261202/.build/macos\n662200\t/Users/m1/builds/hanlin-external-bridge-20261202/.build/ios-simulator",
+    "diskAfter": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 398134696  38680180    92% 4682725 386801800    1%   /System/Volumes/Data"
+  },
+  "verifiedEvidence": {
+    "macos-tests.log": {
+      "bytes": 14002,
+      "sha256": "5a6baa2b589e97d9b267b7fbe94d7abcae4e0d5f9e4a8705d9e2759812d7696a"
+    },
+    "macos-tests-swift-testing.xml": {
+      "bytes": 8709,
+      "sha256": "1e149698f21cc1c8c217445975447b7919483f79ecec68bc7c9f819c361d69a3"
+    },
+    "ios-simulator-build.log": {
+      "bytes": 6921,
+      "sha256": "213acf16cc1de940385fda6cf4288b1a87f0e4e6d4760a7028da2ebc26d52a6c"
+    },
+    "result.json": {
+      "bytes": 5201,
+      "sha256": "2976c0dd2c053277983c4130cbc69b4737a8f9959d6164aa0ab4328ee94eb55a"
+    },
+    "ios-artifact-platform.json": {
+      "bytes": 993,
+      "sha256": "300a7cf43efb375e53e3f38b93a0480fec400aaa165c4021b3e18c6bdf94e22f"
+    }
+  },
+  "macWorkspace": "/Users/m1/builds/hanlin-external-bridge-20261202",
+  "googleEvidence": "/mnt/development/projects/evidence/hanlin-external-bridge-20261202/native/run04",
+  "noAppOrSimulatorRun": true,
+  "noSigningOrRelease": true,
+  "remainingGates": [
+    "Independent final integration/security review",
+    "PRO-02 four-app native adapters and runtime UI integration",
+    "Real ChatGPT and production OAuth linking",
+    "Physical iPad lifecycle, accessibility and multitasking",
+    "All-four App Group provisioning and shared-conversation/source verification",
+    "Release-owner coordinated native app acceptance and TestFlight"
+  ],
+  "archiveOwner": "/root/native_readiness: closed native/run04 evidence only"
+}
