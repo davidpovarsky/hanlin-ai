@@ -32,6 +32,13 @@ struct HanlinAgentCreationSection: View {
             if let result {
                 LabeledContent(result.proposal.profile.name, value: result.proposal.profile.model.modelID)
                 if !result.proposal.explanation.isEmpty { Text(result.proposal.explanation) }
+                NavigationLink {
+                    HanlinAgentCreationReviewView(review: result)
+                } label: {
+                    Label(HanlinAgentCreationReviewText.string("Review generated agent"),
+                          systemImage: "doc.text.magnifyingglass")
+                }
+                .accessibilityIdentifier("hanlin-agent-creation-review-open")
                 if !result.report.findings.isEmpty {
                     DisclosureGroup(HanlinAgentEditorText.string("Configuration and availability")) {
                         ForEach(Array(result.report.findings.enumerated()), id: \.offset) { _, finding in
