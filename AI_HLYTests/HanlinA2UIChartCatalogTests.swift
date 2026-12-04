@@ -92,7 +92,8 @@ struct HanlinA2UIChartCatalogTests {
             try replace(session, component: frame)
             let current = try #require(HanlinA2UIDataChartContent(node: node))
             #expect(current.kind == kind && node.identity == identity)
-            let catalogs = session.catalogConfiguration.nativeCatalogs(locale: Locale(identifier: "he"))
+            let catalogs = Dictionary(uniqueKeysWithValues:
+                session.catalogConfiguration.nativeCatalogs(locale: Locale(identifier: "he")).map { ($0.id, $0) })
             #expect(Surface.implementation(for: node, using: catalogs)?.name == "DataChart")
             #expect(Surface.render(node: node, using: catalogs) != nil)
         }
@@ -111,7 +112,8 @@ struct HanlinA2UIChartCatalogTests {
         let content = try #require(HanlinA2UIDataChartContent(node: node))
         // This is the production binding used only by the native chart's
         // explicit select/clear setter, with an admitted leaf context.
-        let binding = try #require(content.selectionBinding(node: node, canInteract: { true }))
+        let candidateBinding = content.selectionBinding(node: node, canInteract: { true })
+        let binding = try #require(candidateBinding)
         #expect(binding.wrappedValue == nil)
         _ = HanlinDataChartProjection(kind: content.kind, points: content.points, hiddenGroupIDs: ["source"])
         #expect(observed.withLock { $0.isEmpty })
@@ -213,7 +215,8 @@ struct HanlinA2UIChartCatalogTests {
         try replace(session, component: local)
         let content = try #require(HanlinA2UIDataChartContent(node: node))
         #expect(content.selectionPath == nil && content.action == nil)
-        #expect(content.selectionBinding(node: node, canInteract: { true }) == nil,
+        let localOnlyBinding = content.selectionBinding(node: node, canInteract: { true })
+        #expect(localOnlyBinding == nil,
                 "The shared native chart retains its own local selection without a declared binding")
 
         let unresolved = try makeSession()
@@ -233,7 +236,8 @@ struct HanlinA2UIChartCatalogTests {
         try load(session)
         let node = try #require(session.surface("chart")?.rootNode)
         let content = try #require(HanlinA2UIDataChartContent(node: node))
-        let binding = try #require(content.selectionBinding(node: node, canInteract: { true }))
+        let candidateBinding = content.selectionBinding(node: node, canInteract: { true })
+        let binding = try #require(candidateBinding)
         binding.wrappedValue = "bound"
         session.seal() // Retire even the original event callback already queued on MainActor.
         try await Task.sleep(for: .milliseconds(100))
@@ -245,7 +249,8 @@ struct HanlinA2UIChartCatalogTests {
         let replacementNode = try #require(replacement.surface("chart")?.rootNode)
         #expect(replacementNode.id == node.id && replacementNode.identity != node.identity)
         binding.wrappedValue = "zero"
-        let wrongOwner = try #require(content.selectionBinding(node: replacementNode, canInteract: { true }))
+        let wrongOwnerCandidate = content.selectionBinding(node: replacementNode, canInteract: { true })
+        let wrongOwner = try #require(wrongOwnerCandidate)
         wrongOwner.wrappedValue = "bound"
         #expect(HanlinA2UIDataChartContent(node: replacementNode)?.selectedId == nil)
         replacement.seal()
