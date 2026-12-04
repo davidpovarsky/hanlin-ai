@@ -1,0 +1,979 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only exact original gallery dependency closure for root4465771. No production edits, generators, native builds/tests, resource generation or branch merges.",
+  "root": "4465771cbafa02a108334ec9e50a88f37ff7a9fa",
+  "originalFinal": "6f9dc22071bf96dbcd95c7bb82fec31e962680d4",
+  "decision": "SOURCE_DEPENDENCY_CLOSURE_IDENTIFIED; native/product acceptance NOT_RUN",
+  "requiredOrder": [
+    {
+      "leaf": "6ede953917fefe4790d37080ce633dc6c35d00f6",
+      "parent": "8d2a4ea1af3401404fac6e643e7b2e43740c14c8",
+      "selectedPaths": [
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift"
+      ],
+      "selectionQualification": "CatalogView path only; other5 original6ede paths are outside gallery closure.",
+      "rows": [
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift",
+          "root": {
+            "sha256": "88e23d82060089fd86a1e10d3f451e04896113adcd1950ce1b93a2fba8305f6c",
+            "gitBlob": "5307d3f9b51358050486c9d9c08535756b9e4a82",
+            "bytes": 3653
+          },
+          "beforeComposition": {
+            "sha256": "88e23d82060089fd86a1e10d3f451e04896113adcd1950ce1b93a2fba8305f6c",
+            "gitBlob": "5307d3f9b51358050486c9d9c08535756b9e4a82",
+            "bytes": 3653
+          },
+          "requiredPreimage": {
+            "sha256": "88e23d82060089fd86a1e10d3f451e04896113adcd1950ce1b93a2fba8305f6c",
+            "gitBlob": "5307d3f9b51358050486c9d9c08535756b9e4a82",
+            "bytes": 3653
+          },
+          "preimageMatches": true,
+          "postimage": {
+            "sha256": "281cd41948e04239bf0817033c417515d6403f31d7cda2be0a9c3e2ff2b0289d",
+            "gitBlob": "b610ca7cc4cbb2adf96254ca86f201a3696a6286",
+            "bytes": 6943
+          }
+        }
+      ]
+    },
+    {
+      "leaf": "2bde2fef7d15f33b455832dcdb52f47d90c00070",
+      "parent": "6ede953917fefe4790d37080ce633dc6c35d00f6",
+      "selectedPaths": [
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings",
+        "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinComponentPreviewCatalogTests.swift"
+      ],
+      "selectionQualification": "All changed paths of this original leaf.",
+      "rows": [
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift",
+          "root": {
+            "sha256": "88e23d82060089fd86a1e10d3f451e04896113adcd1950ce1b93a2fba8305f6c",
+            "gitBlob": "5307d3f9b51358050486c9d9c08535756b9e4a82",
+            "bytes": 3653
+          },
+          "beforeComposition": {
+            "sha256": "281cd41948e04239bf0817033c417515d6403f31d7cda2be0a9c3e2ff2b0289d",
+            "gitBlob": "b610ca7cc4cbb2adf96254ca86f201a3696a6286",
+            "bytes": 6943
+          },
+          "requiredPreimage": {
+            "sha256": "281cd41948e04239bf0817033c417515d6403f31d7cda2be0a9c3e2ff2b0289d",
+            "gitBlob": "b610ca7cc4cbb2adf96254ca86f201a3696a6286",
+            "bytes": 6943
+          },
+          "preimageMatches": true,
+          "postimage": {
+            "sha256": "272dc244081e00a51fed779288cdcf7b6d95ced16aae6fffab95d80c12d97237",
+            "gitBlob": "c638b582f381be4ec50d4a9daced59fe2379d4ce",
+            "bytes": 7102
+          }
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+          "root": {
+            "absent": true
+          },
+          "beforeComposition": {
+            "absent": true
+          },
+          "requiredPreimage": {
+            "absent": true
+          },
+          "preimageMatches": true,
+          "postimage": {
+            "sha256": "bcc454e4b28db6bdbb0d626c8c11f9b396dcbd228e9de0c5cd4156b71b5d68cb",
+            "gitBlob": "9799b45f799963e9b4fe0a222b0bb7b2b069e669",
+            "bytes": 16770
+          }
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings",
+          "root": {
+            "absent": true
+          },
+          "beforeComposition": {
+            "absent": true
+          },
+          "requiredPreimage": {
+            "absent": true
+          },
+          "preimageMatches": true,
+          "postimage": {
+            "sha256": "75d4b2e7fe1bc05024e7209a9946bd4399f0a79e13030c4e09530140f9a46ba9",
+            "gitBlob": "db0ec667bd79cdec4fabb16ebc0c016cddc982a3",
+            "bytes": 4269
+          }
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinComponentPreviewCatalogTests.swift",
+          "root": {
+            "absent": true
+          },
+          "beforeComposition": {
+            "absent": true
+          },
+          "requiredPreimage": {
+            "absent": true
+          },
+          "preimageMatches": true,
+          "postimage": {
+            "sha256": "716bf2ea97df1a7be153031dc7e9f10ffa23bae37ce6779af2e7fe675c1d8d1e",
+            "gitBlob": "212181587ed02591bc071a1aa1c88bce9e2f432e",
+            "bytes": 11711
+          }
+        }
+      ]
+    },
+    {
+      "leaf": "222a7e4cea87390a0035c1ec7eef895c02af6a02",
+      "parent": "2bde2fef7d15f33b455832dcdb52f47d90c00070",
+      "selectedPaths": [
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings",
+        "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+        "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+      ],
+      "selectionQualification": "All changed paths of this original leaf.",
+      "rows": [
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+          "root": {
+            "absent": true
+          },
+          "beforeComposition": {
+            "sha256": "bcc454e4b28db6bdbb0d626c8c11f9b396dcbd228e9de0c5cd4156b71b5d68cb",
+            "gitBlob": "9799b45f799963e9b4fe0a222b0bb7b2b069e669",
+            "bytes": 16770
+          },
+          "requiredPreimage": {
+            "sha256": "bcc454e4b28db6bdbb0d626c8c11f9b396dcbd228e9de0c5cd4156b71b5d68cb",
+            "gitBlob": "9799b45f799963e9b4fe0a222b0bb7b2b069e669",
+            "bytes": 16770
+          },
+          "preimageMatches": true,
+          "postimage": {
+            "sha256": "539e94d6fe320207e40b16c21b69873da6607c47320824a5f4e22b33739529dc",
+            "gitBlob": "d8416ca39dd2cb0b1d3908cce3d9f3dbcf37473a",
+            "bytes": 18788
+          }
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings",
+          "root": {
+            "absent": true
+          },
+          "beforeComposition": {
+            "sha256": "75d4b2e7fe1bc05024e7209a9946bd4399f0a79e13030c4e09530140f9a46ba9",
+            "gitBlob": "db0ec667bd79cdec4fabb16ebc0c016cddc982a3",
+            "bytes": 4269
+          },
+          "requiredPreimage": {
+            "sha256": "75d4b2e7fe1bc05024e7209a9946bd4399f0a79e13030c4e09530140f9a46ba9",
+            "gitBlob": "db0ec667bd79cdec4fabb16ebc0c016cddc982a3",
+            "bytes": 4269
+          },
+          "preimageMatches": true,
+          "postimage": {
+            "sha256": "41a3863334bf07b0186feea00803a37e0c59365edbf3e3ba22e9b87fb44b07a3",
+            "gitBlob": "d7a061422a17cbdb32775643bfd1abff7ec58d34",
+            "bytes": 6454
+          }
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift",
+          "root": {
+            "sha256": "ddf1517e261f41de43aa11a7addada6df435a3c181fc95108f85ed6e89b4c224",
+            "gitBlob": "3f42d9a850194cdff58f6d9bce99799f83ea4af0",
+            "bytes": 3041
+          },
+          "beforeComposition": {
+            "sha256": "ddf1517e261f41de43aa11a7addada6df435a3c181fc95108f85ed6e89b4c224",
+            "gitBlob": "3f42d9a850194cdff58f6d9bce99799f83ea4af0",
+            "bytes": 3041
+          },
+          "requiredPreimage": {
+            "sha256": "ddf1517e261f41de43aa11a7addada6df435a3c181fc95108f85ed6e89b4c224",
+            "gitBlob": "3f42d9a850194cdff58f6d9bce99799f83ea4af0",
+            "bytes": 3041
+          },
+          "preimageMatches": true,
+          "postimage": {
+            "sha256": "99011e0bb963d22ce415553d17a00436ce1a43debda60bd88c78757a4beb16bb",
+            "gitBlob": "e233bd4b93a83d1aa2eed3c92f1f3bc144578ad2",
+            "bytes": 3494
+          }
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+          "root": {
+            "absent": true
+          },
+          "beforeComposition": {
+            "absent": true
+          },
+          "requiredPreimage": {
+            "absent": true
+          },
+          "preimageMatches": true,
+          "postimage": {
+            "sha256": "3b1daaa1ac80ddeec84c780e27298ee4bfa45ee95ac3e20b60250195a435b571",
+            "gitBlob": "f96368c29922ad4494e52d33a82df5445c191d6b",
+            "bytes": 16055
+          }
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+          "root": {
+            "absent": true
+          },
+          "beforeComposition": {
+            "absent": true
+          },
+          "requiredPreimage": {
+            "absent": true
+          },
+          "preimageMatches": true,
+          "postimage": {
+            "sha256": "9240c44ca07e4d4700e93e387de15bf7668f00353d14dd22249a6cd656306dc6",
+            "gitBlob": "ce9d4f423de0b0d713106b7bf46f3b26f59b9542",
+            "bytes": 8789
+          }
+        }
+      ]
+    },
+    {
+      "leaf": "f5d8ec1a6cf8a49498e2ea966a193fe3689e2a22",
+      "parent": "222a7e4cea87390a0035c1ec7eef895c02af6a02",
+      "selectedPaths": [
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift"
+      ],
+      "selectionQualification": "All changed paths of this original leaf.",
+      "rows": [
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+          "root": {
+            "absent": true
+          },
+          "beforeComposition": {
+            "sha256": "539e94d6fe320207e40b16c21b69873da6607c47320824a5f4e22b33739529dc",
+            "gitBlob": "d8416ca39dd2cb0b1d3908cce3d9f3dbcf37473a",
+            "bytes": 18788
+          },
+          "requiredPreimage": {
+            "sha256": "539e94d6fe320207e40b16c21b69873da6607c47320824a5f4e22b33739529dc",
+            "gitBlob": "d8416ca39dd2cb0b1d3908cce3d9f3dbcf37473a",
+            "bytes": 18788
+          },
+          "preimageMatches": true,
+          "postimage": {
+            "sha256": "8c339ec66dd8de984e3237155b815080eb3ebed9773a78a3b3bf88189a9eb88a",
+            "gitBlob": "dbfa9bd2ff1d358098c8a9cddf2f576c35e28d6e",
+            "bytes": 19681
+          }
+        }
+      ]
+    },
+    {
+      "leaf": "6f9dc22071bf96dbcd95c7bb82fec31e962680d4",
+      "parent": "f5d8ec1a6cf8a49498e2ea966a193fe3689e2a22",
+      "selectedPaths": [
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings"
+      ],
+      "selectionQualification": "All changed paths of this original leaf.",
+      "rows": [
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift",
+          "root": {
+            "sha256": "88e23d82060089fd86a1e10d3f451e04896113adcd1950ce1b93a2fba8305f6c",
+            "gitBlob": "5307d3f9b51358050486c9d9c08535756b9e4a82",
+            "bytes": 3653
+          },
+          "beforeComposition": {
+            "sha256": "272dc244081e00a51fed779288cdcf7b6d95ced16aae6fffab95d80c12d97237",
+            "gitBlob": "c638b582f381be4ec50d4a9daced59fe2379d4ce",
+            "bytes": 7102
+          },
+          "requiredPreimage": {
+            "sha256": "272dc244081e00a51fed779288cdcf7b6d95ced16aae6fffab95d80c12d97237",
+            "gitBlob": "c638b582f381be4ec50d4a9daced59fe2379d4ce",
+            "bytes": 7102
+          },
+          "preimageMatches": true,
+          "postimage": {
+            "sha256": "4c16deabf4d74d9dc9d7390a90bf787103121c8ab4294961b545e200a354dcb0",
+            "gitBlob": "506b1920dafeaa275064ba8fe20db27375331931",
+            "bytes": 7734
+          }
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+          "root": {
+            "absent": true
+          },
+          "beforeComposition": {
+            "sha256": "8c339ec66dd8de984e3237155b815080eb3ebed9773a78a3b3bf88189a9eb88a",
+            "gitBlob": "dbfa9bd2ff1d358098c8a9cddf2f576c35e28d6e",
+            "bytes": 19681
+          },
+          "requiredPreimage": {
+            "sha256": "8c339ec66dd8de984e3237155b815080eb3ebed9773a78a3b3bf88189a9eb88a",
+            "gitBlob": "dbfa9bd2ff1d358098c8a9cddf2f576c35e28d6e",
+            "bytes": 19681
+          },
+          "preimageMatches": true,
+          "postimage": {
+            "sha256": "adf0d68869ce5b5301d84bf6a73e6828154fe0114089405a5774dd0235867377",
+            "gitBlob": "9c39986025f784622ca93a86c2fd7aa1239d62cd",
+            "bytes": 21120
+          }
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings",
+          "root": {
+            "absent": true
+          },
+          "beforeComposition": {
+            "sha256": "41a3863334bf07b0186feea00803a37e0c59365edbf3e3ba22e9b87fb44b07a3",
+            "gitBlob": "d7a061422a17cbdb32775643bfd1abff7ec58d34",
+            "bytes": 6454
+          },
+          "requiredPreimage": {
+            "sha256": "41a3863334bf07b0186feea00803a37e0c59365edbf3e3ba22e9b87fb44b07a3",
+            "gitBlob": "d7a061422a17cbdb32775643bfd1abff7ec58d34",
+            "bytes": 6454
+          },
+          "preimageMatches": true,
+          "postimage": {
+            "sha256": "f3b927150ec71b352c8fdd053e0c8f5ca4718210e74c15cd0affaf264df27b5d",
+            "gitBlob": "f11094d616b822e7b7ab4b90fa87c990414f0921",
+            "bytes": 6980
+          }
+        }
+      ]
+    }
+  ],
+  "finalPaths": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift",
+      "root": {
+        "sha256": "88e23d82060089fd86a1e10d3f451e04896113adcd1950ce1b93a2fba8305f6c",
+        "gitBlob": "5307d3f9b51358050486c9d9c08535756b9e4a82",
+        "bytes": 3653
+      },
+      "final": {
+        "sha256": "4c16deabf4d74d9dc9d7390a90bf787103121c8ab4294961b545e200a354dcb0",
+        "gitBlob": "506b1920dafeaa275064ba8fe20db27375331931",
+        "bytes": 7734
+      },
+      "equalsFinalOriginal": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+      "root": {
+        "absent": true
+      },
+      "final": {
+        "sha256": "adf0d68869ce5b5301d84bf6a73e6828154fe0114089405a5774dd0235867377",
+        "gitBlob": "9c39986025f784622ca93a86c2fd7aa1239d62cd",
+        "bytes": 21120
+      },
+      "equalsFinalOriginal": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings",
+      "root": {
+        "absent": true
+      },
+      "final": {
+        "sha256": "f3b927150ec71b352c8fdd053e0c8f5ca4718210e74c15cd0affaf264df27b5d",
+        "gitBlob": "f11094d616b822e7b7ab4b90fa87c990414f0921",
+        "bytes": 6980
+      },
+      "equalsFinalOriginal": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinComponentPreviewCatalogTests.swift",
+      "root": {
+        "absent": true
+      },
+      "final": {
+        "sha256": "716bf2ea97df1a7be153031dc7e9f10ffa23bae37ce6779af2e7fe675c1d8d1e",
+        "gitBlob": "212181587ed02591bc071a1aa1c88bce9e2f432e",
+        "bytes": 11711
+      },
+      "equalsFinalOriginal": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift",
+      "root": {
+        "sha256": "ddf1517e261f41de43aa11a7addada6df435a3c181fc95108f85ed6e89b4c224",
+        "gitBlob": "3f42d9a850194cdff58f6d9bce99799f83ea4af0",
+        "bytes": 3041
+      },
+      "final": {
+        "sha256": "99011e0bb963d22ce415553d17a00436ce1a43debda60bd88c78757a4beb16bb",
+        "gitBlob": "e233bd4b93a83d1aa2eed3c92f1f3bc144578ad2",
+        "bytes": 3494
+      },
+      "equalsFinalOriginal": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "root": {
+        "absent": true
+      },
+      "final": {
+        "sha256": "3b1daaa1ac80ddeec84c780e27298ee4bfa45ee95ac3e20b60250195a435b571",
+        "gitBlob": "f96368c29922ad4494e52d33a82df5445c191d6b",
+        "bytes": 16055
+      },
+      "equalsFinalOriginal": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "root": {
+        "absent": true
+      },
+      "final": {
+        "sha256": "9240c44ca07e4d4700e93e387de15bf7668f00353d14dd22249a6cd656306dc6",
+        "gitBlob": "ce9d4f423de0b0d713106b7bf46f3b26f59b9542",
+        "bytes": 8789
+      },
+      "equalsFinalOriginal": true
+    }
+  ],
+  "allStepPreimagesMatch": true,
+  "allFinalPathsMatchOriginal": true,
+  "typeAndPackageIdentities": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "identities": {
+        "4465771cbafa02a108334ec9e50a88f37ff7a9fa": {
+          "sha256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "gitBlob": "7fc64a4e2a32379ccd2f2f4de51545e3b4fbd548",
+          "bytes": 5183
+        },
+        "6ede953917fefe4790d37080ce633dc6c35d00f6^": {
+          "sha256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "gitBlob": "7fc64a4e2a32379ccd2f2f4de51545e3b4fbd548",
+          "bytes": 5183
+        },
+        "6ede953917fefe4790d37080ce633dc6c35d00f6": {
+          "sha256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "gitBlob": "7fc64a4e2a32379ccd2f2f4de51545e3b4fbd548",
+          "bytes": 5183
+        },
+        "2bde2fef7d15f33b455832dcdb52f47d90c00070": {
+          "sha256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "gitBlob": "7fc64a4e2a32379ccd2f2f4de51545e3b4fbd548",
+          "bytes": 5183
+        },
+        "222a7e4cea87390a0035c1ec7eef895c02af6a02": {
+          "sha256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "gitBlob": "7fc64a4e2a32379ccd2f2f4de51545e3b4fbd548",
+          "bytes": 5183
+        },
+        "f5d8ec1a6cf8a49498e2ea966a193fe3689e2a22": {
+          "sha256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "gitBlob": "7fc64a4e2a32379ccd2f2f4de51545e3b4fbd548",
+          "bytes": 5183
+        },
+        "6f9dc22071bf96dbcd95c7bb82fec31e962680d4": {
+          "sha256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+          "gitBlob": "7fc64a4e2a32379ccd2f2f4de51545e3b4fbd548",
+          "bytes": 5183
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinComponentDefinition.swift",
+      "identities": {
+        "4465771cbafa02a108334ec9e50a88f37ff7a9fa": {
+          "sha256": "8e71d75966cda8b7d0133cf6f9959f03908a7f0baba5892d3087c6b9d76b5b23",
+          "gitBlob": "cdedd2882a97612fb5f726b6880637a45d917e91",
+          "bytes": 13273
+        },
+        "6ede953917fefe4790d37080ce633dc6c35d00f6^": {
+          "sha256": "8e71d75966cda8b7d0133cf6f9959f03908a7f0baba5892d3087c6b9d76b5b23",
+          "gitBlob": "cdedd2882a97612fb5f726b6880637a45d917e91",
+          "bytes": 13273
+        },
+        "6ede953917fefe4790d37080ce633dc6c35d00f6": {
+          "sha256": "8e71d75966cda8b7d0133cf6f9959f03908a7f0baba5892d3087c6b9d76b5b23",
+          "gitBlob": "cdedd2882a97612fb5f726b6880637a45d917e91",
+          "bytes": 13273
+        },
+        "2bde2fef7d15f33b455832dcdb52f47d90c00070": {
+          "sha256": "8e71d75966cda8b7d0133cf6f9959f03908a7f0baba5892d3087c6b9d76b5b23",
+          "gitBlob": "cdedd2882a97612fb5f726b6880637a45d917e91",
+          "bytes": 13273
+        },
+        "222a7e4cea87390a0035c1ec7eef895c02af6a02": {
+          "sha256": "8e71d75966cda8b7d0133cf6f9959f03908a7f0baba5892d3087c6b9d76b5b23",
+          "gitBlob": "cdedd2882a97612fb5f726b6880637a45d917e91",
+          "bytes": 13273
+        },
+        "f5d8ec1a6cf8a49498e2ea966a193fe3689e2a22": {
+          "sha256": "8e71d75966cda8b7d0133cf6f9959f03908a7f0baba5892d3087c6b9d76b5b23",
+          "gitBlob": "cdedd2882a97612fb5f726b6880637a45d917e91",
+          "bytes": 13273
+        },
+        "6f9dc22071bf96dbcd95c7bb82fec31e962680d4": {
+          "sha256": "8e71d75966cda8b7d0133cf6f9959f03908a7f0baba5892d3087c6b9d76b5b23",
+          "gitBlob": "cdedd2882a97612fb5f726b6880637a45d917e91",
+          "bytes": 13273
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+      "identities": {
+        "4465771cbafa02a108334ec9e50a88f37ff7a9fa": {
+          "sha256": "42a72f6df44c088c00d16751e8fffbdb14ef27a0c35335d0511848ecc52bdfaf",
+          "gitBlob": "3c23d1ad7bab76cc6a1ccbe64ad1baed0238935e",
+          "bytes": 7480
+        },
+        "6ede953917fefe4790d37080ce633dc6c35d00f6^": {
+          "sha256": "42a72f6df44c088c00d16751e8fffbdb14ef27a0c35335d0511848ecc52bdfaf",
+          "gitBlob": "3c23d1ad7bab76cc6a1ccbe64ad1baed0238935e",
+          "bytes": 7480
+        },
+        "6ede953917fefe4790d37080ce633dc6c35d00f6": {
+          "sha256": "42a72f6df44c088c00d16751e8fffbdb14ef27a0c35335d0511848ecc52bdfaf",
+          "gitBlob": "3c23d1ad7bab76cc6a1ccbe64ad1baed0238935e",
+          "bytes": 7480
+        },
+        "2bde2fef7d15f33b455832dcdb52f47d90c00070": {
+          "sha256": "42a72f6df44c088c00d16751e8fffbdb14ef27a0c35335d0511848ecc52bdfaf",
+          "gitBlob": "3c23d1ad7bab76cc6a1ccbe64ad1baed0238935e",
+          "bytes": 7480
+        },
+        "222a7e4cea87390a0035c1ec7eef895c02af6a02": {
+          "sha256": "42a72f6df44c088c00d16751e8fffbdb14ef27a0c35335d0511848ecc52bdfaf",
+          "gitBlob": "3c23d1ad7bab76cc6a1ccbe64ad1baed0238935e",
+          "bytes": 7480
+        },
+        "f5d8ec1a6cf8a49498e2ea966a193fe3689e2a22": {
+          "sha256": "42a72f6df44c088c00d16751e8fffbdb14ef27a0c35335d0511848ecc52bdfaf",
+          "gitBlob": "3c23d1ad7bab76cc6a1ccbe64ad1baed0238935e",
+          "bytes": 7480
+        },
+        "6f9dc22071bf96dbcd95c7bb82fec31e962680d4": {
+          "sha256": "42a72f6df44c088c00d16751e8fffbdb14ef27a0c35335d0511848ecc52bdfaf",
+          "gitBlob": "3c23d1ad7bab76cc6a1ccbe64ad1baed0238935e",
+          "bytes": 7480
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+      "identities": {
+        "4465771cbafa02a108334ec9e50a88f37ff7a9fa": {
+          "sha256": "1d6ec3851ea81ab5c81965702d4963e8d3976dc487cbedd4993a53fcc65d3b2e",
+          "gitBlob": "144fe132fd577301a68bc92eb53bec52828f81e5",
+          "bytes": 27190
+        },
+        "6ede953917fefe4790d37080ce633dc6c35d00f6^": {
+          "sha256": "1d6ec3851ea81ab5c81965702d4963e8d3976dc487cbedd4993a53fcc65d3b2e",
+          "gitBlob": "144fe132fd577301a68bc92eb53bec52828f81e5",
+          "bytes": 27190
+        },
+        "6ede953917fefe4790d37080ce633dc6c35d00f6": {
+          "sha256": "1d6ec3851ea81ab5c81965702d4963e8d3976dc487cbedd4993a53fcc65d3b2e",
+          "gitBlob": "144fe132fd577301a68bc92eb53bec52828f81e5",
+          "bytes": 27190
+        },
+        "2bde2fef7d15f33b455832dcdb52f47d90c00070": {
+          "sha256": "1d6ec3851ea81ab5c81965702d4963e8d3976dc487cbedd4993a53fcc65d3b2e",
+          "gitBlob": "144fe132fd577301a68bc92eb53bec52828f81e5",
+          "bytes": 27190
+        },
+        "222a7e4cea87390a0035c1ec7eef895c02af6a02": {
+          "sha256": "1d6ec3851ea81ab5c81965702d4963e8d3976dc487cbedd4993a53fcc65d3b2e",
+          "gitBlob": "144fe132fd577301a68bc92eb53bec52828f81e5",
+          "bytes": 27190
+        },
+        "f5d8ec1a6cf8a49498e2ea966a193fe3689e2a22": {
+          "sha256": "1d6ec3851ea81ab5c81965702d4963e8d3976dc487cbedd4993a53fcc65d3b2e",
+          "gitBlob": "144fe132fd577301a68bc92eb53bec52828f81e5",
+          "bytes": 27190
+        },
+        "6f9dc22071bf96dbcd95c7bb82fec31e962680d4": {
+          "sha256": "1d6ec3851ea81ab5c81965702d4963e8d3976dc487cbedd4993a53fcc65d3b2e",
+          "gitBlob": "144fe132fd577301a68bc92eb53bec52828f81e5",
+          "bytes": 27190
+        }
+      }
+    }
+  ],
+  "additionalDependencies": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift",
+      "root": {
+        "sha256": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8",
+        "gitBlob": "1a5a14591a84228a6890c6f6e1e0fb23658f28ad",
+        "bytes": 57167
+      },
+      "originalFinal": {
+        "sha256": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8",
+        "gitBlob": "1a5a14591a84228a6890c6f6e1e0fb23658f28ad",
+        "bytes": 57167
+      },
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Motion/HanlinAnimatedDisclosure.swift",
+      "root": {
+        "sha256": "f90466b98c617432e6bd2e971fe111cc2f11a7302ae5c67868fb5e1b1882dc1f",
+        "gitBlob": "8f05ccc947f7ab2f170dc9582eca6e3fc7dda1c4",
+        "bytes": 14405
+      },
+      "originalFinal": {
+        "sha256": "3c8d54b405ec8921d65108221c5602c334f9106762e1101c79ad27bfe85d0af8",
+        "gitBlob": "134ea498b8492f1f650ce36b2fc1e23e25abcca8",
+        "bytes": 14527
+      },
+      "equal": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Motion/HanlinOriginalActivityControls.swift",
+      "root": {
+        "sha256": "7bfeba67c498907386a16bd58833a23c4a111abe1850a905dabe5f286b0dcdc2",
+        "gitBlob": "73e0c5512723dff75e58186cf79bb795e97174f6",
+        "bytes": 2979
+      },
+      "originalFinal": {
+        "sha256": "207ac51b1a92753a9b676202ccaf09e87cfda0bb5d1e49760301538f01803eab",
+        "gitBlob": "ce57674bebc715f079e83c5ce6422f6213006d29",
+        "bytes": 3097
+      },
+      "equal": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+      "root": {
+        "sha256": "42a72f6df44c088c00d16751e8fffbdb14ef27a0c35335d0511848ecc52bdfaf",
+        "gitBlob": "3c23d1ad7bab76cc6a1ccbe64ad1baed0238935e",
+        "bytes": 7480
+      },
+      "originalFinal": {
+        "sha256": "42a72f6df44c088c00d16751e8fffbdb14ef27a0c35335d0511848ecc52bdfaf",
+        "gitBlob": "3c23d1ad7bab76cc6a1ccbe64ad1baed0238935e",
+        "bytes": 7480
+      },
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+      "root": {
+        "sha256": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4",
+        "gitBlob": "c48ae4553f5f17edab1e5a9f506b4975b3f1d2a5",
+        "bytes": 13985
+      },
+      "originalFinal": {
+        "sha256": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4",
+        "gitBlob": "c48ae4553f5f17edab1e5a9f506b4975b3f1d2a5",
+        "bytes": 13985
+      },
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift",
+      "root": {
+        "sha256": "1ab2cbebd314a0a3338a90164e6de78e59345419a92feb97990ef976d5886bf8",
+        "gitBlob": "8f4dd11413d8f4c00b50bde2390e7f1644e74701",
+        "bytes": 32354
+      },
+      "originalFinal": {
+        "sha256": "1ab2cbebd314a0a3338a90164e6de78e59345419a92feb97990ef976d5886bf8",
+        "gitBlob": "8f4dd11413d8f4c00b50bde2390e7f1644e74701",
+        "bytes": 32354
+      },
+      "equal": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift",
+      "root": {
+        "sha256": "fb90d11ca40eb189c64aad4de87761d953b75e7d50de3dabd77014b0353d2851",
+        "gitBlob": "2a600ac75c548ef2bffe2fcb0f76eb1ee9b16a1a",
+        "bytes": 3454
+      },
+      "originalFinal": {
+        "sha256": "fb90d11ca40eb189c64aad4de87761d953b75e7d50de3dabd77014b0353d2851",
+        "gitBlob": "2a600ac75c548ef2bffe2fcb0f76eb1ee9b16a1a",
+        "bytes": 3454
+      },
+      "equal": true
+    }
+  ],
+  "motionDependencies": {
+    "declarations": "4465771:Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Motion/ChatMotionConfiguration.swift:4:public enum ChatMotionPreset: String, CaseIterable, Codable, Identifiable, Sendable {\n4465771:Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Motion/ChatMotionPreferences.swift:81:    func hanlinChatMotion(_ preset: ChatMotionPreset) -> some View {\n4465771:Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Motion/ChatShimmerEffect.swift:18:public struct HanlinActivityTitle: View {\n4465771:Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Motion/HanlinAnimatedDisclosure.swift:257:public struct HanlinMotionDisclosureStyle: DisclosureGroupStyle {",
+    "files": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Motion/ChatMotionConfiguration.swift",
+        "rootSHA256": "f69f4e098e0820eac6100f0536538b7496e55304e2226cc7b9cd7e71399dcb43",
+        "finalSHA256": "f69f4e098e0820eac6100f0536538b7496e55304e2226cc7b9cd7e71399dcb43",
+        "equal": true,
+        "diff": ""
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Motion/ChatMotionPreferences.swift",
+        "rootSHA256": "6e774a0fc4b2fbf5fc3333b2418225655e07f382d68e5b6c6726c2e7157ca7f2",
+        "finalSHA256": "6e774a0fc4b2fbf5fc3333b2418225655e07f382d68e5b6c6726c2e7157ca7f2",
+        "equal": true,
+        "diff": ""
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Motion/ChatShimmerEffect.swift",
+        "rootSHA256": "883405b4a9eae13e6a3e5031cfb23fbc4101dc1d31ed3c35d1ae7ca2a5005118",
+        "finalSHA256": "883405b4a9eae13e6a3e5031cfb23fbc4101dc1d31ed3c35d1ae7ca2a5005118",
+        "equal": true,
+        "diff": ""
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Motion/HanlinAnimatedDisclosure.swift",
+        "rootSHA256": "f90466b98c617432e6bd2e971fe111cc2f11a7302ae5c67868fb5e1b1882dc1f",
+        "finalSHA256": "3c8d54b405ec8921d65108221c5602c334f9106762e1101c79ad27bfe85d0af8",
+        "equal": false,
+        "diff": "diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Motion/HanlinAnimatedDisclosure.swift b/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Motion/HanlinAnimatedDisclosure.swift\nindex 8f05ccc947f..134ea498b84 100644\n--- a/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Motion/HanlinAnimatedDisclosure.swift\n+++ b/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Motion/HanlinAnimatedDisclosure.swift\n@@ -271,6 +271,7 @@ public struct HanlinMotionDisclosureStyle: DisclosureGroupStyle {\n                         .rotationEffect(.degrees(configuration.isExpanded ? 180 : 0))\n                         .animation(motion.disclosureAnimation(expanding: configuration.isExpanded), value: configuration.isExpanded)\n                 }\n+                .frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget)\n                 .contentShape(Rectangle())\n             }\n             .buttonStyle(.plain)"
+      }
+    ]
+  },
+  "originalResourceHashes": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json",
+      "sha256": {
+        "4465771cbafa02a108334ec9e50a88f37ff7a9fa": "96e45bc8bbcef66e46acaf96afc516545001cca4250d5f3d2c06b1ea5ab92b5d",
+        "222a7e4": "96e45bc8bbcef66e46acaf96afc516545001cca4250d5f3d2c06b1ea5ab92b5d",
+        "6f9dc220": "96e45bc8bbcef66e46acaf96afc516545001cca4250d5f3d2c06b1ea5ab92b5d",
+        "13c52f06": "702df002d69ae1bdae1d2f96df6a49dcfc7ac14bec500d8cba5e4346e7bf5156",
+        "52e9b357": "96e45bc8bbcef66e46acaf96afc516545001cca4250d5f3d2c06b1ea5ab92b5d"
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/original-prompt.txt",
+      "sha256": {
+        "4465771cbafa02a108334ec9e50a88f37ff7a9fa": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+        "222a7e4": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+        "6f9dc220": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+        "13c52f06": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+        "52e9b357": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678"
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/torah-prompt.txt",
+      "sha256": {
+        "4465771cbafa02a108334ec9e50a88f37ff7a9fa": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+        "222a7e4": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+        "6f9dc220": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+        "13c52f06": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+        "52e9b357": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781"
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js",
+      "sha256": {
+        "4465771cbafa02a108334ec9e50a88f37ff7a9fa": "0648b7da23b307d60a6c8e7d4836af0ca732dd9c37264bc9f7939eafe33ea59f",
+        "222a7e4": "0648b7da23b307d60a6c8e7d4836af0ca732dd9c37264bc9f7939eafe33ea59f",
+        "6f9dc220": "0648b7da23b307d60a6c8e7d4836af0ca732dd9c37264bc9f7939eafe33ea59f",
+        "13c52f06": "af79240479c3af2d89027f542df77b0a3926dbff78f64613558fd3cff2979073",
+        "52e9b357": "0648b7da23b307d60a6c8e7d4836af0ca732dd9c37264bc9f7939eafe33ea59f"
+      }
+    }
+  ],
+  "bridge13Comparison": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+      "root": {
+        "sha256": "42a72f6df44c088c00d16751e8fffbdb14ef27a0c35335d0511848ecc52bdfaf",
+        "gitBlob": "3c23d1ad7bab76cc6a1ccbe64ad1baed0238935e",
+        "bytes": 7480
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationToolInvocation.swift",
+      "root": {
+        "absent": true
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+      "root": {
+        "sha256": "1d6ec3851ea81ab5c81965702d4963e8d3976dc487cbedd4993a53fcc65d3b2e",
+        "gitBlob": "144fe132fd577301a68bc92eb53bec52828f81e5",
+        "bytes": 27190
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/THIRD_PARTY_NOTICES.md",
+      "root": {
+        "sha256": "84f847d0d98c2956481dafbfa2f42f47e3d2a3e15c1c376fd6a4ab802cca9b56",
+        "gitBlob": "4bc23ec539cd1f35f3e1d67510eee9bc76fdb410",
+        "bytes": 5693
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js",
+      "root": {
+        "sha256": "0648b7da23b307d60a6c8e7d4836af0ca732dd9c37264bc9f7939eafe33ea59f",
+        "gitBlob": "2d91cb0cdbb04e2871fb412e23798525dd49706f",
+        "bytes": 3586957
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json",
+      "root": {
+        "sha256": "96e45bc8bbcef66e46acaf96afc516545001cca4250d5f3d2c06b1ea5ab92b5d",
+        "gitBlob": "a76215da4cd26ed06f0c7f5f0a3c50aae4f2e735",
+        "bytes": 4890
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+      "root": {
+        "absent": true
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationToolInvocationTests.swift",
+      "root": {
+        "absent": true
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    },
+    {
+      "path": "Scripts/OpenUI/bridge.jsx",
+      "root": {
+        "sha256": "02b13aec818756338839eaa3eb232a3eede8289d0cd3b18500e43a98ff530948",
+        "gitBlob": "9819664430b48df2b89db4086496c78f59d9c6b6",
+        "bytes": 9611
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    },
+    {
+      "path": "Scripts/OpenUI/build.mjs",
+      "root": {
+        "sha256": "3e3a7e421f290cb4174814bf586dad7ef7ac1637a27a5d84a42c876b98c33e73",
+        "gitBlob": "a09612e696041c31f6522f9bd72ec61be40d4daf",
+        "bytes": 4026
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    },
+    {
+      "path": "Scripts/OpenUI/invocation-metadata.mjs",
+      "root": {
+        "absent": true
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    },
+    {
+      "path": "Scripts/OpenUI/invocation-metadata.test.mjs",
+      "root": {
+        "absent": true
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    },
+    {
+      "path": "Scripts/OpenUI/package.json",
+      "root": {
+        "sha256": "104f7f18fc61cfd58c59bf380e7df0c800dccb48f1a4317bea59bff9fedf7572",
+        "gitBlob": "d126085d4aeaf91eea43a8e3f4df94ee0f317004",
+        "bytes": 535
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    },
+    {
+      "path": "Scripts/OpenUI/tool-wire.mjs",
+      "root": {
+        "sha256": "779a678549f13984b6230e7f22b1d3ec3819e764d8910a85bd540f2f14b10d55",
+        "gitBlob": "b9da3b7393d42423d4ab560f4e32e13836abb13e",
+        "bytes": 665
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    },
+    {
+      "path": "Scripts/OpenUI/tool-wire.test.mjs",
+      "root": {
+        "sha256": "20eb4664d5b610a64c19aa2beeca3799ba37915f9ab27556e71584ae40d58112",
+        "gitBlob": "629df8fc25f7fce8e9368fa51b32d6bf7e8e27c1",
+        "bytes": 2323
+      },
+      "matches13Parent": true,
+      "matches13Post": false
+    }
+  ],
+  "metadata52Decision": {
+    "requiredForThisRoot": false,
+    "reason": "All15 original13c52 changed paths match its parent at root446; root four bundled resource hashes match the old222a reviewed tuple exactly. No invocation bridge/resource replacement is part of the gallery closure.",
+    "ifFutureBridgeAdopted": "Consume original52e9b357b230985344f657bca15dfd42eb108ac8 metadata+tests with complete13c52 closure; never admit mixed independent resource hashes.",
+    "metadataSourceQualification": "222a metadata reads manifest+selected prompt+bridge; all four possible resources were independently hashed here."
+  },
+  "narrowPrerequisite": {
+    "commit": "6ede953917fefe4790d37080ce633dc6c35d00f6",
+    "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift",
+    "rootMatchesOriginalParent": true,
+    "explanation": "The missing CatalogView search/action/motion predecessor is this exact one-path delta. No whole6ede ancestry or other5 source/test paths are required to express the gallery callback closure. Their independent offscreen/layout source scope remains with original FINAL01."
+  },
+  "nativeGraph": {
+    "packageChanged": false,
+    "packageSHA256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b",
+    "newDependencies": false,
+    "originalTargets": "HanlinChatUI already depends on HanlinPresentationKit, HanlinRichUI and HanlinLocalization. Its original test target already exists. HanlinLocalization already processes Resources.",
+    "noClaim": "API availability/source matches are not compiled Swift ABI or native control acceptance."
+  },
+  "consumer": {
+    "source": "466faba355b39a479f62d1034f830e1f28648a07",
+    "signature": "public init(onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?)",
+    "route": "Original Component details disclosure, then hanlin-catalog-use-component; actual selected original metadata+definition only, host owns draft/Continue/authoring.",
+    "updatedOriginalUISelectors": "b132a3a249e9550ca05305e44facf1f42896061d, reported in Asana1221156979610342; NOT_RUN."
+  },
+  "separateSourceFollowup": {
+    "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+    "expression": ".disabled(source == session.program || source.utf8.count > 64_000)",
+    "finding": "Swift canonical string equality can suppress Apply for canonically equivalent but different UTF8 source bytes. This is outside dependency closure and was reported to parent for original owner; no source edit or native reproduction performed.",
+    "status": "READ_ONLY_SOURCE_FINDING; ORIGINAL_OWNER_FOLLOWUP"
+  },
+  "notRun": [
+    "Native compilation/typecheck/resource generation",
+    "Original component/renderer tests",
+    "Actual gallery touch/layout/VoiceOver/RTL",
+    "App/Studio/live provider/install/runtime/device",
+    "ABI/SDK/Host archive acceptance"
+  ],
+  "asana": {
+    "task": "1221078484591280",
+    "sourceHandoff": "1221157205926951",
+    "consumerHandoff": "1221156979610342"
+  },
+  "recordedAt": "2026-12-04T06:44:05.151215+00:00"
+}
