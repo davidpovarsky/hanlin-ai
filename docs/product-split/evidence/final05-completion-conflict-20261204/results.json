@@ -1,0 +1,23 @@
+{
+  "scope": "METHOD_ONLY_NOT_APP_ACCEPTANCE",
+  "command": [
+    "swift",
+    "test",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/ac8737a4531caf33939246e6/completion",
+    "--filter",
+    "CrossAppInvocationTests"
+  ],
+  "started_at": "2026-12-04T01:04:58.387534+00:00",
+  "runs": {
+    "baseline": {
+      "returncode": 1,
+      "method_component_sha256": "d06a2876b8e6ef80ca32623379933d48331781c93b54d472187b8769b22090ad"
+    },
+    "candidate": {
+      "returncode": 0,
+      "method_component_sha256": "35141f03e2a03296a07e28368fbf658df8703f24e032153f99cead26a6273d5f"
+    }
+  },
+  "finished_at": "2026-12-04T01:05:13.256797+00:00"
+}
