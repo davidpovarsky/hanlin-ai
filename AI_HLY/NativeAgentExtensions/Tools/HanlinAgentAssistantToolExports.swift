@@ -125,7 +125,8 @@ private struct HanlinExportedAgentTool: NativeTool {
                 task += "\n\nReturn only JSON matching this output schema:\n"
                     + String(decoding: try schema.canonicalJSONData(), as: UTF8.self)
             }
-            let results = try await delegate([.init(profile: profile, task: task, role: action.title, parentToolCallID: context.toolCallID)])
+            let results = try await delegate([.init(profile: profile, task: task, role: action.title,
+                parentToolCallID: context.toolCallID, expectedOutputSchema: action.outputSchema)])
             guard let result = results.first, results.count == 1 else { throw HanlinHostError.invalidRecord }
             if result.outcome == .completed { try outputValidation?.validate(argumentsJSON: Data(result.text.utf8)) }
             let receipt = String(decoding: try HanlinAgentAssistantToolExports.receipt(result).canonicalJSONData(), as: UTF8.self)
