@@ -180,11 +180,48 @@ struct HanlinMessageActionBarMotionTests {
         var actions: [String] = []
     }
 
+    /// An immutable value read by this original fixture body and delivered to
+    /// its native marker. Delivery is an input witness, not GPU-frame completion.
+    private struct Input {
+        let state: HanlinMessageActionState
+        let branchVisible: Bool
+        let phase: ScenePhase
+        let preset: ChatMotionPreset
+
+        @MainActor init(_ control: Control) {
+            state = control.state
+            branchVisible = control.branchVisible
+            phase = control.phase
+            preset = control.preset
+        }
+
+        var report: [String: Any] {
+            ["copied": state.isCopied, "copyFeedback": state.copyFeedback,
+             "speechPreparing": state.isSpeechPreparing, "speaking": state.isSpeaking,
+             "translating": state.isTranslating, "translated": state.isTranslated,
+             "personallySaved": state.isPersonallySaved, "canSavePersonal": state.canSavePersonal,
+             "responding": state.isResponding, "branchVisible": branchVisible,
+             "sceneInput": String(describing: phase), "preset": preset.rawValue]
+        }
+    }
+
+    private struct DeliveredInput {
+        let input: Input
+        let sequence: Int
+        let uptime: TimeInterval
+
+        var report: [String: Any] {
+            ["input": input.report, "sequence": sequence, "deliveredUptime": uptime]
+        }
+    }
+
     @MainActor
     private final class Recorder {
         weak var row: UIView?
         weak var raster: UIView?
         weak var editor: UITextView?
+        var deliveredInput: DeliveredInput?
+        var deliveryCount = 0
         var appearances = 0
         var disappearances = 0
     }
@@ -202,10 +239,10 @@ struct HanlinMessageActionBarMotionTests {
                     savePersonal: { control.actions.append("save-personal") },
                     retry: { control.actions.append("retry") }), state: control.state)
                     .fixedSize()
-                    .background(Marker(region: .row, recorder: recorder))
+                    .background(Marker(region: .row, input: Input(control), recorder: recorder))
                     .padding(.top, 8)
                     .frame(width: 320, height: 72, alignment: .topLeading)
-                    .background(Marker(region: .raster, recorder: recorder))
+                    .background(Marker(region: .raster, input: Input(control), recorder: recorder))
                     .onAppear { recorder.appearances += 1 }
                     .onDisappear { recorder.disappearances += 1 }
                 NativeEditor(recorder: recorder).frame(width: 320, height: 72)
@@ -226,6 +263,7 @@ struct HanlinMessageActionBarMotionTests {
 
     private struct Marker: UIViewRepresentable {
         let region: Region
+        let input: Input
         let recorder: Recorder
         func makeUIView(context: Context) -> UIView {
             let view = UIView()
@@ -238,7 +276,11 @@ struct HanlinMessageActionBarMotionTests {
         func updateUIView(_ view: UIView, context: Context) { register(view) }
         private func register(_ view: UIView) {
             switch region {
-            case .row: recorder.row = view
+            case .row:
+                recorder.row = view
+                recorder.deliveryCount += 1
+                recorder.deliveredInput = DeliveredInput(input: input,
+                    sequence: recorder.deliveryCount, uptime: ProcessInfo.processInfo.systemUptime)
             case .raster: recorder.raster = view
             }
         }
@@ -266,11 +308,31 @@ struct HanlinMessageActionBarMotionTests {
         let selection: NSRange
     }
 
+    private struct CaptureObservation {
+        let started: TimeInterval
+        let completed: TimeInterval
+        let requested: Input
+        let deliveredBeforeDraw: DeliveredInput?
+        let deliveredAfterDraw: DeliveredInput?
+        let rowRectBeforeDraw: CGRect
+        let rowRectAfterDraw: CGRect
+
+        var report: [String: Any] {
+            ["captureStartedUptime": started, "captureCompletedUptime": completed,
+             "captureDurationSeconds": completed - started, "requestedInputAtStart": requested.report,
+             "nativeMarkerBeforeDraw": deliveredBeforeDraw?.report as Any? ?? NSNull(),
+             "nativeMarkerAfterDraw": deliveredAfterDraw?.report as Any? ?? NSNull(),
+             "rowRectBeforeDraw": NSCoder.string(for: rowRectBeforeDraw),
+             "rowRectAfterDraw": NSCoder.string(for: rowRectAfterDraw)]
+        }
+    }
+
     private struct Sample {
         let image: UIImage
         let rect: CGRect
         let rowRect: CGRect
         let rgba: [UInt8]
+        let observation: CaptureObservation
 
         var inkPixels: Int {
             stride(from: 0, to: rgba.count, by: 4).reduce(0) {
@@ -321,8 +383,16 @@ struct HanlinMessageActionBarMotionTests {
             .compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive },
             "The existing native test host must have an actual foreground scene")
         let host = Host(control: control, scene: scene)
-        defer { host.close() }
-        try await operation(host)
+        defer {
+            // Serialize evidence only after the original timed operation ends.
+            host.recordCaptureTrace()
+            host.close()
+        }
+        do { try await operation(host) }
+        catch {
+            host.recordLastCaptureAfterFailure()
+            throw error
+        }
     }
 
     @MainActor
@@ -333,6 +403,9 @@ struct HanlinMessageActionBarMotionTests {
         let container = UIViewController()
         let controller: UIHostingController<Fixture>
         let previousKeyWindow: UIWindow?
+        private var captureTrace: [CaptureObservation] = []
+        private var omittedTraceSamples = 0
+        private var lastCapture: Sample?
 
         init(control: Control, scene: UIWindowScene) {
             self.control = control
@@ -506,6 +579,8 @@ struct HanlinMessageActionBarMotionTests {
         private enum ObservationFailure: Error { case noStableEndpoint, requiredStateMissing }
 
         func capture() throws -> Sample {
+            let started = ProcessInfo.processInfo.systemUptime
+            let requested = Input(control)
             try #require(!UIAccessibility.isReduceMotionEnabled
                 && !UIAccessibility.isReduceTransparencyEnabled && !UIAccessibility.isVoiceOverRunning)
             try #require(!window.isHidden && window.isKeyWindow && controller.view.window === window)
@@ -532,12 +607,19 @@ struct HanlinMessageActionBarMotionTests {
             format.opaque = true
             format.preferredRange = .standard
             var complete = false
-            let image = UIGraphicsImageRenderer(bounds: windowBounds, format: format).image { _ in
+            let deliveredBeforeDraw = recorder.deliveredInput
+            // The oracle already uses only this measured native raster. Draw
+            // the same window at scale one into that region without allocating
+            // unrelated window pixels; preserve every original timing bound.
+            let image = UIGraphicsImageRenderer(size: rect.size, format: format).image { context in
+                context.cgContext.translateBy(x: -rect.minX, y: -rect.minY)
                 complete = window.drawHierarchy(in: windowBounds, afterScreenUpdates: true)
             }
+            let deliveredAfterDraw = recorder.deliveredInput
+            let rowRectAfterDraw = row.convert(row.bounds, to: window).integral
             try #require(complete && image.scale == 1)
             let cgImage = try #require(image.cgImage)
-            let pixelRect = rect.offsetBy(dx: -windowBounds.minX, dy: -windowBounds.minY).integral
+            let pixelRect = CGRect(origin: .zero, size: rect.size).integral
             let pixelBounds = CGRect(x: 0, y: 0, width: CGFloat(cgImage.width), height: CGFloat(cgImage.height))
             try #require([pixelRect.minX, pixelRect.minY, pixelRect.width, pixelRect.height].allSatisfy { $0.isFinite }
                 && pixelRect.width > 0 && pixelRect.height > 0 && pixelBounds.contains(pixelRect),
@@ -554,7 +636,38 @@ struct HanlinMessageActionBarMotionTests {
                 context.draw(crop, in: CGRect(x: 0, y: 0,
                     width: CGFloat(crop.width), height: CGFloat(crop.height)))
             }
-            return Sample(image: image, rect: rect, rowRect: rowRect, rgba: rgba)
+            let observation = CaptureObservation(started: started,
+                completed: ProcessInfo.processInfo.systemUptime, requested: requested,
+                deliveredBeforeDraw: deliveredBeforeDraw, deliveredAfterDraw: deliveredAfterDraw,
+                rowRectBeforeDraw: rowRect, rowRectAfterDraw: rowRectAfterDraw)
+            let sample = Sample(image: image, rect: rect, rowRect: rowRect, rgba: rgba,
+                observation: observation)
+            if captureTrace.count < 512 { captureTrace.append(observation) }
+            else { omittedTraceSamples += 1 }
+            lastCapture = sample
+            return sample
+        }
+
+        func recordCaptureTrace() {
+            let report: [String: Any] = [
+                "scope": "Diagnostic input delivery and capture timing; native marker delivery is not GPU-frame completion",
+                "sampleLimit": 512, "samples": captureTrace.map { $0.report },
+                "omittedSamples": omittedTraceSamples,
+                "capture": "Same actual window hierarchy clipped to the original measured action-row raster"
+            ]
+            do {
+                Attachment.record(try JSONSerialization.data(withJSONObject: report,
+                    options: [.prettyPrinted, .sortedKeys]), named: "message-actions-capture-trace.json")
+            } catch { Issue.record("Could not encode ActionBar capture diagnostics: \(error)") }
+        }
+
+        func recordLastCaptureAfterFailure() {
+            // Retain the actual sample used by an immediate failing assertion.
+            // If capture itself failed, this is explicitly only the last prior
+            // successful sample; do not take a replacement frame during cleanup.
+            guard let lastCapture else { return }
+            do { try record(lastCapture, name: "last-successful-capture-before-test-failure") }
+            catch { Issue.record("Could not preserve ActionBar failure capture: \(error)") }
         }
 
         func record(_ sample: Sample, name: String) throws {
@@ -562,6 +675,9 @@ struct HanlinMessageActionBarMotionTests {
             let report: [String: Any] = [
                 "name": name, "rect": NSCoder.string(for: sample.rect),
                 "rowRect": NSCoder.string(for: sample.rowRect), "inkPixels": sample.inkPixels,
+                "imageRegionInWindow": NSCoder.string(for: sample.rect),
+                "captureObservation": sample.observation.report,
+                "legacyControlFieldsDescribeRecordTime": true,
                 "copied": control.state.isCopied, "speaking": control.state.isSpeaking,
                 "branchVisible": control.branchVisible, "sceneInput": String(describing: control.phase),
                 "preset": control.preset.rawValue, "appearances": recorder.appearances,
