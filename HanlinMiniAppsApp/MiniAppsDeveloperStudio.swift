@@ -857,6 +857,56 @@ private enum MiniAppsEditorTheme: String, CaseIterable {
     }
 }
 
+
+private struct MiniAppsStudioArchiveExport: Identifiable, Sendable {
+    let id: UUID
+    let file: URL
+    private let directory: URL
+
+    nonisolated private init(id: UUID, file: URL, directory: URL) {
+        self.id = id
+        self.file = file
+        self.directory = directory
+    }
+
+    nonisolated static func prepare(_ archive: URL) async throws -> Self {
+        let worker = Task.detached(priority: .userInitiated) {
+            try Task.checkCancellation()
+            let values = try archive.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
+            guard values.isRegularFile == true, values.isSymbolicLink != true else {
+                throw CocoaError(.fileReadInvalidFileName)
+            }
+            let id = UUID()
+            let directory = FileManager.default.temporaryDirectory
+                .appending(path: "MiniApps-Studio-Export-" + id.uuidString, directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+            var retained = false
+            defer { if !retained { try? FileManager.default.removeItem(at: directory) } }
+            let file = directory.appending(path: archive.lastPathComponent)
+            // A byte-for-byte independent copy retains the original producer's
+            // exact name. No UTType preferred-extension conversion participates.
+            try FileManager.default.copyItem(at: archive, to: file)
+            try Task.checkCancellation()
+            retained = true
+            return Self(id: id, file: file, directory: directory)
+        }
+        return try await withTaskCancellationHandler {
+            let value = try await worker.value
+            guard !Task.isCancelled else {
+                value.discard()
+                throw CancellationError()
+            }
+            return value
+        } onCancel: { worker.cancel() }
+    }
+
+    nonisolated func discard() {
+        // This directory was created only for this export; the compiler's
+        // original archive and the user's selected destination are never removed.
+        try? FileManager.default.removeItem(at: directory)
+    }
+}
+
 private struct MiniAppsStudioProjectView: View {
     @Bindable var project: MiniAppsStudioProject
     @Environment(\.scenePhase) private var scenePhase
@@ -869,6 +919,11 @@ private struct MiniAppsStudioProjectView: View {
     @State private var newPath = ""
     @State private var movingPath: String?
     @State private var showsDiagnostics = false
+    @State private var exportRequest: UUID?
+    @State private var archiveExport: MiniAppsStudioArchiveExport?
+    @State private var showsExport = false
+
+    private var isExporting: Bool { exportRequest != nil }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -882,10 +937,10 @@ private struct MiniAppsStudioProjectView: View {
                         .lineLimit(1).truncationMode(.middle)
                 }
                 .accessibilityIdentifier("miniapps-studio-files")
-                .disabled(project.isBusy)
+                .disabled(project.isBusy || isExporting)
                 Spacer()
                 if project.isDirty { Image(systemName: "circle.fill").font(.system(size: 6)).accessibilityLabel(studioText("Unsaved changes")) }
-                if project.isBusy { ProgressView() }
+                if project.isBusy || isExporting { ProgressView() }
             }.padding(10)
             if project.conflict {
                 VStack(alignment: .leading) {
@@ -905,7 +960,7 @@ private struct MiniAppsStudioProjectView: View {
                 onApply: { project.apply($0) },
                 onDocumentation: { project.selectedCompletion = $0.name })
                 .accessibilityIdentifier("miniapps-studio-editor")
-                .disabled(project.isBusy)
+                .disabled(project.isBusy || isExporting)
             if let inspection = project.inspection {
                 MiniAppsCodeInspectionView(inspection: inspection)
             }
@@ -927,7 +982,7 @@ private struct MiniAppsStudioProjectView: View {
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button { Task { await project.validate() } } label: { Image(systemName: "checkmark.circle") }
-                    .accessibilityLabel(studioText("Validate source")).disabled(project.isBusy)
+                    .accessibilityLabel(studioText("Validate source")).disabled(project.isBusy || isExporting)
                     .accessibilityIdentifier("miniapps-studio-validate")
                 Button {
                     Task {
@@ -937,16 +992,21 @@ private struct MiniAppsStudioProjectView: View {
                         }
                     }
                 } label: { Image(systemName: "play.fill") }
-                    .accessibilityLabel(studioText("Build and install")).disabled(project.isBusy)
+                    .accessibilityLabel(studioText("Build and install")).disabled(project.isBusy || isExporting)
                     .accessibilityIdentifier("miniapps-studio-build-install")
                 Menu {
                     Button(studioText("Save"), systemImage: "square.and.arrow.down") { perform { try project.save() } }
-                        .disabled(project.isBusy)
+                        .disabled(project.isBusy || isExporting)
+                    Button(studioText("Export package"), systemImage: "square.and.arrow.up") {
+                        exportRequest = UUID()
+                    }
+                    .disabled(project.isBusy || isExporting)
+                    .accessibilityIdentifier("miniapps-studio-export-package")
                     Button(studioText("New source file"), systemImage: "doc.badge.plus") { movingPath = nil; newPath = "new.ts"; showsPathPrompt = true }
-                        .disabled(project.isBusy)
+                        .disabled(project.isBusy || isExporting)
                     Button(studioText("Rename or move file"), systemImage: "folder.badge.arrow.forward") {
                         movingPath = project.selectedPath; newPath = project.selectedPath ?? ""; showsPathPrompt = true
-                    }.disabled(project.isBusy)
+                    }.disabled(project.isBusy || isExporting)
                     Button(studioText("Choose font"), systemImage: "textformat") { showsFontPicker = true }
                     Menu(studioText("Font size")) {
                         ForEach([12.0, 15.0, 18.0, 22.0], id: \.self) { size in
@@ -979,6 +1039,18 @@ private struct MiniAppsStudioProjectView: View {
             NavigationStack { ScriptingPackageImportView(platform: .shared) }
         }
         .sheet(isPresented: $showsDiagnostics) { diagnostics }
+        .sheet(isPresented: $showsExport, onDismiss: discardExport) {
+            if let archiveExport {
+                HanlinDocumentExportController(urls: [archiveExport.file], initialDirectory: nil) { result in
+                    if case .failure(let error) = result { project.error = error.localizedDescription }
+                    showsExport = false
+                }
+            }
+        }
+        .task(id: exportRequest) {
+            guard let request = exportRequest else { return }
+            await prepareExport(request)
+        }
         .alert(studioText(movingPath == nil ? "New source file" : "Rename or move"), isPresented: $showsPathPrompt) {
             TextField(studioText("Relative path"), text: $newPath).textInputAutocapitalization(.never).autocorrectionDisabled()
             Button(studioText("Save")) {
@@ -998,6 +1070,28 @@ private struct MiniAppsStudioProjectView: View {
         .alert(studioText("Editor"), isPresented: Binding(get: { project.error != nil }, set: { if !$0 { project.error = nil } })) {
             Button(studioText("OK")) { project.error = nil }
         } message: { Text(project.error ?? "") }
+    }
+
+    private func prepareExport(_ request: UUID) async {
+        defer { if exportRequest == request { exportRequest = nil } }
+        guard !project.isBusy, let archive = await project.build(), !Task.isCancelled else { return }
+        do {
+            let copy = try await MiniAppsStudioArchiveExport.prepare(archive)
+            guard !Task.isCancelled, exportRequest == request else {
+                copy.discard()
+                return
+            }
+            archiveExport = copy
+            showsExport = true
+        } catch is CancellationError {
+        } catch {
+            if exportRequest == request { project.error = error.localizedDescription }
+        }
+    }
+
+    private func discardExport() {
+        archiveExport?.discard()
+        archiveExport = nil
     }
 
     private var lineNumber: Int {
