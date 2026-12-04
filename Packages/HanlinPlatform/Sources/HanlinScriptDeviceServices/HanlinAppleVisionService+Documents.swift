@@ -141,11 +141,32 @@ extension HanlinAppleVisionService {
         return result
     }
 
-    static func documentRegion(_ value: NormalizedRegion) -> HanlinAppleVisionDocumentRegion {
-        // Document regions are defined in the image coordinate space. Convert
-        // the origin once; do not import the Objective-C barcode ROI transform.
-        .init(bounds: rect(value.boundingBox.cgRect),
-              points: value.points.map { point($0.cgPoint) })
+    static func documentRegion(_ value: NormalizedRegion,
+                               within region: HanlinAppleVisionRect? = nil) -> HanlinAppleVisionDocumentRegion {
+        // Native document geometry is relative to the oriented request ROI.
+        // Expand every nested region before converting the bottom-left origin;
+        // otherwise table cells, text and barcodes use incompatible coordinates.
+        let toFullImage = region.map {
+            CGAffineTransform(a: $0.width, b: 0, c: 0, d: $0.height, tx: $0.x, ty: 1 - $0.y - $0.height)
+        } ?? .identity
+        return .init(bounds: rect(value.boundingBox.cgRect.applying(toFullImage)),
+                     points: value.points.map { point($0.cgPoint.applying(toFullImage)) })
+    }
+
+    private static func documentTextRegion(_ lines: [HanlinAppleVisionDocumentLine],
+                                           layout: HanlinAppleVisionDocumentRegion) -> HanlinAppleVisionDocumentRegion {
+        guard let first = lines.first else { return layout }
+        if lines.count == 1 { return first.region }
+        // A native Text boundingRegion can be the containing table cell. The
+        // text selection region is the union of its actual native line bounds;
+        // keep the original layout region separately, without inventing glyphs.
+        let bounds = lines.reduce(CGRect.null) { accumulated, line in
+            let b = line.region.bounds
+            return accumulated.union(CGRect(x: b.x, y: b.y, width: b.width, height: b.height))
+        }
+        return .init(bounds: .init(x: bounds.minX, y: bounds.minY, width: bounds.width, height: bounds.height),
+            points: [.init(x: bounds.minX, y: bounds.minY), .init(x: bounds.maxX, y: bounds.minY),
+                     .init(x: bounds.maxX, y: bounds.maxY), .init(x: bounds.minX, y: bounds.maxY)])
     }
 
     private static func documentText(_ value: DocumentObservation.Container.Text,
@@ -159,7 +180,7 @@ extension HanlinAppleVisionService {
             }
             return HanlinAppleVisionDocumentLine(id: line.uuid, text: line.transcript,
                 confidence: Double(line.confidence),
-                region: documentRegion(line.boundingRegion), candidates: candidates,
+                region: documentRegion(line.boundingRegion, within: options.region), candidates: candidates,
                 recognitionLanguages: line.recognitionLanguages.map(\.maximalIdentifier),
                 isTitle: line.isTitle, shouldWrapToNextLine: line.shouldWrapToNextLine,
                 direction: line.textDirection.map {
@@ -171,7 +192,8 @@ extension HanlinAppleVisionService {
                     }
                 })
         }
-        return .init(text: value.transcript, region: documentRegion(value.boundingRegion),
+        let layout = documentRegion(value.boundingRegion, within: options.region)
+        return .init(text: value.transcript, region: documentTextRegion(lines, layout: layout), layoutRegion: layout,
             lines: lines, alignment: value.textAlignment.map {
                 switch $0 {
                 case .center: "center"
@@ -187,7 +209,7 @@ extension HanlinAppleVisionService {
                                           cancellation: HanlinAppleVisionCancellation) throws -> HanlinAppleVisionDocumentContainer {
         try cancellation.check()
         let tables = try value.tables.map { table in
-            HanlinAppleVisionDocumentTable(region: documentRegion(table.boundingRegion),
+            HanlinAppleVisionDocumentTable(region: documentRegion(table.boundingRegion, within: options.region),
                 rowCount: table.rows.count, columnCount: table.columns.count,
                 rows: try table.rows.map { row in
                     try row.map { cell in
@@ -198,7 +220,7 @@ extension HanlinAppleVisionService {
                 })
         }
         let lists = try value.lists.map { list in
-            HanlinAppleVisionDocumentList(region: documentRegion(list.boundingRegion),
+            HanlinAppleVisionDocumentList(region: documentRegion(list.boundingRegion, within: options.region),
                 items: try list.items.map { item in
                     HanlinAppleVisionDocumentListItem(marker: item.markerType.map {
                         switch $0 {
@@ -217,7 +239,7 @@ extension HanlinAppleVisionService {
         }
         let barcodes = try value.barcodes.map { barcode in
             var row = HanlinAppleVisionObservation(id: barcode.uuid, kind: "barcode", confidence: Double(barcode.confidence))
-            row.bounds = documentRegion(barcode.boundingRegion).bounds
+            row.bounds = documentRegion(barcode.boundingRegion, within: options.region).bounds
             row.text = barcode.payloadString
             row.payloadBase64 = barcode.payloadData?.base64EncodedString()
             row.supplementalText = barcode.supplementalPayloadString
@@ -227,7 +249,7 @@ extension HanlinAppleVisionService {
             row.symbology = try documentSymbologyName(barcode.symbology)
             return row
         }
-        return .init(region: documentRegion(value.boundingRegion),
+        return .init(region: documentRegion(value.boundingRegion, within: options.region),
             text: try documentText(value.text, options: options, cancellation: cancellation),
             title: try value.title.map { try documentText($0, options: options, cancellation: cancellation) },
             paragraphs: try value.paragraphs.map { try documentText($0, options: options, cancellation: cancellation) },
