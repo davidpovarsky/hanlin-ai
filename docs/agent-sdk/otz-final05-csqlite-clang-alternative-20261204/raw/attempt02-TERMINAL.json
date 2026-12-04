@@ -1,0 +1,80 @@
+{
+  "started_at": "2026-12-04T02:11:10.677454+00:00",
+  "source_sha": "fb12e53f9308c00c6b38ccf77aaaaaa7b4420822",
+  "status": "FAILED",
+  "error": "Actual dynamic consumer product is absent from PIF",
+  "finished_at": "2026-12-04T02:11:50.027362+00:00",
+  "steps": [
+    {
+      "name": "01-fixture-resolve",
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "package",
+        "--package-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/dynamic-consumer",
+        "--scratch-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/swiftpm",
+        "--cache-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/shared",
+        "--skip-update",
+        "resolve"
+      ],
+      "started_at": "2026-12-04T02:11:11.755147+00:00",
+      "finished_at": "2026-12-04T02:11:24.096953+00:00",
+      "seconds": 12.342,
+      "pid": 21516,
+      "returncode": 0,
+      "timed_out": false,
+      "child_waited": true,
+      "process_group_absent_at_terminal": true,
+      "stdout": {
+        "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/attempt02/01-fixture-resolve.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/attempt02/01-fixture-resolve.stderr",
+        "sha256": "00e6ee874e493e1894c14277e58dcff931708ae4afb89c54a8c121c61cd194b1",
+        "bytes": 4174
+      }
+    },
+    {
+      "name": "02-dynamic-build",
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "build",
+        "--package-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/dynamic-consumer",
+        "--scratch-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/swiftpm",
+        "--cache-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/shared",
+        "--jobs",
+        "1",
+        "--force-resolved-versions",
+        "--product",
+        "HanlinCSQLiteDynamicProof"
+      ],
+      "started_at": "2026-12-04T02:11:24.509728+00:00",
+      "finished_at": "2026-12-04T02:11:49.509496+00:00",
+      "seconds": 25.0,
+      "pid": 22140,
+      "returncode": 0,
+      "timed_out": false,
+      "child_waited": true,
+      "process_group_absent_at_terminal": true,
+      "stdout": {
+        "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/attempt02/02-dynamic-build.stdout",
+        "sha256": "10c5943622e9b00c8aa352291add672ab973cbb7338ba0f4edeb2edb72bb923c",
+        "bytes": 1896
+      },
+      "stderr": {
+        "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/attempt02/02-dynamic-build.stderr",
+        "sha256": "cc4283ae45bb37781d215502423e3ad7417e9cc86b76833b2beb17db147132c8",
+        "bytes": 1458
+      }
+    }
+  ]
+}

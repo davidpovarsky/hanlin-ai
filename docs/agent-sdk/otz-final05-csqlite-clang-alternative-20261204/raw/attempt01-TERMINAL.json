@@ -1,0 +1,43 @@
+{
+  "started_at": "2026-12-04T02:08:59.572023+00:00",
+  "source_sha": "fb12e53f9308c00c6b38ccf77aaaaaa7b4420822",
+  "status": "FAILED",
+  "error": "01-fixture-resolve failed; raw output retained",
+  "finished_at": "2026-12-04T02:09:04.799772+00:00",
+  "steps": [
+    {
+      "name": "01-fixture-resolve",
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "package",
+        "--package-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/dynamic-consumer",
+        "--scratch-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/swiftpm",
+        "--cache-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/shared",
+        "--skip-update",
+        "resolve"
+      ],
+      "started_at": "2026-12-04T02:09:01.958000+00:00",
+      "finished_at": "2026-12-04T02:09:04.396921+00:00",
+      "seconds": 2.439,
+      "pid": 20938,
+      "returncode": 1,
+      "timed_out": false,
+      "child_waited": true,
+      "process_group_absent_at_terminal": true,
+      "stdout": {
+        "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/01-fixture-resolve.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/01-fixture-resolve.stderr",
+        "sha256": "e4c7f322c7d8f226b523bf843822249b421a2dcc2139ef0b5f5d1f248be59ee0",
+        "bytes": 2321
+      }
+    }
+  ]
+}

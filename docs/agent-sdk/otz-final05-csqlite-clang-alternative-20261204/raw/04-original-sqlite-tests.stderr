@@ -1,0 +1,308 @@
+warning: 'zipfoundation': /Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/swiftpm/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+21 |     name: "ZIPFoundation",
+22 |     platforms: [
+23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+   |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+24 |     ],
+25 |     products: [
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+warning: 'opentelemetry-swift-core': /Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/swiftpm/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+warning: 'hanlinagentsdk': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/m1/builds/otz-final05-csqlite-clang-20261204/source/Packages/HanlinAgentSDK/Tests/PortableProof/run.ps1
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 1035]
+[Planning deferred tasks]
+[120 / 432] HanlinAgentCore
+[176 / 422] HanlinSDKTestFixtures
+[178 / 428] OpenTelemetryApi
+[179 / 428] OpenTelemetryApi
+[181 / 428] OpenTelemetryApi
+[188 / 428] OpenTelemetryApi
+[189 / 428] OpenTelemetryApi
+[190 / 428] OpenTelemetrySdk
+[191 / 428] OpenTelemetrySdk
+[192 / 428] OpenTelemetryApi-product
+[194 / 428] OpenTelemetryApi
+[194 / 428] HanlinSDKTestFixtures
+[198 / 429] OpenTelemetryApi
+[203 / 440] JSON
+[205 / 440] JSON
+[211 / 440] JSON
+[212 / 440] JSONRegexRuntime
+[213 / 440] JSONRegexRuntime
+[215 / 440] JSON
+[216 / 440] JSON
+[217 / 440] JSON
+[218 / 440] JSON
+[223 / 441] OpenTelemetrySdk
+[226 / 452] OpenTelemetrySdk
+[227 / 452] OpenTelemetrySdk
+[228 / 452] OpenTelemetrySdk
+[234 / 452] OpenTelemetrySdk
+[235 / 452] OpenTelemetrySdk-product
+[236 / 452] OpenTelemetrySdk
+[237 / 452] OpenTelemetrySdk-product
+[239 / 452] OpenTelemetrySdk
+[240 / 452] OpenTelemetrySdk
+[241 / 452] OpenTelemetrySdk
+[241 / 452] OpenTelemetryApi
+[246 / 455] EventSourceParser
+[247 / 462] JSONRegexRuntime
+[247 / 466] JSONRegexRuntime
+[262 / 466] JSONRegexRuntime
+[262 / 478] JSONRegexRuntime
+[264 / 478] JSONRegexRuntime
+[265 / 478] JSONRegexRuntime
+[266 / 478] JSONRegexRuntime
+[268 / 478] JSONRegexRuntime
+[274 / 478] JSONRegexRuntime
+[276 / 478] EventSourceParser
+[279 / 478] EventSourceParser
+[280 / 478] AISDKProvider
+[283 / 478] AISDKProvider
+[284 / 478] AISDKZodAdapter
+[285 / 478] AISDKZodAdapter
+[286 / 478] AISDKProvider-product
+[288 / 478] AISDKProvider
+[289 / 478] AISDKProvider
+[290 / 478] AISDKProvider
+[290 / 478]
+[292 / 479] HanlinSDKTestFixtures
+[294 / 482] HanlinSDKTestFixtures
+[297 / 482] HanlinSDKTestFixtures
+[303 / 482] HanlinSDKTestFixtures
+[311 / 482]
+[313 / 483] HanlinPersistenceAdaptersTests-product
+[315 / 492]
+[319 / 492] HanlinPersistenceAdaptersTests-product
+[321 / 492] HanlinPersistenceAdaptersTests-product
+[326 / 492] HanlinPersistenceAdaptersTests-product
+[328 / 492] HanlinPersistenceAdaptersTests-product
+[329 / 492] HanlinPersistenceAdaptersTests-product
+[329 / 492] HanlinHostContracts-product
+[333 / 494] HanlinHostContractsTests-product
+[334 / 494] HanlinHostConcurrencyTests-product
+[335 / 502] HanlinHostContractsTests-product
+[336 / 505] HanlinHostConcurrencyTests-product
+[348 / 505] HanlinHostContractsTests-product
+[350 / 505] HanlinHostContractsTests-product
+[353 / 505] HanlinHostContractsTests-product
+[355 / 505] HanlinHostConcurrencyTests-product
+[359 / 505] HanlinHostContractsTests-product
+[362 / 505] HanlinAgentSDK_HanlinExactJSONSchema
+[369 / 505] HanlinHostContracts-product
+[373 / 506] HanlinAgentSDK_HanlinExactJSONSchema
+[375 / 517] HanlinExactJSONSchema
+[377 / 517] HanlinExactJSONSchema
+[383 / 517] HanlinExactJSONSchema
+[385 / 517] HanlinExactJSONSchema
+[386 / 517] HanlinExactJSONSchema
+[387 / 517] HanlinExactJSONSchema
+[389 / 517] HanlinExactJSONSchema
+[390 / 517] HanlinExactJSONSchema
+[397 / 518] HanlinAgentSDK_HanlinExactJSONSchema
+[399 / 529] AISDKZodAdapter
+[401 / 529] AISDKZodAdapter
+[409 / 529] AISDKZodAdapter
+[412 / 529] AISDKZodAdapter
+[414 / 529] AISDKZodAdapter
+[415 / 529] AISDKZodAdapter
+[417 / 530] AISDKProvider
+[418 / 541] AISDKZodAdapter
+[419 / 541] AISDKProviderUtils
+[422 / 541] AISDKProviderUtils
+[428 / 541] AISDKProviderUtils
+[429 / 541] OpenAIProvider
+[430 / 541] AISDKProviderUtils
+[431 / 541] AISDKProviderUtils-product
+[433 / 541] AISDKProviderUtils
+[434 / 541] AISDKProviderUtils
+[435 / 541] AISDKProviderUtils
+[435 / 541] AISDKProvider-product
+[437 / 542] OpenAIProvider
+[439 / 554] OpenAIProvider
+[440 / 554] OpenAICompatibleProvider
+[442 / 565] OpenAIProvider
+[449 / 565] OpenAIProvider
+[451 / 565] OpenAIProvider
+[457 / 565] OpenAIProvider
+[458 / 565] OpenAIProvider
+[459 / 565] OpenAIProvider-product
+[460 / 565] OpenAIProvider-product
+[462 / 565] OpenAIProvider
+[463 / 565] OpenAICompatibleProvider
+[465 / 565] OpenAICompatibleProvider
+[466 / 565] OpenAICompatibleProvider
+[467 / 565] OpenAICompatibleProvider
+[468 / 565] OpenAICompatibleProvider-product
+[470 / 565] OpenAICompatibleProvider
+[471 / 565] OpenAICompatibleProvider
+[472 / 565] OpenAICompatibleProvider
+[473 / 565] OpenAICompatibleProvider
+[473 / 565] AISDKZodAdapter
+[476 / 568] GatewayProvider
+[477 / 579] GoogleProvider
+[478 / 590] GatewayProvider
+[492 / 590] GoogleProvider
+[492 / 601] GoogleProvider
+[494 / 601] GoogleProvider
+[496 / 601] GoogleProvider
+[503 / 601] GoogleProvider
+[504 / 601] GoogleProvider-product
+[505 / 601] GoogleProvider-product
+[506 / 601] GoogleProvider-product
+[508 / 601] GoogleProvider
+[509 / 601] GatewayProvider
+[512 / 601] GatewayProvider
+[513 / 601] GatewayProvider
+[515 / 601] GatewayProvider
+[516 / 601] GatewayProvider
+[517 / 601] GatewayProvider
+[518 / 601] GatewayProvider
+[519 / 601] GatewayProvider
+[520 / 601] AnthropicProvider
+[523 / 601] AnthropicProvider
+[524 / 601] AnthropicProvider-product
+[525 / 601] AnthropicProvider-product
+[526 / 601] AnthropicProvider-product
+[528 / 601] AnthropicProvider
+[529 / 601] AnthropicProvider
+[530 / 601] AnthropicProvider
+[530 / 601]
+[532 / 602]
+[534 / 606] AISDKJSONSchema
+[536 / 606] AISDKJSONSchema
+[542 / 606] AISDKJSONSchema
+[545 / 607]
+[548 / 619] SwiftAISDK
+[550 / 619] SwiftAISDK
+[556 / 619] SwiftAISDK
+[557 / 619] SwiftAISDK
+[558 / 619] SwiftAISDK-product
+[559 / 619] SwiftAISDK-product
+[560 / 619] SwiftAISDK
+[562 / 619] SwiftAISDK
+[563 / 619] SwiftAISDK
+[563 / 619] HanlinChatCore
+[565 / 620]
+[566 / 632]
+[568 / 632] HanlinChatCore
+[570 / 632] HanlinChatCore
+[576 / 632] HanlinChatCore
+[577 / 632] HanlinChatCore
+[578 / 632] HanlinChatCore
+[579 / 632] HanlinChatCore-product
+[581 / 632] HanlinChatCore
+[582 / 632] HanlinChatCore
+[583 / 632] HanlinChatCore
+[583 / 632] HanlinAgentCore
+[585 / 632] OpenAIProvider
+[589 / 632] AISDKProviderUtils-product
+[591 / 633]
+[593 / 650]
+[595 / 650]
+[597 / 650]
+[598 / 650] OpenAIProvider
+[599 / 650] HanlinAgentCore
+[601 / 650] HanlinAgentCore
+[607 / 650] HanlinAgentCore
+[608 / 650] HanlinSDKPortableProof-product
+[610 / 650] HanlinAgentCore
+[611 / 650] HanlinAgentCore
+[612 / 650] HanlinAgentCore
+[613 / 650] HanlinAgentCore
+[614 / 650] HanlinAgentCore
+/Users/m1/builds/otz-final05-csqlite-clang-20261204/source/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift:174:98: [1;33mwarning: [1;39massuming you mean 'Optional<LanguageModelV3ToolChoice>.none'; did you mean 'LanguageModelV3ToolChoice.none' instead?[0;0m
+[0;36m172 |[0;0m     static func request(_ options: LanguageModelV3CallOptions) throws -> HanlinLocalTextRequest {
+[0;36m173 |[0;0m         guard (options.tools ?? []).isEmpty,
+[0;36m174 |[0;0m               options.toolChoice == nil || options.toolChoice == .auto || options.toolChoice == .none else {
+    [0;36m|[0;0m                                                                                                 |`- [1;33mwarning: [1;39massuming you mean 'Optional<LanguageModelV3ToolChoice>.none'; did you mean 'LanguageModelV3ToolChoice.none' instead?[0;0m
+    [0;36m|[0;0m                                                                                                 |- [1;39mnote: [1;39mexplicitly specify 'Optional' to silence this warning[0;0m
+    [0;36m|[0;0m                                                                                                 `- [1;39mnote: [1;39muse 'LanguageModelV3ToolChoice.none' instead[0;0m
+[0;36m175 |[0;0m             throw HanlinHostError.unsupportedProviderCapability
+[0;36m176 |[0;0m         }
+[614 / 650]
+[622 / 651] OpenAICompatibleProvider-product
+[624 / 653] HanlinSDKPortableProof-product
+[627 / 654]
+[629 / 656] HanlinFixtureHost-product
+[632 / 656] AnthropicProvider-product
+[635 / 656] HanlinFixtureHost-product
+[636 / 656] HanlinFixtureHost-product
+[640 / 657] HanlinFixtureHost-product
+[642 / 668] HanlinFixtureHost-product
+/Users/m1/builds/otz-final05-csqlite-clang-20261204/source/Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentWorkflowTests.swift:258:21: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m256 |[0;0m         #expect(completed.state == .completed && harness.submittedArguments.last == .object(["text": .string("repaired input")]))
+[0;36m257 |[0;0m         #expect(await harness.writeCount() == 2)
+[0;36m258 |[0;0m         let saved = try await store.load(run.id, namespace: parent.context.namespace)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m259 |[0;0m         let actual = try #require(saved)
+[0;36m260 |[0;0m         #expect(actual.entries.contains { if case .workflowEvent(.inputs) = $0.payload { return true }; return false })
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[643 / 668] HanlinAgentCoreTests-product
+[645 / 668] HanlinAgentCoreTests-product
+[650 / 668] HanlinAgentCoreTests-product
+[653 / 668] HanlinAgentCoreTests-product
+[654 / 668] HanlinAgentCoreTests-product
+[655 / 668] HanlinAgentCoreTests-product
+[656 / 668] HanlinAgentCoreTests-product
+[657 / 668] HanlinAgentCoreTests-product
+/Users/m1/builds/otz-final05-csqlite-clang-20261204/source/Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentTestHostPreparationTests.swift:92:30: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m90 |[0;0m             }, finish: {
+ [0;36m91 |[0;0m                 #expect(session.isInvalidated && !session.isRunning)
+ [0;36m92 |[0;0m                 let record = try? await self.store.load(identity.conversationID, namespace: namespace)
+    [0;36m|[0;0m                              `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m93 |[0;0m                 #expect(record?.agentProfileSnapshots?.values.contains(request.variant.profile) == true)
+ [0;36m94 |[0;0m                 self.cleanup.append("finish")
+
+/Users/m1/builds/otz-final05-csqlite-clang-20261204/source/Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HanlinAgentTestingTests.swift:70:16: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m68 |[0;0m     func load(_ id: UUID, namespace: HanlinConversationNamespace) async throws -> HanlinConversationRecord? {
+ [0;36m69 |[0;0m         try Task.checkCancellation()
+ [0;36m70 |[0;0m         return try await original.load(id, namespace: namespace)
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m71 |[0;0m     }
+ [0;36m72 |[0;0m     func save(_ record: HanlinConversationRecord, replacing revision: UInt64?) async throws {
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[658 / 668] HanlinAgentCoreTests-product
+[658 / 668] AllIncludingTests
+/Users/m1/builds/otz-final05-csqlite-clang-20261204/source/Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift:147:9: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m145 |[0;0m     init(rejectAssociation: Bool = false) { self.rejectAssociation = rejectAssociation }
+ [0;36m146 |[0;0m     func load(_ id: UUID, namespace: HanlinConversationNamespace) async throws -> HanlinConversationRecord? {
+ [0;36m147 |[0;0m         try await base.load(id, namespace: namespace)
+     [0;36m|[0;0m         `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m148 |[0;0m     }
+ [0;36m149 |[0;0m     func save(_ record: HanlinConversationRecord, replacing revision: UInt64?) async throws {
+
+/Users/m1/builds/otz-final05-csqlite-clang-20261204/source/Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift:939:24: [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m937 |[0;0m         let identity = HanlinHostSession(conversationID: UUID(), context: context)
+ [0;36m938 |[0;0m         let host = ExecutionGateHost(context: context)
+ [0;36m939 |[0;0m         let contexts = await host.contexts
+     [0;36m|[0;0m                        `- [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m940 |[0;0m         let store = ReceiptGateStore(contexts: contexts)
+ [0;36m941 |[0;0m         let events = SessionEvents()
+
+/Users/m1/builds/otz-final05-csqlite-clang-20261204/source/Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift:1505:22: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m1503 |[0;0m         }
+[0;36m1504 |[0;0m         #expect(session.identity.context.namespace == namespace)
+[0;36m1505 |[0;0m         let record = try await store.load(identity.conversationID, namespace: namespace)
+     [0;36m|[0;0m                      `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m1506 |[0;0m         #expect(record == nil)
+[0;36m1507 |[0;0m         #expect(await host.executions == 0)
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[660 / 668] HanlinAgentCore-product
+[662 / 668] HanlinFixtureHost-product
+[666 / 668] HanlinAgentCoreTests-product
+Build complete! (155,66 secs)

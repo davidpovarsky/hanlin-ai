@@ -1,0 +1,40 @@
+{
+  "time": "2026-12-04T02:33:51.464932+00:00",
+  "owner_source": "0916bcd57fb0853324e9f096f477674bd7935bf3",
+  "owner_base": "6b0a40c56f5280aa07485eead7cf651fefc4abc3",
+  "consumer_source_base": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "patch_sha256": "199da3fceea15942c3b827353078adcbb2e2baeeacc336b3879cb568ec2a963a",
+  "isolated_index_only": true,
+  "apply_check": {
+    "args": [
+      "apply",
+      "--cached",
+      "--check",
+      "--3way",
+      "/mnt/development/projects/evidence/hanlin-final02-convdf8ea2ae/sqlite-apple-link/source.patch"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": "Applied patch to 'Packages/HanlinAgentSDK/Package.swift' cleanly.\nApplied patch to 'Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedSQLiteConnection.swift' cleanly.\nApplied patch to 'Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinLegacyCutoverTests.swift' cleanly.\nApplied patch to 'Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests/HanlinSharedConversationNativeTests.swift' cleanly.\n"
+  },
+  "owner_worktree_before": {
+    "args": [
+      "status",
+      "--short"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": ""
+  },
+  "owner_worktree_after": {
+    "args": [
+      "status",
+      "--short"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": ""
+  },
+  "product_or_refs_modified": false,
+  "build_or_test_run": false
+}

@@ -1,0 +1,167 @@
+{
+  "started_at": "2026-12-04T02:13:47.182631+00:00",
+  "source_sha": "fb12e53f9308c00c6b38ccf77aaaaaa7b4420822",
+  "status": "EXECUTED_PASS",
+  "tests_executed": 30,
+  "failures": 0,
+  "skipped": 0,
+  "dynamic_original_sqlite_link": "EXECUTED_PASS",
+  "source_before_after_equal": true,
+  "full_app": "NOT_RUN",
+  "device_abi": "NOT_RUN",
+  "custom_prefix_discovery": "NOT_PROVEN",
+  "finished_at": "2026-12-04T02:17:02.529613+00:00",
+  "steps": [
+    {
+      "name": "01-fixture-resolve",
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "package",
+        "--package-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/dynamic-consumer",
+        "--scratch-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/swiftpm",
+        "--cache-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/shared",
+        "--skip-update",
+        "resolve"
+      ],
+      "started_at": "2026-12-04T02:11:11.755147+00:00",
+      "finished_at": "2026-12-04T02:11:24.096953+00:00",
+      "seconds": 12.342,
+      "pid": 21516,
+      "returncode": 0,
+      "timed_out": false,
+      "child_waited": true,
+      "process_group_absent_at_terminal": true,
+      "stdout": {
+        "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/attempt02/01-fixture-resolve.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/attempt02/01-fixture-resolve.stderr",
+        "sha256": "00e6ee874e493e1894c14277e58dcff931708ae4afb89c54a8c121c61cd194b1",
+        "bytes": 4174
+      },
+      "executed_in_job": "job_6cb72d211f7e",
+      "admitted_without_rerun": true
+    },
+    {
+      "name": "02-dynamic-build",
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "build",
+        "--package-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/dynamic-consumer",
+        "--scratch-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/swiftpm",
+        "--cache-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/shared",
+        "--jobs",
+        "1",
+        "--force-resolved-versions",
+        "--product",
+        "HanlinCSQLiteDynamicProof"
+      ],
+      "started_at": "2026-12-04T02:11:24.509728+00:00",
+      "finished_at": "2026-12-04T02:11:49.509496+00:00",
+      "seconds": 25.0,
+      "pid": 22140,
+      "returncode": 0,
+      "timed_out": false,
+      "child_waited": true,
+      "process_group_absent_at_terminal": true,
+      "stdout": {
+        "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/attempt02/02-dynamic-build.stdout",
+        "sha256": "10c5943622e9b00c8aa352291add672ab973cbb7338ba0f4edeb2edb72bb923c",
+        "bytes": 1896
+      },
+      "stderr": {
+        "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/attempt02/02-dynamic-build.stderr",
+        "sha256": "cc4283ae45bb37781d215502423e3ad7417e9cc86b76833b2beb17db147132c8",
+        "bytes": 1458
+      },
+      "executed_in_job": "job_6cb72d211f7e",
+      "admitted_without_rerun": true
+    },
+    {
+      "name": "03-process-helper",
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "build",
+        "--package-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/source/Packages/HanlinAgentSDK",
+        "--scratch-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/swiftpm",
+        "--cache-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/shared",
+        "--jobs",
+        "1",
+        "--force-resolved-versions",
+        "--product",
+        "HanlinSharedStoreProcessProof"
+      ],
+      "started_at": "2026-12-04T02:13:50.127734+00:00",
+      "finished_at": "2026-12-04T02:14:09.180052+00:00",
+      "seconds": 19.052,
+      "pid": 22896,
+      "returncode": 0,
+      "timed_out": false,
+      "child_waited": true,
+      "process_group_absent_at_terminal": true,
+      "stdout": {
+        "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/attempt03/03-process-helper.stdout",
+        "sha256": "7f69a9fed3b5052c0a86df735e9de0010aa3ef9927e888674c5adab509d88c2f",
+        "bytes": 1291
+      },
+      "stderr": {
+        "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/attempt03/03-process-helper.stderr",
+        "sha256": "26e1af226bce87cfea4abd55eacb5f7490ea88393b40a4e93d68b58b02b5d3df",
+        "bytes": 1701
+      }
+    },
+    {
+      "name": "04-original-sqlite-tests",
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/source/Packages/HanlinAgentSDK",
+        "--scratch-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/swiftpm",
+        "--cache-path",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/shared",
+        "--jobs",
+        "1",
+        "--force-resolved-versions",
+        "--filter",
+        "HanlinSharedConversationStoreTests",
+        "--xunit-output",
+        "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/attempt03/persistence.xml"
+      ],
+      "started_at": "2026-12-04T02:14:09.235308+00:00",
+      "finished_at": "2026-12-04T02:17:01.340351+00:00",
+      "seconds": 172.106,
+      "pid": 23050,
+      "returncode": 0,
+      "timed_out": false,
+      "child_waited": true,
+      "process_group_absent_at_terminal": true,
+      "stdout": {
+        "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/attempt03/04-original-sqlite-tests.stdout",
+        "sha256": "41fc1ecc0599913be6d4aaba6e0c1ef997c9d80c4bbc22d64e70bb6127c7ce98",
+        "bytes": 5854
+      },
+      "stderr": {
+        "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/evidence/attempt03/04-original-sqlite-tests.stderr",
+        "sha256": "830978d63d7c2aea200b4e21227816ab18f7501a8bf4337c523d363eec0398eb",
+        "bytes": 17396
+      }
+    }
+  ]
+}

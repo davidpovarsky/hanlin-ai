@@ -1,0 +1,69 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite HanlinSharedConversationStoreTests started.
+◇ Test cutoverUpgradesVersionTwoWithoutChangingOriginalCheckpoint() started.
+✔ Test cutoverUpgradesVersionTwoWithoutChangingOriginalCheckpoint() passed after 0.027 seconds.
+◇ Test cutoverProtectsOriginalSaveAndFailedImportAcrossReopen() started.
+✔ Test cutoverProtectsOriginalSaveAndFailedImportAcrossReopen() passed after 0.029 seconds.
+◇ Test cutoverRollbackRequiresCompleteRestoredSourceAndRejectsOldPermits() started.
+✔ Test cutoverRollbackRequiresCompleteRestoredSourceAndRejectsOldPermits() passed after 0.037 seconds.
+◇ Test cutoverPreservesOldCheckpointWhenOriginalChangedAfterRollback() started.
+✔ Test cutoverPreservesOldCheckpointWhenOriginalChangedAfterRollback() passed after 0.021 seconds.
+◇ Test cutoverCanCancelUnimportedPreparationAfterReopenWithoutRevivingQueuedSaves() started.
+✔ Test cutoverCanCancelUnimportedPreparationAfterReopenWithoutRevivingQueuedSaves() passed after 0.013 seconds.
+◇ Test cutoverUsesExactOriginAndLeaseAndWaitsForOriginalCommit() started.
+✔ Test cutoverUsesExactOriginAndLeaseAndWaitsForOriginalCommit() passed after 0.482 seconds.
+◇ Test separateOSProcessesAppendWithoutLostMessages() started.
+P1_A02_MULTIPROCESS writers=4 messages=80 distinct_processes=[24888, 24889, 24890, 24891]
+✔ Test separateOSProcessesAppendWithoutLostMessages() passed after 0.582 seconds.
+◇ Test killedWriterRollsBackWholeTransactionAndFreshProcessCanContinue() started.
+P1_A02_CRASH witnessed_lock=true signal=9 committed_messages=0
+✔ Test killedWriterRollsBackWholeTransactionAndFreshProcessCanContinue() passed after 0.517 seconds.
+◇ Test largeHistoryPagingRecordsActualBaselineAndMainActorProgress() started.
+P1_A11_MEASURED histories=3000 page=50 legacy_json_bytes=1177891 legacy_full_decode=0.028355292 seconds sqlite_page=0.004219167 seconds main_actor_roundtrip=6.2916e-05 seconds
+✔ Test largeHistoryPagingRecordsActualBaselineAndMainActorProgress() passed after 3.614 seconds.
+◇ Test versionOneMigrationOwnerUpgradePreservesRolledBackCheckpoint() started.
+✔ Test versionOneMigrationOwnerUpgradePreservesRolledBackCheckpoint() passed after 0.022 seconds.
+◇ Test migrationTwiceReadbackRollbackAndRetryPreserveExactIDs() started.
+✔ Test migrationTwiceReadbackRollbackAndRetryPreserveExactIDs() passed after 0.018 seconds.
+◇ Test migrationConflictAndRollbackAfterEditPreserveNewContent() started.
+✔ Test migrationConflictAndRollbackAfterEditPreserveNewContent() passed after 0.010 seconds.
+◇ Test accountWorkspaceAndByteExactIdentityAreIsolated() started.
+✔ Test accountWorkspaceAndByteExactIdentityAreIsolated() passed after 0.021 seconds.
+◇ Test temporaryPrivateAndRevokedAccountLeaseAreRejected() started.
+✔ Test temporaryPrivateAndRevokedAccountLeaseAreRejected() passed after 0.006 seconds.
+◇ Test readDoesNotJoinExplicitContinuationKeepsOneCanonicalUUID() started.
+✔ Test readDoesNotJoinExplicitContinuationKeepsOneCanonicalUUID() passed after 0.022 seconds.
+◇ Test firstUserSendJoinsAtomicallyAndConflictRollsBackMembership() started.
+✔ Test firstUserSendJoinsAtomicallyAndConflictRollsBackMembership() passed after 0.013 seconds.
+◇ Test staleCASAndChangedIdempotencyPayloadCannotLoseOrDuplicateMessages() started.
+✔ Test staleCASAndChangedIdempotencyPayloadCannotLoseOrDuplicateMessages() passed after 0.024 seconds.
+◇ Test originalExecutionContextsAndUnfinishedAssistantSurviveReopen() started.
+✔ Test originalExecutionContextsAndUnfinishedAssistantSurviveReopen() passed after 0.029 seconds.
+◇ Test removalRevocationAndGlobalDeletionHaveDistinctSemantics() started.
+✔ Test removalRevocationAndGlobalDeletionHaveDistinctSemantics() passed after 0.030 seconds.
+◇ Test attachmentHashQuotaScopedReadAndInertFallbackRoundTrip() started.
+✔ Test attachmentHashQuotaScopedReadAndInertFallbackRoundTrip() passed after 0.022 seconds.
+◇ Test paginationSortSearchAndCursorScopeAreBounded() started.
+✔ Test paginationSortSearchAndCursorScopeAreBounded() passed after 0.017 seconds.
+◇ Test separateConnectionsUseExactCASAndDoNotLoseMessages() started.
+✔ Test separateConnectionsUseExactCASAndDoNotLoseMessages() passed after 0.013 seconds.
+◇ Test symbolicLinkRootIsRejectedBeforeDatabaseCreation() started.
+✔ Test symbolicLinkRootIsRejectedBeforeDatabaseCreation() passed after 0.001 seconds.
+◇ Test historicalChildrenRetainTheirOwnUUIDAndSpaceWithoutLiveAuthority() started.
+✔ Test historicalChildrenRetainTheirOwnUUIDAndSpaceWithoutLiveAuthority() passed after 0.010 seconds.
+◇ Test messageByteBudgetPaginatesWithoutSkippingLargeMessages() started.
+✔ Test messageByteBudgetPaginatesWithoutSkippingLargeMessages() passed after 0.061 seconds.
+◇ Test oversizedAppendBatchIsRejectedBeforeMutation() started.
+✔ Test oversizedAppendBatchIsRejectedBeforeMutation() passed after 0.012 seconds.
+◇ Test onlyOriginalProducerCanAdministerMigrationAcrossMembershipAndRollback() started.
+✔ Test onlyOriginalProducerCanAdministerMigrationAcrossMembershipAndRollback() passed after 0.050 seconds.
+◇ Test migrationRetryRejectsByteDistinctUnicodeAcrossEveryNestedContentKind() started.
+✔ Test migrationRetryRejectsByteDistinctUnicodeAcrossEveryNestedContentKind() passed after 0.029 seconds.
+◇ Test migrationRetrySortsOnlyUUIDMapsAndKeepsOrderedHistory() started.
+✔ Test migrationRetrySortsOnlyUUIDMapsAndKeepsOrderedHistory() passed after 0.019 seconds.
+◇ Test immutableExecutionPrefixRejectsCanonicalEquivalentTextRewrite() started.
+✔ Test immutableExecutionPrefixRejectsCanonicalEquivalentTextRewrite() passed after 0.010 seconds.
+✔ Suite HanlinSharedConversationStoreTests passed after 5.779 seconds.
+✔ Test run with 30 tests in 1 suite passed after 5.779 seconds.

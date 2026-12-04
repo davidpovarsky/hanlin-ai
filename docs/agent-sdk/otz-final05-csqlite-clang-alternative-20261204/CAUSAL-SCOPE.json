@@ -1,0 +1,33 @@
+{
+  "schema": "otz-final05-csqlite-causal-scope/v1",
+  "selection": "ORIGINAL_0916_DELTA_SELECTED_BY_PARENT; FB12_B4E_ALTERNATIVE_UNSELECTED",
+  "source": "fb12e53f9308c00c6b38ccf77aaaaaa7b4420822",
+  "actual_dynamic_consumer": "HanlinCSQLiteDynamicProof",
+  "original_public_type_referenced": "HanlinSQLiteConversationStore.self",
+  "dynamic_binary": {
+    "path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/swiftpm/out/Products/Debug/libHanlinCSQLiteDynamicProof.dylib",
+    "bytes": 12371520,
+    "sha256": "99291d6f8b26a632832ef7edb8e86c90ed2b922520b867320e01b90fb605c20e",
+    "sqlite3_linked": true,
+    "actual_original_store_reference": true
+  },
+  "raw_pif": {
+    "source_path": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/cache/swiftpm/manifest.pif",
+    "raw_bytes": 4760633,
+    "raw_sha256": "40c7335c1d1b630aca5c7dde4f042da195e6ceb559980c9457aa0aa9eba6c00d",
+    "gzip_sha256": "b0e4d686a960ca4ef0fc283d77791d06903805b160d7ce8f1536aeae0ec57bb5",
+    "records": 346,
+    "pif_mutated": false,
+    "scope": "Original nested AgentSDK source linked by an isolated explicit dynamic SwiftPM consumer"
+  },
+  "actual_pif_observation": "CSQLite became a standard target with PRODUCTREF-PACKAGE-TARGET:CSQLite. The unchanged original dynamic HanlinPersistenceAdapters BuildFile targetReference therefore names a linkable target.",
+  "actual_link": "Explicit diagnostic consumer dylib links /usr/lib/libsqlite3.dylib and exports a function referring to the original HanlinSQLiteConversationStore type.",
+  "original_automatic_dynamic_persistence_variant_executed": false,
+  "full_application_executed": false,
+  "original_red": "Preserved original Pinkha fullApp BuildFile failure and original73ff generated PIFs; no rerun.",
+  "diagnostic_red_limit": "This is not a reproduced fullApp RED-to-GREEN. Original owner0916 showed minimal unfiltered baseline fixtures can also build.",
+  "native_tests_scope": "Exactly the 30 original HanlinSharedConversationStoreTests methods in this fb12 cohort, including real separate-process helper and crash recovery.",
+  "discovery_limit": "The Clang target no longer supplies systemLibrary pkgConfig discovery. System defaults were observed; custom-prefix Linux/Windows compatibility was not proven.",
+  "canonical_generated_root": "This product leaf did not regenerate root Package.swift or unified-package-manifest.json. Final owner must run the unchanged original generator over complete selected inputs.",
+  "selected_successor_decision": "SOURCE-OWNER-RECONCILIATION.json"
+}

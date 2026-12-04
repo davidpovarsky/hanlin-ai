@@ -1,0 +1,9 @@
+/Users/m1/builds/otz-final05-csqlite-clang-20261204/source/Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSQLiteConversationStore+LegacyCutover.swift:121:52: [1;33mwarning: [1;39m'withValue(_:operation:isolation:file:line:)' is deprecated: Prefer the 'nonisolated(nonsending)' overload with stricter execution on caller context semantics: withValue(_:operation:file:line:)[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m119 |[0;0m         _ preparation: HanlinLegacyCutover, operation: @Sendable () async throws -> Result
+[0;36m120 |[0;0m     ) async rethrows -> Result {
+[0;36m121 |[0;0m         try await HanlinLegacyImportScope.$current.withValue(.init(store: self, preparation: preparation),
+    [0;36m|[0;0m                                                    `- [1;33mwarning: [1;39m'withValue(_:operation:isolation:file:line:)' is deprecated: Prefer the 'nonisolated(nonsending)' overload with stricter execution on caller context semantics: withValue(_:operation:file:line:)[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m122 |[0;0m                                                               operation: operation)
+[0;36m123 |[0;0m     }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>

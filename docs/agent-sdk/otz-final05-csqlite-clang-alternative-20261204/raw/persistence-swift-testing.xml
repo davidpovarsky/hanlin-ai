@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="TestResults" errors="0" tests="30" failures="0" skipped="0" time="5.779779334">
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="cutoverUpgradesVersionTwoWithoutChangingOriginalCheckpoint()" time="0.027828833"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="cutoverRollbackRequiresCompleteRestoredSourceAndRejectsOldPermits()" time="0.037343334"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="readDoesNotJoinExplicitContinuationKeepsOneCanonicalUUID()" time="0.022643541"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="temporaryPrivateAndRevokedAccountLeaseAreRejected()" time="0.006186417"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="cutoverUsesExactOriginAndLeaseAndWaitsForOriginalCommit()" time="0.48255675"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="migrationRetryRejectsByteDistinctUnicodeAcrossEveryNestedContentKind()" time="0.029953041"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="cutoverPreservesOldCheckpointWhenOriginalChangedAfterRollback()" time="0.021501208"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="staleCASAndChangedIdempotencyPayloadCannotLoseOrDuplicateMessages()" time="0.024420542"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="removalRevocationAndGlobalDeletionHaveDistinctSemantics()" time="0.030130625"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="messageByteBudgetPaginatesWithoutSkippingLargeMessages()" time="0.061324375"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="symbolicLinkRootIsRejectedBeforeDatabaseCreation()" time="0.001098959"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="cutoverCanCancelUnimportedPreparationAfterReopenWithoutRevivingQueuedSaves()" time="0.01351225"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="historicalChildrenRetainTheirOwnUUIDAndSpaceWithoutLiveAuthority()" time="0.010636458"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="oversizedAppendBatchIsRejectedBeforeMutation()" time="0.012788042"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="onlyOriginalProducerCanAdministerMigrationAcrossMembershipAndRollback()" time="0.05069575"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="killedWriterRollsBackWholeTransactionAndFreshProcessCanContinue()" time="0.517006375"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="separateConnectionsUseExactCASAndDoNotLoseMessages()" time="0.013564708"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="accountWorkspaceAndByteExactIdentityAreIsolated()" time="0.021791917"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="migrationTwiceReadbackRollbackAndRetryPreserveExactIDs()" time="0.018819375"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="largeHistoryPagingRecordsActualBaselineAndMainActorProgress()" time="3.614020875"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="attachmentHashQuotaScopedReadAndInertFallbackRoundTrip()" time="0.022787583"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="versionOneMigrationOwnerUpgradePreservesRolledBackCheckpoint()" time="0.022468125"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="immutableExecutionPrefixRejectsCanonicalEquivalentTextRewrite()" time="0.010905666"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="migrationConflictAndRollbackAfterEditPreserveNewContent()" time="0.01067575"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="cutoverProtectsOriginalSaveAndFailedImportAcrossReopen()" time="0.02914375"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="paginationSortSearchAndCursorScopeAreBounded()" time="0.017737417"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="separateOSProcessesAppendWithoutLostMessages()" time="0.582053125"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="firstUserSendJoinsAtomicallyAndConflictRollsBackMembership()" time="0.013877542"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="originalExecutionContextsAndUnfinishedAssistantSurviveReopen()" time="0.0297635"/>
+        <testcase classname="HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests" name="migrationRetrySortsOnlyUUIDMapsAndKeepsOrderedHistory()" time="0.019750166"/>
+    </testsuite>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.6541e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="6.6875e-05"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="8.4125e-05"/>
+</testsuites>

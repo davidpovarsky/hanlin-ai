@@ -1,0 +1,119 @@
+{
+  "schema": "otz-final05-csqlite-alternative-native-acceptance/v1",
+  "selection": "UNSELECTED_ALTERNATIVE",
+  "native_component_result": "EXECUTED_PASS",
+  "local_tested_commit": "fb12e53f9308c00c6b38ccf77aaaaaa7b4420822",
+  "public_identical_tree_commit": "b4e3a67d52a3c76b3fea943d08c881e3adccd32a",
+  "tested_tree": "33c9b8641665182a23b63f8013a64892ee563a4b",
+  "tests": {
+    "suite": "HanlinPersistenceAdaptersTests.HanlinSharedConversationStoreTests",
+    "executed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "methods": [
+      "accountWorkspaceAndByteExactIdentityAreIsolated",
+      "attachmentHashQuotaScopedReadAndInertFallbackRoundTrip",
+      "cutoverCanCancelUnimportedPreparationAfterReopenWithoutRevivingQueuedSaves",
+      "cutoverPreservesOldCheckpointWhenOriginalChangedAfterRollback",
+      "cutoverProtectsOriginalSaveAndFailedImportAcrossReopen",
+      "cutoverRollbackRequiresCompleteRestoredSourceAndRejectsOldPermits",
+      "cutoverUpgradesVersionTwoWithoutChangingOriginalCheckpoint",
+      "cutoverUsesExactOriginAndLeaseAndWaitsForOriginalCommit",
+      "firstUserSendJoinsAtomicallyAndConflictRollsBackMembership",
+      "historicalChildrenRetainTheirOwnUUIDAndSpaceWithoutLiveAuthority",
+      "immutableExecutionPrefixRejectsCanonicalEquivalentTextRewrite",
+      "killedWriterRollsBackWholeTransactionAndFreshProcessCanContinue",
+      "largeHistoryPagingRecordsActualBaselineAndMainActorProgress",
+      "messageByteBudgetPaginatesWithoutSkippingLargeMessages",
+      "migrationConflictAndRollbackAfterEditPreserveNewContent",
+      "migrationRetryRejectsByteDistinctUnicodeAcrossEveryNestedContentKind",
+      "migrationRetrySortsOnlyUUIDMapsAndKeepsOrderedHistory",
+      "migrationTwiceReadbackRollbackAndRetryPreserveExactIDs",
+      "onlyOriginalProducerCanAdministerMigrationAcrossMembershipAndRollback",
+      "originalExecutionContextsAndUnfinishedAssistantSurviveReopen",
+      "oversizedAppendBatchIsRejectedBeforeMutation",
+      "paginationSortSearchAndCursorScopeAreBounded",
+      "readDoesNotJoinExplicitContinuationKeepsOneCanonicalUUID",
+      "removalRevocationAndGlobalDeletionHaveDistinctSemantics",
+      "separateConnectionsUseExactCASAndDoNotLoseMessages",
+      "separateOSProcessesAppendWithoutLostMessages",
+      "staleCASAndChangedIdempotencyPayloadCannotLoseOrDuplicateMessages",
+      "symbolicLinkRootIsRejectedBeforeDatabaseCreation",
+      "temporaryPrivateAndRevokedAccountLeaseAreRejected",
+      "versionOneMigrationOwnerUpgradePreservesRolledBackCheckpoint"
+    ],
+    "xml": "raw/persistence-swift-testing.xml",
+    "xml_sha256": "b3f2ea81c1ac3e8f43d2050011a04a86707c43244702997b301a40e791e4db80",
+    "raw_stdout": "raw/04-original-sqlite-tests.stdout",
+    "raw_stderr": "raw/04-original-sqlite-tests.stderr",
+    "other_suites": "NOT_RUN; the unchanged original swift test graph compiled other bundles but only the selected suite executed."
+  },
+  "source_binding": "SOURCE-AND-PINS.json",
+  "toolchain": "TOOLCHAIN.json",
+  "dynamic_scope": "CAUSAL-SCOPE.json",
+  "jobs": [
+    {
+      "job": "job_1127871ef443",
+      "result": "FAILED_SETUP",
+      "terminal": "raw/attempt01-TERMINAL.json",
+      "reason": "Copied PCM retained an incompatible absolute module-cache path. No product/test executed."
+    },
+    {
+      "job": "job_6cb72d211f7e",
+      "result": "DYNAMIC_LINK_PASS_THEN_EVIDENCE_READER_FAILED",
+      "terminal": "raw/attempt02-TERMINAL.json",
+      "reason": "The reader expected the consumer target name without the original -product suffix. Actual resolve/dynamic build returned zero and were admitted without rerun."
+    },
+    {
+      "job": "job_57952bdcd8b2",
+      "result": "EXECUTED_PASS",
+      "terminal": "raw/attempt03-TERMINAL.json",
+      "reason": "Corrected reader admitted successful raw steps; original helper and 30 tests executed once."
+    }
+  ],
+  "all_owned_children_waited_and_process_groups_absent": true,
+  "raw_evidence": {
+    "archive": "NATIVE-PROOF.zip",
+    "bytes": 892615,
+    "sha256": "f205f067d72e04c1d33e174f18a324dc4abc109ae53f5c662ae6255e9482c6ad",
+    "members": 64,
+    "all_member_hashes_and_readback_verified": true,
+    "index": "PROOF-INDEX.json"
+  },
+  "owner_selection": {
+    "selection": "ORIGINAL_0916_DELTA_SELECTED_BY_PARENT; FB12_B4E_ALTERNATIVE_UNSELECTED",
+    "original_owner": "HANLIN-FINAL-02",
+    "original_owner_task": "1220542414733348",
+    "original_allocation_story": "1221153835634197",
+    "ownership_transfer_story": "1221154458915180",
+    "ownership_transfer_observed_at": "2026-12-04T02:30:39Z",
+    "decision_authority": "OTZ-FINAL-05 parent agent /root, after two independent source reviews",
+    "selected_original_commit": "0916bcd57fb0853324e9f096f477674bd7935bf3",
+    "selected_original_parent": "6b0a40c56f5280aa07485eead7cf651fefc4abc3",
+    "selected_patch_sha256": "199da3fceea15942c3b827353078adcbb2e2baeeacc336b3879cb568ec2a963a",
+    "destination_base": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "transfer_method": "Apply only the original four-file delta while retaining 73ff destination file bodies and original authorship. Do not transplant future postimages.",
+    "application_check": "OWNER-0916-APPLICABILITY.json records successful isolated-index git apply --cached --check --3way without worktree/ref mutation.",
+    "reason": "The original destination-conditioned dependency retains CSQLite systemLibrary/pkgConfig on Linux and Windows and uses the public system SQLite3 module on Darwin. The Clang alternative removes pkgConfig discovery, which was not qualified for custom prefixes.",
+    "remaining_gate": "The original Pinkha full-application BuildFile/PIF failure requires the coordinated full-application build on the final coherent source. Component fixtures do not close it.",
+    "proof_transfer": "NONE. These 30 tests belong to fb12/b4e only; original owner 7 methods/9 cases belong to its different 6b0/0916 source cohort.",
+    "parent_reported_selected_composition": {
+      "local_commit": "17d3f557487fade67078358f7868a2570ba8d9e3",
+      "public_commit": "36800eb11b6a30c15b133c338607256e1b46131a",
+      "method": "Ordinary revert of alternative, then original 0916 cherry-pick preserving 73ff production/test bodies; canonical source regeneration owned by parent.",
+      "acceptance_credit": "No transfer of this alternative native result."
+    }
+  },
+  "not_passed_by_this_packet": [
+    "Original 0916 implementation",
+    "Final successor graph",
+    "Full Maktabah or Pinkha application",
+    "Original automatic dynamic Persistence variant execution",
+    "Device ABI/signing",
+    "Linux/Windows compilation or custom-prefix discovery",
+    "UI acceptance",
+    "TestFlight"
+  ],
+  "historical_receipts": "PRODUCT-PUBLICATION.json preserves its then-IN_PROGRESS status. This is the later terminal interpretation. Failed raw receipts remain unchanged.",
+  "publication_scope": "Evidence-only child; no source changes or additional builds/tests to create this packet."
+}

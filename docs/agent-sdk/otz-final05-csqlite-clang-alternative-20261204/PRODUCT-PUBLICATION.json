@@ -1,0 +1,40 @@
+{
+  "schema": "otz-final05-original-csqlite-publication/v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "hanlin/otz-final05-csqlite-clang-20261204",
+  "public_commit": "b4e3a67d52a3c76b3fea943d08c881e3adccd32a",
+  "local_tested_commit": "fb12e53f9308c00c6b38ccf77aaaaaa7b4420822",
+  "parent": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "tree": "33c9b8641665182a23b63f8013a64892ee563a4b",
+  "exact_tree_equal": true,
+  "product_paths": [
+    {
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "blob": "29b713e8a2ddbc91c79b8accaec5704261eaa848",
+      "sha256": "94d069759d1ac1b24f5ed1f45944b80ee2b4b0e52af0b0bbab903809999e78ef",
+      "bytes": 3803
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/CSQLite/CSQLite.c",
+      "blob": "db796208795264a0309b6e6ed06678cca021f29a",
+      "sha256": "f6c5323f721f2df7339af90ea6a9094956a08f7b5d43cedd6284b5558f1a9067",
+      "bytes": 18
+    }
+  ],
+  "readback": "Both public blobs and UTF-8 bytes match the locally committed source exactly.",
+  "native_job": "job_6cb72d211f7e",
+  "native_status_at_publication": "IN_PROGRESS",
+  "earlier_job": "job_1127871ef443",
+  "earlier_failure": "Fixture manifest compiler rejected the APFS-copied PCM because its original absolute module-cache path differs. No product or test compiled; 703 source inputs remained unchanged. The second attempt uses a new empty isolated module cache without suppressing checks.",
+  "full_app": "NOT_RUN",
+  "custom_prefix_discovery": "NOT_PROVEN",
+  "linux_pkg_config": {
+    "version": "3.45.1",
+    "flags": "-lsqlite3",
+    "pc_directory": "/usr/lib/x86_64-linux-gnu/pkgconfig"
+  },
+  "mac_pkg_config": "Absent in the observed PATH and in /opt/homebrew/bin and /opt/local/bin.",
+  "scope": "Original wrapper's target declaration and one header-only C translation unit. Existing modulemap, shim, imports, library products, dependencies, SDK install marker and original test methods are unchanged.",
+  "workflow_dispatch": "NONE",
+  "source_branch_trigger": "Original workflow push trigger applies to main only; no PR was opened."
+}
