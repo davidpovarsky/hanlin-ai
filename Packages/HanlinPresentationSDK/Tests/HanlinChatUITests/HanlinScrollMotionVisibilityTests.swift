@@ -51,7 +51,7 @@ struct HanlinScrollMotionVisibilityTests {
     }
 
     @Observable
-    private final class Control {
+    fileprivate final class Control {
         let rowHeight: CGFloat
         var branchVisible: Bool
         var target = "sample"
