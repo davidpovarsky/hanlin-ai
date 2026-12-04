@@ -1,0 +1,81 @@
+{
+  "archive": "RAW.tar.gz",
+  "archiveSHA256": "e29b78df8275ec6648a02aa7977a9e9d30df4548214b6eab7e2448e1618cb7e4",
+  "archiveBytes": 33982,
+  "memberCount": 18,
+  "members": {
+    "baseline-results.json": {
+      "bytes": 1315,
+      "sha256": "4e763c23dbe2c09238873e8b533f51ed0566fdb81fdecbe52e67e7b1ed8669ff"
+    },
+    "baseline-runner.log": {
+      "bytes": 1195,
+      "sha256": "04f6b16f536c37c878f859f635ee342fbffbaf26f50597bf06657c8bdcc803df"
+    },
+    "baseline.log": {
+      "bytes": 2538,
+      "sha256": "6fa13ea76260bba625ecccdd8d03ced67db3ef0a63f1e4e8393fad422fef9253"
+    },
+    "candidate-results.json": {
+      "bytes": 1492,
+      "sha256": "12b1035c5276d0a9f2ea40819bb4d40a89bda21360a9a91e73358c73ad356f91"
+    },
+    "candidate-runner.log": {
+      "bytes": 1366,
+      "sha256": "c53962ac12f6ccfb24010740f00da5d25bfd7a5039f8521ac706aeabb1485f22"
+    },
+    "candidate.log": {
+      "bytes": 1431,
+      "sha256": "97c9e56010216ca9f265adff166c7f156e0bfdc34522d89d941a6450aecb60da"
+    },
+    "driver/Package.resolved": {
+      "bytes": 1733,
+      "sha256": "1111cd7220323be9e2091de4a7689c44af71ed3f665ae46b55bef1fc9eb4df1f"
+    },
+    "driver/Package.swift": {
+      "bytes": 1310,
+      "sha256": "485068a78fd04a29c4a2978691cae24db8e9253f069e046f8230cad9827320a2"
+    },
+    "previous-driver.swift": {
+      "bytes": 934,
+      "sha256": "a68945a7b34bf405fc17306ff1b59f92a018ac6ebfa2eaa58ec1c3980553f004"
+    },
+    "qualification/platform-source-manifest.json": {
+      "bytes": 103732,
+      "sha256": "5b19a7b8515c9f1c9fab5dd12daa49daa8986a68749385034bc317bfe495be45"
+    },
+    "run.py": {
+      "bytes": 3404,
+      "sha256": "f6d760e46066d8398cedd74d2aaf8561f91b05e806561ab1132b5dc6521ce521"
+    },
+    "source-qualification/SOURCE-INPUT-MEMBERSHIP.json": {
+      "bytes": 7154,
+      "sha256": "7f45d3947963518b8073452dd6c73bc0f90024993164a63746d8e0d337056e7f"
+    },
+    "source-qualification/SOURCE_MANIFEST.json": {
+      "bytes": 777,
+      "sha256": "696c2e0033e55c63a937a34a87b1cb9cbf8d3fb09fbfe41aafd8db58172ce842"
+    },
+    "source-qualification/session.baseline.swift": {
+      "bytes": 16887,
+      "sha256": "b419a2741e8a05dc4acbe6d3f614e9d7395ef48e6e3f42f6c31fcd7b02670f5b"
+    },
+    "source/HanlinScriptWidgetExactStorageTests.swift": {
+      "bytes": 7506,
+      "sha256": "2f7a74f152821dbbe1334fa2274ee5d5e95fde1e5af8954e47661f5736278f50"
+    },
+    "source/session.candidate.swift": {
+      "bytes": 16998,
+      "sha256": "6369224e16ec4de0dd5cc9a891c0241136375db0a86da8466c7a4dec867cb520"
+    },
+    "toolchain.json": {
+      "bytes": 394,
+      "sha256": "210cc5c77e3311a1365946dad5e23666a571b52ad58974d70a417a85da709aa6"
+    },
+    "verification-driver.swift": {
+      "bytes": 1310,
+      "sha256": "485068a78fd04a29c4a2978691cae24db8e9253f069e046f8230cad9827320a2"
+    }
+  },
+  "readback": "ALL_MEMBERS_MATCH"
+}
