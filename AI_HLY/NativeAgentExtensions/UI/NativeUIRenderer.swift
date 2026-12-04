@@ -412,8 +412,7 @@ struct NativeUIEmbeddedImage: View {
     @State private var legacyGeneration = UUID()
 
     private var legacyRequest: LegacyRequest? {
-        guard block.imageAnalysis == nil, block.embeddedImageBase64 == nil,
-              let value = block.imageURL, value.hasPrefix("data:image/") else { return nil }
+        guard let value = block.legacyInlineImageDataURI else { return nil }
         return LegacyRequest(blockID: block.id, dataURI: value)
     }
 
@@ -790,6 +789,14 @@ private extension View {
 }
 
 extension NativeUIBlock {
+    // Route eligibility only. The original decoder still validates the bounded
+    // envelope and raster payload when this shared image surface is mounted.
+    fileprivate var legacyInlineImageDataURI: String? {
+        guard imageAnalysis == nil, embeddedImageBase64 == nil,
+              let value = imageURL, value.hasPrefix("data:image/") else { return nil }
+        return value
+    }
+
     fileprivate var recursiveItemCount: Int {
         items.count + children.reduce(0) { $0 + $1.recursiveItemCount }
     }
@@ -805,5 +812,6 @@ extension NativeUIBlock {
             || file != nil
             || imageAnalysis != nil
             || mapPresentation != nil
+            || legacyInlineImageDataURI != nil
     }
 }

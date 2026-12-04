@@ -279,6 +279,106 @@ struct HanlinVisionPresentationTests {
             }
         }
 
+        @Test func legacyImageExpansionKeepsCanonicalSourcePriorityAndLazyValidation() throws {
+            let bytes = try inlinePNG(.red)
+            let block = try inlineMCPBlock(bytes, mime: "image/png")
+            try #require(block.allowsExpansion == nil && block.hasExpandableContent)
+            try #require(block.items.isEmpty && block.keyValues.isEmpty && block.children.isEmpty
+                && block.body == nil && block.file == nil && block.mapPresentation == nil)
+
+            for canonical in ["", "not-base64", bytes.base64EncodedString()] {
+                var explicit = block
+                explicit.embeddedImageBase64 = canonical
+                // Canonical image expansion was not introduced by this legacy fix.
+                // Even invalid explicit bytes must not borrow the legacy route.
+                #expect(!explicit.hasExpandableContent)
+            }
+            for address in ["https://example.com/image.png", "data:text/plain;base64,cmVk"] {
+                var unrelated = block
+                unrelated.imageURL = address
+                #expect(!unrelated.hasExpandableContent)
+            }
+            var malformed = block
+            malformed.imageURL = "data:image/png;base64,%"
+            // This is a lazy route predicate, not a second envelope/raster decoder.
+            #expect(malformed.hasExpandableContent)
+            var disabled = block
+            disabled.allowsExpansion = false
+            #expect(disabled.hasExpandableContent)
+            // The real consumer gates for this flag are exercised below.
+        }
+
+        @Test(arguments: [false, true])
+        func nativeMCPImageExpansionUsesOriginalConsumerAndHonorsDisabledPolicy(modern: Bool) async throws {
+            let block = try inlineMCPBlock(inlinePNG(.red), mime: "image/png")
+            let title = try #require(block.title)
+            try #require(block.allowsExpansion == nil && block.actions.isEmpty && block.url == nil)
+            try #require(block.items.isEmpty && block.keyValues.isEmpty && block.children.isEmpty
+                && block.body == nil && block.file == nil && block.mapPresentation == nil)
+            let control = InlineExpansionControl(block: block, modern: modern)
+            try await withInlineExpansionHost(control) { host in
+                try await host.waitUntil { host.recorder.marker?.window === host.window }
+                let marker = try #require(host.recorder.marker)
+                try #require(host.window.bounds.width >= 332 && host.window.bounds.height >= 400)
+                try await host.waitUntil {
+                    try host.imageMatches(.red, label: title, in: host.controller.view)
+                }
+                try #require(host.presentation == nil, "The original result must remain compact until its real button is activated")
+                try #require(host.buttons(in: host.controller.view).count == 1,
+                    "The image-only original consumer must expose its real expansion button by default")
+
+                var disabled = block
+                let disabledTitle = "Original MCP image: expansion disabled"
+                disabled.title = disabledTitle
+                disabled.allowsExpansion = false
+                control.block = disabled
+                try await host.waitUntil {
+                    try host.imageMatches(.red, label: disabledTitle, in: host.controller.view)
+                }
+                try #require(host.buttons(in: host.controller.view).isEmpty,
+                    "The actual current consumer must honor allowsExpansion=false")
+                #expect(host.presentation == nil && host.recorder.marker === marker && marker.window === host.window)
+                #expect(host.recorder.appearances == 1 && host.recorder.disappearances == 0)
+
+                var allowed = block
+                let allowedTitle = "Original MCP image: expansion allowed"
+                allowed.title = allowedTitle
+                control.block = allowed
+                try await host.waitUntil {
+                    try host.imageMatches(.red, label: allowedTitle, in: host.controller.view)
+                        && host.buttons(in: host.controller.view).count == 1
+                }
+                let buttons = host.buttons(in: host.controller.view)
+                let button = try #require(buttons.first)
+                try #require(buttons.count == 1 && !button.accessibilityTraits.contains(.notEnabled))
+                let screen = try #require(host.window.windowScene?.screen)
+                let buttonRect = host.window.convert(button.accessibilityFrame, from: screen.coordinateSpace)
+                try #require([buttonRect.minX, buttonRect.minY, buttonRect.width, buttonRect.height].allSatisfy { $0.isFinite }
+                    && buttonRect.width > 0 && buttonRect.height > 0 && host.window.bounds.contains(buttonRect)
+                    && host.controller.view.convert(host.controller.view.bounds, to: host.window).contains(buttonRect))
+                try #require(button.accessibilityActivate(), "Activate the original consumer button, not an injected expansion callback")
+                try await host.waitUntil {
+                    guard let presented = host.presentation else { return false }
+                    return presented.view.window === host.window && !presented.isBeingPresented
+                        && !presented.isBeingDismissed && presented.transitionCoordinator == nil
+                }
+                let presented = try #require(host.presentation)
+                if modern {
+                    try await host.waitUntil {
+                        host.accessibilityObjects(in: presented.view).contains {
+                            ($0 as? any UIAccessibilityIdentification)?.accessibilityIdentifier
+                                == "hanlin-native-expanded-result-" + allowed.id
+                        }
+                    }
+                }
+                try await host.waitUntil {
+                    try host.imageMatches(.red, label: allowedTitle, in: presented.view)
+                }
+                #expect(presented.presentingViewController != nil && host.controller.parent === host.container)
+                withExtendedLifetime(marker) {}
+            }
+        }
+
         enum InlinePixelBoundary: CaseIterable {
             case dimensionLimit, dimensionOverflow, areaLimit, areaOverflow
             var dimensions: (Int, Int, Bool) {
@@ -365,6 +465,36 @@ struct HanlinVisionPresentationTests {
             }
         }
 
+        @MainActor @Observable
+        fileprivate final class InlineExpansionControl {
+            var block: NativeUIBlock
+            let modern: Bool
+            init(block: NativeUIBlock, modern: Bool) { self.block = block; self.modern = modern }
+        }
+
+        private struct InlineExpansionFixture: View {
+            let control: InlineExpansionControl
+            let recorder: InlineRecorder
+            var body: some View {
+                Group {
+                    if control.modern {
+                        ModernNativeToolResultRenderer(blocks: [control.block], onLaunchRequest: nil)
+                    } else {
+                        NativeUIToolResultContainer(blocks: [control.block], temporaryRecord: false,
+                            containerWidth: 300, onLaunchRequest: nil)
+                    }
+                }
+                .frame(width: 300)
+                .background(InlineMarker(recorder: recorder))
+                .onAppear { recorder.appearances += 1 }
+                .onDisappear { recorder.disappearances += 1 }
+                .padding(16)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .preferredColorScheme(.light)
+                .environment(\.dynamicTypeSize, .large)
+            }
+        }
+
         private struct InlineMarker: UIViewRepresentable {
             let recorder: InlineRecorder
             func makeUIView(context: Context) -> UIView {
@@ -376,25 +506,43 @@ struct HanlinVisionPresentationTests {
         }
 
         private func withInlineHost(_ control: InlineControl,
-            operation: @MainActor (InlineHost) async throws -> Void) async throws {
+            operation: @MainActor (InlineHost<InlineFixture>) async throws -> Void) async throws {
             let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
                 .first { $0.activationState == .foregroundActive }, "The original App test host needs a foreground scene")
-            let host = InlineHost(control: control, scene: scene)
+            let recorder = InlineRecorder()
+            let host = InlineHost(rootView: InlineFixture(control: control, recorder: recorder), recorder: recorder, scene: scene)
             defer { host.close() }
             try await operation(host)
         }
 
-        @MainActor private final class InlineHost {
+        private func withInlineExpansionHost(_ control: InlineExpansionControl,
+            operation: @MainActor (InlineHost<InlineExpansionFixture>) async throws -> Void) async throws {
+            let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+                .first { $0.activationState == .foregroundActive }, "The original App test host needs a foreground scene")
             let recorder = InlineRecorder()
+            let host = InlineHost(rootView: InlineExpansionFixture(control: control, recorder: recorder), recorder: recorder, scene: scene)
+            defer { host.close() }
+            do {
+                try await operation(host)
+                try await host.dismissPresentationForCleanup()
+            } catch {
+                try? await host.dismissPresentationForCleanup()
+                throw error
+            }
+        }
+
+        @MainActor private final class InlineHost<Content: View> {
+            let recorder: InlineRecorder
             let window: UIWindow
             let container = UIViewController()
-            let controller: UIHostingController<InlineFixture>
+            let controller: UIHostingController<Content>
             let previousKeyWindow: UIWindow?
 
-            init(control: InlineControl, scene: UIWindowScene) {
+            init(rootView: Content, recorder: InlineRecorder, scene: UIWindowScene) {
+                self.recorder = recorder
                 previousKeyWindow = scene.windows.first { $0.isKeyWindow }
                 window = UIWindow(windowScene: scene); window.frame = scene.coordinateSpace.bounds
-                controller = UIHostingController(rootView: InlineFixture(control: control, recorder: recorder))
+                controller = UIHostingController(rootView: rootView)
                 window.backgroundColor = .white; container.view.backgroundColor = .white
                 controller.view.backgroundColor = .white
                 window.rootViewController = container; window.makeKeyAndVisible(); attach()
@@ -455,6 +603,59 @@ struct HanlinVisionPresentationTests {
                 return contains(controller.view)
             }
 
+            var presentation: UIViewController? {
+                container.presentedViewController ?? controller.presentedViewController
+            }
+
+            func dismissPresentationForCleanup() async throws {
+                guard let presented = presentation else { return }
+                presented.dismiss(animated: false)
+                try await waitUntil { presented.presentingViewController == nil && presentation == nil }
+            }
+
+            func accessibilityObjects(in root: UIView) -> [NSObject] {
+                var visited = Set<ObjectIdentifier>()
+                var result: [NSObject] = []
+                func visit(_ object: NSObject) {
+                    guard visited.insert(ObjectIdentifier(object)).inserted else { return }
+                    result.append(object)
+                    if let view = object as? UIView { view.subviews.forEach { visit($0) } }
+                    for value in object.accessibilityElements ?? [] {
+                        if let child = value as? NSObject { visit(child) }
+                    }
+                    for value in object.automationElements ?? [] {
+                        if let child = value as? NSObject { visit(child) }
+                    }
+                    let count = object.accessibilityElementCount()
+                    if count > 0 && count < 10_000 {
+                        for index in 0..<count {
+                            if let child = object.accessibilityElement(at: index) as? NSObject { visit(child) }
+                        }
+                    }
+                }
+                window.layoutIfNeeded(); root.layoutIfNeeded(); visit(root)
+                return result
+            }
+
+            func buttons(in root: UIView) -> [NSObject] {
+                accessibilityObjects(in: root).filter {
+                    $0.isAccessibilityElement && $0.accessibilityTraits.contains(.button)
+                }
+            }
+
+            func imageMatches(_ color: InlineColor, label: String, in root: UIView) throws -> Bool {
+                let screen = try #require(window.windowScene?.screen)
+                let candidates = accessibilityObjects(in: root).filter {
+                    $0.accessibilityTraits.contains(.image) && $0.accessibilityLabel == label
+                        && $0.accessibilityFrame.width >= 96 && $0.accessibilityFrame.height >= 72
+                }
+                guard candidates.count == 1, let image = candidates.first else { return false }
+                let rect = window.convert(image.accessibilityFrame, from: screen.coordinateSpace)
+                try #require(root.window === window && [rect.minX, rect.minY, rect.width, rect.height].allSatisfy { $0.isFinite }
+                    && rect.width >= 96 && rect.height >= 72 && window.bounds.contains(rect))
+                return try sampleMatches(color, in: rect)
+            }
+
             func sampleMatches(_ color: InlineColor) throws -> Bool {
                 try #require(!window.isHidden && window.isKeyWindow && window.alpha > 0
                     && window.windowScene?.activationState == .foregroundActive && controller.view.window === window)
@@ -463,6 +664,13 @@ struct HanlinVisionPresentationTests {
                 let rect = marker.convert(marker.bounds, to: window)
                 try #require(marker.window === window && [rect.minX, rect.minY, rect.width, rect.height].allSatisfy { $0.isFinite }
                     && rect.width >= 160 && rect.height >= 120 && window.bounds.contains(rect))
+                return try sampleMatches(color, in: rect)
+            }
+
+            private func sampleMatches(_ color: InlineColor, in rect: CGRect) throws -> Bool {
+                try #require(!window.isHidden && window.isKeyWindow && window.alpha > 0
+                    && window.windowScene?.activationState == .foregroundActive && controller.view.window === window)
+                window.layoutIfNeeded(); controller.view.layoutIfNeeded()
                 let format = UIGraphicsImageRendererFormat(); format.scale = 1
                 format.opaque = true; format.preferredRange = .standard
                 var complete = false
