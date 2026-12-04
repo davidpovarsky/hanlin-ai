@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T03:47:43Z",
+  "generated_at": "2026-12-04T05:21:47.205689+00:00",
   "project": "Hanlin AI",
   "project_id": "ab08f0b45c8143ea95e4494f746bcbcf",
   "conversation_id": "conv-f5da815c6b6640caba308ea76c3d4cfa",
   "agent_id": "agent-1c5ba279574c4be1a51f23b600bd450e",
   "scope": "FINAL05 Bridge, INT, WidgetKit/Scriptable parity: 44 Asana records",
   "source_baseline": "0da39210a607792feb67ebfd3a25da7a1ec0c548",
-  "current_integration_reference": "9330ae6385f1c440bd165995cc0c26e3d476426b",
-  "current_integration_reported_by": "FINAL05 root; independent Git source hash qualification is recorded below",
+  "current_integration_reference": "c7b50ccf8afe0a98176714ff4a72daf55076961d",
+  "current_integration_reported_by": "Root original PR38 publication story1221156164322348 at2026-12-04T05:00:30Z; exact tree2994ce765c910a844cc78f170515b57328fb6426 equals local127449409ec1a2c9c7413653a5fe44f0c2381222. c3eb/e316 await separate intake.",
   "local_source_changes": [
     "2faee8d8c05df4de59a69c225719bcb555549311",
     "1747dee85fa171d197ead11639d8f5c0466b7da4"
@@ -21,16 +21,21 @@
   "published_before_notification": "db14c1fb0fca8c3a5578c9151df05e43ef070236",
   "draft_pr": "https://github.com/davidpovarsky/hanlin-ai/pull/38",
   "asana_snapshot": {
-    "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/bridge/asana-refresh-20261204",
-    "manifest_sha256": "384cd71f78ca9ee0b9e133b984faa0719d9e7bc60d1881c0b754810f5b7a7d8a",
+    "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/bridge/asana-refresh-r4-20261204",
     "records": 44,
-    "latest_milestone_refresh": "2026-12-04T02:07:00Z",
-    "milestone_comment_ids": [
-      "1221153460648376",
-      "1221153820741149",
-      "1221154189307308"
+    "captured_at": null,
+    "manifest": "MANIFEST.json",
+    "comments_saturated": [
+      "1220828323110690",
+      "1220828323139535"
     ],
-    "note": "All44 tasks and current notes/comments were read. Raw snapshot precedes supplemental INT05 compile comment and three milestone task refreshes; source facts and newer supplemental comments are identified separately."
+    "limitation": "Connector returns at most50 comments without pagination. All returned current notes/comments/subtasks refreshed; no claim about unseen later stories. Current appended task notes read independently.",
+    "manifest_sha256": "5ba3aea5643bec6f4e39593637cc807390fda180c0200929a38878412ad81764",
+    "fetchTimestamp": "Per-fetch UTC not recorded; snapshot fetched during active turn before the persisted interval below.",
+    "persistedIntervalUTC": [
+      "2026-12-04T05:17:09.102041+00:00",
+      "2026-12-04T05:17:30.248130+00:00"
+    ]
   },
   "evidence_boundaries": [
     "Asana open status is not proof that source remains unimplemented. Three mapping tasks are completed;41 other open records are not automatically41 missing implementations.",
@@ -40,7 +45,11 @@
     "Notification component5 uses original helper/tests and real UserNotifications with no stubs. Full service/target compile uses two original production files, original Platform graph and six exact pins through a minimal target-selection manifest. It is macOS arm64, not iOS appex/APNs.",
     "Attachment IDs are trusted shared AppGroup capabilities. The current transport does not establish per-invocation attachment authorization.",
     "NativeScript cooperating windows share one VM; module/resource/package-context tests do not establish arbitrary global/native singleton isolation.",
-    "Old Scripting-JSC/ScriptUI MiniApp engine stays frozen. Shared JSC/Node/TS/Python/Shell, active Expo/NativeScript and ScriptWidget are not frozen."
+    "Old Scripting-JSC/ScriptUI MiniApp engine stays frozen. Shared JSC/Node/TS/Python/Shell, active Expo/NativeScript and ScriptWidget are not frozen.",
+    "Exact Bridge c3eb uses original complete dependency-free package, original Package.swift and all15 pre-existing tests compiled but not re-executed. Four new cases: baseline3FAIL/1PASS to candidate4PASS on real Foundation/SwiftUI macOS27. App callbacks/engines/iOS execution are NOT_RUN.",
+    "Callback-capable App selector e316 changes one test call to original session.complete; whole original test file syntax PASS only. c3eb raw source and syntax receipts remain immutable historical bytes.",
+    "ScriptWidget caller cancellation3487 executes original store.withLock and real JSC with a bounded pending Promise and2-second original limits. It proves caller wait cancellation/cleanup/store reuse, not HTTP, infinite-JavaScript interruption, native action nonce acceptance or WidgetKit OS lifecycle.",
+    "W4 examples e380/11da and37d have11 and12 model cases respectively. First pair pre-run digest snapshot NOT_RECORDED; operator continuity/post-run Git join only. Second pair22 pre/post source digests match. No model count implies native UI/upstream SDK/host storage/five-family acceptance."
   ],
   "historical_bridge_reconciliation": [
     {
@@ -116,11 +125,11 @@
     {
       "commit": "c562bf756d37101b997cdabe7f6df8c5091c16a8",
       "ancestor_of_0da": false,
-      "result": "NONANCESTOR_SOURCE_DIFF_STILL_PRESENT_INTAKE_PENDING",
+      "result": "HISTORICAL_TEST_ONLY_PHASE_OBSERVATION_SCOPE_RECONCILED_CURRENT_NATIVE_OPEN",
       "files": [
         "AI_HLYTests/RuntimeAutonomyV3Tests.swift"
       ],
-      "action": "Runtime worker freshly confirmed c562 nonancestor of18a5069, exact RuntimeAutonomyV3Tests.swift diff13 added/178 removed. No intake or source-equivalence acceptance, no original108 current-native credit."
+      "action": "Runtime owner inspected actual c562:49 test-only phase-boundary observation lines. Broader13-added/178-removed comparison includes older TaskLocal/compiler phase-journal helpers absent current. Original cancellation worker-entry/stop/receipt/state assertions remain; no whole-file graft, no current original108 credit."
     },
     {
       "commit": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
@@ -137,29 +146,34 @@
   ],
   "confirmed_remaining_source_work": [
     {
-      "area": "Studio",
-      "owner": "miniapps_ux_studio",
-      "detail": "UX owns original export controller reuse and visual consumer. The existing HanlinDocumentExportController visibility-only claim is recorded on EXT-RUNTIME; no new picker/coordinator from Bridge."
-    },
-    {
-      "area": "Studio graphical authoring",
+      "area": "Studio advanced graphical authoring",
       "owner": "miniapps_ux_studio + W1",
-      "detail": "Runtime17663 supplies original TypeScript AST/checker-based literal property inspection/proposal; source reviewed independently, missing-version guard correction owned by runtime. UX consumer integration/native interaction and actual admitted upstream SDK validation remain open."
+      "detail": "Creation936/transport18a, exportbbf, AST/checker literal producer176/f246 and consumer165/28a delivered. Component insertion/variants/state-event-theme adaptation and actual live AI/native Studio acceptance remain open."
     },
     {
-      "area": "Studio AI creation",
-      "owner": "miniapps_ux_studio + W1/Host bridge",
-      "detail": "UX reports original creation936f903b plus transfer18a5069 ready and root review CLEAR. Real original-tool live-provider/UI selector added but NOT_RUN; no native/live acceptance inferred."
+      "area": "W4 original demos",
+      "owner": "runtime_sdk + UX",
+      "detail": "Four Expo families e380/11da+37d delivered with model proofs. Original image drawing extension through NS files broker underway. Actual five-family generated/native/consumer acceptance open."
     },
     {
-      "area": "Historical native harness intake",
-      "owner": "UX for UI; Bridge for widget observer; runtime for c562",
-      "detail": "Runtime worker freshly confirmed c562 nonancestor of18a5069, exact RuntimeAutonomyV3Tests.swift diff13 added/178 removed. No intake or source-equivalence acceptance, no original108 current-native credit. ed55 observer/UI applicable hunks are intaken."
+      "area": "Import ownership/lifetime",
+      "owner": "miniapps_ux_studio",
+      "detail": "Immutable1ac23 original Platform+UI ownership/cleanup source delivered and independently source-reviewed CLEAR; four App test functions/five cases NOT_RUN. Delivery separately runtime-reviewed."
     },
     {
-      "area": "Original SDK/guide/artifact applicability",
-      "owner": "Original PRO03/release11301",
-      "detail": "Generator correction and locked-input workflow delivered. Full shipping-archive check, current generated provenance/Node Host preparation, artifact source admission and original producer/system acceptance remain original-owner work."
+      "area": "NativeScript original files broker facade",
+      "owner": "runtime_sdk",
+      "detail": "Confirmed missing original facade. Source8b67 + generated0bf4 delivered for review; real bound broker/session/storage tests separately authored. Preserve owner ordinary all-capabilities policy, no extra grant."
+    },
+    {
+      "area": "Historical native harness",
+      "owner": "runtime_sdk / original QA",
+      "detail": "Actual c562 test-only observations reconciled without blind whole-file replacement; current original108 native acceptance open. Applicable ed55 observer/UI hunks already intaken."
+    },
+    {
+      "area": "Original SDK/artifact and native admission",
+      "owner": "Original PRO03 / release11301 + FINAL04",
+      "detail": "Original frozen producer unchanged. FINAL04 latest AppBFT stopped before tests at Hermes sealed-resource archive omission. Exact original resource recovery and shared ABI/Node/archive admission remain owner work, no duplicate producer/resigning/signature stripping."
     }
   ],
   "tasks": [
@@ -169,18 +183,18 @@
       "name": "[P0][MINIAPP-EXT-RUNTIME-E2E] חיבור כלל הרחבות iOS ל-NativeScript/Expo ול-Node/TS/Python/JSC/Shell — אינטגרציה מלאה",
       "group": "parents",
       "asana_completed": false,
-      "asana_modified_at": "2026-12-04T03:36:59.384Z",
+      "asana_modified_at": "2026-12-04T04:53:22.929Z",
       "latest_comment_ids": [
-        "1220508342178504",
-        "1220512393871926",
-        "1220823319425489",
         "1220832306945210",
-        "1221155239910822"
+        "1221155239910822",
+        "1221155284978029",
+        "1221155558119011",
+        "1221156050154927"
       ],
       "assessment": "SOURCE_RECONCILED_ACCEPTANCE_OPEN",
       "existing_source": "Original invocation queue, extension ingress, five runtime routing and shared Host services exist; the legacy MiniApp Scripting-JSC/ScriptUI freeze does not freeze shared JSC or ScriptWidget.",
       "verified_evidence": "Current original source reviewed at0da; INT01 is an accepted audit only. Our notification change1747 has5 actual UserNotifications component passes plus full macOS target compile with the current ShareStore join.",
-      "remaining": "Current-source two-engine system ingress/runtime matrix, iOS extension delivery, callbacks and signed/device gates are not all accepted. Apple service additions remain FINAL03-owned; Share and current Host integration remain parent/runtime-owned.",
+      "remaining": "Current-source full two-engine system/runtime matrix and actual iOS callbacks/signing/device open. Original AppBFT failed before tests on Hermes sealed-resource omission, original owner handling. Components do not close whole domain.",
       "owner": "FINAL05 with FINAL03 Apple and original PRO03 release",
       "source_paths": [
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
@@ -189,7 +203,9 @@
         "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
         "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationService.swift"
       ],
-      "new_delta": "1747 notification delivery ownership;4b replacement-envelope admission;4aa original Expo presentation Toggle call sites. Runtime routing and Share remain original owners' work."
+      "new_delta": "1747 notification delivery,4b response envelope,4aa ExpoToggle,3487 ScriptWidget cancellation,c3eb exactBridge; UX1ac23 import source-reviewed; NSfiles8b67/0bf4 runtime-owned.",
+      "comments_returned": 9,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220823275216739",
@@ -205,7 +221,7 @@
         "1220972036787720",
         "1221126875902494"
       ],
-      "assessment": "SOURCE_RECONCILED_CROSS_APP_ACCEPTANCE_OPEN",
+      "assessment": "EXACT_PAYLOAD_SOURCE_FIXED_COMPONENT_PASS_CURRENT_NATIVE_OPEN",
       "existing_source": "Shared catalog/preferences/picker, AppGroup request/result storage, original session and actual window tests exist. No duplicate catalog or store is required.",
       "verified_evidence": "Historical23PASS/2FAIL and subsequent repair receipts are reconciled below; signed8401 proves eight-target distribution only. New exact completion-conflict red2/green2 evidence is method-only.",
       "remaining": "Current candidate app selectors, two actual host edit/save returns, reverse-order multi-package completion and durable pending restoration need source-qualified native/consumer acceptance. Attachment UUIDs are trusted AppGroup capabilities, not per-invocation authorization.",
@@ -216,7 +232,9 @@
         "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/MiniAppPicker.swift",
         "HanlinMiniAppsTests/CrossAppInvocationTests.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "c3eb sorted-JSON byte admission rejects canonical-equal different request/result bytes; UTF16 selection compares exactUTF8; original session delegates to same store. Four original package cases3FAIL/1PASS→4PASS including dictionary/date/type/cold-reopen controls. e316 callback-capable App selector syntax PASS, execution NOT_RUN.",
+      "comments_returned": 40,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220917834401761",
@@ -229,7 +247,7 @@
       "assessment": "PARTIAL_IMPLEMENTATION_AND_ACCEPTANCE_OPEN",
       "existing_source": "Active Expo/NativeScript/ScriptWidget system feature implementations are present; original mappings distinguish implemented APIs, compositions and unavailable OS capabilities.",
       "verified_evidence": "The completed feature inventory is an audit baseline, not28 accepted runtime features. Current source lineage checked; historical receipts are not relabeled as current native passes.",
-      "remaining": "Visual source/property editing and original export are actively being implemented by UX. Dedicated creation source936/18a delivered; real live/Studio acceptance open. Runtime/system/widget/Shortcuts and coherent SDK source admission remain open.",
+      "remaining": "Advanced component insertion/state-event-theme authoring and real five-family demos open. Creation/export/literal editor source delivered. Coherent SDK, live Studio, system/widget/background and consumer-native acceptance open.",
       "owner": "FINAL05; UX/Studio worker; original PRO03; FINAL03 Apple",
       "source_paths": [
         "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
@@ -238,7 +256,9 @@
         "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
         "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220374076374967",
@@ -259,7 +279,9 @@
         "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift",
         "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220374076374903",
@@ -286,7 +308,9 @@
         "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
         "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 17,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220374212455030",
@@ -301,7 +325,7 @@
       "assessment": "SOURCE_IMPLEMENTED_APPLE_PARITY_OPEN",
       "existing_source": "Expo rejects invalid runtime kinds before engine execution and preserves explicit aliases. NativeScript and Expo bind original common services; canPresentUI restrictions are separate from real missing-provider errors.",
       "verified_evidence": "Exact current adapters reconciled by runtime worker; historical SDK19 native evidence is qualified to its original inputs.",
-      "remaining": "All originally requested Apple families and real permission/foreground/background system acceptance remain coordinated with FINAL03. Do not infer all Apple APIs from generic broker entrypoints.",
+      "remaining": "Current real bound Host files and requested Apple families/permissions/foreground-background acceptance. Preserve original ordinary all-capabilities/no-extra-approval policy.",
       "owner": "FINAL03 Apple services + FINAL05 adapters",
       "source_paths": [
         "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
@@ -309,7 +333,9 @@
         "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
         "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "Runtime8b67/0bf4 closes missing NSfiles facade/wire via canonicalbroker; independent review pending. Native I/O/session tests separate; Apple families FINAL03-owned.",
+      "comments_returned": 1,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220374076032268",
@@ -333,7 +359,9 @@
         "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
         "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 2,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220374076182161",
@@ -361,7 +389,9 @@
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
         "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 14,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220373923201005",
@@ -387,7 +417,9 @@
         "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 6,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220374216588741",
@@ -415,7 +447,9 @@
         "HanlinMiniAppsExtensions/Notification/NotificationService.swift",
         "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationContentUI/HanlinNotificationContentViewController.swift"
       ],
-      "new_delta": "1747 per-delivery ownership/cancellation;4b actual response envelope re-admission after same notification identifier replacement."
+      "new_delta": "1747 per-delivery ownership/cancellation;4b actual response envelope re-admission after same notification identifier replacement.",
+      "comments_returned": 5,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220820444062560",
@@ -423,16 +457,17 @@
       "name": "[MINIAPPS-BRIDGE-02] SDK קל: קטלוג, App Group, callbacks ובורר מועדפים",
       "group": "bridge",
       "asana_completed": false,
-      "asana_modified_at": "2026-12-01T12:32:15.873Z",
+      "asana_modified_at": "2026-12-04T05:06:41.825Z",
       "latest_comment_ids": [
-        "1220828328653279",
         "1220851624354854",
         "1221053308652836",
-        "1221053505152881"
+        "1221053505152881",
+        "1221155880634398",
+        "1221156165490388"
       ],
-      "assessment": "SOURCE_IMPLEMENTED_CURRENT_CONSUMER_GATE_OPEN",
+      "assessment": "EXACT_PAYLOAD_SOURCE_FIXED_COMPONENT_PASS_CURRENT_NATIVE_OPEN",
       "existing_source": "Original minimal Bridge SDK provides catalog, shared preferences, selection and callbacks. Concurrent favorite reorder/deletion repair is already present.",
-      "verified_evidence": "c5db07b2 is not an ancestor, but its three affected files (MiniAppPreferences, MiniAppPicker, MiniAppBridgeTests) are byte-identical to0da. Historical15/15 and simulator compile remain old-input evidence.",
+      "verified_evidence": "c5db07b2 is not an ancestor, but its three affected files (MiniAppPreferences, MiniAppPicker, MiniAppBridgeTests) are byte-identical to0da. Historical15/15 and simulator compile remain old-input evidence. New c3eb exact-byte repair verified by actual original package4cases; original15 preserved/compiled, not rerun.",
       "remaining": "Exact original published SDK installation/source admission at hosts; current consumer picker/favorites accessibility and callback acceptance. Do not rerun the successful73ff producer.",
       "owner": "Original PRO03 SDK + FINAL05/consumer owners",
       "source_paths": [
@@ -441,7 +476,9 @@
         "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeTests.swift",
         "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "c3eb sorted-JSON byte admission rejects canonical-equal different request/result bytes; UTF16 selection compares exactUTF8; original session delegates to same store. Four original package cases3FAIL/1PASS→4PASS including dictionary/date/type/cold-reopen controls. e316 callback-capable App selector syntax PASS, execution NOT_RUN.",
+      "comments_returned": 6,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220823277507811",
@@ -457,17 +494,19 @@
         "1221155031039812",
         "1221155254848945"
       ],
-      "assessment": "NEW_SOURCE_FIX_NATIVE_GATE_OPEN",
+      "assessment": "EXACT_PAYLOAD_SOURCE_FIXED_COMPONENT_PASS_CURRENT_NATIVE_OPEN",
       "existing_source": "Original input/result/window producer and cold restore paths exist. A stored result now acknowledges only an identical completion, rejecting conflicting or stale-session outcomes.",
       "verified_evidence": "2faee8d8+4c1349a: exact original method-body component baseline2FAIL to candidate2PASS. Original app test bodies were added; they remain NOT_RUN in full app. Source published by parent inPR38/db14. Historical23/2 repairs are separately qualified.",
-      "remaining": "Single original coherent source/native producer admission and current app selectors remain open. Generator fix and locked-input workflow delivered, no new producer run. Node Host must include both Widget leaves. Root owns current integration/publication.",
+      "remaining": "Root intake of c3eb/e316, current App callback conflict selectors, actual two-engine reverse-order modules/resources/windows and pending restoration need coordinated native acceptance. Historical native25 remains separate.",
       "owner": "FINAL05 producer + UX native candidate; original PRO03/release11301",
       "source_paths": [
         "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
         "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
         "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift"
       ],
-      "new_delta": "2faee8d8c05df4de59a69c225719bcb555549311 rejects conflicting completion without overwriting the original durable result; identical retry stays idempotent. New4b/4aa source leaves handed to original producer; canonical collector proves Node receipt membership. No new native25 or SDK producer run."
+      "new_delta": "c3eb sorted-JSON byte admission rejects canonical-equal different request/result bytes; UTF16 selection compares exactUTF8; original session delegates to same store. Four original package cases3FAIL/1PASS→4PASS including dictionary/date/type/cold-reopen controls. e316 callback-capable App selector syntax PASS, execution NOT_RUN.",
+      "comments_returned": 32,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220828323110690",
@@ -475,25 +514,27 @@
       "name": "[MINIAPPS-BRIDGE-04] אוצריא — בחירת טקסט ועורך הערות עם חזרה ושמירה",
       "group": "bridge",
       "asana_completed": false,
-      "asana_modified_at": "2026-12-04T03:32:21.362Z",
+      "asana_modified_at": "2026-12-04T04:44:17.403Z",
       "latest_comment_ids": [
-        "1220936182431935",
         "1220936597544651",
         "1221126875890820",
         "1221143208087883",
-        "1221155032236238"
+        "1221155032236238",
+        "1221155484240877"
       ],
       "assessment": "CONSUMER_IMPLEMENTATION_AND_ACCEPTANCE_OWNED_EXTERNALLY",
       "existing_source": "Original Hanlin Bridge contract supports real text selection, edited result and durable callback consumption; Otzaria consumer implementation belongs to its active owners.",
       "verified_evidence": "Task and nested cold-save handoffs reviewed; Hanlin source evidence does not prove Otzaria transaction save or consumer UI acceptance.",
-      "remaining": "Current original SDK source/ABI admission; two actual consumer returns, reverse-order callbacks and actual edit save after cold reopen. Coordinate exact remaining diffs with OTZ-FINAL04/05 rather than duplicate their source.",
+      "remaining": "Current original SDK/source/ABI, two returned actual edits, reverse-order callbacks and saved data after cold launch require original consumer native acceptance. c3eb shared guard does not replace consumer lifetime proof.",
       "owner": "OTZ-COMPLETION-PRO current consumer receipt/Persistence work, coordinated with OTZ-FINAL04/05",
       "source_paths": [
         "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
         "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
         "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/MiniAppPicker.swift"
       ],
-      "new_delta": "Parent reports story1221155032236238 allocating original SQLite receipt-ID comparison repair after prior owner stopped; consumer implementation is not duplicated here. Connector50-comment limit prevents claiming full latest story independently read."
+      "new_delta": "Current notes read: consumer Coordinator lifetime e16/15-caseRED→GREEN, PR56merge7a469661. Journal/Persistence8b845 proof remains external owner. No duplicate consumer edit/native acceptance.",
+      "comments_returned": 50,
+      "comments_feed_saturated": true
     },
     {
       "task_id": "1220828323142465",
@@ -515,7 +556,9 @@
         "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/MiniAppPicker.swift",
         "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 1,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220820444037166",
@@ -541,7 +584,9 @@
         "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/MiniAppPicker.swift",
         "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 25,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220828323139535",
@@ -567,7 +612,9 @@
         "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
         "HanlinMiniAppsTests/CrossAppInvocationTests.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 50,
+      "comments_feed_saturated": true
     },
     {
       "task_id": "1220933253710763",
@@ -587,7 +634,9 @@
         "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
         "HanlinMiniAppsTests/CrossAppInvocationTests.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "External Coordinator lifetime source reportedly merged PR56 with realSQLite component scope; actual UIKit/full return/save/reopen open.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220917834527539",
@@ -607,7 +656,9 @@
         "HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
         "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220918048749109",
@@ -628,7 +679,9 @@
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
         "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "3487 original store/JSC wait cancellation:1FAIL/1PASS→2PASS under original2second limit with pending Promise, prompt same-store lock release/uncancelled executor control. Not HTTP/OSbackground/infiniteJS/actionnonce acceptance.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220917858139477",
@@ -649,7 +702,9 @@
         "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
         "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220917858139608",
@@ -670,7 +725,9 @@
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift",
         "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinOriginalExpoWidget.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220917858139776",
@@ -698,7 +755,9 @@
         "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
         "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift"
       ],
-      "new_delta": "e2396/b69 actionParameters and e06 declared JSON storage retained.4aa supplies existing native toggleBuilder and desired Boolean to original Expo runtime; true→true→false, nonce replay, reopen and sibling-session isolation verified."
+      "new_delta": "e2396/b69 actionParameters and e06 declared JSON storage retained.4aa supplies existing native toggleBuilder and desired Boolean to original Expo runtime; true→true→false, nonce replay, reopen and sibling-session isolation verified.",
+      "comments_returned": 2,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220917858139353",
@@ -706,9 +765,11 @@
       "name": "[SCRIPTABLE-1.8-09][P1] אמינות WidgetKit, timelines, שמירת תוכן ורענון",
       "group": "scriptable",
       "asana_completed": false,
-      "asana_modified_at": "2026-12-04T02:21:13.615Z",
+      "asana_modified_at": "2026-12-04T04:28:02.836Z",
       "latest_comment_ids": [
-        "1221154427474329"
+        "1221154427474329",
+        "1221155519574404",
+        "1221155542820702"
       ],
       "assessment": "SOURCE_IMPLEMENTED_RECOVERY_GATE_OPEN",
       "existing_source": "Original atomic snapshots, last-known-good fallback, expiry/timeline, generation and state validation implementations exist.",
@@ -722,7 +783,9 @@
         "Scripts/ProductSplit/observe_widget_state.py",
         "Scripts/CI/Tests/test_widget_state_observer.py"
       ],
-      "new_delta": "2158217: exact original ed55 observer and regression controls intaken. Genuine integer wire fixture RED then GREEN; 22 observer and12 fixture controls passed, without native state-transition credit."
+      "new_delta": "2158217: exact original ed55 observer and regression controls intaken. Genuine integer wire fixture RED then GREEN; 22 observer and12 fixture controls passed, without native state-transition credit. 3487 original store/JSC wait cancellation:1FAIL/1PASS→2PASS under original2second limit with pending Promise, prompt same-store lock release/uncancelled executor control. Not HTTP/OSbackground/infiniteJS/actionnonce acceptance.",
+      "comments_returned": 3,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220917858139541",
@@ -743,7 +806,9 @@
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
         "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "3487 original store/JSC wait cancellation:1FAIL/1PASS→2PASS under original2second limit with pending Promise, prompt same-store lock release/uncancelled executor control. Not HTTP/OSbackground/infiniteJS/actionnonce acceptance.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220917894278244",
@@ -755,17 +820,19 @@
       "latest_comment_ids": [
         "1220933414787560"
       ],
-      "assessment": "CONFIRMED_IMPLEMENTATION_GAPS_ACTIVE_OWNER",
+      "assessment": "CREATION_EXPORT_LITERAL_EDITING_SOURCE_DELIVERED_ADVANCED_NATIVE_OPEN",
       "existing_source": "Original Studio has real source editor, project library, SDK examples, recovery, validate/build/preview/install/export. Original shared component gallery is HanlinComponentCatalogView.",
       "verified_evidence": "UX owner verified missing catalog exposure, example search/engine filtering, copy-error display, Hebrew labels and folder-cancel handling and is fixing those original paths. ComponentDefinition is immutable OpenUI/A2UI metadata, not a source generator.",
-      "remaining": "Graphical property/source editing is still being implemented through existing TypeScript LS; original export followup in progress. W4 five required demo categories remain unaccepted. Native Studio and live creation acceptance remain open.",
+      "remaining": "Component insertion/variants/state-event-theme beyond immutableOpenUI/literal editor absent. Image-drawing extension underway. All5categories require actual native/upstreamSDK/storage acceptance; live Studio save/build/import/export interactions remain NOT_RUN.",
       "owner": "FINAL05 miniapps_ux_studio with W1 Presentation/ComponentKit",
       "source_paths": [
         "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
         "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
         "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift"
       ],
-      "new_delta": "UX reports c91a5248 original Studio discoverability improvements plus creation936f903b/transport18a5069, parent source review CLEAR. Source-only; actual live-provider/UI selector remains NOT_RUN."
+      "new_delta": "Creation936/transport18a, exportbbf, property producer176/f246 +consumer165/28a delivered/source-reviewed. Four Expo families e380/11da+37d and reviews00de/7d4 delivered. Import1ac23 source-reviewed, tests NOT_RUN.",
+      "comments_returned": 1,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220917943178136",
@@ -790,7 +857,9 @@
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift"
       ],
-      "new_delta": "e2396a8/b69fc0d: original executor actionParameters fixed and verified by 2 real-JSC cases. e06c64e1: declared null/array storage fixed in existing adapter with 3 cases. Actual WidgetKit OS execution remains open."
+      "new_delta": "e2396a8/b69fc0d: original executor actionParameters fixed and verified by 2 real-JSC cases. e06c64e1: declared null/array storage fixed in existing adapter with 3 cases. Actual WidgetKit OS execution remains open.",
+      "comments_returned": 2,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220917858139672",
@@ -811,7 +880,9 @@
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift",
         "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220917943204408",
@@ -830,7 +901,7 @@
       "assessment": "DECLARED_STORAGE_CONTRACT_FIXED_CURRENT_SDK_ADMISSION_OPEN",
       "existing_source": "Original SDK73ff publish run47221435521/job144664540712 succeeded; source/catalog remain canonical. Runtime worker owns current compiler/validator residual fixes.",
       "verified_evidence": "Original release468455140 and catalogc43be9d4… are fixed inputs; do not rerun successful producer. Separate consumer archive missing sealed .artifact-manifest.json and current recipe applicability issues are documented.",
-      "remaining": "Original owner must prepare one coherent Node Host/generated provenance and qualify actual consumers/ABI/lockfiles, including five changed Widget/notification/native-presentation Swift leaves. Native16 unchanged only within each reviewed isolated leaf; not full candidate admission.",
+      "remaining": "Original owner coherent generated Node/Host/native inputs and consumer SDK source/ABI/locks. Frozen3aeb unchanged; whole current candidate cannot borrow isolatednative16 equivalence.",
       "owner": "Original PRO03/release11301 + FINAL05 runtime_sdk",
       "source_paths": [
         "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
@@ -840,7 +911,9 @@
         "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExactStorageTests.swift",
         "Scripts/MiniApps/stage-sdk.mjs"
       ],
-      "new_delta": "e06c64e1 implements declared ScriptWidgetJSON null/array storage through existing JSON Data, with baseline2FAIL/1PASS then candidate3PASS. Original collector proves Session and executor membership in SDK fingerprint; generated metadata unchanged."
+      "new_delta": "Original action/storage fixes retained;3487 Runtime is Node/declarationinput, root following-stage source-only generator82e5 updatedhash. c3eb Bridgeleaves outside native16/Node authoringroots, not candidate artifact admission.",
+      "comments_returned": 6,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220918048685221",
@@ -861,7 +934,9 @@
         "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
         "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinOriginalExpoWidget.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220917894260371",
@@ -877,7 +952,7 @@
       "assessment": "AGGREGATE_ACCEPTANCE_AND_SOURCE_INTAKE_OPEN",
       "existing_source": "Original active-engine feature surfaces and test suites exist; legacy-specific engine development remains frozen.",
       "verified_evidence": "No aggregate current-source pass established by map completion, historical receipts,8401 signing or new component tests. ed55/c562 source-intake gaps recorded distinctly.",
-      "remaining": "Consolidated native candidate, required simulator/device/system gates, consumers, visual/AI Studio remaining implementation and original producer source admission.",
+      "remaining": "Same-source native candidate, advanced Studio/demo implementation, actual simulator/device/system/live-provider/consumer gates and original artifact admission remain.",
       "owner": "FINAL05 parent and original release/QA owners",
       "source_paths": [
         "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
@@ -885,7 +960,9 @@
         "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
         "HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 2,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220033159994170",
@@ -908,7 +985,9 @@
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift"
       ],
-      "new_delta": "e2396a8/b69fc0d: original executor actionParameters fixed and verified by 2 real-JSC cases. e06c64e1: declared null/array storage fixed in existing adapter with 3 cases. Actual WidgetKit OS execution remains open."
+      "new_delta": "e2396a8/b69fc0d: original executor actionParameters fixed and verified by 2 real-JSC cases. e06c64e1: declared null/array storage fixed in existing adapter with 3 cases. Actual WidgetKit OS execution remains open.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220033290541206",
@@ -929,7 +1008,9 @@
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetElementView.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220032933138774",
@@ -951,7 +1032,9 @@
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift"
       ],
-      "new_delta": "e2396a8/b69fc0d: original executor actionParameters fixed and verified by 2 real-JSC cases. e06c64e1: declared null/array storage fixed in existing adapter with 3 cases. Actual WidgetKit OS execution remains open."
+      "new_delta": "e2396a8/b69fc0d: original executor actionParameters fixed and verified by 2 real-JSC cases. e06c64e1: declared null/array storage fixed in existing adapter with 3 cases. Actual WidgetKit OS execution remains open.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220033290521100",
@@ -972,7 +1055,9 @@
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
         "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptExtensionStoreTests.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220111258391695",
@@ -993,7 +1078,9 @@
         "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinExpoWidgetState.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220032933223273",
@@ -1014,7 +1101,9 @@
         "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
         "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptExtensionStoreTests.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220032933199092",
@@ -1035,7 +1124,9 @@
         "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
         "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinOriginalExpoWidget.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220033290249062",
@@ -1054,7 +1145,9 @@
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift",
         "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinOriginalExpoWidget.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1220032936442364",
@@ -1075,7 +1168,9 @@
         "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinOriginalExpoWidget.swift",
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinWidgetToggle.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1219603102281334",
@@ -1096,7 +1191,9 @@
         "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinExpoWidgetState.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1219602988864690",
@@ -1117,7 +1214,9 @@
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinWidgetToggle.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1219602988863631",
@@ -1138,7 +1237,9 @@
         "Packages/HanlinParityMiniApp/Tests/HanlinParityMiniAppTests/SwiftParityMiniAppTests.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "No new product change allocated by this row.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1219603102281591",
@@ -1160,7 +1261,9 @@
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinExpoWidgetState.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift"
       ],
-      "new_delta": "e2396a8/b69fc0d: original executor actionParameters fixed and verified by 2 real-JSC cases. e06c64e1: declared null/array storage fixed in existing adapter with 3 cases. Actual WidgetKit OS execution remains open."
+      "new_delta": "e2396a8/b69fc0d: original executor actionParameters fixed and verified by 2 real-JSC cases. e06c64e1: declared null/array storage fixed in existing adapter with 3 cases. Actual WidgetKit OS execution remains open. 3487 original store/JSC wait cancellation:1FAIL/1PASS→2PASS under original2second limit with pending Promise, prompt same-store lock release/uncancelled executor control. Not HTTP/OSbackground/infiniteJS/actionnonce acceptance.",
+      "comments_returned": 0,
+      "comments_feed_saturated": false
     },
     {
       "task_id": "1221152680456641",
@@ -1173,10 +1276,10 @@
         "1221153459924808",
         "1221153819335919"
       ],
-      "assessment": "ACTIVE_PARENT_IMPLEMENTATION_AND_ACCEPTANCE",
+      "assessment": "PARENT_SOURCE_DELIVERED_UI_SYSTEM_OPEN",
       "existing_source": "New owner Share UX requirement is tracked in original store/view paths; parent exclusively implements it.",
       "verified_evidence": "Parent added safe removal tombstones and serialized successor retry; UX worker handles clean presentation/metadata. Our dependency compilation includes exact currentShareStore only.",
-      "remaining": "Parent validation and new affected UI/system acceptance; preserve historical receipts, source files and attachments. No overlapping edits by this worker.",
+      "remaining": "Current parent integration and actual shared-inbox UI/signedextension/App acceptance; preserve historical attachments/receipts, no duplicate edits.",
       "owner": "FINAL05 root + miniapps_ux_studio",
       "source_paths": [
         "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
@@ -1184,10 +1287,12 @@
         "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
         "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "Parent original per-record tombstones/fresh-ID retry under per-batch lock delivered, preserving ownedfiles/oldreceipts; component proof belongs parent.",
+      "comments_returned": 2,
+      "comments_feed_saturated": false
     }
   ],
-  "revision": 3,
+  "revision": 4,
   "prior_ledger": {
     "commit": "9d2a1cea5014a949fa8ebfc4ef4a1f691bb8b0b3",
     "sha256": "09e175e024cd29d6ce7467aabf082b729efe249f8faa279591ee19700a07c56e",
@@ -1195,17 +1300,18 @@
     "note": "The original 48-file source inventory remains point-in-time evidence, not the entire latest candidate."
   },
   "latest_asana_refresh": {
-    "timestamp": "2026-12-04T03:44:30Z",
-    "tasks": 44,
-    "comment_limit": 50,
-    "source": "asana.get_task",
-    "saturated_comment_pages": [
-      "1220828323110690",
-      "1220828323139535"
-    ],
-    "comment_note": "Connector has no comment pagination. Both OTZ consumer and Apple integration now reach 50 returned comments. Complete current notes and separately identified parent owner messages supplement them; unseen comments are not claimed."
+    "at": null,
+    "records": 44,
+    "errors": 0,
+    "producer_task": "1221075810967698",
+    "producer_modified_at": "2026-12-04T05:06:23.451Z",
+    "producer_story": "1221156165462371",
+    "persistedIntervalUTC": [
+      "2026-12-04T05:17:09.102041+00:00",
+      "2026-12-04T05:17:30.248130+00:00"
+    ]
   },
-  "worker_current_source": "4aa21373941a563d07f582cad5e8e7040201a096",
+  "worker_current_source": "e31623ef5accc5de5deedbd0fc2fca5066c56575",
   "post_ledger_product_changes": [
     {
       "commit": "2158217fb9cd8d63a9b9be3367def6602a4edf1e",
@@ -1239,6 +1345,23 @@
       "area": "Expo Toggle native presentations",
       "status": "Two original call sites connect existing toggleBuilder and desired Boolean. Real original Expo bundle/JSC/store regression: 4 Toggle FAIL +4 Button PASS to 8/8 concrete cases PASS in2 parameterized tests. Same frozen source. Native view parse only; UI/system gates open. Handed parent for intake.",
       "evidence": "docs/product-split/evidence/final05-expo-presentation-toggle-20261204"
+    },
+    {
+      "commit": "3487f58c336f8c10d0a81d23d4450133ff6b3a56",
+      "area": "ScriptWidget caller cancellation",
+      "status": "Original Runtime wait recognizes Task.isCancelled and uses original cancel/drain/cleanup. Frozen original store/JSC baseline1FAIL/1PASS→2PASS; prompt lock release and same-store uncancelled control. Parent decoded41rawmembers and published in c7b."
+    },
+    {
+      "commit": "c3ebfdf93104e68ee905ab1af1594278a46ca093",
+      "area": "Exact durable Bridge payload and stale selection",
+      "status": "Original sorted encoded-byte comparison rejects different requests/results hidden by canonical String equality. UTF16 selection guard compares UTF8 bytes; original session delegates admission to store. Frozen original package3FAIL/1PASS→4PASS,37rawmembers independently decoded. App callbacks NOT_RUN. Delivered to root, not yet claimed integrated/published.",
+      "evidence": "docs/product-split/evidence/final05-bridge-exact-payload-20261204"
+    },
+    {
+      "commit": "e31623ef5accc5de5deedbd0fc2fca5066c56575",
+      "area": "Callback-capable App conflicting-result selector",
+      "status": "One call uses original session.complete instead of callback-suppressing perform. Whole source syntax PASS, App test NOT_RUN. No package rerun/raw rewrite.",
+      "evidence": "docs/product-split/evidence/final05-bridge-callback-selector-20261204"
     }
   ],
   "original_sdk_successor": {
@@ -1247,23 +1370,59 @@
     "generator_evidence": "a9f2b9cbc71b79515988440b55be43815f06be05",
     "locked_native_route": "25a06ae610c1f629192c76fca12a7ed309f0e749",
     "locked_route_evidence": "b48d086bc896c537ad7cc923abbb018318fe0203",
-    "status": "Source leaves delivered; original sole producer coordinates one coherent frozen successor. Widget executor/Session, notification content controller and both native presentation Swift files are confirmed Node SDK fingerprint inputs. None of these Swift leaves is native16; this isolated source fact does not admit the full candidate, historical archive or native25."
+    "status": "Source leaves delivered; original sole producer coordinates one coherent frozen successor. Widget executor/Session, notification content controller and both native presentation Swift files are confirmed Node SDK fingerprint inputs. None of these Swift leaves is native16; this isolated source fact does not admit the full candidate, historical archive or native25.",
+    "following_stage_source_hash": "Root original source/type generator82e5 updates cancellation Runtime declaration sourceHash; no producer/native/Host build from this worker.",
+    "frozen_original_producer": {
+      "source": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+      "run": "47264940363",
+      "owner": "Original release11301_seal / PRO03",
+      "scope": "Following-stage leaves cannot borrow frozen producer acceptance. Actual producer state remains original owner responsibility."
+    },
+    "bridge_leaf_input_membership": {
+      "commit": "c3ebfdf93104e68ee905ab1af1594278a46ca093",
+      "result": "All three changed leaves outside original Node authoring roots and native16 recipes; all16 digests equal73ff in isolated worker branch only.",
+      "limitation": "Shared Bridge/App source changes; no full root candidate, consumer or old binary admission."
+    }
   },
   "prior_revision": {
-    "commit": "71629ce28f8b56d77c0f11e6b2a67fefb828f618",
-    "sha256": "bbe8bb44f6f2eb894cc2c33a4fe4b8841ca855208c31d809429556a519e88ba1"
+    "commit": "00f9c1e52eedd0079ae018c464d6ef0e17fd33fa",
+    "sha256": "35360f4ced7c1dac1269a5ce7720c1c635b79030cb0e64e7546e297aee89f612"
   },
   "parent_integration_update": {
-    "reported_prefix": "420128",
-    "published_prefix": "2eaa",
-    "source": "Parent message 2026-12-04 03:41 UTC",
-    "scope": "Parent independently reviewed/rehashed notification4b and integrated it. Expo4aa handed off, pending parent review. The original 48-file inventory remains pinned to 9330; not requalified as full current candidate."
+    "public_commit": "c7b50ccf8afe0a98176714ff4a72daf55076961d",
+    "tree": "2994ce765c910a844cc78f170515b57328fb6426",
+    "local_equivalent": "127449409ec1a2c9c7413653a5fe44f0c2381222",
+    "asana_story": "1221156164322348",
+    "status": "Root-reported exact Git readback publication; original PR38, not main/release/TestFlight."
   },
   "consumer_ownership_update": {
-    "task_id": "1220828323110690",
-    "comment_id": "1221155032236238",
-    "provenance": "Exact story identified by parent; connector response saturated before this story, so full story not independently retrieved here.",
-    "owner": "OTZ-COMPLETION-PRO, after original FINAL04 explicit stop per parent",
-    "scope": "OtzariaMiniAppsReceiptJournal/Persistence and original SQLite tests from e6d694a; investigating canonical-equal/byte-distinct annotation IDs under SQLite BINARY. No duplicate consumer changes by FINAL05 Bridge."
+    "task": "1220828323110690",
+    "notes_modified_at": "2026-12-04T04:44:17.403Z",
+    "receipt_journal_source": "8b8453dac97e72a3082c11ddc7a47e362e9b6f88",
+    "coordinator_source": "e16e579256a7d5c94bb6e19bbf54848762020a9a",
+    "merge": "7a4696618233eb064c47e33846c233a54be8f256",
+    "pr": "https://github.com/davidpovarsky/Maktabah/pull/56",
+    "status": "Owner-reported actual Coordinator15cases5PASS/10FAIL→15PASS on strictSwift/Linux+realSQLite with explicit UIKit/navigation/wholeStore boundaries. Current appended notes read, not independently rerun/accepted native. Journal/Persistence external owners.",
+    "ci": "Jules47268521409/job144825071589 failed setup; not review/nativePASS."
+  },
+  "prior_asana_snapshot": {
+    "path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/bridge/asana-refresh-20261204",
+    "manifest_sha256": "384cd71f78ca9ee0b9e133b984faa0719d9e7bc60d1881c0b754810f5b7a7d8a",
+    "records": 44,
+    "latest_milestone_refresh": "2026-12-04T02:07:00Z",
+    "milestone_comment_ids": [
+      "1221153460648376",
+      "1221153820741149",
+      "1221154189307308"
+    ],
+    "note": "All44 tasks and current notes/comments were read. Raw snapshot precedes supplemental INT05 compile comment and three milestone task refreshes; source facts and newer supplemental comments are identified separately."
+  },
+  "shared_native_blocker": {
+    "source_task": "1221075810967698",
+    "story": "1221156165462371",
+    "reported_at": "2026-12-04T05:06:23.451Z",
+    "owner": "Original FINAL04/PRO03",
+    "observed": "Original W1DebugBFT99158 exit65 at05:00:42;0tests. Existing Hermes ZIP omits .artifact-manifest.json sealed in original CodeResources; exact original recovery ongoing.",
+    "limitation": "Owner-reported, no duplicate build/resigning/oldresource substitution/blockeremail by worker."
   }
 }

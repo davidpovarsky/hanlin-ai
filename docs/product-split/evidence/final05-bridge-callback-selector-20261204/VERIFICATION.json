@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "c3ebfdf93104e68ee905ab1af1594278a46ca093",
+  "reason": "Independent review found perform(miniapps.complete) passes returnsToSource=false. The conflicting test call now uses the original callback-capable complete(HanlinValue) route, preserving all rejection, immutable result bytes and XCTFail callback assertions.",
+  "beforeSHA256": "7d423aff64aeb16f32cf85155aacceb75e29bbc5edac9f1f12af552ffba841e5",
+  "afterSHA256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718",
+  "sourcePath": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+  "diff": "diff --git a/HanlinMiniAppsTests/CrossAppInvocationTests.swift b/HanlinMiniAppsTests/CrossAppInvocationTests.swift\nindex 444b2481766..4b44fc27cd8 100644\n--- a/HanlinMiniAppsTests/CrossAppInvocationTests.swift\n+++ b/HanlinMiniAppsTests/CrossAppInvocationTests.swift\n@@ -189,7 +189,7 @@ final class CrossAppInvocationTests: XCTestCase {\n         let repeated = try await session.perform(\"miniapps.complete\", payload: payload(first))\n         XCTAssertEqual(repeated, accepted)\n         do {\n-            _ = try await session.perform(\"miniapps.complete\", payload: payload(reordered))\n+            try await session.complete(.string(reordered))\n             XCTFail(\"Canonical String equality cannot acknowledge a byte-distinct durable result.\")\n         } catch let error as MiniAppBridgeError {\n             XCTAssertEqual(error, .conflictingResult)\n",
+  "syntax": {
+    "scope": "Whole original CrossAppInvocationTests Swift syntax only; no App typecheck or test execution",
+    "sourcePath": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+    "sourceSHA256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718",
+    "sourceBytes": 17662,
+    "command": [
+      "xcrun",
+      "swiftc",
+      "-frontend",
+      "-parse",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+      "-target",
+      "arm64-apple-ios27.0-simulator",
+      "/Users/m1/builds/hanlin-final05-bridge-20261204/bridge-exact-callback-source-20261204/source/HanlinMiniAppsTests/CrossAppInvocationTests.swift"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "startedAt": "2026-12-04T05:14:00.833294+00:00",
+    "finishedAt": "2026-12-04T05:14:00.905132+00:00",
+    "uid": 501,
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "postSHA256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718"
+  },
+  "unchangedEvidence": "c3ebfdf original 37-member RAW, four package cases and App parse remain historical; no package tests repeated. App execution remains NOT_RUN."
+}

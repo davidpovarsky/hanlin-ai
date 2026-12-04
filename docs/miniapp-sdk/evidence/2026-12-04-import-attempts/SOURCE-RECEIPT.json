@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1ac23da93a8989bdd580fc40d40d7d1830e97399",
+  "baseCommit": "243bc122220b6effa7c9d7cb138dc8e2381b3b9a",
+  "recordedAt": "2026-12-04T05:05:11.738791+00:00",
+  "sourceHashes": {
+    "AI_HLY/Downstream/ProductSplitIntegration/MiniAppAuthoringDelivery.swift": "861c7c06ae519ed1bc961410b89075d88750171e067484aca9b0383274d14bb1",
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51",
+    "AI_HLY/Downstream/ScriptingPlatform/MiniAppImportDiagnosticsView.swift": "c2bd26c928be0b7db199c7cc1a7d700479e4ce672ec33500b4295b7648a55744",
+    "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift": "8adb42c0f8b480dc38f454f637abcd698e8e673eb328d162413ae7ffb25d9896",
+    "AI_HLY/NativeAppPlatform/AppsHub/NativeAppsCatalogView.swift": "e8325e670e4cdf88344cb3b4924c943b1e458afbdc544c8b236990822f8e1f50",
+    "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7",
+    "HanlinMiniAppsApp/HanlinMiniAppsApp.swift": "47b1fbf72f15adc749110f86fc227cda6b6bdcba7912e5c0cf002d8b08b4ce8d",
+    "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift": "e16c2570ac4fb5cd1555e5c7b5f072d63ad7cbe48264f544d171e360f89dfde2"
+  },
+  "sourceDiffSHA256": "7cba86d7101e721200f51f70fe62ee5b3eddcb1ae317733b7cf8c98df75b3a4f",
+  "sourceChecks": {
+    "diffCheck": "PASS",
+    "originalTestPrefixBytes": 7519,
+    "originalTestCount": 9,
+    "originalTestPrefixSHA256": "72eba7d8c2b18150f7a06c1c76a70e66087e19d37725cb2db6e2764f5e6bb169",
+    "originalTestPrefixUnchanged": true
+  },
+  "newNativeTestFunctions": 4,
+  "newNativeTestCases": 5,
+  "nativeTests": "NOT_RUN",
+  "appleSyntax": "NOT_RUN",
+  "appCompilation": "NOT_RUN",
+  "nativeUI": "NOT_RUN",
+  "baselineNativeFailure": "NOT_RUN; source finding only",
+  "baseHashes": {
+    "AI_HLY/Downstream/ProductSplitIntegration/MiniAppAuthoringDelivery.swift": "28a5337120ec17ae62cbaff55bfb63cc71bb63157f158180552e9e99b7a9afa9",
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift": "95462e6af22b2745cc10e7b53ec09473708acfb7deef478d6169190e2cd18ee6",
+    "AI_HLY/Downstream/ScriptingPlatform/MiniAppImportDiagnosticsView.swift": "b6697d6f580ce11be5bd2556279a0fede45c6d5625eee6f6493259a67f8aba02",
+    "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift": "3318de71f54e2647d7edcfbfd5c500579ef89466cb7401e1225cf9fe2baedf16",
+    "AI_HLY/NativeAppPlatform/AppsHub/NativeAppsCatalogView.swift": "204f51f3508d42680fa2234245b06ef42438db6941f88ce237b0607fdccd3f80",
+    "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift": "6d71ccfbb6018696de27ccaf014162ee470f8148c5fd30733e5bf5d89e2763e9",
+    "HanlinMiniAppsApp/HanlinMiniAppsApp.swift": "4d34e6a1a7f50373ccfba3890c547d2df9ab66bb5172deb26afd3fdffa075585",
+    "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift": "25e326a2b5f6e63920ee7b321eff61a1c08ee8e4086e87ed19e62216a2e4d5ee"
+  }
+}

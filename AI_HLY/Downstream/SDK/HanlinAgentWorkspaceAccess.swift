@@ -184,6 +184,33 @@ public final class HanlinAgentWorkspaceAccess: Sendable {
         return await registerPublication(publication, path: path, fileName: fileName,
             mimeType: artifact.mimeType, context: context, dependencies: [artifact.versionReference])
     }
+
+    /// Restores retained bytes as a new version of the same artifact. Earlier versions
+    /// and tombstones are unchanged; bytes that have been removed cannot be restored.
+    /// A concurrent index change after publication preserves the actual file receipt.
+    public func restore(reference: String, expectedLatestVersion: UInt64,
+                        fileName: String) async throws -> HanlinAgentArtifactFileReceipt {
+        guard expectedLatestVersion > 0, !fileName.isEmpty, fileName != ".", fileName != "..",
+              !fileName.contains("/"), !fileName.contains("\\"), !fileName.contains("\0") else {
+            throw HanlinHostError.invalidArguments
+        }
+        guard let artifact = try artifact(reference: reference), artifact.removedAt == nil else {
+            throw HanlinHostError.invalidRecord
+        }
+        let latest = try artifacts(includeAllVersions: true, includeRemoved: true)
+            .filter { $0.id == artifact.id }.map(\.version).max()
+        guard latest == expectedLatestVersion else { throw HanlinHostError.storeConflict }
+        let chunks = try await stream(reference: reference)
+        let context = try requireContext()
+        let path = "AgentArtifacts/" + UUID().uuidString.lowercased() + "/" + fileName
+        let publication = try await HanlinFileService.writeStream(chunks, virtualPath: path,
+            area: .documents, context: context, expectedByteCount: artifact.byteCount,
+            expectedSHA256: artifact.sha256, validateAuthority: validateAuthority)
+        return await registerPublication(publication, path: path, fileName: fileName,
+            mimeType: artifact.mimeType, context: context, title: artifact.title,
+            artifactID: artifact.id, expectedLatestVersion: expectedLatestVersion,
+            retention: artifact.retention, dependencies: [artifact.versionReference])
+    }
 }
 
 extension HanlinAgentWorkspaceAccess {
@@ -268,6 +295,11 @@ extension HanlinAgentWorkspaceAccess {
         case .export:
             guard let reference = command.reference, let fileName = command.fileName else { throw HanlinHostError.invalidArguments }
             let receipt = try await self.export(reference: reference, fileName: fileName)
+            file = receipt.file; presentedArtifacts = receipt.artifact.map { [$0] } ?? []; value = try workspaceJSON(receipt)
+        case .restore:
+            guard let reference = command.reference, let expected = command.expectedLatestVersion,
+                  let fileName = command.fileName else { throw HanlinHostError.invalidArguments }
+            let receipt = try await self.restore(reference: reference, expectedLatestVersion: expected, fileName: fileName)
             file = receipt.file; presentedArtifacts = receipt.artifact.map { [$0] } ?? []; value = try workspaceJSON(receipt)
         case .forget:
             guard let reference = command.reference, let expected = command.expectedMetadataRevision else {

@@ -20,7 +20,7 @@ const diagnostics = ts.getPreEmitDiagnostics(program);
 if (diagnostics.length) throw new Error(ts.formatDiagnosticsWithColorAndContext(diagnostics, {
   getCanonicalFileName: p => p, getCurrentDirectory: () => root, getNewLine: () => '\n'}));
 const fixture = name => path.join(import.meta.dirname, 'Fixtures/HostServices', name + '.ts');
-const valid = ts.getPreEmitDiagnostics(ts.createProgram([fixture('valid'), fixture('live-activities'), fixture('assistant'), fixture('workspace')], {...options, noEmit: true}));
+const valid = ts.getPreEmitDiagnostics(ts.createProgram([fixture('valid'), fixture('live-activities'), fixture('assistant'), fixture('workspace'), fixture('files')], {...options, noEmit: true}));
 if (valid.length) throw new Error('The public NativeScript runtime facade example does not typecheck.');
 const invalid = ts.getPreEmitDiagnostics(ts.createProgram([fixture('invalid')], {...options, noEmit: true}));
 const expectedCodes = [2322, 2345, 2353, 7006];
@@ -28,8 +28,13 @@ if (JSON.stringify(invalid.map(d => d.code).sort((a, b) => a - b)) !== JSON.stri
   throw new Error(`NativeScript negative fixture diagnostics drifted: ${invalid.map(d => d.code).join(',')}`);
 }
 const invalidWorkspace = ts.getPreEmitDiagnostics(ts.createProgram([fixture('workspace-invalid')], {...options, noEmit: true}));
-if (JSON.stringify(invalidWorkspace.map(d => d.code).sort((a, b) => a - b)) !== JSON.stringify([2322, 2322, 2345, 2353]))
+if (JSON.stringify(invalidWorkspace.map(d => d.code).sort((a, b) => a - b)) !== JSON.stringify([2322, 2322, 2322, 2339, 2345, 2345, 2345, 2353, 2353]))
   throw new Error(`Workspace negative fixture diagnostics drifted: ${invalidWorkspace.map(d => d.code).join(',')}`);
+const invalidFiles = ts.getPreEmitDiagnostics(ts.createProgram([fixture('files-invalid')], {...options, noEmit: true}));
+if (JSON.stringify(invalidFiles.map(d => d.code)) !== JSON.stringify([2345, 2345, 2345])
+  || invalidFiles.some(d => d.file?.fileName !== fixture('files-invalid'))) {
+  throw new Error(`File negative fixture diagnostics drifted: ${invalidFiles.map(d => d.code).join(',')}`);
+}
 const hash = createHash('sha256').update(await readFile(input))
   .update(await readFile(path.join(root, 'Packages/HanlinExpoUI/src/system-surfaces.ts')))
   .update(await readFile(path.join(root, 'Packages/HanlinExpoUI/src/miniapp-assistant.ts')))
@@ -68,11 +73,11 @@ if (process.argv.includes('--write')) {
 } else throw new Error('Use --write after reviewing source changes, or --check for read-only compiler/drift verification.');
 // Resolve the actual package.json/types entry after emission and relocation,
 // rather than testing only imports of the TypeScript source module.
-const packaged = ts.getPreEmitDiagnostics(ts.createProgram([fixture('packaged')], {...options, noEmit: true}));
+const packaged = ts.getPreEmitDiagnostics(ts.createProgram([fixture('packaged'), fixture('files-packaged')], {...options, noEmit: true}));
 if (packaged.length) throw new Error(ts.formatDiagnosticsWithColorAndContext(packaged, {
   getCanonicalFileName: p => p, getCurrentDirectory: () => root, getNewLine: () => '\n'}));
 if (process.argv.includes('--check')) {
-  execFileSync(process.execPath, ['--test', path.join(import.meta.dirname, 'host-service-actions.test.mjs')],
+  execFileSync(process.execPath, ['--test', path.join(import.meta.dirname, 'host-service-actions.test.mjs'), path.join(import.meta.dirname, 'host-service-files.test.mjs')],
     {cwd: root, stdio: 'inherit'});
 }
 console.log(`PASS: TypeScript${ts.version} strict native facade, declarations and JS ${process.argv.includes('--write') ? 'generated' : 'unchanged'}; native execution is a separate gate.`);

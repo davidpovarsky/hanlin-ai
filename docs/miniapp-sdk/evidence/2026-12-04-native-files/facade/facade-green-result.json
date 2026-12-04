@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-04T05:05:16.657569+00:00",
+  "compileArgv": [
+    "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+    "--jitless",
+    "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/runtime/native-files/compile-files-test.mjs",
+    "/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204",
+    "/mnt/development/projects/worktrees/hanlin-pro03-host-fd154-20261204/Scripts/NativeScript/node_modules/typescript/lib/typescript.js",
+    "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/runtime/native-files/files-test-emit-evj6kr_2",
+    "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/runtime/native-files/facade-type-result.json"
+  ],
+  "compileExit": 0,
+  "testArgv": [
+    "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+    "--jitless",
+    "--test",
+    "--test-reporter=tap",
+    "/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/host-service-files.test.mjs"
+  ],
+  "testEnvironment": {
+    "HANLIN_NATIVE_FACADE_UNDER_TEST": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/runtime/native-files/files-test-emit-evj6kr_2/Scripts/NativeScript/host-services.js"
+  },
+  "testExit": 0,
+  "inputsUnchanged": true,
+  "inputs": [
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "sha256": "f64b50721b12af6c527c0015a52ba9387ad07e62da6da40de0f9181c326c439f",
+      "bytes": 14834
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+      "sha256": "22898c8763bcc61187478e0c2d3bb996dcf7b6a26fc67bcefcb569144c02fbd6",
+      "bytes": 8372
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "sha256": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432",
+      "bytes": 3491
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c",
+      "bytes": 6692
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/files.ts",
+      "sha256": "c307bfd468cd4a2aae5efe2d5bf2efc63400612473fab7cbcdfc57992d76f018",
+      "bytes": 541
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/files-invalid.ts",
+      "sha256": "3b7517a66c63c72dc5ea2121eedf30c7293bd3d16068250ae62fbcbee9a91935",
+      "bytes": 212
+    },
+    {
+      "path": "Scripts/NativeScript/host-service-files.test.mjs",
+      "sha256": "0058eec64cd2df86d3230a0a7c40a5291ad7a87d3debf8e2dbf2f06635a16c25",
+      "bytes": 5349
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostServicesBroker.swift",
+      "sha256": "df63b2ff8da8816ac525ce062bd99ad7f3bed214ec134f00a19b645ddfa08638",
+      "bytes": 9648
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "sha256": "9dc4445df16428faa2e8316077481bc353960edceeb20686a571d87ae9d658eb",
+      "bytes": 27800
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "sha256": "d0197bde1d077ae3f4506fcacb9e9e92536451b4d70ba7f94674000edc8dfb73",
+      "bytes": 22072
+    }
+  ],
+  "compiledTestOutputs": [
+    {
+      "path": "Packages/HanlinExpoUI/src/apple-services.js",
+      "sha256": "e3113844fa7f25ed6e229b5efef7819c8c5e2c065da74367df305a681565c0dd",
+      "bytes": 2959
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-assistant.js",
+      "sha256": "2611df992611e24ab314a5531a82b76629ea81c3bfd65bcb4c0c5d9ffc371cfd",
+      "bytes": 4545
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/system-surfaces.js",
+      "sha256": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+      "bytes": 77
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/files.js",
+      "sha256": "f148579a74608e0acee2ba45600fb77b57b59726935d1fbfcf4ec72bd50d0ede",
+      "bytes": 468
+    },
+    {
+      "path": "Scripts/NativeScript/host-services.js",
+      "sha256": "9f8691fb2d253644f200e0deda30a481c8b3ecbcf564bed1facec15bed4ef424",
+      "bytes": 10247
+    },
+    {
+      "path": "package.json",
+      "sha256": "dbf8353f77358bc12169b7bb7301e1978d5b503e002ee927229a8993672818fc",
+      "bytes": 20
+    }
+  ],
+  "facadeCases": 5,
+  "nativeScope": "NOT_RUN; native transport is an explicit fixture",
+  "shippingGeneration": "NOT_RUN",
+  "raw": {
+    "facade-green-inputs.json": "b5b1cb713efa1b8711d918224819358de4a0ad507608961765035d8cc1728d31",
+    "compile-files-test.mjs": "7001e8e781c49a8fe510592696e727996232ea2833b5f2e64c132ba745bfe8f4",
+    "facade-type-result.json": "f9455a32b573809768db30d81dfb5355bdea76b07e69ca8ad67888f5b3513e32",
+    "facade-type.stdout.log": "f93b7841b68b48df2dfa837aa49e1e53ea10e3489ac687b4ba97222c785c2980",
+    "facade-type.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "facade-green.tap": "6cdf045c30955d090c73e75a62dad1824ac8417db8a60805fb0202d7b33b869b",
+    "facade-green.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

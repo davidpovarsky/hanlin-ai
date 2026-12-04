@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "HANLIN-FINAL-05 / miniapps_ux_studio",
+  "reviewedAt": "2026-12-04T05:21:25.555880+00:00",
+  "baseCommit": "c3ebfdf93104e68ee905ab1af1594278a46ca093",
+  "reviewedCommit": "e31623ef5accc5de5deedbd0fc2fca5066c56575",
+  "verdict": "SCOPED_SOURCE_CLEAR; prior App callback coverage note resolved in source",
+  "sourcePath": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+  "beforeSHA256": "7d423aff64aeb16f32cf85155aacceb75e29bbc5edac9f1f12af552ffba841e5",
+  "afterSHA256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718",
+  "singleOriginalRouteReplacementVerified": true,
+  "allPriorAssertionsUnchanged": true,
+  "originalProductSourcesAndRawUnchanged": true,
+  "recordedSyntaxReceiptSHA256": "a8b16002896460e780be755570700c2e319531e6aae2572c9243abaf8ad3e782",
+  "syntaxRecordMatchedExactSource": true,
+  "scope": "Read-only exact diff/hash/recorded source parse review; no tests rerun. Actual callback App execution remains NOT_RUN."
+}

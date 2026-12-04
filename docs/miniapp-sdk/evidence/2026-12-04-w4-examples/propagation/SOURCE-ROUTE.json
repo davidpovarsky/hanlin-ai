@@ -1,0 +1,59 @@
+{
+  "sourceCommit": "6c80989a8e661d710aad4bedcb5ca8e7135df2b6",
+  "scope": "Read-only original producer and Studio source; not runtime execution",
+  "files": [
+    {
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "gitBlob": "98882a8ce4fe6e5eb2208897e0c1f962826da2be",
+      "sha256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+      "excerpts": [
+        {
+          "line": 131,
+          "source": "  return !exampleOutputRoots.has(projectChild);\n};\n\nexport async function collectSDKSourceInputs(source,prefix) {\n  const files=[];\n  async function walk(src,relative) {\n    if (!includesSDKSourcePath(relative)) return;\n    const info=await stat(src);\n    if(info.isFile()) {\n      files.push({path:relative,sha256:sha(await readFile(src))});return;\n    }\n    for(const entry of (await readdir(src,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))) {\n      await walk(path.join(src,entry.name),path.posix.join(relative,entry.name));"
+        },
+        {
+          "line": 148,
+          "source": "}\n\n/** Export complete authored projects unchanged, with paths in this exact SDK. */\nexport async function copySDKExamples(source,destination,requestedEngines=['expo','nativescript'],exportPrefix='examples') {\n  const catalog=await readJSON(path.join(source,'index.json'));\n  if(catalog.schemaVersion!==1 || !Array.isArray(catalog.projects)) throw new Error('Unsupported SDK example index');\n  const projects=[],ids=new Set();\n  await mkdir(destination,{recursive:true});\n  for(const project of catalog.projects) {\n    if(!['expo','nativescript'].includes(project.engine) || typeof project.directory!=='string' ||\n      !project.directory || project.directory!==path.basename(project.directory) ||\n      ['.','..'].includes(project.directory) || ids.has(project.id)) throw new Error('Invalid SDK example index entry');\n    ids.add(project.id);"
+        },
+        {
+          "line": 186,
+          "source": "    filter:entry=>entry===sourceRoot || includesSDKInputName(path.basename(entry))});\n}\n\nexport async function inputReceipt(root=repositoryRoot) {\n  const files=[];\n  for(const relative of sdkInputs) {\n    const bytes=await readFile(path.join(root,relative));\n    files.push({path:relative,sha256:sha(bytes)});\n  }\n  for(const relative of ['Scripts/MiniApps','Packages/HanlinExpoUI','Packages/HanlinExpoNativeAPIJS',\n    'Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services',\n    'Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/window-factory',\n    'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',"
+        },
+        {
+          "line": 310,
+          "source": "    for(const [engine,packages] of Object.entries(expected))for(const [name,version]of Object.entries(packages)) {\n      if(engines[engine] && engines[engine].packageVersions[name]!==version)throw new Error('Native/author SDK mismatch: '+engine+' '+name);\n    }\n    const exampleProjects=await copySDKExamples(path.join(root,exampleSourceRoot),path.join(staging,'examples'),requestedEngines);\n    const assistantExamples=await copySDKExamples(path.join(root,assistantExampleSourceRoot),path.join(staging,'assistant-examples'),requestedEngines,'assistant-examples');\n    for(const engine of ['expo','nativescript']) if(engines[engine]) {\n      engines[engine].examples=exampleProjects.filter(project=>project.engine===engine);\n      engines[engine].assistantToolExamples=assistantExamples.filter(project=>project.engine===engine);\n      engines[engine].docs.push('docs/miniapp-sdk/EXAMPLES.md','docs/miniapp-sdk/ASSISTANT_TOOLS_AND_COMPOSER.md','docs/miniapp-sdk/NOTIFICATION_EVENTS.md','docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md');\n    }\n    await copySDKDocumentation(path.join(root,'docs/miniapp-sdk'),path.join(staging,'docs/miniapp-sdk'));\n    for(const file of ['hanlin-expo-runtime.md','hanlin-nativescript-guide.md']) {\n      await cp(path.join(root,'docs',file),path.join(staging,'docs',file));"
+        },
+        {
+          "line": 313,
+          "source": "    const exampleProjects=await copySDKExamples(path.join(root,exampleSourceRoot),path.join(staging,'examples'),requestedEngines);\n    const assistantExamples=await copySDKExamples(path.join(root,assistantExampleSourceRoot),path.join(staging,'assistant-examples'),requestedEngines,'assistant-examples');\n    for(const engine of ['expo','nativescript']) if(engines[engine]) {\n      engines[engine].examples=exampleProjects.filter(project=>project.engine===engine);\n      engines[engine].assistantToolExamples=assistantExamples.filter(project=>project.engine===engine);\n      engines[engine].docs.push('docs/miniapp-sdk/EXAMPLES.md','docs/miniapp-sdk/ASSISTANT_TOOLS_AND_COMPOSER.md','docs/miniapp-sdk/NOTIFICATION_EVENTS.md','docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md');\n    }\n    await copySDKDocumentation(path.join(root,'docs/miniapp-sdk'),path.join(staging,'docs/miniapp-sdk'));\n    for(const file of ['hanlin-expo-runtime.md','hanlin-nativescript-guide.md']) {\n      await cp(path.join(root,'docs',file),path.join(staging,'docs',file));\n    }\n    if(requestedEngines.includes('scriptwidget')) {\n    const widgetManifest=await readJSON(path.join(root,'docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json'));"
+        },
+        {
+          "line": 360,
+          "source": "      }\n    }\n    await collect(staging);\n    const manifest={schemaVersion:1,inputSHA256:inputs.sha256,engines,examplesIndexPath:'examples/index.json',assistantExamplesIndexPath:'assistant-examples/index.json',\n      upstream:{expo:expoLock.expo,nativescript:nativeLock.nativeScript,scriptwidget:engines.scriptwidget?.packageVersions},\n      files:files.sort((a,b)=>a.path.localeCompare(b.path)),\n      sourceInputs:inputs.files,\n      nativeBinaries:'Native host binaries are installed by the host build. This SDK contains original JavaScript and declaration sources.'};\n    await writeJSON(path.join(staging,'miniapp-sdk.json'),manifest);\n    const old=output+'.previous-'+process.pid;\n    await rm(old,{recursive:true,force:true});\n    let hadOutput=false;\n    try {await rename(output,old);hadOutput=true;}catch(e){if(e.code!=='ENOENT')throw e;}"
+        }
+      ]
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+      "gitBlob": "071ea38c32d380538750e14c8cfbbeec7b73e703",
+      "sha256": "8aac1b49b5e4242ecf805f58cdc4aeb20fc02cecc2fcc680e547060e45ac0e2e",
+      "excerpts": [
+        {
+          "line": 16,
+          "source": "    struct Engine: Decodable, Sendable { let examples: [Example]? }\n    let sdkRoot: String\n    let engines: [String: Engine]\n    var examples: [Example] {\n        engines.values.flatMap { $0.examples ?? [] }.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }\n    }\n\n    static func load() async throws -> Self {\n        let result = try await MiniAppAuthoringService.sdk()\n        return try JSONDecoder().decode(Self.self, from: JSONEncoder().encode(result))\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "gitBlob": "189c9e65469192e5b20d2ce5888b3a89c3c98364",
+      "sha256": "e7ba266506c6461791a019d9fb8ea25e5e7736cc887b26df9e5335345ff1a681",
+      "excerpts": [
+        {
+          "line": 222,
+          "source": "    var body: some View {\n        List {\n            if let sdk {\n                ForEach(sdk.examples) { example in\n                    Button {\n                        do {\n                            let source = try MiniAppsDeveloperWorkspace(root: URL(fileURLWithPath: sdk.sdkRoot))\n                                .url(for: example.path)\n                            imported = try workspace.copyProject(from: source,\n                                named: example.id + \"-\" + UUID().uuidString.prefix(8), into: directory)\n                        } catch { self.error = error.localizedDescription }\n                    } label: {\n                        VStack(alignment: .leading, spacing: 5) {"
+        }
+      ]
+    }
+  ]
+}
