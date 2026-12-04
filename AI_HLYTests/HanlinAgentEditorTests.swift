@@ -102,6 +102,157 @@ struct HanlinAgentEditorTests {
         #expect(unrelated.displayName == "Unrelated unsaved edit" && context.hasChanges)
     }
 
+    @Test func editingUserAddedBaseModelsKeepsCanonicalRoutingAndCopiedConfiguration() throws {
+        let container = try database(), context = container.mainContext
+        let first = base("editor-model_repeat_" + UUID().uuidString)
+        let second = base("other-model_repeat_" + UUID().uuidString, company: "OTHER_TEST", position: 1)
+        context.insert(first); context.insert(second); try context.save()
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: profile(first), base: first, position: 2, context: context)
+        context.insert(row); try context.save()
+        let identity = row.id
+        var draft = try #require(row.agentProfileSnapshot())
+        #expect(draft.model == .init(provider: "EDITOR_TEST", modelID: "editor-model"))
+        draft.summary = "Preserved after editing a user-added model"
+        try HanlinAgentEditorPersistence.save(profile: draft, row: row, base: first,
+            copyBase: nil, copyPosition: 3, cacheMutation: .preserve,
+            cachePolicyJSON: nil, copyCachePolicyJSON: nil, context: context)
+        let edited = try #require(row.agentProfileSnapshot())
+        #expect(edited.id == identity && edited.model == draft.model && edited.revision == 2)
+        #expect(edited.tools == draft.tools && edited.presentationProfileID == draft.presentationProfileID)
+
+        try HanlinAgentEditorPersistence.save(profile: edited, row: row, base: second,
+            copyBase: first, copyPosition: 3, cacheMutation: .preserve,
+            cachePolicyJSON: nil, copyCachePolicyJSON: nil, context: context)
+        let rebound = try #require(row.agentProfileSnapshot())
+        #expect(rebound.id == identity && rebound.revision == 3)
+        #expect(rebound.model == .init(provider: "OTHER_TEST", modelID: "other-model"))
+        #expect(row.agentProfileHistory.map(\.revision) == [1, 2])
+        let copied = try #require(context.fetch(FetchDescriptor<AllModels>()).first {
+            $0.identity == "agent" && $0.id != identity
+        })
+        let copy = try #require(copied.agentProfileSnapshot())
+        #expect(copy.model == draft.model && copy.revision == 1 && copy.id != identity)
+        #expect(copy.tools == rebound.tools && copy.knowledgeReferences == rebound.knowledgeReferences)
+        #expect(copy.presentationProfileID == rebound.presentationProfileID)
+    }
+
+    @Test func failedCopyPreservesEarlierStagedProfileWriterAndUnrelatedEdits() throws {
+        let container = try database(), context = container.mainContext
+        let base = base(), unrelated = self.base("unrelated")
+        context.insert(base); context.insert(unrelated); try context.save()
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: profile(base), base: base, position: 2, context: context)
+        context.insert(row); try context.save()
+        var earlier = try #require(row.agentProfileSnapshot())
+        earlier.summary = "Earlier unsaved edit"
+        try row.setAgentProfile(earlier)
+        unrelated.displayName = "Unrelated unsaved edit"
+        let staged = try #require(row.agentProfileSnapshot())
+        let bytes = row.agentProfileJSON, history = row.agentProfileHistoryJSON
+        var rejected = staged
+        rejected.summary = "This edit must roll back when copying fails"
+        let invalidCopyBase = self.base("", company: "")
+        #expect(throws: HanlinAgentProfileError.self) {
+            try HanlinAgentEditorPersistence.save(profile: rejected, row: row, base: base,
+                copyBase: invalidCopyBase, copyPosition: 3, cacheMutation: .preserve,
+                cachePolicyJSON: nil, copyCachePolicyJSON: nil, context: context)
+        }
+        #expect(row.agentProfileJSON == bytes && row.agentProfileHistoryJSON == history)
+        #expect(unrelated.displayName == "Unrelated unsaved edit" && context.hasChanges)
+        var recovered = try #require(row.agentProfileSnapshot())
+        recovered.summary = "Committed after failed copy"
+        try HanlinAgentEditorPersistence.save(profile: recovered, row: row, base: base,
+            copyBase: nil, copyPosition: 3, cacheMutation: .preserve,
+            cachePolicyJSON: nil, copyCachePolicyJSON: nil, context: context)
+        let saved = try #require(row.agentProfileSnapshot())
+        #expect(saved.summary == recovered.summary && saved.revision == staged.revision + 1)
+        #expect(try ModelContext(container).fetch(FetchDescriptor<AllModels>()).filter { $0.identity == "agent" }.count == 1)
+    }
+
+    @Test func existingEditorDraftReopensWithoutApplyingLiveProfileAndSaveConsumesIt() throws {
+        let container = try database(), context = container.mainContext
+        let base = base()
+        context.insert(base); try context.save()
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: profile(base), base: base, position: 1, context: context)
+        context.insert(row); try context.save()
+        let original = try #require(row.agentProfileSnapshot())
+        var draft = original; draft.instructions = "Persisted editor draft, not live"
+        let staged = try HanlinAgentEditorPersistence.stageDraft(draft, row: row,
+            expectedHistoryRevision: row.agentVersionHistory().revision, expectedDraftRevision: nil, context: context)
+        #expect(try row.agentProfileSnapshot() == original)
+        #expect(staged.draft?.profile == draft && staged.snapshots.isEmpty)
+
+        let reopenedContext = ModelContext(container)
+        let reopened = try #require(reopenedContext.fetch(FetchDescriptor<AllModels>()).first { $0.id == row.id })
+        let history = try reopened.agentVersionHistory()
+        let reopenedDraft = try #require(history.draft)
+        #expect(reopenedDraft.profile == draft && reopenedDraft.id == staged.draft?.id)
+        #expect(try reopened.agentProfileSnapshot() == original)
+        try HanlinAgentEditorPersistence.save(profile: reopenedDraft.profile, row: reopened, base: nil,
+            copyBase: nil, copyPosition: 2, cacheMutation: .preserve, cachePolicyJSON: nil, copyCachePolicyJSON: nil,
+            draftHistoryRevision: history.revision, draftRevision: reopenedDraft.revision, context: reopenedContext)
+        #expect(try reopened.agentVersionHistory().draft == nil)
+        #expect(try reopened.agentProfileSnapshot()?.instructions == draft.instructions)
+        #expect(try reopened.agentProfileSnapshot()?.revision == original.revision + 1)
+        #expect(try reopened.agentVersionHistory().snapshots == [original])
+    }
+
+    @Test func staleEditorCannotReplaceOrDiscardAnotherWindowsSavedDraft() throws {
+        let container = try database(), context = container.mainContext
+        let base = base()
+        context.insert(base); try context.save()
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: profile(base), base: base, position: 1, context: context)
+        context.insert(row); try context.save()
+        let otherContext = ModelContext(container)
+        let other = try #require(otherContext.fetch(FetchDescriptor<AllModels>()).first { $0.id == row.id })
+        let original = try #require(row.agentProfileSnapshot())
+        let originalHistory = try other.agentVersionHistory()
+        var draft = original; draft.summary = "First window"
+        let saved = try HanlinAgentEditorPersistence.stageDraft(draft, row: row,
+            expectedHistoryRevision: originalHistory.revision, expectedDraftRevision: nil, context: context)
+        var stale = original; stale.summary = "Stale second window"
+        #expect(throws: (any Error).self) {
+            _ = try HanlinAgentEditorPersistence.stageDraft(stale, row: other,
+                expectedHistoryRevision: originalHistory.revision, expectedDraftRevision: nil, context: otherContext)
+        }
+        #expect(throws: (any Error).self) {
+            _ = try HanlinAgentEditorPersistence.discardDraft(row: other, expectedHistoryRevision: originalHistory.revision,
+                expectedDraftRevision: 1, context: otherContext)
+        }
+        let freshContext = ModelContext(container)
+        let fresh = try #require(freshContext.fetch(FetchDescriptor<AllModels>()).first { $0.id == row.id })
+        #expect(try fresh.agentVersionHistory() == saved)
+        let discarded = try HanlinAgentEditorPersistence.discardDraft(row: row, expectedHistoryRevision: saved.revision,
+            expectedDraftRevision: #require(saved.draft).revision, context: context)
+        #expect(discarded.draft == nil && discarded.snapshots.isEmpty)
+        #expect(try row.agentProfileSnapshot() == original)
+    }
+
+    @Test func failedCopyAfterDraftCommitRestoresExactDraftForRetry() throws {
+        let container = try database(), context = container.mainContext
+        let base = base()
+        context.insert(base); try context.save()
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: profile(base), base: base, position: 1, context: context)
+        context.insert(row); try context.save()
+        let original = try #require(row.agentProfileSnapshot())
+        var draft = original; draft.summary = "Saved draft"
+        let history = try HanlinAgentEditorPersistence.stageDraft(draft, row: row,
+            expectedHistoryRevision: row.agentVersionHistory().revision, expectedDraftRevision: nil, context: context)
+        let savedDraft = try #require(history.draft)
+        #expect(throws: HanlinAgentProfileError.self) {
+            try HanlinAgentEditorPersistence.save(profile: savedDraft.profile, row: row, base: base,
+                copyBase: self.base("", company: ""), copyPosition: 2, cacheMutation: .preserve,
+                cachePolicyJSON: nil, copyCachePolicyJSON: nil,
+                draftHistoryRevision: history.revision, draftRevision: savedDraft.revision, context: context)
+        }
+        #expect(try row.agentVersionHistory() == history && row.agentProfileSnapshot() == original)
+        try HanlinAgentEditorPersistence.save(profile: savedDraft.profile, row: row, base: base,
+            copyBase: nil, copyPosition: 2, cacheMutation: .preserve,
+            cachePolicyJSON: nil, copyCachePolicyJSON: nil,
+            draftHistoryRevision: history.revision, draftRevision: savedDraft.revision, context: context)
+        #expect(try row.agentVersionHistory().draft == nil)
+        #expect(try row.agentProfileSnapshot()?.summary == draft.summary)
+    }
+
     @Test func explicitAgentSelectionPinsNewShellAndDoesNotRewriteHistory() throws {
         let container = try database(), context = container.mainContext
         let defaultModel = base("first-model"), selectedBase = base("selected-model", position: 1)

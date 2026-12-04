@@ -41,7 +41,27 @@ struct HanlinAgentProfileDocument: FileDocument {
     static var readableContentTypes: [UTType] { [.json] }
     let data: Data
 
-    init(profile: HanlinAgentProfile) throws { data = try profile.exportedData() }
+    @MainActor
+    init(profile: HanlinAgentProfile) throws {
+        // The original codec also persists profiles. Enforce credential-free
+        // sharing at this boundary without rewriting stored configuration.
+        try Self.requireShareable(profile)
+        data = try profile.exportedData()
+    }
+
+    @MainActor
+    private static func requireShareable(_ profile: HanlinAgentProfile) throws {
+        if let finding = try HanlinAgentCreatorPrivacy.credentialFindings(in: profile).first(where: \.blocksSave) {
+            throw HanlinAgentProfileError.invalid(finding.explanation)
+        }
+        // Team profiles carry the same editable instructions as their parent.
+        for team in profile.teams {
+            for member in team.members {
+                if let child = member.dynamicProfile { try requireShareable(child) }
+            }
+        }
+    }
+
     init(configuration: ReadConfiguration) throws {
         guard let data = configuration.file.regularFileContents else { throw CocoaError(.fileReadCorruptFile) }
         _ = try HanlinAgentProfile.imported(from: data)
