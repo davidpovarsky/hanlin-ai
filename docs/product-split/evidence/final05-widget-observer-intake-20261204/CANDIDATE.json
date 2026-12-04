@@ -1,0 +1,27 @@
+{
+  "scope": "PORTABLE_ORIGINAL_OBSERVER_CONTROLS_NOT_NATIVE_ACCEPTANCE",
+  "results": [
+    {
+      "name": "observer",
+      "started_at": "2026-12-04T02:18:43.676506+00:00",
+      "finished_at": "2026-12-04T02:18:44.826850+00:00",
+      "command": [
+        "python3",
+        "Scripts/CI/Tests/test_widget_state_observer.py",
+        "-v"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "fixture-producer",
+      "started_at": "2026-12-04T02:18:44.826948+00:00",
+      "finished_at": "2026-12-04T02:18:46.483119+00:00",
+      "command": [
+        "python3",
+        "Scripts/CI/Tests/test_widget_fixture_producer.py",
+        "-v"
+      ],
+      "returncode": 0
+    }
+  ]
+}
