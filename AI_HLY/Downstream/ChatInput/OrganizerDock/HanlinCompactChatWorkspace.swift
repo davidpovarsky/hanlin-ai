@@ -7,8 +7,9 @@ import HanlinLocalization
 //  InteriorOrganizerV3_3.swiftpm/AppModule/ContentView.swift (lines 293-405).
 //  Owns one keyboard-resizing vertical stack around the original NavigationStack,
 //  `@Namespace private var libraryZoom`, and one persistent anchored composer dock
-//  shared across the compact Home screen (`composerKey == "new"`) and any pushed
+//  shared across the Home screen (`composerKey == "new"`) and any pushed
 //  chat destination (`.chat(UUID)`), while hiding the dock in `.allConversations`.
+//  ListView keeps this same host in its detail column across compact/wide changes.
 //
 
 import HanlinChatUI
@@ -86,6 +87,8 @@ struct HanlinCompactChatWorkspace: View {
     let onOpenVision: () -> Void
     var onOpenLibrary: () -> Void = {}
     var onCreateAuthorizedNewChatForNavigation: ((UUID?) throws -> ChatRecords)? = nil
+    var compactPresentation: Binding<Bool> = .constant(true)
+    private var isCompact: Bool { compactPresentation.wrappedValue }
     @State private var showsHistory = false
     @State private var navigationEpoch = UUID()
     @State private var hasInitializedHomeModel = false
@@ -172,9 +175,9 @@ struct HanlinCompactChatWorkspace: View {
     }
 
     private var primaryBackAction: (() -> Void)? {
-        guard path.count == 1, let id = activeChatID, !showsHistory else { return nil }
+        guard isCompact, path.count == 1, let id = activeChatID, !showsHistory else { return nil }
         return {
-            guard path == [.chat(id)], !showsHistory else { return }
+            guard isCompact, path == [.chat(id)], !showsHistory else { return }
             navigate { withAnimation { path.removeLast() } }
         }
     }
@@ -224,18 +227,23 @@ struct HanlinCompactChatWorkspace: View {
         // the outer workspace owns keyboard avoidance for both children.
         HanlinSidebarReveal(isPresented: $showsHistory, reservesBackGesture: !path.isEmpty,
                             aboveDockedKeyboard: keyboardOverlap > 0,
-                            onPrimaryBack: primaryBackAction) {
+                            onPrimaryBack: primaryBackAction, isEnabled: compactPresentation) {
             historySidebar
         } content: { insets in
             workspaceSurface(insets: insets)
         }
         .modifier(HanlinCompactKeyboardAvoidance(owner: keyboardOwner, keyboardOverlap: $keyboardOverlap))
         .onChange(of: showsHistory) { _, presented in
-            keyboardOwner.setHistoryPresented(presented)
-            if presented {
+            keyboardOwner.setHistoryPresented(isCompact && presented)
+            if isCompact && presented {
                 isCompactComposerInputActive = false
                 keyboardOwner.editor?.resignFirstResponder()
             }
+        }
+        .onChange(of: isCompact) { _, compact in
+            // The same detail, path, native field and endpoint remain mounted.
+            // Only the compact overlay closes when its native sidebar appears.
+            if !compact { showsHistory = false }
         }
         .onChange(of: path) { oldPath, newPath in
             showsHistory = false
@@ -251,7 +259,7 @@ struct HanlinCompactChatWorkspace: View {
             _ = oldPath
         }
         .onAppear {
-            keyboardOwner.setHistoryPresented(showsHistory)
+            keyboardOwner.setHistoryPresented(isCompact && showsHistory)
             sessionBridge.expectedActiveSessionID = activeChatID
             if !hasInitializedHomeModel,
                let defaultIndex = HanlinDefaultChatPolicy.creationModelIndex(in: allModels, providers: apiKeys) {
@@ -260,7 +268,7 @@ struct HanlinCompactChatWorkspace: View {
             }
         }
         .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("hanlin-compact-chat-workspace")
+        .accessibilityIdentifier(isCompact ? "hanlin-compact-chat-workspace" : "hanlin-wide-chat-workspace")
         .onDisappear {
             // A full-screen sidebar destination can temporarily cover this
             // workspace. Preserve its history/draft state for the return.
@@ -335,7 +343,10 @@ struct HanlinCompactChatWorkspace: View {
     }
 
     private var historyButton: some View {
-        Button { showsHistory = true } label: {
+        Button {
+            guard isCompact else { return }
+            showsHistory = true
+        } label: {
             Label(hanlin: "History", systemImage: "sidebar.left")
         }
         .accessibilityIdentifier("hanlin-history-open")
@@ -350,26 +361,29 @@ struct HanlinCompactChatWorkspace: View {
                 .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        historyButton
-                    }
-                    if loadHistoryMessages {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            ProgressView()
-                                .accessibilityLabel(Text("正在加载...", bundle: HanlinLocalization.bundle))
+                    if isCompact {
+                        ToolbarItem(placement: .topBarLeading) {
+                            historyButton
                         }
-                    }
-                    ToolbarItem(placement: .navigationBarTrailing) {
-                        Button {
-                            navigate {
-                                let created = try createChatForNavigation()
-                                guard let id = created.id else { throw HanlinComposerInputCommitError.destinationUnavailable }
-                                path.append(.chat(id))
+                        if loadHistoryMessages {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                ProgressView()
+                                    .accessibilityLabel(Text("正在加载...", bundle: HanlinLocalization.bundle))
                             }
-                        } label: {
-                            Label(hanlin: "New chat", systemImage: "plus.bubble")
                         }
-                        .accessibilityIdentifier("hanlin-new-chat-button")
+                        ToolbarItem(placement: .navigationBarTrailing) {
+                            Button {
+                                guard isCompact else { return }
+                                navigate {
+                                    let created = try createChatForNavigation()
+                                    guard let id = created.id else { throw HanlinComposerInputCommitError.destinationUnavailable }
+                                    path.append(.chat(id))
+                                }
+                            } label: {
+                                Label(hanlin: "New chat", systemImage: "plus.bubble")
+                            }
+                            .accessibilityIdentifier("hanlin-new-chat-button")
+                        }
                     }
                 }
                 .navigationDestination(for: HanlinCompactWorkspaceRoute.self) { route in
@@ -401,6 +415,21 @@ struct HanlinCompactChatWorkspace: View {
                 HanlinSharedHistoryConversationView(coordinator: sharedHistory,
                     conversationID: id, originApp: originApp)
                     .id(id)
+                    .navigationBarBackButtonHidden(!isCompact)
+                    .toolbar {
+                        if !isCompact {
+                            ToolbarItem(placement: .topBarLeading) {
+                                Button {
+                                    guard path.last == route else { return }
+                                    navigate { path.removeLast() }
+                                } label: {
+                                    Label(HanlinSharedHistoryText.value("back_to_history", "Back to app history"),
+                                          systemImage: "chevron.backward")
+                                }
+                                .accessibilityIdentifier("hanlin-shared-back-to-history")
+                            }
+                        }
+                    }
             } else {
                 HanlinSharedHistoryUnavailable()
             }
@@ -409,29 +438,34 @@ struct HanlinCompactChatWorkspace: View {
             if let record = chatRecords.first(where: { $0.id == id }) {
                 ChatViewWrapper(
                     chatRecord: record,
-                    matchedMessageID: matchedMessageIDByChat[id]
+                    matchedMessageID: matchedMessageIDByChat[id] ?? matchedSnippets[id]?.1
                 )
                 .environment(\.hanlinExternalCompactComposerHost, true)
                 .environment(\.hanlinExternalDockHeight, 0)
                 .environment(\.hanlinComposerSessionBridge, sessionBridge)
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        historyButton
-                            .contextMenu {
-                                Button { navigate { path.removeAll() } } label: {
-                                    Label(hanlin: "Hanlin", systemImage: "house")
+                    if isCompact {
+                        ToolbarItem(placement: .topBarLeading) {
+                            historyButton
+                                .contextMenu {
+                                    Button {
+                                        guard isCompact else { return }
+                                        navigate { path.removeAll() }
+                                    } label: {
+                                        Label(hanlin: "Hanlin", systemImage: "house")
+                                    }
                                 }
-                            }
+                        }
                     }
                 }
-                .navigationBarBackButtonHidden(path.first == .chat(id))
+                .navigationBarBackButtonHidden(!isCompact || path.first == .chat(id))
                 .background {
-                    HanlinPrimaryChatEdgePop(enabled: !showsHistory,
-                        primaryHiddenBack: path.first == .chat(id),
-                        preparesLeave: sessionBridge.requiresNavigationPreparation,
-                        shouldPrepareLeave: { sessionBridge.requiresNavigationPreparation },
+                    HanlinPrimaryChatEdgePop(enabled: isCompact && !showsHistory,
+                        primaryHiddenBack: isCompact && path.first == .chat(id),
+                        preparesLeave: isCompact && sessionBridge.requiresNavigationPreparation,
+                        shouldPrepareLeave: { isCompact && sessionBridge.requiresNavigationPreparation },
                         onGuardedBack: {
-                            guard path.last == .chat(id) else { return }
+                            guard isCompact, path.last == .chat(id) else { return }
                             navigate { withAnimation { path.removeLast() } }
                         })
                         .frame(width: 0, height: 0)
@@ -456,6 +490,7 @@ struct HanlinCompactChatWorkspace: View {
             matchedSnippets: matchedSnippets,
             forceRefresh: forceRefresh,
             onSelectConversation: { record, matchedMsgID in
+                guard origin == .allConversations || isCompact && showsHistory else { return }
                 guard let id = record.id else { return }
                 if activeChatID == id {
                     if let matchedMsgID { matchedMessageIDByChat[id] = matchedMsgID }
@@ -469,6 +504,7 @@ struct HanlinCompactChatWorkspace: View {
                 }
             },
             onAddNewChat: {
+                guard origin == .allConversations || isCompact && showsHistory else { return }
                 navigate {
                     let created = try createChatForNavigation()
                     guard let id = created.id else { throw HanlinComposerInputCommitError.destinationUnavailable }
@@ -491,12 +527,14 @@ struct HanlinCompactChatWorkspace: View {
             keyboardOwner: keyboardOwner,
             selectedSharedAppID: selectedSharedAppID,
             onSelectSharedApplication: { appID in
+                guard origin == .allConversations || isCompact && showsHistory else { return }
                 navigate {
                     showsHistory = false
                     path = origin.parentPath + [.appHistory(appID)]
                 }
             },
             onSelectSharedConversation: { summary in
+                guard origin == .allConversations || isCompact && showsHistory else { return }
                 navigate {
                     showsHistory = false
                     path = origin.parentPath + HanlinCompactWorkspaceRoute.path(
@@ -539,27 +577,31 @@ struct HanlinCompactChatWorkspace: View {
 
                 Spacer(minLength: 16)
 
-                HanlinCompactRecentChats(
-                    chatRecords: chatRecords,
-                    temporaryChatIDs: sessionBridge.temporaryChatIDs,
-                    libraryZoom: libraryZoom,
-                    onSelectConversation: { record in
-                        guard let id = record.id else { return }
-                        navigate(validating: { try requireDestination(record, id: id) }) { path.append(.chat(id)) }
-                    },
-                    onOpenLibrary: {
-                        navigate { path.append(.allConversations) }
-                    },
-                    onTogglePin: onTogglePin,
-                    onEditRecord: onEditRecord,
-                    onDeleteRecord: { record in
-                        let deletedID = record.id
-                        onDeleteRecord(record)
-                        if let deletedID {
-                            sessionBridge.clearCachedDraft(for: deletedID)
+                if isCompact {
+                    HanlinCompactRecentChats(
+                        chatRecords: chatRecords,
+                        temporaryChatIDs: sessionBridge.temporaryChatIDs,
+                        libraryZoom: libraryZoom,
+                        onSelectConversation: { record in
+                            guard isCompact else { return }
+                            guard let id = record.id else { return }
+                            navigate(validating: { try requireDestination(record, id: id) }) { path.append(.chat(id)) }
+                        },
+                        onOpenLibrary: {
+                            guard isCompact else { return }
+                            navigate { path.append(.allConversations) }
+                        },
+                        onTogglePin: onTogglePin,
+                        onEditRecord: onEditRecord,
+                        onDeleteRecord: { record in
+                            let deletedID = record.id
+                            onDeleteRecord(record)
+                            if let deletedID {
+                                sessionBridge.clearCachedDraft(for: deletedID)
+                            }
                         }
-                    }
-                )
+                    )
+                }
             }
             .padding(.horizontal, 18)
             .padding(.top, 12)
@@ -571,7 +613,7 @@ struct HanlinCompactChatWorkspace: View {
             onRefresh()
         }
         .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("hanlin-compact-home-screen")
+        .accessibilityIdentifier(isCompact ? "hanlin-compact-home-screen" : "hanlin-wide-home-screen")
     }
 
     private var welcomeHeroSection: some View {
@@ -670,7 +712,7 @@ struct HanlinCompactChatWorkspace: View {
             isInputActive: $isCompactComposerInputActive,
             dockContextKey: activeComposerKey,
             availableWorkspaceSize: availableSize,
-            isWorkspaceObscured: showsHistory,
+            isWorkspaceObscured: isCompact && showsHistory,
             onNativeEditorLifecycle: { editor, event in
                 keyboardOwner.observe(editor, event: event)
             },
