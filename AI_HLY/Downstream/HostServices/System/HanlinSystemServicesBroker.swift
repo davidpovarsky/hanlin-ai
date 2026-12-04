@@ -669,6 +669,11 @@ extension HanlinSystemServicesBroker {
             // Apply the original trusted Contacts policy before generic JSON parsing.
             try HanlinAppleContactsInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
         }
+        if inputFamily == "motion" {
+            // Admit the known native family before generic parameter Data.
+            try requireCapability("motion", in: context)
+            try HanlinAppleMotionInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
         if inputFamily == "calendar" {
             // The original registered operation and authority are already known.
             // Admit its parameter bytes before generic Data and JSON parsing.

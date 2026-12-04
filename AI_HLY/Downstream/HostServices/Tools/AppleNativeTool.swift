@@ -410,6 +410,10 @@ struct AppleNativeTool: NativeTool {
                 // Bound the known Contacts envelope before allocating its JSON data.
                 try HanlinAppleContactsInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
             }
+            if kind == .motion {
+                // The fixed Tool family supplies the original native wire policy.
+                try HanlinAppleMotionInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
+            }
             if kind == .naturalLanguage {
                 // Bound the known family before allocating or parsing its envelope.
                 try HanlinAppleNaturalLanguageInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)

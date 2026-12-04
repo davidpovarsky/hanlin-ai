@@ -258,12 +258,20 @@ export function extractOriginalSDKArchive(archive, destination) {
     'import pathlib, sys, zipfile',
     'target = pathlib.Path(sys.argv[2]).resolve()',
     'with zipfile.ZipFile(sys.argv[1]) as archive:',
+    '    selected = []',
+    '    outputs = set()',
     '    for item in archive.infolist():',
     '        if not item.filename.startswith("MiniAppSDK/") or item.is_dir(): continue',
     '        output = (target / item.filename).resolve()',
     '        if not output.is_relative_to(target / "MiniAppSDK"): raise ValueError("SDK archive path leaves extraction root")',
+    '        if output in outputs: raise ValueError("SDK archive members resolve to the same path")',
+    '        outputs.add(output)',
+    '        selected.append((item, output))',
+    '    for item, output in selected:',
     '        output.parent.mkdir(parents=True, exist_ok=True)',
-    '        output.write_bytes(archive.read(item))'
+    '        payload = archive.read(item)',
+    '        with output.open("xb") as file:',
+    '            file.write(payload)'
   ].join('\n'), archive, destination], {stdio: 'inherit'});
 }
 
