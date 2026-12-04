@@ -502,6 +502,9 @@ struct ModelRowView: View {
                 }
             ))
             .labelsHidden()
+            .accessibilityLabel(Text(model.displayName ?? model.name
+                ?? String(localized: "Model", bundle: HanlinLocalization.bundle)))
+            .accessibilityIdentifier("hanlin-model-visibility-\(model.id.uuidString.lowercased())")
             .tint(.hanlinHLBlue)
         }
         .padding(5)
