@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T02:15:52.825555+00:00",
+  "generated_at": "2026-12-04T03:07:00Z",
   "project": "Hanlin AI",
   "project_id": "ab08f0b45c8143ea95e4494f746bcbcf",
   "conversation_id": "conv-f5da815c6b6640caba308ea76c3d4cfa",
@@ -30,9 +30,7 @@
       "1221153820741149",
       "1221154189307308"
     ],
-    "note": "All44 tasks and current notes/comments were read. Raw snapshot precedes supplemental INT05 compile comment and three milestone task refreshes; source facts and newer supplemental comments are identified separately.",
-    "latest_all_task_refresh": "2026-12-04T02:15:52.825555+00:00",
-    "supplement_path": "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/bridge/asana-refresh-20261204/supplement-0215"
+    "note": "All44 tasks and current notes/comments were read. Raw snapshot precedes supplemental INT05 compile comment and three milestone task refreshes; source facts and newer supplemental comments are identified separately."
   },
   "evidence_boundaries": [
     "Asana open status is not proof that source remains unimplemented. Three mapping tasks are completed;41 other open records are not automatically41 missing implementations.",
@@ -105,7 +103,7 @@
     {
       "commit": "ed55e2d5d9936a52b00b4ee95aadd4cab892bb88",
       "ancestor_of_0da": false,
-      "result": "REAL_MISSING_HUNKS_REQUIRE_INTAKE",
+      "result": "EXACT_APPLICABLE_HUNKS_INTAKEN_NO_NATIVE_ACCEPTANCE",
       "files": [
         "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
         "Scripts/CI/Tests/test_widget_state_observer.py",
@@ -113,16 +111,16 @@
         "Scripts/ProductSplit/paired_descriptor_products.py",
         "tests/test_paired_descriptor_output_identity.py"
       ],
-      "action": "UX owns original UI test changes. Bridge worker audits observer/paired-descriptor applicability. Do not wholesale cherry-pick historical branch or infer a product defect from harness divergence."
+      "action": "Observer two-file intake2158217 and UI two-hunk intake500efe45 complete. Paired descriptor module and all callers absent current source; no unused historical module graft. Native gate remains source-qualified and open."
     },
     {
       "commit": "c562bf756d37101b997cdabe7f6df8c5091c16a8",
       "ancestor_of_0da": false,
-      "result": "RUNTIME_HARNESS_INTAKE_PENDING",
+      "result": "NONANCESTOR_SOURCE_DIFF_STILL_PRESENT_INTAKE_PENDING",
       "files": [
         "AI_HLYTests/RuntimeAutonomyV3Tests.swift"
       ],
-      "action": "Runtime worker has ownership and records pending. No current108-test pass claimed."
+      "action": "Runtime worker freshly confirmed c562 nonancestor of18a5069, exact RuntimeAutonomyV3Tests.swift diff13 added/178 removed. No intake or source-equivalence acceptance, no original108 current-native credit."
     },
     {
       "commit": "ce39fe41fb88078111b76bf3e68660efb8dae2c3",
@@ -141,7 +139,7 @@
     {
       "area": "Studio",
       "owner": "miniapps_ux_studio",
-      "detail": "Existing catalog visibility, SDK example search/engine filter, real copy diagnostics, Hebrew and source-folder cancellation are actively being fixed in original Studio."
+      "detail": "Original catalog/search/engine filter/copy diagnostics/Hebrew/cancellation fixes delivered in c91a5248. Actual native Studio acceptance remains open; UX now implementing original export."
     },
     {
       "area": "Studio graphical authoring",
@@ -151,17 +149,17 @@
     {
       "area": "Studio AI creation",
       "owner": "miniapps_ux_studio + W1/Host bridge",
-      "detail": "write_miniapp supports creation but current repair coordinator only accepts purpose=repair; legitimate existing creation/composer route is still being inspected."
+      "detail": "UX reports original creation936f903b plus transfer18a5069 ready and root review CLEAR. Real original-tool live-provider/UI selector added but NOT_RUN; no native/live acceptance inferred."
     },
     {
       "area": "Historical native harness intake",
       "owner": "UX for UI; Bridge for widget observer; runtime for c562",
-      "detail": "ed55/c562 contain non-ancestor validation changes; qualify exact hunks and original acceptance inputs before next affected native run."
+      "detail": "Runtime worker freshly confirmed c562 nonancestor of18a5069, exact RuntimeAutonomyV3Tests.swift diff13 added/178 removed. No intake or source-equivalence acceptance, no original108 current-native credit. ed55 observer/UI applicable hunks are intaken."
     },
     {
       "area": "Original SDK/guide/artifact applicability",
       "owner": "Original PRO03/release11301",
-      "detail": "The original task reports the narrow generator repair published as e18c8a08 with focused RED2→GREEN2/2. Same-owner Node401 reprepare, sealed original native artifact/source admission and full shipping-archive/native gates remain. No duplicate generator change, producer or catalog is allocated."
+      "detail": "Generator correction and locked-input workflow delivered. Full shipping-archive check, current generated provenance/Node Host preparation, artifact source admission and original producer/system acceptance remain original-owner work."
     }
   ],
   "tasks": [
@@ -201,11 +199,6 @@
       "asana_completed": false,
       "asana_modified_at": "2026-12-03T11:11:05.406Z",
       "latest_comment_ids": [
-        "1220917858179998",
-        "1220922392808481",
-        "1220923036652959",
-        "1220923521857371",
-        "1220923522391804",
         "1220929956745964",
         "1220940948534782",
         "1220946780617512",
@@ -236,7 +229,7 @@
       "assessment": "PARTIAL_IMPLEMENTATION_AND_ACCEPTANCE_OPEN",
       "existing_source": "Active Expo/NativeScript/ScriptWidget system feature implementations are present; original mappings distinguish implemented APIs, compositions and unavailable OS capabilities.",
       "verified_evidence": "The completed feature inventory is an audit baseline, not28 accepted runtime features. Current source lineage checked; historical receipts are not relabeled as current native passes.",
-      "remaining": "Graphical Studio generation and dedicated AI creation UI still have implementation gaps. Runtime/system/widget/Shortcuts acceptance, producer source applicability and historical harness intake remain open.",
+      "remaining": "Visual source/property editing and original export are actively being implemented by UX. Dedicated creation source936/18a delivered; real live/Studio acceptance open. Runtime/system/widget/Shortcuts and coherent SDK source admission remain open.",
       "owner": "FINAL05; UX/Studio worker; original PRO03; FINAL03 Apple",
       "source_paths": [
         "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
@@ -276,11 +269,6 @@
       "asana_completed": false,
       "asana_modified_at": "2026-11-16T16:05:18.838Z",
       "latest_comment_ids": [
-        "1220512413354922",
-        "1220512678593535",
-        "1220512416032933",
-        "1220539630119120",
-        "1220539646203133",
         "1220539612369910",
         "1220539914655205",
         "1220541058072026",
@@ -355,11 +343,6 @@
       "asana_completed": false,
       "asana_modified_at": "2026-12-04T00:17:29.175Z",
       "latest_comment_ids": [
-        "1220511831934618",
-        "1220512393893343",
-        "1220512738560600",
-        "1220512682769199",
-        "1220539630130147",
         "1220539466277609",
         "1220539892191796",
         "1220541303240344",
@@ -388,7 +371,6 @@
       "asana_completed": false,
       "asana_modified_at": "2026-11-13T10:48:08.494Z",
       "latest_comment_ids": [
-        "1220500074911795",
         "1220500326411348",
         "1220509083997136",
         "1220508938833561",
@@ -464,13 +446,8 @@
       "name": "[MINIAPPS-BRIDGE-03] MiniApps producer — קלט/תוצאות וחלונות לפי invocation",
       "group": "bridge",
       "asana_completed": false,
-      "asana_modified_at": "2026-12-04T02:14:43.630Z",
+      "asana_modified_at": "2026-12-04T03:03:10.089Z",
       "latest_comment_ids": [
-        "1220917252669946",
-        "1220917894113518",
-        "1220917834536143",
-        "1221053814974456",
-        "1221055485716933",
         "1221058506699818",
         "1221152679142590",
         "1221152984764783",
@@ -480,7 +457,7 @@
       "assessment": "NEW_SOURCE_FIX_NATIVE_GATE_OPEN",
       "existing_source": "Original input/result/window producer and cold restore paths exist. A stored result now acknowledges only an identical completion, rejecting conflicting or stale-session outcomes.",
       "verified_evidence": "2faee8d8+4c1349a: exact original method-body component baseline2FAIL to candidate2PASS. Original app test bodies were added; they remain NOT_RUN in full app. Source published by parent inPR38/db14. Historical23/2 repairs are separately qualified.",
-      "remaining": "Run only affected real app selectors with the coordinated new candidate; preserve original25 producer ownership. Original73ff run47237753102 failed before native launch. The original task now reports the precise generator fix published (e18c8a08; focused RED2→GREEN2/2), while same-owner NodeHost reprepare, shipping-archive validation, native artifact/source admission and native25 remain open.",
+      "remaining": "Single original coherent source/native producer admission and current app selectors remain open. Generator fix and locked-input workflow delivered, no new producer run. Node Host must include both Widget leaves. Root owns current integration/publication.",
       "owner": "FINAL05 producer + UX native candidate; original PRO03/release11301",
       "source_paths": [
         "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
@@ -497,11 +474,6 @@
       "asana_completed": false,
       "asana_modified_at": "2026-12-03T22:42:01.124Z",
       "latest_comment_ids": [
-        "1220928953522236",
-        "1220930553073519",
-        "1220931942442129",
-        "1220934940483582",
-        "1220935464444542",
         "1220936041626508",
         "1220936182431935",
         "1220936597544651",
@@ -550,11 +522,6 @@
       "asana_completed": false,
       "asana_modified_at": "2026-11-29T01:05:51.871Z",
       "latest_comment_ids": [
-        "1220910514385442",
-        "1220911903408531",
-        "1220912256337012",
-        "1220913509453573",
-        "1220940180809461",
         "1220940344056618",
         "1220941014053793",
         "1220941455896082",
@@ -581,11 +548,6 @@
       "asana_completed": false,
       "asana_modified_at": "2026-12-04T00:40:53.183Z",
       "latest_comment_ids": [
-        "1221143261392474",
-        "1221143262492618",
-        "1221143068313706",
-        "1221142640409594",
-        "1221142659927964",
         "1221143336616151",
         "1221142849989529",
         "1221142913039355",
@@ -635,7 +597,7 @@
       "assessment": "SOURCE_IMPLEMENTED_SHORTCUTS_GATE_OPEN",
       "existing_source": "Original Shortcuts input/output supports typed JSON text, IntentFile and native String/Int/Double/Bool lists and shared codec. No unsupported generic Dictionary parameter was invented.",
       "verified_evidence": "Current MiniAppsShortcutIntent and tests read. Older Lists attempts failed during build/setup; they are not runtime successes.",
-      "remaining": "Real Shortcuts Dictionary/List chaining, rich files, empty/wrong-type inputs and output consumers on current source; editor input-type harness hunk fromed55 needs qualified intake.",
+      "remaining": "Real Shortcuts Dictionary/List chaining, rich files, empty/wrong-type inputs and output consumers on current source. Exact ed55 input-type UI setup hunks intaken in500efe45; UI execution remains open.",
       "owner": "FINAL05 Shortcuts + UX harness owner",
       "source_paths": [
         "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
@@ -717,16 +679,17 @@
       "latest_comment_ids": [],
       "assessment": "SOURCE_IMPLEMENTED_INTERACTION_GATE_OPEN",
       "existing_source": "Original Expo HanlinWidgetToggle persists desired value/callback through existing action routing; active ScriptWidget original interactive elements remain intact.",
-      "verified_evidence": "Current code and historicalP4/targeted component receipts reviewed; those source-qualified tests are not OS placed-widget or VoiceOver proof.",
+      "verified_evidence": "Current code and historicalP4/targeted component receipts reviewed; those source-qualified tests are not OS placed-widget or VoiceOver proof. New component proof is scoped to the original 487-source Platform graph with explicit Share/executor/Session overlays.",
       "remaining": "Actual widget Toggle/Button interaction, desired-value state, invalid install/generation, cold host and accessibility for current source.",
       "owner": "FINAL05 Widget/native QA",
       "source_paths": [
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinWidgetToggle.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift",
-        "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinExpoWidgetState.swift"
+        "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinExpoWidgetState.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "e2396a8/b69fc0d: original executor actionParameters fixed and verified by 2 real-JSC cases. e06c64e1: declared null/array storage fixed in existing adapter with 3 cases. Actual WidgetKit OS execution remains open."
     },
     {
       "task_id": "1220917858139353",
@@ -734,12 +697,14 @@
       "name": "[SCRIPTABLE-1.8-09][P1] אמינות WidgetKit, timelines, שמירת תוכן ורענון",
       "group": "scriptable",
       "asana_completed": false,
-      "asana_modified_at": "2026-11-28T21:47:02.250Z",
-      "latest_comment_ids": [],
+      "asana_modified_at": "2026-12-04T02:21:13.615Z",
+      "latest_comment_ids": [
+        "1221154427474329"
+      ],
       "assessment": "SOURCE_IMPLEMENTED_RECOVERY_GATE_OPEN",
       "existing_source": "Original atomic snapshots, last-known-good fallback, expiry/timeline, generation and state validation implementations exist.",
       "verified_evidence": "Historical store/package receipts qualify original source; current source checked. ed55 observer/descriptor harness lineage is not fully admitted into0da.",
-      "remaining": "Actual timeline refresh, expiry, cache recovery, cold app state and OS placement proof; review missing observer/paired-descriptor hunks without weakening assertions.",
+      "remaining": "Actual timeline refresh, expiry, cache recovery, cold state and placed-widget OS proof. Historical paired_descriptor_products and every caller are absent current source; standalone module graft was not justified.",
       "owner": "FINAL05 Widget + original lab/harness owners",
       "source_paths": [
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
@@ -748,7 +713,7 @@
         "Scripts/ProductSplit/observe_widget_state.py",
         "Scripts/CI/Tests/test_widget_state_observer.py"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "2158217: exact original ed55 observer and regression controls intaken. Genuine integer wire fixture RED then GREEN; 22 observer and12 fixture controls passed, without native state-transition credit."
     },
     {
       "task_id": "1220917858139541",
@@ -784,14 +749,14 @@
       "assessment": "CONFIRMED_IMPLEMENTATION_GAPS_ACTIVE_OWNER",
       "existing_source": "Original Studio has real source editor, project library, SDK examples, recovery, validate/build/preview/install/export. Original shared component gallery is HanlinComponentCatalogView.",
       "verified_evidence": "UX owner verified missing catalog exposure, example search/engine filtering, copy-error display, Hebrew labels and folder-cancel handling and is fixing those original paths. ComponentDefinition is immutable OpenUI/A2UI metadata, not a source generator.",
-      "remaining": "Graphical selection/property editing that generates real Expo/NativeScript source is not established. Dedicated real Studio AI creation composer route remains under UX/W1 API inspection; repair-only coordinator cannot be relabeled as creation. Native Studio acceptance remains open.",
+      "remaining": "Graphical property/source editing is still being implemented through existing TypeScript LS; original export followup in progress. W4 five required demo categories remain unaccepted. Native Studio and live creation acceptance remain open.",
       "owner": "FINAL05 miniapps_ux_studio with W1 Presentation/ComponentKit",
       "source_paths": [
         "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
         "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
         "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "UX reports c91a5248 original Studio discoverability improvements plus creation936f903b/transport18a5069, parent source review CLEAR. Source-only; actual live-provider/UI selector remains NOT_RUN."
     },
     {
       "task_id": "1220917943178136",
@@ -799,20 +764,24 @@
       "name": "[SCRIPTABLE-1.8-08][P1] רכיבי ווידג׳ט: Buttons, Refresh, Progress/Gauge/Chart, תצוגה מקדימה",
       "group": "scriptable",
       "asana_completed": false,
-      "asana_modified_at": "2026-11-28T21:47:02.241Z",
-      "latest_comment_ids": [],
-      "assessment": "SOURCE_COMPONENTS_PRESENT_NATIVE_GATE_OPEN",
+      "asana_modified_at": "2026-12-04T02:47:09.932Z",
+      "latest_comment_ids": [
+        "1221154459803490",
+        "1221154647768497"
+      ],
+      "assessment": "NEW_SOURCE_FIX_REAL_JSC_COMPONENT_PASS_NATIVE_GATE_OPEN",
       "existing_source": "Original renderers provide Button/refresh/Progress/Gauge/Chart/preview elements and original action plumbing.",
-      "verified_evidence": "Source component mapping and earlier native helper repair inspected. Original73ff producer failed at Button actionParameters generation. Latest owner task reports original generator fix e18c8a08 published with focused RED2→GREEN2/2; no new native proof.",
-      "remaining": "Consume the original producer's published narrow generator fix in its single SDK successor, then complete current placed-widget interaction/layout/preview tests. Do not count26Expo cases vs29ScriptWidget tags as automatic semantic parity.",
+      "verified_evidence": "Source component mapping and earlier native helper repair inspected. Original73ff producer currently has Button actionParameters guide/API validation failure, owned by its sole operator. New component proof is scoped to the original 487-source Platform graph with explicit Share/executor/Session overlays.",
+      "remaining": "Original generator declaration leaf is delivered by its owner. Source-current Node SDK preparation, placed-widget Button/Toggle interaction and layout/preview acceptance remain open. Component count alone does not prove complete semantic parity.",
       "owner": "FINAL05 Widget + original PRO03/release11301",
       "source_paths": [
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetElementView.swift",
         "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinOriginalExpoWidget.swift",
-        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift"
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "e2396a8/b69fc0d: original executor actionParameters fixed and verified by 2 real-JSC cases. e06c64e1: declared null/array storage fixed in existing adapter with 3 cases. Actual WidgetKit OS execution remains open."
     },
     {
       "task_id": "1220917858139672",
@@ -841,25 +810,28 @@
       "name": "[SCRIPTABLE-1.8-11][P0] SDK אחיד, typings, manifest, validator, compiler ו-upstream provenance",
       "group": "scriptable",
       "asana_completed": false,
-      "asana_modified_at": "2026-11-30T16:42:59.701Z",
+      "asana_modified_at": "2026-12-04T03:03:04.196Z",
       "latest_comment_ids": [
-        "1220932957600511",
         "1220933414789133",
         "1220935464443160",
         "1220936872396043",
-        "1220939856777349"
+        "1220939856777349",
+        "1221154713762643"
       ],
-      "assessment": "PUBLISHED_SDK_CONSUMER_ADMISSION_OPEN",
+      "assessment": "DECLARED_STORAGE_CONTRACT_FIXED_CURRENT_SDK_ADMISSION_OPEN",
       "existing_source": "Original SDK73ff publish run47221435521/job144664540712 succeeded; source/catalog remain canonical. Runtime worker owns current compiler/validator residual fixes.",
       "verified_evidence": "Original release468455140 and catalogc43be9d4… are fixed inputs; do not rerun successful producer. Separate consumer archive missing sealed .artifact-manifest.json and current recipe applicability issues are documented.",
-      "remaining": "Consumer installation/source/ABI/lockfile qualification, sealed original native artifacts and same-owner NodeHost reprepare for the published generator change. Full shipping-archive validation/native gates remain open; refresh canonical metadata once for the final source.",
+      "remaining": "Original owner must prepare Node Host and generated provenance for the single final source, then qualify actual consumers/ABI/lockfiles. Neither Widget leaf is a native16 recipe; this does not admit the whole candidate or historical archive.",
       "owner": "Original PRO03/release11301 + FINAL05 runtime_sdk",
       "source_paths": [
         "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
         "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
-        "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift"
+        "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift",
+        "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExactStorageTests.swift",
+        "Scripts/MiniApps/stage-sdk.mjs"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "e06c64e1 implements declared ScriptWidgetJSON null/array storage through existing JSON Data, with baseline2FAIL/1PASS then candidate3PASS. Original collector proves Session and executor membership in SDK fingerprint; generated metadata unchanged."
     },
     {
       "task_id": "1220918048685221",
@@ -916,7 +888,7 @@
       "latest_comment_ids": [],
       "assessment": "SOURCE_IMPLEMENTED_ROUTER_GATE_OPEN",
       "existing_source": "Current original widget snapshots and renderers route per-package/per-instance Expo vs ScriptWidget and validate identifiers.",
-      "verified_evidence": "Original router/store/action source is already present; task age/open status does not require a replacement router. Legacy compatibility retained under freeze.",
+      "verified_evidence": "Original router/store/action source is already present; task age/open status does not require a replacement router. Legacy compatibility retained under freeze. New component proof is scoped to the original 487-source Platform graph with explicit Share/executor/Session overlays.",
       "remaining": "Current-source multi-instance selected-package routing, missing/invalid generation and actual placed-widget action proof.",
       "owner": "FINAL05 Widget/native QA",
       "source_paths": [
@@ -924,9 +896,10 @@
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
         "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
         "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinOriginalExpoWidget.swift",
-        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift"
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "e2396a8/b69fc0d: original executor actionParameters fixed and verified by 2 real-JSC cases. e06c64e1: declared null/array storage fixed in existing adapter with 3 cases. Actual WidgetKit OS execution remains open."
     },
     {
       "task_id": "1220033290541206",
@@ -959,16 +932,17 @@
       "latest_comment_ids": [],
       "assessment": "SOURCE_IMPLEMENTED_SCRIPTWIDGET_GATE_OPEN",
       "existing_source": "Original ScriptWidget component/runtime source is retained and wired through native ScriptWidget element rendering; Apache2 attribution remains.",
-      "verified_evidence": "Current original source inspected; do not recreate29components or reactivate frozen Scripting-JSC MiniApp engine.",
+      "verified_evidence": "Current original source inspected; do not recreate29components or reactivate frozen Scripting-JSC MiniApp engine. New component proof is scoped to the original 487-source Platform graph with explicit Share/executor/Session overlays.",
       "remaining": "Current native original extension/rendering, lifecycle and real interaction coverage using the admitted native inputs.",
       "owner": "FINAL05 Widget/native QA",
       "source_paths": [
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetElementView.swift",
         "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
-        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift"
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "e2396a8/b69fc0d: original executor actionParameters fixed and verified by 2 real-JSC cases. e06c64e1: declared null/array storage fixed in existing adapter with 3 cases. Actual WidgetKit OS execution remains open."
     },
     {
       "task_id": "1220033290521100",
@@ -1167,16 +1141,17 @@
       "latest_comment_ids": [],
       "assessment": "SOURCE_IMPLEMENTED_LIFECYCLE_GATE_OPEN",
       "existing_source": "Original stores/routers validate install/generation/artifact identity, atomic state, revision/nonces and cache fallback.",
-      "verified_evidence": "Source and original store tests inspected; preserving old data/last-known-good is distinct from replaying unknown side effects.",
+      "verified_evidence": "Source and original store tests inspected; preserving old data/last-known-good is distinct from replaying unknown side effects. New component proof is scoped to the original 487-source Platform graph with explicit Share/executor/Session overlays.",
       "remaining": "Actual app-closed/uninstall/timeout lifecycle, timeline/cache refresh and invalid state on native system surfaces; no unnecessary Hanlin permission gate.",
       "owner": "FINAL05 Widget/native QA",
       "source_paths": [
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
         "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptExtensionStoreTests.swift",
         "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
-        "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinExpoWidgetState.swift"
+        "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinExpoWidgetState.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift"
       ],
-      "new_delta": "No new product change allocated by this row."
+      "new_delta": "e2396a8/b69fc0d: original executor actionParameters fixed and verified by 2 real-JSC cases. e06c64e1: declared null/array storage fixed in existing adapter with 3 cases. Actual WidgetKit OS execution remains open."
     },
     {
       "task_id": "1221152680456641",
@@ -1203,318 +1178,53 @@
       "new_delta": "No new product change allocated by this row."
     }
   ],
-  "source_files": {
-    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift": {
-      "git_blob": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
-      "bytes": 18267,
-      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": {
-      "git_blob": "961ee060bb02d10835e5631b7009ee06e98caa85",
-      "bytes": 8336,
-      "sha256": "21d1efbec005cf40a1aabfdaebbc942e669f070a8992d85d4ee15c093521e53c",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift": {
-      "git_blob": "a05e10ab718f364aa3320b4570f738149245d16e",
-      "bytes": 24160,
-      "sha256": "960fec8103bf0452804b740aeaa479efc0a751363eb9800afcd2cc0159a292b1",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift": {
-      "git_blob": "f9b1d028135c2eec243a03cca9f39e1a9a503b41",
-      "bytes": 27770,
-      "sha256": "6b79965f3e39ee6caf34aa2c40fc134208f77488b6369500f72ed4e07678f91c",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationService.swift": {
-      "git_blob": "727ad535bb694efb5e34e92960c3563f466c3bb1",
-      "bytes": 4789,
-      "sha256": "9749f0fe2ce0823ae9faeea39d718283154b110df720bec02f8baa886e6c212d",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift": {
-      "git_blob": "6e53a5dcaec0b46e36ee314cba4e2c152bae6b4d",
-      "bytes": 11436,
-      "sha256": "a50fcd574c1716c62440ec46ed58e4576d0906c3084b9a7a0e1b3ddad97a1048",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift": {
-      "git_blob": "3f201c537268b9728fe711e184b0092f9bb7200b",
-      "bytes": 19647,
-      "sha256": "55901eccfd937d53f8bb49422b9ebc13eda5f4c1b2c8119011d843ed6058dc2c",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/MiniAppPicker.swift": {
-      "git_blob": "9ac28d94a97c4f460f046d7ce9eae4e755068a34",
-      "bytes": 18335,
-      "sha256": "b7b54c73a4b08717123f444c73b6be6880e6342641d44ce82940098c7efd6f7b",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "HanlinMiniAppsTests/CrossAppInvocationTests.swift": {
-      "git_blob": "4855f242f5ded8ec52c89df576b1e8fd4a92d749",
-      "bytes": 15726,
-      "sha256": "61b24f5378897f7c2b5fd2a888e68a189fdbbe91174454acde4c573d939c4df6",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift": {
-      "git_blob": "efdccf1ecf7c7533200a65407a1a3795e9601776",
-      "bytes": 16315,
-      "sha256": "88eaefa67a733beb153d2c0d3310de2e23ae85c80bf854f22b161c0b9e49ebeb",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift": {
-      "git_blob": "fa3ea3903c1650dbef0ea278bf9bbea4c2b5dfa4",
-      "bytes": 22742,
-      "sha256": "8473cbefd386ff4c1eb719256bd12656174269c643a622f25aa8be3c19dd0e71",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinOriginalExpoWidget.swift": {
-      "git_blob": "cee6fbd6abb49f4b07f161fb30105dc01c633fac",
-      "bytes": 7818,
-      "sha256": "e103056e846e54c6cde439b5eba5b193b8261ac25b081cbf93ddcc2d0ff7b3b7",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift": {
-      "git_blob": "189c9e65469192e5b20d2ce5888b3a89c3c98364",
-      "bytes": 29715,
-      "sha256": "e7ba266506c6461791a019d9fb8ea25e5e7736cc887b26df9e5335345ff1a681",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentCatalogView.swift": {
-      "git_blob": "5307d3f9b51358050486c9d9c08535756b9e4a82",
-      "bytes": 3653,
-      "sha256": "88e23d82060089fd86a1e10d3f451e04896113adcd1950ce1b93a2fba8305f6c",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift": {
-      "git_blob": "56a1e10a0fcad9a6f35b16736946e1f0db36dc76",
-      "bytes": 31677,
-      "sha256": "1298b4e420292a4e331cad7903f119861ae6df675a4fc90456fbde2bae24efd9",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift": {
-      "git_blob": "5c6246846baa20c4880d8467d7667106981d57c4",
-      "bytes": 1555,
-      "sha256": "38ea9cf373f082c93701f58fa801bde577ed4d278134970e524877a2862bb515",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift": {
-      "git_blob": "bf3d253c638c4716aaf86d41174c069e56d95c00",
-      "bytes": 379729,
-      "sha256": "cee38f59751dba34e5867790e6d67bb340f04b260b1bc9df59756aafd5235299",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m": {
-      "git_blob": "7bbc804da241fe31d6e860eaedd064a192b97e49",
-      "bytes": 35889,
-      "sha256": "28909ea2c10145989c4605613f0ac6cc0185a5b34397bab70f8253291a004b3d",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPlatform/Sources/HanlinExtensionContracts/HanlinExtensionHostConfiguration.swift": {
-      "git_blob": "efe85c9129b9cefbe08879334b2250426746cb29",
-      "bytes": 6237,
-      "sha256": "447e9a0b9671b237ca2a20263c0e134c4ab7b3dbf82e9407171835c8adcba3a5",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift": {
-      "git_blob": "a0ded0018072a8596fad6c6c412603ad46140bc7",
-      "bytes": 19140,
-      "sha256": "15e8e558d319a9880b2b03719d812656f93d58b000f650014f96c64eea30d092",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift": {
-      "git_blob": "00341597ea77fb9ad2e5ef203e32fdc202e7857c",
-      "bytes": 12375,
-      "sha256": "d860b5c0cdbca3dee7b841a8d3b4cc75090bf26dcc5b1c29ec2f7cbdbf3e0db7",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift": {
-      "git_blob": "d17a6936e4ffe67682f82c2690922489bf5240b6",
-      "bytes": 20060,
-      "sha256": "41fd39f65fce8062a5b4851256e9d88d0765cb12b7db86b050fdbf8e726fdb09",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift": {
-      "git_blob": "521d753d3257e5baf813203a72ddbcbebeeeb9de",
-      "bytes": 17808,
-      "sha256": "ef8e5d32329e00a040a307d2c31a372d439657a83f61356134158d5f1cadfd12",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift": {
-      "git_blob": "477b432835a9dba0c0b9aa4220604845d61efba2",
-      "bytes": 25447,
-      "sha256": "e6ae932f6fd5fbbd8fe6c605b26d7a3221cea4feb68999d1d1edab2c8abe638e",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationDelivery.swift": {
-      "git_blob": "f4f1accbba6c3963d8f71583ce8eb83d0e9eebd9",
-      "bytes": 1642,
-      "sha256": "a4b62b10cbb9db99061aa929cda00dc32fb085ea572607daabc58043d7859efd",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinAppExtensionsSDK/Tests/HanlinNotificationExtensionTests/HanlinNotificationDeliveryTests.swift": {
-      "git_blob": "43d00d6c2c7f13e4c7bac1fabb04ca79f7eef9c2",
-      "bytes": 4145,
-      "sha256": "cc4f9f46c808d72648f6eb62fed867fce18edd17359a38ce0e041b9b81dbe97b",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "HanlinMiniAppsExtensions/Notification/NotificationService.swift": {
-      "git_blob": "4a8de3f8e54c668664218cd9a9acd778c895f382",
-      "bytes": 235,
-      "sha256": "82f906b9759f275e52db99a9354642546f0b4f9f89437c4c9031e92460e627a9",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift": {
-      "git_blob": "ffb095f5ede2faf4d540fbdb5bae387bb1fdf41a",
-      "bytes": 4266,
-      "sha256": "b7a07ed5b111d9272ff5b1334dfa7b1d51562a87f49211d3b3ab4af8b7178b39",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeTests.swift": {
-      "git_blob": "15535b3e818c14f643f8ccad8921ce116cbf6a9e",
-      "bytes": 14181,
-      "sha256": "15bcb9245b5f999142d83af99a9fcb22dd74a3842fb9ab232b7204224e96acba",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift": {
-      "git_blob": "2ea78322384c6c69ba86613b4043d4d58d17a106",
-      "bytes": 11575,
-      "sha256": "f5d10d9cfe428a1be99f9c9314820de9484100ea3ab752c82134f562e74f46dd",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift": {
-      "git_blob": "2ab1d53c777cb238d419106db46dabcf29b83c25",
-      "bytes": 5834,
-      "sha256": "1553704463c32e72e07fc6b6c1464df286e01d65c003fd6cb9bdb5e6170cb77a",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift": {
-      "git_blob": "c4d85040c8160179a36116bb474996bd486e2b63",
-      "bytes": 2635,
-      "sha256": "7372481af84e7e8991bbd77dbcf598b7ca09bd204f63ffdcb2c73d6b93dc43e0",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinWidgetToggle.swift": {
-      "git_blob": "42f1e0ac833e480020e90ef367f5812b2407d377",
-      "bytes": 2497,
-      "sha256": "078818a52513afef71e5b4390ade5dcb0d7d476277ea779b9c0ca00925614017",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift": {
-      "git_blob": "b3d988be6d2d10e7c033a96c1cd2cd8022343653",
-      "bytes": 10953,
-      "sha256": "781efebc72d75d0942f0d8a48b7713d3c3cfe2057947fdfbcfa04b000ea59ca6",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift": {
-      "git_blob": "deee783a81258f2fd5e163bdf337bb24268e4a30",
-      "bytes": 1771,
-      "sha256": "0c211cf56adf9ad479b3407d99a1c4a88f233a6a9bf64d8f84c3d48d399d65df",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinExpoWidgetState.swift": {
-      "git_blob": "a4f58fe1800cdbbfbba5eabd4c019d95e9d0be96",
-      "bytes": 13188,
-      "sha256": "084a2268cbe499728a40075e6f546ace08ab0ec3ec98ed93a5ea5e6c5b73c614",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift": {
-      "git_blob": "476381c9157e83d704e9ec9410e3098542451905",
-      "bytes": 57913,
-      "sha256": "0085600e6e48bb8e40565a85e081403854639279e82f2bc72664cf7f56e69248",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptExtensionStoreTests.swift": {
-      "git_blob": "fb18675102e84e91f323154e00de5023a97a5955",
-      "bytes": 10276,
-      "sha256": "4bf383b1311c688de6980bdb8485b49e17f46ad2c9fe3102cc8153bbddb0a32e",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Scripts/ProductSplit/observe_widget_state.py": {
-      "git_blob": "d61ddb3e772717e1052d501c16b0c230f0c9ab5b",
-      "bytes": 30167,
-      "sha256": "68b84fcc6475a125e1424c774c9337dde5fbde06f92becec1e6b3782389e8be6",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Scripts/CI/Tests/test_widget_state_observer.py": {
-      "git_blob": "159948bb9ff09353305c5120760e096b3b781a97",
-      "bytes": 25139,
-      "sha256": "0c2f1d995b7c6988d2a15f8b36ef6e0f6a2a956c9db2872f35ee9d8dc6fcaa83",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "HanlinMiniAppsApp/MiniAppsStudioProject.swift": {
-      "git_blob": "071ea38c32d380538750e14c8cfbbeec7b73e703",
-      "bytes": 10308,
-      "sha256": "8aac1b49b5e4242ecf805f58cdc4aeb20fc02cecc2fcc680e547060e45ac0e2e",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetElementView.swift": {
-      "git_blob": "b8a7db9444e2ff3a05b229359e69b33699ed592e",
-      "bytes": 6916,
-      "sha256": "55ef079020840873491c983687a2839b7da84ee80f4270fb7d4ad3b91d1fc1b3",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityOperationQueue.swift": {
-      "git_blob": "5a116877f6b186992fa67c5a9648fad5634ec7d9",
-      "bytes": 1341,
-      "sha256": "a60d498fa2674563f99d87d5fb60a75c13732723d997e1c672edb0a9b96b342a",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinLiveActivityOperationQueueTests.swift": {
-      "git_blob": "a40a7a6c46e01153e59c96b3918248e73917f2a9",
-      "bytes": 3993,
-      "sha256": "ef98466a38c9ac8798caa755309b8cfd1027dec2ee8a991ab3399d87f3923dce",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "AI_HLYTests/RuntimeAutonomyV3Tests.swift": {
-      "git_blob": "086f4a64011c51034e0586bcc5d74d13a0d590a9",
-      "bytes": 102068,
-      "sha256": "02015ecd575ff3c445d56c555636a3db7715da5668e0ee564b5d4d637b9a470b",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "AI_HLY/Downstream/MiniApps/CompiledMiniAppExposureRegistry.swift": {
-      "git_blob": "f6190b47fb17b599b85d76a366583af854a1f0fe",
-      "bytes": 3446,
-      "sha256": "c34f53969ed78a39ee28a653b3ad3205b3b123e47a2ca15404f373a510f7399e",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinParityMiniApp/Sources/HanlinParityMiniApp/SwiftParityMiniApp.swift": {
-      "git_blob": "538188d7f47eb595cda2a32ec0439da7327fc226",
-      "bytes": 13486,
-      "sha256": "61f91827d2de98a5d94ffb47b080e14aa4ec2f0cee381dcdeb27884256d9aca0",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    },
-    "Packages/HanlinParityMiniApp/Tests/HanlinParityMiniAppTests/SwiftParityMiniAppTests.swift": {
-      "git_blob": "9bc45dfed9442013d35a75001cd22d0ab71f302b",
-      "bytes": 2276,
-      "sha256": "6ad3e127aa8e7c26ac660d62be06e65e810b6b1a33479334d25e4a3bdb6f34aa",
-      "reference": "9330ae6385f1c440bd165995cc0c26e3d476426b"
-    }
+  "revision": "POST_LEDGER_ORIGINAL_SOURCE_FIXES_R2",
+  "prior_ledger": {
+    "commit": "9d2a1cea5014a949fa8ebfc4ef4a1f691bb8b0b3",
+    "sha256": "09e175e024cd29d6ce7467aabf082b729efe249f8faa279591ee19700a07c56e",
+    "source_inventory_reference": "9330ae6385f1c440bd165995cc0c26e3d476426b",
+    "note": "The original 48-file source inventory remains point-in-time evidence, not the entire latest candidate."
   },
-  "source_paths_changed_since_baseline": [
-    "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
-    "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
-    "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
-    "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
-    "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
-    "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationDelivery.swift",
-    "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationService.swift",
-    "Packages/HanlinAppExtensionsSDK/Tests/HanlinNotificationExtensionTests/HanlinNotificationDeliveryTests.swift",
-    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
-    "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift"
+  "latest_asana_refresh": {
+    "timestamp": "2026-12-04T03:04:00Z",
+    "tasks": 44,
+    "comment_limit": 50,
+    "source": "asana.get_task",
+    "saturated_comment_pages": [
+      "1220828323139535"
+    ],
+    "comment_note": "Connector has no comment pagination. Integration task reaches 50-comment limit. Complete current task notes and parent messages retained; unseen comments are not claimed."
+  },
+  "worker_current_source": "e06c64e1f4bf246f638aed34a3548104e864a7d7",
+  "post_ledger_product_changes": [
+    {
+      "commit": "2158217fb9cd8d63a9b9be3367def6602a4edf1e",
+      "area": "Widget state observer",
+      "status": "Exact original ed55 two-file intake. Genuine integer-wire RED then 22 observer and 12 fixture controls PASS; portable harness only."
+    },
+    {
+      "commit": "500efe45d529cc2a7e3ebb66e6f6c248b6f25052",
+      "area": "System UI original ed55 intake",
+      "status": "UX exact two original hunks, 52 selectors preserved. Parent typechecked 7 XCTest sources, not application UI execution."
+    },
+    {
+      "commit": "e2396a80332bc834e04ade00d70aa238dbf32613",
+      "evidenceCommit": "b69fc0d95ab82291e4e0ebe76e4ebd502625f3d3",
+      "area": "ScriptWidget actionParameters",
+      "status": "Missing executor argument fixed; frozen original real-JSC component RED2 then GREEN2. Button/Toggle parameters, desired Boolean, persisted nonce and reopen checked."
+    },
+    {
+      "commit": "e06c64e1f4bf246f638aed34a3548104e864a7d7",
+      "area": "ScriptWidget exact JSON storage",
+      "status": "Existing JSON-Data adapter accepts declared null/arrays across cold invocation. Frozen baseline2 CFNull failures plus1 passing binary control; candidate3 PASS. macOS component only."
+    }
   ],
-  "latest_original_generator_handoff": {
-    "task_id": "1220823277507811",
-    "source": "task DESCRIPTION, modified2026-12-04T02:14:43.630Z",
-    "branch": "hanlin/otz-final05-scriptwidget-action-parameters-20261204",
-    "base": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
-    "tests_commit": "fd6ff6ca678490dca148b637e69abd6e201b5d6a",
-    "fix_commit": "e18c8a086bf73f1fdb08b7f5eeeff1861788e750",
-    "evidence_commit": "a9f2b9cbc71b79515988440b55be43815f06be05",
-    "reported_validation": "Original generator plus genuine TypeScript focused RED2 -> GREEN2/2; no native claim",
-    "qualification": "Publication and validation reported by the original active task owner; this worker has not independently opened all nine published file bytes. Parent notified for single successor intake.",
-    "remaining": "Same-owner Node401 Host preparation with changed generator, actual shipping-archive validator, source admission, original native25/Simulator and full App acceptance."
+  "original_sdk_successor": {
+    "owner": "Original PRO03 / release11301_seal",
+    "generator_leaf": "e18c8a086bf73f1fdb08b7f5eeeff1861788e750",
+    "generator_evidence": "a9f2b9cbc71b79515988440b55be43815f06be05",
+    "locked_native_route": "25a06ae610c1f629192c76fca12a7ed309f0e749",
+    "locked_route_evidence": "b48d086bc896c537ad7cc923abbb018318fe0203",
+    "status": "Source leaves delivered. Sole original dispatcher awaits one coherent frozen source. Node SDK fingerprints both new Widget Swift leaves. No new full producer/native25/source-current SDK release claimed."
   }
 }
