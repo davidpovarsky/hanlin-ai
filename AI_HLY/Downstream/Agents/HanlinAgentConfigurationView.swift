@@ -48,17 +48,26 @@ struct HanlinAgentConfigurationView: View {
                 HanlinToolIdentityEditor(key: HanlinToolIdentityKey.agent(profile.id.uuidString.lowercased()),
                                          symbol: profile.icon.isEmpty ? "person.crop.circle" : profile.icon,
                                          onSymbolChange: { profile.icon = $0 })
-                Menu {
-                    ForEach(templates) { model in
-                        Button(model.presentationName) {
-                            do {
-                                guard let snapshot = try model.agentProfileSnapshot() else { return }
-                                replaceDraft(with: snapshot)
-                            } catch { self.error = error.localizedDescription }
+                NavigationLink {
+                    HanlinAgentTemplateBrowserView(
+                        templates: templates.compactMap { try? $0.agentProfileSnapshot() },
+                        destination: profile
+                    ) { selected, openingDraft in
+                        let row = models.first {
+                            !$0.isDeleted && $0.identity == "agent"
+                                && $0.id == selected.profile.id && $0.modelContext === modelContext
                         }
+                        let current = try row?.agentProfileSnapshot()
+                        try HanlinAgentTemplateSelection.apply(template: selected, destination: openingDraft,
+                            currentTemplate: current, currentDestination: profile) { source in
+                                replaceDraft(with: source)
+                            }
                     }
-                } label: { Label(text("Use an agent as a template"), systemImage: "square.on.square") }
+                } label: {
+                    Label(HanlinAgentTemplateText.string("Agent templates"), systemImage: "square.on.square")
+                }
                 .disabled(templates.isEmpty)
+                .accessibilityIdentifier("hanlin-agent-template-browser-open")
             }
 
             toolSection
