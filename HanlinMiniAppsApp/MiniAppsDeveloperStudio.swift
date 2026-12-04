@@ -1170,6 +1170,7 @@ private struct MiniAppsStudioPropertiesView: View {
     @State private var showsPropertyInsertion = false
     @State private var showsComposition = false
     @State private var showsStructure = false
+    @State private var showsStructuredValues = false
 
     var body: some View {
         NavigationStack {
@@ -1191,6 +1192,11 @@ private struct MiniAppsStudioPropertiesView: View {
                         }
                         .disabled(project.isBusy || isLoading)
                         .accessibilityIdentifier("miniapps-visual-manage-children")
+                        Button(studioStructuredText("Data and options"), systemImage: "list.bullet.rectangle") {
+                            showsStructuredValues = true
+                        }
+                        .disabled(project.isBusy || isLoading)
+                        .accessibilityIdentifier("miniapps-visual-structured-values")
                     }
                 }
                 if isLoading {
@@ -1286,6 +1292,9 @@ private struct MiniAppsStudioPropertiesView: View {
             }
             .sheet(isPresented: $showsStructure) {
                 MiniAppsStudioStructureView(project: project)
+            }
+            .sheet(isPresented: $showsStructuredValues) {
+                MiniAppsStudioStructuredValuesView(project: project)
             }
             .task(id: "\(project.version):\(project.selection.location)") {
                 isLoading = true

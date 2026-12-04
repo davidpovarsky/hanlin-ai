@@ -11,6 +11,7 @@ import {createMiniAppVisualBindings, bindingDiagnosticDelta} from './miniapp-vis
 import {createMiniAppVisualPropertyInsertion} from './miniapp-visual-property-insertion.mjs';
 import {createMiniAppVisualComposition} from './miniapp-visual-composition.mjs';
 import {createMiniAppVisualStructure} from './miniapp-visual-structure.mjs';
+import {createMiniAppVisualStructuredValues} from './miniapp-visual-structured-values.mjs';
 
 const engines = new Set(['expo', 'nativescript', 'scriptwidget']);
 const ignoredDirectories = new Set(['node_modules', '.git', '.hanlin-build', '.hanlin-authoring']);
@@ -1021,7 +1022,8 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
   runtimeKind, appleTypesSHA256, edit, includeVisualBindings = false, bindingEdit, bindingFile, validateBindingProposal,
   includeVisualPropertyInsertion = false, propertyInsertionEdit,
   includeVisualComposition = false, compositionComponentID, compositionEdit, compositionContext,
-  includeVisualStructure = false, structureEdit, structureContext}) {
+  includeVisualStructure = false, structureEdit, structureContext,
+  includeVisualStructuredValues = false, structuredValuesEdit}) {
   const visual = {schemaVersion: 1, engine: input.engine, sourceSHA256: sha256(source),
     status: 'unsupported', properties: [], unsupportedProperties: []};
   const targets = new Map();
@@ -1136,6 +1138,12 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
     compilerVersion: ts.version, manifestSHA256: sdk.manifestSHA256, appleTypesSHA256,
     visual, provenance, isWritable, ...structureContext, validateProposal: validateBindingProposal
   }) : undefined;
+  const structuredValues = includeVisualStructuredValues || structuredValuesEdit !== undefined
+    ? createMiniAppVisualStructuredValues({
+      ts, checker, sourceFile, source, file: bindingFile, version, engine: input.engine,
+      compilerVersion: ts.version, manifestSHA256: sdk.manifestSHA256, appleTypesSHA256,
+      visual, provenance, isWritable, primitiveType, validateProposal: validateBindingProposal
+    }) : undefined;
   const append = async ({name, symbol, valueNode, spanNode, implicit = false, jsx = false, quoted = false, type}) => {
     await bindings?.append({name, symbol, type, valueNode, spanNode, implicit, jsx});
     const reject = (reasonCode, reason) => visual.unsupportedProperties.push({name, reasonCode, reason});
@@ -1197,6 +1205,7 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
           await propertyInsertion?.collect({opening, propsType, counts});
           await composition?.collect({selected, opening, propsType, counts});
           await structure?.collect({selected, opening, propsType, counts});
+          await structuredValues?.collect({opening, propsType, counts});
           for (const attr of opening.attributes.properties) {
             const name = attr.name.getText(sourceFile);
             if (counts.get(name) > 1) {
@@ -1238,9 +1247,10 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
   const insertionResult = await propertyInsertion?.finish(propertyInsertionEdit);
   const compositionResult = await composition?.finish(compositionEdit);
   const structureResult = await structure?.finish(structureEdit);
+  const structuredValuesResult = await structuredValues?.finish(structuredValuesEdit);
   if (bindingEdit !== undefined || propertyInsertionEdit !== undefined || compositionEdit !== undefined
-    || structureEdit !== undefined || edit === undefined)
-    return {visual, ...bindingResult, ...insertionResult, ...compositionResult, ...structureResult};
+    || structureEdit !== undefined || structuredValuesEdit !== undefined || edit === undefined)
+    return {visual, ...bindingResult, ...insertionResult, ...compositionResult, ...structureResult, ...structuredValuesResult};
   const rejected = (code, message) => ({visual, visualEdit: {schemaVersion: 1, status: 'rejected', code, message}});
   const fields = new Set(['schemaVersion', 'version', 'sourceSHA256', 'manifestSHA256', 'appleTypesSHA256', 'propertyID', 'literalKind', 'value']);
   if (!edit || typeof edit !== 'object' || Array.isArray(edit) || Object.keys(edit).some(key => !fields.has(key))
@@ -1273,6 +1283,8 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
 
 /** The editor and builds share the same original TypeScript SDK resolution. */
 export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
+  if (request.includeVisualStructuredValues !== undefined && typeof request.includeVisualStructuredValues !== 'boolean')
+    throw new Error('A structured values request must be a boolean.');
   if (request.includeVisualStructure !== undefined && typeof request.includeVisualStructure !== 'boolean')
     throw new Error('A visual structure request must be a boolean.');
   const wantsStructure = request.includeVisualStructure === true || request.visualStructureEdit !== undefined;
@@ -1291,7 +1303,7 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
   if (request.includeVisualBindings !== undefined && typeof request.includeVisualBindings !== 'boolean')
     throw new Error('A visual bindings request must be a boolean.');
   if ([request.visualEdit, request.visualBindingEdit, request.visualPropertyInsertionEdit, request.visualCompositionEdit,
-       request.visualStructureEdit]
+       request.visualStructureEdit, request.visualStructuredValuesEdit]
       .filter(value => value !== undefined).length > 1)
     throw new Error('Choose one visual edit for each source transaction.');
   if (request.includeComponentOutline !== undefined && typeof request.includeComponentOutline !== 'boolean')
@@ -1422,6 +1434,8 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
       includeVisualComposition: request.includeVisualComposition === true,
       compositionComponentID: request.compositionComponentID, compositionEdit: request.visualCompositionEdit,
       includeVisualStructure: request.includeVisualStructure === true, structureEdit: request.visualStructureEdit,
+      includeVisualStructuredValues: request.includeVisualStructuredValues === true,
+      structuredValuesEdit: request.visualStructuredValuesEdit,
       structureContext: wantsStructure ? {inspectOutline: loadOutline, withSourceSnapshot,
         inspectCandidate: position => inspectVisualMiniApp({ts, service, file, source: editorSource,
           position, version: request.version ?? 0, input, sdk, parsed, runtimeKind, appleTypesSHA256: overlays[0].version})
