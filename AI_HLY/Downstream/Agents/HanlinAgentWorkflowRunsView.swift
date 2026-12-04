@@ -5,6 +5,7 @@ import HanlinChatUI
 import HanlinHostContracts
 import HanlinPlatformContracts
 import HanlinLocalization
+import HanlinMiniAppCore
 
 enum HanlinWorkflowRunText {
     static func value(_ key: String) -> String {
@@ -239,6 +240,10 @@ private struct HanlinWorkflowRunDetailView: View {
     let center: HanlinWorkflowRunCenter
     let entryID: String
     @State private var intervening = false
+    @State private var copying: HanlinWorkflowRecordedCopy?
+    @State private var workspaces: [HanlinAgentWorkspaceRun] = []
+    @State private var workspaceEntryID: String?
+    @State private var workspaceError: String?
     @State private var exporting = false
     @State private var document: ApplePlaygroundDocument?
     @State private var error: String?
@@ -263,6 +268,9 @@ private struct HanlinWorkflowRunDetailView: View {
             if let entry = center.entry(entryID) {
                 NavigationStack { HanlinWorkflowInterventionView(center: center, entry: entry) }
             }
+        }
+        .sheet(item: $copying) { review in
+            NavigationStack { HanlinWorkflowRecordedCopyView(center: center, review: review) }
         }
         .fileExporter(isPresented: $exporting, document: document, contentType: .json,
             defaultFilename: "workflow-run-" + (center.entry(entryID)?.run.id.uuidString ?? "receipt") + ".json") { result in
@@ -329,6 +337,29 @@ private struct HanlinWorkflowRunDetailView: View {
                     }
                 }
             }
+            Section(text("workflow.run.artifacts")) {
+                if workspaceEntryID != entry.id {
+                    ProgressView()
+                } else if let workspaceError {
+                    Text(workspaceError).foregroundStyle(.secondary)
+                } else if workspaces.isEmpty {
+                    Text(text("workflow.run.workspaceUnavailable")).foregroundStyle(.secondary)
+                } else {
+                    ForEach(workspaces) { workspace in
+                        NavigationLink {
+                            HanlinAgentWorkspaceBrowserView(rootConversationID: entry.conversationID, runID: workspace.id)
+                        } label: {
+                            Label {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(workspace.profileName ?? text("workflow.run.openWorkspace"))
+                                    Text(workspace.id.uuidString).font(.caption).foregroundStyle(.secondary)
+                                }
+                            } icon: { Image(systemName: "folder") }
+                        }
+                        .accessibilityIdentifier("hanlin-workflow-workspace-" + workspace.id.uuidString)
+                    }
+                }
+            }
             Section {
                 DisclosureGroup(text("workflow.run.inputs")) { json(entry.run.inputs) }
                 DisclosureGroup(text("workflow.run.variables")) {
@@ -341,6 +372,12 @@ private struct HanlinWorkflowRunDetailView: View {
                     DisclosureGroup(text("workflow.run.controlReceipt")) { json(result) }
                 }
                 Button {
+                    do { copying = try center.recordedCopy(of: entry) }
+                    catch { self.error = error.localizedDescription }
+                } label: { Label(text("workflow.run.saveAsWorkflow"), systemImage: "plus.square.on.square") }
+                .disabled(center.profile == nil)
+                .accessibilityIdentifier("hanlin-workflow-copy-recorded-definition")
+                Button {
                     do { document = .init(text: try HanlinWorkflowJSON.display(entry.run)); exporting = true }
                     catch { self.error = error.localizedDescription }
                 } label: { Label(text("workflow.run.exportReceipt"), systemImage: "square.and.arrow.up") }
@@ -349,6 +386,16 @@ private struct HanlinWorkflowRunDetailView: View {
             }
         }
         .refreshable { center.refreshHistory() }
+        .task(id: entry) {
+            do {
+                workspaces = try center.workspaceRuns(for: entry)
+                workspaceError = nil
+            } catch {
+                workspaces = []
+                workspaceError = error.localizedDescription
+            }
+            workspaceEntryID = entry.id
+        }
     }
 
     private func checkpointRow(_ checkpoint: HanlinWorkflowStepCheckpoint, entry: HanlinWorkflowRunEntry) -> some View {
@@ -394,6 +441,50 @@ private struct HanlinWorkflowRunDetailView: View {
         Text((try? HanlinWorkflowJSON.display(value)) ?? "")
             .font(.system(.caption, design: .monospaced)).textSelection(.enabled)
             .environment(\.layoutDirection, .leftToRight)
+    }
+}
+
+@MainActor
+private struct HanlinWorkflowRecordedCopyView: View {
+    let center: HanlinWorkflowRunCenter
+    let review: HanlinWorkflowRecordedCopy
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
+    @Query private var models: [AllModels]
+    @State private var catalogSession = NativeAppsLaunchSession()
+    @State private var capabilities: [HanlinComposerCapabilityDescriptor] = []
+    @State private var catalogReady = false
+    private func text(_ key: String) -> String { HanlinWorkflowRunText.value(key) }
+
+    private var agents: [AllModels] {
+        models.filter { $0.identity == "agent" && $0.id != review.profile.id
+            && !$0.isHidden && !$0.isDeleted && $0.agentProfile != nil }
+            .sorted { $0.presentationName.localizedStandardCompare($1.presentationName) == .orderedAscending }
+    }
+    private var reviewSummary: String {
+        [
+            text("workflow.run.copyReview"),
+            review.profile.name + " · " + text("workflow.run.profileRevision") + " " + review.profile.revision.formatted(),
+            review.source.run.definition.title + " · " + text("workflow.run.workflowRevision") + " " + review.source.run.definition.revision.formatted(),
+            text("workflow.run.runID") + ": " + review.source.run.id.uuidString
+        ].joined(separator: "\n")
+    }
+
+    var body: some View {
+        HanlinWorkflowDefinitionEditor(initial: review.definition, original: nil,
+            library: review.profile.workflows, capabilities: capabilities, agents: agents,
+            reviewSummary: reviewSummary, saveTitle: text("workflow.run.saveCopy"),
+            saveFooter: text("workflow.run.copySaveFooter")) { candidate in
+                try center.saveRecordedCopy(candidate, from: review)
+                dismiss()
+            }
+        .task {
+            guard !catalogReady else { return }
+            await catalogSession.prepare(modelContext: modelContext)
+            capabilities = HanlinComposerCapabilities.catalog()
+                + HanlinAgentAssistantToolExports.descriptors(profiles: agents.compactMap { try? $0.agentProfileSnapshot() })
+            catalogReady = true
+        }
     }
 }
 

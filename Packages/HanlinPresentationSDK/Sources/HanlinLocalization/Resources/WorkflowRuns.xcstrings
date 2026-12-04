@@ -1,6 +1,125 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "workflow.run.artifacts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files and artifacts"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבצים ותוצרים"
+          }
+        }
+      }
+    },
+    "workflow.run.openWorkspace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open workspace"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת סביבת העבודה"
+          }
+        }
+      }
+    },
+    "workflow.run.workspaceUnavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The original workspace is not available for this run."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סביבת העבודה המקורית אינה זמינה להרצה זו."
+          }
+        }
+      }
+    },
+    "workflow.run.saveAsWorkflow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירה כתהליך"
+          }
+        }
+      }
+    },
+    "workflow.run.copyReview": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the recorded definition before saving a new workflow to this agent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבדוק את ההגדרה המתועדת לפני שמירת תהליך חדש בסוכן זה."
+          }
+        }
+      }
+    },
+    "workflow.run.saveCopy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save workflow"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירת תהליך"
+          }
+        }
+      }
+    },
+    "workflow.run.copySaveFooter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving adds a new workflow to the current agent. Run inputs, results and execution permissions are not copied. Tool exposure starts disabled; you can change it explicitly above."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השמירה מוסיפה תהליך חדש לסוכן הנוכחי. קלטי ההרצה, התוצאות והרשאות הביצוע אינם מועתקים. החשיפה ככלי כבויה בתחילה וניתן לשנות אותה במפורש למעלה."
+          }
+        }
+      }
+    },
     "workflow.run.title": {
       "extractionState": "manual",
       "localizations": {
