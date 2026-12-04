@@ -85,6 +85,8 @@ public struct HanlinCapabilityPicker: View {
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
                             Button { editingIcon = nil } label: { Image(systemName: "checkmark") }
+                                .accessibilityLabel(Text("hanlin.composer.capabilities.done", bundle: HanlinLocalization.bundle))
+                                .accessibilityIdentifier("hanlin-capability-icon-done")
                         }
                     }
             }
