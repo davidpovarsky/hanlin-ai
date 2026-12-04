@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-12-04T02:18:12.423559+00:00",
+  "finished_at": "2026-12-04T02:18:13.775260+00:00",
+  "command": [
+    "python3",
+    "Scripts/CI/Tests/test_widget_state_observer.py",
+    "WidgetStateEvidenceControls.test_native_tagged_integer_count_retains_type_through_transition_reader",
+    "-v"
+  ],
+  "returncode": 1,
+  "expected_failure": "The actual AppIntent did not commit exactly the intended typed state transition",
+  "reproduced": true
+}

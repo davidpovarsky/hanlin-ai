@@ -1,0 +1,19 @@
+test_native_tagged_integer_count_retains_type_through_transition_reader (__main__.WidgetStateEvidenceControls.test_native_tagged_integer_count_retains_type_through_transition_reader) ... ERROR
+
+======================================================================
+ERROR: test_native_tagged_integer_count_retains_type_through_transition_reader (__main__.WidgetStateEvidenceControls.test_native_tagged_integer_count_retains_type_through_transition_reader)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-final05-bridge-20261204/Scripts/CI/Tests/test_widget_state_observer.py", line 129, in test_native_tagged_integer_count_retains_type_through_transition_reader
+    nonce = reader.require_transition(before, valid, step(1, "A", "toggle", True))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-final05-bridge-20261204/Scripts/ProductSplit/observe_widget_state.py", line 304, in require_transition
+    require(type(new["state"].get("revision")) is int
+  File "/mnt/development/projects/worktrees/hanlin-final05-bridge-20261204/Scripts/ProductSplit/observe_shortcut_surfaces.py", line 37, in require
+    raise ObservationError(message)
+observe_shortcut_surfaces.ObservationError: The actual AppIntent did not commit exactly the intended typed state transition
+
+----------------------------------------------------------------------
+Ran 1 test in 0.018s
+
+FAILED (errors=1)
