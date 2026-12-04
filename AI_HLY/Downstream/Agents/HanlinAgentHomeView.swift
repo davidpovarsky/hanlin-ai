@@ -1,6 +1,8 @@
 import HanlinChatUI
 import SwiftUI
 import SwiftData
+import UIKit
+import Observation
 import HanlinHostContracts
 import HanlinPlatformContracts
 import HanlinPresentationKit
@@ -10,18 +12,50 @@ import HanlinScriptStore
 import HanlinLocalization
 
 /// An empty-conversation surface composed from the original OpenUI renderer and
-/// MiniApp host. It creates no message rows and grants no tool authority.
+/// MiniApp host. It creates no message rows; the original Owner supplies any
+/// live tool authority through its single Home facade.
 @MainActor
 struct HanlinAgentHomeView: View {
     enum Mode: Hashable { case live, preview }
 
+    /// Actual Chat context only. Compact drafts and previews do not manufacture
+    /// a conversation, Session owner or API manager to make Home executable.
+    struct LiveContext {
+        let owner: HanlinAppAgentSessionOwner
+        let conversation: ChatRecords
+        let conversationID: UUID
+        let sceneID: UUID
+        let temporary: Bool
+        let modelContext: ModelContext
+        var selectionID: UUID? = nil
+        let requireCurrentProfile: @MainActor () throws -> Void
+
+        struct Identity: Hashable {
+            let owner: ObjectIdentifier
+            let conversation: ObjectIdentifier
+            let modelContext: ObjectIdentifier
+            let conversationID: UUID
+            let sceneID: UUID
+            let temporary: Bool
+            let selectionID: UUID?
+        }
+
+        var identity: Identity {
+            .init(owner: ObjectIdentifier(owner), conversation: ObjectIdentifier(conversation),
+                  modelContext: ObjectIdentifier(modelContext), conversationID: conversationID,
+                  sceneID: sceneID, temporary: temporary, selectionID: selectionID)
+        }
+    }
+
     let profile: HanlinAgentProfile
     var conversationID: UUID?
     let mode: Mode
+    private let liveContext: LiveContext?
     let onDraft: (String) -> Void
     var onSend: ((String) -> Void)?
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
+    @Environment(\.locale) private var locale
     @State private var openUI: HomeOpenUI?
     @State private var miniApp: AnyView?
     @State private var provider: HanlinMiniAppsProvider?
@@ -29,12 +63,35 @@ struct HanlinAgentHomeView: View {
     @State private var ownedApplicationID: HanlinInstalledPackageID?
     @State private var error: String?
     @State private var launching = false
+    @State private var lifetime = MountLifetime()
+    @State private var preparing = false
+    @State private var saving = false
+    @State private var stopping = false
+    @State private var saved = false
+    @State private var preparationAttempt: UUID?
+    @State private var mountToken: UUID?
+    @State private var retryToken = UUID()
+    @State private var retiringHome: HanlinApplicationAgentHome?
+    @State private var retirementTask: Task<Void, Error>?
+    @State private var pendingReplacement: PreparationID?
+    @State private var confirmedReplacement: PreparationID?
+    @State private var showsReplacementConfirmation = false
+    @State private var showsReloadConfirmation = false
+    @State private var needsPreparationRetry = false
 
     init(profile: HanlinAgentProfile, conversationID: UUID? = nil, mode: Mode = .live,
          onDraft: @escaping (String) -> Void, onSend: ((String) -> Void)? = nil) {
+        self.init(profile: profile, conversationID: conversationID, mode: mode,
+                  liveContext: nil, onDraft: onDraft, onSend: onSend)
+    }
+
+    init(profile: HanlinAgentProfile, conversationID: UUID? = nil, mode: Mode = .live,
+         liveContext: LiveContext?, onDraft: @escaping (String) -> Void,
+         onSend: ((String) -> Void)? = nil) {
         self.profile = profile
         self.conversationID = conversationID
         self.mode = mode
+        self.liveContext = liveContext
         self.onDraft = onDraft
         self.onSend = onSend
     }
@@ -43,45 +100,118 @@ struct HanlinAgentHomeView: View {
         let profile: HanlinAgentProfile
         let conversationID: UUID?
         let mode: Mode
+        let context: LiveContext.Identity?
     }
 
-    private struct HomeOpenUI {
-        let state: MessageOpenUIStateStore
-        let part: MessageRichPart
+    private struct PreparationTaskID: Hashable {
+        let preparation: PreparationID
+        let retry: UUID
+    }
+
+    /// View membership only; original facade/Owner remain the sole authority.
+    /// The Owner's freshness callback holds this weakly, never the whole view.
+    @MainActor @Observable
+    private final class MountLifetime {
+        var isVisible = false
+        var preparation: PreparationID?
+    }
+
+    private var isVisible: Bool {
+        get { lifetime.isVisible }
+        nonmutating set { lifetime.isVisible = newValue }
+    }
+
+    private var activePreparation: PreparationID? {
+        get { lifetime.preparation }
+        nonmutating set { lifetime.preparation = newValue }
+    }
+
+    private struct LivePresentation {
+        let home: HanlinApplicationAgentHome
+        let scope: OpenUICommitScope
+        let context: LiveContext
+        let preparation: PreparationID
+        let token: UUID
+    }
+
+    private enum HomeOpenUI {
+        case local(MessageOpenUIStateStore, MessageRichPart)
+        case live(LivePresentation)
+
+        var state: MessageOpenUIStateStore {
+            switch self {
+            case .local(let state, _): state
+            case .live(let live): live.home.state
+            }
+        }
+
+        var part: MessageRichPart {
+            switch self {
+            case .local(_, let part): part
+            case .live(let live): live.home.part
+            }
+        }
+    }
+
+    private var preparationID: PreparationID {
+        .init(profile: profile, conversationID: conversationID, mode: mode, context: liveContext?.identity)
+    }
+
+    private var displayedProfile: HanlinAgentProfile {
+        if case .live(let live) = openUI,
+           live.preparation.context?.conversationID == preparationID.context?.conversationID {
+            return live.home.profile
+        }
+        return profile
     }
     private func text(_ key: String) -> String { HanlinAgentEditorText.string(key) }
+    private func liveText(_ key: String) -> String {
+        NSLocalizedString(key, tableName: "AgentHomeLive", bundle: HanlinLocalization.bundle, comment: "")
+    }
     private var previewNotice: String {
         String(localized: "External actions are unavailable in preview.",
                table: "AgentHomePreview", bundle: HanlinLocalization.bundle)
     }
     private var rendererConfiguration: OpenUIRendererConfiguration {
-        mode == .preview
+        let base: OpenUIRendererConfiguration = mode == .preview || liveContext == nil
             ? .init(policy: .localPreview, onPreviewAction: performPreviewAction)
             : .bundled
+        return HanlinAppRichPresentation.rendererConfiguration(messageText: displayedProfile.summary, base: base)
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Label {
-                Text(profile.name).font(.title2.weight(.semibold))
+                Text(displayedProfile.name).font(.title2.weight(.semibold))
             } icon: {
-                HanlinToolIdentityIcon(key: HanlinToolIdentityKey.agent(profile.id.uuidString.lowercased()),
-                                       symbol: profile.icon.isEmpty ? "person.crop.circle" : profile.icon)
+                HanlinToolIdentityIcon(key: HanlinToolIdentityKey.agent(displayedProfile.id.uuidString.lowercased()),
+                                       symbol: displayedProfile.icon.isEmpty ? "person.crop.circle" : displayedProfile.icon)
             }
             .accessibilityAddTraits(.isHeader)
-            if !profile.summary.isEmpty { Text(profile.summary).foregroundStyle(.secondary) }
+            if !displayedProfile.summary.isEmpty { Text(displayedProfile.summary).foregroundStyle(.secondary) }
             if mode == .preview {
                 Label(previewNotice, systemImage: "info.circle")
                     .font(.callout).foregroundStyle(.secondary)
                     .accessibilityIdentifier("hanlin-agent-home-preview-notice")
             }
+            if mode == .live, profile.home.kind == .openUI, liveContext == nil {
+                Label(liveText("Home actions are available in an open conversation."), systemImage: "info.circle")
+                    .font(.callout).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("hanlin-agent-home-unavailable")
+            }
+            if preparing {
+                ProgressView(liveText("Preparing home…"))
+                    .accessibilityIdentifier("hanlin-agent-home-preparing")
+            }
             if let openUI {
-                OpenUIBlock(part: openUI.part, state: openUI.state,
-                            configuration: rendererConfiguration, perform: perform)
-                    // Native Markdown links use the SwiftUI environment, not
-                    // the OpenUI action callback. Preview discards that route too.
-                    .environment(\.openURL, mode == .preview
-                        ? OpenURLAction { _ in .discarded } : openURL)
+                homeContent(openUI)
+            }
+            if pendingReplacement != nil {
+                Label(liveText("This form has unsaved changes."), systemImage: "exclamationmark.circle")
+                    .font(.callout).foregroundStyle(.secondary)
+                Button(liveText("Switch home…")) { showsReplacementConfirmation = true }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("hanlin-agent-home-switch")
             }
             if profile.home.kind == .miniApp {
                 if mode == .live, let miniApp {
@@ -129,54 +259,414 @@ struct HanlinAgentHomeView: View {
             if let error {
                 Label(error, systemImage: "exclamationmark.circle")
                     .font(.callout).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("hanlin-agent-home-error")
+                if needsPreparationRetry, !preparing {
+                    Button(liveText("Try again")) { retryToken = UUID() }
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("hanlin-agent-home-retry")
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-agent-home")
-        .task(id: PreparationID(profile: profile, conversationID: conversationID, mode: mode)) { prepareOpenUI() }
-        .onDisappear { closeMiniApp() }
+        .onAppear { isVisible = true }
+        .task(id: PreparationTaskID(preparation: preparationID, retry: retryToken)) { await prepareOpenUI() }
+        .onDisappear {
+            isVisible = false
+            preparationAttempt = nil
+            mountToken = nil
+            closeMiniApp()
+            if case .live(let live) = openUI {
+                invalidate(live)
+                // This cleanup owns the exact facade until original release has
+                // cancelled and joined; it never adopts a replacement binding.
+                Task { @MainActor in
+                    do { try await retire(live) }
+                    catch { self.error = error.localizedDescription }
+                }
+            }
+        }
+        .confirmationDialog(liveText("Discard changes and switch home?"), isPresented: $showsReplacementConfirmation,
+                            titleVisibility: .visible) {
+            Button(liveText("Discard and switch"), role: .destructive) {
+                confirmedReplacement = preparationID
+                retryToken = UUID()
+            }
+            Button(text("Cancel"), role: .cancel) { }
+        } message: {
+            Text(liveText("Your unsaved changes are kept until you choose to discard them."))
+        }
+        .confirmationDialog(liveText("Reload saved home?"), isPresented: $showsReloadConfirmation,
+                            titleVisibility: .visible) {
+            Button(liveText("Discard changes and reload"), role: .destructive) { reload(discardingChanges: true) }
+            Button(text("Cancel"), role: .cancel) { }
+        } message: {
+            Text(liveText("Unsaved form changes will be replaced by the saved version."))
+        }
     }
 
-    private func prepareOpenUI() {
-        closeMiniApp()
-        openUI = nil
-        error = nil
-        guard profile.home.kind == .openUI else { return }
+    @ViewBuilder
+    private func homeContent(_ content: HomeOpenUI) -> some View {
+        switch content {
+        case .local(let state, let part):
+            OpenUIBlock(part: part, state: state, configuration: rendererConfiguration, perform: perform)
+                // Local Markdown links use the environment, not the callback.
+                .environment(\.openURL, OpenURLAction { _ in .discarded })
+        case .live(let live):
+            let state = live.home.state
+            if live.preparation.context?.conversationID == preparationID.context?.conversationID {
+                OpenUIBlock(part: live.home.part, state: state,
+                    configuration: HanlinAppRichPresentation.rendererConfiguration(messageText: live.home.profile.summary),
+                    commitScope: live.scope,
+                    onRendererLifecycle: { event in
+                        switch event {
+                        case .mounted:
+                            guard isCurrent(live) else { return }
+                        case .invalidated: break
+                        @unknown default: break
+                        }
+                        live.home.rendererLifecycle(event)
+                    },
+                    onActionCompleted: { action, renderer in
+                        complete(action, for: live, renderer: renderer)
+                    },
+                    validateState: { snapshot in
+                        try requireCurrent(live, state: state)
+                        guard snapshot.identity == state.identity else { throw HanlinHostError.staleContext }
+                    }, perform: perform)
+                    .id(live.token)
+                    .disabled(!isCurrent(live) || saving)
+                    .environment(\.openURL, OpenURLAction { url in
+                        guard isCurrent(live) else { return .discarded }
+                        openURL(url)
+                        return .handled
+                    })
+            }
+            liveControls(live)
+            originalApproval(live)
+            if let result = live.home.currentRendererResult, !result.output.modelText.isEmpty {
+                DisclosureGroup(liveText("Action result")) {
+                    ChatMarkdownView(text: result.output.modelText, messageText: result.output.modelText)
+                }
+                .accessibilityIdentifier("hanlin-agent-home-result")
+            }
+            if let failure = live.home.stateError ?? live.home.rendererError ?? live.home.cancellationError {
+                Label(failure.localizedDescription, systemImage: "exclamationmark.circle")
+                    .font(.callout).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("hanlin-agent-home-state-error")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func liveControls(_ live: LivePresentation) -> some View {
+        HStack {
+            Button {
+                Task { @MainActor in await save(live) }
+            } label: {
+                Label(liveText(saving ? "Saving…" : "Save home"), systemImage: "square.and.arrow.down")
+                    .frame(minHeight: 44)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(saving || preparing || !isCurrent(live) || live.home.rendererGeneration == nil
+                      || !live.home.pendingInvocationIDs.isEmpty)
+            .accessibilityIdentifier("hanlin-agent-home-save")
+
+            Button {
+                if hasChanges(live) { showsReloadConfirmation = true }
+                else { reload(discardingChanges: false) }
+            } label: {
+                Label(liveText("Reload saved home"), systemImage: "arrow.clockwise")
+                    .frame(minHeight: 44)
+            }
+            .buttonStyle(.bordered)
+            .disabled(saving || preparing || !isCurrent(live) || !live.home.pendingInvocationIDs.isEmpty)
+            .accessibilityIdentifier("hanlin-agent-home-reload")
+        }
+        if saved, !hasChanges(live) {
+            Label(liveText("Home saved"), systemImage: "checkmark.circle")
+                .font(.callout).foregroundStyle(.secondary)
+                .accessibilityIdentifier("hanlin-agent-home-saved")
+        }
+        if !live.home.pendingInvocationIDs.isEmpty {
+            HStack {
+                ProgressView(liveText("Working…"))
+                Spacer(minLength: 8)
+                Button(liveText("Stop"), role: .cancel) {
+                    Task { @MainActor in await stop(live) }
+                }
+                .frame(minWidth: 44, minHeight: 44)
+                .disabled(stopping)
+                .accessibilityIdentifier("hanlin-agent-home-stop")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func originalApproval(_ live: LivePresentation) -> some View {
+        let owner = live.context.owner
+        if isCurrent(live), let renderer = live.home.rendererGeneration, !live.home.pendingInvocationIDs.isEmpty,
+           let request = owner.consent.pending,
+           request.canonicalRunID == owner.session?.currentRunID {
+            let presentation = ChatToolApprovalPresentation.original(request) { allowed in
+                // The same rowless Home and original pending request must still
+                // be current at the actual tap, not only when its body rendered.
+                guard (try? requireCurrent(live, renderer: renderer)) != nil, !live.home.pendingInvocationIDs.isEmpty,
+                      owner.consent.pending?.id == request.id,
+                      owner.session?.currentRunID == request.canonicalRunID else { return }
+                owner.consent.answer(id: request.id, allowed: allowed)
+            }
+            HanlinInlineToolApproval(requestID: presentation.requestID,
+                toolName: presentation.toolName, reviewText: presentation.reviewText,
+                remembersDecision: presentation.remembersDecision, answer: presentation.answer)
+        }
+    }
+
+    private func hasChanges(_ live: LivePresentation) -> Bool {
+        live.scope.hasPendingChanges || live.home.hasUnsavedState
+    }
+
+    private func isCurrent(_ live: LivePresentation) -> Bool {
+        (try? requireCurrent(live)) != nil
+    }
+
+    private func requireCurrent(_ live: LivePresentation, state: MessageOpenUIStateStore? = nil,
+                                renderer: PresentationRendererGeneration? = nil) throws {
+        guard isVisible, mode == .live, activePreparation == live.preparation,
+              mountToken == live.token, case .live(let current) = openUI,
+              current.home === live.home, current.scope === live.scope,
+              state == nil || live.home.state === state else { throw HanlinHostError.staleContext }
+        try live.context.requireCurrentProfile()
+        try live.home.requireCurrent()
+        if let renderer, live.home.rendererGeneration != renderer { throw HanlinHostError.staleContext }
+    }
+
+    private func save(_ live: LivePresentation) async {
+        guard !saving else { return }
+        saving = true
+        defer { saving = false }
+        let state = live.home.state
         do {
-            guard case let .object(content) = profile.home.content,
-                  case let .string(source)? = content["source"],
-                  !source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-                throw HanlinAgentProfileError.invalid(text("Unable to display this home page."))
+            try requireCurrent(live, state: state)
+            guard let renderer = live.home.rendererGeneration else { throw HanlinHostError.staleContext }
+            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+            try await live.scope.commitPendingChanges(for: [live.home.part], validating: {
+                try requireCurrent(live, state: state, renderer: renderer)
+            })
+            try requireCurrent(live, state: state, renderer: renderer)
+            _ = try live.home.saveState()
+            error = nil
+            saved = true
+        } catch {
+            // Keep the same facade, native editor, scope and accepted baseline.
+            // An ACK or CAS failure is never a successful save or a reload.
+            if case .live(let current) = openUI, current.home === live.home {
+                self.error = error.localizedDescription
+                saved = false
             }
-            let appID = HanlinApplicationContextRegistry.configuration(for: modelContext.container).appIdentifier
-            let host = try OpenUICatalogs.host(appID: appID, capabilities: ["original-host-actions"])
-            let identity = PresentationMessageIdentity(appID: appID,
-                conversationID: conversationID ?? profile.id, messageID: profile.id)
-            var reference = host.defaultProfile
-            if let id = profile.presentationProfileID, let version = profile.presentationProfileVersion {
-                reference = .init(id, version: version)
-            }
-            if let catalogID = profile.home.catalogID {
-                guard let compatible = host.availableProfiles.first(where: {
-                    $0.catalogIDs.contains(where: { $0.id == catalogID })
-                }) else { throw PresentationResolutionError.catalogUnavailable(catalogID) }
-                reference = compatible.reference
-            }
-            let resolved = try ProfileResolver.resolve(host: host, conversationID: identity.conversationID,
-                assignment: .init(conversationID: identity.conversationID, profile: reference))
-            let state = MessageOpenUIStateStore(snapshot: .init(identity: identity, profile: resolved))
-            let part = MessageRichPart(id: "agent-home-\(profile.id.uuidString)-\(profile.revision)",
-                identity: identity, streamOrder: 0, catalogVersions: resolved.catalogs.map(\.reference),
-                payload: .openUI(program: source, target: .swiftui), isComplete: true)
-            openUI = .init(state: state, part: part)
+        }
+    }
+
+    private func reload(discardingChanges: Bool) {
+        guard case .live(let live) = openUI, !saving else { return }
+        do {
+            try requireCurrent(live)
+            guard discardingChanges || !hasChanges(live) else { throw HanlinHostError.storeConflict }
+            try live.home.reloadState(discardingLocalChanges: discardingChanges)
+            // Explicit reload creates a new original state/mount. A pending
+            // field from the discarded editor must not register in its scope.
+            let token = UUID()
+            mountToken = token
+            openUI = .live(.init(home: live.home, scope: OpenUICommitScope(), context: live.context,
+                                preparation: live.preparation, token: token))
+            saved = false
+            error = nil
         } catch { self.error = error.localizedDescription }
+    }
+
+    private func stop(_ live: LivePresentation) async {
+        guard !stopping else { return }
+        stopping = true
+        defer { stopping = false }
+        let ids = live.home.pendingInvocationIDs
+        let failure = await withTaskGroup(of: String?.self, returning: String?.self) { group in
+            for id in ids {
+                group.addTask { @MainActor in
+                    do { try await live.home.cancelInvocation(id); return nil }
+                    catch { return error.localizedDescription }
+                }
+            }
+            var failure: String?
+            for await result in group { if failure == nil { failure = result } }
+            return failure
+        }
+        if let failure, case .live(let current) = openUI, current.home === live.home { error = failure }
+    }
+
+    private func invalidate(_ live: LivePresentation) {
+        if let renderer = live.home.rendererGeneration { live.home.rendererLifecycle(.invalidated(renderer)) }
+        if mountToken == live.token { mountToken = nil }
+    }
+
+    private func retire(_ live: LivePresentation) async throws {
+        try await retire(live.home)
+    }
+
+    private func retire(_ home: HanlinApplicationAgentHome) async throws {
+        let task: Task<Void, Error>
+        if retiringHome === home, let retirementTask {
+            task = retirementTask
+        } else {
+            task = Task { @MainActor in try await home.release() }
+            retiringHome = home
+            retirementTask = task
+        }
+        do {
+            try await task.value
+            if case .live(let current) = openUI, current.home === home { openUI = nil }
+            if retiringHome === home { retiringHome = nil; retirementTask = nil }
+        } catch {
+            // The original owner joins its exact operation even on a drain
+            // error. Keep the facade for visible recovery while this host lives;
+            // an uncertain release never starts a replacement preparation.
+            if retiringHome === home { retirementTask = nil }
+            throw error
+        }
+    }
+
+    private func prepareOpenUI() async {
+        guard !Task.isCancelled else { return }
+        isVisible = true
+        let request = preparationID
+        let attempt = UUID()
+        activePreparation = request
+        preparationAttempt = attempt
+        preparing = true
+        needsPreparationRetry = false
+        defer { if preparationAttempt == attempt { preparing = false } }
+        closeMiniApp()
+        error = nil
+        do {
+            try requirePreparation(request, attempt: attempt)
+            if let retiringHome {
+                // A completed-stale preparation may have no installed editor.
+                // Retry that same facade's original release before replacing it.
+                try await retire(retiringHome)
+                try requirePreparation(request, attempt: attempt)
+            }
+            if case .live(let previous) = openUI {
+                if previous.preparation == request, !previous.home.isReleased {
+                    // A normal redraw or cancelled switch keeps the actual form,
+                    // scope and still-mounted renderer. It does not rerun queries.
+                    mountToken = previous.token
+                    pendingReplacement = nil
+                    confirmedReplacement = nil
+                    try previous.context.requireCurrentProfile()
+                    try previous.home.requireCurrent()
+                    return
+                }
+                if hasChanges(previous), confirmedReplacement != request {
+                    // Keep the original native editor alive until explicit
+                    // discard. The changed profile/context already denies its
+                    // callbacks; a replacement must not erase a pending IME edit.
+                    pendingReplacement = request
+                    showsReplacementConfirmation = true
+                    return
+                }
+                invalidate(previous)
+                try await retire(previous)
+                try requirePreparation(request, attempt: attempt)
+            }
+            openUI = nil
+            mountToken = nil
+            saved = false
+            pendingReplacement = nil
+            confirmedReplacement = nil
+            guard profile.home.kind == .openUI else { return }
+            let (part, snapshot) = try resolvedHome()
+            guard mode == .live, let liveContext else {
+                openUI = .local(MessageOpenUIStateStore(snapshot: snapshot), part)
+                return
+            }
+            guard liveContext.modelContext === modelContext,
+                  liveContext.conversationID == conversationID else { throw HanlinHostError.staleContext }
+            try liveContext.requireCurrentProfile()
+            let lifetime = lifetime
+            let requireProfile = liveContext.requireCurrentProfile
+            let home = try await HanlinApplicationAgentHome.prepare(owner: liveContext.owner,
+                conversation: liveContext.conversation, conversationID: liveContext.conversationID,
+                sceneID: liveContext.sceneID, temporary: liveContext.temporary,
+                modelContext: liveContext.modelContext, profile: profile, localeIdentifier: locale.identifier,
+                part: part, initialPresentation: snapshot, requireCurrentProfile: { [weak lifetime] in
+                    guard let lifetime, lifetime.isVisible, lifetime.preparation == request else {
+                        throw HanlinHostError.staleContext
+                    }
+                    try requireProfile()
+                })
+            do {
+                try requirePreparation(request, attempt: attempt)
+                try liveContext.requireCurrentProfile()
+                try home.requireCurrent()
+            } catch {
+                let failure = error
+                // Preparation can complete after this view was cancelled. Keep
+                // its sole manager-retaining facade through the original join.
+                try await retire(home)
+                throw failure
+            }
+            let token = UUID()
+            mountToken = token
+            openUI = .live(.init(home: home, scope: OpenUICommitScope(), context: liveContext,
+                                preparation: request, token: token))
+        } catch is CancellationError {
+            return
+        } catch {
+            guard isVisible, preparationAttempt == attempt else { return }
+            self.error = error.localizedDescription
+            needsPreparationRetry = true
+        }
+    }
+
+    private func requirePreparation(_ request: PreparationID, attempt: UUID) throws {
+        try Task.checkCancellation()
+        guard isVisible, activePreparation == request, preparationAttempt == attempt else {
+            throw HanlinHostError.staleContext
+        }
+    }
+
+    private func resolvedHome() throws -> (MessageRichPart, MessagePresentationSnapshot) {
+        guard case let .object(content) = profile.home.content,
+              case let .string(source)? = content["source"],
+              !source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw HanlinAgentProfileError.invalid(text("Unable to display this home page."))
+        }
+        let appID = HanlinApplicationContextRegistry.configuration(for: modelContext.container).appIdentifier
+        let host = try OpenUICatalogs.host(appID: appID, capabilities: ["original-host-actions"])
+        let identity = PresentationMessageIdentity(appID: appID,
+            conversationID: conversationID ?? profile.id, messageID: profile.id)
+        var reference = host.defaultProfile
+        if let id = profile.presentationProfileID, let version = profile.presentationProfileVersion {
+            reference = .init(id, version: version)
+        }
+        if let catalogID = profile.home.catalogID {
+            guard let compatible = host.availableProfiles.first(where: {
+                $0.catalogIDs.contains(where: { $0.id == catalogID })
+            }) else { throw PresentationResolutionError.catalogUnavailable(catalogID) }
+            reference = compatible.reference
+        }
+        let resolved = try ProfileResolver.resolve(host: host, conversationID: identity.conversationID,
+            assignment: .init(conversationID: identity.conversationID, profile: reference))
+        let part = MessageRichPart(id: "agent-home-\(profile.id.uuidString)-\(profile.revision)",
+            identity: identity, streamOrder: 0, catalogVersions: resolved.catalogs.map(\.reference),
+            payload: .openUI(program: source, target: .swiftui), isComplete: true)
+        return (part, .init(identity: identity, profile: resolved))
     }
 
     /// The SDK admits only a canonical local continuation in preview. Preserve
     /// the original message/part boundary and deliver solely to this preview's draft.
     private func performPreviewAction(_ action: PresentationAction) async throws {
-        guard mode == .preview else {
+        guard mode == .preview || liveContext == nil else {
             throw HanlinAgentProfileError.invalid(text("This home action is not supported."))
         }
         guard let openUI, action.identity == openUI.state.identity,
@@ -194,8 +684,16 @@ struct HanlinAgentHomeView: View {
 
     private func perform(_ action: PresentationAction) async throws -> PresentationValue {
         guard mode == .live else { throw HanlinAgentProfileError.invalid(previewNotice) }
-        guard let openUI, action.identity == openUI.state.identity,
-              action.partID == openUI.part.id else { throw PresentationResolutionError.conversationMismatch }
+        guard case .live(let live) = openUI, action.identity == live.home.state.identity,
+              action.partID == live.home.part.id else { throw PresentationResolutionError.conversationMismatch }
+        try requireCurrent(live)
+        if action.name == "tool" {
+            // Purpose, statement and invocation identity come only from the
+            // original emitter. The facade resolves the original catalog route.
+            let result = try await live.home.performPresentationToolInvocation(action)
+            try requireCurrent(live)
+            return result
+        }
         guard action.name == "action", let event = action.parameters["event"]?.object,
               let type = event["type"]?.string else {
             throw HanlinAgentProfileError.invalid(text("This home action is not supported."))
@@ -210,7 +708,14 @@ struct HanlinAgentHomeView: View {
                   !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                 throw HanlinAgentProfileError.invalid(text("The action has no message."))
             }
-            if type != "draft_message", let onSend { onSend(prompt) } else { onDraft(prompt) }
+            if type != "draft_message", onSend != nil {
+                // The scoped OpenUI callback has already ACKed pending input.
+                // Never await that scope recursively inside the Host callback.
+                _ = try live.home.saveState()
+                try requireCurrent(live)
+                // The actual transition runs only after OpenUI submits its
+                // successful reply and clears this original Host action.
+            } else { onDraft(prompt) }
             return .null
         case "open_url":
             guard let raw = parameters["url"]?.string, let url = URL(string: raw), url.scheme != nil else {
@@ -219,10 +724,34 @@ struct HanlinAgentHomeView: View {
             let accepted = await withCheckedContinuation { continuation in
                 openURL(url) { accepted in continuation.resume(returning: accepted) }
             }
+            try requireCurrent(live)
             guard accepted else { throw HanlinAgentProfileError.invalid(text("The URL could not be opened.")) }
             return .null
         default:
             throw HanlinAgentProfileError.invalid(text("This home action is not supported."))
+        }
+    }
+
+    private func complete(_ action: PresentationAction, for live: LivePresentation,
+                          renderer: PresentationRendererGeneration) {
+        guard action.name == "action", action.identity == live.home.state.identity,
+              action.partID == live.home.part.id,
+              let event = action.parameters["event"]?.object, let type = event["type"]?.string,
+              type == "send_message" || type == "continue_conversation", let onSend else { return }
+        do {
+            try requireCurrent(live, renderer: renderer)
+            let parameters = event["params"]?.object ?? [:]
+            let prompt = type == "continue_conversation"
+                ? event["humanFriendlyMessage"]?.string
+                : (parameters["text"]?.string ?? parameters["message"]?.string)
+            guard let prompt, !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                throw HanlinAgentProfileError.invalid(text("The action has no message."))
+            }
+            onSend(prompt)
+        } catch {
+            if case .live(let current) = openUI, current.home === live.home {
+                self.error = error.localizedDescription
+            }
         }
     }
 

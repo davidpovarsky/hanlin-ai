@@ -57,6 +57,42 @@ struct ChatView: View {
         chatRecord.id ?? sessionScopeID
     }
 
+    /// Supplies the actual selected Chat scope. A compact draft with no real row
+    /// never creates a second Session or model request merely to render Home.
+    private func agentHomeContext(for profile: HanlinAgentProfile) -> HanlinAgentHomeView.LiveContext? {
+        guard let conversationID = chatRecord.id,
+              modelTemp.indices.contains(selectedModelIndex) else { return nil }
+        let conversation = chatRecord
+        let modelContext = context
+        let sceneID = sessionScopeID
+        let bridge = sessionBridge
+        let temporary = TemporaryRecord || bridge?.isTemporaryChat(conversationID) == true
+        let selectionID = modelTemp[selectedModelIndex].id
+        let models = $modelTemp
+        let selection = $selectedModelIndex
+        let currentScene = $sessionScopeID
+        let currentTemporary = $TemporaryRecord
+        let responding = $isResponding
+        return .init(owner: agentSessionOwner, conversation: conversation, conversationID: conversationID,
+            sceneID: sceneID, temporary: temporary, modelContext: modelContext, selectionID: selectionID,
+            requireCurrentProfile: { [weak conversation, weak modelContext] in
+                guard let conversation, let modelContext,
+                      conversation.id == conversationID, !conversation.isDeleted,
+                      conversation.modelContext === modelContext || (temporary && conversation.modelContext == nil),
+                      currentScene.wrappedValue == sceneID, !responding.wrappedValue,
+                      (currentTemporary.wrappedValue || bridge?.isTemporaryChat(conversationID) == true) == temporary,
+                      models.wrappedValue.indices.contains(selection.wrappedValue),
+                      models.wrappedValue[selection.wrappedValue].id == selectionID,
+                      !models.wrappedValue[selection.wrappedValue].isDeleted,
+                      models.wrappedValue[selection.wrappedValue].agentProfile == profile else {
+                    throw HanlinHostError.staleContext
+                }
+                if let bridge, bridge.expectedActiveSessionID != conversationID {
+                    throw HanlinHostError.staleContext
+                }
+            })
+    }
+
     @State private var chatTitle = String(localized: "新群聊", bundle: HanlinLocalization.bundle)                 // 群聊标题
     @State private var isEditingTitle = false              // 是否正在编辑群聊标题
     @State private var newChatTitle = ""                   // 编辑群聊标题时的临时变量
@@ -1323,9 +1359,9 @@ struct ChatView: View {
                        modelTemp.indices.contains(selectedModelIndex),
                        let profile = modelTemp[selectedModelIndex].agentProfile {
                         HanlinAgentHomeView(profile: profile, conversationID: effectiveChatSessionID,
+                            liveContext: agentHomeContext(for: profile),
                             onDraft: { message = $0; isInputActive = true },
                             onSend: { message = $0; handleMessageSending(ifObservingMode: false) })
-                            .id(profile.id)
                     }
 
                     // 聊天记录
