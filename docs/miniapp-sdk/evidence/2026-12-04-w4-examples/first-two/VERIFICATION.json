@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-04T04:25:00.263331+00:00",
+  "baseCommit": "9761b60ec76f214fcb95e3d47a72f0756cf40547",
+  "scope": "Two new original Expo source examples; model/component proof only",
+  "source": {
+    "Scripts/MiniApps/Examples/expo-form-quiz/App.tsx": {
+      "bytes": 11839,
+      "sha256": "8e78d62bd36730c040682fb65f7a4ce4e2af230e7f6159a00b49e452a5792133"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/README.md": {
+      "bytes": 5031,
+      "sha256": "b3d90d63e0f5f94c3305730ef35f5934d07345a6b262ad9e039a2a133f4105b2"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/hanlin.authoring.json": {
+      "bytes": 99,
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/index.ts": {
+      "bytes": 117,
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/json-state.ts": {
+      "bytes": 1433,
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/model.ts": {
+      "bytes": 4378,
+      "sha256": "0cbd1af8f40ee15471f5d5565276a3c827f491bf4f665f4682c17caa8836a101"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/package.json": {
+      "bytes": 253,
+      "sha256": "66ec62751747c803e5bd55a18f7dc9e40d08e2f97a08310dea5d22c5384c34ad"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/script.json": {
+      "bytes": 721,
+      "sha256": "78201a5ca9024aeeffadc7e1aff5e78a2d18e675d38af6173a1f79d711167275"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/storage.ts": {
+      "bytes": 630,
+      "sha256": "b8be7b4fe75cfb792c51050f76aa2cf499803611d5017604ea14ac3576d49c4a"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/tsconfig.json": {
+      "bytes": 108,
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/App.tsx": {
+      "bytes": 12673,
+      "sha256": "1b9c9645e7c650f46d0464dda7b0ffc770a55e9076d3afd4f2d93090805c8e64"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/README.md": {
+      "bytes": 5189,
+      "sha256": "541ca96fa686a54c1996730adeb086d47dbead32e43259e0fceadce0bf144b0b"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/hanlin.authoring.json": {
+      "bytes": 99,
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/index.ts": {
+      "bytes": 117,
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/json-state.ts": {
+      "bytes": 1433,
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/model.ts": {
+      "bytes": 4574,
+      "sha256": "b096f6c11025c4efb4cd6549b013a719dc03a64f0381dd903c4d43b594980e13"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/package.json": {
+      "bytes": 257,
+      "sha256": "3ba7d6f1d3385c9f101884925920e1ff8991e6cd0a8f289fd7e46bc38321f0d5"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/script.json": {
+      "bytes": 748,
+      "sha256": "cb2e06e4824d1af96ea1016bbcfa8f0c7bd8cd6547b8c06a39014eac954dca4d"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/storage.ts": {
+      "bytes": 643,
+      "sha256": "252a4e11088596b2f7e0ded4a7d245dff4713c11171ac9736192331a5d3b37af"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/tsconfig.json": {
+      "bytes": 108,
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881"
+    },
+    "Scripts/MiniApps/Examples/index.json": {
+      "bytes": 1339,
+      "sha256": "c6a21215b1d258bd4df3b3f688ce020e477301090855dd184c26a12147a992a4"
+    },
+    "Scripts/MiniApps/Tests/w4-demo-models.test.mjs": {
+      "bytes": 9756,
+      "sha256": "c408ea2e095465a16b2fa1dfbe35f8aff680f77283dfb3e5631f3a00ae332f08"
+    }
+  },
+  "originalIndexPrefixPreserved": true,
+  "originalIndexSHA256": "6eda46c41c3abdf43706f53299bf706a87c9eea731b5ef17cd59bef0a6b064e0",
+  "modelGate": {
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "skip": 0,
+    "source": "Real model.ts and json-state.ts compiled using original TypeScript 6.0.3; no stubs",
+    "runtime": "Node 24.5.0 --jitless",
+    "strict": true,
+    "skipLibCheck": false,
+    "baseline": "New examples, no prior implementation; no RED regression claim",
+    "rawReporter": "Node spec stdout, preserved exactly",
+    "candidateModelHashesMatchRun": true
+  },
+  "uiGate": {
+    "scope": "Final candidate TSX syntax parse only",
+    "files": 2,
+    "diagnostics": 0,
+    "note": "After model run, quiz invalid-input recovery now restores rejected native text to the accepted model; both final TSX files parsed again. This is not an app typecheck."
+  },
+  "upstreamReadOnlyAPI": {
+    "root": "/mnt/development/projects/worktrees/hanlin-pro03-host-fd154-20261204/Scripts/Expo/node_modules/@expo/ui",
+    "packageVersion": "58.0.29",
+    "files": {
+      "package.json": {
+        "bytes": 6032,
+        "sha256": "5332dd3b83612fcc7e30f50cb2e137f1e0051b6b2032b0d006f5840a13cf5281"
+      },
+      "build/swift-ui/index.d.ts": {
+        "bytes": 2087,
+        "sha256": "34337aa7e5cdad0003eaf593019f512a6f45b00a7648c208771f0e74ce0ca854"
+      },
+      "build/swift-ui/Host/index.d.ts": {
+        "bytes": 3076,
+        "sha256": "1eedbb302a39a7cd9d1c8773de502b23a948cf300e0dd9fd97e03a2ee68e1056"
+      },
+      "build/swift-ui/Button/index.d.ts": {
+        "bytes": 1946,
+        "sha256": "d7b512123183a2c52b26d1866d6cfbc471d8ca877667d5550f67b950af681c4c"
+      },
+      "build/swift-ui/Form/index.d.ts": {
+        "bytes": 276,
+        "sha256": "5199a587e9b2ab9df7defa53e1c560104d7417e3d54a68e38f93867bd25a39be"
+      },
+      "build/swift-ui/Section/index.d.ts": {
+        "bytes": 1149,
+        "sha256": "6beb714ccc47804d10ecc358534d0b5a78546ffae90692bd338bfc4a666e87d6"
+      },
+      "build/swift-ui/Picker/index.d.ts": {
+        "bytes": 1292,
+        "sha256": "13b57df67512dd37b98173595a2bf44b4b90e84e7511490d08e9b1f4ef17703a"
+      },
+      "build/swift-ui/TextField/index.d.ts": {
+        "bytes": 3782,
+        "sha256": "3c642867d19b1087698b683c427362bffe2b0ca0d1c7ee3906c6f0912556fb64"
+      },
+      "build/swift-ui/ProgressView/index.d.ts": {
+        "bytes": 1018,
+        "sha256": "430c38a890e2f314277954bc606b1aaa1994ad34f369d5e13701aaf13e3b29b9"
+      },
+      "build/swift-ui/Stepper/index.d.ts": {
+        "bytes": 703,
+        "sha256": "2fd6e6a1836a60382c2f62125ca685987ed833497cb27a2ff070f6880db5508d"
+      },
+      "build/State/useNativeState.d.ts": {
+        "bytes": 1882,
+        "sha256": "be05de4488b4749f37c1d1035f05c3395ba6877b3a2c1c864428ccbe54980e24"
+      }
+    },
+    "admittedShippingSDK": false
+  },
+  "authority": {
+    "manifestCapabilities": [
+      "files"
+    ],
+    "storageArea": "state",
+    "originalFacade": "Packages/HanlinExpoUI/src/host-services.ts",
+    "adapter": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+    "broker": "AI_HLY/Downstream/HostServices/Core/HanlinHostServicesBroker.swift",
+    "scope": "Original installedPackageID storageScope; no UserDefaults/global fallback"
+  },
+  "raw": {
+    "models-run.json": {
+      "bytes": 755,
+      "sha256": "5e7f61de6c817c8c8aae8efdafad9eb980e4013b588c1a8c191c06b16819ceba"
+    },
+    "models.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models.stdout.log": {
+      "bytes": 1222,
+      "sha256": "96a2f55b44e5db3020ed51be05612da0596cd4c5744608ba305261570735e026"
+    },
+    "ui-syntax.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ui-syntax.stdout.log": {
+      "bytes": 302,
+      "sha256": "970a618e7470187e717f8ff8537e499b2274325b8343819a93dab7805321a2b2"
+    }
+  },
+  "notRun": [
+    "Original admitted-SDK compiler/resolver validation",
+    "Metro build and package import",
+    "Native Expo UI and real Host file calls",
+    "RTL/LTR interaction and window layout",
+    "Upgrade/reopen and host/package storage isolation",
+    "Physical-device acceptance",
+    "Swift/NativeScript family equivalents",
+    "All five W4 families"
+  ],
+  "testCounts": "11 unique tests; final 2-file syntax parse is not 2 additional behavior tests"
+}

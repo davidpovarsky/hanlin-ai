@@ -1,0 +1,19 @@
+✔ form + quiz checks all answers and derives the score instead of trusting stored totals (2.501544ms)
+✔ quiz refuses incomplete submission and rejects answers from other questions (0.586258ms)
+✔ editing a checked quiz removes the old result and preserves the original snapshot (0.3319ms)
+✔ quiz persisted schema rejects extra, missing, inherited and malformed fields (0.489114ms)
+✔ quiz JSON preserves exact Hebrew, emoji and canonically distinct strings across save/reopen (6.94505ms)
+✔ both readers reject empty, oversized, corrupt and invalid UTF-8 saved data (4.371416ms)
+✔ reading progress records explicit reversible marks and remains sorted without duplicates (0.724912ms)
+✔ reading navigation and bookmarks never change read progress or escape the content (0.474926ms)
+✔ reading persisted schema binds content and validates all bounds and unique mark order (0.551121ms)
+✔ reading save/reopen retains language, font, bookmark, position and actual progress (0.855433ms)
+✔ original example index and manifests bind both projects to Expo and files-only authority (69.777485ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21494.796407
