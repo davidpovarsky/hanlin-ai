@@ -62,7 +62,8 @@ public struct HanlinMiniAppsCatalogView: View {
         ) {
             if let onOpenDeveloperStudio {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Developer Studio", systemImage: "curlybraces.square", action: onOpenDeveloperStudio)
+                    Button(String(localized: "Developer Studio", table: "MiniAppsStudio", bundle: HanlinLocalization.bundle),
+                           systemImage: "curlybraces.square", action: onOpenDeveloperStudio)
                         .accessibilityIdentifier("miniapps-open-studio")
                 }
             }

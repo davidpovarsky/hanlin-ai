@@ -210,6 +210,112 @@ final class HanlinMiniAppsUITests: XCTestCase {
         XCTAssertTrue(card.waitForExistence(timeout: 10))
     }
 
+    func testStudioGalleryFiltersOriginalSDKExamplesAndCancelsSourceImport() {
+        executionTimeAllowance = 240
+        app.launch()
+        let studio = app.buttons["miniapps-open-studio"].firstMatch
+        XCTAssertTrue(studio.waitForExistence(timeout: 30))
+        studio.tap()
+        let local = app.buttons["miniapps-studio-local-projects"].firstMatch
+        XCTAssertTrue(local.waitForExistence(timeout: 15))
+        local.tap()
+        let create = app.buttons["miniapps-studio-add"].firstMatch
+        XCTAssertTrue(create.waitForExistence(timeout: 30))
+        create.tap()
+        app.buttons["miniapps-studio-open-gallery"].tap()
+
+        let expo = app.buttons["miniapps-gallery-expo-hello-world"].firstMatch
+        let native = app.buttons["miniapps-gallery-nativescript-hello-world"].firstMatch
+        XCTAssertTrue(expo.waitForExistence(timeout: 120),
+                      "The gallery must load the original bundled SDK's examples.")
+        let search = app.searchFields.firstMatch
+        if !search.isHittable { app.swipeDown() }
+        XCTAssertTrue(search.waitForExistence(timeout: 10))
+        XCTAssertTrue(search.isHittable)
+        search.tap()
+        search.typeText("nativescript-hello-world\n")
+        XCTAssertTrue(native.waitForExistence(timeout: 15))
+        XCTAssertFalse(expo.exists, "Search must filter the real SDK examples by their canonical identifier.")
+
+        let engine = app.buttons["miniapps-gallery-engine"].firstMatch
+        XCTAssertTrue(engine.waitForExistence(timeout: 10))
+        XCTAssertTrue(engine.isHittable)
+        engine.tap()
+        let expoEngine = app.buttons["expo"].firstMatch
+        XCTAssertTrue(expoEngine.waitForExistence(timeout: 10))
+        expoEngine.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["miniapps-gallery-empty"]
+            .firstMatch.waitForExistence(timeout: 15))
+        XCTAssertFalse(native.exists, "Engine and search filters must both apply.")
+        XCTAssertFalse(expo.exists)
+        let filtered = XCTAttachment(screenshot: app.screenshot())
+        filtered.name = "Original Studio SDK examples filtered by engine and ID"
+        filtered.lifetime = .keepAlways
+        add(filtered)
+
+        engine.tap()
+        let all = app.buttons["All engines"].firstMatch
+        XCTAssertTrue(all.waitForExistence(timeout: 10))
+        all.tap()
+        XCTAssertTrue(native.waitForExistence(timeout: 15))
+        search.tap()
+        XCTAssertEqual(search.value as? String, "nativescript-hello-world")
+        search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue,
+                               count: "nativescript-hello-world".count) + "\n")
+        XCTAssertTrue(expo.waitForExistence(timeout: 15),
+                      "Removing a filter must restore the same original example.")
+
+        app.buttons["miniapps-gallery-done"].tap()
+        XCTAssertTrue(create.waitForExistence(timeout: 15))
+        create.tap()
+        app.buttons["miniapps-studio-import-source-folder"].tap()
+        let cancel = app.buttons["Cancel"].firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 15),
+                      "Source import must use the original system folder picker.")
+        cancel.tap()
+        XCTAssertTrue(create.waitForExistence(timeout: 15))
+        XCTAssertTrue(create.isHittable)
+        XCTAssertFalse(app.alerts["Project unavailable"].exists,
+                       "Canceling the system picker must leave the original project library usable.")
+    }
+
+    func testHebrewStudioOpensOriginalInteractiveComponentCatalogue() {
+        app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        app.launch()
+        let studio = app.buttons["miniapps-open-studio"].firstMatch
+        XCTAssertTrue(studio.waitForExistence(timeout: 30))
+        XCTAssertEqual(studio.label, "סטודיו לפיתוח")
+        studio.tap()
+        XCTAssertTrue(app.staticTexts["פרויקטים"].waitForExistence(timeout: 15))
+        let entry = app.buttons["miniapps-studio-component-catalogue"].firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 15))
+        XCTAssertEqual(entry.label, "קטלוג הממשק")
+        entry.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["hanlin-component-catalogue"]
+            .firstMatch.waitForExistence(timeout: 15))
+        let toggle = app.switches["מופעל"].firstMatch
+        for _ in 0..<6 {
+            if toggle.exists && toggle.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(toggle.exists && toggle.isHittable,
+                      "Studio must expose the original shared catalogue's real native controls.")
+        let original = toggle.value as? String
+        XCTAssertTrue(original == "0" || original == "1")
+        toggle.tap()
+        let changed = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value != %@", original ?? ""), object: toggle)
+        XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 10), .completed)
+        let interactive = XCTAttachment(screenshot: app.screenshot())
+        interactive.name = "Hebrew Studio original interactive component catalogue"
+        interactive.lifetime = .keepAlways
+        add(interactive)
+        toggle.tap()
+        let restored = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", original ?? ""), object: toggle)
+        XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 10), .completed)
+    }
+
     func testSharedItemsRemovalRequiresConfirmationAndSurvivesRelaunch() {
         executionTimeAllowance = 300
         let nonce = UUID().uuidString

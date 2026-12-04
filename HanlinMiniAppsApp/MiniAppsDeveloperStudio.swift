@@ -1,8 +1,14 @@
 import Foundation
+import HanlinChatUI
+import HanlinLocalization
 import HanlinPlatformContracts
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
+
+nonisolated private func studioText(_ key: String.LocalizationValue) -> String {
+    String(localized: key, table: "MiniAppsStudio", bundle: HanlinLocalization.bundle)
+}
 
 struct MiniAppsDeveloperStudio: View {
     @Environment(\.dismiss) private var dismiss
@@ -10,36 +16,47 @@ struct MiniAppsDeveloperStudio: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("Projects") {
+                Section(studioText("Projects")) {
                     NavigationLink {
                         MiniAppsStudioLibrary(isCloud: false)
-                    } label: { Label("On this device", systemImage: "iphone") }
+                    } label: { Label(studioText("On this device"), systemImage: "iphone") }
+                    .accessibilityIdentifier("miniapps-studio-local-projects")
                     NavigationLink {
                         MiniAppsStudioLibrary(isCloud: true)
-                    } label: { Label("iCloud Drive", systemImage: "icloud") }
+                    } label: { Label(studioText("iCloud Drive"), systemImage: "icloud") }
+                    .accessibilityIdentifier("miniapps-studio-icloud-projects")
                 }
-                Section("Tools") {
+                Section(studioText("Tools")) {
+                    NavigationLink {
+                        HanlinComponentCatalogView()
+                    } label: { Label(hanlin: "Interface catalogue", systemImage: "square.grid.2x2") }
+                    .accessibilityIdentifier("miniapps-studio-component-catalogue")
                     NavigationLink {
                         HanlinAppleDeveloperPlaygroundView()
                     } label: { Label(ApplePlaygroundText.value("playground.title"), systemImage: "hammer.circle") }
 
                     NavigationLink {
                         MiniAppsStudioLogs()
-                    } label: { Label("Live logs", systemImage: "terminal") }
+                    } label: { Label(studioText("Live logs"), systemImage: "terminal") }
                     NavigationLink {
                         MiniAppsStudioRecoveredDrafts()
-                    } label: { Label("Recovered drafts", systemImage: "doc.badge.clock") }
+                    } label: { Label(studioText("Recovered drafts"), systemImage: "doc.badge.clock") }
                     Link(destination: URL(string: "https://docs.expo.dev/")!) {
-                        Label("Expo reference", systemImage: "book")
+                        Label(studioText("Expo reference"), systemImage: "book")
                     }
                     Link(destination: URL(string: "https://docs.nativescript.org/")!) {
-                        Label("NativeScript reference", systemImage: "book")
+                        Label(studioText("NativeScript reference"), systemImage: "book")
                     }
                 }
             }
-            .navigationTitle("Developer Studio")
+            .navigationTitle(studioText("Developer Studio"))
             .accessibilityIdentifier("miniapps-studio")
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(studioText("Done")) { dismiss() }
+                        .accessibilityIdentifier("miniapps-studio-done")
+                }
+            }
         }
     }
 }
@@ -51,12 +68,12 @@ private struct MiniAppsStudioLibrary: View {
     var body: some View {
         Group {
             if let workspace = load.workspace {
-                MiniAppsStudioBrowser(workspace: workspace, directory: "", title: isCloud ? "iCloud Projects" : "My Projects")
+                MiniAppsStudioBrowser(workspace: workspace, directory: "", title: studioText(isCloud ? "iCloud Projects" : "My Projects"))
             } else if let error = load.error {
-                ContentUnavailableView("Library unavailable", systemImage: "folder.badge.questionmark",
+                ContentUnavailableView(studioText("Library unavailable"), systemImage: "folder.badge.questionmark",
                     description: Text(error))
             } else {
-                ProgressView("Opening projects…")
+                ProgressView(studioText("Opening projects…"))
             }
         }
         .task(id: isCloud) {
@@ -69,7 +86,7 @@ private struct MiniAppsStudioLibrary: View {
                         guard let container = FileManager.default.url(forUbiquityContainerIdentifier: "iCloud.com.itorah.chavrusachat") else {
                             throw NSError(domain: "MiniApps.Studio", code: 1,
                                 userInfo: [NSLocalizedDescriptionKey:
-                                    "iCloud document storage is unavailable for this app on this device. Check iCloud Drive, then reopen this library."])
+                                    studioText("iCloud document storage is unavailable for this app on this device. Check iCloud Drive, then reopen this library.")])
                         }
                         return container.appending(path: "Documents/MiniAppsStudio", directoryHint: .isDirectory)
                     }
@@ -107,8 +124,8 @@ private struct MiniAppsStudioBrowser: View {
     var body: some View {
         List {
             if entries.isEmpty {
-                ContentUnavailableView("No projects yet", systemImage: "folder",
-                    description: Text("Choose an example from the gallery or import a source project."))
+                ContentUnavailableView(studioText("No projects yet"), systemImage: "folder",
+                    description: Text(studioText("Choose an example from the gallery or import a source project.")))
             }
             ForEach(entries) { entry in
                 if entry.isDirectory {
@@ -126,15 +143,15 @@ private struct MiniAppsStudioBrowser: View {
                             .foregroundStyle(studioColor(style.color))
                     }
                     .contextMenu {
-                        Button("Rename or move", systemImage: "folder.badge.arrow.forward") {
+                        Button(studioText("Rename or move"), systemImage: "folder.badge.arrow.forward") {
                             moving = entry; pathText = entry.path; showsPathPrompt = true
                         }
-                        Button("Icon and color", systemImage: "paintpalette") { styling = entry }
+                        Button(studioText("Icon and color"), systemImage: "paintpalette") { styling = entry }
                     }
                 } else {
                     Label(entry.name, systemImage: "doc")
                         .contextMenu {
-                            Button("Rename or move") {
+                            Button(studioText("Rename or move")) {
                                 moving = entry; pathText = entry.path; showsPathPrompt = true
                             }
                         }
@@ -145,16 +162,19 @@ private struct MiniAppsStudioBrowser: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    Button("Gallery", systemImage: "square.grid.2x2") { showsGallery = true }
-                    Button("Import source folder", systemImage: "square.and.arrow.down") { showsImport = true }
-                    Button("New folder", systemImage: "folder.badge.plus") {
+                    Button(studioText("Gallery"), systemImage: "square.grid.2x2") { showsGallery = true }
+                        .accessibilityIdentifier("miniapps-studio-open-gallery")
+                    Button(studioText("Import source folder"), systemImage: "square.and.arrow.down") { showsImport = true }
+                        .accessibilityIdentifier("miniapps-studio-import-source-folder")
+                    Button(studioText("New folder"), systemImage: "folder.badge.plus") {
                         moving = nil
-                        pathText = directory.isEmpty ? "New Folder" : directory + "/New Folder"
+                        let folderName = studioText("New Folder")
+                        pathText = directory.isEmpty ? folderName : directory + "/" + folderName
                         showsPathPrompt = true
                     }
-                    Button("Refresh", systemImage: "arrow.clockwise") { refresh() }
+                    Button(studioText("Refresh"), systemImage: "arrow.clockwise") { refresh() }
                 } label: { Image(systemName: "plus") }
-                .accessibilityLabel("Create or import project")
+                .accessibilityLabel(studioText("Create or import project"))
                 .accessibilityIdentifier("miniapps-studio-add")
             }
         }
@@ -176,22 +196,27 @@ private struct MiniAppsStudioBrowser: View {
                 _ = try workspace.copyProject(from: source,
                     named: source.lastPathComponent + "-" + UUID().uuidString.prefix(8), into: directory)
                 refresh()
-            } catch { self.error = error.localizedDescription }
+            } catch {
+                let failure = error as NSError
+                guard failure.domain != NSCocoaErrorDomain
+                    || failure.code != CocoaError.userCancelled.rawValue else { return }
+                self.error = error.localizedDescription
+            }
         }
-        .alert(moving == nil ? "New folder" : "Rename or move", isPresented: $showsPathPrompt) {
-            TextField("Path in this library", text: $pathText)
+        .alert(studioText(moving == nil ? "New folder" : "Rename or move"), isPresented: $showsPathPrompt) {
+            TextField(studioText("Path in this library"), text: $pathText)
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
-            Button("Save") {
+            Button(studioText("Save")) {
                 do {
                     if let moving { try workspace.move(moving.path, to: pathText) }
                     else { try workspace.createFolder(pathText) }
                     refresh()
                 } catch { self.error = error.localizedDescription }
             }
-            Button("Cancel", role: .cancel) {}
-        } message: { Text("Use / to place an item inside a folder. Existing files are kept.") }
-        .alert("Project unavailable", isPresented: errorBinding) {
-            Button("OK") { error = nil }
+            Button(studioText("Cancel"), role: .cancel) {}
+        } message: { Text(studioText("Use / to place an item inside a folder. Existing files are kept.")) }
+        .alert(studioText("Project unavailable"), isPresented: errorBinding) {
+            Button(studioText("OK")) { error = nil }
         } message: { Text(error ?? "") }
     }
 
@@ -215,11 +240,27 @@ private struct MiniAppsStudioGallery: View {
     @State private var sdk: MiniAppsStudioSDK?
     @State private var error: String?
     @State private var imported: String?
+    @State private var query = ""
+    @State private var selectedEngine = ""
+    @State private var isLoading = true
+
+    private var engines: [String] {
+        Array(Set(sdk?.examples.map(\.engine) ?? [])).sorted()
+    }
+
+    private var examples: [MiniAppsStudioSDK.Example] {
+        let search = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        return (sdk?.examples ?? []).filter { example in
+            (selectedEngine.isEmpty || example.engine == selectedEngine)
+                && (search.isEmpty || [example.title, example.id, example.engine, example.path]
+                    .joined(separator: " ").localizedStandardContains(search))
+        }
+    }
 
     var body: some View {
         List {
             if let sdk {
-                ForEach(sdk.examples) { example in
+                ForEach(examples) { example in
                     Button {
                         do {
                             let source = try MiniAppsDeveloperWorkspace(root: URL(fileURLWithPath: sdk.sdkRoot))
@@ -235,22 +276,71 @@ private struct MiniAppsStudioGallery: View {
                     }
                     .accessibilityIdentifier("miniapps-gallery-" + example.id)
                 }
-            } else if let error {
-                Text(error).foregroundStyle(.secondary)
+            } else if isLoading {
+                ProgressView(studioText("Loading examples…"))
             } else {
-                ProgressView("Loading examples…")
+                ContentUnavailableView {
+                    Label(studioText("Examples unavailable"), systemImage: "square.grid.2x2")
+                } description: {
+                    Text(studioText("Check the SDK and try again."))
+                } actions: {
+                    Button(studioText("Try again")) { Task { await loadSDK() } }
+                }
             }
         }
-        .navigationTitle("Example Gallery")
-        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
-        .task {
-            do { sdk = try await MiniAppsStudioSDK.load() }
-            catch { self.error = error.localizedDescription }
+        .overlay {
+            if sdk != nil && examples.isEmpty {
+                ContentUnavailableView(studioText("No matching examples"), systemImage: "magnifyingglass",
+                    description: Text(studioText("Try another search or choose a different engine.")))
+                    .accessibilityIdentifier("miniapps-gallery-empty")
+            }
         }
-        .alert("Project copied", isPresented: Binding(get: { imported != nil }, set: { if !$0 { imported = nil } })) {
-            Button("Open library") { dismiss() }
+        .navigationTitle(studioText("Example Gallery"))
+        .accessibilityIdentifier("miniapps-example-gallery")
+        .searchable(text: $query, prompt: Text(studioText("Search examples")))
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Picker(studioText("Engine"), selection: $selectedEngine) {
+                    Text(studioText("All engines")).tag("")
+                    ForEach(engines, id: \.self) { engine in Text(engine).tag(engine) }
+                }
+                .pickerStyle(.menu)
+                .accessibilityIdentifier("miniapps-gallery-engine")
+                .disabled(sdk == nil)
+            }
+            ToolbarItem(placement: .confirmationAction) {
+                Button(studioText("Done")) { dismiss() }
+                    .accessibilityIdentifier("miniapps-gallery-done")
+            }
+        }
+        .task { await loadSDK() }
+        .alert(studioText("Project copied"),
+               isPresented: Binding(get: { imported != nil }, set: { if !$0 { imported = nil } })) {
+            Button(studioText("Open library")) { dismiss() }
         } message: {
-            Text("Your independent copy is ready to edit, validate and install.")
+            Text(studioText("Your independent copy is ready to edit, validate and install."))
+        }
+        .alert(studioText("Project unavailable"),
+               isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {
+            Button(studioText("OK")) { error = nil }
+        } message: {
+            Text(error ?? "")
+        }
+    }
+
+    private func loadSDK() async {
+        guard sdk == nil else { return }
+        isLoading = true
+        defer { isLoading = false }
+        do {
+            let value = try await MiniAppsStudioSDK.load()
+            guard !Task.isCancelled else { return }
+            sdk = value
+            error = nil
+        } catch is CancellationError {
+        } catch {
+            guard !Task.isCancelled else { return }
+            self.error = error.localizedDescription
         }
     }
 }
@@ -269,8 +359,8 @@ private struct MiniAppsFolderStyleSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("SF Symbol") {
-                    TextField("Symbol name", text: $symbol).textInputAutocapitalization(.never).autocorrectionDisabled()
+                Section(studioText("SF Symbol")) {
+                    TextField(studioText("Symbol name"), text: $symbol).textInputAutocapitalization(.never).autocorrectionDisabled()
                     ScrollView(.horizontal) {
                         HStack {
                             ForEach(symbols, id: \.self) { value in
@@ -280,16 +370,18 @@ private struct MiniAppsFolderStyleSheet: View {
                     }
                     Label(entry.name, systemImage: symbol).foregroundStyle(studioColor(color))
                 }
-                Picker("Color", selection: $color) {
-                    ForEach(colors, id: \.self) { Text($0.capitalized).tag($0) }
+                Picker(studioText("Color"), selection: $color) {
+                    ForEach(colors, id: \.self) { value in
+                        Text(studioText(String.LocalizationValue(stringLiteral: value.capitalized))).tag(value)
+                    }
                 }
                 if let error { Text(error).foregroundStyle(.red) }
             }
-            .navigationTitle("Folder appearance")
+            .navigationTitle(studioText("Folder appearance"))
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button(studioText("Cancel")) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
+                    Button(studioText("Save")) {
                         do {
                             try workspace.setStyle(.init(symbol: symbol, color: color), for: entry.path)
                             dismiss()
@@ -330,8 +422,8 @@ struct MiniAppsStudioProjectLoader: View {
         Group {
             if let project { MiniAppsStudioProjectView(project: project) }
             else if let error {
-                ContentUnavailableView("Project unavailable", systemImage: "doc.badge.exclamationmark", description: Text(error))
-            } else { ProgressView("Opening source…") }
+                ContentUnavailableView(studioText("Project unavailable"), systemImage: "doc.badge.exclamationmark", description: Text(error))
+            } else { ProgressView(studioText("Opening source…")) }
         }
         .task {
             do {
@@ -345,6 +437,13 @@ struct MiniAppsStudioProjectLoader: View {
 
 private enum MiniAppsEditorTheme: String, CaseIterable {
     case system, light, dark
+    var title: String {
+        switch self {
+        case .system: studioText("System")
+        case .light: studioText("Light")
+        case .dark: studioText("Dark")
+        }
+    }
     var colorScheme: ColorScheme? {
         switch self { case .system: nil; case .light: .light; case .dark: .dark }
     }
@@ -371,21 +470,21 @@ private struct MiniAppsStudioProjectView: View {
                         Button(entry.path) { perform { try project.select(entry.path) } }
                     }
                 } label: {
-                    Label(project.selectedPath ?? "Source files", systemImage: "doc.text")
+                    Label(project.selectedPath ?? studioText("Source files"), systemImage: "doc.text")
                         .lineLimit(1).truncationMode(.middle)
                 }
                 .accessibilityIdentifier("miniapps-studio-files")
                 .disabled(project.isBusy)
                 Spacer()
-                if project.isDirty { Image(systemName: "circle.fill").font(.system(size: 6)).accessibilityLabel("Unsaved changes") }
+                if project.isDirty { Image(systemName: "circle.fill").font(.system(size: 6)).accessibilityLabel(studioText("Unsaved changes")) }
                 if project.isBusy { ProgressView() }
             }.padding(10)
             if project.conflict {
                 VStack(alignment: .leading) {
-                    Text("This file changed elsewhere. Your draft is preserved.").font(.callout)
+                    Text(studioText("This file changed elsewhere. Your draft is preserved.")).font(.callout)
                     HStack {
-                        Button("Reload file") { perform { try project.reloadAfterConflict() } }
-                        Button("Save a copy") { perform { try project.saveConflictCopy() } }
+                        Button(studioText("Reload file")) { perform { try project.reloadAfterConflict() } }
+                        Button(studioText("Save a copy")) { perform { try project.saveConflictCopy() } }
                     }
                 }.padding().frame(maxWidth: .infinity, alignment: .leading).background(.orange.opacity(0.15))
             }
@@ -404,14 +503,14 @@ private struct MiniAppsStudioProjectView: View {
             }
             HStack {
                 if let report = project.report {
-                    Button(report.succeeded ? "Validation succeeded" : "\(report.diagnostics.count) diagnostics") { showsDiagnostics = true }
+                    Button(report.succeeded ? studioText("Validation succeeded") : studioText("Diagnostics: \(report.diagnostics.count)")) { showsDiagnostics = true }
                 } else if let count = project.inspection?.diagnostics.count, count > 0 {
-                    Button("\(count) diagnostics") { showsDiagnostics = true }
+                    Button(studioText("Diagnostics: \(count)")) { showsDiagnostics = true }
                 } else if let helpError = project.helpError {
                     Text(helpError).lineLimit(2)
                 }
                 Spacer()
-                Text("Ln \(lineNumber), \(project.engine)").foregroundStyle(.secondary)
+                Text(studioText("Ln \(lineNumber), \(project.engine)")).foregroundStyle(.secondary)
             }.font(.caption).padding(8)
         }
         .navigationTitle(project.workspace.root.lastPathComponent)
@@ -420,7 +519,7 @@ private struct MiniAppsStudioProjectView: View {
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button { Task { await project.validate() } } label: { Image(systemName: "checkmark.circle") }
-                    .accessibilityLabel("Validate source").disabled(project.isBusy)
+                    .accessibilityLabel(studioText("Validate source")).disabled(project.isBusy)
                     .accessibilityIdentifier("miniapps-studio-validate")
                 Button {
                     Task {
@@ -430,30 +529,30 @@ private struct MiniAppsStudioProjectView: View {
                         }
                     }
                 } label: { Image(systemName: "play.fill") }
-                    .accessibilityLabel("Build and install").disabled(project.isBusy)
+                    .accessibilityLabel(studioText("Build and install")).disabled(project.isBusy)
                     .accessibilityIdentifier("miniapps-studio-build-install")
                 Menu {
-                    Button("Save", systemImage: "square.and.arrow.down") { perform { try project.save() } }
+                    Button(studioText("Save"), systemImage: "square.and.arrow.down") { perform { try project.save() } }
                         .disabled(project.isBusy)
-                    Button("New source file", systemImage: "doc.badge.plus") { movingPath = nil; newPath = "new.ts"; showsPathPrompt = true }
+                    Button(studioText("New source file"), systemImage: "doc.badge.plus") { movingPath = nil; newPath = "new.ts"; showsPathPrompt = true }
                         .disabled(project.isBusy)
-                    Button("Rename or move file", systemImage: "folder.badge.arrow.forward") {
+                    Button(studioText("Rename or move file"), systemImage: "folder.badge.arrow.forward") {
                         movingPath = project.selectedPath; newPath = project.selectedPath ?? ""; showsPathPrompt = true
                     }.disabled(project.isBusy)
-                    Button("Choose font", systemImage: "textformat") { showsFontPicker = true }
-                    Menu("Font size") {
+                    Button(studioText("Choose font"), systemImage: "textformat") { showsFontPicker = true }
+                    Menu(studioText("Font size")) {
                         ForEach([12.0, 15.0, 18.0, 22.0], id: \.self) { size in
-                            Button("\(Int(size)) pt") { fontSize = size }
+                            Button(studioText("\(Int(size)) pt")) { fontSize = size }
                         }
                     }
-                    Picker("Theme", selection: $theme) {
+                    Picker(studioText("Theme"), selection: $theme) {
                         ForEach(MiniAppsEditorTheme.allCases, id: \.rawValue) { value in
-                            Text(value.rawValue.capitalized).tag(value.rawValue)
+                            Text(value.title).tag(value.rawValue)
                         }
                     }
-                    Button("Show suggestions", systemImage: "text.cursor") { project.showsSuggestions = true }
+                    Button(studioText("Show suggestions"), systemImage: "text.cursor") { project.showsSuggestions = true }
                 } label: { Image(systemName: "ellipsis.circle") }
-                .accessibilityLabel("Editor options")
+                .accessibilityLabel(studioText("Editor options"))
                 .accessibilityIdentifier("miniapps-studio-editor-options")
             }
         }
@@ -472,9 +571,9 @@ private struct MiniAppsStudioProjectView: View {
             NavigationStack { ScriptingPackageImportView(platform: .shared) }
         }
         .sheet(isPresented: $showsDiagnostics) { diagnostics }
-        .alert(movingPath == nil ? "New source file" : "Rename or move", isPresented: $showsPathPrompt) {
-            TextField("Relative path", text: $newPath).textInputAutocapitalization(.never).autocorrectionDisabled()
-            Button("Save") {
+        .alert(studioText(movingPath == nil ? "New source file" : "Rename or move"), isPresented: $showsPathPrompt) {
+            TextField(studioText("Relative path"), text: $newPath).textInputAutocapitalization(.never).autocorrectionDisabled()
+            Button(studioText("Save")) {
                 perform {
                     if movingPath != nil {
                         try project.moveSelectedFile(to: newPath)
@@ -486,10 +585,10 @@ private struct MiniAppsStudioProjectView: View {
                     }
                 }
             }
-            Button("Cancel", role: .cancel) {}
+            Button(studioText("Cancel"), role: .cancel) {}
         }
-        .alert("Editor", isPresented: Binding(get: { project.error != nil }, set: { if !$0 { project.error = nil } })) {
-            Button("OK") { project.error = nil }
+        .alert(studioText("Editor"), isPresented: Binding(get: { project.error != nil }, set: { if !$0 { project.error = nil } })) {
+            Button(studioText("OK")) { project.error = nil }
         } message: { Text(project.error ?? "") }
     }
 
@@ -579,26 +678,26 @@ private struct MiniAppsStudioLogs: View {
     var body: some View {
         VStack(spacing: 0) {
             if isTail {
-                Text("Showing and searching the most recent 512 KB. Export the file to read the complete log.")
+                Text(studioText("Showing and searching the most recent 512 KB. Export the file to read the complete log."))
                     .font(.caption).foregroundStyle(.secondary).padding(8)
             }
             ScrollView {
-                Text(visible.isEmpty ? "No matching log messages" : visible)
+                Text(visible.isEmpty ? studioText("No matching log messages") : visible)
                     .font(.caption.monospaced()).frame(maxWidth: .infinity, alignment: .leading)
                     .textSelection(.enabled).padding()
             }
         }
-        .navigationTitle("Live logs")
-        .searchable(text: $search, prompt: "Find messages")
+        .navigationTitle(studioText("Live logs"))
+        .searchable(text: $search, prompt: Text(studioText("Find messages")))
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Menu {
                     ForEach(files, id: \.path) { file in
                         Button(file.lastPathComponent) { selectedName = file.lastPathComponent }
                     }
-                } label: { Label(selectedName ?? "Choose log", systemImage: "doc.text") }
+                } label: { Label(selectedName ?? studioText("Choose log"), systemImage: "doc.text") }
                 if let selectedFile {
-                    ShareLink(item: selectedFile) { Label("Export complete log", systemImage: "square.and.arrow.up") }
+                    ShareLink(item: selectedFile) { Label(studioText("Export complete log"), systemImage: "square.and.arrow.up") }
                 }
             }
         }

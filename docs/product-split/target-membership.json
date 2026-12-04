@@ -128,6 +128,7 @@
     "HanlinLocalization": "Original three language catalogs and shared image/color assets"
   },
   "shared_sdk_products": {
+    "HanlinChatUI": "Original shared native token and control catalogue used by Developer Studio; presentation only, without a new AI provider or execution engine.",
     "HanlinAgentActivityCore": "Original shared redaction and native-result DTO implementations; no ChatUI or AgentCore dependency",
     "HanlinTranslationUI": "Original native snippet and translation presentation UI and AppIntent metadata; no AI chat or credential dependency",
     "HanlinExpoWidgetsOriginal": "Original Expo Widgets module, JavaScript runtime, timelines and ActivityKit/AppIntent implementations; installation lifecycle follows each shipping product",

@@ -939,6 +939,10 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "30071647927F11218120B245";
 		};
+		E4321B9DAF591928E3F6E4F1 /* MiniApps original component catalogue */ = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "AC1800000000000000000004";
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -2868,6 +2872,7 @@
 			"isa" = "PBXFrameworksBuildPhase";
 			"buildActionMask" = "2147483647";
 			files = (
+				"E4321B9DAF591928E3F6E4F1",
 				"AA2EE09EBEA951A8D246ABF6" ,
 				"5C9E09846872D07C4D50662E" ,
 				"F800000000000000000000B5" ,
@@ -3372,6 +3377,7 @@
 			"fileSystemSynchronizedGroups" = ("F80000000000000000000003", );
 			"name" = "HanlinMiniApps";
 			packageProductDependencies = (
+				"AC1800000000000000000004",
 				"C0F20F8DB55A21AFC010BCE2" ,
 				"26B9238591CBD8BD492D137C" ,
 				"F80000000000000000000051" ,
