@@ -1,4 +1,5 @@
 #if canImport(SwiftUI) && canImport(UIKit) && canImport(WebKit)
+import Darwin
 import Foundation
 import SwiftUI
 import Synchronization
@@ -259,20 +260,16 @@ struct OpenUILocalPreviewTests {
 
     @Test(arguments: ["Image", "ImageBlock", "ImageGallery", "ListBlock"])
     func originalNativeImageMappingsAcquireOnlyInLiveMode(_ type: String) async throws {
-        try #require(URLProtocol.registerClass(OpenUIPreviewImageProtocol.self))
-        defer { URLProtocol.unregisterClass(OpenUIPreviewImageProtocol.self) }
-        let token = UUID().uuidString.lowercased()
-        let liveURL = try #require(URL(string: "https://hanlin-preview-" + token + ".invalid/live.png"))
-        let previewURL = try #require(URL(string: "https://hanlin-preview-" + token + ".invalid/preview.png"))
-        OpenUIPreviewImageProtocol.observe(liveURL)
-        OpenUIPreviewImageProtocol.observe(previewURL)
+        let images = try OpenUIPreviewImageServer()
         defer {
-            OpenUIPreviewImageProtocol.remove(liveURL)
-            OpenUIPreviewImageProtocol.remove(previewURL)
+            #expect(images.stop(), "The fixture listener and request worker must actually close")
+            #expect(images.failures.isEmpty, "The real loopback response must be delivered completely")
         }
+        let liveURL = try images.observe("live.png")
+        let previewURL = try images.observe("preview.png")
         try await withHost(NativeOpenUINode(value: imageTree(type, url: liveURL),
             runtime: OpenUIBridgeModel(), configuration: .bundled)) { _ in
-            try await eventually { OpenUIPreviewImageProtocol.count(liveURL) > 0 }
+            try await eventually { images.count(liveURL) > 0 }
         }
         let recorder = Recorder()
         try await withHost(NativeOpenUINode(value: imageTree(type, url: previewURL),
@@ -280,24 +277,23 @@ struct OpenUILocalPreviewTests {
             .onAppear { recorder.appeared = true }) { _ in
             try await eventually { recorder.appeared }
             try await Task.sleep(for: .milliseconds(300))
-            #expect(OpenUIPreviewImageProtocol.count(previewURL) == 0)
+            #expect(images.count(previewURL) == 0)
         }
-        // A passing live request is mandatory. If this platform's AsyncImage
-        // pipeline cannot be observed by URLProtocol, this test fails; it never
-        // treats lack of observability as a successful no-acquisition result.
+        // A real loopback request is mandatory. The shipping AsyncImage uses
+        // its original URL-loading pipeline; no URLProtocol interception or
+        // alternate loader can turn a missing live request into a passing result.
     }
 
     @Test func nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally() async throws {
-        try #require(URLProtocol.registerClass(OpenUIPreviewImageProtocol.self))
-        defer { URLProtocol.unregisterClass(OpenUIPreviewImageProtocol.self) }
-        let token = UUID().uuidString.lowercased()
-        let firstURL = try #require(URL(string: "https://hanlin-gallery-" + token + ".invalid/first.png"))
-        let secondURL = try #require(URL(string: "https://hanlin-gallery-" + token + ".invalid/second.png"))
+        let images = try OpenUIPreviewImageServer()
+        defer {
+            #expect(images.stop(), "The fixture listener and request worker must actually close")
+            #expect(images.failures.isEmpty, "The real loopback response must be delivered completely")
+        }
         let firstImage = galleryPNG(.red), secondImage = galleryPNG(.blue)
         try #require(firstImage != secondImage, "The actual selected-image oracle requires distinct payloads")
-        OpenUIPreviewImageProtocol.observe(firstURL, image: firstImage)
-        OpenUIPreviewImageProtocol.observe(secondURL, image: secondImage)
-        defer { for url in [firstURL, secondURL] { OpenUIPreviewImageProtocol.remove(url) } }
+        let firstURL = try images.observe("first.png", image: firstImage)
+        let secondURL = try images.observe("second.png", image: secondImage)
         let firstAlt = "First actual image", secondAlt = "תמונה שנייה 🖼️"
         let fixture = try fixture(galleryProgram([(firstURL, firstAlt), (secondURL, secondAlt)]))
         let recorder = Recorder()
@@ -305,24 +301,24 @@ struct OpenUILocalPreviewTests {
             _ = try await readyWebView(in: host.view)
             _ = try await galleryButton(label: firstAlt, in: host.view)
             let second = try await galleryButton(label: secondAlt, in: host.view)
-            let firstRequests = OpenUIPreviewImageProtocol.count(firstURL)
-            let secondRequests = OpenUIPreviewImageProtocol.count(secondURL)
+            let firstRequests = images.count(firstURL)
+            let secondRequests = images.count(secondURL)
             try #require(firstRequests > 0 && secondRequests > 0,
                 "Both original AsyncImage acquisitions must actually succeed before testing reuse")
 
             #expect(second.accessibilityActivate())
             try await expectGalleryPreview(secondAlt, in: host)
             try await expectGalleryPixels(.blue, in: host)
-            #expect(OpenUIPreviewImageProtocol.count(firstURL) == firstRequests)
-            #expect(OpenUIPreviewImageProtocol.count(secondURL) == secondRequests)
+            #expect(images.count(firstURL) == firstRequests)
+            #expect(images.count(secondURL) == secondRequests)
             try await closeGalleryPreview(in: host)
             let first = try await galleryButton(label: firstAlt, in: host.view)
             #expect(first.accessibilityActivate())
             try await expectGalleryPreview(firstAlt, in: host)
             try await expectGalleryPixels(.red, in: host)
             try await closeGalleryPreview(in: host)
-            #expect(OpenUIPreviewImageProtocol.count(firstURL) == firstRequests)
-            #expect(OpenUIPreviewImageProtocol.count(secondURL) == secondRequests,
+            #expect(images.count(firstURL) == firstRequests)
+            #expect(images.count(secondURL) == secondRequests,
                 "Selecting and closing the sheet must reuse the already loaded image")
             #expect(recorder.production.isEmpty && recorder.preview.isEmpty,
                 "Native expansion and close must never dispatch a Host action")
@@ -331,13 +327,13 @@ struct OpenUILocalPreviewTests {
 
     @Test(arguments: ["source", "policy", "navigation"])
     func nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_ change: String) async throws {
-        try #require(URLProtocol.registerClass(OpenUIPreviewImageProtocol.self))
-        defer { URLProtocol.unregisterClass(OpenUIPreviewImageProtocol.self) }
-        let token = UUID().uuidString.lowercased()
-        let oldURL = try #require(URL(string: "https://hanlin-gallery-" + token + ".invalid/old.png"))
-        let nextURL = try #require(URL(string: "https://hanlin-gallery-" + token + ".invalid/current.png"))
-        for url in [oldURL, nextURL] { OpenUIPreviewImageProtocol.observe(url) }
-        defer { for url in [oldURL, nextURL] { OpenUIPreviewImageProtocol.remove(url) } }
+        let images = try OpenUIPreviewImageServer()
+        defer {
+            #expect(images.stop(), "The fixture listener and request worker must actually close")
+            #expect(images.failures.isEmpty, "The real loopback response must be delivered completely")
+        }
+        let oldURL = try images.observe("old.png")
+        let nextURL = try images.observe("current.png")
         let oldAlt = "Original image", nextAlt = "Current source image"
         let fixture = try fixture(galleryProgram([(oldURL, oldAlt)])), recorder = Recorder()
         try await withHost(block(fixture, configuration: .bundled, recorder: recorder)) { host in
@@ -345,7 +341,7 @@ struct OpenUILocalPreviewTests {
             let originalButton = try await galleryButton(label: oldAlt, in: host.view)
             #expect(originalButton.accessibilityActivate())
             try await expectGalleryPreview(oldAlt, in: host)
-            let acquired = OpenUIPreviewImageProtocol.count(oldURL)
+            let acquired = images.count(oldURL)
             try #require(acquired > 0)
 
             if change == "navigation" {
@@ -372,7 +368,7 @@ struct OpenUILocalPreviewTests {
                 _ = originalButton.accessibilityActivate()
                 try await Task.sleep(for: .milliseconds(300))
                 #expect(host.presentedViewController == nil)
-                #expect(OpenUIPreviewImageProtocol.count(oldURL) == acquired)
+                #expect(images.count(oldURL) == acquired)
             } else {
                 let currentAlt = change == "source" ? nextAlt : oldAlt
                 let currentButton = try await galleryButton(label: currentAlt, in: host.view)
@@ -380,8 +376,8 @@ struct OpenUILocalPreviewTests {
                 try await expectGalleryPreview(currentAlt, in: host)
                 try await closeGalleryPreview(in: host)
                 if change == "source" {
-                    #expect(OpenUIPreviewImageProtocol.count(nextURL) > 0)
-                    #expect(OpenUIPreviewImageProtocol.count(oldURL) == acquired)
+                    #expect(images.count(nextURL) > 0)
+                    #expect(images.count(oldURL) == acquired)
                 }
             }
             #expect(recorder.production.isEmpty && recorder.preview.isEmpty)
@@ -389,11 +385,12 @@ struct OpenUILocalPreviewTests {
     }
 
     @Test func nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved() async throws {
-        try #require(URLProtocol.registerClass(OpenUIPreviewImageProtocol.self))
-        defer { URLProtocol.unregisterClass(OpenUIPreviewImageProtocol.self) }
-        let url = try #require(URL(string: "https://hanlin-gallery-" + UUID().uuidString.lowercased() + ".invalid/parent.png"))
-        OpenUIPreviewImageProtocol.observe(url)
-        defer { OpenUIPreviewImageProtocol.remove(url) }
+        let images = try OpenUIPreviewImageServer()
+        defer {
+            #expect(images.stop(), "The fixture listener and request worker must actually close")
+            #expect(images.failures.isEmpty, "The real loopback response must be delivered completely")
+        }
+        let url = try images.observe("parent.png")
         let alt = "Retained native image control"
         let fixture = try fixture(galleryProgram([(url, alt)])), recorder = Recorder()
         let content = block(fixture, configuration: .bundled, recorder: recorder)
@@ -402,7 +399,7 @@ struct OpenUILocalPreviewTests {
             let originalButton = try await galleryButton(label: alt, in: host.view)
             #expect(originalButton.accessibilityActivate())
             try await expectGalleryPreview(alt, in: host)
-            let acquired = OpenUIPreviewImageProtocol.count(url)
+            let acquired = images.count(url)
             try #require(acquired > 0)
             host.rootView = GalleryParent(block: nil)
             host.view.layoutIfNeeded()
@@ -414,7 +411,7 @@ struct OpenUILocalPreviewTests {
             _ = originalButton.accessibilityActivate()
             try await Task.sleep(for: .milliseconds(300))
             #expect(host.presentedViewController == nil)
-            #expect(OpenUIPreviewImageProtocol.count(url) == acquired)
+            #expect(images.count(url) == acquired)
             host.rootView = GalleryParent(block: block(fixture, configuration: .bundled, recorder: recorder))
             host.view.layoutIfNeeded()
             _ = try await readyWebView(in: host.view)
@@ -692,41 +689,183 @@ struct OpenUILocalPreviewTests {
     }
 }
 
-/// Same Foundation URLProtocol observation seam as the original app tests.
-/// This final subclass adds no mutable instance state. All shared request counts
-/// are protected by Mutex; Foundation owns the inherited protocol/client state.
-private final class OpenUIPreviewImageProtocol: URLProtocol, @unchecked Sendable {
+/// Actual loopback HTTP fixture, using the original Darwin listener mechanism
+/// in MasterScenarioSemanticAcceptanceTests and HanlinCompactResponsesTests.
+/// AsyncImage keeps its shipping URL-loading pipeline. The unqualified localhost
+/// name avoids public DNS and raw-IP ATS exceptions; the socket binds only to
+/// 127.0.0.1. Each invocation owns its port, paths, payloads and request counts.
+private final class OpenUIPreviewImageServer: @unchecked Sendable {
     private struct Observation: Sendable {
         var count = 0
-        let image: Data?
+        let image: Data
     }
-    private static let requests = Mutex<[String: Observation]>([:])
-    static func observe(_ url: URL) { requests.withLock { $0[url.absoluteString] = .init(image: nil) } }
-    static func observe(_ url: URL, image: Data) { requests.withLock { $0[url.absoluteString] = .init(image: image) } }
-    static func count(_ url: URL) -> Int { requests.withLock { $0[url.absoluteString]?.count ?? 0 } }
-    static func remove(_ url: URL) { _ = requests.withLock { $0.removeValue(forKey: url.absoluteString) } }
-    override class func canInit(with request: URLRequest) -> Bool {
-        guard let url = request.url else { return false }
-        return requests.withLock { $0[url.absoluteString] != nil }
+    private struct Values: Sendable {
+        var requests: [String: Observation] = [:]
+        var failures: [String] = []
+        var stopped = false
+        var closed = false
     }
-    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
-    override func startLoading() {
-        guard let url = request.url else {
-            client?.urlProtocol(self, didFailWithError: URLError(.badURL)); return
-        }
-        let suppliedImage = Self.requests.withLock {
-            $0[url.absoluteString, default: .init(image: nil)].count += 1
-            return $0[url.absoluteString]?.image
-        }
-        guard let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
-                                            headerFields: ["Content-Type": "image/png"]),
-              let pixel = suppliedImage ?? Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jQmcAAAAASUVORK5CYII=") else {
-            client?.urlProtocol(self, didFailWithError: URLError(.cannotDecodeContentData)); return
-        }
-        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
-        client?.urlProtocol(self, didLoad: pixel)
-        client?.urlProtocolDidFinishLoading(self)
+    private final class Shared: Sendable {
+        let values = Mutex(Values())
     }
-    override func stopLoading() {}
+    private let shared = Shared()
+    private let finished = DispatchGroup()
+    private let listenFD: Int32
+    private let port: UInt16
+    private let namespace = UUID().uuidString.lowercased()
+
+    init() throws {
+        let fd = Darwin.socket(AF_INET, SOCK_STREAM, 0)
+        guard fd >= 0 else { throw Self.error("socket", errno) }
+        var started = false
+        defer { if !started { Darwin.close(fd) } }
+        var address = sockaddr_in()
+        address.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
+        address.sin_family = sa_family_t(AF_INET)
+        address.sin_port = 0
+        address.sin_addr.s_addr = inet_addr("127.0.0.1")
+        let bound = withUnsafePointer(to: &address) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                Darwin.bind(fd, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+            }
+        }
+        guard bound == 0 else { throw Self.error("bind", errno) }
+        guard Darwin.listen(fd, 8) == 0 else { throw Self.error("listen", errno) }
+        var length = socklen_t(MemoryLayout<sockaddr_in>.size)
+        let named = withUnsafeMutablePointer(to: &address) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                Darwin.getsockname(fd, $0, &length)
+            }
+        }
+        guard named == 0 else { throw Self.error("getsockname", errno) }
+        listenFD = fd
+        port = UInt16(bigEndian: address.sin_port)
+        let storage = shared, completion = finished
+        completion.enter()
+        Thread.detachNewThread {
+            defer { completion.leave() }
+            while !storage.values.withLock({ $0.stopped }) {
+                let client = Darwin.accept(fd, nil, nil)
+                if client < 0 {
+                    if errno == EINTR { continue }
+                    if !storage.values.withLock({ $0.stopped }) {
+                        storage.values.withLock { $0.failures.append("accept: \(errno)") }
+                    }
+                    break
+                }
+                Self.respond(to: client, storage: storage)
+                Darwin.shutdown(client, SHUT_RDWR)
+                Darwin.close(client)
+            }
+        }
+        started = true
+    }
+
+    func observe(_ filename: String, image: Data? = nil) throws -> URL {
+        let path = "/" + namespace + "/" + filename
+        guard let url = URL(string: "http://localhost:\(port)" + path),
+              let payload = image ?? Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=") else {
+            throw Self.error("fixture URL or PNG", EINVAL)
+        }
+        shared.values.withLock { $0.requests[path] = .init(image: payload) }
+        return url
+    }
+
+    func count(_ url: URL) -> Int {
+        guard url.host == "localhost", url.port == Int(port) else { return 0 }
+        return shared.values.withLock { $0.requests[url.path]?.count ?? 0 }
+    }
+
+    var failures: [String] { shared.values.withLock { $0.failures } }
+
+    /// Wake accept without releasing its descriptor for reuse until the worker
+    /// exits. Each accepted socket has bounded I/O, so cleanup also joins it.
+    @discardableResult
+    func stop() -> Bool {
+        let shouldStop = shared.values.withLock {
+            if $0.stopped { return false }
+            $0.stopped = true
+            return true
+        }
+        if shouldStop { Darwin.shutdown(listenFD, SHUT_RDWR) }
+        guard finished.wait(timeout: .now() + 3) == .success else { return false }
+        let shouldClose = shared.values.withLock {
+            if $0.closed { return false }
+            $0.closed = true
+            return true
+        }
+        if shouldClose { Darwin.close(listenFD) }
+        return true
+    }
+
+    deinit { stop() }
+
+    private static func respond(to client: Int32, storage: Shared) {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(2))
+        var timeout = timeval(tv_sec: 0, tv_usec: 250_000)
+        var noSignal: Int32 = 1
+        guard Darwin.setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout,
+                                socklen_t(MemoryLayout<timeval>.size)) == 0,
+              Darwin.setsockopt(client, SOL_SOCKET, SO_SNDTIMEO, &timeout,
+                                socklen_t(MemoryLayout<timeval>.size)) == 0,
+              Darwin.setsockopt(client, SOL_SOCKET, SO_NOSIGPIPE, &noSignal,
+                                socklen_t(MemoryLayout<Int32>.size)) == 0 else {
+            storage.values.withLock { $0.failures.append("socket options: \(errno)") }
+            return
+        }
+        var request = Data()
+        let delimiter = Data("\r\n\r\n".utf8)
+        while request.range(of: delimiter) == nil && request.count < 16_384 && ContinuousClock.now < deadline {
+            var bytes = [UInt8](repeating: 0, count: 2048)
+            let count = Darwin.recv(client, &bytes, bytes.count, 0)
+            if count < 0, errno == EINTR { continue }
+            guard count > 0 else {
+                storage.values.withLock { $0.failures.append("incomplete request: \(errno)") }
+                return
+            }
+            request.append(contentsOf: bytes.prefix(count))
+        }
+        guard request.range(of: delimiter) != nil,
+              let line = String(data: request, encoding: .utf8)?.components(separatedBy: "\r\n").first else {
+            storage.values.withLock { $0.failures.append("invalid request header") }
+            return
+        }
+        let fields = line.split(separator: " ")
+        guard fields.count == 3, fields[0] == "GET" else {
+            storage.values.withLock { $0.failures.append("unexpected request line") }
+            return
+        }
+        let path = String(fields[1])
+        let image = storage.values.withLock { $0.requests[path]?.image }
+        guard let image else {
+            storage.values.withLock { $0.failures.append("unregistered fixture path: \(path)") }
+            return
+        }
+        let header = "HTTP/1.1 200 OK\r\nContent-Type: image/png\r\nContent-Length: \(image.count)\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n"
+        let response = Data(header.utf8) + image
+        let delivered = response.withUnsafeBytes { bytes -> Bool in
+            guard let start = bytes.baseAddress else { return false }
+            var sent = 0
+            while sent < bytes.count && ContinuousClock.now < deadline {
+                let count = Darwin.send(client, start.advanced(by: sent), bytes.count - sent, 0)
+                if count < 0, errno == EINTR { continue }
+                guard count > 0 else { return false }
+                sent += count
+            }
+            return sent == bytes.count
+        }
+        if delivered {
+            // The live positive control cannot retire its host before the real
+            // socket has received the complete payload.
+            storage.values.withLock { $0.requests[path]?.count += 1 }
+        } else {
+            storage.values.withLock { $0.failures.append("incomplete response: \(errno)") }
+        }
+    }
+
+    private static func error(_ operation: String, _ code: Int32) -> NSError {
+        NSError(domain: "OpenUIPreviewImageServer", code: Int(code),
+                userInfo: [NSLocalizedDescriptionKey: operation])
+    }
 }
 #endif
