@@ -168,6 +168,7 @@ struct HanlinToolActivityHeaderLifecycleTests {
         weak var header: UIView?
         weak var raster: UIView?
         weak var editor: UITextView?
+        var deliveredActive: Bool?
         var appearances = 0
         var disappearances = 0
     }
@@ -183,9 +184,9 @@ struct HanlinToolActivityHeaderLifecycleTests {
                     startedAt: control.startedAt)
                     .frame(width: 320)
                     .fixedSize(horizontal: false, vertical: true)
-                    .background(Marker(region: .header, recorder: recorder))
+                    .background(Marker(region: .header, active: control.active, recorder: recorder))
                     .frame(height: 72, alignment: .topLeading)
-                    .background(Marker(region: .raster, recorder: recorder))
+                    .background(Marker(region: .raster, active: control.active, recorder: recorder))
                     .onAppear { recorder.appearances += 1 }
                     .onDisappear { recorder.disappearances += 1 }
                 NativeEditor(recorder: recorder).frame(width: 320, height: 72)
@@ -207,6 +208,7 @@ struct HanlinToolActivityHeaderLifecycleTests {
 
     private struct Marker: UIViewRepresentable {
         let region: Region
+        let active: Bool
         let recorder: Recorder
         func makeCoordinator() -> Recorder { recorder }
         func makeUIView(context: Context) -> UIView {
@@ -220,7 +222,9 @@ struct HanlinToolActivityHeaderLifecycleTests {
         func updateUIView(_ view: UIView, context: Context) { register(view) }
         private func register(_ view: UIView) {
             switch region {
-            case .header: recorder.header = view
+            case .header:
+                recorder.header = view
+                recorder.deliveredActive = active
             case .raster: recorder.raster = view
             }
         }
@@ -256,6 +260,10 @@ struct HanlinToolActivityHeaderLifecycleTests {
         let surfaceRect: CGRect
         let surfaceSignal: Double
         let rgba: [UInt8]
+        let captureStarted: TimeInterval
+        let captureCompleted: TimeInterval
+        let requestedActive: Bool
+        let deliveredActive: Bool?
 
         var inkPixels: Int {
             stride(from: 0, to: rgba.count, by: 4).reduce(0) {
@@ -330,7 +338,11 @@ struct HanlinToolActivityHeaderLifecycleTests {
             .compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive },
             "An actual foreground native test-host scene is required")
         let host = Host(control: control, scene: scene)
-        defer { host.close() }
+        defer {
+            // Encode evidence after the timed operation, including on failure.
+            host.recordCaptureTrace()
+            host.close()
+        }
         try await operation(host)
     }
 
@@ -342,6 +354,8 @@ struct HanlinToolActivityHeaderLifecycleTests {
         let container = UIViewController()
         let controller: UIHostingController<Fixture>
         let previousKeyWindow: UIWindow?
+        private var captureTrace: [[String: Any]] = []
+        private var omittedTraceSamples = 0
 
         init(control: Control, scene: UIWindowScene) {
             self.control = control
@@ -567,6 +581,7 @@ struct HanlinToolActivityHeaderLifecycleTests {
         }
 
         func capture() throws -> Sample {
+            let captureStarted = ProcessInfo.processInfo.systemUptime
             try #require(!UIAccessibility.isReduceMotionEnabled
                 && !UIAccessibility.isReduceTransparencyEnabled && !UIAccessibility.isVoiceOverRunning)
             try #require(!window.isHidden && window.isKeyWindow && controller.view.window === window)
@@ -591,18 +606,55 @@ struct HanlinToolActivityHeaderLifecycleTests {
             format.opaque = true
             format.preferredRange = .standard
             var complete = false
-            let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
+            // Draw the same actual native window at the same scale, clipped to
+            // the measured 320x72 raster. The original early-frame budget stays
+            // 100ms; unrelated iPad pixels need not be allocated for its oracle.
+            let image = UIGraphicsImageRenderer(size: rect.size, format: format).image { context in
+                context.cgContext.translateBy(x: -rect.minX, y: -rect.minY)
                 complete = window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
             }
             try #require(complete)
             let cgImage = try #require(image.cgImage)
-            let rgba = try pixels(cgImage, in: rect)
-            let band = try pixels(cgImage, in: surfaceRect)
+            let localRect = CGRect(origin: .zero, size: rect.size)
+            let localSurfaceRect = surfaceRect.offsetBy(dx: -rect.minX, dy: -rect.minY)
+            try #require(cgImage.width == Int(rect.width) && cgImage.height == Int(rect.height))
+            try #require(localRect.contains(localSurfaceRect))
+            let rgba = try pixels(cgImage, in: localRect)
+            let band = try pixels(cgImage, in: localSurfaceRect)
             let signal = stride(from: 0, to: band.count, by: 4).reduce(0.0) {
                 $0 + Double(max(0, Int(band[$1]) - max(Int(band[$1 + 1]), Int(band[$1 + 2]))))
             } / Double(band.count / 4)
-            return Sample(image: image, rect: rect, headerRect: headerRect,
-                surfaceRect: surfaceRect, surfaceSignal: signal, rgba: rgba)
+            let sample = Sample(image: image, rect: rect, headerRect: headerRect,
+                surfaceRect: surfaceRect, surfaceSignal: signal, rgba: rgba,
+                captureStarted: captureStarted, captureCompleted: ProcessInfo.processInfo.systemUptime,
+                requestedActive: control.active, deliveredActive: recorder.deliveredActive)
+            if captureTrace.count < 512 {
+                captureTrace.append([
+                    "captureStartedUptime": sample.captureStarted,
+                    "captureCompletedUptime": sample.captureCompleted,
+                    "captureDurationSeconds": sample.captureCompleted - sample.captureStarted,
+                    "requestedActive": sample.requestedActive,
+                    "deliveredActive": sample.deliveredActive as Any? ?? NSNull(),
+                    "headerRect": NSCoder.string(for: sample.headerRect),
+                    "surfaceSignal": sample.surfaceSignal
+                ])
+            } else { omittedTraceSamples += 1 }
+            return sample
+        }
+
+        func recordCaptureTrace() {
+            let report: [String: Any] = [
+                "source": "Same actual window hierarchy clipped to original Header raster; caller input observed by original native marker update, not animation state",
+                "samples": captureTrace, "omittedSamples": omittedTraceSamples,
+                "originalFadeDurationSeconds": HanlinToolActivityHeaderLifecycleTests.fadeDuration,
+                "originalIntermediateBoundSeconds": HanlinToolActivityHeaderLifecycleTests.fadeDuration / 3
+            ]
+            do {
+                Attachment.record(try JSONSerialization.data(withJSONObject: report,
+                    options: [.prettyPrinted, .sortedKeys]), named: "tool-header-native-capture-trace.json")
+            } catch {
+                Issue.record("Could not encode actual Header capture evidence: \(error)")
+            }
         }
 
         private func pixels(_ image: CGImage, in rect: CGRect) throws -> [UInt8] {
@@ -626,6 +678,12 @@ struct HanlinToolActivityHeaderLifecycleTests {
                 "headerRect": NSCoder.string(for: sample.headerRect),
                 "surfaceRect": NSCoder.string(for: sample.surfaceRect),
                 "surfaceSignal": sample.surfaceSignal, "inkPixels": sample.inkPixels,
+                "imageRegionInWindow": NSCoder.string(for: sample.rect),
+                "captureStartedUptime": sample.captureStarted,
+                "captureCompletedUptime": sample.captureCompleted,
+                "captureDurationSeconds": sample.captureCompleted - sample.captureStarted,
+                "requestedActiveAtCapture": sample.requestedActive,
+                "deliveredActiveAtCapture": sample.deliveredActive as Any? ?? NSNull(),
                 "active": control.active, "branchVisible": control.branchVisible,
                 "scenePhaseInput": String(describing: control.phase), "preset": control.preset.rawValue,
                 "originalCallerStartedAt": control.startedAt.timeIntervalSinceReferenceDate,
