@@ -298,6 +298,11 @@ final class HanlinMiniAppsUITests: XCTestCase {
                       "Select the actual Button from the original bundled OpenUI catalog.")
         reveal(component)
         component.tap()
+        let details = app.buttons[hebrew ? "פרטי הרכיב" : "Component details"].firstMatch
+        XCTAssertTrue(details.waitForExistence(timeout: 15),
+                      "Open the original component details disclosure before using its bundled metadata.")
+        reveal(details)
+        details.tap()
         let use = app.buttons["hanlin-catalog-use-component"].firstMatch
         XCTAssertTrue(use.waitForExistence(timeout: 30),
                       "The action is available only after this component's original metadata is loaded.")
