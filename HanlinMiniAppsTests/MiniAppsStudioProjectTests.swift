@@ -406,3 +406,74 @@ struct MiniAppsStudioVisualEditTests {
         }
     }
 }
+
+extension MiniAppsStudioVisualEditTests {
+    @Test func enumChoicesUseExactJavaScriptStringsRatherThanCanonicalEquivalence() throws {
+        let decomposed = "e\u{301}"
+        let composed = "é"
+        #expect(decomposed == composed)
+        #expect(!decomposed.utf8.elementsEqual(composed.utf8))
+        let input = fixture(source: "const view = <Label title=\"\(decomposed)\" />;",
+                            literal: "\"\(decomposed)\"", value: decomposed, choices: [decomposed])
+        let inspection = try decode(input.document)
+        let property = try #require(inspection.visual?.properties.first)
+        #expect(property.accepts(.string(decomposed)))
+        #expect(!property.accepts(.string(composed)),
+                "JavaScript string enum choices distinguish the original code points.")
+        #expect(throws: MiniAppsEditorInspection.VisualEditFailure.invalidValue) {
+            try inspection.visualEditRequest(property: property, value: .string(composed),
+                                              source: input.source, engine: "expo")
+        }
+    }
+}
+
+extension MiniAppsStudioVisualEditTests {
+    @Test func currentValueAndPickerChoiceIdentityPreserveExactUnicode() throws {
+        let decomposed = "e\u{301}"
+        let composed = "é"
+        let input = fixture(source: "const view = <Label title=\"\(composed)\" />;",
+                            literal: "\"\(composed)\"", value: composed,
+                            choices: [decomposed, composed])
+        let inspection = try decode(input.document)
+        let property = try #require(inspection.visual?.properties.first)
+        #expect(property.isSameValue(.string(composed)))
+        #expect(!property.isSameValue(.string(decomposed)),
+                "A distinct exact string value must leave Apply enabled.")
+        #expect(property.choices?.firstIndex(where: property.isSameValue) == 1,
+                "The native Picker uses an index so canonically equivalent values keep distinct identities.")
+        #expect(property.accepts(.string(decomposed)))
+        #expect(property.accepts(.string(composed)))
+    }
+}
+
+extension MiniAppsStudioProjectTests {
+    @Test func canonicallyEquivalentSourceEditsRemainDirtyRecoverableAndPersisted() throws {
+        let workspace = try temporary()
+        defer { try? FileManager.default.removeItem(at: workspace.root) }
+        try workspace.createFile("hanlin.authoring.json",
+            text: #"{"schemaVersion":1,"engine":"nativescript","entry":"index.ts"}"#)
+        let original = "export const label = \"e\u{301}\";\n"
+        let changed = "export const label = \"é\";\n"
+        #expect(original == changed)
+        #expect(!original.utf8.elementsEqual(changed.utf8))
+        try workspace.createFile("index.ts", text: original)
+        let project = try MiniAppsStudioProject(project: workspace.root)
+        project.text = changed
+        project.edited()
+        #expect(project.isDirty, "An exact-byte source change must never be discarded as clean.")
+        let drafts = try MiniAppsStudioDraft.all().drafts.filter {
+            $0.projectPath == project.authoringRoot.path && $0.path == "index.ts"
+        }
+        #expect(drafts.count == 1)
+        let recovery = try #require(drafts.first)
+        defer { try? MiniAppsStudioDraft.remove(recovery.id) }
+        #expect(recovery.text.utf8.elementsEqual(changed.utf8))
+        #expect(recovery.original == Data(original.utf8))
+        try project.save()
+        #expect(!project.isDirty)
+        #expect(try workspace.read("index.ts").original == Data(changed.utf8))
+        #expect(try MiniAppsStudioDraft.all().drafts.allSatisfy { $0.id != recovery.id })
+        let reopened = try MiniAppsStudioProject(project: workspace.root)
+        #expect(reopened.text.utf8.elementsEqual(changed.utf8))
+    }
+}

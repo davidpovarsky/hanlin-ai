@@ -35,6 +35,7 @@ struct MiniAppsEditorInspection: Decodable, Sendable {
 
         var isComplete: Bool {
             !packageName.isEmpty && !packageVersion.isEmpty && !declarationFile.isEmpty
+                && packageVersion.utf8.elementsEqual(packageVersion.trimmingCharacters(in: .whitespacesAndNewlines).utf8)
                 && !declarationFile.hasPrefix("/") && !declarationFile.contains("\0")
                 && !declarationFile.split(separator: "/").contains("..")
                 && MiniAppsEditorInspection.isSHA256(sha256)
@@ -57,9 +58,26 @@ struct MiniAppsEditorInspection: Decodable, Sendable {
         func accepts(_ candidate: RuntimeJSONValue) -> Bool {
             guard matchesKind(candidate) else { return false }
             if let choices {
-                return !choices.isEmpty && choices.allSatisfy(matchesKind) && choices.contains(candidate)
+                return !choices.isEmpty && choices.allSatisfy(matchesKind) && choices.contains { Self.valuesEqual($0, candidate) }
             }
             return true
+        }
+
+
+        func isSameValue(_ candidate: RuntimeJSONValue) -> Bool {
+            Self.valuesEqual(value, candidate)
+        }
+
+        private static func valuesEqual(_ lhs: RuntimeJSONValue, _ rhs: RuntimeJSONValue) -> Bool {
+            switch (lhs, rhs) {
+            case (.string(let left), .string(let right)):
+                left.utf8.elementsEqual(right.utf8)
+            case (.number(let left), .number(let right)):
+                left.isFinite && right.isFinite && left == right
+            case (.boolean(let left), .boolean(let right)):
+                left == right
+            default: false
+            }
         }
 
         private func matchesKind(_ candidate: RuntimeJSONValue) -> Bool {

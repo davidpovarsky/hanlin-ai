@@ -48,7 +48,7 @@ final class MiniAppsStudioProject {
     private(set) var conflict = false
     var selectedCompletion: String?
     var showsSuggestions = true
-    var isDirty: Bool { document.map { text != $0.text } ?? false }
+    var isDirty: Bool { document.map { !text.utf8.elementsEqual($0.text.utf8) } ?? false }
     var selectedPath: String? { document?.path }
 
     init(project: URL) throws {

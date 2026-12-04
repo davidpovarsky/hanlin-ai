@@ -1015,7 +1015,7 @@ private struct MiniAppsStudioPropertyEditor: View {
     @Environment(\.dismiss) private var dismiss
     @State private var textValue: String
     @State private var booleanValue: Bool
-    @State private var selectedValue: RuntimeJSONValue
+    @State private var selectedChoice: Int
     @State private var editRequest: UUID?
     @State private var errorMessage: String?
     @State private var errorDetails: String?
@@ -1038,7 +1038,7 @@ private struct MiniAppsStudioPropertyEditor: View {
         } else {
             _booleanValue = State(initialValue: false)
         }
-        _selectedValue = State(initialValue: property.value)
+        _selectedChoice = State(initialValue: property.choices?.firstIndex(where: property.isSameValue) ?? -1)
     }
 
     var body: some View {
@@ -1057,7 +1057,7 @@ private struct MiniAppsStudioPropertyEditor: View {
             Section {
                 Button(studioText("Apply and save")) { editRequest = UUID() }
                     .accessibilityIdentifier("miniapps-visual-apply")
-                    .disabled(editRequest != nil || project.isBusy || candidate == nil || candidate == property.value)
+                    .disabled(editRequest != nil || project.isBusy || !hasChanges)
                 if editRequest != nil { ProgressView() }
             }
             if let errorMessage {
@@ -1122,9 +1122,9 @@ private struct MiniAppsStudioPropertyEditor: View {
     @ViewBuilder
     private var valueEditor: some View {
         if let choices = property.choices {
-            Picker(studioText("Value"), selection: $selectedValue) {
+            Picker(studioText("Value"), selection: $selectedChoice) {
                 ForEach(Array(choices.enumerated()), id: \.offset) { entry in
-                    Text(studioVisualValue(entry.element)).tag(entry.element)
+                    Text(studioVisualValue(entry.element)).tag(entry.offset)
                 }
             }
             .accessibilityIdentifier("miniapps-visual-value")
@@ -1145,10 +1145,17 @@ private struct MiniAppsStudioPropertyEditor: View {
         }
     }
 
+    private var hasChanges: Bool {
+        guard let candidate else { return false }
+        return !property.isSameValue(candidate)
+    }
+
     private var candidate: RuntimeJSONValue? {
         let value: RuntimeJSONValue
-        if property.choices != nil { value = selectedValue }
-        else {
+        if let choices = property.choices {
+            guard choices.indices.contains(selectedChoice) else { return nil }
+            value = choices[selectedChoice]
+        } else {
             switch property.literalKind {
             case "boolean": value = .boolean(booleanValue)
             case "string": value = .string(textValue)
