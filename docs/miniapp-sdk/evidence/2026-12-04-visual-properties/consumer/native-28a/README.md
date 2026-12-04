@@ -1,0 +1,13 @@
+# Original Studio visual consumer: native component receipt
+
+The sole owned Mac1 job `job_3f4d20e5cc10` ran 2026-12-04 04:05:04–04:05:27 UTC with Apple Swift 6.4 / Xcode 27.0 (27A266a), jobs=1, its own package root/cache, and unchanged input hashes. No simulator or App build was launched.
+
+`baseline` uses the actual original consumer body from `1652562d5edd241a4c4ad96d1f28f5cc5dae7a59` and the one exact-string enum regression from `28a28cf77016c967a767f2f04a5166bf647a3f3b`. It compiled, then that single case failed two assertions because Swift canonical string equality admitted a distinct JavaScript string. This is a genuine runtime regression result, not a compiler failure.
+
+`candidate` uses the complete unchanged original `MiniAppsEditorInspection`, `RuntimeJSONValue`, diagnostic type, and complete visual test suite from `28a28cf77016c967a767f2f04a5166bf647a3f3b`. All 11 functions / 28 argument cases passed. Imports and the dependency-free SwiftPM wrapper are explicit in `inputs/`; whole original file hashes and exact extracted body hashes are in each `INPUTS.json`. There are no replacement runtime implementations, renderers, product stubs, or synthetic success callbacks.
+
+This is native **component** evidence for decoding, exact UTF-8/UTF-16 identity, SDK/provenance guards, primitive/enum values, rejection and single-literal proposal validation. It is not App compilation, UI execution, an installed SDK check, TypeScript producer validation, Expo/NativeScript execution or physical acceptance. The actual original `MiniAppsStudioProjectTests.canonicallyEquivalentSourceEditsRemainDirtyRecoverableAndPersisted` requires the App target and remains **NOT_RUN**.
+
+The two actual UI selectors were added separately in `89563714d500d8dc6ee72673992f3c553719e603`: `HanlinMiniAppsUITests/testStudioVisualExpoPropertyPersistsAndBuildsOriginalRuntime` and `HanlinMiniAppsUITests/testStudioVisualNativeScriptPropertyPersistsAndBuildsOriginalRuntime`. They require original admitted Host/SDK assets, installed runtimes and an actual app. They copy the original SDK examples into a nonce project folder, obtain real SDK property provenance, discard an unapplied edit, apply and save Hebrew, build/install through original authoring, interact with the runtime callback, and verify persisted source after relaunch. **NOT_RUN** at this receipt. No test skips or fake service were added.
+
+`RESULT.json`, the two raw logs, both input manifests and `run.py` were copied from the original Mac root with SHA-256 readback. `RECEIPT.json` records their hashes. The shared build queue records release; the original private root and evidence remain preserved.

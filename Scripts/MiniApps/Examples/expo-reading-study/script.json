@@ -1,0 +1,22 @@
+{
+  "name": "Reading Steps",
+  "version": "1.0.0",
+  "description": "An original bilingual reading exercise with bookmarks, progress and explicit package-scoped saving.",
+  "localizedNames": {
+    "he": "צעדי קריאה",
+    "en": "Reading Steps"
+  },
+  "localizedDescriptions": {
+    "he": "תרגיל קריאה מקורי בעברית ובאנגלית, עם סימנייה, התקדמות ושמירה מפורשת.",
+    "en": "An original bilingual reading exercise with bookmarks, progress and explicit package-scoped saving."
+  },
+  "entry": "bundle.js",
+  "runInApp": true,
+  "hanlinAppID": "hanlin.example.reading-study",
+  "hanlinRuntime": "hanlin-expo",
+  "capabilities": [
+    "files"
+  ],
+  "icon": "book",
+  "color": "#146C78"
+}

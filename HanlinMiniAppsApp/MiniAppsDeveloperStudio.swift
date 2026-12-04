@@ -8,7 +8,7 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
-nonisolated private func studioText(_ key: String.LocalizationValue) -> String {
+nonisolated func studioText(_ key: String.LocalizationValue) -> String {
     String(localized: key, table: "MiniAppsStudio", bundle: HanlinLocalization.bundle)
 }
 

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-04T04:34:22.517588+00:00",
+  "baseCommit": "11da0135c3ea432c24d8bd9f1a2202b2d935e192",
+  "source": {
+    "Scripts/MiniApps/Examples/expo-study-dashboard/App.tsx": {
+      "sha256": "8421c6ff296ac158d73c04c9152bbe658b7439cea0fb94b020f77bf8719142ae",
+      "bytes": 12773
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/README.md": {
+      "sha256": "4792fbf8331236a441017d6342b0bd4be547e06f3e3aee3e1145bd68037ba2e7",
+      "bytes": 4842
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/hanlin.authoring.json": {
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "bytes": 99
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/index.ts": {
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee",
+      "bytes": 117
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/json-state.ts": {
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244",
+      "bytes": 1433
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/model.ts": {
+      "sha256": "f66ae11623aa9f48912cacf0ed611c842eb0261502480d0e72693af86c7e09c9",
+      "bytes": 2855
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/package.json": {
+      "sha256": "955f2066e6e5fe8cf337c540d48467aa2ecc62e9f6821b5048388b75c5993a3c",
+      "bytes": 259
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/script.json": {
+      "sha256": "30ae6f29bfaae3894a8bd03d6e77f1519c540b6f7e743f96acb28d23dff33eb3",
+      "bytes": 785
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/storage.ts": {
+      "sha256": "3ce5dcb9599cd54964fa7ad761f99164021e4b8fc21a74a9aafe8a06ea9ac74d",
+      "bytes": 659
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/tsconfig.json": {
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881",
+      "bytes": 108
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/App.tsx": {
+      "sha256": "8d044a915b8690de25fc83ace0bd26fa7f0cf04a40c39ddc2691e98b12cea498",
+      "bytes": 12743
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/README.md": {
+      "sha256": "65b0a4df663972c367e93c02855b7087333234d6560672c9e40ad589d982d525",
+      "bytes": 4909
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/hanlin.authoring.json": {
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "bytes": 99
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/index.ts": {
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee",
+      "bytes": 117
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/json-state.ts": {
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244",
+      "bytes": 1433
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/model.ts": {
+      "sha256": "b3c37a5507cf167895c806d9b5ff45697db7c596cf3d654387fee6b2f30b0460",
+      "bytes": 3225
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/package.json": {
+      "sha256": "c6638960d19eaac6b30c3b1e68c5f87c118b5c8743ed1af92379658a9e5d0fc1",
+      "bytes": 255
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/script.json": {
+      "sha256": "ff064ce9f1625b992d23fa93fb92bac845d122aa404d98da9432093a9027afab",
+      "bytes": 742
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/storage.ts": {
+      "sha256": "f960e2988a295eeeedcb7b6e88f4c24a7cded0faf4607c87f5c91d6d52e6c486",
+      "bytes": 640
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/tsconfig.json": {
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881",
+      "bytes": 108
+    },
+    "Scripts/MiniApps/Examples/index.json": {
+      "sha256": "3ff4691e1568eeaf43d209aa3a09ac9a59324ef26d5bf4f41d396b4e0da126f7",
+      "bytes": 1682
+    },
+    "Scripts/MiniApps/Tests/w4-dashboard-game-models.test.mjs": {
+      "sha256": "239c6cbeb64f322e406316f6015f8264841b4fe0f761599964bec0b61236558d",
+      "bytes": 9949
+    }
+  },
+  "sourceQualification": {
+    "preDispatchSnapshotPersisted": "INPUTS.json",
+    "postRunSnapshot": "RESULT.json",
+    "all22InputsUnchanged": true,
+    "firstTwoExamplesAnd11TestBodiesUnchanged": true,
+    "original7IndexEntriesPreserved": true
+  },
+  "tests": {
+    "unique": 12,
+    "pass": 12,
+    "fail": 0,
+    "skip": 0,
+    "command": [
+      "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+      "--jitless",
+      "--test",
+      "--test-reporter=tap",
+      "/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/MiniApps/Tests/w4-dashboard-game-models.test.mjs"
+    ],
+    "nodeSHA256": "e0e46d3a1c0667117303412647cafcbcefb1be7612493015ec8fd6b7440162a4",
+    "compilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+    "compiler": "original Expo TypeScript 6.0.3",
+    "scope": "Real strict source-model compilation and algorithms/schema/replay/index tests; TSX syntax only",
+    "baseline": "New examples, no invented predecessor RED",
+    "priorTestsRepeated": false
+  },
+  "upstreamReadOnly": {
+    "root": "/mnt/development/projects/worktrees/hanlin-pro03-host-fd154-20261204/Scripts/Expo/node_modules/@expo/ui",
+    "version": "58.0.29",
+    "apis": {
+      "package.json": {
+        "bytes": 6032,
+        "sha256": "5332dd3b83612fcc7e30f50cb2e137f1e0051b6b2032b0d006f5840a13cf5281"
+      },
+      "build/swift-ui/Chart/index.d.ts": {
+        "bytes": 5228,
+        "sha256": "d0650ec44aee3525f23a24ea7ca9f7f90c55773dd6cbb112842a2cc6c4b12dbf"
+      },
+      "src/swift-ui/Chart/index.tsx": {
+        "bytes": 5355,
+        "sha256": "f9db0f1083c183d201226cdc698221c4622b18877600f1c8bc51f66b1113291f"
+      },
+      "ios/ChartView.swift": {
+        "bytes": 9175,
+        "sha256": "74dfbe9e77e22005216ee6f07a3cb8e983e469dd2e1de04bd3fbf56ec5af294e"
+      },
+      "build/swift-ui/Grid/index.d.ts": {
+        "bytes": 1363,
+        "sha256": "3bce88f3da6dc49560e5004a4f4b119a9439a7c562606da17bcbde491fcf1bc9"
+      },
+      "build/swift-ui/Button/index.d.ts": {
+        "bytes": 1946,
+        "sha256": "d7b512123183a2c52b26d1866d6cfbc471d8ca877667d5550f67b950af681c4c"
+      }
+    },
+    "shippingSDKAdmission": false
+  },
+  "authority": {
+    "capabilities": [
+      "files"
+    ],
+    "storage": "Original hostServices state area scoped by original installed-package broker",
+    "globalFallback": false
+  },
+  "raw": {
+    "INPUTS.json": {
+      "bytes": 4552,
+      "sha256": "fcbdbac2bee506f35f81d5cad75c2d2730c72ec4080f3c0a26bfdccf5f3ed083"
+    },
+    "RESULT.json": {
+      "bytes": 4166,
+      "sha256": "73b877d5df5e81dd635cc562988f4353e0f798267318d1d0a382c1b9f816ea0c"
+    },
+    "models.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "models.tap": {
+      "bytes": 2850,
+      "sha256": "f66796619f80ffb3b5a52bf58878dc0d2e99f2c30ba7a33a0cf09ccad55993ab"
+    }
+  },
+  "notRun": [
+    "Current admitted original SDK project validation and resolver",
+    "Metro build/import/install",
+    "Native Chart/Grid/control rendering and interaction",
+    "Actual Host storage and cross-host/package isolation",
+    "RTL/LTR compact/wide and large-text appearance",
+    "Upgrade/data preservation and physical-device acceptance",
+    "Swift/NativeScript family equivalents",
+    "Complete five-family W4 acceptance"
+  ]
+}

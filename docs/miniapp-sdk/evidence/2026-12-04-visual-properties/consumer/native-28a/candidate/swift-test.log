@@ -1,0 +1,78 @@
+Building for debugging...
+[Planning deferred tasks]
+[12 / 50]
+[28 / 51]
+[31 / 91]
+[33 / 91]
+[36 / 91]
+[39 / 91]
+[40 / 91]
+[43 / 91]
+[46 / 91]
+[48 / 91]
+[51 / 91]
+[52 / 91]
+[54 / 91]
+[57 / 91]
+[58 / 91]
+[59 / 91]
+[61 / 91]
+[62 / 91]
+[63 / 91]
+[64 / 91]
+[67 / 91] HanlinMiniAppsVisualComponent
+[70 / 91] HanlinMiniAppsVisualComponent
+[81 / 92]
+[82 / 97]
+[85 / 97] HanlinMiniAppsVisualComponentTests-product
+[87 / 97] HanlinMiniAppsVisualComponentTests-product
+[93 / 97] AllIncludingTests
+Build complete! (8,81 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "MiniApps visual source boundary" started.
+◇ Test exactUTF16LiteralProposalPreservesUnicodeAndAllOtherSource() started.
+◇ Test currentValueAndPickerChoiceIdentityPreserveExactUnicode() started.
+◇ Test implicitBooleanInsertionStillBindsTheExactOriginalSourceAndUTF16Position() started.
+◇ Test mismatchedReplyIdentityCannotApplyToTheCapturedDocument(change:) started.
+◇ Test rejectedOriginalCompilerProposalCarriesNoApplicableSource() started.
+◇ Test unsupportedMetadataAndInvalidUTF16RangesExposeNoEditableProperties(change:) started.
+◇ Test enumChoicesUseExactJavaScriptStringsRatherThanCanonicalEquivalence() started.
+◇ Test enumChoicesAndPrimitiveKindsRejectInvalidValuesBeforeDispatch() started.
+◇ Test canonicallyEquivalentButByteDifferentCurrentSourceIsStale() started.
+◇ Test oldInspectionWithoutVisualFieldsRetainsOriginalCompletionContract() started.
+◇ Test case passing 1 argument change → "unknown-schema" to unsupportedMetadataAndInvalidUTF16RangesExposeNoEditableProperties(change:) started.
+◇ Test case passing 1 argument change → "missing-sdk" to unsupportedMetadataAndInvalidUTF16RangesExposeNoEditableProperties(change:) started.
+◇ Test case passing 1 argument change → "overflow" to unsupportedMetadataAndInvalidUTF16RangesExposeNoEditableProperties(change:) started.
+◇ Test aProposedBufferCannotChangeAnythingOutsideTheAuthorizedLiteral(change:) started.
+◇ Test case passing 1 argument change → "version" to mismatchedReplyIdentityCannotApplyToTheCapturedDocument(change:) started.
+◇ Test case passing 1 argument change → "declaration-path" to unsupportedMetadataAndInvalidUTF16RangesExposeNoEditableProperties(change:) started.
+◇ Test case passing 1 argument change → "file" to mismatchedReplyIdentityCannotApplyToTheCapturedDocument(change:) started.
+◇ Test case passing 1 argument change → "manifest" to mismatchedReplyIdentityCannotApplyToTheCapturedDocument(change:) started.
+◇ Test case passing 1 argument change → "surrogate" to unsupportedMetadataAndInvalidUTF16RangesExposeNoEditableProperties(change:) started.
+◇ Test case passing 1 argument change → "declaration" to mismatchedReplyIdentityCannotApplyToTheCapturedDocument(change:) started.
+◇ Test case passing 1 argument change → "outside-span" to aProposedBufferCannotChangeAnythingOutsideTheAuthorizedLiteral(change:) started.
+◇ Test case passing 1 argument change → "canonical-equivalent-outside-span" to aProposedBufferCannotChangeAnythingOutsideTheAuthorizedLiteral(change:) started.
+◇ Test case passing 1 argument change → "hash" to aProposedBufferCannotChangeAnythingOutsideTheAuthorizedLiteral(change:) started.
+◇ Test case passing 1 argument change → "expected-text" to aProposedBufferCannotChangeAnythingOutsideTheAuthorizedLiteral(change:) started.
+◇ Test case passing 1 argument change → "missing-source" to aProposedBufferCannotChangeAnythingOutsideTheAuthorizedLiteral(change:) started.
+◇ Test case passing 1 argument change → "range" to aProposedBufferCannotChangeAnythingOutsideTheAuthorizedLiteral(change:) started.
+◇ Test case passing 1 argument change → "compiler" to mismatchedReplyIdentityCannotApplyToTheCapturedDocument(change:) started.
+◇ Test case passing 1 argument change → "source" to mismatchedReplyIdentityCannotApplyToTheCapturedDocument(change:) started.
+◇ Test case passing 1 argument change → "negative" to unsupportedMetadataAndInvalidUTF16RangesExposeNoEditableProperties(change:) started.
+◇ Test case passing 1 argument change → "duplicate-property" to unsupportedMetadataAndInvalidUTF16RangesExposeNoEditableProperties(change:) started.
+◇ Test case passing 1 argument change → "apple" to mismatchedReplyIdentityCannotApplyToTheCapturedDocument(change:) started.
+✔ Test exactUTF16LiteralProposalPreservesUnicodeAndAllOtherSource() passed after 0.004 seconds.
+✔ Test implicitBooleanInsertionStillBindsTheExactOriginalSourceAndUTF16Position() passed after 0.004 seconds.
+✔ Test rejectedOriginalCompilerProposalCarriesNoApplicableSource() passed after 0.004 seconds.
+✔ Test enumChoicesUseExactJavaScriptStringsRatherThanCanonicalEquivalence() passed after 0.004 seconds.
+✔ Test currentValueAndPickerChoiceIdentityPreserveExactUnicode() passed after 0.006 seconds.
+✔ Test enumChoicesAndPrimitiveKindsRejectInvalidValuesBeforeDispatch() passed after 0.009 seconds.
+✔ Test oldInspectionWithoutVisualFieldsRetainsOriginalCompletionContract() passed after 0.009 seconds.
+✔ Test canonicallyEquivalentButByteDifferentCurrentSourceIsStale() passed after 0.009 seconds.
+✔ Test mismatchedReplyIdentityCannotApplyToTheCapturedDocument(change:) with 7 test cases passed after 0.010 seconds.
+✔ Test aProposedBufferCannotChangeAnythingOutsideTheAuthorizedLiteral(change:) with 6 test cases passed after 0.009 seconds.
+✔ Test unsupportedMetadataAndInvalidUTF16RangesExposeNoEditableProperties(change:) with 7 test cases passed after 0.009 seconds.
+✔ Suite "MiniApps visual source boundary" passed after 0.010 seconds.
+✔ Test run with 11 tests in 1 suite passed after 0.010 seconds.

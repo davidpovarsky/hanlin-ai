@@ -1,0 +1,223 @@
+{
+  "source_commit": "243bc122220b6effa7c9d7cb138dc8e2381b3b9a",
+  "source_tree": "e687223ae4b24df99141940138179376eaacf8f1",
+  "source_files_verified": 30,
+  "source_unchanged": true,
+  "actual_ui_target_member_count": 7,
+  "results": [
+    {
+      "step": "ui-target-typecheck",
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "swiftc",
+        "-typecheck",
+        "-module-name",
+        "HanlinMiniAppsUITests",
+        "-swift-version",
+        "6",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+        "-Isystem",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib",
+        "-module-alias",
+        "Testing=_Testing_Unavailable",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/Developer/Library/Frameworks",
+        "-enable-experimental-feature",
+        "DebugDescriptionMacro",
+        "-enable-testing",
+        "-D",
+        "DEBUG",
+        "AI_HLYUITests/HanlinPackagePickerSupport.swift",
+        "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift",
+        "HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests.swift",
+        "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests.swift",
+        "HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests.swift",
+        "HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests.swift",
+        "Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift"
+      ],
+      "started_at": "2026-12-04T04:30:39.344614+00:00",
+      "finished_at": "2026-12-04T04:31:07.691250+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 28.34655420800118,
+      "log": "ui-target-typecheck.log",
+      "bytes": 26680,
+      "sha256": "5f476c1d42f29d90314132ee5eea7a4c9bb61bfc097d18f67e9c923aa0f891a3"
+    },
+    {
+      "step": "syntax-1",
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift"
+      ],
+      "started_at": "2026-12-04T04:31:07.692280+00:00",
+      "finished_at": "2026-12-04T04:31:08.183358+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.49114716600161046,
+      "log": "syntax-1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "syntax-2",
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "HanlinMiniAppsApp/MiniAppsStudioDraft.swift"
+      ],
+      "started_at": "2026-12-04T04:31:08.183838+00:00",
+      "finished_at": "2026-12-04T04:31:08.259232+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.0754217920039082,
+      "log": "syntax-2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "syntax-3",
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "HanlinMiniAppsApp/MiniAppsStudioProject.swift"
+      ],
+      "started_at": "2026-12-04T04:31:08.259555+00:00",
+      "finished_at": "2026-12-04T04:31:08.371868+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.11231937499542255,
+      "log": "syntax-3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "syntax-4",
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift"
+      ],
+      "started_at": "2026-12-04T04:31:08.372216+00:00",
+      "finished_at": "2026-12-04T04:31:08.436981+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.06477508299576584,
+      "log": "syntax-4.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "syntax-5",
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift"
+      ],
+      "started_at": "2026-12-04T04:31:08.437324+00:00",
+      "finished_at": "2026-12-04T04:31:08.553458+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.1161424590027309,
+      "log": "syntax-5.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "syntax-6",
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingSystemUI.swift"
+      ],
+      "started_at": "2026-12-04T04:31:08.553895+00:00",
+      "finished_at": "2026-12-04T04:31:08.650056+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.09617633299785666,
+      "log": "syntax-6.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "syntax-7",
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift"
+      ],
+      "started_at": "2026-12-04T04:31:08.650521+00:00",
+      "finished_at": "2026-12-04T04:31:08.714781+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.06426716699934332,
+      "log": "syntax-7.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "localization-1",
+      "command": [
+        "/usr/bin/xcrun",
+        "xcstringstool",
+        "compile",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-ui-studio-243bc122-20261204/LocalizationCompiled/MiniAppsStudio",
+        "--language",
+        "he",
+        "--language",
+        "en"
+      ],
+      "started_at": "2026-12-04T04:31:08.715203+00:00",
+      "finished_at": "2026-12-04T04:31:08.770396+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.05520079100097064,
+      "log": "localization-1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "localized_outputs": [
+    {
+      "path": "LocalizationCompiled/MiniAppsStudio/en.lproj/MiniAppsStudio.strings",
+      "bytes": 12134,
+      "sha256": "fee128ea5884ba309064478cdf200bdec0ea6868bc268560d9927ff4603335f1"
+    },
+    {
+      "path": "LocalizationCompiled/MiniAppsStudio/he.lproj/MiniAppsStudio.strings",
+      "bytes": 14210,
+      "sha256": "abf71e5571345572fd81e0a5f12831fd0fd4effd25c6538fbcbeb2cf01bfd206"
+    }
+  ],
+  "child_max_rss_bytes": 185335808,
+  "scope": "Actual complete original XCTest-only seven-member UI target typecheck including two new runtime selectors; seven affected Swift syntax checks; original150-key Studio HE/EN string compilation. No App build, UI execution, SDK generation or device acceptance.",
+  "app_build": "NOT_RUN",
+  "ui_execution": "NOT_RUN",
+  "simulator_or_device": "NOT_RUN",
+  "signed_distribution": "NOT_RUN",
+  "all_commands_passed": true
+}
