@@ -1,6 +1,7 @@
 import HanlinAgentActivityCore
 import HanlinChatUI
 import HanlinLocalization
+import HanlinRichUI
 //
 //  NativeUIRenderer.swift
 //  AI_HLY
@@ -269,6 +270,7 @@ private struct NativeCardView: View {
     var body: some View {
         GroupBox {
             VStack(alignment: .leading, spacing: 10) {
+                NativeUIEmbeddedMap(block: block, presentationMode: presentationMode)
                 if let subtitle = block.subtitle, !subtitle.isEmpty {
                     Text(subtitle)
                         .font(HanlinTypography.subheadline)
@@ -367,6 +369,25 @@ private struct NativeSearchResultsView: View {
                 block.title ?? String(localized: "Search Results", bundle: HanlinLocalization.bundle),
                 systemImage: block.systemImage ?? "magnifyingglass"
             )
+        }
+    }
+}
+
+/// Both original card presentations share the same native map component.
+/// A result ID is the lifetime boundary; changing geometry within that result
+/// uses HanlinMapView's original snapshot reconciliation. This surface has no
+/// launch callback, location request, provider lookup or automatic Open action.
+struct NativeUIEmbeddedMap: View {
+    let block: NativeUIBlock
+    var presentationMode: NativeUIPresentationMode = .expanded
+
+    var body: some View {
+        if let content = block.mapPresentation {
+            HanlinMapView(content: content)
+                .frame(maxWidth: .infinity)
+                .frame(height: presentationMode == .compact ? 160 : 420)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .id(block.id)
         }
     }
 }
@@ -726,5 +747,6 @@ extension NativeUIBlock {
             || !items.isEmpty
             || file != nil
             || imageAnalysis != nil
+            || mapPresentation != nil
     }
 }

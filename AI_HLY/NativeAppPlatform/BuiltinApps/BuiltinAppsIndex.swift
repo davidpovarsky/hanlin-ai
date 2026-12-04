@@ -24,6 +24,9 @@ enum BuiltinAppsIndex {
         #endif
         modules.append(HanlinAppleMusicNativeAppModule())
         modules.append(HanlinAppleScreenCaptureNativeAppModule())
+        #if canImport(VisionKit) && canImport(UIKit)
+        modules.append(HanlinAppleVisionKitNativeAppModule())
+        #endif
         #endif
         return modules
     }

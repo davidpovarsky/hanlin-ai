@@ -68,6 +68,7 @@ public struct HanlinHostCapabilityMetadata: Sendable {
         .init(id: "media_intelligence", displayName: "Video Analysis", risk: .read),
         .init(id: "image", displayName: "Image Editing", risk: .read),
         .init(id: "tabular", displayName: "Tabular Data", risk: .read),
+        .init(id: "dataDetection", displayName: "Data Detection", risk: .read),
         .init(id: "message_compose", displayName: "Mail and Messages", risk: .write),
         .init(id: "speechSynthesis", displayName: "Speech Synthesis", risk: .write),
         .init(id: "screen_capture", displayName: "Screen Capture", risk: .sensitiveRead, requiresSystemAuthorization: true,
@@ -88,6 +89,7 @@ public struct HanlinHostCapabilityMetadata: Sendable {
         "icloud": "cloud",
         "cloudkit": "cloud",
         "sharesheet": "share-sheet",
-        "vision": "document-utilities"
+        "vision": "document-utilities",
+        "visionkit": "camera"
     ]
 }

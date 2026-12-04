@@ -11,7 +11,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, messageCompose, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, speechSynthesis, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, screenCapture, tabular, motion, health, catalog }
+    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, messageCompose, maps, location, weather, alarms, vision, visionKit, pdf, naturalLanguage, dataDetection, photos, speech, speechSynthesis, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, screenCapture, tabular, motion, health, catalog }
     let kind: Kind
 
     var name: String {
@@ -25,8 +25,10 @@ struct AppleNativeTool: NativeTool {
         case .weather: "apple_weather"
         case .alarms: "apple_alarms"
         case .vision: "apple_vision"
+        case .visionKit: "apple_visionkit"
         case .pdf: "apple_pdf"
         case .naturalLanguage: "apple_natural_language"
+        case .dataDetection: "apple_data_detection"
         case .photos: "apple_photos"
         case .speech: "apple_speech"
         case .speechSynthesis: "apple_speech_synthesis"
@@ -57,8 +59,10 @@ struct AppleNativeTool: NativeTool {
         case .weather: "Apple Weather"
         case .alarms: "Alarms and timers"
         case .vision: "Image analysis"
+        case .visionKit: "visionKitNative.title"
         case .pdf: "PDF documents"
         case .naturalLanguage: "Language analysis"
+        case .dataDetection: "Data detection"
         case .photos: "Photos and albums"
         case .speech: "Speech recognition"
         case .speechSynthesis: "Speech synthesis"
@@ -90,8 +94,10 @@ struct AppleNativeTool: NativeTool {
         case .weather: "cloud.sun"
         case .alarms: "alarm"
         case .vision: "viewfinder"
+        case .visionKit: "doc.viewfinder"
         case .pdf: "doc.richtext"
         case .naturalLanguage: "textformat.abc"
+        case .dataDetection: "text.magnifyingglass"
         case .photos: "photo.on.rectangle.angled"
         case .speech: "waveform"
         case .speechSynthesis: "waveform.badge.plus"
@@ -122,8 +128,10 @@ struct AppleNativeTool: NativeTool {
         case .weather: "weather"
         case .alarms: "alarms"
         case .vision: "vision"
+        case .visionKit: "visionkit"
         case .pdf: "pdf"
         case .naturalLanguage: "natural_language"
+        case .dataDetection: "dataDetection"
         case .photos: "photos"
         case .speech: "speech"
         case .speechSynthesis: "speechSynthesis"
@@ -190,6 +198,8 @@ struct AppleNativeTool: NativeTool {
             "Inspect Apple's actual sound classifier labels and native window constraints; analyze an authorized audio file or caller-owned PCM buffers using SoundAnalysis. Choose window duration, overlap, identifiers, confidence and result counts. Exact native window times and frame positions are preserved; progress contains only observed classifications. Use audioAttachment or parameters.audioBase64 for a file. PCM supports finite chunks; the same Swift service supports AsyncSequence input. No microphone or recording session starts implicitly. includeWindows:false streams observations without retaining every window in the final result. Partial failure retains actual native observations and is not a complete success."
         case .speechSynthesis:
             Self.speechSynthesisToolDescription
+        case .dataDetection:
+            Self.dataDetectionToolDescription
         case .media:
             Self.mediaToolDescription
         case .music:
@@ -208,6 +218,8 @@ struct AppleNativeTool: NativeTool {
             Self.screenCaptureToolDescription
         case .messageCompose:
             Self.messageComposeToolDescription
+        case .visionKit:
+            Self.visionKitToolDescription
         case .tabular:
             "Read authorized CSV or typed tables with original Apple TabularData. Inspect, select, filter, sort, join, group, summarize, handle missing values and export CSV. Each input or right object contains a typed table, csvBase64, or optional csvOptions with a resource in inputAttachments. Handles bind only external sides in left-then-right order. Use no filesystem paths. Scalar strings preserve exact Int64 and distinguish missing values from empty strings; numeric summaries report native precision. Row limits bound previews, not full admitted CSV exports. Original inputs remain unchanged."
         case .motion:
@@ -325,6 +337,12 @@ struct AppleNativeTool: NativeTool {
             if kind == .speechSynthesis, argumentsJSON.utf8.count > 262_144 + 4_096 {
                 throw HanlinHostServiceError.invalidRequest("The speech synthesis request exceeds its original Host wire limit.")
             }
+            if kind == .dataDetection, argumentsJSON.utf8.count > HanlinDataDetectionRequest.maximumRequestBytes + 4_096 {
+                throw HanlinHostServiceError.invalidRequest("The data detection request exceeds its original Host wire limit.")
+            }
+            if kind == .visionKit, argumentsJSON.utf8.count > HanlinAppleVisionKitBudget.standard.maximumRequestBytes + 4_096 {
+                throw HanlinHostServiceError.invalidRequest("The scanner request exceeds its original Host wire limit.")
+            }
             let response: String
             if kind == .catalog {
                 response = try await AgentHostServicesAdapter.appleCapabilities(queryJSON: argumentsJSON)
@@ -347,6 +365,13 @@ struct AppleNativeTool: NativeTool {
                 }
                 isVisionTracking = kind == .vision && operationID == "vision.track_object"
                 try applyComposer(context.composerConfiguration, operationID: operationID, parameters: &parameters)
+                if kind == .visionKit {
+                    let request = try Self.visionKitRequest(operationID: operationID, parameters: parameters)
+                    if request.operation != .capabilities {
+                        try Task.checkCancellation()
+                        return try Self.visionKitSessionRequired(request)
+                    }
+                }
                 if kind == .messageCompose {
                     let request = try Self.messageComposeRequest(operationID: operationID, parameters: parameters)
                     if request.operation != .capabilities {
@@ -366,6 +391,9 @@ struct AppleNativeTool: NativeTool {
                 }
                 if kind == .speechSynthesis {
                     try Self.validateSpeechSynthesisInputs(operationID: operationID, parameters: parameters, inputCount: 0)
+                }
+                if kind == .dataDetection {
+                    try Self.validateDataDetectionInputs(operationID: operationID, parameters: parameters, inputCount: 0)
                 }
                 var attachmentHandles: [String] = []
                 if kind == .tabular {
@@ -942,7 +970,9 @@ struct AppleNativeTool: NativeTool {
         case .screenCapture: Self.screenCaptureComposer
         case .tabular: Self.tabularComposer
         case .messageCompose: Self.messageComposeComposer
+        case .visionKit: Self.visionKitComposer
         case .speechSynthesis: Self.speechSynthesisComposer
+        case .dataDetection: Self.dataDetectionComposer
         case .system, .cloud, .catalog: nil
         }
     }
@@ -954,11 +984,17 @@ struct AppleNativeTool: NativeTool {
             throw HanlinHostServiceError.invalidRequest("Invalid Apple tool composer configuration.")
         }
         guard case let .object(configuration) = value else { return }
+        if kind == .visionKit {
+            try Self.applyVisionKitComposer(configuration: configuration, operationID: operationID, parameters: &parameters)
+        }
         if kind == .messageCompose {
             try Self.applyMessageComposeComposer(configuration: configuration, operationID: operationID, parameters: &parameters)
         }
         if kind == .speechSynthesis {
             try Self.applySpeechSynthesisComposer(configuration: configuration, operationID: operationID, parameters: &parameters)
+        }
+        if kind == .dataDetection {
+            try Self.applyDataDetectionComposer(configuration: configuration, operationID: operationID, parameters: &parameters)
         }
         try Self.applyAppleDiscoveryComposer(kind: kind, configuration: configuration,
             operationID: operationID, parameters: &parameters)
@@ -1245,7 +1281,9 @@ struct AppleNativeTool: NativeTool {
                               translationRequest: HanlinTranslationRequest? = nil) async throws -> [NativeUIBlock] {
         if kind == .vision && visionTracking { return try Self.visionTrackingResultBlocks(json: json) }
         if kind == .messageCompose { return try Self.messageComposeResultBlocks(json: json) }
+        if kind == .visionKit { return try Self.visionKitResultBlocks(json: json) }
         if kind == .speechSynthesis { return try await speechSynthesisResultBlocks(json: json) }
+        if kind == .dataDetection { return try await dataDetectionResultBlocks(json: json, context: context) }
         if kind == .tabular { return try await tabularResultBlocks(json: json) }
         if kind == .media { return try Self.mediaResultBlocks(json: json) }
         if kind == .motion { return try Self.motionResultBlocks(json: json) }
@@ -1389,9 +1427,14 @@ struct AppleNativeTool: NativeTool {
                         .init(title: $0["instructions"] as? String ?? "", body: $0["notice"] as? String)
                     }, keyValues: scalarValues(route), compactItemLimit: 3, allowsExpansion: true)
             }
-            return [.init(type: .card, title: title, systemImage: image, items: items,
-                          keyValues: (object["eta"] as? [String: Any]).map(scalarValues) ?? scalarValues(object),
-                          actions: actions, children: children, compactItemLimit: 4, allowsExpansion: true)]
+            let card = NativeUIBlock(type: .card, title: title, systemImage: image, items: items,
+                keyValues: (object["eta"] as? [String: Any]).map(scalarValues) ?? scalarValues(object),
+                actions: actions, children: children, compactItemLimit: 4, allowsExpansion: true)
+            // Optional display data never replaces the completed native response,
+            // exact per-item actions, textual rows or original receipt.
+            guard let native = try? HanlinAppleJSONValueTransport.decodedDTOData(
+                HanlinMapOperationResult.self, from: Data(json.utf8)) else { return [card] }
+            return [Self.attachingMapPresentation(to: card, from: native)]
         }
         if kind == .alarms, let object = value as? [String: Any] {
             let records = object["alarms"] as? [[String: Any]] ?? []

@@ -270,6 +270,14 @@ public actor HanlinSystemServicesBroker {
 // MARK: - Unified Apple API transport
 
 extension HanlinSystemServicesBroker {
+    private nonisolated static var visionKitHostIsInstalled: Bool {
+        #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(VisionKit) && canImport(UIKit)
+        true
+        #else
+        false
+        #endif
+    }
+
     private nonisolated static func mediaOperation(_ operationID: String) -> HanlinMediaOperation? {
         guard operationID.hasPrefix("media."),
               let operation = HanlinMediaOperation(rawValue: String(operationID.dropFirst("media.".count))) else { return nil }
@@ -290,28 +298,31 @@ extension HanlinSystemServicesBroker {
                 context.appleOperationIDs?.contains($0.operationID) ?? true
             }.map { descriptor in
                 var entry = descriptor
-                let bound = Self.mediaOperation(entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "speechSynthesis"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
+                let bound = Self.mediaOperation(entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "speechSynthesis", "dataDetection", "visionkit"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") || entry.operationID.hasPrefix("health.") ||
                     entry.operationID.hasPrefix("photos.") || entry.operationID.hasPrefix("natural_language.") || entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
                 if bound {
                     let configured = entry.family != "cloudkit" || cloudService != nil || entry.operationID == "cloudkit.collections"
-                    let allowed = context.allowsAppleAPI && configured && (entry.operationID == "system.information"
+                    let allowed = context.allowsAppleAPI && configured &&
+                        (entry.family != "visionkit" || Self.visionKitHostIsInstalled) && (entry.operationID == "system.information"
                         || context.effectiveCapabilities.contains(where: {
                             HanlinHostCapabilityAuthority.canonicalCapabilityID($0) == HanlinHostCapabilityAuthority.canonicalCapabilityID(entry.family)
                         })
                         || context.effectiveCapabilities.contains("all"))
-                    let messageContinuation = entry.family == "message_compose" && entry.operationID != "message_compose.capabilities"
+                    let nativeUIContinuation = (entry.family == "message_compose" && entry.operationID != "message_compose.capabilities") ||
+                        (entry.family == "visionkit" && entry.operationID != "visionkit.capabilities")
                     for consumer in ["agent", "expo", "nativescript"] {
-                        entry.exposure[consumer] = allowed && (!messageContinuation || consumer == "agent") ? "exposed" : "notExposed"
+                        entry.exposure[consumer] = allowed && (!nativeUIContinuation || consumer == "agent") ? "exposed" : "notExposed"
                     }
                     for consumer in ["agentFreeCode", "node", "typescript", "python", "jsc"] {
-                        entry.exposure[consumer] = allowed && !messageContinuation && context.allowsAppleFreeCode ? "exposed" : "notExposed"
+                        entry.exposure[consumer] = allowed && !nativeUIContinuation && context.allowsAppleFreeCode ? "exposed" : "notExposed"
                     }
                     if entry.family == "notifications" { entry.toolIDs = ["apple_notifications"] }
                     if entry.family == "contacts" { entry.toolIDs = ["apple_contacts"] }
                     if entry.family == "message_compose" { entry.toolIDs = ["apple_message_compose"] }
+                    if entry.family == "visionkit" { entry.toolIDs = ["apple_visionkit"] }
                     if entry.family == "maps" { entry.toolIDs = ["apple_maps"] }
                     if entry.family == "location" { entry.toolIDs = ["apple_location"] }
                     if entry.family == "weather" { entry.toolIDs = ["apple_weather"] }
@@ -330,6 +341,7 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "motion" { entry.toolIDs = ["apple_motion"] }
                     if entry.family == "health" { entry.toolIDs = ["apple_health"] }
                     if entry.family == "tabular" { entry.toolIDs = ["apple_tabular"] }
+                    if entry.family == "dataDetection" { entry.toolIDs = ["apple_data_detection"] }
                     if ["music", "shazam", "music_understanding", "media_intelligence", "image"].contains(entry.family) { entry.toolIDs = ["apple_" + entry.family] }
                     if entry.family == "cloudkit" {
                         entry = Self.cloudHostDescriptor(entry)
@@ -410,6 +422,36 @@ extension HanlinSystemServicesBroker {
             try requireAppleOperation(operationID, context: context)
             try requireCapability("vision", in: context)
             return try Self.appleJSON(result)
+        }
+        if inputFamily == "visionkit" {
+            try requireCapability("camera", in: context)
+            let request = try HanlinAppleVisionKitHostRequest.decode(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            guard request.operation == .capabilities else {
+                throw HanlinHostServiceError.invalidCallerContext(
+                    "Scanning requires the original visible NativeApp continuation.")
+            }
+            #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(VisionKit) && canImport(UIKit)
+            let result = try await visionKitCapabilities(context: context)
+            try Task.checkCancellation()
+            try requireAppleOperation(operationID, context: context)
+            try requireCapability("camera", in: context)
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
+            #else
+            throw HanlinHostServiceError.invalidCallerContext("Native VisionKit scanning is unavailable on this platform.")
+            #endif
+        }
+        if inputFamily == "dataDetection" {
+            try requireCapability("dataDetection", in: context)
+            let request = try HanlinAppleDataDetectionHostRequest.decode(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            let result = try await HanlinAppleDataDetectionService().execute(request)
+            try Task.checkCancellation()
+            try requireAppleOperation(operationID, context: context)
+            try requireCapability("dataDetection", in: context)
+            // The original DTO codec preserves native Date precision. The legacy
+            // generic ISO8601 encoder is not the transport for this typed family.
+            return String(decoding: try HanlinAppleJSONValueTransport.encodedDTOData(result), as: UTF8.self)
         }
         if inputFamily == "speechSynthesis" {
             let request = try HanlinAppleSpeechSynthesisHostRequest.decode(operationID: operationID,

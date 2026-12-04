@@ -86,6 +86,22 @@
         }
       }
     },
+    "All supported types": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All supported types"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כל הסוגים הנתמכים"
+          }
+        }
+      }
+    },
     "Allow capture in background": {
       "extractionState": "manual",
       "localizations": {
@@ -862,6 +878,102 @@
         }
       }
     },
+    "Copy detected URL": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy detected URL"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקת כתובת URL שזוהתה"
+          }
+        }
+      }
+    },
+    "Copy detected component": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy detected component"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקת הרכיב שזוהה"
+          }
+        }
+      }
+    },
+    "Copy detected duration": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy detected duration"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקת המשך שזוהה"
+          }
+        }
+      }
+    },
+    "Copy detected phone number": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy detected phone number"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקת מספר הטלפון שזוהה"
+          }
+        }
+      }
+    },
+    "Copy detected time zone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy detected time zone"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקת אזור הזמן שזוהה"
+          }
+        }
+      }
+    },
+    "Copy exact detected date": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy exact detected date"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקת התאריך המדויק שזוהה"
+          }
+        }
+      }
+    },
     "Copy exact native time": {
       "extractionState": "manual",
       "localizations": {
@@ -926,6 +1038,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "העתקת מזהה הפריט"
+          }
+        }
+      }
+    },
+    "Copy matched text": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy matched text"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקת הטקסט שזוהה"
+          }
+        }
+      }
+    },
+    "Copy next match offset": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy next match offset"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקת היסט ההתאמה הבאה"
           }
         }
       }
@@ -1015,6 +1159,22 @@
         }
       }
     },
+    "Copy source range": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy source range"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקת הטווח במקור"
+          }
+        }
+      }
+    },
     "Current queue entry": {
       "extractionState": "manual",
       "localizations": {
@@ -1066,6 +1226,54 @@
         }
       }
     },
+    "Data detection": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data detection"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זיהוי מידע בטקסט"
+          }
+        }
+      }
+    },
+    "Data detection settings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data detection settings"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות זיהוי מידע בטקסט"
+          }
+        }
+      }
+    },
+    "Date and time (UTC)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date and time (UTC)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תאריך ושעה (UTC)"
+          }
+        }
+      }
+    },
     "Declared analyses": {
       "extractionState": "manual",
       "localizations": {
@@ -1113,6 +1321,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "רשומות שנמחקו"
+          }
+        }
+      }
+    },
+    "Detected URL": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detected URL"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כתובת URL שזוהתה"
+          }
+        }
+      }
+    },
+    "Detected duration (seconds)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detected duration (seconds)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משך שזוהה (בשניות)"
+          }
+        }
+      }
+    },
+    "Detected phone number": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detected phone number"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר טלפון שזוהה"
+          }
+        }
+      }
+    },
+    "Detected time zone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detected time zone"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אזור זמן שזוהה"
+          }
+        }
+      }
+    },
+    "Detected values are returned for review. Nothing is opened automatically.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detected values are returned for review. Nothing is opened automatically."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הערכים שזוהו מוחזרים לעיון. שום דבר אינו נפתח אוטומטית."
           }
         }
       }
@@ -1264,6 +1552,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "גודל הקובץ"
+          }
+        }
+      }
+    },
+    "Find in the text": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find in the text"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה לזהות בטקסט"
           }
         }
       }
@@ -1792,6 +2096,22 @@
         }
       }
     },
+    "Long values are shortened in this preview. Copy preserves the complete returned value.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long values are shortened in this preview. Copy preserves the complete returned value."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערכים ארוכים מקוצרים בתצוגה המקדימה. ההעתקה שומרת את הערך המלא שהוחזר."
+          }
+        }
+      }
+    },
     "Loudness": {
       "extractionState": "manual",
       "localizations": {
@@ -1822,6 +2142,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "מיקום ההתאמה"
+          }
+        }
+      }
+    },
+    "Matched text": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matched text"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הטקסט שזוהה"
+          }
+        }
+      }
+    },
+    "Matches in this page": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matches in this page"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התאמות בדף התוצאות הזה"
+          }
+        }
+      }
+    },
+    "Matches per page": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matches per page"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התאמות בכל דף תוצאות"
           }
         }
       }
@@ -1892,6 +2260,22 @@
         }
       }
     },
+    "Maximum matches per page": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum matches per page"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספר התאמות מרבי בדף תוצאות"
+          }
+        }
+      }
+    },
     "Maximum query duration": {
       "extractionState": "manual",
       "localizations": {
@@ -1909,6 +2293,22 @@
         }
       }
     },
+    "Maximum result bytes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum result bytes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גודל תוצאה מרבי בבתים"
+          }
+        }
+      }
+    },
     "Maximum text length": {
       "extractionState": "manual",
       "localizations": {
@@ -1922,6 +2322,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "אורך טקסט מרבי"
+          }
+        }
+      }
+    },
+    "Maximum text length (UTF-16)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum text length (UTF-16)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אורך טקסט מרבי (UTF-16)"
           }
         }
       }
@@ -2056,6 +2472,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "זמינים שינויים נוספים"
+          }
+        }
+      }
+    },
+    "More native matches were observed. Request the next page with the returned match offset.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More native matches were observed. Request the next page with the returned match offset."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נמצאו התאמות מקוריות נוספות. אפשר לבקש את הדף הבא באמצעות היסט ההתאמה שהוחזר."
           }
         }
       }
@@ -2604,6 +3036,22 @@
         }
       }
     },
+    "Native text detection completed for this page.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native text detection completed for this page."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הזיהוי המקורי הושלם עבור דף התוצאות הזה."
+          }
+        }
+      }
+    },
     "Native time state": {
       "extractionState": "manual",
       "localizations": {
@@ -2634,6 +3082,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "התקבלה תשובה משירות ניתוח הווידאו המקורי."
+          }
+        }
+      }
+    },
+    "Next match offset": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next match offset"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היסט ההתאמה הבאה"
           }
         }
       }
@@ -2702,6 +3166,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "לא הוחזרו מדידות של כלי נגינה."
+          }
+        }
+      }
+    },
+    "No matches were returned for this page.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matches were returned for this page."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא הוחזרו התאמות בדף התוצאות הזה."
           }
         }
       }
@@ -3824,6 +4304,22 @@
         }
       }
     },
+    "Requested result types": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requested result types"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוגי תוצאות שהתבקשו"
+          }
+        }
+      }
+    },
     "Retained frames": {
       "extractionState": "manual",
       "localizations": {
@@ -4499,6 +4995,38 @@
         }
       }
     },
+    "Showing %lld of %lld matches returned in this page.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing %lld of %lld matches returned in this page."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוצגות %lld מתוך %lld ההתאמות שהוחזרו בדף הזה."
+          }
+        }
+      }
+    },
+    "Showing %lld of %lld native components.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing %lld of %lld native components."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוצגים %lld מתוך %lld הרכיבים המקוריים."
+          }
+        }
+      }
+    },
     "Showing %lld of %lld native observations.": {
       "extractionState": "manual",
       "localizations": {
@@ -4546,6 +5074,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "משך החתימה"
+          }
+        }
+      }
+    },
+    "Skip native matches": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip native matches"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דילוג על התאמות מקוריות"
+          }
+        }
+      }
+    },
+    "Skipped native matches": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skipped native matches"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התאמות מקוריות שדולגו"
           }
         }
       }
@@ -4634,6 +5194,22 @@
         }
       }
     },
+    "Source length (UTF-16)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source length (UTF-16)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האורך במקור (UTF-16)"
+          }
+        }
+      }
+    },
     "Source media": {
       "extractionState": "manual",
       "localizations": {
@@ -4647,6 +5223,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "מדיית המקור"
+          }
+        }
+      }
+    },
+    "Source start (UTF-16)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source start (UTF-16)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיקום ההתחלה במקור (UTF-16)"
           }
         }
       }
@@ -4872,6 +5464,38 @@
         }
       }
     },
+    "Supported result types": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supported result types"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוגי תוצאות נתמכים"
+          }
+        }
+      }
+    },
+    "Supported text detection": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supported text detection"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוגי זיהוי טקסט נתמכים"
+          }
+        }
+      }
+    },
     "Synchronization owner": {
       "extractionState": "manual",
       "localizations": {
@@ -4982,6 +5606,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "השמע נוצר, אך שמירת הגישה לקובץ או הוספתו לרשימת התוצרים לא הושלמו. אישור היצירה נשמר; אין ליצור אותו שוב באופן אוטומטי."
+          }
+        }
+      }
+    },
+    "The first remaining match does not fit the output budget. Increase the budget or choose a smaller text range before requesting this page again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The first remaining match does not fit the output budget. Increase the budget or choose a smaller text range before requesting this page again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההתאמה הראשונה שנותרה אינה נכנסת במגבלת גודל התוצאה. יש להגדיל את המגבלה או לבחור טווח טקסט קטן יותר לפני בקשה חוזרת של הדף הזה."
           }
         }
       }
@@ -5202,6 +5842,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "הקובץ הזה אינו שייך להפעלת לכידת המסך המקורית."
+          }
+        }
+      }
+    },
+    "This page stopped at the match limit. The total number of native matches is unknown.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This page stopped at the match limit. The total number of native matches is unknown."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הדף נעצר במגבלת מספר ההתאמות. מספר ההתאמות המקוריות הכולל אינו ידוע."
+          }
+        }
+      }
+    },
+    "This page stopped at the output byte limit. The total number of native matches is unknown.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This page stopped at the output byte limit. The total number of native matches is unknown."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הדף נעצר במגבלת גודל התוצאה. מספר ההתאמות המקוריות הכולל אינו ידוע."
           }
         }
       }
@@ -5897,6 +6569,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "איש הקשר אינו זמין"
+          }
+        }
+      }
+    },
+    "dataDetection.type.address": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Addresses"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כתובות"
+          }
+        }
+      }
+    },
+    "dataDetection.type.date": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dates and times"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תאריכים ושעות"
+          }
+        }
+      }
+    },
+    "dataDetection.type.link": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קישורים"
+          }
+        }
+      }
+    },
+    "dataDetection.type.phone_number": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phone numbers"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספרי טלפון"
+          }
+        }
+      }
+    },
+    "dataDetection.type.transit_information": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transit information"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מידע תחבורה"
           }
         }
       }
@@ -8164,6 +8916,1553 @@
           "stringUnit": {
             "state": "translated",
             "value": "נמצא במעקב"
+          }
+        }
+      }
+    },
+    "visionKitNative.allowCamera": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Camera"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר גישה למצלמה"
+          }
+        }
+      }
+    },
+    "visionKitNative.authorization.authorized": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגישה מותרת"
+          }
+        }
+      }
+    },
+    "visionKitNative.authorization.denied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denied"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגישה נדחתה"
+          }
+        }
+      }
+    },
+    "visionKitNative.authorization.notDetermined": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not requested"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טרם התבקשה הרשאה"
+          }
+        }
+      }
+    },
+    "visionKitNative.authorization.restricted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restricted"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגישה מוגבלת"
+          }
+        }
+      }
+    },
+    "visionKitNative.authorization.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המצב אינו ידוע"
+          }
+        }
+      }
+    },
+    "visionKitNative.availability": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Availability"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זמינות"
+          }
+        }
+      }
+    },
+    "visionKitNative.available": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זמין"
+          }
+        }
+      }
+    },
+    "visionKitNative.cameraDenied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera access is unavailable. Review the system permission."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין גישה למצלמה. יש לבדוק את הרשאת המערכת."
+          }
+        }
+      }
+    },
+    "visionKitNative.cameraPermission": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera permission"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הרשאת מצלמה"
+          }
+        }
+      }
+    },
+    "visionKitNative.cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטול"
+          }
+        }
+      }
+    },
+    "visionKitNative.captureLimitsHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document size limits are checked after capture. The native camera controls how pages are captured."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מגבלות גודל המסמך נבדקות לאחר הצילום. המצלמה המקורית מנהלת את צילום העמודים."
+          }
+        }
+      }
+    },
+    "visionKitNative.confidence": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confidence"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רמת ביטחון"
+          }
+        }
+      }
+    },
+    "visionKitNative.dataMode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live text and barcodes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טקסט וברקודים בזמן אמת"
+          }
+        }
+      }
+    },
+    "visionKitNative.dataResult": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanned data"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נתונים שנסרקו"
+          }
+        }
+      }
+    },
+    "visionKitNative.dataType.barcode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barcode"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ברקוד"
+          }
+        }
+      }
+    },
+    "visionKitNative.dataType.text": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טקסט"
+          }
+        }
+      }
+    },
+    "visionKitNative.dataTypes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data types"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוגי נתונים"
+          }
+        }
+      }
+    },
+    "visionKitNative.description": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan documents, text and barcodes with Apple's native controls and save completed documents in this app."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סריקת מסמכים, טקסט וברקודים באמצעות הבקרים המקוריים של Apple ושמירת מסמכים שהושלמו ביישום זה."
+          }
+        }
+      }
+    },
+    "visionKitNative.documentMode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document camera"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצלמת מסמכים"
+          }
+        }
+      }
+    },
+    "visionKitNative.documentOutput": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירה בתור"
+          }
+        }
+      }
+    },
+    "visionKitNative.documentResult": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completed document"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסמך שהושלם"
+          }
+        }
+      }
+    },
+    "visionKitNative.emptySnapshot": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A scan result was received with no recognized items."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התקבלה תוצאת סריקה ללא פריטים מזוהים."
+          }
+        }
+      }
+    },
+    "visionKitNative.explicitStartHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening this app does not start the camera. Live scanning starts only when you tap Start in the scanner."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת היישום אינה מפעילה את המצלמה. סריקה בזמן אמת מתחילה רק לאחר לחיצה על התחלה במסך הסורק."
+          }
+        }
+      }
+    },
+    "visionKitNative.fileNotSaved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file was not saved."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקובץ הזה לא נשמר."
+          }
+        }
+      }
+    },
+    "visionKitNative.finishing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finishing…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסיים…"
+          }
+        }
+      }
+    },
+    "visionKitNative.imageFormat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image format"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פורמט תמונה"
+          }
+        }
+      }
+    },
+    "visionKitNative.invalidRoute": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The scan request is invalid."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בקשת הסריקה אינה תקינה."
+          }
+        }
+      }
+    },
+    "visionKitNative.languages": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognition languages"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שפות לזיהוי"
+          }
+        }
+      }
+    },
+    "visionKitNative.limitExceeded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The scan exceeds the supported document or output limits."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסריקה חורגת ממגבלות המסמך או הפלט הנתמכות."
+          }
+        }
+      }
+    },
+    "visionKitNative.loading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading scanner…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טוען את הסורק…"
+          }
+        }
+      }
+    },
+    "visionKitNative.mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan mode"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב סריקה"
+          }
+        }
+      }
+    },
+    "visionKitNative.noPayload": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No readable payload"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין תוכן קריא"
+          }
+        }
+      }
+    },
+    "visionKitNative.noSnapshotReceived": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanning ended before a result was observed."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסריקה הסתיימה לפני שהתקבלה תוצאה."
+          }
+        }
+      }
+    },
+    "visionKitNative.omittedItems": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitted items"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פריטים שהושמטו"
+          }
+        }
+      }
+    },
+    "visionKitNative.openDataScanner": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open live scanner"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת סורק בזמן אמת"
+          }
+        }
+      }
+    },
+    "visionKitNative.openDocumentCamera": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open document camera"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת מצלמת המסמכים"
+          }
+        }
+      }
+    },
+    "visionKitNative.operationFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The scan could not be completed."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן היה להשלים את הסריקה."
+          }
+        }
+      }
+    },
+    "visionKitNative.output.images": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמונות"
+          }
+        }
+      }
+    },
+    "visionKitNative.output.images_and_pdf": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images and PDF"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמונות ו־PDF"
+          }
+        }
+      }
+    },
+    "visionKitNative.output.pdf": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF"
+          }
+        }
+      }
+    },
+    "visionKitNative.outputUnavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This output is no longer available to the current session."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפלט הזה אינו זמין עוד בסשן הנוכחי."
+          }
+        }
+      }
+    },
+    "visionKitNative.pageCount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עמודים"
+          }
+        }
+      }
+    },
+    "visionKitNative.preview": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תצוגה מקדימה"
+          }
+        }
+      }
+    },
+    "visionKitNative.publicationIncomplete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some files were not saved. Completed saves are shown below; the scan will not repeat automatically."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלק מהקבצים לא נשמרו. השמירות שהושלמו מוצגות בהמשך; הסריקה לא תופעל שוב באופן אוטומטי."
+          }
+        }
+      }
+    },
+    "visionKitNative.quality": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognition quality"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "איכות הזיהוי"
+          }
+        }
+      }
+    },
+    "visionKitNative.quality.accurate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accurate"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מדויקת"
+          }
+        }
+      }
+    },
+    "visionKitNative.quality.balanced": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balanced"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מאוזנת"
+          }
+        }
+      }
+    },
+    "visionKitNative.quality.fast": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מהירה"
+          }
+        }
+      }
+    },
+    "visionKitNative.readyForStart": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready. Tap Start to scan."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוכן. יש ללחוץ על התחלה כדי לסרוק."
+          }
+        }
+      }
+    },
+    "visionKitNative.recognizedItems": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognized items"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פריטים שזוהו"
+          }
+        }
+      }
+    },
+    "visionKitNative.refresh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh availability"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רענון הזמינות"
+          }
+        }
+      }
+    },
+    "visionKitNative.reviewRequest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review these scan options before opening the native scanner."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבדוק את אפשרויות הסריקה לפני פתיחת הסורק המקורי."
+          }
+        }
+      }
+    },
+    "visionKitNative.savedFiles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved files"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבצים שנשמרו"
+          }
+        }
+      }
+    },
+    "visionKitNative.scanning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanning…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סורק…"
+          }
+        }
+      }
+    },
+    "visionKitNative.sessionEnded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This scan session is no longer active."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סשן הסריקה הזה אינו פעיל עוד."
+          }
+        }
+      }
+    },
+    "visionKitNative.settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת ההגדרות"
+          }
+        }
+      }
+    },
+    "visionKitNative.snapshotIncomplete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The result is partial because the native result exceeded the allowed output bounds."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התוצאה חלקית מכיוון שתוצאת הזיהוי חרגה ממגבלות הפלט המותרות."
+          }
+        }
+      }
+    },
+    "visionKitNative.start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התחלה"
+          }
+        }
+      }
+    },
+    "visionKitNative.stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish scan"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיום הסריקה"
+          }
+        }
+      }
+    },
+    "visionKitNative.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native document, text and barcode scanning"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סריקת מסמכים, טקסט וברקודים בממשק המקורי"
+          }
+        }
+      }
+    },
+    "visionKitNative.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document and Data Scanner"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סריקת מסמכים ונתונים"
+          }
+        }
+      }
+    },
+    "visionKitNative.unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unavailable"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא זמין"
+          }
+        }
+      }
+    },
+    "visionKitNative.unsupported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This scanner is not supported on this device."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסורק הזה אינו נתמך במכשיר זה."
+          }
+        }
+      }
+    },
+    "visionKitNative.working": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Native scan is open…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסריקה המקורית פתוחה…"
+          }
+        }
+      }
+    },
+    "visionKitTool.jpegQuality": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG quality (0–1)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "איכות JPEG ‏(0–1)"
+          }
+        }
+      }
+    },
+    "visionKitTool.textAndBarcodes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text and barcodes"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טקסט וברקודים"
+          }
+        }
+      }
+    },
+    "visionKitTool.languagesCommaSeparated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognition languages, separated by commas"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שפות לזיהוי, מופרדות בפסיקים"
+          }
+        }
+      }
+    },
+    "visionKitTool.barcodesCommaSeparated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barcode types, separated by commas"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוגי ברקודים, מופרדים בפסיקים"
+          }
+        }
+      }
+    },
+    "visionKitTool.textContentType": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text filter"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סינון טקסט"
+          }
+        }
+      }
+    },
+    "visionKitTool.textContentType.dateTimeDuration": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dates, times and durations"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תאריכים, שעות ומשכי זמן"
+          }
+        }
+      }
+    },
+    "visionKitTool.textContentType.emailAddress": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email addresses"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כתובות אימייל"
+          }
+        }
+      }
+    },
+    "visionKitTool.textContentType.flightNumber": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flight numbers"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספרי טיסות"
+          }
+        }
+      }
+    },
+    "visionKitTool.textContentType.fullStreetAddress": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Street addresses"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כתובות רחוב"
+          }
+        }
+      }
+    },
+    "visionKitTool.textContentType.shipmentTrackingNumber": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shipment tracking numbers"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספרי מעקב למשלוחים"
+          }
+        }
+      }
+    },
+    "visionKitTool.textContentType.telephoneNumber": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phone numbers"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מספרי טלפון"
+          }
+        }
+      }
+    },
+    "visionKitTool.textContentType.url": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web addresses"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כתובות אינטרנט"
+          }
+        }
+      }
+    },
+    "visionKitTool.textContentType.currency": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Currency amounts"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכומים כספיים"
+          }
+        }
+      }
+    },
+    "visionKitTool.multipleItems": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognize multiple items"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זיהוי כמה פריטים"
+          }
+        }
+      }
+    },
+    "visionKitTool.highFrameRate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High frame rate tracking"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מעקב בקצב פריימים גבוה"
+          }
+        }
+      }
+    },
+    "visionKitTool.pinchToZoom": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinch to zoom"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שינוי גודל בצביטה"
+          }
+        }
+      }
+    },
+    "visionKitTool.guidance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanning guidance"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכוונה בסריקה"
+          }
+        }
+      }
+    },
+    "visionKitTool.highlighting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highlight recognized items"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הדגשת פריטים שזוהו"
+          }
+        }
+      }
+    },
+    "visionKitTool.enabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מופעל"
+          }
+        }
+      }
+    },
+    "visionKitTool.disabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבוי"
+          }
+        }
+      }
+    },
+    "visionKitTool.continuation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the scan options in the native scanner screen, then open the camera. Live recognition starts only when you tap Start."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבדוק את אפשרויות הסריקה במסך הסורק המקורי, ואז לפתוח את המצלמה. הזיהוי בזמן אמת מתחיל רק לאחר לחיצה על התחלה."
+          }
+        }
+      }
+    },
+    "visionKitTool.openScreen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review scan options"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדיקת אפשרויות הסריקה"
+          }
+        }
+      }
+    },
+    "visionKitTool.liveSupported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live scanner support"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמיכה בסריקה בזמן אמת"
+          }
+        }
+      }
+    },
+    "visionKitTool.barcodeSymbologies": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supported barcode types"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוגי ברקודים נתמכים"
+          }
+        }
+      }
+    },
+    "visionKitTool.nativeDefaults": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use native defaults"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ברירות המחדל של הסורק"
+          }
+        }
+      }
+    },
+    "visionKitTool.chooseList": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a list"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת רשימה"
           }
         }
       }

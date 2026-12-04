@@ -30,6 +30,9 @@ enum BuiltinCanonicalRegistrations {
         #endif
         registry.register(HanlinAppleMusicMiniAppProvider())
         registry.register(HanlinAppleScreenCaptureMiniAppProvider())
+        #if canImport(VisionKit) && canImport(UIKit)
+        registry.register(HanlinAppleVisionKitMiniAppProvider())
+        #endif
         #endif
         #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
         registry.register(HanlinAppleAlarmsMiniAppProvider())
@@ -43,7 +46,10 @@ enum BuiltinCanonicalRegistrations {
     }
 
     private static func isNativeBuiltin(_ id: String) -> Bool {
-        id.hasPrefix("nativeapp.") || id == HanlinAppleAlarmRoute.appID || id == HanlinApplePhotosRoute.appID ||
+        #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(VisionKit) && canImport(UIKit)
+        if id == HanlinAppleVisionKitRoute.appID { return true }
+        #endif
+        return id.hasPrefix("nativeapp.") || id == HanlinAppleAlarmRoute.appID || id == HanlinApplePhotosRoute.appID ||
             id == HanlinAppleTranslationRoute.appID || id == HanlinAppleMusicRoute.appID ||
             id == HanlinAppleScreenCaptureRoute.appID || id == HanlinAppleContactsRoute.appID ||
             id == HanlinAppleMessageComposeRoute.appID
