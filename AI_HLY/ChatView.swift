@@ -11,7 +11,6 @@ import HanlinChatUI
 import HanlinAgentActivityUI
 import HanlinPresentationKit
 import HanlinRichUI
-import AVFoundation
 import SwiftData
 import UniformTypeIdentifiers
 import HanlinHostContracts
@@ -180,8 +179,6 @@ struct ChatView: View {
     @State private var selectedDocumentURLs: [URL] = []    // 存储选定的文档 URL
     @State private var selectedImageSize: String = "square"// 选定的生成画幅
     @State private var imageReversePrompt: String = ""     // 反向提示词
-    @State private var audioEngine = AVAudioEngine()
-    @State private var audioPlayerNode = AVAudioPlayerNode()
 
     // 搜索与模型选择相关
     @State private var ifSearch = false                    // 控制是否进行联网搜索
