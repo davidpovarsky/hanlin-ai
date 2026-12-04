@@ -132,5 +132,6 @@
   },
   "sealedAt": "2026-12-04T05:57:49.620724+00:00",
   "originalThreeTestsPrefixByteEqual": true,
-  "originalHelpersByteEqual": true
+  "originalHelpersByteEqual": true,
+  "successorSchedulingQualification": "The canceled waiter admission is explicitly observed. The later successor negative-overlap check grants a 100 ms scheduling opportunity and checks final trace counts, but does not independently observe successor admission before that negative check. It is observed bounded component coverage, not a deterministic scheduler or ActivityKit guarantee."
 }

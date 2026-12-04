@@ -17,7 +17,7 @@ The original actor now separates its waiting caller's result from the actual ser
 | Pre/post input identity | All three phase inputs unchanged; test and private driver identical across phases |
 | Existing tests | Three original test bodies and their original helpers preserved byte-for-byte |
 
-The canceled waiter is confirmed admitted using an actor-isolated, test-only reflection observation of the original matching-key tail UUID. Missing reflection metadata fails the fixture; it is not treated as a product failure. The original baseline failed the before-release cancellation assertion, after this admission check succeeded. The entered-operation control passed both times.
+The canceled waiter is confirmed admitted using an actor-isolated, test-only reflection observation of the original matching-key tail UUID. Missing reflection metadata fails the fixture; it is not treated as a product failure. The original baseline failed the before-release cancellation assertion, after this admission check succeeded. The entered-operation control passed both times. The later successor overlap check gives a 100 ms scheduling opportunity and asserts final trace counts; it does not separately observe successor admission before the negative check. Only the first canceled waiter has deterministic admission observation. No stronger scheduler or ActivityKit guarantee is inferred.
 
 The private component compiles the **complete original independent Foundation helper** and **complete original test file**, with Swift Testing on actual Mac1/Xcode 27.0. It does not substitute queue behavior or dependencies. It is not a full HanlinPlatform/ScriptExtensions target build, an ActivityKit test, a system delivery or a UI/device/APNs result.
 
