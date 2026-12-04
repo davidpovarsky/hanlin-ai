@@ -220,12 +220,27 @@ final class HanlinAppleScreenCaptureKitSession: HanlinAppleScreenNativeSession {
         }
         endedAt = ProcessInfo.processInfo.systemUptime
         if self.stream == nil {
-            finishPicker(); await releaseMicrophone(); value.phase = discardRequested ? .cancelled : .stopped
+            // The native stream and every pending clip export have joined. A
+            // failed clip-removal callback cannot retain an inactive output or
+            // make the next explicit session permanently unavailable.
+            clip = nil; value.buffering = .inactive
+            finishPicker(); await releaseMicrophone()
+            value.phase = firstError == nil ? (discardRequested ? .cancelled : .stopped) : .failed
+            if recording != nil {
+                value.phase = .failed
+                value.warnings = ["Native recording finalization remains owned. Retry Stop or Cancel to join its terminal callback."]
+            }
         } else {
             value.phase = .failed
             value.warnings = ["Native stop did not finish. The stream remains owned; retry stop before beginning another session."]
         }
-        if let firstError { value.lastError = String(describing: firstError); throw firstError }
+        if let firstError {
+            value.lastError = String(describing: firstError)
+            // finishRecording already exclusively committed this artifact. A
+            // subsequent stream/clip stop failure cannot erase its receipt or
+            // encourage the host to record/export it a second time.
+            if artifact == nil { throw firstError }
+        }
         return artifact
     }
 

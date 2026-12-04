@@ -1,8 +1,35 @@
-#if os(iOS) && !targetEnvironment(macCatalyst) && canImport(ScreenCaptureKit)
 import Foundation
-@preconcurrency import ScreenCaptureKit
+#if canImport(AVFoundation) && canImport(UniformTypeIdentifiers) && canImport(CryptoKit)
 import AVFoundation
 import UniformTypeIdentifiers
+
+/// Shared final-file inspection used by the actual ScreenCaptureKit writer and
+/// its native package tests. Hashing reuses the existing AVFoundation media
+/// service's bounded file reader, outside the main actor.
+enum HanlinAppleScreenRecordingArtifact {
+    static func inspect(at url: URL, destination: URL, typeIdentifier: String) async throws -> HanlinScreenCaptureRecording {
+        let size = try url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
+        guard size.isRegularFile == true, let bytes = size.fileSize, bytes > 0 else {
+            throw HanlinScreenCaptureRequest.invalid("native_recording_file_empty_or_missing")
+        }
+        let duration = try await AVURLAsset(url: url).load(.duration)
+        guard duration.isValid, duration.isNumeric, duration.seconds.isFinite, duration.seconds >= 0 else {
+            throw HanlinScreenCaptureRequest.invalid("native_recording_duration_invalid")
+        }
+        let task = Task.detached(priority: .utility) { try HanlinAppleMediaService.hashFile(url) }
+        let fingerprint = try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
+        guard fingerprint.count == UInt64(bytes) else {
+            throw HanlinScreenCaptureRequest.invalid("native_recording_changed_before_publication")
+        }
+        return .init(fileURL: destination.absoluteString, typeIdentifier: typeIdentifier,
+            mimeType: UTType(typeIdentifier)?.preferredMIMEType, byteCount: bytes,
+            durationSeconds: duration.seconds, sha256: fingerprint.sha256)
+    }
+}
+#endif
+
+#if os(iOS) && !targetEnvironment(macCatalyst) && canImport(ScreenCaptureKit)
+@preconcurrency import ScreenCaptureKit
 
 @MainActor
 final class HanlinAppleScreenRecordingLease {
@@ -117,7 +144,7 @@ extension HanlinAppleScreenCaptureKitSession {
     private func publishRecording(_ lease: HanlinAppleScreenRecordingLease) async throws -> HanlinScreenCaptureRecording? {
         if lease.discard { return nil }
         try Task.checkCancellation()
-        let artifact = try await Self.recordingArtifact(at: lease.stagedURL, destination: lease.destinationURL,
+        let artifact = try await HanlinAppleScreenRecordingArtifact.inspect(at: lease.stagedURL, destination: lease.destinationURL,
                                                        typeIdentifier: lease.typeIdentifier)
         if lease.discard { return nil }
         try lease.resource.commit(lease.stagedURL) {
@@ -171,25 +198,13 @@ extension HanlinAppleScreenCaptureKitSession {
                 }
             }
             try Task.checkCancellation(); try self.requireCapturing()
-            let artifact = try await Self.recordingArtifact(at: staged, destination: outputURL, typeIdentifier: AVFileType.mp4.rawValue)
+            let artifact = try await HanlinAppleScreenRecordingArtifact.inspect(at: staged, destination: outputURL, typeIdentifier: AVFileType.mp4.rawValue)
             try resource.commit(staged) { try Task.checkCancellation(); try self.requireCapturing() }
             return artifact
         }
         clipExportTask = task
         defer { clipExportTask = nil }
         return try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
-    }
-    private static func recordingArtifact(at url: URL, destination: URL, typeIdentifier: String) async throws -> HanlinScreenCaptureRecording {
-        let size = try url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
-        guard size.isRegularFile == true, let bytes = size.fileSize, bytes > 0 else {
-            throw HanlinScreenCaptureRequest.invalid("native_recording_file_empty_or_missing")
-        }
-        let duration = try await AVURLAsset(url: url).load(.duration)
-        guard duration.isValid, duration.isNumeric, duration.seconds.isFinite, duration.seconds >= 0 else {
-            throw HanlinScreenCaptureRequest.invalid("native_recording_duration_invalid")
-        }
-        return .init(fileURL: destination.absoluteString, typeIdentifier: typeIdentifier,
-                     mimeType: UTType(typeIdentifier)?.preferredMIMEType, byteCount: bytes, durationSeconds: duration.seconds)
     }
 }
 #endif

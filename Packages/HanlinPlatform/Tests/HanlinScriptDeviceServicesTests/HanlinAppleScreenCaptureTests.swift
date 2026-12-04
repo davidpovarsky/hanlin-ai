@@ -7,10 +7,29 @@ import CoreVideo
 import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
+import AVFoundation
+import CryptoKit
 #endif
 
 @Suite("Native screen frame ownership and closed capture contracts", .serialized)
 struct HanlinAppleScreenCaptureTests {
+    @Test
+    func recordingFingerprintIsBackwardCompatibleAndInTheClosedSchema() throws {
+        let old = #"{"fileURL":"file:///original.mov","typeIdentifier":"com.apple.quicktime-movie","byteCount":24,"durationSeconds":1}"#
+        var receipt = try JSONDecoder().decode(HanlinScreenCaptureRecording.self, from: Data(old.utf8))
+        #expect(receipt.sha256 == nil)
+        receipt.sha256 = String(repeating: "a", count: 64)
+        let encoded = try JSONEncoder().encode(receipt)
+        #expect(try JSONDecoder().decode(HanlinScreenCaptureRecording.self, from: encoded).sha256 == receipt.sha256)
+        let definitions = HanlinAppleCapabilityCatalog.screenCaptureDefinitions
+        let schema = try #require(definitions["HanlinScreenCaptureRecording"] as? [String: Any])
+        let properties = try #require(schema["properties"] as? [String: Any])
+        let hash = try #require(properties["sha256"] as? [String: Any])
+        #expect(hash["pattern"] as? String == "^[0-9a-f]{64}$")
+        #expect(schema["additionalProperties"] as? Bool == false)
+        #expect(!(schema["required"] as? [String] ?? []).contains("sha256"))
+    }
+
     @Test(arguments: [
         #"{"operation":"request_selection"}"#,
         #"{"operation":"request_selection","source":"fullDisplay","ownerID":"model-controlled"}"#,
@@ -85,6 +104,57 @@ struct HanlinAppleScreenCaptureTests {
     }
 
     #if canImport(CoreMedia) && canImport(CoreImage) && canImport(ImageIO) && canImport(Darwin)
+    @Test
+    func finalizedNativeMovieUsesOriginalStreamingFingerprint() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let staged = directory.appendingPathComponent("staged.mov")
+        let destination = directory.appendingPathComponent("published.mov")
+        let writer = try AVAssetWriter(outputURL: staged, fileType: .mov)
+        let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
+            AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: 64, AVVideoHeightKey: 48])
+        let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input,
+            sourcePixelBufferAttributes: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+                kCVPixelBufferWidthKey as String: 64, kCVPixelBufferHeightKey as String: 48,
+                kCVPixelBufferIOSurfacePropertiesKey as String: [:]])
+        #expect(writer.canAdd(input)); writer.add(input)
+        #expect(writer.startWriting()); writer.startSession(atSourceTime: .zero)
+        var pixel: CVPixelBuffer?
+        #expect(CVPixelBufferCreate(kCFAllocatorDefault, 64, 48, kCVPixelFormatType_32BGRA,
+            [kCVPixelBufferIOSurfacePropertiesKey: [:]] as CFDictionary, &pixel) == kCVReturnSuccess)
+        let frame = try #require(pixel)
+        CVPixelBufferLockBaseAddress(frame, [])
+        let memory = try #require(CVPixelBufferGetBaseAddress(frame))
+        memset(memory, 127, CVPixelBufferGetBytesPerRow(frame) * 48)
+        CVPixelBufferUnlockBaseAddress(frame, [])
+        for index in 0..<2 {
+            let deadline = ContinuousClock.now.advanced(by: .seconds(10))
+            while !input.isReadyForMoreMediaData, writer.status == .writing, ContinuousClock.now < deadline {
+                try await Task.sleep(for: .milliseconds(10))
+            }
+            #expect(input.isReadyForMoreMediaData)
+            #expect(adaptor.append(frame, withPresentationTime: CMTime(value: Int64(index), timescale: 2)))
+        }
+        writer.endSession(atSourceTime: CMTime(value: 1, timescale: 1)); input.markAsFinished()
+        await writer.finishWriting()
+        #expect(writer.status == .completed)
+        let receipt = try await HanlinAppleScreenRecordingArtifact.inspect(at: staged, destination: destination,
+            typeIdentifier: AVFileType.mov.rawValue)
+        let bytes = try Data(contentsOf: staged)
+        let expected = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+        #expect(receipt.byteCount == bytes.count && receipt.sha256 == expected)
+        #expect(receipt.durationSeconds == 1)
+        #expect(receipt.fileURL == destination.absoluteString)
+        #expect(receipt.typeIdentifier == AVFileType.mov.rawValue && receipt.mimeType == "video/quicktime")
+        #expect(!FileManager.default.fileExists(atPath: destination.path))
+        let cancelled = Task { try await HanlinAppleScreenRecordingArtifact.inspect(at: staged,
+            destination: destination, typeIdentifier: AVFileType.mov.rawValue) }
+        cancelled.cancel()
+        await #expect(throws: CancellationError.self) { try await cancelled.value }
+        #expect(try Data(contentsOf: staged) == bytes)
+    }
+
     @Test
     func selectedNativeDimensionsArePreservedUnlessResizeIsExplicit() throws {
         var request = HanlinScreenCaptureRequest(operation: .requestSelection)
