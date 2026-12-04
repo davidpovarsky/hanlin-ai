@@ -1,0 +1,180 @@
+import Foundation
+import HanlinHostContracts
+import HanlinPlatformContracts
+
+/// Editor-only operations on the original workflow expressions. Serialization,
+/// reference resolution and execution remain owned by HanlinHostContracts.
+enum HanlinWorkflowExpressionEditing {
+    enum ValueKind: String, CaseIterable {
+        case literal = "Literal value"
+        case reference = "Reference"
+        case object = "Object of expressions"
+        case array = "List of expressions"
+        case template = "Text with references"
+    }
+
+    enum ConditionKind: String, CaseIterable {
+        case equals = "Values are equal"
+        case exists = "Reference exists"
+        case all = "All conditions"
+        case any = "Any condition"
+        case not = "Not"
+    }
+
+    enum EditError: Error, Equatable {
+        case invalidReference(String)
+        case invalidTemplate
+        case invalidLiteral
+        case invalidNumber
+        case duplicateMember(String)
+        case changedValue
+    }
+
+    static func kind(of value: HanlinWorkflowValue) -> ValueKind {
+        switch value {
+        case .literal: .literal
+        case .reference: .reference
+        case .object: .object
+        case .array: .array
+        case .template: .template
+        }
+    }
+
+    static func kind(of condition: HanlinWorkflowCondition) -> ConditionKind {
+        switch condition {
+        case .equals: .equals
+        case .exists: .exists
+        case .all: .all
+        case .any: .any
+        case .not: .not
+        }
+    }
+
+    static func initialValue(_ kind: ValueKind) -> HanlinWorkflowValue {
+        switch kind {
+        case .literal: .literal(.string(""))
+        case .reference: .reference("")
+        case .object: .object([:])
+        case .array: .array([])
+        case .template: .template("")
+        }
+    }
+
+    static func initialCondition(_ kind: ConditionKind) -> HanlinWorkflowCondition {
+        switch kind {
+        case .equals: .equals(.literal(.null), .literal(.null))
+        case .exists: .exists("")
+        case .all: .all([])
+        case .any: .any([])
+        case .not: .not(.exists(""))
+        }
+    }
+
+    /// The empty pointer is the original RFC 6901 root reference. Do not trim:
+    /// spaces and Unicode can be part of a real member's name.
+    static func validatePointer(_ pointer: String) throws {
+        guard pointer.isEmpty || pointer.hasPrefix("/") else {
+            throw EditError.invalidReference(pointer)
+        }
+        var index = pointer.startIndex
+        while index < pointer.endIndex {
+            if pointer[index] == "~" {
+                index = pointer.index(after: index)
+                guard index < pointer.endIndex, pointer[index] == "0" || pointer[index] == "1" else {
+                    throw EditError.invalidReference(pointer)
+                }
+            }
+            index = pointer.index(after: index)
+        }
+    }
+
+    static func validate(_ value: HanlinWorkflowValue) throws {
+        switch value {
+        case .literal(let value):
+            _ = try value.canonicalJSONData(limits: .unbounded)
+        case .reference(let pointer):
+            try validatePointer(pointer)
+        case .object(let members):
+            for member in members.values { try validate(member) }
+        case .array(let items):
+            for item in items { try validate(item) }
+        case .template(let text):
+            var remaining = text[...]
+            while let opening = remaining.range(of: "$" + "{") {
+                let tail = remaining[opening.upperBound...]
+                guard let end = tail.firstIndex(of: "}") else { throw EditError.invalidTemplate }
+                try validatePointer(String(tail[..<end]))
+                remaining = tail[tail.index(after: end)...]
+            }
+        }
+    }
+
+    static func validate(_ condition: HanlinWorkflowCondition) throws {
+        switch condition {
+        case .equals(let left, let right):
+            try validate(left); try validate(right)
+        case .exists(let pointer):
+            try validatePointer(pointer)
+        case .all(let conditions), .any(let conditions):
+            for condition in conditions { try validate(condition) }
+        case .not(let condition):
+            try validate(condition)
+        }
+    }
+
+    static func number(from text: String) throws -> HanlinJSONValue {
+        let value: HanlinJSONValue
+        do { value = try HanlinJSONValue.decodeCanonicalJSON(Data(text.utf8), limits: .unbounded) }
+        catch { throw EditError.invalidNumber }
+        switch value {
+        case .integer, .number: return value
+        default: throw EditError.invalidNumber
+        }
+    }
+
+    static func committing(_ candidate: HanlinWorkflowValue, expected: HanlinWorkflowValue,
+                           current: HanlinWorkflowValue) throws -> HanlinWorkflowValue {
+        guard current == expected else { throw EditError.changedValue }
+        try validate(candidate)
+        return candidate
+    }
+
+    static func committing(_ candidate: HanlinWorkflowCondition, expected: HanlinWorkflowCondition,
+                           current: HanlinWorkflowCondition) throws -> HanlinWorkflowCondition {
+        guard current == expected else { throw EditError.changedValue }
+        try validate(candidate)
+        return candidate
+    }
+
+    static func addingMember(named name: String, to members: [String: HanlinWorkflowValue]) throws
+        -> [String: HanlinWorkflowValue] {
+        guard members[name] == nil else { throw EditError.duplicateMember(name) }
+        var updated = members
+        updated[name] = .literal(.string(""))
+        return updated
+    }
+
+    static func renamingMember(_ name: String, to replacement: String,
+                               in members: [String: HanlinWorkflowValue]) throws -> [String: HanlinWorkflowValue] {
+        guard let value = members[name] else { throw EditError.changedValue }
+        guard name != replacement else { return members }
+        guard members[replacement] == nil else { throw EditError.duplicateMember(replacement) }
+        var updated = members
+        updated.removeValue(forKey: name)
+        updated[replacement] = value
+        return updated
+    }
+}
+
+/// Suggestions are supplied by the actual editing context. They do not establish
+/// that a reference will exist at runtime or grant access to any data.
+struct HanlinWorkflowExpressionReference: Identifiable, Hashable {
+    let title: String
+    let pointer: String
+    var id: String { pointer }
+
+    static func unique(_ references: [Self]) -> [Self] {
+        var seen = Set<String>()
+        return references.filter { seen.insert($0.pointer).inserted }
+    }
+}
