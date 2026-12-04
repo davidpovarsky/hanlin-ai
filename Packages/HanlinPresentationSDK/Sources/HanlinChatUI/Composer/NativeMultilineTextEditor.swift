@@ -826,8 +826,10 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
             let raw = textView.text ?? ""
             let ns = raw as NSString
             if let match = Self.matchContaining(index: range.location, in: raw) {
-                textView.text = ns.replacingCharacters(in: match.range, with: "")
-                textView.selectedRange = NSRange(location: match.range.location, length: 0)
+                // Keep atomic mention removal and the complete selected deletion.
+                let deletionRange = NSUnionRange(range, match.range)
+                textView.text = ns.replacingCharacters(in: deletionRange, with: "")
+                textView.selectedRange = NSRange(location: deletionRange.location, length: 0)
                 textViewDidChange(textView)
                 return false
             }
