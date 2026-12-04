@@ -189,7 +189,7 @@ final class CrossAppInvocationTests: XCTestCase {
         let repeated = try await session.perform("miniapps.complete", payload: payload(first))
         XCTAssertEqual(repeated, accepted)
         do {
-            _ = try await session.perform("miniapps.complete", payload: payload(reordered))
+            try await session.complete(.string(reordered))
             XCTFail("Canonical String equality cannot acknowledge a byte-distinct durable result.")
         } catch let error as MiniAppBridgeError {
             XCTAssertEqual(error, .conflictingResult)
