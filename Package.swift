@@ -123,7 +123,7 @@ let package = Package(
         ),
         .target(
             name: "HanlinPersistenceAdapters",
-            dependencies: [.target(name: "HanlinHostContracts"), .target(name: "CSQLite")],
+            dependencies: [.target(name: "HanlinHostContracts"), .target(name: "CSQLite", condition: .when(platforms: [.linux, .windows]))],
             path: "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters"
         ),
         .target(
@@ -164,7 +164,7 @@ let package = Package(
         ),
         .testTarget(
             name: "HanlinPersistenceAdaptersTests",
-            dependencies: [.target(name: "HanlinPersistenceAdapters"), .target(name: "HanlinHostContracts"), .target(name: "CSQLite"), .target(name: "HanlinPlatformContracts")],
+            dependencies: [.target(name: "HanlinPersistenceAdapters"), .target(name: "HanlinHostContracts"), .target(name: "CSQLite", condition: .when(platforms: [.linux, .windows])), .target(name: "HanlinPlatformContracts")],
             path: "Packages/HanlinAgentSDK/Tests/HanlinPersistenceAdaptersTests"
         ),
         .target(
