@@ -178,7 +178,7 @@ struct MiniAppsVisualCompositionTests {
             capabilities[0]["required"] = false; fields["capabilities"] = capabilities; detail["fields"] = fields
         case "insideImport":
             var imports = try #require(detail["imports"] as? [[String: Any]])
-            imports[0]["start"] = (source() as NSString).range(of: "<Stack").location; detail["imports"] = imports
+            imports[0]["start"] = (source() as NSString).range(of: "<Stack").location + 1; detail["imports"] = imports
         case "badSpan":
             var anchor = try #require(payload["anchor"] as? [String: Any])
             anchor["start"] = (source() as NSString).range(of: "😀").location + 1
