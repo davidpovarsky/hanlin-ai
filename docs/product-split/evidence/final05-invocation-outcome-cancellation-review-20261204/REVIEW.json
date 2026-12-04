@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-04T06:52:10.176355+00:00",
+  "reviewer": "/root/miniapps_ux_studio",
+  "agentID": "agent-cc767bdf37084744adcc4116f5d46dca",
+  "reviewStatus": "SCOPED_SOURCE_AND_RAW_CUSTODY_CLEAR",
+  "reviewedEvidenceCommit": "3bef040a29b5e2add94b91341df0a3edbfa28177",
+  "sourceLeaf": "f5a93c18583fd55198e2cbc0a1b6791ca267b1d8",
+  "sourceSHA256": "131cda5ff77921e91cfce7b53132f658336832267a696cc033c468c97df805d0",
+  "testSHA256": "e635f515b66d3b2acb21eae1ade2b94247d966c2c5c50fb345ffc95d176a5a51",
+  "reviewRead": [
+    "Full immutable executor and exact source delta",
+    "Original HanlinInvocationQueue.complete/ownedRecord and cancellation request contract",
+    "Complete new fixture and exact unchanged original selected control file",
+    "Complete native driver, carrier, original recorded stdout/stderr and result files",
+    "All33 RAW members,497 before/after inputs per phase,493 source rows at both Git revisions and6 consistent recorded checkout pins"
+  ],
+  "sourceFindings": [
+    "Successful results are captured only after the actual original handler returns, in a private actor allocated for that execution; typed null remains a real value.",
+    "The catch is outside withThrowingTaskGroup, so the actual handler has drained before the value can be recovered; it does not publish success while work is still running.",
+    "Only CancellationError may recover an actual success. The original deadline dispatch and outer NotStarted/error branches remain; lease/status/typed-value validation still passes through original store.complete.",
+    "The test observes actual handler admission, real file bytes, delivered Task cancellation and a still-running receipt before releasing the handler; actual typed result survives cold reopen and a retry does not replay the handler."
+  ],
+  "rawCustody": {
+    "jsonSHA256": "7de80ae87b9240ecfaad839da031d3f257c8ab4dca8e6d616dec6377a2514f75",
+    "gzipSHA256": "a8ec40e456104b7573f69f089e1d4251eb80d1af82e0341f139fc67dde77ab7f",
+    "membersVerified": 33,
+    "recordedInputsPerPhase": 497,
+    "originalGitSourceRowsPerPhase": 493,
+    "gitSourceRowsVerifiedTotal": 986,
+    "onlyChangedRecordedInput": [
+      "source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift"
+    ],
+    "sameFrozenNewTestAndOriginalControlBodies": true,
+    "recordedCheckoutPinsConsistent": 6,
+    "originalRunnerSHA256": "ace6ea8b69df84f2826019d5d6077ef845879bfd982f5a2a9d44454519258031"
+  },
+  "executionReadback": {
+    "baseline": "Actual2 failed parameterized cases + deadline1PASS, native returncode1; not a compile failure.",
+    "candidate": "Actual4 functions/5cases PASS including2 unchanged original controls, native returncode0.",
+    "peerExecutedTests": 0
+  },
+  "qualifications": [
+    "Deadline control proves original monitor selection of deadlineExceeded. Pre-existing cancellation-before-deadline priority remains; all simultaneous orderings are not claimed.",
+    "The1.5second deadline fixture has a wall-clock admission risk under heavy load. Actual retained logs show entered handler and successful deadline control.",
+    "Original runner owns the300second bound; no new guarantee for an uncooperative embedded engine is established.",
+    "This review validates original recorded pin/checkout receipts and source hashes, not current mutable Mac2 state.",
+    "Actual AppIntent/OS/AppGroup/live engines/UI/device/TestFlight and complete App/SDK source applicability remain outside this component gate."
+  ],
+  "productEditsByReviewer": false,
+  "testRerunsByReviewer": 0
+}
