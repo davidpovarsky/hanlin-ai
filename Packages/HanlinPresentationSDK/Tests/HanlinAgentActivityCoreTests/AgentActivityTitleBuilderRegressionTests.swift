@@ -194,7 +194,7 @@ struct AgentActivityTitleBuilderRegressionTests {
     @Test func compactSearchDistinguishesExplicitEmptyFromUnavailableOrUnstructuredResults() throws {
         let envelope = "Search keywords: query\n\nWeb materials: cite each supported sentence after its punctuation using [source](the exact Source URL):\n"
         for material in ["No relevant information found.", "No relevant papers found.", "未找到相关信息。", "未找到相关文献。"] {
-            let step = AgentActivityStep(sequence: 1, kind: .webSearch, title: "Search",
+            let step = AgentActivityStep(externalID: "call:empty-search-result", sequence: 1, kind: .webSearch, title: "Search",
                 status: .completed, output: envelope + material)
             let run = AgentRun(groupID: UUID(), steps: [step])
             let activity = try #require(AgentActivityComposer.compose(run).activities.first)
@@ -206,7 +206,7 @@ struct AgentActivityTitleBuilderRegressionTests {
         for output in [nil, "", "No results", "{\"count\":0,\"private\":\"payload\"}",
                        "Source URL: https://unrecognized.example/a", envelope,
                        envelope + "Real material whose source is unavailable."] as [String?] {
-            let step = AgentActivityStep(sequence: 1, kind: .webSearch, title: "Search",
+            let step = AgentActivityStep(externalID: "call:unavailable-search-result", sequence: 1, kind: .webSearch, title: "Search",
                 status: .completed, output: output)
             let run = AgentRun(groupID: UUID(), steps: [step])
             let activity = try #require(AgentActivityComposer.compose(run).activities.first)
