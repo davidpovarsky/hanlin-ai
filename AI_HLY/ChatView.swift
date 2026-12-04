@@ -1424,6 +1424,13 @@ struct ChatView: View {
             sceneID: sessionScopeID, suppliedSceneID: executionSceneID, route: sessionBridge)
     }
 
+    /// A retained menu/Composer callback does not own a replacement view's mutation or alert.
+    /// The original draft's departure flush has its separate captured-writer lifecycle.
+    private var ownsCurrentMutationOrigin: Bool {
+        observedMutationOrigin == currentMutationOrigin &&
+            (sessionBridge == nil || sessionBridge?.expectedActiveSessionID == effectiveChatSessionID)
+    }
+
     private func invalidateChatImport() {
         pendingChatImport = nil
         isShowingImportPicker = false
@@ -1432,8 +1439,7 @@ struct ChatView: View {
 
     private func beginChatImport() {
         // A retained old menu callback has no ownership of the current alert.
-        guard observedMutationOrigin == currentMutationOrigin,
-              sessionBridge == nil || sessionBridge?.expectedActiveSessionID == effectiveChatSessionID else { return }
+        guard ownsCurrentMutationOrigin else { return }
         guard admitsCurrentExecutionScene,
               sessionBridge == nil || observedMutationRouteID == effectiveChatSessionID,
               !isResponding, !agentSessionOwner.inlineToolIsRunning else {
@@ -2475,6 +2481,11 @@ struct ChatView: View {
     }
 
     private func newConversation() {
+        guard ownsCurrentMutationOrigin else { return }
+        guard admitsCurrentExecutionScene else {
+            showClearChatError = true
+            return
+        }
         if isResponding { handleCancellation() }
         let clearedText = HanlinConversationMutation.originalClearedText
         do {
@@ -2530,8 +2541,7 @@ struct ChatView: View {
 
     // 处理消息发送
     private func handleMessageSending(ifObservingMode: Bool, continuationText: String? = nil, richInteraction: HanlinHostInteractionRequest? = nil) {
-        guard observedMutationOrigin == currentMutationOrigin,
-              sessionBridge == nil || sessionBridge?.expectedActiveSessionID == effectiveChatSessionID else { return }
+        guard ownsCurrentMutationOrigin else { return }
         guard admitsCurrentExecutionScene else {
             inputPreparationError = executionSceneUnavailableMessage
             return
@@ -2923,6 +2933,13 @@ struct ChatView: View {
     
     // 重新请求
     private func deleteMessages(for message: ChatMessages, originalGroup: [ChatMessages]) {
+        guard ownsCurrentMutationOrigin else { return }
+        guard admitsCurrentExecutionScene else {
+            persistenceFailure = (
+                String(localized: "chat_delete_failed_title", table: "ConversationPersistence",
+                       bundle: HanlinLocalization.bundle), executionSceneUnavailableMessage)
+            return
+        }
         guard !isResponding, !agentSessionOwner.inlineToolIsRunning else { return }
         let writeScope = HanlinApplicationLegacyWriteAuthority.capture(for: chatRecord, in: context)
         do {
@@ -2940,6 +2957,13 @@ struct ChatView: View {
     }
 
     private func retryRequest(for message: ChatMessages) {
+        guard ownsCurrentMutationOrigin else { return }
+        guard admitsCurrentExecutionScene else {
+            persistenceFailure = (
+                String(localized: "chat_retry_failed_title", table: "ConversationPersistence",
+                       bundle: HanlinLocalization.bundle), executionSceneUnavailableMessage)
+            return
+        }
         guard !isResponding, !agentSessionOwner.inlineToolIsRunning else { return }
         // Capture the original writer before changing either persisted rows or
         // the displayed history. A later admission cannot revive this scope.
@@ -2980,6 +3004,11 @@ struct ChatView: View {
     }
 
     private func selectModel(at index: Int) {
+        guard ownsCurrentMutationOrigin else { return }
+        guard admitsCurrentExecutionScene else {
+            modelSelectionError = executionSceneUnavailableMessage
+            return
+        }
         guard modelTemp.indices.contains(index) else { return }
         do {
             let access = HanlinApplicationModelAccess(context: context)
