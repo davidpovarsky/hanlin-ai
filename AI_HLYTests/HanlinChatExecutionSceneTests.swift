@@ -169,6 +169,74 @@ private struct HanlinChatExecutionSceneRoot: View {
     }
 }
 
+/// Observes the original MainActor ModelContext and autosave task. It never
+/// writes, resumes, cancels or substitutes either production owner.
+@MainActor
+private final class HanlinParentDraftCoverProbe {
+    let fixture: HanlinChatExecutionSceneFixture
+    private var notification: (any NSObjectProtocol)?
+    private var expectedText: String?
+    private(set) var editedAt: ContinuousClock.Instant?
+    private(set) var committedAt: ContinuousClock.Instant?
+    private(set) var failures: [String] = []
+    private(set) var entered: [UUID] = []
+    private(set) var finished: [UUID] = []
+
+    init(_ fixture: HanlinChatExecutionSceneFixture) {
+        self.fixture = fixture
+        // The exact main context performs every original write on MainActor.
+        // Read the committed store synchronously at didSave, not later when a
+        // second write could manufacture an earlier timestamp's evidence.
+        notification = NotificationCenter.default.addObserver(forName: ModelContext.didSave,
+            object: fixture.container.mainContext, queue: nil) { [weak self] _ in
+                MainActor.assumeIsolated { self?.didSave() }
+            }
+    }
+
+    func stop() {
+        if let notification { NotificationCenter.default.removeObserver(notification) }
+        notification = nil
+    }
+
+    func observe(_ event: HanlinDraftPersistenceTaskEvent) {
+        switch event {
+        case .entered(let activationID): entered.append(activationID)
+        case .finished(let activationID): finished.append(activationID)
+        }
+    }
+
+    func arm(for text: String) -> ContinuousClock.Instant {
+        expectedText = text
+        committedAt = nil
+        failures.removeAll()
+        let start = ContinuousClock.now
+        editedAt = start
+        return start
+    }
+
+    func committedText() throws -> String {
+        let reader = ModelContext(fixture.container)
+        reader.autosaveEnabled = false
+        defer { withExtendedLifetime(reader) {} }
+        let identifier: UUID? = fixture.conversationID
+        var fetch = FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == identifier })
+        fetch.fetchLimit = 2
+        let rows = try reader.fetch(fetch)
+        try #require(rows.count == 1)
+        let committed = try #require(rows.first)
+        try #require(committed.persistentModelID == fixture.conversationPersistentID)
+        return try #require(committed.input)
+    }
+
+    private func didSave() {
+        guard let expectedText, committedAt == nil else { return }
+        let time = ContinuousClock.now
+        do {
+            if try committedText().utf8.elementsEqual(expectedText.utf8) { committedAt = time }
+        } catch { failures.append(error.localizedDescription) }
+    }
+}
+
 /// These cases mount the original Chat constructors, not a direct Home fixture.
 /// They do not claim OS SceneStorage restoration, producer drain, a physical
 /// swipe, public SDK artifact ABI, or a real provider request.
@@ -545,6 +613,115 @@ struct HanlinChatExecutionSceneTests {
             mount.shown = false
             try await eventually { mount.bridge.activeEndpoint == nil }
         }
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [false, true])
+    func mainTabSettingsCoverFlushesRecentDraftAndResumesSameComposer(leaveEmpty: Bool) async throws {
+        let fixture = try HanlinChatExecutionSceneFixture()
+        let context = fixture.container.mainContext
+        context.autosaveEnabled = false
+        let probe = HanlinParentDraftCoverProbe(fixture)
+        defer { probe.stop() }
+        let originalText = try #require(fixture.row.input)
+        let coverText = leaveEmpty ? "" : "Recent native draft שלום e\u{301} 👩🏽‍💻"
+        let resumedText = leaveEmpty ? "After intentionally empty draft — חזרה" : "After Settings — saved again e\u{301}"
+        let content = MainTabView(deepLinkTarget: .constant(nil))
+            .modelContainer(fixture.container)
+            // Ordinary legacy Chat remains usable without a live Home scope.
+            .environment(\.hanlinAIExecutionSceneID, nil)
+            .environment(\.hanlinDraftPersistenceTaskObserver, { probe.observe($0) })
+        try await withHost(content) { host in
+            let window = try #require(host.view.window)
+            try #require(UIDevice.current.userInterfaceIdiom == .pad,
+                "This original parent-cover case belongs to the iPad App gate")
+            // A real UIWindow/hosting hierarchy at a wide fixture viewport,
+            // not an OS rotation or Windowed Apps acceptance claim.
+            window.frame = CGRect(origin: window.frame.origin, size: CGSize(width: 1024, height: 768))
+            host.view.frame = window.bounds
+            host.view.layoutIfNeeded()
+            try await eventually {
+                composerField(in: host.view)?.text == originalText &&
+                accessibilityElement("hanlin-chat-transcript", in: host.view) != nil &&
+                accessibilityElement("hanlin-settings-tab", in: host.view) != nil &&
+                probe.entered.last.map { probe.finished.contains($0) } == true
+            }
+            let originalEditor = try #require(composerField(in: host.view))
+            let settings = try #require(accessibilityElement("hanlin-settings-tab", in: host.view))
+            try #require(settings.accessibilityTraits.contains(.button) &&
+                !settings.accessibilityTraits.contains(.notEnabled))
+            let priorActivations = Set(probe.entered)
+            try #require(!priorActivations.isEmpty)
+            try #require(!context.autosaveEnabled)
+            try #require(originalEditor.becomeFirstResponder())
+            originalEditor.selectAll(nil)
+            try #require(originalEditor.selectedRange == NSRange(location: 0, length: originalText.utf16.count))
+            let editedAt = probe.arm(for: coverText)
+            if leaveEmpty { originalEditor.deleteBackward() } else { originalEditor.insertText(coverText) }
+            try #require(originalEditor.text.utf8.elementsEqual(coverText.utf8))
+            // No suspension or manual save separates the actual native edit
+            // from the actual original Settings action.
+            try #require(settings.accessibilityActivate())
+            let requestedAt = ContinuousClock.now
+            #expect(editedAt.duration(to: requestedAt) < .milliseconds(500))
+            try await eventually { probe.committedAt != nil || !probe.failures.isEmpty }
+            #expect(probe.failures.isEmpty)
+            let committedAt = try #require(probe.committedAt)
+            #expect(editedAt.duration(to: committedAt) < .milliseconds(500),
+                "A later debounce save is not proof that departure flushed the recent edit")
+            try await eventually {
+                presentedController(containing: "hanlin-settings-list", in: host) != nil
+            }
+            let settingsController = try #require(presentedController(containing: "hanlin-settings-list", in: host))
+            try #require(settingsController.presentingViewController != nil && settingsController.view.window === window)
+            #expect(!context.autosaveEnabled)
+            #expect(try probe.committedText().utf8.elementsEqual(coverText.utf8))
+            #expect(presentedAlert(in: host) == nil)
+            try fixture.expectNoCommittedConversationExecution()
+
+            try await activate("hanlin-profile-done", in: settingsController.view)
+            try await eventually {
+                presentedController(containing: "hanlin-settings-list", in: host) == nil &&
+                composerField(in: host.view) === originalEditor &&
+                probe.entered.last.map { !priorActivations.contains($0) } == true
+            }
+            try #require(originalEditor.text.utf8.elementsEqual(coverText.utf8),
+                "An intentionally empty draft must not be restored from the earlier disk value")
+            let resumedActivation = try #require(probe.entered.last)
+            #expect(!priorActivations.contains(resumedActivation))
+            #expect(window.isKeyWindow && !window.isHidden && host.view.window === window)
+            #expect(presentedAlert(in: host) == nil)
+
+            try #require(originalEditor.becomeFirstResponder())
+            originalEditor.selectAll(nil)
+            try #require(originalEditor.selectedRange == NSRange(location: 0, length: coverText.utf16.count))
+            let resumedAt = probe.arm(for: resumedText)
+            originalEditor.insertText(resumedText)
+            try #require(originalEditor.text.utf8.elementsEqual(resumedText.utf8))
+            // The parent is still mounted and uncovered. Only its original
+            // SwiftUI autosave task is allowed to commit this next native edit.
+            try await eventually { probe.committedAt != nil || !probe.failures.isEmpty }
+            #expect(probe.failures.isEmpty)
+            let resumedCommit = try #require(probe.committedAt)
+            #expect(resumedAt.duration(to: resumedCommit) >= .milliseconds(500))
+            try await eventually { probe.finished.contains(resumedActivation) }
+            #expect(composerField(in: host.view) === originalEditor)
+            #expect(try probe.committedText().utf8.elementsEqual(resumedText.utf8))
+            #expect(!context.autosaveEnabled)
+            #expect(presentedAlert(in: host) == nil)
+            try fixture.expectNoConversationExecution()
+            try fixture.expectNoCommittedConversationExecution()
+        }
+    }
+
+    private func presentedController(containing identifier: String, in controller: UIViewController) -> UIViewController? {
+        if let presented = controller.presentedViewController {
+            if let view = presented.viewIfLoaded, accessibilityElement(identifier, in: view) != nil { return presented }
+            if let found = presentedController(containing: identifier, in: presented) { return found }
+        }
+        for child in controller.children {
+            if let found = presentedController(containing: identifier, in: child) { return found }
+        }
+        return nil
     }
 
     private func ready(_ mount: HanlinChatExecutionSceneMount, in view: UIView,
