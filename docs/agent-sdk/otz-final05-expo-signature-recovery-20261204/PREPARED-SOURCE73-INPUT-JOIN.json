@@ -1,0 +1,191 @@
+{
+  "additionalInputs": [
+    {
+      "base73ff": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+      "equal": true,
+      "path": "Scripts/Expo/package.json",
+      "preparedProductLocalEquivalent": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563"
+    },
+    {
+      "base73ff": "b3ee81caddf4afcdf772f193625a19a9cfd9c65b0f3c1f0350410231868ac244",
+      "equal": true,
+      "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "preparedProductLocalEquivalent": "b3ee81caddf4afcdf772f193625a19a9cfd9c65b0f3c1f0350410231868ac244"
+    }
+  ],
+  "allComparedEqual": true,
+  "atUTC": "2026-12-04T01:56:42.581575+00:00",
+  "boundaries": [
+    "Only original Expo10 preparation and Widget declared source inputs are joined.",
+    "No future successor source, Node401, catalog, install, whole App or TestFlight acceptance is implied.",
+    "The old committed runtime receipt is generated metadata; physical original producer receipt is retained separately."
+  ],
+  "comparisonBase": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "native16Evidence": "proof/PHASE-B-SOURCE-AFTER.json; unchanged original16, not repeated here",
+  "preparedSource": "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a",
+  "runtimeNativeSources": [
+    {
+      "equal": true,
+      "git73ffSHA256": "c479fcf531445a8eba3dec10245397091b71c26ec29940361f6c582b1b6c87ff",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/LiveActivity.swift",
+      "preparedOriginalSourceSHA256": "c479fcf531445a8eba3dec10245397091b71c26ec29940361f6c582b1b6c87ff"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "85051dd3c20a95b984a5d10d48ef64c46ea932040be21394fe0b676d0afeb4d8",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/LiveActivityFactory.swift",
+      "preparedOriginalSourceSHA256": "85051dd3c20a95b984a5d10d48ef64c46ea932040be21394fe0b676d0afeb4d8"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "64b752d83991caa3c14865708fe0cdcff42bbe90ee6848e758cfb8a740455ea2",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/WidgetObject.swift",
+      "preparedOriginalSourceSHA256": "64b752d83991caa3c14865708fe0cdcff42bbe90ee6848e758cfb8a740455ea2"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "f92afe8ef1eea55e1f0ef9df0604cabe19b6dfc999ff88c1f6b937651eb03cc6",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/AccessoryWidgetBackgroundView.swift",
+      "preparedOriginalSourceSHA256": "f92afe8ef1eea55e1f0ef9df0604cabe19b6dfc999ff88c1f6b937651eb03cc6"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "c1209662d26d6b45e8a1e39194ddf068a18ba7d29bb2507ddd754cf195054025",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/AppIntent.swift",
+      "preparedOriginalSourceSHA256": "c1209662d26d6b45e8a1e39194ddf068a18ba7d29bb2507ddd754cf195054025"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "c7e5687f9258b08c37a5527728b0d51dc737c055ba466331fb49a1b8f42d4fe0",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/Buttons.swift",
+      "preparedOriginalSourceSHA256": "c7e5687f9258b08c37a5527728b0d51dc737c055ba466331fb49a1b8f42d4fe0"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "44fa73c52f6d8eaa0163d2dc8b9b1219321b44e4fa67f701815dce29c8e198d0",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/ChildView.swift",
+      "preparedOriginalSourceSHA256": "44fa73c52f6d8eaa0163d2dc8b9b1219321b44e4fa67f701815dce29c8e198d0"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "c92d7615df8b84f07a01104bffc9faa979ca5e2dc208d7c42e380dfbfc50efeb",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/DynamicView.swift",
+      "preparedOriginalSourceSHA256": "c92d7615df8b84f07a01104bffc9faa979ca5e2dc208d7c42e380dfbfc50efeb"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "4f7ea2ecca3a41344972d2bdf919f994e9a8e17eb41e46380bd04e4a8ec3100e",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/EntryView.swift",
+      "preparedOriginalSourceSHA256": "4f7ea2ecca3a41344972d2bdf919f994e9a8e17eb41e46380bd04e4a8ec3100e"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "a504091e73d0601e60e49d3bb20f1082a55dd0d90231f9252d21af447bfe9977",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/Fragment.swift",
+      "preparedOriginalSourceSHA256": "a504091e73d0601e60e49d3bb20f1082a55dd0d90231f9252d21af447bfe9977"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "ca7f65ceb0cfbc43c829350521afe11be8d1891a8b322c0a4846210dc7674bbc",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/LiveActivityBanner.swift",
+      "preparedOriginalSourceSHA256": "ca7f65ceb0cfbc43c829350521afe11be8d1891a8b322c0a4846210dc7674bbc"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "944a941202d2174bf3dbe4be03eedaa09ecbf1dcda41fca1a0a7214d876fc1ff",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/RedBoxView.swift",
+      "preparedOriginalSourceSHA256": "944a941202d2174bf3dbe4be03eedaa09ecbf1dcda41fca1a0a7214d876fc1ff"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "c8fbdb1aa6639a88f5687086f359ab19bfc2e426f866a38e5b00465ce4a50f94",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/TimelineEntry.swift",
+      "preparedOriginalSourceSHA256": "c8fbdb1aa6639a88f5687086f359ab19bfc2e426f866a38e5b00465ce4a50f94"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "2328d82bd311ce502b687a42b9a87cbc28797d7663a36217684f7d72cddaf8a9",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/TimelineProvider.swift",
+      "preparedOriginalSourceSHA256": "2328d82bd311ce502b687a42b9a87cbc28797d7663a36217684f7d72cddaf8a9"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "bea95a0d86ec6048f4488111e8bacf5aa7582b55579415620bcfc2e31b6e5ca0",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/Type.swift",
+      "preparedOriginalSourceSHA256": "bea95a0d86ec6048f4488111e8bacf5aa7582b55579415620bcfc2e31b6e5ca0"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "8bc5cdb65bec73713e38e445ee0219b5ecb8f5d58da283fc163442092e82f12d",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/Utils.swift",
+      "preparedOriginalSourceSHA256": "8bc5cdb65bec73713e38e445ee0219b5ecb8f5d58da283fc163442092e82f12d"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "7863f8b3535e5c1211b91069f925fb14faa50f6a94f4862f5582f491fd71b3e0",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/ViewRenderer.swift",
+      "preparedOriginalSourceSHA256": "7863f8b3535e5c1211b91069f925fb14faa50f6a94f4862f5582f491fd71b3e0"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "143662ae2dfb28feb18c0433130917b82861da8161decce231c811f173d8b45f",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/WidgetLiveActivity.swift",
+      "preparedOriginalSourceSHA256": "143662ae2dfb28feb18c0433130917b82861da8161decce231c811f173d8b45f"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "93fd8616e5c0a887f4844d198dc6a36873ee44996b3c8abddaee8c729673642b",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/WidgetModifiers.swift",
+      "preparedOriginalSourceSHA256": "93fd8616e5c0a887f4844d198dc6a36873ee44996b3c8abddaee8c729673642b"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "0c24483ac4856576058996de042acdac1122957d9bf2bb27455351c50d7e578b",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/WidgetsJSRuntime.swift",
+      "preparedOriginalSourceSHA256": "0c24483ac4856576058996de042acdac1122957d9bf2bb27455351c50d7e578b"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "19a7f6ebf859a2d2695f839c8ccf1968b29fa9426b0325bb1e59f256539fc997",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/WidgetsLayoutRegistry.swift",
+      "preparedOriginalSourceSHA256": "19a7f6ebf859a2d2695f839c8ccf1968b29fa9426b0325bb1e59f256539fc997"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "ed0697ecbef53a33d307a2b2ea139835f54f1922e62ee4e09e8b399cffd379ff",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/WidgetsContext.swift",
+      "preparedOriginalSourceSHA256": "ed0697ecbef53a33d307a2b2ea139835f54f1922e62ee4e09e8b399cffd379ff"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "d4a1326c61286742ba656dd266db43f9ad5e4b3ac9d8a3a3b2ab78197c4cc1c0",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/WidgetsEvents.swift",
+      "preparedOriginalSourceSHA256": "d4a1326c61286742ba656dd266db43f9ad5e4b3ac9d8a3a3b2ab78197c4cc1c0"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "31b695f7237481a38673ab7e52bd2091b53a1d1e80841a5933292842fe84a4db",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/WidgetsExceptions.swift",
+      "preparedOriginalSourceSHA256": "31b695f7237481a38673ab7e52bd2091b53a1d1e80841a5933292842fe84a4db"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "8ab0a5dc30ab82e8f4f5f28cebe203586febaf22dd28ab9486476be78509cf17",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/WidgetsModule.swift",
+      "preparedOriginalSourceSHA256": "8ab0a5dc30ab82e8f4f5f28cebe203586febaf22dd28ab9486476be78509cf17"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "65079174172668f7d9a2595d3e18e3c90351c68903aef8db42760ac605fa3e2f",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/WidgetsRecords.swift",
+      "preparedOriginalSourceSHA256": "65079174172668f7d9a2595d3e18e3c90351c68903aef8db42760ac605fa3e2f"
+    },
+    {
+      "equal": true,
+      "git73ffSHA256": "413114683181fdb618132f906e3aab5f3b63ff68374f7d2121d49588f663155c",
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/WidgetsStorage.swift",
+      "preparedOriginalSourceSHA256": "413114683181fdb618132f906e3aab5f3b63ff68374f7d2121d49588f663155c"
+    }
+  ],
+  "schema": "otz-final05-expo-prepared-scope-join-v1"
+}
