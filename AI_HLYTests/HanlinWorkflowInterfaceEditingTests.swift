@@ -254,4 +254,24 @@ struct HanlinWorkflowInterfaceEditingTests {
         #expect(Editing.exactValue(composed, in: result) == nil)
         #expect(Editing.exactValue(decomposed, in: result) == .integer(Int64.max))
     }
+    @Test(arguments: ["required", "\u{00E9}"])
+    func addingPreviouslyRequiredInputPreservesRootConstraint(name: String) throws {
+        let original = snapshot(schema: .object([
+            "type": .string("object"),
+            "required": .array([.string(name), .string("outside-properties")]),
+            "x-owner": .integer(Int64.max)
+        ]))
+        let candidate = Editing.newProperty(named: name, in: original.inputSchema)
+        #expect(candidate.required == true)
+        #expect(candidate.defaultInput == nil)
+        let edited = try Editing.applying(candidate, replacing: nil, in: original)
+        #expect(try Editing.equal(Editing.requiredNames(in: edited.inputSchema), [name, "outside-properties"]))
+        #expect(edited.defaultInputs.isEmpty)
+        #expect(try Editing.equal(edited.outputs, original.outputs))
+        let unicodeSchema: HanlinJSONValue = .object(["required": .array([.string("\u{00E9}")])])
+        #expect(Editing.newProperty(named: "e\u{0301}", in: unicodeSchema).required == false)
+        #expect(Editing.newProperty(named: "new", in: .object([:])).required == false)
+        #expect(Editing.newProperty(named: "new", in: .object(["required": .bool(true)])).required == nil)
+    }
+
 }

@@ -119,8 +119,7 @@ struct HanlinWorkflowInterfaceEditor: View {
                     .accessibilityIdentifier("hanlin-workflow-interface-input-name")
                 Button(text("Add input"), systemImage: "plus") {
                     perform {
-                        let candidate = Editing.Property(name: newProperty, schema: .object(["type": .string("string")]),
-                            required: Editing.requiredNames(in: draft.inputSchema).map { _ in false }, defaultInput: nil)
+                        let candidate = Editing.newProperty(named: newProperty, in: draft.inputSchema)
                         draft = try Editing.applying(candidate, replacing: nil, in: draft)
                         newProperty = ""
                     }
