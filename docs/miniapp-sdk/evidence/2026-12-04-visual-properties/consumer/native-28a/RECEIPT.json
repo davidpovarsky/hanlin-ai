@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "28a28cf77016c967a767f2f04a5166bf647a3f3b",
+  "baselineSourceCommit": "1652562d5edd241a4c4ad96d1f28f5cc5dae7a59",
+  "jobID": "job_3f4d20e5cc10",
+  "host": "host_4b47bdb65d00e49d",
+  "finishedAt": "2026-12-04T04:05:27.791442+00:00",
+  "baseline": {
+    "compiled": true,
+    "failedCases": 1,
+    "failedAssertions": 2,
+    "test": "enumChoicesUseExactJavaScriptStringsRatherThanCanonicalEquivalence"
+  },
+  "candidate": {
+    "functions": 11,
+    "cases": 28,
+    "result": "PASS"
+  },
+  "scope": "Original extracted dependency-free consumer model and actual original test bodies. This is component acceptance, not the App target, UI execution, runtime SDK or native engine acceptance. Original project draft/save/reopen test remains NOT_RUN.",
+  "inputHashesUnchanged": true,
+  "files": {
+    "RESULT.json": "10aa241c2b8fcb79ac495ce8532cc04c73ac45d8093cd9dcad71f131ccae7802",
+    "OWNER.json": "453c2c414c9adee424d323de506c1f0b6b353a3a73d65722257d6bd02f4306d2",
+    "run.py": "4f24d6e3092da7982b5fbd1dcd79c05c5147d545c6c078314ea8cc640b5ef757",
+    "baseline/INPUTS.json": "55b9b51e19a6f993ee17f954621dbb51dc440fcd900b08d03a12e05d68ee53f4",
+    "candidate/INPUTS.json": "8630b4d0d15055ff4ee3c4b5ce35d765f97202e65cb320b52891b317f3fc6ef4",
+    "baseline/swift-test.log": "abe3d8c65a0ed61b7bb6e8ea103991c82dc13b5c1461d7d1742fcd52f46b1cf4",
+    "candidate/swift-test.log": "b545ea8620a8cff801e6977318a97d77b1c37db4b342421549fda4a3c0299dc1"
+  }
+}

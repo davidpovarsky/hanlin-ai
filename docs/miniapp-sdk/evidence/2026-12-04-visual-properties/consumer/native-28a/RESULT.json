@@ -1,0 +1,72 @@
+{
+  "sourceCommit": "28a28cf77016c967a767f2f04a5166bf647a3f3b",
+  "startedAt": "2026-12-04T04:05:04.467685+00:00",
+  "uid": 501,
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "scope": "original extracted pure consumer, not App/UI/native engine acceptance",
+  "runs": [
+    {
+      "kind": "baseline",
+      "sourceCommit": "1652562d5edd241a4c4ad96d1f28f5cc5dae7a59",
+      "testFilter": "enumChoicesUseExactJavaScriptStringsRatherThanCanonicalEquivalence",
+      "expectedCases": 1,
+      "startedAt": "2026-12-04T04:05:04.760114+00:00",
+      "finishedAt": "2026-12-04T04:05:16.485455+00:00",
+      "returncode": 1,
+      "reason": null,
+      "elapsedSeconds": 11.725381459,
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/hanlin-final05-visual-consumer-28a28cf-20261204/baseline",
+        "--scratch-path",
+        "/Users/m1/builds/hanlin-final05-visual-consumer-28a28cf-20261204/baseline/.build",
+        "--cache-path",
+        "/Users/m1/builds/hanlin-final05-visual-consumer-28a28cf-20261204/cache",
+        "--jobs",
+        "1",
+        "--filter",
+        "enumChoicesUseExactJavaScriptStringsRatherThanCanonicalEquivalence"
+      ],
+      "logSHA256": "abe3d8c65a0ed61b7bb6e8ea103991c82dc13b5c1461d7d1742fcd52f46b1cf4",
+      "inputHashesUnchanged": true
+    },
+    {
+      "kind": "candidate",
+      "sourceCommit": "28a28cf77016c967a767f2f04a5166bf647a3f3b",
+      "testFilter": "MiniAppsStudioVisualEditTests",
+      "expectedCases": 28,
+      "startedAt": "2026-12-04T04:05:16.495376+00:00",
+      "finishedAt": "2026-12-04T04:05:27.779878+00:00",
+      "returncode": 0,
+      "reason": null,
+      "elapsedSeconds": 11.284540083,
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/hanlin-final05-visual-consumer-28a28cf-20261204/candidate",
+        "--scratch-path",
+        "/Users/m1/builds/hanlin-final05-visual-consumer-28a28cf-20261204/candidate/.build",
+        "--cache-path",
+        "/Users/m1/builds/hanlin-final05-visual-consumer-28a28cf-20261204/cache",
+        "--jobs",
+        "1",
+        "--filter",
+        "MiniAppsStudioVisualEditTests"
+      ],
+      "logSHA256": "b545ea8620a8cff801e6977318a97d77b1c37db4b342421549fda4a3c0299dc1",
+      "inputHashesUnchanged": true
+    }
+  ],
+  "toolchain": {
+    "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n"
+  },
+  "finishedAt": "2026-12-04T04:05:27.780582+00:00",
+  "returncode": 0,
+  "maximumChildRSS": 380878848
+}
