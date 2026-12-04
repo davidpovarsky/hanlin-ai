@@ -35,7 +35,7 @@ public actor HanlinRichMediaStore {
     private struct Request: Hashable, Sendable { let url: URL; let kind: Kind }
     private enum Payload: Sendable {
         case image(ImageFile)
-        case document(Data)
+        case document(LinkMetadata)
     }
     private struct Pending: Sendable {
         let id: UUID
@@ -52,6 +52,7 @@ public actor HanlinRichMediaStore {
     private let imageData: @Sendable (URL) async throws -> Data
     private let documentData: @Sendable (URL) async throws -> Data
     private let thumbnailData: @Sendable (Data) async throws -> Data
+    private let metadataFromData: @Sendable (Data, URL) async throws -> LinkMetadata
     private let pendingConsumersDidChange: (@Sendable (URL, Bool, Int) -> Void)?
 
     private init() {
@@ -60,6 +61,7 @@ public actor HanlinRichMediaStore {
         imageData = { try await Self.fetch($0, kind: .image) }
         documentData = { try await Self.fetch($0, kind: .document) }
         thumbnailData = { try await Self.thumbnail($0) }
+        metadataFromData = { try await Self.parseMetadata($0, source: $1) }
         pendingConsumersDidChange = nil
         // This actor is a singleton. A new process has no live preview lease from
         // its predecessor; remove only this feature's disposable cache.
@@ -73,11 +75,13 @@ public actor HanlinRichMediaStore {
          imageData: @escaping @Sendable (URL) async throws -> Data,
          documentData: @escaping @Sendable (URL) async throws -> Data,
          thumbnailData: @escaping @Sendable (Data) async throws -> Data,
+         metadataFromData: (@Sendable (Data, URL) async throws -> LinkMetadata)? = nil,
          pendingConsumersDidChange: (@Sendable (URL, Bool, Int) -> Void)? = nil) {
         directory = cacheDirectory
         self.imageData = imageData
         self.documentData = documentData
         self.thumbnailData = thumbnailData
+        self.metadataFromData = metadataFromData ?? { try await Self.parseMetadata($0, source: $1) }
         self.pendingConsumersDidChange = pendingConsumersDidChange
     }
 
@@ -91,15 +95,8 @@ public actor HanlinRichMediaStore {
 
     public func metadata(for url: URL) async throws -> LinkMetadata {
         if let cached = links[url], Date().timeIntervalSince(cached.created) < ttl { return cached }
-        guard case .document(let html) = try await payload(for: url, kind: .document)
+        guard case .document(let result) = try await payload(for: url, kind: .document)
         else { throw Failure.unavailable }
-        try Task.checkCancellation()
-        let result = try await Self.parseMetadata(html, source: url)
-        if links.count >= maximumCacheEntries,
-           let oldest = links.min(by: { $0.value.created < $1.value.created })?.key {
-            links.removeValue(forKey: oldest)
-        }
-        links[url] = result
         return result
     }
 
@@ -125,7 +122,7 @@ public actor HanlinRichMediaStore {
             try Task.checkCancellation()
             return result
         } onCancel: {
-            // Cancel this fetch/decode transaction only after its last consumer leaves.
+            // Cancel this fetch/decode/parse transaction only after its last consumer leaves.
             Task { await self.release(key, requestID: request.id, consumer: consumer) }
         }
     }
@@ -145,7 +142,16 @@ public actor HanlinRichMediaStore {
         case .document:
             let data = try await documentData(url)
             try Task.checkCancellation()
-            return .document(data)
+            let result = try await metadataFromData(data, url)
+            try Task.checkCancellation()
+            // Parsing and publication belong to the same Pending transaction.
+            // A cancelled old parser cannot publish over its replacement.
+            if links.count >= maximumCacheEntries,
+               let oldest = links.min(by: { $0.value.created < $1.value.created })?.key {
+                links.removeValue(forKey: oldest)
+            }
+            links[url] = result
+            return .document(result)
         case .image:
             let encoded = try await imageData(url)
             try Task.checkCancellation()
