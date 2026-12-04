@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-04T06:36:01.221645+00:00",
+  "sourceBefore": "bb00db23642e1f1dfbb947e34d57e8aa5915730d",
+  "sourceAfter": "f5a93c18583fd55198e2cbc0a1b6791ca267b1d8",
+  "changedProductPaths": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift"
+  ],
+  "nativePreparation": {
+    "script": "Scripts/SDK/native_artifacts.py",
+    "scriptSHA256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+    "inputs": [
+      "RuntimeDependencies.lock.json",
+      "Scripts/Expo/dependency-lock.json",
+      "Scripts/Expo/prepare-ios-dependencies.mjs",
+      "Scripts/Expo/build-original-expo-source.mjs",
+      "Scripts/Expo/build-original-widget-runtime.mjs",
+      "Scripts/Expo/package-lock.json",
+      "Scripts/Expo/babel.config.cjs",
+      "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+      "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+      "Scripts/NativeScript/dependency-lock.json",
+      "Scripts/NativeScript/package-lock.json",
+      "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+      "Scripts/NativeScript/build-metadata-tool.py",
+      "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+      "Scripts/Runtime/prepare-runtime-core.sh"
+    ],
+    "count": 16,
+    "changedInputs": [],
+    "scope": "Only this one source leaf versus its parent. No applicability conclusion for the whole composed App/native artifacts."
+  },
+  "scriptWidgetDeclaration": {
+    "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+    "sha256": "b059e9ac0e65627969a8e915935ba5c22ac3d8ed5af010af686b0483e4e39994",
+    "declaredSourceCount": 41,
+    "executorRows": [],
+    "scope": "Exact source-path membership only. Existing metadata in this isolated source is not asserted current for the composed root; no generated metadata is changed."
+  },
+  "nodeSDK": {
+    "collector": "Scripts/MiniApps/stage-sdk.mjs",
+    "collectorSHA256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+    "node": "v24.22.0",
+    "command": [
+      "/usr/local/bin/node",
+      "--jitless",
+      "--input-type=module",
+      "-e",
+      "import {collectSDKSourceInputs} from './Scripts/MiniApps/stage-sdk.mjs'; const prefix='Packages/HanlinPlatform/Sources/HanlinScriptExtensions'; const files=await collectSDKSourceInputs(prefix,prefix); console.log(JSON.stringify({count:files.length,executor:files.filter(x=>x.path.endsWith('/HanlinInvocationExecutor.swift'))}));"
+    ],
+    "returncode": 0,
+    "stdout": "{\"count\":88,\"executor\":[{\"path\":\"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift\",\"sha256\":\"131cda5ff77921e91cfce7b53132f658336832267a696cc033c468c97df805d0\"}]}\n",
+    "stderr": "",
+    "executorIncluded": true,
+    "scope": "Original exported read-only inventory collector for the Extensions input root. This is not Node runtime acceptance, a full401 archive/source-fingerprint comparison or a producer run."
+  }
+}

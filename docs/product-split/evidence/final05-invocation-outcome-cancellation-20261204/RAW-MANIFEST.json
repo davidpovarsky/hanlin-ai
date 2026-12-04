@@ -1,0 +1,169 @@
+{
+  "files": [
+    {
+      "path": "baseline/COMMAND.json",
+      "bytes": 1183,
+      "sha256": "2535c6c7c7494ad393d58f9b3e1746f431e58e86c4ddcff8722b90f03818aad0"
+    },
+    {
+      "path": "baseline/ENVIRONMENT.json",
+      "bytes": 2823,
+      "sha256": "f758ca870b6017623c91cd2eb9016276414d7c4b3010a4a356cb19444a0b68c3"
+    },
+    {
+      "path": "baseline/INPUTS.json",
+      "bytes": 112075,
+      "sha256": "15cb6165bc8ccc75bc7879c384d18ba1bd4660b2aaa7ddc9218b18a6ae2f4728"
+    },
+    {
+      "path": "baseline/POST-INPUTS.json",
+      "bytes": 111457,
+      "sha256": "3017df891b2894d90a74eaa5ab5e2c1d05d5b0a876a0f83e55b2a4b88cd394c3"
+    },
+    {
+      "path": "baseline/RESULT.json",
+      "bytes": 1572,
+      "sha256": "29220b389cc59dd8433a88ba198b739265a7b34851bef7e2dcb21f5c7bc68637"
+    },
+    {
+      "path": "baseline/inputs/Package.resolved",
+      "bytes": 1733,
+      "sha256": "1111cd7220323be9e2091de4a7689c44af71ed3f665ae46b55bef1fc9eb4df1f"
+    },
+    {
+      "path": "baseline/inputs/Package.swift",
+      "bytes": 601,
+      "sha256": "9572f67e999c05f8f99b84003749fb057a07e03f642ce22c5001824cbf90dcbb"
+    },
+    {
+      "path": "baseline/inputs/Tests/InvocationOutcome/HanlinInvocationOutcomeTests.swift",
+      "bytes": 8169,
+      "sha256": "e635f515b66d3b2acb21eae1ade2b94247d966c2c5c50fb345ffc95d176a5a51"
+    },
+    {
+      "path": "baseline/inputs/Tests/InvocationOutcome/HanlinInvocationQueueTests.swift",
+      "bytes": 25447,
+      "sha256": "e6ae932f6fd5fbbd8fe6c605b26d7a3221cea4feb68999d1d1edab2c8abe638e"
+    },
+    {
+      "path": "baseline/inputs/source/Packages/HanlinPlatform/Package.resolved",
+      "bytes": 1771,
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d"
+    },
+    {
+      "path": "baseline/inputs/source/Packages/HanlinPlatform/Package.swift",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+    },
+    {
+      "path": "baseline/inputs/source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "bytes": 5180,
+      "sha256": "450f3a5e0308c5cca03b07d863d71f2c96f04f9ec381fab9f49cc0201a08dcd3"
+    },
+    {
+      "path": "baseline/stderr.log",
+      "bytes": 3930,
+      "sha256": "aadbf207d4bb03b79bec78e01ed5bb2caa3f941fa76ab20c7b4d7a233bb0509c"
+    },
+    {
+      "path": "baseline/stdout.log",
+      "bytes": 2292,
+      "sha256": "8e0f4aed30ddd370996f266165539e66c501419612b51c9290e95516e7504b7f"
+    },
+    {
+      "path": "candidate/COMMAND.json",
+      "bytes": 1369,
+      "sha256": "ab6b8f7462cc176bd28413113ca95a3270270ccccd8f0ea2d1c4c16ab034255a"
+    },
+    {
+      "path": "candidate/ENVIRONMENT.json",
+      "bytes": 2824,
+      "sha256": "ea7c89d02ebf7903d6770933afeaf869d96c72721e258a08be3a12103da2ece9"
+    },
+    {
+      "path": "candidate/INPUTS.json",
+      "bytes": 112139,
+      "sha256": "b1ad5bdc7fd8fe9b5b09aeabb91f566757fe3ed570e7c9c0140f5c4a2714b47c"
+    },
+    {
+      "path": "candidate/POST-INPUTS.json",
+      "bytes": 111457,
+      "sha256": "c58721e020a9817ba31dfaea62455627407e3c65ce19eab59025ac22a5d228e8"
+    },
+    {
+      "path": "candidate/RESULT.json",
+      "bytes": 1758,
+      "sha256": "558d988143393f3d23741f689e7c5b12e38e9ba2a3014745bde33f18f765c4ff"
+    },
+    {
+      "path": "candidate/inputs/Package.resolved",
+      "bytes": 1733,
+      "sha256": "1111cd7220323be9e2091de4a7689c44af71ed3f665ae46b55bef1fc9eb4df1f"
+    },
+    {
+      "path": "candidate/inputs/Package.swift",
+      "bytes": 601,
+      "sha256": "9572f67e999c05f8f99b84003749fb057a07e03f642ce22c5001824cbf90dcbb"
+    },
+    {
+      "path": "candidate/inputs/Tests/InvocationOutcome/HanlinInvocationOutcomeTests.swift",
+      "bytes": 8169,
+      "sha256": "e635f515b66d3b2acb21eae1ade2b94247d966c2c5c50fb345ffc95d176a5a51"
+    },
+    {
+      "path": "candidate/inputs/Tests/InvocationOutcome/HanlinInvocationQueueTests.swift",
+      "bytes": 25447,
+      "sha256": "e6ae932f6fd5fbbd8fe6c605b26d7a3221cea4feb68999d1d1edab2c8abe638e"
+    },
+    {
+      "path": "candidate/inputs/source/Packages/HanlinPlatform/Package.resolved",
+      "bytes": 1771,
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d"
+    },
+    {
+      "path": "candidate/inputs/source/Packages/HanlinPlatform/Package.swift",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+    },
+    {
+      "path": "candidate/inputs/source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "bytes": 6076,
+      "sha256": "131cda5ff77921e91cfce7b53132f658336832267a696cc033c468c97df805d0"
+    },
+    {
+      "path": "candidate/stderr.log",
+      "bytes": 2532,
+      "sha256": "830afe2e3e832a7530e967dcc8c1e3b51655b7be3712f129f2309ba0e015a4d1"
+    },
+    {
+      "path": "candidate/stdout.log",
+      "bytes": 1465,
+      "sha256": "96d66797a72015c62b74727adec28e1cd9448766c5b7207278169b1b6b5eb6dc"
+    },
+    {
+      "path": "PREPARATION.json",
+      "bytes": 1338,
+      "sha256": "193ae14d2566ecf48c240dddef47936236c8c5386a662c4adfbe6a661d29c61c"
+    },
+    {
+      "path": "SOURCE-PACKET.json",
+      "bytes": 208630,
+      "sha256": "c7be7a6e8a648a738d1c86039bca6e8d2a84f64a730ffb0204b68ce642f0cd31"
+    },
+    {
+      "path": "baseline-expected.json",
+      "bytes": 110969,
+      "sha256": "b91f067949763c4e4ecb2d4bd0a724adb01e0f5f6f29ee843679c553ce2006bf"
+    },
+    {
+      "path": "candidate-expected.json",
+      "bytes": 111033,
+      "sha256": "72cd44d079d03847e300cf889a7572ebd01b3f1a56569e034213976565299a0a"
+    },
+    {
+      "path": "runner/run-invocation-outcome.py",
+      "bytes": 5558,
+      "sha256": "ace6ea8b69df84f2826019d5d6077ef845879bfd982f5a2a9d44454519258031"
+    }
+  ]
+}

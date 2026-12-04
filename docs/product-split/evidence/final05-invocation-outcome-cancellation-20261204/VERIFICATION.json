@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-04T06:37:26.651099+00:00",
+  "task": "1220373923201005",
+  "claimStory": "1221156702355732",
+  "nativeQueueStory": "1221157240847194",
+  "redMilestoneStory": "1221157241947041",
+  "worker": {
+    "project": "Hanlin AI",
+    "conversationID": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+    "agentID": "agent-1c5ba279574c4be1a51f23b600bd450e",
+    "heartbeatRun": "chat-bf867dad6be4468e8f95fb3f736e066e"
+  },
+  "source": {
+    "testLeaf": "bb00db23642e1f1dfbb947e34d57e8aa5915730d",
+    "productLeaf": "f5a93c18583fd55198e2cbc0a1b6791ca267b1d8",
+    "testPath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+    "testSHA256": "e635f515b66d3b2acb21eae1ade2b94247d966c2c5c50fb345ffc95d176a5a51",
+    "productPath": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+    "baselineProductSHA256": "450f3a5e0308c5cca03b07d863d71f2c96f04f9ec381fab9f49cc0201a08dcd3",
+    "candidateProductSHA256": "131cda5ff77921e91cfce7b53132f658336832267a696cc033c468c97df805d0",
+    "originalControlFile": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+    "originalControlSHA256": "e6ae932f6fd5fbbd8fe6c605b26d7a3221cea4feb68999d1d1edab2c8abe638e"
+  },
+  "problem": "Original monitor cancellation won group.next; the throwing group drained an already entered handler that returned actual success, then discarded that success and persisted a cancelled receipt. Both existing admission paths reproduced this despite real completed file writes.",
+  "change": "A private per-execution actor records only a successful handler return. After structured group drain, only CancellationError may recover that actual value. Original store.complete validation, lease fencing, outer error handling and deadline dispatch remain unchanged.",
+  "execution": {
+    "baseline": {
+      "sentinelJob": "job_f41094855510",
+      "functions": 2,
+      "failedFunctions": 1,
+      "passedFunctions": 1,
+      "cases": 3,
+      "failedCases": 2,
+      "passedCases": 1,
+      "result": {
+        "phase": "baseline",
+        "source": {
+          "platformBase": "89e115a852b5327147da2581e43e0b7aa2673309",
+          "testLeaf": "bb00db23642e1f1dfbb947e34d57e8aa5915730d",
+          "sourceRows": 493,
+          "executorSHA256": "450f3a5e0308c5cca03b07d863d71f2c96f04f9ec381fab9f49cc0201a08dcd3"
+        },
+        "scope": "Actual original HanlinPlatform dependency graph and original store/executor with real filesystem/cooperative Task callbacks. New2functions/3cases baseline; candidate adds2 original affected controls. No embedded engine/AppIntent/OS/UI/device acceptance.",
+        "command": [
+          "/usr/bin/nice",
+          "-n",
+          "10",
+          "/usr/bin/xcrun",
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target",
+          "--cache-path",
+          "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target/cache",
+          "--scratch-path",
+          "/Users/m1/caches/managed/derived/87d840fa0a4b34d4d03ee8c8/notification-original",
+          "--skip-update",
+          "--disable-automatic-resolution",
+          "--jobs",
+          "1",
+          "--filter",
+          "HanlinInvocationOutcomeTests"
+        ],
+        "startedAt": "2026-12-04T06:25:47.610462+00:00",
+        "runCount": 1,
+        "pid": 34092,
+        "pgid": 34092,
+        "returncode": 1,
+        "finishedAt": "2026-12-04T06:26:09.613593+00:00",
+        "seconds": 22.003245459,
+        "peakChildRSSBytes": 905199616,
+        "inputsUnchanged": true,
+        "pinsUnchanged": true,
+        "stdoutSHA256": "8e0f4aed30ddd370996f266165539e66c501419612b51c9290e95516e7504b7f",
+        "stderrSHA256": "aadbf207d4bb03b79bec78e01ed5bb2caa3f941fa76ab20c7b4d7a233bb0509c"
+      }
+    },
+    "candidate": {
+      "sentinelJob": "job_20e090809947",
+      "functions": 4,
+      "failedFunctions": 0,
+      "passedFunctions": 4,
+      "cases": 5,
+      "failedCases": 0,
+      "passedCases": 5,
+      "newFunctions": 2,
+      "newCases": 3,
+      "unchangedOriginalControlFunctions": 2,
+      "result": {
+        "phase": "candidate",
+        "source": {
+          "platformBase": "89e115a852b5327147da2581e43e0b7aa2673309",
+          "testLeaf": "bb00db23642e1f1dfbb947e34d57e8aa5915730d",
+          "sourceRows": 493,
+          "executorSHA256": "131cda5ff77921e91cfce7b53132f658336832267a696cc033c468c97df805d0",
+          "executorLeaf": "f5a93c18583fd55198e2cbc0a1b6791ca267b1d8"
+        },
+        "scope": "Actual original HanlinPlatform dependency graph and original store/executor with real filesystem/cooperative Task callbacks. New2functions/3cases baseline; candidate adds2 original affected controls. No embedded engine/AppIntent/OS/UI/device acceptance.",
+        "command": [
+          "/usr/bin/nice",
+          "-n",
+          "10",
+          "/usr/bin/xcrun",
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target",
+          "--cache-path",
+          "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target/cache",
+          "--scratch-path",
+          "/Users/m1/caches/managed/derived/87d840fa0a4b34d4d03ee8c8/notification-original",
+          "--skip-update",
+          "--disable-automatic-resolution",
+          "--jobs",
+          "1",
+          "--filter",
+          "HanlinInvocationOutcomeTests|ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt|expiredQueuedAndCancelledQueuedCommandsNeverStart"
+        ],
+        "startedAt": "2026-12-04T06:31:26.397744+00:00",
+        "runCount": 1,
+        "pid": 36077,
+        "pgid": 36077,
+        "returncode": 0,
+        "finishedAt": "2026-12-04T06:31:42.858936+00:00",
+        "seconds": 16.461249375,
+        "peakChildRSSBytes": 908279808,
+        "inputsUnchanged": true,
+        "pinsUnchanged": true,
+        "stdoutSHA256": "96d66797a72015c62b74727adec28e1cd9448766c5b7207278169b1b6b5eb6dc",
+        "stderrSHA256": "830afe2e3e832a7530e967dcc8c1e3b51655b7be3712f129f2309ba0e015a4d1"
+      }
+    }
+  },
+  "graph": {
+    "platformBase": "89e115a852b5327147da2581e43e0b7aa2673309",
+    "sourceRows": 493,
+    "inputCountPerPhase": 497,
+    "allSourceRowsComparedWithGit": true,
+    "allPrePostInputsEqual": true,
+    "pinsAndTrackedCheckoutsEqual": 6,
+    "onlyChangedInput": "source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+    "privateDriverSHA256": "9572f67e999c05f8f99b84003749fb057a07e03f642ce22c5001824cbf90dcbb",
+    "runnerSHA256": "ace6ea8b69df84f2826019d5d6077ef845879bfd982f5a2a9d44454519258031",
+    "originalProductionModules": true,
+    "replacementModules": false,
+    "testCarrier": "Private test-target selector links actual original HanlinPlatformContracts and HanlinScriptExtensions; complete original Platform package/pins/source present. It is not a complete App/SDK composition.",
+    "preparedWidgetSHA256": "ce6ffa10ae66d327e6a7b697b7074ece7ef37a6029edd1b219e804328d5bd8d1",
+    "liveActivityQueueSHA256": "2b56a381e2af53e401d16389ec51282ee779a39732f0b300f4a760d40195e5f0"
+  },
+  "environment": {
+    "baseline": {
+      "uid": 501,
+      "hostname": {
+        "command": [
+          "hostname"
+        ],
+        "returncode": 0,
+        "stdout": "b9c3396a-d75c-4700-870e-9cb7387c97ae\n",
+        "stderr": ""
+      },
+      "xcode": {
+        "command": [
+          "xcodebuild",
+          "-version"
+        ],
+        "returncode": 0,
+        "stdout": "Xcode 27.0\nBuild version 27A266a\n",
+        "stderr": ""
+      },
+      "swift": {
+        "command": [
+          "xcrun",
+          "swift",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+        "stderr": "swift-driver version: 1.168.6 "
+      },
+      "selectedDeveloper": {
+        "command": [
+          "xcode-select",
+          "-p"
+        ],
+        "returncode": 0,
+        "stdout": "/Applications/Xcode.app/Contents/Developer\n",
+        "stderr": ""
+      },
+      "admissionPressure": {
+        "command": [
+          "sysctl",
+          "-n",
+          "kern.memorystatus_vm_pressure_level"
+        ],
+        "returncode": 0,
+        "stdout": "1\n",
+        "stderr": ""
+      },
+      "freeBytes": 107163693056
+    },
+    "candidate": {
+      "uid": 501,
+      "hostname": {
+        "command": [
+          "hostname"
+        ],
+        "returncode": 0,
+        "stdout": "b9c3396a-d75c-4700-870e-9cb7387c97ae\n",
+        "stderr": ""
+      },
+      "xcode": {
+        "command": [
+          "xcodebuild",
+          "-version"
+        ],
+        "returncode": 0,
+        "stdout": "Xcode 27.0\nBuild version 27A266a\n",
+        "stderr": ""
+      },
+      "swift": {
+        "command": [
+          "xcrun",
+          "swift",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+        "stderr": "swift-driver version: 1.168.6 "
+      },
+      "selectedDeveloper": {
+        "command": [
+          "xcode-select",
+          "-p"
+        ],
+        "returncode": 0,
+        "stdout": "/Applications/Xcode.app/Contents/Developer\n",
+        "stderr": ""
+      },
+      "admissionPressure": {
+        "command": [
+          "sysctl",
+          "-n",
+          "kern.memorystatus_vm_pressure_level"
+        ],
+        "returncode": 0,
+        "stdout": "1\n",
+        "stderr": ""
+      },
+      "freeBytes": 105910611968
+    }
+  },
+  "raw": {
+    "file": "RAW.json.gz.base64",
+    "fileCount": 33,
+    "jsonSHA256": "7de80ae87b9240ecfaad839da031d3f257c8ab4dca8e6d616dec6377a2514f75",
+    "jsonBytes": 1359470,
+    "gzipSHA256": "a8ec40e456104b7573f69f089e1d4251eb80d1af82e0341f139fc67dde77ab7f",
+    "gzipBytes": 348375,
+    "encoding": "base64(gzip(JSON)); files[].base64 contains exact original bytes, checked against files[].sha256 and files[].bytes; no log normalization."
+  },
+  "peerReview": {
+    "reviewer": "/root/miniapps_ux_studio",
+    "sourceStatus": "SCOPED_SOURCE_CLEAR",
+    "basis": "Full immutable executor plus original complete/ownedRecord read; per-execution successful return including .null, drain-before-recovery and original typed-value/lease validation confirmed. No peer test run."
+  },
+  "qualifications": [
+    "New tests use actual original executor/store, real local file writes, cooperative Task cancellation and cold reopen. They do not execute Expo/NativeScript or an iOS system invocation.",
+    "Deadline control proves the original monitor selected deadlineExceeded and remains expired after a late success. Existing cancellation-before-deadline ordering remains unchanged; all simultaneous deadline/cancellation orderings are not claimed.",
+    "The 1.5-second deadline fixture uses wall time; an admission failure under load would be a fixture failure. Actual recorded run entered and cancelled the handler, then passed the deadline assertions.",
+    "The runner owns a 300-second outer timeout; no infinite/uncooperative JavaScript or process termination guarantee is established.",
+    "Only two selected original queue controls executed in candidate. The original 19-function source file is unchanged; no claim that its entire suite reran.",
+    "Node SDK source input membership changes. This leaf is outside the exact native16 recipe and ScriptWidget41 declaration source lists, but this is not whole-candidate native applicability or Host archive qualification.",
+    "AppIntent/OS extensions, physical AppGroup, live engines, UI, signed device and TestFlight gates remain NOT_RUN for this leaf."
+  ]
+}
