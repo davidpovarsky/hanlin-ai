@@ -18,6 +18,34 @@ struct HanlinComponentPreviewCatalogTests {
         var production: [PresentationAction] = []
     }
 
+    @Test func canonicallyEquivalentEditsPreserveDistinctSourceBytes() throws {
+        let catalog = try OpenUICatalogs.original()
+        for (originalText, editedText) in [
+            ("caf\u{00E9}", "cafe\u{0301}"),
+            ("\u{05E9}\u{05B8}\u{05C1}", "\u{05E9}\u{05C1}\u{05B8}")
+        ] {
+            let originalProgram = "root = TextContent(\"\(originalText)\")"
+            let editedProgram = "root = TextContent(\"\(editedText)\")"
+            // This control proves the old String comparison hides the edit.
+            #expect(originalProgram == editedProgram)
+            let original = try HanlinComponentPreviewSession(catalog: catalog, program: originalProgram)
+            #expect(original.hasSameSourceBytes(as: originalProgram))
+            #expect(!original.hasSameSourceBytes(as: editedProgram))
+
+            let replacement = try HanlinComponentPreviewSession(catalog: catalog, program: editedProgram)
+            guard case let .openUI(deliveredProgram, target) = replacement.part.payload else {
+                Issue.record("Expected the original OpenUI preview payload")
+                return
+            }
+            #expect(Array(deliveredProgram.utf8) == Array(editedProgram.utf8))
+            #expect(target == .swiftui)
+            #expect(replacement.state.identity != original.state.identity)
+            #expect(replacement.hasSameSourceBytes(as: editedProgram))
+            #expect(!replacement.hasSameSourceBytes(as: originalProgram))
+            #expect(Array(original.program.utf8) == Array(originalProgram.utf8))
+        }
+    }
+
     @Test func replacingLocalSourceSeparatesStateAndRejectsRetiredMessageActions() async throws {
         let catalog = try OpenUICatalogs.original()
         let example = try #require(HanlinComponentPreviewExample.example(for: "Input"))
