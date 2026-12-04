@@ -17,6 +17,10 @@ from test_native_provenance import HOST, REPOSITORY, NativeSourceFixture, native
 
 
 SOURCE_ROOTS = (
+    "Scripts/CI/IntegrationValidation/project_graph.py",
+    "Scripts/ProductSplit/extension_inventory.py",
+    "Packages/HanlinAppExtensionsSDK",
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
     "Scripts/MiniApps", "Scripts/Expo", "Scripts/ExpoNativeAPI", "Scripts/NativeScript",
     "Packages/HanlinExpoNativeAPI", "Packages/HanlinExpoNativeAPIJS",
     "Packages/HanlinExpoRuntime", "Packages/HanlinExpoUI",

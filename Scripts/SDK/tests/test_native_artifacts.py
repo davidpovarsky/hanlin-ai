@@ -295,7 +295,7 @@ class NativeArtifactsTests(unittest.TestCase):
                 return fixture.archives[item["target"]]
             # Slice acceptance remains bound to the genuine frozen Node artifact.
             # The fixture now also carries pinned sources and a valid Host ZIP.
-            with patch.object(native, "download", side_effect=get), patch.object(native, "framework_libraries"):
+            with patch.object(native, "download", side_effect=get):
                 native.install(fixture.catalog, sdk, root / "cache", ["NodeMobile"], True)
             self.assertEqual(requested, ["NodeMobile", "HanlinExpoWidgetRuntimeSupport", "HanlinNodeHostSupport"])
             self.assertTrue((sdk / "AI_HLY/RuntimeHostResources.zip").is_file())
