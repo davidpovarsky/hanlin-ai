@@ -172,6 +172,36 @@ def reusable_prepared_archive(output: Path, source: Path, fingerprint: str) -> b
     except (OSError, ValueError, subprocess.CalledProcessError):
         return False
 
+def synchronize_required_prepared_archive(archive: Path, source: Path) -> str:
+    # RuntimeCore replaces the app target with its bundled Host before calling
+    # sync. The authenticated prepared output is retained separately; require its
+    # complete current-source/current-Node proof before restoring those bytes.
+    output = REPOSITORY / "build/runtime-host"
+    prepared = output / "RuntimeHostResources.zip"
+    metadata_path = output / "host-metadata.json"
+    fingerprint = subprocess.run(
+        ["node", "-p", "JSON.stringify({versions:process.versions,platform:process.platform,arch:process.arch})"],
+        capture_output=True, text=True, check=True).stdout
+    try:
+        metadata_bytes = metadata_path.read_bytes()
+    except OSError as error:
+        raise RuntimeError("Required prepared Host proof is unavailable; refusing to rebuild") from error
+    if not reusable_prepared_archive(output, source, fingerprint):
+        raise RuntimeError("Required prepared Host proof is invalid; refusing to copy or rebuild")
+    expected_digest = json.loads(metadata_bytes)["archiveSha256"]
+    descriptor, temporary_name = tempfile.mkstemp(prefix=archive.name + ".prepared-", suffix=".zip", dir=archive.parent)
+    os.close(descriptor)
+    temporary = Path(temporary_name)
+    try:
+        shutil.copyfile(prepared, temporary)
+        if (hashlib.sha256(temporary.read_bytes()).hexdigest() != expected_digest
+                or metadata_path.read_bytes() != metadata_bytes):
+            raise RuntimeError("Prepared Host proof changed during copy; refusing to replace the target")
+        os.replace(temporary, archive)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return "reused authenticated prepared archive without rebuilding"
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["validate", "sync", "fingerprint", "reuse"])
@@ -190,6 +220,12 @@ def main() -> int:
         if errors:
             print("; ".join(errors), file=sys.stderr)
         return 1 if errors else 0
+    required_reuse = os.environ.get("HANLIN_REQUIRE_PREPARED_HOST_REUSE", "")
+    if required_reuse:
+        if required_reuse != "1":
+            raise RuntimeError("Invalid required prepared Host reuse mode")
+        print("Runtime Host: " + synchronize_required_prepared_archive(options.path, source))
+        return 0
     def build():
         subprocess.run(["bash", str(Path(__file__).with_name("prepare-runtime-host.sh"))], cwd=REPOSITORY, check=True)
         return REPOSITORY / "build/runtime-host/RuntimeHostResources.zip"

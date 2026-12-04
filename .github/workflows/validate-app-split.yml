@@ -393,7 +393,29 @@ jobs:
         if: ${{ !inputs.signed_release_archives }}
         id: host-proof
         shell: bash
-        run: python3 Scripts/ProductSplit/restore_host_proof.py
+        env:
+          REQUIRE_FOREGROUND_PROOF_REUSE: ${{ inputs.sdk_native_locked_inputs && !inputs.paired_product_acceptance && !inputs.signed_release_archives && inputs.host_proof_run_id == '' && inputs.foreground_proof_run_id != '' }}
+        run: |
+          set -euo pipefail
+          python3 Scripts/ProductSplit/restore_host_proof.py
+          if [ "$REQUIRE_FOREGROUND_PROOF_REUSE" = "true" ]; then
+            # The unchanged original helper authenticates source, artifact and
+            # toolchain. A requested foreground-only proof must not fall back to
+            # replaying its accepted suite while a new Host proof is prepared.
+            python3 - <<'PY'
+          import json, os, pathlib
+          outputs = pathlib.Path(os.environ['GITHUB_OUTPUT']).read_text().splitlines()
+          reused = [line.partition('=')[2] for line in outputs
+                    if line.partition('=')[0] == 'foreground_reused']
+          receipt = json.loads((pathlib.Path(os.environ['SPLIT_EVIDENCE']) / 'foreground-reuse.json').read_text())
+          expected = {'status': 'REUSED_VERIFIED_PASS', 'origin_run': os.environ['FOREGROUND_PROOF_RUN_ID'],
+                      'current_sha': os.environ['GITHUB_SHA'], 'count': 53, 'source_files': 46, 'runner_sources': 2}
+          if (reused != ['true'] or not isinstance(receipt, dict)
+                  or any(type(receipt.get(key)) is not type(value) or receipt.get(key) != value
+                         for key, value in expected.items())):
+              raise SystemExit('Required original foreground proof was not reused; refusing prerequisite replay.')
+          PY
+          fi
       - name: Execute strict foreground route and ledger cases on the actual Mac
         id: split-foreground
         if: ${{ !inputs.signed_release_archives && steps.host-proof.outputs.foreground_reused != 'true' }}
@@ -469,7 +491,12 @@ jobs:
           node Scripts/Expo/prepare-types.mjs
           node Scripts/Expo/build-probe.mjs
           node Scripts/ExpoNativeAPI/build-probes.mjs
-          bash Scripts/Runtime/prepare-runtime-core.sh
+          if [ '${{ steps.host-proof.outputs.reused }}' = 'true' ]; then
+            grammar_root="$PWD/Scripts/Runtime/HostGrammarTools"
+            npm ci --prefix "$grammar_root" --ignore-scripts --workspaces=false --no-audit --no-fund
+          fi
+          HANLIN_REQUIRE_PREPARED_HOST_REUSE='${{ steps.host-proof.outputs.reused == 'true' && '1' || '' }}' \
+            bash Scripts/Runtime/prepare-runtime-core.sh
           if [[ '${{ steps.host-proof.outputs.reused }}' == 'true' ]]; then
             # Preserve the authenticated original prepared docs and their source
             # attribution. The preparer's --write audits would stamp this HEAD.
