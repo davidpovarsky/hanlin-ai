@@ -12,11 +12,15 @@ obligations, not executed results.
 
 Run the actual HanlinSimulatorAcceptance Release application and AI_HLYUITests
 on freshly created, exclusively owned disposable iOS 27 simulators with no user
-data or synced accounts. The original simulator acceptance provider reseeds
-ordinary local fixture storage on each launch. Phase2 UUID store isolation is
-available only under DEBUG/HANLIN_TESTING, so it is not a production Release
-isolation claim. Same-launch route/draft assertions do not prove cold persistence
-or a live production backend.
+data or synced accounts. The original acceptance provider normally reseeds local
+fixture storage. In opted-in Agent Runtime/Skills simulator builds, including
+Release, a valid `HANLIN_PHASE2_STORE_ID` selects the original App container's
+`Application Support/Phase2Acceptance/<UUID>/Chat.store` with CloudKit disabled;
+an already populated Phase2 store is reused. The separate Native A2UI fixture
+store retains priority when enabled. Presentation-preview and live-provider
+opt-ins remain `DEBUG`/`HANLIN_TESTING`-only. This is simulator fixture isolation,
+not a physical-device or production-backend isolation claim. Same-launch
+route/draft assertions do not prove cold persistence or a live production backend.
 
 The runner supplies HANLIN_SIM_ACCEPTANCE_LOCALE to the test bundle. Select only
 the matching fixed-language method in each cohort; a skip never satisfies an
