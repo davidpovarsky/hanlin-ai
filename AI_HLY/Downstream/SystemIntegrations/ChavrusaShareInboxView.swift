@@ -141,7 +141,7 @@ struct ChavrusaShareInboxView: View {
             await reload()
         }
         .onDisappear { draftTask?.cancel() }
-        .confirmationDialog(Text("Remove from Shared Items?", bundle: HanlinLocalization.bundle),
+        .confirmationDialog(Text("Shared Items removal confirmation", bundle: HanlinLocalization.bundle),
                             isPresented: $showsRemovalConfirmation, titleVisibility: .visible) {
             Button(hanlin: "Remove", role: .destructive) {
                 guard let selected = removal else { return }
