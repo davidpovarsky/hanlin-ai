@@ -20,6 +20,159 @@ struct HanlinComposerInputCommitTests {
     enum LeaveFailure: Error, CaseIterable, Equatable, Sendable { case acknowledgement, release }
     enum CallbackChange: CaseIterable, Equatable, Sendable { case current, cancellation, endpoint }
 
+    @Test(.timeLimit(.minutes(1)), arguments: [false, true])
+    func withdrawnInputUsesOnlyItsNavigationWitnessAndStillJoinsRelease(revokeBeforeRelease: Bool) async throws {
+        let fixture = try HanlinComposerInputCommitFixture(), held = HeldLeave()
+        defer { held.finish(); fixture.retire() }
+        fixture.inputCommit = held.input
+        fixture.draft.text = "Keep the withdrawn Chat draft שמור"
+        fixture.bridge.homeMessage = "Unrelated compact Home draft"
+        var navigationIsCurrent = true, routes = 0, failures: [Error] = [], sends = 0
+        var endpoint = fixture.endpoint()
+        endpoint.isReadyToSend = false
+        endpoint.validateInputOwner = { throw HanlinComposerInputCommitError.replaced }
+        endpoint.validateNavigationOwner = {
+            guard navigationIsCurrent else { throw HanlinComposerInputCommitError.replaced }
+        }
+        fixture.bridge.expectedActiveSessionID = fixture.sessionID
+        fixture.bridge.register(endpoint: endpoint)
+        do {
+            _ = try await endpoint.withCommittedInput { sends += 1; return true }
+            Issue.record("Departure validation must not authorize a revoked input continuation")
+        } catch { #expect(isReplaced(error)) }
+        #expect(sends == 0 && held.acknowledgements == 0 && held.releases == 0)
+
+        fixture.bridge.requestNavigation(expectedSessionID: fixture.sessionID, choice: .discard,
+            validating: {}, perform: { routes += 1 }, onFailure: { failures.append($0) })
+        try await eventually { held.release != nil }
+        #expect(routes == 0 && held.saves == 0 && held.acknowledgement == nil)
+        #expect(fixture.bridge.requiresNavigationPreparation && fixture.inputCommit?.id == held.id)
+        if revokeBeforeRelease { navigationIsCurrent = false }
+        held.finishRelease()
+        try await eventually { held.finished == 1 && fixture.bridge.navigationPreparationID == nil }
+        #expect(held.released && held.releases == 1 && held.saves == 0)
+        #expect(routes == (revokeBeforeRelease ? 0 : 1) && failures.isEmpty)
+        #expect(fixture.draft.text == "Keep the withdrawn Chat draft שמור")
+        #expect(fixture.bridge.homeMessage == "Unrelated compact Home draft")
+        #expect(sends == 0 && fixture.attempts.isEmpty && !fixture.isResponding)
+    }
+
+    @Test(arguments: [false, true])
+    func ownedUnavailableReplacementKeepsAnIntentionallyClearedDraft(routeIsAbsent: Bool) throws {
+        let fixture = try HanlinComposerInputCommitFixture()
+        defer { fixture.retire() }
+        fixture.draft.text = "Previously cached text"
+        fixture.temperature = 0.2
+        fixture.register()
+        let previous = fixture.registrationToken
+        fixture.draft.text = ""
+        fixture.temperature = 0.73
+        fixture.ifSearch = true
+        fixture.registrationToken = UUID()
+        var unavailable = fixture.endpoint()
+        unavailable.isReadyToSend = false
+        if routeIsAbsent { fixture.bridge.expectedActiveSessionID = nil }
+        #expect(fixture.bridge.replaceOwnedUnavailableEndpoint(unavailable, replacing: previous))
+        let current = try #require(fixture.bridge.activeEndpoint)
+        #expect(current.registrationToken == fixture.registrationToken && current.chatRecord === fixture.row)
+        #expect(!current.isReadyToSend && current.currentMessage.isEmpty && fixture.draft.text.isEmpty)
+        #expect(fixture.temperature == 0.73 && fixture.ifSearch)
+        #expect(fixture.bridge.perChatDrafts[fixture.sessionID]?.message == "")
+        fixture.bridge.unregister(sessionID: fixture.sessionID, token: previous)
+        #expect(fixture.bridge.activeEndpoint?.registrationToken == current.registrationToken)
+        #expect(fixture.bridge.perChatDrafts[fixture.sessionID]?.message == "")
+        #expect(fixture.attempts.isEmpty)
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [false, true])
+    func oldUnavailableOwnerCannotReplaceOrCacheOverNewerRegistration(routeIsAbsent: Bool) async throws {
+        let fixture = try HanlinComposerInputCommitFixture(), held = HeldLeave()
+        defer { held.finish(); fixture.retire() }
+        fixture.draft.text = "Obsolete mount's draft"
+        fixture.register()
+        let oldToken = fixture.registrationToken
+        var old = fixture.endpoint()
+        old.isReadyToSend = false
+        old.message = .constant("Obsolete mount's draft")
+        old.readCurrentMessageState = nil
+        fixture.registrationToken = UUID()
+        fixture.draft.text = "New owner draft טיוטה חדשה"
+        fixture.inputCommit = held.input
+        fixture.register()
+        if routeIsAbsent { fixture.bridge.expectedActiveSessionID = nil }
+        var routes = 0, failures: [Error] = []
+        fixture.bridge.requestNavigation(expectedSessionID: fixture.sessionID, choice: .discard,
+            validating: {}, perform: { routes += 1 }, onFailure: { failures.append($0) })
+        try await eventually { held.release != nil }
+        let preparation = try #require(fixture.bridge.navigationPreparationID)
+        #expect(!fixture.bridge.replaceOwnedUnavailableEndpoint(old, replacing: oldToken))
+        fixture.bridge.update(endpoint: old)
+        fixture.bridge.unregister(sessionID: fixture.sessionID, token: oldToken)
+        #expect(fixture.bridge.activeEndpoint?.registrationToken == fixture.registrationToken)
+        #expect(fixture.bridge.perChatDrafts[fixture.sessionID]?.message == "New owner draft טיוטה חדשה")
+        #expect(fixture.bridge.navigationPreparationID == preparation)
+
+        // Reusing a public UUID and the currently active token is still not
+        // the same original SwiftData row that owns this endpoint.
+        let other = ChatRecords(name: "Different object with the same ID", type: "chat")
+        other.id = fixture.sessionID
+        var forged = fixture.endpoint()
+        forged.chatRecord = other
+        forged.isReadyToSend = false
+        #expect(!fixture.bridge.replaceOwnedUnavailableEndpoint(forged, replacing: fixture.registrationToken))
+        fixture.bridge.update(endpoint: forged)
+        #expect(fixture.bridge.activeEndpoint?.chatRecord === fixture.row)
+        #expect(fixture.bridge.navigationPreparationID == preparation)
+        #expect(fixture.bridge.perChatDrafts[fixture.sessionID]?.message == "New owner draft טיוטה חדשה")
+        held.finishRelease()
+        try await eventually { held.finished == 1 && routes == 1 }
+        #expect(failures.isEmpty && fixture.attempts.isEmpty)
+    }
+
+    @Test
+    func unavailableReappearanceRequiresEmptyRegistryAndTheExplicitOriginalRoute() throws {
+        let fixture = try HanlinComposerInputCommitFixture()
+        defer { fixture.retire() }
+        fixture.draft.text = "Old cached draft"
+        fixture.register()
+        let previous = fixture.registrationToken
+        fixture.bridge.unregister(sessionID: fixture.sessionID, token: previous)
+        fixture.draft.text = ""
+        fixture.registrationToken = UUID()
+        var endpoint = fixture.endpoint()
+        endpoint.isReadyToSend = false
+        fixture.bridge.expectedActiveSessionID = nil
+        #expect(!fixture.bridge.registerUnavailableEndpointIfVacant(endpoint))
+        fixture.bridge.expectedActiveSessionID = UUID()
+        #expect(!fixture.bridge.registerUnavailableEndpointIfVacant(endpoint))
+        #expect(fixture.bridge.activeEndpoint == nil && fixture.draft.text.isEmpty)
+        fixture.bridge.expectedActiveSessionID = fixture.sessionID
+        #expect(fixture.bridge.registerUnavailableEndpointIfVacant(endpoint))
+        #expect(!fixture.bridge.registerUnavailableEndpointIfVacant(endpoint))
+        #expect(fixture.bridge.activeEndpoint?.registrationToken == fixture.registrationToken)
+        #expect(fixture.bridge.activeEndpoint?.isReadyToSend == false && fixture.draft.text.isEmpty)
+        #expect(fixture.bridge.perChatDrafts[fixture.sessionID]?.message == "")
+        fixture.bridge.unregister(sessionID: fixture.sessionID, token: previous)
+        #expect(fixture.bridge.activeEndpoint?.registrationToken == fixture.registrationToken)
+        #expect(fixture.attempts.isEmpty)
+    }
+
+    @Test
+    func absentNavigationValidatorPreservesTheOriginalInputOwnerDenial() throws {
+        let fixture = try HanlinComposerInputCommitFixture()
+        defer { fixture.retire() }
+        var endpoint = fixture.endpoint()
+        endpoint.validateInputOwner = { throw HanlinComposerInputCommitError.replaced }
+        #expect(endpoint.validateNavigationOwner == nil)
+        fixture.bridge.expectedActiveSessionID = fixture.sessionID
+        fixture.bridge.register(endpoint: endpoint)
+        var routes = 0, failures: [Error] = []
+        fixture.bridge.requestNavigation(expectedSessionID: fixture.sessionID, validating: {},
+            perform: { routes += 1 }, onFailure: { failures.append($0) })
+        #expect(routes == 0 && failures.count == 1 && isReplaced(failures.first))
+        #expect(fixture.bridge.navigationPreparationID == nil && fixture.attempts.isEmpty)
+    }
+
     @Test
     func navigationWithoutAFormIsSynchronousAndDoesNotRequireSendReadiness() throws {
         let fixture = try HanlinComposerInputCommitFixture()

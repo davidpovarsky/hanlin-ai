@@ -54,6 +54,7 @@ public struct HanlinConversationView: View {
 
 @MainActor
 struct HanlinResolvedConversationView: View {
+    @Environment(\.hanlinAIExecutionSceneID) private var executionSceneID
     let destination: HanlinConversationDestination
     let surface: HanlinConversationSurface
     let externalComposerBottomInset: CGFloat?
@@ -73,7 +74,8 @@ struct HanlinResolvedConversationView: View {
     var body: some View {
         if records.count == 1, let record = records.first {
             ChatView(chatRecord: record, surface: surface, externalComposerBottomInset: externalComposerBottomInset,
-                availableComposerWorkspaceSize: availableComposerWorkspaceSize, matchedMessageID: destination.messageID)
+                availableComposerWorkspaceSize: availableComposerWorkspaceSize, matchedMessageID: destination.messageID,
+                executionSceneID: executionSceneID)
                 .environment(\.chatSourceDestination, destination.source)
                 .id(destination.conversationID)
         } else {

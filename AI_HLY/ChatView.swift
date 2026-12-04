@@ -26,6 +26,31 @@ struct ChatView: View {
     var surface: HanlinConversationSurface = .full
     var externalComposerBottomInset: CGFloat? = nil
     var availableComposerWorkspaceSize: CGSize? = nil
+    private let executionSceneID: UUID?
+
+    // Preserve the original construction API for ordinary/unmanaged hosts.
+    init(chatRecord: ChatRecords, surface: HanlinConversationSurface = .full,
+         externalComposerBottomInset: CGFloat? = nil, availableComposerWorkspaceSize: CGSize? = nil,
+         matchedMessageID: UUID? = nil) {
+        self.init(chatRecord: chatRecord, surface: surface,
+            externalComposerBottomInset: externalComposerBottomInset,
+            availableComposerWorkspaceSize: availableComposerWorkspaceSize,
+            matchedMessageID: matchedMessageID, executionSceneID: nil)
+    }
+
+    init(chatRecord: ChatRecords, surface: HanlinConversationSurface = .full,
+         externalComposerBottomInset: CGFloat? = nil, availableComposerWorkspaceSize: CGSize? = nil,
+         matchedMessageID: UUID? = nil, executionSceneID: UUID?) {
+        self.chatRecord = chatRecord
+        self.surface = surface
+        self.externalComposerBottomInset = externalComposerBottomInset
+        self.availableComposerWorkspaceSize = availableComposerWorkspaceSize
+        self.matchedMessageID = matchedMessageID
+        self.executionSceneID = executionSceneID
+        _sessionScopeID = State(initialValue: executionSceneID ?? UUID())
+        _executionSceneAdmission = State(initialValue: executionSceneID == nil ? .legacy : .provided)
+    }
+
     @Environment(\.scenePhase) private var chatScenePhase
     // 输入与会话状态相关
     @State private var composerDraft = HanlinComposerDraft()
@@ -52,7 +77,53 @@ struct ChatView: View {
     @State private var isObserving = false                 // 是否处于观察模式
     @State private var isRetry = false                     // 是否为重试请求
     @State private var retryMessagesOverride: [ChatMessages]?
-    @State private var sessionScopeID = UUID()
+    @State private var sessionScopeID: UUID
+    @State private var executionSceneAdmission: ExecutionSceneAdmission
+
+    private enum ExecutionSceneAdmission: Equatable {
+        case legacy, provided
+        case retired(homeInputID: UUID?)
+    }
+
+    /// One UI admission witness for this mount. A changed host scope cannot
+    /// replace the original owner's identity or revive it by changing back.
+    private var admitsCurrentExecutionScene: Bool {
+        switch executionSceneAdmission {
+        case .legacy: executionSceneID == nil
+        case .provided: executionSceneID == sessionScopeID
+        case .retired: false
+        }
+    }
+
+    private var executionSceneUnavailableMessage: String {
+        String(localized: "execution_scene_retired_message", table: "ExecutionScene",
+            bundle: HanlinLocalization.bundle)
+    }
+
+    private func retireChangedExecutionScene() {
+        if case .retired = executionSceneAdmission { return }
+        guard !admitsCurrentExecutionScene else { return }
+        let previousRegistration = composerRegistrationToken
+        // Only the real mounted Home capability can join its original rowless
+        // operation. An active/model producer needs the separate original
+        // producer join; isResponding becoming false cannot supply that proof.
+        let homeInputID = !isResponding && apiManager == nil && activeTurnProjection == nil &&
+            chatTemps.isEmpty && (chatRecord.messages?.isEmpty ?? true) ? composerInputCommit?.id : nil
+        // Revoke retained input/Home callbacks before asking the original owner
+        // to cancel. This is not a producer join or an admission of the new scope.
+        executionSceneAdmission = .retired(homeInputID: homeInputID)
+        composerRegistrationToken = UUID()
+        if homeInputID == nil {
+            if isResponding { handleCancellation() } else { agentSessionOwner.cancel() }
+        }
+        // For a real Home, its original view retains the exact facade and
+        // release task. Global Owner.cancel would clear that binding before
+        // releaseAgentHome could join the original rowless operation.
+        // Keep this same draft endpoint mounted and unavailable. Removing it
+        // would make the compact dock fall back to its unrelated Home draft.
+        sessionBridge?.replaceOwnedUnavailableEndpoint(makeExternalComposerEndpoint(),
+            replacing: previousRegistration)
+    }
 
     private var effectiveChatSessionID: UUID {
         chatRecord.id ?? sessionScopeID
@@ -61,7 +132,8 @@ struct ChatView: View {
     /// Supplies the actual selected Chat scope. A compact draft with no real row
     /// never creates a second Session or model request merely to render Home.
     private func agentHomeContext(for profile: HanlinAgentProfile) -> HanlinAgentHomeView.LiveContext? {
-        guard let conversationID = chatRecord.id,
+        guard admitsCurrentExecutionScene, executionSceneAdmission == .provided,
+              let conversationID = chatRecord.id,
               modelTemp.indices.contains(selectedModelIndex) else { return nil }
         let conversation = chatRecord
         let modelContext = context
@@ -72,6 +144,7 @@ struct ChatView: View {
         let models = $modelTemp
         let selection = $selectedModelIndex
         let currentScene = $sessionScopeID
+        let currentAdmission = $executionSceneAdmission
         let currentTemporary = $TemporaryRecord
         let responding = $isResponding
         return .init(owner: agentSessionOwner, conversation: conversation, conversationID: conversationID,
@@ -80,6 +153,7 @@ struct ChatView: View {
                 guard let conversation, let modelContext,
                       conversation.id == conversationID, !conversation.isDeleted,
                       conversation.modelContext === modelContext || (temporary && conversation.modelContext == nil),
+                      currentAdmission.wrappedValue == .provided,
                       currentScene.wrappedValue == sceneID, !responding.wrappedValue,
                       (currentTemporary.wrappedValue || bridge?.isTemporaryChat(conversationID) == true) == temporary,
                       models.wrappedValue.indices.contains(selection.wrappedValue),
@@ -415,15 +489,23 @@ struct ChatView: View {
     private func makeExternalComposerEndpoint() -> HanlinActiveComposerSessionBridge.Endpoint {
         let registration = composerRegistrationToken
         let currentRegistration = $composerRegistrationToken
+        let currentAdmission = $executionSceneAdmission
         let currentInput = $composerInputCommit
         let currentModels = $modelTemp, currentModelIndex = $selectedModelIndex
         let preparationError = $inputPreparationError
         let conversationID = effectiveChatSessionID
         let record = chatRecord, bridge = sessionBridge
+        let requireCurrentRegistration = { [weak record, weak bridge] in
+            guard currentRegistration.wrappedValue == registration,
+                  record?.id == conversationID else { throw HanlinComposerInputCommitError.replaced }
+            if let expected = bridge?.expectedActiveSessionID, expected != conversationID {
+                throw HanlinComposerInputCommitError.replaced
+            }
+        }
         return HanlinActiveComposerSessionBridge.Endpoint(
             sessionID: effectiveChatSessionID,
             registrationToken: composerRegistrationToken,
-            isReadyToSend: !loadHistoryMessages && !modelTemp.isEmpty,
+            isReadyToSend: admitsCurrentExecutionScene && !loadHistoryMessages && !modelTemp.isEmpty,
             chatRecord: chatRecord,
             modelTemp: modelTemp,
             temporaryRecord: TemporaryRecord,
@@ -475,11 +557,20 @@ struct ChatView: View {
             capabilityDraft: composerDraft,
             presentationProfile: currentPresentationStyle.profile,
             readInputCommit: { currentInput.wrappedValue },
-            validateInputOwner: { [weak record, weak bridge] in
-                guard currentRegistration.wrappedValue == registration,
-                      record?.id == conversationID else { throw HanlinComposerInputCommitError.replaced }
-                if let expected = bridge?.expectedActiveSessionID, expected != conversationID {
+            validateInputOwner: {
+                if case .retired = currentAdmission.wrappedValue {
                     throw HanlinComposerInputCommitError.replaced
+                }
+                try requireCurrentRegistration()
+            },
+            validateNavigationOwner: {
+                try requireCurrentRegistration()
+                if case .retired(let homeInputID) = currentAdmission.wrappedValue {
+                    // No nil-form shortcut can stand in for an unjoined model
+                    // producer. The same original Home must own actual release.
+                    guard let homeInputID, currentInput.wrappedValue?.id == homeInputID else {
+                        throw HanlinComposerInputCommitError.replaced
+                    }
                 }
             },
             readCurrentSelectedModelID: {
@@ -792,7 +883,7 @@ struct ChatView: View {
         }
         #if !HANLIN_A2UI_POC
         .task(id: NativeUIFileHistoryScope(conversationID: effectiveChatSessionID, temporary: TemporaryRecord)) { @MainActor in
-            guard let originalID = chatRecord.id else { return }
+            guard admitsCurrentExecutionScene, let originalID = chatRecord.id else { return }
             do {
                 try await agentSessionOwner.restoreHistory(conversation: chatRecord,
                     conversationID: originalID, sceneID: sessionScopeID,
@@ -829,7 +920,7 @@ struct ChatView: View {
         #endif
         .task(id: A2UIHistoryScope(conversationID: chatRecord.id, temporary: TemporaryRecord,
             model: a2uiModelChoice, session: agentSessionOwner.session?.identity)) { @MainActor in
-            guard let originalID = chatRecord.id else { return }
+            guard admitsCurrentExecutionScene, let originalID = chatRecord.id else { return }
             let originalConversation = chatRecord
             let originalScene = sessionScopeID
             let originalTemporary = TemporaryRecord || sessionBridge?.isTemporaryChat(originalID) == true
@@ -840,6 +931,8 @@ struct ChatView: View {
                 try await agentSessionOwner.restoreHistory(conversation: originalConversation,
                     conversationID: originalID, sceneID: originalScene,
                     temporary: originalTemporary, modelContext: context)
+                guard !Task.isCancelled, admitsCurrentExecutionScene,
+                      chatRecord === originalConversation, sessionScopeID == originalScene else { return }
                 for run in chatTemps.compactMap(\.agentRun) where run.id != activeAgentRun?.id {
                     a2uiPresentation?.synchronizeTools(run, isLive: false)
                 }
@@ -848,7 +941,8 @@ struct ChatView: View {
             } catch let error as HanlinHostError where error == .staleContext || error == .cancelled {
                 return
             } catch {
-                guard !Task.isCancelled, chatRecord === originalConversation, sessionScopeID == originalScene else { return }
+                guard !Task.isCancelled, admitsCurrentExecutionScene,
+                      chatRecord === originalConversation, sessionScopeID == originalScene else { return }
                 a2uiHistoryUnavailable = true
                 NativeToolTraceLogger.shared.log("a2ui_history_restore_failed", ["code": "unavailable"])
             }
@@ -881,6 +975,22 @@ struct ChatView: View {
         agentConnectedWorkspace
         .toolbar((horizontalSizeClass == .compact || isExternalCompactComposerHost) ? .hidden : .visible, for: .tabBar)
         .background(Color(.systemBackground))
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if !admitsCurrentExecutionScene {
+                VStack(alignment: .leading, spacing: 4) {
+                    Label(String(localized: "execution_scene_retired_title", table: "ExecutionScene",
+                        bundle: HanlinLocalization.bundle), systemImage: "exclamationmark.bubble")
+                        .font(HanlinTypography.subheadline.weight(.semibold))
+                    Text(executionSceneUnavailableMessage)
+                        .font(HanlinTypography.footnote)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+                .background(.regularMaterial)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("hanlin-chat-execution-scene-unavailable")
+            }
+        }
         .alert(String(localized: "Attached capability", table: "ComposerCapabilityErrors", bundle: HanlinLocalization.bundle), isPresented: $showsCapabilitySendError) {
             Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) { }
         } message: { Text(capabilitySendError) }
@@ -902,14 +1012,28 @@ struct ChatView: View {
             if a2uiPresentation == nil { a2uiPresentation = HanlinA2UIAppPresentation() }
             agentSessionOwner.presentation = a2uiPresentation
             #endif
-            composerRegistrationToken = UUID()
             if sessionBridge?.isTemporaryChat(effectiveChatSessionID) == true {
                 TemporaryRecord = true
             }
-            handleOnAppear()
-            // Inline and external composers share the mounted chat's send endpoint.
-            // Imported first turns must also dispatch in the wide iPad layout.
-            sessionBridge?.register(endpoint: makeExternalComposerEndpoint())
+            if admitsCurrentExecutionScene {
+                composerRegistrationToken = UUID()
+                handleOnAppear()
+                // Inline and external composers share the mounted chat's send endpoint.
+                // Imported first turns must also dispatch in the wide iPad layout.
+                sessionBridge?.register(endpoint: makeExternalComposerEndpoint())
+            } else {
+                if case .retired = executionSceneAdmission {
+                    let previousRegistration = composerRegistrationToken
+                    composerRegistrationToken = UUID()
+                    sessionBridge?.replaceOwnedUnavailableEndpoint(makeExternalComposerEndpoint(),
+                        replacing: previousRegistration)
+                } else {
+                    retireChangedExecutionScene()
+                }
+                // An empty registry is allowed only on actual appearance with
+                // explicit router ownership. Any newer active owner wins first.
+                sessionBridge?.registerUnavailableEndpointIfVacant(makeExternalComposerEndpoint())
+            }
             if horizontalSizeClass == .compact || isExternalCompactComposerHost {
                 NotificationCenter.default.post(name: .hideTabBar, object: true) // 仅在紧凑模式下隐藏 TabBar
             }
@@ -941,6 +1065,9 @@ struct ChatView: View {
             if phase != .active, !TemporaryRecord {
                 openHistory()
             }
+        }
+        .onChange(of: executionSceneID) { _, _ in
+            retireChangedExecutionScene()
         }
         .onChange(of: TemporaryRecord) { _, newValue in
             if isResponding { handleCancellation() }
@@ -2222,6 +2349,10 @@ struct ChatView: View {
 
     // 处理消息发送
     private func handleMessageSending(ifObservingMode: Bool, continuationText: String? = nil, richInteraction: HanlinHostInteractionRequest? = nil) {
+        guard admitsCurrentExecutionScene else {
+            inputPreparationError = executionSceneUnavailableMessage
+            return
+        }
         guard !agentSessionOwner.inlineToolIsRunning else { return }
         guard modelTemp.indices.contains(selectedModelIndex) else {
             modelSelectionError = HanlinConversationControllerError.unavailableModel.localizedDescription
@@ -2636,7 +2767,8 @@ struct ChatView: View {
         // rows may leave selectedModelIndex unchanged while the dock is mounted.
         HanlinModelCatalogSelection.refreshMountedEndpoint(in: sessionBridge,
             sessionID: effectiveChatSessionID, registrationToken: composerRegistrationToken,
-            catalog: modelTemp, isReadyToSend: !loadHistoryMessages && !modelTemp.isEmpty)
+            catalog: modelTemp,
+            isReadyToSend: admitsCurrentExecutionScene && !loadHistoryMessages && !modelTemp.isEmpty)
     }
 
     private func selectModel(at index: Int) {
