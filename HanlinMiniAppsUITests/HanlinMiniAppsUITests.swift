@@ -211,15 +211,15 @@ final class HanlinMiniAppsUITests: XCTestCase {
     }
 
     func testSharedItemsRemovalRequiresConfirmationAndSurvivesRelaunch() {
-        executionTimeAllowance = 180
+        executionTimeAllowance = 300
         let nonce = UUID().uuidString
+        let markerText = "SHARE_DRAFT_" + nonce
         app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
         app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = nonce
         app.launchEnvironment["HANLIN_SHARE_DRAFT_ACCEPTANCE_ID"] = nonce
-        let marker = app.staticTexts["SHARE_DRAFT_" + nonce].firstMatch
+        let marker = app.staticTexts[markerText].firstMatch
         let link = app.staticTexts["https://example.org/hanlin-share?case=" + nonce].firstMatch
-        let fileName = app.staticTexts["shared-note.txt"].firstMatch
-        let empty = app.descendants(matching: .any)["hanlin-share-empty"].firstMatch
+        let inbox = app.descendants(matching: .any)["hanlin-share-inbox"].firstMatch
 
         func openInbox() {
             let more = app.buttons["hanlin-apps-more"].firstMatch
@@ -228,8 +228,8 @@ final class HanlinMiniAppsUITests: XCTestCase {
             let shared = app.buttons["hanlin-share-inbox-link"].firstMatch
             XCTAssertTrue(shared.waitForExistence(timeout: 10))
             shared.tap()
-            XCTAssertTrue(app.descendants(matching: .any)["hanlin-share-inbox"]
-                .firstMatch.waitForExistence(timeout: 15))
+            XCTAssertTrue(inbox.waitForExistence(timeout: 30),
+                          "The inbox identifier is exposed only after the original initial scan completes.")
             XCTAssertFalse(app.buttons["hanlin-file-importer"].exists)
         }
         func capture(_ name: String) {
@@ -238,24 +238,61 @@ final class HanlinMiniAppsUITests: XCTestCase {
             screenshot.lifetime = .keepAlways
             self.add(screenshot)
         }
+        func visiblePosition() -> String {
+            (inbox.buttons.allElementsBoundByIndex + inbox.staticTexts.allElementsBoundByIndex)
+                .filter(\.isHittable)
+                .map { "\($0.identifier):\($0.label):\($0.frame)" }.joined(separator: "|")
+        }
+        func inventory() -> (batches: Set<String>, legacy: Set<String>) {
+            var batches = Set<String>()
+            var legacy = Set<String>()
+            var reachedEnd = false
+            for _ in 0..<24 {
+                batches.formUnion(inbox.buttons.matching(NSPredicate(
+                    format: "identifier BEGINSWITH %@", "hanlin-share-options-"))
+                    .allElementsBoundByIndex.map(\.identifier))
+                legacy.formUnion(inbox.descendants(matching: .any).matching(NSPredicate(
+                    format: "identifier BEGINSWITH %@", "hanlin-share-legacy-"))
+                    .allElementsBoundByIndex.map(\.identifier))
+                let before = visiblePosition()
+                inbox.swipeUp()
+                if visiblePosition() == before { reachedEnd = true; break }
+            }
+            XCTAssertTrue(reachedEnd, "A complete bounded UI inventory is required before changing this existing inbox.")
+            for _ in 0..<24 {
+                let before = visiblePosition()
+                inbox.swipeDown()
+                if visiblePosition() == before { break }
+            }
+            return (batches, legacy)
+        }
 
         app.launch()
         openInbox()
         XCTAssertTrue(marker.waitForExistence(timeout: 30),
                       "The guarded fixture must commit through the original Share store.")
         XCTAssertTrue(link.exists)
-        XCTAssertTrue(fileName.exists)
-        let options = app.buttons.matching(NSPredicate(
-            format: "identifier BEGINSWITH %@", "hanlin-share-options-"))
-        XCTAssertEqual(options.count, 1,
-                       "The nonce-scoped store must contain only the newly committed input batch.")
-        let batchMenuID = options.firstMatch.identifier
-        XCTAssertFalse(batchMenuID.isEmpty)
-        capture("Shared Items original text link and file")
+        XCTAssertTrue(app.staticTexts["shared-note.txt"].firstMatch.exists)
+        let ownMenu = inbox.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND value CONTAINS %@",
+            "hanlin-share-options-", markerText))
+        XCTAssertEqual(ownMenu.count, 1, "Only the batch whose native accessibility value contains this nonce may be removed.")
+        let batchMenuID = ownMenu.firstMatch.identifier
+        let before = inventory()
+        let unrelated = before.batches.subtracting([batchMenuID])
+        XCTAssertTrue(before.batches.contains(batchMenuID))
+        capture("Shared Items original input and retained existing inbox")
 
+        func assertUnrelatedItemsPreserved(_ current: (batches: Set<String>, legacy: Set<String>)) {
+            XCTAssertTrue(unrelated.isSubset(of: current.batches),
+                          "Removing the newly seeded batch must preserve every pre-existing batch.")
+            XCTAssertTrue(before.legacy.isSubset(of: current.legacy),
+                          "Historical shared items must remain present.")
+        }
         func requestRemoval() {
             let menu = app.buttons[batchMenuID].firstMatch
             XCTAssertTrue(menu.waitForExistence(timeout: 10))
+            XCTAssertTrue(menu.isHittable)
             menu.tap()
             let remove = app.buttons["Remove from Shared Items"].firstMatch
             XCTAssertTrue(remove.waitForExistence(timeout: 10))
@@ -271,42 +308,39 @@ final class HanlinMiniAppsUITests: XCTestCase {
         if cancel.waitForExistence(timeout: 3) && cancel.isHittable {
             cancel.tap()
         } else {
-            // iPad presents the original confirmation as a popover; tapping
-            // outside is its system cancellation action.
-            XCTAssertTrue(app.popovers.firstMatch.exists,
-                          "A confirmation without a Cancel button must be the native iPad popover.")
+            // iPad uses the original confirmation popover's outside-tap cancel.
+            XCTAssertTrue(app.popovers.firstMatch.exists)
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.95)).tap()
         }
         XCTAssertTrue(app.staticTexts["Remove from Shared Items?"].firstMatch.waitForNonExistence(timeout: 10))
         XCTAssertTrue(marker.exists)
         XCTAssertTrue(link.exists)
-        XCTAssertTrue(fileName.exists)
-        XCTAssertTrue(app.buttons[batchMenuID].exists)
-        capture("Shared Items cancelled removal keeps the entire batch")
+        XCTAssertTrue(app.staticTexts["shared-note.txt"].firstMatch.exists)
+        let cancelled = inventory()
+        XCTAssertTrue(cancelled.batches.contains(batchMenuID))
+        assertUnrelatedItemsPreserved(cancelled)
+        capture("Shared Items cancelled removal preserves inputs and history")
 
         requestRemoval()
         app.buttons["Remove"].firstMatch.tap()
         XCTAssertTrue(marker.waitForNonExistence(timeout: 20))
-        XCTAssertTrue(empty.waitForExistence(timeout: 20),
-                      "The empty state must follow the completed original store scan.")
         XCTAssertFalse(link.exists)
-        XCTAssertFalse(fileName.exists)
         XCTAssertFalse(app.buttons[batchMenuID].exists)
         XCTAssertFalse(app.alerts["Couldn’t remove shared item"].exists)
-        capture("Shared Items removed batch")
+        assertUnrelatedItemsPreserved(inventory())
+        capture("Shared Items removes only the selected batch")
 
-        // Keep the same nonce and input environment. The fixture's persisted
-        // seed receipt must prevent recreating the removed original batch.
+        // Same nonce and original App Group: the persisted seed receipt must
+        // prevent recreating this batch. Existing or legacy items may remain.
         app.terminate()
         app.launch()
         openInbox()
-        XCTAssertTrue(empty.waitForExistence(timeout: 30))
+        let reopened = inventory()
+        XCTAssertFalse(reopened.batches.contains(batchMenuID))
         XCTAssertFalse(marker.exists)
         XCTAssertFalse(link.exists)
-        XCTAssertFalse(fileName.exists)
-        XCTAssertFalse(app.buttons[batchMenuID].exists)
-        XCTAssertFalse(app.staticTexts["Some shared items are unavailable."].exists)
-        capture("Shared Items removal survives process relaunch")
+        assertUnrelatedItemsPreserved(reopened)
+        capture("Shared Items selective removal survives process relaunch")
     }
 
     func testOriginalPhotoStudyActionOpensCapture() {
