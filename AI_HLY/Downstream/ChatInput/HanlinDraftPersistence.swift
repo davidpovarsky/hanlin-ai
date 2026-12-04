@@ -4,6 +4,24 @@ import HanlinChatUI
 import HanlinHostContracts
 import HanlinPlatformContracts
 
+/// Internal observation of the original SwiftUI task, with no default observer.
+/// The captured activation identifies one entry/completion pair; it grants no write authority.
+enum HanlinDraftPersistenceTaskEvent: Equatable, Sendable {
+    case entered(activationID: UUID)
+    case finished(activationID: UUID)
+}
+
+private struct HanlinDraftPersistenceTaskObserverKey: EnvironmentKey {
+    static let defaultValue: (@MainActor @Sendable (HanlinDraftPersistenceTaskEvent) -> Void)? = nil
+}
+
+extension EnvironmentValues {
+    var hanlinDraftPersistenceTaskObserver: (@MainActor @Sendable (HanlinDraftPersistenceTaskEvent) -> Void)? {
+        get { self[HanlinDraftPersistenceTaskObserverKey.self] }
+        set { self[HanlinDraftPersistenceTaskObserverKey.self] = newValue }
+    }
+}
+
 /// This small view is the only observer that persists draft keystrokes. Keeping
 /// its dependency below ChatView prevents each edit rebuilding the transcript,
 /// publishing a new compact endpoint and invalidating the history query.
@@ -18,6 +36,7 @@ struct HanlinDraftPersistence: View {
     let sceneAdmitted: Bool
     let onFailure: @MainActor (UUID, any Error) -> Void
     @Environment(\.modelContext) private var context
+    @Environment(\.hanlinDraftPersistenceTaskObserver) private var taskObserver
 
     private struct SaveKey: Equatable {
         let writerID: UUID?
@@ -41,6 +60,10 @@ struct HanlinDraftPersistence: View {
                               temporary: temporary, sceneAdmitted: sceneAdmitted,
                               attachments: draft.capabilitySnapshot,
                               capabilityBytes: try? Self.capabilityData(for: draft.capabilitySnapshot))) {
+                // Capture the original recipient so teardown never retargets an older task.
+                let observe = taskObserver
+                defer { observe?(.finished(activationID: activationID)) }
+                observe?(.entered(activationID: activationID))
                 guard !Task.isCancelled, !temporary, let writer else { return }
                 do {
                     guard let pending = try writer.begin(draft: draft, record: record, context: context,
