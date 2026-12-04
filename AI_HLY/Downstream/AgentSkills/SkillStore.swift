@@ -107,7 +107,7 @@ public final class SkillStore {
         do {
             try withExclusiveStoreAccess {
                 try recoverPendingMutations()
-                let bytes = try readStateBytes()
+                let bytes = try readStateForLoading()
                 let state = try bytes.map { try HanlinSkillMetadata.decoder().decode(StoreState.self, from: $0) }
                 cachedState = state ?? StoreState()
                 lastStateBytes = bytes
@@ -126,10 +126,7 @@ public final class SkillStore {
         do {
             try withExclusiveStoreAccess {
                 try recoverPendingMutations()
-                let bytes = try readStateBytes()
-                guard bytes != nil || !hasObservedStateFile else {
-                    throw PersistenceFailure(kind: .unavailableState, detail: "")
-                }
+                let bytes = try readStateForLoading()
                 let state = try bytes.map { try HanlinSkillMetadata.decoder().decode(StoreState.self, from: $0) }
                 let changed = bytes != lastStateBytes || !isStateAvailable
                 cachedState = state ?? StoreState()
@@ -637,6 +634,23 @@ public final class SkillStore {
             hasObservedStateFile = true
             throw error
         }
+    }
+
+    private func readStateForLoading() throws -> Data? {
+        let bytes = try readStateBytes()
+        if bytes == nil {
+            // Missing settings describe a new store only when both original source
+            // directories are verifiably empty. Source metadata cannot infer toggles.
+            guard !hasObservedStateFile else {
+                throw PersistenceFailure(kind: .unavailableState, detail: "")
+            }
+            for directory in [skillsDirectoryURL, overridesDirectoryURL] {
+                guard try fileManager.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil).isEmpty else {
+                    throw PersistenceFailure(kind: .unavailableState, detail: "")
+                }
+            }
+        }
+        return bytes
     }
 
     private func assertCurrentState() throws {
