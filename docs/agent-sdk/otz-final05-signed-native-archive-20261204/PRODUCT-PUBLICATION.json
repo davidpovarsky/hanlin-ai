@@ -1,0 +1,26 @@
+{
+  "base": "0da39210a607792feb67ebfd3a25da7a1ec0c548",
+  "branch": "hanlin/otz-final05-signed-native-archive-20261204",
+  "commit": "18d9fb8ef06dec379772ccd85069b092fb446d8e",
+  "files": [
+    {
+      "blob": "f97fc6671262e81379088c9c773f66bae7c79f52",
+      "bytes": 51216,
+      "mode": "100755",
+      "path": "Scripts/SDK/native_artifacts.py",
+      "sha256": "c575f418c05bbf2f5f6b05110274045441cab1548eb9931406b907d31164c650"
+    },
+    {
+      "blob": "51ae77bb6fe08b76705c5237a40e7c227e6008ee",
+      "bytes": 20526,
+      "mode": "100644",
+      "path": "Scripts/SDK/tests/test_native_artifacts.py",
+      "sha256": "7b4009588d9807b8903b5179b4f166ef468f42473282fb1148c48f1861ea633e"
+    }
+  ],
+  "message": "fix(sdk): preserve original sealed preparation manifests in native archives\n\nThe unified selected14 Simulator import rejected Hermes because the original exporter omitted .artifact-manifest.json while retaining CodeResources that seals it. Preserve the exact prepared bytes and original signature resources. Keep archive path, permissions, symlink, checksum and immutable publication checks unchanged.\n\nThe existing roundtrip test now requires the sealed manifest and exact CodeResources/hash2 to survive export, extraction and re-export. RED reproduced the missing member against unchanged0da; all12 affected packaging controls pass after the fix. Fixture results do not claim native signature, repaired catalog, full App or TestFlight acceptance.",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewSHA256": "f1a63cbf759640d61285185f22fe093749f5a6ad90c663ec969f54c952fff611",
+  "schema": "otz-final05-original-exporter-fix-publication-v1",
+  "tree": "c91f820a65a6cc507e33f3084cfc0fbe2b4baf2b"
+}

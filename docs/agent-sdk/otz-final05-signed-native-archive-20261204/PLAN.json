@@ -1,0 +1,16 @@
+{
+  "affectedPaths": [
+    "Scripts/SDK/native_artifacts.py",
+    "Scripts/SDK/tests/test_native_artifacts.py"
+  ],
+  "exporterBeforeSHA256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+  "failure": "Original exporter removes .artifact-manifest.json sealed by original Hermes root CodeResources",
+  "green": "All12 original exporter tests affected by shared archive-path selection; no engine/Apple/App acceptance from fixtures",
+  "nativeRepack": "NOT_STARTED pending authentic prepared bytes and owner review",
+  "ownedWorktree": "/mnt/development/projects/worktrees/hanlin-otz-final05-signed-native-archive-20261204",
+  "red": "Existing exact archive/extract/re-export integrity test now asserts original sealed resource bytes instead of requiring omission",
+  "schema": "otz-final05-signed-resource-export-regression-v1",
+  "source": "0da39210a607792feb67ebfd3a25da7a1ec0c548",
+  "testSHA256": "7b4009588d9807b8903b5179b4f166ef468f42473282fb1148c48f1861ea633e",
+  "tree": "a9186e8434ea6522270eeb5a95276e7e4a293d45"
+}

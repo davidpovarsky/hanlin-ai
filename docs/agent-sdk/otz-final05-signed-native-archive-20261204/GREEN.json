@@ -1,0 +1,17 @@
+{
+  "atUTC": "2026-12-04T00:59:46.466658+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "Scripts.SDK.tests.test_native_artifacts",
+    "-v"
+  ],
+  "elapsedSeconds": 1.6916302749887109,
+  "exit": 0,
+  "exporterSHA256": "c575f418c05bbf2f5f6b05110274045441cab1548eb9931406b907d31164c650",
+  "scope": "Portable packaging tests only; no native signatures or new catalog accepted",
+  "stderrSHA256": "67de8aca195dc670be889e800702e3e0d8e57e0eb1712dec5ec6c4e4449a756a",
+  "stdoutSHA256": "4c9d4a5204d1cbac0f74163fc660f12c97db3b8c023041f4855974835bff7a86",
+  "testSHA256": "7b4009588d9807b8903b5179b4f166ef468f42473282fb1148c48f1861ea633e"
+}
