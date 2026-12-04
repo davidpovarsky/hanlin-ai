@@ -25,4 +25,16 @@ public struct HanlinRemoteMediaURL: Hashable, Sendable {
               let url = components.url else { return nil }
         self.url = url
     }
+
+    /// Reject known YouTube web and iframe origins before handing a source to
+    /// the original native player. Other HTTPS sources still require the
+    /// player's normal MIME/codec handling; this is not network validation.
+    /// Opaque signed URLs are kept intact and do not need a filename extension.
+    public init?(playerSource value: String) {
+        guard let source = Self(value), let host = source.url.host?.lowercased(),
+              !["youtube.com", "youtu.be", "youtube-nocookie.com"].contains(where: {
+                  host == $0 || host.hasSuffix("." + $0)
+              }) else { return nil }
+        self = source
+    }
 }
