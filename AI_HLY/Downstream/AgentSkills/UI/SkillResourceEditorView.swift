@@ -192,7 +192,7 @@ struct SkillResourceEditorView: View {
             dismiss()
         } catch {
             errorMessage = SkillResourceEditingText.message(error)
-            if let failure = error as? SkillResourceDraft.Failure,
+            if !isCreating, let failure = error as? SkillResourceDraft.Failure,
                failure == .changedSource || failure == .unavailableSource {
                 requiresReload = true
             }
