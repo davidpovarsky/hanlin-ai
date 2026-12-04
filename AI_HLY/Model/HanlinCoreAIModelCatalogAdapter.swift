@@ -27,7 +27,7 @@ enum HanlinCoreAIModelCatalogAdapter {
         let identity = try resourceIdentity(for: model)
         let resources = try HanlinCoreAIProvider.resourcesDirectory(for: resourceURL(identity))
         return .init(modelID: model.name ?? "", baseModelID: name(for: identity),
-            displayName: model.displayName, company: "APPLE", apiType: HanlinCoreAIProvider.apiType,
+            displayName: model.displayName, company: model.company, apiType: HanlinCoreAIProvider.apiType,
             endpoint: resources, apiKey: "", temperature: temperature, topP: topP,
             maxTokens: maxTokens, reasoningEffort: reasoningEffort,
             supportsToolUse: supportsToolUse ?? model.supportsToolUse)

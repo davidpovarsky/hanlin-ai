@@ -25,6 +25,32 @@ private struct NativePreflightModel: LanguageModelV3 {
 }
 
 @Suite struct HanlinInjectedProviderTests {
+
+    @Test("CoreAI's exact native API preserves current and legacy provider identities",
+        arguments: ["COREAI", "APPLE"])
+    func coreAILocalDescriptorRequiresOriginalNativeInjection(company: String) throws {
+        let configuration = HanlinChatModelConfiguration(
+            modelID: "coreai-selected-model", company: company, apiType: "coreai-local",
+            endpoint: URL(filePath: "/models/selected-coreai-export"), apiKey: "")
+        let descriptor = HanlinAISDKProviderFactory.descriptor(for: configuration)
+        #expect(descriptor.kind == .appleOnDevice)
+        #expect(descriptor.modelID == configuration.baseModelID)
+        #expect(descriptor.baseURL.isFileURL)
+        do {
+            _ = try HanlinAISDKAgentEngine(configuration: configuration)
+            Issue.record("The CoreAI native API must require the original injected native adapter.")
+        } catch HanlinAISDKError.nativeProviderInjectionRequired { }
+    }
+
+    @Test("A CoreAI company label without the exact native API does not claim a native adapter")
+    func coreAICompanyWithoutNativeAPIKeepsExplicitRemoteDialect() {
+        let configuration = HanlinChatModelConfiguration(
+            modelID: "custom-remote-model", company: "COREAI", apiType: "coreai-local-remote",
+            endpoint: URL(string: "https://example.invalid/v1")!, apiKey: "")
+        #expect(HanlinAISDKProviderFactory.descriptor(for: configuration).kind == .openAICompatible)
+        #expect(!HanlinAISDKProviderFactory.descriptor(for: configuration).baseURL.isFileURL)
+    }
+
     @Test func nativeNonTextRejectedBeforeProviderCapabilityOrDownloadPath() async throws {
         let configuration = HanlinChatModelConfiguration(modelID: "apple-system-on-device", company: "APPLE", apiType: "apple-on-device", endpoint: URL(filePath: "/local"), apiKey: "")
         let spy = NativePreflightSpy()

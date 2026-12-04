@@ -12,6 +12,7 @@ struct HanlinCoreAIProviderTests {
             resourcesURL: URL(filePath: "/models/example"), displayName: "Example",
             temperature: 0.2, maxTokens: 32)
         #expect(HanlinCoreAIProvider.isCoreAI(config))
+        #expect(config.company == "COREAI")
         #expect(config.baseModelID == "coreai-test-model")
         #expect(config.endpoint.isFileURL)
         #expect(config.apiKey.isEmpty)
