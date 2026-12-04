@@ -82,6 +82,14 @@ enum HanlinConversationHistory {
     }
 }
 
+/// Shared by the original compact and split-view conversation lists. The
+/// native section owns the outer margin; the row supplies only its inner fill.
+enum HanlinConversationSidebarLayout {
+    static let horizontalMargin: CGFloat = 8
+    static let rowContentPadding: CGFloat = 10
+    static let rowInsets = EdgeInsets(top: 2, leading: 0, bottom: 2, trailing: 0)
+}
+
 struct ChatRowView: View {
     var record: ChatRecords
     var searchText: String
@@ -151,7 +159,7 @@ struct ChatRowView: View {
                 }
             }
         }
-        .padding(10)
+        .padding(HanlinConversationSidebarLayout.rowContentPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(isSelected ? Color.hanlinHLSidebarSelection : Color.clear,
                     in: RoundedRectangle(cornerRadius: 10, style: .continuous))

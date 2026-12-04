@@ -508,8 +508,8 @@ final class HanlinMorphComposerUITests: XCTestCase {
             button.tap()
         }
         func openSidebar() {
-            let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
-            if profile.exists && profile.isHittable { return }
+            let vision = app.buttons["hanlin-vision-tab"].firstMatch
+            if vision.exists && vision.isHittable { return }
             if expectWide {
                 let show = app.navigationBars.buttons["Show Sidebar"].firstMatch
                 XCTAssertTrue(show.waitForExistence(timeout: 5))
@@ -517,7 +517,7 @@ final class HanlinMorphComposerUITests: XCTestCase {
             } else {
                 tap("hanlin-history-open")
             }
-            XCTAssertTrue(profile.waitForExistence(timeout: 10))
+            XCTAssertTrue(vision.waitForExistence(timeout: 10))
         }
         func verifyReturnedDraft() {
             let done = app.buttons["hanlin-history-done"].firstMatch
@@ -530,8 +530,8 @@ final class HanlinMorphComposerUITests: XCTestCase {
             XCTAssertTrue(attachment.waitForExistence(timeout: 5))
         }
         openSidebar()
-        tap("hanlin-sidebar-profile")
-        tap("hanlin-sidebar-library")
+        tap("hanlin-settings-tab")
+        tap("hanlin-settings-library")
         let library = app.descendants(matching: .any)["hanlin-personal-library"].firstMatch
         XCTAssertTrue(library.waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["hanlin-library-knowledge"].firstMatch.waitForExistence(timeout: 5))

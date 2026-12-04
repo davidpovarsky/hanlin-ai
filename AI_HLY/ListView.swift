@@ -180,10 +180,8 @@ struct ListView: View {
                     sidebarContent
                         .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
                         .safeAreaInset(edge: .bottom, spacing: 0) {
-                            HanlinSidebarActions(onOpenProfile: onOpenProfile,
-                                onOpenLibrary: onOpenLibrary,
-                                onOpenMiniApps: onOpenMiniApps, onOpenVision: onOpenVision,
-                                onOpenGuide: { showSafariGuide = true })
+                            HanlinSidebarActions(onOpenSettings: onOpenProfile,
+                                onOpenVision: onOpenVision)
                         }
                         .toolbar {
                             commonToolbar
@@ -594,10 +592,13 @@ struct ListView: View {
             chatRecordsSection
         }
         .listStyle(.sidebar)
+        .contentMargins(.horizontal, 0, for: .scrollContent)
+        .listSectionMargins(.horizontal, HanlinConversationSidebarLayout.horizontalMargin)
         .scrollContentBackground(.hidden)
         .background {
             Color.hanlinHLSidebarBackground.ignoresSafeArea(.container)
         }
+        .accessibilityIdentifier("hanlin-sidebar-conversation-library")
         .searchable(text: $searchText, prompt: Text("搜索聊天与消息内容", bundle: HanlinLocalization.bundle))
         .onChange(of: searchText) {
             searchTask?.cancel()
@@ -621,6 +622,8 @@ struct ListView: View {
             chatRecordsSection
         }
         .listStyle(.sidebar)
+        .contentMargins(.horizontal, 0, for: .scrollContent)
+        .listSectionMargins(.horizontal, HanlinConversationSidebarLayout.horizontalMargin)
         .scrollContentBackground(.hidden)
         .background {
             Color.hanlinHLSidebarBackground.ignoresSafeArea(.container)
@@ -698,7 +701,7 @@ struct ListView: View {
             }
         }
         .buttonStyle(.plain)
-        .listRowInsets(EdgeInsets(top: 2, leading: 12, bottom: 2, trailing: 12))
+        .listRowInsets(HanlinConversationSidebarLayout.rowInsets)
         .listRowBackground(Color.clear)
         .listRowSeparator(.hidden)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {

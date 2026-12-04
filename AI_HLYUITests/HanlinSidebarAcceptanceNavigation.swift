@@ -13,22 +13,22 @@ struct HanlinSidebarAcceptanceNavigation {
     }
 
     func revealSidebar(file: StaticString = #filePath, line: UInt = #line) {
-        let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
+        let vision = app.buttons["hanlin-vision-tab"].firstMatch
         let history = app.buttons["hanlin-history-open"].firstMatch
         // ToggleSidebar also identifies Hide Sidebar; use only the actual Show action.
         let show = app.navigationBars.buttons.matching(NSPredicate(
             format: "label IN %@", ["Show Sidebar", "הצגת סרגל הצד"]
         )).firstMatch
         let available = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            [profile, history, show].contains { $0.exists && $0.isHittable && $0.isEnabled }
+            [vision, history, show].contains { $0.exists && $0.isHittable && $0.isEnabled }
         }, object: app)
         let result = XCTWaiter.wait(for: [available], timeout: 20)
         XCTAssertEqual(result, .completed, "Original sidebar navigation is unavailable.", file: file, line: line)
         guard result == .completed else { return }
-        if profile.exists && profile.isHittable { return }
+        if vision.exists && vision.isHittable { return }
         if history.exists && history.isHittable { tap(history, file: file, line: line) }
         else { tap(show, file: file, line: line) }
-        waitUntilReachable(profile, timeout: 10, file: file, line: line)
+        waitUntilReachable(vision, timeout: 10, file: file, line: line)
     }
 
     @discardableResult

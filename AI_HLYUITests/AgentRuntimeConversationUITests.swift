@@ -2994,8 +2994,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
     private func ensureChatListVisible(in app: XCUIApplication,
                                        file: StaticString = #filePath, line: UInt = #line) {
-        let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
-        if profile.exists && profile.isHittable { return }
+        let vision = app.buttons["hanlin-vision-tab"].firstMatch
+        if vision.exists && vision.isHittable { return }
 
         let history = app.buttons["hanlin-history-open"].firstMatch
         if history.exists && history.isHittable {
@@ -3014,13 +3014,10 @@ final class AgentRuntimeConversationUITests: XCTestCase {
                                        file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         ensureChatListVisible(in: app, file: file, line: line)
         if identifier == "hanlin-saved-messages-open" {
-            // Personal saved excerpts now live under the original profile menu's
-            // Library destination. Exercise that route rather than restoring a
-            // second toolbar shortcut just for the acceptance harness.
-            let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
-            XCTAssertTrue(profile.isHittable, file: file, line: line)
-            if profile.isHittable { profile.tap() }
-            let library = app.buttons["hanlin-sidebar-library"].firstMatch
+            // Saved excerpts use the original Library destination, now reached
+            // through Settings after the owner's removal of the profile menu.
+            openSettings(in: app)
+            let library = app.buttons["hanlin-settings-library"].firstMatch
             XCTAssertTrue(library.waitForExistence(timeout: 5) && library.isHittable, file: file, line: line)
             if library.isHittable { library.tap() }
             let saved = app.buttons["hanlin-library-saved"].firstMatch

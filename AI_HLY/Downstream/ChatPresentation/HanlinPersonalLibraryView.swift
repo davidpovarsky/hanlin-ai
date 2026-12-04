@@ -12,37 +12,20 @@ struct HanlinConversationSelection: Identifiable {
 
 /// The same compact sidebar controls in narrow and wide workspaces.
 struct HanlinSidebarActions: View {
-    let onOpenProfile: () -> Void
-    let onOpenLibrary: () -> Void
-    let onOpenMiniApps: () -> Void
+    let onOpenSettings: () -> Void
     let onOpenVision: () -> Void
-    let onOpenGuide: () -> Void
 
     var body: some View {
         HStack {
-            Menu {
-                Button(action: onOpenLibrary) {
-                    Label(hanlin: "Library", systemImage: "books.vertical")
-                }
-                .accessibilityIdentifier("hanlin-sidebar-library")
-                Button(action: onOpenMiniApps) {
-                    Label(hanlin: "Open MiniApps", systemImage: "square.grid.2x2")
-                }
-                .accessibilityIdentifier("hanlin-open-miniapps")
-                Button(action: onOpenVision) {
-                    Label(String(localized: "视觉", bundle: HanlinLocalization.bundle), systemImage: "eye")
-                }
-                .accessibilityIdentifier("hanlin-vision-tab")
-                Button(action: onOpenGuide) {
-                    Label(hanlin: "软件指南", systemImage: "questionmark.circle")
-                }
-            } label: {
-                Label(hanlin: "Profile", systemImage: "person.crop.circle")
+            Button(action: onOpenVision) {
+                Label(String(localized: "视觉", bundle: HanlinLocalization.bundle), systemImage: "eye")
+                    .frame(minWidth: 44, minHeight: 44)
             }
-            .accessibilityIdentifier("hanlin-sidebar-profile")
+            .accessibilityIdentifier("hanlin-vision-tab")
             Spacer(minLength: 12)
-            Button(action: onOpenProfile) {
+            Button(action: onOpenSettings) {
                 Label(hanlin: "Settings", systemImage: "gearshape")
+                    .frame(minWidth: 44, minHeight: 44)
             }
             .accessibilityIdentifier("hanlin-settings-tab")
         }
@@ -53,6 +36,8 @@ struct HanlinSidebarActions: View {
         .buttonBorderShape(.circle)
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("hanlin-sidebar-actions")
     }
 }
 

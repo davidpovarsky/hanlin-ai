@@ -282,10 +282,8 @@ struct HanlinCompactChatWorkspace: View {
                     }
                 }
                 .safeAreaInset(edge: .bottom, spacing: 0) {
-                    HanlinSidebarActions(onOpenProfile: onOpenProfile,
-                        onOpenLibrary: onOpenLibrary,
-                        onOpenMiniApps: onOpenMiniApps, onOpenVision: onOpenVision,
-                        onOpenGuide: onOpenSafariGuide)
+                    HanlinSidebarActions(onOpenSettings: onOpenProfile,
+                        onOpenVision: onOpenVision)
                         .background(Color.hanlinHLSidebarBackground.ignoresSafeArea(.container, edges: .bottom))
                         .accessibilityHidden(true, isEnabled: !showsHistory)
                 }

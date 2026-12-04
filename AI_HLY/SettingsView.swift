@@ -15,6 +15,8 @@ import SwiftData
 @MainActor
 struct SettingsView: View {
     var onDone: (() -> Void)? = nil
+    var onOpenLibrary: (() -> Void)? = nil
+    var onOpenMiniApps: (() -> Void)? = nil
     @State private var showsModels = false
     
     @State private var isPushed: Bool = false  // 监听是否进入子页面
@@ -47,6 +49,12 @@ struct SettingsView: View {
         NavigationStack {
             List {
                 Section(header: Text(String(localized: "个性化", bundle: HanlinLocalization.bundle))) {
+                    if let onOpenLibrary {
+                        Button(action: onOpenLibrary) {
+                            Label(hanlin: "Library", systemImage: "books.vertical")
+                        }
+                        .accessibilityIdentifier("hanlin-settings-library")
+                    }
                     NavigationLink(destination: UserInfoView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
                         Label(String(localized: "用户信息", bundle: HanlinLocalization.bundle), systemImage: "person")
                     }
@@ -109,6 +117,12 @@ struct SettingsView: View {
                     }
                 }
                 Section(header: Text(String(localized: "工具", bundle: HanlinLocalization.bundle))) {
+                    if let onOpenMiniApps {
+                        Button(action: onOpenMiniApps) {
+                            Label(hanlin: "Open MiniApps", systemImage: "square.grid.2x2")
+                        }
+                        .accessibilityIdentifier("hanlin-settings-miniapps")
+                    }
                     NavigationLink(destination: MCPServersSettingsView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
                         Label(MCPL10n.string("MCP Servers"), systemImage: "server.rack")
                     }

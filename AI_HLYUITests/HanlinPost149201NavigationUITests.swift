@@ -66,6 +66,80 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         element.tap()
     }
 
+    func testEnglishSidebarWidthAndDirectVision() throws {
+        try verifySidebarWidthAndDirectVision(hebrew: false)
+    }
+
+    func testHebrewSidebarWidthAndDirectVision() throws {
+        try verifySidebarWidthAndDirectVision(hebrew: true)
+    }
+
+    private func verifySidebarWidthAndDirectVision(hebrew: Bool) throws {
+        launch(hebrew: hebrew)
+        openSidebar()
+        let actions = app.descendants(matching: .any)["hanlin-sidebar-actions"].firstMatch
+        XCTAssertTrue(actions.waitForExistence(timeout: 10))
+        XCTAssertEqual(actions.buttons.count, 2, "The sidebar has only Settings and direct Vision")
+        XCTAssertFalse(app.buttons["hanlin-sidebar-profile"].firstMatch.exists)
+        for id in ["hanlin-vision-tab", "hanlin-settings-tab"] {
+            let button = app.buttons[id].firstMatch
+            XCTAssertTrue(button.isHittable, id)
+            XCTAssertGreaterThanOrEqual(button.frame.width, 44, id)
+            XCTAssertGreaterThanOrEqual(button.frame.height, 44, id)
+        }
+        try assertSidebarRowUsesAvailableWidth(hebrew ? "sidebar-width-he" : "sidebar-width-en")
+        tap("hanlin-vision-tab")
+        let close = app.buttons["hanlin-vision-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 10), "One tap must mount the original Vision screen")
+        attach(hebrew ? "sidebar-direct-vision-he" : "sidebar-direct-vision-en")
+        if close.isHittable {
+            tap("hanlin-vision-close")
+        } else {
+            // A fixture without a multimodal model uses the original Vision
+            // unavailable-model alert. It must return through its real action.
+            let unavailable = app.alerts.firstMatch
+            XCTAssertTrue(unavailable.waitForExistence(timeout: 5))
+            XCTAssertEqual(unavailable.buttons.count, 1)
+            unavailable.buttons.firstMatch.tap()
+        }
+        XCTAssertTrue(close.waitForNonExistence(timeout: 10))
+        openSidebar()
+        tap("hanlin-settings-tab")
+        XCTAssertTrue(app.buttons["hanlin-settings-library"].firstMatch.waitForExistence(timeout: 10))
+        tap("hanlin-settings-library")
+        let library = app.descendants(matching: .any)["hanlin-personal-library"].firstMatch
+        XCTAssertTrue(library.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.descendants(matching: .any)["hanlin-settings-list"].firstMatch.exists,
+                       "The original presentation owner must replace Settings with Library")
+        tap("hanlin-library-done")
+        XCTAssertTrue(library.waitForNonExistence(timeout: 10))
+        openSidebar()
+    }
+
+    private func assertSidebarRowUsesAvailableWidth(_ name: String,
+                                                    file: StaticString = #filePath,
+                                                    line: UInt = #line) throws {
+        let compact = app.descendants(matching: .any)["hanlin-compact-conversation-library"].firstMatch
+        let sidebar = compact.exists ? compact
+            : app.descendants(matching: .any)["hanlin-sidebar-conversation-library"].firstMatch
+        XCTAssertTrue(sidebar.waitForExistence(timeout: 10), file: file, line: line)
+        let row = try XCTUnwrap(app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "hanlin-chat-row-")).allElementsBoundByIndex
+            .first(where: { $0.exists && $0.isHittable }), file: file, line: line)
+        let left = row.frame.minX - sidebar.frame.minX
+        let right = sidebar.frame.maxX - row.frame.maxX
+        let frames = XCTAttachment(string: "window=\(app.windows.firstMatch.frame) sidebar=\(sidebar.frame) row=\(row.frame) left=\(left) right=\(right)")
+        frames.name = name + "-frames"
+        frames.lifetime = .keepAlways
+        add(frames)
+        attach(name)
+        XCTAssertGreaterThanOrEqual(left, -1, "Row must stay inside the sidebar", file: file, line: line)
+        XCTAssertGreaterThanOrEqual(right, -1, "Row must stay inside the sidebar", file: file, line: line)
+        XCTAssertLessThanOrEqual(left, 12, "No accumulated outer and row margins", file: file, line: line)
+        XCTAssertLessThanOrEqual(right, 12, "Selection and row content use the full available column", file: file, line: line)
+        XCTAssertEqual(left, right, accuracy: 2, "Native margins remain balanced in RTL and LTR", file: file, line: line)
+    }
+
     func testStandaloneHasNoHostBridgeEnglish() { verifyClientOnly(hebrew: false) }
     func testStandaloneHasNoHostBridgeHebrew() { verifyClientOnly(hebrew: true) }
 
@@ -138,8 +212,8 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
     }
 
     private func openSidebar() {
-        let profile = app.buttons["hanlin-sidebar-profile"].firstMatch
-        if profile.exists && profile.isHittable { return }
+        let vision = app.buttons["hanlin-vision-tab"].firstMatch
+        if vision.exists && vision.isHittable { return }
         let compact = app.buttons["hanlin-history-open"].firstMatch
         if compact.exists && compact.isHittable {
             compact.tap()
@@ -149,7 +223,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
             XCTAssertTrue(show.waitForExistence(timeout: 5) && show.isHittable)
             show.tap()
         }
-        XCTAssertTrue(profile.waitForExistence(timeout: 10) && profile.isHittable)
+        XCTAssertTrue(vision.waitForExistence(timeout: 10) && vision.isHittable)
     }
 
     private func showConversationAfterDestination() {
@@ -321,8 +395,8 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         if temporary { assertTemporaryMode() }
 
         openSidebar()
-        tap("hanlin-sidebar-profile")
-        tap("hanlin-sidebar-library")
+        tap("hanlin-settings-tab")
+        tap("hanlin-settings-library")
         let library = app.descendants(matching: .any)["hanlin-personal-library"].firstMatch
         XCTAssertTrue(library.waitForExistence(timeout: 10))
         XCTAssertEqual(library.frame.minX, window.minX, accuracy: 3)
@@ -386,9 +460,9 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertEqual(library.frame.maxX, narrowFrame.maxX, accuracy: 3,
                        "The actual narrow Hebrew iPad must reveal history from the right")
         XCTAssertLessThan(library.frame.width, narrowFrame.width * 0.9)
-        XCTAssertTrue(app.buttons["hanlin-sidebar-profile"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["hanlin-vision-tab"].firstMatch.isHittable)
         XCTAssertTrue(app.buttons["hanlin-settings-tab"].firstMatch.isHittable)
-        attachWindowState("ipad-narrow-hebrew-sidebar-profile-and-settings")
+        attachWindowState("ipad-narrow-hebrew-sidebar-vision-and-settings")
         tap("hanlin-history-done")
         XCTAssertEqual(editor.value as? String, draft)
 
@@ -397,7 +471,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertTrue(reveal.waitForNonExistence(timeout: 10),
                       "Wide iPad must restore native split navigation, without compact reveal")
         openSidebar()
-        XCTAssertTrue(app.buttons["hanlin-sidebar-profile"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["hanlin-vision-tab"].firstMatch.isHittable)
         XCTAssertTrue(app.buttons["hanlin-settings-tab"].firstMatch.isHittable)
         XCTAssertTrue(editor.waitForExistence(timeout: 10))
         XCTAssertEqual(editor.value as? String, draft, "OS resizing must preserve the original conversation draft")
@@ -445,9 +519,9 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertEqual(library.frame.minX, narrowFrame.minX, accuracy: 3,
                        "The actual narrow English iPad must reveal history from the left")
         XCTAssertLessThan(library.frame.width, narrowFrame.width * 0.9)
-        XCTAssertTrue(app.buttons["hanlin-sidebar-profile"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["hanlin-vision-tab"].firstMatch.isHittable)
         XCTAssertTrue(app.buttons["hanlin-settings-tab"].firstMatch.isHittable)
-        attachWindowState("ipad-narrow-english-sidebar-profile-and-settings")
+        attachWindowState("ipad-narrow-english-sidebar-vision-and-settings")
         tap("hanlin-history-done")
         XCTAssertEqual(editor.value as? String, draft)
 
@@ -456,7 +530,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertTrue(reveal.waitForNonExistence(timeout: 10),
                       "Wide iPad must restore native split navigation, without compact reveal")
         openSidebar()
-        XCTAssertTrue(app.buttons["hanlin-sidebar-profile"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["hanlin-vision-tab"].firstMatch.isHittable)
         XCTAssertTrue(app.buttons["hanlin-settings-tab"].firstMatch.isHittable)
         XCTAssertTrue(editor.waitForExistence(timeout: 10))
         XCTAssertEqual(editor.value as? String, draft, "OS resizing must preserve the original conversation draft")
@@ -612,8 +686,8 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         editor.typeText("Temporary draft must leave with its original chat")
 
         openSidebar()
-        tap("hanlin-sidebar-profile")
-        tap("hanlin-sidebar-library")
+        tap("hanlin-settings-tab")
+        tap("hanlin-settings-library")
         tap("hanlin-library-canvas")
         let canvasList = app.descendants(matching: .any)["hanlin-canvas-library"].firstMatch
         XCTAssertTrue(canvasList.waitForExistence(timeout: 10))
