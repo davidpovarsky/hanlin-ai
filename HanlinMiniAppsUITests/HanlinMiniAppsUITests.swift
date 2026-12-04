@@ -369,6 +369,24 @@ final class HanlinMiniAppsUITests: XCTestCase {
         XCTAssertTrue(restored.waitForExistence(timeout: 60))
         XCTAssertEqual(restored.value as? String, edited,
                        "Opening retained source again must preserve the independent user's edits rather than recopy the archive.")
+        app.buttons["miniapps-studio-editor-options"].tap()
+        let export = app.buttons["miniapps-studio-export-package"].firstMatch
+        XCTAssertTrue(export.waitForExistence(timeout: 10))
+        XCTAssertTrue(export.isEnabled)
+        export.tap()
+        let cancelExport = app.buttons["Cancel"].firstMatch
+        XCTAssertTrue(cancelExport.waitForExistence(timeout: 120),
+                      "Export must build this retained edited project through the original compiler and open the native Files exporter.")
+        let exporting = XCTAttachment(screenshot: app.screenshot())
+        exporting.name = "Original compiled Studio package in native Files export"
+        exporting.lifetime = .keepAlways
+        add(exporting)
+        cancelExport.tap()
+        XCTAssertTrue(restored.waitForExistence(timeout: 15))
+        XCTAssertEqual(restored.value as? String, edited,
+                       "Cancelling package export must preserve the original edited source.")
+        XCTAssertFalse(app.alerts["Editor"].exists, "Cancelling Files export must not be shown as a compilation error.")
+
         let result = XCTAttachment(string: "request_id=\(identity)\npackage_name=\(title)\nsource_edit_marker=\(editMarker)\n")
         result.name = "Original Studio live creation and source persistence identities"
         result.lifetime = .keepAlways

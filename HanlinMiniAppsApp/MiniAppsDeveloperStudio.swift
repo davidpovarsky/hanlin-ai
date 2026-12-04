@@ -857,6 +857,23 @@ private enum MiniAppsEditorTheme: String, CaseIterable {
     }
 }
 
+
+private struct MiniAppsStudioArchiveDocument: FileDocument {
+    static var readableContentTypes: [UTType] { [.hanlinScriptingPackage, .zip] }
+    let data: Data
+
+    init(data: Data) { self.data = data }
+    init(configuration: ReadConfiguration) throws {
+        guard let data = configuration.file.regularFileContents else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        self.data = data
+    }
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        FileWrapper(regularFileWithContents: data)
+    }
+}
+
 private struct MiniAppsStudioProjectView: View {
     @Bindable var project: MiniAppsStudioProject
     @Environment(\.scenePhase) private var scenePhase
@@ -869,6 +886,13 @@ private struct MiniAppsStudioProjectView: View {
     @State private var newPath = ""
     @State private var movingPath: String?
     @State private var showsDiagnostics = false
+    @State private var exportRequest: UUID?
+    @State private var exportDocument: MiniAppsStudioArchiveDocument?
+    @State private var exportFilename = ""
+    @State private var exportContentType: UTType = .hanlinScriptingPackage
+    @State private var showsExport = false
+
+    private var isExporting: Bool { exportRequest != nil }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -882,10 +906,10 @@ private struct MiniAppsStudioProjectView: View {
                         .lineLimit(1).truncationMode(.middle)
                 }
                 .accessibilityIdentifier("miniapps-studio-files")
-                .disabled(project.isBusy)
+                .disabled(project.isBusy || isExporting)
                 Spacer()
                 if project.isDirty { Image(systemName: "circle.fill").font(.system(size: 6)).accessibilityLabel(studioText("Unsaved changes")) }
-                if project.isBusy { ProgressView() }
+                if project.isBusy || isExporting { ProgressView() }
             }.padding(10)
             if project.conflict {
                 VStack(alignment: .leading) {
@@ -905,7 +929,7 @@ private struct MiniAppsStudioProjectView: View {
                 onApply: { project.apply($0) },
                 onDocumentation: { project.selectedCompletion = $0.name })
                 .accessibilityIdentifier("miniapps-studio-editor")
-                .disabled(project.isBusy)
+                .disabled(project.isBusy || isExporting)
             if let inspection = project.inspection {
                 MiniAppsCodeInspectionView(inspection: inspection)
             }
@@ -927,7 +951,7 @@ private struct MiniAppsStudioProjectView: View {
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button { Task { await project.validate() } } label: { Image(systemName: "checkmark.circle") }
-                    .accessibilityLabel(studioText("Validate source")).disabled(project.isBusy)
+                    .accessibilityLabel(studioText("Validate source")).disabled(project.isBusy || isExporting)
                     .accessibilityIdentifier("miniapps-studio-validate")
                 Button {
                     Task {
@@ -937,16 +961,21 @@ private struct MiniAppsStudioProjectView: View {
                         }
                     }
                 } label: { Image(systemName: "play.fill") }
-                    .accessibilityLabel(studioText("Build and install")).disabled(project.isBusy)
+                    .accessibilityLabel(studioText("Build and install")).disabled(project.isBusy || isExporting)
                     .accessibilityIdentifier("miniapps-studio-build-install")
                 Menu {
                     Button(studioText("Save"), systemImage: "square.and.arrow.down") { perform { try project.save() } }
-                        .disabled(project.isBusy)
+                        .disabled(project.isBusy || isExporting)
+                    Button(studioText("Export package"), systemImage: "square.and.arrow.up") {
+                        exportRequest = UUID()
+                    }
+                    .disabled(project.isBusy || isExporting)
+                    .accessibilityIdentifier("miniapps-studio-export-package")
                     Button(studioText("New source file"), systemImage: "doc.badge.plus") { movingPath = nil; newPath = "new.ts"; showsPathPrompt = true }
-                        .disabled(project.isBusy)
+                        .disabled(project.isBusy || isExporting)
                     Button(studioText("Rename or move file"), systemImage: "folder.badge.arrow.forward") {
                         movingPath = project.selectedPath; newPath = project.selectedPath ?? ""; showsPathPrompt = true
-                    }.disabled(project.isBusy)
+                    }.disabled(project.isBusy || isExporting)
                     Button(studioText("Choose font"), systemImage: "textformat") { showsFontPicker = true }
                     Menu(studioText("Font size")) {
                         ForEach([12.0, 15.0, 18.0, 22.0], id: \.self) { size in
@@ -979,6 +1008,20 @@ private struct MiniAppsStudioProjectView: View {
             NavigationStack { ScriptingPackageImportView(platform: .shared) }
         }
         .sheet(isPresented: $showsDiagnostics) { diagnostics }
+        .fileExporter(isPresented: $showsExport, document: exportDocument,
+                      contentType: exportContentType, defaultFilename: exportFilename) { result in
+            defer { exportDocument = nil }
+            if case .failure(let error) = result {
+                let failure = error as NSError
+                if failure.domain != NSCocoaErrorDomain || failure.code != CocoaError.userCancelled.rawValue {
+                    project.error = error.localizedDescription
+                }
+            }
+        }
+        .task(id: exportRequest) {
+            guard let request = exportRequest else { return }
+            await prepareExport(request)
+        }
         .alert(studioText(movingPath == nil ? "New source file" : "Rename or move"), isPresented: $showsPathPrompt) {
             TextField(studioText("Relative path"), text: $newPath).textInputAutocapitalization(.never).autocorrectionDisabled()
             Button(studioText("Save")) {
@@ -998,6 +1041,32 @@ private struct MiniAppsStudioProjectView: View {
         .alert(studioText("Editor"), isPresented: Binding(get: { project.error != nil }, set: { if !$0 { project.error = nil } })) {
             Button(studioText("OK")) { project.error = nil }
         } message: { Text(project.error ?? "") }
+    }
+
+    private func prepareExport(_ request: UUID) async {
+        defer { if exportRequest == request { exportRequest = nil } }
+        guard !project.isBusy, let archive = await project.build(), !Task.isCancelled else { return }
+        // Snapshot the original compiler's unique successful archive for the
+        // system exporter; later source edits cannot change this document.
+        let read = Task.detached(priority: .userInitiated) {
+            try Task.checkCancellation()
+            return try Data(contentsOf: archive)
+        }
+        do {
+            let data = try await withTaskCancellationHandler {
+                let bytes = try await read.value
+                try Task.checkCancellation()
+                return bytes
+            } onCancel: { read.cancel() }
+            guard exportRequest == request else { return }
+            exportDocument = MiniAppsStudioArchiveDocument(data: data)
+            exportFilename = archive.lastPathComponent
+            exportContentType = archive.pathExtension.lowercased() == "zip" ? .zip : .hanlinScriptingPackage
+            showsExport = true
+        } catch is CancellationError {
+        } catch {
+            if exportRequest == request { project.error = error.localizedDescription }
+        }
     }
 
     private var lineNumber: Int {
