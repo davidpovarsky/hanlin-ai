@@ -4634,27 +4634,51 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                         access: HanlinAppAgentSessionOwner.DataAccess,
                                         supportsTools: Bool) async throws
         -> (configuration: HanlinChatModelConfiguration, engine: HanlinAISDKAgentEngine) {
+        let prepared = try await makeProfileAgentCandidate(profile: profile, model: model,
+            access: access, supportsTools: supportsTools)
+        return (prepared.configuration, HanlinAISDKAgentEngine(candidate: prepared.candidate))
+    }
+
+    private func makeProfileAgentCandidate(profile: HanlinAgentProfile, model: AllModels,
+                                           access: HanlinAppAgentSessionOwner.DataAccess,
+                                           supportsTools: Bool,
+                                           admissionValidator: (@MainActor @Sendable () throws -> Void)? = nil) async throws
+        -> (configuration: HanlinChatModelConfiguration, candidate: HanlinAISDKModelCandidate) {
+        try admissionValidator?()
         if HanlinAppleModelCatalogAdapter.isNative(model) {
             let configuration = try HanlinAppleModelCatalogAdapter.configuration(for: model,
                 temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature)
-            return (configuration, try HanlinAppleOnDeviceProvider.makeEngine(configuration: configuration))
+            return (configuration, try HanlinAppleOnDeviceProvider.makeCandidate(configuration: configuration))
         }
         if HanlinCoreAIModelCatalogAdapter.isNative(model) {
             let configuration = try HanlinCoreAIModelCatalogAdapter.configuration(for: model,
                 temperature: profile.runtime.temperature ?? HanlinChatGenerationDefaults.temperature,
                 reasoningEffort: profile.runtime.reasoningEffort, supportsToolUse: supportsTools)
-            let engine = try await HanlinCoreAIModelCatalogAdapter.makeEngine(configuration: configuration)
+            let candidate = try await HanlinCoreAIModelCatalogAdapter.makeCandidate(configuration: configuration)
             try Task.checkCancellation()
             _ = try requireDataAccess(expected: access)
-            return (configuration, engine)
+            try admissionValidator?()
+            return (configuration, candidate)
         }
         let credential = try self.credential(for: profile.model, namespace: access.namespace)
         guard let provider = getAPIConfiguration(for: profile.model.provider),
               let address = provider.requestURL, let endpoint = URL(string: address) else {
             throw HanlinHostError.denied
         }
-        let admission = try makeProviderRequestAdmission(model: profile.model,
+        let originalAdmission = try makeProviderRequestAdmission(model: profile.model,
             configuration: provider, credential: credential)
+        let admission: HanlinChatRequestAdmission
+        if let admissionValidator {
+            // Retain this candidate's credential owner under the existing request lease.
+            // Check its original Session after diagnostics and credential admission.
+            admission = { [self] request in
+                defer { withExtendedLifetime(self) {} }
+                try await originalAdmission(request)
+                try await MainActor.run { try admissionValidator() }
+            }
+        } else {
+            admission = originalAdmission
+        }
         let configuration = HanlinChatModelConfiguration(modelID: profile.model.modelID, baseModelID: profile.model.modelID,
             displayName: profile.name, company: profile.model.provider, apiType: provider.apiType.rawValue,
             endpoint: endpoint, apiKey: credential,
@@ -4664,7 +4688,95 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         let transport = chatEngineFactory()
         let fetch = await transport.makeAISDKFetch(requestAdmission: admission)
         _ = try requireDataAccess(expected: access)
-        return (configuration, try HanlinAISDKAgentEngine(configuration: configuration, fetch: fetch))
+        try admissionValidator?()
+        return (configuration, try HanlinAISDKModelCandidate(configuration: configuration, fetch: fetch))
+    }
+
+    /// Resolve only the saved fallback for this exact original Session run. The primary
+    /// manager's credential/model binding remains unchanged throughout the transition.
+    private func makeAgentFallbackResolver(profile: HanlinAgentProfile?,
+                                            request: HanlinAppAgentSessionOwner.Request,
+                                            access: HanlinAppAgentSessionOwner.DataAccess) -> HanlinAgentFallbackResolver? {
+        guard let profile, let fallback = profile.runtime.fallbackModel else { return nil }
+        return { [weak self] resolution in
+            guard let self else { throw HanlinHostError.staleContext }
+            let resolveCurrentModel: @MainActor @Sendable () throws -> AllModels = { [weak self] in
+                try Task.checkCancellation()
+                guard let self else { throw HanlinHostError.staleContext }
+                _ = try self.requireDataAccess(expected: access)
+                try self.agentSessionOwner.requireModelResolution(resolution, request: request,
+                    access: access, modelContext: self.context)
+                guard resolution.profile == profile, resolution.model == fallback else {
+                    throw HanlinHostError.denied
+                }
+                let matches = try self.context.fetch(FetchDescriptor<AllModels>()).filter {
+                    $0.identity == "model" && $0.company == fallback.provider
+                        && restoreBaseModelName(from: $0.name ?? "") == fallback.modelID
+                }
+                guard matches.count == 1, let model = matches.first, !model.isDeleted,
+                      model.modelContext === self.context else {
+                    throw HanlinAgentProfileError.invalid("The configured fallback model is unavailable or ambiguous.")
+                }
+                try HanlinApplicationModelAccess(context: self.context).requireSelectable(model)
+                // Another window/import must not leave this context authorizing a stale
+                // target. Keep the existing object for construction only after its consumed
+                // routing/capability/cache inputs match the original durable record.
+                let reader = ModelContext(self.context.container)
+                reader.autosaveEnabled = false
+                let durableMatches = try reader.fetch(FetchDescriptor<AllModels>()).filter {
+                    $0.identity == "model" && $0.company == fallback.provider
+                        && restoreBaseModelName(from: $0.name ?? "") == fallback.modelID
+                }
+                guard durableMatches.count == 1, let durable = durableMatches.first,
+                      durable.persistentModelID == model.persistentModelID,
+                      durable.name == model.name, durable.company == model.company,
+                      durable.supportsTextGen == model.supportsTextGen,
+                      durable.supportsMultimodal == model.supportsMultimodal,
+                      durable.supportsToolUse == model.supportsToolUse,
+                      durable.supportsReasoning == model.supportsReasoning,
+                      durable.supportReasoningChange == model.supportReasoningChange,
+                      durable.catalogMetadataJSON == model.catalogMetadataJSON,
+                      durable.promptCachePolicyJSON == model.promptCachePolicyJSON else {
+                    throw HanlinHostError.staleContext
+                }
+                try HanlinApplicationModelAccess(context: reader).requireSelectable(durable)
+                let requirements = resolution.acquisition.requirements
+                guard model.supportsTextGen,
+                      !requirements.hasImageInput || model.supportsMultimodal else {
+                    throw HanlinAgentProfileError.invalid("The configured fallback model does not support this input.")
+                }
+                let supportsTools = model.agentCapabilities.supportsNativeToolCalling
+                    && !HanlinAppleModelCatalogAdapter.isNative(model)
+                guard requirements.toolAliases.isEmpty || supportsTools else {
+                    throw HanlinComposerCapabilityError.toolsUnsupported
+                }
+                return model
+            }
+            let model = try resolveCurrentModel()
+            let modelID = model.persistentModelID
+            let validateAdmission: @MainActor @Sendable () throws -> Void = {
+                guard try resolveCurrentModel().persistentModelID == modelID else {
+                    throw HanlinHostError.staleContext
+                }
+            }
+            let manager = APIManager(context: self.context, chatEngineFactory: self.chatEngineFactory,
+                agentSessionOwner: self.agentSessionOwner, providerCredentials: self.providerCredentials,
+                runLifecycle: self.runLifecycle, userInitiated: self.userInitiated,
+                expectedAgentProfile: profile)
+            // Reuse the original authority; prepareDataAccess would revoke its active run.
+            manager.agentSDKRequest = request
+            manager.dataAccess = access
+            manager.dataModel = fallback
+            var targetProfile = profile
+            targetProfile.model = fallback
+            let supportsTools = model.agentCapabilities.supportsNativeToolCalling
+                && !HanlinAppleModelCatalogAdapter.isNative(model)
+            let prepared = try await manager.makeProfileAgentCandidate(profile: targetProfile, model: model,
+                access: access, supportsTools: supportsTools, admissionValidator: validateAdmission)
+            try validateAdmission()
+            return HanlinAgentResolvedFallback(model: fallback, candidate: prepared.candidate,
+                validateAdmission: validateAdmission)
+        }
     }
 
     /// The application owns conversation allocation; this reuses the existing provider,
@@ -4746,6 +4858,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             configuration: runtime.configuration, engine: runtime.engine, toolAdapter: adapter, dataAccess: access,
             profile: profile, configurationID: configurationID, evidence: evidence,
             localeIdentifier: localeIdentifier, fixtureMessages: knowledge,
+            fallbackResolver: makeAgentFallbackResolver(profile: profile, request: request, access: access),
             retainingProvider: { [self] in withExtendedLifetime(self) {} },
             inspectArtifacts: { runID in
                 guard let identity = capabilities.hostSession else { return [] }
@@ -4847,7 +4960,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     }), reportProgressController: ReportProgressController())
         } else { adapter = nil }
         let child = try await agentSessionOwner.makeDelegatedSession(parent: parent, request: original,
-            modelContext: context, access: access, engine: engine, childConversationID: delegation.id, adapter: adapter)
+            modelContext: context, access: access, engine: engine, childConversationID: delegation.id, adapter: adapter,
+            fallbackResolver: resolveHostOperation == nil
+                ? manager.makeAgentFallbackResolver(profile: profile, request: original, access: access) : nil)
         let previousCompletion = child.onRunCompletion
         child.onRunCompletion = { [manager] completion in
             withExtendedLifetime(manager) { previousCompletion?(completion) }
@@ -5020,7 +5135,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         ? nil : HanlinOpenTelemetryTracer.local.telemetrySettings())
             }, toolAdapter: toolAdapter, messages: sdkMessages, systemPrompt: baseSystemPrompt,
             dataAccess: try requireDataAccess(), transport: turnTransport,
-            agentProfile: session.agentProfile)
+            agentProfile: session.agentProfile,
+            fallbackResolver: makeAgentFallbackResolver(profile: session.agentProfile, request: originalRequest,
+                access: try requireDataAccess()))
 
         var currentStepID: UUID?
         var visibleFinalCharacters = 0
@@ -5050,6 +5167,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             switch event {
             case .runStarted:
                 continuation.yield(StreamData(operationalState: currentLanguagePrefix ? "正在处理" : "Processing"))
+
+            case .modelAttempt:
+                break // The original producer observer already persisted this run's typed provenance.
 
             case .structuredResponseStarted:
                 break // Metadata only; canonical parts are delivered through the session projection.
