@@ -11,9 +11,14 @@ private struct HanlinScrollMotionVisibility: ViewModifier {
     func body(content: Content) -> some View {
         content
             .environment(\.hanlinActivityBranchVisible, branchIsVisible && isVisible)
-            // Any visible portion is sufficient, including responses taller
-            // than the viewport. A fractional threshold can disable long rows.
-            .onScrollVisibilityChange(threshold: 0) { visible in
+            // Named viewport bounds are expressed in this row's coordinates.
+            // Require positive area, not a fraction of a potentially long row.
+            .onGeometryChange(for: Bool.self) { geometry in
+                guard let viewport = geometry.bounds(of: .scrollView) else { return false }
+                let visibleBounds = CGRect(origin: .zero, size: geometry.size)
+                    .intersection(viewport)
+                return visibleBounds.width > 0 && visibleBounds.height > 0
+            } action: { visible in
                 isVisible = visible
             }
             .onDisappear { isVisible = false }
