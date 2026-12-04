@@ -12,8 +12,15 @@ public struct HanlinAppleSpeechService: Sendable {
 
     public func execute(_ request: HanlinSpeechOperationRequest, input: HanlinAppleResourceInput? = nil,
                         progress: ProgressHandler? = nil) async throws -> HanlinSpeechOperationResult {
+        try await execute(request, input: input, progress: progress,
+                          inputBudget: HanlinSpeechOperationRequest.defaultFileInputBudget)
+    }
+
+    public func execute(_ request: HanlinSpeechOperationRequest, input: HanlinAppleResourceInput? = nil,
+                        progress: ProgressHandler? = nil,
+                        inputBudget: HanlinAppleMediaInputBudget) async throws -> HanlinSpeechOperationResult {
         try Task.checkCancellation()
-        try request.validate(externalAudioProvided: input != nil)
+        try request.validate(externalAudioProvided: input != nil, inputBudget: inputBudget)
         var result = HanlinSpeechOperationResult(operation: request.operation)
         var acknowledgedMutation = false
         do {
@@ -114,7 +121,7 @@ public struct HanlinAppleSpeechService: Sendable {
                     }
                 }
                 await progress?(.init(stage: "preparingAudio"))
-                let resource = try Self.audioSnapshot(request, input: input)
+                let resource = try Self.audioSnapshot(request, input: input, inputBudget: inputBudget)
                 defer { resource.cleanup() }
                 guard case .fileURL(let url) = resource.input else { throw HanlinAppleSpeechError.audioPreparationFailed }
                 if request.effectiveEngine == .legacy {
@@ -222,13 +229,36 @@ public struct HanlinAppleSpeechService: Sendable {
         }
     }
 
-    private static func audioSnapshot(_ request: HanlinSpeechOperationRequest,
-                                      input: HanlinAppleResourceInput?) throws -> HanlinAppleResourceSnapshot {
+    /// The original preparation boundary, shared by execution and focused native
+    /// input tests. It never constructs a recognizer/analyzer or touches assets.
+    static func audioSnapshot(_ request: HanlinSpeechOperationRequest,
+                              input: HanlinAppleResourceInput?,
+                              inputBudget: HanlinAppleMediaInputBudget) throws -> HanlinAppleResourceSnapshot {
+        var admission = try HanlinAppleMediaInputAdmission(budget: inputBudget)
         let original: HanlinAppleResourceInput
         if let input { original = input }
-        else if let value = request.audioBase64, let data = Data(base64Encoded: value), !data.isEmpty { original = .data(data) }
+        else if let value = request.audioBase64 {
+            original = .data(try HanlinSpeechOperationRequest.fileAudioData(value, admission: admission))
+        }
         else { throw HanlinSpeechOperationRequest.invalid("invalid_audio_base64") }
-        return try HanlinAppleResourceAccess.fileSnapshot(original, checkCancellation: { try Task.checkCancellation() })
+        let kind: HanlinAppleMediaInputAdmission.SourceKind
+        switch original { case .data: kind = .inline; case .fileURL: kind = .file }
+        let resource = try HanlinAppleResourceAccess.fileSnapshot(original,
+            maximumByteCount: try admission.maximumNextReadByteCount(for: kind),
+            checkCancellation: { try Task.checkCancellation() })
+        do {
+            guard case .fileURL(let url) = resource.input else { throw HanlinAppleSpeechError.audioPreparationFailed }
+            let file = try FileHandle(forReadingFrom: url)
+            defer { try? file.close() }
+            guard let count = Int(exactly: try file.seekToEnd()) else {
+                throw HanlinMediaRequest.invalid("snapshot_byte_count_overflow")
+            }
+            try admission.recordByteCount(count, kind: kind)
+            return resource
+        } catch {
+            resource.cleanup()
+            throw error
+        }
     }
 
     static func timeRange(_ value: CMTimeRange) -> HanlinAppleSpeechTimeRange? {

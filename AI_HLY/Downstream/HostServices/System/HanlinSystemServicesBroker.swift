@@ -489,8 +489,14 @@ extension HanlinSystemServicesBroker {
         if inputFamily == "speech" {
             try requireCapability("speech", in: context)
             // The authorized method is known before generic parameter parsing.
-            // The shared decoder applies PCM-only admission before Data/JSON;
-            // existing file operations retain their original wire behavior.
+            // The existing Host decoder retains its separate PCM admission.
+            // File requests use the native family's compatible trusted policy
+            // before that decoder allocates canonical parameter Data/JSON.
+            if let operation = HanlinSpeechOperation(rawValue: String(operationID.dropFirst("speech.".count))),
+               !operation.isPCMOperation {
+                try HanlinSpeechOperationRequest.defaultFileInputBudget.validateWireByteCount(
+                    parametersJSON.utf8.count, externalInputs: !inputs.isEmpty)
+            }
             let request = try HanlinAppleSpeechHostRequest.decode(operationID: operationID,
                 parametersJSON: parametersJSON, inputCount: inputs.count)
             let result = try await HanlinAppleSpeechService().execute(request,
@@ -535,7 +541,7 @@ extension HanlinSystemServicesBroker {
             // Typed dispatch knows the family before generic parameter parsing.
             try HanlinApplePDFInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
         }
-        if mediaOperation != nil || inputFamily == "media_intelligence" {
+        if mediaOperation != nil || inputFamily == "media_intelligence" || inputFamily == "photos" {
             // Original typed resources determine the external-only wire branch.
             try HanlinAppleMediaInputBudget.standard.validateWireByteCount(
                 parametersJSON.utf8.count, externalInputs: !inputs.isEmpty)

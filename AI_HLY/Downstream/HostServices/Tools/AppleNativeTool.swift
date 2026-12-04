@@ -359,12 +359,21 @@ struct AppleNativeTool: NativeTool {
                 // before the Tool allocates Data or parses caller JSON.
                 try HanlinApplePDFInputBudget.standard.validateWireByteCount(argumentsJSON.utf8.count)
             }
-            if kind == .media || kind == .mediaIntelligence || kind == .shazam {
+            if kind == .media || kind == .mediaIntelligence || kind == .shazam || kind == .photos {
                 // The fixed tool family is known before attachment keys are parsed.
-                // Media/video requests later apply the stricter external-only limit.
+                // Media/video/Photos requests later apply the stricter external-only limit.
                 // Shazam can retain an inline custom catalog with external audio.
                 try HanlinAppleMediaInputBudget.standard.validateWireByteCount(
                     argumentsJSON.utf8.count, externalInputs: false)
+            }
+            if kind == .speech {
+                // This envelope admits both original file and PCM operations.
+                // Keep each selected decoder's tighter policy after routing.
+                let maximum = max(try HanlinSpeechOperationRequest.defaultFileInputBudget.maximumRequestByteCount(),
+                    HanlinAppleSpeechStreamLimits.standard.maximumWireBytes)
+                guard argumentsJSON.utf8.count <= maximum else {
+                    throw HanlinHostServiceError.invalidRequest("The Speech request exceeds its original input wire limit.")
+                }
             }
             let response: String
             if kind == .catalog {
