@@ -50,6 +50,7 @@ enum HanlinAgentTemplateSelection {
         private let credentials: Set<String>
         private let searchFields: [String]
 
+        @MainActor
         init(_ source: HanlinAgentProfile) throws {
             snapshot = try Snapshot(source)
             // Reuse the original creator/SDK privacy implementation. The raw
