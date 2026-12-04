@@ -261,6 +261,15 @@ struct HanlinAppleCloudHostBridgeTests {
         let schema = String(decoding: try JSONSerialization.data(withJSONObject: tool.openAIToolSchema()), as: UTF8.self)
         #expect(schema.contains("cloudkit.modify") && schema.contains("inputAttachments"))
         #expect(!schema.contains("outputResourceID") && !schema.contains("containerID"))
+        let definition = tool.openAIToolSchema()
+        let function = (definition["function"] as? [String: Any]) ?? definition
+        let envelope = function["parameters"] as? [String: Any]
+        let outer = envelope?["properties"] as? [String: Any]
+        let parameters = outer?["parameters"] as? [String: Any]
+        let properties = parameters?["properties"] as? [String: Any]
+        let scope = properties?["scope"] as? [String: Any]
+        let scopes = scope?["enum"] as? [String] ?? []
+        #expect(Set(scopes) == Set(["private", "public", "shared"]))
     }
 }
 #endif

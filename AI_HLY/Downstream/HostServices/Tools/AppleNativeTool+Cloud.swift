@@ -3,6 +3,13 @@ import HanlinPlatformContracts
 import HanlinScriptDeviceServices
 
 extension AppleNativeTool {
+    /// The unified tool merges descriptor properties. Keep the union here;
+    /// each selected native request still enforces its exact database scope.
+    static var cloudToolScopeSchema: [String: Any] {
+        ["type": "string", "enum": ["private", "public", "shared"], "default": "private",
+         "description": "Core record operations may use an explicitly host-approved public/shared scope. Change feeds support private/shared only; zone/subscription/share operations remain private."]
+    }
+
     static var cloudToolDescription: String {
         "Use the original host-configured CloudKit service for approved logical collections, actual record reads and typed queries, explicit schema-approved mutations, assets, private sharing, fixed zones/subscriptions and bounded change pages. Private is the default; public/shared require explicit host approval. No default container, SwiftData internal schema, raw predicate, filesystem path or caller-provided grant is accepted. Asset mutations reference existing scoped inputAttachments; their set must exactly match mutation.assets handles. Asset export creates a new original-host file. Native saved/deleted receipts and unknown outcomes remain distinct after cancellation or authorization revocation; never automatically repeat a write, share preparation or export. Native sharing requires the original active UI presenter. Empty configured discovery is not evidence of an iCloud account or data access. Full nativeResult receipts are retained, and a CKRecord is not an iCloud Drive file."
     }

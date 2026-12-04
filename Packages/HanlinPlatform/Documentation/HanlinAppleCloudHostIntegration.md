@@ -33,7 +33,7 @@ The central route validates the current schema revision, original operation allo
 
 The operation namespace is cloudkit. The existing canonical capability remains cloud, with cloudkit as a metadata alias. Typed inputs are accepted only for cloudkit.modify and must exactly match its asset handle set. comparisonInput is never accepted by this family.
 
-The central tool adds Kind.cloud and uses cloudToolDescription, validateCloudInputs, cloudResultBlocks, cloudResultIsIncomplete and cloudWriteReceiptAfterRevocation. It includes inputAttachments in the original tool envelope. Existing attachment resolution, leases and output/result storage remain unchanged.
+The central tool adds Kind.cloud and uses cloudToolDescription, validateCloudInputs, cloudResultBlocks, cloudResultIsIncomplete and cloudWriteReceiptAfterRevocation. It includes inputAttachments in the original tool envelope. After merging operation properties, it assigns cloudToolScopeSchema to parameters.scope so the private/shared change-feed schema cannot hide explicitly supported public core operations. Selected native requests still reject unsupported scopes. Existing attachment resolution, leases and output/result storage remain unchanged.
 
 The global host catalog registers the original five cloudOperations and six cloudHostOperations through nonisolated cloudHostDescriptor(_:). This projection documents the host response envelope and removes outputResourceID from export arguments: the original host chooses a new scoped destination. Configuration and native presenter requirements remain explicit. Descriptor availability is separate from signed-account, runtime-engine and device evidence.
 
