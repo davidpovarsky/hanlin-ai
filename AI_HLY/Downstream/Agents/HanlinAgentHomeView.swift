@@ -477,6 +477,7 @@ struct HanlinAgentHomeView: View {
         let home = live.home, scope = live.scope, state = live.home.state
         let presentation = $openUI, token = $mountToken, failure = $error
         let retiring = $retiringHome, retirement = $retirementTask
+        let retryPreparation = $needsPreparationRetry
         return .init(id: live.token, perform: commit.perform, prepareToLeave: {
             [weak lifetime] choice, validateInput, validateRoute, continuation in
             guard let lifetime else { throw HanlinHostError.staleContext }
@@ -545,6 +546,11 @@ struct HanlinAgentHomeView: View {
                 if lifetime.isVisible, lifetime.preparation == live.preparation,
                    case .live(let current) = presentation.wrappedValue, current.token == live.token {
                     failure.wrappedValue = error.localizedDescription
+                    // A destination can refuse after release (for example, the
+                    // original New chat insertion). Keep the same blocked form
+                    // and offer its existing explicit recovery; never pretend
+                    // the released facade is live or remount it automatically.
+                    if departure.released { retryPreparation.wrappedValue = true }
                 }
                 throw error
             }

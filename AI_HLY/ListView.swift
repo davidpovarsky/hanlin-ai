@@ -17,7 +17,19 @@ struct ListView: View {
          onOpenMiniApps: @escaping () -> Void = {},
          onOpenVision: @escaping () -> Void = {},
          onOpenLibrary: @escaping () -> Void = {}) {
+        self.init(requestedSelection: requestedSelection, sessionBridge: HanlinActiveComposerSessionBridge(),
+                  onOpenProfile: onOpenProfile, onOpenMiniApps: onOpenMiniApps,
+                  onOpenVision: onOpenVision, onOpenLibrary: onOpenLibrary)
+    }
+
+    init(requestedSelection: Binding<HanlinConversationSelection?> = .constant(nil),
+         sessionBridge: HanlinActiveComposerSessionBridge,
+         onOpenProfile: @escaping () -> Void = {},
+         onOpenMiniApps: @escaping () -> Void = {},
+         onOpenVision: @escaping () -> Void = {},
+         onOpenLibrary: @escaping () -> Void = {}) {
         self._requestedSelection = requestedSelection
+        self._sessionBridge = State(initialValue: sessionBridge)
         self.onOpenProfile = onOpenProfile
         self.onOpenMiniApps = onOpenMiniApps
         self.onOpenVision = onOpenVision
@@ -47,7 +59,8 @@ struct ListView: View {
     
     @State private var navigationPath: [ChatRecords] = []
     @State private var compactWorkspacePath: [HanlinCompactWorkspaceRoute] = []
-    @State private var sessionBridge = HanlinActiveComposerSessionBridge()
+    @State private var sessionBridge: HanlinActiveComposerSessionBridge
+    @State private var navigationEpoch = UUID()
     @State private var measuredContainerWidth: CGFloat = 0
     @State private var selectedChatRecord: ChatRecords? = nil
     #if DEBUG || HANLIN_TESTING
@@ -135,19 +148,75 @@ struct ListView: View {
         )
     }
 
+    private func navigate(preservingChat id: UUID? = nil,
+                          validating: @escaping @MainActor () throws -> Void = {},
+                          perform: @escaping @MainActor () throws -> Void) {
+        let visibleID: UUID? = {
+            if useCompactWorkspace, case .chat(let active) = compactWorkspacePath.last { return active }
+            return useCompactWorkspace || sharedHistoryRoute != nil ? nil : selectedChatRecord?.id
+        }()
+        if let id, id == visibleID {
+            // Updating a source anchor or handing off into the SAME chat does
+            // not unmount Home. The original first-turn input boundary still
+            // owns any resulting Send; do not release its form underneath it.
+            guard sessionBridge.navigationPreparationID == nil else { return }
+            do { try validating(); try perform() }
+            catch { conversationUnavailable = true }
+            return
+        }
+        let epoch = $navigationEpoch, expectedEpoch = navigationEpoch
+        let selected = $selectedChatRecord, expectedSelected = selectedChatRecord.map(ObjectIdentifier.init)
+        let path = $compactWorkspacePath, expectedPath = compactWorkspacePath
+        let history = $sharedHistoryRoute, expectedHistory = sharedHistoryRoute
+        sessionBridge.requestNavigationWithRecovery(
+            expectedSessionID: sessionBridge.activeEndpoint?.sessionID ?? sessionBridge.expectedActiveSessionID,
+            validating: {
+                guard epoch.wrappedValue == expectedEpoch,
+                      selected.wrappedValue.map(ObjectIdentifier.init) == expectedSelected,
+                      path.wrappedValue == expectedPath, history.wrappedValue == expectedHistory else {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+                try validating()
+            }, perform: perform)
+    }
+
+    private func requireDestination(_ record: ChatRecords) throws {
+        guard let id = record.id, record.modelContext === modelContext,
+              !migratedConversationIDs.contains(id) else { throw HanlinComposerInputCommitError.replaced }
+        let rows = try modelContext.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
+        guard rows.count == 1, rows.first === record else { throw HanlinComposerInputCommitError.replaced }
+    }
+
+    private var guardedSelection: Binding<ChatRecords?> {
+        Binding(get: { selectedChatRecord }, set: { record in
+            guard record !== selectedChatRecord else { return }
+            navigate(validating: { if let record { try requireDestination(record) } }) {
+                sharedHistoryRoute = nil
+                selectedChatRecord = record
+            }
+        })
+    }
+
     private func dispatchPendingMiniAppRepair() {
         guard let repair = MiniAppRepairCoordinator.shared.pending(for: receivingWindowID) else { return }
         let id = repair.conversationID
         do {
             let rows = try modelContext.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
             guard rows.count == 1, let record = rows.first else { return }
-            guard sessionBridge.beginImportedFirstTurn(submissionID: repair.id,
-                text: repair.text, documentURLs: repair.documents,
-                targetChatID: repair.conversationID, selectedModelIndex: repair.selectedModelIndex)
-            else { return }
-            selectedChatRecord = record
-            sessionBridge.expectedActiveSessionID = id
-            if useCompactWorkspace { compactWorkspacePath = [.chat(id)] }
+            navigate(preservingChat: id, validating: {
+                try requireDestination(record)
+                guard MiniAppRepairCoordinator.shared.pending(for: receivingWindowID)?.id == repair.id else {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+            }) {
+                guard sessionBridge.beginImportedFirstTurn(submissionID: repair.id,
+                    text: repair.text, documentURLs: repair.documents,
+                    targetChatID: repair.conversationID, selectedModelIndex: repair.selectedModelIndex)
+                else { throw HanlinComposerInputCommitError.destinationUnavailable }
+                selectedChatRecord = record
+                sessionBridge.expectedActiveSessionID = id
+                if useCompactWorkspace { compactWorkspacePath = [.chat(id)] }
+            }
         } catch {
             conversationUnavailable = true
         }
@@ -180,8 +249,8 @@ struct ListView: View {
                     sidebarContent
                         .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
                         .safeAreaInset(edge: .bottom, spacing: 0) {
-                            HanlinSidebarActions(onOpenSettings: onOpenProfile,
-                                onOpenVision: onOpenVision)
+                            HanlinSidebarActions(onOpenSettings: { navigate(perform: onOpenProfile) },
+                                onOpenVision: { navigate(perform: onOpenVision) })
                         }
                         .toolbar {
                             commonToolbar
@@ -229,7 +298,8 @@ struct ListView: View {
                     onRefresh: { handleOnAppear() },
                     sessionBridge: sessionBridge,
                     onOpenProfile: onOpenProfile, onOpenMiniApps: onOpenMiniApps,
-                    onOpenVision: onOpenVision, onOpenLibrary: onOpenLibrary
+                    onOpenVision: onOpenVision, onOpenLibrary: onOpenLibrary,
+                    onCreateAuthorizedNewChatForNavigation: { try createAuthorizedNewChatRecordThrowing(modelID: $0) }
                 )
             }
         }
@@ -256,9 +326,17 @@ struct ListView: View {
             guard let id = MiniAppRepairCoordinator.shared.destination(for: receivingWindowID),
                   let rows = try? modelContext.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id })),
                   rows.count == 1, let record = rows.first else { return }
-            selectedChatRecord = record
-            sessionBridge.expectedActiveSessionID = id
-            if useCompactWorkspace { compactWorkspacePath = [.chat(id)] }
+            navigate(preservingChat: id, validating: {
+                try requireDestination(record)
+                guard MiniAppRepairCoordinator.shared.destination(for: receivingWindowID) == id else {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+            }) {
+                selectedChatRecord = record
+                sessionBridge.expectedActiveSessionID = id
+                if useCompactWorkspace { compactWorkspacePath = [.chat(id)] }
+                dispatchPendingMiniAppRepair()
+            }
         }
         .task(id: MiniAppRepairCoordinator.shared.pending(for: receivingWindowID)?.id) {
             dispatchPendingMiniAppRepair()
@@ -281,18 +359,27 @@ struct ListView: View {
                     requestedSelection = nil
                     return
                 }
-                savedSourceDestination = request.source
-                if let source = request.source {
-                    matchedSnippets[id] = (AttributedString(source.quote), source.messageID)
-                } else if let messageID = request.messageID {
-                    matchedSnippets[id] = (AttributedString(""), messageID)
-                } else {
-                    matchedSnippets.removeValue(forKey: id)
+                let requested = $requestedSelection
+                navigate(preservingChat: id, validating: {
+                    try requireDestination(record)
+                    guard requested.wrappedValue?.id == request.id,
+                          splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID) == nil else {
+                        throw HanlinComposerInputCommitError.replaced
+                    }
+                }) {
+                    savedSourceDestination = request.source
+                    if let source = request.source {
+                        matchedSnippets[id] = (AttributedString(source.quote), source.messageID)
+                    } else if let messageID = request.messageID {
+                        matchedSnippets[id] = (AttributedString(""), messageID)
+                    } else {
+                        matchedSnippets.removeValue(forKey: id)
+                    }
+                    selectedChatRecord = record
+                    sessionBridge.expectedActiveSessionID = id
+                    if useCompactWorkspace { compactWorkspacePath = [.chat(id)] }
+                    requestedSelection = nil
                 }
-                selectedChatRecord = record
-                sessionBridge.expectedActiveSessionID = id
-                if useCompactWorkspace { compactWorkspacePath = [.chat(id)] }
-                requestedSelection = nil
             } catch {
                 conversationUnavailable = true
                 requestedSelection = nil
@@ -308,18 +395,53 @@ struct ListView: View {
             guard let rows = try? modelContext.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id })),
                   rows.count == 1, let original = rows.first,
                   splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID)?.id == request.id else { return }
-            selectedChatRecord = original
-            sessionBridge.expectedActiveSessionID = id
-            if useCompactWorkspace { compactWorkspacePath = [.chat(id)] }
+            navigate(preservingChat: id, validating: {
+                try requireDestination(original)
+                guard splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID)?.id == request.id else {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+            }) {
+                selectedChatRecord = original
+                sessionBridge.expectedActiveSessionID = id
+                if useCompactWorkspace { compactWorkspacePath = [.chat(id)] }
+            }
             // ChatViewWrapper acknowledges only after this exact existing chat mounts.
         }
         .environment(\.hanlinComposerSessionBridge, sessionBridge)
+        .confirmationDialog(
+            String(localized: "home_navigation_exit_failed_title", table: "AgentHomeLive", bundle: HanlinLocalization.bundle),
+            isPresented: Binding(
+                get: { sessionBridge.showsNavigationFailure && !showValidationAlert && !showSettingSheet },
+                set: { sessionBridge.showsNavigationFailure = $0 }
+            ), titleVisibility: .visible,
+            presenting: sessionBridge.navigationFailure
+        ) { failure in
+            Button(String(localized: "home_navigation_retry", table: "AgentHomeLive", bundle: HanlinLocalization.bundle)) {
+                sessionBridge.retryNavigationFailure(id: failure.id, choice: .save)
+            }
+            Button(String(localized: "home_navigation_discard_and_leave", table: "AgentHomeLive", bundle: HanlinLocalization.bundle),
+                   role: .destructive) {
+                sessionBridge.retryNavigationFailure(id: failure.id, choice: .discard)
+            }
+            Button(String(localized: "home_navigation_stay", table: "AgentHomeLive", bundle: HanlinLocalization.bundle), role: .cancel) {
+                sessionBridge.dismissNavigationFailure()
+            }
+        } message: { failure in
+            Text(verbatim: failure.message + "\n\n" + String(localized: "home_navigation_discard_message",
+                table: "AgentHomeLive", bundle: HanlinLocalization.bundle))
+        }
+        .onDisappear {
+            navigationEpoch = UUID()
+            sessionBridge.cancelNavigationPreparation()
+        }
         .environment(\.chatSourceDestination, savedSourceDestination)
         .environment(\.chatOpenSavedSource, { record, destination in
-            savedSourceDestination = destination
-            matchedSnippets[destination.chatRecordID] = (AttributedString(destination.quote), destination.messageID)
-            selectedChatRecord = record
-            if useCompactWorkspace { compactWorkspacePath = [.chat(destination.chatRecordID)] }
+            navigate(preservingChat: destination.chatRecordID, validating: { try requireDestination(record) }) {
+                savedSourceDestination = destination
+                matchedSnippets[destination.chatRecordID] = (AttributedString(destination.quote), destination.messageID)
+                selectedChatRecord = record
+                if useCompactWorkspace { compactWorkspacePath = [.chat(destination.chatRecordID)] }
+            }
         })
         .onGeometryChange(for: CGFloat.self) { proxy in
             proxy.size.width
@@ -381,6 +503,8 @@ struct ListView: View {
             }
         }
         .onChange(of: useCompactWorkspace) { _, isCompact in
+            navigationEpoch = UUID()
+            sessionBridge.cancelNavigationPreparation()
             sessionBridge.beginLayoutModeTransition()
             if isCompact {
                 compactWorkspacePath = HanlinCompactWorkspaceRoute.returningToCompact(
@@ -455,9 +579,10 @@ struct ListView: View {
         }
         .alert(Text("无法新建对话", bundle: HanlinLocalization.bundle), isPresented: $showValidationAlert) {
             Button(hanlin: "前往设置") {
+                sessionBridge.dismissNavigationFailure()
                 showSettingSheet = true
             }
-            Button(hanlin: "取消", role: .cancel) { }
+            Button(hanlin: "取消", role: .cancel) { sessionBridge.dismissNavigationFailure() }
         } message: {
             Text(validationAlertMessage)
         }
@@ -567,8 +692,10 @@ struct ListView: View {
     }
 
     private func openSharedConversation(_ summary: HanlinSharedConversationSummary) {
-        selectedChatRecord = nil
-        sharedHistoryRoute = .conversation(summary.conversationID, originApp: summary.origin.app)
+        navigate {
+            selectedChatRecord = nil
+            sharedHistoryRoute = .conversation(summary.conversationID, originApp: summary.origin.app)
+        }
     }
 
     // MARK: - Main Content
@@ -576,12 +703,14 @@ struct ListView: View {
     
     @ViewBuilder
     private var sidebarContent: some View {
-        List(selection: $selectedChatRecord) {
+        List(selection: guardedSelection) {
             if let sharedHistory {
                 HanlinSharedApplicationShortcuts(coordinator: sharedHistory,
                     selectedAppID: sharedHistoryRoute?.appID) { appID in
-                        selectedChatRecord = nil
-                        sharedHistoryRoute = .appHistory(appID)
+                        navigate {
+                            selectedChatRecord = nil
+                            sharedHistoryRoute = .appHistory(appID)
+                        }
                     }
                 HanlinSharedHistoryRecentSection(coordinator: sharedHistory,
                     excludingIDs: Set(visibleLegacyChatRecords.compactMap(\.id)), search: searchText) { summary in
@@ -665,8 +794,11 @@ struct ListView: View {
         let snippet = snippetPair?.0
 
         Button {
-            sharedHistoryRoute = nil
-            selectedChatRecord = record
+            guard record !== selectedChatRecord || sharedHistoryRoute != nil else { return }
+            navigate(validating: { try requireDestination(record) }) {
+                sharedHistoryRoute = nil
+                selectedChatRecord = record
+            }
         } label: {
             ChatRowView(
                 record: record,
@@ -869,22 +1001,26 @@ struct ListView: View {
 
     @discardableResult
     private func createAuthorizedNewChatRecord(modelID: UUID? = nil) -> ChatRecords? {
+        try? createAuthorizedNewChatRecordThrowing(modelID: modelID)
+    }
+
+    private func createAuthorizedNewChatRecordThrowing(modelID: UUID? = nil) throws -> ChatRecords {
         do {
             return try HanlinConversationCreation.create(in: modelContext, modelID: modelID)
         } catch HanlinApplicationError.noChatModelReady {
             validationAlertMessage = String(localized: "No chat model is ready. Enable a provider or make an on-device model available in Settings.", bundle: HanlinLocalization.bundle)
             validationSettingType = .apiKeys
             showValidationAlert = true
-            return nil
+            throw HanlinApplicationError.noChatModelReady
         } catch {
             print("Error saving new chat: \(error.localizedDescription)")
-            return nil
+            throw error
         }
     }
 
     private func addNewChat() {
-        guard let newChat = createAuthorizedNewChatRecord() else { return }
-        DispatchQueue.main.async {
+        navigate {
+            let newChat = try createAuthorizedNewChatRecordThrowing()
             if !useCompactWorkspace {
                 selectedChatRecord = newChat
             } else if let id = newChat.id {
