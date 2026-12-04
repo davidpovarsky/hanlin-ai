@@ -287,6 +287,295 @@ struct OpenUILocalPreviewTests {
         // treats lack of observability as a successful no-acquisition result.
     }
 
+    @Test func nativeGalleryPreviewReusesTheSelectedLoadedImageAndClosesLocally() async throws {
+        try #require(URLProtocol.registerClass(OpenUIPreviewImageProtocol.self))
+        defer { URLProtocol.unregisterClass(OpenUIPreviewImageProtocol.self) }
+        let token = UUID().uuidString.lowercased()
+        let firstURL = try #require(URL(string: "https://hanlin-gallery-" + token + ".invalid/first.png"))
+        let secondURL = try #require(URL(string: "https://hanlin-gallery-" + token + ".invalid/second.png"))
+        let firstImage = galleryPNG(.red), secondImage = galleryPNG(.blue)
+        try #require(firstImage != secondImage, "The actual selected-image oracle requires distinct payloads")
+        OpenUIPreviewImageProtocol.observe(firstURL, image: firstImage)
+        OpenUIPreviewImageProtocol.observe(secondURL, image: secondImage)
+        defer { for url in [firstURL, secondURL] { OpenUIPreviewImageProtocol.remove(url) } }
+        let firstAlt = "First actual image", secondAlt = "תמונה שנייה 🖼️"
+        let fixture = try fixture(galleryProgram([(firstURL, firstAlt), (secondURL, secondAlt)]))
+        let recorder = Recorder()
+        try await withHost(block(fixture, configuration: .bundled, recorder: recorder)) { host in
+            _ = try await readyWebView(in: host.view)
+            _ = try await galleryButton(label: firstAlt, in: host.view)
+            let second = try await galleryButton(label: secondAlt, in: host.view)
+            let firstRequests = OpenUIPreviewImageProtocol.count(firstURL)
+            let secondRequests = OpenUIPreviewImageProtocol.count(secondURL)
+            try #require(firstRequests > 0 && secondRequests > 0,
+                "Both original AsyncImage acquisitions must actually succeed before testing reuse")
+
+            #expect(second.accessibilityActivate())
+            try await expectGalleryPreview(secondAlt, in: host)
+            try await expectGalleryPixels(.blue, in: host)
+            #expect(OpenUIPreviewImageProtocol.count(firstURL) == firstRequests)
+            #expect(OpenUIPreviewImageProtocol.count(secondURL) == secondRequests)
+            try await closeGalleryPreview(in: host)
+            let first = try await galleryButton(label: firstAlt, in: host.view)
+            #expect(first.accessibilityActivate())
+            try await expectGalleryPreview(firstAlt, in: host)
+            try await expectGalleryPixels(.red, in: host)
+            try await closeGalleryPreview(in: host)
+            #expect(OpenUIPreviewImageProtocol.count(firstURL) == firstRequests)
+            #expect(OpenUIPreviewImageProtocol.count(secondURL) == secondRequests,
+                "Selecting and closing the sheet must reuse the already loaded image")
+            #expect(recorder.production.isEmpty && recorder.preview.isEmpty,
+                "Native expansion and close must never dispatch a Host action")
+        }
+    }
+
+    @Test(arguments: ["source", "policy", "navigation"])
+    func nativeGalleryPreviewRetiresOnOriginalSourcePolicyOrNavigationChange(_ change: String) async throws {
+        try #require(URLProtocol.registerClass(OpenUIPreviewImageProtocol.self))
+        defer { URLProtocol.unregisterClass(OpenUIPreviewImageProtocol.self) }
+        let token = UUID().uuidString.lowercased()
+        let oldURL = try #require(URL(string: "https://hanlin-gallery-" + token + ".invalid/old.png"))
+        let nextURL = try #require(URL(string: "https://hanlin-gallery-" + token + ".invalid/current.png"))
+        for url in [oldURL, nextURL] { OpenUIPreviewImageProtocol.observe(url) }
+        defer { for url in [oldURL, nextURL] { OpenUIPreviewImageProtocol.remove(url) } }
+        let oldAlt = "Original image", nextAlt = "Current source image"
+        let fixture = try fixture(galleryProgram([(oldURL, oldAlt)])), recorder = Recorder()
+        try await withHost(block(fixture, configuration: .bundled, recorder: recorder)) { host in
+            let web = try await readyWebView(in: host.view)
+            let originalButton = try await galleryButton(label: oldAlt, in: host.view)
+            #expect(originalButton.accessibilityActivate())
+            try await expectGalleryPreview(oldAlt, in: host)
+            let acquired = OpenUIPreviewImageProtocol.count(oldURL)
+            try #require(acquired > 0)
+
+            if change == "navigation" {
+                // Use the actual existing WK document/navigation path. No
+                // delegate replacement or synthetic renderer lifecycle event.
+                try #require(web.reload() != nil)
+            } else if change == "policy" {
+                host.rootView = block(fixture, configuration: .init(policy: .localPreview,
+                    onPreviewAction: { recorder.preview.append($0) }), recorder: recorder)
+            } else {
+                let replacement = replacingProgram(in: fixture,
+                    with: try galleryProgram([(nextURL, nextAlt)]))
+                host.rootView = block(replacement, configuration: .bundled, recorder: recorder)
+            }
+            host.view.layoutIfNeeded()
+            try await eventually { host.presentedViewController == nil }
+            try await waitForGeneration(2, in: web)
+            #expect(findWebView(in: host.view) === web,
+                "These replacements must retain the original native host and WK owner")
+
+            if change == "policy" {
+                try await eventually { findGalleryElement(label: oldAlt, in: host.view) != nil }
+                #expect(findGalleryElement(label: oldAlt, button: true, in: host.view) == nil)
+                _ = originalButton.accessibilityActivate()
+                try await Task.sleep(for: .milliseconds(300))
+                #expect(host.presentedViewController == nil)
+                #expect(OpenUIPreviewImageProtocol.count(oldURL) == acquired)
+            } else {
+                let currentAlt = change == "source" ? nextAlt : oldAlt
+                let currentButton = try await galleryButton(label: currentAlt, in: host.view)
+                #expect(currentButton.accessibilityActivate())
+                try await expectGalleryPreview(currentAlt, in: host)
+                try await closeGalleryPreview(in: host)
+                if change == "source" {
+                    #expect(OpenUIPreviewImageProtocol.count(nextURL) > 0)
+                    #expect(OpenUIPreviewImageProtocol.count(oldURL) == acquired)
+                }
+            }
+            #expect(recorder.production.isEmpty && recorder.preview.isEmpty)
+        }
+    }
+
+    @Test func nativeGalleryPreviewRetiresWhenItsRealParentIsRemoved() async throws {
+        try #require(URLProtocol.registerClass(OpenUIPreviewImageProtocol.self))
+        defer { URLProtocol.unregisterClass(OpenUIPreviewImageProtocol.self) }
+        let url = try #require(URL(string: "https://hanlin-gallery-" + UUID().uuidString.lowercased() + ".invalid/parent.png"))
+        OpenUIPreviewImageProtocol.observe(url)
+        defer { OpenUIPreviewImageProtocol.remove(url) }
+        let alt = "Retained native image control"
+        let fixture = try fixture(galleryProgram([(url, alt)])), recorder = Recorder()
+        let content = block(fixture, configuration: .bundled, recorder: recorder)
+        try await withHost(GalleryParent(block: content)) { host in
+            _ = try await readyWebView(in: host.view)
+            let originalButton = try await galleryButton(label: alt, in: host.view)
+            #expect(originalButton.accessibilityActivate())
+            try await expectGalleryPreview(alt, in: host)
+            let acquired = OpenUIPreviewImageProtocol.count(url)
+            try #require(acquired > 0)
+            host.rootView = GalleryParent(block: nil)
+            host.view.layoutIfNeeded()
+            try await eventually {
+                host.presentedViewController == nil && findWebView(in: host.view) == nil
+            }
+            // Public native-control retirement witness. UIKit may decline to
+            // deliver this retired AX action; it is not a private callback probe.
+            _ = originalButton.accessibilityActivate()
+            try await Task.sleep(for: .milliseconds(300))
+            #expect(host.presentedViewController == nil)
+            #expect(OpenUIPreviewImageProtocol.count(url) == acquired)
+            host.rootView = GalleryParent(block: block(fixture, configuration: .bundled, recorder: recorder))
+            host.view.layoutIfNeeded()
+            _ = try await readyWebView(in: host.view)
+            let currentButton = try await galleryButton(label: alt, in: host.view)
+            #expect(currentButton.accessibilityActivate())
+            try await expectGalleryPreview(alt, in: host)
+            try await closeGalleryPreview(in: host)
+            #expect(recorder.production.isEmpty && recorder.preview.isEmpty)
+        }
+    }
+
+    private struct GalleryParent: View {
+        let block: OpenUIBlock?
+        var body: some View { if let block { block } }
+    }
+
+    private enum GalleryPixel: Equatable { case red, blue }
+
+    private func galleryPNG(_ color: GalleryPixel) -> Data {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        format.preferredRange = .standard
+        let size = CGSize(width: 8, height: 8)
+        return UIGraphicsImageRenderer(size: size, format: format).pngData { context in
+            context.cgContext.setFillColor((color == .red ? UIColor.red : UIColor.blue).cgColor)
+            context.cgContext.fill(CGRect(origin: .zero, size: size))
+        }
+    }
+
+    private func expectGalleryPixels<Content: View>(_ expected: GalleryPixel,
+        in host: UIHostingController<Content>) async throws {
+        let sheet = try #require(host.presentedViewController)
+        try await eventually { !sheet.isBeingPresented && !sheet.isBeingDismissed && sheet.transitionCoordinator == nil }
+        let window = try #require(sheet.view.window)
+        try #require(window === host.view.window && window.isKeyWindow && !window.isHidden && window.alpha > 0)
+        let scene = try #require(window.windowScene)
+        try #require(scene.activationState == .foregroundActive,
+            "Pixel evidence requires the actual original foreground native window")
+        let image = try #require(findGalleryElement(identifier: "openui-native-gallery-preview-image", in: sheet.view))
+        let imageRect = window.convert(image.accessibilityFrame, from: scene.screen.coordinateSpace)
+        try #require(imageRect.minX.isFinite && imageRect.minY.isFinite &&
+            imageRect.width.isFinite && imageRect.height.isFinite &&
+            imageRect.width > 4 && imageRect.height > 4 && window.bounds.contains(imageRect))
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        format.preferredRange = .standard
+        var complete = false
+        let capture = UIGraphicsImageRenderer(size: window.bounds.size, format: format).image { _ in
+            complete = window.drawHierarchy(in: CGRect(origin: .zero, size: window.bounds.size), afterScreenUpdates: true)
+        }
+        try #require(complete, "The actual window capture must include all native image data")
+        let bitmap = try #require(capture.cgImage)
+        try #require(capture.scale == 1)
+        let pixelBounds = CGRect(x: 0, y: 0, width: CGFloat(bitmap.width), height: CGFloat(bitmap.height))
+        let interior = min(imageRect.width, imageRect.height) / 4
+        let points = [CGPoint(x: imageRect.midX, y: imageRect.midY),
+                      CGPoint(x: imageRect.midX - interior, y: imageRect.midY),
+                      CGPoint(x: imageRect.midX + interior, y: imageRect.midY),
+                      CGPoint(x: imageRect.midX, y: imageRect.midY - interior),
+                      CGPoint(x: imageRect.midX, y: imageRect.midY + interior)]
+        let colorSpace = try #require(CGColorSpace(name: CGColorSpace.sRGB))
+        for point in points {
+            // Accessibility is in screen points; the measured window conversion
+            // and explicit scale1 yield the actual capture's pixel coordinates.
+            let rect = CGRect(x: (point.x - window.bounds.minX).rounded(.down),
+                              y: (point.y - window.bounds.minY).rounded(.down), width: 1, height: 1)
+            try #require(pixelBounds.contains(rect), "Cropping must not silently clip an invalid sample")
+            let pixel = try #require(bitmap.cropping(to: rect))
+            try #require(pixel.width == 1 && pixel.height == 1)
+            var rgba = [UInt8](repeating: 0, count: 4)
+            try rgba.withUnsafeMutableBytes { bytes in
+                let candidate = CGContext(data: bytes.baseAddress, width: 1, height: 1,
+                    bitsPerComponent: 8, bytesPerRow: 4, space: colorSpace,
+                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue)
+                let context = try #require(candidate)
+                context.draw(pixel, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+            }
+            let red = Int(rgba[0]), green = Int(rgba[1]), blue = Int(rgba[2])
+            #expect(rgba[3] > 240)
+            if expected == .red {
+                #expect(red > green + 80 && red > blue + 80,
+                    "The actual preview must show the first red payload, not only its matching alt text")
+            } else {
+                #expect(blue > red + 80 && blue > green + 80,
+                    "The actual preview must show the second blue payload, not the first image")
+            }
+        }
+    }
+
+    private func galleryProgram(_ images: [(URL, String)]) throws -> String {
+        let supplied = images.map { ["src": $0.0.absoluteString, "alt": $0.1] }
+        return "root = ImageGallery(" + String(decoding: try JSONEncoder().encode(supplied), as: UTF8.self) + ")"
+    }
+
+    private func replacingProgram(in fixture: Fixture, with program: String) -> Fixture {
+        let part = fixture.part
+        return .init(part: .init(id: part.id, identity: part.identity, streamOrder: part.streamOrder,
+            catalogVersions: part.catalogVersions, payload: .openUI(program: program, target: .swiftui),
+            isComplete: part.isComplete), state: fixture.state)
+    }
+
+    private func galleryButton(label: String, in view: UIView) async throws -> NSObject {
+        try await eventually {
+            guard let button = findGalleryElement(label: label, button: true, in: view) else { return false }
+            return !button.accessibilityTraits.contains(.notEnabled)
+        }
+        return try #require(findGalleryElement(label: label, button: true, in: view))
+    }
+
+    private func expectGalleryPreview<Content: View>(_ alt: String,
+        in host: UIHostingController<Content>) async throws {
+        try await eventually {
+            guard let sheet = host.presentedViewController else { return false }
+            return findGalleryElement(identifier: "openui-native-gallery-preview-image", in: sheet.view)?
+                .accessibilityLabel == alt
+        }
+        let sheet = try #require(host.presentedViewController)
+        #expect(findGalleryElement(identifier: "openui-native-gallery-preview-image", in: sheet.view)?
+            .accessibilityLabel == alt)
+    }
+
+    private func closeGalleryPreview<Content: View>(in host: UIHostingController<Content>) async throws {
+        let sheet = try #require(host.presentedViewController)
+        let close = try #require(findGalleryElement(identifier: "openui-native-gallery-preview-close",
+                                                    button: true, in: sheet.view))
+        #expect(close.accessibilityActivate())
+        try await eventually { host.presentedViewController == nil }
+    }
+
+    /// Original App native-fixture public AX traversal, with cycle protection.
+    /// This activates the shipping SwiftUI control rather than a test callback.
+    private func findGalleryElement(identifier: String? = nil, label: String? = nil,
+                                    button: Bool = false, in view: UIView) -> NSObject? {
+        var visited: Set<ObjectIdentifier> = []
+        func find(_ object: NSObject) -> NSObject? {
+            guard visited.insert(ObjectIdentifier(object)).inserted else { return nil }
+            let matchesID = identifier != nil &&
+                (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier == identifier
+            let matchesLabel = label != nil && object.accessibilityLabel == label
+            if (matchesID || matchesLabel), !button || object.accessibilityTraits.contains(.button) { return object }
+            if let view = object as? UIView {
+                for child in view.subviews { if let found = find(child) { return found } }
+            }
+            for child in (object.accessibilityElements ?? []) + (object.automationElements ?? []) {
+                if let child = child as? NSObject, let found = find(child) { return found }
+            }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 {
+                for index in 0..<count {
+                    if let child = object.accessibilityElement(at: index) as? NSObject,
+                       let found = find(child) { return found }
+                }
+            }
+            return nil
+        }
+        return find(view)
+    }
+
     private func fixture(_ program: String, target: OpenUIRenderTarget = .swiftui) throws -> Fixture {
         let host = try OpenUICatalogs.host(appID: "openui-preview-tests", capabilities: ["original-host-actions"])
         let identity = PresentationMessageIdentity(appID: host.appID, conversationID: UUID(), messageID: UUID())
@@ -407,9 +696,14 @@ struct OpenUILocalPreviewTests {
 /// This final subclass adds no mutable instance state. All shared request counts
 /// are protected by Mutex; Foundation owns the inherited protocol/client state.
 private final class OpenUIPreviewImageProtocol: URLProtocol, @unchecked Sendable {
-    private static let requests = Mutex<[String: Int]>([:])
-    static func observe(_ url: URL) { requests.withLock { $0[url.absoluteString] = 0 } }
-    static func count(_ url: URL) -> Int { requests.withLock { $0[url.absoluteString] ?? 0 } }
+    private struct Observation: Sendable {
+        var count = 0
+        let image: Data?
+    }
+    private static let requests = Mutex<[String: Observation]>([:])
+    static func observe(_ url: URL) { requests.withLock { $0[url.absoluteString] = .init(image: nil) } }
+    static func observe(_ url: URL, image: Data) { requests.withLock { $0[url.absoluteString] = .init(image: image) } }
+    static func count(_ url: URL) -> Int { requests.withLock { $0[url.absoluteString]?.count ?? 0 } }
     static func remove(_ url: URL) { _ = requests.withLock { $0.removeValue(forKey: url.absoluteString) } }
     override class func canInit(with request: URLRequest) -> Bool {
         guard let url = request.url else { return false }
@@ -420,10 +714,13 @@ private final class OpenUIPreviewImageProtocol: URLProtocol, @unchecked Sendable
         guard let url = request.url else {
             client?.urlProtocol(self, didFailWithError: URLError(.badURL)); return
         }
-        Self.requests.withLock { $0[url.absoluteString, default: 0] += 1 }
+        let suppliedImage = Self.requests.withLock {
+            $0[url.absoluteString, default: .init(image: nil)].count += 1
+            return $0[url.absoluteString]?.image
+        }
         guard let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
                                             headerFields: ["Content-Type": "image/png"]),
-              let pixel = Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jQmcAAAAASUVORK5CYII=") else {
+              let pixel = suppliedImage ?? Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jQmcAAAAASUVORK5CYII=") else {
             client?.urlProtocol(self, didFailWithError: URLError(.cannotDecodeContentData)); return
         }
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
