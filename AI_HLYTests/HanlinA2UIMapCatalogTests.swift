@@ -144,6 +144,9 @@ struct HanlinA2UIMapCatalogTests {
             #expect(HanlinA2UIMapContent(node: node) == nil)
         }
         try update(session, path: "/distance", value: NSNull())
+        #expect(HanlinA2UIMapContent(node: node) == nil,
+                "The original path-null update deletes the required bound route value.")
+        try replaceRootField(session, key: "distance", value: NSNull())
         let nullDistance = try #require(HanlinA2UIMapContent(node: node))
         #expect(nullDistance.map.routes[0].distance == nil)
         try update(session, path: "/distance", value: 0)
@@ -151,8 +154,22 @@ struct HanlinA2UIMapCatalogTests {
         try update(session, path: "/routeName", value: ["private": "must-not-display"])
         #expect(HanlinA2UIMapContent(node: node) == nil)
         try update(session, path: "/routeName", value: NSNull())
+        #expect(HanlinA2UIMapContent(node: node) == nil,
+                "An unresolved optional route binding is distinct from a stored JSON null.")
+        try replaceRootField(session, key: "routeName", value: NSNull())
         let nullName = try #require(HanlinA2UIMapContent(node: node))
         #expect(nullName.map.routes[0].name == nil)
+
+        for value in [false, 17, ["private": "must-not-display"], ["first"]] as [Any] {
+            try update(session, path: "/selected", value: value)
+            #expect(HanlinA2UIMapContent(node: node) == nil,
+                    "Only absent, null or a real string can represent optional selection.")
+        }
+        try update(session, path: "/selected", value: NSNull())
+        let clearedModel = try #require(session.surface("map")).dataModel
+        #expect(clearedModel.get("/selected") == nil)
+        let absentSelection = try #require(HanlinA2UIMapContent(node: node))
+        #expect(absentSelection.selectedId == nil)
 
         var absent = component()
         absent["points"] = [["id": "unresolved", "name": "Actual source",
@@ -186,6 +203,9 @@ struct HanlinA2UIMapCatalogTests {
         #expect(binding.wrappedValue == "second")
         binding.wrappedValue = nil
         #expect(binding.wrappedValue == nil)
+        let clearedModel = try #require(session.surface("map")).dataModel
+        #expect(clearedModel.get("/selected") == nil,
+                "The original local binding clears its source slot without making the Map unavailable.")
         let cleared = try #require(HanlinA2UIMapContent(node: map))
         #expect(cleared.selectedId == nil)
         try update(session, path: "/selected", value: "first")
@@ -337,12 +357,12 @@ struct HanlinA2UIMapCatalogTests {
             try session.receive(encoded(["version": "1.0", "updateComponents": [
                 "surfaceId": "map", "components": [
                     ["id": "root", "component": "Column", "@catalogId": HanlinA2UIIngress.catalogID,
-                     "children": ["map-view", "submit"]],
-                    component(id: "map-view"),
+                     "children": ["map_view", "submit"]],
+                    component(id: "map_view"),
                     ["id": "submit", "component": "Button", "@catalogId": HanlinA2UIIngress.catalogID,
-                     "child": "submit-label", "action": ["event": [
+                     "child": "submit_label", "action": ["event": [
                         "name": "confirm_map_point", "context": ["selected": ["@path": "/selected"]]]]],
-                    ["id": "submit-label", "component": "Text", "@catalogId": HanlinA2UIIngress.catalogID,
+                    ["id": "submit_label", "component": "Text", "@catalogId": HanlinA2UIIngress.catalogID,
                      "text": "Confirm selected point"]
                 ]
             ]])).get()
@@ -355,12 +375,22 @@ struct HanlinA2UIMapCatalogTests {
     private func mapNode(_ session: HanlinA2UISession) throws -> Node {
         let root = try #require(session.surface("map")?.rootNode)
         if root.type == "Map" { return root }
-        return try #require(root.children(for: "children").first { $0.id == "map-view" })
+        return try #require(root.children(for: "children").first { $0.id == "map_view" })
     }
 
     private func update(_ session: HanlinA2UISession, path: String, value: Any) throws {
         try session.receive(encoded(["version": "1.0", "updateDataModel": [
             "surfaceId": "map", "path": path, "value": value]])).get()
+    }
+
+    /// A path-null update deletes a slot in the original SDK. Replacing the
+    /// actual enclosing object preserves a literal nested null without bypassing ingress.
+    private func replaceRootField(_ session: HanlinA2UISession, key: String, value: Any) throws {
+        let surface = try #require(session.surface("map"))
+        let bytes = try JSONEncoder().encode(surface.dataModel.data)
+        var root = try #require(try JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+        root[key] = value
+        try update(session, path: "/", value: root)
     }
 
     private func replace(_ session: HanlinA2UISession, component: [String: Any]) throws {
