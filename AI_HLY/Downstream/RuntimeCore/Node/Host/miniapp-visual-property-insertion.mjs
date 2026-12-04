@@ -27,7 +27,7 @@ export function createMiniAppVisualPropertyInsertion(context) {
       return;
     }
     if (sourceFile.parseDiagnostics.some(diagnostic => diagnostic.start !== undefined
-      && diagnostic.start < opening.end
+      && diagnostic.start <= opening.end
       && diagnostic.start + (diagnostic.length ?? 0) >= opening.getStart(sourceFile))) {
       unavailable('INCOMPLETE_ELEMENT', 'Complete this JSX element before adding a property.');
       return;
