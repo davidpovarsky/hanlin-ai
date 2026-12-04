@@ -353,10 +353,14 @@ public final class HanlinAgentDelegationCoordinator {
             try Task.checkCancellation()
             guard !cancellationRequested, !cancelledIDs.contains(request.id) else { throw CancellationError() }
             let child = try await factory(request)
-            session = child
+            // A returned value is not owned until its identity and idle state are
+            // admitted. Rejecting a parent, foreign or reused Session must never
+            // revoke the real owner's work or attribute its identity to this child.
             guard child.identity.id != parent.id, child.identity.conversationID != parent.conversationID,
                   child.identity.context.namespace == parent.context.namespace,
+                  !child.isRunning, !child.isInvalidated,
                   usedSessionIDs.insert(child.identity.id).inserted else { throw HanlinHostError.invalidContext }
+            session = child
             sessions[request.id] = child
             try Task.checkCancellation()
             let lineage = HanlinAgentRunLineage(parentSessionID: parent.id, parentRunID: parentRunID,
