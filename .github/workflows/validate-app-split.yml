@@ -33,7 +33,7 @@ on:
         required: false
         default: ''
       foreground_proof_run_id:
-        description: Completed original native foreground53 proof to validate for paired reuse
+        description: Completed original native foreground53 proof to validate for standalone or paired reuse
         type: string
         required: false
         default: ''
@@ -93,7 +93,7 @@ on:
         default: ''
         required: false
       foreground_proof_run_id:
-        description: Completed original native foreground53 proof to validate for paired reuse
+        description: Completed original native foreground53 proof to validate for standalone or paired reuse
         type: string
         required: false
         default: ''
@@ -231,8 +231,8 @@ jobs:
       RUNTIME_CORE_ARTIFACT_RUN_ID: ${{ inputs.runtime_bundle_artifact_run_id }}
       SDK_NATIVE_LOCKED_INPUTS: ${{ inputs.sdk_native_locked_inputs }}
       HOST_PROOF_RUN_ID: ${{ inputs.host_proof_run_id }}
-      FOREGROUND_PROOF_RUN_ID: ${{ inputs.paired_product_acceptance && inputs.foreground_proof_run_id || '' }}
-      PAIRED_PROOF_REUSE_REQUIRED: ${{ inputs.paired_product_acceptance && inputs.host_proof_run_id != '' && inputs.foreground_proof_run_id != '' }}
+      FOREGROUND_PROOF_RUN_ID: ${{ inputs.foreground_proof_run_id }}
+      PAIRED_PROOF_REUSE_REQUIRED: ${{ inputs.host_proof_run_id != '' && inputs.foreground_proof_run_id != '' }}
       SPLIT_DERIVED_DATA: ${{ github.workspace }}/build/AppSplitDerivedData
       SPLIT_NATIVE_TEST_SCOPE: ${{ inputs.native_test_scope || 'baseline' }}
     steps:

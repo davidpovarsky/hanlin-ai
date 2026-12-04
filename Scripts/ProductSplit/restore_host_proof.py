@@ -70,7 +70,14 @@ def restore(run_id):
         if not ' '.join(raw['preflight.log'].split()).startswith(' '.join(current.split())+' '):
             raise ValueError('Mac OS/architecture/Xcode fingerprint changed')
         focused, complete = summary(raw['package-lifecycle.log']), summary(raw['native-dependencies.log'])
-        if focused != {'tests':7,'pass':7,'fail':0,'skipped':0} or complete != {'tests':153,'pass':152,'fail':0,'skipped':1}:
+        # Preserve the original complete signature and admit the current
+        # 47264940363 Host cohort. Counts do not replace the unchanged verifier
+        # below: every Host/test/fixture/build input and Node fingerprint must match.
+        complete_signatures = (
+            {'tests':153,'pass':152,'fail':0,'skipped':1},
+            {'tests':220,'pass':219,'fail':0,'skipped':1},
+        )
+        if focused != {'tests':7,'pass':7,'fail':0,'skipped':0} or complete not in complete_signatures:
             raise ValueError('Original exact Host case counts changed or were incomplete')
         fingerprint = output('node','-p','JSON.stringify({versions:process.versions,platform:process.platform,arch:process.arch})').strip()
         subprocess.run(['python3','Scripts/Runtime/runtime_host_archive.py','reuse',str(host),
@@ -319,10 +326,9 @@ def main():
     with open(os.environ['GITHUB_OUTPUT'],'a') as stream:
         stream.write('reused='+str(reused).lower()+'\n')
     print(json.dumps(result))
-    # The standalone workflow exposes the shared Host proof input while its
-    # separate foreground input is wired only for the paired lane. Reuse the
-    # same explicitly supplied origin through the full existing 53-case
-    # source/toolchain/receipt verifier; an invalid origin still executes tests.
+    # Both product modes can name distinct original Host and foreground runs.
+    # Preserve the legacy single-origin fallback when no foreground is supplied;
+    # every origin still passes its original source/toolchain/receipt verifier.
     foreground_id = os.environ.get('FOREGROUND_PROOF_RUN_ID','') or run_id
     foreground = {'status':'NOT_REQUESTED','scope':'Native foreground prerequisites only'}
     foreground_reused = False
@@ -338,7 +344,7 @@ def main():
         stream.write('foreground_reused='+str(foreground_reused).lower()+'\n')
     print(json.dumps(foreground))
     if os.environ.get('PAIRED_PROOF_REUSE_REQUIRED') == 'true' and not (reused and foreground_reused):
-        raise SystemExit('Requested paired proof reuse was invalidated; original receipts retained. '
+        raise SystemExit('Requested Host/foreground proof reuse was invalidated; original receipts retained. '
                          'Inspect the mismatch before executing any prerequisite suite.')
 
 

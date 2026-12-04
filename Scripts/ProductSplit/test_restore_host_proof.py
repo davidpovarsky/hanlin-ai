@@ -286,5 +286,192 @@ with patch.object(guard, 'restore', rejected if sys.argv[3] == 'host' else admit
             self.assertEqual(outputs.read_text().splitlines(), ['reused=false','foreground_reused=false'])
 
 
+class HostProofRestorationTests(unittest.TestCase):
+    """Constructed transport controls; no Host/native suite or archive is certified."""
+
+    def restore_fixture(self, complete, *, focused=(7, 7, 0, 0),
+                        source_error=False, changed_platform=False, bad_digest=False):
+        def raw_counts(values):
+            return ''.join(f'ℹ {name} {value}\n' for name, value in
+                           zip(('tests', 'pass', 'fail', 'skipped'), values))
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            evidence = root/'evidence'
+            evidence.mkdir()
+            platform = {'sw_vers': 'ProductName: macOS\nProductVersion: 27.0.1\nBuildVersion: 26A434\n',
+                        'uname': 'arm64\n', 'xcodebuild': 'Xcode 27.2\nBuild version 27B52\n'}
+            raw_platform = ''.join(platform.values()) + 'Original remaining preflight output\n'
+            if changed_platform:
+                raw_platform = raw_platform.replace('27B52', '27B51')
+            host_files = {'RuntimeHostResources.zip': b'constructed guard fixture; not a Runtime Host',
+                          'host-metadata.json': b'{"tests":"passed"}\n',
+                          'runtime-host.sha256': b'constructed fixture\n'}
+            stream = io.BytesIO()
+            with zipfile.ZipFile(stream, 'w') as packed:
+                for name, data in host_files.items():
+                    packed.writestr('runtime-host/'+name, data)
+                packed.writestr('app-split-evidence/preflight.log', raw_platform)
+                packed.writestr('app-split-evidence/package-lifecycle.log', raw_counts(focused))
+                packed.writestr('app-split-evidence/native-dependencies.log', raw_counts(complete))
+            archive = stream.getvalue()
+            repository, origin = 'davidpovarsky/hanlin-ai', '47264940363'
+            steps = ['Verify actual Mac toolchain, disk and installed simulator tooling',
+                     'Reproduce and verify affected package lifecycle on the actual Mac first',
+                     'Prepare existing native dependencies and Runtime host']
+            responses = {
+                f'repos/{repository}/actions/runs/{origin}':
+                    {'status': 'completed', 'head_repository': {'full_name': repository}, 'head_sha': 'a'*40},
+                f'repos/{repository}/actions/runs/{origin}/jobs?per_page=100':
+                    {'jobs': [{'name': 'miniapps', 'id': 144813162459,
+                               'steps': [{'name': name, 'conclusion': 'success'} for name in steps]}]},
+                f'repos/{repository}/actions/runs/{origin}/artifacts':
+                    {'artifacts': [{'name': 'app-split-'+origin, 'expired': False, 'id': 15811244836,
+                                    'digest': 'sha256:'+('0'*64 if bad_digest else
+                                                          hashlib.sha256(archive).hexdigest())}]},
+            }
+            fingerprint = '{"versions":{"node":"fixture"},"platform":"darwin","arch":"arm64"}'
+            verifier_calls = []
+
+            def output(*argv):
+                if argv[:2] == ('gh', 'api'):
+                    return json.dumps(responses[argv[2]])
+                if argv[0] in platform:
+                    return platform[argv[0]]
+                self.assertEqual(argv, ('node', '-p',
+                                       'JSON.stringify({versions:process.versions,platform:process.platform,arch:process.arch})'))
+                return fingerprint
+
+            def run(argv, **kwargs):
+                self.assertTrue(kwargs['check'])
+                self.assertEqual(kwargs['cwd'], root)
+                if argv[:2] == ['gh', 'api']:
+                    self.assertEqual(argv[2], f'repos/{repository}/actions/artifacts/15811244836/zip')
+                    kwargs['stdout'].write(archive)
+                    return subprocess.CompletedProcess(argv, 0)
+                self.assertEqual(argv[:3], ['python3', 'Scripts/Runtime/runtime_host_archive.py', 'reuse'])
+                self.assertEqual(argv[4:], ['--node-fingerprint', fingerprint])
+                self.assertEqual({p.name:p.read_bytes() for p in Path(argv[3]).iterdir()}, host_files)
+                verifier_calls.append(argv)
+                if source_error:
+                    raise subprocess.CalledProcessError(1, argv)
+                return subprocess.CompletedProcess(argv, 0)
+
+            result, error = None, None
+            with patch.object(guard, 'ROOT', root), patch.object(guard, 'EVIDENCE', evidence), \
+                 patch.dict(os.environ, {'GITHUB_REPOSITORY': repository, 'RUNNER_TEMP': str(root)}), \
+                 patch.object(guard, 'output', side_effect=output), \
+                 patch.object(guard.subprocess, 'run', side_effect=run):
+                try:
+                    result = guard.restore(origin)
+                except (ValueError, subprocess.CalledProcessError) as caught:
+                    error = caught
+            destination = root/'build/runtime-host'
+            copied = {p.name:p.read_bytes() for p in destination.iterdir()} if destination.exists() else {}
+            proof = evidence/'reused-host-origin'/origin
+            retained = sorted(p.name for p in proof.iterdir()) if proof.exists() else []
+            return result, error, verifier_calls, copied, retained, host_files
+
+    def test_current_complete220_is_admitted_before_unchanged_archive_verifier(self):
+        result, error, calls, copied, retained, expected = self.restore_fixture((220, 219, 0, 1))
+        self.assertIsNone(error)
+        self.assertEqual(result['host'], {'tests':220, 'pass':219, 'fail':0, 'skipped':1})
+        self.assertEqual(result['status'], 'REUSED_VERIFIED_PASS')
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(copied, expected)
+        self.assertEqual(retained, ['native-dependencies.log', 'package-lifecycle.log', 'preflight.log'])
+
+    def test_original_complete153_retains_compatibility(self):
+        result, error, calls, copied, _, expected = self.restore_fixture((153, 152, 0, 1))
+        self.assertIsNone(error)
+        self.assertEqual(result['host'], {'tests':153, 'pass':152, 'fail':0, 'skipped':1})
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(copied, expected)
+
+    def assert_counts_rejected(self, complete, **kwargs):
+        result, error, calls, copied, retained, _ = self.restore_fixture(complete, **kwargs)
+        self.assertIsNone(result)
+        self.assertIsInstance(error, ValueError)
+        self.assertIn('exact Host case counts', str(error))
+        self.assertEqual((calls, copied, retained), ([], {}, []))
+
+    def test_unreviewed_case_count_is_rejected(self):
+        for count in (152, 154, 219, 221):
+            with self.subTest(count=count):
+                self.assert_counts_rejected((count, count-1, 0, 1))
+
+    def test_any_failed_case_is_rejected(self):
+        self.assert_counts_rejected((220, 218, 1, 1))
+
+    def test_extra_skip_is_rejected(self):
+        self.assert_counts_rejected((220, 218, 0, 2))
+
+    def test_changed_zero_skip_signature_is_rejected(self):
+        self.assert_counts_rejected((220, 220, 0, 0))
+
+    def test_incomplete_focused_lifecycle_is_rejected(self):
+        self.assert_counts_rejected((220, 219, 0, 1), focused=(7, 6, 1, 0))
+
+    def test_current_counts_cannot_bypass_original_source_verifier(self):
+        result, error, calls, copied, retained, _ = self.restore_fixture((220, 219, 0, 1), source_error=True)
+        self.assertIsNone(result)
+        self.assertIsInstance(error, subprocess.CalledProcessError)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual((copied, retained), ({}, []))
+
+    def test_changed_platform_cannot_restore_or_publish_proof(self):
+        result, error, calls, copied, retained, _ = self.restore_fixture((220, 219, 0, 1), changed_platform=True)
+        self.assertIsNone(result)
+        self.assertIn('fingerprint changed', str(error))
+        self.assertEqual((calls, copied, retained), ([], {}, []))
+
+    def test_bad_outer_digest_cannot_restore_or_publish_proof(self):
+        result, error, calls, copied, retained, _ = self.restore_fixture((220, 219, 0, 1), bad_digest=True)
+        self.assertIsNone(result)
+        self.assertIn('outer checksum mismatch', str(error))
+        self.assertEqual((calls, copied, retained), ([], {}, []))
+
+
+class DistinctOriginWorkflowTests(unittest.TestCase):
+    def assert_origins(self, foreground_id, required):
+        with tempfile.TemporaryDirectory() as temporary:
+            evidence = Path(temporary)
+            with patch.object(guard, 'EVIDENCE', evidence), patch.dict(os.environ, {
+                    'HOST_PROOF_RUN_ID': '47264940363', 'FOREGROUND_PROOF_RUN_ID': foreground_id,
+                    'PAIRED_PROOF_REUSE_REQUIRED': required, 'GITHUB_OUTPUT': str(evidence/'outputs')}), \
+                 patch.object(guard, 'restore', side_effect=lambda run: {
+                     'status':'REUSED_VERIFIED_PASS', 'origin_run':run}) as host, \
+                 patch.object(guard, 'restore_foreground', side_effect=lambda run: {
+                     'status':'REUSED_VERIFIED_PASS', 'origin_run':run}) as foreground:
+                guard.main()
+            host.assert_called_once_with('47264940363')
+            foreground.assert_called_once_with(foreground_id or '47264940363')
+            self.assertEqual(json.loads((evidence/'host-reuse.json').read_text())['origin_run'], '47264940363')
+            self.assertEqual(json.loads((evidence/'foreground-reuse.json').read_text())['origin_run'],
+                             foreground_id or '47264940363')
+            self.assertEqual((evidence/'outputs').read_text().splitlines(), ['reused=true', 'foreground_reused=true'])
+
+    def test_distinct_explicit_origins_are_retained(self):
+        self.assert_origins('47237753102', 'true')
+
+    def test_legacy_single_origin_keeps_original_fallback(self):
+        self.assert_origins('', 'false')
+
+    def workflow_environment(self, name):
+        lines = (ROOT/'.github/workflows/validate-app-split.yml').read_text().splitlines()
+        matches = [line.strip().split(':', 1)[1].strip() for line in lines
+                   if line.strip().startswith(name+':')]
+        self.assertEqual(len(matches), 1)
+        return matches[0]
+
+    def test_workflow_delivers_explicit_foreground_origin_to_standalone(self):
+        self.assertEqual(self.workflow_environment('FOREGROUND_PROOF_RUN_ID'),
+                         '${{ inputs.foreground_proof_run_id }}')
+
+    def test_workflow_requires_both_explicit_proofs_in_either_product_mode(self):
+        self.assertEqual(self.workflow_environment('PAIRED_PROOF_REUSE_REQUIRED'),
+                         "${{ inputs.host_proof_run_id != '' && inputs.foreground_proof_run_id != '' }}")
+
+
+
 if __name__ == '__main__':
     unittest.main()
