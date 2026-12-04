@@ -13,6 +13,7 @@ public struct OpenUIBlock: View {
     public let state: MessageOpenUIStateStore
     public let configuration: OpenUIRendererConfiguration
     public let onRendererLifecycle: (@MainActor (PresentationRendererLifecycleEvent) -> Void)?
+    public let onActionCompleted: (@MainActor (PresentationAction, PresentationRendererGeneration) -> Void)?
     public let perform: @MainActor (PresentationAction) async throws -> PresentationValue
     private let commitScope: OpenUICommitScope?
     private let validateState: (@MainActor (MessagePresentationSnapshot) throws -> Void)?
@@ -32,9 +33,24 @@ public struct OpenUIBlock: View {
                 configuration: OpenUIRendererConfiguration = .bundled,
                 onRendererLifecycle: (@MainActor (PresentationRendererLifecycleEvent) -> Void)?,
                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
+        self.init(part: part, state: state, configuration: configuration,
+                  onRendererLifecycle: onRendererLifecycle, onActionCompleted: nil, perform: perform)
+    }
+
+    /// Reports successful submission of the original reply, after Host action
+    /// accounting is cleared. It is not a JavaScript receipt or paint event.
+    /// The admitted action retains this recipient across its suspension; the
+    /// recipient must check its actual host/renderer before changing screens.
+    /// Rejected, cancelled or failed actions never report completion.
+    public init(part: MessageRichPart, state: MessageOpenUIStateStore,
+                configuration: OpenUIRendererConfiguration = .bundled,
+                onRendererLifecycle: (@MainActor (PresentationRendererLifecycleEvent) -> Void)?,
+                onActionCompleted: (@MainActor (PresentationAction, PresentationRendererGeneration) -> Void)?,
+                perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
         self.part = part; self.state = state; self.configuration = configuration; self.perform = perform
         self.commitScope = nil; self.validateState = nil
         self.onRendererLifecycle = onRendererLifecycle
+        self.onActionCompleted = onActionCompleted
     }
     package init(part: MessageRichPart, state: MessageOpenUIStateStore,
                  configuration: OpenUIRendererConfiguration = .bundled,
@@ -55,9 +71,25 @@ public struct OpenUIBlock: View {
                 onRendererLifecycle: (@MainActor (PresentationRendererLifecycleEvent) -> Void)?,
                 validateState: @escaping @MainActor (MessagePresentationSnapshot) throws -> Void,
                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
+        self.init(part: part, state: state, configuration: configuration,
+                  commitScope: commitScope, onRendererLifecycle: onRendererLifecycle,
+                  onActionCompleted: nil, validateState: validateState, perform: perform)
+    }
+
+    /// Uses the same input ACK and original action completion boundary as the
+    /// unscoped overload. A continuation may replace its host only after the
+    /// successful reply is submitted and this action leaves the commit scope.
+    public init(part: MessageRichPart, state: MessageOpenUIStateStore,
+                configuration: OpenUIRendererConfiguration = .bundled,
+                commitScope: OpenUICommitScope,
+                onRendererLifecycle: (@MainActor (PresentationRendererLifecycleEvent) -> Void)?,
+                onActionCompleted: (@MainActor (PresentationAction, PresentationRendererGeneration) -> Void)?,
+                validateState: @escaping @MainActor (MessagePresentationSnapshot) throws -> Void,
+                perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
         self.part = part; self.state = state; self.configuration = configuration; self.perform = perform
         self.commitScope = commitScope; self.validateState = validateState
         self.onRendererLifecycle = onRendererLifecycle
+        self.onActionCompleted = onActionCompleted
     }
     public var body: some View {
         if case .openUI(let program, let target) = part.payload,
@@ -72,7 +104,8 @@ public struct OpenUIBlock: View {
                     OpenUIWebRuntime(part: part, program: program, target: target,
                         state: state, revision: state.revision, runtime: runtime, configuration: configuration,
                         commitScope: commitScope, validateState: validateState,
-                        onRendererLifecycle: onRendererLifecycle, perform: perform)
+                        onRendererLifecycle: onRendererLifecycle,
+                        onActionCompleted: onActionCompleted, perform: perform)
                         .id(configuration.resourceDirectory?.standardizedFileURL)
                         .frame(height: target == .react ? max(1, runtime.height) : 1)
                         .opacity(target == .react ? 1 : 0)
@@ -339,6 +372,7 @@ private struct OpenUIWebRuntime {
     let commitScope: OpenUICommitScope?
     let validateState: (@MainActor (MessagePresentationSnapshot) throws -> Void)?
     let onRendererLifecycle: (@MainActor (PresentationRendererLifecycleEvent) -> Void)?
+    let onActionCompleted: (@MainActor (PresentationAction, PresentationRendererGeneration) -> Void)?
     let perform: @MainActor (PresentationAction) async throws -> PresentationValue
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.locale) private var locale
@@ -538,12 +572,15 @@ private struct OpenUIWebRuntime {
                     }
                     let id = UUID()
                     let generation = parent.runtime.nativeInput.generation
+                    let onActionCompleted = parent.onActionCompleted
                     pending[id] = Task { @MainActor [weak self] in
                         guard let self else { replyHandler(nil, "Presentation closed"); return }
                         var performing = false
+                        var repliedSuccessfully = false
                         defer {
                             pending.removeValue(forKey: id)
                             if performing { parent.runtime.hostActionCount -= 1 }
+                            if repliedSuccessfully { onActionCompleted?(action, renderer) }
                         }
                         do {
                             try await parent.runtime.requireRendererGeneration(renderer)
@@ -570,6 +607,7 @@ private struct OpenUIWebRuntime {
                             guard !invalidated, generation == parent.runtime.nativeInput.generation,
                                   renderer == parent.runtime.rendererGeneration else { throw OpenUICommitError.replaced }
                             replyHandler(result.bridgeObject, nil)
+                            repliedSuccessfully = true
                         } catch { replyHandler(nil, error.localizedDescription) }
                     }
                     return
