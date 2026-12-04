@@ -26,6 +26,18 @@ public struct HanlinSourceReference: Hashable, Sendable, Identifiable {
         return icon.url
     }
 
+    /// A display-only web address. The original destination remains unchanged,
+    /// including credentials, query values and fragments omitted from this label.
+    /// Query-only variants intentionally remain separate sources with the same label.
+    public var displayAddress: String? {
+        guard let url, ["https", "http"].contains(url.scheme?.lowercased() ?? ""),
+              let host = url.host(), !host.isEmpty else { return nil }
+        return URL.FormatStyle(
+            scheme: .always, user: .never, password: .never, host: .always,
+            port: .always, path: .always, query: .never, fragment: .never
+        ).format(url)
+    }
+
     fileprivate func admits(_ candidate: URL) -> Bool {
         url == candidate || alternateURLs.contains(candidate)
     }

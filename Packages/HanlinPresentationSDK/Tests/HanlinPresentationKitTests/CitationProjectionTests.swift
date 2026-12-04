@@ -179,3 +179,66 @@ private let sourceB = HanlinSourceReference(id: "B", title: "Original B", url: U
     #expect(result.markdown.hasPrefix("“A quoted claim” [9F742443]"))
     #expect(result.markdown.hasSuffix("\n\nNext paragraph"))
 }
+
+@Test func sourceDisplayAddressOmitsCredentialsQueryAndFragmentWithoutChangingDestination() throws {
+    let destination = try #require(URL(string: "https://alice:private%20password@docs.example:8443/guide/chapter?access_token=private-query&sig=A%2FB#private-fragment"))
+    let alias = try #require(URL(string: "https://docs.example/alias?signature=retained"))
+    let icon = try #require(URL(string: "https://assets.example/icon.png?signature=retained"))
+    let source = HanlinSourceReference(id: "exact-source", title: "Original title",
+        url: destination, iconURL: icon, alternateURLs: [alias])
+    let before = source
+
+    #expect(source.displayAddress == "https://docs.example:8443/guide/chapter")
+    #expect(source == before)
+    #expect(source.url?.absoluteString == destination.absoluteString)
+    #expect(source.iconURL == icon && source.alternateURLs == [alias])
+}
+
+@Test func sourceDisplayAddressesDistinguishPathsWithoutMergingQueryOnlySources() throws {
+    let urls = try [
+        "https://example.org/first?signature=first-secret",
+        "https://example.org/second?signature=second-secret",
+        "https://example.org/first?signature=third-secret#private"
+    ].map { try #require(URL(string: $0)) }
+    let sources = urls.enumerated().map {
+        HanlinSourceReference(id: "source-\($0.offset)", title: "Same title", url: $0.element)
+    }
+    let before = sources
+    let groups = HanlinSourceDomainGroup.make(from: sources)
+    let group = try #require(groups.first)
+
+    #expect(groups.count == 1 && group.sources == sources)
+    #expect(group.sources.map(\.displayAddress) == [
+        "https://example.org/first", "https://example.org/second", "https://example.org/first"
+    ])
+    #expect(group.sources.compactMap(\.url) == urls)
+    #expect(group.sources.map(\.id) == ["source-0", "source-1", "source-2"])
+    #expect(sources == before, "A display address never becomes source identity or a navigation destination")
+}
+
+@Test func sourceDisplayAddressDoesNotExposeUnsupportedOrMissingDestinations() {
+    for raw in [nil, "file:///private/document", "javascript:alert(1)",
+                "mailto:private@example.org", "/relative/document"] as [String?] {
+        let source = HanlinSourceReference(id: "original", title: "Original",
+            url: raw.flatMap { URL(string: $0) })
+        let before = source
+        #expect(source.displayAddress == nil)
+        #expect(source == before, "Display eligibility does not rewrite the supplied source or its open action")
+    }
+}
+
+@Test func sourceDisplayAddressPreservesInternationalHostPathAndExplicitPort() throws {
+    let destination = try #require(URL(string: "https://bücher.example:9443/מסמך/😀?token=private-query#private-fragment"))
+    let source = HanlinSourceReference(id: "unicode", title: "מקור 😀", url: destination)
+    let display = try #require(source.displayAddress)
+    let displayedURL = try #require(URL(string: display))
+
+    #expect(displayedURL.scheme == destination.scheme)
+    #expect(displayedURL.host(percentEncoded: false) == destination.host(percentEncoded: false))
+    #expect(displayedURL.path(percentEncoded: false) == destination.path(percentEncoded: false))
+    #expect(displayedURL.port == 9443)
+    #expect(displayedURL.user() == nil && displayedURL.password() == nil)
+    #expect(displayedURL.query() == nil && displayedURL.fragment() == nil)
+    #expect(source.url?.absoluteString == destination.absoluteString)
+    #expect(source.title == "מקור 😀")
+}

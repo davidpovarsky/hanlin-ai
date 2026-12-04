@@ -446,7 +446,19 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
                 ForEach(sources) { source in
                     if let url = source.url {
                         Link(destination: url) {
-                            Label { Text(source.title) } icon: { HanlinSourceIcon(url: source.iconURL) }
+                            Label {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(source.title)
+                                    if let address = source.displayAddress {
+                                        Text(verbatim: address)
+                                            .font(HanlinTypography.caption)
+                                            .foregroundStyle(.secondary)
+                                            .multilineTextAlignment(.leading)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                            .environment(\.layoutDirection, .leftToRight)
+                                    }
+                                }
+                            } icon: { HanlinSourceIcon(url: source.iconURL) }
                         }
                             .font(HanlinTypography.footnote)
                     }
