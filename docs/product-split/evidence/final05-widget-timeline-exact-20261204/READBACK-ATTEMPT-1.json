@@ -1,0 +1,6 @@
+{
+  "scope": "Root custody-verifier error only, no native test rerun",
+  "error": "Initial summary assertion counted all failed-after occurrences as3; actual output includes two failed cases plus suite and run summaries. Replaced with exact three test-name result checks.",
+  "native_raw_reused_without_recreation": true,
+  "tool_trace": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d9a2716ae0ec439790f90ec354d08635/script.py\", line 38, in <module>\n    assert phase['baseline']['stdout'].count('failed after')==3\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+}

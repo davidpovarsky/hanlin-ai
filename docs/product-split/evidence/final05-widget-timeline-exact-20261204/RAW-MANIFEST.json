@@ -1,0 +1,158 @@
+{
+  "sha256": "740a1d8661dbc1e0b15dec5ae47878ca11363bcb4dc8f7142c4a59e2cf1afa2d",
+  "bytes": 1426103,
+  "gzipSHA256": "bbeba46a9c8792c83d47d877aedf55dd4fbad3aad142c0e7f27cc3a080dcb1aa",
+  "gzipBytes": 358965,
+  "members": [
+    {
+      "path": "Package.resolved",
+      "bytes": 1733,
+      "sha256": "1111cd7220323be9e2091de4a7689c44af71ed3f665ae46b55bef1fc9eb4df1f"
+    },
+    {
+      "path": "Package.swift",
+      "bytes": 699,
+      "sha256": "00254ca56410962563610d3965c6c66853654227d19a0d144e219e64bcf7b468"
+    },
+    {
+      "path": "Tests/WidgetTimelineExactStorage/HanlinScriptWidgetTimelineExactStorageTests.swift",
+      "bytes": 8025,
+      "sha256": "5ef57892a0ce2deec2e2a98e85ef973ae061edcb7371899e4c780388ee56ff1d"
+    },
+    {
+      "path": "evidence/platform-source-manifest.json",
+      "bytes": 103732,
+      "sha256": "5b19a7b8515c9f1c9fab5dd12daa49daa8986a68749385034bc317bfe495be45"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/CANDIDATE-PREPARATION.json",
+      "bytes": 421,
+      "sha256": "8d17af097683fb9441277b6cd330a7060c6e87f853d40f6cfca434675b95f998"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/NATIVE-READBACK.json",
+      "bytes": 1725,
+      "sha256": "a87593b48b3a75e7115c400cfaba80b5075da07fca196d758d362b5e0d00c64c"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/PREPARATION.json",
+      "bytes": 109799,
+      "sha256": "2e6bab00fe22c1122dd2e0519c9f3563252da0b98eaba7d883ee314333f22b2b"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/baseline/ENVIRONMENT.json",
+      "bytes": 531,
+      "sha256": "d01f362dfe6d6a891ac524712798249719e8acd2f0486257913a119f7caf793e"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/baseline/INPUTS.json",
+      "bytes": 110494,
+      "sha256": "1ace7092f54549b536e321968cbc422240d7f7ba7be1f8164f2bdd4805b81abd"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/baseline/POST-INPUTS.json",
+      "bytes": 110220,
+      "sha256": "f8cb849c68845f051d893f32ebf6134a9abd5e2c0aeaeb084f15fff071044d64"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/baseline/RESULT.json",
+      "bytes": 1257,
+      "sha256": "8b33c60126980fee1e8a3edf9592d4f2f6b6ac3b3fe3d394732ad551f76105f8"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/baseline/stderr.log",
+      "bytes": 4820,
+      "sha256": "d1656ee45156a91d9e6d02f854aaa430f4ed5e61e7eb74b17a02932da19f77c1"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/baseline/stdout.log",
+      "bytes": 5246,
+      "sha256": "5e19026d71b5d8ee30cf72e96a29c688d360fb9a64a346328b53200fbea525a3"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/baseline-HanlinPreparedWidget.swift",
+      "bytes": 21851,
+      "sha256": "f6f68170461ccb3eb28a3135ec2c24faebcc58dd5b285fd4728d28f24d67bde9"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/baseline-expected.json",
+      "bytes": 110455,
+      "sha256": "566f8b82e47578b1cf7fc6c6619a056f05d33fd011b71d6901dc1b747601f0cc"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/before/Package.swift",
+      "bytes": 2672,
+      "sha256": "106e95cade457febeee0909255e13975a9858947d3ff66c54e77b9ec336176ea"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/before/source/Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+      "bytes": 10280,
+      "sha256": "9d3b107004ae1d3b7d4a2137251902217ecb2fe8289c983c90c79f4738d4e8b8"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/candidate/ENVIRONMENT.json",
+      "bytes": 533,
+      "sha256": "7c9b43fe2053865bc1801af7cdba7f5d95b19f4f906726e70e605d5806d69f8f"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/candidate/INPUTS.json",
+      "bytes": 110494,
+      "sha256": "7fce70e3880645da0c852abaf43bca7978017f23b165a662ed87fc01ed90c970"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/candidate/POST-INPUTS.json",
+      "bytes": 110220,
+      "sha256": "3b96225ec32f213b3a754f2aad41014cc7f8ceef2618d98323b9aaf24095c063"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/candidate/RESULT.json",
+      "bytes": 1257,
+      "sha256": "4c8c3c19775c8beb8f9efba7de07e8f3a895fec1fe228f69af972b5bc15ba704"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/candidate/stderr.log",
+      "bytes": 2271,
+      "sha256": "6cc3df80a9fbc3f73d0d8376240fdb70ce0a9b28f130810111eef769dadab330"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/candidate/stdout.log",
+      "bytes": 855,
+      "sha256": "1a97785711723bea663d1ad9ad066a480dd2b84a1869a88cf1812f8c0f8c8db4"
+    },
+    {
+      "path": "evidence/widget-timeline-exact/candidate-expected.json",
+      "bytes": 110455,
+      "sha256": "b2f29a3b1c74b60a4629d6718bffa5db66a551ff2ac4d36d8126e5cba643d3f7"
+    },
+    {
+      "path": "run-widget-timeline-exact.py",
+      "bytes": 3762,
+      "sha256": "9e9bdcc41d27b19bef57576cc8da2e80da65dad4b1f92126c6dd21e5ddd3f67f"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Package.resolved",
+      "bytes": 1771,
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Package.swift",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+      "bytes": 22180,
+      "sha256": "ce6ffa10ae66d327e6a7b697b7074ece7ef37a6029edd1b219e804328d5bd8d1"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 57913,
+      "sha256": "0085600e6e48bb8e40565a85e081403854639279e82f2bc72664cf7f56e69248"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "bytes": 28653,
+      "sha256": "3120840d4ff05eb3fd9e4e47f10d9e5b104dc67fec2934df02601278a5b69360"
+    }
+  ]
+}

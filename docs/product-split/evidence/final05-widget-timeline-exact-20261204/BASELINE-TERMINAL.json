@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_1913acfe9c80",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796364242.239827,
+    "started_at": "2026-12-04T06:04:02.347894+00:00",
+    "finished_at": "2026-12-04T06:06:17.036508+00:00",
+    "duration_s": 134.69,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 660,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"scope\": \"ORIGINAL_FULL_PLATFORM_PRODUCT_GRAPH_AND_REAL_JAVASCRIPTCORE_THREE_NEW_TIMELINE_TESTS_NOT_WIDGETKIT_OS_APP\", \"phase\": \"baseline\", \"source\": \"3cfd77a89571451f75fff9870f78ef55596095e4\", \"command\": [\"/usr/bin/nice\", \"-n\", \"10\", \"/usr/bin/xcrun\", \"swift\", \"test\", \"--package-path\", \"/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target\", \"--cache-path\", \"/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target/cache\", \"--scratch-path\", \"/Users/m1/caches/managed/derived/87d840fa0a4b34d4d03ee8c8/notification-original\", \"--skip-update\", \"--disable-automatic-resolution\", \"--jobs\", \"1\", \"--filter\", \"HanlinScriptWidgetTimelineExactStorageTests\"], \"started_at\": \"2026-12-04T06:04:20.908694+00:00\", \"run_count\": 1, \"pid\": 25533, \"pgid\": 25533, \"returncode\": 1, \"seconds\": 115.98563804200239, \"finished_at\": \"2026-12-04T06:06:16.894081+00:00\", \"peak_child_rss_bytes\": 903479296, \"inputs_unchanged\": true, \"pins_unchanged\": true, \"stdout_sha256\": \"5e19026d71b5d8ee30cf72e96a29c688d360fb9a64a346328b53200fbea525a3\", \"stderr_sha256\": \"d1656ee45156a91d9e6d02f854aaa430f4ed5e61e7eb74b17a02932da19f77c1\"}\nswift-driver version: 1.168.6"
+  }
+}

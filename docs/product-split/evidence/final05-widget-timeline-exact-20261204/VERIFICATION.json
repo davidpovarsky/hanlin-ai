@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "task": "1220917858139353",
+  "conversationID": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+  "agentID": "agent-81ad181eb7a54648b75316011b7da1f6",
+  "baselineSource": "3cfd77a89571451f75fff9870f78ef55596095e4",
+  "candidateSource": "7c641659448c72d92baf72e6399aa6f913039e98",
+  "sourcePath": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+  "sourceSHA256": {
+    "baseline": "f6f68170461ccb3eb28a3135ec2c24faebcc58dd5b285fd4728d28f24d67bde9",
+    "candidate": "ce6ffa10ae66d327e6a7b697b7074ece7ef37a6029edd1b219e804328d5bd8d1"
+  },
+  "testPath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetTimelineExactStorageTests.swift",
+  "testSHA256": "5ef57892a0ce2deec2e2a98e85ef973ae061edcb7371899e4c780388ee56ff1d",
+  "baselineJob": "job_1913acfe9c80",
+  "candidateJob": "job_defa3548e4ef",
+  "baseline": {
+    "scope": "ORIGINAL_FULL_PLATFORM_PRODUCT_GRAPH_AND_REAL_JAVASCRIPTCORE_THREE_NEW_TIMELINE_TESTS_NOT_WIDGETKIT_OS_APP",
+    "phase": "baseline",
+    "source": "3cfd77a89571451f75fff9870f78ef55596095e4",
+    "command": [
+      "/usr/bin/nice",
+      "-n",
+      "10",
+      "/usr/bin/xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target",
+      "--cache-path",
+      "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target/cache",
+      "--scratch-path",
+      "/Users/m1/caches/managed/derived/87d840fa0a4b34d4d03ee8c8/notification-original",
+      "--skip-update",
+      "--disable-automatic-resolution",
+      "--jobs",
+      "1",
+      "--filter",
+      "HanlinScriptWidgetTimelineExactStorageTests"
+    ],
+    "started_at": "2026-12-04T06:04:20.908694+00:00",
+    "run_count": 1,
+    "pid": 25533,
+    "pgid": 25533,
+    "returncode": 1,
+    "seconds": 115.98563804200239,
+    "finished_at": "2026-12-04T06:06:16.894081+00:00",
+    "peak_child_rss_bytes": 903479296,
+    "inputs_unchanged": true,
+    "pins_unchanged": true,
+    "stdout_sha256": "5e19026d71b5d8ee30cf72e96a29c688d360fb9a64a346328b53200fbea525a3",
+    "stderr_sha256": "d1656ee45156a91d9e6d02f854aaa430f4ed5e61e7eb74b17a02932da19f77c1"
+  },
+  "candidate": {
+    "scope": "ORIGINAL_FULL_PLATFORM_PRODUCT_GRAPH_AND_REAL_JAVASCRIPTCORE_THREE_NEW_TIMELINE_TESTS_NOT_WIDGETKIT_OS_APP",
+    "phase": "candidate",
+    "source": "7c641659448c72d92baf72e6399aa6f913039e98",
+    "command": [
+      "/usr/bin/nice",
+      "-n",
+      "10",
+      "/usr/bin/xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target",
+      "--cache-path",
+      "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target/cache",
+      "--scratch-path",
+      "/Users/m1/caches/managed/derived/87d840fa0a4b34d4d03ee8c8/notification-original",
+      "--skip-update",
+      "--disable-automatic-resolution",
+      "--jobs",
+      "1",
+      "--filter",
+      "HanlinScriptWidgetTimelineExactStorageTests"
+    ],
+    "started_at": "2026-12-04T06:10:20.867213+00:00",
+    "run_count": 1,
+    "pid": 28056,
+    "pgid": 28056,
+    "returncode": 0,
+    "seconds": 7.833634624999831,
+    "finished_at": "2026-12-04T06:10:28.700850+00:00",
+    "peak_child_rss_bytes": 901185536,
+    "inputs_unchanged": true,
+    "pins_unchanged": true,
+    "stdout_sha256": "1a97785711723bea663d1ad9ad066a480dd2b84a1869a88cf1812f8c0f8c8db4",
+    "stderr_sha256": "6cc3df80a9fbc3f73d0d8376240fdb70ce0a9b28f130810111eef769dadab330"
+  },
+  "cases": [
+    "timelineStringWriteRetainsExactBytesAcrossColdPreparation",
+    "timelineNestedJSONWriteRetainsExactBytesAcrossColdPreparation",
+    "unchangedTimelineBytesKeepTheOriginalRevisionAndNonceHistory"
+  ],
+  "caseResults": {
+    "baseline": {
+      "failed": 2,
+      "passed": 1,
+      "skipped": 0
+    },
+    "candidate": {
+      "failed": 0,
+      "passed": 3,
+      "skipped": 0
+    }
+  },
+  "actualInputs": {
+    "perPhase": 496,
+    "gitPlatformFilesPerPhase": 492,
+    "allPrePostIdentical": true,
+    "all492JoinedIndependentlyToGit": true,
+    "onlyChangeBetweenPhases": "source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+    "pins": 6,
+    "pinsBeforeAndAfterMatchOriginal": true,
+    "dependencyCheckoutHeadsVerifiedBeforeAndAfter": true,
+    "dependencyTrackedCleanlinessCheckedAfterOnly": true
+  },
+  "sourceReview": {
+    "reviewerAgentID": "agent-1c5ba279574c4be1a51f23b600bd450e",
+    "fixtureReview": "a46096a55820139eb993e2fc31a002d6044355f6:docs/product-split/evidence/final05-image-widget-independent-review-20261204/WIDGET-REVIEW.json",
+    "fixSourceReview": "SCOPED CLEAR delivered for exact7c641/ce6f; original encoding, transaction, nonce/revision guard and retention unchanged"
+  },
+  "raw": {
+    "file": "RAW.json.gz.base64",
+    "sha256": "740a1d8661dbc1e0b15dec5ae47878ca11363bcb4dc8f7142c4a59e2cf1afa2d",
+    "bytes": 1426103,
+    "gzipSHA256": "bbeba46a9c8792c83d47d877aedf55dd4fbad3aad142c0e7f27cc3a080dcb1aa",
+    "gzipBytes": 358965,
+    "members": 30
+  },
+  "scope": "Three exact tests through original full Platform product dependency graph, original Swift/JSC runtime and durable file-backed Store; private wrapper selects tests without replacing product behavior.",
+  "notEstablished": [
+    "All Platform tests",
+    "WidgetKit OS timeline/refresh invocation",
+    "iOS App or extension build",
+    "LiveActivity new queue composition",
+    "NativeScript/Expo App UI",
+    "Physical device, upgrade8401, signing or release",
+    "Current SDK/Host producer acceptance"
+  ],
+  "provenance": "PreparedWidget is not among native-api41 or native_artifacts16, but is inside original NodeSDK HanlinScriptExtensions source input root. No generated metadata, native artifact, frozen SDK3aeb/Host4a/App991 was changed.",
+  "verificationCorrection": "READBACK-ATTEMPT-1 retains one root custody assertion error: two failed cases plus suite/run summaries produce four failed-after occurrences. Corrected to exact named-test outcome checks on the already sealed identical native RAW; no native/test rerun.",
+  "sealedAt": "2026-12-04T06:19:54.240008+00:00"
+}

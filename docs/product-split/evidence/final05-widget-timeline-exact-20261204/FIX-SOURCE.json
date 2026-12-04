@@ -1,0 +1,94 @@
+{
+  "source": "7c641659448c72d92baf72e6399aa6f913039e98",
+  "parent": "3cfd77a89571451f75fff9870f78ef55596095e4",
+  "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+  "sha256": "ce6ffa10ae66d327e6a7b697b7074ece7ef37a6029edd1b219e804328d5bd8d1",
+  "test_sha256": "5ef57892a0ce2deec2e2a98e85ef973ae061edcb7371899e4c780388ee56ff1d",
+  "diff": "diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift\nindex efc6b378053..8382557eb1e 100644\n--- a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift\n+++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift\n@@ -378,7 +378,11 @@ public enum HanlinWidgetPreparation {\n             // ScriptWidget scripts can populate typed storage during timeline\n             // preparation too. Publish those writes in this same transaction;\n             // a concurrent AppIntent cannot be overwritten by an old read.\n-            guard result.values != (state?.values ?? [:]) else { return snapshot.retainingSuccessfulWidgetRender(record) }\n+            // Swift string equality folds canonically equivalent Unicode.\n+            // Compare the original persisted encoding so exact storage writes survive.\n+            let nextValues = try HanlinScriptExtensionStore.encoded(result.values)\n+            let previousValues = try HanlinScriptExtensionStore.encoded(state?.values ?? [:])\n+            guard nextValues != previousValues else { return snapshot.retainingSuccessfulWidgetRender(record) }\n             guard (state?.revision ?? 0) < UInt64.max else { throw HanlinWidgetActionError.invalidState }\n             let updated = HanlinWidgetInstanceState(identity: widget.identity, engine: widget.engine, artifactSHA256: digest,\n                 revision: (state?.revision ?? 0) + 1, values: result.values, committedNonces: state?.committedNonces ?? [])\n",
+  "membership": [
+    {
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "sha256": "3a58fc8f598f4eb0af25ac6b7aedd94c2e257e4e517a6c09516408306f43512d",
+      "source_count": 41,
+      "mentions_prepared_widget": false
+    },
+    {
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "sha256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c",
+      "matching_lines": [
+        {
+          "line": 99,
+          "text": " 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationEvent.swift',"
+        },
+        {
+          "line": 100,
+          "text": " 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationInvocation.swift',"
+        },
+        {
+          "line": 101,
+          "text": " 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift',"
+        },
+        {
+          "line": 102,
+          "text": " 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift',"
+        },
+        {
+          "line": 103,
+          "text": " 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift',"
+        },
+        {
+          "line": 104,
+          "text": " 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift',"
+        },
+        {
+          "line": 105,
+          "text": " 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityHostActionIntent.swift',"
+        },
+        {
+          "line": 106,
+          "text": " 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift',"
+        },
+        {
+          "line": 107,
+          "text": " 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExtensionNodeView.swift',"
+        },
+        {
+          "line": 108,
+          "text": " 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift',"
+        },
+        {
+          "line": 109,
+          "text": " 'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift',"
+        },
+        {
+          "line": 196,
+          "text": "    'Packages/HanlinPlatform/Sources/HanlinScriptExtensions',"
+        },
+        {
+          "line": 200,
+          "text": "    'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift',"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "sha256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+      "matching_lines": []
+    },
+    {
+      "path": "Scripts/SDK/tests/test_native_artifacts.py",
+      "sha256": "c0cfca2b98796b6a184d7b7b3e16f050c7663306532eae836c77c46ac0f9790f",
+      "matching_lines": []
+    },
+    {
+      "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py",
+      "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+      "matching_lines": []
+    },
+    {
+      "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py",
+      "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+      "matching_lines": []
+    }
+  ]
+}
