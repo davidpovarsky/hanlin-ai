@@ -363,9 +363,9 @@ struct HanlinA2UIRichCatalogTests {
                 ["id": "field", "component": "TextField", "@catalogId": HanlinA2UIIngress.catalogID,
                  "label": "Private field", "value": ["@path": "/privateValue"]],
                 ["id": "submit", "component": "Button", "@catalogId": HanlinA2UIIngress.catalogID,
-                 "child": "submit-label", "action": ["event": ["name": "select",
+                 "child": "submit_label", "action": ["event": ["name": "select",
                     "context": ["row": "row-first", "current": ["@path": "/privateValue"]]]]],
-                ["id": "submit-label", "component": "Text", "@catalogId": HanlinA2UIIngress.catalogID, "text": "Open"]
+                ["id": "submit_label", "component": "Text", "@catalogId": HanlinA2UIIngress.catalogID, "text": "Open"]
             ]]])
         try session.validateCompleteGraphs()
     }
