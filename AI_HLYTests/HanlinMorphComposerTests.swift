@@ -1,5 +1,6 @@
 import CoreGraphics
 import HanlinPresentationKit
+import SwiftUI
 import Testing
 @testable import AI_Hanlin
 
@@ -150,6 +151,26 @@ struct HanlinMorphComposerTests {
         #expect(!HanlinMorphGeometry.isBackSwipe(horizontal: -65, vertical: 10))
         #expect(!HanlinMorphGeometry.isBackSwipe(horizontal: 100, vertical: 0))
         #expect(!HanlinMorphGeometry.isBackSwipe(horizontal: -100, vertical: 90))
+    }
+
+    @Test("The actual leading edge accepts only inward Back movement in either layout", arguments: [false, true])
+    func leadingEdgeBackSwipeUsesLayoutDirection(rightToLeft: Bool) {
+        let direction: LayoutDirection = rightToLeft ? .rightToLeft : .leftToRight
+        let inward: CGFloat = rightToLeft ? -1 : 1
+        #expect(HanlinMorphGeometry.isBackSwipe(horizontal: inward * 66,
+            vertical: 10, layoutDirection: direction))
+        #expect(!HanlinMorphGeometry.isBackSwipe(horizontal: inward * 65,
+            vertical: 10, layoutDirection: direction))
+        #expect(!HanlinMorphGeometry.isBackSwipe(horizontal: -inward * 100,
+            vertical: 0, layoutDirection: direction))
+        #expect(!HanlinMorphGeometry.isBackSwipe(horizontal: inward * 100,
+            vertical: 90, layoutDirection: direction))
+        #expect(!HanlinMorphGeometry.isBackSwipe(horizontal: 0,
+            vertical: 100, layoutDirection: direction))
+        // Preserve the original callable API and its reference-direction contract.
+        let legacy: (CGFloat, CGFloat) -> Bool = HanlinMorphGeometry.isBackSwipe(horizontal:vertical:)
+        #expect(legacy(-66, 10))
+        #expect(!legacy(66, 10))
     }
 
     @Test("Home and detail tags remain distinct across page changes")

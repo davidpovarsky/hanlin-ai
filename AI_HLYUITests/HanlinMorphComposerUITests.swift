@@ -340,6 +340,104 @@ final class HanlinMorphComposerUITests: XCTestCase {
         XCTAssertEqual(input.value as? String, draft)
     }
 
+    func testEnglishWideLeadingEdgeBackKeepsPanelAndDraft() throws {
+        try verifyWideLeadingEdgeBack(hebrew: false)
+    }
+
+    func testHebrewWideLeadingEdgeBackKeepsPanelAndDraft() throws {
+        try verifyWideLeadingEdgeBack(hebrew: true)
+    }
+
+    private func verifyWideLeadingEdgeBack(hebrew: Bool) throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", hebrew ? "(he)" : "(en)",
+                                "-AppleLocale", hebrew ? "he_IL" : "en_US"]
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_DOCK_ACCEPTANCE_FIXTURES"] = "1"
+        app.launchEnvironment["HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "0"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
+        app.launch()
+        defer { app.terminate() }
+
+        let input = HanlinSidebarAcceptanceNavigation(app: app).openSeededConversation()
+        let window = app.windows.firstMatch
+        XCTAssertTrue(window.waitForExistence(timeout: 5))
+        XCTAssertGreaterThanOrEqual(window.frame.width, 900,
+            "Use the original wide iPad cohort; an outward gesture must stay on screen.")
+        XCTAssertFalse(app.descendants(matching: .any)["hanlin-compact-chat-workspace"].exists,
+            "Wide selector must use the wide workspace")
+        XCTAssertGreaterThan(input.frame.width, 400,
+            "The actual editor frame must be wide enough to exercise the wide layout")
+        input.tap()
+        let addition = "Leading edge keeps this draft — שלום " + UUID().uuidString
+        input.typeText(addition)
+        let draft = try XCTUnwrap(input.value as? String)
+        XCTAssertTrue(draft.contains(addition), "The actual native editor must receive the unique draft.")
+
+        let plus = app.buttons["hanlin-composer-general-menu"].firstMatch
+        XCTAssertTrue(plus.waitForExistence(timeout: 5))
+        XCTAssertTrue(plus.isHittable)
+        plus.tap()
+        let panel = app.descendants(matching: .any)["morphing-action-panel"].firstMatch
+        XCTAssertTrue(panel.waitForExistence(timeout: 10))
+        let prompts = app.buttons["hanlin-general-prompts-button"].firstMatch
+        tapInComposer(prompts, in: app, requireRowToFit: true)
+        let back = app.buttons["hanlin-general-subpage-back"].firstMatch
+        let close = app.buttons["composer-toolbar-close"].firstMatch
+        let viewport = app.scrollViews["hanlin-composer-page-scroll"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        XCTAssertTrue(viewport.waitForExistence(timeout: 5))
+        XCTAssertTrue(back.isHittable && close.isHittable)
+        XCTAssertEqual(back.frame.midX > close.frame.midX, hebrew,
+            "The mounted toolbar must actually use the requested leading side.")
+
+        func expectUnchangedDetail() throws {
+            XCTAssertTrue(back.exists && back.isHittable)
+            XCTAssertTrue(panel.exists)
+            XCTAssertEqual(Array(try XCTUnwrap(input.value as? String).utf8), Array(draft.utf8))
+        }
+
+        func dragFromActualLeadingEdge(horizontal: CGFloat) {
+            let bounds = viewport.frame
+            XCTAssertTrue([bounds.minX, bounds.minY, bounds.width, bounds.height].allSatisfy(\.isFinite))
+            XCTAssertGreaterThan(bounds.width, 180)
+            XCTAssertGreaterThan(bounds.height, 24)
+            XCTAssertTrue(window.frame.contains(bounds), "The original page viewport must be visible.")
+            // The original overlay owns 24pt of the measured page's leading edge.
+            // Use its center, never a guessed screen edge or an off-screen pointer.
+            let start = CGPoint(x: hebrew ? bounds.maxX - 12 : bounds.minX + 12,
+                                y: bounds.midY)
+            let end = CGPoint(x: start.x + horizontal, y: start.y)
+            XCTAssertTrue(bounds.contains(start))
+            XCTAssertTrue(window.frame.contains(start) && window.frame.contains(end),
+                "Both real drag endpoints must remain in the current wide window.")
+            let origin = window.coordinate(withNormalizedOffset: .zero)
+            origin.withOffset(CGVector(dx: start.x - window.frame.minX,
+                                       dy: start.y - window.frame.minY))
+                .press(forDuration: 0.1, thenDragTo: origin.withOffset(CGVector(
+                    dx: end.x - window.frame.minX, dy: end.y - window.frame.minY)))
+        }
+
+        let inward: CGFloat = hebrew ? -1 : 1
+        capture(hebrew ? "morph-rtl-detail-before-drag" : "morph-ltr-detail-before-drag", in: app)
+        dragFromActualLeadingEdge(horizontal: inward * 45)
+        try expectUnchangedDetail()
+        dragFromActualLeadingEdge(horizontal: -inward * 90)
+        try expectUnchangedDetail()
+        dragFromActualLeadingEdge(horizontal: inward * 110)
+        XCTAssertTrue(back.waitForNonExistence(timeout: 5), "Only the inward long drag returns to home.")
+        XCTAssertTrue(panel.exists, "Returning from a detail must keep the original action panel open.")
+        XCTAssertTrue(prompts.waitForExistence(timeout: 5))
+        XCTAssertEqual(Array(try XCTUnwrap(input.value as? String).utf8), Array(draft.utf8))
+        capture(hebrew ? "morph-rtl-home-after-drag" : "morph-ltr-home-after-drag", in: app)
+        plus.tap()
+        XCTAssertTrue(panel.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(Array(try XCTUnwrap(input.value as? String).utf8), Array(draft.utf8))
+    }
+
     private func verifyNavigation(expectWide: Bool, largeText: Bool = false) throws {
         continueAfterFailure = false
         let app = XCUIApplication()
