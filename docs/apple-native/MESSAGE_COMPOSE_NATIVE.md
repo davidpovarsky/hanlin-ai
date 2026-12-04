@@ -82,3 +82,7 @@ Apple references:
 - https://developer.apple.com/documentation/messageui/mfmailcomposeviewcontroller
 - https://developer.apple.com/documentation/messageui/mfmessagecomposeviewcontroller
 - https://developer.apple.com/documentation/messageui/mfmailcomposeresult
+
+## Swift6 native delegate conformance
+
+The actual iOS27 component gate03 rejected the implicit isolation of both MessageUI delegate conformances before any tests. Each conformance is now explicitly MainActor-isolated, matching the existing MainActor presentation/controller ownership and the installed compiler guidance. Delegate behavior, result distinctions, source assertions and all authorization checks remain unchanged. No preconcurrency escape or unchecked Sendable conformance is used. The failed receipt is retained; later native results are recorded separately.

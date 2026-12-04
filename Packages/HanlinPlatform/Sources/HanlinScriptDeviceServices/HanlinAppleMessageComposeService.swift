@@ -155,7 +155,7 @@ public enum HanlinAppleMessageComposeService {
 /// or scene registry exists here. Keep this object alive while presenting it.
 @MainActor
 public final class HanlinAppleMessageComposePresentation: NSObject, Identifiable,
-    MFMailComposeViewControllerDelegate, MFMessageComposeViewControllerDelegate {
+    @MainActor MFMailComposeViewControllerDelegate, @MainActor MFMessageComposeViewControllerDelegate {
     public let id = UUID()
     public let request: HanlinAppleMessageComposeRequest
     public let viewController: UIViewController
