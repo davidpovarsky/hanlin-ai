@@ -2,15 +2,30 @@ import { build } from 'esbuild';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { createInvocationMetadataAmendment } from './invocation-metadata.mjs';
 
 const dir = dirname(fileURLToPath(import.meta.url));
 const out = resolve(dir, '../../Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI');
+const amendment = await createInvocationMetadataAmendment(dir);
 await mkdir(out, { recursive: true });
-await build({ entryPoints: [resolve(dir, 'bridge.jsx')], bundle: true, minify: true,
+const built = await build({ entryPoints: [resolve(dir, 'bridge.jsx')], bundle: true, minify: true, metafile: true,
   outfile: resolve(out, 'bridge.js'), format: 'iife', platform: 'browser', target: 'safari17',
   jsx: 'automatic', tsconfigRaw: '{}',
+  plugins: [amendment.plugin],
   define: { 'process.env.NODE_ENV': '"production"' }, legalComments: 'linked',
   loader: { '.woff2': 'file', '.woff': 'file', '.ttf': 'file', '.svg': 'dataurl' } });
+await amendment.verifyApplied();
+const runtimeModules = {};
+for (const name of Object.keys(amendment.provenance.modules)) {
+  const inputs = Object.keys(built.metafile.inputs).map(path => path.replaceAll('\\', '/'))
+    .filter(path => path.includes(`/${name}/dist/index`) && /\.(mjs|cjs)$/.test(path));
+  if (inputs.length !== 1 || !inputs[0].endsWith(`/${name}/dist/index.mjs`)) {
+    throw new Error(`Expected one amended original ${name} module; found: ${inputs.join(', ')}`);
+  }
+  runtimeModules[name] = inputs.map(path => path.slice(path.lastIndexOf(name + '/')));
+}
+const bridgeSHA256 = createHash('sha256').update(await readFile(resolve(out, 'bridge.js'))).digest('hex');
 await writeFile(resolve(out, 'index.html'), `<!doctype html><html dir="auto"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src https: data: blob:; media-src https: blob:; connect-src 'none'"><link rel="stylesheet" href="bridge.css"></head><body><div id="root"></div><script src="bridge.js"></script></body></html>`);
 const { outputFiles } = await build({ entryPoints: [resolve(dir, 'catalogs.jsx')], bundle: true,
   write: false, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic' });
@@ -25,8 +40,9 @@ await writeFile(resolve(out, 'catalog-manifest.json'), JSON.stringify({
   native: nativeComponentNames,
   torah: { id: 'hanlin.torah', version: 1, components: Object.keys(torahLibrary.components) },
   packages: JSON.parse(await readFile(resolve(dir, 'package.json'), 'utf8')).dependencies,
+  invocationMetadata: { ...amendment.provenance, bridgeSHA256, runtimeModules },
 }, null, 2));
-let notices = '# Upstream notices\n\nThe original OpenUI runtime and React component library are bundled without changing their implementation.\n\n';
+let notices = '# Upstream notices\n\nThe pinned original OpenUI runtime and React component library are bundled with the maintained invocation-metadata amendment in Scripts/OpenUI/invocation-metadata.mjs. The original parser, query cache, mutation dispatch, renderer and components are retained. Exact upstream, lock, amendment and bundle provenance is recorded in catalog-manifest.json. Installed upstream files are not modified.\n\n';
 for (const pkg of ['@openuidev/lang-core', '@openuidev/react-lang', '@openuidev/react-ui', 'react', 'react-dom']) {
   const root = resolve(dir, 'node_modules', pkg);
   const info = JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8'));
@@ -38,4 +54,5 @@ for (const pkg of ['@openuidev/lang-core', '@openuidev/react-lang', '@openuidev/
   notices += `## ${pkg} ${info.version}\n\n${license}\n\n`;
 }
 await writeFile(resolve(out, 'THIRD_PARTY_NOTICES.md'), notices.trimEnd() + '\n');
+await amendment.verifyApplied();
 console.log(`Built original OpenUI assets and versioned catalogs in ${out}`);

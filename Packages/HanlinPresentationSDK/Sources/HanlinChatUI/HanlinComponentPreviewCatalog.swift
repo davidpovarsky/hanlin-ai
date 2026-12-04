@@ -14,7 +14,15 @@ struct HanlinComponentPreviewExample: Identifiable, Sendable {
     let program: String
 
     static func example(for component: String) -> Self? {
-        all.first { $0.components.contains(component) }
+        guard let example = all.first(where: { $0.components.contains(component) }) else {
+            return nil
+        }
+        // A selected chart is the visible root. The Tabs example still owns
+        // the multi-chart composition; selecting Radar must not open Bar.
+        let chartRoots = ["BarChart": "bar", "LineChart": "line",
+                          "RadarChart": "radar", "RadialChart": "radial"]
+        guard let root = chartRoots[component] else { return example }
+        return .init(id: example.id, components: [component], program: chartProgram(root: root))
     }
 
     // Signatures come from the bundled original-prompt and the original native
@@ -55,17 +63,8 @@ struct HanlinComponentPreviewExample: Identifiable, Sendable {
         submit = Button("Use local values · שימוש בערכים", @ToAssistant("Local Boolean example", {example: "booleans", checks: $checks, switches: $switches}))
         root = Stack([checks, switches, Buttons([submit])])
         """),
-        .init(id: "charts", components: ["BarChart", "LineChart", "RadarChart", "RadialChart", "Series", "Tabs", "TabItem"], program: """
-        series = [Series("Example A · דוגמה א", [10, 0, 5]), Series("Example B · דוגמה ב", [2, 4, 6])]
-        labels = ["First · ראשון", "Second · שני", "Third · שלישי"]
-        bar = BarChart(labels, series, "grouped")
-        line = LineChart(labels, series, "linear")
-        radar = RadarChart(labels, series)
-        radial = RadialChart(labels, [25, 50, 0])
-        tabs = Tabs([TabItem("bar", "Bar · עמודות", [bar]), TabItem("line", "Line · קו", [line]), TabItem("radar", "Radar · מכ״ם", [radar]), TabItem("radial", "Radial · מעגלי", [radial])])
-        submit = Button("Use local chart · שימוש בגרף", @ToAssistant("Local chart example", {example: "charts", values: [10, 0, 5]}))
-        root = Stack([tabs, Buttons([submit])])
-        """),
+        .init(id: "charts", components: ["BarChart", "LineChart", "RadarChart", "RadialChart", "Series", "Tabs", "TabItem"],
+            program: chartProgram(root: "tabs")),
         .init(id: "collections", components: ["Card", "CardHeader", "Table", "Col", "Carousel", "TextContent", "Stack", "Button", "Buttons"], program: """
         table = Table([Col("Example · דוגמה", ["First · ראשון", "Second · שני"]), Col("Value · ערך", [10, 20], "number")])
         first = CardHeader("First · ראשון", "Local example · דוגמה מקומית")
@@ -77,6 +76,20 @@ struct HanlinComponentPreviewExample: Identifiable, Sendable {
         root = Stack([Card([table]), cards, Buttons([submit])])
         """)
     ]
+
+    private static func chartProgram(root: String) -> String {
+        """
+        series = [Series("Example A · דוגמה א", [10, 0, 5]), Series("Example B · דוגמה ב", [2, 4, 6])]
+        labels = ["First · ראשון", "Second · שני", "Third · שלישי"]
+        bar = BarChart(labels, series, "grouped")
+        line = LineChart(labels, series, "linear")
+        radar = RadarChart(labels, series)
+        radial = RadialChart(labels, [25, 50, 0])
+        tabs = Tabs([TabItem("bar", "Bar · עמודות", [bar]), TabItem("line", "Line · קו", [line]), TabItem("radar", "Radar · מכ״ם", [radar]), TabItem("radial", "Radial · מעגלי", [radial])])
+        submit = Button("Use local chart · שימוש בגרף", @ToAssistant("Local chart example", {example: "charts", values: [10, 0, 5]}))
+        root = Stack([\(root), Buttons([submit])])
+        """
+    }
 }
 
 enum HanlinComponentPreviewError: LocalizedError {
@@ -139,6 +152,7 @@ final class HanlinComponentPreviewSession {
 @MainActor
 struct HanlinComponentPreviewCatalogSection: View {
     let query: String
+    let onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?
     @State private var catalogs: [ComponentCatalogDescriptor] = []
     @State private var loadError: String?
 
@@ -157,7 +171,8 @@ struct HanlinComponentPreviewCatalogSection: View {
                     Section {
                         ForEach(names, id: \.self) { name in
                             NavigationLink {
-                                HanlinComponentPreviewDetail(catalog: catalog, component: name)
+                                HanlinComponentPreviewDetail(catalog: catalog, component: name,
+                                    onUseComponent: onUseComponent)
                             } label: {
                                 HStack {
                                     Text(verbatim: name)
@@ -190,9 +205,12 @@ struct HanlinComponentPreviewCatalogSection: View {
 private struct HanlinComponentPreviewDetail: View {
     let catalog: ComponentCatalogDescriptor
     let component: String
+    let onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?
     @State private var source = ""
     @State private var session: HanlinComponentPreviewSession?
     @State private var loadError: String?
+    @State private var metadata: OpenUIComponentMetadata?
+    @State private var metadataLoaded = false
 
     private var example: HanlinComponentPreviewExample? {
         HanlinComponentPreviewExample.example(for: component)
@@ -205,6 +223,7 @@ private struct HanlinComponentPreviewDetail: View {
                     .font(HanlinTypography.footnote).foregroundStyle(.secondary)
                 Text(verbatim: "\(catalog.reference.id) @ \(catalog.reference.version)")
                     .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                componentDetails
                 if let session {
                     OpenUIBlock(part: session.part, state: session.state,
                         configuration: session.configuration) { _ in
@@ -220,18 +239,10 @@ private struct HanlinComponentPreviewDetail: View {
                             catalogText("Source exceeds the 64 KB preview limit.")
                                 .font(HanlinTypography.caption).foregroundStyle(.secondary)
                         }
-                        HStack {
-                            Button { apply(source) } label: { catalogText("Apply").frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget) }
-                                .buttonStyle(.borderedProminent)
-                                .disabled(source == session.program || source.utf8.count > 64_000)
-                            Button {
-                                guard let example else { return }
-                                source = example.program
-                                apply(source)
-                            } label: { catalogText("Reset").frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget) }
-                                .buttonStyle(.bordered)
-                            ShareLink(item: source) { catalogText("Share source").frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget) }
-                                .buttonStyle(.bordered)
+                        ViewThatFits(in: .horizontal) {
+                            HStack { sourceActions(for: session) }
+                                .fixedSize(horizontal: true, vertical: false)
+                            VStack(alignment: .leading) { sourceActions(for: session) }
                         }
                     } label: { catalogText("Preview source").frame(minHeight: HanlinControlMetrics.minimumHitTarget) }
                     DisclosureGroup {
@@ -263,10 +274,90 @@ private struct HanlinComponentPreviewDetail: View {
         .navigationTitle(Text(verbatim: component))
         .accessibilityIdentifier("hanlin-catalog-preview-detail")
         .task {
-            guard session == nil, source.isEmpty, let example else { return }
+            if session == nil, source.isEmpty, let example {
+                source = example.program
+                apply(source)
+            }
+            guard !metadataLoaded else { return }
+            // Preview rendering starts immediately. Optional inspection uses
+            // the immutable bundle cache and never replaces its profile/state.
+            let loaded = try? await OpenUICatalogs.componentMetadata(for: catalog.reference)
+            guard !Task.isCancelled else { return }
+            metadata = loaded
+            metadataLoaded = true
+        }
+    }
+
+    private var componentDetails: some View {
+        DisclosureGroup {
+            if let metadata, let definition = metadata.definition(named: component) {
+                if metadata.childOnlyComponentNames.contains(component) {
+                    catalogText("This option is rendered inside its original parent control.")
+                        .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                }
+                code(HanlinComponentPreviewSession.json(definition))
+                    .accessibilityIdentifier("hanlin-catalog-component-metadata")
+                catalogText("Descriptive properties. The original renderer validates inputs and actions.")
+                    .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                if let onUseComponent, metadata.catalog == catalog.reference {
+                    Button {
+                        // Re-read the current loaded metadata at activation.
+                        // A previous detail's selection is never a fallback.
+                        guard let currentMetadata = self.metadata,
+                              currentMetadata.catalog == catalog.reference,
+                              let selectedDefinition = currentMetadata.definition(named: component) else { return }
+                        onUseComponent(currentMetadata, selectedDefinition)
+                    } label: {
+                        Label {
+                            catalogText("Use as design reference")
+                                .fixedSize(horizontal: false, vertical: true)
+                        } icon: {
+                            Image(systemName: "doc.badge.plus")
+                        }
+                        .frame(minHeight: HanlinControlMetrics.minimumHitTarget)
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("hanlin-catalog-use-component")
+                }
+                DisclosureGroup {
+                    code(HanlinComponentPreviewSession.json(metadata.sourcePackages))
+                    code(HanlinComponentPreviewSession.json(metadata.resourceSHA256))
+                } label: {
+                    catalogText("Bundled source")
+                        .frame(minHeight: HanlinControlMetrics.minimumHitTarget)
+                }
+            } else {
+                catalogText("Metadata unavailable for this component.")
+                    .foregroundStyle(.secondary)
+            }
+        } label: {
+            catalogText("Component details")
+                .frame(minHeight: HanlinControlMetrics.minimumHitTarget)
+        }
+    }
+
+    @ViewBuilder
+    private func sourceActions(for session: HanlinComponentPreviewSession) -> some View {
+        Button { apply(source) } label: {
+            catalogText("Apply")
+                .frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget)
+        }
+        .buttonStyle(.borderedProminent)
+        .disabled(source == session.program || source.utf8.count > 64_000)
+        Button {
+            guard let example else { return }
             source = example.program
             apply(source)
+        } label: {
+            catalogText("Reset")
+                .frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget)
         }
+        .buttonStyle(.bordered)
+        ShareLink(item: source) {
+            catalogText("Share source")
+                .frame(minWidth: HanlinControlMetrics.minimumHitTarget, minHeight: HanlinControlMetrics.minimumHitTarget)
+        }
+        .buttonStyle(.bordered)
     }
 
     private var sourceEditor: some View {

@@ -5,6 +5,13 @@ public enum OpenUICatalogs {
     public static func original() throws -> ComponentCatalogDescriptor { try catalog("original", prompt: "original-prompt") }
     public static func torah() throws -> ComponentCatalogDescriptor { try catalog("torah", prompt: "torah-prompt") }
 
+    /// Descriptive SDK metadata for the exact bundled catalog and interpreter.
+    /// The result is separate from catalog registration and persisted profiles.
+    /// Nil means the catalog version or resource provenance is not reviewed.
+    public static func componentMetadata(for reference: PresentationReference) async throws -> OpenUIComponentMetadata? {
+        try await OpenUIComponentMetadataBundleCache.shared.metadata(for: reference)
+    }
+
     public static func host(appID: String, research: Bool = false, capabilities: Set<String> = []) throws -> HostPresentationDescriptor {
         let original = try original()
         let torah = try torah()

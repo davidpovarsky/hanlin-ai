@@ -26,7 +26,8 @@ struct NativeOpenUINode: View {
         Group {
             if configuration.policy == .live, let custom = configuration.nativeComponent?(
                 .init(id: id, typeName: type, properties: props, isEnabled: enabled),
-                .init(write: { runtime.field(id, value: $0) }, trigger: { runtime.action(id) })) {
+                .init(read: { runtime.value(for: id, fallback: $0) },
+                      write: { runtime.field(id, value: $0) }, trigger: { runtime.action(id) })) {
                 custom
             } else {
             switch type {
@@ -355,19 +356,10 @@ struct NativeOpenUINode: View {
     @ViewBuilder private var collection: some View {
         switch type {
         case "Table":
-            let columns = array("columns").compactMap { $0.object?["props"]?.object }
-            let count = columns.map { $0["data"]?.array?.count ?? 0 }.max() ?? 0
-            ScrollView(.horizontal) {
-                Grid(alignment: .leading, horizontalSpacing: 20, verticalSpacing: 10) {
-                    GridRow { ForEach(Array(columns.enumerated()), id: \.offset) { _, column in Text(column["label"]?.string ?? "").fontWeight(.semibold) } }
-                    Divider()
-                    ForEach(0..<count, id: \.self) { row in GridRow {
-                        ForEach(Array(columns.enumerated()), id: \.offset) { _, column in
-                            let data = column["data"]?.array ?? []
-                            if data.indices.contains(row) { children(data[row]) } else { Text("", bundle: HanlinLocalization.bundle) }
-                        }
-                    } }
-                }.textSelection(.enabled)
+            let sourceColumns = array("columns")
+            let input = Self.dataTableInput(columns: sourceColumns, tableID: id)
+            HanlinDataTable(columns: input.columns, rows: input.rows) { row, column in
+                children(Self.dataTableValue(columns: sourceColumns, row: row.sourceIndex, column: column.sourceIndex))
             }
         case "ImageGallery":
             ScrollView(.horizontal) { HStack(alignment: .top) {
@@ -411,51 +403,10 @@ struct NativeOpenUINode: View {
     @ViewBuilder private var chart: some View {
         if type == "RadarChart" || type == "RadialChart" {
             NativeOpenUIPolarChart(kind: type == "RadarChart" ? .radar : .radial, properties: props)
-        } else if type == "PieChart" {
-            let labels = array("labels")
-            let values = array("values")
-            Chart(Array(values.enumerated()), id: \.offset) { index, value in
-                SectorMark(angle: .value("Value", value.number ?? 0), innerRadius: .ratio(text("variant") == "donut" ? 0.6 : 0))
-                    .foregroundStyle(by: .value("Label", labels.indices.contains(index) ? labels[index].displayText : String(index + 1)))
-            }.frame(height: number("height", fallback: 220))
-        } else if type == "ScatterChart" {
-            Chart(scatterPoints) { point in
-                PointMark(x: .value("X", point.x), y: .value("Y", point.y)).foregroundStyle(by: .value("Series", point.series))
-            }.frame(height: number("height", fallback: 220))
-        } else {
-            Chart(seriesPoints) { point in
-                if type == "HorizontalBarChart" {
-                    BarMark(x: .value("Value", point.value), y: .value("Category", point.label)).foregroundStyle(by: .value("Series", point.series))
-                } else if type == "LineChart" {
-                    LineMark(x: .value("Category", point.label), y: .value("Value", point.value)).foregroundStyle(by: .value("Series", point.series))
-                } else if type == "AreaChart" {
-                    AreaMark(x: .value("Category", point.label), y: .value("Value", point.value)).foregroundStyle(by: .value("Series", point.series))
-                } else {
-                    BarMark(x: .value("Category", point.label), y: .value("Value", point.value)).foregroundStyle(by: .value("Series", point.series))
-                }
-            }.frame(height: number("height", fallback: 220))
-        }
-    }
-
-    private struct SeriesPoint: Identifiable { let id: String; let label: String; let value: Double; let series: String }
-    private var seriesPoints: [SeriesPoint] {
-        let labels = array("labels")
-        return array("series").enumerated().flatMap { seriesIndex, item -> [SeriesPoint] in
-            let p = item.object?["props"]?.object ?? [:]
-            return (p["values"]?.array ?? []).enumerated().map { index, value in
-                .init(id: "\(seriesIndex)/\(index)", label: labels.indices.contains(index) ? labels[index].displayText : String(index + 1),
-                      value: value.number ?? 0, series: p["category"]?.string ?? "")
-            }
-        }
-    }
-    private struct ScatterPoint: Identifiable { let id: String; let x: Double; let y: Double; let series: String }
-    private var scatterPoints: [ScatterPoint] {
-        array("datasets").enumerated().flatMap { seriesIndex, item -> [ScatterPoint] in
-            let p = item.object?["props"]?.object ?? [:]
-            return (p["points"]?.array ?? []).enumerated().map { index, item in
-                let point = item.object?["props"]?.object ?? [:]
-                return .init(id: "\(seriesIndex)/\(index)", x: point["x"]?.number ?? 0, y: point["y"]?.number ?? 0, series: p["name"]?.string ?? "")
-            }
+        } else if let projection = HanlinDataChartProjection(openUITypeName: type, properties: props) {
+            HanlinDataChart(kind: projection.kind, points: projection.sourcePoints,
+                            title: text("title"), height: number("height", fallback: 220),
+                            isDonut: text("variant") == "donut")
         }
     }
 
@@ -516,6 +467,72 @@ struct NativeOpenUINode: View {
             }
         }
     }
+    /// Preserve the evaluator's original column positions, including gaps left by
+    /// non-column values. Rows are positional in the original column-array schema.
+    static func dataTableInput(columns source: [PresentationValue], tableID: String)
+        -> (columns: [HanlinDataTableColumn], rows: [HanlinDataTableRow]) {
+        let columns: [HanlinDataTableColumn] = source.enumerated().compactMap { index, value in
+            guard let properties = value.object?["props"]?.object else { return nil }
+            // The original Grid identifies column occurrences by position. A
+            // repeated column reference must remain two columns, even when the
+            // supplied node IDs match. Cell payload IDs remain untouched below.
+            return .init(id: "\(tableID)/column/\(index)",
+                         title: properties["label"]?.string ?? "", sourceIndex: index)
+        }
+        let count = columns.map { column in
+            source[column.sourceIndex].object?["props"]?.object?["data"]?.array?.count ?? 0
+        }.max() ?? 0
+        let rows = (0..<count).map { index in
+            HanlinDataTableRow(id: "\(tableID)/row/\(index)", sourceIndex: index, cells: columns.map { column in
+                dataTableCell(dataTableValue(columns: source, row: index, column: column.sourceIndex) ?? .null)
+            })
+        }
+        return (columns, rows)
+    }
+
+    /// This exact original value reaches children(_:) after any local projection.
+    static func dataTableValue(columns: [PresentationValue], row: Int, column: Int) -> PresentationValue? {
+        guard columns.indices.contains(column),
+              let data = columns[column].object?["props"]?.object?["data"]?.array,
+              data.indices.contains(row) else { return nil }
+        return data[row]
+    }
+
+    /// Index only the original renderer's known, visible text properties. Never
+    /// search a serialized node, hidden field value, URL, binding or action payload.
+    static func dataTableCell(_ value: PresentationValue) -> HanlinDataTableCell {
+        switch value {
+        case .null, .string, .number, .bool:
+            return .init(scalar: value)
+        case let .array(values):
+            let text = values.map { dataTableCell($0).searchText }.filter { !$0.isEmpty }.joined(separator: " ")
+            return text.isEmpty ? .empty : .init(.string(text))
+        case let .object(node):
+            guard let type = node["typeName"]?.string, let properties = node["props"]?.object else { return .empty }
+            func text(_ key: String, fallback: String = "") -> String { properties[key]?.string ?? fallback }
+            let labels: [String]
+            switch type {
+            case "Title", "Label", "Tag": labels = [text("text")]
+            case "Conclusion": labels = [String(previewMarkdown(text("text")).characters)]
+            case "TextContent", "MarkDownRenderer", "Paragraph":
+                labels = [String(previewMarkdown(text("text", fallback: text("textMarkdown"))).characters)]
+            case "Text", "BoldText": labels = [text("value"), text("subtext")]
+            case "Button": labels = [text("label")]
+            case "CodeBlock": labels = [text("codeString")]
+            case "CardHeader", "InlineHeader":
+                labels = [text("title", fallback: text("heading")), text("subtitle", fallback: text("description"))]
+            case "TextCallout", "Callout": labels = [text("title"), text("description")]
+            case "SourceQuote": labels = [String(previewMarkdown(text("text")).characters), text("reference")]
+            case "Image", "ImageBlock": labels = [text("alt")]
+            case "TagBlock": labels = properties["tags"]?.array?.compactMap(\.string) ?? []
+            default: return .empty
+            }
+            let visibleText = labels.filter { !$0.isEmpty }.joined(separator: " ")
+            return visibleText.isEmpty ? .empty : .init(.string(visibleText))
+        }
+    }
+
+
     @ViewBuilder private func children(_ value: PresentationValue?) -> some View {
         if let values = value?.array {
             ForEach(Array(values.enumerated()), id: \.offset) { _, child in

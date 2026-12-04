@@ -6,6 +6,10 @@ import SwiftUI
 import UIKit
 import QuickLook
 
+func hanlinRichMediaString(_ key: String) -> String {
+    String(localized: String.LocalizationValue(key), table: "RichMediaUI", bundle: HanlinLocalization.bundle)
+}
+
 public struct HanlinGalleryImage: Identifiable, Hashable {
     public let id: String
     public let image: URL
@@ -76,7 +80,10 @@ public struct HanlinImageGallery: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             if !requested {
-                Button(hanlin: "Load images", systemImage: "photo.on.rectangle") { requested = true }
+                Button { requested = true } label: {
+                    Label(hanlinRichMediaString("Load images"), systemImage: "photo.on.rectangle")
+                        .frame(minHeight: 44)
+                }
                     .buttonStyle(.bordered)
                     .disabled(!active)
             }
@@ -90,10 +97,10 @@ public struct HanlinImageGallery: View {
                                 onOpen: { selected = $0 })
                             Text(item.title).font(HanlinTypography.subheadline).lineLimit(3)
                             Link(destination: item.source) {
-                                Label(item.source.host ?? String(localized: "Source", bundle: HanlinLocalization.bundle), systemImage: "link")
+                                Label(item.source.host ?? hanlinRichMediaString("Source"), systemImage: "link")
                                     .font(HanlinTypography.caption)
                             }
-                            .accessibilityLabel(Text("Open source: \(item.title)", bundle: HanlinLocalization.bundle))
+                            .accessibilityLabel(Text("Open source: \(item.title)", tableName: "RichMediaUI", bundle: HanlinLocalization.bundle))
                         }
                         .frame(width: 180, alignment: .leading)
                     }
@@ -101,7 +108,7 @@ public struct HanlinImageGallery: View {
                 .scrollTargetLayout()
             }
             .scrollTargetBehavior(.viewAligned)
-            .accessibilityLabel(Text("Image gallery", bundle: HanlinLocalization.bundle))
+            .accessibilityLabel(Text(hanlinRichMediaString("Image gallery")))
         }
         .quickLookPreview($selected, in: orderedFiles)
         .onChange(of: active) { _, active in if !active { reset() } }
@@ -128,7 +135,7 @@ public struct HanlinSourceCard: View {
     @State private var preview: URL?
 
     private var active: Bool { isEnabled && scenePhase == .active }
-    private var title: String { metadata?.title ?? descriptor.title ?? descriptor.source.host ?? String(localized: "Source", bundle: HanlinLocalization.bundle) }
+    private var title: String { metadata?.title ?? descriptor.title ?? descriptor.source.host ?? hanlinRichMediaString("Source") }
     private var summary: String { metadata?.summary ?? descriptor.summary ?? "" }
     private var thumbnail: URL? { metadata?.thumbnail ?? descriptor.thumbnail }
 
@@ -142,21 +149,25 @@ public struct HanlinSourceCard: View {
             Text(title).font(HanlinTypography.headline).textSelection(.enabled)
             if !summary.isEmpty { Text(summary).font(HanlinTypography.subheadline).lineLimit(4).textSelection(.enabled) }
             Link(destination: descriptor.source) {
-                Label(descriptor.source.host ?? String(localized: "Open source", bundle: HanlinLocalization.bundle), systemImage: "link")
+                Label(descriptor.source.host ?? hanlinRichMediaString("Open source"), systemImage: "link")
                     .font(HanlinTypography.caption)
             }
-            .accessibilityLabel(Text("Open linked source", bundle: HanlinLocalization.bundle))
+            .accessibilityLabel(Text(hanlinRichMediaString("Open linked source")))
             if attempt == 0 || failed {
-                Button(failed ? "Retry preview" : "Load link preview", systemImage: "arrow.down.doc") {
+                Button {
                     failed = false
                     attempt += 1
+                } label: {
+                    Label(hanlinRichMediaString(failed ? "Retry preview" : "Load link preview"),
+                        systemImage: "arrow.down.doc")
+                        .frame(minHeight: 44)
                 }
                 .buttonStyle(.bordered)
                 .disabled(!active)
             } else if metadata == nil {
-                ProgressView(hanlin: "Loading link preview")
+                ProgressView(hanlinRichMediaString("Loading link preview"))
             }
-            if failed { Text("Preview unavailable. You can still open the source.", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption).foregroundStyle(.secondary) }
+            if failed { Text(hanlinRichMediaString("Preview unavailable. You can still open the source.")).font(HanlinTypography.caption).foregroundStyle(.secondary) }
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -185,12 +196,29 @@ public struct HanlinSourceCard: View {
 }
 
 @MainActor
-private struct HanlinRichMediaThumbnail: View {
+struct HanlinRichMediaThumbnail: View {
     let url: URL
     let description: String
     let requested: Bool
+    let width: CGFloat?
+    let height: CGFloat
+    let openHint: String
     let onLoaded: (URL) -> Void
     let onOpen: (URL) -> Void
+
+    init(url: URL, description: String, requested: Bool,
+         width: CGFloat? = 180, height: CGFloat = 132,
+         openHint: String = hanlinRichMediaString("Open full-size image"),
+         onLoaded: @escaping (URL) -> Void, onOpen: @escaping (URL) -> Void) {
+        self.url = url
+        self.description = description
+        self.requested = requested
+        self.width = width
+        self.height = height
+        self.openHint = openHint
+        self.onLoaded = onLoaded
+        self.onOpen = onOpen
+    }
     @State private var file: URL?
     @State private var image: UIImage?
     @State private var failed = false
@@ -203,26 +231,29 @@ private struct HanlinRichMediaThumbnail: View {
             if let image, let file {
                 Button { onOpen(file) } label: {
                     Image(uiImage: image).resizable().scaledToFit()
-                        .frame(width: 180, height: 132)
+                        .frame(width: width, height: height)
+                        .frame(maxWidth: width == nil ? .infinity : nil)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(description)
-                .accessibilityHint(Text("Open full-size image", bundle: HanlinLocalization.bundle))
+                .accessibilityHint(Text(openHint))
             } else if requested {
                 if failed {
                     VStack(spacing: 8) {
                         Image(systemName: "photo.badge.exclamationmark").foregroundStyle(.secondary)
-                        Button(hanlin: "Retry image") { failed = false; retry += 1 }
+                        Button(hanlinRichMediaString("Retry image")) { failed = false; retry += 1 }
+                            .frame(minHeight: 44)
                     }
-                    .accessibilityLabel(Text("Image unavailable", bundle: HanlinLocalization.bundle))
-                } else { ProgressView(hanlin: "Loading image") }
+                    .accessibilityLabel(Text(hanlinRichMediaString("Image unavailable")))
+                } else { ProgressView(hanlinRichMediaString("Loading image")) }
             } else {
                 Image(systemName: "photo").font(HanlinTypography.largeTitle).foregroundStyle(.secondary)
                     .accessibilityLabel(description)
             }
         }
-        .frame(width: 180, height: 132)
+        .frame(width: width, height: height)
+                        .frame(maxWidth: width == nil ? .infinity : nil)
         .background(.quaternary, in: RoundedRectangle(cornerRadius: 10))
         .clipped()
         .task(id: requested ? Request(url: url, retry: retry) : nil) {
