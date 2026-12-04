@@ -96,6 +96,7 @@ public struct HanlinFaceGroupDirectoryGrant: Sendable {
 /// The Host retains this one original analyzer for one admitted directory and
 /// owner lifetime. No registry shares native analyzers between owners.
 public actor HanlinAppleFaceGroupSession {
+    private static let processAdmission = HanlinFaceGroupNativeConstructionAdmission()
     private let grant: HanlinFaceGroupDirectoryGrant
     private var nativeStorage: AnyObject?
     private var busy = false
@@ -103,6 +104,10 @@ public actor HanlinAppleFaceGroupSession {
 
     /// Passive: no native analyzer is constructed until the first admitted call.
     public init(directoryGrant: HanlinFaceGroupDirectoryGrant) { self.grant = directoryGrant }
+
+    fileprivate static func newNativeSessionAvailable() async -> Bool {
+        await processAdmission.isAvailable
+    }
 
     /// Revoke further calls after the original Host has drained this lifetime.
     /// The SDK exposes no explicit close receipt; this releases our reference.
@@ -181,6 +186,14 @@ public actor HanlinAppleFaceGroupSession {
         let analyzer: FaceGroupAnalyzer
         if let existing = nativeStorage as? FaceGroupAnalyzer { analyzer = existing }
         else {
+            // The public SDK has crashed after repeated analyzer construction
+            // in one process. Consume this Boolean fence only after resource
+            // admission, and never release it on failure, retirement or purge.
+            try await Self.processAdmission.admit()
+            try Task.checkCancellation()
+            // Recheck identity after awaiting the process fence. A changed
+            // grant never reaches Apple; the consumed fence remains retired.
+            try grant.validate()
             analyzer = try FaceGroupAnalyzer(workingDirectory: grant.workingDirectory)
             nativeStorage = analyzer
         }
@@ -307,20 +320,37 @@ public struct HanlinAppleFaceGroupService: Sendable {
         if request.operation == .capabilities {
             guard session == nil else { throw HanlinFaceGroupRequest.invalid("capabilities_does_not_use_a_session") }
             var result = HanlinFaceGroupResult(operation: .capabilities)
-            result.capabilities = Self.capabilities
+            result.capabilities = await Self.capabilities
             return result
         }
         guard let session else { throw HanlinAppleFaceGroupError.workingDirectoryRequired }
         return try await session.execute(request, inputs: inputs, onObservation: onObservation)
     }
     static var capabilities: HanlinFaceGroupCapabilities {
+      get async {
+        let policy = "oneNativeConstructionAdmissionPerProcess;retainOriginalHostSession;neverResetAfterFailureCloseOrPurge"
         #if canImport(MediaIntelligence) && canImport(ImageIO)
         if #available(macOS 27.0, iOS 27.0, *) {
             return .init(apiAvailable: true, minimumOSVersion: "27.0", modelReadiness: "notExposedByNativeAPI",
-                workingDirectoryRequirement: "hostIssuedDedicatedDirectoryGrantAndRetainedNativeSession", unavailableReason: nil)
+                workingDirectoryRequirement: "hostIssuedDedicatedDirectoryGrantAndRetainedNativeSession",
+                nativeSessionPolicy: policy, newNativeSessionAvailable: await HanlinAppleFaceGroupSession.newNativeSessionAvailable(), unavailableReason: nil)
         }
         #endif
         return .init(apiAvailable: false, minimumOSVersion: "27.0", modelReadiness: "notExposedByNativeAPI",
-            workingDirectoryRequirement: "hostIssuedDedicatedDirectoryGrantAndRetainedNativeSession", unavailableReason: "public_MediaIntelligence_API_unavailable")
+            workingDirectoryRequirement: "hostIssuedDedicatedDirectoryGrantAndRetainedNativeSession",
+            nativeSessionPolicy: policy, newNativeSessionAvailable: false, unavailableReason: "public_MediaIntelligence_API_unavailable")
+      }
+    }
+}
+
+/// A process-lifetime construction fence for the observed native SDK limit.
+/// It retains no analyzer, directory or owner and has no release/reset API.
+actor HanlinFaceGroupNativeConstructionAdmission {
+    private var admitted = false
+    var isAvailable: Bool { !admitted }
+    func admit() throws {
+        try Task.checkCancellation()
+        guard !admitted else { throw HanlinAppleFaceGroupError.nativeProcessAlreadyAdmitted }
+        admitted = true
     }
 }

@@ -15,8 +15,8 @@ extension HanlinAppleCapabilityCatalog {
         let entityFaces = object(["entityID": string, "faces": faces], required: ["entityID", "faces"])
         let entityAssets = object(["entityID": string, "assetIDs": strings], required: ["entityID", "assetIDs"])
         let capability = object(["apiAvailable": boolean, "minimumOSVersion": string, "modelReadiness": string,
-            "workingDirectoryRequirement": string, "unavailableReason": string],
-            required: ["apiAvailable", "minimumOSVersion", "modelReadiness", "workingDirectoryRequirement"])
+            "workingDirectoryRequirement": string, "nativeSessionPolicy": string, "newNativeSessionAvailable": boolean, "unavailableReason": string],
+            required: ["apiAvailable", "minimumOSVersion", "modelReadiness", "workingDirectoryRequirement", "nativeSessionPolicy", "newNativeSessionAvailable"])
         let response = object(["operation": string, "capabilities": capability, "state": string, "acknowledged": boolean,
             "imageObservations": ["type": "array", "items": imageFaces], "faces": faces, "entityIDs": strings, "assetIDs": strings,
             "facesByEntity": ["type": "array", "items": entityFaces], "assetsByEntity": ["type": "array", "items": entityAssets],
@@ -68,7 +68,7 @@ extension HanlinAppleCapabilityCatalog {
                     "Native ingest observations can be streamed through the Swift callback but remain provisional. A final native mutation acknowledgment is set only after its async operation or sequence completes. No observed row alone certifies persistence.",
                     "Apple documents faceGroupProcessing rollback for insertOrUpdateAssets/deleteAssets failures. Native errors propagate; other failure types are not mislabeled as a verified rollback or partial commit. Query actual gallery state to reconcile an indeterminate outcome.",
                     "Task cancellation is checked before admission and after completed read operations. Images remain alive through native completion. A completed mutation acknowledgment survives late cancellation with a warning; the operation is never automatically repeated.",
-                    "Calls fail fast while another operation owns the same retained session. The original Host must prevent another session/process from owning its directory. No registry shares analyzers across owners. Multiple native owners/sessions remain unverified after the SDK duplicate-model failure observed with repeated fresh analyzers.",
+                    "Calls fail fast while another operation owns the same retained session. The original Host must prevent another session/process from owning its directory. No registry shares analyzers across owners. A process-lifetime Boolean fence admits only one native analyzer construction attempt, after input/directory validation. It is never reset on construction failure, cancellation after admission, close or purge. Capabilities reports this limit and whether a new session can currently be admitted. Repeated native instances are rejected before Apple API access because the public SDK crashed with multiple models.",
                     "identifyImages uses the public read-only identifyFaces API without inserting images. Ingest does not silently call updateGroups. Purge requires this session to have opened its own admitted analyzer, retires the session before irreversible dispatch, releases its analyzer reference and never reopens the purged gallery.",
                     "No positive face fixture, host/agent/SDK/tool UI binding, directory-grant integration or physical-device acceptance is inferred from an empty/no-face native scenario. Those gates remain distinct."
                 ])

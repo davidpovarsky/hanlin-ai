@@ -94,6 +94,8 @@ public struct HanlinFaceGroupCapabilities: Codable, Sendable {
     public var minimumOSVersion: String
     public var modelReadiness: String
     public var workingDirectoryRequirement: String
+    public var nativeSessionPolicy: String
+    public var newNativeSessionAvailable: Bool
     public var unavailableReason: String?
 }
 public struct HanlinFaceGroupNativeBounds: Codable, Sendable, Equatable {
@@ -141,7 +143,7 @@ public struct HanlinFaceGroupResult: Codable, Sendable {
 }
 public enum HanlinAppleFaceGroupError: Error, LocalizedError, Sendable, Equatable {
     case frameworkUnavailable, workingDirectoryRequired, invalidWorkingDirectory, workingDirectoryChanged
-    case workingDirectoryBusy, sessionRetired, nativeSessionNotInitialized, undecodableImage
+    case workingDirectoryBusy, sessionRetired, nativeSessionNotInitialized, nativeProcessAlreadyAdmitted, undecodableImage
     public var errorDescription: String? {
         switch self {
         case .frameworkUnavailable: "The public FaceGroupAnalyzer API requires iOS or macOS 27 or later."
@@ -151,6 +153,7 @@ public enum HanlinAppleFaceGroupError: Error, LocalizedError, Sendable, Equatabl
         case .workingDirectoryBusy: "Another original native face operation already owns this session."
         case .sessionRetired: "This native face session has been closed or retired by an irreversible purge dispatch."
         case .nativeSessionNotInitialized: "Native purge requires this session to have opened its own admitted analyzer first."
+        case .nativeProcessAlreadyAdmitted: "This application process has already admitted an original native face analyzer. Reuse its active host-owned session. Opening another session after close, purge or a failed attempt requires a new application process."
         case .undecodableImage: "ImageIO could not decode an authorized image. The image was not supplied to native face analysis."
         }
     }

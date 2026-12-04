@@ -10,6 +10,33 @@ import CoreGraphics
 
 @Suite(.serialized)
 struct HanlinAppleFaceGroupTests {
+    @Test
+    func nativeConstructionAdmissionAllowsOnlyOneConcurrentAttemptWithoutTouchingTheProcessSingleton() async throws {
+        let before = try await HanlinAppleFaceGroupService().execute(.init(operation: .capabilities)).capabilities
+        let admission = HanlinFaceGroupNativeConstructionAdmission()
+        #expect(await admission.isAvailable)
+        let accepted = await withTaskGroup(of: Bool.self) { group in
+            for _ in 0..<32 {
+                group.addTask {
+                    do { try await admission.admit(); return true }
+                    catch {
+                        #expect(error as? HanlinAppleFaceGroupError == .nativeProcessAlreadyAdmitted)
+                        return false
+                    }
+                }
+            }
+            var count = 0
+            for await allowed in group { if allowed { count += 1 } }
+            return count
+        }
+        #expect(accepted == 1)
+        #expect(!(await admission.isAvailable))
+        await #expect(throws: HanlinAppleFaceGroupError.nativeProcessAlreadyAdmitted) { try await admission.admit() }
+        let after = try await HanlinAppleFaceGroupService().execute(.init(operation: .capabilities)).capabilities
+        #expect(after?.newNativeSessionAvailable == before?.newNativeSessionAvailable)
+        #expect(after?.nativeSessionPolicy.contains("neverResetAfterFailureCloseOrPurge") == true)
+    }
+
     @Test(arguments: [
         #"{"operation":"unknown"}"#,
         #"{"operation":"capabilities","workingDirectory":"/private"}"#,
