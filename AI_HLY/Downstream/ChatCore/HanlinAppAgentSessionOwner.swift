@@ -591,7 +591,8 @@ final class HanlinAppAgentSessionOwner {
                 messages: [HanlinAISDKMessage], systemPrompt: String?, dataAccess: DataAccess? = nil,
                 transport: HanlinAISDKTurnTransport? = nil,
                 agentProfile: HanlinAgentProfile? = nil,
-                fallbackResolver: HanlinAgentFallbackResolver? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
+                fallbackResolver: HanlinAgentFallbackResolver? = nil,
+                recreateEngine: Bool = false) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
         // A profile belongs to the run even when no tools are selected. Freeze
         // both inputs before admission can suspend; never broaden a mismatched scope.
         let adapterProfile = toolAdapter?.session.agentProfile
@@ -615,7 +616,8 @@ final class HanlinAppAgentSessionOwner {
                                      modelID: configuration.baseModelID)
         }
         let prepared = try await prepareRun(request: request, modelContext: modelContext,
-            configuration: configuration, engineFactory: engineFactory, toolAdapter: toolAdapter, dataAccess: dataAccess)
+            configuration: configuration, engineFactory: engineFactory, toolAdapter: toolAdapter, dataAccess: dataAccess,
+            recreateEngine: recreateEngine)
         let session = prepared.session, referenceData = prepared.presentationReference
         guard let engine = prepared.engine, let reference = prepared.reference else {
             releasePreparedRun(prepared, request: request)
@@ -1010,17 +1012,17 @@ final class HanlinAppAgentSessionOwner {
                             configuration: HanlinChatModelConfiguration?,
                             engineFactory: (@MainActor () async throws -> HanlinAISDKAgentEngine)?,
                             toolAdapter: HanlinAISDKToolAdapter?, dataAccess: DataAccess?,
-                            localeIdentifier: String? = nil) async throws -> PreparedRun {
+                            localeIdentifier: String? = nil, recreateEngine: Bool = false) async throws -> PreparedRun {
         try await prepareRun(request: RequestScope(request), modelContext: modelContext,
             configuration: configuration, engineFactory: engineFactory, toolAdapter: toolAdapter,
-            dataAccess: dataAccess, localeIdentifier: localeIdentifier)
+            dataAccess: dataAccess, localeIdentifier: localeIdentifier, recreateEngine: recreateEngine)
     }
 
     private func prepareRun(request: RequestScope, modelContext: ModelContext,
                             configuration: HanlinChatModelConfiguration?,
                             engineFactory: (@MainActor () async throws -> HanlinAISDKAgentEngine)?,
                             toolAdapter: HanlinAISDKToolAdapter?, dataAccess: DataAccess?,
-                            localeIdentifier: String? = nil) async throws -> PreparedRun {
+                            localeIdentifier: String? = nil, recreateEngine: Bool = false) async throws -> PreparedRun {
         let userOperation = RuntimeUserOperation.current
         try Task.checkCancellation()
         guard !starting, activeUIRunID == nil else { throw HanlinHostError.duplicateInvocation }
@@ -1055,7 +1057,10 @@ final class HanlinAppAgentSessionOwner {
         let matches = session?.identity.conversationID == request.conversationID
             && session?.identity.context.namespace == namespace && session?.identity.context.sceneID == request.sceneID
             && Self.sameEngineConfiguration(modelConfiguration, configuration)
-        if !matches {
+        // Request-bound providers retain the admitted DataAccess epoch. Replacing
+        // their engine uses the same retirement and canonical-store replay path
+        // as a configuration change, even when the model itself is unchanged.
+        if !matches || recreateEngine {
             guard request.interaction == nil else { throw HanlinHostError.staleContext }
             let invalidationGeneration = await invalidate(preservingDataAccess: dataAccess, preservingStart: admissionGeneration)
             try await pendingInvalidation?.value
