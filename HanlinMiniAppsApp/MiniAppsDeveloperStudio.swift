@@ -858,19 +858,52 @@ private enum MiniAppsEditorTheme: String, CaseIterable {
 }
 
 
-private struct MiniAppsStudioArchiveDocument: FileDocument {
-    static var readableContentTypes: [UTType] { [.hanlinScriptingPackage, .zip] }
-    let data: Data
+private struct MiniAppsStudioArchiveExport: Identifiable, Sendable {
+    let id: UUID
+    let file: URL
+    private let directory: URL
 
-    init(data: Data) { self.data = data }
-    init(configuration: ReadConfiguration) throws {
-        guard let data = configuration.file.regularFileContents else {
-            throw CocoaError(.fileReadCorruptFile)
-        }
-        self.data = data
+    nonisolated private init(id: UUID, file: URL, directory: URL) {
+        self.id = id
+        self.file = file
+        self.directory = directory
     }
-    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
-        FileWrapper(regularFileWithContents: data)
+
+    nonisolated static func prepare(_ archive: URL) async throws -> Self {
+        let worker = Task.detached(priority: .userInitiated) {
+            try Task.checkCancellation()
+            let values = try archive.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
+            guard values.isRegularFile == true, values.isSymbolicLink != true else {
+                throw CocoaError(.fileReadInvalidFileName)
+            }
+            let id = UUID()
+            let directory = FileManager.default.temporaryDirectory
+                .appending(path: "MiniApps-Studio-Export-" + id.uuidString, directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+            var retained = false
+            defer { if !retained { try? FileManager.default.removeItem(at: directory) } }
+            let file = directory.appending(path: archive.lastPathComponent)
+            // A byte-for-byte independent copy retains the original producer's
+            // exact name. No UTType preferred-extension conversion participates.
+            try FileManager.default.copyItem(at: archive, to: file)
+            try Task.checkCancellation()
+            retained = true
+            return Self(id: id, file: file, directory: directory)
+        }
+        return try await withTaskCancellationHandler {
+            let value = try await worker.value
+            guard !Task.isCancelled else {
+                value.discard()
+                throw CancellationError()
+            }
+            return value
+        } onCancel: { worker.cancel() }
+    }
+
+    nonisolated func discard() {
+        // This directory was created only for this export; the compiler's
+        // original archive and the user's selected destination are never removed.
+        try? FileManager.default.removeItem(at: directory)
     }
 }
 
@@ -887,9 +920,7 @@ private struct MiniAppsStudioProjectView: View {
     @State private var movingPath: String?
     @State private var showsDiagnostics = false
     @State private var exportRequest: UUID?
-    @State private var exportDocument: MiniAppsStudioArchiveDocument?
-    @State private var exportFilename = ""
-    @State private var exportContentType: UTType = .hanlinScriptingPackage
+    @State private var archiveExport: MiniAppsStudioArchiveExport?
     @State private var showsExport = false
 
     private var isExporting: Bool { exportRequest != nil }
@@ -1008,13 +1039,11 @@ private struct MiniAppsStudioProjectView: View {
             NavigationStack { ScriptingPackageImportView(platform: .shared) }
         }
         .sheet(isPresented: $showsDiagnostics) { diagnostics }
-        .fileExporter(isPresented: $showsExport, document: exportDocument,
-                      contentType: exportContentType, defaultFilename: exportFilename) { result in
-            defer { exportDocument = nil }
-            if case .failure(let error) = result {
-                let failure = error as NSError
-                if failure.domain != NSCocoaErrorDomain || failure.code != CocoaError.userCancelled.rawValue {
-                    project.error = error.localizedDescription
+        .sheet(isPresented: $showsExport, onDismiss: discardExport) {
+            if let archiveExport {
+                HanlinDocumentExportController(urls: [archiveExport.file], initialDirectory: nil) { result in
+                    if case .failure(let error) = result { project.error = error.localizedDescription }
+                    showsExport = false
                 }
             }
         }
@@ -1046,27 +1075,23 @@ private struct MiniAppsStudioProjectView: View {
     private func prepareExport(_ request: UUID) async {
         defer { if exportRequest == request { exportRequest = nil } }
         guard !project.isBusy, let archive = await project.build(), !Task.isCancelled else { return }
-        // Snapshot the original compiler's unique successful archive for the
-        // system exporter; later source edits cannot change this document.
-        let read = Task.detached(priority: .userInitiated) {
-            try Task.checkCancellation()
-            return try Data(contentsOf: archive)
-        }
         do {
-            let data = try await withTaskCancellationHandler {
-                let bytes = try await read.value
-                try Task.checkCancellation()
-                return bytes
-            } onCancel: { read.cancel() }
-            guard exportRequest == request else { return }
-            exportDocument = MiniAppsStudioArchiveDocument(data: data)
-            exportFilename = archive.lastPathComponent
-            exportContentType = archive.pathExtension.lowercased() == "zip" ? .zip : .hanlinScriptingPackage
+            let copy = try await MiniAppsStudioArchiveExport.prepare(archive)
+            guard !Task.isCancelled, exportRequest == request else {
+                copy.discard()
+                return
+            }
+            archiveExport = copy
             showsExport = true
         } catch is CancellationError {
         } catch {
             if exportRequest == request { project.error = error.localizedDescription }
         }
+    }
+
+    private func discardExport() {
+        archiveExport?.discard()
+        archiveExport = nil
     }
 
     private var lineNumber: Int {
