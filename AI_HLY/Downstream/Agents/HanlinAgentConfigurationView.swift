@@ -271,10 +271,62 @@ struct HanlinAgentConfigurationView: View {
                 }
                 .navigationTitle(text("Add capabilities"))
             } label: { Label(text("Add tools, Skills, MCP or MiniApps"), systemImage: "plus.circle") }
+            NavigationLink {
+                HanlinAgentToolReuseBrowser(destination: profile, load: loadAgentToolReuse,
+                                           apply: addAgentToolReuse)
+            } label: {
+                Label(HanlinAgentToolReuseText.string("Use a saved agent as a tool"),
+                      systemImage: "person.crop.circle.badge.plus")
+            }
+            .accessibilityIdentifier("hanlin-agent-tool-reuse-open")
         } header: { Text(text("Tools and capabilities")) }
         footer: {
             Text(text("Direct tools are sent in the first model request. Other tools can be discovered when needed. Availability and system permissions are checked when they run."))
         }
+    }
+
+    private func loadAgentToolReuse() async throws -> HanlinAgentToolReuseEditing.Inventory {
+        let ownerID = profile.id
+        let rows = try modelContext.fetch(FetchDescriptor<AllModels>()).filter {
+            !$0.isDeleted && $0.modelContext === modelContext
+                && $0.identity == "agent" && $0.id != ownerID
+        }.sorted { $0.presentationName.localizedStandardCompare($1.presentationName) == .orderedAscending }
+        let saved = try await HanlinAgentTemplateSelection.readTemplates(rows) { row in
+            guard !row.isDeleted, row.modelContext === modelContext,
+                  row.identity == "agent", row.id != ownerID else { return nil }
+            return try row.agentProfileSnapshot()
+        }
+        let descriptors = HanlinAgentAssistantToolExports.descriptors(profiles: saved.profiles)
+        return try await HanlinAgentToolReuseEditing.inventory(profiles: saved.profiles,
+            unavailableProfileCount: saved.unavailableCount, descriptors: descriptors,
+            providerID: HanlinAgentAssistantToolExports.providerID,
+            capabilityID: { HanlinAgentAssistantToolExports.toolName(profileID: $0, actionID: $1) })
+    }
+
+    private func addAgentToolReuse(_ selected: HanlinAgentToolReuseEditing.Candidate,
+                                  destination: HanlinAgentTemplateSelection.Snapshot,
+                                  exposure: HanlinAgentToolExposure) throws {
+        // Fetch original live rows at Add, even before a @Query redraw. No await
+        // separates this fetch, exact comparisons and the existing draft write.
+        let rows = try modelContext.fetch(FetchDescriptor<AllModels>()).filter {
+            !$0.isDeleted && $0.modelContext === modelContext
+                && $0.identity == "agent" && $0.id == selected.source.profile.id
+        }
+        guard rows.count <= 1 else { throw HanlinAgentToolReuseEditing.Failure.ambiguousSource }
+        guard let row = rows.first, let profile = try row.agentProfileSnapshot() else {
+            throw HanlinAgentToolReuseEditing.Failure.sourceUnavailable
+        }
+        let source = try HanlinAgentToolReuseEditing.Source(profile)
+        let current = try HanlinAgentToolReuseEditing.candidate(source: source,
+            actionID: selected.action.id,
+            descriptors: HanlinAgentAssistantToolExports.descriptors(profiles: [profile]),
+            providerID: HanlinAgentAssistantToolExports.providerID,
+            capabilityID: HanlinAgentAssistantToolExports.toolName(profileID: profile.id,
+                                                                 actionID: selected.action.id))
+        let next = try HanlinAgentToolReuseEditing.appending(selected, destination: destination,
+            currentSource: current, currentDestination: self.profile, exposure: exposure)
+        self.profile = next
+        try HanlinAgentToolReuseEditing.verifyApplied(next, current: self.profile)
     }
 
     private var memorySection: some View {
