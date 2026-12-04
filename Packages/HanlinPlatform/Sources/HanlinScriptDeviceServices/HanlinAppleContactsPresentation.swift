@@ -20,10 +20,31 @@ public enum HanlinAppleContactPresentationError: Error, Equatable, Sendable {
     case invalidIdentifier
     case identifierMismatch
     case missingRequiredKeys
+    case invalidSnapshot
 }
 
 #if canImport(Contacts)
 import Contacts
+
+/// Contacts fetched from CNContactStore remain in that store actor's region.
+/// Secure native serialization produces a value boundary; decoding returns a
+/// newly owned native object without claiming that arbitrary CNContact values
+/// are Sendable. This private transport never carries authorization.
+enum HanlinAppleContactPresentationTransfer {
+    nonisolated static func archive(_ contact: CNContact) throws -> Data {
+        guard let immutable = contact.copy() as? CNContact else {
+            throw HanlinAppleContactPresentationError.invalidSnapshot
+        }
+        return try NSKeyedArchiver.archivedData(withRootObject: immutable, requiringSecureCoding: true)
+    }
+
+    nonisolated static func restore(_ data: Data) throws -> sending CNContact {
+        guard let contact = try NSKeyedUnarchiver.unarchivedObject(ofClass: CNContact.self, from: data) else {
+            throw HanlinAppleContactPresentationError.invalidSnapshot
+        }
+        return contact
+    }
+}
 
 extension HanlinAppleContactPresentationRequest {
     func validateNativeContact(_ contact: CNContact, requiredKeys: [CNKeyDescriptor]) throws {
@@ -48,7 +69,7 @@ public final class HanlinAppleContactPresentation {
     public let request: HanlinAppleContactPresentationRequest
     private let contact: CNContact
 
-    public static func requiredKeys() -> [CNKeyDescriptor] {
+    public static func requiredKeys() -> sending [CNKeyDescriptor] {
         [CNContactIdentifierKey as CNKeyDescriptor,
          CNContactViewController.descriptorForRequiredKeys()]
     }

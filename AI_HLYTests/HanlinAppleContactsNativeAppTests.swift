@@ -48,7 +48,7 @@ struct HanlinAppleContactsPresentationTests {
         }
     }
 
-    @Test func nativeViewerPreservesIdentityAndReadOnlySnapshot() throws {
+    @Test func nativeViewerPreservesIdentityAndReadOnlySnapshot() async throws {
         let contact = CNMutableContact()
         contact.givenName = "Before"
         let request = try HanlinAppleContactPresentationRequest(identifier: contact.identifier)
@@ -59,6 +59,20 @@ struct HanlinAppleContactsPresentationTests {
         #expect(native.contact.identifier == request.identifier)
         #expect(native.contact.givenName == "Before")
         #expect(!native.allowsEditing && !native.allowsActions && !native.shouldShowLinkedContacts)
+
+        // Exercise the real native serialization boundary from an actor-owned
+        // mutable fixture, preserving the original viewer assertions above.
+        let owner = ContactsNativeSnapshotFixture()
+        let transferred = try await owner.snapshot()
+        let expectedIdentifier = await owner.identifier
+        await owner.rename()
+        #expect(transferred.identifier == expectedIdentifier)
+        #expect(transferred.givenName == "Before")
+        #expect(!(transferred is CNMutableContact))
+        #expect(transferred.areKeysAvailable(HanlinAppleContactPresentation.requiredKeys()))
+        let transferredRequest = try HanlinAppleContactPresentationRequest(identifier: expectedIdentifier)
+        let transferredViewer = try HanlinAppleContactPresentation(request: transferredRequest, contact: transferred)
+        #expect(transferredViewer.makeViewController().contact.identifier == expectedIdentifier)
     }
 
     @Test(arguments: [CNAuthorizationStatus.authorized, .limited])
@@ -83,6 +97,24 @@ struct HanlinAppleContactsPresentationTests {
         }
         await #expect(throws: CancellationError.self) { try await task.value }
     }
+}
+
+private actor ContactsNativeSnapshotFixture {
+    private let contact: CNMutableContact
+    var identifier: String { contact.identifier }
+
+    init() {
+        let contact = CNMutableContact()
+        contact.givenName = "Before"
+        self.contact = contact
+    }
+
+    func snapshot() throws -> sending CNContact {
+        let data = try HanlinAppleContactPresentationTransfer.archive(contact)
+        return try HanlinAppleContactPresentationTransfer.restore(data)
+    }
+
+    func rename() { contact.givenName = "After" }
 }
 
 #if canImport(AI_Hanlin)
