@@ -1,0 +1,923 @@
+{
+  "schemaVersion": 1,
+  "rawBytes": 6934679,
+  "rawSHA256": "96f5ba4fb9b9ab6cf79cb54e26038ce5abf392cac93f5a68111d1cb25704d4ba",
+  "gzipBytes": 935499,
+  "gzipSHA256": "1e3646860a747b28ae14b61fddb6c108e09787b5bd44fb24159700100a20e3ab",
+  "memberCount": 179,
+  "members": [
+    {
+      "path": "466faba/run-reference.py",
+      "bytes": 7362,
+      "sha256": "42876afb55f54764cb7e5e99108f21d4edef9b798afbf52eb973f7ebbb52660d"
+    },
+    {
+      "path": "466faba/Package.swift",
+      "bytes": 656,
+      "sha256": "1fe1a2a01a6d05a81bc117cc39791d654820a6fa10a6e8a5ddf6ef57c4b6423b"
+    },
+    {
+      "path": "466faba/Sources/MiniAppsStudioDesignReference.swift",
+      "bytes": 4985,
+      "sha256": "55a6d309a4ec3f392be7a6987bc41044052afcc6f28d9dba0b4db61dce4db5d9"
+    },
+    {
+      "path": "466faba/Tests/MiniAppsStudioDesignReferenceTests.swift",
+      "bytes": 4991,
+      "sha256": "3ab0f8c8c7e01c4ee78590a94036762c2fe21f609153ca2b44ee2d783c4c1d91"
+    },
+    {
+      "path": "466faba/evidence/SOURCE-MANIFEST.json",
+      "bytes": 119193,
+      "sha256": "993a2b0aa84bd6303d3c3eac4cb872ccbb94be003f55a4bb635d29125ad059ac"
+    },
+    {
+      "path": "466faba/evidence/PREPARATION.json",
+      "bytes": 2062,
+      "sha256": "6b65fe7753ffc6a7cc087f52e7abc5ff643bb73d21c538749d5816fd02ec753a"
+    },
+    {
+      "path": "466faba/evidence/ENVIRONMENT-BEFORE.json",
+      "bytes": 1434,
+      "sha256": "d3122e88bce187a7faf7645fa8b6af58ce9580aac5c0e6eaa216d34618e9c27c"
+    },
+    {
+      "path": "466faba/evidence/INPUTS-BEFORE.json",
+      "bytes": 91731,
+      "sha256": "c4401f1f95b880fe47ceb93f9cdd4ac681846c2f69abd4a9b4c2dffd39c2c92d"
+    },
+    {
+      "path": "466faba/evidence/INPUTS-AFTER.json",
+      "bytes": 91731,
+      "sha256": "c4401f1f95b880fe47ceb93f9cdd4ac681846c2f69abd4a9b4c2dffd39c2c92d"
+    },
+    {
+      "path": "466faba/evidence/COMMAND.json",
+      "bytes": 1115,
+      "sha256": "3b9af001ae5c450e19d7d0323f7a6969717ffadfb647dd08ad565ab9d7d68fda"
+    },
+    {
+      "path": "466faba/evidence/RESULT.json",
+      "bytes": 838,
+      "sha256": "e771588929293a98c6bf004341fdd473eabda730aa421a24b44c2e0ca647948e"
+    },
+    {
+      "path": "466faba/evidence/swift-test.log",
+      "bytes": 2707,
+      "sha256": "0cf3b68c22297bea6ff54b5544cd40c1ac396ce689604e9e40587bded97eb916"
+    },
+    {
+      "path": "466faba/Original/HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "bytes": 85032,
+      "sha256": "2f706587c0d362ba303c9e7c0b3f3017380302e5d0a9b4e053f06999137ecf9e"
+    },
+    {
+      "path": "466faba/Original/HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift",
+      "bytes": 31960,
+      "sha256": "7c557aeabb70a3afd4f32da44538233c453638caa399d3a68f76c453b6a500f9"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Package.swift",
+      "bytes": 5183,
+      "sha256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/HanlinColorAssets.swift",
+      "bytes": 4531,
+      "sha256": "a57e582eedc619ee6f0f7023e631c6169ae00aec0ceb4235203844a93aa07457"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/HanlinImageAssets.swift",
+      "bytes": 749,
+      "sha256": "0ca09f8cb9e052fdd1bd0265f1d8747e73483f65a09bbf90fb1192984ed66e41"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/HanlinLocalization.swift",
+      "bytes": 829,
+      "sha256": "2112f0888e23a46d23b37371c14ee24ef91cf57ab412b1011aaaa64e1cb0541e"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/HanlinLocalizedControls.swift",
+      "bytes": 4782,
+      "sha256": "b7a48118d691376e71e6032c59dfb80831491ee01851e752d63ab0fee996c9f1"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/MCPL10n.swift",
+      "bytes": 391,
+      "sha256": "516fdf4e70b402487fee3b3862f567ee75aff522406592cfb7a787713d6e0005"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentHomePreview.xcstrings",
+      "bytes": 698,
+      "sha256": "4bf829309c510905b82ca74ce530d91e00b735b5e823b3ed67303e80e0098b31"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentPresentation.xcstrings",
+      "bytes": 16963,
+      "sha256": "e764578ad7b58a3b3b3f2b0101e66b1329d95e5c100b6b86cbf20e5d70f9244e"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentProfiles.xcstrings",
+      "bytes": 80396,
+      "sha256": "cc19d567604a1d34b1494af085584233f6ab4a1b89b8e3daab0b3a299312cc40"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTeams.xcstrings",
+      "bytes": 56468,
+      "sha256": "a6e97cb785f80c52792652402fd13af21fd944c4abcc80dc67cdcc917023ddf5"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTestingUI.xcstrings",
+      "bytes": 54851,
+      "sha256": "2e5207a3188eea8f137e8a8bed029a77a5e50a24e58c5218597d601580415017"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTriggers.xcstrings",
+      "bytes": 55304,
+      "sha256": "a6a3b2b2cc7b2caa39242525870ac4eb1c43027e7bbb8634a46f89df791f20bc"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentWorkspace.xcstrings",
+      "bytes": 47313,
+      "sha256": "e817a343b536d087e8f4183835a330455e192fe3e745e7f77d68439e272bc18b"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AlarmNativeTools.xcstrings",
+      "bytes": 24611,
+      "sha256": "992023ce446cf10ff81caa7f44365243fae1b9cebd0a3ac7beb6b082d9ac9bb8"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AppAgentTesting.xcstrings",
+      "bytes": 10802,
+      "sha256": "3a555d84183a8894a50858b94ff8c00fa621d112085f5024bf646d4059620127"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ApplePlayground.xcstrings",
+      "bytes": 41844,
+      "sha256": "df92f0f4f2daea91bff1a830bbfb7aa0f290486b2207fe2d3e3208d758aa7da6"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerCapabilityErrors.xcstrings",
+      "bytes": 2796,
+      "sha256": "803aa8c4bad4471aa8706c8bd875dc8c5a92a30f4533cd810a69901049d2b190"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerNativeTools.xcstrings",
+      "bytes": 8608,
+      "sha256": "a95c3e3af5cff9a650fbc672b203a793d097773aff997e9979cd2061fbcee620"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerTemplates.xcstrings",
+      "bytes": 16870,
+      "sha256": "664a077257558380d7d8df093ba02d8e757babc78309409a0bc49d9ceb7cb165"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ConversationUIErrors.xcstrings",
+      "bytes": 1473,
+      "sha256": "f71bbb1f302bccdc73cd9bf2b3c6fc19d7acebfebe91b44b32b7b677b5ccce40"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/CoreAIModelImport.xcstrings",
+      "bytes": 7862,
+      "sha256": "7c0816ae1b5cab9d67f62ef4ddf8cec90393daf76d681a877ed4d1294483d3da"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/CoreAIModelSelection.xcstrings",
+      "bytes": 1246,
+      "sha256": "9fc6c9af303b6b0c81842130a4d9596234584cd1a5921d02a60e60064c6a4ef7"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/EmbeddedResultLifecycle.xcstrings",
+      "bytes": 1405,
+      "sha256": "474f53edbfb26c01251b5784e672cef7da5140b6ed1f80fbea53e1386f432d3e"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 731743,
+      "sha256": "2101d4ee038af39d5c9bc8390488adacad3414ec2679783fb3a72650b261a142"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MCPLocalizable.xcstrings",
+      "bytes": 56555,
+      "sha256": "9892233d542bc17aacaf162cf1ed257240591df68edde2f7c8e181b1e090c089"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings",
+      "bytes": 65647,
+      "sha256": "bc71ada9c8e6630246d101a94ba5edfef6479b1ca0febb4e092471b38a11ef43"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings",
+      "bytes": 3053,
+      "sha256": "78f86c97b1083ff46a75aa192375c89fcda2bdfbbc9740a15e9856da8b67f868"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/OpenUINativeComponents.xcstrings",
+      "bytes": 3898,
+      "sha256": "1193edb6f2ef31f543c2b959075c5953ef5db521d582a6e2b3753b73d7bbcad1"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PhotoStudy.xcstrings",
+      "bytes": 10500,
+      "sha256": "6bd85fbae9e33c98a8254a65bb31eda880997d04813f0c6f83ee2314b1095fd5"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PhotosNativeTools.xcstrings",
+      "bytes": 22169,
+      "sha256": "2f3251713ee86e5923cdccd32c23936a288dfeb522f95d1cf492840d00c0e796"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PresentationProfileStyle.xcstrings",
+      "bytes": 1351,
+      "sha256": "6dadcd63badfefc429086d978e688ca7572498183ae074cee44d15c7e8ffd99d"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+      "bytes": 3948,
+      "sha256": "ee960e8f1045bb7c03e0155f12fe59916416c4935725244dadda77b01e3dd898"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RuntimeLocalizable.xcstrings",
+      "bytes": 276379,
+      "sha256": "e21f76ac439171508053786ab9d6079fea444713a042265408605f1e425f5ccd"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ToolIdentity.xcstrings",
+      "bytes": 10156,
+      "sha256": "4cb7236228b21a0b6b04cdb4f802ed33a7f3153cabdad3dada0b3de367bc8cdf"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TranslationChat.xcstrings",
+      "bytes": 2730,
+      "sha256": "08f4adcba385f7898c46232a03b83421de90289e006ce2b3e1507752f82e3bae"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TranslationNativeTools.xcstrings",
+      "bytes": 37884,
+      "sha256": "9d8c304369ceaa13b1ba537b2c2919bcc1ce85699d9ae05cd24bcd3df6d814c3"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TriggerDeliveries.xcstrings",
+      "bytes": 23117,
+      "sha256": "68bee7e96c6702739bbc8f245049d9bb9e935686ff961eb360c1c1071ba619e2"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/VisionImagePresentation.xcstrings",
+      "bytes": 28357,
+      "sha256": "74c643e80304d2b58be2560d9ce96a000ff5f87645c7edec2f4ecfb57989977b"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkflowRuns.xcstrings",
+      "bytes": 33416,
+      "sha256": "e248d112ac825057de235413e20102631489e2ae81dccaf1131c3345f0ee24fc"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/RuntimeL10n.swift",
+      "bytes": 399,
+      "sha256": "ab9c346079a2e84819f35afaf85f6df62431bd37f7b95819c09a2c13acb3aa9a"
+    },
+    {
+      "path": "466faba/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/SkillL10n.swift",
+      "bytes": 7680,
+      "sha256": "cbc8012bf42369283b7f54950278ab87fc4d47406a1b6f12cc8fc4660a395d54"
+    },
+    {
+      "path": "fa408d4/run-reference.py",
+      "bytes": 7362,
+      "sha256": "70b337e0803a943efa97b8d6b4fcf828a03d8369b5cb8f996ee03a4f7769af10"
+    },
+    {
+      "path": "fa408d4/Package.swift",
+      "bytes": 656,
+      "sha256": "1fe1a2a01a6d05a81bc117cc39791d654820a6fa10a6e8a5ddf6ef57c4b6423b"
+    },
+    {
+      "path": "fa408d4/Sources/MiniAppsStudioDesignReference.swift",
+      "bytes": 4985,
+      "sha256": "55a6d309a4ec3f392be7a6987bc41044052afcc6f28d9dba0b4db61dce4db5d9"
+    },
+    {
+      "path": "fa408d4/Tests/MiniAppsStudioDesignReferenceTests.swift",
+      "bytes": 4991,
+      "sha256": "3ab0f8c8c7e01c4ee78590a94036762c2fe21f609153ca2b44ee2d783c4c1d91"
+    },
+    {
+      "path": "fa408d4/evidence/SOURCE-MANIFEST.json",
+      "bytes": 119193,
+      "sha256": "86df5364d889ccb38c0d565d027c5217d402d998afccb2af54e7164f75ec5d61"
+    },
+    {
+      "path": "fa408d4/evidence/PREPARATION.json",
+      "bytes": 2062,
+      "sha256": "458db206995b294a93d9298ff337fc9765da0ef74bcc2b81d735ea05c804dc4c"
+    },
+    {
+      "path": "fa408d4/evidence/ENVIRONMENT-BEFORE.json",
+      "bytes": 1437,
+      "sha256": "7f978252606f68b06dec12abf8224b0f1de9d5de81dad81edcda9c9ce1ae5190"
+    },
+    {
+      "path": "fa408d4/evidence/INPUTS-BEFORE.json",
+      "bytes": 91731,
+      "sha256": "f5e4fcc875c24b1357a2e9a92f76787ae0579e40bec7a930d90c963fa319c5e0"
+    },
+    {
+      "path": "fa408d4/evidence/INPUTS-AFTER.json",
+      "bytes": 91731,
+      "sha256": "f5e4fcc875c24b1357a2e9a92f76787ae0579e40bec7a930d90c963fa319c5e0"
+    },
+    {
+      "path": "fa408d4/evidence/COMMAND.json",
+      "bytes": 1115,
+      "sha256": "ebeca8d5b1d42dd1f4334a526fc5760257637f16ad2ca0ee0efe50f8e4f207d7"
+    },
+    {
+      "path": "fa408d4/evidence/RESULT.json",
+      "bytes": 838,
+      "sha256": "3b5b8d85b61e7900c20564201595a19b25a917e6842ec93bce0a0ede205481c2"
+    },
+    {
+      "path": "fa408d4/evidence/swift-test.log",
+      "bytes": 3538,
+      "sha256": "6204737dfe8f0f2897dd1d265bf4e8cd3f2881d2b87b164761bb537125be917e"
+    },
+    {
+      "path": "fa408d4/Original/HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "bytes": 85041,
+      "sha256": "0eced588cff8e879d65c6448e9efeb9188db53cdf6794821476d2adb1d982a34"
+    },
+    {
+      "path": "fa408d4/Original/HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift",
+      "bytes": 31960,
+      "sha256": "7c557aeabb70a3afd4f32da44538233c453638caa399d3a68f76c453b6a500f9"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Package.swift",
+      "bytes": 5183,
+      "sha256": "4397780b4302cf85ef4c591fc2a345117b312aef4398803ca012c2815439293b"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/HanlinColorAssets.swift",
+      "bytes": 4531,
+      "sha256": "a57e582eedc619ee6f0f7023e631c6169ae00aec0ceb4235203844a93aa07457"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/HanlinImageAssets.swift",
+      "bytes": 749,
+      "sha256": "0ca09f8cb9e052fdd1bd0265f1d8747e73483f65a09bbf90fb1192984ed66e41"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/HanlinLocalization.swift",
+      "bytes": 829,
+      "sha256": "2112f0888e23a46d23b37371c14ee24ef91cf57ab412b1011aaaa64e1cb0541e"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/HanlinLocalizedControls.swift",
+      "bytes": 4782,
+      "sha256": "b7a48118d691376e71e6032c59dfb80831491ee01851e752d63ab0fee996c9f1"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/MCPL10n.swift",
+      "bytes": 391,
+      "sha256": "516fdf4e70b402487fee3b3862f567ee75aff522406592cfb7a787713d6e0005"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentHomePreview.xcstrings",
+      "bytes": 698,
+      "sha256": "4bf829309c510905b82ca74ce530d91e00b735b5e823b3ed67303e80e0098b31"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentPresentation.xcstrings",
+      "bytes": 16963,
+      "sha256": "e764578ad7b58a3b3b3f2b0101e66b1329d95e5c100b6b86cbf20e5d70f9244e"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentProfiles.xcstrings",
+      "bytes": 80396,
+      "sha256": "cc19d567604a1d34b1494af085584233f6ab4a1b89b8e3daab0b3a299312cc40"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTeams.xcstrings",
+      "bytes": 56468,
+      "sha256": "a6e97cb785f80c52792652402fd13af21fd944c4abcc80dc67cdcc917023ddf5"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTestingUI.xcstrings",
+      "bytes": 54851,
+      "sha256": "2e5207a3188eea8f137e8a8bed029a77a5e50a24e58c5218597d601580415017"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTriggers.xcstrings",
+      "bytes": 55304,
+      "sha256": "a6a3b2b2cc7b2caa39242525870ac4eb1c43027e7bbb8634a46f89df791f20bc"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentWorkspace.xcstrings",
+      "bytes": 47313,
+      "sha256": "e817a343b536d087e8f4183835a330455e192fe3e745e7f77d68439e272bc18b"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AlarmNativeTools.xcstrings",
+      "bytes": 24611,
+      "sha256": "992023ce446cf10ff81caa7f44365243fae1b9cebd0a3ac7beb6b082d9ac9bb8"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AppAgentTesting.xcstrings",
+      "bytes": 10802,
+      "sha256": "3a555d84183a8894a50858b94ff8c00fa621d112085f5024bf646d4059620127"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ApplePlayground.xcstrings",
+      "bytes": 41844,
+      "sha256": "df92f0f4f2daea91bff1a830bbfb7aa0f290486b2207fe2d3e3208d758aa7da6"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerCapabilityErrors.xcstrings",
+      "bytes": 2796,
+      "sha256": "803aa8c4bad4471aa8706c8bd875dc8c5a92a30f4533cd810a69901049d2b190"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerNativeTools.xcstrings",
+      "bytes": 8608,
+      "sha256": "a95c3e3af5cff9a650fbc672b203a793d097773aff997e9979cd2061fbcee620"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerTemplates.xcstrings",
+      "bytes": 16870,
+      "sha256": "664a077257558380d7d8df093ba02d8e757babc78309409a0bc49d9ceb7cb165"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ConversationUIErrors.xcstrings",
+      "bytes": 1473,
+      "sha256": "f71bbb1f302bccdc73cd9bf2b3c6fc19d7acebfebe91b44b32b7b677b5ccce40"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/CoreAIModelImport.xcstrings",
+      "bytes": 7862,
+      "sha256": "7c0816ae1b5cab9d67f62ef4ddf8cec90393daf76d681a877ed4d1294483d3da"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/CoreAIModelSelection.xcstrings",
+      "bytes": 1246,
+      "sha256": "9fc6c9af303b6b0c81842130a4d9596234584cd1a5921d02a60e60064c6a4ef7"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/EmbeddedResultLifecycle.xcstrings",
+      "bytes": 1405,
+      "sha256": "474f53edbfb26c01251b5784e672cef7da5140b6ed1f80fbea53e1386f432d3e"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 731743,
+      "sha256": "2101d4ee038af39d5c9bc8390488adacad3414ec2679783fb3a72650b261a142"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MCPLocalizable.xcstrings",
+      "bytes": 56555,
+      "sha256": "9892233d542bc17aacaf162cf1ed257240591df68edde2f7c8e181b1e090c089"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings",
+      "bytes": 65656,
+      "sha256": "2c2a6ab894f5ade7d5036943210eae841f4e0960eb95f11f396d68aa11504797"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings",
+      "bytes": 3053,
+      "sha256": "78f86c97b1083ff46a75aa192375c89fcda2bdfbbc9740a15e9856da8b67f868"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/OpenUINativeComponents.xcstrings",
+      "bytes": 3898,
+      "sha256": "1193edb6f2ef31f543c2b959075c5953ef5db521d582a6e2b3753b73d7bbcad1"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PhotoStudy.xcstrings",
+      "bytes": 10500,
+      "sha256": "6bd85fbae9e33c98a8254a65bb31eda880997d04813f0c6f83ee2314b1095fd5"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PhotosNativeTools.xcstrings",
+      "bytes": 22169,
+      "sha256": "2f3251713ee86e5923cdccd32c23936a288dfeb522f95d1cf492840d00c0e796"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PresentationProfileStyle.xcstrings",
+      "bytes": 1351,
+      "sha256": "6dadcd63badfefc429086d978e688ca7572498183ae074cee44d15c7e8ffd99d"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+      "bytes": 3948,
+      "sha256": "ee960e8f1045bb7c03e0155f12fe59916416c4935725244dadda77b01e3dd898"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RuntimeLocalizable.xcstrings",
+      "bytes": 276379,
+      "sha256": "e21f76ac439171508053786ab9d6079fea444713a042265408605f1e425f5ccd"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ToolIdentity.xcstrings",
+      "bytes": 10156,
+      "sha256": "4cb7236228b21a0b6b04cdb4f802ed33a7f3153cabdad3dada0b3de367bc8cdf"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TranslationChat.xcstrings",
+      "bytes": 2730,
+      "sha256": "08f4adcba385f7898c46232a03b83421de90289e006ce2b3e1507752f82e3bae"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TranslationNativeTools.xcstrings",
+      "bytes": 37884,
+      "sha256": "9d8c304369ceaa13b1ba537b2c2919bcc1ce85699d9ae05cd24bcd3df6d814c3"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TriggerDeliveries.xcstrings",
+      "bytes": 23117,
+      "sha256": "68bee7e96c6702739bbc8f245049d9bb9e935686ff961eb360c1c1071ba619e2"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/VisionImagePresentation.xcstrings",
+      "bytes": 28357,
+      "sha256": "74c643e80304d2b58be2560d9ce96a000ff5f87645c7edec2f4ecfb57989977b"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkflowRuns.xcstrings",
+      "bytes": 33416,
+      "sha256": "e248d112ac825057de235413e20102631489e2ae81dccaf1131c3345f0ee24fc"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/RuntimeL10n.swift",
+      "bytes": 399,
+      "sha256": "ab9c346079a2e84819f35afaf85f6df62431bd37f7b95819c09a2c13acb3aa9a"
+    },
+    {
+      "path": "fa408d4/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/SkillL10n.swift",
+      "bytes": 7680,
+      "sha256": "cbc8012bf42369283b7f54950278ab87fc4d47406a1b6f12cc8fc4660a395d54"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/00/GeneratedStringSymbols_AgentHomePreview.swift",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/00.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/01/GeneratedStringSymbols_AgentPresentation.swift",
+      "bytes": 14512,
+      "sha256": "4000270149bd630802121958291da1313affd566980e9e7b102ada913cfae8b1"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/02/GeneratedStringSymbols_AgentProfiles.swift",
+      "bytes": 3565,
+      "sha256": "ba6ff764c837cd95168c38f5d5fa3c6f469a44bfedc5fb77b3989244ae79fdf1"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/03/GeneratedStringSymbols_AgentTeams.swift",
+      "bytes": 40772,
+      "sha256": "f12f5e3645aff9973dffa33910a4cf2f9762617e485c89bcc0d8880da0891686"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/03.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/04/GeneratedStringSymbols_AgentTestingUI.swift",
+      "bytes": 44338,
+      "sha256": "3834e42252d04bdacd290cf0c93cf424a84430d638bce05270523bd4b04a0496"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/04.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/05/GeneratedStringSymbols_AgentTriggers.swift",
+      "bytes": 43694,
+      "sha256": "a033255b13ce2da19d9087983cac8e175c55fe0457eb7baafe185bda2d0561dd"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/05.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/06/GeneratedStringSymbols_AgentWorkspace.swift",
+      "bytes": 1868,
+      "sha256": "8e51d99dfad0e33a529c8cce48ddbc849eaaa7ea8ca99da74262cc0cd6f6783a"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/06.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/07/GeneratedStringSymbols_AlarmNativeTools.swift",
+      "bytes": 15337,
+      "sha256": "1d4fdbaa34ea5ba7eacb278dc62b3e1fcdc6140e0d847d7ea5de7c2c9445bf0b"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/07.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/08/GeneratedStringSymbols_AppAgentTesting.swift",
+      "bytes": 9462,
+      "sha256": "50747da993e0d8bdef7b019ba89459ed28efe69c3a6d9163990e585b418911d7"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/08.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/09/GeneratedStringSymbols_ApplePlayground.swift",
+      "bytes": 34219,
+      "sha256": "bed484d6dd7037f70e39ab845074e6637f9f6437eb090d60969c99f7f24f45df"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/09.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/10/GeneratedStringSymbols_ComposerCapabilityErrors.swift",
+      "bytes": 2685,
+      "sha256": "a79ad804f63d208b2e0ba99bb44d99a8a8d101056b5136e3eddba29a154d7cfc"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/10.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/11/GeneratedStringSymbols_ComposerNativeTools.swift",
+      "bytes": 5035,
+      "sha256": "26ce21fcb462a497bbfaa5e9d9498e1df1b7d8d02ab6bf780e841cf2ef4ab57f"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/11.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/12/GeneratedStringSymbols_ComposerTemplates.swift",
+      "bytes": 9649,
+      "sha256": "ddc476399fdd1bc10c7163d6c4227b5d9fba84b9f26c70e36cc53dd40ac2cd97"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/12.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/13/GeneratedStringSymbols_ConversationUIErrors.swift",
+      "bytes": 1790,
+      "sha256": "0c384f30311ed724b48492c7c4b58fa3b5b31be5dd058411c9d49866dc7c1fe4"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/13.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/14/GeneratedStringSymbols_CoreAIModelImport.swift",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/14.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/15/GeneratedStringSymbols_CoreAIModelSelection.swift",
+      "bytes": 1879,
+      "sha256": "801666ede5d6e9b5b99aa8a2b1c508c85906ca3fe659dc65854880998127803d"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/15.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/16/GeneratedStringSymbols_EmbeddedResultLifecycle.swift",
+      "bytes": 1997,
+      "sha256": "f07261daf645bcc34c774e35dceae57d8dc1328958e30697d59aef0771837c3e"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/16.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/17/GeneratedStringSymbols_Localizable.swift",
+      "bytes": 213109,
+      "sha256": "605b7dce8a9b4a9a4408bffa2ee7d33f4d5ecec80f2a10fc9c239d3a3a8d833c"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/17.log",
+      "bytes": 726,
+      "sha256": "fcbc7d38d77eff044ef72adce33f80dacdeaedccda9848957d2f60e8995ae216"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/18/GeneratedStringSymbols_MCPLocalizable.swift",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/18.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/19/GeneratedStringSymbols_MiniAppsStudio.swift",
+      "bytes": 46621,
+      "sha256": "5a9cc3d064d21a79f346fccd047c350472bf5c55f09aa53fd8e181198a258022"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/19.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/20/GeneratedStringSymbols_NativeResults.swift",
+      "bytes": 2929,
+      "sha256": "79754adb6a0e102176f8f15c5742a2b42284d961ec5f25d111104c71dbc9bbf8"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/20.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/21/GeneratedStringSymbols_OpenUINativeComponents.swift",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/21.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/22/GeneratedStringSymbols_PhotoStudy.swift",
+      "bytes": 9192,
+      "sha256": "bd3eaf6316a5a39abdc594545f2d7ed4fcec644feed0d3c5f94de538edaba75d"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/22.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/23/GeneratedStringSymbols_PhotosNativeTools.swift",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/23.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/24/GeneratedStringSymbols_PresentationProfileStyle.swift",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/24.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/25/GeneratedStringSymbols_RichDocumentLocalizable.swift",
+      "bytes": 4154,
+      "sha256": "277c6f33a130c77cdcf99d89b9bfcb84d1ef89809dd705f4de5083d255a46597"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/25.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/26/GeneratedStringSymbols_RuntimeLocalizable.swift",
+      "bytes": 102993,
+      "sha256": "896d6b8240d0bfea1c6be0d7ab3a8da9b75b410cebcee0a527bc8bbecad92ab4"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/26.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/27/GeneratedStringSymbols_ToolIdentity.swift",
+      "bytes": 6616,
+      "sha256": "6ebcc627e056eb8a13a1d232aaff1db06cc6d8608364633c81e744d416410b5e"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/27.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/28/GeneratedStringSymbols_TranslationChat.swift",
+      "bytes": 2990,
+      "sha256": "51a4d64cdc9f60b9e9ada8a6990b867ee87283b22c2d30f121bee7cabdda60e1"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/28.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/29/GeneratedStringSymbols_TranslationNativeTools.swift",
+      "bytes": 33445,
+      "sha256": "a4ed7aac03578db04c5b2c13e1947a2b53956bdbb51cd969e45c7a93aa40dd07"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/29.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/30/GeneratedStringSymbols_TriggerDeliveries.swift",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/30.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/31/GeneratedStringSymbols_VisionImagePresentation.swift",
+      "bytes": 24551,
+      "sha256": "818f93f9162c972ca9f6611502b50945f6dfd09ebb75da82c5d5110b29ad9f56"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/31.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/32/GeneratedStringSymbols_WorkflowRuns.swift",
+      "bytes": 26618,
+      "sha256": "134f7904a356122fe2466925370236d35be1b8eaf7d599682b5ff6152b5d130e"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/32.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fa408d4/evidence/symbols-diagnostic/RESULT.json",
+      "bytes": 39863,
+      "sha256": "fb923d890a1e7256f58d038ec73d0d1230790a5502fbb265a5709b1f7c88b9ce"
+    },
+    {
+      "path": "SENTINEL-TERMINALS.json",
+      "bytes": 5149,
+      "sha256": "68a68f6a5d156021eb79a083352a1e19783ce219e82bdc4d58bc0b5a51f854ba"
+    },
+    {
+      "path": "symbols-diagnostic-driver.py",
+      "bytes": 2243,
+      "sha256": "8075541759c60bf891686308f944e18f8c4bc87605eb1da99e50974b201ff79d"
+    }
+  ],
+  "sourceArchiveCustody": [
+    {
+      "revisionLabel": "466faba",
+      "path": "/Users/m1/builds/hanlin-final05-studio-reference-466faba-20261204/evidence/source.tar",
+      "bytes": 16179200,
+      "sha256": "4ef283689492bfc9e0c1b263f3a40969f4e6cd705c80c8f84aaf85be70fe7907",
+      "includedInRaw": false,
+      "reason": "Complete reproducible Git source archive remains at original Mac1 path. All346 file hashes/Git blob IDs are in copied SOURCE-MANIFEST; all350 run inputs were checked unchanged. Product model, exact tests, all localization Swift+33 tables, driver/logs/results and generator outputs are included."
+    },
+    {
+      "revisionLabel": "fa408d4",
+      "path": "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/source.tar",
+      "bytes": 16179200,
+      "sha256": "c29032c66aef58c2a0ef3ccaaa2539945320ee642be55337983f5ea24c91de05",
+      "includedInRaw": false,
+      "reason": "Complete reproducible Git source archive remains at original Mac1 path. All346 file hashes/Git blob IDs are in copied SOURCE-MANIFEST; all350 run inputs were checked unchanged. Product model, exact tests, all localization Swift+33 tables, driver/logs/results and generator outputs are included."
+    }
+  ]
+}

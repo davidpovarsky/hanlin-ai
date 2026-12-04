@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-04T06:25:35.843673+00:00",
+  "reviewerAgent": "agent-cc767bdf37084744adcc4116f5d46dca",
+  "scope": "Original resource compiler diagnostics and immutable input custody. This is not an App build, test pass, gallery/scene lifecycle or shipping SDK acceptance.",
+  "attempts": [
+    {
+      "sourceRevision": "466faba355b39a479f62d1034f830e1f28648a07",
+      "result": "RESOURCE_BUILD_FAILED_BEFORE_TESTS",
+      "inputCount": 350,
+      "originalGitFilesVerified": 346,
+      "nativeTestCasesExecuted": 0,
+      "testScopeRemaining": "Original3functions/13argumentcases NOT_RUN",
+      "logSHA256": "0cf3b68c22297bea6ff54b5544cd40c1ac396ce689604e9e40587bded97eb916",
+      "startedAt": "2026-12-04T06:14:39.447754+00:00",
+      "finishedAt": "2026-12-04T06:14:47.889880+00:00"
+    },
+    {
+      "sourceRevision": "fa408d4cadcb59d3fbc8823a8c88fab679e28888",
+      "result": "RESOURCE_BUILD_FAILED_BEFORE_TESTS",
+      "inputCount": 350,
+      "originalGitFilesVerified": 346,
+      "nativeTestCasesExecuted": 0,
+      "testScopeRemaining": "Original3functions/13argumentcases NOT_RUN",
+      "logSHA256": "6204737dfe8f0f2897dd1d265bf4e8cd3f2881d2b87b164761bb537125be917e",
+      "startedAt": "2026-12-04T06:18:53.331584+00:00",
+      "finishedAt": "2026-12-04T06:19:08.081386+00:00"
+    }
+  ],
+  "diagnostic": {
+    "jobID": "job_0117aa7ec7b2",
+    "originalTool": "xcrun xcstringstool generate-symbols --language swift --output-directory <private output> <original table>",
+    "allOriginalTables": 33,
+    "pass": 32,
+    "fail": 1,
+    "failedTable": "Localizable.xcstrings",
+    "collision": [
+      "Remove from Shared Items",
+      "Remove from Shared Items?"
+    ],
+    "studioFixedTable": "PASS",
+    "sourceRevision": "fa408d4cadcb59d3fbc8823a8c88fab679e28888"
+  },
+  "sourceCorrection": {
+    "commit": "fa408d4cadcb59d3fbc8823a8c88fab679e28888",
+    "changedLines": 2,
+    "changedPaths": 2,
+    "displayTranslationsPreserved": 158,
+    "symbolGenerationDisabled": false,
+    "originalDependencyReplaced": false,
+    "originalSourceAndAssertionsUnchangedExceptOwnKeyLookup": true
+  },
+  "source3aeb": {
+    "revision": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+    "studioTableExists": false,
+    "inference": "This exact new Studio table collision cannot be attributed to that original UI run. Its actual UI log remains with its existing operator."
+  },
+  "custody": {
+    "rawSHA256": "96f5ba4fb9b9ab6cf79cb54e26038ce5abf392cac93f5a68111d1cb25704d4ba",
+    "gzipSHA256": "1e3646860a747b28ae14b61fddb6c108e09787b5bd44fb24159700100a20e3ab",
+    "memberCount": 179,
+    "allMemberHashesVerified": true,
+    "all692OriginalGitFileRowsVerified": true,
+    "both350InputRowsUnchanged": true,
+    "fullHelperAndSuiteBodiesByteExact": true,
+    "fullDependencySourceAndResourcesRetained": true,
+    "sourceArchivesRetainedOnMac1": [
+      {
+        "revisionLabel": "466faba",
+        "path": "/Users/m1/builds/hanlin-final05-studio-reference-466faba-20261204/evidence/source.tar",
+        "bytes": 16179200,
+        "sha256": "4ef283689492bfc9e0c1b263f3a40969f4e6cd705c80c8f84aaf85be70fe7907",
+        "includedInRaw": false,
+        "reason": "Complete reproducible Git source archive remains at original Mac1 path. All346 file hashes/Git blob IDs are in copied SOURCE-MANIFEST; all350 run inputs were checked unchanged. Product model, exact tests, all localization Swift+33 tables, driver/logs/results and generator outputs are included."
+      },
+      {
+        "revisionLabel": "fa408d4",
+        "path": "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/source.tar",
+        "bytes": 16179200,
+        "sha256": "c29032c66aef58c2a0ef3ccaaa2539945320ee642be55337983f5ea24c91de05",
+        "includedInRaw": false,
+        "reason": "Complete reproducible Git source archive remains at original Mac1 path. All346 file hashes/Git blob IDs are in copied SOURCE-MANIFEST; all350 run inputs were checked unchanged. Product model, exact tests, all localization Swift+33 tables, driver/logs/results and generator outputs are included."
+      }
+    ]
+  },
+  "remaining": [
+    "Root owns the single Shared Items confirmation-key correction in Localizable/callsite.",
+    "Original13-case component requires corrected original resource closure; no dependency or assertion will be replaced.",
+    "W1 original callback public leaf and full Studio/App/UI acceptance remain separate."
+  ]
+}

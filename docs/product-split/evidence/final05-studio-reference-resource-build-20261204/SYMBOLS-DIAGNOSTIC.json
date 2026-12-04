@@ -1,0 +1,965 @@
+{
+  "sourceRevision": "fa408d4cadcb59d3fbc8823a8c88fab679e28888",
+  "startedAt": "2026-12-04T06:20:58.988615+00:00",
+  "finishedAt": "2026-12-04T06:21:00.567692+00:00",
+  "scope": "Original xcstringstool generate-symbols diagnostic for all unchanged original localization tables after two observed build collisions; no compile/test/App execution",
+  "tables": [
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentHomePreview.xcstrings",
+      "sha256": "4bf829309c510905b82ca74ce530d91e00b735b5e823b3ed67303e80e0098b31",
+      "startedAt": "2026-12-04T06:20:58.992681+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/00",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentHomePreview.xcstrings"
+      ],
+      "logFile": "00.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/00/GeneratedStringSymbols_AgentHomePreview.swift",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentPresentation.xcstrings",
+      "sha256": "e764578ad7b58a3b3b3f2b0101e66b1329d95e5c100b6b86cbf20e5d70f9244e",
+      "startedAt": "2026-12-04T06:20:59.016965+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/01",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentPresentation.xcstrings"
+      ],
+      "logFile": "01.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/01/GeneratedStringSymbols_AgentPresentation.swift",
+          "sha256": "4000270149bd630802121958291da1313affd566980e9e7b102ada913cfae8b1",
+          "bytes": 14512
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentProfiles.xcstrings",
+      "sha256": "cc19d567604a1d34b1494af085584233f6ab4a1b89b8e3daab0b3a299312cc40",
+      "startedAt": "2026-12-04T06:20:59.041930+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/02",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentProfiles.xcstrings"
+      ],
+      "logFile": "02.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/02/GeneratedStringSymbols_AgentProfiles.swift",
+          "sha256": "ba6ff764c837cd95168c38f5d5fa3c6f469a44bfedc5fb77b3989244ae79fdf1",
+          "bytes": 3565
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTeams.xcstrings",
+      "sha256": "a6e97cb785f80c52792652402fd13af21fd944c4abcc80dc67cdcc917023ddf5",
+      "startedAt": "2026-12-04T06:20:59.074456+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/03",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTeams.xcstrings"
+      ],
+      "logFile": "03.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/03/GeneratedStringSymbols_AgentTeams.swift",
+          "sha256": "f12f5e3645aff9973dffa33910a4cf2f9762617e485c89bcc0d8880da0891686",
+          "bytes": 40772
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTestingUI.xcstrings",
+      "sha256": "2e5207a3188eea8f137e8a8bed029a77a5e50a24e58c5218597d601580415017",
+      "startedAt": "2026-12-04T06:20:59.110963+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/04",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTestingUI.xcstrings"
+      ],
+      "logFile": "04.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/04/GeneratedStringSymbols_AgentTestingUI.swift",
+          "sha256": "3834e42252d04bdacd290cf0c93cf424a84430d638bce05270523bd4b04a0496",
+          "bytes": 44338
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTriggers.xcstrings",
+      "sha256": "a6a3b2b2cc7b2caa39242525870ac4eb1c43027e7bbb8634a46f89df791f20bc",
+      "startedAt": "2026-12-04T06:20:59.146395+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/05",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTriggers.xcstrings"
+      ],
+      "logFile": "05.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/05/GeneratedStringSymbols_AgentTriggers.swift",
+          "sha256": "a033255b13ce2da19d9087983cac8e175c55fe0457eb7baafe185bda2d0561dd",
+          "bytes": 43694
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentWorkspace.xcstrings",
+      "sha256": "e817a343b536d087e8f4183835a330455e192fe3e745e7f77d68439e272bc18b",
+      "startedAt": "2026-12-04T06:20:59.181788+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/06",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentWorkspace.xcstrings"
+      ],
+      "logFile": "06.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/06/GeneratedStringSymbols_AgentWorkspace.swift",
+          "sha256": "8e51d99dfad0e33a529c8cce48ddbc849eaaa7ea8ca99da74262cc0cd6f6783a",
+          "bytes": 1868
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AlarmNativeTools.xcstrings",
+      "sha256": "992023ce446cf10ff81caa7f44365243fae1b9cebd0a3ac7beb6b082d9ac9bb8",
+      "startedAt": "2026-12-04T06:20:59.207380+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/07",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AlarmNativeTools.xcstrings"
+      ],
+      "logFile": "07.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/07/GeneratedStringSymbols_AlarmNativeTools.swift",
+          "sha256": "1d4fdbaa34ea5ba7eacb278dc62b3e1fcdc6140e0d847d7ea5de7c2c9445bf0b",
+          "bytes": 15337
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AppAgentTesting.xcstrings",
+      "sha256": "3a555d84183a8894a50858b94ff8c00fa621d112085f5024bf646d4059620127",
+      "startedAt": "2026-12-04T06:20:59.233428+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/08",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AppAgentTesting.xcstrings"
+      ],
+      "logFile": "08.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/08/GeneratedStringSymbols_AppAgentTesting.swift",
+          "sha256": "50747da993e0d8bdef7b019ba89459ed28efe69c3a6d9163990e585b418911d7",
+          "bytes": 9462
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ApplePlayground.xcstrings",
+      "sha256": "df92f0f4f2daea91bff1a830bbfb7aa0f290486b2207fe2d3e3208d758aa7da6",
+      "startedAt": "2026-12-04T06:20:59.255796+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/09",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ApplePlayground.xcstrings"
+      ],
+      "logFile": "09.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/09/GeneratedStringSymbols_ApplePlayground.swift",
+          "sha256": "bed484d6dd7037f70e39ab845074e6637f9f6437eb090d60969c99f7f24f45df",
+          "bytes": 34219
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerCapabilityErrors.xcstrings",
+      "sha256": "803aa8c4bad4471aa8706c8bd875dc8c5a92a30f4533cd810a69901049d2b190",
+      "startedAt": "2026-12-04T06:20:59.288021+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/10",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerCapabilityErrors.xcstrings"
+      ],
+      "logFile": "10.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/10/GeneratedStringSymbols_ComposerCapabilityErrors.swift",
+          "sha256": "a79ad804f63d208b2e0ba99bb44d99a8a8d101056b5136e3eddba29a154d7cfc",
+          "bytes": 2685
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerNativeTools.xcstrings",
+      "sha256": "a95c3e3af5cff9a650fbc672b203a793d097773aff997e9979cd2061fbcee620",
+      "startedAt": "2026-12-04T06:20:59.323159+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/11",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerNativeTools.xcstrings"
+      ],
+      "logFile": "11.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/11/GeneratedStringSymbols_ComposerNativeTools.swift",
+          "sha256": "26ce21fcb462a497bbfaa5e9d9498e1df1b7d8d02ab6bf780e841cf2ef4ab57f",
+          "bytes": 5035
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerTemplates.xcstrings",
+      "sha256": "664a077257558380d7d8df093ba02d8e757babc78309409a0bc49d9ceb7cb165",
+      "startedAt": "2026-12-04T06:20:59.347966+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/12",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerTemplates.xcstrings"
+      ],
+      "logFile": "12.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/12/GeneratedStringSymbols_ComposerTemplates.swift",
+          "sha256": "ddc476399fdd1bc10c7163d6c4227b5d9fba84b9f26c70e36cc53dd40ac2cd97",
+          "bytes": 9649
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ConversationUIErrors.xcstrings",
+      "sha256": "f71bbb1f302bccdc73cd9bf2b3c6fc19d7acebfebe91b44b32b7b677b5ccce40",
+      "startedAt": "2026-12-04T06:20:59.373242+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/13",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ConversationUIErrors.xcstrings"
+      ],
+      "logFile": "13.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/13/GeneratedStringSymbols_ConversationUIErrors.swift",
+          "sha256": "0c384f30311ed724b48492c7c4b58fa3b5b31be5dd058411c9d49866dc7c1fe4",
+          "bytes": 1790
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/CoreAIModelImport.xcstrings",
+      "sha256": "7c0816ae1b5cab9d67f62ef4ddf8cec90393daf76d681a877ed4d1294483d3da",
+      "startedAt": "2026-12-04T06:20:59.393354+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/14",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/CoreAIModelImport.xcstrings"
+      ],
+      "logFile": "14.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/14/GeneratedStringSymbols_CoreAIModelImport.swift",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/CoreAIModelSelection.xcstrings",
+      "sha256": "9fc6c9af303b6b0c81842130a4d9596234584cd1a5921d02a60e60064c6a4ef7",
+      "startedAt": "2026-12-04T06:20:59.412585+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/15",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/CoreAIModelSelection.xcstrings"
+      ],
+      "logFile": "15.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/15/GeneratedStringSymbols_CoreAIModelSelection.swift",
+          "sha256": "801666ede5d6e9b5b99aa8a2b1c508c85906ca3fe659dc65854880998127803d",
+          "bytes": 1879
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/EmbeddedResultLifecycle.xcstrings",
+      "sha256": "474f53edbfb26c01251b5784e672cef7da5140b6ed1f80fbea53e1386f432d3e",
+      "startedAt": "2026-12-04T06:20:59.432378+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/16",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/EmbeddedResultLifecycle.xcstrings"
+      ],
+      "logFile": "16.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/16/GeneratedStringSymbols_EmbeddedResultLifecycle.swift",
+          "sha256": "f07261daf645bcc34c774e35dceae57d8dc1328958e30697d59aef0771837c3e",
+          "bytes": 1997
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "sha256": "2101d4ee038af39d5c9bc8390488adacad3414ec2679783fb3a72650b261a142",
+      "startedAt": "2026-12-04T06:20:59.452733+00:00",
+      "returncode": 1,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/17",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
+      ],
+      "logFile": "17.log",
+      "logSHA256": "fcbc7d38d77eff044ef72adce33f80dacdeaedccda9848957d2f60e8995ae216",
+      "logBytes": 726,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/17/GeneratedStringSymbols_Localizable.swift",
+          "sha256": "605b7dce8a9b4a9a4408bffa2ee7d33f4d5ecec80f2a10fc9c239d3a3a8d833c",
+          "bytes": 213109
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MCPLocalizable.xcstrings",
+      "sha256": "9892233d542bc17aacaf162cf1ed257240591df68edde2f7c8e181b1e090c089",
+      "startedAt": "2026-12-04T06:20:59.634516+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/18",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MCPLocalizable.xcstrings"
+      ],
+      "logFile": "18.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/18/GeneratedStringSymbols_MCPLocalizable.swift",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings",
+      "sha256": "2c2a6ab894f5ade7d5036943210eae841f4e0960eb95f11f396d68aa11504797",
+      "startedAt": "2026-12-04T06:20:59.668962+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/19",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings"
+      ],
+      "logFile": "19.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/19/GeneratedStringSymbols_MiniAppsStudio.swift",
+          "sha256": "5a9cc3d064d21a79f346fccd047c350472bf5c55f09aa53fd8e181198a258022",
+          "bytes": 46621
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings",
+      "sha256": "78f86c97b1083ff46a75aa192375c89fcda2bdfbbc9740a15e9856da8b67f868",
+      "startedAt": "2026-12-04T06:20:59.710371+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/20",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings"
+      ],
+      "logFile": "20.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/20/GeneratedStringSymbols_NativeResults.swift",
+          "sha256": "79754adb6a0e102176f8f15c5742a2b42284d961ec5f25d111104c71dbc9bbf8",
+          "bytes": 2929
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/OpenUINativeComponents.xcstrings",
+      "sha256": "1193edb6f2ef31f543c2b959075c5953ef5db521d582a6e2b3753b73d7bbcad1",
+      "startedAt": "2026-12-04T06:20:59.735906+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/21",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/OpenUINativeComponents.xcstrings"
+      ],
+      "logFile": "21.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/21/GeneratedStringSymbols_OpenUINativeComponents.swift",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PhotoStudy.xcstrings",
+      "sha256": "6bd85fbae9e33c98a8254a65bb31eda880997d04813f0c6f83ee2314b1095fd5",
+      "startedAt": "2026-12-04T06:20:59.755145+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/22",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PhotoStudy.xcstrings"
+      ],
+      "logFile": "22.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/22/GeneratedStringSymbols_PhotoStudy.swift",
+          "sha256": "bd3eaf6316a5a39abdc594545f2d7ed4fcec644feed0d3c5f94de538edaba75d",
+          "bytes": 9192
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PhotosNativeTools.xcstrings",
+      "sha256": "2f3251713ee86e5923cdccd32c23936a288dfeb522f95d1cf492840d00c0e796",
+      "startedAt": "2026-12-04T06:20:59.778430+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/23",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PhotosNativeTools.xcstrings"
+      ],
+      "logFile": "23.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/23/GeneratedStringSymbols_PhotosNativeTools.swift",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PresentationProfileStyle.xcstrings",
+      "sha256": "6dadcd63badfefc429086d978e688ca7572498183ae074cee44d15c7e8ffd99d",
+      "startedAt": "2026-12-04T06:20:59.799706+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/24",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PresentationProfileStyle.xcstrings"
+      ],
+      "logFile": "24.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/24/GeneratedStringSymbols_PresentationProfileStyle.swift",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+      "sha256": "ee960e8f1045bb7c03e0155f12fe59916416c4935725244dadda77b01e3dd898",
+      "startedAt": "2026-12-04T06:20:59.820223+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/25",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings"
+      ],
+      "logFile": "25.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/25/GeneratedStringSymbols_RichDocumentLocalizable.swift",
+          "sha256": "277c6f33a130c77cdcf99d89b9bfcb84d1ef89809dd705f4de5083d255a46597",
+          "bytes": 4154
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RuntimeLocalizable.xcstrings",
+      "sha256": "e21f76ac439171508053786ab9d6079fea444713a042265408605f1e425f5ccd",
+      "startedAt": "2026-12-04T06:20:59.843716+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/26",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RuntimeLocalizable.xcstrings"
+      ],
+      "logFile": "26.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/26/GeneratedStringSymbols_RuntimeLocalizable.swift",
+          "sha256": "896d6b8240d0bfea1c6be0d7ab3a8da9b75b410cebcee0a527bc8bbecad92ab4",
+          "bytes": 102993
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ToolIdentity.xcstrings",
+      "sha256": "4cb7236228b21a0b6b04cdb4f802ed33a7f3153cabdad3dada0b3de367bc8cdf",
+      "startedAt": "2026-12-04T06:20:59.924677+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/27",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ToolIdentity.xcstrings"
+      ],
+      "logFile": "27.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/27/GeneratedStringSymbols_ToolIdentity.swift",
+          "sha256": "6ebcc627e056eb8a13a1d232aaff1db06cc6d8608364633c81e744d416410b5e",
+          "bytes": 6616
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TranslationChat.xcstrings",
+      "sha256": "08f4adcba385f7898c46232a03b83421de90289e006ce2b3e1507752f82e3bae",
+      "startedAt": "2026-12-04T06:20:59.949803+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/28",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TranslationChat.xcstrings"
+      ],
+      "logFile": "28.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/28/GeneratedStringSymbols_TranslationChat.swift",
+          "sha256": "51a4d64cdc9f60b9e9ada8a6990b867ee87283b22c2d30f121bee7cabdda60e1",
+          "bytes": 2990
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TranslationNativeTools.xcstrings",
+      "sha256": "9d8c304369ceaa13b1ba537b2c2919bcc1ce85699d9ae05cd24bcd3df6d814c3",
+      "startedAt": "2026-12-04T06:21:00.400199+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/29",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TranslationNativeTools.xcstrings"
+      ],
+      "logFile": "29.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/29/GeneratedStringSymbols_TranslationNativeTools.swift",
+          "sha256": "a4ed7aac03578db04c5b2c13e1947a2b53956bdbb51cd969e45c7a93aa40dd07",
+          "bytes": 33445
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TriggerDeliveries.xcstrings",
+      "sha256": "68bee7e96c6702739bbc8f245049d9bb9e935686ff961eb360c1c1071ba619e2",
+      "startedAt": "2026-12-04T06:21:00.467210+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/30",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TriggerDeliveries.xcstrings"
+      ],
+      "logFile": "30.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/30/GeneratedStringSymbols_TriggerDeliveries.swift",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/VisionImagePresentation.xcstrings",
+      "sha256": "74c643e80304d2b58be2560d9ce96a000ff5f87645c7edec2f4ecfb57989977b",
+      "startedAt": "2026-12-04T06:21:00.494866+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/31",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/VisionImagePresentation.xcstrings"
+      ],
+      "logFile": "31.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/31/GeneratedStringSymbols_VisionImagePresentation.swift",
+          "sha256": "818f93f9162c972ca9f6611502b50945f6dfd09ebb75da82c5d5110b29ad9f56",
+          "bytes": 24551
+        }
+      ]
+    },
+    {
+      "path": "Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkflowRuns.xcstrings",
+      "sha256": "e248d112ac825057de235413e20102631489e2ae81dccaf1131c3345f0ee24fc",
+      "startedAt": "2026-12-04T06:21:00.534016+00:00",
+      "returncode": 0,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "--language",
+        "swift",
+        "--output-directory",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/evidence/symbols-diagnostic/32",
+        "/Users/m1/builds/hanlin-final05-studio-reference-fa408d4-20261204/Original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkflowRuns.xcstrings"
+      ],
+      "logFile": "32.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logBytes": 0,
+      "generated": [
+        {
+          "path": "evidence/symbols-diagnostic/32/GeneratedStringSymbols_WorkflowRuns.swift",
+          "sha256": "134f7904a356122fe2466925370236d35be1b8eaf7d599682b5ff6152b5d130e",
+          "bytes": 26618
+        }
+      ]
+    }
+  ]
+}
