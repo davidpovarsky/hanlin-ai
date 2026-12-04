@@ -11,7 +11,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, screenCapture, motion, health, catalog }
+    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, screenCapture, tabular, motion, health, catalog }
     let kind: Kind
 
     var name: String {
@@ -38,6 +38,7 @@ struct AppleNativeTool: NativeTool {
         case .imageEditing: "apple_image"
         case .cloud: "apple_cloud"
         case .screenCapture: "apple_screen_capture"
+        case .tabular: "apple_tabular"
         case .motion: "apple_motion"
         case .health: "apple_health"
         case .catalog: "apple_capabilities"
@@ -67,6 +68,7 @@ struct AppleNativeTool: NativeTool {
         case .imageEditing: "Image editing"
         case .cloud: "CloudKit"
         case .screenCapture: "Screen capture"
+        case .tabular: "Tabular data"
         case .motion: "Motion and fitness"
         case .health: "Health"
         case .catalog: "Apple API catalog"
@@ -97,6 +99,7 @@ struct AppleNativeTool: NativeTool {
         case .imageEditing: "photo.badge.checkmark"
         case .cloud: "icloud"
         case .screenCapture: "rectangle.dashed.badge.record"
+        case .tabular: "tablecells"
         case .motion: "sensor.fill"
         case .health: "heart.text.square"
         case .catalog: "apple.terminal"
@@ -126,6 +129,7 @@ struct AppleNativeTool: NativeTool {
         case .imageEditing: "image"
         case .cloud: "cloudkit"
         case .screenCapture: "screen_capture"
+        case .tabular: "tabular"
         case .motion: "motion"
         case .health: "health"
         case .catalog: nil
@@ -191,6 +195,8 @@ struct AppleNativeTool: NativeTool {
             Self.cloudToolDescription
         case .screenCapture:
             Self.screenCaptureToolDescription
+        case .tabular:
+            "Read authorized CSV or typed tables with original Apple TabularData. Inspect, select, filter, sort, join, group, summarize, handle missing values and export CSV. Each input or right object contains a typed table, csvBase64, or optional csvOptions with a resource in inputAttachments. Handles bind only external sides in left-then-right order. Use no filesystem paths. Scalar strings preserve exact Int64 and distinguish missing values from empty strings; numeric summaries report native precision. Row limits bound previews, not full admitted CSV exports. Original inputs remain unchanged."
         case .motion:
             Self.motionToolDescription
         case .health:
@@ -268,6 +274,10 @@ struct AppleNativeTool: NativeTool {
                 envelopeProperties["inputAttachments"] = NativeToolSchema.stringArray(
                     description: "Ordered authorized chat attachment handles for photos.create_asset. Each handle matches the resource descriptor at the same index. Alternative to parameters.inputsBase64; invalid contracts are rejected before reading any attachment.")
             }
+            if kind == .tabular {
+                envelopeProperties["inputAttachments"] = NativeToolSchema.stringArray(
+                    description: "Ordered authorized CSV attachment handles. Supply exactly the external sides: input first, then right for join. Inline table/csvBase64 sides consume no handle. An external side is an object with optional csvOptions. No destination or filesystem paths are accepted.")
+            }
             if kind == .cloud {
                 envelopeProperties["inputAttachments"] = NativeToolSchema.stringArray(
                     description: "Exact unique authorized attachment handles referenced by mutation.assets. The original host binds them in sorted handle order; no filesystem path is accepted.")
@@ -302,7 +312,7 @@ struct AppleNativeTool: NativeTool {
             } else {
                 var allowedKeys: Set<String> = ["operationID", "parameters"]
                 if kind == .vision { allowedKeys.formUnion(["imageAttachment", "comparisonImageAttachment"]) }
-                if kind == .pdf || kind == .photos || kind == .media || kind == .cloud { allowedKeys.insert("inputAttachments") }
+                if kind == .pdf || kind == .photos || kind == .media || kind == .cloud || kind == .tabular { allowedKeys.insert("inputAttachments") }
                 if kind == .speech || kind == .soundAnalysis || kind == .shazam || kind == .musicUnderstanding { allowedKeys.insert("audioAttachment") }
                 if kind == .imageEditing { allowedKeys.formUnion(["imageAttachment", "overlayImageAttachments"]) }
                 if kind == .mediaIntelligence { allowedKeys.insert("videoAttachment") }
@@ -325,6 +335,10 @@ struct AppleNativeTool: NativeTool {
                     return try Self.musicAuthorizationSessionRequired(operationID: operationID, parameters: parameters)
                 }
                 var attachmentHandles: [String] = []
+                if kind == .tabular {
+                    attachmentHandles = try HanlinAppleDiscoveryInputs.validateTabularInputs(operationID: operationID,
+                        parameters: parameters, attachments: arguments["inputAttachments"])
+                }
                 if kind == .cloud {
                     attachmentHandles = try Self.validateCloudInputs(operationID: operationID,
                         parameters: parameters, attachments: arguments["inputAttachments"])
@@ -855,6 +869,7 @@ struct AppleNativeTool: NativeTool {
         case .imageEditing: Self.imageEditingComposer
         case .mediaIntelligence: nil
         case .screenCapture: Self.screenCaptureComposer
+        case .tabular: Self.tabularComposer
         case .system, .cloud, .catalog: nil
         }
     }
@@ -1146,6 +1161,7 @@ struct AppleNativeTool: NativeTool {
                               visionRequest: HanlinVisionOperationRequest? = nil,
                               visionSourceFile: NativeUIFileReference? = nil,
                               translationRequest: HanlinTranslationRequest? = nil) async throws -> [NativeUIBlock] {
+        if kind == .tabular { return try await tabularResultBlocks(json: json) }
         if kind == .media { return try Self.mediaResultBlocks(json: json) }
         if kind == .motion { return try Self.motionResultBlocks(json: json) }
         if kind == .health { return try Self.healthResultBlocks(json: json) }

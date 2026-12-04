@@ -30,7 +30,7 @@ public enum HanlinPDFOperation: String, Codable, CaseIterable, Sendable {
         switch self {
         case .info: return pages.union(["limit", "offset"])
         case .extractText: return pages.union(rendering).union(["limit", "offset", "ocrMode", "ocrLanguages", "ocrRecognitionLevel", "ocrUsesLanguageCorrection"])
-        case .search: return pages.union(["query", "caseSensitive", "backwards", "limit"])
+        case .search: return pages.union(["query", "caseSensitive", "backwards", "limit", "offset"])
         case .renderPages: return pages.union(rendering).union(["limit", "offset"])
         case .createFromImages:
             return Set(["operation", "inputsBase64", "imagePageSize", "imageRotationDegrees",

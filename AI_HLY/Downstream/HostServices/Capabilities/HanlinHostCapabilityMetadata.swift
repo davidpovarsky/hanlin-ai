@@ -67,6 +67,7 @@ public struct HanlinHostCapabilityMetadata: Sendable {
         .init(id: "music_understanding", displayName: "Music Analysis", risk: .read),
         .init(id: "media_intelligence", displayName: "Video Analysis", risk: .read),
         .init(id: "image", displayName: "Image Editing", risk: .read),
+        .init(id: "tabular", displayName: "Tabular Data", risk: .read),
         .init(id: "screen_capture", displayName: "Screen Capture", risk: .sensitiveRead, requiresSystemAuthorization: true,
               systemAuthorizationDescription: "Capture only the content selected in Apple's native picker")
     ]

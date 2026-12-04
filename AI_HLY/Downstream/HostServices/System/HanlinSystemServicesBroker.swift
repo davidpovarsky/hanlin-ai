@@ -290,7 +290,7 @@ extension HanlinSystemServicesBroker {
                 context.appleOperationIDs?.contains($0.operationID) ?? true
             }.map { descriptor in
                 var entry = descriptor
-                let bound = Self.mediaOperation(entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
+                let bound = Self.mediaOperation(entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") || entry.operationID.hasPrefix("health.") ||
@@ -323,6 +323,7 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "sound_analysis" { entry.toolIDs = ["apple_sound_analysis"] }
                     if entry.family == "motion" { entry.toolIDs = ["apple_motion"] }
                     if entry.family == "health" { entry.toolIDs = ["apple_health"] }
+                    if entry.family == "tabular" { entry.toolIDs = ["apple_tabular"] }
                     if ["music", "shazam", "music_understanding", "media_intelligence", "image"].contains(entry.family) { entry.toolIDs = ["apple_" + entry.family] }
                     if entry.family == "cloudkit" {
                         entry = Self.cloudHostDescriptor(entry)
@@ -383,7 +384,7 @@ extension HanlinSystemServicesBroker {
         try Task.checkCancellation()
         let inputFamily = String(operationID.prefix { $0 != "." })
         let mediaOperation = Self.mediaOperation(operationID)
-        guard inputs.isEmpty || mediaOperation != nil || ["speech", "sound_analysis", "pdf", "photos", "vision", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit"].contains(inputFamily),
+        guard inputs.isEmpty || mediaOperation != nil || ["speech", "sound_analysis", "pdf", "photos", "vision", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "tabular"].contains(inputFamily),
               comparisonInput == nil || inputFamily == "vision",
               !["speech", "sound_analysis", "vision", "shazam", "music_understanding", "media_intelligence"].contains(inputFamily) || inputs.count <= 1 else {
             throw HanlinHostServiceError.invalidRequest("Typed resources do not match the selected Apple operation.")
@@ -401,6 +402,18 @@ extension HanlinSystemServicesBroker {
             parameters["operation"] = .string(action)
             let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
             return try await executeScreenCaptureRequest(HanlinScreenCaptureRequest.decode(json), context: context)
+        }
+        if operationID.hasPrefix("tabular.") {
+            try requireCapability("tabular", in: context)
+            let binding = try HanlinAppleTabularHostRequest.decode(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            let result = try await HanlinAppleTabularService().execute(binding.request,
+                input: binding.inputIndex.map { inputs[$0] },
+                rightInput: binding.rightInputIndex.map { inputs[$0] })
+            try Task.checkCancellation()
+            try requireAppleOperation(operationID, context: context)
+            try requireCapability("tabular", in: context)
+            return try Self.appleJSON(result)
         }
         if operationID.hasPrefix("cloudkit.") {
             try requireCapability("cloud", in: context)

@@ -104,6 +104,7 @@ public actor HanlinApplePDFService {
             if request.backwards == true { flags.insert(.backwards) }
             let allowed = Set(selected)
             var previous: PDFSelection?
+            var remainingOffset = request.offset ?? 0
             while let match = document.findString(query, fromSelection: previous, withOptions: flags) {
                 try Task.checkCancellation()
                 previous = match
@@ -113,6 +114,9 @@ public actor HanlinApplePDFService {
                     return .init(pageNumber: index + 1, bounds: Self.rect(match.bounds(for: page)))
                 }
                 guard !locations.isEmpty else { continue }
+                // Count only native selections that intersect the selected pages.
+                // Decrementing avoids overflow for a caller-supplied Int.max offset.
+                if remainingOffset > 0 { remainingOffset -= 1; continue }
                 if let limit = request.limit, result.matches.count == limit { result.hasMore = true; break }
                 result.matches.append(.init(text: match.string ?? "", locations: locations))
             }

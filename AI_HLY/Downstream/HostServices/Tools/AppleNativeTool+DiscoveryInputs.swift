@@ -5,7 +5,7 @@ import HanlinScriptDeviceServices
 /// Original native contracts are checked before resolving any attachment lease.
 struct HanlinAppleDiscoveryInputs {
     enum Family: String {
-        case music, shazam
+        case music, shazam, tabular
         case musicUnderstanding = "music_understanding"
         case mediaIntelligence = "media_intelligence"
         case imageEditing = "image"
@@ -43,6 +43,94 @@ struct HanlinAppleDiscoveryInputs {
         _ = try HanlinImageOperationRequest.decode(json, externalImageProvided: !image.isEmpty,
             externalOverlayCount: overlay.count)
         return image + overlay
+    }
+
+
+    static func validateTabularInputs(operationID: String,
+        parameters: HanlinObject<HanlinJSONValue>, attachments: HanlinJSONValue?) throws -> [String] {
+        let handles = try appleDiscoveryHandles(attachments)
+        let json = String(decoding: try HanlinJSONValue.object(parameters)
+            .canonicalJSONData(limits: .unbounded), as: UTF8.self)
+        _ = try HanlinAppleTabularHostRequest.decode(operationID: operationID,
+            parametersJSON: json, inputCount: handles.count)
+        return handles
+    }
+
+    static func tabularComposer(localize: (String) -> String = { $0 }) -> HanlinComposerConfiguration {
+        let booleanChoices: [HanlinComposerOption] = [
+            .init(id: "model", title: localize("From your message")),
+            .init(id: "true", title: localize("Yes")),
+            .init(id: "false", title: localize("No"))
+        ]
+        return .init(panels: [.init(id: "tabular-options", title: localize("Table settings"), fields: [
+            .init(key: "rowLimit", title: localize("Preview row limit"), kind: .number,
+                minimum: 1, maximum: Double(HanlinTabularLimits.maximumPreviewRows)),
+            .init(key: "ascending", title: localize("Sort ascending"), kind: .choice,
+                defaultValue: .string("model"), options: booleanChoices),
+            .init(key: "inputHasHeader", title: localize("First CSV has a header row"), kind: .choice,
+                defaultValue: .string("model"), options: booleanChoices),
+            .init(key: "inputDelimiter", title: localize("First CSV delimiter"), kind: .choice,
+                defaultValue: .string("model"), options: [
+                    .init(id: "model", title: localize("From your message")),
+                    .init(id: "comma", title: localize("Comma")),
+                    .init(id: "semicolon", title: localize("Semicolon")),
+                    .init(id: "tab", title: localize("Tab")),
+                    .init(id: "pipe", title: localize("Vertical bar"))
+                ]),
+            .init(key: "rightHasHeader", title: localize("Second CSV has a header row"), kind: .choice,
+                defaultValue: .string("model"), options: booleanChoices),
+            .init(key: "rightDelimiter", title: localize("Second CSV delimiter"), kind: .choice,
+                defaultValue: .string("model"), options: [
+                    .init(id: "model", title: localize("From your message")),
+                    .init(id: "comma", title: localize("Comma")),
+                    .init(id: "semicolon", title: localize("Semicolon")),
+                    .init(id: "tab", title: localize("Tab")),
+                    .init(id: "pipe", title: localize("Vertical bar"))
+                ])
+        ])])
+    }
+
+    static func applyTabularComposer(configuration: HanlinObject<HanlinJSONValue>,
+        operationID: String, parameters: inout HanlinObject<HanlinJSONValue>) throws {
+        guard operationID.hasPrefix("tabular."),
+              let operation = HanlinTabularOperation(rawValue: String(operationID.dropFirst("tabular.".count))) else {
+            throw HanlinContractError.invalidSchema(reason: "The operation does not belong to table settings.")
+        }
+        if operation == .capabilities { return }
+        func configuredBoolean(_ key: String) throws -> HanlinJSONValue? {
+            guard let value = configuration[key], value != .string("model") else { return nil }
+            switch value {
+            case .string("true"): return .bool(true)
+            case .string("false"): return .bool(false)
+            default:
+                throw HanlinContractError.invalidSchema(reason: "Choose From your message, Yes or No for table settings.")
+            }
+        }
+        if let limit = configuration["rowLimit"] { parameters["rowLimit"] = limit }
+        if operation == .sort, let ascending = try configuredBoolean("ascending") { parameters["ascending"] = ascending }
+        let delimiters = ["comma": ",", "semicolon": ";", "tab": "\t", "pipe": "|"]
+        for (sourceKey, headerKey, delimiterKey) in [
+            ("input", "inputHasHeader", "inputDelimiter"),
+            ("right", "rightHasHeader", "rightDelimiter")
+        ] where sourceKey == "input" || operation == .join {
+            let header = try configuredBoolean(headerKey)
+            let delimiter = configuration[delimiterKey]
+            guard header != nil || (delimiter != nil && delimiter != .string("model")) else { continue }
+            guard case var .object(source) = parameters[sourceKey] ?? .object([:]),
+                  source["table"] == nil,
+                  case var .object(options) = source["csvOptions"] ?? .object([:]) else {
+                throw HanlinContractError.invalidSchema(reason: "CSV settings require a CSV input object.")
+            }
+            if let header { options["hasHeaderRow"] = header }
+            if let delimiter, delimiter != .string("model") {
+                guard case let .string(choice) = delimiter, let value = delimiters[choice] else {
+                    throw HanlinContractError.invalidSchema(reason: "Select an available CSV delimiter.")
+                }
+                options["delimiter"] = .string(value)
+            }
+            source["csvOptions"] = .object(options)
+            parameters[sourceKey] = .object(source)
+        }
     }
 
     private static func appleDiscoveryHandles(_ input: HanlinJSONValue?) throws -> [String] {
@@ -129,6 +217,10 @@ struct HanlinAppleDiscoveryInputs {
         guard operationID.hasPrefix(family.rawValue + ".") else {
             throw HanlinContractError.invalidSchema(reason: "The operation does not belong to this configuration.")
         }
+        if family == .tabular {
+            try applyTabularComposer(configuration: configuration, operationID: operationID, parameters: &parameters)
+            return
+        }
         let action = String(operationID.dropFirst(family.rawValue.count + 1))
         if family == .music, let operation = HanlinMusicOperation(rawValue: action) {
             for key in ["term", "limit", "offset", "downloadedOnly"] where operation.requestKeys.contains(key) {
@@ -181,6 +273,8 @@ struct HanlinAppleDiscoveryInputs {
 // The original application wrapper keeps its existing entry points. The shared
 // value/contract boundary above executes directly in native contract tests.
 #if os(iOS)
+import HanlinLocalization
+
 extension AppleNativeTool {
     static func validateAppleAudioAnalysisInputs(operationID: String,
         parameters: HanlinObject<HanlinJSONValue>, attachment: HanlinJSONValue?) throws -> [String] {
@@ -210,6 +304,9 @@ extension AppleNativeTool {
     static var musicUnderstandingComposer: HanlinComposerConfiguration {
         HanlinAppleDiscoveryInputs.musicUnderstandingComposer(localize: RuntimeL10n.appleNative)
     }
+    static var tabularComposer: HanlinComposerConfiguration {
+        HanlinAppleDiscoveryInputs.tabularComposer(localize: RuntimeL10n.appleNative)
+    }
     static var imageEditingComposer: HanlinComposerConfiguration {
         HanlinAppleDiscoveryInputs.imageEditingComposer(localize: RuntimeL10n.appleNative)
     }
@@ -223,6 +320,7 @@ extension AppleNativeTool {
         case .musicUnderstanding: family = .musicUnderstanding
         case .mediaIntelligence: family = .mediaIntelligence
         case .imageEditing: family = .imageEditing
+        case .tabular: family = .tabular
         default: return
         }
         try HanlinAppleDiscoveryInputs.applyAppleDiscoveryComposer(
