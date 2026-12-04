@@ -73,7 +73,7 @@ export function createMiniAppVisualBindings({ts, checker, sourceFile, source, fi
       name, start, length, origin, visual.selection.provenance, 'named-binding']));
     const candidates = [];
     const names = new Set();
-    for (const candidate of checker.getSymbolsInScope(spanNode, ts.SymbolFlags.Value)) {
+    for (const candidate of checker.getSymbolsInScope(spanNode, ts.SymbolFlags.Value | ts.SymbolFlags.Alias)) {
       const declarations = (candidate.getDeclarations() ?? []).filter(declaration => readyDeclaration(declaration, start));
       const declaration = declarations[0];
       if (!declaration) continue;
