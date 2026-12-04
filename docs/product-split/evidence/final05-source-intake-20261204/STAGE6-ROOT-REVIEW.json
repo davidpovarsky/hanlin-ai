@@ -1,0 +1,996 @@
+{
+  "schema": 1,
+  "at": "2026-12-04T05:30:36.150025+00:00",
+  "source_commit": "cc4cd09009fcd33134a36373237a7ca98ece2cc4",
+  "source_tree": "41d70f0744431f9a236391e4b7f4c554293127e4",
+  "previous_public_commit": "c7b50ccf8afe0a98176714ff4a72daf55076961d",
+  "original_owner": "PRO-03 conv-654f38d98b684c9d992f9866ade046d5",
+  "original_frozen_app": "99158d18d0932acd175b00a73c17cfbfb051bac0",
+  "original_frozen_sdk": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "original_sdk_run": "47264940363",
+  "source_intake_receipts": {
+    "IMPORT-BRIDGE-INTAKE-6.json": {
+      "sha256": "04813c64e358dc8f572c5e55b44c186d3503aa00b659d27367acdd70a6bbc6d7",
+      "receipt": {
+        "at": "2026-12-04T05:21:09.537439+00:00",
+        "merges": [
+          {
+            "before": "966313558eb4da02f6c419c979e062bf67e4b4ba",
+            "target": "492cccb0a97c5a80b663e25e15a8bef3da8b809a",
+            "merge_base": "243bc122220b6effa7c9d7cb138dc8e2381b3b9a",
+            "merge_commit": "55ef4ce0b642ab1d492a2c8878b435382a852723",
+            "tree": "a5fb4c20b9761695d74577714fad614e7e88a0a5",
+            "source_and_evidence_postimages_exact": [
+              {
+                "path": "AI_HLY/Downstream/ProductSplitIntegration/MiniAppAuthoringDelivery.swift",
+                "git_blob": "ca8b970f77a00ed4e7d6f01ab7fb75324a1b2bf1"
+              },
+              {
+                "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+                "git_blob": "4f5806217d368be21667b23a80b3976dd3023c5a"
+              },
+              {
+                "path": "AI_HLY/Downstream/ScriptingPlatform/MiniAppImportDiagnosticsView.swift",
+                "git_blob": "9dab301d33a82d3dba2ea9de3a0eb573d979feb2"
+              },
+              {
+                "path": "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
+                "git_blob": "9019a9654217f5dd3f5670d7a95a8d561fa47510"
+              },
+              {
+                "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppsCatalogView.swift",
+                "git_blob": "b39b1933ece257ccfa5531b4e0831d34488a408c"
+              },
+              {
+                "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+                "git_blob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521"
+              },
+              {
+                "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+                "git_blob": "0a5b235d999189a78b1fcb1a2c8643fac23f482e"
+              },
+              {
+                "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+                "git_blob": "039e66c925dea904b8792ab216246974496669a1"
+              },
+              {
+                "path": "docs/miniapp-sdk/evidence/2026-12-04-import-attempts/README.md",
+                "git_blob": "f3d078328b50177265bd427d9f7498ffc7d7cd84"
+              },
+              {
+                "path": "docs/miniapp-sdk/evidence/2026-12-04-import-attempts/SOURCE-RECEIPT.json",
+                "git_blob": "6bf6c4f74eca79c2f35212f6cfbf1404a7cdbde9"
+              },
+              {
+                "path": "docs/product-split/evidence/final05-bridge-exact-payload-review-20261204/REVIEW.json",
+                "git_blob": "65db8efb22b3ea1b3237a5c95b0de9cce8b0c4ab"
+              }
+            ],
+            "merge_stdout": "Merge made by the 'ort' strategy.\n .../MiniAppAuthoringDelivery.swift                 |  53 ++---\n .../HanlinScriptingPlatform.swift                  | 164 +++++++++++---\n .../MiniAppImportDiagnosticsView.swift             | 136 ++++++------\n .../ScriptingPackageCenterViews.swift              | 177 +++++++++++----\n .../AppsHub/NativeAppsCatalogView.swift            |  10 +-\n .../HanlinScriptingPlatformCompositionTests.swift  | 243 ++++++++++++++++++++-\n HanlinMiniAppsApp/HanlinMiniAppsApp.swift          |  18 +-\n HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift    |  13 +-\n .../evidence/2026-12-04-import-attempts/README.md  |  45 ++++\n .../2026-12-04-import-attempts/SOURCE-RECEIPT.json |  41 ++++\n .../REVIEW.json                                    | 178 +++++++++++++++\n 11 files changed, 896 insertions(+), 182 deletions(-)\n create mode 100644 docs/miniapp-sdk/evidence/2026-12-04-import-attempts/README.md\n create mode 100644 docs/miniapp-sdk/evidence/2026-12-04-import-attempts/SOURCE-RECEIPT.json\n create mode 100644 docs/product-split/evidence/final05-bridge-exact-payload-review-20261204/REVIEW.json\n",
+            "merge_stderr": ""
+          },
+          {
+            "before": "55ef4ce0b642ab1d492a2c8878b435382a852723",
+            "target": "e31623ef5accc5de5deedbd0fc2fca5066c56575",
+            "merge_base": "7d4e161b08137e0affd92bd2c968644340385890",
+            "merge_commit": "ceb3711f076e471e775a624883a27d3784bca7e0",
+            "tree": "485586b994f9311326667b2cd2b4776136b13f7a",
+            "source_and_evidence_postimages_exact": [
+              {
+                "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+                "git_blob": "9700d15bd7effbd377772963e2e873b3b93f1b87"
+              },
+              {
+                "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+                "git_blob": "4b44fc27cd82646fb07c6c8e37e5e3896d987209"
+              },
+              {
+                "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+                "git_blob": "978373738af860d57132de7a98c1b6ab850b8053"
+              },
+              {
+                "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+                "git_blob": "0432ce9d7c48d253b82f348a71f845f2cd6d827e"
+              },
+              {
+                "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift",
+                "git_blob": "4ab087c720ba65de6abd4bd7e4ae1f35fab83aec"
+              },
+              {
+                "path": "docs/product-split/evidence/final05-bridge-callback-selector-20261204/README.md",
+                "git_blob": "8bafe0d7f4a96dbca3bf33417e2b9a23e80079cb"
+              },
+              {
+                "path": "docs/product-split/evidence/final05-bridge-callback-selector-20261204/VERIFICATION.json",
+                "git_blob": "51f9ef9e8fc4949cc01bd4bd4d285ec74da0dcfa"
+              },
+              {
+                "path": "docs/product-split/evidence/final05-bridge-exact-payload-20261204/RAW.json",
+                "git_blob": "9395f76c8fee5101727d63bb8bbbcc78e17a10ef"
+              },
+              {
+                "path": "docs/product-split/evidence/final05-bridge-exact-payload-20261204/README.md",
+                "git_blob": "77dde9d5315f72beb7b0fe940e4016cc754b3439"
+              },
+              {
+                "path": "docs/product-split/evidence/final05-bridge-exact-payload-20261204/SOURCE_INPUTS.json",
+                "git_blob": "541aa03f030dc72c66d85de3e71c68162d22382c"
+              },
+              {
+                "path": "docs/product-split/evidence/final05-bridge-exact-payload-20261204/VERIFICATION.json",
+                "git_blob": "173059ed430c0e25d6fd4705d071f8b07d2b6ca4"
+              }
+            ],
+            "merge_stdout": "Merge made by the 'ort' strategy.\n .../HanlinExternalMiniAppSession.swift             |   6 +-\n HanlinMiniAppsTests/CrossAppInvocationTests.swift  |  35 ++\n .../HanlinMiniAppsBridge/MiniAppBridgeStore.swift  |  14 +-\n .../HanlinMiniAppsBridge/MiniAppPreferences.swift  |   2 +-\n .../MiniAppBridgeExactPayloadTests.swift           | 133 +++++\n .../README.md                                      |   5 +\n .../VERIFICATION.json                              |  36 ++\n .../final05-bridge-exact-payload-20261204/RAW.json | 187 +++++++\n .../README.md                                      |  21 +\n .../SOURCE_INPUTS.json                             | 184 +++++++\n .../VERIFICATION.json                              | 550 +++++++++++++++++++++\n 11 files changed, 1165 insertions(+), 8 deletions(-)\n create mode 100644 Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift\n create mode 100644 docs/product-split/evidence/final05-bridge-callback-selector-20261204/README.md\n create mode 100644 docs/product-split/evidence/final05-bridge-callback-selector-20261204/VERIFICATION.json\n create mode 100644 docs/product-split/evidence/final05-bridge-exact-payload-20261204/RAW.json\n create mode 100644 docs/product-split/evidence/final05-bridge-exact-payload-20261204/README.md\n create mode 100644 docs/product-split/evidence/final05-bridge-exact-payload-20261204/SOURCE_INPUTS.json\n create mode 100644 docs/product-split/evidence/final05-bridge-exact-payload-20261204/VERIFICATION.json\n",
+            "merge_stderr": ""
+          }
+        ],
+        "head": "ceb3711f076e471e775a624883a27d3784bca7e0",
+        "tree": "485586b994f9311326667b2cd2b4776136b13f7a",
+        "native_app_tests": "NOT_RUN",
+        "no_new_native_job": true
+      }
+    },
+    "NSFILES-ROOT-INTAKE-6.json": {
+      "sha256": "e2fe8668eb39173ba07dc4d0553715e452e3c003db4f7a6ac18acb18d3617951",
+      "receipt": {
+        "source": "8b67cffb03997f970595c2f51b5612d32f256fbd",
+        "generation": "0bf4fcb84d0c31bcaf83c30f4acd593fe1e50bba",
+        "raw_hash_references_verified": 15,
+        "candidate_facade_inputs_joined": 10,
+        "baseline_inputs_joined": 4,
+        "generation_inputs_joined": 17,
+        "outputs_joined": 10,
+        "negative_type_codes": [
+          2345,
+          2345,
+          2345
+        ],
+        "external_node_compiler_current_bytes_match": true,
+        "baseline_log_tail": "rnal/test_runner/test:763:7)\n  ...\n# Subtest: files transport reports a write only after the original operation acknowledges it\nnot ok 5 - files transport reports a write only after the original operation acknowledges it\n  ---\n  duration_ms: 0.417507\n  type: 'test'\n  location: '/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/host-service-files.test.mjs:92:1'\n  failureType: 'testCodeFailure'\n  error: \"Cannot read properties of undefined (reading 'writeBase64')\"\n  code: 'ERR_TEST_FAILURE'\n  name: 'TypeError'\n  stack: |-\n    TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/NativeScript/host-service-files.test.mjs:97:30)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1081:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:763:18)\n    Test.postRun (node:internal/test_runner/test:1210:19)\n    Test.run (node:internal/test_runner/test:1138:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:763:7)\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 0\n# fail 5\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 167.41703\n",
+        "green_log_tail": "st: files transport propagates actual native errors without retry or a fallback route\nok 3 - files transport propagates actual native errors without retry or a fallback route\n  ---\n  duration_ms: 1.578002\n  type: 'test'\n  ...\n# Subtest: files transport rejects missing, malformed or false read/write/delete/list receipts\nok 4 - files transport rejects missing, malformed or false read/write/delete/list receipts\n  ---\n  duration_ms: 1.304962\n  type: 'test'\n  ...\n# Subtest: files transport reports a write only after the original operation acknowledges it\nok 5 - files transport reports a write only after the original operation acknowledges it\n  ---\n  duration_ms: 0.503351\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 185.488067\n",
+        "original_generator_check_stdout": "✔ workspace facade retains its native provider and does not retry an acknowledged publication (9.244948ms)\n✔ bound action handlers retain their provider across overlapping async results (0.987292ms)\n✔ malformed input and synchronous or asynchronous handler failures return one owned error (1.03647ms)\n✔ untyped invalid output is rejected at the existing native JSON boundary (0.370886ms)\n✔ files transport retains original wire operations, areas and missing versus empty bytes (7.628218ms)\n✔ files transport captures independent providers across reverse-order completion (0.604954ms)\n✔ files transport propagates actual native errors without retry or a fallback route (2.066977ms)\n✔ files transport rejects missing, malformed or false read/write/delete/list receipts (1.345336ms)\n✔ files transport reports a write only after the original operation acknowledges it (0.472119ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 197.694233\nPASS: TypeScript5.9.3 strict native facade, declarations and JS unchanged; native execution is a separate gate.\n",
+        "not_run": [
+          "native Host tests",
+          "whole App",
+          "NativeScript VM",
+          "shipping SDK"
+        ]
+      }
+    },
+    "NSFILES-MERGE-6.json": {
+      "sha256": "c05049d6b9538048a96d7e2ffdd7249fffc297e497df4d6f52cecce8bd7de90d",
+      "receipt": {
+        "at": "2026-12-04T05:27:22.350343+00:00",
+        "before": "ceb3711f076e471e775a624883a27d3784bca7e0",
+        "target": "6da1e8a5b135f3740b517d296ccf9ab69d23d11d",
+        "merge_base": "6c80989a8e661d710aad4bedcb5ca8e7135df2b6",
+        "commit": "8b2fb6b482d63390e049d95367ec059870f74dd3",
+        "tree": "1db04a69ad2f5afdb4b44647e168fe9ca70f3706",
+        "preimages": [
+          {
+            "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceBrowserView.swift",
+            "base": "16abb5b04c4802c00e4a776e3c430391b1c21f7d",
+            "root_preimage": "51fe565d0026356a2e75f66ee7ed82172bebe8ea",
+            "target": "51fe565d0026356a2e75f66ee7ed82172bebe8ea"
+          },
+          {
+            "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+            "base": "a748cee3718ea7b845ad4613a9b9c0275014a259",
+            "root_preimage": "fc08d8b698905cd9025f4d7a277eda831fb509ac",
+            "target": "fc08d8b698905cd9025f4d7a277eda831fb509ac"
+          },
+          {
+            "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCommand.swift",
+            "base": "97be016fa45f1cd76e55fd098bf744ecaf0f8bf0",
+            "root_preimage": "7e2f57ac79fc5de825e423b289c8ebfe09297785",
+            "target": "7e2f57ac79fc5de825e423b289c8ebfe09297785"
+          },
+          {
+            "path": "AI_HLY/Downstream/Agents/HanlinWorkspaceArtifactDetailView.swift",
+            "base": "c7abd2da958da76797be77cf95d2a801417e99a7",
+            "root_preimage": "763df91138ab0b38c34a9dfdea0705ccc0487db7",
+            "target": "763df91138ab0b38c34a9dfdea0705ccc0487db7"
+          },
+          {
+            "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+            "base": "a05e10ab718f364aa3320b4570f738149245d16e",
+            "root_preimage": "a05e10ab718f364aa3320b4570f738149245d16e",
+            "target": "8157bc694ba9c8ab48d00b9302dd404876cbf81e"
+          },
+          {
+            "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+            "base": "f9b1d028135c2eec243a03cca9f39e1a9a503b41",
+            "root_preimage": "f9b1d028135c2eec243a03cca9f39e1a9a503b41",
+            "target": "e2e15af59b5f37e4b9f93db8bbab5ff3224f0f86"
+          },
+          {
+            "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostServicesBroker.swift",
+            "base": "642461fe2afc76dce2268640ca059fd72eab6a93",
+            "root_preimage": "642461fe2afc76dce2268640ca059fd72eab6a93",
+            "target": "3a30448660c0bf8a888a6b8e5aa954ee8403d979"
+          },
+          {
+            "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+            "base": "0c358b22634b2f31e4872c8b443cbb757c6422f9",
+            "root_preimage": "a2bdbc8f11e44cf88f5cb1b5e55e0e2c9da26299",
+            "target": "e81ca72ef17cefac4bf901c3a9d15ee939954392"
+          },
+          {
+            "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+            "base": "7df7225a0003463e103e031a282b1c28e623f69b",
+            "root_preimage": "d5866db685a3dc52fe38f7d2dba7c489cad941bb",
+            "target": "d5866db685a3dc52fe38f7d2dba7c489cad941bb"
+          },
+          {
+            "path": "AI_HLY/NativeAgentExtensions/Tools/HanlinAgentWorkspaceTool.swift",
+            "base": "1db2fa2f6218d5f2eb8090276994c85cbd76cac7",
+            "root_preimage": "5c96bb67d0b2c2f1d49137b5769a9b3571d8d13f",
+            "target": "5c96bb67d0b2c2f1d49137b5769a9b3571d8d13f"
+          },
+          {
+            "path": "AI_HLYTests/HanlinAgentWorkspaceAccessTests.swift",
+            "base": "184f6cd44e8aa138531e472bc6ea084280022f45",
+            "root_preimage": "88f9dd44154d89dee4e1880df0b81badecf4da24",
+            "target": "88f9dd44154d89dee4e1880df0b81badecf4da24"
+          },
+          {
+            "path": "AI_HLYTests/HanlinAgentWorkspaceUITests.swift",
+            "base": "8b68a84045ba92ebb4240f2f1ed2721db148b32d",
+            "root_preimage": "0a863c51f9db1a758a37cae7369a2f795438db47",
+            "target": "0a863c51f9db1a758a37cae7369a2f795438db47"
+          },
+          {
+            "path": "AI_HLYTests/HanlinUnifiedHostServicesTests.swift",
+            "base": "e558112dac4b1c1fb153eae5dec761a7b5fec2a7",
+            "root_preimage": "e558112dac4b1c1fb153eae5dec761a7b5fec2a7",
+            "target": "5b4aa7ca34e0bdeecb9913245ff63aff61b90f91"
+          },
+          {
+            "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+            "base": "b7e2bf64ccbdbf320eefaa8041598b18608154bd",
+            "root_preimage": "e5b04ed14cd4947b9d8c094d85e935060d565bec",
+            "target": "e5b04ed14cd4947b9d8c094d85e935060d565bec"
+          },
+          {
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+            "base": "03270b596f28c14021171f069284dbafff25e6e1",
+            "root_preimage": "d5f99944c8fabd4bab0af1ba967fb07a09b0bc7a",
+            "target": "4cc537c8fcefef3990f4421601bab3ca166c145a"
+          },
+          {
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+            "base": "09311d47aede1043b1f129146a00507c490a26c8",
+            "root_preimage": "e5742a2d57db0da0fa8fee8f275593cc177558a2",
+            "target": "0b3bc397ff1be83d0f8a13ff014f36759f724064"
+          },
+          {
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+            "base": "c569ee3f0dbe25e1029ba805534c6b718645db8f",
+            "root_preimage": "55896c661d7b1ab30e7fab670287b254aa8bc677",
+            "target": "0a633a29328da45d8c7a08b3527b45e04c23174b"
+          },
+          {
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+            "base": "09370cbd0e0bea10fc63940854d16d70ca920089",
+            "root_preimage": "a5f87601f4cb016868138def70177bf66ddae64d",
+            "target": "076a96d28ea2f0f90f65b44af1833aaf731facd1"
+          },
+          {
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+            "base": "c34e4f3ac6779169068706ed886171d554881d58",
+            "root_preimage": "03d41479448f43d0a42a489c972ae29bcdd4e36c",
+            "target": "f83026d07d5c80af88a58d45fdabb5cff95ab436"
+          },
+          {
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+            "base": "6031ce104a4639d60e201354b8e3e2614809f659",
+            "root_preimage": "d316e7a7026e933b92526bb03eb0b007c33df6e7",
+            "target": "f483e4f9ff73bd76c3506df904946fea92f7bbba"
+          },
+          {
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+            "base": "46242c7d24f38f8075b998641fc3de30a3588d46",
+            "root_preimage": "6ec2f58df42816f794af84a3338ddf260ebf452d",
+            "target": "a24a23f6d2f6fcf7b6c2e13afed2322b4c349433"
+          },
+          {
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+            "base": "e898fa22cd67a5286307b9c324b6fc3a34656ecf",
+            "root_preimage": "3b558a32405d8539d1d72d4337704f1c8e06b537",
+            "target": "055ebc0d4c16effe28bd993bd345270cec30bd67"
+          },
+          {
+            "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentWorkspace.xcstrings",
+            "base": "c341a6ad4a12532650d1b7918e5c9bbc1a9e05f8",
+            "root_preimage": "0575e37d4726c9014d52152ea838f46686431159",
+            "target": "0575e37d4726c9014d52152ea838f46686431159"
+          },
+          {
+            "path": "Scripts/NativeScript/Fixtures/HostServices/files-invalid.ts",
+            "base": null,
+            "root_preimage": null,
+            "target": "b3855e3cb55faa0c958fbe3fbcdfde624c03bb8a"
+          },
+          {
+            "path": "Scripts/NativeScript/Fixtures/HostServices/files-packaged.ts",
+            "base": null,
+            "root_preimage": null,
+            "target": "8ca7d1f614c12812337f5f3c922c28d51eb3231f"
+          },
+          {
+            "path": "Scripts/NativeScript/Fixtures/HostServices/files.ts",
+            "base": null,
+            "root_preimage": null,
+            "target": "bc9aecf1100af581a85df4958588593a1095cac6"
+          },
+          {
+            "path": "Scripts/NativeScript/Fixtures/HostServices/packaged.ts",
+            "base": "a4c7577d1a8af4af2d788753050376b8ba706459",
+            "root_preimage": "af657c0b1c939c1172a3c3a25655ee017d8c93fd",
+            "target": "af657c0b1c939c1172a3c3a25655ee017d8c93fd"
+          },
+          {
+            "path": "Scripts/NativeScript/Fixtures/HostServices/workspace-invalid.ts",
+            "base": "29797448d71872d516c3d213e1b3b0037975d3ce",
+            "root_preimage": "fcee0a7997d0ad901877643dfa8b092495696e73",
+            "target": "fcee0a7997d0ad901877643dfa8b092495696e73"
+          },
+          {
+            "path": "Scripts/NativeScript/Fixtures/HostServices/workspace.ts",
+            "base": "e5f4f1a0c8cea913c7159aca1f2a1971a48cba29",
+            "root_preimage": "6a17b72e71854cb1e43d8b7fe9bf764b55ba1378",
+            "target": "6a17b72e71854cb1e43d8b7fe9bf764b55ba1378"
+          },
+          {
+            "path": "Scripts/NativeScript/build-host-services.mjs",
+            "base": "8e4041e2b4f7bd7e020021626c27939069fd4456",
+            "root_preimage": "907e2aadf86dee4d18abcf9909faab2bee6a5a61",
+            "target": "822b58b2917d385c1bb42d5a877928d5b01d4df9"
+          },
+          {
+            "path": "Scripts/NativeScript/host-service-files.test.mjs",
+            "base": null,
+            "root_preimage": null,
+            "target": "92d52ec3230b14860f5caf2849b3c7e720488a3e"
+          },
+          {
+            "path": "Scripts/NativeScript/host-services.ts",
+            "base": "7318e67c5c71377e2eeb2e3f0ed22cb99edc8f23",
+            "root_preimage": "7318e67c5c71377e2eeb2e3f0ed22cb99edc8f23",
+            "target": "6d6859fd7ee67a3eea35b8fb4a023ac4d6bbfeb5"
+          },
+          {
+            "path": "docs/agent-sdk/WORKSPACE_HOST_SERVICES.md",
+            "base": "775d50a46468a3b9849fe6b1f56b70202bedffc6",
+            "root_preimage": "658c67cd241c8ecd805702b9750b4d2623e24180",
+            "target": "658c67cd241c8ecd805702b9750b4d2623e24180"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/facade/README.md",
+            "base": null,
+            "root_preimage": null,
+            "target": "f91ff421b8d172d6ae3bab043eda16c26fdc957d"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/facade/compile-files-test.mjs",
+            "base": null,
+            "root_preimage": null,
+            "target": "46b3d9cb035945bf460145c46f0942656af7c0ba"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/facade/facade-baseline-inputs.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "87f102d9def7af496bf30218f28154041e63d0c4"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/facade/facade-baseline.stderr",
+            "base": null,
+            "root_preimage": null,
+            "target": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/facade/facade-baseline.tap",
+            "base": null,
+            "root_preimage": null,
+            "target": "fc49ea990035760e235c1945892814b9853e1b78"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/facade/facade-green-inputs.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "80f1b6e6b2a57c46186c6553447a0c7fc7d8d505"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/facade/facade-green-result.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "26460e6a0761750b25429702f8c641bd63f3852f"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/facade/facade-green.stderr",
+            "base": null,
+            "root_preimage": null,
+            "target": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/facade/facade-green.tap",
+            "base": null,
+            "root_preimage": null,
+            "target": "c9396b234c54467114e09104d85f4be12644bb86"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/facade/facade-type-result.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "29e1ed0631df35a868d7359158de47bca0dbd163"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/facade/facade-type.stderr.log",
+            "base": null,
+            "root_preimage": null,
+            "target": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/facade/facade-type.stdout.log",
+            "base": null,
+            "root_preimage": null,
+            "target": "7fda51997527464e4ab665cd7c5a71f9241b4980"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/generation/CHECK-INPUTS.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "d8218ab1df39e466bf2db72f0c45bf3926f42247"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/generation/CHECK-RESULT.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "f7e2aacfceea6ece5cdb67ba283dec364fb91598"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/generation/GENERATED-DELTA.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "bc21b31e262e098804acaaaef9e802230ec8b463"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/generation/INPUTS.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "54e12d4f526eb5caf3d967265436fe09d0c0cfad"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/generation/ORIGINAL-DEPENDENCY-INTAKE.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "d41e0651345badc0d807a9027fbc9c17c2af0628"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/generation/README.md",
+            "base": null,
+            "root_preimage": null,
+            "target": "434c353208760073125483e8321d2a1b7bbfcb82"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/generation/WRITE-RESULT.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "3c65693a5fb0d3cd55bd31be9e1e5af2fbcf8b18"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/generation/check.stderr.log",
+            "base": null,
+            "root_preimage": null,
+            "target": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/generation/check.stdout.log",
+            "base": null,
+            "root_preimage": null,
+            "target": "2e9c9a5e22092b8050f1136aaeca53f332d8b826"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/generation/write.stderr.log",
+            "base": null,
+            "root_preimage": null,
+            "target": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/generation/write.stdout.log",
+            "base": null,
+            "root_preimage": null,
+            "target": "d520d7a09a3927d107ff8ca5d9a048ad1cd4065d"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/native-selectors/README.md",
+            "base": null,
+            "root_preimage": null,
+            "target": "d11dad4c9da51687add6cdf7a28c2022f6c00e60"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-native-files/native-selectors/SOURCE.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "136540f7b3043cd887a2df41921c3653a2f373a9"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/propagation/COPY-OUTPUT.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "f5805cd6d91438449b10e6ca866e13ff83ef9a10"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/propagation/INPUTS.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "fef2df96e639e3839db08bc768e5238a8869745c"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/propagation/README.md",
+            "base": null,
+            "root_preimage": null,
+            "target": "19efd69ce9ba988bd254766a060d4e47c741dd08"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/propagation/RESULT.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "0f787a3d39b863c7f7be6bbf03d95e30cf8ffc6c"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/propagation/SOURCE-ROUTE.json",
+            "base": null,
+            "root_preimage": null,
+            "target": "dc6e9d7dc849c30065b3629532e9854f90db518c"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/propagation/helper-copy.mjs",
+            "base": null,
+            "root_preimage": null,
+            "target": "3ccdd289fd68f9087a92cd23717a07f2e734bfb6"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/propagation/stderr.log",
+            "base": null,
+            "root_preimage": null,
+            "target": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          {
+            "path": "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/propagation/stdout.log",
+            "base": null,
+            "root_preimage": null,
+            "target": "b84eaa1436e3a8909890d7d9538ddef56c4573c9"
+          }
+        ],
+        "resolved_generated_paths": [
+          "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+          "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+          "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+          "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+          "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+          "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+          "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+          "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+          "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs"
+        ],
+        "all_target_changed_paths_postimages_exact": true,
+        "merge_stdout": "Auto-merging AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs\nCONFLICT (content): Merge conflict in AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs\nAuto-merging Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts\nCONFLICT (content): Merge conflict in Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts\nAuto-merging Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs\nCONFLICT (content): Merge conflict in Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs\nAuto-merging Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts\nCONFLICT (content): Merge conflict in Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts\nAuto-merging Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs\nCONFLICT (content): Merge conflict in Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs\nAuto-merging Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts\nCONFLICT (content): Merge conflict in Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts\nAuto-merging Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs\nCONFLICT (content): Merge conflict in Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs\nAuto-merging Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts\nCONFLICT (content): Merge conflict in Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts\nAuto-merging Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs\nCONFLICT (content): Merge conflict in Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs\nAuto-merging Scripts/NativeScript/build-host-services.mjs\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+        "merge_stderr": "",
+        "native_host_tests": "NOT_RUN",
+        "original_dependencies": "Root e829/966 and worker847/738 contain exact same7cf/9d sources; conflict postimages from independently verified original0bf generation closure only"
+      }
+    },
+    "PROPAGATION-ROOT-INTAKE-6.json": {
+      "sha256": "0cc5592484f459f4ebe2636aa49b255424db673961d269ff70d701754cc6ef2f",
+      "receipt": {
+        "at": "2026-12-04T05:25:41.829679+00:00",
+        "source": "6c80989a8e661d710aad4bedcb5ca8e7135df2b6",
+        "proof": "1dce959f6b3e68284f01600a4192161642fff01b",
+        "original_input_files_joined": 78,
+        "copy_project_files_joined": 77,
+        "helper_files_joined": 2,
+        "source_route_files_joined": 3,
+        "projects": 9,
+        "derived_index_sha256": "0cb26f17401020580f9942f11a694366579566da8cd729695a4a328b7b797619",
+        "derived_index_verified_against_original_copySDKExamples_and_writeJSON": true,
+        "raw_references_joined": 5,
+        "first_checker_correction": "Initial root checker compared exported index.json to source index.json. Original helper adds path and entry. Original project files all joined; derived index now independently reconstructed from exact original source metadata and serialization. No product execution or input was changed or rerun.",
+        "scope": "Source copy evidence only; no SDK producer, no shipping/native claim"
+      }
+    },
+    "FINAL04-ORIGINAL-DEPENDENCY-INTAKE.json": {
+      "sha256": "3af5814f39cf2d326f474464bc7753c69f51a8aa9da5757251ab4a7bcaace9d5",
+      "receipt": {
+        "schema": 1,
+        "at": "2026-12-04T05:06:10.584644+00:00",
+        "base": "64a5033804ee8468476a6dbd3514735544bab4b6",
+        "local_commits": [
+          "e8293694d59efa69bf9c64588de51476cae7108e",
+          "966313558eb4da02f6c419c979e062bf67e4b4ba"
+        ],
+        "head": "966313558eb4da02f6c419c979e062bf67e4b4ba",
+        "tree": "f1e24dbdc888acb56a7f41f40e739d72205924c4",
+        "paths": [
+          {
+            "source_commit": "7cf5ad095f97c2e01c806e909de40a7949baed91",
+            "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceBrowserView.swift",
+            "preimage": "16abb5b04c4802c00e4a776e3c430391b1c21f7d",
+            "postimage": "51fe565d0026356a2e75f66ee7ed82172bebe8ea",
+            "post_sha256": "58ad3765ffc706d09620e39c23c8e23e8234cade8aca6b9a0695a674645a6c0b"
+          },
+          {
+            "source_commit": "7cf5ad095f97c2e01c806e909de40a7949baed91",
+            "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+            "preimage": "a748cee3718ea7b845ad4613a9b9c0275014a259",
+            "postimage": "fc08d8b698905cd9025f4d7a277eda831fb509ac",
+            "post_sha256": "faa8135a3c8dc07442cc1584bb914710463e55a7ff8e69bf0e7aef957e5c9b9d"
+          },
+          {
+            "source_commit": "7cf5ad095f97c2e01c806e909de40a7949baed91",
+            "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCommand.swift",
+            "preimage": "97be016fa45f1cd76e55fd098bf744ecaf0f8bf0",
+            "postimage": "7e2f57ac79fc5de825e423b289c8ebfe09297785",
+            "post_sha256": "6c10fb31ba76e35f21486dbe4e1becdb5028c30c2f3a18f7512f45ce102b5ebc"
+          },
+          {
+            "source_commit": "7cf5ad095f97c2e01c806e909de40a7949baed91",
+            "path": "AI_HLY/Downstream/Agents/HanlinWorkspaceArtifactDetailView.swift",
+            "preimage": "c7abd2da958da76797be77cf95d2a801417e99a7",
+            "postimage": "763df91138ab0b38c34a9dfdea0705ccc0487db7",
+            "post_sha256": "a9603681bdf1a884b3b42b1456b6b39fa7b5c52a7f450d4617cf25b453c2e95c"
+          },
+          {
+            "source_commit": "7cf5ad095f97c2e01c806e909de40a7949baed91",
+            "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+            "preimage": "7df7225a0003463e103e031a282b1c28e623f69b",
+            "postimage": "d5866db685a3dc52fe38f7d2dba7c489cad941bb",
+            "post_sha256": "1699a2f1586f2a60a1514f0fa92f7893555727a2e6a7ca0e6c6e4275bc4a7171"
+          },
+          {
+            "source_commit": "7cf5ad095f97c2e01c806e909de40a7949baed91",
+            "path": "AI_HLY/NativeAgentExtensions/Tools/HanlinAgentWorkspaceTool.swift",
+            "preimage": "1db2fa2f6218d5f2eb8090276994c85cbd76cac7",
+            "postimage": "5c96bb67d0b2c2f1d49137b5769a9b3571d8d13f",
+            "post_sha256": "760886b7e585889b739f19101b35f468b39bc2bb1556566c4a63bd98556c60f0"
+          },
+          {
+            "source_commit": "7cf5ad095f97c2e01c806e909de40a7949baed91",
+            "path": "AI_HLYTests/HanlinAgentWorkspaceAccessTests.swift",
+            "preimage": "184f6cd44e8aa138531e472bc6ea084280022f45",
+            "postimage": "88f9dd44154d89dee4e1880df0b81badecf4da24",
+            "post_sha256": "23985e37419cc33feffbe02fc77f3cec38a04c8c41255918dc67437c45bb6461"
+          },
+          {
+            "source_commit": "7cf5ad095f97c2e01c806e909de40a7949baed91",
+            "path": "AI_HLYTests/HanlinAgentWorkspaceUITests.swift",
+            "preimage": "8b68a84045ba92ebb4240f2f1ed2721db148b32d",
+            "postimage": "0a863c51f9db1a758a37cae7369a2f795438db47",
+            "post_sha256": "69f56a73d16230a61047de411c0faa0c59d1c355c5164610664d4aafeba2d9be"
+          },
+          {
+            "source_commit": "7cf5ad095f97c2e01c806e909de40a7949baed91",
+            "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentWorkspace.xcstrings",
+            "preimage": "c341a6ad4a12532650d1b7918e5c9bbc1a9e05f8",
+            "postimage": "0575e37d4726c9014d52152ea838f46686431159",
+            "post_sha256": "22a48970e8dc2a78b7a6098fc4190d6e49f0bda96b9a0f797158cd2298f74b7c"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+            "preimage": "0c358b22634b2f31e4872c8b443cbb757c6422f9",
+            "postimage": "a2bdbc8f11e44cf88f5cb1b5e55e0e2c9da26299",
+            "post_sha256": "47eaf96dcce6981b5e4c53b8f4cf83b98ef07460266c33a4cd7de80f91dc56ca"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+            "preimage": "b7e2bf64ccbdbf320eefaa8041598b18608154bd",
+            "postimage": "e5b04ed14cd4947b9d8c094d85e935060d565bec",
+            "post_sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+            "preimage": "03270b596f28c14021171f069284dbafff25e6e1",
+            "postimage": "d5f99944c8fabd4bab0af1ba967fb07a09b0bc7a",
+            "post_sha256": "80c885936c48d1e1046e69d6eba048b0b4f45084b75f42cd1413fcd972f5b68c"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+            "preimage": "09311d47aede1043b1f129146a00507c490a26c8",
+            "postimage": "e5742a2d57db0da0fa8fee8f275593cc177558a2",
+            "post_sha256": "5710840f3c8f015c2bad0c7466686ec30162972009b93bf4f9f074f4e50e826e"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+            "preimage": "c569ee3f0dbe25e1029ba805534c6b718645db8f",
+            "postimage": "55896c661d7b1ab30e7fab670287b254aa8bc677",
+            "post_sha256": "ca992a93e2d08b655928f50e18070e336696054e9b90a4684a43c28d41b61adf"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+            "preimage": "09370cbd0e0bea10fc63940854d16d70ca920089",
+            "postimage": "a5f87601f4cb016868138def70177bf66ddae64d",
+            "post_sha256": "98c72360d6c540e010138aa8a2f674b2685204c925880ea6e2a7c65550a807d7"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+            "preimage": "c34e4f3ac6779169068706ed886171d554881d58",
+            "postimage": "03d41479448f43d0a42a489c972ae29bcdd4e36c",
+            "post_sha256": "fbb93c77f3d330c4ab54a45f6aeb227952531e28d51c0a618de347e5bb0a152d"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+            "preimage": "6031ce104a4639d60e201354b8e3e2614809f659",
+            "postimage": "d316e7a7026e933b92526bb03eb0b007c33df6e7",
+            "post_sha256": "98594278a09ae9e45f1b54fc2f82e142f7c6b97aac4ad26a734a4d290ba97e4b"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+            "preimage": "46242c7d24f38f8075b998641fc3de30a3588d46",
+            "postimage": "6ec2f58df42816f794af84a3338ddf260ebf452d",
+            "post_sha256": "d68f8a4c53733df5976f787e3ab47c5c199dabe15d79770f5abf3af02a3b026e"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+            "preimage": "e898fa22cd67a5286307b9c324b6fc3a34656ecf",
+            "postimage": "3b558a32405d8539d1d72d4337704f1c8e06b537",
+            "post_sha256": "86d7129a49cef8bc1dff9098c6359ba0d4b95883179542e87dd1866d5d52ce92"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "Scripts/NativeScript/Fixtures/HostServices/packaged.ts",
+            "preimage": "a4c7577d1a8af4af2d788753050376b8ba706459",
+            "postimage": "af657c0b1c939c1172a3c3a25655ee017d8c93fd",
+            "post_sha256": "2ecbea98e79b0b11a693f3b759460057665b5a1dc404e5b9e45ab0ca1ad98aae"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "Scripts/NativeScript/Fixtures/HostServices/workspace-invalid.ts",
+            "preimage": "29797448d71872d516c3d213e1b3b0037975d3ce",
+            "postimage": "fcee0a7997d0ad901877643dfa8b092495696e73",
+            "post_sha256": "3f8b284e287d2de363c8308b8e93179c3206ec23e7d3c86eca13246643d80d8c"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "Scripts/NativeScript/Fixtures/HostServices/workspace.ts",
+            "preimage": "e5f4f1a0c8cea913c7159aca1f2a1971a48cba29",
+            "postimage": "6a17b72e71854cb1e43d8b7fe9bf764b55ba1378",
+            "post_sha256": "e8fb198a206446862a9553f133a7a896204ad1b0be9cfdbe12fc801ae898650b"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "Scripts/NativeScript/build-host-services.mjs",
+            "preimage": "8e4041e2b4f7bd7e020021626c27939069fd4456",
+            "postimage": "907e2aadf86dee4d18abcf9909faab2bee6a5a61",
+            "post_sha256": "f4a98692ecec69364879934a78b1d2f3e4cceaf0f0a19e0892f6e5d9f51e3564"
+          },
+          {
+            "source_commit": "9d09b913d6abf3f2cbd0ade5abb55016554a70c7",
+            "path": "docs/agent-sdk/WORKSPACE_HOST_SERVICES.md",
+            "preimage": "775d50a46468a3b9849fe6b1f56b70202bedffc6",
+            "postimage": "658c67cd241c8ecd805702b9750b4d2623e24180",
+            "post_sha256": "455a47fcfed8bf55044af400543717de3514af1bb7b90dfcbf72d043685977cf"
+          }
+        ],
+        "exact_preimages": 24,
+        "exact_owner_postimages": 24,
+        "scope": "Unmodified published original FINAL04 source dependency consumption: native workspace restore/receipt closure7cf plus canonical typed/generator/fixture closure9d. No replayed tests, source regeneration, Host/SDK production or frozen991/3aeb mutation. No artifact applicability inferred.",
+        "coordination_story": "1221156053477939"
+      }
+    }
+  },
+  "scriptwidget_nativeapi_source_rows_current": 41,
+  "prior_gate3_input_applicability": [
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "gate3_sha256": "7c44a1da77e79e8efd08c44551b179d538d9e5175743315a25d0a41f55c8cbcf",
+      "current_sha256": "7c44a1da77e79e8efd08c44551b179d538d9e5175743315a25d0a41f55c8cbcf",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "gate3_sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7",
+      "current_sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsCatalogView.swift",
+      "gate3_sha256": "7c25aaff72cd8e26dfe6ec8ce41609b772455829004f7ef0f5c878b4807df0d3",
+      "current_sha256": "7c25aaff72cd8e26dfe6ec8ce41609b772455829004f7ef0f5c878b4807df0d3",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/MiniAppAuthoringDelivery.swift",
+      "gate3_sha256": "28a5337120ec17ae62cbaff55bfb63cc71bb63157f158180552e9e99b7a9afa9",
+      "current_sha256": "861c7c06ae519ed1bc961410b89075d88750171e067484aca9b0383274d14bb1",
+      "unchanged": false
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift",
+      "gate3_sha256": "55771f56c94a2afa37f96130dc8253b3873ddad7a3043ba8ac7842cc8ddd15bf",
+      "current_sha256": "55771f56c94a2afa37f96130dc8253b3873ddad7a3043ba8ac7842cc8ddd15bf",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Tools/MiniAppAuthoringTool.swift",
+      "gate3_sha256": "28f716975fc1e6ab4ee11edc6b61077e3d7809f01c2163a1c4a4f1deaeb480ce",
+      "current_sha256": "28f716975fc1e6ab4ee11edc6b61077e3d7809f01c2163a1c4a4f1deaeb480ce",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift",
+      "gate3_sha256": "4e3753c3108727857821057310c3194b4dfe4d567cc9cac7dea8cb85f9d5dd19",
+      "current_sha256": "4e3753c3108727857821057310c3194b4dfe4d567cc9cac7dea8cb85f9d5dd19",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/MiniAppRepairCoordinator.swift",
+      "gate3_sha256": "aec90aef520ebe57813574cf33e4d979370f60e6268a3abd1adb043ce041efb4",
+      "current_sha256": "aec90aef520ebe57813574cf33e4d979370f60e6268a3abd1adb043ce041efb4",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingSystemUI.swift",
+      "gate3_sha256": "d1b49dcde8c82873b24bd49e2dca3dc2f66f1790458f75718cebd63363a7989e",
+      "current_sha256": "d1b49dcde8c82873b24bd49e2dca3dc2f66f1790458f75718cebd63363a7989e",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "gate3_sha256": "d860b5c0cdbca3dee7b841a8d3b4cc75090bf26dcc5b1c29ec2f7cbdbf3e0db7",
+      "current_sha256": "d860b5c0cdbca3dee7b841a8d3b4cc75090bf26dcc5b1c29ec2f7cbdbf3e0db7",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+      "gate3_sha256": "41fd39f65fce8062a5b4851256e9d88d0765cb12b7db86b050fdbf8e726fdb09",
+      "current_sha256": "41fd39f65fce8062a5b4851256e9d88d0765cb12b7db86b050fdbf8e726fdb09",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+      "gate3_sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9",
+      "current_sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "gate3_sha256": "bf57a7e6bda26fa30acf7806ff9152991a4965b8d68f6b39c1f1ea13a9fdea08",
+      "current_sha256": "bf57a7e6bda26fa30acf7806ff9152991a4965b8d68f6b39c1f1ea13a9fdea08",
+      "unchanged": true
+    },
+    {
+      "path": "AI_HLYUITests/HanlinPackagePickerSupport.swift",
+      "gate3_sha256": "eb6288f5cbdd4690936d83d08812a8a64ddbbd75ef8f1f9bbaad79f43f824893",
+      "current_sha256": "eb6288f5cbdd4690936d83d08812a8a64ddbbd75ef8f1f9bbaad79f43f824893",
+      "unchanged": true
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "gate3_sha256": "25e326a2b5f6e63920ee7b321eff61a1c08ee8e4086e87ed19e62216a2e4d5ee",
+      "current_sha256": "e16c2570ac4fb5cd1555e5c7b5f072d63ad7cbe48264f544d171e360f89dfde2",
+      "unchanged": false
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsStudioDraft.swift",
+      "gate3_sha256": "9c8aae1ff73d4e099283329962c96ca319c9ba3ef5606ca6254b6851a3f5f747",
+      "current_sha256": "9c8aae1ff73d4e099283329962c96ca319c9ba3ef5606ca6254b6851a3f5f747",
+      "unchanged": true
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+      "gate3_sha256": "c1c217945c1b02edab3505c7c3fe49cf893b70d19733afe4b0c335932f0724d1",
+      "current_sha256": "c1c217945c1b02edab3505c7c3fe49cf893b70d19733afe4b0c335932f0724d1",
+      "unchanged": true
+    },
+    {
+      "path": "HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift",
+      "gate3_sha256": "25c9b712d42b1e8e260556c782e9493675a3c9e1d2b452b128ca7a4b02bfe312",
+      "current_sha256": "25c9b712d42b1e8e260556c782e9493675a3c9e1d2b452b128ca7a4b02bfe312",
+      "unchanged": true
+    },
+    {
+      "path": "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift",
+      "gate3_sha256": "04b0514ae4fd6b4390aa53fd32620bbd2ad7fda399fb83351ba6341ecedc6141",
+      "current_sha256": "04b0514ae4fd6b4390aa53fd32620bbd2ad7fda399fb83351ba6341ecedc6141",
+      "unchanged": true
+    },
+    {
+      "path": "HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests.swift",
+      "gate3_sha256": "1cc69028a11ee5b2276a87931684658e6e726e1bcc77dee0153f274084d49910",
+      "current_sha256": "1cc69028a11ee5b2276a87931684658e6e726e1bcc77dee0153f274084d49910",
+      "unchanged": true
+    },
+    {
+      "path": "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests.swift",
+      "gate3_sha256": "91164b67934a51edc26711411f9fb1f4438d3cdbde51732b6af6498ccb931cb8",
+      "current_sha256": "91164b67934a51edc26711411f9fb1f4438d3cdbde51732b6af6498ccb931cb8",
+      "unchanged": true
+    },
+    {
+      "path": "HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests.swift",
+      "gate3_sha256": "134b8a031835e5d890540f3c242819b8ed2cb5307d2140919df7dba64e0e3632",
+      "current_sha256": "134b8a031835e5d890540f3c242819b8ed2cb5307d2140919df7dba64e0e3632",
+      "unchanged": true
+    },
+    {
+      "path": "HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests.swift",
+      "gate3_sha256": "37c72d6dd8fc627d02799b3b355483404d0491a750706d54689ee3218a2cfff2",
+      "current_sha256": "37c72d6dd8fc627d02799b3b355483404d0491a750706d54689ee3218a2cfff2",
+      "unchanged": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "gate3_sha256": "2101d4ee038af39d5c9bc8390488adacad3414ec2679783fb3a72650b261a142",
+      "current_sha256": "7dbb6f59f5f19295911bae191b55cd118c6ae7c8c71b1a65b8d7aeea5db217f6",
+      "unchanged": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings",
+      "gate3_sha256": "39d3b3ca8311da1f9efd429fcdee1d4101e3978dd8eca2229db7d4d2f54e31c8",
+      "current_sha256": "39d3b3ca8311da1f9efd429fcdee1d4101e3978dd8eca2229db7d4d2f54e31c8",
+      "unchanged": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift",
+      "gate3_sha256": "b08bef8c4a7b75512c8f3efa7f15a5d245bf38dad755bba52839bf12a7bcbb30",
+      "current_sha256": "b08bef8c4a7b75512c8f3efa7f15a5d245bf38dad755bba52839bf12a7bcbb30",
+      "unchanged": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+      "gate3_sha256": "73032c95840fbbd81769673c7d49f5052729239fc0b87a4ab9afbad1e7b65252",
+      "current_sha256": "73032c95840fbbd81769673c7d49f5052729239fc0b87a4ab9afbad1e7b65252",
+      "unchanged": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "gate3_sha256": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310",
+      "current_sha256": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310",
+      "unchanged": true
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "gate3_sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+      "current_sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+      "unchanged": true
+    },
+    {
+      "path": "Scripts/ProductSplit/verify_targets.py",
+      "gate3_sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99",
+      "current_sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99",
+      "unchanged": true
+    }
+  ],
+  "tests": {
+    "bridge_exact_payload": "4 original package cases PASS on original Mac2 graph; actual App callback selector NOT_RUN",
+    "native_files": "5 unique Node transport-fixture cases PASS; original generator9PASS repeats those5 and4 existing. 3 exact negative type diagnostics. Native Host5 NOT_RUN",
+    "import_attempts": "Original4new functions/5cases source reviewed; native execution NOT_RUN",
+    "example_propagation": "Original source-only collector/copy9projects/77projectfiles plus generated index; no SDK producer"
+  },
+  "open_gates": [
+    "current affected App compile",
+    "original import5 and Host5 native executions",
+    "actual UIKit callbacks",
+    "Expo and NativeScript VM UI and storage",
+    "installed SDK examples and Studio provider generation",
+    "OS widget/extensions/system invocations",
+    "multiwindow RTL/LTR accessibility",
+    "upgrade8401/data preservation",
+    "physical device",
+    "original release-owner admission"
+  ],
+  "no_root_native_job": true,
+  "no_sdk_producer_or_upload": true
+}
