@@ -179,8 +179,15 @@ private actor RunnerFallbackReadStore: HanlinConversationStore {
             #expect(result.failureCode == HanlinHostError.unsupportedProviderCapability.rawValue)
             #expect(await harness.primary.prompts.isEmpty)
         } else {
-            #expect(result.modelAttempts?.isEmpty == false)
-            #expect(result.modelAttempts?.allSatisfy { $0.selection == .primary } == true)
+            let run = try #require(result.runID)
+            let saved = try #require(await harness.store.original.load(result.session.conversationID,
+                namespace: result.session.context.namespace))
+            // Without a configured fallback, the original Session installs no
+            // attempt observer. Preserve that absence instead of inventing evidence.
+            #expect(result.modelAttempts == nil && saved.modelAttempts == nil)
+            #expect(harness.observedAttempts.isEmpty && !result.eventKinds.contains(.modelAttempt))
+            #expect(saved.agentProfileSnapshots?[run] == result.variant.profile)
+            #expect(saved.model == result.variant.profile.model)
             #expect(await harness.primary.prompts.count == 1)
         }
     }
