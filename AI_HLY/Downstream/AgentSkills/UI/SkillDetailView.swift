@@ -13,7 +13,7 @@ struct SkillDetailView: View {
     @State private var instructionsText: String?
     @State private var isLoadingInstructions = true
     @State private var instructionLoadID = UUID()
-    @State private var isEnabled: Bool = true
+    @State private var persistenceError: SkillStore.PersistenceFailure?
     @State private var isOverride: Bool = false
     @State private var isCustomOrImported: Bool = false
     @State private var resources: [SkillResourceFile] = []
@@ -70,6 +70,16 @@ struct SkillDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             loadSkillData()
+            persistenceError = SkillStore.shared.persistenceFailure
+        }
+        .alert(SkillL10n.string("Error"), isPresented: Binding(
+            get: { persistenceError != nil },
+            set: { if !$0 { persistenceError = nil } }
+        )) {
+            Button(SkillL10n.string("Reload saved settings")) { reloadSavedSettings() }
+            Button(SkillL10n.string("Close"), role: .cancel) { persistenceError = nil }
+        } message: {
+            Text(SkillL10n.string(persistenceError?.messageKey ?? "Error"))
         }
         .task(id: instructionLoadID) {
             guard let descriptor else {
@@ -165,10 +175,13 @@ struct SkillDetailView: View {
                 Text(SkillL10n.string("Enabled"))
                 Spacer()
                 Toggle(hanlin: "", isOn: Binding(
-                    get: { isEnabled },
+                    get: { SkillStore.shared.isSkillEnabled(id: skillID) },
                     set: { newValue in
-                        isEnabled = newValue
-                        SkillStore.shared.setSkillEnabled(id: skillID, enabled: newValue)
+                        do {
+                            try SkillStore.shared.setSkillEnabledPersisting(id: skillID, enabled: newValue)
+                        } catch {
+                            persistenceError = SkillStore.shared.persistenceFailure
+                        }
                         loadSkillData()
                     }
                 ))
@@ -597,7 +610,7 @@ struct SkillDetailView: View {
             editingResource = nil
             loadSkillData()
         } catch {
-            editResourceError = error.localizedDescription
+            editResourceError = SkillL10n.string(SkillStore.shared.persistenceFailure?.messageKey ?? error.localizedDescription)
         }
     }
 
@@ -608,7 +621,7 @@ struct SkillDetailView: View {
             try SkillStore.shared.addOrUpdateTextResource(for: skillID, relativePath: fixturePath, content: fixtureContent)
             loadSkillData()
         } catch {
-            print("Failed to import fixture resource: \(error)")
+            persistenceError = SkillStore.shared.persistenceFailure ?? .init(kind: .write, detail: error.localizedDescription)
         }
     }
 
@@ -623,10 +636,10 @@ struct SkillDetailView: View {
                 try SkillStore.shared.addResourceFile(for: skillID, relativePath: relative, sourceFileURL: fileURL)
                 loadSkillData()
             } catch {
-                print("Failed to import resource file: \(error)")
+                persistenceError = SkillStore.shared.persistenceFailure ?? .init(kind: .write, detail: error.localizedDescription)
             }
         case .failure(let error):
-            print("File import failed: \(error)")
+            persistenceError = .init(kind: .write, detail: error.localizedDescription)
         }
     }
 
@@ -637,7 +650,7 @@ struct SkillDetailView: View {
             showAddResource = false
             loadSkillData()
         } catch {
-            addResourceError = error.localizedDescription
+            addResourceError = SkillL10n.string(SkillStore.shared.persistenceFailure?.messageKey ?? error.localizedDescription)
         }
     }
 
@@ -646,13 +659,12 @@ struct SkillDetailView: View {
             try SkillStore.shared.deleteResource(for: skillID, relativePath: relativePath)
             loadSkillData()
         } catch {
-            print("Failed to delete resource: \(error)")
+            persistenceError = SkillStore.shared.persistenceFailure ?? .init(kind: .write, detail: error.localizedDescription)
         }
     }
 
     private func loadSkillData() {
         let store = SkillStore.shared
-        isEnabled = store.isSkillEnabled(id: skillID)
         isOverride = store.hasOverride(for: skillID)
 
         let allRecords = store.allStoredRecords()
@@ -670,13 +682,31 @@ struct SkillDetailView: View {
         instructionLoadID = UUID()
     }
 
+    private func reloadSavedSettings() {
+        do {
+            try SkillStore.shared.retryStateRecovery()
+            persistenceError = nil
+            loadSkillData()
+        } catch {
+            persistenceError = SkillStore.shared.persistenceFailure
+        }
+    }
+
     private func resetOverride() {
-        SkillStore.shared.resetOverride(skillID: skillID)
-        loadSkillData()
+        do {
+            try SkillStore.shared.resetOverridePersisting(skillID: skillID)
+            loadSkillData()
+        } catch {
+            persistenceError = SkillStore.shared.persistenceFailure
+        }
     }
 
     private func deleteSkill() {
-        SkillStore.shared.deleteCustomSkill(skillID: skillID)
-        dismiss()
+        do {
+            try SkillStore.shared.deleteCustomSkillPersisting(skillID: skillID)
+            dismiss()
+        } catch {
+            persistenceError = SkillStore.shared.persistenceFailure
+        }
     }
 }

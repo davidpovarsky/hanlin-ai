@@ -2,6 +2,10 @@ import Foundation
 
 public enum SkillL10n {
     private static let zhTranslations: [String: String] = [
+        "Saved Skill settings changed in another window. Reload before trying again.": "保存的技能设置已在其他窗口中更改。请重新加载后再试。",
+        "Saved Skill settings could not be read. Skills remain unavailable until the original settings can be read.": "无法读取已保存的技能设置。在能够读取原始设置之前，技能将保持不可用。",
+        "Skill changes could not be recovered. Original files have been preserved. Restore access and reload.": "无法恢复技能更改。原始文件已保留。请恢复访问权限后重新加载。",
+        "Reload saved settings": "重新加载已保存的设置",
         "Skill requirements": "技能要求",
         "Available": "可用",
         "Unavailable": "不可用",
@@ -72,6 +76,10 @@ public enum SkillL10n {
     ]
 
     private static let heTranslations: [String: String] = [
+        "Saved Skill settings changed in another window. Reload before trying again.": "הגדרות ה-Skills השתנו בחלון אחר. יש לטעון אותן מחדש לפני ניסיון נוסף.",
+        "Saved Skill settings could not be read. Skills remain unavailable until the original settings can be read.": "לא ניתן לקרוא את הגדרות ה-Skills השמורות. ה-Skills לא יהיו זמינים עד שניתן יהיה לקרוא את ההגדרות המקוריות.",
+        "Skill changes could not be recovered. Original files have been preserved. Restore access and reload.": "לא ניתן לשחזר את השינויים ב-Skills. הקבצים המקוריים נשמרו. יש לשחזר את הגישה ולטעון מחדש.",
+        "Reload saved settings": "טעינת ההגדרות השמורות מחדש",
         "Model instructions": "הנחיות למודל",
         "Skills": "מיומנויות",
         "All": "הכול",

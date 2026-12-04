@@ -324,6 +324,10 @@ public final class HanlinSkillCatalog {
             }
         }
 
+        // Unreadable authoritative choices cannot default to executable Skills.
+        // Installed metadata remains available for inspection and recovery.
+        if !store.isStateAvailable { skillEntries.removeAll() }
+
         // Filter out disabled skills
         for disabledID in store.disabledSkillIDs() {
             skillEntries.removeValue(forKey: disabledID)
