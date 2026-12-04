@@ -168,6 +168,41 @@ final class CrossAppInvocationTests: XCTestCase {
         XCTAssertEqual(try store.pendingResults(sourceAppID: original.source.appID), [saved])
     }
 
+    func testByteDistinctEquivalentCompletionIsRejectedWithoutOpeningItsCallback() async throws {
+        let (root, store) = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let original = request("original")
+        try store.enqueue(original)
+        let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in
+            XCTFail("A rejected completion must not open the source callback.")
+            return false
+        }
+        try session.restoreRequest()
+        let first = "a\u{0301}\u{0323}", reordered = "a\u{0323}\u{0301}"
+        XCTAssertEqual(first, reordered)
+        XCTAssertNotEqual(Data(first.utf8), Data(reordered.utf8))
+        func payload(_ value: String) throws -> String {
+            String(decoding: try JSONEncoder().encode(value), as: UTF8.self)
+        }
+        let accepted = try await session.perform("miniapps.complete", payload: payload(first))
+        XCTAssertEqual(accepted, #"{"ok":true}"#)
+        let repeated = try await session.perform("miniapps.complete", payload: payload(first))
+        XCTAssertEqual(repeated, accepted)
+        do {
+            _ = try await session.perform("miniapps.complete", payload: payload(reordered))
+            XCTFail("Canonical String equality cannot acknowledge a byte-distinct durable result.")
+        } catch let error as MiniAppBridgeError {
+            XCTAssertEqual(error, .conflictingResult)
+        }
+        XCTAssertEqual(Data(try XCTUnwrap(store.result(id: original.id)).text.utf8), Data(first.utf8))
+        XCTAssertEqual(Data(try XCTUnwrap(session.result).text.utf8), Data(first.utf8))
+        let cold = HanlinExternalMiniAppSession(requestID: original.id,
+            store: try MiniAppBridgeStore(containerURL: root), openSource: { _ in false })
+        try cold.restoreRequest()
+        XCTAssertEqual(Data(try XCTUnwrap(cold.result).text.utf8), Data(first.utf8))
+        XCTAssertNil(cold.view)
+    }
+
     func testStaleSessionCannotAcknowledgeCompletionAfterAnotherSessionCancels() async throws {
         let (root, store) = try fixture()
         defer { try? FileManager.default.removeItem(at: root) }

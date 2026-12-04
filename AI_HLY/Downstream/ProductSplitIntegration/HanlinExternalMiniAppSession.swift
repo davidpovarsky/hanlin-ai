@@ -255,9 +255,9 @@ final class HanlinExternalMiniAppSession {
         let mailbox = try mailbox()
         if let saved = try mailbox.result(id: requestID) {
             result = saved
-            // Completion acknowledges the exact durable outcome, not merely
-            // the presence of any result for this invocation.
-            guard saved == receipt else { throw MiniAppBridgeError.conflictingResult }
+            // The original store verifies exact persisted payload bytes and
+            // rejects a conflicting completion before its callback can open.
+            try mailbox.complete(receipt)
         } else {
             try mailbox.complete(receipt)
             result = receipt
