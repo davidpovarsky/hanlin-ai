@@ -1870,14 +1870,14 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testUI07StopAndRetryRecoveryWithoutDuplicateBubbles() throws {
-        verifyRetryRecovery(hebrew: false)
+        try verifyRetryRecovery(hebrew: false)
     }
 
     func testHebrewUI07StopAndRetryRecoveryWithoutDuplicateBubbles() throws {
-        verifyRetryRecovery(hebrew: true)
+        try verifyRetryRecovery(hebrew: true)
     }
 
-    private func verifyRetryRecovery(hebrew: Bool) {
+    private func verifyRetryRecovery(hebrew: Bool) throws {
         continueAfterFailure = false
         let app = launchAcceptanceApp(language: hebrew ? "he" : "en",
                                       locale: hebrew ? "he_IL" : "en_US", isolatedStore: true, retryWitness: true)
@@ -1885,6 +1885,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         openChat(in: app)
         let prefix = hebrew ? "UI-07_Hebrew" : "UI-07_"
         let counter = app.staticTexts["hanlin-retry-request-count"].firstMatch
+        let requestedStore = try XCTUnwrap(app.launchEnvironment["HANLIN_PHASE2_STORE_ID"])
+        let expectedStore = "store=\(requestedStore)"
         func requireRequests(_ count: Int) {
             let expected = "retry-requests=\(count)"
             let observed = XCTNSPredicateExpectation(
@@ -1892,7 +1894,15 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             XCTAssertEqual(XCTWaiter.wait(for: [observed], timeout: 5), .completed,
                            "Expected the fail-once provider to receive exactly \(count) matching requests")
             XCTAssertEqual(counter.label, expected)
+            XCTAssertEqual(counter.value as? String, expectedStore,
+                           "The mounted ModelContext must use this case's requested isolated disk store")
         }
+
+        requireRequests(0)
+        let storeWitness = XCTAttachment(string: "requested=\(expectedStore)\nobserved=\(counter.value ?? "unavailable")")
+        storeWitness.name = prefix + "ActualStoreIdentity"
+        storeWitness.lifetime = .keepAlways
+        add(storeWitness)
 
         sendPrompt("PROMPT_UI07_FAIL_ONCE", in: app)
         let errorBubble = app.otherElements["hanlin-error-bubble"].firstMatch
