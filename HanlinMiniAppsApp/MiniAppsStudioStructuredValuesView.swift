@@ -423,7 +423,7 @@ private func studioStructuredKind(_ kind: String) -> String {
 
 private func studioStructuredScalar(_ value: RuntimeJSONValue) -> String {
     switch value {
-    case .string(let value): value
+    case .string(let value): value.isEmpty ? studioStructuredText("Empty text") : value
     case .number(let value): String(value)
     case .boolean(let value): value ? studioStructuredText("True") : studioStructuredText("False")
     default: studioStructuredText("Choose value")
