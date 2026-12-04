@@ -282,7 +282,9 @@ struct SkillResourceImportDraftTests {
         #expect(ticket.isCurrent(for: req, active: ticket))
         switch change {
         case "oldTicket":
-            #expect(!ticket.isCurrent(for: req, active: .init(request: req)))
+            let newerTicket = Draft.PickerTicket(request: req)
+            let oldTicketIsCurrent: Bool = ticket.isCurrent(for: req, active: newerTicket)
+            #expect(!oldTicketIsCurrent)
         case "newRequest":
             #expect(!ticket.isCurrent(for: request(root), active: ticket))
         case "retired":
