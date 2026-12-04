@@ -113,7 +113,8 @@ struct HanlinA2UIMapCatalogTests {
             #expect(resized.map == content.map,
                     "Bounding only view geometry must preserve every source point and route vertex.")
         }
-        let native = session.catalogConfiguration.nativeCatalogs(locale: Locale(identifier: "he"))
+        let native = Dictionary(uniqueKeysWithValues:
+            session.catalogConfiguration.nativeCatalogs(locale: Locale(identifier: "he")).map { ($0.id, $0) })
         #expect(Surface.implementation(for: node, using: native)?.name == "Map")
         #expect(Surface.render(node: node, using: native) != nil)
     }
@@ -179,7 +180,8 @@ struct HanlinA2UIMapCatalogTests {
         #expect(map.catalogID == HanlinMapCatalog.catalogID)
         #expect(button.catalogID == HanlinA2UIIngress.catalogID)
         let content = try #require(HanlinA2UIMapContent(node: map))
-        let binding = try #require(content.selectionBinding(node: map, canInteract: { true }))
+        let candidateBinding = content.selectionBinding(node: map, canInteract: { true })
+        let binding = try #require(candidateBinding)
         binding.wrappedValue = "second"
         #expect(binding.wrappedValue == "second")
         binding.wrappedValue = nil
@@ -259,7 +261,8 @@ struct HanlinA2UIMapCatalogTests {
         try load(replacement)
         let replacementNode = try mapNode(replacement)
         #expect(replacementNode.id == node.id && replacementNode.identity != node.identity)
-        let wrongOwner = try #require(current.selectionBinding(node: replacementNode, canInteract: { true }))
+        let wrongOwnerCandidate = current.selectionBinding(node: replacementNode, canInteract: { true })
+        let wrongOwner = try #require(wrongOwnerCandidate)
         wrongOwner.wrappedValue = "second"
         let replacementContent = try #require(HanlinA2UIMapContent(node: replacementNode))
         #expect(replacementContent.selectedId == nil)
