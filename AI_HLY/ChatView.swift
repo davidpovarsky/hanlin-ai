@@ -31,7 +31,7 @@ struct ChatView: View {
     @State private var composerDraft = HanlinComposerDraft()
     @State private var capabilitySendError = ""
     @State private var showsCapabilitySendError = false
-    @State private var retryPersistenceError: String?
+    @State private var persistenceFailure: (title: String, message: String)?
 
     // One owner for native edits, restored drafts and send clears. Keeping the
     // value behind the original ChatView's stable reference lets the external
@@ -884,13 +884,12 @@ struct ChatView: View {
         .alert(String(localized: "Attached capability", table: "ComposerCapabilityErrors", bundle: HanlinLocalization.bundle), isPresented: $showsCapabilitySendError) {
             Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) { }
         } message: { Text(capabilitySendError) }
-        .alert(Text(String(localized: "chat_retry_failed_title", table: "ConversationPersistence",
-                           bundle: HanlinLocalization.bundle)),
-            isPresented: Binding(get: { retryPersistenceError != nil },
-                set: { if !$0 { retryPersistenceError = nil } })) {
-            Button(hanlin: "OK", role: .cancel) { retryPersistenceError = nil }
+        .alert(Text(persistenceFailure?.title ?? ""),
+            isPresented: Binding(get: { persistenceFailure != nil },
+                set: { if !$0 { persistenceFailure = nil } })) {
+            Button(hanlin: "OK", role: .cancel) { persistenceFailure = nil }
         } message: {
-            Text(retryPersistenceError ?? "")
+            Text(persistenceFailure?.message ?? "")
         }
         .background {
             // Observe typing below the transcript. Neither the workspace nor
@@ -2027,24 +2026,7 @@ struct ChatView: View {
                 guard !isResponding else { return }
                 handleMessageSending(ifObservingMode: false, continuationText: String(localized: "Continue from where the answer stopped. Preserve the previous answer and do not repeat completed actions or tool calls.", bundle: HanlinLocalization.bundle))
             } : nil,
-            onDelete: {
-                // 如果是助手组消息，删除整组，否则删除单条
-                if msg.role == "assistant" {
-                    for gid in groupIDs {
-                        if let i = chatTemps.firstIndex(where: { $0.id == gid }) {
-                            context.delete(chatTemps[i])
-                            chatTemps.remove(at: i)
-                        }
-                    }
-                    do { try context.save() } catch { print("删除组消息失败:", error) }
-                } else {
-                    if let i = chatTemps.firstIndex(where: { $0.id == msg.id }) {
-                        context.delete(chatTemps[i])
-                        do { try context.save() } catch { print("删除消息失败:", error) }
-                        chatTemps.remove(at: i)
-                    }
-                }
-            }
+            onDelete: { deleteMessages(for: msg, originalGroup: groupMessages) }
         )
         }
         .environment(\.nativeUIRetainedFileAccess, NativeUIRetainedFileAccess.original(
@@ -2599,6 +2581,23 @@ struct ChatView: View {
     }
     
     // 重新请求
+    private func deleteMessages(for message: ChatMessages, originalGroup: [ChatMessages]) {
+        guard !isResponding, !agentSessionOwner.inlineToolIsRunning else { return }
+        let writeScope = HanlinApplicationLegacyWriteAuthority.capture(for: chatRecord, in: context)
+        do {
+            _ = try ChatTurnStateOperations.deleteMessages(
+                targetMessage: message, originalGroup: originalGroup, chatTemps: &chatTemps,
+                record: chatRecord, context: context, temporary: TemporaryRecord, scope: writeScope
+            )
+        } catch {
+            persistenceFailure = (
+                String(localized: "chat_delete_failed_title", table: "ConversationPersistence",
+                       bundle: HanlinLocalization.bundle),
+                error.localizedDescription
+            )
+        }
+    }
+
     private func retryRequest(for message: ChatMessages) {
         guard !isResponding, !agentSessionOwner.inlineToolIsRunning else { return }
         // Capture the original writer before changing either persisted rows or
@@ -2610,7 +2609,11 @@ struct ChatView: View {
                 context: context, temporary: TemporaryRecord, scope: writeScope
             ) else { return }
         } catch {
-            retryPersistenceError = error.localizedDescription
+            persistenceFailure = (
+                String(localized: "chat_retry_failed_title", table: "ConversationPersistence",
+                       bundle: HanlinLocalization.bundle),
+                error.localizedDescription
+            )
             return
         }
 
@@ -2945,6 +2948,56 @@ enum ChatTurnStateOperations {
         // A failed admission/save leaves the caller's array intact and prevents
         // retry admission. Other pending edits are never broadly rolled back.
         chatTemps.removeSubrange(range)
+        return true
+    }
+
+    /// Delete only the original rows captured by this visible message action.
+    /// A successful original-writer save precedes any visible list removal.
+    @discardableResult
+    static func deleteMessages(
+        targetMessage: ChatMessages,
+        originalGroup: [ChatMessages],
+        chatTemps: inout [ChatMessages],
+        record: ChatRecords,
+        context: ModelContext,
+        temporary: Bool,
+        scope: HanlinApplicationLegacyWriteAuthority.MutationScope
+    ) throws -> Bool {
+        guard !originalGroup.isEmpty else { return false }
+        let removedObjects = Set(originalGroup.map { ObjectIdentifier($0) })
+        let visibleByID = Dictionary(grouping: chatTemps, by: \.id)
+        guard removedObjects.count == originalGroup.count,
+              originalGroup.contains(where: { $0 === targetMessage }),
+              originalGroup.allSatisfy({ row in
+                  guard let visible = visibleByID[row.id], visible.count == 1 else { return false }
+                  return visible.first === row
+              }) else { throw HanlinHostError.staleContext }
+        if targetMessage.role == "assistant" {
+            guard originalGroup.allSatisfy({
+                $0.role == "assistant" && $0.groupID == targetMessage.groupID
+            }) else { throw HanlinHostError.staleContext }
+        } else {
+            guard originalGroup.count == 1 else { throw HanlinHostError.staleContext }
+        }
+        try HanlinConversationMutation.requireOriginal(record, in: context, temporary: temporary)
+        guard originalGroup.allSatisfy({ row in
+            guard !row.isDeleted else { return false }
+            if row.modelContext === context { return row.record === record }
+            return row.modelContext == nil && (row.record == nil || row.record === record)
+        }) else { throw HanlinHostError.staleContext }
+
+        if temporary && record.modelContext == nil {
+            guard originalGroup.allSatisfy({ $0.modelContext == nil }) else { throw HanlinHostError.staleContext }
+            record.messages = (record.messages ?? []).filter { !removedObjects.contains(ObjectIdentifier($0)) }
+        } else {
+            try scope.perform(on: record, in: context) { save in
+                for row in originalGroup where row.modelContext === context { context.delete(row) }
+                try save()
+            }
+        }
+        // Failed admission/save preserves the displayed list. Do not roll back
+        // unrelated edits, or report a successful delete before durable save.
+        chatTemps.removeAll { removedObjects.contains(ObjectIdentifier($0)) }
         return true
     }
 

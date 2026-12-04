@@ -30,6 +30,8 @@ struct HanlinDraftPersistence: View {
                 let snapshot = draft.snapshot
                 let attachments = draft.capabilitySnapshot
                 let conversationID = record.id
+                // Capture once before the existing debounce; replacement cannot revive this writer.
+                let writeScope = HanlinApplicationLegacyWriteAuthority.capture(for: record, in: context)
                 do { try await Task.sleep(for: .milliseconds(500)) }
                 catch { return }
                 guard !Task.isCancelled,
@@ -38,13 +40,34 @@ struct HanlinDraftPersistence: View {
                       draft.snapshot.revision == snapshot.revision,
                       draft.capabilitySnapshot == attachments else { return }
                 do {
-                    let data = attachments.isEmpty ? nil : try JSONEncoder().encode(attachments)
-                    guard record.input != snapshot.text || record.capabilityDraftData != data else { return }
-                    record.input = snapshot.text
-                    record.capabilityDraftData = data
-                    try context.save()
+                    _ = try Self.persistOriginalDraft(text: snapshot.text, attachments: attachments,
+                        record: record, in: context, scope: writeScope)
                 }
                 catch { print("Failed to save chat draft: \(error)") }
             }
+    }
+
+    /// The original debounced observer and its synchronous save share one
+    /// captured authority. Preserve exact UTF8 edits and encoded capabilities.
+    @discardableResult
+    static func persistOriginalDraft(
+        text: String,
+        attachments: [HanlinCapabilityAttachment],
+        record: ChatRecords,
+        in context: ModelContext,
+        scope: HanlinApplicationLegacyWriteAuthority.MutationScope
+    ) throws -> Bool {
+        try HanlinConversationMutation.requireOriginal(record, in: context)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        let data = attachments.isEmpty ? nil : try encoder.encode(attachments)
+        let sameText = record.input.map { $0.utf8.elementsEqual(text.utf8) } == true
+        guard !sameText || record.capabilityDraftData != data else { return false }
+        try scope.perform(on: record, in: context) { save in
+            record.input = text
+            record.capabilityDraftData = data
+            try save()
+        }
+        return true
     }
 }
