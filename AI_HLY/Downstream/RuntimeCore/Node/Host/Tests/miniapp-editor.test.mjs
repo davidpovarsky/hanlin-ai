@@ -371,3 +371,47 @@ test('visual declaration symlinks outside the original SDK never expose editable
   assert.equal(result.visual.reasonCode, 'UNVERIFIED_COMPONENT');
   assert.deepEqual(result.visual.properties, []);
 });
+
+for (const scenario of [
+  {name: 'both missing'},
+  {name: 'empty', packageVersion: '', manifestVersion: ''},
+  {name: 'whitespace', packageVersion: ' \t ', manifestVersion: ' \t '},
+  {name: 'padded', packageVersion: ' 1.0.0-fixture ', manifestVersion: ' 1.0.0-fixture '},
+  {name: 'missing manifest entry', packageVersion: '1.0.0-fixture'},
+  {name: 'inherited manifest entry', packageVersion: '1.0.0-fixture', inheritedManifest: true},
+  {name: 'inherited package field', manifestVersion: '1.0.0-fixture', inheritedPackage: true}
+]) {
+  test('visual provenance rejects ' + scenario.name + ' version authority', async t => {
+    const f = await visualFixture(t);
+    const packagePath = path.join(f.pkgRoot, 'package.json');
+    const pkg = JSON.parse(await fs.readFile(packagePath, 'utf8'));
+    delete pkg.version;
+    delete f.manifest.engines.expo.packageVersions[pkg.name];
+    if (scenario.packageVersion !== undefined) pkg.version = scenario.packageVersion;
+    if (scenario.manifestVersion !== undefined)
+      f.manifest.engines.expo.packageVersions[pkg.name] = scenario.manifestVersion;
+    await fs.writeFile(packagePath, JSON.stringify(pkg));
+    await fs.writeFile(path.join(f.sdkRoot, 'miniapp-sdk.json'), JSON.stringify(f.manifest));
+    const inheritedKey = scenario.inheritedManifest ? pkg.name : scenario.inheritedPackage ? 'version' : undefined;
+    const previous = inheritedKey ? Object.getOwnPropertyDescriptor(Object.prototype, inheritedKey) : undefined;
+    // These tests are sequential. Keep the inherited value nonenumerable and
+    // restore it even on a failed assertion; no host/prototype mutation escapes.
+    if (inheritedKey) {
+      assert.equal(previous, undefined);
+      Object.defineProperty(Object.prototype, inheritedKey, {value: '1.0.0-fixture', writable: true, configurable: true});
+    }
+    try {
+      const source = f.prefix + 'const element = <Label title="original"/>;';
+      const result = await f.query(source, source.indexOf('title='));
+      assert.equal(result.visual?.status, 'unsupported', JSON.stringify(result.visual));
+      assert.equal(result.visual.reasonCode, 'UNVERIFIED_COMPONENT');
+      assert.deepEqual(result.visual.properties, []);
+      assert.equal(result.visual.selection, undefined);
+    } finally {
+      if (inheritedKey) {
+        if (previous) Object.defineProperty(Object.prototype, inheritedKey, previous);
+        else delete Object.prototype[inheritedKey];
+      }
+    }
+  });
+}

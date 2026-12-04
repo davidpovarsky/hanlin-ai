@@ -1085,7 +1085,12 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
       const name = parts.slice(moduleIndex + 1, moduleIndex + 1 + packageLength).join('/');
       const packageRoot = path.join(parsed.toolingRoot, ...parts.slice(0, moduleIndex + 1 + packageLength));
       const pkg = await optionalJSON(path.join(packageRoot, 'package.json'));
-      if (!pkg || pkg.name !== name || sdk.selectedEngine.packageVersions?.[name] !== pkg.version) continue;
+      const versions = sdk.selectedEngine.packageVersions;
+      if (!pkg || pkg.name !== name || !Object.hasOwn(pkg, 'version')
+        || typeof pkg.version !== 'string' || !pkg.version.length || pkg.version !== pkg.version.trim()
+        || !Object.hasOwn(sdk.selectedEngine, 'packageVersions') || !versions
+        || typeof versions !== 'object' || Array.isArray(versions)
+        || !Object.hasOwn(versions, name) || versions[name] !== pkg.version) continue;
       const bytes = await fs.readFile(actual);
       // A symbol from one declaration revision cannot authenticate another.
       if (bytes.toString('utf8').replace(/^\uFEFF/, '') !== declarationSource.text.replace(/^\uFEFF/, '')) continue;

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-04T03:53:09.237953+00:00",
+  "base": "17663cab5814943256e0417df619ba07ef5078d0",
+  "sourceSHA256": {
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs": "b969a731f0504c68757ffd34d0446acb071e9626230316e059b02df3d8ba58dc",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs": "c14d3e387d9f9e35890a61acee89ac917f911610ef9752425012370697789b6f",
+    "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift": "55771f56c94a2afa37f96130dc8253b3873ddad7a3043ba8ac7842cc8ddd15bf"
+  },
+  "previous21CaseTestSHA256": "6a31140087b8779488c2d4c60c45b6a7378fbb0a7426394282a15f58fc21b6d6",
+  "previous21CaseSourceUnchangedPrefix": true,
+  "baseline": {
+    "pass": 0,
+    "fail": 2
+  },
+  "candidate": {
+    "pass": 9,
+    "fail": 0,
+    "skip": 0,
+    "newUniqueCases": 7,
+    "repeatedPositiveControls": 2,
+    "caseNames": [
+      "visual Expo literals come from the original checker and exact SDK declaration",
+      "visual NativeScript assignment uses its actual class and round-trips a numeric setter",
+      "visual provenance rejects both missing version authority",
+      "visual provenance rejects empty version authority",
+      "visual provenance rejects whitespace version authority",
+      "visual provenance rejects padded version authority",
+      "visual provenance rejects missing manifest entry version authority",
+      "visual provenance rejects inherited manifest entry version authority",
+      "visual provenance rejects inherited package field version authority"
+    ]
+  },
+  "uniqueCasesAcrossDeliveries": 28,
+  "prior21AndNativeScript4NotRerun": true,
+  "rawArtifacts": {
+    "versions-baseline.receipt.json": {
+      "sha256": "b74d3902b16474e0db08489f671198011afa4e6e6567a3c9755d02ab5b41a52d",
+      "bytes": 1856
+    },
+    "versions-baseline.tap": {
+      "sha256": "08e7124c786b5d5e52ff03afc91641ff5f177e3db399aaba26b028825ae17d6e",
+      "bytes": 3832
+    },
+    "versions-baseline.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "versions-candidate.receipt.json": {
+      "sha256": "696c5afd2fdade311ec1555da320ef8daf03807c94fe908a792c4ac760bc0769",
+      "bytes": 1844
+    },
+    "versions-candidate.tap": {
+      "sha256": "5ae158f93475895bec3f2e8682f1e9e3ec91d996a3db0483033881ee240cfd0a",
+      "bytes": 1939
+    },
+    "versions-candidate.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "run-versions-baseline.py": {
+      "sha256": "a1f23ab15a570da7876d112d1812ca7855210bd42bfb279cced6d6e504f2b84b",
+      "bytes": 2136
+    },
+    "run-versions-candidate.py": {
+      "sha256": "8b36f33ea4dffbc0c33ab4b470c81babbb49c80db6260de438f1ad66afab013e",
+      "bytes": 2127
+    }
+  },
+  "gates": {
+    "affectedOriginalCompilerFixture": "PASS",
+    "originalUpstreamExamplesCurrentSDK": "PENDING producer receipt",
+    "nativeAppAndSwiftBridge": "NOT_RUN",
+    "device": "NOT_RUN"
+  }
+}
