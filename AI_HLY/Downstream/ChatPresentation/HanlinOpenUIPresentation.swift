@@ -114,6 +114,30 @@ final class HanlinAppRichPresentation {
         }
     }
 
+    /// Reuses the original app's Markdown leaf override in every live OpenUI
+    /// host. This function does not own message state or action dispatch.
+    static func rendererConfiguration(
+        messageText: String,
+        savePersonal: (@MainActor @Sendable (ChatTextQuote) -> Void)? = nil,
+        saveKnowledge: (@MainActor @Sendable (String) -> Void)? = nil,
+        base: OpenUIRendererConfiguration = .bundled
+    ) -> OpenUIRendererConfiguration {
+        // The original local-preview policy rejects custom native mappings.
+        guard base.policy == .live else { return base }
+        let caller = base.nativeComponent
+        return OpenUIRendererConfiguration(
+            resourceDirectory: base.resourceDirectory,
+            policy: base.policy,
+            onPreviewAction: base.onPreviewAction,
+            nativeComponent: { element, actions in
+                if let view = caller?(element, actions) { return view }
+                guard ["TextContent", "MarkDownRenderer", "Paragraph"].contains(element.typeName) else { return nil }
+                return AnyView(ChatMarkdownView(text: element.properties["text"]?.string
+                    ?? element.properties["textMarkdown"]?.string ?? "", messageText: messageText,
+                    savePersonal: savePersonal, saveKnowledge: saveKnowledge))
+            })
+    }
+
     func instructions(conversation: ChatRecords, conversationID: UUID) -> String {
         do { return OpenUICatalogs.instructions(for: try profile(for: conversation, conversationID: conversationID)) }
         catch { reportError(error.localizedDescription); return "" }
@@ -230,11 +254,9 @@ struct HanlinInlineMessageDocument: View {
     }
 
     private func openUIBlock(_ part: MessageRichPart, context: HanlinRichMessageContext) -> some View {
-        OpenUIBlock(part: part, state: context.state, configuration: .init(nativeComponent: { element, _ in
-            guard ["TextContent", "MarkDownRenderer", "Paragraph"].contains(element.typeName) else { return nil }
-            return AnyView(ChatMarkdownView(text: element.properties["text"]?.string
-                ?? element.properties["textMarkdown"]?.string ?? "", messageText: messageText,
-                savePersonal: savePersonal, saveKnowledge: saveKnowledge))
-        }), perform: context.perform)
+        OpenUIBlock(part: part, state: context.state,
+            configuration: HanlinAppRichPresentation.rendererConfiguration(
+                messageText: messageText, savePersonal: savePersonal, saveKnowledge: saveKnowledge),
+            perform: context.perform)
     }
 }
