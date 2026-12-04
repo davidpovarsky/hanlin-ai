@@ -193,6 +193,8 @@ private struct HanlinComponentPreviewDetail: View {
     @State private var source = ""
     @State private var session: HanlinComponentPreviewSession?
     @State private var loadError: String?
+    @State private var metadata: OpenUIComponentMetadata?
+    @State private var metadataLoaded = false
 
     private var example: HanlinComponentPreviewExample? {
         HanlinComponentPreviewExample.example(for: component)
@@ -205,6 +207,7 @@ private struct HanlinComponentPreviewDetail: View {
                     .font(HanlinTypography.footnote).foregroundStyle(.secondary)
                 Text(verbatim: "\(catalog.reference.id) @ \(catalog.reference.version)")
                     .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                componentDetails
                 if let session {
                     OpenUIBlock(part: session.part, state: session.state,
                         configuration: session.configuration) { _ in
@@ -263,9 +266,45 @@ private struct HanlinComponentPreviewDetail: View {
         .navigationTitle(Text(verbatim: component))
         .accessibilityIdentifier("hanlin-catalog-preview-detail")
         .task {
-            guard session == nil, source.isEmpty, let example else { return }
-            source = example.program
-            apply(source)
+            if session == nil, source.isEmpty, let example {
+                source = example.program
+                apply(source)
+            }
+            guard !metadataLoaded else { return }
+            // Preview rendering starts immediately. Optional inspection uses
+            // the immutable bundle cache and never replaces its profile/state.
+            let loaded = try? await OpenUICatalogs.componentMetadata(for: catalog.reference)
+            guard !Task.isCancelled else { return }
+            metadata = loaded
+            metadataLoaded = true
+        }
+    }
+
+    private var componentDetails: some View {
+        DisclosureGroup {
+            if let metadata, let definition = metadata.definition(named: component) {
+                if metadata.childOnlyComponentNames.contains(component) {
+                    catalogText("This option is rendered inside its original parent control.")
+                        .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                }
+                code(HanlinComponentPreviewSession.json(definition))
+                    .accessibilityIdentifier("hanlin-catalog-component-metadata")
+                catalogText("Descriptive properties. The original renderer validates inputs and actions.")
+                    .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                DisclosureGroup {
+                    code(HanlinComponentPreviewSession.json(metadata.sourcePackages))
+                    code(HanlinComponentPreviewSession.json(metadata.resourceSHA256))
+                } label: {
+                    catalogText("Bundled source")
+                        .frame(minHeight: HanlinControlMetrics.minimumHitTarget)
+                }
+            } else {
+                catalogText("Metadata unavailable for this component.")
+                    .foregroundStyle(.secondary)
+            }
+        } label: {
+            catalogText("Component details")
+                .frame(minHeight: HanlinControlMetrics.minimumHitTarget)
         }
     }
 
