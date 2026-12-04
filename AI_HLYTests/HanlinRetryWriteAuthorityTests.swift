@@ -227,4 +227,143 @@ struct HanlinRetryWriteAuthorityTests {
             #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
         }
     }
+
+    @Test(arguments: [false, true])
+    func deletionPersistsOnlyTheCapturedSingleMessageOrAssistantGroup(_ group: Bool) async throws {
+        try await withFixture { f in
+            f.tool.role = "assistant"
+            f.tool.groupID = f.target.groupID
+            try f.context.save()
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            var visible = f.messages
+            let targets = group ? [f.tool, f.target] : [f.target]
+            #expect(try ChatTurnStateOperations.deleteMessages(targetMessage: f.target,
+                originalGroup: targets, chatTemps: &visible, record: f.original,
+                context: f.context, temporary: false, scope: scope))
+            let expected = group
+                ? [f.user.id, f.laterUser.id, f.laterAssistant.id]
+                : [f.user.id, f.tool.id, f.laterUser.id, f.laterAssistant.id]
+            #expect(visible.map(\.id) == expected)
+            #expect(try f.persistedIDs(f.original) == Set(expected))
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+            #expect(!f.context.hasChanges)
+        }
+    }
+
+    @Test(arguments: AdmissionFailure.allCases)
+    func deletionRejectsTheCapturedClosedWriterBeforeChangingAnyRow(_ failure: AdmissionFailure) async throws {
+        try await withFixture { f in
+            if failure != .empty { try await f.admit() }
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            switch failure {
+            case .empty: break
+            case .expiredSource: f.sourceIsCurrent = false
+            case .replaced: try await f.admit()
+            case .invalidated: f.authority.invalidate()
+            }
+            var visible = f.messages
+            let before = visible.map(\.id)
+            do {
+                _ = try ChatTurnStateOperations.deleteMessages(targetMessage: f.target,
+                    originalGroup: [f.target], chatTemps: &visible, record: f.original,
+                    context: f.context, temporary: false, scope: scope)
+                Issue.record("Deletion accepted a closed original writer")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(visible.map(\.id) == before && visible.allSatisfy { !$0.isDeleted })
+            #expect(try f.persistedIDs(f.original) == Set(before))
+            #expect(f.context.deletedModelsArray.isEmpty && !f.context.hasChanges)
+        }
+    }
+
+    @Test
+    func deletionDoesNotSaveOrRollBackAnotherConversationsPendingEdit() async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            f.foreign.name = "Unsaved unrelated title"
+            var visible = f.messages
+            let before = visible.map(\.id)
+            do {
+                _ = try ChatTurnStateOperations.deleteMessages(targetMessage: f.target,
+                    originalGroup: [f.target], chatTemps: &visible, record: f.original,
+                    context: f.context, temporary: false, scope: scope)
+                Issue.record("Deletion accepted unrelated pending writes")
+            } catch { #expect(error as? HanlinHostError == .unresolvedWrite) }
+            #expect(visible.map(\.id) == before && f.context.deletedModelsArray.isEmpty)
+            #expect(f.foreign.name == "Unsaved unrelated title" && f.context.hasChanges)
+            #expect(try f.persistedForeignTitle() == "Other conversation")
+            #expect(try f.persistedIDs(f.original) == Set(before))
+        }
+    }
+
+    enum DeleteSourceFailure: CaseIterable { case foreign, reparented, replacedObject }
+
+    @Test(arguments: DeleteSourceFailure.allCases)
+    func deletionRejectsForeignReparentedAndReplacedObjects(_ failure: DeleteSourceFailure) async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            var visible = f.messages
+            let target: ChatMessages
+            switch failure {
+            case .foreign:
+                target = f.foreignMessage
+                visible.append(target)
+            case .reparented:
+                target = f.foreignMessage
+                target.record = f.original
+                visible.append(target)
+            case .replacedObject:
+                target = ChatMessages(role: "assistant", text: "Obsolete display object")
+                target.id = f.target.id
+            }
+            let before = visible.map(\.id)
+            do {
+                _ = try ChatTurnStateOperations.deleteMessages(targetMessage: target,
+                    originalGroup: [target], chatTemps: &visible, record: f.original,
+                    context: f.context, temporary: false, scope: scope)
+                Issue.record("Deletion accepted a different original row")
+            } catch {
+                #expect(error as? HanlinHostError == (failure == .reparented ? .unresolvedWrite : .staleContext))
+            }
+            #expect(visible.map(\.id) == before && f.context.deletedModelsArray.isEmpty)
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+            #expect(f.foreignMessage.record === (failure == .reparented ? f.original : f.foreign))
+        }
+    }
+
+    @Test(arguments: [false, true])
+    func deletionKeepsDetachedDisplayAndEphemeralRowsOutOfThePersistentStore(_ ephemeral: Bool) async throws {
+        try await withFixture { f in
+            if ephemeral {
+                let temporary = ChatRecords(id: UUID(), name: "Temporary", type: "chat")
+                let user = ChatMessages(role: "user", text: "Temporary request", record: temporary)
+                let answer = ChatMessages(role: "assistant", text: "Temporary answer", record: temporary)
+                temporary.messages = [user, answer]
+                var visible = [user, answer]
+                let scope = HanlinApplicationLegacyWriteAuthority.capture(for: temporary, in: f.context)
+                #expect(try ChatTurnStateOperations.deleteMessages(targetMessage: answer,
+                    originalGroup: [answer], chatTemps: &visible, record: temporary,
+                    context: f.context, temporary: true, scope: scope))
+                #expect(visible.count == 1 && visible.first === user)
+                #expect((temporary.messages ?? []).map(\.id) == [user.id])
+                #expect(temporary.modelContext == nil)
+            } else {
+                try await f.admit()
+                let scope = f.authority.capturedScope(for: f.original, in: f.context)
+                let display = ChatMessages(role: "error", text: "Original detached failure")
+                var visible = f.messages + [display]
+                #expect(try ChatTurnStateOperations.deleteMessages(targetMessage: display,
+                    originalGroup: [display], chatTemps: &visible, record: f.original,
+                    context: f.context, temporary: false, scope: scope))
+                #expect(visible.map(\.id) == f.messages.map(\.id))
+                #expect(display.modelContext == nil && !display.isDeleted)
+            }
+            #expect(!f.context.hasChanges)
+            #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+        }
+    }
 }
