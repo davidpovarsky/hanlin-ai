@@ -171,7 +171,7 @@ final class HanlinLocalTextLanguageModel: LanguageModelV3 {
 
     static func request(_ options: LanguageModelV3CallOptions) throws -> HanlinLocalTextRequest {
         guard (options.tools ?? []).isEmpty,
-              options.toolChoice == nil || options.toolChoice == .auto || options.toolChoice == .none else {
+              options.toolChoice == nil || options.toolChoice == .auto || options.toolChoice == LanguageModelV3ToolChoice.none else {
             throw HanlinHostError.unsupportedProviderCapability
         }
         guard options.topK == nil, options.presencePenalty == nil, options.frequencyPenalty == nil,
