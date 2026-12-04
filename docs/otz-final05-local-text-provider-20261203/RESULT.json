@@ -1,0 +1,20 @@
+{
+  "schema": "otz-final05-original-local-provider/1",
+  "status": "PASS_ORIGINAL_PROVIDER_RED_THEN_GREEN",
+  "redSource": "5ae00c5934b694b88a41628bc89dbe7f828201ac",
+  "greenSource": "9583cf8d7583af46573f79cd4a544eebc0674f7a",
+  "redExit": 1,
+  "redMethodCount": 1,
+  "redExpectedFailures": 1,
+  "greenExit": 0,
+  "greenMethodCount": 6,
+  "greenXMLSHA256": "2ebf2529279f910cb94b4454b3efc22f57d354d0172424099cad32e32fe7bf30",
+  "originalSourceCount": 702,
+  "sourceAndLocksPreserved": true,
+  "macOSSourceSemanticOnly": true,
+  "toolchain": "Xcode27.0/27A266a Apple Swift6.4.0.34.1",
+  "native27BArtifactABI": false,
+  "fullApp": false,
+  "noRedRepeat": true,
+  "elapsedSeconds": 8.102
+}
