@@ -402,51 +402,10 @@ struct NativeOpenUINode: View {
     @ViewBuilder private var chart: some View {
         if type == "RadarChart" || type == "RadialChart" {
             NativeOpenUIPolarChart(kind: type == "RadarChart" ? .radar : .radial, properties: props)
-        } else if type == "PieChart" {
-            let labels = array("labels")
-            let values = array("values")
-            Chart(Array(values.enumerated()), id: \.offset) { index, value in
-                SectorMark(angle: .value("Value", value.number ?? 0), innerRadius: .ratio(text("variant") == "donut" ? 0.6 : 0))
-                    .foregroundStyle(by: .value("Label", labels.indices.contains(index) ? labels[index].displayText : String(index + 1)))
-            }.frame(height: number("height", fallback: 220))
-        } else if type == "ScatterChart" {
-            Chart(scatterPoints) { point in
-                PointMark(x: .value("X", point.x), y: .value("Y", point.y)).foregroundStyle(by: .value("Series", point.series))
-            }.frame(height: number("height", fallback: 220))
-        } else {
-            Chart(seriesPoints) { point in
-                if type == "HorizontalBarChart" {
-                    BarMark(x: .value("Value", point.value), y: .value("Category", point.label)).foregroundStyle(by: .value("Series", point.series))
-                } else if type == "LineChart" {
-                    LineMark(x: .value("Category", point.label), y: .value("Value", point.value)).foregroundStyle(by: .value("Series", point.series))
-                } else if type == "AreaChart" {
-                    AreaMark(x: .value("Category", point.label), y: .value("Value", point.value)).foregroundStyle(by: .value("Series", point.series))
-                } else {
-                    BarMark(x: .value("Category", point.label), y: .value("Value", point.value)).foregroundStyle(by: .value("Series", point.series))
-                }
-            }.frame(height: number("height", fallback: 220))
-        }
-    }
-
-    private struct SeriesPoint: Identifiable { let id: String; let label: String; let value: Double; let series: String }
-    private var seriesPoints: [SeriesPoint] {
-        let labels = array("labels")
-        return array("series").enumerated().flatMap { seriesIndex, item -> [SeriesPoint] in
-            let p = item.object?["props"]?.object ?? [:]
-            return (p["values"]?.array ?? []).enumerated().map { index, value in
-                .init(id: "\(seriesIndex)/\(index)", label: labels.indices.contains(index) ? labels[index].displayText : String(index + 1),
-                      value: value.number ?? 0, series: p["category"]?.string ?? "")
-            }
-        }
-    }
-    private struct ScatterPoint: Identifiable { let id: String; let x: Double; let y: Double; let series: String }
-    private var scatterPoints: [ScatterPoint] {
-        array("datasets").enumerated().flatMap { seriesIndex, item -> [ScatterPoint] in
-            let p = item.object?["props"]?.object ?? [:]
-            return (p["points"]?.array ?? []).enumerated().map { index, item in
-                let point = item.object?["props"]?.object ?? [:]
-                return .init(id: "\(seriesIndex)/\(index)", x: point["x"]?.number ?? 0, y: point["y"]?.number ?? 0, series: p["name"]?.string ?? "")
-            }
+        } else if let projection = HanlinDataChartProjection(openUITypeName: type, properties: props) {
+            HanlinDataChart(kind: projection.kind, points: projection.sourcePoints,
+                            title: text("title"), height: number("height", fallback: 220),
+                            isDonut: text("variant") == "donut")
         }
     }
 

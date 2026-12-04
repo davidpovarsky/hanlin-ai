@@ -1,0 +1,314 @@
+#if canImport(SwiftUI) && canImport(Charts)
+import SwiftUI
+import Charts
+import HanlinLocalization
+import HanlinPresentationKit
+
+/// One shared native chart for the original OpenUI branch and typed A2UI
+/// adapters. The caller owns source identity and any sanctioned action.
+/// Selection and filters are local unless an explicit selection binding or
+/// callback is supplied. A stream/replay/filter update never calls that callback.
+@MainActor
+public struct HanlinDataChart: View {
+    private let kind: HanlinDataChartKind
+    private let sourcePoints: [HanlinDataChartPoint]
+    private let title: String
+    private let height: Double
+    private let isDonut: Bool
+    private let selection: Binding<String?>?
+    private let onSelectPoint: ((HanlinDataChartPoint?) -> Void)?
+    @State private var localSelection: String?
+    @State private var hiddenGroupIDs: Set<String> = []
+    @State private var inspectedCategory: String?
+    @State private var isDataExpanded = false
+
+    public init(kind: HanlinDataChartKind, points: [HanlinDataChartPoint],
+                title: String = "", height: Double = 220, isDonut: Bool = false,
+                selection: Binding<String?>? = nil,
+                onSelectPoint: ((HanlinDataChartPoint?) -> Void)? = nil) {
+        self.kind = kind
+        self.sourcePoints = points
+        self.title = title
+        // Bound only the view's geometry, never the source data or point count.
+        self.height = height.isFinite && height > 0 ? min(640, max(120, height)) : 220
+        self.isDonut = isDonut
+        self.selection = selection
+        self.onSelectPoint = onSelectPoint
+    }
+
+    private var selectedID: String? {
+        if let selection { return selection.wrappedValue }
+        return localSelection
+    }
+
+    public var body: some View {
+        let projection = HanlinDataChartProjection(kind: kind, points: sourcePoints,
+                                                   hiddenGroupIDs: hiddenGroupIDs)
+        VStack(alignment: .leading, spacing: 12) {
+            if !title.isEmpty || projection.groups.count > 1 {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline) {
+                        if !title.isEmpty { Text(title).font(HanlinTypography.headline) }
+                        Spacer(minLength: 8)
+                        filterMenu(projection)
+                    }
+                    VStack(alignment: .leading, spacing: 8) {
+                        if !title.isEmpty { Text(title).font(HanlinTypography.headline) }
+                        filterMenu(projection)
+                    }
+                }
+            }
+            if projection.rejectedPointCount > 0 {
+                Text(String(format: chartString("%d values could not be displayed."),
+                            projection.rejectedPointCount))
+                    .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("hanlin-data-chart-invalid-values")
+            }
+            if projection.points.isEmpty || (kind == .pie && projection.pieTotal == 0) {
+                Text(chartString("No chart values to display."))
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, minHeight: 120)
+                    .accessibilityIdentifier("hanlin-data-chart-empty")
+            } else {
+                plottedChart(projection)
+            }
+            if let point = projection.point(id: selectedID) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(selectionDescription(point)).textSelection(.enabled)
+                    Button { choose(nil, in: projection) } label: {
+                        Text(chartString("Clear chart selection")).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("hanlin-data-chart-clear-selection")
+                }
+                .accessibilityElement(children: .contain)
+            }
+            if let inspectedCategory,
+               !projection.selectionCandidates(category: inspectedCategory).isEmpty {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(String(format: chartString("Choose a value in %@."), inspectedCategory))
+                        .font(HanlinTypography.caption)
+                    Button { self.inspectedCategory = nil } label: {
+                        Text(chartString("Show all chart data")).frame(minHeight: 44)
+                    }
+                }
+            }
+            DisclosureGroup(isExpanded: $isDataExpanded) {
+                dataTable(projection)
+            } label: {
+                Text(chartString("Chart data")).frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("hanlin-data-chart-data")
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(title.isEmpty ? chartString("Data chart") : title)
+        .accessibilityIdentifier("hanlin-data-chart")
+    }
+
+    @ViewBuilder private func filterMenu(_ projection: HanlinDataChartProjection) -> some View {
+        if projection.groups.count > 1 {
+            Menu {
+                Button(chartString("Show all chart series")) { hiddenGroupIDs = [] }
+                ForEach(Array(projection.groups.enumerated()), id: \.element.id) { ordinal, group in
+                    Toggle(isOn: Binding(
+                        get: { !hiddenGroupIDs.contains(group.id) },
+                        set: { shown in
+                            if shown { hiddenGroupIDs.remove(group.id) }
+                            else { hiddenGroupIDs.insert(group.id) }
+                        })) {
+                        Text(group.label.isEmpty
+                             ? String(format: chartString("Series %d"), ordinal + 1)
+                             : group.label)
+                    }
+                }
+            } label: {
+                Label(chartString("Filter chart data"), systemImage: "line.3.horizontal.decrease")
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("hanlin-data-chart-filter")
+        }
+    }
+
+    @ViewBuilder private func plottedChart(_ projection: HanlinDataChartProjection) -> some View {
+        if kind == .pie {
+            baseChart(projection)
+                .chartAngleSelection(value: Binding<Double?>(
+                    get: { projection.pieSelectionValue(forID: selectedID) },
+                    set: { amount in
+                        if let point = projection.point(atPieValue: amount) {
+                            choose(point.id, in: projection)
+                        }
+                    }))
+        } else {
+            baseChart(projection)
+                .chartOverlay { proxy in
+                    GeometryReader { geometry in
+                        Rectangle().fill(.clear).contentShape(Rectangle())
+                            // A tap does not acquire the enclosing chat's drag/scroll.
+                            .gesture(SpatialTapGesture().onEnded { event in
+                                guard let anchor = proxy.plotFrame else { return }
+                                let frame = geometry[anchor]
+                                guard frame.contains(event.location) else { return }
+                                let location = CGPoint(x: event.location.x - frame.minX,
+                                                       y: event.location.y - frame.minY)
+                                if kind == .bar || kind == .horizontalBar || kind == .area {
+                                    let category: String? = kind == .horizontalBar
+                                        ? proxy.value(atY: location.y, as: String.self)
+                                        : proxy.value(atX: location.x, as: String.self)
+                                    guard let category else { return }
+                                    let candidates = projection.selectionCandidates(category: category)
+                                    guard !candidates.isEmpty else { return }
+                                    inspectedCategory = category
+                                    if candidates.count == 1 {
+                                        choose(candidates[0].id, in: projection)
+                                    } else {
+                                        // Stacked segments have different baselines. Let the
+                                        // user choose the actual source row, not a guessed
+                                        // nearest raw endpoint or a fabricated aggregate.
+                                        isDataExpanded = true
+                                    }
+                                } else if let point = nearestPoint(to: location, proxy: proxy,
+                                                                   points: projection.points) {
+                                    inspectedCategory = nil
+                                    choose(point.id, in: projection)
+                                }
+                            })
+                            .accessibilityHidden(true)
+                    }
+                }
+        }
+    }
+
+    private func baseChart(_ projection: HanlinDataChartProjection) -> some View {
+        let visibleSelection = projection.point(id: selectedID)?.id
+        return Chart(projection.points) { point in
+            mark(point)
+                .opacity(visibleSelection == nil || visibleSelection == point.id ? 1 : 0.45)
+                .accessibilityLabel(Text(selectionDescription(point)))
+        }
+        .chartForegroundStyleScale(domain: colorDomain(projection))
+        .frame(height: height)
+        .accessibilityIdentifier("hanlin-data-chart-plot")
+    }
+
+    @ChartContentBuilder private func mark(_ point: HanlinDataChartPoint) -> some ChartContent {
+        if let value = point.value {
+            switch kind {
+            case .pie:
+                SectorMark(angle: .value(chartString("Value"), value),
+                           innerRadius: .ratio(isDonut ? 0.6 : 0))
+                    .foregroundStyle(by: .value(chartString("Category"), point.label))
+            case .scatter:
+                if let x = point.x {
+                    PointMark(x: .value("X", x), y: .value("Y", value))
+                        .foregroundStyle(by: .value(chartString("Series"), point.seriesLabel))
+                }
+            case .horizontalBar:
+                BarMark(x: .value(chartString("Value"), value),
+                        y: .value(chartString("Category"), point.label))
+                    .foregroundStyle(by: .value(chartString("Series"), point.seriesLabel))
+            case .line:
+                LineMark(x: .value(chartString("Category"), point.label),
+                         y: .value(chartString("Value"), value),
+                         series: .value(chartString("Series"), point.seriesID))
+                    .foregroundStyle(by: .value(chartString("Series"), point.seriesLabel))
+            case .area:
+                AreaMark(x: .value(chartString("Category"), point.label),
+                         y: .value(chartString("Value"), value),
+                         series: .value(chartString("Series"), point.seriesID))
+                    .foregroundStyle(by: .value(chartString("Series"), point.seriesLabel))
+            case .bar:
+                BarMark(x: .value(chartString("Category"), point.label),
+                        y: .value(chartString("Value"), value))
+                    .foregroundStyle(by: .value(chartString("Series"), point.seriesLabel))
+            }
+        }
+    }
+
+    private func colorDomain(_ projection: HanlinDataChartProjection) -> [String] {
+        var seen: Set<String> = []
+        // Include hidden groups so a local filter does not reassign colors.
+        return projection.groups.compactMap { seen.insert($0.label).inserted ? $0.label : nil }
+    }
+
+    private func nearestPoint(to location: CGPoint, proxy: ChartProxy,
+                              points: [HanlinDataChartPoint]) -> HanlinDataChartPoint? {
+        var nearest: HanlinDataChartPoint?
+        var distance = Double.infinity
+        for point in points {
+            guard let value = point.value else { continue }
+            let position: CGPoint?
+            switch kind {
+            case .horizontalBar, .bar, .area:
+                position = nil
+            case .scatter:
+                position = point.x.flatMap { proxy.position(for: (x: $0, y: value)) }
+            case .line:
+                position = proxy.position(for: (x: point.label, y: value))
+            case .pie:
+                position = nil
+            }
+            guard let position, position.x.isFinite, position.y.isFinite else { continue }
+            let dx = Double(position.x - location.x), dy = Double(position.y - location.y)
+            let candidate = dx * dx + dy * dy
+            if candidate < distance {
+                distance = candidate
+                nearest = point
+            }
+        }
+        return nearest
+    }
+
+    private func choose(_ id: String?, in projection: HanlinDataChartProjection) {
+        let point = projection.point(id: id)
+        guard id == nil || point != nil, selectedID != id else { return }
+        if let selection { selection.wrappedValue = id }
+        else { localSelection = id }
+        onSelectPoint?(point)
+    }
+
+    private func dataTable(_ projection: HanlinDataChartProjection) -> some View {
+        var columns: [HanlinDataTableColumn] = [
+            .init(id: "label", title: chartString("Category"), sourceIndex: 0),
+            .init(id: "series", title: chartString("Series"), sourceIndex: 1)
+        ]
+        if kind == .scatter { columns.append(.init(id: "x", title: "X", sourceIndex: 2)) }
+        columns.append(.init(id: "value", title: kind == .scatter ? "Y" : chartString("Value"),
+                             sourceIndex: kind == .scatter ? 3 : 2))
+        let inspected = inspectedCategory.map { projection.selectionCandidates(category: $0) } ?? []
+        let tablePoints = inspected.isEmpty ? projection.points : inspected
+        let rows = tablePoints.map { point in
+            var cells: [HanlinDataTableCell] = [
+                .init(.string(point.label)), .init(.string(point.seriesLabel))
+            ]
+            if kind == .scatter { cells.append(point.x.map { .init(.number($0)) } ?? .empty) }
+            cells.append(point.value.map { .init(.number($0)) } ?? .empty)
+            return HanlinDataTableRow(id: point.id, sourceIndex: point.sourceIndex, cells: cells)
+        }
+        let pointByID = Dictionary(uniqueKeysWithValues: projection.points.map { ($0.id, $0) })
+        return HanlinDataTable(columns: columns, rows: rows, selectedRowID: selectedID,
+                               onSelectRow: { choose($0.id, in: projection) }) { row, column in
+            if let point = pointByID[row.id] {
+                switch column.id {
+                case "label": Text(point.label)
+                case "series": Text(point.seriesLabel)
+                case "x": Text(point.x.map { String($0) } ?? "")
+                default: Text(point.value.map { String($0) } ?? "")
+                }
+            }
+        }
+    }
+
+    private func selectionDescription(_ point: HanlinDataChartPoint) -> String {
+        var pieces = [point.label]
+        if !point.seriesLabel.isEmpty { pieces.append(point.seriesLabel) }
+        if kind == .scatter, let x = point.x { pieces.append("X: \(x)") }
+        if let value = point.value { pieces.append("\(chartString("Value")): \(value)") }
+        return pieces.joined(separator: ", ")
+    }
+}
+
+private func chartString(_ key: String) -> String {
+    String(localized: String.LocalizationValue(key), table: "DataChart",
+           bundle: HanlinLocalization.bundle)
+}
+#endif
