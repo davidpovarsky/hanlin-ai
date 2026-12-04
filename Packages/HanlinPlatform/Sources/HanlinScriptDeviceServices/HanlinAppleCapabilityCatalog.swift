@@ -108,7 +108,7 @@ public enum HanlinAppleCapabilityCatalog {
     public static let schemaRevision = 1
 
     public static let operations: [HanlinAppleCapabilityDescriptor] =
-        (calendarOperations + notificationOperations + contactOperations + mapOperations + locationOperations + weatherOperations + alarmOperations + visionOperations + pdfOperations + naturalLanguageOperations + photosOperations + speechOperations + translationOperations + soundAnalysisOperations + mediaOperations + motionOperations + healthOperations + [systemInformation]).sorted { $0.operationID < $1.operationID }
+        (calendarOperations + notificationOperations + contactOperations + mapOperations + locationOperations + weatherOperations + alarmOperations + visionOperations + pdfOperations + naturalLanguageOperations + photosOperations + speechOperations + translationOperations + soundAnalysisOperations + mediaOperations + motionOperations + healthOperations + musicOperations + shazamOperations + imageDescriptors + musicUnderstandingOperations + mediaIntelligenceOperations + (cloudOperations + cloudHostOperations).map(cloudTransportDescriptor) + screenCaptureDescriptors.map(screenCaptureTransportDescriptor) + tabularOperations + dataDetectionOperations + messageComposeDescriptors + speechSynthesisOperations.map(speechSynthesisHostDescriptor) + visionTrackingDescriptors + visionKitDescriptors + [systemInformation]).sorted { $0.operationID < $1.operationID }
 
     public static func descriptor(for operationID: String) -> HanlinAppleCapabilityDescriptor? {
         operations.first { $0.operationID == operationID }

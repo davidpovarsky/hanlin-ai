@@ -80,28 +80,36 @@ public final class HanlinAppleCalendarService {
             let reminders: [HanlinSystemEvent] = try await fetchReminders(
                 matching: store.predicateForReminders(in: nil)
             ) { reminders in
-                reminders.map { reminder in
-                    .init(type: "reminder", title: reminder.title ?? "",
-                        dueDate: reminder.dueDateComponents?.date, notes: reminder.notes,
-                        priority: reminder.priority == 0 ? nil : reminder.priority,
-                        completed: reminder.isCompleted, identifier: reminder.calendarItemIdentifier,
-                        calendarID: reminder.calendar?.calendarIdentifier)
-                }
+                Self.reminderSearchResults(reminders, matching: request)
             }
-            result += reminders.filter { reminder in
-                let notes = reminder.notes ?? ""
-                let keywordMatches = request.keyword.map {
-                    reminder.title.localizedCaseInsensitiveContains($0) || notes.localizedCaseInsensitiveContains($0)
-                } ?? true
-                let locationMatches = request.location.map {
-                    reminder.title.localizedCaseInsensitiveContains($0) || notes.localizedCaseInsensitiveContains($0)
-                } ?? true
-                let dateMatches = request.matchesDate(reminder.dueDate)
-                return keywordMatches && locationMatches && dateMatches
-            }
+            result += reminders
         }
         try Task.checkCancellation()
         return result
+    }
+
+    /// The callback uses the same native location carried by typed EventKit
+    /// operation results. A location query never falls back to title or notes.
+    nonisolated static func reminderSearchResults(
+        _ reminders: [EKReminder],
+        matching request: HanlinCalendarSearchRequest
+    ) -> [HanlinSystemEvent] {
+        reminders.map { reminder in
+            HanlinSystemEvent(type: "reminder", title: reminder.title ?? "",
+                dueDate: reminder.dueDateComponents?.date, location: reminder.location,
+                notes: reminder.notes, priority: reminder.priority == 0 ? nil : reminder.priority,
+                completed: reminder.isCompleted, identifier: reminder.calendarItemIdentifier,
+                calendarID: reminder.calendar?.calendarIdentifier)
+        }.filter { reminder in
+            let notes = reminder.notes ?? ""
+            let keywordMatches = request.keyword.map {
+                reminder.title.localizedCaseInsensitiveContains($0) || notes.localizedCaseInsensitiveContains($0)
+            } ?? true
+            let locationMatches = request.location.map {
+                (reminder.location ?? "").localizedCaseInsensitiveContains($0)
+            } ?? true
+            return keywordMatches && locationMatches && request.matchesDate(reminder.dueDate)
+        }
     }
 
     public func write(_ request: HanlinCalendarWriteRequest) async throws -> HanlinSystemEvent {
@@ -131,12 +139,12 @@ public final class HanlinAppleCalendarService {
             ["year": components.year, "month": components.month, "day": components.day,
              "hour": components.hour, "minute": components.minute, "second": components.second].compactMapValues { $0 }
         }
-        let identifier = try await saveReminder(identifier: nil, calendarIdentifier: nil, title: request.title,
+        let reminder = try await saveReminderRecord(identifier: nil, calendarIdentifier: nil, title: request.title,
             notes: request.notes, priority: request.priority ?? 0, isCompleted: false, completionDate: nil,
             dueDateComponentValues: values, timeZoneIdentifier: due?.timeZone?.identifier,
-            alarmRelativeOffset: request.reminderOffset, alarmAbsoluteDate: request.reminderAbsoluteDate)
-        return .init(type: request.type, title: request.title, dueDate: request.dueDate, notes: request.notes,
-            priority: request.priority, completed: false, identifier: identifier)
+            alarmRelativeOffset: request.reminderOffset, alarmAbsoluteDate: request.reminderAbsoluteDate,
+            location: request.location)
+        return Self.legacyReminderWriteResult(request, savedReminder: reminder)
     }
 
     /// EventKit shortens a single predicate to four years. Partition the original
@@ -196,6 +204,30 @@ public final class HanlinAppleCalendarService {
         alarmRelativeOffset: TimeInterval? = nil,
         alarmAbsoluteDate: Date? = nil
     ) async throws -> String {
+        let reminder = try await saveReminderRecord(
+            identifier: identifier, calendarIdentifier: calendarIdentifier, title: title,
+            notes: notes, priority: priority, isCompleted: isCompleted, completionDate: completionDate,
+            dueDateComponentValues: dueDateComponentValues, timeZoneIdentifier: timeZoneIdentifier,
+            alarmRelativeOffset: alarmRelativeOffset, alarmAbsoluteDate: alarmAbsoluteDate, location: nil)
+        return reminder.calendarItemIdentifier
+    }
+
+    /// The existing SDK signature above and the legacy chat writer share one
+    /// native save. Only the legacy writer supplies its explicit location value.
+    private func saveReminderRecord(
+        identifier: String?,
+        calendarIdentifier: String?,
+        title: String,
+        notes: String?,
+        priority: Int,
+        isCompleted: Bool,
+        completionDate: Date?,
+        dueDateComponentValues: [String: Int]?,
+        timeZoneIdentifier: String?,
+        alarmRelativeOffset: TimeInterval?,
+        alarmAbsoluteDate: Date?,
+        location: String?
+    ) async throws -> EKReminder {
         guard !title.isEmpty, title.utf8.count <= 4_096,
               notes?.utf8.count ?? 0 <= 65_536,
               (0 ... 9).contains(priority) else {
@@ -214,18 +246,46 @@ public final class HanlinAppleCalendarService {
         if identifier != nil, existing == nil {
             throw HanlinAppleDeviceServiceError.invalidRequest("reminder_identifier")
         }
-        guard let calendar = calendarIdentifier.flatMap({ store.calendar(withIdentifier: $0) })
-                ?? existing?.calendar ?? store.defaultCalendarForNewReminders() else {
-            throw HanlinAppleDeviceServiceError.unavailable(.reminders)
-        }
+        let calendar = try Self.resolveReminderCalendar(
+            identifier: calendarIdentifier, existing: existing?.calendar,
+            lookup: { store.calendar(withIdentifier: $0) },
+            defaultCalendar: { store.defaultCalendarForNewReminders() }
+        )
         guard calendar.allowedEntityTypes.contains(.reminder), calendar.allowsContentModifications else {
             throw HanlinAppleDeviceServiceError.invalidRequest("reminder_calendar")
         }
 
         let reminder = existing ?? EKReminder(eventStore: store)
         reminder.calendar = calendar
+        try Self.configureReminderForSave(
+            reminder, title: title, notes: notes, priority: priority,
+            isCompleted: isCompleted, completionDate: completionDate,
+            dueDateComponentValues: dueDateComponentValues, timeZoneIdentifier: timeZoneIdentifier,
+            alarmRelativeOffset: alarmRelativeOffset, alarmAbsoluteDate: alarmAbsoluteDate,
+            location: location)
+        try Task.checkCancellation()
+        try store.save(reminder, commit: true)
+        return reminder
+    }
+
+    /// Applies the original native fields before the single store save. Nil
+    /// location preserves the existing SDK update behavior and its native value.
+    static func configureReminderForSave(
+        _ reminder: EKReminder,
+        title: String,
+        notes: String?,
+        priority: Int,
+        isCompleted: Bool,
+        completionDate: Date?,
+        dueDateComponentValues: [String: Int]?,
+        timeZoneIdentifier: String?,
+        alarmRelativeOffset: TimeInterval?,
+        alarmAbsoluteDate: Date?,
+        location: String?
+    ) throws {
         reminder.title = title
         reminder.notes = notes
+        if let location { reminder.location = location }
         reminder.priority = priority
         reminder.completionDate = completionDate
         reminder.isCompleted = isCompleted || completionDate != nil
@@ -237,9 +297,36 @@ public final class HanlinAppleCalendarService {
         } else { reminder.dueDateComponents = nil }
         if let offset = alarmRelativeOffset { reminder.addAlarm(EKAlarm(relativeOffset: offset)) }
         if let date = alarmAbsoluteDate { reminder.addAlarm(EKAlarm(absoluteDate: date)) }
-        try Task.checkCancellation()
-        try store.save(reminder, commit: true)
-        return reminder.calendarItemIdentifier
+    }
+
+    /// Location comes from the native record returned after save, including any
+    /// native normalization. The previous legacy receipt fields are preserved.
+    static func legacyReminderWriteResult(
+        _ request: HanlinCalendarWriteRequest,
+        savedReminder: EKReminder
+    ) -> HanlinSystemEvent {
+        .init(type: request.type, title: request.title, dueDate: request.dueDate,
+            location: savedReminder.location, notes: request.notes,
+            priority: request.priority, completed: false, identifier: savedReminder.calendarItemIdentifier)
+    }
+
+    /// An explicitly requested list must resolve exactly. A stale ID must never
+    /// redirect a write into the existing or default reminders list.
+    nonisolated static func resolveReminderCalendar(
+        identifier: String?, existing: EKCalendar?,
+        lookup: (String) -> EKCalendar?, defaultCalendar: () -> EKCalendar?
+    ) throws -> EKCalendar {
+        if let identifier {
+            guard !identifier.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  let selected = lookup(identifier) else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("reminder_calendar")
+            }
+            return selected
+        }
+        guard let selected = existing ?? defaultCalendar() else {
+            throw HanlinAppleDeviceServiceError.unavailable(.reminders)
+        }
+        return selected
     }
 
     public func removeReminder(identifier: String) async throws {

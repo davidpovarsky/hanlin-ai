@@ -27,8 +27,9 @@ enum HanlinAppleResourceAccess {
     /// File-only Apple analyzers reuse the same authorized snapshot. Values
     /// become a call-owned temporary file; original URLs retain coordinated IO.
     static func fileSnapshot(_ input: HanlinAppleResourceInput,
+                             maximumByteCount: Int? = nil,
                              checkCancellation: () throws -> Void = {}) throws -> HanlinAppleResourceSnapshot {
-        let value = try snapshot(input, checkCancellation: checkCancellation)
+        let value = try snapshot(input, maximumByteCount: maximumByteCount, checkCancellation: checkCancellation)
         switch value.input {
         case .fileURL: return value
         case .data(let data):
@@ -47,10 +48,18 @@ enum HanlinAppleResourceAccess {
     }
 
     static func snapshot(_ input: HanlinAppleResourceInput, preservingFileExtension: Bool = false,
+                         maximumByteCount: Int? = nil,
                          checkCancellation: () throws -> Void = {}) throws -> HanlinAppleResourceSnapshot {
         try checkCancellation()
+        if let maximumByteCount, maximumByteCount < 0 {
+            throw HanlinAppleDeviceServiceError.invalidRequest("apple_resource_invalid_byte_limit")
+        }
         switch input {
-        case .data(let data): return .init(data: data)
+        case .data(let data):
+            if let maximumByteCount, data.count > maximumByteCount {
+                throw HanlinAppleDeviceServiceError.invalidRequest("apple_resource_byte_limit_exceeded")
+            }
+            return .init(data: data)
         case .fileURL(let url):
             guard url.isFileURL else {
                 throw HanlinAppleDeviceServiceError.invalidRequest("apple_resource_requires_authorized_file_url")
@@ -67,6 +76,7 @@ enum HanlinAppleResourceAccess {
                 .appendingPathComponent("hanlin-apple-snapshot-" + UUID().uuidString + (keepSuffix ? "." + suffix : ""))
             var coordinationError: NSError?
             var copyResult: Result<Void, Error>?
+            var ownsDestination = false
             NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: .withoutChanges,
                                                               error: &coordinationError) { resolvedURL in
                 copyResult = Result {
@@ -76,7 +86,16 @@ enum HanlinAppleResourceAccess {
                     guard values.isRegularFile == true else {
                         throw HanlinAppleDeviceServiceError.invalidRequest("apple_resource_requires_regular_file")
                     }
-                    try FileManager.default.copyItem(at: source, to: destination)
+                    if let maximumByteCount {
+                        try copyBoundedFile(source, to: destination, maximumByteCount: maximumByteCount,
+                            checkCancellation: checkCancellation)
+                        ownsDestination = true
+                    } else {
+                        // Preserve the existing unbounded copy path for callers
+                        // whose original native contract has no byte budget.
+                        ownsDestination = true
+                        try FileManager.default.copyItem(at: source, to: destination)
+                    }
                     try checkCancellation()
                 }
             }
@@ -89,7 +108,7 @@ enum HanlinAppleResourceAccess {
                 try checkCancellation()
                 return .init(temporaryURL: destination)
             } catch {
-                try? FileManager.default.removeItem(at: destination)
+                if ownsDestination { try? FileManager.default.removeItem(at: destination) }
                 throw error
             }
             #else
@@ -97,6 +116,62 @@ enum HanlinAppleResourceAccess {
             #endif
         }
     }
+
+    #if canImport(Darwin)
+    /// Hard-bounded copying stays inside the original file coordinator. The
+    /// opened source descriptor, not cached URL metadata, controls admission.
+    private static func copyBoundedFile(_ source: URL, to destination: URL,
+        maximumByteCount: Int, checkCancellation: () throws -> Void) throws {
+        let sourceFD = source.withUnsafeFileSystemRepresentation { path -> Int32 in
+            guard let path else { errno = EINVAL; return -1 }
+            return open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK)
+        }
+        guard sourceFD >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+        let reader = FileHandle(fileDescriptor: sourceFD, closeOnDealloc: true)
+        defer { try? reader.close() }
+        var attributes = stat()
+        guard fstat(sourceFD, &attributes) == 0 else {
+            throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
+        }
+        guard (attributes.st_mode & S_IFMT) == S_IFREG, attributes.st_size >= 0 else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("apple_resource_requires_regular_file")
+        }
+        guard attributes.st_size <= Int64(maximumByteCount) else {
+            throw HanlinAppleDeviceServiceError.invalidRequest("apple_resource_byte_limit_exceeded")
+        }
+
+        let destinationFD = destination.withUnsafeFileSystemRepresentation { path -> Int32 in
+            guard let path else { errno = EINVAL; return -1 }
+            return open(path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, mode_t(S_IRUSR | S_IWUSR))
+        }
+        guard destinationFD >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+        let writer = FileHandle(fileDescriptor: destinationFD, closeOnDealloc: true)
+        var completed = false
+        defer {
+            try? writer.close()
+            if !completed { try? FileManager.default.removeItem(at: destination) }
+        }
+        var copied = 0
+        while true {
+            try checkCancellation()
+            let remaining = maximumByteCount - copied
+            // Read one lookahead byte at the limit to detect an uncoordinated
+            // growing source. Never write that byte or allocate above 64 KiB.
+            let readCount = remaining < 65_536 ? remaining + 1 : 65_536
+            let chunk = try reader.read(upToCount: readCount) ?? Data()
+            if chunk.isEmpty { break }
+            guard chunk.count <= remaining else {
+                throw HanlinAppleDeviceServiceError.invalidRequest("apple_resource_byte_limit_exceeded")
+            }
+            try writer.write(contentsOf: chunk)
+            copied += chunk.count
+        }
+        try checkCancellation()
+        try writer.close()
+        completed = true
+    }
+    #endif
+
 }
 
 

@@ -60,7 +60,19 @@ public struct HanlinHostCapabilityMetadata: Sendable {
         .init(id: "cloud", displayName: "Cloud Services", risk: .write),
         .init(id: "share-sheet", displayName: "Share Sheet", risk: .passive),
         .init(id: "maps", displayName: "Maps", risk: .passive),
-        .init(id: "document-utilities", displayName: "Document Utilities", risk: .read)
+        .init(id: "document-utilities", displayName: "Document Utilities", risk: .read),
+        .init(id: "music", displayName: "Apple Music", risk: .write, requiresSystemAuthorization: true,
+              systemAuthorizationDescription: "Access music and control this application's music player"),
+        .init(id: "shazam", displayName: "Music Recognition", risk: .read),
+        .init(id: "music_understanding", displayName: "Music Analysis", risk: .read),
+        .init(id: "media_intelligence", displayName: "Video Analysis", risk: .read),
+        .init(id: "image", displayName: "Image Editing", risk: .read),
+        .init(id: "tabular", displayName: "Tabular Data", risk: .read),
+        .init(id: "dataDetection", displayName: "Data Detection", risk: .read),
+        .init(id: "message_compose", displayName: "Mail and Messages", risk: .write),
+        .init(id: "speechSynthesis", displayName: "Speech Synthesis", risk: .write),
+        .init(id: "screen_capture", displayName: "Screen Capture", risk: .sensitiveRead, requiresSystemAuthorization: true,
+              systemAuthorizationDescription: "Capture only the content selected in Apple's native picker")
     ]
     
     public static let legacyAliases: [String: String] = [
@@ -75,7 +87,9 @@ public struct HanlinHostCapabilityMetadata: Sendable {
         "speech": "speech-recognition",
         "biometrics": "local-authentication",
         "icloud": "cloud",
+        "cloudkit": "cloud",
         "sharesheet": "share-sheet",
-        "vision": "document-utilities"
+        "vision": "document-utilities",
+        "visionkit": "camera"
     ]
 }
