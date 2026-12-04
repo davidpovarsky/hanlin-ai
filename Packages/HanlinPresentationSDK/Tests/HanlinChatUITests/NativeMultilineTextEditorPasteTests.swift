@@ -213,6 +213,118 @@ struct NativeMultilineTextEditorPasteTests {
         #expect(replacement.draft.text.utf8.elementsEqual(replacementText.utf8))
     }
 
+    @Test("A native selected deletion beginning in a mention removes the full selected text",
+          arguments: [false, true])
+    func selectedMentionDeletionKeepsTheWholeRequestedRange(_ clearsWholeDraft: Bool) async throws {
+        let prefix = "שלום 👋 e\u{301} "
+        let selectedTail = "remove 🧭 e\u{301}"
+        let suffix = " סוף"
+        let initial = clearsWholeDraft
+            ? "@מודל " + selectedTail
+            : prefix + "@מודל " + selectedTail + suffix
+        let expected = clearsWholeDraft ? "" : prefix + suffix
+        let expectedCaret = clearsWholeDraft ? 0 : (prefix as NSString).length
+        let nativeText = initial as NSString
+        let mention = nativeText.range(of: "@מודל")
+        let tail = nativeText.range(of: selectedTail)
+        try #require(mention.location != NSNotFound && tail.location != NSNotFound)
+        let selection = clearsWholeDraft
+            ? NSRange(location: 0, length: nativeText.length)
+            : NSRange(location: mention.location + 2,
+                      length: NSMaxRange(tail) - mention.location - 2)
+        try #require(Range(selection, in: initial) != nil)
+        try #require(NSMaxRange(selection) > NSMaxRange(mention))
+
+        try await withNativeEditor(text: initial) { view, draft in
+            let window = try #require(view.window)
+            let hostView = try #require(window.rootViewController?.view)
+            try #require(window.windowScene?.activationState == .foregroundActive)
+            try #require(window.isKeyWindow && !window.isHidden && hostView.window === window)
+            try #require(nativeEditor(in: hostView) === view && view.isFirstResponder)
+            try #require(view.delegate is NativeMultilineTextEditor.Coordinator)
+            try #require(view.markedTextRange == nil)
+            try #require(view.text.utf8.elementsEqual(initial.utf8))
+            try #require(draft.text.utf8.elementsEqual(initial.utf8))
+            let originalState = draft.snapshot
+            view.selectedRange = selection
+            try #require(view.selectedRange == selection)
+
+            // Exercise UIKit's actual deletion and the installed original
+            // delegate; no direct coordinator callback or replacement helper.
+            view.deleteBackward()
+
+            try await waitUntil {
+                view.text.utf8.elementsEqual(expected.utf8)
+                    && draft.text.utf8.elementsEqual(expected.utf8)
+            }
+            try #require(view.text.utf8.elementsEqual(expected.utf8))
+            try #require(draft.text.utf8.elementsEqual(expected.utf8))
+            #expect(view.selectedRange == NSRange(location: expectedCaret, length: 0))
+            #expect(draft.snapshot.ownerID == originalState.ownerID)
+            #expect(draft.snapshot.revision != originalState.revision)
+            #expect(view.window === window && nativeEditor(in: hostView) === view)
+            #expect(view.isFirstResponder && window.isKeyWindow && !window.isHidden)
+
+            // A subsequent ordinary edit still uses the same current native
+            // field and binding, including after an actual empty-draft result.
+            let inserted = (expected as NSString).replacingCharacters(
+                in: NSRange(location: expectedCaret, length: 0), with: "!")
+            view.insertText("!")
+            try await waitUntil {
+                view.text.utf8.elementsEqual(inserted.utf8)
+                    && draft.text.utf8.elementsEqual(inserted.utf8)
+            }
+            try #require(view.text.utf8.elementsEqual(inserted.utf8))
+            try #require(draft.text.utf8.elementsEqual(inserted.utf8))
+            view.deleteBackward()
+            try await waitUntil {
+                view.text.utf8.elementsEqual(expected.utf8)
+                    && draft.text.utf8.elementsEqual(expected.utf8)
+            }
+            #expect(view.text.utf8.elementsEqual(expected.utf8))
+            #expect(draft.text.utf8.elementsEqual(expected.utf8))
+            #expect(view.selectedRange == NSRange(location: expectedCaret, length: 0))
+            #expect(draft.snapshot.ownerID == originalState.ownerID)
+            #expect(view.window === window && nativeEditor(in: hostView) === view && view.isFirstResponder)
+        }
+    }
+
+    @Test("A single native Backspace retains the original whole-mention deletion")
+    func backspaceStillRemovesOnlyTheOriginalMention() async throws {
+        let prefix = "שלום 👋 e\u{301} "
+        let suffix = " טקסט שמור"
+        let initial = prefix + "@מודל" + suffix
+        let expected = prefix + suffix
+        let mention = (initial as NSString).range(of: "@מודל")
+        try #require(mention.location != NSNotFound)
+
+        try await withNativeEditor(text: initial) { view, draft in
+            let window = try #require(view.window)
+            let hostView = try #require(window.rootViewController?.view)
+            try #require(window.windowScene?.activationState == .foregroundActive)
+            try #require(window.isKeyWindow && !window.isHidden && hostView.window === window)
+            try #require(nativeEditor(in: hostView) === view && view.isFirstResponder)
+            try #require(view.delegate is NativeMultilineTextEditor.Coordinator)
+            try #require(view.markedTextRange == nil)
+            try #require(view.text.utf8.elementsEqual(initial.utf8))
+            let owner = draft.snapshot.ownerID
+            view.selectedRange = NSRange(location: NSMaxRange(mention), length: 0)
+            try #require(view.selectedRange == NSRange(location: NSMaxRange(mention), length: 0))
+
+            view.deleteBackward()
+
+            try await waitUntil {
+                view.text.utf8.elementsEqual(expected.utf8)
+                    && draft.text.utf8.elementsEqual(expected.utf8)
+            }
+            #expect(view.text.utf8.elementsEqual(expected.utf8))
+            #expect(draft.text.utf8.elementsEqual(expected.utf8))
+            #expect(view.selectedRange == NSRange(location: mention.location, length: 0))
+            #expect(draft.snapshot.ownerID == owner)
+            #expect(view.window === window && nativeEditor(in: hostView) === view && view.isFirstResponder)
+        }
+    }
+
     @MainActor
     private final class PasteRecipient {
         let draft: HanlinComposerDraft
