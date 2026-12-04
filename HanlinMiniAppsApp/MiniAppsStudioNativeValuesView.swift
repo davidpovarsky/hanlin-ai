@@ -5,6 +5,7 @@ import SwiftUI
 private struct StudioNativeValuesContext {
     let snapshot: MiniAppsVisualNativeValues
     let source: String
+    let owner: MiniAppsStudioProject
     let property: MiniAppsVisualNativeValues.Property?
 }
 
@@ -25,6 +26,7 @@ struct MiniAppsStudioNativeValuesView: View {
     @State private var refreshID = UUID()
 
     private struct Request: Hashable {
+        let ownerID: ObjectIdentifier
         let file: String?
         let version: Int
         let position: Int
@@ -32,7 +34,7 @@ struct MiniAppsStudioNativeValuesView: View {
     }
 
     private var request: Request {
-        .init(file: project.selectedPath, version: project.version,
+        .init(ownerID: ObjectIdentifier(project), file: project.selectedPath, version: project.version,
               position: project.selection.location, refreshID: refreshID)
     }
 
@@ -72,20 +74,22 @@ struct MiniAppsStudioNativeValuesView: View {
                 })
             }
             .task(id: request) {
+                let openingOwner = project
                 isLoading = true
                 context = nil
                 failure = nil
                 do {
-                    let loaded = try await project.loadVisualNativeValues()
+                    let loaded = try await openingOwner.loadVisualNativeValues()
                     try Task.checkCancellation()
+                    guard project === openingOwner else { return }
                     guard let file = project.selectedPath else { throw MiniAppsVisualNativeValues.Failure.staleSource }
                     let property = try loaded.snapshot.validatedProperty(source: project.text, file: file,
                         version: project.version, engine: project.engine)
-                    context = .init(snapshot: loaded.snapshot, source: loaded.source, property: property)
+                    context = .init(snapshot: loaded.snapshot, source: loaded.source, owner: openingOwner, property: property)
                     isLoading = false
                 } catch is CancellationError {
                 } catch {
-                    guard !Task.isCancelled else { return }
+                    guard !Task.isCancelled, project === openingOwner else { return }
                     failure = studioNativeValuesText("Select a complete original NativeScript property assignment, then refresh.")
                     isLoading = false
                 }
@@ -106,7 +110,7 @@ struct MiniAppsStudioNativeValuesView: View {
                             Text(studioNativeValuesText("Edit typed value"))
                         }
                     }
-                    .disabled(project.isBusy)
+                    .disabled(project.isBusy || project !== context.owner)
                     .accessibilityIdentifier("miniapps-native-property-" + property.id)
                 } header: {
                     Text(verbatim: context.snapshot.context.selection?.name ?? "")
@@ -160,18 +164,36 @@ private struct MiniAppsStudioNativeValueEditor: View {
         _draft = State(initialValue: .init(property: selection.property))
     }
 
+    private struct ApplyRequest: Hashable {
+        let token: UUID?
+        let ownerID: ObjectIdentifier
+    }
+
+    private var applyRequest: ApplyRequest {
+        .init(token: applyID, ownerID: ObjectIdentifier(project))
+    }
+
+    private var ownsOpening: Bool { project === selection.context.owner }
+
     private var value: MiniAppsVisualStructuredValues.Value? { try? draft.wireValue() }
     private var branch: MiniAppsVisualNativeValues.Alternative? {
         selection.property.branches.first(where: { $0.id == draft.branchID })
     }
     private var canApply: Bool {
-        guard !project.isBusy, applyID == nil, let value, let branch else { return false }
+        guard ownsOpening, !project.isBusy, applyID == nil, let value, let branch else { return false }
         return selection.property.opening.branchID != branch.id || !selection.property.opening.value.same(as: value)
     }
 
     var body: some View {
         NavigationStack {
             Form {
+                if !ownsOpening {
+                    Section {
+                        Label(studioNativeValuesText("The project changed. Close this draft and reopen its property."),
+                              systemImage: "exclamationmark.triangle")
+                            .accessibilityIdentifier("miniapps-native-stale-owner")
+                    }
+                }
                 Section {
                     Menu {
                         ForEach(selection.property.branches) { alternative in
@@ -233,7 +255,7 @@ private struct MiniAppsStudioNativeValueEditor: View {
                     Section(studioNativeValuesText("Could not apply")) { Text(failure).textSelection(.enabled) }
                 }
             }
-            .disabled(applyID != nil)
+            .disabled(applyID != nil || !ownsOpening)
             .navigationTitle(Text(verbatim: selection.property.name))
             .navigationBarTitleDisplayMode(.inline)
             .interactiveDismissDisabled(applyID != nil)
@@ -251,22 +273,28 @@ private struct MiniAppsStudioNativeValueEditor: View {
                     }
                 }
             }
-            .task(id: applyID) {
-                guard applyID != nil else { return }
-                defer { applyID = nil }
+            .task(id: applyRequest) {
+                let attempt = applyRequest
+                let openingOwner = selection.context.owner
+                guard attempt.token != nil else { return }
+                defer {
+                    if applyID == attempt.token, ObjectIdentifier(project) == attempt.ownerID { applyID = nil }
+                }
                 do {
+                    guard project === openingOwner else { throw MiniAppsVisualNativeValues.Failure.staleSource }
                     guard let branchID = draft.branchID else { throw MiniAppsVisualNativeValues.Failure.unknownAlternative }
                     let value = try draft.wireValue()
-                    try await project.applyVisualNativeValue(propertyID: selection.property.id, branchID: branchID, value: value,
+                    try await openingOwner.applyVisualNativeValue(propertyID: selection.property.id, branchID: branchID, value: value,
                         snapshot: selection.context.snapshot, source: selection.context.source)
                     try Task.checkCancellation()
+                    guard project === openingOwner else { throw MiniAppsVisualNativeValues.Failure.staleSource }
                     onApplied()
                 } catch is CancellationError {
                 } catch MiniAppsVisualNativeValues.Failure.rejected(let message) {
-                    guard !Task.isCancelled else { return }
+                    guard !Task.isCancelled, project === openingOwner else { return }
                     failure = message ?? studioNativeValuesText("The original compiler rejected this value.")
                 } catch {
-                    guard !Task.isCancelled else { return }
+                    guard !Task.isCancelled, project === openingOwner else { return }
                     failure = studioNativeValuesText("The source or SDK changed. Close this draft and refresh the property.")
                 }
             }
