@@ -23,14 +23,10 @@ struct SkillDetailView: View {
     @State private var showDeleteConfirm: Bool = false
     @State private var resourceToDelete: String? = nil
     @State private var previewResource: SkillResourceFile?
-    @State private var showAddResource: Bool = false
-    @State private var newResourcePath: String = ""
-    @State private var newResourceContent: String = ""
-    @State private var addResourceError: String? = nil
+    @State private var resourceDraftRequest: SkillResourceDraft.Request?
+    @State private var resourceDraftError: String?
+    @State private var presentedResourceSkillID: String?
     @State private var binaryMetadataResource: SkillResourceFile?
-    @State private var editingResource: SkillResourceFile? = nil
-    @State private var editingResourceContent: String = ""
-    @State private var editResourceError: String? = nil
     @State private var showFileImporter: Bool = false
 
     @Environment(\.dismiss) private var dismiss
@@ -69,6 +65,7 @@ struct SkillDetailView: View {
         .navigationTitle(descriptor?.composerDisplayTitle ?? String(localized: "Skills", bundle: HanlinLocalization.bundle))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
+            presentedResourceSkillID = skillID.rawValue
             loadSkillData()
             persistenceError = SkillStore.shared.persistenceFailure
         }
@@ -80,6 +77,19 @@ struct SkillDetailView: View {
             Button(SkillL10n.string("Close"), role: .cancel) { persistenceError = nil }
         } message: {
             Text(SkillL10n.string(persistenceError?.messageKey ?? "Error"))
+        }
+        .alert(SkillL10n.string("Error"), isPresented: Binding(
+            get: { resourceDraftError != nil },
+            set: { if !$0 { resourceDraftError = nil } }
+        )) {
+            Button(SkillL10n.string("Close"), role: .cancel) { resourceDraftError = nil }
+        } message: {
+            Text(resourceDraftError ?? "")
+        }
+        .onChange(of: skillID.rawValue) { _, current in
+            // Shared State lets a suspended callback from an older View value
+            // observe a real rebind before it accepts bytes or saves a draft.
+            presentedResourceSkillID = current
         }
         .task(id: instructionLoadID) {
             guard let descriptor else {
@@ -98,11 +108,13 @@ struct SkillDetailView: View {
         .sheet(item: $previewResource) { res in
             resourcePreviewSheet(res)
         }
-        .sheet(item: $editingResource) { res in
-            editResourceSheet(res)
-        }
-        .sheet(isPresented: $showAddResource) {
-            addResourceSheet
+        .sheet(item: $resourceDraftRequest) { request in
+            SkillResourceEditorView(
+                request: request, presentedSkillID: skillID.rawValue,
+                load: loadResourceDraft, save: saveResourceDraft,
+                onSaved: loadSkillData
+            )
+            .id(request.id)
         }
         .sheet(item: $binaryMetadataResource) { res in
             binaryMetadataSheet(res)
@@ -267,10 +279,7 @@ struct SkillDetailView: View {
                     #endif
 
                     Button {
-                        newResourcePath = ""
-                        newResourceContent = ""
-                        addResourceError = nil
-                        showAddResource = true
+                        startResourceDraft(path: nil)
                     } label: {
                         Image(systemName: "plus")
                             .font(HanlinTypography.caption)
@@ -488,51 +497,6 @@ struct SkillDetailView: View {
         }
     }
 
-    private var addResourceSheet: some View {
-        NavigationStack {
-            Form {
-                if let err = addResourceError {
-                    Section {
-                        Text(err)
-                            .foregroundColor(.red)
-                            .font(HanlinTypography.footnote)
-                    }
-                }
-
-                Section(header: Text("Resource Relative Path", bundle: HanlinLocalization.bundle)) {
-                    TextField(hanlin: "references/guide.md", text: $newResourcePath)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .accessibilityIdentifier("hanlin-skill-resource-path-input")
-                }
-
-                Section(header: Text("Content", bundle: HanlinLocalization.bundle)) {
-                    TextEditor(text: $newResourceContent)
-                        .frame(minHeight: 180)
-                        .font(HanlinTypography.body.monospaced())
-                        .accessibilityIdentifier("hanlin-skill-resource-content-input")
-                }
-            }
-            .navigationTitle(Text("Add Resource", bundle: HanlinLocalization.bundle))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(hanlin: "Cancel") {
-                        showAddResource = false
-                    }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(hanlin: "Save") {
-                        saveNewResource()
-                    }
-                    .bold()
-                    .disabled(newResourcePath.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    .accessibilityIdentifier("hanlin-skill-resource-save-button")
-                }
-            }
-        }
-    }
-
     private func binaryMetadataSheet(_ res: SkillResourceFile) -> some View {
         NavigationStack {
             List {
@@ -555,63 +519,104 @@ struct SkillDetailView: View {
         }
     }
 
-    private func editResourceSheet(_ res: SkillResourceFile) -> some View {
-        NavigationStack {
-            Form {
-                if let err = editResourceError {
-                    Section {
-                        Text(err)
-                            .foregroundColor(.red)
-                            .font(HanlinTypography.footnote)
-                    }
-                }
-
-                Section(header: Text(res.relativePath)) {
-                    TextEditor(text: $editingResourceContent)
-                        .frame(minHeight: 220)
-                        .font(HanlinTypography.body.monospaced())
-                        .accessibilityIdentifier("hanlin-skill-resource-edit-content-input")
-                }
-            }
-            .navigationTitle(Text("Edit Resource", bundle: HanlinLocalization.bundle))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(hanlin: "Cancel") {
-                        editingResource = nil
-                    }
-                    .accessibilityIdentifier("hanlin-skill-detail-edit-resource-cancel")
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(hanlin: "Save") {
-                        saveEditedResource(res)
-                    }
-                    .bold()
-                    .accessibilityIdentifier("hanlin-skill-detail-save-edit-resource-button")
-                }
-            }
-        }
-    }
-
     private func startEditingResource(_ res: SkillResourceFile) {
-        if let url = SkillStore.shared.safeResourceURL(for: skillID, relativePath: res.relativePath),
-           let content = try? String(contentsOf: url, encoding: .utf8) {
-            editingResourceContent = content
-        } else {
-            editingResourceContent = ""
-        }
-        editResourceError = nil
-        editingResource = res
+        startResourceDraft(path: res.relativePath)
     }
 
-    private func saveEditedResource(_ res: SkillResourceFile) {
+    private func startResourceDraft(path: String?) {
         do {
-            try SkillStore.shared.addOrUpdateTextResource(for: skillID, relativePath: res.relativePath, content: editingResourceContent)
-            editingResource = nil
-            loadSkillData()
+            let source = try resourceSourceIdentity()
+            let normalized: String?
+            if let path {
+                guard let clean = SkillStore.normalizeRelativePath(path) else {
+                    throw SkillResourceDraft.Failure.invalidPath
+                }
+                normalized = clean
+            } else { normalized = nil }
+            resourceDraftRequest = .init(source: source, path: normalized)
         } catch {
-            editResourceError = SkillL10n.string(SkillStore.shared.persistenceFailure?.messageKey ?? error.localizedDescription)
+            resourceDraftError = SkillResourceEditingText.message(error)
         }
+    }
+
+    private func resourceSourceIdentity() throws -> SkillResourceDraft.SourceIdentity {
+        let store = SkillStore.shared
+        guard let presentedResourceSkillID,
+              presentedResourceSkillID.utf8.elementsEqual(skillID.rawValue.utf8),
+              let directory = store.directoryURL(for: skillID),
+              let document = store.markdownDocument(for: skillID),
+              document.name.utf8.elementsEqual(skillID.rawValue.utf8) else {
+            throw SkillResourceDraft.Failure.unavailableSource
+        }
+        return .init(skillID: skillID.rawValue,
+                     directory: directory.standardizedFileURL.resolvingSymlinksInPath(),
+                     isOverride: store.hasOverride(for: skillID),
+                     document: document.originalSource)
+    }
+
+    private func resourceTarget(for request: SkillResourceDraft.Request, path: String) throws
+        -> (target: SkillResourceDraft.Target, safeURL: URL?) {
+        let source = try resourceSourceIdentity()
+        try SkillResourceDraft.requireSource(request.source, current: source)
+        guard let clean = SkillStore.normalizeRelativePath(path) else {
+            throw SkillResourceDraft.Failure.invalidPath
+        }
+        let candidate = source.directory.appendingPathComponent(clean)
+        let exists: Bool
+        do {
+            // Attribute lookup also notices dangling links and directories.
+            // A failed/unreadable lookup is never an absent editable resource.
+            _ = try FileManager.default.attributesOfItem(atPath: candidate.path)
+            exists = true
+        } catch let error as CocoaError where error.code == .fileReadNoSuchFile || error.code == .fileNoSuchFile {
+            exists = false
+        } catch { throw SkillResourceDraft.Failure.unavailableSource }
+        let safeURL = SkillStore.shared.safeResourceURL(for: skillID, relativePath: clean)
+        guard !exists || safeURL != nil else { throw SkillResourceDraft.Failure.unavailableSource }
+        let metadata = try SkillResourceDraft.isPackageMetadata(
+            normalizedPath: clean, safeURL: safeURL, directory: source.directory
+        )
+        return (.init(source: source, path: clean, exists: exists, isMetadata: metadata), safeURL)
+    }
+
+    private func loadResourceDraft(_ request: SkillResourceDraft.Request) async throws -> SkillResourceDraft.Loaded {
+        guard let path = request.path else { throw SkillResourceDraft.Failure.invalidPath }
+        let resolved = try resourceTarget(for: request, path: path)
+        guard !resolved.target.isMetadata else { throw SkillResourceDraft.Failure.packageMetadata }
+        guard resolved.target.exists, let url = resolved.safeURL else {
+            throw SkillResourceDraft.Failure.unavailableSource
+        }
+        let loaded = try await SkillResourceDraft.readAuthorizedText(
+            request: request, path: resolved.target.path,
+            url: url.standardizedFileURL.resolvingSymlinksInPath()
+        )
+        try Task.checkCancellation()
+        let current = try resourceTarget(for: request, path: path)
+        guard current.target.exists, !current.target.isMetadata else {
+            throw SkillResourceDraft.Failure.changedSource
+        }
+        try SkillResourceDraft.requireLoaded(loaded, for: request)
+        return loaded
+    }
+
+    private func saveResourceDraft(_ request: SkillResourceDraft.Request,
+                                   loaded: SkillResourceDraft.Loaded?, path: String, content: String) throws {
+        let resolved = try resourceTarget(for: request, path: path)
+        let currentBytes: Data?
+        if request.path != nil {
+            guard let url = resolved.safeURL, resolved.target.exists else {
+                throw SkillResourceDraft.Failure.unavailableSource
+            }
+            currentBytes = try Data(contentsOf: url)
+        } else { currentBytes = nil }
+        try SkillResourceDraft.requireSave(
+            request: request, loaded: loaded, target: resolved.target, currentBytes: currentBytes
+        )
+        // Same-process comparison and the original Store transaction are in one
+        // synchronous turn. The Store retains its own cross-process authority.
+        try SkillStore.shared.addOrUpdateTextResource(
+            for: skillID, relativePath: resolved.target.path, content: content
+        )
     }
 
     private func importFixtureResource() {
@@ -640,17 +645,6 @@ struct SkillDetailView: View {
             }
         case .failure(let error):
             persistenceError = .init(kind: .write, detail: error.localizedDescription)
-        }
-    }
-
-    private func saveNewResource() {
-        let clean = newResourcePath.trimmingCharacters(in: .whitespacesAndNewlines)
-        do {
-            try SkillStore.shared.addOrUpdateTextResource(for: skillID, relativePath: clean, content: newResourceContent)
-            showAddResource = false
-            loadSkillData()
-        } catch {
-            addResourceError = SkillL10n.string(SkillStore.shared.persistenceFailure?.messageKey ?? error.localizedDescription)
         }
     }
 
