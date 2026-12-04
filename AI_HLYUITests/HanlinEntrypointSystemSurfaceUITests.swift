@@ -3819,7 +3819,8 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             record["installPressed"] = true
             try require(wait(90) { !install.exists || importError.exists }, "The original installer did not finish.")
             try require(!importError.exists, "The real Studio package installation failed.")
-            mini.hanlinFinishPackageImport()
+            try tap(mini.buttons["hanlin-package-import-done"].firstMatch,
+                    "Close the original Studio import preview and return to its editor.")
             try tap(mini.navigationBars.buttons["My Projects"].firstMatch, "Return from the editor to the actual local project library.")
             try tap(mini.navigationBars["My Projects"].buttons["BackButton"].firstMatch, "Return to the shipping Studio root.")
             try tap(mini.navigationBars["Developer Studio"].buttons["Done"].firstMatch, "Close Studio and return to the standalone catalog.")
