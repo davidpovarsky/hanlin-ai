@@ -21,7 +21,14 @@ public actor HanlinSystemServicesBroker {
     private let contactsService = HanlinAppleContactsService()
     private let weatherService = HanlinAppleWeatherService()
 
-    public init() {}
+    let cloudService: HanlinAppleCloudService?
+    let cloudSharingPresenter: HanlinCloudSharingPresenter?
+
+    public init(cloudService: HanlinAppleCloudService? = nil,
+                cloudSharingPresenter: HanlinCloudSharingPresenter? = nil) {
+        self.cloudService = cloudService
+        self.cloudSharingPresenter = cloudSharingPresenter
+    }
     
     // Helper to check capabilities
     nonisolated private func requireCapability(_ cap: String, in context: HanlinHostCallContext) throws {
@@ -277,13 +284,14 @@ extension HanlinSystemServicesBroker {
                 context.appleOperationIDs?.contains($0.operationID) ?? true
             }.map { descriptor in
                 var entry = descriptor
-                let bound = Self.mediaOperation(entry.operationID) != nil || entry.operationID.hasPrefix("calendar.") ||
+                let bound = Self.mediaOperation(entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") || entry.operationID.hasPrefix("health.") ||
                     entry.operationID.hasPrefix("photos.") || entry.operationID.hasPrefix("natural_language.") || entry.operationID.hasPrefix("pdf.") || entry.operationID.hasPrefix("vision.") || entry.operationID.hasPrefix("alarms.") || entry.operationID.hasPrefix("location.") || entry.operationID.hasPrefix("weather.") || entry.operationID.hasPrefix("notifications.") || entry.operationID == "system.information"
                 if bound {
-                    let allowed = context.allowsAppleAPI && (entry.operationID == "system.information"
+                    let configured = entry.family != "cloudkit" || cloudService != nil || entry.operationID == "cloudkit.collections"
+                    let allowed = context.allowsAppleAPI && configured && (entry.operationID == "system.information"
                         || context.effectiveCapabilities.contains(where: {
                             HanlinHostCapabilityAuthority.canonicalCapabilityID($0) == HanlinHostCapabilityAuthority.canonicalCapabilityID(entry.family)
                         })
@@ -309,6 +317,11 @@ extension HanlinSystemServicesBroker {
                     if entry.family == "sound_analysis" { entry.toolIDs = ["apple_sound_analysis"] }
                     if entry.family == "motion" { entry.toolIDs = ["apple_motion"] }
                     if entry.family == "health" { entry.toolIDs = ["apple_health"] }
+                    if ["music", "shazam", "music_understanding", "media_intelligence", "image"].contains(entry.family) { entry.toolIDs = ["apple_" + entry.family] }
+                    if entry.family == "cloudkit" {
+                        entry = Self.cloudHostDescriptor(entry)
+                        entry.toolIDs = ["apple_cloud"]
+                    }
                     if entry.family == "media" {
                         entry = Self.mediaHostDescriptor(entry)
                         entry.toolIDs = ["apple_media"]
@@ -360,14 +373,85 @@ extension HanlinSystemServicesBroker {
         try Task.checkCancellation()
         let inputFamily = String(operationID.prefix { $0 != "." })
         let mediaOperation = Self.mediaOperation(operationID)
-        guard inputs.isEmpty || mediaOperation != nil || ["speech", "sound_analysis", "pdf", "photos", "vision"].contains(inputFamily),
+        guard inputs.isEmpty || mediaOperation != nil || ["speech", "sound_analysis", "pdf", "photos", "vision", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit"].contains(inputFamily),
               comparisonInput == nil || inputFamily == "vision",
-              !["speech", "sound_analysis", "vision"].contains(inputFamily) || inputs.count <= 1 else {
+              !["speech", "sound_analysis", "vision", "shazam", "music_understanding", "media_intelligence"].contains(inputFamily) || inputs.count <= 1 else {
             throw HanlinHostServiceError.invalidRequest("Typed resources do not match the selected Apple operation.")
         }
         let data = Data(parametersJSON.utf8)
         guard case var .object(parameters) = try HanlinJSONValue.decodeCanonicalJSON(data, limits: .unbounded) else {
             throw HanlinHostServiceError.invalidRequest("Apple API parameters must be a JSON object.")
+        }
+        if operationID.hasPrefix("cloudkit.") {
+            try requireCapability("cloud", in: context)
+            return try await executeCloudOperation(operationID: operationID,
+                parametersJSON: parametersJSON, inputs: inputs, context: context)
+        }
+        if operationID.hasPrefix("music.") {
+            try requireCapability("music", in: context)
+            let action = String(operationID.dropFirst("music.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("Music operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            let request = try HanlinMusicRequest.decode(json)
+            if request.operation == .requestAuthorization, !context.canPresentUI {
+                throw HanlinHostServiceError.invalidCallerContext("Music authorization requires the original active application UI context.")
+            }
+            return try await Self.appleJSON(HanlinAppleMusicService().execute(request))
+        }
+        if operationID.hasPrefix("shazam.") {
+            try requireCapability("shazam", in: context)
+            let action = String(operationID.dropFirst("shazam.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("Shazam operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            let request = try HanlinShazamRequest.decode(json, externalAudioProvided: !inputs.isEmpty)
+            if request.usesNetwork { try requireCapability("network", in: context) }
+            return try await Self.appleJSON(HanlinAppleShazamService().execute(request, input: inputs.first))
+        }
+        if operationID.hasPrefix("media_intelligence.") {
+            try requireCapability("media_intelligence", in: context)
+            let action = String(operationID.dropFirst("media_intelligence.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("MediaIntelligence operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            let request = try HanlinMediaIntelligenceRequest.decode(json, externalVideoProvided: !inputs.isEmpty)
+            return try await Self.appleJSON(HanlinAppleMediaIntelligenceService().execute(request, input: inputs.first))
+        }
+        if operationID.hasPrefix("music_understanding.") {
+            try requireCapability("music_understanding", in: context)
+            let action = String(operationID.dropFirst("music_understanding.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("MusicUnderstanding operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            let request = try HanlinMusicUnderstandingRequest.decode(json, externalAudioProvided: !inputs.isEmpty)
+            return try await Self.appleJSON(HanlinAppleMusicUnderstandingService().execute(request, input: inputs.first))
+        }
+        if operationID.hasPrefix("image.") {
+            try requireCapability("image", in: context)
+            let action = String(operationID.dropFirst("image.".count))
+            if let supplied = parameters["operation"], supplied != .string(action) {
+                throw HanlinHostServiceError.invalidRequest("Image operationID and operation parameter disagree.")
+            }
+            parameters["operation"] = .string(action)
+            // The existing ordered, host-authorized resource channel carries
+            // primary image first (when not inline), then zero-based overlays.
+            // No JSON path, file URL or model-supplied identity grants access.
+            let usesImage = action == "metadata" || action == "render"
+            let primary = usesImage && parameters["imageBase64"] == nil ? inputs.first : nil
+            let overlays = primary == nil ? inputs : Array(inputs.dropFirst())
+            let json = String(decoding: try HanlinJSONValue.object(parameters).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            let request = try HanlinImageOperationRequest.decode(json, externalImageProvided: primary != nil,
+                externalOverlayCount: overlays.count)
+            return try await Self.appleJSON(HanlinAppleImageService().execute(request, input: primary, overlayInputs: overlays))
         }
         if operationID.hasPrefix("health.") {
             try requireCapability("health", in: context)

@@ -10,7 +10,7 @@ import HanlinScriptDeviceServices
 /// implementation and API schemas remain in HanlinScriptDeviceServices.
 @MainActor
 struct AppleNativeTool: NativeTool {
-    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, translation, soundAnalysis, media, motion, health, catalog }
+    enum Kind: CaseIterable, Sendable { case system, notifications, contacts, maps, location, weather, alarms, vision, pdf, naturalLanguage, photos, speech, translation, soundAnalysis, media, music, shazam, musicUnderstanding, mediaIntelligence, imageEditing, cloud, motion, health, catalog }
     let kind: Kind
 
     var name: String {
@@ -30,6 +30,12 @@ struct AppleNativeTool: NativeTool {
         case .translation: "apple_translation"
         case .soundAnalysis: "apple_sound_analysis"
         case .media: "apple_media"
+        case .music: "apple_music"
+        case .shazam: "apple_shazam"
+        case .musicUnderstanding: "apple_music_understanding"
+        case .mediaIntelligence: "apple_media_intelligence"
+        case .imageEditing: "apple_image"
+        case .cloud: "apple_cloud"
         case .motion: "apple_motion"
         case .health: "apple_health"
         case .catalog: "apple_capabilities"
@@ -52,11 +58,17 @@ struct AppleNativeTool: NativeTool {
         case .translation: "Apple translation"
         case .soundAnalysis: "Sound analysis"
         case .media: "Audio and video"
+        case .music: "Apple Music"
+        case .shazam: "Music recognition"
+        case .musicUnderstanding: "Music analysis"
+        case .mediaIntelligence: "Video analysis"
+        case .imageEditing: "Image editing"
+        case .cloud: "CloudKit"
         case .motion: "Motion and fitness"
         case .health: "Health"
         case .catalog: "Apple API catalog"
         }
-        return RuntimeL10n.string(key)
+        return RuntimeL10n.appleNative(key)
     }
     private var image: String {
         switch kind {
@@ -75,6 +87,12 @@ struct AppleNativeTool: NativeTool {
         case .translation: "character.bubble"
         case .soundAnalysis: "waveform.path"
         case .media: "film.stack"
+        case .music: "music.note.list"
+        case .shazam: "shazam.logo"
+        case .musicUnderstanding: "waveform.path"
+        case .mediaIntelligence: "film"
+        case .imageEditing: "photo.badge.checkmark"
+        case .cloud: "icloud"
         case .motion: "sensor.fill"
         case .health: "heart.text.square"
         case .catalog: "apple.terminal"
@@ -97,13 +115,20 @@ struct AppleNativeTool: NativeTool {
         case .translation: "translation"
         case .soundAnalysis: "sound_analysis"
         case .media: "media"
+        case .music: "music"
+        case .shazam: "shazam"
+        case .musicUnderstanding: "music_understanding"
+        case .mediaIntelligence: "media_intelligence"
+        case .imageEditing: "image"
+        case .cloud: "cloudkit"
         case .motion: "motion"
         case .health: "health"
         case .catalog: nil
         }
     }
     private var descriptors: [HanlinAppleCapabilityDescriptor] {
-        HanlinAppleCapabilityCatalog.search(.init(family: family))
+        let entries = HanlinAppleCapabilityCatalog.search(.init(family: family))
+        return kind == .cloud ? entries.map(HanlinSystemServicesBroker.cloudHostDescriptor) : entries
     }
 
     var catalogEntry: NativeToolCatalogEntry {
@@ -143,6 +168,18 @@ struct AppleNativeTool: NativeTool {
             "Inspect Apple's actual sound classifier labels and native window constraints; analyze an authorized audio file or caller-owned PCM buffers using SoundAnalysis. Choose window duration, overlap, identifiers, confidence and result counts. Exact native window times and frame positions are preserved; progress contains only observed classifications. Use audioAttachment or parameters.audioBase64 for a file. PCM supports finite chunks; the same Swift service supports AsyncSequence input. No microphone or recording session starts implicitly. includeWindows:false streams observations without retaining every window in the final result. Partial failure retains actual native observations and is not a complete success."
         case .media:
             Self.mediaToolDescription
+        case .music:
+            "Use original MusicKit for explicit authorization, subscription availability, catalog/library search, supported playlist changes and application-player control. Native account and OS authorization are required as reported; discovery and reads never request permission. Keep catalog versus library identity and only open MusicKit-returned URLs. Never automatically repeat an acknowledged mutation."
+        case .shazam:
+            "Generate, inspect and slice native Shazam signatures, create a caller-owned custom catalog and recognize authorized audio/signatures. Select custom or Apple Shazam catalog explicitly. Use parameters.audioBase64 or this caller's audioAttachment. Apple catalog matching requires network access and the registered App Service. Native no-match, confidence and offsets remain unchanged. No microphone or playback starts."
+        case .musicUnderstanding:
+            "Analyze authorized audio with public MusicUnderstanding: select instrument activity, loudness, pace, rhythm, structure or key. Use parameters.audioBase64 or a scoped audioAttachment. Preserve original exact media times and tagged nonfinite values. Discovery does not claim model readiness or run inference. No microphone, player or model download starts."
+        case .mediaIntelligence:
+            "Use the original public MediaIntelligence VideoAnalyzer for representative frame times and highlight ranges from self-contained authorized video. Supply parameters.videoBase64 or videoAttachment and a sourceIdentifier for correlation only. Native empty results and exact media times are preserved; no confidence or Apple URLs are invented. No capture or playback starts."
+        case .imageEditing:
+            "Inspect, edit and encode actual images with CoreImage/ImageIO/CoreText, or generate QR images. Use parameters.imageBase64 or imageAttachment. Ordered overlayImageAttachments match overlayInputIndex in composite edits. Pixel coordinates use the current oriented image with top-left origin. Original images stay unchanged; output preserves native dimensions and selected metadata policy. Export/preview use original scoped storage."
+        case .cloud:
+            Self.cloudToolDescription
         case .motion:
             Self.motionToolDescription
         case .health:
@@ -188,6 +225,7 @@ struct AppleNativeTool: NativeTool {
                 }
             }
             if kind == .health { properties["query"] = Self.healthToolQuerySchema }
+            if kind == .cloud { properties["scope"] = Self.cloudToolScopeSchema }
             var argumentSchema = NativeToolSchema.object(properties: properties)
             argumentSchema["description"] = operationNotes.joined(separator: "\n")
             var envelopeProperties: [String: Any] = [
@@ -201,6 +239,16 @@ struct AppleNativeTool: NativeTool {
                 envelopeProperties["comparisonImageAttachment"] = NativeToolSchema.string(
                     description: "A second authorized image attachment for vision.compare_images. Alternative to parameters.comparisonImageBase64.")
             }
+            if kind == .mediaIntelligence {
+                envelopeProperties["videoAttachment"] = NativeToolSchema.string(
+                    description: "An existing authorized video attachment handle. Alternative to parameters.videoBase64. sourceIdentifier is only a correlation ID.")
+            }
+            if kind == .imageEditing {
+                envelopeProperties["imageAttachment"] = NativeToolSchema.string(
+                    description: "An existing authorized image handle. Alternative to parameters.imageBase64 for metadata/render.")
+                envelopeProperties["overlayImageAttachments"] = NativeToolSchema.stringArray(
+                    description: "Ordered authorized overlay handles. Every index must be used by a composite edit; cannot replace the primary image.")
+            }
             if kind == .pdf {
                 envelopeProperties["inputAttachments"] = NativeToolSchema.stringArray(
                     description: "Ordered existing attachment handles from this chat. Exactly one PDF except merge or create_from_images. Alternative to parameters.inputsBase64.")
@@ -209,11 +257,15 @@ struct AppleNativeTool: NativeTool {
                 envelopeProperties["inputAttachments"] = NativeToolSchema.stringArray(
                     description: "Ordered authorized chat attachment handles for photos.create_asset. Each handle matches the resource descriptor at the same index. Alternative to parameters.inputsBase64; invalid contracts are rejected before reading any attachment.")
             }
+            if kind == .cloud {
+                envelopeProperties["inputAttachments"] = NativeToolSchema.stringArray(
+                    description: "Exact unique authorized attachment handles referenced by mutation.assets. The original host binds them in sorted handle order; no filesystem path is accepted.")
+            }
             if kind == .media {
                 envelopeProperties["inputAttachments"] = NativeToolSchema.stringArray(
                     description: "Ordered authorized audio/video attachment handles. Exactly one asset except compose. Alternative to parameters.inputBase64. Original files remain unchanged; output destinations are assigned by the original host.")
             }
-            if kind == .speech || kind == .soundAnalysis {
+            if kind == .speech || kind == .soundAnalysis || kind == .shazam || kind == .musicUnderstanding {
                 envelopeProperties["audioAttachment"] = NativeToolSchema.string(
                     description: "An existing audio attachment handle authorized by the original caller. Alternative to parameters.audioBase64; only for native operations that accept an audio file.")
             }
@@ -239,8 +291,10 @@ struct AppleNativeTool: NativeTool {
             } else {
                 var allowedKeys: Set<String> = ["operationID", "parameters"]
                 if kind == .vision { allowedKeys.formUnion(["imageAttachment", "comparisonImageAttachment"]) }
-                if kind == .pdf || kind == .photos || kind == .media { allowedKeys.insert("inputAttachments") }
-                if kind == .speech || kind == .soundAnalysis { allowedKeys.insert("audioAttachment") }
+                if kind == .pdf || kind == .photos || kind == .media || kind == .cloud { allowedKeys.insert("inputAttachments") }
+                if kind == .speech || kind == .soundAnalysis || kind == .shazam || kind == .musicUnderstanding { allowedKeys.insert("audioAttachment") }
+                if kind == .imageEditing { allowedKeys.formUnion(["imageAttachment", "overlayImageAttachments"]) }
+                if kind == .mediaIntelligence { allowedKeys.insert("videoAttachment") }
                 guard case let .object(arguments) = try HanlinJSONValue.decodeCanonicalJSON(Data(argumentsJSON.utf8), limits: .unbounded),
                       Set(arguments.keys).isSubset(of: allowedKeys),
                       case let .string(operationID)? = arguments["operationID"],
@@ -250,9 +304,25 @@ struct AppleNativeTool: NativeTool {
                 }
                 try applyComposer(context.composerConfiguration, operationID: operationID, parameters: &parameters)
                 var attachmentHandles: [String] = []
+                if kind == .cloud {
+                    attachmentHandles = try Self.validateCloudInputs(operationID: operationID,
+                        parameters: parameters, attachments: arguments["inputAttachments"])
+                }
                 if kind == .media {
                     attachmentHandles = try Self.validateMediaInputs(operationID: operationID,
                         parameters: parameters, attachments: arguments["inputAttachments"])
+                }
+                if kind == .shazam || kind == .musicUnderstanding {
+                    attachmentHandles = try Self.validateAppleAudioAnalysisInputs(operationID: operationID,
+                        parameters: parameters, attachment: arguments["audioAttachment"])
+                }
+                if kind == .mediaIntelligence {
+                    attachmentHandles = try Self.validateAppleVideoAnalysisInputs(operationID: operationID,
+                        parameters: parameters, attachment: arguments["videoAttachment"])
+                }
+                if kind == .imageEditing {
+                    attachmentHandles = try Self.validateImageEditingInputs(operationID: operationID,
+                        parameters: parameters, primary: arguments["imageAttachment"], overlays: arguments["overlayImageAttachments"])
                 }
                 if kind == .speech {
                     var validation = parameters
@@ -410,6 +480,9 @@ struct AppleNativeTool: NativeTool {
                         // or revocation. Inline/read bytes still require a live lease.
                         nativeResponse = leased.value.response
                     }
+                    if selectedKind == .cloud {
+                        nativeResponse = Self.cloudWriteReceiptAfterRevocation(leased.value.response)
+                    }
                     throw HanlinHostServiceError.capabilityNotGranted("The original attachment scope ended during native processing.")
                 }
                 response = leased.value.response
@@ -432,7 +505,8 @@ struct AppleNativeTool: NativeTool {
                 (kind == .media &&
                 (try? JSONDecoder().decode(HanlinMediaResult.self, from: Data(response.utf8)))?.completionStatus != "completed") ||
                 (kind == .motion && Self.motionResultIsIncomplete(response)) ||
-                (kind == .health && Self.healthResultIsIncomplete(response))
+                (kind == .health && Self.healthResultIsIncomplete(response)) ||
+                (kind == .cloud && Self.cloudResultIsIncomplete(response))
             return NativeToolResult(
                 modelText: response, userText: blocks.first?.body ?? title, uiBlocks: blocks,
                 outcome: partial ? .failed : .succeeded,
@@ -753,7 +827,12 @@ struct AppleNativeTool: NativeTool {
                 .init(key: "height", title: RuntimeL10n.string("Preview height"), kind: .number, minimum: 1),
                 .init(key: "networkAccessAllowed", title: RuntimeL10n.string("Allow downloading from iCloud Photos"), kind: .toggle)
             ])])
-        case .system, .catalog: nil
+        case .music: Self.musicDiscoveryComposer
+        case .shazam: Self.shazamDiscoveryComposer
+        case .musicUnderstanding: Self.musicUnderstandingComposer
+        case .imageEditing: Self.imageEditingComposer
+        case .mediaIntelligence: nil
+        case .system, .cloud, .catalog: nil
         }
     }
 
@@ -764,6 +843,8 @@ struct AppleNativeTool: NativeTool {
             throw HanlinHostServiceError.invalidRequest("Invalid Apple tool composer configuration.")
         }
         guard case let .object(configuration) = value else { return }
+        try Self.applyAppleDiscoveryComposer(kind: kind, configuration: configuration,
+            operationID: operationID, parameters: &parameters)
         if kind == .soundAnalysis,
            let operation = HanlinSoundAnalysisOperation(rawValue: String(operationID.dropFirst("sound_analysis.".count))) {
             for key in ["windowDurationSeconds", "overlapFactor", "minimumConfidence", "maximumClassificationsPerWindow", "includeWindows"] where operation.requestKeys.contains(key) {
@@ -1008,6 +1089,12 @@ struct AppleNativeTool: NativeTool {
         if kind == .media { return try Self.mediaResultBlocks(json: json) }
         if kind == .motion { return try Self.motionResultBlocks(json: json) }
         if kind == .health { return try Self.healthResultBlocks(json: json) }
+        if kind == .cloud { return try Self.cloudResultBlocks(json: json) }
+        if kind == .music { return try await musicResultBlocks(json: json, context: context) }
+        if kind == .shazam { return try await shazamResultBlocks(json: json, context: context) }
+        if kind == .musicUnderstanding { return try await musicUnderstandingResultBlocks(json: json, context: context) }
+        if kind == .imageEditing { return try await imageEditingResultBlocks(json: json, context: context) }
+        if kind == .mediaIntelligence { return try await mediaIntelligenceResultBlocks(json: json, context: context) }
         let value = try JSONSerialization.jsonObject(with: Data(json.utf8), options: [.fragmentsAllowed])
         let copy = NativeUIAction(type: .copyText, title: RuntimeL10n.string("Copy response"),
                                   systemImage: "doc.on.doc", text: json)
@@ -1564,7 +1651,7 @@ struct AppleNativeTool: NativeTool {
 
     /// Writes the actual output bytes through the existing scoped Host file service.
     /// This transports the native artifact; no PDF/image processing is duplicated.
-    private func retainArtifact(_ output: [String: Any],
+    func retainArtifact(_ output: [String: Any],
                                 fallbackFileName: String) async throws -> NativeUIFileReference? {
         guard let encoded = output["dataBase64"] as? String else { return nil }
         guard let bytes = Data(base64Encoded: encoded) else {

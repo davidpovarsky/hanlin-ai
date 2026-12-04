@@ -45,3 +45,22 @@ export function nativePixels(result: HanlinAppleResult<"image.render">): number 
 export function exactNativeTime(time: HanlinMediaTime): string {
   return time.value + ":" + time.epoch;
 }
+
+
+export const cloudFetch: HanlinAppleParameters<"cloudkit.fetch"> = { operation: "fetch", collectionID: "approved", recordNames: ["one"], scope: "public" };
+export const cloudMutation: HanlinAppleParameters<"cloudkit.modify"> = { operation: "modify", collectionID: "approved", mutations: [{ kind: "create", recordName: "one", fields: { count: { kind: "integer", value: "9223372036854775807" }, title: { kind: "string", value: "שלום" }, flag: { kind: "boolean", value: false }, tags: { kind: "strings", value: ["א", "ב"] } } }] };
+// @ts-expect-error Native Int64 uses canonical decimal strings across JavaScript.
+export const roundedCloudInteger: HanlinAppleParameters<"cloudkit.modify"> = { operation: "modify", collectionID: "approved", mutations: [{ kind: "create", recordName: "one", fields: { count: { kind: "integer", value: 9007199254740993 } } }] };
+// @ts-expect-error A native boolean is not a string.
+export const wrongCloudBoolean: HanlinAppleParameters<"cloudkit.modify"> = { operation: "modify", collectionID: "approved", mutations: [{ kind: "create", recordName: "one", fields: { flag: { kind: "boolean", value: "false" } } }] };
+// @ts-expect-error The native strings field has string elements.
+export const wrongCloudArray: HanlinAppleParameters<"cloudkit.modify"> = { operation: "modify", collectionID: "approved", mutations: [{ kind: "create", recordName: "one", fields: { tags: { kind: "strings", value: [1] } } }] };
+export const privateChanges: HanlinAppleParameters<"cloudkit.changes"> = { collectionID: "approved", scope: "private" };
+// @ts-expect-error CloudKit public database has no custom-zone change feed.
+export const publicChanges: HanlinAppleParameters<"cloudkit.changes"> = { collectionID: "approved", scope: "public" };
+export const video: HanlinAppleParameters<"media_intelligence.key_frame"> = { operation: "key_frame", sourceIdentifier: "correlation-only", videoBase64: "AA==" };
+// @ts-expect-error The video request requires its source correlation identifier.
+export const missingVideoCorrelation: HanlinAppleParameters<"media_intelligence.key_frame"> = { operation: "key_frame", videoBase64: "AA==" };
+export const selection: HanlinAppleParameters<"screen_capture.request_selection"> = { operation: "request_selection", source: "fullDisplay", backend: "automatic" };
+// @ts-expect-error The native selection requires an explicit supported source.
+export const missingSelectionSource: HanlinAppleParameters<"screen_capture.request_selection"> = { operation: "request_selection" };
