@@ -17,13 +17,13 @@ extension HanlinRichCatalog {
             ComponentImplementation(api: try api(for: kind)) { node in
                 switch kind {
                 case .dataTable:
-                    HanlinA2UIDataTable(node: node)
+                    AnyView(HanlinA2UIDataTable(node: node))
                 case .mermaid:
-                    HanlinA2UICodePreview(node: node, kind: "mermaid", onTrace: onTrace)
+                    AnyView(HanlinA2UICodePreview(node: node, kind: "mermaid", onTrace: onTrace))
                 case .diff:
-                    HanlinA2UICodePreview(node: node, kind: "diff", onTrace: onTrace)
+                    AnyView(HanlinA2UICodePreview(node: node, kind: "diff", onTrace: onTrace))
                 case .youTubePreview:
-                    HanlinA2UIYouTubePreview(node: node)
+                    AnyView(HanlinA2UIYouTubePreview(node: node))
                 }
             }
         }
