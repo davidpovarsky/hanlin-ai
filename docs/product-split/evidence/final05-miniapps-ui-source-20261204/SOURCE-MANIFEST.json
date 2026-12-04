@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "source_commit": "26027257b60430f86e806ef3f66f61688a616993",
+  "source_tree": "862b61a878bf2f6edd24f8072af15d1a5cd62b0c",
+  "created_at": "2026-12-04T02:22:41.414102+00:00",
+  "owner": {
+    "conversation_id": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+    "agent_id": "agent-81ad181eb7a54648b75316011b7da1f6"
+  },
+  "files": [
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 281900,
+      "sha256": "7c44a1da77e79e8efd08c44551b179d538d9e5175743315a25d0a41f55c8cbcf"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7"
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsCatalogView.swift",
+      "bytes": 5742,
+      "sha256": "7c25aaff72cd8e26dfe6ec8ce41609b772455829004f7ef0f5c878b4807df0d3"
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "bytes": 12375,
+      "sha256": "d860b5c0cdbca3dee7b841a8d3b4cc75090bf26dcc5b1c29ec2f7cbdbf3e0db7"
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+      "bytes": 20060,
+      "sha256": "41fd39f65fce8062a5b4851256e9d88d0765cb12b7db86b050fdbf8e726fdb09"
+    },
+    {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "bytes": 380116,
+      "sha256": "bf57a7e6bda26fa30acf7806ff9152991a4965b8d68f6b39c1f1ea13a9fdea08"
+    },
+    {
+      "path": "AI_HLYUITests/HanlinPackagePickerSupport.swift",
+      "bytes": 3841,
+      "sha256": "eb6288f5cbdd4690936d83d08812a8a64ddbbd75ef8f1f9bbaad79f43f824893"
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "bytes": 34886,
+      "sha256": "619e4d5c6e362743bb1da893addd398a6c00b2e8e7ea0a85fb542a11c5dcf775"
+    },
+    {
+      "path": "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift",
+      "bytes": 112208,
+      "sha256": "334a8b079a98a7dbc953db29120b0fed38248544f04fb9ca84688df169c8123b"
+    },
+    {
+      "path": "HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests.swift",
+      "bytes": 18023,
+      "sha256": "1cc69028a11ee5b2276a87931684658e6e726e1bcc77dee0153f274084d49910"
+    },
+    {
+      "path": "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests.swift",
+      "bytes": 4877,
+      "sha256": "91164b67934a51edc26711411f9fb1f4438d3cdbde51732b6af6498ccb931cb8"
+    },
+    {
+      "path": "HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests.swift",
+      "bytes": 23275,
+      "sha256": "134b8a031835e5d890540f3c242819b8ed2cb5307d2140919df7dba64e0e3632"
+    },
+    {
+      "path": "HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests.swift",
+      "bytes": 14738,
+      "sha256": "37c72d6dd8fc627d02799b3b355483404d0491a750706d54689ee3218a2cfff2"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 731743,
+      "sha256": "2101d4ee038af39d5c9bc8390488adacad3414ec2679783fb3a72650b261a142"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings",
+      "bytes": 33491,
+      "sha256": "7a85c4e566c3c20693342d1f000e9eee664024bc6bde1115c243840b65647ab7"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift",
+      "bytes": 3898,
+      "sha256": "b08bef8c4a7b75512c8f3efa7f15a5d245bf38dad755bba52839bf12a7bcbb30"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+      "bytes": 10815,
+      "sha256": "73032c95840fbbd81769673c7d49f5052729239fc0b87a4ab9afbad1e7b65252"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 26057,
+      "sha256": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310"
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4263,
+      "sha256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8"
+    },
+    {
+      "path": "Scripts/ProductSplit/verify_targets.py",
+      "bytes": 15726,
+      "sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99"
+    }
+  ],
+  "scope": "Original XCTest-only target typecheck, separate Swift syntax and original xcstrings compilation. No App build/execution."
+}
