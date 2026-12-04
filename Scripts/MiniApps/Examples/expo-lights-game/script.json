@@ -1,0 +1,22 @@
+{
+  "name": "Lights",
+  "version": "1.0.0",
+  "description": "A deterministic native Lights puzzle with replay-validated moves and explicit package-scoped saving.",
+  "localizedNames": {
+    "he": "אורות",
+    "en": "Lights"
+  },
+  "localizedDescriptions": {
+    "he": "משחק אורות נייטיבי עם שחזור ובדיקה של המהלכים ושמירה מפורשת ומבודדת לחבילה.",
+    "en": "A deterministic native Lights puzzle with replay-validated moves and explicit package-scoped saving."
+  },
+  "entry": "bundle.js",
+  "runInApp": true,
+  "hanlinAppID": "hanlin.example.lights-game",
+  "hanlinRuntime": "hanlin-expo",
+  "capabilities": [
+    "files"
+  ],
+  "icon": "lightbulb",
+  "color": "#146C78"
+}

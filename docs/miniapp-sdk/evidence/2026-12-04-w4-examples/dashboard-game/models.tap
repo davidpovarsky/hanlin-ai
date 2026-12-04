@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: dashboard starts empty and calculates totals only from entered values
+ok 1 - dashboard starts empty and calculates totals only from entered values
+  ---
+  duration_ms: 4.875687
+  type: 'test'
+  ...
+# Subtest: dashboard chart points retain values and day order in both language directions
+ok 2 - dashboard chart points retain values and day order in both language directions
+  ---
+  duration_ms: 0.866047
+  type: 'test'
+  ...
+# Subtest: dashboard editing preserves previous snapshots and validates every bound
+ok 3 - dashboard editing preserves previous snapshots and validates every bound
+  ---
+  duration_ms: 1.352881
+  type: 'test'
+  ...
+# Subtest: dashboard rejects stale versions, forged summaries, sparse series and unknown fields
+ok 4 - dashboard rejects stale versions, forged summaries, sparse series and unknown fields
+  ---
+  duration_ms: 0.888032
+  type: 'test'
+  ...
+# Subtest: dashboard save/reopen preserves the real chart, selection, goal and language
+ok 5 - dashboard save/reopen preserves the real chart, selection, goal and language
+  ---
+  duration_ms: 1.08215
+  type: 'test'
+  ...
+# Subtest: Lights uses exact orthogonal neighbors without row wrapping
+ok 6 - Lights uses exact orthogonal neighbors without row wrapping
+  ---
+  duration_ms: 1.056505
+  type: 'test'
+  ...
+# Subtest: Lights reaches a real solved board, refuses post-win moves and permits undo
+ok 7 - Lights reaches a real solved board, refuses post-win moves and permits undo
+  ---
+  duration_ms: 2.041544
+  type: 'test'
+  ...
+# Subtest: Lights repeated presses reverse and every original puzzle is actually solvable
+ok 8 - Lights repeated presses reverse and every original puzzle is actually solvable
+  ---
+  duration_ms: 1.60028
+  type: 'test'
+  ...
+# Subtest: Lights replays persisted history and rejects impossible, oversized or forged payloads
+ok 9 - Lights replays persisted history and rejects impossible, oversized or forged payloads
+  ---
+  duration_ms: 0.817446
+  type: 'test'
+  ...
+# Subtest: Lights bounds history, supports recovery at its limit and retains exact moves on reopen
+ok 10 - Lights bounds history, supports recovery at its limit and retains exact moves on reopen
+  ---
+  duration_ms: 8.086706
+  type: 'test'
+  ...
+# Subtest: dashboard and Lights reject corrupt bytes and cross-example saved payloads
+ok 11 - dashboard and Lights reject corrupt bytes and cross-example saved payloads
+  ---
+  duration_ms: 0.835814
+  type: 'test'
+  ...
+# Subtest: dashboard and Lights extend the original index with files-only manifests and syntactically valid UI
+ok 12 - dashboard and Lights extend the original index with files-only manifests and syntactically valid UI
+  ---
+  duration_ms: 62.661763
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19226.239396
