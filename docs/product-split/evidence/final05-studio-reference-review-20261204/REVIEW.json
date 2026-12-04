@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "reviewedCommit": "466faba355b39a479f62d1034f830e1f28648a07",
+  "reviewer": "/root/runtime_sdk",
+  "conversationID": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+  "agentID": "agent-d747d8c92aeb473a800158f8c4d600c6",
+  "verdict": "SCOPED_SOURCE_CLEAR",
+  "method": "Read-only source review; no test or native run",
+  "files": {
+    "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift": "2f706587c0d362ba303c9e7c0b3f3017380302e5d0a9b4e053f06999137ecf9e",
+    "HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift": "7c557aeabb70a3afd4f32da44538233c453638caa399d3a68f76c453b6a500f9",
+    "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift": "723b9cc09608e84a2bd80304a718ee6017ad92048f84e8f1c705a6dd5adc8c28",
+    "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings": "bc71ada9c8e6630246d101a94ba5edfef6479b1ca0febb4e092471b38a11ef43",
+    "AI_HLY/Downstream/ProductSplitIntegration/MiniAppAuthoringDelivery.swift": "861c7c06ae519ed1bc961410b89075d88750171e067484aca9b0383274d14bb1",
+    "Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift": "e420a7682ff1a1a09a8e7d78ebbb6c9a94b1bfaf185a3f559e7e0b63f2ab23b3"
+  },
+  "checks": [
+    "Original callback metadata becomes one per-scene draft reference; no queue at selection",
+    "Only explicit Continue invokes original prepareCreation; model initializer preserves prompt bytes",
+    "Original source/version/hash envelope and exact definition text survive Codable roundtrip",
+    "Malformed restored reference is visible and blocks Continue; removal does not change user description",
+    "Successful enqueue clears draft text/reference; opening retry retains existing request ID",
+    "Request suffix parsing leaves malformed or unknown suffix as complete user text",
+    "All thirteen new model argument cases and two original app selectors reviewed, not executed",
+    "Complete source/editor/import/export tail is byte-identical to parent",
+    "Eight new EN/HE localization keys; previous entries unchanged"
+  ],
+  "findings": [],
+  "notRun": [
+    "Original W1 onUseComponent callback leaf intake and source typecheck",
+    "Thirteen model cases",
+    "Two app UI selectors and actual scene persistence",
+    "Provider/composer/install/source roundtrip with selected reference",
+    "SDK/API/renderer compatibility and all-five-family W4 acceptance"
+  ]
+}
