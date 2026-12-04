@@ -48,8 +48,9 @@ extension MemoryArchive {
         if agentScope == nil { return profile.memoryScope == .shared }
         guard let raw = originNamespaceJSON,
               let original = try? JSONDecoder().decode(HanlinConversationNamespace.self, from: Data(raw.utf8)),
-              original.app == namespace.app, original.account == namespace.account,
-              original.workspace == namespace.workspace else { return false }
+              original.app.utf8.elementsEqual(namespace.app.utf8),
+              original.account.utf8.elementsEqual(namespace.account.utf8),
+              original.workspace.utf8.elementsEqual(namespace.workspace.utf8) else { return false }
         switch profile.memoryScope {
         case .conversation:
             return agentScope == HanlinAgentMemoryScope.conversation.rawValue

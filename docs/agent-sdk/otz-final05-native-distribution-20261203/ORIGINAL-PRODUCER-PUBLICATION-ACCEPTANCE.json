@@ -1,0 +1,206 @@
+{
+  "aggregateUpdatedAt": "2026-12-03T22:28:33Z",
+  "atUTC": "2026-12-03T22:33:13.890449+00:00",
+  "attempt": 3,
+  "boundary": "Admission evidence for the original immutable full native publication only. Root reviews this exact receipt and publishes the original two-constant-bound caller once; original guard independently revalidates source, producer and duplicate queues. No consumer/native promotion is inferred.",
+  "catalogPublished": false,
+  "consumerImportExecuted": false,
+  "consumerInstallExecuted": false,
+  "consumerVerifySourceExecuted": false,
+  "job": 144594564098,
+  "jobCompletedAt": "2026-12-03T22:28:32Z",
+  "kitFC4NativeAcceptance": false,
+  "maktabahAppAcceptance": false,
+  "nativeArtifacts": {
+    "currentGitAndPhysicalInputJoinReceiptSHA256": "fff2081cc80d9bbf013a13d6de219ce52413b723a345fc3aa42c8bd1c7590d30",
+    "frameworkArchives": 15,
+    "inputBeforeAfterCatalogIdentical": true,
+    "inputCount": 16,
+    "nativeSlices": 36,
+    "originalPhysicalVerifyReceiptSHA256": "012e86e9ae3842ec9bf5b04be5371fc2b82d538abccada039670a8eb8fa1043f",
+    "preparedArtifactBytes": 289157605,
+    "preparedArtifactID": 15775551965,
+    "preparedArtifactSHA256": "0b45cc59a4e536051a99ef189f3460dcbd5539cff6ed318e87ce6cda91b58ac7",
+    "preparedCatalogSHA256": "3f8d56751237816aed310c8d20a5f094b379788ea9aaa70e900a74e33d0df18c",
+    "releaseTag": "sdk-native-v1-daa3e80bc593c49502bf9a3bddce895e34b9a4abccb14d1182895f9b270c490d",
+    "scope": "full",
+    "supportArchives": 5
+  },
+  "noOpRebuild": "SKIPPED_BY_ORIGINAL_INPUT",
+  "originalHostAcceptance": {
+    "appBuild": "SUCCESS",
+    "appCompilationSeconds": 2759,
+    "bundleResourceChecks": [
+      {
+        "errors": [],
+        "path": "08-sdk-bundle-resources.json",
+        "status": "PASS"
+      },
+      {
+        "errors": [],
+        "path": "09-packaged-sdk-bundle-resources.json",
+        "status": "PASS"
+      },
+      {
+        "errors": [],
+        "path": "09-packaged-sdk-localization.json",
+        "status": "PASS"
+      }
+    ],
+    "dyld": [
+      {
+        "frameworkCount": 93,
+        "machOCount": 98,
+        "path": "08-dyld-closure.json",
+        "scanTimestamp": "2026-12-03T22:25:26.092205+00:00",
+        "unresolvedDependencyCount": 0
+      },
+      {
+        "frameworkCount": 93,
+        "machOCount": 98,
+        "path": "09-packaged-ipa-dyld-closure.json",
+        "scanTimestamp": "2026-12-03T22:26:31.322289+00:00",
+        "unresolvedDependencyCount": 0
+      }
+    ],
+    "mcpRuntimeTests": 5,
+    "originalA2UIGeneratorRevision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+    "productionCompilerLanes": 18,
+    "productionCompilerPackages": 9,
+    "runtimeLinkCases": 7
+  },
+  "originalLogMembers": {
+    "04-mcp-server-everything-integration.log": {
+      "bytes": 1930,
+      "sha256": "37871513274c7592d733726b3a813a8d68f4f306a510a75a8621acb480455848"
+    },
+    "04-production-compiler-acceptance.log": {
+      "bytes": 6256,
+      "sha256": "e29b014bfcf8b61cf0b2dfd9ca4fa96c5dc46e697bb50f2fafd37041616d6a65"
+    },
+    "04-runtime-link-tests.log": {
+      "bytes": 742,
+      "sha256": "7755481bf428af6c2b574e8cabd5c959099830ae72a4bef4acd55db7b1264808"
+    },
+    "07-app-compilation-duration-seconds.txt": {
+      "bytes": 5,
+      "sha256": "49a3aa9873542d6d301ab9a26215403d06c215531c0319344c3a068dec0c9dce"
+    },
+    "07-xcodebuild.raw.log": {
+      "bytes": 16351536,
+      "sha256": "ad3175ae5a339f9c657d1c93484344b24e5c426401571bd38c3b8577e0eb1a22"
+    },
+    "08-dyld-closure.json": {
+      "bytes": 353660,
+      "sha256": "09ec2d6eaecfed1dcb632db025cd0b38559df93452f92ea2f84144f44dcb31d0"
+    },
+    "08-sdk-bundle-resources.json": {
+      "bytes": 10259,
+      "sha256": "b9fe46510154a0da3bddc1706400fd181671fc4a50dfc7cc7768d5b627764131"
+    },
+    "09-ipa-sha256.txt": {
+      "bytes": 95,
+      "sha256": "14b0e65161ed2f82486364a9e4489ec63123e785c4e95c441f309c6f56f6b9f2"
+    },
+    "09-ipa-size-bytes.txt": {
+      "bytes": 10,
+      "sha256": "a952006a0150dc8046090615e493e768b8991fe24c0cc8ff4c601ac4f586fa69"
+    },
+    "09-packaged-ipa-dyld-closure.json": {
+      "bytes": 344048,
+      "sha256": "b57903883d8769e20639058e87735e935d22c03cfe907609648745e1abfb4cec"
+    },
+    "09-packaged-sdk-bundle-resources.json": {
+      "bytes": 10259,
+      "sha256": "b9fe46510154a0da3bddc1706400fd181671fc4a50dfc7cc7768d5b627764131"
+    },
+    "09-packaged-sdk-localization.json": {
+      "bytes": 1025,
+      "sha256": "61a1b7330ebfe504bef82c4a85a9d72bad0cfdf9e27377507872b9dd69d677d2"
+    },
+    "a2ui-generation/result.json": {
+      "bytes": 2613,
+      "sha256": "d3795600a1763ea315a2e0cf9ca3a7b1800f6ef66b8316c27f61bb6e6ace38dd"
+    },
+    "miniapp-upstream-locked-after.json": {
+      "bytes": 2010,
+      "sha256": "5a80130c864bb7f55ff110668771fd3a74cc37e9899b5a80750638630c19bc65"
+    },
+    "miniapp-upstream-locked-before.json": {
+      "bytes": 2010,
+      "sha256": "5a80130c864bb7f55ff110668771fd3a74cc37e9899b5a80750638630c19bc65"
+    },
+    "miniapp-upstream-locked-catalog.json": {
+      "bytes": 2010,
+      "sha256": "5a80130c864bb7f55ff110668771fd3a74cc37e9899b5a80750638630c19bc65"
+    },
+    "sdk-native-export.log": {
+      "bytes": 1539,
+      "sha256": "1b53bb380f45056a09352d0ad3b77f46df8bc8ec8a6b016da9c6ba5c2882c519"
+    },
+    "sdk-native-verify.log": {
+      "bytes": 65,
+      "sha256": "4c9d4a5204d1cbac0f74163fc660f12c97db3b8c023041f4855974835bff7a86"
+    }
+  },
+  "physicalDeviceOrTestFlightAcceptance": false,
+  "publication": {
+    "controlBranchAbsentObserved": true,
+    "existingPublisherCount": 0,
+    "historyComplete": true,
+    "onlyAllowedBindings": {
+      "EXPECTED_SUCCESSFUL_ATTEMPT": 3,
+      "ROOT_ACCEPTANCE_SHA256": "THIS_RECEIPT_SHA256"
+    },
+    "originalPublisherSHA256": "11e560f7ae2333360ca334907e162f45815e65a7a07b5c7eea011da84496aae5",
+    "originalUnboundCallerSHA256": "e70ede7bc020695cc8739900ebb75b45ae7d7701936e50f06bd4e339bfde74bb",
+    "sourceFreezeObserved": true
+  },
+  "requiredSuccessfulSteps": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    39,
+    41,
+    42,
+    43,
+    45,
+    46,
+    47
+  ],
+  "retainedOriginalArtifacts": {
+    "buildLogsArtifactID": 15778434760,
+    "buildLogsZIPBytes": 2938116,
+    "buildLogsZIPSHA256": "fb518d5401c9496bd515e2f5662027e68eb052f1b6b2d861c61df2c21f97434b",
+    "containedUnsignedIPABytes": 315477331,
+    "containedUnsignedIPASHA256": "58fc4afabce6ab72f049155284550505d76c3882255b5d5e97588f9acca3acf7",
+    "prerequisitePacketSHA256": "6f439a58663995dce9ddb79ca6528f29b9c74b7aa895b47fb12a4c6ac3bebb4b",
+    "terminalAPIPacketSHA256": "10b9279a6065e6d1c728b1e27150f263134bc7bc7a831ca7a7f0cb2cc7d2f9d1",
+    "unsignedIPAArtifactID": 15778754613,
+    "unsignedIPAArtifactSHA256": "68dd51f56266b41e66a7932fe7708dd394d559acc27929a16c2f9dda5cd9525e"
+  },
+  "run": 47184938636,
+  "runner": "GitHub Actions 1000028683",
+  "schema": "otz-final05-original-producer-publication-acceptance-v1",
+  "source": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+  "sourceParent": "e81b482efec58e3d9b7dd128842b1ddeef201782",
+  "sourceTree": "7ebb252db552cecba3a6d0604b158b821bc6d4be",
+  "status": "ORIGINAL_PRODUCER_AND_ASSETS_QUALIFIED_FOR_PUBLISHER"
+}

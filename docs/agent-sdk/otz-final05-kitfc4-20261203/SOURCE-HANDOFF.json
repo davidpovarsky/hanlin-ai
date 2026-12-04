@@ -1,0 +1,27 @@
+{
+  "schema": "otz-final05-original-sdk-kitfc4-source-handoff/1",
+  "localProductCommit": "3b2b66e5f0b8d254983b7111ae4c3a9f895768bd",
+  "productTree": "b5a919fd5934ba67d6fe12ee48619b2664f1b4dd",
+  "baseSource": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+  "candidateKit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-otz-final05-kitfc4-20261203",
+  "branch": "hanlin/otz-final05-kitfc4-compatibility-20261203",
+  "defaultProfile": "all original products; selectedProducts null",
+  "changedProductPaths": [
+    "Package.swift",
+    "Packages/HanlinTorahTools/Package.swift",
+    "docs/agent-sdk/unified-package-manifest.json",
+    "Packages/HanlinTorahTools/README.md"
+  ],
+  "independentSourceReviewAgent": "/root/miniapps_presentation_guides",
+  "independentReviewScope": "actual3-file diff, original generator/helper and16recipe Git-body identities; no tests rerun",
+  "selected14QualificationSHA256": "5da8c12827832fb66eeb6c62495a24de4e706574e802cf6907f6d76a4873f0d0",
+  "defaultProfileQualificationSHA256": "48d9c232a3e321be1b8cee2a0d0fc405172a3c8d174c12da828895ef3755d8c7",
+  "nativeTestsExecuted": 0,
+  "abiAccepted": false,
+  "publishedNativeCatalog": false,
+  "installedSDK": false,
+  "currentAppAccepted": false,
+  "testflightUploaded": false,
+  "requiredNativeGate": "Original HanlinTorahToolsTests13 with exactfc4 Core, then coherent original App/compiler/SDK intake; preserve current e09 producer and original release owner."
+}

@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "/mnt/development/projects/agent-workspaces/otz-final05-sdk-kitfc4-20261203/upstream-source/Scripts/SDK/generate_manifest.py", line 454, in <module>
+    text,receipt=generate(selection, profile=args.profile)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/agent-workspaces/otz-final05-sdk-kitfc4-20261203/upstream-source/Scripts/SDK/generate_manifest.py", line 276, in generate
+    manifests=get_manifests(profile)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/agent-workspaces/otz-final05-sdk-kitfc4-20261203/upstream-source/Scripts/SDK/generate_manifest.py", line 155, in get_manifests
+    return list(pool.map(read,paths))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/agent-workspaces/otz-final05-sdk-kitfc4-20261203/upstream-source/Scripts/SDK/generate_manifest.py", line 151, in read
+    run=subprocess.run(["swift","package","--package-path",str(path.parent),"dump-package"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'swift'

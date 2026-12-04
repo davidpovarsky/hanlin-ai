@@ -364,7 +364,19 @@ public final class HanlinAgentWorkflowCoordinator {
                       let definition = run.profile.workflows.first(where: { $0.id == id }) else {
                     throw HanlinHostError.invalidArguments
                 }
-                let subinputs = try resolved(initial.arguments ?? step.arguments.resolve(in: root))
+                let subinputs: HanlinJSONValue
+                if let saved = initial.arguments {
+                    subinputs = try resolved(saved)
+                } else {
+                    guard case .object(let supplied) = try step.arguments.resolve(in: root) else {
+                        throw HanlinHostError.invalidArguments
+                    }
+                    let effective = definition.defaultInputs.merging(supplied.map { ($0.key, $0.value) },
+                        uniquingKeysWith: { _, supplied in supplied })
+                    subinputs = try resolved(.object(try .init(uniqueMembers: effective.map { ($0.key, $0.value) })))
+                }
+                guard case .object = subinputs else { throw HanlinHostError.invalidArguments }
+                // Freeze effective inputs before any child can commit an effect.
                 snapshot?.checkpoints[path]?.arguments = subinputs
                 try await persist()
                 try HanlinHostSchemaValidation(schemaJSON: definition.inputSchema.canonicalJSONData())

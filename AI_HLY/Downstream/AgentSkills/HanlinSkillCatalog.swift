@@ -73,6 +73,7 @@ public final class HanlinSkillCatalog {
     }
 
     private struct SkillEntry {
+        let registrationID = UUID()
         let descriptor: HanlinSkillDescriptor
         let tier: SkillPrecedenceTier
         let isExplicitOverride: Bool
@@ -80,6 +81,7 @@ public final class HanlinSkillCatalog {
         let markdownDocument: SkillMarkdownDocument?
         let sourceDirectoryURL: URL?
         let loader: (@MainActor @Sendable () async -> String)?
+        let instructionInspector: (@MainActor @Sendable () async -> String?)?
         let resourceResolver: (@MainActor @Sendable (String) -> URL?)?
     }
 
@@ -130,7 +132,8 @@ public final class HanlinSkillCatalog {
         markdownDocument: SkillMarkdownDocument? = nil,
         sourceDirectoryURL: URL? = nil,
         instructionLoader: (@MainActor @Sendable () async -> String)? = nil,
-        resourceResolver: (@MainActor @Sendable (String) -> URL?)? = nil
+        resourceResolver: (@MainActor @Sendable (String) -> URL?)? = nil,
+        instructionInspector: (@MainActor @Sendable () async -> String?)? = nil
     ) {
         let entry = SkillEntry(
             descriptor: skill,
@@ -140,6 +143,7 @@ public final class HanlinSkillCatalog {
             markdownDocument: markdownDocument,
             sourceDirectoryURL: sourceDirectoryURL,
             loader: instructionLoader,
+            instructionInspector: instructionInspector,
             resourceResolver: resourceResolver
         )
         if canRegister(entry, replacing: installedSkillEntries[skill.id]) {
@@ -287,7 +291,8 @@ public final class HanlinSkillCatalog {
                      tier: .installedPackage,
                      sourceIdentity: .init(kind: .installedPackage, identifier: source.packageID),
                      instructionLoader: source.instructionLoader,
-                     resourceResolver: source.resourceResolver)
+                     resourceResolver: source.resourceResolver,
+                     instructionInspector: source.instructionInspector)
         }
 
         // 4. Custom Skills and User Overrides from SkillStore
@@ -491,6 +496,36 @@ public final class HanlinSkillCatalog {
     public func resolve(rawID: String) -> HanlinSkillDescriptor? {
         guard let id = try? HanlinSkillID(validating: rawID) else { return nil }
         return resolve(id: id)
+    }
+
+    /// Reads the currently selected installed instructions for management only.
+    /// Disabled packages require their original owner's explicit inspection route.
+    /// This does not refresh policy, load a Skill into a session, or enable execution.
+    public func inspectInstalledInstructions(for skill: HanlinSkillDescriptor) async -> String? {
+        guard let entry = installedSkillEntries[skill.id], entry.descriptor == skill else { return nil }
+        let text: String?
+        if let inspector = entry.instructionInspector {
+            text = await inspector()
+        } else {
+            switch entry.descriptor.instructions {
+            case .inline(let instructions):
+                text = instructions
+            case .resource(let path):
+                guard entry.tier != .installedPackage
+                        || skillEntries[skill.id]?.registrationID == entry.registrationID else { return nil }
+                if let loader = entry.loader {
+                    text = await loader()
+                } else if let url = HanlinApplicationResources.bundle.url(forResource: path, withExtension: nil) {
+                    text = try? String(contentsOf: url, encoding: .utf8)
+                } else {
+                    text = nil
+                }
+            }
+        }
+        // Even identical descriptors can belong to a new generation or source.
+        guard !Task.isCancelled,
+              installedSkillEntries[skill.id]?.registrationID == entry.registrationID else { return nil }
+        return text
     }
 
     /// Loads the full instruction text for a skill.

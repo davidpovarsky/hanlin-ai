@@ -1,0 +1,111 @@
+{
+  "catalog": {
+    "bytes": 29918,
+    "catalogAssetId": 829429704,
+    "path": "docs/native-artifacts.json",
+    "producerSource": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+    "releaseId": 468455140,
+    "releaseTag": "sdk-native-v1-daa3e80bc593c49502bf9a3bddce895e34b9a4abccb14d1182895f9b270c490d",
+    "sha256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b"
+  },
+  "disposition": "NO_SOURCE_OR_DISTRIBUTION_FAULT_FOUND_IN_REVIEWED_SCOPE",
+  "limits": {
+    "KitFC4Native13": false,
+    "MaktabahNativeApp": false,
+    "MiniAppsSimulator": false,
+    "TestFlight": false,
+    "buildsByReviewer": 0,
+    "compilerImport": false,
+    "dispatchesByReviewer": 0,
+    "generatorRunsByReviewer": 0,
+    "installedVerifySource": false,
+    "installerRunByReviewer": false,
+    "testsByReviewer": 0
+  },
+  "observations": {
+    "actualOnlyDirtyPath": "docs/native-artifacts.json",
+    "all16InputsRehashedAgainst": [
+      "actualWorktree",
+      "parent535598",
+      "producerE09",
+      "catalog",
+      "generationReceipt"
+    ],
+    "all16Match": true,
+    "defaultProfile": {
+      "applicationSources": 643,
+      "products": 56,
+      "selectedProducts": null,
+      "targets": 127
+    },
+    "diff": {
+      "deletions": 84,
+      "insertions": 84
+    },
+    "frameworkIdentitiesPreserved": true,
+    "frameworkIdentityCount": 15,
+    "frameworkIdentityIncludes": [
+      "target",
+      "archive",
+      "installPath",
+      "root",
+      "library platform",
+      "library variant",
+      "architectures",
+      "library binary path"
+    ],
+    "freshGitHubRelease": {
+      "assetMatches": 20,
+      "catalogDigestMatches": true,
+      "compared": [
+        "name",
+        "id",
+        "size",
+        "digest",
+        "browser_download_url",
+        "uploaded state"
+      ],
+      "draft": false,
+      "prerelease": false,
+      "public": true,
+      "targetCommitish": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059"
+    },
+    "generatedDefaultsByteIdenticalToParent": true,
+    "nativeScriptMetadataChanges": [
+      "generatorSHA256",
+      "xcode"
+    ],
+    "nativeScriptToolchain": "Xcode 27.2 Build 27B52",
+    "nodeChangedPathIntersections": [],
+    "nodeSourceRoots": 19,
+    "originalGeneratorAndInstallerByteIdenticalToE09": true,
+    "otherNativeScriptMetadataPreserved": true,
+    "supportArtifactCount": 5
+  },
+  "parent": {
+    "local": "535598a951dac2fb9e4c3fc09defecf260abf73d",
+    "public": "a4a042d452de08dca1219f424e452fc8ed72a95b",
+    "tree": "d0e950fe9a1c7d3492419f13a05fd64e468490d5"
+  },
+  "requiredNext": "Original owner commits/publishes this exact original distribution; then actual native_artifacts install/verify-source and source-bound matching-compiler consumer/Simulator gates.",
+  "reviewedReceipts": [
+    {
+      "bytes": 24875,
+      "path": "distribution-successor/product.diff",
+      "sha256": "0511ecc61dbe09016e74889d588f0ccf767719fc6f9d9dd6cd230684e3097f30"
+    },
+    {
+      "bytes": 8127,
+      "path": "distribution-successor/DISTRIBUTION-GENERATION.json",
+      "sha256": "77532ea807f158907b6426e0a42c0b3669cc14bad1d6ea72d7b5b6ad2ca9f9dc"
+    },
+    {
+      "bytes": 10342,
+      "path": "ORIGINAL-PUBLISHED-CATALOG-ACCEPTANCE.json",
+      "sha256": "8845f1333e8d51302fb503f32abbaa24ae6a2b7f590d67475465ade341adcdf5"
+    }
+  ],
+  "reviewer": "OTZ-FINAL-05-EXPERIENCES",
+  "schema": "otz-final05-experiences-original-distribution-review/1",
+  "sourceWorktree": "/mnt/development/projects/worktrees/hanlin-otz-final05-e09-native-distribution-20261203"
+}

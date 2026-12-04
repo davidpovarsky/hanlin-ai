@@ -1,0 +1,68 @@
+{
+  "actualGitDiffs": [
+    {
+      "base": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+      "changedPaths": [
+        "Package.swift",
+        "Packages/HanlinTorahTools/Package.swift",
+        "Packages/HanlinTorahTools/README.md",
+        "docs/agent-sdk/unified-package-manifest.json"
+      ],
+      "intersectingSourceRoots": [],
+      "tip": "3b2b66e5f0b8d254983b7111ae4c3a9f895768bd"
+    },
+    {
+      "base": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+      "changedPaths": [
+        "Package.swift",
+        "Packages/HanlinTorahTools/Package.swift",
+        "Packages/HanlinTorahTools/README.md",
+        "docs/agent-sdk/otz-final05-kitfc4-20261203/FILES.json",
+        "docs/agent-sdk/otz-final05-kitfc4-20261203/GRAPH-QUALIFICATION.json",
+        "docs/agent-sdk/otz-final05-kitfc4-20261203/KIT-PIN-CHANGE.json",
+        "docs/agent-sdk/otz-final05-kitfc4-20261203/README.md",
+        "docs/agent-sdk/otz-final05-kitfc4-20261203/SOURCE-HANDOFF.json",
+        "docs/agent-sdk/otz-final05-kitfc4-20261203/UPSTREAM-DEFAULT-QUALIFICATION.json",
+        "docs/agent-sdk/otz-final05-kitfc4-20261203/upstream-default-baseline.stderr",
+        "docs/agent-sdk/otz-final05-kitfc4-20261203/upstream-worktree-default-baseline.json",
+        "docs/agent-sdk/otz-final05-kitfc4-20261203/upstream-worktree-default-kitfc4.json",
+        "docs/agent-sdk/unified-package-manifest.json"
+      ],
+      "intersectingSourceRoots": [],
+      "tip": "535598a951dac2fb9e4c3fc09defecf260abf73d"
+    }
+  ],
+  "atUTC": "2026-12-03T22:22:31.127023+00:00",
+  "attempt": 3,
+  "boundary": "Only source-scope comparison against authentic prepared Node Host manifest. Original install, current Widget overlay, validate_node_support, verify-source, compiler imports and whole-App gates remain required. No inherited native or Kit-fc4 test PASS.",
+  "miniAppSDKManifestBytes": 5268718,
+  "miniAppSDKManifestSHA256": "79aa08b28d3ec72afbc0198834350d60cfc65a99355c41d7ad21397e56ab2885",
+  "originalSourceRoots": [
+    "AI_HLY/Downstream",
+    "Packages/HanlinAppExtensionsSDK",
+    "Packages/HanlinExpoNativeAPI",
+    "Packages/HanlinExpoNativeAPIJS",
+    "Packages/HanlinExpoRuntime",
+    "Packages/HanlinExpoUI",
+    "Packages/HanlinNativeScriptRuntime",
+    "Packages/HanlinPlatform",
+    "Scripts/CI",
+    "Scripts/Expo",
+    "Scripts/ExpoNativeAPI",
+    "Scripts/MiniApps",
+    "Scripts/NativeScript",
+    "Scripts/ProductSplit",
+    "Tools/SwiftUIBridge",
+    "docs/hanlin-expo-runtime.md",
+    "docs/hanlin-nativescript-guide.md",
+    "docs/miniapp-sdk",
+    "docs/widget-engines"
+  ],
+  "result": "NO_ORIGINAL_NODE_SDK_SOURCE_ROOT_CHANGED_BY_KIT_FORWARD_COHORT",
+  "run": 47184938636,
+  "runtimeArchiveSHA256": "d4cbbe29fb38e03a9ec802f186c0d65730eb070becb700e87aff1d2339efe238",
+  "schema": "otz-final05-original-node-sdk-forward-source-scope-v1",
+  "source": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+  "sourceInputCount": 401,
+  "sourceInputSHA256": "ea41cbaa4eb6cf08161a79dda54e3df6546ec640bc8960df1edfeb8a39789983"
+}

@@ -79,6 +79,7 @@ struct HanlinAgentConfigurationView: View {
                 } label: {
                     LabeledContent(text("Workflows"), value: profile.workflows.count.formatted())
                 }
+                .accessibilityIdentifier("hanlin-agent-workflow-library")
             } footer: {
                 Text(text("Create, edit and reuse workflows with variables, conditions and dependencies."))
             }
@@ -332,6 +333,7 @@ struct HanlinAgentConfigurationView: View {
                     }.padding()
                 }
                 .navigationTitle(text("Preview home"))
+                .accessibilityIdentifier("hanlin-agent-home-preview-screen")
             }
             .accessibilityIdentifier("hanlin-agent-home-preview-open")
             if profile.home.kind == .openUI {

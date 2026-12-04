@@ -229,6 +229,9 @@ struct ProductionSystemSkillsTests {
         let resolvedGen1 = try #require(catalog.resolve(rawID: "gen-skill"))
         let instructions1 = await catalog.loadInstructions(for: resolvedGen1)
         #expect(instructions1 == "GEN 1 DOC CONTENT")
+        let inspectGeneration1 = try #require(HanlinProductionSkillSources.current(scriptingPlatform: platform)
+            .first { $0.descriptor.id == resolvedGen1.id }?.instructionInspector)
+        #expect(await inspectGeneration1() == "GEN 1 DOC CONTENT")
 
         // 1. Initial package resource = GEN_1_RESOURCE
         let res1URL = try #require(catalog.resolveResourceURL(skillID: resolvedGen1.id, relativePath: "references/resource.txt"))
@@ -251,6 +254,10 @@ struct ProductionSystemSkillsTests {
         let resolvedGen2 = try #require(catalog.resolve(rawID: "gen-skill"))
         let instructions2 = await catalog.loadInstructions(for: resolvedGen2)
         #expect(instructions2 == "GEN 2 UPDATED CONTENT")
+        #expect(await inspectGeneration1() == nil, "A retained inspector must not cross installed generations.")
+        let inspectGeneration2 = try #require(HanlinProductionSkillSources.current(scriptingPlatform: platform)
+            .first { $0.descriptor.id == resolvedGen2.id }?.instructionInspector)
+        #expect(await inspectGeneration2() == "GEN 2 UPDATED CONTENT")
 
         // 2. After update: resource = GEN_2_RESOURCE
         let res2URL = try #require(catalog.resolveResourceURL(skillID: resolvedGen2.id, relativePath: "references/resource.txt"))
@@ -263,6 +270,8 @@ struct ProductionSystemSkillsTests {
         let resolvedRollback = try #require(catalog.resolve(rawID: "gen-skill"))
         let instructionsRollback = await catalog.loadInstructions(for: resolvedRollback)
         #expect(instructionsRollback == "GEN 1 DOC CONTENT")
+        #expect(await inspectGeneration2() == nil)
+        #expect(await catalog.inspectInstalledInstructions(for: resolvedRollback) == "GEN 1 DOC CONTENT")
 
         // 3. After rollback: resource = GEN_1_RESOURCE
         let resRollbackURL = try #require(catalog.resolveResourceURL(skillID: resolvedRollback.id, relativePath: "references/resource.txt"))
@@ -308,6 +317,9 @@ struct ProductionSystemSkillsTests {
         let resURL = try #require(catalog.resolveResourceURL(skillID: resolved.id, relativePath: "references/doc.md"))
         let content = try String(contentsOf: resURL, encoding: .utf8)
         #expect(content == "LIFECYCLE DOC CONTENT")
+        let inspectOriginalPackage = try #require(HanlinProductionSkillSources.current(scriptingPlatform: platform)
+            .first { $0.descriptor.id == resolved.id }?.instructionInspector)
+        #expect(await catalog.inspectInstalledInstructions(for: resolved) == content)
 
         // 2. Disable package -> skill disappears immediately from catalog (resource unavailable)
         await platform.setEnabled(false, for: installedID)
@@ -315,6 +327,10 @@ struct ProductionSystemSkillsTests {
         #expect(catalog.resolve(rawID: "lifecycle-skill") == nil)
         #expect(catalog.resolveResourceURL(skillID: resolved.id, relativePath: "references/doc.md") == nil)
         #expect(catalog.allInstalledSkills().contains { $0.id == resolved.id })
+
+        #expect(await catalog.inspectInstalledInstructions(for: resolved) == "LIFECYCLE DOC CONTENT")
+        #expect(await inspectOriginalPackage() == "LIFECYCLE DOC CONTENT")
+        #expect(platform.installedPackages.first?.enabled == false)
 
         // A fresh platform/catalog must discover the persisted disabled package
         // without changing its enabled state or admitting execution/resources.
@@ -325,6 +341,7 @@ struct ProductionSystemSkillsTests {
         reopenedCatalog.synchronizeProductionSkills(scriptingPlatform: reopenedPlatform)
         #expect(reopenedCatalog.allInstalledSkills().contains { $0.id == resolved.id })
         #expect(reopenedCatalog.resolve(id: resolved.id) == nil)
+        #expect(await reopenedCatalog.inspectInstalledInstructions(for: resolved) == "LIFECYCLE DOC CONTENT")
         #expect(reopenedCatalog.resolveResourceURL(skillID: resolved.id, relativePath: "references/doc.md") == nil)
         #expect(reopenedPlatform.installedPackages.first?.enabled == false)
 
@@ -335,6 +352,7 @@ struct ProductionSystemSkillsTests {
         let reenabledURL = try #require(catalog.resolveResourceURL(skillID: resolved.id, relativePath: "references/doc.md"))
         let reenabledContent = try String(contentsOf: reenabledURL, encoding: .utf8)
         #expect(reenabledContent == "LIFECYCLE DOC CONTENT")
+        #expect(await catalog.inspectInstalledInstructions(for: resolved) == reenabledContent)
         #expect(catalog.allInstalledSkills().contains { $0.id == resolved.id })
 
         // 4. Uninstall package -> skill disappears and resource resolver fails (resource unavailable)
@@ -344,6 +362,8 @@ struct ProductionSystemSkillsTests {
         #expect(catalog.resolveResourceURL(skillID: resolved.id, relativePath: "references/doc.md") == nil)
 
         #expect(!catalog.allInstalledSkills().contains { $0.id == resolved.id })
+        #expect(await catalog.inspectInstalledInstructions(for: resolved) == nil)
+        #expect(await inspectOriginalPackage() == nil, "Uninstall invalidates retained source inspection.")
 
         // Clean up
         catalog.synchronizeProductionSkills()
@@ -499,6 +519,121 @@ struct ProductionSystemSkillsTests {
         #expect(catalog.allSkills().isEmpty)
         #expect(catalog.resolve(id: descriptor.id) == nil)
     }
+    @Test("Disabled installed instructions use the owner's inspection without enabling execution")
+    func disabledInstalledInstructionInspectionPreservesExecutionAndPrecedence() async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "SkillInspection-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        let descriptor = try HanlinSkillDescriptor(id: HanlinSkillID(validating: "inspection-disabled"),
+            title: "Disabled package", summary: "Original description", instructions: .resource(path: "references/doc.md"))
+        var inspections = 0
+        let source = HanlinInstalledSkillSource(descriptor: descriptor, packageID: "inspection.original", sourceEnabled: false,
+            instructionLoader: {
+                Issue.record("Management inspection used the executable loader.")
+                return "unexpected"
+            }, resourceResolver: { _ in
+                Issue.record("Management inspection used the executable resource resolver.")
+                return nil
+            }, instructionInspector: {
+                inspections += 1
+                return "Original instructions שלום 😀"
+            })
+        let catalog = HanlinSkillCatalog()
+        catalog.useInstalledSkillProvider { [source] }
+        catalog.refreshFromStore(skillStore: store)
+        #expect(inspections == 0, "Catalog discovery must stay metadata-only.")
+        #expect(catalog.allInstalledSkills().contains { $0 == descriptor })
+        #expect(catalog.resolve(id: descriptor.id) == nil)
+        #expect(await catalog.inspectInstalledInstructions(for: descriptor) == "Original instructions שלום 😀")
+        #expect(inspections == 1)
+        #expect(catalog.resolve(id: descriptor.id) == nil)
+        #expect(catalog.resolveResourceURL(skillID: descriptor.id, relativePath: "references/doc.md") == nil)
+
+        let replacement = try HanlinSkillDescriptor(id: descriptor.id, title: "Override",
+            summary: "Selected override", instructions: .inline("Override instructions"))
+        catalog.register(skill: replacement, tier: .userOverride, isExplicitOverride: true,
+            sourceIdentity: .init(kind: .userOverride, identifier: descriptor.id.rawValue))
+        #expect(await catalog.inspectInstalledInstructions(for: descriptor) == nil,
+            "A stale descriptor must not borrow the selected override's instructions.")
+        #expect(await catalog.inspectInstalledInstructions(for: replacement) == "Override instructions")
+        #expect(inspections == 1, "The hidden package must not be consulted.")
+        catalog.reset()
+        #expect(await catalog.inspectInstalledInstructions(for: replacement) == nil)
+    }
+
+    @Test("Late installed instruction results cannot outlive their registration or request",
+          arguments: ["replace", "remove", "cancel"])
+    func installedInstructionInspectionRejectsStaleCompletion(_ change: String) async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "SkillInspectionRace-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        let descriptor = try HanlinSkillDescriptor(id: HanlinSkillID(validating: "inspection-race"),
+            title: "Package", summary: "Same descriptor across generations", instructions: .resource(path: "guide.md"))
+        let started = AsyncStream<Void>.makeStream()
+        var finish: CheckedContinuation<String?, Never>?
+        let source = HanlinInstalledSkillSource(descriptor: descriptor, packageID: "inspection.race", sourceEnabled: false,
+            instructionLoader: { Issue.record("Unexpected execution loader"); return "" },
+            resourceResolver: { _ in Issue.record("Unexpected execution resource"); return nil },
+            instructionInspector: {
+                await withCheckedContinuation { continuation in
+                    finish = continuation
+                    started.continuation.yield(())
+                }
+            })
+        let catalog = HanlinSkillCatalog()
+        catalog.useInstalledSkillProvider { [source] }
+        catalog.refreshFromStore(skillStore: store)
+        let pending = Task { await catalog.inspectInstalledInstructions(for: descriptor) }
+        var iterator = started.stream.makeAsyncIterator()
+        await iterator.next()
+        switch change {
+        case "replace":
+            let replacement = HanlinInstalledSkillSource(descriptor: descriptor, packageID: "inspection.race",
+                sourceEnabled: false, instructionLoader: { "" }, resourceResolver: { _ in nil },
+                instructionInspector: { "Current generation" })
+            catalog.useInstalledSkillProvider { [replacement] }
+            catalog.refreshFromStore(skillStore: store)
+            #expect(await catalog.inspectInstalledInstructions(for: descriptor) == "Current generation")
+        case "remove":
+            catalog.reset()
+        case "cancel":
+            pending.cancel()
+        default:
+            Issue.record("Unknown fixture")
+        }
+        let continuation = try #require(finish)
+        continuation.resume(returning: "Obsolete generation")
+        started.continuation.finish()
+        #expect(await pending.value == nil)
+        #expect(catalog.resolve(id: descriptor.id) == nil)
+    }
+
+    @Test("Installed instruction reads preserve original generation paths and reject escapes")
+    func installedInstructionInspectionUsesOnlySafeGenerationResources() throws {
+        let fixture = FileManager.default.temporaryDirectory.appending(path: "SkillInspectionPaths-\(UUID().uuidString)")
+        let root = fixture.appending(path: "generation")
+        let source = root.appending(path: "source/references")
+        let outside = fixture.appending(path: "generation-outside")
+        try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: outside, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: fixture) }
+        let original = "Original source שלום 😀\r\n"
+        try Data(original.utf8).write(to: source.appending(path: "guide.md"))
+        try Data("Not this generation".utf8).write(to: outside.appending(path: "guide.md"))
+        #expect(HanlinProductionSkillSources.inspectInstructions(in: root, relativePath: "references/guide.md") == original)
+        #expect(HanlinProductionSkillSources.inspectInstructions(in: root, relativePath: "source/references/guide.md") == original)
+        for invalid in ["", "/guide.md", "../generation-outside/guide.md", "references/../../guide.md", "guide\0.md"] {
+            #expect(HanlinProductionSkillSources.inspectInstructions(in: root, relativePath: invalid) == nil)
+        }
+        #expect(HanlinProductionSkillSources.inspectInstructions(in: root, relativePath: "missing.md") == nil)
+        #expect(HanlinProductionSkillSources.inspectInstructions(in: root, relativePath: "source/references") == nil)
+        try FileManager.default.createSymbolicLink(at: root.appending(path: "escaped.md"),
+            withDestinationURL: outside.appending(path: "guide.md"))
+        #expect(HanlinProductionSkillSources.inspectInstructions(in: root, relativePath: "escaped.md") == nil)
+        try Data("Current artifact".utf8).write(to: root.appending(path: "guide.md"))
+        #expect(HanlinProductionSkillSources.inspectInstructions(in: root, relativePath: "guide.md") == "Current artifact")
+    }
+
     // A user's persisted per-Skill switch is independent of domain policy.
     private func isolatedDomainStore() -> SkillStore {
         let root = FileManager.default.temporaryDirectory.appending(path: "SkillDomain-\(UUID().uuidString)")

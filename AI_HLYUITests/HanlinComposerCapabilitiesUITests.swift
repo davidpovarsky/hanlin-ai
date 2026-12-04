@@ -184,6 +184,104 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         XCTAssertFalse(editChip(reference: fixtureReference).exists)
     }
 
+
+    func testEnglishLegacyNearbyMapConfigurationPreservesDraft() throws {
+        try assertLegacyNearbyMapConfiguration(language: "en", locale: "en_US",
+                                               areaTitle: "Nearby search area")
+    }
+
+    func testHebrewLegacyNearbyMapConfigurationPreservesDraft() throws {
+        try assertLegacyNearbyMapConfiguration(language: "he", locale: "he_IL",
+                                               areaTitle: "אזור חיפוש בסביבה")
+    }
+
+    /// The real legacy catalog entry supplies these labels and the required
+    /// location field. Do not enable the synthetic Catalog & Map descriptor.
+    private func assertLegacyNearbyMapConfiguration(language: String, locale: String,
+                                                    areaTitle: String) throws {
+        let input = launch(language: language, locale: locale)
+        clear(input)
+        let draft = "Nearby map draft שלום 🌍 " + UUID().uuidString
+        input.typeText(draft)
+        expectValue(draft, in: input)
+        let activityCount = toolActivities.count
+        let reference = "4:tool13:hanlin-legacy23:search_nearby_locations"
+
+        openBubble()
+        tapInBubble(app.buttons["hanlin-composer-open-capabilities"].firstMatch)
+        let search = app.textFields["hanlin-capability-search"].firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("search_nearby_locations")
+        let row = app.buttons["hanlin-capability-attach-" + reference].firstMatch
+        tapInBubble(row)
+        XCTAssertTrue(configurationDone.waitForExistence(timeout: 5))
+        XCTAssertFalse(configurationDone.isEnabled,
+                       "The original required location must block confirmation before selection")
+
+        let map = element("hanlin-capability-location-map")
+        revealInBubble(map)
+        XCTAssertEqual(map.label, areaTitle, "The original MapKit surface must use the actual locale")
+        XCTAssertTrue(app.staticTexts[areaTitle].firstMatch.exists,
+                      "The production location field must show its localized title")
+        map.coordinate(withNormalizedOffset: CGVector(dx: 0.62, dy: 0.44)).tap()
+
+        let latitude = app.textFields["hanlin-capability-input-location.latitude"].firstMatch
+        let longitude = app.textFields["hanlin-capability-input-location.longitude"].firstMatch
+        let radius = app.textFields["hanlin-capability-input-location.radiusMeters"].firstMatch
+        revealInBubble(latitude)
+        let coordinateSelected = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            guard let latitudeText = latitude.value as? String,
+                  let longitudeText = longitude.value as? String,
+                  let latitudeValue = Double(latitudeText),
+                  let longitudeValue = Double(longitudeText) else { return false }
+            return latitudeValue.isFinite && longitudeValue.isFinite
+                && (-90...90).contains(latitudeValue) && (-180...180).contains(longitudeValue)
+        }, object: latitude)
+        XCTAssertEqual(XCTWaiter.wait(for: [coordinateSelected], timeout: 5), .completed,
+                       "A real MapKit selection must populate both native coordinate fields")
+        let selectedLatitude = try XCTUnwrap(latitude.value as? String)
+        let selectedLongitude = try XCTUnwrap(longitude.value as? String)
+        revealInBubble(radius)
+        expectValue("1000", in: radius)
+        radius.coordinate(withNormalizedOffset: CGVector(dx: 0.88, dy: 0.5)).doubleTap()
+        radius.typeText("1500")
+        expectValue("1500", in: radius)
+        XCTAssertTrue(configurationDone.isEnabled && configurationDone.isHittable,
+                      "The original confirmation must be reachable with valid coordinates")
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "production-nearby-map-" + language
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+
+        tapInBubble(configurationDone)
+        closeBubble()
+        expectValue(draft, in: input)
+        let chip = editChip(reference: reference)
+        XCTAssertTrue(chip.waitForExistence(timeout: 5),
+                      "The selected production tool must retain its provider-scoped identity")
+        chip.tap()
+        XCTAssertTrue(configurationDone.waitForExistence(timeout: 5))
+        revealInBubble(map)
+        XCTAssertEqual(map.label, areaTitle)
+        revealInBubble(latitude)
+        expectValue(selectedLatitude, in: latitude)
+        revealInBubble(longitude)
+        expectValue(selectedLongitude, in: longitude)
+        revealInBubble(radius)
+        expectValue("1500", in: radius)
+        XCTAssertEqual(toolActivities.count, activityCount,
+                       "Selecting, editing and reopening the form must not execute the tool")
+        tapInBubble(configurationDone)
+        closeBubble()
+        expectValue(draft, in: input)
+        removeAttachments()
+        XCTAssertFalse(editChip(reference: reference).exists)
+        expectValue(draft, in: input)
+        XCTAssertEqual(toolActivities.count, activityCount,
+                       "Removing the attachment must not execute the tool or send the draft")
+    }
+
     // SwiftUI merges the configuration stack into its parent's AX container.
     // Its real child controls retain distinct identifiers in the captured tree.
     private var configurationDone: XCUIElement {
