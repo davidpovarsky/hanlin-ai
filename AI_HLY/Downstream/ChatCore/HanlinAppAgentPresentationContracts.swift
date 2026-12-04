@@ -23,6 +23,9 @@ struct HanlinAppAgentRowBinding: Hashable, Sendable {
 protocol HanlinAppAgentPresentationConsumer: AnyObject {
     var modelInstructions: String? { get }
     func installed(session: HanlinAgentSession)
+    func preparePresentation(session: HanlinHostSession, reference: HanlinAppAgentRowReference,
+                             profile: HanlinAgentProfile?) throws
+    func discardPreparedPresentation(session: HanlinHostSession, reference: HanlinAppAgentRowReference)
     func validateCompleteParts(_ parts: [HanlinChatStructuredPart]) throws
     func receive(_ event: HanlinAgentEvent, binding: HanlinAppAgentRowBinding) throws
     func hasVisibleModelOutput(_ event: HanlinAgentEvent) -> Bool
@@ -36,6 +39,9 @@ protocol HanlinAppAgentPresentationConsumer: AnyObject {
 
 extension HanlinAppAgentPresentationConsumer {
     var modelInstructions: String? { nil }
+    func preparePresentation(session: HanlinHostSession, reference: HanlinAppAgentRowReference,
+                             profile: HanlinAgentProfile?) throws {}
+    func discardPreparedPresentation(session: HanlinHostSession, reference: HanlinAppAgentRowReference) {}
     func hasVisibleModelOutput(_ event: HanlinAgentEvent) -> Bool { false }
     func hostResult(_ result: HanlinHostResultEvent) {}
     func hostProgress(_ progress: HanlinHostProgressEvent) {}

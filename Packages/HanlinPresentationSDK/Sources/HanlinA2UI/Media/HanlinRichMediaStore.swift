@@ -19,6 +19,8 @@ public actor HanlinRichMediaStore {
     public struct LinkMetadata: Sendable {
         public let source: URL
         public let title: String
+        /// Optional display metadata supplied by the fetched page, not verified publisher identity.
+        public let siteName: String?
         public let summary: String
         public let thumbnail: URL?
         public let created: Date
@@ -201,7 +203,7 @@ public actor HanlinRichMediaStore {
     }
 
     @concurrent
-    private static func parseMetadata(_ data: Data, source: URL) async throws -> LinkMetadata {
+    static func parseMetadata(_ data: Data, source: URL) async throws -> LinkMetadata {
         // Reuse Hanlin's already-pinned HTML parser. It executes no page scripts
         // and fetches no linked resource while parsing these bounded bytes.
         let document = try SwiftSoup.parse(String(decoding: data, as: UTF8.self), source.absoluteString)
@@ -211,11 +213,14 @@ public actor HanlinRichMediaStore {
         else { title = try document.title() }
         let description = try document.select("meta[property=og:description]").first()?.attr("content")
             ?? document.select("meta[name=description]").first()?.attr("content") ?? ""
+        let rawSiteName = try document.select("meta[property=og:site_name]").first()?.attr("content")
+        let siteName = rawSiteName?.trimmingCharacters(in: .whitespacesAndNewlines)
         let image = try document.select("meta[property=og:image]").first()?.attr("content")
         let imageURL = image.flatMap { URL(string: $0, relativeTo: source)?.absoluteURL }
             .flatMap { HanlinRemoteMediaURL($0.absoluteString)?.url }
         return LinkMetadata(source: source,
             title: String((title.isEmpty ? (source.host ?? "") : title).prefix(512)),
+            siteName: siteName.flatMap { $0.isEmpty ? nil : String($0.prefix(256)) },
             summary: String(description.prefix(2048)), thumbnail: imageURL, created: Date())
     }
 
