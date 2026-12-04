@@ -42,7 +42,7 @@ public enum HanlinCoreAIProvider {
         supportsToolUse: Bool = false
     ) -> HanlinChatModelConfiguration {
         .init(modelID: modelID, baseModelID: modelID, displayName: displayName,
-              company: "APPLE", apiType: apiType, endpoint: resourcesURL, apiKey: "",
+              company: "COREAI", apiType: apiType, endpoint: resourcesURL, apiKey: "",
               temperature: temperature, maxTokens: maxTokens,
               supportsToolUse: supportsToolUse)
     }
