@@ -29,6 +29,14 @@ canonical parameter encoding, original decoder and weatherService execution are
 unchanged. The original HanlinAppleJSONValueTransport result encoding continues
 to preserve native historical/baseline/metadata Date precision.
 
+The original HanlinHostCallContext initializer preserves declared capabilities
+and adds "all" for the personal-host policy. The family check therefore does not
+deny a normally constructed context solely because its declared metadata names
+another family. The new fixture verifies that unchanged policy and the actual
+typed byte-budget rejection. Existing operation allowlists remain independently
+enforced. No context initializer, authority policy or shared error formatter is
+modified by this leaf.
+
 The fixed .weather Tool admits its complete raw argument envelope with the same
 standard policy before generic Data and JSON parsing. Descriptor matching,
 Composer fields, allowed envelope keys, native dispatch, result formatting and
@@ -63,7 +71,7 @@ The new serialized MainActor suite contains 14 methods / 31 expanded cases:
 | UTF-8 transport charges accented/Hebrew/astral bytes | 3 |
 | Inclusive Host boundary retains original object and operation agreement errors | 2 |
 | Admitted Host keeps exact original closed-key validation | 1 |
-| Existing operation scope, schema, cancellation and known-family capability precedence | 4 |
+| Existing operation scope, schema and cancellation precedence; preserved personal Host capability policy | 4 |
 | Original primary/comparison typed-resource rejection | 2 |
 | Tool oversized malformed/whitespace input before attachment lookup | 3 |
 | Tool UTF-8 byte admission | 2 |
@@ -107,3 +115,14 @@ Whole-file inverse proofs recover both original production files byte-for-byte;
 all source outside the exact four paths and shared Git configuration remain
 unchanged. Source hashes, grammar, independent review and final handoff are
 retained under evidence/hanlin-completion-a88b616f/weather-host-input.
+
+## Independent fixture correction
+
+Full independent source review of 408e9e272953739535edb47190f85124e89eaae9
+identified an impossible test expectation: a normally initialized personal Host
+context cannot yield a family-capability denial from declared metadata alone.
+The successor changes only that test and this document. The two production files
+remain byte-identical to 408e9e. The original peer finding and source-freeze
+receipts are preserved. All 14 methods / 31 cases remain AUTHORED_NOT_RUN;
+the corrected test receives a separate portable syntax check, recorded in
+FIXTURE-CORRECTION-04.json. No App or native test is replayed.
