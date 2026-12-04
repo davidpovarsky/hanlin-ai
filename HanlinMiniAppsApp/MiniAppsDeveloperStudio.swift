@@ -1167,10 +1167,20 @@ private struct MiniAppsStudioPropertiesView: View {
     @State private var isLoading = true
     @State private var showsComponents = false
     @State private var showsBindings = false
+    @State private var showsPropertyInsertion = false
 
     var body: some View {
         NavigationStack {
             Form {
+                if project.engine == "expo" {
+                    Section {
+                        Button(studioPropertyInsertionText("Add property"), systemImage: "plus") {
+                            showsPropertyInsertion = true
+                        }
+                        .disabled(project.isBusy || isLoading)
+                        .accessibilityIdentifier("miniapps-visual-add-property")
+                    }
+                }
                 if isLoading {
                     ProgressView(studioText("Reading source properties…"))
                 } else if let inspection = project.visualInspection,
@@ -1255,6 +1265,9 @@ private struct MiniAppsStudioPropertiesView: View {
             }
             .sheet(isPresented: $showsBindings) {
                 MiniAppsStudioBindingsView(project: project)
+            }
+            .sheet(isPresented: $showsPropertyInsertion) {
+                MiniAppsStudioPropertyInsertionView(project: project)
             }
             .task(id: "\(project.version):\(project.selection.location)") {
                 isLoading = true

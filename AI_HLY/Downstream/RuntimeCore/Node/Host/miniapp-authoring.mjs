@@ -8,6 +8,7 @@ import {assistantToolSourceEntries, assistantToolWrapper} from './miniapp-assist
 import {appleTypeOverlays} from './apple-type-overlays.mjs';
 import {inspectMiniAppComponentOutline} from './miniapp-component-outline.mjs';
 import {createMiniAppVisualBindings, bindingDiagnosticDelta} from './miniapp-visual-bindings.mjs';
+import {createMiniAppVisualPropertyInsertion} from './miniapp-visual-property-insertion.mjs';
 
 const engines = new Set(['expo', 'nativescript', 'scriptwidget']);
 const ignoredDirectories = new Set(['node_modules', '.git', '.hanlin-build', '.hanlin-authoring']);
@@ -1015,7 +1016,8 @@ export async function runMiniAppOperation(request, {sdkRoot, compiler} = {}) {
 /** Visual edits are bounded proposals from the original TypeScript program.
  * No source is executed or written; Studio retains the existing save/build path. */
 async function inspectVisualMiniApp({ts, service, file, source, position, version, input, sdk, parsed,
-  runtimeKind, appleTypesSHA256, edit, includeVisualBindings = false, bindingEdit, bindingFile, validateBindingProposal}) {
+  runtimeKind, appleTypesSHA256, edit, includeVisualBindings = false, bindingEdit, bindingFile, validateBindingProposal,
+  includeVisualPropertyInsertion = false, propertyInsertionEdit}) {
   const visual = {schemaVersion: 1, engine: input.engine, sourceSHA256: sha256(source),
     status: 'unsupported', properties: [], unsupportedProperties: []};
   const targets = new Map();
@@ -1111,6 +1113,12 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
     manifestSHA256: sdk.manifestSHA256, appleTypesSHA256, visual, provenance, isWritable,
     validateProposal: validateBindingProposal
   }) : undefined;
+  const propertyInsertion = includeVisualPropertyInsertion || propertyInsertionEdit !== undefined
+    ? createMiniAppVisualPropertyInsertion({
+      ts, checker, sourceFile, source, file: bindingFile, version, engine: input.engine, compilerVersion: ts.version,
+      manifestSHA256: sdk.manifestSHA256, appleTypesSHA256, visual, provenance, isWritable,
+      primitiveType, validateProposal: validateBindingProposal
+    }) : undefined;
   const append = async ({name, symbol, valueNode, spanNode, implicit = false, jsx = false, quoted = false, type}) => {
     await bindings?.append({name, symbol, type, valueNode, spanNode, implicit, jsx});
     const reject = (reasonCode, reason) => visual.unsupportedProperties.push({name, reasonCode, reason});
@@ -1169,6 +1177,7 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
           const propsType = checker.getContextualType(opening.attributes);
           const counts = new Map();
           for (const attr of opening.attributes.properties) counts.set(attr.name.getText(sourceFile), (counts.get(attr.name.getText(sourceFile)) ?? 0) + 1);
+          await propertyInsertion?.collect({opening, propsType, counts});
           for (const attr of opening.attributes.properties) {
             const name = attr.name.getText(sourceFile);
             if (counts.get(name) > 1) {
@@ -1207,7 +1216,9 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
     unsupported('INSPECTION_FAILED', 'The original compiler could not authenticate this selection: ' + error.message);
   }
   const bindingResult = await bindings?.finish(bindingEdit);
-  if (bindingEdit !== undefined || edit === undefined) return {visual, ...bindingResult};
+  const insertionResult = await propertyInsertion?.finish(propertyInsertionEdit);
+  if (bindingEdit !== undefined || propertyInsertionEdit !== undefined || edit === undefined)
+    return {visual, ...bindingResult, ...insertionResult};
   const rejected = (code, message) => ({visual, visualEdit: {schemaVersion: 1, status: 'rejected', code, message}});
   const fields = new Set(['schemaVersion', 'version', 'sourceSHA256', 'manifestSHA256', 'appleTypesSHA256', 'propertyID', 'literalKind', 'value']);
   if (!edit || typeof edit !== 'object' || Array.isArray(edit) || Object.keys(edit).some(key => !fields.has(key))
@@ -1240,9 +1251,12 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
 
 /** The editor and builds share the same original TypeScript SDK resolution. */
 export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
+  if (request.includeVisualPropertyInsertion !== undefined && typeof request.includeVisualPropertyInsertion !== 'boolean')
+    throw new Error('A property insertion request must be a boolean.');
   if (request.includeVisualBindings !== undefined && typeof request.includeVisualBindings !== 'boolean')
     throw new Error('A visual bindings request must be a boolean.');
-  if (request.visualBindingEdit !== undefined && request.visualEdit !== undefined)
+  if ([request.visualEdit, request.visualBindingEdit, request.visualPropertyInsertionEdit]
+      .filter(value => value !== undefined).length > 1)
     throw new Error('Choose one visual edit for each source transaction.');
   if (request.includeComponentOutline !== undefined && typeof request.includeComponentOutline !== 'boolean')
     throw new Error('A component outline request must be a boolean.');
@@ -1284,7 +1298,7 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
     ...(appleModule ? {appleModule} : {}), synchronousGlobal: runtimeKind === 'javaScriptCore'});
   const virtualTypes = new Map(overlays.map(value => [path.resolve(value.file), value]));
   const sameFile = name => path.resolve(name) === path.resolve(file);
-  // Only an explicit binding proposal temporarily changes this existing
+  // Only an explicit visual proposal temporarily changes this existing
   // language-service snapshot. The source is restored in the same transaction.
   let editorSource = request.source, proposalGeneration = 0;
   const host = {
@@ -1341,7 +1355,9 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
       position: request.position, version: request.version ?? 0, input, sdk, parsed, runtimeKind,
       appleTypesSHA256: overlays[0].version, edit: request.visualEdit,
       includeVisualBindings: request.includeVisualBindings === true, bindingEdit: request.visualBindingEdit,
-      bindingFile: request.file, validateBindingProposal});
+      bindingFile: request.file, validateBindingProposal,
+      includeVisualPropertyInsertion: request.includeVisualPropertyInsertion === true,
+      propertyInsertionEdit: request.visualPropertyInsertionEdit});
     const componentOutline = request.includeComponentOutline === true
       ? await inspectMiniAppComponentOutline({
         ts, sourceFile: service.getProgram()?.getSourceFile(file),
