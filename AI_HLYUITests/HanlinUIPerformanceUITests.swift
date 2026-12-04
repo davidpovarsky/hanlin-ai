@@ -188,9 +188,6 @@ final class HanlinUIPerformanceUITests: XCTestCase {
 
             let start = CFAbsoluteTimeGetCurrent()
             ensureAppsAddButton(timeout: 15).tap()
-            let importLink = app.buttons["hanlin-import-script-package"].firstMatch
-            XCTAssertTrue(importLink.waitForExistence(timeout: 10), "Import Script Package link missing")
-            importLink.tap()
 
             selectArchive(named: "HanlinScriptUIValid")
             let installButton = app.buttons["hanlin-package-install"].firstMatch
@@ -223,7 +220,7 @@ final class HanlinUIPerformanceUITests: XCTestCase {
 
             let packageCard = findPackageCard(named: validScriptUIPackageName)
             XCTAssertTrue(packageCard.waitForExistence(timeout: 15), "Installed package card missing from Apps list")
-            closeAddSheetIfNeeded()
+
         }
 
         emitSample(
@@ -511,17 +508,7 @@ final class HanlinUIPerformanceUITests: XCTestCase {
     }
 
     private func selectArchive(named archiveName: String) {
-        let direct = app.buttons[archiveName].firstMatch
-        if direct.waitForExistence(timeout: 5) {
-            _ = waitUntil(timeout: 5) { direct.isHittable }
-            direct.tap()
-            return
-        }
-        let predicate = NSPredicate(format: "label CONTAINS %@ OR identifier CONTAINS %@", archiveName, archiveName)
-        let element = app.descendants(matching: .any).matching(predicate).firstMatch
-        if element.waitForExistence(timeout: 10) {
-            element.tap()
-        }
+        app.hanlinSelectPackageArchive(archiveName)
     }
 
     private func ensureValidScriptUIPackageInstalled() {
@@ -529,10 +516,6 @@ final class HanlinUIPerformanceUITests: XCTestCase {
         if card.waitForExistence(timeout: 3) { return }
 
         ensureAppsAddButton(timeout: 15).tap()
-        let importLink = app.buttons["hanlin-import-script-package"].firstMatch
-        if importLink.waitForExistence(timeout: 10) {
-            importLink.tap()
-        }
         selectArchive(named: "HanlinScriptUIValid")
 
         let installButton = app.buttons["hanlin-package-install"].firstMatch
@@ -568,10 +551,6 @@ final class HanlinUIPerformanceUITests: XCTestCase {
         if card.waitForExistence(timeout: 3) { return }
 
         ensureAppsAddButton(timeout: 15).tap()
-        let importLink = app.buttons["hanlin-import-script-package"].firstMatch
-        if importLink.waitForExistence(timeout: 10) {
-            importLink.tap()
-        }
         selectArchive(named: "HanlinNativeScriptSwiftUI")
 
         let installButton = app.buttons["hanlin-package-install"].firstMatch
@@ -634,17 +613,7 @@ final class HanlinUIPerformanceUITests: XCTestCase {
                 closeDetails()
             }
         }
-        closeAddSheetIfNeeded()
-    }
 
-    private func closeAddSheetIfNeeded() {
-        if app.navigationBars["Add Apps"].exists {
-            let done = app.buttons["Done"].firstMatch
-            if done.waitForExistence(timeout: 2) && done.isHittable {
-                done.tap()
-                _ = waitUntil(timeout: 3) { !app.navigationBars["Add Apps"].exists }
-            }
-        }
     }
 
     private func launchPackage(named name: String) {
@@ -699,22 +668,7 @@ final class HanlinUIPerformanceUITests: XCTestCase {
     }
 
     private func closeImportSurfaces() {
-        let scriptPackageNav = app.navigationBars["Script Package"].firstMatch
-        if scriptPackageNav.exists {
-            let done = app.buttons["Done"].firstMatch
-            if done.exists && done.isHittable { done.tap() }
-            _ = waitUntil(timeout: 5) { !scriptPackageNav.exists }
-        }
-        let addAppsNav = app.navigationBars["Add Apps"].firstMatch
-        if addAppsNav.waitForExistence(timeout: 3) || addAppsNav.exists {
-            let done = app.buttons["Done"].firstMatch
-            if done.waitForExistence(timeout: 3) && done.isHittable { done.tap() }
-            _ = waitUntil(timeout: 5) { !addAppsNav.exists }
-        }
-        let cancel = app.buttons["Cancel"].firstMatch
-        if cancel.exists && cancel.isHittable { cancel.tap() }
-        let close = app.buttons["Close"].firstMatch
-        if close.exists && close.isHittable { close.tap() }
+        app.hanlinFinishPackageImport()
     }
 
     private func findPackageCard(named name: String) -> XCUIElement {
@@ -732,26 +686,6 @@ final class HanlinUIPerformanceUITests: XCTestCase {
             if element.waitForExistence(timeout: 2) { return element }
         }
 
-        if !app.navigationBars["Add Apps"].exists && appsAddButton.waitForExistence(timeout: 5) {
-            appsAddButton.tap()
-            _ = app.navigationBars["Add Apps"].waitForExistence(timeout: 5)
-            let inSheet = app.descendants(matching: .any).matching(predicate).firstMatch
-            if inSheet.waitForExistence(timeout: 3) {
-                return inSheet
-            }
-            for _ in 1...3 {
-                app.swipeUp()
-                if inSheet.waitForExistence(timeout: 2) {
-                    return inSheet
-                }
-            }
-            closeAddSheetIfNeeded()
-        } else if app.navigationBars["Add Apps"].exists {
-            let inSheet = app.descendants(matching: .any).matching(predicate).firstMatch
-            if inSheet.waitForExistence(timeout: 3) {
-                return inSheet
-            }
-        }
         return element
     }
 

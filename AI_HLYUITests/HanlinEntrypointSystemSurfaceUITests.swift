@@ -1211,12 +1211,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
 
     private func importWidgetComponentsAndCreateInstance(named instanceName: String) throws {
         try tap(mini.buttons["hanlin-apps-add"].firstMatch, "Open the shipping MiniApps catalog.")
-        try tap(mini.buttons["hanlin-import-script-package"].firstMatch, "Open the original package importer.")
-        let list = mini.collectionViews["hanlin-package-import-list"].firstMatch
-        try require(list.waitForExistence(timeout: bounded(15)), "The original import list is unavailable.")
-        let archive = list.buttons["Hanlin-Expo-Widget-Components"].firstMatch
-        try reveal(archive, in: list, message: "The exact component source package was not staged.")
-        try tap(archive, "Import the authored components through the original Widget compiler.")
+        mini.hanlinSelectPackageArchive("Hanlin-Expo-Widget-Components")
         let install = mini.buttons["hanlin-package-install"].firstMatch
         let importError = mini.staticTexts["hanlin-import-error-message"].firstMatch
         let diagnostics = mini.descendants(matching: .any)["hanlin-import-diagnostics-sheet"].firstMatch
@@ -1227,7 +1222,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try tap(install, "Install through the original production preview.")
         try require(wait(45) { !install.exists || importError.exists }, "The real component installer did not finish.")
         try require(!importError.exists, "The original installer reported a component import error.")
-        try tap(mini.buttons["hanlin-package-import-done"].firstMatch, "Return to the real installed package list.")
+        mini.hanlinFinishPackageImport()
         let card = mini.buttons["hanlin-package-card-Widget Components Pilot"].firstMatch
         try reveal(card, in: mini, message: "The installed component widget-only package is absent.")
         try tap(card, "Open the component package's original Package Information.")
@@ -2348,12 +2343,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
 
     private func importMatrixWidgetAndCreateInstance(named instanceName: String) throws {
         try tap(mini.buttons["hanlin-apps-add"].firstMatch, "Open the shipping MiniApps package catalog.")
-        try tap(mini.buttons["hanlin-import-script-package"].firstMatch, "Open the original package importer.")
-        let list = mini.collectionViews["hanlin-package-import-list"].firstMatch
-        try require(list.waitForExistence(timeout: bounded(15)), "The original import list is unavailable.")
-        let archive = list.buttons["Hanlin-Expo-Widget-Interactive-Matrix"].firstMatch
-        try reveal(archive, in: list, message: "The exact original Matrix archive was not staged.")
-        try tap(archive, "Import the authored Matrix through the original compiler.")
+        mini.hanlinSelectPackageArchive("Hanlin-Expo-Widget-Interactive-Matrix")
         let install = mini.buttons["hanlin-package-install"].firstMatch
         let importError = mini.staticTexts["hanlin-import-error-message"].firstMatch
         let diagnostics = mini.descendants(matching: .any)["hanlin-import-diagnostics-sheet"].firstMatch
@@ -2365,7 +2355,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try tap(install, "Install through the original production preview.")
         try require(wait(45) { !install.exists || importError.exists }, "The real installer did not finish.")
         try require(!importError.exists, "The original installer reported an error.")
-        try tap(mini.buttons["hanlin-package-import-done"].firstMatch, "Return to the installed package list.")
+        mini.hanlinFinishPackageImport()
         let card = mini.buttons["hanlin-package-card-Interactive Widget Matrix"].firstMatch
         try reveal(card, in: mini, message: "The installed widget-only package is absent.")
         try tap(card, "Open the widget-only package's original Package Information.")
@@ -2585,12 +2575,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let card = mini.buttons["hanlin-package-card-" + engine.title].firstMatch
         if !card.exists {
             try tap(manage, "Open the existing package importer.")
-            try tap(mini.buttons["hanlin-import-script-package"].firstMatch, "Open original package import.")
-            let list = mini.collectionViews["hanlin-package-import-list"].firstMatch
-            try require(list.waitForExistence(timeout: bounded(15)), "The original import list is unavailable.")
-            let archive = list.buttons[engine.archive].firstMatch
-            try reveal(archive, in: list, message: "The exact staged surface archive is absent.")
-            try tap(archive, "Import the exact surface archive.")
+            mini.hanlinSelectPackageArchive(engine.archive)
             let install = mini.buttons["hanlin-package-install"].firstMatch
             let importError = mini.staticTexts["hanlin-import-error-message"].firstMatch
             let diagnostics = mini.descendants(matching: .any)["hanlin-import-diagnostics-sheet"].firstMatch
@@ -2602,8 +2587,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             try tap(install, "Install through the original production preview.")
             try require(wait(45) { !install.exists || importError.exists }, "The real installer did not finish.")
             try require(!importError.exists, "The original installer reported a real error.")
-            try tap(mini.buttons["hanlin-package-import-done"].firstMatch, "Dismiss the completed package importer.")
-            try tap(mini.buttons["hanlin-apps-add-done"].firstMatch, "Return to the installed catalog.")
+            mini.hanlinFinishPackageImport()
         }
         try reveal(card, in: mini, message: "The installed surface package card is absent.")
         try tap(card, "Open the actual installed surface package.")
@@ -3835,7 +3819,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             record["installPressed"] = true
             try require(wait(90) { !install.exists || importError.exists }, "The original installer did not finish.")
             try require(!importError.exists, "The real Studio package installation failed.")
-            try tap(mini.buttons["hanlin-package-import-done"].firstMatch, "Return from the original import preview to Studio.")
+            mini.hanlinFinishPackageImport()
             try tap(mini.navigationBars.buttons["My Projects"].firstMatch, "Return from the editor to the actual local project library.")
             try tap(mini.navigationBars["My Projects"].buttons["BackButton"].firstMatch, "Return to the shipping Studio root.")
             try tap(mini.navigationBars["Developer Studio"].buttons["Done"].firstMatch, "Close Studio and return to the standalone catalog.")
@@ -4827,12 +4811,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let card = mini.buttons["hanlin-package-card-" + title].firstMatch
         if !card.exists {
             try tap(manage, "Open the original package importer.")
-            try tap(mini.buttons["hanlin-import-script-package"].firstMatch, "Open original package import.")
-            let list = mini.collectionViews["hanlin-package-import-list"].firstMatch
-            try require(list.waitForExistence(timeout: bounded(15)), "The original import list is unavailable.")
-            let archive = list.buttons[archiveName].firstMatch
-            try reveal(archive, in: list, message: "The independent original-produced long-running archive is absent.")
-            try tap(archive, "Import the exact independently authored archive.")
+            mini.hanlinSelectPackageArchive(archiveName)
             let install = mini.buttons["hanlin-package-install"].firstMatch
             let importError = mini.staticTexts["hanlin-import-error-message"].firstMatch
             let diagnostics = mini.descendants(matching: .any)["hanlin-import-diagnostics-sheet"].firstMatch
@@ -4844,8 +4823,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             try tap(install, "Install through the original production preview.")
             try require(wait(45) { !install.exists || importError.exists }, "The real installer did not finish.")
             try require(!importError.exists, "The real installer reported an error.")
-            try tap(mini.buttons["hanlin-package-import-done"].firstMatch, "Dismiss the completed importer.")
-            try tap(mini.buttons["hanlin-apps-add-done"].firstMatch, "Return to the actual catalog.")
+            mini.hanlinFinishPackageImport()
         }
         try reveal(card, in: mini, message: "The installed independent package is absent.")
         try tap(card, "Open the actual installed long-running package.")
@@ -5124,12 +5102,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let card = mini.buttons["hanlin-package-card-" + title].firstMatch
         if !card.exists {
             try tap(manage, "Open the original package importer.")
-            try tap(mini.buttons["hanlin-import-script-package"].firstMatch, "Import the actual native-list package.")
-            let list = mini.collectionViews["hanlin-package-import-list"].firstMatch
-            try require(list.waitForExistence(timeout: bounded(15)), "The original import list is unavailable.")
-            let archive = list.buttons[engine == .nativescript ? "NativeListsNativeScript" : "NativeListsExpo"].firstMatch
-            try reveal(archive, in: list, message: "The original-produced native-list archive is absent.")
-            try tap(archive, "Read the exact independent native-list archive.")
+            mini.hanlinSelectPackageArchive(engine == .nativescript ? "NativeListsNativeScript" : "NativeListsExpo")
             let install = mini.buttons["hanlin-package-install"].firstMatch
             let failure = mini.staticTexts["hanlin-import-error-message"].firstMatch
             let diagnostics = mini.descendants(matching: .any)["hanlin-import-diagnostics-sheet"].firstMatch
@@ -5141,8 +5114,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             try tap(install, "Install using the real production preview.")
             try require(wait(45) { !install.exists || failure.exists }, "The real installation did not finish.")
             try require(!failure.exists, "The original installation failed.")
-            try tap(mini.buttons["hanlin-package-import-done"].firstMatch, "Dismiss the original importer.")
-            try tap(mini.buttons["hanlin-apps-add-done"].firstMatch, "Return to the real catalog.")
+            mini.hanlinFinishPackageImport()
         }
         try reveal(card, in: mini, message: "The installed native-list package is missing.")
         try tap(card, engine == .nativescript ? "Open the actual installed NativeScript fixture." :
@@ -5741,13 +5713,8 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         let card = mini.buttons["hanlin-package-card-" + title].firstMatch
         try require(!card.exists, "This new lifecycle scope requires a fresh installation, not an existing activity owner.")
         try tap(manage, "Open the original package importer.")
-        try tap(mini.buttons["hanlin-import-script-package"].firstMatch, "Import the actual authored lifecycle package.")
-        let list = mini.collectionViews["hanlin-package-import-list"].firstMatch
-        try require(list.waitForExistence(timeout: bounded(15)), "The original import list is unavailable.")
         let archiveName = "LiveActivityLifecycle" + (engine == .expo ? "Expo" : "NativeScript")
-        let archive = list.buttons[archiveName].firstMatch
-        try reveal(archive, in: list, message: "The actual original-produced lifecycle archive is absent.")
-        try tap(archive, "Read the exact independent lifecycle archive.")
+        mini.hanlinSelectPackageArchive(archiveName)
         let install = mini.buttons["hanlin-package-install"].firstMatch
         let failure = mini.descendants(matching: .any)["hanlin-import-error-message"].firstMatch
         let diagnostics = mini.descendants(matching: .any)["hanlin-import-diagnostics-sheet"].firstMatch
@@ -5759,8 +5726,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try tap(install, "Install using the real production preview.")
         try require(wait(45) { !install.exists || failure.exists }, "The actual installation did not finish.")
         try require(!failure.exists, "The original installation failed.")
-        try tap(mini.buttons["hanlin-package-import-done"].firstMatch, "Dismiss the original importer.")
-        try tap(mini.buttons["hanlin-apps-add-done"].firstMatch, "Return to the real catalog.")
+        mini.hanlinFinishPackageImport()
         try reveal(card, in: mini, message: "The installed lifecycle package is missing.")
         try tap(card, "Open this actual installed lifecycle foreground.")
         let challenge = mini.textFields.matching(identifier: "activity-lifecycle-challenge")

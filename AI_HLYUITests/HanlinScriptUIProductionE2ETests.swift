@@ -23,9 +23,6 @@ final class HanlinScriptUIProductionE2ETests: XCTestCase {
 
         // 1. Import, Preview & Capabilities Review
         ensureAppsAddButton(timeout: 15).tap()
-        let importLink = app.buttons["hanlin-import-script-package"].firstMatch
-        XCTAssertTrue(importLink.waitForExistence(timeout: 10), "Import Script Package link missing")
-        importLink.tap()
 
         selectArchive(named: "HanlinScriptUIValid")
 
@@ -112,7 +109,6 @@ final class HanlinScriptUIProductionE2ETests: XCTestCase {
         toggleSwitch(reenableToggle, targetValue: "1")
         XCTAssertTrue(waitUntil(timeout: 5) { (reenableToggle.value as? String) == "1" }, "Package failed to re-enable")
         closeDetails()
-        closeAddSheetIfNeeded()
 
         // Verify open works again
         launchPackage(named: validPackageName)
@@ -139,9 +135,6 @@ final class HanlinScriptUIProductionE2ETests: XCTestCase {
         openApps()
         ensurePackageUninstalled(named: validPackageName)
         ensureAppsAddButton(timeout: 15).tap()
-        let importLink = app.buttons["hanlin-import-script-package"].firstMatch
-        XCTAssertTrue(importLink.waitForExistence(timeout: 10))
-        importLink.tap()
 
         selectArchive(named: "HanlinScriptUIValid")
 
@@ -172,9 +165,6 @@ final class HanlinScriptUIProductionE2ETests: XCTestCase {
     func testScriptUIMalformedPackageRejection() throws {
         openApps()
         ensureAppsAddButton(timeout: 15).tap()
-        let importLink = app.buttons["hanlin-import-script-package"].firstMatch
-        XCTAssertTrue(importLink.waitForExistence(timeout: 10))
-        importLink.tap()
 
         selectArchive(named: "HanlinScriptUIMalformed")
 
@@ -282,35 +272,8 @@ final class HanlinScriptUIProductionE2ETests: XCTestCase {
         return appsAddButton
     }
 
-    private func closeAddSheetIfNeeded() {
-        for _ in 1...3 {
-            guard app.navigationBars["Add Apps"].exists else { return }
-            let addDone = app.buttons["hanlin-apps-add-done"].firstMatch
-            if addDone.waitForExistence(timeout: 2) && addDone.isHittable {
-                addDone.tap()
-                _ = waitUntil(timeout: 2) { !addDone.exists }
-            } else {
-                let doneButtons = [
-                    app.navigationBars["Add Apps"].buttons["Done"].firstMatch,
-                    app.navigationBars.buttons["Done"].firstMatch,
-                    app.buttons["Done"].firstMatch,
-                ]
-                for done in doneButtons {
-                    if done.waitForExistence(timeout: 1) && done.isHittable {
-                        done.tap()
-                        _ = waitUntil(timeout: 2) { !done.exists }
-                        break
-                    }
-                }
-            }
-            if waitUntil(timeout: 2, condition: { !app.navigationBars["Add Apps"].exists }) {
-                return
-            }
-        }
-    }
-
     private func openApps() {
-        closeAddSheetIfNeeded()
+
         if appsAddButton.waitForExistence(timeout: 5) { return }
 
         let candidates = [
@@ -341,62 +304,15 @@ final class HanlinScriptUIProductionE2ETests: XCTestCase {
     }
 
     private func selectArchive(named archiveName: String) {
-        let navBar = app.navigationBars["Script Package"].firstMatch
-        _ = navBar.waitForExistence(timeout: 5)
-
-        var directArchive = app.buttons[archiveName].firstMatch
-        if !directArchive.waitForExistence(timeout: 3) {
-            app.swipeDown()
-            directArchive = app.buttons[archiveName].firstMatch
-        }
-        if !directArchive.waitForExistence(timeout: 2) {
-            for _ in 1...5 {
-                app.swipeUp()
-                directArchive = app.buttons[archiveName].firstMatch
-                if directArchive.waitForExistence(timeout: 2) {
-                    break
-                }
-            }
-        }
-        if directArchive.waitForExistence(timeout: 5) {
-            _ = waitUntil(timeout: 5) { directArchive.isHittable }
-            directArchive.tap()
-
-            let inspecting = app.staticTexts["Inspecting…"].firstMatch
-            let install = app.buttons["hanlin-package-install"].firstMatch
-            let errorText = app.staticTexts["Import Error"].firstMatch
-            let errorIndicator = app.descendants(matching: .any).matching(
-                NSPredicate(format: "identifier == 'hanlin-import-error' OR identifier == 'hanlin-import-error-message' OR label CONTAINS 'Import Error'")
-            ).firstMatch
-            let started = waitUntil(timeout: 4) {
-                inspecting.exists || install.exists || errorText.exists || errorIndicator.exists
-            }
-            if !started && directArchive.exists && directArchive.isHittable {
-                directArchive.tap()
-            }
-            return
-        }
-
-        let importer = app.buttons["hanlin-file-importer"].firstMatch
-        if importer.waitForExistence(timeout: 10) {
-            importer.tap()
-            let targetPredicate = NSPredicate(format: "label CONTAINS %@ OR identifier CONTAINS %@", archiveName, archiveName)
-            let target = app.descendants(matching: .any).matching(targetPredicate).firstMatch
-            if target.waitForExistence(timeout: 10) {
-                target.tap()
-            }
-        }
+        app.hanlinSelectPackageArchive(archiveName)
     }
 
     private func ensurePackageInstalled(named packageName: String, archive: String) {
         if findPackageCard(named: packageName).exists {
-            closeAddSheetIfNeeded()
+
             return
         }
         ensureAppsAddButton(timeout: 15).tap()
-        let importLink = app.buttons["hanlin-import-script-package"].firstMatch
-        XCTAssertTrue(importLink.waitForExistence(timeout: 10))
-        importLink.tap()
         selectArchive(named: archive)
 
         let installButton = app.buttons["hanlin-package-install"].firstMatch
@@ -446,26 +362,6 @@ final class HanlinScriptUIProductionE2ETests: XCTestCase {
                 return element
             }
         }
-        if !app.navigationBars["Add Apps"].exists && appsAddButton.waitForExistence(timeout: 2) {
-            appsAddButton.tap()
-            _ = app.navigationBars["Add Apps"].waitForExistence(timeout: 4)
-            let inSheet = app.descendants(matching: .any).matching(predicate).firstMatch
-            if inSheet.waitForExistence(timeout: 3) {
-                return inSheet
-            }
-            for _ in 1...3 {
-                app.swipeUp()
-                if inSheet.waitForExistence(timeout: 2) {
-                    return inSheet
-                }
-            }
-            closeAddSheetIfNeeded()
-        } else if app.navigationBars["Add Apps"].exists {
-            let inSheet = app.descendants(matching: .any).matching(predicate).firstMatch
-            if inSheet.waitForExistence(timeout: 2) {
-                return inSheet
-            }
-        }
         return cardById.exists ? cardById : element
     }
 
@@ -488,19 +384,10 @@ final class HanlinScriptUIProductionE2ETests: XCTestCase {
     private func launchPackage(named packageName: String) {
         let closeBtn = app.buttons["hanlin-script-app-close"].firstMatch
         if closeBtn.exists { return }
-
-        for _ in 1...3 {
-            let packageCard = findPackageCard(named: packageName)
-            XCTAssertTrue(packageCard.waitForExistence(timeout: 15), "Package \(packageName) unavailable for launch")
-            tapPackageCard(packageCard)
-            if app.navigationBars["Add Apps"].exists {
-                _ = waitUntil(timeout: 4) { !app.navigationBars["Add Apps"].exists }
-            }
-            if closeBtn.waitForExistence(timeout: 5) || !app.navigationBars["Add Apps"].exists {
-                return
-            }
-            closeAddSheetIfNeeded()
-        }
+        let packageCard = findPackageCard(named: packageName)
+        XCTAssertTrue(packageCard.waitForExistence(timeout: 15), "Package \(packageName) unavailable for launch")
+        tapPackageCard(packageCard)
+        XCTAssertTrue(closeBtn.waitForExistence(timeout: 15), "The installed package must open from the catalog.")
     }
 
     private func closeScriptApp() {
@@ -560,7 +447,7 @@ final class HanlinScriptUIProductionE2ETests: XCTestCase {
             waitUntil(timeout: 5) { !app.buttons["Uninstall"].exists && !app.switches["Enabled"].exists },
             "Details sheet failed to dismiss"
         )
-        closeAddSheetIfNeeded()
+
     }
 
     private func ensurePackageUninstalled(named packageName: String) {
@@ -575,7 +462,7 @@ final class HanlinScriptUIProductionE2ETests: XCTestCase {
                 closeDetails()
             }
         }
-        closeAddSheetIfNeeded()
+
     }
 
     private func toggleSwitch(_ element: XCUIElement, targetValue: String) {
@@ -589,49 +476,7 @@ final class HanlinScriptUIProductionE2ETests: XCTestCase {
     }
 
     private func closeImportSurfaces() {
-        for _ in 1...6 {
-            let doneButtons = [
-                app.buttons["hanlin-package-details-done"].firstMatch,
-                app.buttons["hanlin-apps-add-done"].firstMatch,
-                app.navigationBars["Script Package"].buttons["Done"].firstMatch,
-                app.navigationBars["Add Apps"].buttons["Done"].firstMatch,
-                app.navigationBars.buttons["Done"].firstMatch,
-                app.buttons["Done"].firstMatch,
-            ]
-            var tappedDone = false
-            for done in doneButtons {
-                if done.waitForExistence(timeout: 2) && done.isHittable {
-                    done.tap()
-                    tappedDone = true
-                    _ = waitUntil(timeout: 2) { !done.exists }
-                    break
-                }
-            }
-            if !tappedDone {
-                if !app.navigationBars["Script Package"].exists && !app.navigationBars["Add Apps"].exists && appsAddButton.exists {
-                    break
-                }
-                let backButtons = [
-                    app.navigationBars["Script Package"].buttons.element(boundBy: 0),
-                    app.navigationBars.buttons.element(boundBy: 0),
-                ]
-                for back in backButtons {
-                    if back.waitForExistence(timeout: 1) && back.isHittable {
-                        back.tap()
-                        tappedDone = true
-                        _ = waitUntil(timeout: 2) { !back.exists }
-                        break
-                    }
-                }
-                if !tappedDone { break }
-            }
-        }
-        _ = waitUntil(timeout: 5) {
-            !self.app.navigationBars["Script Package"].exists &&
-            !self.app.navigationBars["Add Apps"].exists &&
-            !self.app.buttons["hanlin-package-install"].exists
-        }
-        ensureAppsAddButton(timeout: 10)
+        app.hanlinFinishPackageImport()
     }
 
     @discardableResult

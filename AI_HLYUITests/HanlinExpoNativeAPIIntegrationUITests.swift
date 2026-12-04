@@ -124,13 +124,6 @@ final class HanlinExpoNativeAPIIntegrationUITests: XCTestCase {
     func testExpoNativeAPIIncompatibleVersionRejection() throws {
         openApps()
         ensureAppsAddButton(timeout: 15).tap()
-        let importLink = app.buttons["hanlin-import-script-package"].firstMatch
-        XCTAssertTrue(importLink.waitForExistence(timeout: 10))
-        if importLink.isHittable {
-            importLink.tap()
-        } else {
-            importLink.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        }
 
         selectArchive("ExpoNativeAPIProbeIncompatible")
 
@@ -150,13 +143,6 @@ final class HanlinExpoNativeAPIIntegrationUITests: XCTestCase {
     func testExpoNativeAPIMalformedPackageRejection() throws {
         openApps()
         ensureAppsAddButton(timeout: 15).tap()
-        let importLink = app.buttons["hanlin-import-script-package"].firstMatch
-        XCTAssertTrue(importLink.waitForExistence(timeout: 10))
-        if importLink.isHittable {
-            importLink.tap()
-        } else {
-            importLink.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        }
 
         selectArchive("ExpoNativeAPIMalformed")
 
@@ -296,87 +282,7 @@ final class HanlinExpoNativeAPIIntegrationUITests: XCTestCase {
     }
 
     private func selectArchive(_ archive: String) {
-        let navBar = app.navigationBars["Script Package"].firstMatch
-        _ = navBar.waitForExistence(timeout: 5)
-
-        let directPredicate = NSPredicate(
-            format: "label CONTAINS[c] %@ OR identifier CONTAINS[c] %@",
-            archive,
-            archive
-        )
-        var directArchive = app.buttons.matching(directPredicate).firstMatch
-        if !directArchive.exists || !directArchive.isHittable {
-            for _ in 1...6 {
-                if directArchive.exists && directArchive.isHittable { break }
-                app.swipeUp()
-                if directArchive.waitForExistence(timeout: 2) && directArchive.isHittable { break }
-            }
-        }
-        if !directArchive.exists {
-            for _ in 1...6 {
-                app.swipeDown()
-                if directArchive.waitForExistence(timeout: 2) && directArchive.isHittable { break }
-            }
-        }
-        if !directArchive.exists {
-            let directCandidate = app.descendants(matching: .any).matching(identifier: archive).firstMatch
-            if directCandidate.waitForExistence(timeout: 2) {
-                directArchive = directCandidate
-            }
-        }
-        if directArchive.waitForExistence(timeout: 5) {
-            _ = waitUntil(timeout: 5) { directArchive.isHittable }
-            if directArchive.isHittable {
-                directArchive.tap()
-            } else {
-                directArchive.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-            }
-
-            let inspecting = app.staticTexts["Inspecting…"].firstMatch
-            let install = app.buttons["hanlin-package-install"].firstMatch
-            let errorText = app.staticTexts["Import Error"].firstMatch
-            let errorIndicator = app.descendants(matching: .any).matching(
-                NSPredicate(format: "identifier == 'hanlin-import-error' OR identifier == 'hanlin-import-error-message' OR label CONTAINS 'Import Error' OR label CONTAINS 'malformed'")
-            ).firstMatch
-            let started = waitUntil(timeout: 4) {
-                inspecting.exists || install.exists || errorText.exists || errorIndicator.exists
-            }
-            if !started && directArchive.exists {
-                if directArchive.isHittable {
-                    directArchive.tap()
-                } else {
-                    directArchive.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-                }
-            }
-            return
-        }
-
-        let importer = app.buttons["hanlin-file-importer"].firstMatch
-        XCTAssertTrue(importer.waitForExistence(timeout: 10))
-        importer.tap()
-
-        let targetPredicate = NSPredicate(
-            format: "label == %@ OR label == %@ OR identifier == %@ OR identifier == %@",
-            archive,
-            "\(archive).hanlinExpo",
-            archive,
-            "\(archive).hanlinExpo"
-        )
-        let candidateArchives = [
-            app.buttons[archive].firstMatch,
-            app.descendants(matching: .any).matching(targetPredicate).firstMatch,
-            documents.descendants(matching: .any).matching(targetPredicate).firstMatch,
-        ]
-        var found: XCUIElement?
-        for candidate in candidateArchives {
-            if candidate.waitForExistence(timeout: 3) {
-                found = candidate
-                break
-            }
-        }
-        let target = found ?? candidateArchives[0]
-        XCTAssertTrue(target.waitForExistence(timeout: 20), "Staged archive \(archive) was absent")
-        target.tap()
+        app.hanlinSelectPackageArchive(archive)
     }
 
     private func hasPackageCard(named packageName: String) -> Bool {
@@ -396,13 +302,6 @@ final class HanlinExpoNativeAPIIntegrationUITests: XCTestCase {
         if hasPackageCard(named: displayName) || hasPackageCard(named: archive) { return }
 
         ensureAppsAddButton(timeout: 15).tap()
-        let importLink = app.buttons["hanlin-import-script-package"].firstMatch
-        XCTAssertTrue(importLink.waitForExistence(timeout: 10), "Import Script Package link was missing")
-        if importLink.isHittable {
-            importLink.tap()
-        } else {
-            importLink.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        }
 
         selectArchive(archive)
 
@@ -439,48 +338,7 @@ final class HanlinExpoNativeAPIIntegrationUITests: XCTestCase {
     }
 
     private func closeImportSurfaces() {
-        for _ in 1...6 {
-            let doneButtons = [
-                app.buttons["hanlin-apps-add-done"].firstMatch,
-                app.navigationBars["Script Package"].buttons["Done"].firstMatch,
-                app.navigationBars["Add Apps"].buttons["Done"].firstMatch,
-                app.navigationBars.buttons["Done"].firstMatch,
-                app.buttons["Done"].firstMatch,
-            ]
-            var tappedDone = false
-            for done in doneButtons {
-                if done.waitForExistence(timeout: 2) && done.isHittable {
-                    done.tap()
-                    tappedDone = true
-                    _ = waitUntil(timeout: 2) { !done.exists }
-                    break
-                }
-            }
-            if !tappedDone {
-                if !app.navigationBars["Script Package"].exists && !app.navigationBars["Add Apps"].exists && appsAddButton.exists {
-                    break
-                }
-                let backButtons = [
-                    app.navigationBars["Script Package"].buttons.element(boundBy: 0),
-                    app.navigationBars.buttons.element(boundBy: 0),
-                ]
-                for back in backButtons {
-                    if back.waitForExistence(timeout: 1) && back.isHittable {
-                        back.tap()
-                        tappedDone = true
-                        _ = waitUntil(timeout: 2) { !back.exists }
-                        break
-                    }
-                }
-                if !tappedDone { break }
-            }
-        }
-        _ = waitUntil(timeout: 5) {
-            !self.app.navigationBars["Script Package"].exists &&
-            !self.app.navigationBars["Add Apps"].exists &&
-            !self.app.buttons["hanlin-package-install"].exists
-        }
-        ensureAppsAddButton(timeout: 10)
+        app.hanlinFinishPackageImport()
     }
 
     private func findPackageCard(named packageName: String) -> XCUIElement {
