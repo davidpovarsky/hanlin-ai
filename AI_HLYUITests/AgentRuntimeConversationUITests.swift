@@ -1619,8 +1619,21 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         let summary = app.descendants(matching: .any).matching(NSPredicate(
             format: "identifier == %@ AND label CONTAINS %@", "hanlin-reasoning-expanded-text",
             "ACTIVITY_FIRST_CHECKPOINT")).firstMatch
-        XCTAssertTrue(summary.waitForExistence(timeout: 15), "Actual activity must expand without a tap")
-        XCTAssertGreaterThan(summary.label.count, 140, "Long displayable output stays visible")
+        let detailsPrefix = "hanlin-reasoning-details-"
+        let reasoningDetails = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", detailsPrefix))
+        let firstDetails = reasoningDetails.firstMatch
+        XCTAssertTrue(firstDetails.waitForExistence(timeout: 15) && firstDetails.isHittable,
+                      "Actual activity must expand without a tap and expose its compact reasoning disclosure")
+        XCTAssertEqual(reasoningDetails.count, 1)
+        let firstDetailsID = firstDetails.identifier
+        XCTAssertEqual(firstDetails.value as? String, "Collapsed")
+        XCTAssertFalse(summary.exists, "Long public reasoning stays behind its native details disclosure")
+        tapElement(firstDetails)
+        XCTAssertEqual(firstDetails.value as? String, "Expanded")
+        XCTAssertTrue(summary.waitForExistence(timeout: 5),
+                      "The original full permitted reasoning remains available after expansion")
+        XCTAssertGreaterThan(summary.label.count, 140, "Long displayable output is preserved")
         let toggle = app.descendants(matching: .any)["hanlin-reasoning-toggle"].firstMatch
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
         XCTAssertTrue(toggle.label.contains("Thinking"), "Expanded work keeps Thinking at the root")
@@ -1650,8 +1663,15 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         let second = app.descendants(matching: .any).matching(NSPredicate(
             format: "identifier == %@ AND label CONTAINS %@", "hanlin-reasoning-expanded-text",
             "ACTIVITY_SECOND_CHECKPOINT")).firstMatch
+        let secondDetails = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND identifier != %@", detailsPrefix, firstDetailsID)).firstMatch
+        XCTAssertTrue(secondDetails.waitForExistence(timeout: 5) && secondDetails.isHittable)
+        let secondDetailsID = secondDetails.identifier
+        XCTAssertEqual(secondDetails.value as? String, "Collapsed")
+        XCTAssertFalse(second.exists, "The new long reasoning also starts compact")
+        tapElement(secondDetails)
         XCTAssertTrue(second.waitForExistence(timeout: 5))
-        XCTAssertTrue(toggle.label.contains("Thinking"), "New reasoning still uses the one root indicator")
+        XCTAssertTrue(toggle.label.contains("Thinking"), "Raw reasoning does not replace an explicitly attributed semantic title")
         XCTAssertFalse(app.descendants(matching: .any)["hanlin-reasoning-live-status"].exists)
         XCTAssertTrue(summary.exists, "The first completed summary is retained beside later work")
         acknowledgeCheckpoint(3)
@@ -1673,8 +1693,20 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         app.launch()
         openChat(in: app)
         XCTAssertTrue(final.waitForExistence(timeout: 20))
-        if !summary.waitForExistence(timeout: 2) { tapElement(toggle) }
-        XCTAssertTrue(summary.waitForExistence(timeout: 5), "The saved summary survives a cold conversation reopen")
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        XCTAssertTrue(["Expanded", "Collapsed"].contains(toggle.value as? String ?? ""),
+                      "The restored root exposes its actual native disclosure state")
+        if toggle.value as? String == "Collapsed" { tapElement(toggle) }
+        XCTAssertEqual(toggle.value as? String, "Expanded")
+        for (identifier, text) in [(firstDetailsID, summary), (secondDetailsID, second)] {
+            let details = app.buttons[identifier].firstMatch
+            XCTAssertTrue(details.waitForExistence(timeout: 5) && details.isHittable)
+            XCTAssertTrue(["Expanded", "Collapsed"].contains(details.value as? String ?? ""))
+            if details.value as? String == "Collapsed" { tapElement(details) }
+            XCTAssertTrue(text.waitForExistence(timeout: 5),
+                          "Every original permitted reasoning segment survives a cold conversation reopen")
+        }
+        XCTAssertGreaterThan(summary.label.count, 140)
         XCTAssertTrue(second.exists)
         XCTAssertEqual(app.staticTexts["hanlin-phase2-request-count"].label, "0",
             "Opening history does not replay a provider request")
