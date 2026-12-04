@@ -1,0 +1,35 @@
+{
+  "catalogGenerated": false,
+  "changedRecipeInputs": [],
+  "elapsedSeconds": 216.752112333,
+  "finished": "2026-12-04T01:40:35.397787+00:00",
+  "fullAppPass": false,
+  "logs": {
+    "original-expo-prepare.stderr": {
+      "bytes": 6640,
+      "sha256": "9ec1c0d5f01617eaff32b843e167bae4651896e99a564653c3a91f5108bd1d68"
+    },
+    "original-expo-prepare.stdout": {
+      "bytes": 4398082,
+      "sha256": "58dc83cb4160e5fa4f5a2b758cb9fb0677b2a1271e08bc04db42d0ff76c145bf"
+    }
+  },
+  "nativeImportPass": false,
+  "originalSignedVerifiedMessages": [
+    "ExpoUI.xcframework",
+    "ExpoAsset.xcframework",
+    "ExpoModulesJSI.xcframework",
+    "ExpoModulesCore.xcframework",
+    "ExpoModulesWorklets.xcframework",
+    "ExpoBrownfield.xcframework",
+    "React.xcframework",
+    "ReactNativeDependencies.xcframework",
+    "hermesvm.xcframework",
+    "ReactNativeHeaders.xcframework"
+  ],
+  "phase": "B",
+  "returncode": 1,
+  "source": "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a",
+  "status": "FAILED",
+  "timeout": false
+}

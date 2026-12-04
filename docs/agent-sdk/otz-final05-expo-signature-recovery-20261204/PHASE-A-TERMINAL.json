@@ -1,0 +1,150 @@
+{
+  "elapsedSeconds": 30.579988999999998,
+  "finished": "2026-12-04T01:32:32.482035+00:00",
+  "nativeInputsUnchanged": true,
+  "nativePreparationStarted": false,
+  "phase": "A",
+  "returncode": 0,
+  "source": "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a",
+  "status": "SOURCE_AND_TOOLING_READY",
+  "steps": [
+    {
+      "command": [
+        "/usr/bin/tar",
+        "-xzf",
+        "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/tools/node-v24.5.0-darwin-arm64.tar.gz",
+        "-C",
+        "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/tools"
+      ],
+      "cwd": null,
+      "elapsedSeconds": 0.8604151250000001,
+      "exit": 0,
+      "name": "node-extract"
+    },
+    {
+      "command": [
+        "/usr/bin/git",
+        "init",
+        "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/source"
+      ],
+      "cwd": null,
+      "elapsedSeconds": 0.02874037499999993,
+      "exit": 0,
+      "name": "git-init"
+    },
+    {
+      "command": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/source",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/davidpovarsky/hanlin-ai.git"
+      ],
+      "cwd": null,
+      "elapsedSeconds": 0.010527166000000143,
+      "exit": 0,
+      "name": "git-origin"
+    },
+    {
+      "command": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/source",
+        "fetch",
+        "--depth=1",
+        "--filter=blob:none",
+        "--no-tags",
+        "origin",
+        "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a"
+      ],
+      "cwd": null,
+      "elapsedSeconds": 0.7489278750000001,
+      "exit": 0,
+      "name": "git-fetch"
+    },
+    {
+      "command": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/source",
+        "sparse-checkout",
+        "init",
+        "--cone"
+      ],
+      "cwd": null,
+      "elapsedSeconds": 0.05550150000000009,
+      "exit": 0,
+      "name": "git-sparse-init"
+    },
+    {
+      "command": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/source",
+        "sparse-checkout",
+        "set",
+        "Scripts",
+        "Packages",
+        "AI_HLY",
+        "docs/agent-sdk"
+      ],
+      "cwd": null,
+      "elapsedSeconds": 0.03256425000000007,
+      "exit": 0,
+      "name": "git-sparse-set"
+    },
+    {
+      "command": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/source",
+        "checkout",
+        "--detach",
+        "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a"
+      ],
+      "cwd": null,
+      "elapsedSeconds": 15.513271084000001,
+      "exit": 0,
+      "name": "git-checkout"
+    },
+    {
+      "command": [
+        "/bin/cp",
+        "-c",
+        "-a",
+        "/Users/m1/builds/hanlin-ai-emergency-024a5941/Scripts/Expo/node_modules",
+        "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/source/Scripts/Expo/node_modules"
+      ],
+      "cwd": null,
+      "elapsedSeconds": 4.701346707999999,
+      "exit": 0,
+      "name": "npm-input-copy"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/tools/node-v24.5.0-darwin-arm64/bin/node",
+        "Scripts/MiniApps/install-tooling.mjs",
+        "--engine=expo"
+      ],
+      "cwd": "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/source",
+      "elapsedSeconds": 4.320169125,
+      "exit": 0,
+      "name": "original-expo-install"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/tools/node-v24.5.0-darwin-arm64/bin/node",
+        "Scripts/MiniApps/install-tooling.mjs",
+        "--engine=expo",
+        "--verify"
+      ],
+      "cwd": "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/source",
+      "elapsedSeconds": 1.9886102499999971,
+      "exit": 0,
+      "name": "original-expo-verify"
+    }
+  ],
+  "tree": "c91f820a65a6cc507e33f3084cfc0fbe2b4baf2b"
+}

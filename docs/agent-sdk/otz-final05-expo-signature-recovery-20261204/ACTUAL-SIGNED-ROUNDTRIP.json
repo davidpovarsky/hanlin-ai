@@ -1,0 +1,32 @@
+{
+  "allPathsBytesModesLinksEqual": true,
+  "archiveBytes": 5311160,
+  "archiveSHA256": "cdbe12ed947dfa3a432c42142074d8697dc9f3b06fc0a1c8e8c97531e3bf03aa",
+  "atUTC": "2026-12-04T01:40:11.138230+00:00",
+  "catalogReuseAccepted": false,
+  "codesign": {
+    "command": [
+      "/usr/bin/codesign",
+      "--verify",
+      "--strict",
+      "--verbose=4",
+      "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/signed-resource-roundtrip/restored/hermesvm.xcframework"
+    ],
+    "exit": 0,
+    "stderr": "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/signed-resource-roundtrip/restored/hermesvm.xcframework: valid on disk\n/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/signed-resource-roundtrip/restored/hermesvm.xcframework: satisfies its Designated Requirement\n",
+    "stdout": ""
+  },
+  "elapsedSeconds": 0.5214581670006737,
+  "exactEntryCount": 20,
+  "fixtureManifestSHA256": "e2c3b3f145434c722a5029e960fe5a3c49adba9e113d5a991d77b6e1e383959b",
+  "fullAppPass": false,
+  "helperSHA256": "c575f418c05bbf2f5f6b05110274045441cab1548eb9931406b907d31164c650",
+  "nativeCompilationExecuted": false,
+  "originalCodeResourcesSHA256": "4744ccbaffd8debfa013c8818beac29983fcff376f88953f9f1bded0cb617da4",
+  "originalFixture": "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework",
+  "originalUnchanged": true,
+  "schema": "otz-final05-original-exporter-real-signature-roundtrip-v1",
+  "signatureRegenerated": false,
+  "source": "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a",
+  "status": "EXECUTED_PASS"
+}

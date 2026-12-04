@@ -1,0 +1,389 @@
+{
+  "mac1": {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_3138d4e77f014c589a5567f8d977f03b/script.py"
+    ],
+    "cwd": null,
+    "duration": 1.46,
+    "interpreter": "python3",
+    "ok": true,
+    "output": "{\"root\": \"/Users/m1/builds/itorah-ql-hanlin-tsan-0ee2a6-0d484884\", \"exists\": true, \"manifestExists\": true, \"codeResourcesExists\": true, \"manifestBytes\": 146, \"manifestSHA256\": \"e2c3b3f145434c722a5029e960fe5a3c49adba9e113d5a991d77b6e1e383959b\", \"matchesPublishedSeal\": false, \"manifest\": \"{\\n  \\\"name\\\": \\\"hermesvm\\\",\\n  \\\"sha256\\\": \\\"4e137490ffdf5b145bd629c5cabdfe9aee54573308d7c357bc3300ac78d64507\\\",\\n  \\\"stagedAt\\\": \\\"2026-11-25T21:47:35.951Z\\\"\\n}\", \"codeResourcesSHA256\": \"4744ccbaffd8debfa013c8818beac29983fcff376f88953f9f1bded0cb617da4\", \"manifestSealedSHA256\": \"e2c3b3f145434c722a5029e960fe5a3c49adba9e113d5a991d77b6e1e383959b\"}\n{\"root\": \"/Users/m1/builds/hanlin-p0-upgrade-01a23d35\", \"exists\": false, \"manifestExists\": false, \"codeResourcesExists\": false}\n{\"root\": \"/Users/m1/builds/hanlin-p0-debug-01a23d35\", \"exists\": false, \"manifestExists\": false, \"codeResourcesExists\": false}\n{\"root\": \"/Users/m1/builds/hanlin-p0-01a23d35\", \"exists\": false, \"manifestExists\": false, \"codeResourcesExists\": false}",
+    "returncode": 0,
+    "sudo": false
+  },
+  "mac2": {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_262178da814443e8bb16bfe35ab381b5/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.19,
+    "interpreter": "python3",
+    "ok": true,
+    "output": "{\"root\": \"/Users/m1/builds/hanlin-ai-emergency-024a5941\", \"exists\": true, \"manifestExists\": true, \"codeResourcesExists\": true, \"manifestBytes\": 146, \"manifestSHA256\": \"e2c3b3f145434c722a5029e960fe5a3c49adba9e113d5a991d77b6e1e383959b\", \"matchesPublishedSeal\": false, \"manifest\": \"{\\n  \\\"name\\\": \\\"hermesvm\\\",\\n  \\\"sha256\\\": \\\"4e137490ffdf5b145bd629c5cabdfe9aee54573308d7c357bc3300ac78d64507\\\",\\n  \\\"stagedAt\\\": \\\"2026-11-25T21:47:35.951Z\\\"\\n}\", \"codeResourcesSHA256\": \"4744ccbaffd8debfa013c8818beac29983fcff376f88953f9f1bded0cb617da4\", \"manifestSealedSHA256\": \"e2c3b3f145434c722a5029e960fe5a3c49adba9e113d5a991d77b6e1e383959b\"}\n{\"root\": \"/Users/m1/builds/hanlin-ai-mac2-source-024a5941\", \"exists\": false, \"manifestExists\": false, \"codeResourcesExists\": false}",
+    "returncode": 0,
+    "sudo": false
+  },
+  "recovery": {
+    "atUTC": "2026-12-04T01:07:54.524537+00:00",
+    "mutations": false,
+    "schema": "otz-final05-exact-sealed-resource-recovery-custody-v1",
+    "source": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "sourceBuildReceipts": [
+      {
+        "archiveSHA256": "5040002c60f31431345cdad2b3efd506d1fac57e73522876c3288ca0fdaf1a2a",
+        "candidates": [
+          {
+            "bytes": 462,
+            "matchesOriginalSealedManifest": true,
+            "member": "ExpoModulesJSI.xcframework/.source-build-receipt.json",
+            "receipt": {
+              "name": "ExpoModulesJSI",
+              "nativeBuild": "original expo-modules-jsi SwiftPM build-xcframework.sh",
+              "producerSHA256": "864d02bbcb0bbed4e45cb1236b023791521f20869b6f1ec6a128b7d2918e5e7c",
+              "schemaVersion": 1,
+              "sha256": "b432f8a25637f556f89ac780e8981b941cd8598d5ae7593fbcbf40e15df5df93",
+              "sourceBuildInputSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+              "version": "58.0.23",
+              "xcode": "Xcode 27.2\nBuild version 27B52"
+            },
+            "sha256": "286521637175e57bbaa2a78902b6b7144469a8469da2dceffef988d0d7e436aa"
+          }
+        ],
+        "sealedManifestSHA256": "286521637175e57bbaa2a78902b6b7144469a8469da2dceffef988d0d7e436aa",
+        "target": "ExpoModulesJSI"
+      },
+      {
+        "archiveSHA256": "6abbb4d1d4eecfc33eb61eddc790fcdd9be75388e5f2b3797b86751290e03f16",
+        "candidates": [
+          {
+            "bytes": 1333,
+            "matchesOriginalSealedManifest": false,
+            "member": "ExpoUI.xcframework/.source-build-receipt.json",
+            "receipt": {
+              "cocoaPods": "1.17.0",
+              "inputSHA256": "a30cb5e48abe0228238e5a097dea2bcd16dc5b38f65e088c52542e86ea52fc63",
+              "nativeBuild": "original Expo CLI prebuild + original CocoaPods podspec + Xcode device/simulator frameworks",
+              "originalPackage": {
+                "integrity": "sha512-+zeaoDU1zS1rKe1afVsH8sh7+b+HNZyq93ZL0BRJ03RtrxZyYxKljqOcl78Q9NkX1oOO8CdQxzhFa8Dl6o52ug==",
+                "name": "@expo/ui",
+                "sha256": "559c84d9d72234fb5df033794e94dfb04cd6f99989f14685c3abbb397dc3f37c",
+                "version": "58.0.29"
+              },
+              "podLockSHA256": "14087c833e4a7f9ef878fcaa33be7af3fa0b080afb3c9014d341a113132c54d3",
+              "schemaVersion": 1,
+              "slices": [
+                {
+                  "BinaryPath": "ExpoUI.framework/ExpoUI",
+                  "LibraryIdentifier": "ios-arm64",
+                  "LibraryPath": "ExpoUI.framework",
+                  "SupportedArchitectures": [
+                    "arm64"
+                  ],
+                  "SupportedPlatform": "ios"
+                },
+                {
+                  "BinaryPath": "ExpoUI.framework/ExpoUI",
+                  "LibraryIdentifier": "ios-arm64_x86_64-simulator",
+                  "LibraryPath": "ExpoUI.framework",
+                  "SupportedArchitectures": [
+                    "arm64",
+                    "x86_64"
+                  ],
+                  "SupportedPlatform": "ios",
+                  "SupportedPlatformVariant": "simulator"
+                }
+              ],
+              "swiftModuleDistribution": "same-Xcode internal build input; exact compiler identity is part of inputSHA256",
+              "xcode": "Xcode 27.2\nBuild version 27B52"
+            },
+            "sha256": "4d2cd9bcfa8c67f70b2d856cc245b09db7946ebe797f8f4b80ad2cdce29aae22"
+          }
+        ],
+        "sealedManifestSHA256": "c9a8e8ea9aaa3aabb59574f5d637ea5f60ccdbfe173a9dff0b6ac7f3fa038f6e",
+        "target": "ExpoUI"
+      },
+      {
+        "archiveSHA256": "c6dde7ba7e0d3432a1545d177898e87da77b3dc661e6b11310c6e99f655d0e2b",
+        "candidates": [
+          {
+            "bytes": 1353,
+            "matchesOriginalSealedManifest": false,
+            "member": "ExpoAsset.xcframework/.source-build-receipt.json",
+            "receipt": {
+              "cocoaPods": "1.17.0",
+              "inputSHA256": "a30cb5e48abe0228238e5a097dea2bcd16dc5b38f65e088c52542e86ea52fc63",
+              "nativeBuild": "original Expo CLI prebuild + original CocoaPods podspec + Xcode device/simulator frameworks",
+              "originalPackage": {
+                "integrity": "sha512-qaJmuTtswggXdBQfiUdpxrVGM7l+tH8iEDHwVDMuxyCF/kAau8sUGVuWrDKYNW4yAx7Z8ncgsT8s27pXjRH5GA==",
+                "name": "expo-asset",
+                "sha256": "2bfbb115da9111702530e5df550eac7e2a074aa12b6297fcc332744767623126",
+                "version": "58.0.21"
+              },
+              "podLockSHA256": "14087c833e4a7f9ef878fcaa33be7af3fa0b080afb3c9014d341a113132c54d3",
+              "schemaVersion": 1,
+              "slices": [
+                {
+                  "BinaryPath": "ExpoAsset.framework/ExpoAsset",
+                  "LibraryIdentifier": "ios-arm64_x86_64-simulator",
+                  "LibraryPath": "ExpoAsset.framework",
+                  "SupportedArchitectures": [
+                    "arm64",
+                    "x86_64"
+                  ],
+                  "SupportedPlatform": "ios",
+                  "SupportedPlatformVariant": "simulator"
+                },
+                {
+                  "BinaryPath": "ExpoAsset.framework/ExpoAsset",
+                  "LibraryIdentifier": "ios-arm64",
+                  "LibraryPath": "ExpoAsset.framework",
+                  "SupportedArchitectures": [
+                    "arm64"
+                  ],
+                  "SupportedPlatform": "ios"
+                }
+              ],
+              "swiftModuleDistribution": "same-Xcode internal build input; exact compiler identity is part of inputSHA256",
+              "xcode": "Xcode 27.2\nBuild version 27B52"
+            },
+            "sha256": "34795512819fb668be222f4d34bc72da55da0baef5309aea2b0c28c3b5f2c0a6"
+          }
+        ],
+        "sealedManifestSHA256": "babfa9fb019f3dbf7f52c29745d63bb2b7612d49fd98cb87ec045bf8a75d4df1",
+        "target": "ExpoAsset"
+      }
+    ],
+    "warmPreparedFrameworks": [
+      {
+        "binaryComparisons": [
+          {
+            "actual": "770c9bd74f4c398ba46c307536f26ca51ae5c50b668ab076c8f38077484df068",
+            "expected": "770c9bd74f4c398ba46c307536f26ca51ae5c50b668ab076c8f38077484df068",
+            "match": true,
+            "path": "ios-arm64/libReactNativeHeaders-ios.a"
+          },
+          {
+            "actual": "dacca1290ec6b34f1f9820068f2e3fa00dfe31e9d57408e970de742a77638920",
+            "expected": "dacca1290ec6b34f1f9820068f2e3fa00dfe31e9d57408e970de742a77638920",
+            "match": true,
+            "path": "ios-arm64_x86_64-simulator/libReactNativeHeaders-ios-simulator.a"
+          }
+        ],
+        "codeResourcesSHA256": "c7d124868e557a227f2239d5a8e7384c19af89ca67b4f14bbf0291543118aa96",
+        "exists": true,
+        "manifestSHA256": "8672b764fccacd345c3ae98380cc7778dc258a506fdb4739ce09245ba0782acd",
+        "originalRootSignature": {
+          "command": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--strict",
+            "--verbose=2",
+            "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework"
+          ],
+          "exit": 0,
+          "stderr": "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework: valid on disk\n/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework: satisfies its Designated Requirement\n",
+          "stdout": ""
+        },
+        "root": "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework",
+        "sealExpectedSHA256": "8672b764fccacd345c3ae98380cc7778dc258a506fdb4739ce09245ba0782acd",
+        "target": "ReactNativeHeaders"
+      },
+      {
+        "binaryComparisons": [
+          {
+            "actual": "e3ee79b0a85696b0bbae810da5fe458f483f7ec401dcadb5e496e6bbe8c29678",
+            "expected": "b14f9d4a824d6919d13de0db204195f2caba856fde2f8a2ea4cddf9f3ceff27b",
+            "match": false,
+            "path": "ios-arm64_x86_64-simulator/React.framework/React"
+          },
+          {
+            "actual": "d08752c562e4751b97d9e0bc361a4a20c8e1714f502812a50b0ca1b6806ef259",
+            "expected": "553c55df62d1472bafa9483317f193469864c4953c5e2b3ce5f673fc2a6cd3e8",
+            "match": false,
+            "path": "ios-arm64/React.framework/React"
+          }
+        ],
+        "codeResourcesSHA256": "a60ea049785fe37bced0d15fc79eab69f178a7df1284af2bfc24e9a6afdd30a3",
+        "exists": true,
+        "manifestSHA256": "75ac78a2b2b523fb18fbca8a2f923ef76666f4ea7c7c2eeb6552e046330bef44",
+        "root": "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/React.xcframework",
+        "sealExpectedSHA256": "75ac78a2b2b523fb18fbca8a2f923ef76666f4ea7c7c2eeb6552e046330bef44",
+        "target": "React"
+      },
+      {
+        "binaryComparisons": [
+          {
+            "actual": "5c612c23ad6904b9b771ccbab0b4221a0b74cda384c151235c8cf91a43fe2b91",
+            "expected": "5c612c23ad6904b9b771ccbab0b4221a0b74cda384c151235c8cf91a43fe2b91",
+            "match": true,
+            "path": "ios-arm64/ReactNativeDependencies.framework/ReactNativeDependencies"
+          },
+          {
+            "actual": "41eb01ffcbcad6ddf93ce5cf4eac65b87e14f18257b1ee0f313f7eceb5843ac7",
+            "expected": "41eb01ffcbcad6ddf93ce5cf4eac65b87e14f18257b1ee0f313f7eceb5843ac7",
+            "match": true,
+            "path": "ios-arm64_x86_64-simulator/ReactNativeDependencies.framework/ReactNativeDependencies"
+          }
+        ],
+        "codeResourcesSHA256": "9673ec4592b93c32cd967e3dd9fc9fd7f206060c289f837de72ab3bb90819dff",
+        "exists": true,
+        "manifestSHA256": "cf00280bc7a01f4e023533810c86253ce85f96d4788be9e647f2f0200e644574",
+        "originalRootSignature": {
+          "command": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--strict",
+            "--verbose=2",
+            "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework"
+          ],
+          "exit": 0,
+          "stderr": "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework: valid on disk\n/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework: satisfies its Designated Requirement\n",
+          "stdout": ""
+        },
+        "root": "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework",
+        "sealExpectedSHA256": "cf00280bc7a01f4e023533810c86253ce85f96d4788be9e647f2f0200e644574",
+        "target": "ReactNativeDependencies"
+      },
+      {
+        "binaryComparisons": [
+          {
+            "actual": "effde4b7c515ca4b95e8e1f7ee93983d12dbe675281362e147644eec657f947c",
+            "expected": "effde4b7c515ca4b95e8e1f7ee93983d12dbe675281362e147644eec657f947c",
+            "match": true,
+            "path": "ios-arm64_x86_64-simulator/hermesvm.framework/hermesvm"
+          },
+          {
+            "actual": "b1476b4a43dabab8ed267283d279f3b67db5e72d1e5670b834bb3aedd662f136",
+            "expected": "b1476b4a43dabab8ed267283d279f3b67db5e72d1e5670b834bb3aedd662f136",
+            "match": true,
+            "path": "ios-arm64/hermesvm.framework/hermesvm"
+          }
+        ],
+        "codeResourcesSHA256": "4744ccbaffd8debfa013c8818beac29983fcff376f88953f9f1bded0cb617da4",
+        "exists": true,
+        "manifestSHA256": "e2c3b3f145434c722a5029e960fe5a3c49adba9e113d5a991d77b6e1e383959b",
+        "originalRootSignature": {
+          "command": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--strict",
+            "--verbose=2",
+            "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework"
+          ],
+          "exit": 0,
+          "stderr": "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework: valid on disk\n/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework: satisfies its Designated Requirement\n",
+          "stdout": ""
+        },
+        "root": "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework",
+        "sealExpectedSHA256": "e2c3b3f145434c722a5029e960fe5a3c49adba9e113d5a991d77b6e1e383959b",
+        "target": "hermesvm"
+      },
+      {
+        "binaryComparisons": [
+          {
+            "actual": "7825f81ffec8d42676554af4e2e7efbaf171f276a467cffcf9e74a4c8b3ec906",
+            "expected": "7825f81ffec8d42676554af4e2e7efbaf171f276a467cffcf9e74a4c8b3ec906",
+            "match": true,
+            "path": "ios-arm64_x86_64-simulator/ExpoModulesCore.framework/ExpoModulesCore"
+          },
+          {
+            "actual": "4b4b8a271c2394083fecb55afa4514767ff99d432916353e038c01870961d64c",
+            "expected": "4b4b8a271c2394083fecb55afa4514767ff99d432916353e038c01870961d64c",
+            "match": true,
+            "path": "ios-arm64/ExpoModulesCore.framework/ExpoModulesCore"
+          }
+        ],
+        "codeResourcesSHA256": "11e24883841f7c25d93fbc588249935068ea5a7f9f3fd720bcbe2c35fc35d6ab",
+        "exists": true,
+        "manifestSHA256": "4e1afe43df2f3a6256026e2a63810129fa0dbeb85f240eb39cb1652bed02c5dd",
+        "originalRootSignature": {
+          "command": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--strict",
+            "--verbose=2",
+            "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework"
+          ],
+          "exit": 0,
+          "stderr": "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework: valid on disk\n/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework: satisfies its Designated Requirement\n",
+          "stdout": ""
+        },
+        "root": "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework",
+        "sealExpectedSHA256": "4e1afe43df2f3a6256026e2a63810129fa0dbeb85f240eb39cb1652bed02c5dd",
+        "target": "ExpoModulesCore"
+      },
+      {
+        "binaryComparisons": [
+          {
+            "actual": "f6e9c5e3829e41031e08ef466d3f6ec8199fa6aba03b4644f3cd937f5a1ffcf8",
+            "expected": "f6e9c5e3829e41031e08ef466d3f6ec8199fa6aba03b4644f3cd937f5a1ffcf8",
+            "match": true,
+            "path": "ios-arm64/ExpoModulesWorklets.framework/ExpoModulesWorklets"
+          },
+          {
+            "actual": "a0fddc922b70655a68f4d99da9328c77f52f989c444980f87962cc4df55295e1",
+            "expected": "a0fddc922b70655a68f4d99da9328c77f52f989c444980f87962cc4df55295e1",
+            "match": true,
+            "path": "ios-arm64_x86_64-simulator/ExpoModulesWorklets.framework/ExpoModulesWorklets"
+          }
+        ],
+        "codeResourcesSHA256": "9df9462532879ace1ed9008d58acfb720998a5e1cec566ee72095d56b51596b6",
+        "exists": true,
+        "manifestSHA256": "db04de7c35f4ee9883998d77482ecf41488816c0e4f063e214d22ac6f22d8e41",
+        "originalRootSignature": {
+          "command": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--strict",
+            "--verbose=2",
+            "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework"
+          ],
+          "exit": 0,
+          "stderr": "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework: valid on disk\n/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework: satisfies its Designated Requirement\n",
+          "stdout": ""
+        },
+        "root": "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework",
+        "sealExpectedSHA256": "db04de7c35f4ee9883998d77482ecf41488816c0e4f063e214d22ac6f22d8e41",
+        "target": "ExpoModulesWorklets"
+      },
+      {
+        "binaryComparisons": [
+          {
+            "actual": "fb08be09caafea6790641e3f5de1607834a0a5180f0cf56551a84053d40802ce",
+            "expected": "fb08be09caafea6790641e3f5de1607834a0a5180f0cf56551a84053d40802ce",
+            "match": true,
+            "path": "ios-arm64/ExpoBrownfield.framework/ExpoBrownfield"
+          },
+          {
+            "actual": "77e6bbb2ce166391c590647655c813b0505e968352f993cf2a28a7034cf33076",
+            "expected": "77e6bbb2ce166391c590647655c813b0505e968352f993cf2a28a7034cf33076",
+            "match": true,
+            "path": "ios-arm64_x86_64-simulator/ExpoBrownfield.framework/ExpoBrownfield"
+          }
+        ],
+        "codeResourcesSHA256": "f7ef1a110ca652ca8cf5481283c24c83999cb06147a1e50409aeb62a5eefe1fb",
+        "exists": true,
+        "manifestSHA256": "bdea76c52be607dea78c330f1b407b70a99c796ae754a23e6c1b49153e179cce",
+        "originalRootSignature": {
+          "command": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--strict",
+            "--verbose=2",
+            "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework"
+          ],
+          "exit": 0,
+          "stderr": "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework: valid on disk\n/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework: satisfies its Designated Requirement\n",
+          "stdout": ""
+        },
+        "root": "/Users/m1/builds/hanlin-ai-emergency-024a5941/Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework",
+        "sealExpectedSHA256": "bdea76c52be607dea78c330f1b407b70a99c796ae754a23e6c1b49153e179cce",
+        "target": "ExpoBrownfield"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "catalogGenerated": false,
+  "commands": [
+    [
+      "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/tools/node-v24.5.0-darwin-arm64/bin/node",
+      "Scripts/Expo/build-original-widget-runtime.mjs"
+    ],
+    [
+      "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/tools/node-v24.5.0-darwin-arm64/bin/node",
+      "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs"
+    ]
+  ],
+  "configStage": "Original optional Config.xcconfig absent; original code skips it",
+  "nativeFrameworkReplay": false,
+  "parentTerminalSHA256": "70f6d95d3905f7311226985665572e4bd83a507ddd49080d66ae2a1bd4a2ff55",
+  "scope": "Continue exact original post-signature stages after sparse acquisition failure; do not repeat ten framework preparations",
+  "source": "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a"
+}
