@@ -82,7 +82,11 @@ private struct HanlinTeamRunsContent: View {
             }
             Section {
                 if center.history.isEmpty {
-                    ContentUnavailableView(text("noHistory"), systemImage: "clock.arrow.circlepath", description: Text(text("historyFooter")))
+                    if center.warnings.isEmpty {
+                        ContentUnavailableView(text("noHistory"), systemImage: "clock.arrow.circlepath", description: Text(text("historyFooter")))
+                    } else {
+                        ContentUnavailableView(text("historyUnavailable"), systemImage: "clock.badge.exclamationmark")
+                    }
                 }
                 ForEach(center.history) { entry in
                     NavigationLink {
@@ -179,6 +183,9 @@ private struct HanlinTeamStartView: View {
 private struct HanlinTeamRecordedRunView: View {
     let center: HanlinTeamRunCenter
     let initial: HanlinTeamRunHistory
+    @State private var workspaces: [HanlinAgentWorkspaceRun] = []
+    @State private var workspaceEntryID: String?
+    @State private var workspaceError: String?
     private var entry: HanlinTeamRunHistory? { center.history.first { $0.id == initial.id } }
     private func text(_ key: String) -> String { HanlinTeamText.value(key) }
     var body: some View {
@@ -208,12 +215,51 @@ private struct HanlinTeamRecordedRunView: View {
                         }
                     }
                 }
+                Section(text("artifacts")) {
+                    if workspaceEntryID != entry.id {
+                        ProgressView()
+                    } else if let workspaceError {
+                        Text(workspaceError).foregroundStyle(.secondary).textSelection(.enabled)
+                    } else if workspaces.isEmpty {
+                        Text(text("workspaceUnavailable")).foregroundStyle(.secondary)
+                    } else {
+                        ForEach(workspaces) { workspace in
+                            NavigationLink {
+                                HanlinAgentWorkspaceBrowserView(rootConversationID: entry.conversationID, runID: workspace.id)
+                            } label: {
+                                Label {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(workspace.profileName ?? HanlinWorkspaceText.value("workspace.title"))
+                                        Text(workspace.id.uuidString).font(.caption.monospaced()).foregroundStyle(.secondary)
+                                    }
+                                } icon: { Image(systemName: "folder") }
+                            }
+                            .accessibilityIdentifier("hanlin-team-workspace-" + workspace.id.uuidString)
+                        }
+                    }
+                }
             } else {
                 ContentUnavailableView(text("historyUnavailable"), systemImage: "clock.badge.exclamationmark")
             }
         }
         .navigationTitle(initial.definition.title)
-        .refreshable { center.refreshHistory() }
+        .refreshable {
+            center.refreshHistory()
+            reloadWorkspaces()
+        }
+        .task(id: entry) { reloadWorkspaces() }
+    }
+
+    private func reloadWorkspaces() {
+        guard let entry else { workspaces = []; workspaceEntryID = nil; workspaceError = nil; return }
+        do {
+            workspaces = try center.workspaceRuns(for: entry)
+            workspaceError = nil
+        } catch {
+            workspaces = []
+            workspaceError = error.localizedDescription
+        }
+        workspaceEntryID = entry.id
     }
 }
 

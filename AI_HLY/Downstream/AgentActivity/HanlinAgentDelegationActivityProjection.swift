@@ -14,6 +14,7 @@ final class HanlinAgentDelegationActivityProjection {
         let session: HanlinHostSession?
         var accumulator: AgentEventAccumulator?
         var sequence: UInt64?
+        var modelAttemptSequence: UInt64 = 0
         var step = 0
         var answerSteps = Set<Int>()
         var reasoningSteps = Set<Int>()
@@ -88,6 +89,19 @@ final class HanlinAgentDelegationActivityProjection {
         switch event {
         case .runStarted:
             break // The real event above already supplied this run's identity.
+        case .modelAttempt(let attempt):
+            guard attempt.sequence > child.modelAttemptSequence else { return }
+            child.modelAttemptSequence = attempt.sequence
+            // Track the original candidate's actual acquisition, not another model round
+            // or a fabricated tool/result. Durable attempt history remains with Session.
+            let requestID = runID.uuidString + ":candidate:" + attempt.candidateID.uuidString
+                + ":acquisition:" + String(attempt.acquisitionIndex)
+            switch attempt.phase {
+            case .admitted, .streamOpened:
+                child.accumulator?.apply(.modelRequestStarted(id: requestID))
+            case .failed:
+                child.accumulator?.apply(.modelRequestEnded(id: requestID))
+            }
         case .stepStarted(let index, _):
             child.step = index
             child.accumulator?.apply(.modelRoundStarted(id: roundID(runID, index)))

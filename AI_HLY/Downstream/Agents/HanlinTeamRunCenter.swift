@@ -33,6 +33,7 @@ struct HanlinTeamRunHistory: Identifiable, Hashable {
     let invocationID: UUID
     let conversationID: UUID
     let parentRunID: UUID
+    let parentConversationID: UUID
     let rowID: UUID?
     let profile: HanlinAgentProfile
     let definition: HanlinAgentTeamDefinition
@@ -75,7 +76,8 @@ enum HanlinTeamHistoryProjection {
                     conversationID: record.conversationID, profile: record.agentProfileSnapshots?[runID],
                     entries: record.entries.filter { $0.runID == runID })
                 if var existing = groups[key] {
-                    guard existing.parentRunID == lineage.parentRunID, existing.profile == profile,
+                    guard existing.parentRunID == lineage.parentRunID,
+                          existing.parentConversationID == parent.conversationID, existing.profile == profile,
                           existing.definition == definition, !existing.members.contains(where: { $0.id == runID }) else {
                         throw HanlinHostError.invalidRecord
                     }
@@ -85,6 +87,7 @@ enum HanlinTeamHistoryProjection {
                 } else {
                     groups[key] = .init(id: key, invocationID: binding.invocationID,
                         conversationID: root.conversationID, parentRunID: lineage.parentRunID,
+                        parentConversationID: parent.conversationID,
                         rowID: choices.first(where: { $0.id == lineage.parentRunID })?.rowID,
                         profile: profile, definition: definition, members: [member], updatedAt: member.entries.last?.timestamp)
                 }
@@ -93,6 +96,21 @@ enum HanlinTeamHistoryProjection {
         return groups.values.sorted {
             if $0.updatedAt != $1.updatedAt { return ($0.updatedAt ?? .distantPast) > ($1.updatedAt ?? .distantPast) }
             return $0.id < $1.id
+        }
+    }
+
+    /// Correlates display choices only. Opening the existing browser still issues
+    /// and revalidates the original workspace authority for the root and run.
+    static func workspaceRuns(for entry: HanlinTeamRunHistory,
+                              from originals: [HanlinAgentWorkspaceRun]) -> [HanlinAgentWorkspaceRun] {
+        originals.filter { run in
+            if run.id == entry.parentRunID {
+                return run.conversationID == entry.parentConversationID && run.profileID == entry.profile.id
+            }
+            return run.isDelegated && entry.members.contains { member in
+                member.id == run.id && member.conversationID == run.conversationID
+                    && member.profile?.id == run.profileID
+            }
         }
     }
 }
@@ -157,6 +175,25 @@ final class HanlinTeamRunCenter {
             return $0.id < $1.id
         }
         warnings = failures
+    }
+
+    func workspaceRuns(for original: HanlinTeamRunHistory) throws -> [HanlinAgentWorkspaceRun] {
+        guard original.profile.id == profileID else { throw HanlinHostError.staleContext }
+        let row = try application.record(original.conversationID)
+        let namespace = try application.configuration.namespace(conversationID: original.conversationID, temporary: false)
+        let store = HanlinAppConversationStore(context: application.modelContainer.mainContext, conversation: row,
+            namespace: namespace, conversationID: original.conversationID, temporary: false)
+        guard let root = try store.canonicalHistorySnapshot() else { throw HanlinHostError.staleContext }
+        let children = try store.childRecordSnapshots()
+        guard let current = try HanlinTeamHistoryProjection.entries(root: root, children: children, profileID: profileID)
+            .first(where: { $0.id == original.id }),
+              current.parentRunID == original.parentRunID,
+              current.parentConversationID == original.parentConversationID,
+              current.profile == original.profile, current.definition == original.definition else {
+            throw HanlinHostError.staleContext
+        }
+        return HanlinTeamHistoryProjection.workspaceRuns(for: current,
+            from: try HanlinAgentWorkspaceAccess.runChoices(root: root, children: children))
     }
 
     func start(_ definition: HanlinAgentTeamDefinition, profile expected: HanlinAgentProfile,

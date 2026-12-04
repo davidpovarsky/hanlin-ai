@@ -11,6 +11,7 @@ struct HanlinAgentWorkflowLibraryView: View {
     let capabilities: [HanlinComposerCapabilityDescriptor]
     let agents: [AllModels]
     @State private var editing: Edit?
+    @State private var searchText = ""
     @State private var importing = false
     @State private var exporting = false
     @State private var document: HanlinWorkflowDocument?
@@ -23,6 +24,14 @@ struct HanlinAgentWorkflowLibraryView: View {
         let original: HanlinAgentWorkflowDefinition?
     }
     private func text(_ key: String) -> String { HanlinAgentEditorText.string(key) }
+    private var query: String { searchText.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var visibleWorkflows: [HanlinAgentWorkflowDefinition] {
+        guard !query.isEmpty else { return workflows }
+        return workflows.filter {
+            $0.title.localizedStandardContains(query) || $0.summary.localizedStandardContains(query)
+                || $0.id.uuidString.localizedStandardContains(query)
+        }
+    }
 
     var body: some View {
         List {
@@ -31,8 +40,11 @@ struct HanlinAgentWorkflowLibraryView: View {
                     ContentUnavailableView(text("No workflows yet"),
                         systemImage: "point.3.connected.trianglepath.dotted",
                         description: Text(text("Create reusable steps for this agent.")))
+                } else if visibleWorkflows.isEmpty {
+                    ContentUnavailableView(text("No matching workflows"), systemImage: "magnifyingglass",
+                        description: Text(text("Search by title, summary or workflow ID.")))
                 }
-                ForEach(workflows) { workflow in
+                ForEach(visibleWorkflows) { workflow in
                     Button {
                         editing = .init(draft: workflow, original: workflow)
                     } label: {
@@ -57,8 +69,12 @@ struct HanlinAgentWorkflowLibraryView: View {
                     .swipeActions {
                         Button(text("Delete workflow"), role: .destructive) { remove([workflow.id]) }
                     }
+                    .moveDisabled(!query.isEmpty)
                 }
-                .onMove { workflows.move(fromOffsets: $0, toOffset: $1) }
+                .onMove { source, destination in
+                    guard query.isEmpty else { return }
+                    workflows.move(fromOffsets: source, toOffset: destination)
+                }
             } footer: {
                 Text(text("Workflow changes are saved with the agent. Existing runs keep their original workflow revision."))
             }
@@ -69,7 +85,8 @@ struct HanlinAgentWorkflowLibraryView: View {
             }
         }
         .navigationTitle(text("Workflows"))
-        .toolbar { EditButton() }
+        .searchable(text: $searchText, prompt: text("Search workflows"))
+        .toolbar { EditButton().disabled(!query.isEmpty) }
         .sheet(item: $editing) { selection in
             NavigationStack {
                 HanlinWorkflowDefinitionEditor(initial: selection.draft, original: selection.original,
@@ -126,7 +143,7 @@ struct HanlinAgentWorkflowLibraryView: View {
 }
 
 @MainActor
-private struct HanlinWorkflowDefinitionEditor: View {
+struct HanlinWorkflowDefinitionEditor: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft: HanlinAgentWorkflowDefinition
     @State private var invalidFields: Set<String> = []
@@ -136,13 +153,18 @@ private struct HanlinWorkflowDefinitionEditor: View {
     let library: [HanlinAgentWorkflowDefinition]
     let capabilities: [HanlinComposerCapabilityDescriptor]
     let agents: [AllModels]
+    let reviewSummary: String?
+    let saveTitle: String?
+    let saveFooter: String?
     let save: (HanlinAgentWorkflowDefinition) throws -> Void
 
     init(initial: HanlinAgentWorkflowDefinition, original: HanlinAgentWorkflowDefinition?,
          library: [HanlinAgentWorkflowDefinition], capabilities: [HanlinComposerCapabilityDescriptor],
-         agents: [AllModels], save: @escaping (HanlinAgentWorkflowDefinition) throws -> Void) {
+         agents: [AllModels], reviewSummary: String? = nil, saveTitle: String? = nil, saveFooter: String? = nil,
+         save: @escaping (HanlinAgentWorkflowDefinition) throws -> Void) {
         _draft = State(initialValue: initial); self.original = original
-        self.library = library; self.capabilities = capabilities; self.agents = agents; self.save = save
+        self.library = library; self.capabilities = capabilities; self.agents = agents
+        self.reviewSummary = reviewSummary; self.saveTitle = saveTitle; self.saveFooter = saveFooter; self.save = save
     }
     private func text(_ key: String) -> String { HanlinAgentEditorText.string(key) }
     private func validity(_ key: String, _ valid: Bool) {
@@ -153,6 +175,10 @@ private struct HanlinWorkflowDefinitionEditor: View {
 
     var body: some View {
         Form {
+            if let reviewSummary {
+                Section { Text(reviewSummary).textSelection(.enabled) }
+                    .accessibilityIdentifier("hanlin-workflow-copy-source")
+            }
             Section {
                 TextField(text("Title"), text: $draft.title)
                 TextField(text("Summary"), text: $draft.summary, axis: .vertical)
@@ -204,7 +230,7 @@ private struct HanlinWorkflowDefinitionEditor: View {
                     .font(.caption).textSelection(.enabled)
                 LabeledContent(text("Revision"), value: (original?.revision ?? 1).formatted())
             } footer: {
-                Text(text("A changed saved definition advances its revision when applied. The agent must then be saved to keep the changes."))
+                Text(saveFooter ?? text("A changed saved definition advances its revision when applied. The agent must then be saved to keep the changes."))
             }
             if !invalidFields.isEmpty {
                 Section {
@@ -218,7 +244,7 @@ private struct HanlinWorkflowDefinitionEditor: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button(text("Cancel")) { dismiss() } }
             ToolbarItem(placement: .confirmationAction) {
-                Button(text("Apply")) {
+                Button(saveTitle ?? text("Apply")) {
                     do { try save(draft) }
                     catch { self.error = error.localizedDescription }
                 }

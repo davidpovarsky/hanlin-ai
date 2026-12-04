@@ -109,4 +109,116 @@ struct HanlinWorkflowEditorTests {
         #expect(reopened.agentProfileHistory.first?.workflows == [first])
         #expect(try HanlinWorkflowJSON.definition(from: HanlinWorkflowDocument(snapshot.workflows[0]).data) == snapshot.workflows[0])
     }
+
+    private func recordedFixture() throws -> (ModelContainer, AllModels, HanlinAgentProfile, HanlinAgentWorkflowRun) {
+        let container = try ModelContainer(for: AllModels.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let context = container.mainContext
+        let base = AllModels(name: "recorded-workflow-fixture", displayName: "Recorded fixture",
+            position: 0, company: "FIXTURE", systemProvision: false)
+        var definition = HanlinWorkflowEditing.conditionExample()
+        definition.toolExposure = .direct
+        definition.defaultInputs = ["name": .string("Saved default")]
+        let profile = HanlinAgentProfile(name: "Historical owner",
+            model: .init(provider: "FIXTURE", modelID: "recorded-workflow-fixture"), workflows: [definition])
+        let row = try HanlinAgentEditorPersistence.makeRow(profile: profile, base: base, position: 1,
+            cachePolicyJSON: " { \"futureCachePolicy\": true } ", context: context)
+        context.insert(row); try context.save()
+        let original = try #require(row.agentProfileSnapshot())
+        let namespace = try HanlinConversationNamespace(app: "recorded-workflow-tests",
+            account: "fixture", workspace: "fixture", space: original.id.uuidString)
+        let session = HanlinHostSession(conversationID: UUID(),
+            context: .init(namespace: namespace, sceneID: UUID(), generation: UUID()))
+        var run = HanlinAgentWorkflowRun(definition: original.workflows[0], profile: original,
+            parentSession: session, parentRunID: UUID(),
+            inputs: .object(["name": .string("Run-specific input"), "transient": .string("Not a saved default")]))
+        run.state = .completed
+        run.output = .object(["result": .string("Recorded output")])
+        var current = original
+        current.name = "Current owner"
+        current.instructions = "Keep the current agent configuration."
+        try row.setAgentProfile(current); try context.save()
+        return (container, row, try #require(row.agentProfileSnapshot()), run)
+    }
+
+    @Test func recordedCopyPersistsFreshDefinitionThroughOriginalWriterWithoutRunInputs() throws {
+        let (container, row, current, source) = try recordedFixture()
+        let sourceBytes = try HanlinWorkflowJSON.display(source)
+        var draft = try HanlinWorkflowEditing.recordedCopy(of: source, for: current)
+        let copyID = draft.id
+        #expect(copyID != source.definition.id && draft.revision == 1 && draft.toolExposure == .disabled)
+        draft.title = "Reviewed recorded workflow"
+        draft.revision = 999
+        try HanlinWorkflowEditing.saveRecordedCopy(draft, copyID: copyID, source: source,
+            profile: current, row: row, context: container.mainContext)
+
+        let reopened = try #require(ModelContext(container).fetch(FetchDescriptor<AllModels>()).first { $0.id == row.id })
+        let saved = try #require(reopened.agentProfileSnapshot())
+        let definition = try #require(saved.workflows.first { $0.id == copyID })
+        #expect(saved.revision == current.revision + 1 && definition.revision == 1)
+        #expect(definition.title == draft.title && definition.toolExposure == .disabled)
+        #expect(definition.defaultInputs == source.definition.defaultInputs)
+        #expect(definition.steps == source.definition.steps && definition.outputs == source.definition.outputs)
+        let suppliedName = try HanlinWorkflowValue.lookup("/name", in: source.inputs)
+        #expect(definition.defaultInputs["name"] != suppliedName)
+        var expected = current
+        expected.revision = saved.revision
+        expected.workflows.append(definition)
+        #expect(saved == expected)
+        #expect(reopened.agentProfileHistory.contains(current))
+        #expect(reopened.promptCachePolicyJSON == " { \"futureCachePolicy\": true } ")
+        #expect(try HanlinWorkflowJSON.display(source) == sourceBytes)
+    }
+
+    @Test(arguments: ["foreignSource", "changedIdentity"])
+    func recordedCopyRejectsForeignSourceAndIdentityReplacement(invalidEdit: String) throws {
+        let (container, row, current, original) = try recordedFixture()
+        var source = original
+        var draft = try HanlinWorkflowEditing.recordedCopy(of: source, for: current)
+        let copyID = draft.id
+        let before = row.agentProfileJSON
+        let history = row.agentProfileHistoryJSON
+        if invalidEdit == "foreignSource" {
+            source.profile.id = UUID()
+            #expect(throws: HanlinAgentProfileError.identityMismatch) {
+                try HanlinWorkflowEditing.recordedCopy(of: source, for: current)
+            }
+            #expect(throws: HanlinAgentProfileError.identityMismatch) {
+                try HanlinWorkflowEditing.saveRecordedCopy(draft, copyID: copyID, source: source,
+                    profile: current, row: row, context: container.mainContext)
+            }
+        } else {
+            draft.id = source.definition.id
+            #expect(throws: HanlinAgentProfileError.revisionConflict) {
+                try HanlinWorkflowEditing.saveRecordedCopy(draft, copyID: copyID, source: source,
+                    profile: current, row: row, context: container.mainContext)
+            }
+        }
+        #expect(row.agentProfileJSON == before && row.agentProfileHistoryJSON == history)
+        #expect(try row.agentProfileSnapshot() == current)
+    }
+
+    @Test func recordedCopyRejectsConcurrentSavedAgentRevision() throws {
+        let (container, row, current, source) = try recordedFixture()
+        let draft = try HanlinWorkflowEditing.recordedCopy(of: source, for: current)
+        let otherContext = ModelContext(container)
+        let other = try #require(otherContext.fetch(FetchDescriptor<AllModels>()).first { $0.id == row.id })
+        var update = try #require(other.agentProfileSnapshot())
+        update.instructions = "Saved by another window."
+        try other.setAgentProfile(update); try otherContext.save()
+        let winner = try #require(other.agentProfileSnapshot())
+        do {
+            try HanlinWorkflowEditing.saveRecordedCopy(draft, copyID: draft.id, source: source,
+                profile: current, row: row, context: container.mainContext)
+            Issue.record("A recorded copy overwrote a newer saved agent revision.")
+        } catch {
+            #expect((error as? HanlinHostError) == .storeConflict ||
+                (error as? HanlinAgentProfileError) == .revisionConflict)
+        }
+        let reopened = try #require(ModelContext(container).fetch(FetchDescriptor<AllModels>()).first { $0.id == row.id })
+        let persisted = try #require(reopened.agentProfileSnapshot())
+        #expect(persisted == winner)
+        #expect(!persisted.workflows.contains { $0.id == draft.id })
+    }
+
 }

@@ -12,6 +12,114 @@ extension HanlinSharedConversationStoreTests {
                      updatedAt: row.createdAt, messages: [row], legacyPayload: Data([0, 42, 255]))
     }
 
+    private func executionSource(_ fixture: Fixture, id: UUID, label: String) -> HanlinSharedConversationMigration {
+        let row = message(fixture.namespace, text: label)
+        let record = HanlinConversationRecord(namespace: fixture.namespace, conversationID: id, revision: 0,
+            model: .init(provider: "original", modelID: "model"), draft: label, entries: [])
+        return .init(migrationID: label, sourceFingerprint: fingerprint(label), conversationID: id,
+            origin: fixture.namespace, title: label, createdAt: row.createdAt, updatedAt: row.createdAt,
+            messages: [row], executionRecords: [record])
+    }
+
+    @Test func executionAdapterHidesPreparedImportsButPreservesRecovery() async throws {
+        let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
+        let id = UUID(), owner = try fixture(path, space: id.uuidString)
+        let source = executionSource(owner, id: id, label: "prepared execution")
+        let permit = try await owner.store.admitLegacyWrite(for: id, origin: owner.namespace)
+        let prepared = try await owner.store.prepareLegacyCutover(permit, migrationID: source.migrationID)
+        let receipt = try await owner.store.withLegacyCutoverImport(prepared) { try await owner.store.migrate(source) }
+        let reopened = try fixture(path, space: id.uuidString)
+        let adapter = HanlinSharedExecutionConversationStore(store: reopened.store)
+        #expect(try await reopened.store.executionRecords(id) == source.executionRecords)
+        await expectError(.denied) { _ = try await reopened.store.loadExecutionRecord(id) }
+        await expectError(.denied) { _ = try await adapter.load(id, namespace: reopened.namespace) }
+        try await owner.store.finishLegacyCutover(prepared, verified: receipt)
+        #expect(try await adapter.load(id, namespace: reopened.namespace) == source.executionRecords[0])
+    }
+
+    @Test(arguments: ["load", "save", "delete"])
+    func executionAdapterRejectsReimportAtSameUUIDAndRevision(operation: String) async throws {
+        let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
+        let id = UUID(), owner = try fixture(path, space: id.uuidString)
+        let first = executionSource(owner, id: id, label: "original")
+        let changed = executionSource(owner, id: id, label: "replacement")
+        let permit = try await owner.store.admitLegacyWrite(for: id, origin: owner.namespace)
+        let prepared = try await owner.store.prepareLegacyCutover(permit, migrationID: first.migrationID)
+        let applied = try await owner.store.withLegacyCutoverImport(prepared) { try await owner.store.migrate(first) }
+        try await owner.store.finishLegacyCutover(prepared, verified: applied)
+        // A separate connection models an already admitted Session in another process.
+        let receiver = try fixture(path, space: id.uuidString)
+        let original = HanlinSharedExecutionConversationStore(store: receiver.store)
+        let retainedCopy = original
+        #expect(try await original.load(id, namespace: receiver.namespace) == first.executionRecords[0])
+        let rolled = try await owner.store.rollbackLegacyCutover(prepared, replacing: 0)
+        let state = try await owner.store.legacyCutover(for: id, origin: owner.namespace)
+        try await owner.store.resumeLegacyWrites(after: state, rolledBack: rolled, restoredSource: first)
+        let nextPermit = try await owner.store.admitLegacyWrite(for: id, origin: owner.namespace)
+        let next = try await owner.store.prepareLegacyCutover(nextPermit, migrationID: changed.migrationID)
+        let replacement = try await owner.store.withLegacyCutoverImport(next) { try await owner.store.migrate(changed) }
+        try await owner.store.finishLegacyCutover(next, verified: replacement)
+        #expect(try await receiver.store.conversation(id)?.revision == 0)
+        let staleSave = HanlinConversationRecord(namespace: receiver.namespace, conversationID: id, revision: 1,
+            model: .init(provider: "original", modelID: "model"), draft: "abandoned session", entries: [])
+        await expectError(.storeConflict) {
+            switch operation {
+            case "load": _ = try await retainedCopy.load(id, namespace: receiver.namespace)
+            case "save": try await retainedCopy.save(staleSave, replacing: 0)
+            case "delete": try await retainedCopy.delete(id, namespace: receiver.namespace, replacing: 0)
+            default: Issue.record("Unexpected test operation")
+            }
+        }
+        #expect(try await receiver.store.loadExecutionRecord(id) == changed.executionRecords[0])
+        #expect(try await receiver.store.conversation(id)?.revision == 0)
+        // Fresh admission uses the existing SQLite connection but a fresh adapter lifetime.
+        let fresh = HanlinSharedExecutionConversationStore(store: receiver.store)
+        #expect(try await fresh.load(id, namespace: receiver.namespace) == changed.executionRecords[0])
+        let current = HanlinConversationRecord(namespace: receiver.namespace, conversationID: id, revision: 1,
+            model: .init(provider: "original", modelID: "model"), draft: "continued replacement", entries: [])
+        try await fresh.save(current, replacing: 0)
+        #expect(try await fresh.load(id, namespace: receiver.namespace) == current)
+        try await fresh.delete(id, namespace: receiver.namespace, replacing: 1)
+        #expect(try await fresh.load(id, namespace: receiver.namespace) == nil)
+    }
+
+    @Test func executionAdapterRejectsIdenticalUnmanagedReplay() async throws {
+        let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
+        let id = UUID(), owner = try fixture(path, space: id.uuidString)
+        let source = executionSource(owner, id: id, label: "identical checkpoint")
+        _ = try await owner.store.migrate(source)
+        let retained = HanlinSharedExecutionConversationStore(store: owner.store)
+        #expect(try await retained.load(id, namespace: owner.namespace) == source.executionRecords[0])
+        _ = try await owner.store.rollbackMigration(source.migrationID, replacing: 0)
+        _ = try await owner.store.migrate(source)
+        await expectError(.storeConflict) { _ = try await retained.load(id, namespace: owner.namespace) }
+        let fresh = HanlinSharedExecutionConversationStore(store: owner.store)
+        #expect(try await fresh.load(id, namespace: owner.namespace) == source.executionRecords[0])
+    }
+
+    @Test func executionAdapterAllowsOrdinaryRevisionsAndHonorsLeaseRevocation() async throws {
+        let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
+        let id = UUID(), owner = try fixture(path), peer = try fixture(path)
+        _ = try await owner.store.createConversation(id: id, title: "live", createdAt: .now)
+        let adapter = HanlinSharedExecutionConversationStore(store: owner.store)
+        #expect(try await adapter.load(id, namespace: owner.namespace) == nil)
+        _ = try await peer.store.appendMessages([message(peer.namespace)], to: id, replacing: 0,
+                                               operationID: UUID(), joinMembership: false)
+        let initial = HanlinConversationRecord(namespace: owner.namespace, conversationID: id, revision: 0,
+            model: .init(provider: "original", modelID: "model"), draft: "first", entries: [])
+        try await adapter.save(initial, replacing: nil)
+        let next = HanlinConversationRecord(namespace: owner.namespace, conversationID: id, revision: 1,
+            model: initial.model, draft: "peer update", entries: [])
+        try await peer.store.saveExecutionRecord(next, replacing: 0)
+        #expect(try await adapter.load(id, namespace: owner.namespace) == next)
+        await expectError(.storeConflict) { try await adapter.save(next, replacing: 0) }
+        owner.access.revoke()
+        await expectError(.staleContext) { _ = try await adapter.load(id, namespace: owner.namespace) }
+        await expectError(.staleContext) { try await adapter.save(next, replacing: 0) }
+        await expectError(.staleContext) { try await adapter.delete(id, namespace: owner.namespace, replacing: 1) }
+        #expect(try await peer.store.loadExecutionRecord(id) == next)
+    }
+
     @Test func cutoverUpgradesVersionTwoWithoutChangingOriginalCheckpoint() async throws {
         let path = directory(); defer { try? FileManager.default.removeItem(at: path) }
         let id = UUID(), f = try fixture(path, space: id.uuidString), source = legacySource(f, id: id)

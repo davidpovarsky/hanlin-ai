@@ -100,4 +100,33 @@ struct HanlinWorkflowRunUITests {
         #expect(decoded.checkpoints["value"]?.receipt?.invocationID == invocationID)
         #expect(decoded.parentSession == snapshot.parentSession && decoded.parentRunID == snapshot.parentRunID)
     }
+
+    @Test func recordedWorkspaceLinksUseOnlyIssuedCanonicalRunsAndKeepTemporaryScope() throws {
+        var snapshot = try run()
+        let rootID = snapshot.parentSession.conversationID
+        let childID = UUID(), childConversationID = UUID(), unissuedID = UUID()
+        let childInvocationID = UUID(), unissuedInvocationID = UUID()
+        snapshot.checkpoints["child"] = .init(path: "child", invocationID: childInvocationID, state: .completed,
+            receipt: .init(invocationID: childInvocationID, runID: childID, effectState: .confirmedNoEffect))
+        snapshot.checkpoints["unissued"] = .init(path: "unissued", invocationID: unissuedInvocationID, state: .completed,
+            receipt: .init(invocationID: unissuedInvocationID, runID: unissuedID, effectState: .confirmedNoEffect))
+        let parent = HanlinAgentWorkspaceRun(id: snapshot.parentRunID, conversationID: rootID,
+            profileID: snapshot.profile.id, profileName: "Parent", rowID: nil, isDelegated: false)
+        let child = HanlinAgentWorkspaceRun(id: childID, conversationID: childConversationID,
+            profileID: UUID(), profileName: "Child", rowID: nil, isDelegated: true)
+        let unrelated = HanlinAgentWorkspaceRun(id: UUID(), conversationID: rootID,
+            profileID: snapshot.profile.id, profileName: "Other run", rowID: nil, isDelegated: false)
+        let entry = HanlinWorkflowRunEntry(conversationID: rootID, conversationTitle: "Original", temporary: false, run: snapshot)
+        let choices = HanlinWorkflowRunPresentation.workspaceRuns(for: entry, from: [unrelated, parent, child])
+        #expect(choices == [parent, child])
+        #expect(!choices.contains { $0.id == snapshot.id || $0.id == unissuedID })
+        #expect(choices.last?.conversationID == childConversationID)
+        #expect(entry.conversationID == rootID)
+        let temporary = HanlinWorkflowRunEntry(conversationID: rootID, conversationTitle: "Temporary", temporary: true, run: snapshot)
+        #expect(HanlinWorkflowRunPresentation.workspaceRuns(for: temporary, from: [parent, child]).isEmpty)
+        let collidingJournalID = HanlinAgentWorkspaceRun(id: snapshot.id, conversationID: rootID,
+            profileID: snapshot.profile.id, profileName: "Unrelated canonical run", rowID: nil, isDelegated: false)
+        #expect(HanlinWorkflowRunPresentation.workspaceRuns(for: entry, from: [collidingJournalID]).isEmpty)
+    }
+
 }

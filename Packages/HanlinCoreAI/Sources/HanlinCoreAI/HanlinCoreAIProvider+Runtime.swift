@@ -12,6 +12,16 @@ extension HanlinCoreAIProvider {
         configuration: HanlinChatModelConfiguration,
         progressHandler: (@Sendable (Double) -> Void)? = nil
     ) async throws -> HanlinAISDKAgentEngine {
+        HanlinAISDKAgentEngine(candidate: try await makeCandidate(configuration: configuration,
+            progressHandler: progressHandler))
+    }
+
+    /// Loads once through the original resource/identity/capability gates. Factory failures
+    /// remain terminal; only an actual provider acquisition may authorize the explicit fallback.
+    public static func makeCandidate(
+        configuration: HanlinChatModelConfiguration,
+        progressHandler: (@Sendable (Double) -> Void)? = nil
+    ) async throws -> HanlinAISDKModelCandidate {
         try Task.checkCancellation()
         guard isCoreAI(configuration), !configuration.baseModelID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               configuration.baseModelID != HanlinAppleOnDeviceProvider.modelID, configuration.supportsTextGen,
@@ -56,10 +66,10 @@ extension HanlinCoreAIProvider {
         let adapter = HanlinAppleLanguageModel(
             localModel: model, modelID: configuration.baseModelID
         )
-        let engine = HanlinAISDKAgentEngine(configuration: configuration, model: .v3(adapter),
+        let candidate = HanlinAISDKModelCandidate(configuration: configuration, model: .v3(adapter),
             descriptor: HanlinAISDKProviderFactory.descriptor(for: configuration))
         progressHandler?(1)
-        return engine
+        return candidate
     }
 
 }

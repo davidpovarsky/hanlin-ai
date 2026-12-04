@@ -134,12 +134,15 @@ final class HanlinApplicationLocalTextBackend: HanlinLocalTextBackend {
     private let modelURL: URL
     private let supportsReasoning: Bool
     private let requireCurrent: @MainActor @Sendable () throws -> Void
+    private let driverFactory: ((String, String, [Chat], Float, Float, Int32) -> LocalLLMStreamDriver?)?
     private var driver: LocalLLMStreamDriver?
 
     init(modelURL: URL, supportsReasoning: Bool,
-         requireCurrent: @escaping @MainActor @Sendable () throws -> Void) {
+         requireCurrent: @escaping @MainActor @Sendable () throws -> Void,
+         driverFactory: ((String, String, [Chat], Float, Float, Int32) -> LocalLLMStreamDriver?)? = nil) {
         self.modelURL = modelURL; self.supportsReasoning = supportsReasoning
         self.requireCurrent = requireCurrent
+        self.driverFactory = driverFactory
     }
 
     func stop() { driver?.stop() }
@@ -149,24 +152,35 @@ final class HanlinApplicationLocalTextBackend: HanlinLocalTextBackend {
         try Task.checkCancellation()
         try requireCurrent()
         guard driver == nil else { throw HanlinHostError.duplicateInvocation }
-        // Preserve the original local fallback settings. This adapter never
-        // fabricates provider usage or a successful response when loading fails.
-        let temperature = (request.temperature ?? 0) > 0 ? request.temperature! : 0.8
-        let topP = (request.topP ?? 0) > 0 ? request.topP! : 0.9
-        let maxTokens = (request.maxOutputTokens ?? 0) > 0 ? request.maxOutputTokens! : 1024
-        guard temperature.isFinite, topP.isFinite, let tokenCount = Int32(exactly: maxTokens) else {
+        // Defaults apply only to omitted controls; explicit zero is a real
+        // generation setting. Loading still uses the original LLM factory.
+        let temperature = request.temperature ?? 0.8
+        let topP = request.topP ?? 0.9
+        let maxTokens = request.maxOutputTokens ?? 1024
+        let nativeTemperature = Float(temperature), nativeTopP = Float(topP)
+        guard temperature.isFinite, temperature >= 0,
+              topP.isFinite, (0...1).contains(topP),
+              nativeTemperature.isFinite, nativeTopP.isFinite,
+              let tokenCount = Int32(exactly: maxTokens), tokenCount > 0 else {
             throw HanlinHostError.invalidArguments
         }
         let history: [Chat] = request.history.map { message in
             (message.role == .user ? .user : .bot, message.text)
         }
-        guard let llm = LLM(from: modelURL, template: .chatML(request.systemPrompt), history: history,
-                            topP: Float(topP), temp: Float(temperature), maxTokenCount: tokenCount) else {
-            throw HanlinHostError.unsupportedProviderCapability
+        let current: LocalLLMStreamDriver
+        if let driverFactory,
+           let originalDriver = driverFactory(modelURL.path, request.systemPrompt, history,
+                                               nativeTopP, nativeTemperature, tokenCount) {
+            current = originalDriver
+        } else {
+            guard let llm = LLM(from: modelURL, template: .chatML(request.systemPrompt), history: history,
+                                topP: nativeTopP, temp: nativeTemperature, maxTokenCount: tokenCount) else {
+                throw HanlinHostError.unsupportedProviderCapability
+            }
+            current = LocalLLMStreamDriver(llm)
         }
         try Task.checkCancellation()
         try requireCurrent()
-        let current = LocalLLMStreamDriver(llm)
         driver = current
         defer { driver = nil }
         var projection = HanlinLocalOutputProjection(supportsReasoning: supportsReasoning)

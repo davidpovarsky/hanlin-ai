@@ -107,6 +107,33 @@ enum HanlinAgentEditorPersistence {
         }
     }
 
+    /// A reviewed action may advance its observed history only through this
+    /// editor's successful draft save. Foreign revisions must be reviewed again.
+    static func prepareVersionChange(profile: HanlinAgentProfile, lastPersistedProfile: HanlinAgentProfile?,
+                                     row: AllModels, selection: HanlinAgentEditorHistorySelection,
+                                     editorHistoryRevision: UInt64?, editorDraftRevision: UInt64?,
+                                     context: ModelContext) throws -> HanlinAgentProfileHistory {
+        guard !row.isDeleted, row.modelContext === context, row.id == profile.id,
+              row.id == selection.profileID else { throw HanlinHostError.staleContext }
+        guard editorHistoryRevision == selection.historyRevision,
+              editorDraftRevision == selection.draftRevision,
+              try row.agentProfileSnapshot()?.revision == selection.profileRevision else {
+            throw HanlinAgentProfileError.revisionConflict
+        }
+        let history = try row.agentVersionHistory()
+        guard history.revision == selection.historyRevision,
+              history.draft?.id == selection.draftID,
+              history.draft?.revision == selection.draftRevision else {
+            throw HanlinAgentProfileError.revisionConflict
+        }
+        if profile != lastPersistedProfile {
+            return try stageDraft(profile, row: row,
+                expectedHistoryRevision: selection.historyRevision,
+                expectedDraftRevision: selection.draftRevision, context: context)
+        }
+        return history
+    }
+
     static func discardDraft(row: AllModels, expectedHistoryRevision: UInt64,
                              expectedDraftRevision: UInt64, context: ModelContext) throws -> HanlinAgentProfileHistory {
         guard !row.isDeleted, row.modelContext === context else { throw HanlinHostError.staleContext }

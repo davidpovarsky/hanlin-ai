@@ -197,6 +197,8 @@ public struct HanlinAISDKTextCitation: Sendable {
 
 public enum HanlinAISDKStreamEvent: Sendable {
     case runStarted
+    /// Original producer admission metadata; it does not imply model output or a tool effect.
+    case modelAttempt(HanlinModelAttemptEvent)
     /// Emitted only when this run actually requests the native schema response contract.
     case structuredResponseStarted(messageID: UUID, channel: String)
     case stepStarted(index: Int, preparation: HanlinAISDKStepPreparation)

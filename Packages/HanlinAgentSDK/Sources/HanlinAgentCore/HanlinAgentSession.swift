@@ -55,6 +55,9 @@ public struct HanlinAgentHostOperationFailure: Error, LocalizedError, Sendable {
 @MainActor
 public final class HanlinAgentSession {
     public let identity: HanlinHostSession
+    /// The actual producer reserves this run synchronously before any await.
+    /// Consumers use it to fence late completion, without inventing a chat row.
+    public var onRunStarted: (@MainActor @Sendable (HanlinHostSession, UUID) -> Void)?
     public var onHostProgress: (@MainActor @Sendable (HanlinHostProgressEvent) -> Void)?
     public var onHostResult: (@MainActor @Sendable (HanlinHostResultEvent) -> Void)?
     public var onRunCompletion: (@MainActor @Sendable (HanlinAgentRunCompletion) -> Void)?
@@ -66,6 +69,7 @@ public final class HanlinAgentSession {
     private let capabilities: (any HanlinHostCapabilitySource)?
     private let interactions: (any HanlinHostInteractionSource)?
     private let diagnostics: (any HanlinDiagnosticsSink)?
+    private let defaultFallbackResolver: HanlinAgentFallbackResolver?
     public let dispatcher: HanlinHostDispatcher
     public var isRunning: Bool { activeRun != nil || cancellationTask != nil || !toolExecutions.isEmpty }
     /// Actual synchronous revocation state, including cancellation while host IO drains.
@@ -85,6 +89,10 @@ public final class HanlinAgentSession {
     private var reportedRunCompletions = Set<UUID>()
     private var profileSnapshots: [UUID: HanlinAgentProfile] = [:]
     private var runLineage: [UUID: HanlinAgentRunLineage] = [:]
+    private var modelAttempts: [UUID: [HanlinModelAttemptEvent]] = [:]
+    private var runModels: [UUID: HanlinModelReference] = [:]
+    private var resolvedFallbacks: [UUID: HanlinAgentResolvedFallback] = [:]
+    private var hostOperationAdmissions: [UUID: @MainActor @Sendable () throws -> Void] = [:]
     private var record: HanlinConversationRecord?
     private var entries: [HanlinTranscriptEntry] = []
     private var sequence: UInt64 = 0
@@ -111,9 +119,11 @@ public final class HanlinAgentSession {
     public init(identity: HanlinHostSession, host: any HanlinHostIntegration, engine: HanlinAISDKAgentEngine? = nil,
                 store: any HanlinConversationStore, capabilities: (any HanlinHostCapabilitySource)? = nil,
                 interactions: (any HanlinHostInteractionSource)? = nil,
-                diagnostics: (any HanlinDiagnosticsSink)? = nil) {
+                diagnostics: (any HanlinDiagnosticsSink)? = nil,
+                fallbackResolver: HanlinAgentFallbackResolver? = nil) {
         self.identity = identity; self.host = host; self.engine = engine; self.store = store
         self.capabilities = capabilities; self.diagnostics = diagnostics
+        self.defaultFallbackResolver = fallbackResolver
         // Hosts can pass their original interaction interface explicitly, just
         // like step capabilities. Keep inference for existing SDK clients.
         self.interactions = interactions ?? (host as? any HanlinHostInteractionSource)
@@ -139,12 +149,14 @@ public final class HanlinAgentSession {
                        presentationReference: String? = nil,
                        transport: HanlinAISDKTurnTransport? = nil,
                        agentProfile: HanlinAgentProfile? = nil,
-                       lineage: HanlinAgentRunLineage? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
+                       lineage: HanlinAgentRunLineage? = nil,
+                       fallbackResolver: HanlinAgentFallbackResolver? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
         try agentProfile?.validate()
         return try await HanlinAgentProfileContext.$current.withValue(agentProfile) {
             try await startStream(messages: messages, systemPrompt: systemPrompt, modelReference: modelReference,
                                   maxSteps: maxSteps ?? agentProfile?.runtime.maxSteps, interactionOrigin: nil, structuredResponse: structuredResponse,
-                                  presentationReference: presentationReference, transport: transport, lineage: lineage)
+                                  presentationReference: presentationReference, transport: transport, lineage: lineage,
+                                  fallbackResolver: fallbackResolver)
         }
     }
 
@@ -152,18 +164,25 @@ public final class HanlinAgentSession {
                              maxSteps: Int?, interactionOrigin: HanlinHostInteractionOrigin?,
                              structuredResponse: HanlinNativeStructuredResponse?,
                              presentationReference: String?, transport: HanlinAISDKTurnTransport?,
-                             lineage: HanlinAgentRunLineage? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
+                             lineage: HanlinAgentRunLineage? = nil,
+                             fallbackResolver: HanlinAgentFallbackResolver? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
         guard let engine else { throw HanlinHostError.unsupportedProviderCapability }
         guard !invalidated else { throw HanlinHostError.staleContext }
         guard !isRunning else { throw HanlinHostError.duplicateInvocation }
         guard host.apiVersion.major == 1 else { throw HanlinHostError.unsupportedVersion }
         guard presentationReference.map({ !$0.isEmpty && $0.utf8.count <= 4096 }) ?? true else { throw HanlinHostError.invalidArguments }
+        let profile = HanlinAgentProfileContext.current
+        let selectedFallback = profile?.runtime.fallbackModel
+        let resolver = fallbackResolver ?? defaultFallbackResolver
+        guard selectedFallback == nil || resolver != nil else { throw HanlinHostError.unsupportedProviderCapability }
         // Reserve before ANY store/host await. Concurrent starts cannot share a producer.
         let run = UUID()
         activeRun = run
+        runModels[run] = modelReference
+        onRunStarted?(identity, run)
         let runControl = HanlinAISDKRunControl()
         activeRunControl = runControl
-        let runtime = HanlinAgentProfileContext.current?.runtime
+        let runtime = profile?.runtime
         let deadline = RunDeadline()
         // The profile's budget includes preparation, not only provider streaming.
         // Expiry uses the original revocation and receipt-drain path.
@@ -189,6 +208,7 @@ public final class HanlinAgentSession {
             entries = record?.entries ?? []
             profileSnapshots = record?.agentProfileSnapshots ?? [:]
             runLineage = record?.agentRunLineage ?? [:]
+            modelAttempts = record?.modelAttempts ?? [:]
             if let profile = HanlinAgentProfileContext.current { profileSnapshots[run] = profile }
             if let lineage { runLineage[run] = lineage }
             guard entries.last?.sequence != UInt64.max else { throw HanlinHostError.storageLimitExceeded }
@@ -229,6 +249,22 @@ public final class HanlinAgentSession {
             let localTextOnly = await engine.providerDescriptor.kind == .localLLM
             try await requireCurrent(run: run)
             let definitions = localTextOnly ? [] : try makeDefinitions(catalog: currentCatalog ?? catalog, run: run, model: modelReference)
+            let providerFallback: HanlinAISDKFallbackResolver?
+            let attemptObserver: HanlinAISDKModelAttemptObserver?
+            if let target = selectedFallback, let profile, let resolver {
+                providerFallback = { [weak self] acquisition in
+                    guard let self else { throw HanlinHostError.cancelled }
+                    return try await self.resolveFallback(acquisition, run: run, profile: profile,
+                        target: target, resolver: resolver, deadline: deadline)
+                }
+                attemptObserver = { [weak self] event in
+                    guard let self else { throw HanlinHostError.cancelled }
+                    try await self.recordModelAttempt(event, run: run, primary: modelReference, deadline: deadline)
+                }
+            } else {
+                providerFallback = nil
+                attemptObserver = nil
+            }
             let source = try await engine.stream(messages: messages, baseSystemPrompt: systemPrompt, tools: definitions,
                 maxSteps: maxSteps,
                 temperature: runtime?.temperature,
@@ -277,6 +313,8 @@ public final class HanlinAgentSession {
                 ),
                 transport: transport,
                 runControl: runControl,
+                fallback: providerFallback,
+                onModelAttempt: attemptObserver,
                 prepareStep: { [weak self] index in
                     guard let self, !self.invalidated, self.activeRun == run else { return .init(activeToolAliases: []) }
                     self.step = index
@@ -481,6 +519,8 @@ public final class HanlinAgentSession {
     private func finishRun(_ run: UUID) {
         guard activeRun == run else { return }
         activeRun = nil
+        resolvedFallbacks.removeValue(forKey: run)
+        hostOperationAdmissions.removeValue(forKey: run)
         if terminatedObservationRun == run { terminatedObservationRun = nil }
         producerTask = nil
         activeRunControl = nil
@@ -594,6 +634,8 @@ public final class HanlinAgentSession {
         guard presentationReference.map({ !$0.isEmpty && $0.utf8.count <= 4096 }) ?? true else { throw HanlinHostError.invalidArguments }
         let run = UUID()
         activeRun = run; transcriptRun = run; step = 0; preparationError = nil; persistenceTail = nil
+        runModels[run] = model
+        onRunStarted?(identity, run)
         defer { finishRun(run) }
         do {
             try await requireCurrent(run: run)
@@ -661,7 +703,8 @@ public final class HanlinAgentSession {
                                     structuredResponse: HanlinNativeStructuredResponse? = nil,
                                     presentationReference: String? = nil,
                                     transport: HanlinAISDKTurnTransport? = nil,
-                                    agentProfile: HanlinAgentProfile? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
+                                    agentProfile: HanlinAgentProfile? = nil,
+                                    fallbackResolver: HanlinAgentFallbackResolver? = nil) async throws -> AsyncThrowingStream<HanlinAgentEvent, Error> {
         guard let source = interactions else { throw HanlinHostError.unsupportedProviderCapability }
         guard interactionRequests.insert(request.requestID).inserted else { throw HanlinHostError.duplicateInvocation }
         try await requireInteraction(request.origin)
@@ -675,10 +718,38 @@ public final class HanlinAgentSession {
         return try await HanlinAgentProfileContext.$current.withValue(profile) {
             try await startStream(messages: messages + [.init(role: .user, text: prepared.userMessage)], systemPrompt: systemPrompt,
                 modelReference: modelReference, maxSteps: maxSteps ?? profile?.runtime.maxSteps, interactionOrigin: request.origin,
-                structuredResponse: structuredResponse, presentationReference: presentationReference, transport: transport)
+                structuredResponse: structuredResponse, presentationReference: presentationReference, transport: transport,
+                fallbackResolver: fallbackResolver)
         }
     }
 
+
+    /// Reads the original profile-scoped Host catalog without creating a run,
+    /// dispatching a tool or granting replay data live authority.
+    public func hostCatalog(for profile: HanlinAgentProfile) async throws -> HanlinHostCatalog {
+        try profile.validate()
+        try Task.checkCancellation()
+        guard !invalidated, !isRunning else { throw HanlinHostError.staleContext }
+        guard host.apiVersion.major == 1 else { throw HanlinHostError.unsupportedVersion }
+        let context = try await host.context(for: identity)
+        try Task.checkCancellation()
+        guard !invalidated, !isRunning, context == identity.context else { throw HanlinHostError.staleContext }
+        let catalog = try await host.catalog(for: identity.context)
+        try catalog.validate()
+        guard !invalidated, !isRunning, catalog.context == identity.context else { throw HanlinHostError.staleContext }
+        let scope: HanlinAgentToolScope
+        if let source = capabilities as? any HanlinHostAgentProfileSource {
+            scope = try await source.prepareAgentProfile(profile, session: identity)
+        } else { scope = try HanlinAgentToolScope(profile: profile, catalog: catalog) }
+        let current = try await host.context(for: identity)
+        try Task.checkCancellation()
+        guard !invalidated, !isRunning, current == identity.context else { throw HanlinHostError.staleContext }
+        guard scope.directToolIDs.isSubset(of: Set(catalog.tools.map(\.route.logicalToolID))) else {
+            throw HanlinHostError.unknownTool
+        }
+        return .init(apiVersion: catalog.apiVersion, revision: catalog.revision, context: catalog.context,
+            tools: catalog.tools.filter { scope.allowedToolIDs.contains($0.route.logicalToolID) })
+    }
 
     /// Executes one declared workflow/SDK host operation through the same definitions,
     /// argument validation, dispatcher, receipts and CAS used by model tool calls.
@@ -688,12 +759,18 @@ public final class HanlinAgentSession {
                                      lineage: HanlinAgentRunLineage? = nil,
                                      protectOutput: (@MainActor @Sendable (HanlinJSONValue) throws -> HanlinJSONValue)? = nil,
                                      presentationReference: String? = nil,
+                                     purpose: HanlinAgentHostOperationPurpose = .explicitAction,
+                                     expectedCatalogRevision: HanlinCatalogRevision? = nil,
+                                     validateAdmission: (@MainActor @Sendable () throws -> Void)? = nil,
                                      onStarted: (@MainActor @Sendable (HanlinAgentEvent) throws -> Void)? = nil) async throws -> HanlinAgentHostOperationResult {
         try profile.validate()
         guard presentationReference.map({ !$0.isEmpty && $0.utf8.count <= 4096 }) ?? true else { throw HanlinHostError.invalidArguments }
         guard !invalidated, !isRunning else { throw HanlinHostError.staleContext }
         let run = UUID(), providerCallID = "workflow:" + invocationID.uuidString.lowercased()
         activeRun = run
+        hostOperationAdmissions[run] = validateAdmission
+        runModels[run] = profile.model
+        onRunStarted?(identity, run)
         defer { finishRun(run) }
         return try await HanlinAgentProfileContext.$current.withValue(profile) {
             do {
@@ -708,6 +785,7 @@ public final class HanlinAgentSession {
                 }) else { throw HanlinHostError.duplicateInvocation }
                 profileSnapshots = record?.agentProfileSnapshots ?? [:]; profileSnapshots[run] = profile
                 runLineage = record?.agentRunLineage ?? [:]
+                modelAttempts = record?.modelAttempts ?? [:]
                 if let lineage { runLineage[run] = lineage }
                 var pending = Set<String>()
                 for entry in entries {
@@ -730,8 +808,10 @@ public final class HanlinAgentSession {
                 try await requireCurrent(run: run)
                 let allowed = try scoped(catalog)
                 currentCatalog = allowed
-                guard let tool = allowed.tools.first(where: { $0.route.logicalToolID == logicalToolID }),
-                      let definition = try makeDefinitions(catalog: allowed, run: run, model: profile.model)
+                guard expectedCatalogRevision.map({ $0 == catalog.revision }) ?? true else { throw HanlinHostError.staleContext }
+                guard let tool = allowed.tools.first(where: { $0.route.logicalToolID == logicalToolID }) else { throw HanlinHostError.unknownTool }
+                guard purpose != .query || tool.writeGuarantee == .readOnly else { throw HanlinHostError.denied }
+                guard let definition = try makeDefinitions(catalog: allowed, run: run, model: profile.model)
                         .first(where: { $0.name == tool.route.alias }) else { throw HanlinHostError.unknownTool }
                 if let presentationReference {
                     try append(.presentationReference(version: 1, opaqueReference: presentationReference), run: run)
@@ -946,6 +1026,7 @@ public final class HanlinAgentSession {
         try Task.checkCancellation()
         guard !invalidated, activeRun == run, terminatedObservationRun != run,
               !cancelledRuns.contains(run) else { throw HanlinHostError.cancelled }
+        try hostOperationAdmissions[run]?()
     }
 
     /// MainActor invalidation/run replacement may occur while the host returns an old context.
@@ -962,6 +1043,69 @@ public final class HanlinAgentSession {
         sequence += 1
     }
 
+    private func requireFallbackBoundary(run: UUID, deadline: RunDeadline) async throws {
+        try await requireCurrent(run: run)
+        try await persistenceTail?.value
+        try await requireCurrent(run: run)
+        guard !deadline.expired else { throw HanlinHostError.deadlineExceeded }
+        if let preparationError { throw preparationError }
+        // Even a read-only tool is a completed semantic action. A later model
+        // must not replay the conversation after any tool entered this run.
+        guard !entries.contains(where: { entry in
+            guard entry.runID == run else { return false }
+            if case .toolCall = entry.payload { return true }
+            return false
+        }), !hasUnresolvedInvocations else { throw HanlinHostError.unresolvedWrite }
+    }
+
+    private func resolveFallback(_ acquisition: HanlinAISDKFallbackRequest, run: UUID,
+                                 profile: HanlinAgentProfile, target: HanlinModelReference,
+                                 resolver: HanlinAgentFallbackResolver,
+                                 deadline: RunDeadline) async throws -> HanlinAISDKModelCandidate {
+        try await requireFallbackBoundary(run: run, deadline: deadline)
+        guard resolvedFallbacks[run] == nil, profileSnapshots[run] == profile,
+              profile.runtime.fallbackModel == target else { throw HanlinHostError.denied }
+        let resolved = try await resolver(.init(session: identity, runID: run, profile: profile,
+            model: target, acquisition: acquisition))
+        try await requireFallbackBoundary(run: run, deadline: deadline)
+        guard resolved.model == target, resolved.candidate.baseModelID == target.modelID,
+              resolved.candidate.providerIdentifier == target.provider else {
+            throw HanlinHostError.resultMismatch
+        }
+        let catalog = try await host.catalog(for: identity.context)
+        try await requireFallbackBoundary(run: run, deadline: deadline)
+        try catalog.validate()
+        guard catalog.context == identity.context, currentCatalog?.revision == catalog.revision else {
+            throw HanlinHostError.staleContext
+        }
+        try resolved.validateAdmission?()
+        resolvedFallbacks[run] = resolved
+        return resolved.candidate
+    }
+
+    private func recordModelAttempt(_ event: HanlinModelAttemptEvent, run: UUID,
+                                    primary: HanlinModelReference, deadline: RunDeadline) async throws {
+        try await requireCurrent(run: run)
+        try await persistenceTail?.value
+        try await requireCurrent(run: run)
+        guard !deadline.expired else { throw HanlinHostError.deadlineExceeded }
+        if let preparationError { throw preparationError }
+        let previous = modelAttempts[run]?.last?.sequence ?? 0
+        guard previous < UInt64.max, event.sequence == previous + 1 else { throw HanlinHostError.invalidRecord }
+        let target = event.selection == .fallback ? resolvedFallbacks[run] : nil
+        guard event.selection != .fallback || target != nil else { throw HanlinHostError.resultMismatch }
+        let validatesTarget = event.phase == .admitted || event.phase == .streamOpened
+        if validatesTarget { try target?.validateAdmission?() }
+        if event.phase == .admitted { runModels[run] = target?.model ?? primary }
+        modelAttempts[run, default: []].append(event)
+        try await persist(model: runModels[run] ?? primary)
+        try await requireCurrent(run: run)
+        guard !deadline.expired else { throw HanlinHostError.deadlineExceeded }
+        // A durable admitted event proves admission only. Revocation during CAS
+        // rejects the pending native/HTTP call and never grants a fallback retry.
+        if validatesTarget { try target?.validateAdmission?() }
+    }
+
     private func persist(model: HanlinModelReference) async throws {
         // Tool callbacks can interleave across actor awaits. Serialize CAS writes without losing
         // a later callback's transcript; a failed save poisons this run rather than permitting dispatch.
@@ -969,13 +1113,16 @@ public final class HanlinAgentSession {
         let snapshot = entries
         let profiles = profileSnapshots
         let lineage = runLineage
+        let attempts = modelAttempts
+        let selectedModel = transcriptRun.flatMap { runModels[$0] } ?? model
         let task = Task { @MainActor in
             try await previous?.value
             guard self.record?.revision != UInt64.max else { throw HanlinHostError.storageLimitExceeded }
             let next = HanlinConversationRecord(namespace: self.identity.context.namespace, conversationID: self.identity.conversationID,
-                revision: self.record.map { $0.revision + 1 } ?? 0, model: model, draft: self.record?.draft ?? "", entries: snapshot,
+                revision: self.record.map { $0.revision + 1 } ?? 0, model: selectedModel, draft: self.record?.draft ?? "", entries: snapshot,
                 agentProfileSnapshots: profiles.isEmpty ? nil : profiles,
-                agentRunLineage: lineage.isEmpty ? nil : lineage)
+                agentRunLineage: lineage.isEmpty ? nil : lineage,
+                modelAttempts: attempts.isEmpty ? nil : attempts, agentHomeStates: self.record?.agentHomeStates)
             try await self.store.save(next, replacing: self.record?.revision)
             self.record = next
         }

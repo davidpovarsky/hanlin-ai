@@ -39,6 +39,15 @@ public enum HanlinLocalTextProvider {
     public static func makeEngine(configuration: HanlinChatModelConfiguration,
                                   backend: any HanlinLocalTextBackend,
                                   requireCurrent: @escaping @MainActor @Sendable () throws -> Void) throws -> HanlinAISDKAgentEngine {
+        HanlinAISDKAgentEngine(candidate: try makeCandidate(configuration: configuration,
+            backend: backend, requireCurrent: requireCurrent))
+    }
+
+    /// Reuses the original local provider and its real generation join for an explicitly selected model.
+    @MainActor
+    public static func makeCandidate(configuration: HanlinChatModelConfiguration,
+                                     backend: any HanlinLocalTextBackend,
+                                     requireCurrent: @escaping @MainActor @Sendable () throws -> Void) throws -> HanlinAISDKModelCandidate {
         let descriptor = HanlinAISDKProviderFactory.descriptor(for: configuration)
         guard descriptor.kind == .localLLM, configuration.endpoint.isFileURL,
               !configuration.supportsToolUse, configuration.supportsTextGen else {
@@ -47,7 +56,7 @@ public enum HanlinLocalTextProvider {
         try requireCurrent()
         let model = HanlinLocalTextLanguageModel(modelID: configuration.baseModelID,
                                                 backend: backend, requireCurrent: requireCurrent)
-        return HanlinAISDKAgentEngine(configuration: configuration, model: .v3(model),
+        return HanlinAISDKModelCandidate(configuration: configuration, model: .v3(model),
             descriptor: descriptor, providerDrain: { await model.waitUntilFinished() })
     }
 }
@@ -171,7 +180,7 @@ final class HanlinLocalTextLanguageModel: LanguageModelV3 {
 
     static func request(_ options: LanguageModelV3CallOptions) throws -> HanlinLocalTextRequest {
         guard (options.tools ?? []).isEmpty,
-              options.toolChoice == nil || options.toolChoice == .auto || options.toolChoice == .none else {
+              options.toolChoice == nil || options.toolChoice == .auto || options.toolChoice == LanguageModelV3ToolChoice.none else {
             throw HanlinHostError.unsupportedProviderCapability
         }
         guard options.topK == nil, options.presencePenalty == nil, options.frequencyPenalty == nil,

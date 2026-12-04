@@ -40,18 +40,67 @@ private enum MediaURLChecks {
         // DNS-shaped admission is deliberately not proof of public DNS/redirect destinations.
         try require(HanlinRemoteMediaURL("https://youtube.com.evil.com/a") != nil, "This generic media policy is not YouTube host authentication")
     }
+
+    static func nativePlayersRejectYouTubeWebPages() throws {
+        for url in [
+            "https://youtube.com/watch?v=abcdefghijk",
+            "https://www.youtube.com/watch?v=abcdefghijk&feature=share",
+            "https://m.youtube.com/watch?v=abcdefghijk",
+            "https://youtu.be/abcdefghijk",
+            "https://www.youtu.be/abcdefghijk",
+            "https://youtube.com/shorts/abcdefghijk",
+            "https://youtube.com/embed/abcdefghijk",
+            "https://youtube-nocookie.com/embed/abcdefghijk",
+            "https://www.youtube-nocookie.com/embed/abcdefghijk",
+            "https://music.youtube.com/watch?v=abcdefghijk",
+            "HTTPS://WWW.YOUTUBE.COM/watch?v=abcdefghijk",
+            "https://www.youtube.com/video.mp4?signature=opaque",
+            "https://youtube.com/not-a-video"
+        ] {
+            try require(HanlinRemoteMediaURL(url) != nil, "Generic source admission changed")
+            try require(HanlinRemoteMediaURL(playerSource: url) == nil, "YouTube webpage reached native player")
+        }
+    }
+    static func nativePlayersKeepDirectMediaAndOriginalAdmission() throws {
+        for url in [
+            "https://cdn.example.com/video.mp4",
+            "https://cdn.example.com:443/video.m3u8?signature=opaque%2Bvalue&v=1",
+            "https://cdn.example.com/audio.m4a",
+            "https://cdn.example.com/media?signature=opaque%2Fvalue&format=hls",
+            "https://cdn.example.com/movie.MP4?expires=123&signature=a%3Db",
+            "https://youtube.com.example.com/video.mp4",
+            "https://notyoutube.com/video.mp4"
+        ] {
+            try require(HanlinRemoteMediaURL(playerSource: url)?.url.absoluteString == url, "Direct media URL was rejected or rewritten")
+        }
+        for url in [
+            "http://cdn.example.com/video.mp4",
+            "https://user:password@cdn.example.com/video.mp4",
+            "https://127.0.0.1/video.mp4",
+            "https://media.local/video.mp4",
+            "https://cdn.example.com:8443/video.mp4",
+            "data:video/mp4;base64,eA=="
+        ] {
+            try require(HanlinRemoteMediaURL(playerSource: url) == nil, "Native player bypassed original lexical admission")
+        }
+    }
 }
 
 #if HANLIN_MEDIA_URL_PORTABLE_RUNNER
 @main
 enum MediaURLPortableRunner {
     static func main() throws {
-        for (name, check) in [("acceptsPublicHTTPS", MediaURLChecks.acceptsPublicHTTPS),
+        let checks = [("acceptsPublicHTTPS", MediaURLChecks.acceptsPublicHTTPS),
             ("rejectsCredentialsAndOtherSchemes", MediaURLChecks.rejectsCredentialsAndOtherSchemes),
             ("rejectsLiteralNetworkAddresses", MediaURLChecks.rejectsLiteralNetworkAddresses),
             ("rejectsLocalNamesAndAmbiguousHosts", MediaURLChecks.rejectsLocalNamesAndAmbiguousHosts),
             ("boundsURLAndHostLabels", MediaURLChecks.boundsURLAndHostLabels),
-            ("preservesOpaqueSourceBytes", MediaURLChecks.preservesOpaqueSourceBytes)] {
+            ("preservesOpaqueSourceBytes", MediaURLChecks.preservesOpaqueSourceBytes),
+            ("nativePlayersRejectYouTubeWebPages", MediaURLChecks.nativePlayersRejectYouTubeWebPages),
+            ("nativePlayersKeepDirectMediaAndOriginalAdmission", MediaURLChecks.nativePlayersKeepDirectMediaAndOriginalAdmission)]
+        let requested = Set(CommandLine.arguments.dropFirst())
+        try MediaURLChecks.require(requested.isSubset(of: Set(checks.map { $0.0 })), "Unknown focused check")
+        for (name, check) in checks where requested.isEmpty || requested.contains(name) {
             try check(); print("EXECUTED_PASS \(name)")
         }
     }
@@ -65,6 +114,8 @@ struct HanlinRemoteMediaURLTests {
     @Test func rejectsLocalNamesAndAmbiguousHosts() throws { try MediaURLChecks.rejectsLocalNamesAndAmbiguousHosts() }
     @Test func boundsURLAndHostLabels() throws { try MediaURLChecks.boundsURLAndHostLabels() }
     @Test func preservesOpaqueSourceBytes() throws { try MediaURLChecks.preservesOpaqueSourceBytes() }
+    @Test func nativePlayersRejectYouTubeWebPages() throws { try MediaURLChecks.nativePlayersRejectYouTubeWebPages() }
+    @Test func nativePlayersKeepDirectMediaAndOriginalAdmission() throws { try MediaURLChecks.nativePlayersKeepDirectMediaAndOriginalAdmission() }
     @Test func resolvedDestinationsRejectPrivateSpecialAndTranslatedLocalAddresses() {
         #expect(HanlinMediaAddressPolicy.publicIPv4(16843009) == true) // 1.1.1.1
         #expect(HanlinMediaAddressPolicy.publicIPv4(134744072) == true) // 8.8.8.8
