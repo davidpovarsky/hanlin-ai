@@ -405,5 +405,235 @@ struct ChatPresentationTests {
         #expect(ChatWebLink(plain)?.chromeURL?.absoluteString == "googlechrome://example.com/")
     }
 
+
+    @Test(arguments: [false, true])
+    func mountedSavedDetailKeepsItsSnapshotAfterActualSourceDeletion(deleteConversation: Bool) async throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appending(path: "hanlin-saved-source-lifecycle-" + UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let storeURL = directory.appending(path: "OriginalSavedSource.store")
+        let chatID = UUID(), messageID = UUID(), groupID = UUID(), runID = UUID()
+        let quote = "שלום 👨‍👩‍👧‍👦 e\u{301} 👋🏽"
+        let markdown = "Before \(quote) after"
+        let title = "Saved source " + chatID.uuidString
+        let selection = ChatTextQuote(text: quote, renderedText: markdown,
+            range: (markdown as NSString).range(of: quote), sourceBlockID: "saved-source-paragraph")
+        let source = ChatExcerptSource(chatRecordID: chatID, messageID: messageID,
+            groupID: groupID, runID: runID, title: title)
+        let callbacks = SavedSourceCallbacks()
+        let missingSource = "The original message is no longer available. Your saved text is kept."
+
+        @MainActor func database() throws -> ModelContainer {
+            let container = try ModelContainer(for: ChatRecords.self, ChatSavedExcerpt.self, KnowledgeRecords.self,
+                configurations: ModelConfiguration(url: storeURL, cloudKitDatabase: .none))
+            container.mainContext.autosaveEnabled = false
+            return container
+        }
+
+        // Read through a new autosave-disabled context, not the objects displayed by the view.
+        @MainActor func requireCommittedSnapshot(_ container: ModelContainer, identity: (UUID, PersistentIdentifier),
+            sourceDeleted: Bool) throws {
+            let reader = ModelContext(container)
+            reader.autosaveEnabled = false
+            let excerpts = try reader.fetch(FetchDescriptor<ChatSavedExcerpt>())
+            let saved = try #require(excerpts.first)
+            try #require(excerpts.count == 1 && saved.id == identity.0
+                && saved.persistentModelID == identity.1)
+            #expect(Array(saved.quote.utf8) == Array(quote.utf8))
+            #expect(Array(saved.sourceMarkdown.utf8) == Array(markdown.utf8))
+            #expect(saved.sourceDigest == ChatSavedExcerpt.digest(markdown) && saved.sourceTitle == title)
+            #expect(saved.chatRecordID == chatID && saved.messageID == messageID
+                && saved.groupID == groupID && saved.runID == runID)
+            #expect(!saved.isWholeMessage && ChatSourceDestination(excerpt: saved)?.selection == selection)
+            let chats = try reader.fetch(FetchDescriptor<ChatRecords>())
+            let messages = try reader.fetch(FetchDescriptor<ChatMessages>())
+            if sourceDeleted {
+                #expect(messages.isEmpty)
+                #expect(deleteConversation ? chats.isEmpty : chats.count == 1 && chats[0].id == chatID)
+            } else {
+                let chat = try #require(chats.first)
+                let message = try #require(messages.first)
+                try #require(chats.count == 1 && messages.count == 1
+                    && chat.id == chatID && message.id == messageID && message.record?.id == chatID)
+                #expect(chat.messages?.contains { $0.id == messageID } == true)
+                #expect(Array((message.text ?? "").utf8) == Array(markdown.utf8))
+            }
+            #expect(try reader.fetchCount(FetchDescriptor<KnowledgeRecords>()) == 0)
+            #expect(!reader.hasChanges)
+            withExtendedLifetime(reader) {}
+        }
+
+        @MainActor func exerciseLiveDetail() async throws -> (UUID, PersistentIdentifier) {
+            let container = try database(), context = container.mainContext
+            let record = ChatRecords(id: chatID, name: title, type: "chat")
+            let message = ChatMessages(id: messageID, role: "assistant", text: markdown,
+                groupID: groupID, record: record)
+            context.insert(record); context.insert(message); try context.save()
+            let saved = try ChatSavedExcerpt.save(source: source, markdown: markdown,
+                quote: quote, selection: selection, in: context)
+            let identity = (saved.id, saved.persistentModelID)
+            try requireCommittedSnapshot(container, identity: identity, sourceDeleted: false)
+
+            let view = ChatSavedExcerptsView()
+                .modelContainer(container)
+                .environment(\.locale, Locale(identifier: "en_US"))
+                .environment(\.layoutDirection, .leftToRight)
+                .environment(\.chatOpenSavedSource, { record, destination in
+                    callbacks.values.append((record.id, destination.messageID))
+                })
+            try await withSavedDetailHost(view) { host, window in
+                try await openOriginalSavedDetail(quote: quote, in: host.view, window: window)
+                try await waitForSavedView {
+                    savedDetailShows(quote: quote, in: host.view, window: window)
+                        && savedSourceButtons(in: host.view).count == 1
+                        && savedSourceButtons(in: host.view).first.map { savedAXVisible($0, in: window) } == true
+                }
+                let sourceButton = try #require(savedSourceButtons(in: host.view).first)
+                try #require(!sourceButton.accessibilityTraits.contains(.notEnabled),
+                    "The genuine source action must exist before its actual source is deleted")
+                let originalHostedView = try #require(host.view)
+                #expect(!savedAXObjects(in: host.view).contains { $0.accessibilityLabel == missingSource })
+
+                if deleteConversation { context.delete(record) }
+                else { context.delete(message) }
+                try context.save()
+                try #require(!context.hasChanges)
+                try requireCommittedSnapshot(container, identity: identity, sourceDeleted: true)
+
+                try await waitForSavedView {
+                    savedDetailShows(quote: quote, in: host.view, window: window)
+                        && savedVisibleLabel(missingSource, in: host.view, window: window)
+                        && savedSourceButtons(in: host.view).isEmpty
+                }
+                #expect(host.view === originalHostedView && originalHostedView.window === window)
+                #expect(callbacks.values.isEmpty)
+                withExtendedLifetime(sourceButton) {}
+            }
+            return identity
+        }
+
+        let identity = try await exerciseLiveDetail()
+        try #require(FileManager.default.fileExists(atPath: storeURL.path))
+
+        @MainActor func exerciseReopenedDetail() async throws {
+            let reopened = try database()
+            try requireCommittedSnapshot(reopened, identity: identity, sourceDeleted: true)
+            let view = ChatSavedExcerptsView()
+                .modelContainer(reopened)
+                .environment(\.locale, Locale(identifier: "en_US"))
+                .environment(\.layoutDirection, .leftToRight)
+                .environment(\.chatOpenSavedSource, { record, destination in
+                    callbacks.values.append((record.id, destination.messageID))
+                })
+            try await withSavedDetailHost(view) { host, window in
+                try await openOriginalSavedDetail(quote: quote, in: host.view, window: window)
+                try await waitForSavedView {
+                    savedDetailShows(quote: quote, in: host.view, window: window)
+                        && savedVisibleLabel(missingSource, in: host.view, window: window)
+                        && savedSourceButtons(in: host.view).isEmpty
+                }
+                #expect(callbacks.values.isEmpty)
+            }
+        }
+        try await exerciseReopenedDetail()
+    }
+
+    @MainActor private final class SavedSourceCallbacks {
+        var values: [(UUID?, UUID)] = []
+    }
+
+    private func openOriginalSavedDetail(quote: String, in root: UIView, window: UIWindow) async throws {
+        func currentLinks() -> [NSObject] {
+            savedAXObjects(in: root).filter {
+                ($0.accessibilityTraits.contains(.button) || $0.accessibilityTraits.contains(.link))
+                    && !$0.accessibilityTraits.contains(.notEnabled)
+                    && $0.accessibilityLabel?.contains(quote) == true
+                    && savedAXVisible($0, in: window)
+            }
+        }
+        try await waitForSavedView { currentLinks().count == 1 }
+        let link = try #require(currentLinks().first)
+        try #require(link.accessibilityActivate(),
+            "Open the original Saved NavigationLink through its public native action")
+        try await waitForSavedView { savedDetailShows(quote: quote, in: root, window: window) }
+    }
+
+    private func savedDetailShows(quote: String, in root: UIView, window: UIWindow) -> Bool {
+        savedAXObjects(in: root).contains {
+            ($0 as? any UIAccessibilityIdentification)?.accessibilityIdentifier == "hanlin-saved-excerpt-detail-text"
+                && $0.accessibilityLabel.map { Array($0.utf8) == Array(quote.utf8) } == true
+                && savedAXVisible($0, in: window)
+        }
+    }
+
+    private func savedSourceButtons(in root: UIView) -> [NSObject] {
+        savedAXObjects(in: root).filter {
+            ($0 as? any UIAccessibilityIdentification)?.accessibilityIdentifier == "hanlin-saved-open-source"
+                && $0.accessibilityTraits.contains(.button)
+        }
+    }
+
+    private func savedVisibleLabel(_ label: String, in root: UIView, window: UIWindow) -> Bool {
+        savedAXObjects(in: root).contains {
+            $0.accessibilityLabel == label && savedAXVisible($0, in: window)
+        }
+    }
+
+    private func savedAXVisible(_ element: NSObject, in window: UIWindow) -> Bool {
+        guard window.isKeyWindow, !window.isHidden, window.alpha > 0,
+              let scene = window.windowScene, scene.activationState == .foregroundActive else { return false }
+        let rect = window.convert(element.accessibilityFrame, from: scene.screen.coordinateSpace)
+        return [rect.minX, rect.minY, rect.width, rect.height].allSatisfy { $0.isFinite }
+            && rect.width > 0 && rect.height > 0 && window.bounds.contains(rect)
+    }
+
+    private func savedAXObjects(in root: UIView) -> [NSObject] {
+        var visited = Set<ObjectIdentifier>(), result: [NSObject] = []
+        func visit(_ object: NSObject) {
+            guard visited.insert(ObjectIdentifier(object)).inserted else { return }
+            result.append(object)
+            if let view = object as? UIView { view.subviews.forEach { visit($0) } }
+            for value in (object.accessibilityElements ?? []) + (object.automationElements ?? []) {
+                if let child = value as? NSObject { visit(child) }
+            }
+            let count = object.accessibilityElementCount()
+            if count > 0 && count < 10_000 {
+                for index in 0..<count {
+                    if let child = object.accessibilityElement(at: index) as? NSObject { visit(child) }
+                }
+            }
+        }
+        root.layoutIfNeeded(); visit(root)
+        return result
+    }
+
+    private func waitForSavedView(_ predicate: @MainActor () throws -> Bool) async throws {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(10))
+        while try !predicate(), ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        try #require(try predicate(), "The original Saved view did not reach the required native state")
+    }
+
+    private func withSavedDetailHost<Content: View>(_ content: Content,
+        operation: @MainActor (UIHostingController<Content>, UIWindow) async throws -> Void) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive })
+        let previous = scene.windows.first { $0.isKeyWindow }
+        let window = UIWindow(windowScene: scene), host = UIHostingController(rootView: content)
+        window.frame = scene.coordinateSpace.bounds
+        window.rootViewController = host; window.makeKeyAndVisible()
+        host.loadViewIfNeeded(); host.view.layoutIfNeeded()
+        defer {
+            host.view.endEditing(true)
+            window.isHidden = true; window.rootViewController = nil
+            previous?.makeKey()
+        }
+        try #require(window.isKeyWindow && !window.isHidden && host.view.window === window,
+            "The actual original App foreground window must host the Saved view")
+        try await operation(host, window)
+    }
+
     @MainActor private final class RenderProbe { var count = 0 }
 }
