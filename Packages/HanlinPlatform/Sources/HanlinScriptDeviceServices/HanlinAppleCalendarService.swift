@@ -80,28 +80,36 @@ public final class HanlinAppleCalendarService {
             let reminders: [HanlinSystemEvent] = try await fetchReminders(
                 matching: store.predicateForReminders(in: nil)
             ) { reminders in
-                reminders.map { reminder in
-                    .init(type: "reminder", title: reminder.title ?? "",
-                        dueDate: reminder.dueDateComponents?.date, notes: reminder.notes,
-                        priority: reminder.priority == 0 ? nil : reminder.priority,
-                        completed: reminder.isCompleted, identifier: reminder.calendarItemIdentifier,
-                        calendarID: reminder.calendar?.calendarIdentifier)
-                }
+                Self.reminderSearchResults(reminders, matching: request)
             }
-            result += reminders.filter { reminder in
-                let notes = reminder.notes ?? ""
-                let keywordMatches = request.keyword.map {
-                    reminder.title.localizedCaseInsensitiveContains($0) || notes.localizedCaseInsensitiveContains($0)
-                } ?? true
-                let locationMatches = request.location.map {
-                    reminder.title.localizedCaseInsensitiveContains($0) || notes.localizedCaseInsensitiveContains($0)
-                } ?? true
-                let dateMatches = request.matchesDate(reminder.dueDate)
-                return keywordMatches && locationMatches && dateMatches
-            }
+            result += reminders
         }
         try Task.checkCancellation()
         return result
+    }
+
+    /// The callback uses the same native location carried by typed EventKit
+    /// operation results. A location query never falls back to title or notes.
+    nonisolated static func reminderSearchResults(
+        _ reminders: [EKReminder],
+        matching request: HanlinCalendarSearchRequest
+    ) -> [HanlinSystemEvent] {
+        reminders.map { reminder in
+            HanlinSystemEvent(type: "reminder", title: reminder.title ?? "",
+                dueDate: reminder.dueDateComponents?.date, location: reminder.location,
+                notes: reminder.notes, priority: reminder.priority == 0 ? nil : reminder.priority,
+                completed: reminder.isCompleted, identifier: reminder.calendarItemIdentifier,
+                calendarID: reminder.calendar?.calendarIdentifier)
+        }.filter { reminder in
+            let notes = reminder.notes ?? ""
+            let keywordMatches = request.keyword.map {
+                reminder.title.localizedCaseInsensitiveContains($0) || notes.localizedCaseInsensitiveContains($0)
+            } ?? true
+            let locationMatches = request.location.map {
+                (reminder.location ?? "").localizedCaseInsensitiveContains($0)
+            } ?? true
+            return keywordMatches && locationMatches && request.matchesDate(reminder.dueDate)
+        }
     }
 
     public func write(_ request: HanlinCalendarWriteRequest) async throws -> HanlinSystemEvent {
