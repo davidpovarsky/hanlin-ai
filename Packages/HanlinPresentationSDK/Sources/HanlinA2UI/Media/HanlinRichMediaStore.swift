@@ -33,9 +33,13 @@ public actor HanlinRichMediaStore {
 
     private enum Kind: Hashable, Sendable { case image, document }
     private struct Request: Hashable, Sendable { let url: URL; let kind: Kind }
+    private enum Payload: Sendable {
+        case image(ImageFile)
+        case document(Data)
+    }
     private struct Pending: Sendable {
         let id: UUID
-        let task: Task<Data, any Error>
+        let task: Task<Payload, any Error>
         var consumers: Set<UUID>
     }
     private var pending: [Request: Pending] = [:]
@@ -44,37 +48,51 @@ public actor HanlinRichMediaStore {
     private let ttl: TimeInterval = 300
     private let maximumCacheBytes = 48 * 1024 * 1024
     private let maximumCacheEntries = 20
-    private let directory = FileManager.default.temporaryDirectory
-        .appending(path: "HanlinRichMedia", directoryHint: .isDirectory)
+    private let directory: URL
+    private let imageData: @Sendable (URL) async throws -> Data
+    private let documentData: @Sendable (URL) async throws -> Data
+    private let thumbnailData: @Sendable (Data) async throws -> Data
+    private let pendingConsumersDidChange: (@Sendable (URL, Bool, Int) -> Void)?
 
     private init() {
+        directory = FileManager.default.temporaryDirectory
+            .appending(path: "HanlinRichMedia", directoryHint: .isDirectory)
+        imageData = { try await Self.fetch($0, kind: .image) }
+        documentData = { try await Self.fetch($0, kind: .document) }
+        thumbnailData = { try await Self.thumbnail($0) }
+        pendingConsumersDidChange = nil
         // This actor is a singleton. A new process has no live preview lease from
         // its predecessor; remove only this feature's disposable cache.
         try? FileManager.default.removeItem(at: directory)
     }
 
+    // Internal fixture seam: production keeps the original transport/decoder
+    // above. Tests use a unique directory and synchronously observe admission,
+    // then suspend those operations to exercise the real actor and file writes.
+    init(cacheDirectory: URL,
+         imageData: @escaping @Sendable (URL) async throws -> Data,
+         documentData: @escaping @Sendable (URL) async throws -> Data,
+         thumbnailData: @escaping @Sendable (Data) async throws -> Data,
+         pendingConsumersDidChange: (@Sendable (URL, Bool, Int) -> Void)? = nil) {
+        directory = cacheDirectory
+        self.imageData = imageData
+        self.documentData = documentData
+        self.thumbnailData = thumbnailData
+        self.pendingConsumersDidChange = pendingConsumersDidChange
+    }
+
     public func image(for url: URL) async throws -> ImageFile {
         if let cached = images[url], Date().timeIntervalSince(cached.created) < ttl,
            FileManager.default.fileExists(atPath: cached.url.path) { return cached }
-        let encoded = try await data(for: url, kind: .image)
-        try Task.checkCancellation()
-        // A concurrent caller may already have installed the identical result.
-        if let cached = images[url], Date().timeIntervalSince(cached.created) < ttl,
-           FileManager.default.fileExists(atPath: cached.url.path) { return cached }
-        let thumbnail = try await Self.thumbnail(encoded)
-        try Task.checkCancellation()
-        evictImages(adding: thumbnail.count)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let file = directory.appending(path: UUID().uuidString + ".jpg")
-        try thumbnail.write(to: file, options: [.atomic, .completeFileProtectionUnlessOpen])
-        let result = ImageFile(url: file, bytes: thumbnail.count, created: Date())
-        images[url] = result
+        guard case .image(let result) = try await payload(for: url, kind: .image)
+        else { throw Failure.unavailable }
         return result
     }
 
     public func metadata(for url: URL) async throws -> LinkMetadata {
         if let cached = links[url], Date().timeIntervalSince(cached.created) < ttl { return cached }
-        let html = try await data(for: url, kind: .document)
+        guard case .document(let html) = try await payload(for: url, kind: .document)
+        else { throw Failure.unavailable }
         try Task.checkCancellation()
         let result = try await Self.parseMetadata(html, source: url)
         if links.count >= maximumCacheEntries,
@@ -85,7 +103,7 @@ public actor HanlinRichMediaStore {
         return result
     }
 
-    private func data(for url: URL, kind: Kind) async throws -> Data {
+    private func payload(for url: URL, kind: Kind) async throws -> Payload {
         guard HanlinRemoteMediaURL(url.absoluteString) != nil else { throw Failure.invalidSource }
         let key = Request(url: url, kind: kind)
         let consumer = UUID()
@@ -96,17 +114,18 @@ public actor HanlinRichMediaStore {
             request = existing
         } else {
             guard pending.count < 4 else { throw Failure.busy }
-            request = Pending(id: UUID(), task: Task { try await Self.fetch(url, kind: kind) },
+            request = Pending(id: UUID(), task: Task { try await self.load(url, kind: kind) },
                               consumers: [consumer])
             pending[key] = request
         }
+        pendingConsumersDidChange?(url, kind == .image, request.consumers.count)
         defer { release(key, requestID: request.id, consumer: consumer) }
         return try await withTaskCancellationHandler {
             let result = try await request.task.value
             try Task.checkCancellation()
             return result
         } onCancel: {
-            // URLSession is cancelled only when its final visible consumer leaves.
+            // Cancel this fetch/decode transaction only after its last consumer leaves.
             Task { await self.release(key, requestID: request.id, consumer: consumer) }
         }
     }
@@ -118,6 +137,34 @@ public actor HanlinRichMediaStore {
             request.task.cancel()
             pending.removeValue(forKey: key)
         } else { pending[key] = request }
+        pendingConsumersDidChange?(key.url, key.kind == .image, request.consumers.count)
+    }
+
+    private func load(_ url: URL, kind: Kind) async throws -> Payload {
+        switch kind {
+        case .document:
+            let data = try await documentData(url)
+            try Task.checkCancellation()
+            return .document(data)
+        case .image:
+            let encoded = try await imageData(url)
+            try Task.checkCancellation()
+            let thumbnail = try await thumbnailData(encoded)
+            try Task.checkCancellation()
+            // The same Pending task owns decoding and this actor-isolated
+            // publication. A second consumer cannot install an untracked file.
+            if let cached = images[url], Date().timeIntervalSince(cached.created) < ttl,
+               FileManager.default.fileExists(atPath: cached.url.path) {
+                return .image(cached)
+            }
+            evictImages(adding: thumbnail.count)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            let file = directory.appending(path: UUID().uuidString + ".jpg")
+            try thumbnail.write(to: file, options: [.atomic, .completeFileProtectionUnlessOpen])
+            let result = ImageFile(url: file, bytes: thumbnail.count, created: Date())
+            images[url] = result
+            return .image(result)
+        }
     }
 
     private func evictImages(adding bytes: Int) {
