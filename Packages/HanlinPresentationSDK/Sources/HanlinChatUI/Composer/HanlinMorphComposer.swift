@@ -26,12 +26,13 @@ public enum HanlinMorphGeometry {
         public let inputHeight: CGFloat
         public let accessoryHeight: CGFloat
         public let hostOverhead: CGFloat
+        public let inputSpacingScale: CGFloat
     }
 
     public static func layout(availableHeight: CGFloat, accessoryNaturalHeight: CGFloat,
                               capabilitiesHeight: CGFloat, naturalEditorHeight: CGFloat,
                               toolbarHeight: CGFloat, isPanelExpanded: Bool,
-                              isEditorExpanded: Bool) -> Layout {
+                              isEditorExpanded: Bool, minimumLineHeight: CGFloat = 0) -> Layout {
         let available = finiteHeight(availableHeight)
         let capabilities = finiteHeight(capabilitiesHeight)
         let capabilityOverhead = capabilities > 1 ? capabilities + HanlinMorphStyle.hostSpacing : 0
@@ -39,21 +40,28 @@ public enum HanlinMorphGeometry {
             ? HanlinMorphStyle.panelInset * 2 + HanlinMorphStyle.panelContentSpacing
                 + HanlinMorphStyle.panelInputSpacing + finiteHeight(toolbarHeight) + HanlinMorphStyle.minimumPageHeight
             : 0
-        let editorAndAccessories = max(0, available - capabilityOverhead - panelMinimum
-            - HanlinMorphStyle.topInset - HanlinMorphStyle.bottomInset - HanlinMorphStyle.inputChromeHeight)
+        // In a short keyboard viewport, spend decorative padding before
+        // clipping the native editor's first line. Keep the action row intact.
+        let outer = HanlinMorphStyle.topInset + HanlinMorphStyle.bottomInset
+        let inner = HanlinMorphStyle.inputChromeHeight - HanlinMorphStyle.inputControlHitSize
+        let fixed = capabilityOverhead + panelMinimum + HanlinMorphStyle.inputControlHitSize
+        let line = finiteHeight(minimumLineHeight)
+        let scale: CGFloat = isPanelExpanded || line == 0 ? 1
+            : min(1, max(0, (available - fixed - line) / (outer + inner)))
+        let editorAndAccessories = max(0, available - fixed - (outer + inner) * scale)
         let desiredEditor = isEditorExpanded
             ? max(HanlinMorphStyle.expandedEditorMinimumHeight, available * HanlinMorphStyle.expandedEditorFraction)
             : max(HanlinMorphStyle.editorMinimumHeight, finiteHeight(naturalEditorHeight))
-        let editorHeight = max(HanlinMorphStyle.editorMinimumHeight, min(desiredEditor, editorAndAccessories))
+        let editorHeight = max(HanlinMorphStyle.editorMinimumHeight, min(max(line, desiredEditor), editorAndAccessories))
         let accessoryLimit = max(0, editorAndAccessories - editorHeight - HanlinMorphStyle.hostSpacing)
         let measuredAccessory = min(finiteHeight(accessoryNaturalHeight), accessoryLimit)
         let accessoryHeight = measuredAccessory > 1 ? measuredAccessory : 0
         let accessoryOverhead = accessoryHeight > 0 ? accessoryHeight + HanlinMorphStyle.hostSpacing : 0
         return Layout(editorHeight: editorHeight,
             editorMaximumHeight: max(HanlinMorphStyle.editorMinimumHeight, editorAndAccessories - accessoryOverhead),
-            inputHeight: editorHeight + HanlinMorphStyle.inputChromeHeight,
+            inputHeight: editorHeight + HanlinMorphStyle.inputControlHitSize + inner * scale,
             accessoryHeight: accessoryHeight,
-            hostOverhead: capabilityOverhead + accessoryOverhead)
+            hostOverhead: capabilityOverhead + accessoryOverhead, inputSpacingScale: scale)
     }
 
     public static func viewportLimit(availableHeight: CGFloat) -> CGFloat {
@@ -149,6 +157,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     let availableHeight: CGFloat
     let accessoryHeight: CGFloat
     let inputHeight: CGFloat
+    let inputSpacingScale: CGFloat
     let title: (Page?) -> String
     let subtitle: (Page?) -> String
     let backIdentifier: (Page) -> String
@@ -173,6 +182,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         availableHeight: CGFloat,
         accessoryHeight: CGFloat,
         inputHeight: CGFloat,
+        inputSpacingScale: CGFloat = 1,
         title: @escaping (Page?) -> String,
         subtitle: @escaping (Page?) -> String,
         backIdentifier: @escaping (Page) -> String,
@@ -190,6 +200,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         self.availableHeight = availableHeight
         self.accessoryHeight = accessoryHeight
         self.inputHeight = inputHeight
+        self.inputSpacingScale = inputSpacingScale
         self.title = title
         self.subtitle = subtitle
         self.backIdentifier = backIdentifier
@@ -296,7 +307,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     }
 
     private var spacingScale: CGFloat {
-        guard isExpanded else { return 1 }
+        guard isExpanded else { return inputSpacingScale }
         return HanlinMorphGeometry.panelSpacingScale(availableHeight: availableHeight,
             accessoryHeight: accessoryHeight, inputHeight: inputHeight, toolbarHeight: measuredToolbarHeight)
     }

@@ -536,6 +536,10 @@ private struct SkillCenterSkillRow: View {
     private func refreshCompatibility(recheck action: SkillCenterCompatibilityPresentation.Action? = nil) async {
         let identity = loadID
         let selectedSkillID = skillID
+        guard !HanlinSkillCatalog.shared.isInlineSystemInstruction(selectedSkillID) else {
+            compatibility.invalidate()
+            return
+        }
         await compatibility.refresh(
             isEnabled: isEnabled,
             discover: {

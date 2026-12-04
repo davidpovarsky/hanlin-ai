@@ -616,6 +616,12 @@ struct ChatView: View {
                     } composer: {
                         canonicalComposer
                     }
+                    // Measure the viewport proposed by the host. The overlaid
+                    // panel still has its previous height as the keyboard rises.
+                    // Letting it enlarge this stack feeds that stale height back
+                    // into the panel budget and pushes the toolbar under the
+                    // keyboard. SwiftUI already accounts for the keyboard here.
+                    .frame(minHeight: 0, maxHeight: .infinity, alignment: .bottom)
                     // Keep the floating control above the complete workspace,
                     // including the overlaid composer used by wide layouts.
                     .overlay(alignment: .bottomTrailing) {
@@ -740,12 +746,20 @@ struct ChatView: View {
         #if HANLIN_A2UI_POC
         .environment(\.hanlinA2UIAppPresentation, a2uiPresentation)
         .environment(\.hanlinA2UIResultProjectionSource, a2uiPresentation?.toolSource)
-        #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+        #if targetEnvironment(simulator)
         .safeAreaInset(edge: .top) {
-            if HanlinNativeA2UIAcceptanceProvider.isEnabled {
-                HanlinA2UIAcceptanceStatusView(isResponding: isResponding, conversationID: chatRecord.id)
-            } else if AgentRuntimeUIAcceptanceProvider.phase2StoreID != nil {
-                HanlinPhase2AcceptanceStatusView(isResponding: isResponding, conversationID: chatRecord.id)
+            if AgentRuntimeUIAcceptanceProvider.isEnabled,
+               ProcessInfo.processInfo.environment["HANLIN_RETRY_REQUEST_WITNESS"] == "1" {
+                HanlinPhase2AcceptanceStatusView(isResponding: isResponding, conversationID: chatRecord.id,
+                                                 retryOnly: true)
+            } else {
+                #if DEBUG || HANLIN_TESTING
+                if HanlinNativeA2UIAcceptanceProvider.isEnabled {
+                    HanlinA2UIAcceptanceStatusView(isResponding: isResponding, conversationID: chatRecord.id)
+                } else if AgentRuntimeUIAcceptanceProvider.phase2StoreID != nil {
+                    HanlinPhase2AcceptanceStatusView(isResponding: isResponding, conversationID: chatRecord.id)
+                }
+                #endif
             }
         }
         #endif

@@ -78,8 +78,8 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         XCTAssertFalse(app.buttons["hanlin-history-delete-action"].firstMatch.isHittable)
     }
 
-    private func drag(fromX: CGFloat, toX: CGFloat, y: CGFloat) {
-        let viewport = app.descendants(matching: .any)["hanlin-sidebar-reveal"].firstMatch
+    private func drag(fromX: CGFloat, toX: CGFloat, y: CGFloat, in window: XCUIElement? = nil) {
+        let viewport = (window ?? app).descendants(matching: .any)["hanlin-sidebar-reveal"].firstMatch
         XCTAssertTrue(viewport.exists)
         viewport.coordinate(withNormalizedOffset: CGVector(dx: fromX, dy: y))
             .press(forDuration: 0.05, thenDragTo:
@@ -163,7 +163,13 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         editor.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
         editor.typeText(fixtureDraft)
+        // UIKit may still be delivering this single burst after XCTest returns.
+        // Observe the full draft without retyping or repairing any missing input.
+        let delivered = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", fixtureDraft), object: editor)
+        let delivery = XCTWaiter.wait(for: [delivered], timeout: 15)
         XCTAssertEqual(editor.value as? String, fixtureDraft)
+        XCTAssertEqual(delivery, .completed)
 
         tap("hanlin-history-open")
         assertOpen()
@@ -395,14 +401,31 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
 
         // The same mounted recognizer is disabled while inactive, then enabled
         // again without changing the app window or creating another recognizer.
-        let previousFrame = app.windows.firstMatch.frame
+        assertClosed()
+        let window = app.windows.containing(.any, identifier: "hanlin-compact-chat-workspace").firstMatch
+        XCTAssertTrue(window.waitForExistence(timeout: 10))
+        let previousFrame = window.frame
         XCUIDevice.shared.press(.home)
         app.activate()
-        XCTAssertEqual(app.windows.firstMatch.frame.width, previousFrame.width, accuracy: 2)
-        drag(fromX: 0.20, toX: 0.95, y: 0.25)
+        // UIKit exposes the Home zoom's intermediate window geometry even
+        // after activate returns. Require the original interactive viewport.
+        let history = window.buttons["hanlin-history-open"].firstMatch
+        let foreground = app.wait(for: .runningForeground, timeout: 10)
+        let restored = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            window.exists && abs(window.frame.width - previousFrame.width) <= 2 &&
+                history.exists && history.isHittable
+        }, object: nil)
+        let result = XCTWaiter.wait(for: [restored], timeout: 10)
+        guard foreground, result == .completed else {
+            attach("reactivation-window-unavailable")
+            XCTFail("Compact workspace did not recover its interactive window of width \(previousFrame.width)")
+            return
+        }
+        XCTAssertEqual(window.frame.width, previousFrame.width, accuracy: 2)
+        drag(fromX: 0.20, toX: 0.95, y: 0.25, in: window)
         assertOpen()
         attach("history-reopened-after-scene-reactivation")
-        drag(fromX: 0.96, toX: 0.08, y: 0.25)
+        drag(fromX: 0.96, toX: 0.08, y: 0.25, in: window)
         assertClosed()
     }
 

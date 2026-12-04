@@ -234,14 +234,7 @@ struct SkillEditorView: View {
                                 toggleTool(entry.name)
                             } label: {
                                 HStack {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(entry.name)
-                                            .font(HanlinTypography.subheadline.monospaced())
-                                            .foregroundColor(.primary)
-                                        Text(entry.title)
-                                            .font(HanlinTypography.caption2)
-                                            .foregroundColor(.secondary)
-                                    }
+                                    SkillToolLabel(tool: entry.presentation)
                                     Spacer()
                                     if selectedTools.contains(entry.name) {
                                         Image(systemName: "checkmark")

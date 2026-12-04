@@ -10,13 +10,15 @@ struct SkillDetailView: View {
 
     @State private var descriptor: HanlinSkillDescriptor?
     @State private var record: StoredSkillRecord?
-    @State private var instructionsText: String = ""
+    @State private var instructionsText: String?
+    @State private var isLoadingInstructions = true
     @State private var instructionLoadID = UUID()
     @State private var isEnabled: Bool = true
     @State private var isOverride: Bool = false
     @State private var isCustomOrImported: Bool = false
     @State private var resources: [SkillResourceFile] = []
 
+    @State private var showsModelInstructions = false
     @State private var showEditor: Bool = false
     @State private var showDeleteConfirm: Bool = false
     @State private var resourceToDelete: String? = nil
@@ -38,9 +40,27 @@ struct SkillDetailView: View {
             headerSection
             statusSection
             SkillExecutionPlanSection(skillID: skillID, resources: resources)
-            summarySection
-            instructionsSection
+            if isCustomOrImported || isOverride {
+                summarySection
+                instructionsSection
+            }
             preferredToolsSection
+            if !isCustomOrImported && !isOverride {
+                Section {
+                    // Keep the native localized disclosure label. A group-level
+                    // identifier propagates into both independently readable texts.
+                    DisclosureGroup(isExpanded: $showsModelInstructions) {
+                        if showsModelInstructions {
+                            Text(descriptor?.summary.preferredValue() ?? "")
+                                .font(HanlinTypography.subheadline)
+                                .accessibilityIdentifier("hanlin-skill-detail-description")
+                            instructionBody
+                        }
+                    } label: {
+                        Text(SkillL10n.string("Model instructions"))
+                    }
+                }
+            }
             resourcesSection
             sourceMetadataSection
             actionsSection
@@ -52,11 +72,15 @@ struct SkillDetailView: View {
             loadSkillData()
         }
         .task(id: instructionLoadID) {
-            guard let descriptor else { return }
+            guard let descriptor else {
+                isLoadingInstructions = false
+                return
+            }
             let loadID = instructionLoadID
-            let text = await HanlinSkillCatalog.shared.loadInstructions(for: descriptor)
+            let text = await HanlinSkillCatalog.shared.inspectInstalledInstructions(for: descriptor)
             guard !Task.isCancelled, instructionLoadID == loadID else { return }
             instructionsText = text
+            isLoadingInstructions = false
         }
         .sheet(isPresented: $showEditor) {
             editorSheet
@@ -165,6 +189,15 @@ struct SkillDetailView: View {
 
     private var instructionsSection: some View {
         Section(header: Text(SkillL10n.string("Instructions"))) {
+            instructionBody
+        }
+    }
+
+    @ViewBuilder private var instructionBody: some View {
+        if isLoadingInstructions {
+            ProgressView()
+                .accessibilityIdentifier("hanlin-skill-detail-instructions-loading")
+        } else if let instructionsText {
             if instructionsText.isEmpty {
                 Text("No instructions provided.", bundle: HanlinLocalization.bundle)
                     .font(HanlinTypography.footnote)
@@ -175,6 +208,11 @@ struct SkillDetailView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityIdentifier("hanlin-skill-detail-instructions")
             }
+        } else {
+            Text("Unable to load resource.", bundle: HanlinLocalization.bundle)
+                .font(HanlinTypography.footnote)
+                .foregroundColor(.secondary)
+                .accessibilityIdentifier("hanlin-skill-detail-instructions-unavailable")
         }
     }
 
@@ -186,15 +224,7 @@ struct SkillDetailView: View {
                     .font(HanlinTypography.footnote)
                     .foregroundColor(.secondary)
             } else {
-                ForEach(tools, id: \.self) { tool in
-                    HStack {
-                        Image(systemName: "wrench.and.screwdriver")
-                            .font(HanlinTypography.caption)
-                            .foregroundColor(.secondary)
-                        Text(tool)
-                            .font(HanlinTypography.subheadline.monospaced())
-                    }
-                }
+                SkillPreferredToolRows(names: tools)
             }
         }
     }
@@ -635,7 +665,8 @@ struct SkillDetailView: View {
         descriptor = catalog.allInstalledSkills().first { $0.id == skillID } ?? record?.descriptor
 
         resources = store.listResources(for: skillID)
-        instructionsText = ""
+        instructionsText = nil
+        isLoadingInstructions = true
         instructionLoadID = UUID()
     }
 

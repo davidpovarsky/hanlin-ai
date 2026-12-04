@@ -3337,9 +3337,12 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         )
                     }
                     if depth == 0 {
+                        // Publish the terminal snapshot and queue its ordered checkpoint.
+                        // The failed stream must not wait for earlier diagnostic writes.
                         await self.agentDiagnosticsRecorder?.complete(
                             status: userOperation?.snapshot.reason == nil ? "failed" : "interrupted",
-                            error: userOperation?.snapshot.reason ?? AgentSafeError(error).message
+                            error: userOperation?.snapshot.reason ?? AgentSafeError(error).message,
+                            waitForJournal: false
                         )
                     }
                     if let userOperation, let reason = userOperation.snapshot.reason {
