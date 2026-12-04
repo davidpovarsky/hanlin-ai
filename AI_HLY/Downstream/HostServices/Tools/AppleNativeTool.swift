@@ -205,7 +205,7 @@ struct AppleNativeTool: NativeTool {
         case .dataDetection:
             Self.dataDetectionToolDescription
         case .media:
-            Self.mediaToolDescription
+            Self.mediaToolDescription + " " + Self.mediaAudioConversionToolDescription
         case .music:
             "Use original MusicKit for explicit authorization, subscription availability, catalog/library search, supported playlist changes and application-player control. Native account and OS authorization are required as reported; discovery and reads never request permission. Keep catalog versus library identity and only open MusicKit-returned URLs. Never automatically repeat an acknowledged mutation."
         case .shazam:
@@ -334,6 +334,7 @@ struct AppleNativeTool: NativeTool {
         var nativeResponse: String?
         var visionRequest: HanlinVisionOperationRequest?
         var isVisionTracking = false
+        var isMediaAudioConversion = false
         var systemOperationID: String?
         var visionSourceFile: NativeUIFileReference?
         var translationRequest: HanlinTranslationRequest?
@@ -463,8 +464,14 @@ struct AppleNativeTool: NativeTool {
                         parameters: parameters, attachments: arguments["inputAttachments"])
                 }
                 if kind == .media {
-                    attachmentHandles = try Self.validateMediaInputs(operationID: operationID,
-                        parameters: parameters, attachments: arguments["inputAttachments"])
+                    isMediaAudioConversion = HanlinAppleMediaAudioConversionHostRequest.operation(for: operationID) != nil
+                    if isMediaAudioConversion {
+                        attachmentHandles = try Self.validateMediaAudioConversionInputs(operationID: operationID,
+                            parameters: parameters, attachments: arguments["inputAttachments"])
+                    } else {
+                        attachmentHandles = try Self.validateMediaInputs(operationID: operationID,
+                            parameters: parameters, attachments: arguments["inputAttachments"])
+                    }
                 }
                 if kind == .shazam || kind == .musicUnderstanding {
                     attachmentHandles = try Self.validateAppleAudioAnalysisInputs(operationID: operationID,
@@ -599,6 +606,7 @@ struct AppleNativeTool: NativeTool {
                 let sink = context.progressHandler
                 let selectedKind = kind
                 let selectedVisionTracking = isVisionTracking
+                let selectedMediaAudioConversion = isMediaAudioConversion
                 let attachments = try await Self.resolveInputs(attachmentHandles, context: context,
                     trackingBudget: selectedVisionTracking ? .standard : nil)
                 let hasVisionImage = arguments["imageAttachment"] != nil
@@ -611,18 +619,19 @@ struct AppleNativeTool: NativeTool {
                     let result = try await AgentHostServicesAdapter.invokeApple(
                         operationID: operationID, parametersJSON: parametersJSON, context: hostContext,
                         inputs: inputs, comparisonInput: comparison, progress: { encoded in
-                            if !selectedVisionTracking, sink == nil { return }
+                            if !selectedVisionTracking && !selectedMediaAudioConversion, sink == nil { return }
                             do { try await Self.requireCurrentAttachments(attachments) }
                             catch {
-                                if selectedVisionTracking {
-                                    // This awaited receiver runs in the original native
-                                    // tracking task. Stop it before another frame is read.
+                                if selectedVisionTracking || selectedMediaAudioConversion {
+                                    // The awaited receiver runs in the original native
+                                    // task. Stop further reads and uncommitted output.
                                     withUnsafeCurrentTask { $0?.cancel() }
                                 }
                                 return
                             }
                             guard let sink else { return }
-                            await Self.deliverNativeProgress(encoded, kind: selectedKind, sink: sink)
+                            await Self.deliverNativeProgress(encoded, kind: selectedKind,
+                                mediaAudioConversion: selectedMediaAudioConversion, sink: sink)
                         })
                     var output = LeasedNativeOutput(response: result)
                     if selectedKind == .vision, hasVisionImage,
@@ -646,7 +655,9 @@ struct AppleNativeTool: NativeTool {
                             from: Data(leased.value.response.utf8)), result.receipt?.committed == true {
                         nativeResponse = leased.value.response
                     }
-                    if selectedKind == .media, Self.hasCommittedMediaFile(leased.value.response) {
+                    if selectedKind == .media,
+                       (selectedMediaAudioConversion ? Self.hasCommittedMediaAudioConversionFile(leased.value.response)
+                        : Self.hasCommittedMediaFile(leased.value.response)) {
                         // Preserve a real file-publication receipt on late cancellation
                         // or revocation. Inline/read bytes still require a live lease.
                         nativeResponse = leased.value.response
@@ -677,14 +688,16 @@ struct AppleNativeTool: NativeTool {
             } else {
                 blocks = try await resultBlocks(json: response, context: context, visionTracking: isVisionTracking,
                     visionRequest: visionRequest, visionSourceFile: visionSourceFile,
-                    translationRequest: translationRequest)
+                    translationRequest: translationRequest, mediaAudioConversion: isMediaAudioConversion)
             }
             let partial = (kind == .translation &&
                 (try? JSONDecoder().decode(HanlinTranslationResult.self, from: Data(response.utf8)))?.completionStatus == "partial") ||
                 (kind == .soundAnalysis &&
                 (try? JSONDecoder().decode(HanlinSoundAnalysisResult.self, from: Data(response.utf8)))?.completionStatus == "partial") ||
                 (kind == .media &&
-                (try? JSONDecoder().decode(HanlinMediaResult.self, from: Data(response.utf8)))?.completionStatus != "completed") ||
+                 (isMediaAudioConversion
+                  ? blocks.contains(where: { $0.type == .error })
+                  : (try? JSONDecoder().decode(HanlinMediaResult.self, from: Data(response.utf8)))?.completionStatus != "completed")) ||
                 (kind == .system && systemOperationID == "system.play_haptic_pattern" && Self.hapticsResultIsIncomplete(response)) ||
                 (kind == .motion && Self.motionResultIsIncomplete(response)) ||
                 (kind == .health && Self.healthResultIsIncomplete(response)) ||
@@ -1296,7 +1309,8 @@ struct AppleNativeTool: NativeTool {
     private func resultBlocks(json: String, context: NativeToolExecutionContext, visionTracking: Bool = false,
                               visionRequest: HanlinVisionOperationRequest? = nil,
                               visionSourceFile: NativeUIFileReference? = nil,
-                              translationRequest: HanlinTranslationRequest? = nil) async throws -> [NativeUIBlock] {
+                              translationRequest: HanlinTranslationRequest? = nil,
+                              mediaAudioConversion: Bool = false) async throws -> [NativeUIBlock] {
         if kind == .vision && visionTracking { return try Self.visionTrackingResultBlocks(json: json) }
         if kind == .messageCompose { return try Self.messageComposeResultBlocks(json: json) }
         if kind == .nfc { return try Self.nfcResultBlocks(json: json) }
@@ -1304,7 +1318,10 @@ struct AppleNativeTool: NativeTool {
         if kind == .speechSynthesis { return try await speechSynthesisResultBlocks(json: json) }
         if kind == .dataDetection { return try await dataDetectionResultBlocks(json: json, context: context) }
         if kind == .tabular { return try await tabularResultBlocks(json: json) }
-        if kind == .media { return try Self.mediaResultBlocks(json: json) }
+        if kind == .media {
+            if mediaAudioConversion { return try Self.mediaAudioConversionResultBlocks(json: json) }
+            return try Self.mediaResultBlocks(json: json)
+        }
         if kind == .motion { return try Self.motionResultBlocks(json: json) }
         if kind == .health { return try Self.healthResultBlocks(json: json) }
         if kind == .cloud { return try Self.cloudResultBlocks(json: json) }
@@ -1781,12 +1798,14 @@ struct AppleNativeTool: NativeTool {
     }
 
     private static func deliverNativeProgress(_ encoded: String, kind: Kind,
+                                               mediaAudioConversion: Bool = false,
                                                sink: @MainActor @Sendable (String) -> Void) {
         let data = Data(encoded.utf8)
         if kind == .speechSynthesis {
             deliverSpeechSynthesisProgress(encoded, sink: sink)
         } else if kind == .media {
-            deliverMediaProgress(encoded, sink: sink)
+            if mediaAudioConversion { deliverMediaAudioConversionProgress(encoded, sink: sink) }
+            else { deliverMediaProgress(encoded, sink: sink) }
         } else if kind == .vision {
             deliverVisionTrackingProgress(encoded, sink: sink)
         } else if kind == .motion {

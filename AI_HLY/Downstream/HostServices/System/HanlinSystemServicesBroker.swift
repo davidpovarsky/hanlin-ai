@@ -306,7 +306,8 @@ extension HanlinSystemServicesBroker {
                 context.appleOperationIDs?.contains($0.operationID) ?? true
             }.map { descriptor in
                 var entry = descriptor
-                let bound = Self.mediaOperation(entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "nfc", "speechSynthesis", "dataDetection", "visionkit"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
+                let bound = Self.mediaOperation(entry.operationID) != nil ||
+                    HanlinAppleMediaAudioConversionHostRequest.operation(for: entry.operationID) != nil || ["music", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "screen_capture", "tabular", "message_compose", "nfc", "speechSynthesis", "dataDetection", "visionkit"].contains(entry.family) || entry.operationID.hasPrefix("calendar.") ||
                     entry.operationID.hasPrefix("contacts.") || entry.operationID.hasPrefix("maps.") ||
                     entry.operationID.hasPrefix("speech.") || entry.operationID.hasPrefix("translation.") ||
                     entry.operationID.hasPrefix("sound_analysis.") || entry.operationID.hasPrefix("motion.") || entry.operationID.hasPrefix("health.") ||
@@ -363,7 +364,10 @@ extension HanlinSystemServicesBroker {
                         entry.toolIDs = ["apple_screen_capture"]
                     }
                     if entry.family == "media" {
-                        entry = Self.mediaHostDescriptor(entry)
+                        let receiptSchema: [String: Any]? =
+                            HanlinAppleMediaAudioConversionHostRequest.operation(for: entry.operationID) != nil
+                            ? ["$ref": "#/$defs/HanlinMediaAudioConversionReceipt"] : nil
+                        entry = Self.mediaHostDescriptor(entry, nativeReceiptSchema: receiptSchema)
                         entry.toolIDs = ["apple_media"]
                     }
                     if ["system.information", "system.network_information", "system.haptics_capabilities", "system.play_haptic_pattern"].contains(entry.operationID) { entry.toolIDs = ["apple_system_information"] }
@@ -413,11 +417,21 @@ extension HanlinSystemServicesBroker {
         try Task.checkCancellation()
         let inputFamily = String(operationID.prefix { $0 != "." })
         let mediaOperation = Self.mediaOperation(operationID)
+        let mediaAudioConversion = HanlinAppleMediaAudioConversionHostRequest.operation(for: operationID)
         let tracksVisionObject = operationID == "vision.track_object"
-        guard inputs.isEmpty || mediaOperation != nil || ["speech", "sound_analysis", "pdf", "photos", "vision", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "tabular"].contains(inputFamily),
+        guard inputs.isEmpty || mediaOperation != nil || mediaAudioConversion != nil || ["speech", "sound_analysis", "pdf", "photos", "vision", "shazam", "music_understanding", "media_intelligence", "image", "cloudkit", "tabular"].contains(inputFamily),
               comparisonInput == nil || (inputFamily == "vision" && !tracksVisionObject),
               !["speech", "sound_analysis", "vision", "shazam", "music_understanding", "media_intelligence"].contains(inputFamily) || inputs.count <= 1 || tracksVisionObject else {
             throw HanlinHostServiceError.invalidRequest("Typed resources do not match the selected Apple operation.")
+        }
+        if mediaAudioConversion != nil {
+            try requireCapability("media", in: context)
+            // Admit the selected operation with its shared native policy before
+            // generic parameter Data, JSON parsing, or resource access.
+            let request = try HanlinAppleMediaAudioConversionHostRequest.decode(operationID: operationID,
+                parametersJSON: parametersJSON, inputCount: inputs.count)
+            return try await executeMediaAudioConversionRequest(request, inputs: inputs,
+                context: context, progress: progress)
         }
         if tracksVisionObject {
             try requireCapability("vision", in: context)
