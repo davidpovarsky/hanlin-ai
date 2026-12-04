@@ -17,6 +17,7 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
     private struct Address: Hashable { let runID: UUID; let messageID: UUID }
     private enum Content {
         case text(String)
+        case unavailable
         case surface(HanlinA2UIResultKey, nextSequence: UInt64, failed: Bool)
     }
     private struct Message {
@@ -24,7 +25,7 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
         var parts: [UUID: Content] = [:]
         var textBytes = 0
     }
-    private enum Mode: Equatable { case live, replay }
+    private enum Mode: Equatable { case live, replay, unavailableReplay }
 
     let identity: HanlinHostSession
     let store = HanlinA2UIResultStore()
@@ -71,12 +72,25 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
         catalogBindings[runID] = catalogs
     }
 
+    /// A missing exact saved profile is visible as unavailable, without registering
+    /// a processor or substituting today's configuration for a historical run.
+    func bindUnavailableCatalogsForReplay(runID: UUID) throws {
+        guard !resourceExhausted else { throw AdmissionError.resourceLimit }
+        guard !invalidated, session == nil else { throw AdmissionError.foreignSession }
+        guard !finishedRuns.contains(runID) else { throw AdmissionError.endedRun }
+        guard catalogBindings[runID] == nil, modes[runID] == nil else {
+            throw HanlinA2UICatalogConfigurationError.configurationAlreadyBound
+        }
+        try reserveRun(runID)
+        modes[runID] = .unavailableReplay
+    }
+
     @discardableResult
     func receive(_ event: HanlinAgentEvent) throws -> Bool {
         guard !resourceExhausted else { throw AdmissionError.resourceLimit }
         guard !invalidated, event.session == identity, session?.identity == identity else { throw AdmissionError.foreignSession }
         guard !finishedRuns.contains(event.runID) else { throw AdmissionError.endedRun }
-        guard modes[event.runID] != .replay else { throw AdmissionError.mixedReplay }
+        guard modes[event.runID] != .replay, modes[event.runID] != .unavailableReplay else { throw AdmissionError.mixedReplay }
         guard case .structuredPart(let part) = event.event else { return false }
         try reserveRun(event.runID)
         if catalogBindings[event.runID] == nil { catalogBindings[event.runID] = .standard }
@@ -108,8 +122,10 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
         let entries = try record.structuredEntries(runID: runID, messageID: messageID)
         guard !entries.isEmpty else { return }
         try reserveRun(runID)
-        if catalogBindings[runID] == nil { catalogBindings[runID] = .standard }
-        modes[runID] = .replay
+        if modes[runID] != .unavailableReplay {
+            if catalogBindings[runID] == nil { catalogBindings[runID] = .standard }
+            modes[runID] = .replay
+        }
         for entry in entries {
             if case .structuredPart(let part, _) = entry.payload { _ = try consume(part, runID: runID, live: false) }
         }
@@ -122,7 +138,8 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
     }
 
     func completed(_ completion: HanlinAgentRunCompletion) {
-        guard !invalidated, completion.session == identity, modes[completion.runID] != .replay else { return }
+        guard !invalidated, completion.session == identity,
+              modes[completion.runID] != .replay, modes[completion.runID] != .unavailableReplay else { return }
         do { try reserveRun(completion.runID) } catch { return }
         switch completion.outcome {
         case .completed:
@@ -213,6 +230,13 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
             message.parts[part.partID] = .text(previous + text)
             message.textBytes += bytes
         case .a2uiMessage(let version, let data):
+            if modes[runID] == .unavailableReplay {
+                if let existing = message.parts[part.partID] {
+                    guard case .unavailable = existing else { throw AdmissionError.changedPartKind }
+                }
+                message.parts[part.partID] = .unavailable
+                break
+            }
             let origin = HanlinHostInteractionOrigin(session: identity, runID: runID, messageID: part.messageID, partID: part.partID)
             let key: HanlinA2UIResultKey
             let sequence: UInt64
@@ -315,6 +339,7 @@ final class HanlinA2UIAgentPresentationAdapter: HanlinA2UIResultEventSink {
                 let content: HanlinChatContentProjection.Part.Content
                 switch value {
                 case .text(let text): content = .markdown(text)
+                case .unavailable: content = .unavailable
                 case .surface(let key, _, let failed):
                     content = failed || store.projection(for: key)?.isClosed != false ? .unavailable : .surface(key)
                 }
