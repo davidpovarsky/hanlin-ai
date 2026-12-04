@@ -1,4 +1,5 @@
 import Foundation
+import HanlinAgentActivityCore
 import HanlinHostContracts
 import HanlinPersistenceAdapters
 import HanlinPlatformContracts
@@ -767,4 +768,230 @@ struct HanlinRetryWriteAuthorityTests {
     }
 
 
+
+    private func seedInlineActivity(_ f: Fixture) throws -> AgentRun {
+        let run = AgentRun(groupID: f.target.groupID, providerID: "fixture-provider", modelID: "original-model")
+        f.target.agentRun = run
+        try f.context.save()
+        return run
+    }
+
+    private func persistedInlineActivity(_ rowID: UUID, in container: ModelContainer) throws -> AgentRun {
+        let reader = ModelContext(container)
+        reader.autosaveEnabled = false
+        let rows = try reader.fetch(FetchDescriptor<ChatMessages>(predicate: #Predicate { $0.id == rowID }))
+        let row = try #require(rows.count == 1 ? rows.first : nil)
+        return try #require(row.agentRun)
+    }
+
+    @Test
+    func inlineActivityEventsCommitThroughTheCapturedOriginalWriter() async throws {
+        try await withFixture { f in
+            let original = try seedInlineActivity(f)
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            var next = original
+            next.modelID = "same-original-stream"
+            try ChatTurnStateOperations.updateInlineAgentRun(next, originalRunID: original.id,
+                source: f.target, activity: f.target, chatTemps: f.messages, record: f.original,
+                context: f.context, temporary: false, scope: scope, commit: false)
+            #expect(f.target.agentRun?.modelID == next.modelID && f.context.hasChanges)
+            #expect(try persistedInlineActivity(f.target.id, in: f.container).modelID == original.modelID)
+            next.status = .completed
+            next.completedAt = Date(timeIntervalSince1970: 1_796_000_000)
+            try ChatTurnStateOperations.updateInlineAgentRun(next, originalRunID: original.id,
+                source: f.target, activity: f.target, chatTemps: f.messages, record: f.original,
+                context: f.context, temporary: false, scope: scope, commit: true)
+            let stored = try persistedInlineActivity(f.target.id, in: f.container)
+            #expect(stored.id == original.id && stored.status == .completed)
+            #expect(stored.modelID == next.modelID && stored.completedAt == next.completedAt)
+            #expect(!f.context.hasChanges)
+        }
+    }
+
+    @Test(arguments: AdmissionFailure.allCases)
+    func inlineActivityClosedCaptureCannotValidateMutateOrSave(_ failure: AdmissionFailure) async throws {
+        try await withFixture { f in
+            let original = try seedInlineActivity(f)
+            if failure != .empty { try await f.admit() }
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            switch failure {
+            case .empty: break
+            case .expiredSource: f.sourceIsCurrent = false
+            case .replaced: try await f.admit()
+            case .invalidated: f.authority.invalidate()
+            }
+            var completed = original; completed.status = .completed
+            for run in [nil, completed] as [AgentRun?] {
+                do {
+                    try ChatTurnStateOperations.updateInlineAgentRun(run, originalRunID: original.id,
+                        source: f.target, activity: f.target, chatTemps: f.messages, record: f.original,
+                        context: f.context, temporary: false, scope: scope, commit: run != nil)
+                    Issue.record("Inline activity accepted a closed captured writer")
+                } catch { #expect(error as? HanlinHostError == .staleContext) }
+            }
+            #expect(f.target.agentRun == original && !f.context.hasChanges)
+            #expect(try persistedInlineActivity(f.target.id, in: f.container).status == .running)
+        }
+    }
+
+    @Test
+    func inlineActivityDoesNotFlushOrRollBackForeignPendingEdits() async throws {
+        try await withFixture { f in
+            let original = try seedInlineActivity(f)
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            f.foreign.name = "Uncommitted foreign title"
+            var completed = original; completed.status = .completed
+            do {
+                try ChatTurnStateOperations.updateInlineAgentRun(completed, originalRunID: original.id,
+                    source: f.target, activity: f.target, chatTemps: f.messages, record: f.original,
+                    context: f.context, temporary: false, scope: scope, commit: true)
+                Issue.record("Inline activity flushed another conversation")
+            } catch { #expect(error as? HanlinHostError == .unresolvedWrite) }
+            #expect(f.target.agentRun == original)
+            #expect(f.foreign.name == "Uncommitted foreign title" && f.context.hasChanges)
+            #expect(try f.persistedForeignTitle() == "Other conversation")
+            #expect(try persistedInlineActivity(f.target.id, in: f.container).status == .running)
+        }
+    }
+
+    @Test(arguments: [false, true])
+    func inlineActivityRejectsForeignAndReparentedActivityRows(_ reparented: Bool) async throws {
+        try await withFixture { f in
+            let original = try seedInlineActivity(f)
+            f.foreignMessage.groupID = f.target.groupID
+            f.foreignMessage.agentRun = original
+            try f.context.save()
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            if reparented { f.foreignMessage.record = f.original }
+            var completed = original; completed.status = .completed
+            do {
+                try ChatTurnStateOperations.updateInlineAgentRun(completed, originalRunID: original.id,
+                    source: f.target, activity: f.foreignMessage, chatTemps: f.messages + [f.foreignMessage],
+                    record: f.original, context: f.context, temporary: false, scope: scope, commit: true)
+                Issue.record("Inline activity borrowed another conversation's row")
+            } catch {
+                #expect(error as? HanlinHostError == (reparented ? .unresolvedWrite : .staleContext))
+            }
+            #expect(f.foreignMessage.agentRun == original)
+            #expect(try persistedInlineActivity(f.foreignMessage.id, in: f.container).status == .running)
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+        }
+    }
+
+    @Test(arguments: ["changedRun", "publishedRun", "replacement", "duplicate", "group"])
+    func inlineActivityRejectsChangedRunsAndVisibleIncarnations(_ change: String) async throws {
+        try await withFixture { f in
+            let original = try seedInlineActivity(f)
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            var visible = f.messages
+            var next = original; next.status = .completed
+            switch change {
+            case "changedRun":
+                f.target.agentRun = AgentRun(groupID: f.target.groupID)
+            case "publishedRun":
+                next.id = UUID()
+            case "replacement":
+                let replacement = ChatMessages(role: "assistant", text: "replacement")
+                replacement.id = f.target.id
+                visible = visible.map { $0 === f.target ? replacement : $0 }
+            case "duplicate":
+                visible.append(f.target)
+            default:
+                next.groupID = UUID()
+            }
+            let pendingBefore = f.target.agentRun
+            do {
+                try ChatTurnStateOperations.updateInlineAgentRun(next, originalRunID: original.id,
+                    source: f.target, activity: f.target, chatTemps: visible, record: f.original,
+                    context: f.context, temporary: false, scope: scope, commit: true)
+                Issue.record("Inline activity accepted a changed row or run")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(f.target.agentRun == pendingBefore)
+            #expect(try persistedInlineActivity(f.target.id, in: f.container).id == original.id)
+            #expect(try persistedInlineActivity(f.target.id, in: f.container).status == .running)
+        }
+    }
+
+    @Test
+    func inlineActivityDetachedTemporaryRowsNeverSaveTheContext() async throws {
+        try await withFixture { f in
+            f.foreign.name = "Unsaved foreign draft"
+            let temporary = ChatRecords(id: UUID(), name: "Temporary", type: "chat")
+            let row = ChatMessages(role: "assistant", text: "Temporary output", record: temporary)
+            let original = AgentRun(groupID: row.groupID)
+            row.agentRun = original
+            temporary.messages = [row]
+            var next = original; next.status = .completed
+            let closedScope = f.authority.capturedScope(for: f.original, in: f.context)
+            try ChatTurnStateOperations.updateInlineAgentRun(next, originalRunID: original.id,
+                source: row, activity: row, chatTemps: [row], record: temporary, context: f.context,
+                temporary: true, scope: closedScope, commit: true)
+            #expect(row.agentRun?.status == .completed && row.modelContext == nil && temporary.modelContext == nil)
+            #expect(f.foreign.name == "Unsaved foreign draft" && f.context.hasChanges)
+            #expect(try f.persistedForeignTitle() == "Other conversation")
+        }
+    }
+
+    @Test(arguments: [AdmissionFailure.expiredSource, .replaced, .invalidated])
+    func inlineActivityLateCompletionCannotRefreshItsCapturedPermit(_ failure: AdmissionFailure) async throws {
+        try await withFixture { f in
+            let original = try seedInlineActivity(f)
+            try await f.admit()
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            var event = original; event.modelID = "pending-original-event"
+            try ChatTurnStateOperations.updateInlineAgentRun(event, originalRunID: original.id,
+                source: f.target, activity: f.target, chatTemps: f.messages, record: f.original,
+                context: f.context, temporary: false, scope: scope, commit: false)
+            switch failure {
+            case .expiredSource: f.sourceIsCurrent = false
+            case .replaced: try await f.admit()
+            case .invalidated: f.authority.invalidate()
+            case .empty: Issue.record("Unexpected fixture case")
+            }
+            var completed = event; completed.status = .completed
+            do {
+                try ChatTurnStateOperations.updateInlineAgentRun(completed, originalRunID: original.id,
+                    source: f.target, activity: f.target, chatTemps: f.messages, record: f.original,
+                    context: f.context, temporary: false, scope: scope, commit: true)
+                Issue.record("Late inline completion borrowed a newer permit")
+            } catch { #expect(error as? HanlinHostError == .staleContext) }
+            #expect(f.target.agentRun?.status == .running && f.target.agentRun?.modelID == event.modelID)
+            #expect(f.context.hasChanges)
+            let stored = try persistedInlineActivity(f.target.id, in: f.container)
+            #expect(stored.status == .running && stored.modelID == original.modelID)
+        }
+    }
+
+    @Test(arguments: ["admitted", "empty", "expiredSource", "replaced", "invalidated"])
+    func inlineActivityAttachedTemporaryRowsValidateWithoutDurableSave(_ admission: String) async throws {
+        try await withFixture { f in
+            let original = try seedInlineActivity(f)
+            if admission != "empty" { try await f.admit() }
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            switch admission {
+            case "expiredSource": f.sourceIsCurrent = false
+            case "replaced": try await f.admit()
+            case "invalidated": f.authority.invalidate()
+            default: break
+            }
+            var completed = original; completed.status = .completed
+            do {
+                try ChatTurnStateOperations.updateInlineAgentRun(completed, originalRunID: original.id,
+                    source: f.target, activity: f.target, chatTemps: f.messages, record: f.original,
+                    context: f.context, temporary: true, scope: scope, commit: true)
+                #expect(admission == "admitted")
+            } catch {
+                #expect(admission != "admitted" && error as? HanlinHostError == .staleContext)
+            }
+            #expect(f.original.modelContext === f.context && f.target.modelContext === f.context)
+            #expect(f.target.agentRun?.status == (admission == "admitted" ? .completed : .running))
+            #expect(f.context.hasChanges == (admission == "admitted"))
+            let stored = try persistedInlineActivity(f.target.id, in: f.container)
+            #expect(stored.id == original.id && stored.status == .running)
+        }
+    }
 }

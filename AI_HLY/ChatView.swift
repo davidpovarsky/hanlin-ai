@@ -335,8 +335,8 @@ struct ChatView: View {
     @State private var showImageShareSheet: Bool = false
 
     @State private var pendingChatImport: ChatTurnStateOperations.ImportRequest?
-    @State private var observedImportOrigin: ChatTurnStateOperations.ImportOrigin?
-    @State private var observedImportRouteID: UUID?
+    @State private var observedMutationOrigin: ChatTurnStateOperations.ImportOrigin?
+    @State private var observedMutationRouteID: UUID?
     @State private var isShowingImportPicker = false        // 是否显示文件导入选择器
     @State private var importError: String? = nil           // 导入错误信息
     @State private var isShowingImportErrorAlert = false    // 是否显示导入错误弹窗
@@ -1082,7 +1082,7 @@ struct ChatView: View {
             transcriptScrollView.activate(conversationID: effectiveChatSessionID)
         }
         .onChange(of: sessionBridge?.expectedActiveSessionID) { _, current in
-            observedImportRouteID = current
+            observedMutationRouteID = current
             if sessionBridge != nil, current != effectiveChatSessionID {
                 invalidateChatImport()
                 agentSessionOwner.cancel()
@@ -1344,16 +1344,16 @@ struct ChatView: View {
             receiveChatImport(result, request: request)
         }
         .onAppear {
-            let current = currentImportOrigin
-            observedImportRouteID = sessionBridge?.expectedActiveSessionID
-            if observedImportOrigin != current ||
-                (sessionBridge != nil && observedImportRouteID != effectiveChatSessionID) {
-                observedImportOrigin = current
+            let current = currentMutationOrigin
+            observedMutationRouteID = sessionBridge?.expectedActiveSessionID
+            if observedMutationOrigin != current ||
+                (sessionBridge != nil && observedMutationRouteID != effectiveChatSessionID) {
+                observedMutationOrigin = current
                 invalidateChatImport()
             }
         }
-        .onChange(of: currentImportOrigin) { _, current in
-            observedImportOrigin = current
+        .onChange(of: currentMutationOrigin) { _, current in
+            observedMutationOrigin = current
             invalidateChatImport()
         }
         .onChange(of: admitsCurrentExecutionScene) { _, admitted in
@@ -1391,7 +1391,7 @@ struct ChatView: View {
         }
         .tint(TemporaryRecord ? .primary : nil)
     }
-    private var currentImportOrigin: ChatTurnStateOperations.ImportOrigin {
+    private var currentMutationOrigin: ChatTurnStateOperations.ImportOrigin {
         .init(record: chatRecord, context: context, temporary: TemporaryRecord,
             sceneID: sessionScopeID, suppliedSceneID: executionSceneID, route: sessionBridge)
     }
@@ -1404,10 +1404,10 @@ struct ChatView: View {
 
     private func beginChatImport() {
         // A retained old menu callback has no ownership of the current alert.
-        guard observedImportOrigin == currentImportOrigin,
+        guard observedMutationOrigin == currentMutationOrigin,
               sessionBridge == nil || sessionBridge?.expectedActiveSessionID == effectiveChatSessionID else { return }
         guard admitsCurrentExecutionScene,
-              sessionBridge == nil || observedImportRouteID == effectiveChatSessionID,
+              sessionBridge == nil || observedMutationRouteID == effectiveChatSessionID,
               !isResponding, !agentSessionOwner.inlineToolIsRunning else {
             importError = HanlinHostError.staleContext.localizedDescription
             isShowingImportErrorAlert = true
@@ -1417,9 +1417,9 @@ struct ChatView: View {
             temporary: TemporaryRecord, sceneID: sessionScopeID, suppliedSceneID: executionSceneID,
             route: sessionBridge, scope: HanlinApplicationLegacyWriteAuthority.capture(for: chatRecord, in: context))
         do {
-            try request.requireCurrent(activeID: request.id, currentOrigin: currentImportOrigin,
-                sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedImportRouteID)
-            observedImportOrigin = currentImportOrigin
+            try request.requireCurrent(activeID: request.id, currentOrigin: currentMutationOrigin,
+                sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedMutationRouteID)
+            observedMutationOrigin = currentMutationOrigin
             pendingChatImport = request
             showImportExplanationAlert = true
         } catch {
@@ -1431,13 +1431,13 @@ struct ChatView: View {
     private func presentChatImportPicker(_ request: ChatTurnStateOperations.ImportRequest?) {
         guard let request, pendingChatImport?.id == request.id else { return }
         do {
-            try request.requireCurrent(activeID: pendingChatImport?.id, currentOrigin: observedImportOrigin,
-                sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedImportRouteID)
+            try request.requireCurrent(activeID: pendingChatImport?.id, currentOrigin: observedMutationOrigin,
+                sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedMutationRouteID)
             guard !isResponding, !agentSessionOwner.inlineToolIsRunning else { throw HanlinHostError.unresolvedWrite }
             isShowingImportPicker = true
         } catch {
-            if request.isCurrent(activeID: pendingChatImport?.id, currentOrigin: observedImportOrigin,
-                                 sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedImportRouteID) {
+            if request.isCurrent(activeID: pendingChatImport?.id, currentOrigin: observedMutationOrigin,
+                                 sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedMutationRouteID) {
                 importError = error.localizedDescription
                 isShowingImportErrorAlert = true
             }
@@ -1451,11 +1451,11 @@ struct ChatView: View {
         // replacement operation. The current origin is a live State witness.
         guard let request, pendingChatImport?.id == request.id else { return }
         defer { if pendingChatImport?.id == request.id { pendingChatImport = nil } }
-        guard request.isCurrent(activeID: pendingChatImport?.id, currentOrigin: observedImportOrigin,
-                                sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedImportRouteID) else { return }
+        guard request.isCurrent(activeID: pendingChatImport?.id, currentOrigin: observedMutationOrigin,
+                                sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedMutationRouteID) else { return }
         do {
-            try request.requireCurrent(activeID: pendingChatImport?.id, currentOrigin: observedImportOrigin,
-                sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedImportRouteID)
+            try request.requireCurrent(activeID: pendingChatImport?.id, currentOrigin: observedMutationOrigin,
+                sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedMutationRouteID)
             guard !isResponding, !agentSessionOwner.inlineToolIsRunning else { throw HanlinHostError.unresolvedWrite }
             switch result {
             case .success(let urls):
@@ -1475,8 +1475,8 @@ struct ChatView: View {
                 throw error
             }
         } catch {
-            if request.isCurrent(activeID: pendingChatImport?.id, currentOrigin: observedImportOrigin,
-                                 sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedImportRouteID) {
+            if request.isCurrent(activeID: pendingChatImport?.id, currentOrigin: observedMutationOrigin,
+                                 sceneAdmitted: admitsCurrentExecutionScene, expectedActiveSessionID: observedMutationRouteID) {
                 importError = error.localizedDescription
                 isShowingImportErrorAlert = true
             }
@@ -1989,8 +1989,11 @@ struct ChatView: View {
 
     @MainActor
     private func performRichAction(_ action: PresentationAction) async throws -> PresentationValue {
+        try Task.checkCancellation()
         let appID = HanlinApplicationContextRegistry.configuration(for: context.container).appIdentifier
-        guard action.identity.appID == appID, action.identity.conversationID == effectiveChatSessionID,
+        guard admitsCurrentExecutionScene, observedMutationOrigin == currentMutationOrigin,
+              sessionBridge == nil || sessionBridge?.expectedActiveSessionID == effectiveChatSessionID,
+              action.identity.appID == appID, action.identity.conversationID == effectiveChatSessionID,
               let source = chatTemps.first(where: { $0.id == action.identity.messageID && $0.role == "assistant" }),
               !isResponding else { throw HanlinHostError.staleContext }
         if action.name == "tool" {
@@ -1998,39 +2001,87 @@ struct ChatView: View {
                   let alias = action.parameters["name"]?.string else { throw HanlinHostError.staleContext }
             let arguments = try HanlinJSONValue.decodeCanonicalJSON(JSONEncoder().encode(action.parameters["args"] ?? .object([:])))
             guard let row = chatTemps.first(where: { $0.groupID == source.groupID && $0.agentRun != nil }),
-                  row.agentRun != nil else { throw HanlinHostError.staleContext }
+                  let originalRun = row.agentRun else { throw HanlinHostError.staleContext }
+            let originalRecord = chatRecord
+            let originalContext = context
+            let originalTemporary = TemporaryRecord
+            let originalOrigin = currentMutationOrigin
+            let originalOwner = agentSessionOwner
+            let originalModelID = modelTemp[selectedModelIndex].id
+            guard let originalSession = originalOwner.session?.identity else { throw HanlinHostError.staleContext }
+            // Keep the original writer captured before the Owner queues or awaits
+            // this action. Neither a later admission nor a replacement UI can lend it authority.
+            let scope = HanlinApplicationLegacyWriteAuthority.capture(for: originalRecord, in: originalContext)
             var coordinator: AgentRunCoordinator?
             var deniedThisInvocation = false
-            let originalSession = agentSessionOwner.session?.identity
-            func canPublish() -> Bool {
-                originalSession != nil && agentSessionOwner.session?.identity == originalSession
-                    && !chatRecord.isDeleted && !row.isDeleted
+            var writeFailure: Error?
+            func requireCurrentAction() throws {
+                guard admitsCurrentExecutionScene, observedMutationOrigin == originalOrigin,
+                      currentMutationOrigin == originalOrigin,
+                      agentSessionOwner === originalOwner, originalOwner.session?.identity == originalSession,
+                      modelTemp.indices.contains(selectedModelIndex),
+                      modelTemp[selectedModelIndex].id == originalModelID,
+                      !modelTemp[selectedModelIndex].isDeleted,
+                      !isResponding,
+                      sessionBridge == nil || sessionBridge?.expectedActiveSessionID == action.identity.conversationID
+                else { throw HanlinHostError.staleContext }
             }
-            func publish() {
-                guard canPublish(), let coordinator else { return }
-                row.agentRun = coordinator.run
-                if activeAgentRun?.id == coordinator.runID { activeAgentRun = coordinator.run }
-                #if HANLIN_A2UI_POC
-                a2uiPresentation?.synchronizeTools(coordinator.run, isLive: true)
-                #endif
+            func publish(commit: Bool) throws {
+                if let writeFailure { throw writeFailure }
+                do {
+                    try requireCurrentAction()
+                    try ChatTurnStateOperations.updateInlineAgentRun(coordinator?.run,
+                        originalRunID: originalRun.id, source: source, activity: row, chatTemps: chatTemps,
+                        record: originalRecord, context: originalContext, temporary: originalTemporary,
+                        scope: scope, commit: commit && coordinator != nil)
+                    guard let coordinator else { return }
+                    if activeAgentRun?.id == coordinator.runID { activeAgentRun = coordinator.run }
+                    #if HANLIN_A2UI_POC
+                    a2uiPresentation?.synchronizeTools(coordinator.run, isLive: true)
+                    #endif
+                } catch {
+                    writeFailure = error
+                    throw error
+                }
             }
+            // Validate even an action that has not emitted a first event yet.
+            try publish(commit: false)
             do {
-                let result = try await agentSessionOwner.executeInlineTool(rowID: source.id, partID: action.partID,
+                let result = try await originalOwner.executeInlineTool(rowID: source.id, partID: action.partID,
                     alias: alias, arguments: arguments) { event in
-                        if case .toolApprovalChanged(let approval) = event, approval.disposition == .notApproved { deniedThisInvocation = true }
-                        if coordinator == nil, let latest = row.agentRun { coordinator = AgentRunCoordinator(continuingActivity: latest) }
-                        coordinator?.consume([event]); publish()
+                        guard writeFailure == nil else { return }
+                        do {
+                            try requireCurrentAction()
+                            if case .toolApprovalChanged(let approval) = event, approval.disposition == .notApproved {
+                                deniedThisInvocation = true
+                            }
+                            if coordinator == nil, let latest = row.agentRun {
+                                coordinator = AgentRunCoordinator(continuingActivity: latest)
+                            }
+                            coordinator?.consume([event])
+                            try publish(commit: false)
+                        } catch {
+                            // The original Owner's callback is nonthrowing. Retain
+                            // its first write failure and surface it at the actual await.
+                            writeFailure = error
+                        }
                     }
-                guard canPublish() else { throw HanlinHostError.staleContext }
-                coordinator?.complete(); publish()
-                if !TemporaryRecord { try context.save() }
+                if let writeFailure { throw writeFailure }
+                coordinator?.complete()
+                try publish(commit: true)
                 return (try? JSONDecoder().decode(PresentationValue.self, from: Data(result.utf8))) ?? .string(result)
             } catch {
+                // Never turn a denied/stale write into a fresh permit or an
+                // apparently successful tool action. The Owner retains its own task.
+                if let writeFailure { throw writeFailure }
                 if Task.isCancelled || error as? HanlinHostError == .cancelled { coordinator?.cancel() }
                 else if deniedThisInvocation { coordinator?.complete() }
                 else { coordinator?.fail(error) }
-                publish()
-                if canPublish(), !TemporaryRecord { try? context.save() }
+                do { try publish(commit: true) }
+                catch {
+                    writeFailure = error
+                    throw error
+                }
                 throw error
             }
         }
@@ -3055,9 +3106,9 @@ extension Notification.Name {
 @MainActor
 enum ChatTurnStateOperations {
 
-    /// One original file-import request spans the explanation and native picker.
-    /// Its scope is captured before either UI suspension and never refreshed.
-    struct ImportOrigin: Equatable {
+    /// The original mounted row identity is shared by suspended UI mutations.
+    /// It is observed across row/context/router/Scene changes without creating another owner.
+    struct MutationOrigin: Equatable {
         let recordObject: ObjectIdentifier
         let contextObject: ObjectIdentifier
         let routeObject: ObjectIdentifier?
@@ -3077,6 +3128,9 @@ enum ChatTurnStateOperations {
             self.suppliedSceneID = suppliedSceneID
         }
     }
+
+    // Preserve the existing import request and authored fixture names.
+    typealias ImportOrigin = MutationOrigin
 
     struct ImportRequest {
         let id = UUID()
@@ -3168,6 +3222,46 @@ enum ChatTurnStateOperations {
         // other pending edits or claim an import completed before durable save.
         chatTemps.append(contentsOf: imported)
         return true
+    }
+
+    /// Update only the existing inline action's activity row under the writer
+    /// captured before its original Owner awaited. A nil run is validation-only.
+    static func updateInlineAgentRun(
+        _ run: AgentRun?,
+        originalRunID: UUID,
+        source: ChatMessages,
+        activity: ChatMessages,
+        chatTemps: [ChatMessages],
+        record: ChatRecords,
+        context: ModelContext,
+        temporary: Bool,
+        scope: HanlinApplicationLegacyWriteAuthority.MutationScope,
+        commit: Bool
+    ) throws {
+        try HanlinConversationMutation.requireOriginal(record, in: context, temporary: temporary)
+        let sourceRows = chatTemps.filter { $0.id == source.id }
+        let activityRows = chatTemps.filter { $0.id == activity.id }
+        guard source.role == "assistant", sourceRows.count == 1, sourceRows.first === source,
+              activityRows.count == 1, activityRows.first === activity,
+              !source.isDeleted, !activity.isDeleted,
+              source.groupID == activity.groupID,
+              activity.agentRun?.id == originalRunID,
+              activity.agentRun?.groupID == source.groupID,
+              run == nil || (run?.id == originalRunID && run?.groupID == source.groupID)
+        else { throw HanlinHostError.staleContext }
+        let detachedTemporary = temporary && record.modelContext == nil
+        guard [source, activity].allSatisfy({ row in
+            row.record === record &&
+                (detachedTemporary ? row.modelContext == nil : row.modelContext === context)
+        }) else { throw HanlinHostError.staleContext }
+        if detachedTemporary {
+            if let run { activity.agentRun = run }
+        } else {
+            try scope.perform(on: record, in: context) { save in
+                if let run { activity.agentRun = run }
+                if commit && !temporary { try save() }
+            }
+        }
     }
 
     @discardableResult
