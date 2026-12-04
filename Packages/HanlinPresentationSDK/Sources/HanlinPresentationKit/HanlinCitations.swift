@@ -15,6 +15,17 @@ public struct HanlinSourceReference: Hashable, Sendable, Identifiable {
         self.alternateURLs = alternateURLs
     }
 
+    /// Uses the existing source favicon service with only the URL's host.
+    /// Loading and network admission remain with the original caller.
+    public static func fallbackIconURL(for url: URL?) -> URL? {
+        guard let url, ["https", "http"].contains(url.scheme?.lowercased() ?? ""),
+              let host = url.host, !host.isEmpty, host.lowercased() != "search.local" else { return nil }
+        var icon = URLComponents()
+        icon.scheme = "https"; icon.host = "www.google.com"; icon.path = "/s2/favicons"
+        icon.queryItems = [.init(name: "domain", value: host), .init(name: "sz", value: "64")]
+        return icon.url
+    }
+
     fileprivate func admits(_ candidate: URL) -> Bool {
         url == candidate || alternateURLs.contains(candidate)
     }
