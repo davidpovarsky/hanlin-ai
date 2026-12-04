@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-04T06:43:44.735804+00:00",
+  "agentID": "agent-cc767bdf37084744adcc4116f5d46dca",
+  "status": "PASS_ORIGINAL_COMPONENT_13_CASES",
+  "candidateSource": "f9a16e56d1ca5c2fd2d5c22fd7cc36edb9c2134d",
+  "jobID": "job_185d3f8d4137",
+  "testFunctionsPassed": 3,
+  "argumentCasesPassed": 13,
+  "countsExplanation": "One unparameterized original test plus9 damaged-reference cases plus3 malformed-suffix cases; exact12 argument lines and3 function summaries verified.",
+  "returncode": 0,
+  "testBodies": "Complete original suite; the only successor edit is one required inner try token in a throwing SwiftTesting require expression. No assertion, case, payload or expected failure changed.",
+  "localization": {
+    "originalSwiftFiles": 7,
+    "originalResources": 336,
+    "generatedSymbolFilesPerBuild": 33,
+    "all33GeneratedFilesIdenticalAcrossDb126AndF9": true,
+    "localizableSHA256": "45960819a0a490ad53f2072928420ce21a3504c21eb9b5391e6b7b4cc1627fe7",
+    "localizableKeys": 1424,
+    "rootSourceLeaves": [
+      "0331b16025f48c984f80ae70af6a2a4878dce52b",
+      "64a5033804ee8468476a6dbd3514735544bab4b6"
+    ],
+    "ownStudioKeyFix": "fa408d4cadcb59d3fbc8823a8c88fab679e28888",
+    "replacementDependency": false,
+    "symbolGenerationDisabled": false
+  },
+  "before": {
+    "source": "db126bfc78c2434e478e50dbfca203a725e2247c",
+    "jobID": "job_caa83104487f",
+    "status": "TEST_COMPILATION_FAILED_BEFORE_EXECUTION",
+    "nativeCasesExecuted": 0,
+    "originalLocalizationAndModelCompiled": true,
+    "error": "Throwing restored(from:) call inside require macro missing inner try",
+    "logSHA256": "054e70ced6c152c93a9add03b0e7a0338daeaf53ba642b335102dfd0257cf788"
+  },
+  "candidate": {
+    "startedAt": "2026-12-04T06:36:55.265080+00:00",
+    "finishedAt": "2026-12-04T06:37:28.394778+00:00",
+    "logSHA256": "adc685c527232d08bde7da678471709f5a8b190b91a1698ef0c35e054a86ae47",
+    "actualMaximumResidentSetBytes": 521404416,
+    "binaryIdentities": [
+      {
+        "path": "/Users/m1/caches/DerivedData/hanlin-final05-studio-reference-f9a16e5-20261204/swift/out/Products/Debug/HanlinStudioReferenceOriginalComponentTests.xctest/Contents/MacOS/HanlinStudioReferenceOriginalComponentTests",
+        "bytes": 2398480,
+        "sha256": "501b2953f6343fc98ff1fc9939a056dcf1d22c99d427479f5545ea58e3d13f27",
+        "retainedOnOriginalHost": true
+      }
+    ]
+  },
+  "custody": {
+    "rawSHA256": "f166a4dc82cd3cc5c717204efe6e49708d8d232c2a0db925829b54b43fc06678",
+    "gzipSHA256": "409f207babf09dee7d05ac96b81e921903fd53965eef5f1f5d4137323f283937",
+    "memberCount": 179,
+    "allMemberHashesVerified": true,
+    "all692OriginalGitFileRowsVerified": true,
+    "both350InputRowsUnchanged": true,
+    "fullModelAndSuiteBodyExtractionVerified": true,
+    "privateSelectionGraphAndOriginalDependencyNoStubs": true,
+    "sourceArchivesRetained": [
+      {
+        "revisionLabel": "db126bf",
+        "path": "/Users/m1/builds/hanlin-final05-studio-reference-db126bf-20261204/evidence/source.tar",
+        "bytes": 16179200,
+        "sha256": "7eda21d002b0e4bf8d3d87af0db810dec611314c776e38efcce53f00218b8a24",
+        "includedInRaw": false,
+        "reason": "Reproducible full346-file Git archive retained at original host; all346 file hashes/Git blobs in SOURCE-MANIFEST and all350 run inputs checked unchanged. Exact product/helper/tests, all localization Swift and33tables,33generated symbols, driver/commands/logs/results included."
+      },
+      {
+        "revisionLabel": "f9a16e5",
+        "path": "/Users/m1/builds/hanlin-final05-studio-reference-f9a16e5-20261204/evidence/source.tar",
+        "bytes": 16179200,
+        "sha256": "851b9450c1c32951ce2f700a9ac3113b1433c5172addc3ac81a6fd0b9ba43ff2",
+        "includedInRaw": false,
+        "reason": "Reproducible full346-file Git archive retained at original host; all346 file hashes/Git blobs in SOURCE-MANIFEST and all350 run inputs checked unchanged. Exact product/helper/tests, all localization Swift and33tables,33generated symbols, driver/commands/logs/results included."
+      }
+    ]
+  },
+  "priorResourceFailures": {
+    "evidenceCommit": "13b53d3514acbe5c741d89a5e378bbcdcfb584e1",
+    "rawSHA256": "96f5ba4fb9b9ab6cf79cb54e26038ce5abf392cac93f5a68111d1cb25704d4ba",
+    "notOverwrittenOrReclassified": true
+  },
+  "scopeLimitations": [
+    "The native gate compiles the exact model/helper and complete dedicated suite in a private selection graph with the complete original HanlinLocalization target.",
+    "This is not a whole App/SDK build or SwiftUI scene, gallery callback, SceneStorage persistence, package install, Host/runtime, simulator/device or TestFlight acceptance.",
+    "Original W1 public gallery source6f9 plus its prerequisite chain and original Studio consumer466f remain subject to coordinated root composition.",
+    "The two original EN/HE UI selectors with b132 disclosure correction remain NOT_RUN."
+  ]
+}
