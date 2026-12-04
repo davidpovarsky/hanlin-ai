@@ -87,6 +87,57 @@ struct HanlinLocalTextProviderTests {
         return .init(conversationID: UUID(), context: .init(namespace: namespace, sceneID: UUID(), generation: UUID()))
     }
 
+    @Test(.timeLimit(.minutes(1)))
+    func defaultAndExplicitNoToolsChoicesReachOriginalLocalBackend() async throws {
+        let choices: [LanguageModelV3ToolChoice?] = [nil, .auto, LanguageModelV3ToolChoice.none]
+        for choice in choices {
+            let backend = ControlledLocalBackend()
+            let model = HanlinLocalTextLanguageModel(modelID: "fixture", backend: backend, requireCurrent: {})
+            let result = try await model.doGenerate(options: .init(
+                prompt: [.user(content: [.text(.init(text: "שלום without tool authority"))], providerOptions: nil)],
+                toolChoice: choice))
+            var text = ""
+            for part in result.content {
+                guard case .text(let value) = part else {
+                    Issue.record("Local text returned non-text content")
+                    continue
+                }
+                text += value.text
+            }
+            #expect(text == "שלום from the controlled driver")
+            #expect(backend.requests.count == 1 && backend.drained)
+            #expect(backend.requests.first?.input == "שלום without tool authority")
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func toolRequestsRemainRejectedBeforeOriginalLocalBackendStarts() async throws {
+        let tool: LanguageModelV3Tool = .function(.init(name: "fixture_create",
+            inputSchema: .object(["type": .string("object")])))
+        let requests: [(choice: LanguageModelV3ToolChoice?, tools: [LanguageModelV3Tool])] = [
+            (.required, []),
+            (.tool(toolName: "fixture_create"), []),
+            (nil, [tool]),
+            (.auto, [tool]),
+            (LanguageModelV3ToolChoice.none, [tool])
+        ]
+        for request in requests {
+            let backend = ControlledLocalBackend()
+            let model = HanlinLocalTextLanguageModel(modelID: "fixture", backend: backend, requireCurrent: {})
+            do {
+                let result = try await model.doStream(options: .init(
+                    prompt: [.user(content: [.text(.init(text: "No tool authority"))], providerOptions: nil)],
+                    tools: request.tools, toolChoice: request.choice))
+                for try await _ in result.stream {}
+                Issue.record("Local text accepted a tool request")
+            } catch {
+                #expect(error as? HanlinHostError == .unsupportedProviderCapability)
+            }
+            await model.waitUntilFinished()
+            #expect(backend.requests.isEmpty)
+        }
+    }
+
     @Test func localIdentityCannotFallThroughToNetworkAndPreservesMessageRoles() async throws {
         let config = configuration()
         #expect(HanlinAISDKProviderFactory.descriptor(for: config).kind == .localLLM)
