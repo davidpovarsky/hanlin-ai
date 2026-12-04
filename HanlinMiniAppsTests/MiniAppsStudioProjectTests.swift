@@ -477,3 +477,90 @@ extension MiniAppsStudioProjectTests {
         #expect(reopened.text.utf8.elementsEqual(changed.utf8))
     }
 }
+
+
+@MainActor
+@Suite("Studio design reference request custody")
+struct MiniAppsStudioDesignReferenceTests {
+    // This is a storage-envelope fixture, not a component catalog, SDK
+    // declaration, renderer or assertion of a usable MiniApp API.
+    private func fixture() -> MiniAppsStudioDesignReference {
+        .init(schemaVersion: 1, id: UUID(uuidString: "1F8B1F2D-F275-46C3-B51C-CE6E0B854AB8")!,
+              componentName: "FixtureButton", catalogID: "fixture.catalog", catalogVersion: 1,
+              sourcePackages: ["fixture.package": "0.0.0-fixture"],
+              resourceSHA256: ["fixture-resource.json": String(repeating: "a", count: 64)],
+              requiresParent: true,
+              definitionJSON: """
+              {"mapping":{"format":{"openUI":{}},"catalog":{"id":"fixture.catalog","version":1},"typeName":"FixtureButton"},"example":{"label":"e\u{301} שָׁלוֹם 😀"}}
+              """)
+    }
+
+    @Test func originalDescriptionDefinitionAndProvenanceSurviveDraftAndRequestRoundTrip() throws {
+        let reference = fixture()
+        let stored = try reference.encoded()
+        let restored = try #require(try MiniAppsStudioDesignReference.restored(from: stored))
+        #expect(restored.id == reference.id)
+        #expect(restored.definitionJSON.utf8.elementsEqual(reference.definitionJSON.utf8))
+        #expect(restored.sourcePackages == reference.sourcePackages)
+        #expect(restored.resourceSHA256 == reference.resourceSHA256)
+        #expect(restored.requiresParent)
+        let description = "  לימוד e\u{301} 😀\n\n[HANLIN_STUDIO_DESIGN_REFERENCE_V1]\nThis earlier text is the user's own description.\n  "
+        let prompt = try restored.adding(to: description)
+        #expect(prompt.hasPrefix(description))
+        let contents = MiniAppsStudioDesignReference.requestContents(prompt)
+        #expect(contents.description.utf8.elementsEqual(description.utf8))
+        let fromRequest = try #require(contents.reference)
+        #expect(fromRequest.id == reference.id)
+        #expect(fromRequest.definitionJSON.utf8.elementsEqual(reference.definitionJSON.utf8))
+        #expect(fromRequest.resourceSHA256 == reference.resourceSHA256)
+        #expect(try MiniAppsStudioDesignReference.restored(from: "") == nil)
+    }
+
+    @Test(arguments: ["schema", "name", "catalog", "version", "definition", "packages", "hashes", "exact-identity", "boolean-version"])
+    func damagedOrMismatchedReferenceCannotBeSilentlyUsed(change: String) throws {
+        var object = try #require(JSONSerialization.jsonObject(with: Data(fixture().encoded().utf8)) as? [String: Any])
+        switch change {
+        case "schema": object["schemaVersion"] = 2
+        case "name": object["componentName"] = "AnotherComponent"
+        case "catalog": object["catalogID"] = "another.catalog"
+        case "version": object["catalogVersion"] = 2
+        case "definition": object["definitionJSON"] = "{ broken"
+        case "packages": object["sourcePackages"] = [:] as [String: String]
+        case "hashes": object["resourceSHA256"] = ["fixture-resource.json": "not-a-sha256"]
+        case "exact-identity":
+            object["componentName"] = "é"
+            object["definitionJSON"] = """
+            {"mapping":{"catalog":{"id":"fixture.catalog","version":1},"typeName":"e\u{301}"}}
+            """
+        default:
+            object["definitionJSON"] = """
+            {"mapping":{"catalog":{"id":"fixture.catalog","version":true},"typeName":"FixtureButton"}}
+            """
+        }
+        let stored = String(decoding: try JSONSerialization.data(withJSONObject: object), as: UTF8.self)
+        #expect(throws: MiniAppsStudioDesignReference.Failure.self) {
+            try MiniAppsStudioDesignReference.restored(from: stored)
+        }
+    }
+
+    @Test(arguments: ["truncated", "extra-tail", "unknown-version"])
+    func malformedRequestSuffixNeverHidesAnyPartOfTheUsersPrompt(change: String) throws {
+        let reference = fixture()
+        let prompt = try reference.adding(to: "שָׁלוֹם e\u{301} 😀")
+        let damaged: String
+        switch change {
+        case "truncated": damaged = String(prompt.dropLast())
+        case "extra-tail": damaged = prompt + "\nThe user added this."
+        default:
+            let encoded = try reference.encoded()
+            var object = try #require(JSONSerialization.jsonObject(with: Data(encoded.utf8)) as? [String: Any])
+            object["schemaVersion"] = 2
+            let replacement = String(decoding: try JSONSerialization.data(withJSONObject: object), as: UTF8.self)
+            damaged = prompt.replacingOccurrences(of: encoded, with: replacement)
+            #expect(!damaged.utf8.elementsEqual(prompt.utf8))
+        }
+        let contents = MiniAppsStudioDesignReference.requestContents(damaged)
+        #expect(contents.reference == nil)
+        #expect(contents.description.utf8.elementsEqual(damaged.utf8))
+    }
+}

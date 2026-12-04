@@ -210,6 +210,159 @@ final class HanlinMiniAppsUITests: XCTestCase {
         XCTAssertTrue(card.waitForExistence(timeout: 10))
     }
 
+    func testStudioComponentReferencePreservesDraftWithoutSubmitting() throws {
+        try runStudioComponentReferenceAcceptance(hebrew: false)
+    }
+
+    func testHebrewStudioComponentReferencePreservesDraftWithoutSubmitting() throws {
+        try runStudioComponentReferenceAcceptance(hebrew: true)
+    }
+
+    private func runStudioComponentReferenceAcceptance(hebrew: Bool) throws {
+        executionTimeAllowance = 300
+        if hebrew {
+            app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        }
+        let marker = "STUDIO_REFERENCE_" + UUID().uuidString + " שָׁלוֹם e\u{301} 😀"
+        let prompt = app.descendants(matching: .any)["miniapps-creation-prompt"].firstMatch
+        let referenceName = app.staticTexts["miniapps-creation-reference-name"].firstMatch
+        let remove = app.buttons["miniapps-creation-reference-remove"].firstMatch
+        let proceed = app.buttons["miniapps-creation-continue"].firstMatch
+
+        func reveal(_ element: XCUIElement) {
+            for towardStart in [true, false] {
+                for _ in 0..<10 {
+                    if element.exists && element.isHittable { return }
+                    if towardStart { app.swipeDown() } else { app.swipeUp() }
+                }
+            }
+            XCTAssertTrue(element.exists && element.isHittable)
+        }
+        func openCreation() {
+            let studio = app.buttons["miniapps-open-studio"].firstMatch
+            XCTAssertTrue(studio.waitForExistence(timeout: 30))
+            studio.tap()
+            let create = app.buttons["miniapps-studio-create-ai"].firstMatch
+            XCTAssertTrue(create.waitForExistence(timeout: 15))
+            create.tap()
+            XCTAssertTrue(app.descendants(matching: .any)["miniapps-studio-creation"]
+                .firstMatch.waitForExistence(timeout: 15))
+        }
+        func assertOwnDraft() throws {
+            XCTAssertTrue(prompt.waitForExistence(timeout: 15))
+            let value = try XCTUnwrap(prompt.value as? String)
+            XCTAssertTrue(value.utf8.elementsEqual(marker.utf8),
+                          "The actual scene draft must retain every original Unicode code point.")
+            XCTAssertFalse(app.descendants(matching: .any)["miniapps-creation-status"].exists)
+            XCTAssertFalse(app.staticTexts["miniapps-creation-saved-prompt"].exists,
+                           "Selecting a design reference must not submit an authoring request.")
+            XCTAssertEqual(app.state, .runningForeground)
+        }
+        func restartAfterStateSave() {
+            XCUIDevice.shared.press(.home)
+            XCTAssertTrue(app.wait(for: .runningBackground, timeout: 5)
+                || app.wait(for: .runningBackgroundSuspended, timeout: 5))
+            app.terminate()
+            app.launch()
+            openCreation()
+        }
+
+        app.launch()
+        openCreation()
+        let new = app.buttons["miniapps-creation-new"].firstMatch
+        if new.exists { new.tap() }
+        XCTAssertTrue(prompt.waitForExistence(timeout: 15))
+        let previous = prompt.value as? String ?? ""
+        guard (previous.isEmpty || previous == prompt.placeholderValue),
+              !referenceName.exists,
+              !app.descendants(matching: .any)["miniapps-creation-reference-error"].exists else {
+            throw XCTSkip("An existing unsent Studio draft/reference is present. Preserve it and use the dedicated acceptance simulator.")
+        }
+        prompt.tap()
+        prompt.typeText(marker)
+
+        let back = app.navigationBars.buttons.matching(NSPredicate(
+            format: "label IN %@", ["Back", "Developer Studio", "חזרה", "סטודיו לפיתוח"])).firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 10))
+        back.tap()
+        let catalog = app.buttons["miniapps-studio-component-catalogue"].firstMatch
+        XCTAssertTrue(catalog.waitForExistence(timeout: 15))
+        catalog.tap()
+        let search = app.searchFields.firstMatch
+        if !search.isHittable { app.swipeDown() }
+        XCTAssertTrue(search.waitForExistence(timeout: 10))
+        search.tap()
+        search.typeText("Button\n")
+        let component = app.buttons["hanlin-catalog-component-openui.original-Button"].firstMatch
+        XCTAssertTrue(component.waitForExistence(timeout: 30),
+                      "Select the actual Button from the original bundled OpenUI catalog.")
+        reveal(component)
+        component.tap()
+        let details = app.buttons[hebrew ? "פרטי הרכיב" : "Component details"].firstMatch
+        XCTAssertTrue(details.waitForExistence(timeout: 15),
+                      "Open the original component details disclosure before using its bundled metadata.")
+        reveal(details)
+        details.tap()
+        let use = app.buttons["hanlin-catalog-use-component"].firstMatch
+        XCTAssertTrue(use.waitForExistence(timeout: 30),
+                      "The action is available only after this component's original metadata is loaded.")
+        reveal(use)
+        use.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["miniapps-studio-creation"]
+            .firstMatch.waitForExistence(timeout: 15))
+        try assertOwnDraft()
+        reveal(referenceName)
+        XCTAssertEqual(referenceName.label, "Button")
+        let catalogIdentity = app.descendants(matching: .any)["miniapps-creation-reference-catalog"].firstMatch
+        XCTAssertTrue(catalogIdentity.exists)
+        XCTAssertTrue((catalogIdentity.label + " " + (catalogIdentity.value as? String ?? ""))
+            .contains("openui.original@1"))
+        reveal(remove)
+        if hebrew { XCTAssertEqual(remove.label, "הסרת הייחוס") }
+        reveal(proceed)
+        XCTAssertTrue(proceed.isEnabled)
+        let selected = XCTAttachment(screenshot: app.screenshot())
+        selected.name = hebrew ? "Hebrew original component design reference draft" : "Original component design reference draft"
+        selected.lifetime = .keepAlways
+        add(selected)
+
+        let done = app.buttons["miniapps-creation-reference-done"].firstMatch
+        XCTAssertTrue(done.exists && done.isHittable)
+        done.tap()
+        restartAfterStateSave()
+        try assertOwnDraft()
+        reveal(referenceName)
+        XCTAssertEqual(referenceName.label, "Button",
+                       "Reopening must retain the same component reference alongside the unsent goal.")
+        reveal(remove)
+        remove.tap()
+        XCTAssertFalse(referenceName.exists)
+        try assertOwnDraft()
+        restartAfterStateSave()
+        try assertOwnDraft()
+        XCTAssertFalse(referenceName.exists)
+        XCTAssertFalse(remove.exists,
+                       "Explicit removal must persist without restoring the old gallery selection.")
+
+        // Only this test's exact unsent text is cleared. No request, project,
+        // package, source file or another scene's draft is removed.
+        reveal(prompt)
+        XCTAssertTrue(try XCTUnwrap(prompt.value as? String).utf8.elementsEqual(marker.utf8))
+        prompt.tap()
+        prompt.press(forDuration: 1.2)
+        let selectAllPredicate = NSPredicate(format: "label IN %@", ["Select All", "בחר הכל", "בחר הכול", "בחירת הכול"])
+        let menuItem = app.menuItems.matching(selectAllPredicate).firstMatch
+        let menuButton = app.buttons.matching(selectAllPredicate).firstMatch
+        XCTAssertTrue(menuItem.waitForExistence(timeout: 5) || menuButton.waitForExistence(timeout: 5))
+        (menuItem.exists ? menuItem : menuButton).tap()
+        prompt.typeText(XCUIKeyboardKey.delete.rawValue)
+        let cleared = prompt.value as? String ?? ""
+        XCTAssertTrue(cleared.isEmpty || cleared == prompt.placeholderValue)
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 5)
+                || app.wait(for: .runningBackgroundSuspended, timeout: 5))
+    }
+
     func testStudioCreatesWithOriginalAIInstallsAndPreservesEditedSource() throws {
         guard ProcessInfo.processInfo.environment["HANLIN_STUDIO_LIVE_CREATION_ACCEPTANCE"] == "1" else {
             throw XCTSkip("Requires the matching original Hanlin AI app and its configured real model/provider on the acceptance simulator.")
@@ -274,8 +427,10 @@ final class HanlinMiniAppsUITests: XCTestCase {
         let prompt = app.descendants(matching: .any)["miniapps-creation-prompt"].firstMatch
         XCTAssertTrue(prompt.waitForExistence(timeout: 15))
         let previous = prompt.value as? String ?? ""
-        guard previous.isEmpty || previous == prompt.placeholderValue else {
-            throw XCTSkip("An existing unsent Studio draft is present. Preserve it and run this live acceptance on the dedicated simulator.")
+        guard (previous.isEmpty || previous == prompt.placeholderValue),
+              !app.staticTexts["miniapps-creation-reference-name"].exists,
+              !app.descendants(matching: .any)["miniapps-creation-reference-error"].exists else {
+            throw XCTSkip("An existing unsent Studio draft/reference is present. Preserve it and run this live acceptance on the dedicated simulator.")
         }
         app.buttons["miniapps-creation-engine"].tap()
         let expo = app.buttons["Expo"].firstMatch
