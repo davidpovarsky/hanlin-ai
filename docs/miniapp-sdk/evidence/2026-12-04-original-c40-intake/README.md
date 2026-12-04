@@ -1,0 +1,7 @@
+# Original c40 ScriptWidget provenance intake
+
+The unchanged original producer published c40a04ab29b205689c37861def1b8bf69afc08af above36800eb. FINAL05 reviewed its two-file diff, independently matched all41 native source receipt rows to exact candidateb367b181, and checked that all metadata semantics apart from the18 stale source hashes were unchanged. The exact original leaf was cherry-picked with its origin recorded; no generated metadata was hand-edited.
+
+All files in the original ScriptWidget declaration directory and the original a9 generator are byte-identical to c40 after intake. The original selected presentation-kind test5 accepts the actual four kinds and also rejects an unsupported kind without weakening prior assertions. Its recorded original execution is1PASS/0FAIL/0SKIP; no duplicate test was run by this intake. Original generation/check streams and selected-test raw TAP were independently rehashed and copied here, with the original review/commit binding and current41-source join.
+
+The prior14 source/7 JSON authoring examples result is NOT claimed on our current source: its protected Node Host miniapp-authoring.mjs bytes differ because of real FINAL05 authoring changes. Current-source examples validation remains required. Original native16 comparison, old catalog c43, shipping SDK/Host, App/UI/device and release are separate gates and receive no credit from this metadata intake.

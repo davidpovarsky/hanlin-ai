@@ -1,0 +1,31 @@
+{
+  "command": [
+    "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+    "--jitless",
+    "--test",
+    "--test-reporter=tap",
+    "--test-name-pattern=visual NativeScript|visual original literal enum|visual requests",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs"
+  ],
+  "sourceBefore": {
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs": "d024c96963a5ed7dc1a558ae05b48237a478d477e098fa69f9671bcf1ba3ef40",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs": "6a31140087b8779488c2d4c60c45b6a7378fbb0a7426394282a15f58fc21b6d6",
+    "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift": "55771f56c94a2afa37f96130dc8253b3873ddad7a3043ba8ac7842cc8ddd15bf"
+  },
+  "compilerPath": "/mnt/development/projects/worktrees/hanlin-pro03-host-fd154-20261204/Scripts/NativeScript/node_modules/typescript",
+  "compilerSHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+  "nodeSHA256": "e0e46d3a1c0667117303412647cafcbcefb1be7612493015ec8fd6b7440162a4",
+  "compiler": "5.9.3",
+  "node": "v24.5.0",
+  "startedAt": "2026-12-04T03:39:54.494391+00:00",
+  "jitless": true,
+  "gate": "Original TypeScript LanguageService with type-only fixtures; not native SDK/application acceptance",
+  "exit": 0,
+  "seconds": 37.56894075096352,
+  "finishedAt": "2026-12-04T03:40:32.063368+00:00",
+  "sourceAfter": {
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs": "d024c96963a5ed7dc1a558ae05b48237a478d477e098fa69f9671bcf1ba3ef40",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs": "6a31140087b8779488c2d4c60c45b6a7378fbb0a7426394282a15f58fc21b6d6",
+    "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift": "55771f56c94a2afa37f96130dc8253b3873ddad7a3043ba8ac7842cc8ddd15bf"
+  }
+}

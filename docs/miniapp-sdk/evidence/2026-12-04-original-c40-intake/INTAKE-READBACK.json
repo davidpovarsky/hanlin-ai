@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-04T03:32:13.500950+00:00",
+  "candidate_before_proof": "6e113e989593ff8c794055081fd150498bda8963",
+  "original_source": "c40a04ab29b205689c37861def1b8bf69afc08af",
+  "metadata_source_rows_equal": 41,
+  "sdk_directory_paths_equal": [
+    "Scripts/MiniApps/scriptwidget/components.d.ts",
+    "Scripts/MiniApps/scriptwidget/host-globals.d.ts",
+    "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+    "Scripts/MiniApps/scriptwidget/native-api.json",
+    "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+    "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+    "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+    "Scripts/MiniApps/scriptwidget/tsconfig.json",
+    "Scripts/MiniApps/scriptwidget/upstream/LICENSE",
+    "Scripts/MiniApps/scriptwidget/upstream/NOTICE",
+    "Scripts/MiniApps/scriptwidget/upstream/dataAPICatalog.js",
+    "Scripts/MiniApps/scriptwidget/upstream/package.json",
+    "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+    "Scripts/MiniApps/scriptwidget/upstream/scriptWidgetAPI.js",
+    "Scripts/MiniApps/scriptwidget/upstream/storageAPICatalog.js",
+    "Scripts/MiniApps/scriptwidget/upstream/systemAPICatalog.js",
+    "Scripts/MiniApps/scriptwidget/widget-manifest.d.ts",
+    "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json"
+  ],
+  "generator_sha256": "5b1fb83e86b7993d98d333ce9c3af31da5b657b94d571b035f8dcc75217d2d47",
+  "raw_commands": [
+    {
+      "path": "original-regeneration.stdout",
+      "bytes": 177,
+      "sha256": "540fed5701e4fe693d54139b752a484f132b445a6a224ff472ec31f1bc173fc9"
+    },
+    {
+      "path": "original-regeneration.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-check.stdout",
+      "bytes": 177,
+      "sha256": "540fed5701e4fe693d54139b752a484f132b445a6a224ff472ec31f1bc173fc9"
+    },
+    {
+      "path": "original-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "selected-test5.stdout",
+      "bytes": 380,
+      "sha256": "038cb7b8ffa90b7a226fd38782b37631c602b6b10309f40705e8e3bf3870a1f7"
+    },
+    {
+      "path": "selected-test5.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "new_execution": false,
+  "original_selected_test5": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "skip": 0,
+    "cancelled": 0
+  },
+  "current_source_authoring_examples": "NOT_RUN; original protected NodeHost source90b55 differs from our current source, so historical14+7 is not relabelled"
+}

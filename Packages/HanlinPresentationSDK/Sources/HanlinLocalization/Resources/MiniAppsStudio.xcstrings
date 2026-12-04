@@ -2040,6 +2040,326 @@
           }
         }
       }
+    },
+    "Export package": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export package"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייצוא חבילה"
+          }
+        }
+      }
+    },
+    "Properties": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Properties"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מאפיינים"
+          }
+        }
+      }
+    },
+    "Reading source properties…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading source properties…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קריאת מאפייני המקור…"
+          }
+        }
+      }
+    },
+    "Read-only properties": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read-only properties"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מאפיינים לקריאה בלבד"
+          }
+        }
+      }
+    },
+    "No editable properties at this position": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No editable properties at this position"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין מאפיינים לעריכה במיקום הזה"
+          }
+        }
+      }
+    },
+    "Select a component or property in the source to edit its supported values.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select a component or property in the source to edit its supported values."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור רכיב או מאפיין במקור כדי לערוך את הערכים הנתמכים שלו."
+          }
+        }
+      }
+    },
+    "Only typed literal values in the selected source can be edited here.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only typed literal values in the selected source can be edited here."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר לערוך כאן רק ערכים קבועים בעלי טיפוס מוגדר במקור שנבחר."
+          }
+        }
+      }
+    },
+    "Enter a finite number, using a decimal point if needed.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a finite number, using a decimal point if needed."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין מספר סופי, עם נקודה עשרונית לפי הצורך."
+          }
+        }
+      }
+    },
+    "Apply and save": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply and save"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלה ושמירה"
+          }
+        }
+      }
+    },
+    "Source information": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source information"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מידע על המקור"
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טיפוס"
+          }
+        }
+      }
+    },
+    "Package": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Package"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חבילה"
+          }
+        }
+      }
+    },
+    "Declaration": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Declaration"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצהרה"
+          }
+        }
+      }
+    },
+    "Value": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Value"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערך"
+          }
+        }
+      }
+    },
+    "This source changed. Select the property again before applying an edit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This source changed. Select the property again before applying an edit."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המקור השתנה. יש לבחור שוב את המאפיין לפני החלת השינוי."
+          }
+        }
+      }
+    },
+    "This property is not available for visual editing.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This property is not available for visual editing."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המאפיין הזה אינו זמין לעריכה חזותית."
+          }
+        }
+      }
+    },
+    "Choose a value allowed by the original component type.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a value allowed by the original component type."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור ערך שמותר לפי הטיפוס המקורי של הרכיב."
+          }
+        }
+      }
+    },
+    "The proposed edit did not match the current source. No changes were applied.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The proposed edit did not match the current source. No changes were applied."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העריכה המוצעת לא תאמה למקור הנוכחי. לא הוחלו שינויים."
+          }
+        }
+      }
+    },
+    "The SDK did not accept this value.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The SDK did not accept this value."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערכת הפיתוח לא קיבלה את הערך הזה."
+          }
+        }
+      }
+    },
+    "The property could not be saved.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The property could not be saved."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לשמור את המאפיין."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

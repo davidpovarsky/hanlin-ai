@@ -1,0 +1,105 @@
+{
+  "archive": "RAW.tar.gz",
+  "archiveSHA256": "a7290317ddb2a08c176e954d846e032019153985992cc9518f58b42785e47417",
+  "archiveBytes": 34491,
+  "memberCount": 24,
+  "readback": "ALL_MEMBERS_MATCH",
+  "members": {
+    "Harness.template.swift": {
+      "bytes": 2955,
+      "sha256": "864c15aec60b5c3ecb1b9f97c1cc3f9e6965d4b96d403aa4af1149b7485ead37"
+    },
+    "baseline-ControllerHarness.swift": {
+      "bytes": 7000,
+      "sha256": "dfc539f685f58c2fd15b6242b48c9a8edf466bf14e426315669054bcda43bc14"
+    },
+    "baseline-results.json": {
+      "bytes": 2639,
+      "sha256": "16b0cb4c81bc9488c55b8e02aad54953b1eb7fc21a0a4dc8324dc7c8974d6f47"
+    },
+    "baseline-runner.log": {
+      "bytes": 2425,
+      "sha256": "68ea345987effb0700be48dd41783e90f147969f45619af01332ebb3fc9d245a"
+    },
+    "baseline.log": {
+      "bytes": 8254,
+      "sha256": "f55ed670bc3ce1715ad9367517079cc7339531ebb25881f5d74a3c3772f4673f"
+    },
+    "candidate-ControllerHarness.swift": {
+      "bytes": 7052,
+      "sha256": "0e8867b7ae03ccbaf201632459aae60552b85828fedac42737a975df32977db4"
+    },
+    "candidate-results.json": {
+      "bytes": 2640,
+      "sha256": "2acfb9f1b653bb845db90057e736ba45f961ed1787d107729014f8575dd39422"
+    },
+    "candidate-runner.log": {
+      "bytes": 2426,
+      "sha256": "70eb436ebfb0e52cde592918840dabfe384974f92e1ab3a4d80813f310643af7"
+    },
+    "candidate-syntax.json": {
+      "bytes": 657,
+      "sha256": "fe940ec1f15196e971e23e4d81e626528482298bd3543085596e78278f47bf96"
+    },
+    "candidate.log": {
+      "bytes": 2499,
+      "sha256": "528187c7e208989b7e3fddd37383ece07a5d31c7b0e0726aef4141faf1fc7992"
+    },
+    "controller.baseline.swift": {
+      "bytes": 9040,
+      "sha256": "51d2d6ebb03b74cbcc26ba1449a70c16ba778c102a814e1cf18683f7d04a4eef"
+    },
+    "controller.candidate.swift": {
+      "bytes": 9092,
+      "sha256": "f723ad3e020a1f9ee8e824d2eedc1d9487d801bc4e350ceadb879ce4cba13538"
+    },
+    "driver/Package.resolved": {
+      "bytes": 1733,
+      "sha256": "1111cd7220323be9e2091de4a7689c44af71ed3f665ae46b55bef1fc9eb4df1f"
+    },
+    "driver/Package.swift": {
+      "bytes": 1690,
+      "sha256": "c8add7452cbca0f89802696b0f6ac24c901e4e848ece3b49b5e074c57f0e04f8"
+    },
+    "extract.py": {
+      "bytes": 1091,
+      "sha256": "fb424425f12cc20b44f69e1ec6e744fb50da52298f23d914de3a27737f12eb56"
+    },
+    "previous-driver.swift": {
+      "bytes": 1310,
+      "sha256": "485068a78fd04a29c4a2978691cae24db8e9253f069e046f8230cad9827320a2"
+    },
+    "qualification/SOURCE-INPUT-MEMBERSHIP.json": {
+      "bytes": 1010,
+      "sha256": "d270bae8315e0825c0cf1f5dee493f92a07a974d05f39d5a96484c15e96156bf"
+    },
+    "qualification/SOURCE-MANIFEST.json": {
+      "bytes": 695,
+      "sha256": "13a95b36cae7e738238ce1f070f5e70d7ee069746ea2b0977bd6d06b82355335"
+    },
+    "qualification/capacity.json": {
+      "bytes": 126,
+      "sha256": "2bdd5d07fc7a5f593156aff097f4ff5b512343ec4f8122997c0fb3366e518622"
+    },
+    "qualification/platform-source-manifest.json": {
+      "bytes": 103732,
+      "sha256": "5b19a7b8515c9f1c9fab5dd12daa49daa8986a68749385034bc317bfe495be45"
+    },
+    "qualification/toolchain.json": {
+      "bytes": 394,
+      "sha256": "210cc5c77e3311a1365946dad5e23666a571b52ad58974d70a417a85da709aa6"
+    },
+    "run.py": {
+      "bytes": 5052,
+      "sha256": "bdac9e9e4fe8f8b99e6d967deaebff392f8102b1c46df6ab8cae9f83f1f64b02"
+    },
+    "test/HanlinNotificationResponseRoutingTests.swift": {
+      "bytes": 7706,
+      "sha256": "5ff4967aadc7ad69b05181848013a7395f5ab8783d5b0ff28921875c0fe2b051"
+    },
+    "verification-driver.swift": {
+      "bytes": 1690,
+      "sha256": "c8add7452cbca0f89802696b0f6ac24c901e4e848ece3b49b5e074c57f0e04f8"
+    }
+  }
+}

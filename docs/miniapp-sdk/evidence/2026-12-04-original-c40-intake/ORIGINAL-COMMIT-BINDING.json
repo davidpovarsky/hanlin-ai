@@ -1,0 +1,23 @@
+{
+  "schema": "otz-pro03-scriptwidget-final-commit-binding/1",
+  "commit": "c40a04ab29b205689c37861def1b8bf69afc08af",
+  "tree": "b30d6ab527106598686e4463c81a1dda7623207b",
+  "parents": [
+    "36800eb11b6a30c15b133c338607256e1b46131a"
+  ],
+  "raw_commit_oid_independently_reconstructed": "c40a04ab29b205689c37861def1b8bf69afc08af",
+  "raw_commit_sha256": "f3f5805655591200d794b8f76b8f709620f8f80a95d04737d0f52880cb0ce974",
+  "original_commit_export_sha256": "9511607a45649a679bb9b589993dc885767d852c38442bbea4f71490300158cc",
+  "source_clean_after_original_commit_export": true,
+  "original0c_preserved": true,
+  "expected_changed_paths": [
+    "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+    "Scripts/MiniApps/scriptwidget/native-api.json"
+  ],
+  "original_changed_object_map": "100644 blob a3151ae88762a741c8be23ce6fedea7108b50bb2\tScripts/MiniApps/Tests/scriptwidget-services.test.mjs\n100644 blob 6dfada069409ef76bbe0dd545e6f5c6e0508ef5b\tScripts/MiniApps/scriptwidget/native-api.json\n",
+  "all_cleared_source_bytes_and_blob_ids_match": true,
+  "original_commands_terminal_exit0": 19,
+  "review_sha256": "0e57e02e7b0640f216bf7a27f92b7672388aa919ed7ac8a46cc51942cd28d861",
+  "scope": "Local genuine commit bound to independent source CLEAR; public transport/readback remains allocated publisher responsibility",
+  "reviewer_git_or_source_operations": false
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-04T04:03:26.667332+00:00",
+  "reviewer": "/root/runtime_sdk",
+  "conversationID": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+  "agentID": "agent-d747d8c92aeb473a800158f8c4d600c6",
+  "consumerBase": "1652562d5edd241a4c4ad96d1f28f5cc5dae7a59",
+  "consumerCandidate": "28a28cf77016c967a767f2f04a5166bf647a3f3b",
+  "producer": "f2466e9e9f5fba25acfa59d71e2ff2c6b18d067a",
+  "status": "SCOPED_SOURCE_CLEAR",
+  "consumerFiles": {
+    "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift": {
+      "sha256": "4e3753c3108727857821057310c3194b4dfe4d567cc9cac7dea8cb85f9d5dd19",
+      "blob": "0c0d38e422df27e9dcf486105ea4b01ea208c9ff"
+    },
+    "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift": {
+      "sha256": "1515e3e73cc69fa818a652c389b072bab6907dc2d4b71cc16bfb0e7f3d1cf658",
+      "blob": "34d042cf62ae0c4b3d898e0c8ee48f57924c1dda"
+    },
+    "HanlinMiniAppsApp/MiniAppsStudioProject.swift": {
+      "sha256": "c1c217945c1b02edab3505c7c3fe49cf893b70d19733afe4b0c335932f0724d1",
+      "blob": "75a4abaad70d8301c62465fa35c71905e04365b0"
+    },
+    "HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift": {
+      "sha256": "25c9b712d42b1e8e260556c782e9493675a3c9e1d2b452b128ca7a4b02bfe312",
+      "blob": "927e95d3604315d8c5edc60c4ee4507cd990d4e8"
+    },
+    "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings": {
+      "sha256": "c824fab87c751ddc9a4294af5f61fe072a75f6d8c5ac406341495a8434c715d0",
+      "blob": "e83e52d360e8528bbc2f8c0ff1f12de5c9916fde"
+    }
+  },
+  "producerSHA256": {
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs": "b969a731f0504c68757ffd34d0446acb071e9626230316e059b02df3d8ba58dc",
+    "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift": "55771f56c94a2afa37f96130dc8253b3873ddad7a3043ba8ac7842cc8ddd15bf"
+  },
+  "scope": [
+    "Additive visual/visualEdit v1 field names and exact existing NodeRuntimeService call signature",
+    "Captured original source, source version, byte-exact file identity, SDK/Apple/source SHA256 and current original property/provenance checks",
+    "UTF-16 range overflow/negative/surrogate rejection, exact expected bytes, single-span complete-source and proposed digest validation",
+    "Cancellation and stale asynchronous results before mutation; original edited/save/recovery draft and on-disk conflict path",
+    "Native form immutable snapshot state, exact primitive/enum value comparison and index-tagged Picker identity"
+  ],
+  "resolvedFindings": [
+    {
+      "file": "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+      "issue": "Swift String canonical equivalence made byte-distinct source edits appear clean, removing draft and skipping write",
+      "resolution": "isDirty compares UTF8 bytes; new real project regression covers dirty/draft/save/readback/reopen"
+    },
+    {
+      "file": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift and HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "issue": "Canonical-equivalent distinct JavaScript strings shared enum/current value and Picker identity",
+      "resolution": "Local exact primitive equality helper plus integer choice index tags; global RuntimeJSONValue unchanged"
+    }
+  ],
+  "reviewedRegressions": {
+    "original26ConsumerCases": "preserved in165 source; not run by reviewer",
+    "additionalPureCases": 2,
+    "actualProjectPersistenceCase": 1,
+    "executionByReviewer": "NONE"
+  },
+  "remainingGates": [
+    "Consumer owner's original native28-case component run",
+    "Whole original Swift application/UI target typecheck",
+    "Real Studio edit/save/build/import/open interactions",
+    "Current original SDK examples admission",
+    "Physical device and installed shipping Host"
+  ],
+  "asanaCoordination": "1221155285534774",
+  "mutationsOfConsumerFilesByReviewer": false
+}

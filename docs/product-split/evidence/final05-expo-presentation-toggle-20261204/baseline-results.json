@@ -1,0 +1,53 @@
+{
+  "scope": "ORIGINAL_NATIVE_PRESENTATION_EXECUTOR_ACTUAL_EXPO_BUNDLE_JAVASCRIPTCORE_AND_STORE",
+  "phase": "baseline",
+  "started_at": "2026-12-04T03:35:50.170560+00:00",
+  "pid": 55109,
+  "source_qualification": {
+    "platform_files": 487,
+    "unchanged_from_0da": 484,
+    "changed": {
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift": "0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200",
+      "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift": "15e8e558d319a9880b2b03719d812656f93d58b000f650014f96c64eea30d092",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift": "6369224e16ec4de0dd5cc9a891c0241136375db0a86da8466c7a4dec867cb520"
+    },
+    "test_sha256": "d6d8a756045896e0c61ac427adfafe8dbc66a79482630ec3b3e1443817cf8cdd",
+    "six_upstream_pins_lockfile_sha256": "1111cd7220323be9e2091de4a7689c44af71ed3f665ae46b55bef1fc9eb4df1f"
+  },
+  "original_expo_provenance": {
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/ExpoWidgets.bundle": {
+      "bytes": 102063,
+      "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00",
+      "original_git_blob": "c6348eea875de9c0a1eff71f79de2ae4d54c7378"
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ExpoWidgets/HanlinExpoWidgetsRuntime.swift": {
+      "bytes": 5638,
+      "sha256": "cf2b278230ac56365825094e6c6360a386a7ff7c507a6684196ab8c5726038c0",
+      "original_git_blob": "cb3be1bec3e7e3d9e0288ce58b15a85d54333ebc"
+    },
+    "Packages/HanlinPlatform/Sources/HanlinScriptContracts/Resources/HanlinExpoWidgetInteractions.js": {
+      "bytes": 3936,
+      "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00",
+      "original_git_blob": "92605f4f9f041bad3cd22ba5682c7123fd7322b6"
+    }
+  },
+  "fixture_boundary": "Test-created immutable program, published through original store; no engine/runtime/dispatcher stubs. UIKit/SwiftUI/System delivery are not exercised.",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target",
+    "--cache-path",
+    "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target/cache",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/87d840fa0a4b34d4d03ee8c8/notification-original",
+    "--skip-update",
+    "--disable-automatic-resolution",
+    "--jobs",
+    "2",
+    "--filter",
+    "HanlinExpoNativePresentationToggleTests"
+  ],
+  "returncode": 1,
+  "finished_at": "2026-12-04T03:36:06.302173+00:00"
+}

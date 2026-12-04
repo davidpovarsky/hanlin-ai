@@ -1,0 +1,332 @@
+{
+  "schema": "otz-pro03-scriptwidget-combined368-independent-clear/1",
+  "at": "2026-12-04T03:09:09.838143+00:00",
+  "reviewer": "/root/product569534_intake",
+  "decision": "CLEAR_EXACT_TWO_FILE_SOURCE_LEAF_AND_SELECTED_TEST_SCOPE",
+  "source": {
+    "repository": "https://github.com/davidpovarsky/hanlin-ai.git",
+    "base": "36800eb11b6a30c15b133c338607256e1b46131a",
+    "base_tree": "3f43eedaf47b7d5e51eeb45b54646ce1017f14e2",
+    "expected_changed_paths": [
+      "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "Scripts/MiniApps/scriptwidget/native-api.json"
+    ],
+    "postimages": [
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "bytes": 11381,
+        "sha256": "9882c74018cdc91e63af507ded72118c77faf755bd434dfa40e3a424e0587044",
+        "git_blob": "a3151ae88762a741c8be23ce6fedea7108b50bb2"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "bytes": 73769,
+        "sha256": "cfa2bedf4d19fc2f36052b8c33699c950a37ce48d1743b303e7bc09ec6fe43b8",
+        "git_blob": "6dfada069409ef76bbe0dd545e6f5c6e0508ef5b"
+      }
+    ],
+    "local_commit_publication": "Writer and sole publisher bind these reviewed exact postimages to their original commit/bundle; no commit or publication by reviewer"
+  },
+  "independent_custody": {
+    "original_packet": {
+      "path": "/mnt/development/projects/evidence/otz-pro03-miniapps-scriptwidget-generator-fix-20261204/attempt01/combined36801/REVIEW-PACKET.json.gz",
+      "bytes": 77072,
+      "sha256": "ce0c837926a73aa734751032d3f6f4dc4c54031366e7a3a0265c46f5f788a7a5"
+    },
+    "all14_original_file_bytecounts_hashes_and_text_bodies_verified": true,
+    "original_apply_check_receipt": {
+      "path": "/mnt/development/projects/evidence/otz-pro03-miniapps-scriptwidget-generator-fix-20261204/attempt01/combined36801/APPLY-AND-CHECK-RECEIPT.json",
+      "bytes": 35400,
+      "sha256": "a5d3fd91a6386c3404af02695188f5fe3a637ccb33b3830d376134b8cac7b032"
+    },
+    "original_input_equivalence": {
+      "path": "/mnt/development/projects/evidence/otz-pro03-miniapps-scriptwidget-generator-fix-20261204/attempt01/combined36801/INPUT-EQUIVALENCE.json",
+      "bytes": 123410,
+      "sha256": "e0862652fa43fd0ec215b81a7c5f53b70bf5b29d6489f193af5c17e7259b22de"
+    },
+    "original_native41": {
+      "path": "/mnt/development/projects/evidence/otz-pro03-miniapps-scriptwidget-generator-fix-20261204/attempt01/combined36801/NATIVE41-SOURCE-JOIN.json",
+      "bytes": 17641,
+      "sha256": "75635400860b0ef80d526d8835acac6ebd62b09bf26eb0de7f424fe1e0b7fc30"
+    },
+    "source_diff": {
+      "bytes": 9816,
+      "sha256": "06032a5ae4c30508e42e9ddf5abb8bb8c7152524ded94eb1a0df9c4ba984f6f9"
+    }
+  },
+  "test_file_exact_reconstruction": {
+    "method": "Use genuine a9 whole file and replace only original test5 body with previously reviewed0c test5 body; the result equals every supplied final byte",
+    "base_a9_blob": "34b23b230b2e1ea6fa739c929b6106deb2c77ca4",
+    "original_body_bytes": 1527,
+    "reviewed_body_bytes": 1878,
+    "final_bytes": 11381,
+    "final_sha256": "9882c74018cdc91e63af507ded72118c77faf755bd434dfa40e3a424e0587044",
+    "complete_prefix_suffix_equal": true,
+    "both_a9_focused_tests_exact": true,
+    "original_checks_and_negative_assertions_preserved": true,
+    "kind_contract": [
+      "snippet",
+      "translationUI",
+      "keyboard",
+      "notificationUI"
+    ],
+    "additional_negative": "Unsupported kind2322; exact both-direction type assignment; no widening/cast/skip"
+  },
+  "generator_and_outputs": {
+    "generator_blob": "ec6369a88b2651f854e31fe50439f82f48a47e8c",
+    "generator": {
+      "bytes": 14899,
+      "sha256": "5b1fb83e86b7993d98d333ce9c3af31da5b657b94d571b035f8dcc75217d2d47"
+    },
+    "generator_equals_original_a9": true,
+    "three_original_anchors": [
+      "HanlinWidgetJSON.object(actionParameters)",
+      "event.parameters = nativeActionParameters",
+      "context __hanlinEvent registration"
+    ],
+    "fail_closed_generation_unchanged": true,
+    "original_declaration": {
+      "bytes": 21160,
+      "sha256": "a934caa95793a2411f7504c38663b08ae3f92b6588c39dc97f95fdbbcb19a03d"
+    },
+    "declaration_byte_identical_to_prior_real_green": true,
+    "metadata": {
+      "bytes": 73769,
+      "sha256": "cfa2bedf4d19fc2f36052b8c33699c950a37ce48d1743b303e7bc09ec6fe43b8"
+    },
+    "metadata_byte_identical_to_independently_reviewed18_hash_delta": true,
+    "schema_bindings_objects_methods_unchanged": {
+      "schema": 1,
+      "native_objects": 24,
+      "native_methods": 118,
+      "source_rows": 41
+    },
+    "all41_current_source_receipt_rows_match_generated_metadata": true,
+    "prior18_independently_hashed_source_bodies_match_current_receipt_bytes_sha_and_gitblob": true,
+    "native41_original_target_metadata_sha256": "b059e9ac0e65627969a8e915935ba5c22ac3d8ed5af010af686b0483e4e39994",
+    "native41_note": "The target_metadata field identifies the stale committed preimage; the41 per-source expected/actual rows join the reviewed generated cfa2 postimage. No old metadata PASS is inferred."
+  },
+  "actual_new_execution": {
+    "runner": {
+      "node": "v24.5.0",
+      "platform": "linux",
+      "architecture": "x64",
+      "compiler": "6.0.3"
+    },
+    "commands": [
+      {
+        "name": "original-regeneration",
+        "args": [
+          "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+          "Scripts/MiniApps/generate-scriptwidget-service-types.mjs"
+        ],
+        "started": 1796353288.8823411,
+        "ended": 1796353289.7028906,
+        "exit": 0,
+        "stdout": {
+          "path": "/mnt/development/projects/evidence/otz-pro03-miniapps-scriptwidget-generator-fix-20261204/attempt01/combined36801/original-regeneration.stdout",
+          "bytes": 177,
+          "sha256": "540fed5701e4fe693d54139b752a484f132b445a6a224ff472ec31f1bc173fc9"
+        },
+        "stderr": {
+          "path": "/mnt/development/projects/evidence/otz-pro03-miniapps-scriptwidget-generator-fix-20261204/attempt01/combined36801/original-regeneration.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "original-check",
+        "args": [
+          "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+          "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+          "--check"
+        ],
+        "started": 1796353289.7144542,
+        "ended": 1796353290.5859237,
+        "exit": 0,
+        "stdout": {
+          "path": "/mnt/development/projects/evidence/otz-pro03-miniapps-scriptwidget-generator-fix-20261204/attempt01/combined36801/original-check.stdout",
+          "bytes": 177,
+          "sha256": "540fed5701e4fe693d54139b752a484f132b445a6a224ff472ec31f1bc173fc9"
+        },
+        "stderr": {
+          "path": "/mnt/development/projects/evidence/otz-pro03-miniapps-scriptwidget-generator-fix-20261204/attempt01/combined36801/original-check.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "selected-test5",
+        "args": [
+          "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+          "--test",
+          "--test-reporter=tap",
+          "--test-name-pattern=^actual presentation bindings preserve native context, regions, action values and diagnostics$",
+          "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+        ],
+        "started": 1796353290.5967627,
+        "ended": 1796353310.2349803,
+        "exit": 0,
+        "stdout": {
+          "path": "/mnt/development/projects/evidence/otz-pro03-miniapps-scriptwidget-generator-fix-20261204/attempt01/combined36801/selected-test5.stdout",
+          "bytes": 380,
+          "sha256": "038cb7b8ffa90b7a226fd38782b37631c602b6b10309f40705e8e3bf3870a1f7"
+        },
+        "stderr": {
+          "path": "/mnt/development/projects/evidence/otz-pro03-miniapps-scriptwidget-generator-fix-20261204/attempt01/combined36801/selected-test5.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "all_original_receipt_commands_terminal_exit0": true,
+    "original_outer_rdc_process": "34108 terminal0 per original writer/Root handoff",
+    "compiler149": {
+      "files": 149,
+      "logical_bytes": 24357375,
+      "manifest_sha256": "17c50213ed08136178c3594542d6d6f4dbde041be075f6ba4f75f5bfbd588172",
+      "inventory_sha256": "8a16e39941681fa9c6a60e86497a5f5488d471a93f0ad5417385b5fa58a92513",
+      "matches_original_a9_compiler_closure": true
+    },
+    "raw_tap": {
+      "path": "/mnt/development/projects/evidence/otz-pro03-miniapps-scriptwidget-generator-fix-20261204/attempt01/combined36801/selected-test5.stdout",
+      "bytes": 380,
+      "sha256": "038cb7b8ffa90b7a226fd38782b37631c602b6b10309f40705e8e3bf3870a1f7"
+    },
+    "selected_test_result": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0
+    },
+    "full7": "NOT_RUN",
+    "full14_plus7": "NOT_RERUN"
+  },
+  "precise_reuse": {
+    "original0c": "Original6/6 and14+7/all4 remain separate historical executions at exact0c source and recorded two-file effective SDK delta; see individual0c01 seal",
+    "original_a9": "Original2 focused methods remain separate owner execution; byte-identical bodies and generator retained, not a fresh full7 execution",
+    "effective_source_inputs": {
+      "count": 358,
+      "unique_count": 358,
+      "identical_count": 356,
+      "only_changed_rows": [
+        {
+          "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+          "bytes": 11381,
+          "sha256": "9882c74018cdc91e63af507ded72118c77faf755bd434dfa40e3a424e0587044",
+          "green_sha256": "b22ac6aaf7c5344793a39669fbfbac0ca944ae9d11817038758f1a472ec7b0f8",
+          "equal_to_green": false
+        },
+        {
+          "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+          "bytes": 14899,
+          "sha256": "5b1fb83e86b7993d98d333ce9c3af31da5b657b94d571b035f8dcc75217d2d47",
+          "green_sha256": "0e7d448d2c7064dc8d2b569b5610b752465fd45690620dc9a17b679b3e1f50e5",
+          "equal_to_green": false
+        }
+      ]
+    },
+    "complete_export_closure": "Original357-file validated source export plus recorded final3 overrides and exactly one original missing HanlinExpoSession input; all except selected generator and test file match effective GREEN source bytes.",
+    "protected_doc_semantic_inputs": [
+      {
+        "path": "Scripts/MiniApps/check-authoring-examples.mjs",
+        "sha256": "419f295ee6f0e7dcbf9cee42560ef1e8760010ae07b1d6767a0f6017fc7b317a",
+        "matches_current_receipt_and_prior_raw_green": true
+      },
+      {
+        "path": "Scripts/MiniApps/authoring-examples.json",
+        "sha256": "3ff3b2272bb77eb22fcc3df81063aab3994ec555b1e78562ee9e256b3cd0aa26",
+        "matches_current_receipt_and_prior_raw_green": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "sha256": "90b55acad5dd6d6a52d038746985090574dddd63d9066a2bb745cb9e0358d141",
+        "matches_current_receipt_and_prior_raw_green": true
+      },
+      {
+        "path": "docs/hanlin-expo-runtime.md",
+        "sha256": "14ba327519fd1b16c72f398eefcbbb4058eaf7682ba98f267807a5c462939808",
+        "matches_current_receipt_and_prior_raw_green": true
+      },
+      {
+        "path": "docs/hanlin-nativescript-guide.md",
+        "sha256": "5545b69b00e47508121c2d80a7b44241b854a7abad4019cc70696d6c0da8d1c6",
+        "matches_current_receipt_and_prior_raw_green": true
+      },
+      {
+        "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+        "sha256": "1c9a43f36b5317c263868ac549567a31d08440e600d20b96fd7fef493e31fbca",
+        "matches_current_receipt_and_prior_raw_green": true
+      },
+      {
+        "path": "docs/miniapp-sdk/SCRIPTWIDGET_CONTROLS.md",
+        "sha256": "1a22bcd767f2747a6e522fae41c4ef245594ad43ecacf85bed768c1912f34064",
+        "matches_current_receipt_and_prior_raw_green": true
+      },
+      {
+        "path": "docs/miniapp-sdk/AUTHORING_WORKFLOW.md",
+        "sha256": "51963f2477e3933e8ed1a4b68969b2ad07ca763ec2bfc10471859c8dcc44dd28",
+        "matches_current_receipt_and_prior_raw_green": true
+      },
+      {
+        "path": "docs/miniapp-sdk/README.md",
+        "sha256": "490fcfd05965cbebb7334169bece0391481425e6c5d1b8cda41b8b5e1017f329",
+        "matches_current_receipt_and_prior_raw_green": true
+      },
+      {
+        "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoSession.swift",
+        "sha256": "8de104715db099ce1087971032575e3a29d42f0feb940b5a70765ab72d44e9b5",
+        "matches_current_receipt_and_prior_raw_green": true
+      }
+    ],
+    "prior_documentation_semantic_result": "REUSABLE within the original Windows validator SDK/compiler/data scope: unchanged six guides, three checker inputs, native registration source and all relevant declaration bytes. This is no new Linux/Mac run and no successor shipping-SDK validation.",
+    "prior_sdk_effective_deltas": "Original manifestfa303 retained; exactly original-api.d.ts and native-api.json changed in original validator extraction. Same d.ts bytes are proved here; no manifest is relabelled."
+  },
+  "fingerprint_and_native_inputs": {
+    "actual_original401_helper_sha256": "afd8736817777323486075579c3d455a0318ab55517172058cc4576fcd014226",
+    "actual_original401_file_count": 401,
+    "original_fingerprint_stdout": {
+      "bytes": 68278,
+      "sha256": "bdb057243b5fdabe27761dc5cce7fe84e1f7789c6d7b8b5a4b8ca23e25e9f5b0"
+    },
+    "actual0c401_comparison": {
+      "path": "/mnt/development/projects/evidence/otz-pro03-miniapps-scriptwidget-generator-fix-20261204/attempt01/combined36801/original-sdk-fingerprint.stdout",
+      "bytes": 68278,
+      "sha256": "bdb057243b5fdabe27761dc5cce7fe84e1f7789c6d7b8b5a4b8ca23e25e9f5b0",
+      "input_count": 401,
+      "inputSHA256": "afd8736817777323486075579c3d455a0318ab55517172058cc4576fcd014226",
+      "leaf0c_inputSHA256_reconstructed_from_actual_git_bodies": "ddc8a2a0100649bba34f7bc4e1c0168f327321c4f9b1d2d7900bc8fabeb277d2",
+      "deltas": [
+        {
+          "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+          "leaf0c_sha256": "0e7d448d2c7064dc8d2b569b5610b752465fd45690620dc9a17b679b3e1f50e5",
+          "combined_sha256": "5b1fb83e86b7993d98d333ce9c3af31da5b657b94d571b035f8dcc75217d2d47"
+        }
+      ]
+    },
+    "original16_native_preparation_file_change_intersection": [],
+    "evidence_for16": "Original73-to368 public complete59-path compare has no intersection with exact16 preparation file paths; current two-file leaf is also disjoint. Previous per-file original catalog receipts remain in individual0c01. Input equality is not native execution credit.",
+    "no_successor_sdk_built": true
+  },
+  "ownership": {
+    "source_writer": "/root/release11301_seal",
+    "sole_publication_transport": "/root/hanlin_e81_export_verify",
+    "sole_integrator": "/root",
+    "reviewer_actions": "Only local evidence analysis/copy and own small GCP evidence seal; no Git/worktree mutations, source execution, test rerun, CI/native dispatch or Asana writes"
+  },
+  "excluded_credit": {
+    "full7_executed": false,
+    "new14_plus7_executed": false,
+    "shipping_sdk_catalog_or_installer": false,
+    "native25_or_image_origin": false,
+    "selected14_compile": false,
+    "full_app_ui_or_provider_live": false,
+    "signing_testflight_or_release": false
+  },
+  "original_individual_canonical_review": {
+    "path": "/mnt/development/projects/evidence/otz-pro03-scriptwidget-generator-review-20261204/attempt01/individual0c01/payload/REVIEW.json",
+    "bytes": 23953,
+    "sha256": "a921fc255153230d72a7f1f7d09800c2ca44fc64c979983cac035a14f559c6bd"
+  }
+}
