@@ -674,6 +674,11 @@ extension HanlinSystemServicesBroker {
             try requireCapability("motion", in: context)
             try HanlinAppleMotionInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
         }
+        if inputFamily == "weather" {
+            // Admit the registered native family before generic parameter Data.
+            try requireCapability("weather", in: context)
+            try HanlinAppleWeatherInputBudget.standard.validateWireByteCount(parametersJSON.utf8.count)
+        }
         if inputFamily == "calendar" {
             // The original registered operation and authority are already known.
             // Admit its parameter bytes before generic Data and JSON parsing.
