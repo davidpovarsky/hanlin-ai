@@ -152,6 +152,29 @@ struct HanlinAgentTemplateSelectionTests {
     }
 
     @Test
+    func nestedWorkflowCredentialsCannotEscapeThroughPreviewTextSearchOrJSON() throws {
+        let secret = "workflow-template-secret-fixture-73"
+        var source = profile("Name echo " + secret)
+        source.summary = "Summary echo " + secret
+        source.instructions = "Instructions echo " + secret
+        source.workflows = [.init(title: "Stored workflow",
+            defaultInputs: ["access_token": .string(secret)])]
+        let original = try Selection.Snapshot(source)
+        let preview = try Selection.Preview(source)
+        #expect(!preview.name.contains(secret))
+        #expect(!preview.summary.contains(secret))
+        #expect(!preview.text(preview.profile.instructions).contains(secret))
+        #expect(!preview.matches(secret))
+        #expect(!(try preview.configurationJSON()).contains(secret))
+        #expect(try original.matches(source))
+        let destination = profile("Unchanged destination")
+        var applied: HanlinAgentProfile?
+        try Selection.apply(template: preview.snapshot, destination: Selection.Snapshot(destination),
+            currentTemplate: source, currentDestination: destination) { applied = $0 }
+        #expect(try original.matches(#require(applied)))
+    }
+
+    @Test
     func originalDuplicationRetainsIdentityRulesAndDisablesCopiedTriggers() throws {
         var source = profile("Source")
         source.revision = 9
