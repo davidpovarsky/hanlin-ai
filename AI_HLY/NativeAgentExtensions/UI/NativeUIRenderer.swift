@@ -396,14 +396,71 @@ struct NativeUIEmbeddedMap: View {
 struct NativeUIEmbeddedImage: View {
     let block: NativeUIBlock
     var presentationMode: NativeUIPresentationMode = .expanded
+
+    private struct LegacyRequest: Equatable {
+        let blockID: String
+        let dataURI: String
+    }
+
+    private struct LegacyPreview {
+        let request: LegacyRequest
+        let generation: UUID
+        let image: UIImage
+    }
+
+    @State private var legacyPreview: LegacyPreview?
+    @State private var legacyGeneration = UUID()
+
+    private var legacyRequest: LegacyRequest? {
+        guard block.imageAnalysis == nil, block.embeddedImageBase64 == nil,
+              let value = block.imageURL, value.hasPrefix("data:image/") else { return nil }
+        return LegacyRequest(blockID: block.id, dataURI: value)
+    }
+
     var body: some View {
-        if let analysis = block.imageAnalysis {
-            NativeUIImageAnalysisView(analysis: analysis, presentationMode: presentationMode)
-        } else if let base64 = block.embeddedImageBase64,
-           let data = Data(base64Encoded: base64), let image = UIImage(data: data) {
-            Image(uiImage: image)
-                .resizable().scaledToFit()
-                .accessibilityLabel(block.title ?? String(localized: "Image", bundle: HanlinLocalization.bundle))
+        Group {
+            if let analysis = block.imageAnalysis {
+                NativeUIImageAnalysisView(analysis: analysis, presentationMode: presentationMode)
+            } else if let base64 = block.embeddedImageBase64,
+               let data = Data(base64Encoded: base64), let image = UIImage(data: data) {
+                Image(uiImage: image)
+                    .resizable().scaledToFit()
+                    .accessibilityLabel(block.title ?? String(localized: "Image", bundle: HanlinLocalization.bundle))
+            } else if let request = legacyRequest {
+                if let preview = legacyPreview, preview.request == request,
+                   preview.generation == legacyGeneration {
+                    Image(uiImage: preview.image)
+                        .resizable().scaledToFit()
+                        .accessibilityLabel(block.title ?? String(localized: "Image", bundle: HanlinLocalization.bundle))
+                } else {
+                    // Keep the original task mounted while its off-main decoder
+                    // prepares this source; unavailable input contributes no image.
+                    Color.clear.frame(width: 0, height: 0).accessibilityHidden(true)
+                }
+            }
+        }
+        .task(id: legacyRequest) {
+            let request = legacyRequest
+            let generation = UUID()
+            legacyGeneration = generation
+            legacyPreview = nil
+            guard let request else { return }
+            do {
+                let preview = try await NativeUIImagePreviewDecoder.readLegacyDataURI(request.dataURI)
+                try Task.checkCancellation()
+                guard legacyGeneration == generation else { return }
+                let image = try preview.image()
+                try Task.checkCancellation()
+                guard legacyGeneration == generation else { return }
+                legacyPreview = LegacyPreview(request: request, generation: generation, image: image)
+            } catch {
+                // Invalid, denied or cancelled historical input stays unavailable.
+                // It must not borrow another source, acquire a file or start a fetch.
+            }
+        }
+        .onDisappear {
+            legacyGeneration = UUID()
+            legacyPreview = nil
         }
     }
 }
