@@ -1,0 +1,72 @@
+{
+  "at": "2026-12-04T05:48:14.421642+00:00",
+  "argv": [
+    "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+    "--jitless",
+    "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/runtime/w4-image-editor/parse-image-source.mjs",
+    "/mnt/development/projects/worktrees/hanlin-pro03-host-fd154-20261204/Scripts/NativeScript/node_modules/typescript/lib/typescript.js",
+    "/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/MiniApps/Examples/nativescript-image-drawing/index.ts",
+    "/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/MiniApps/Examples/nativescript-image-drawing/model.ts",
+    "/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/MiniApps/Examples/nativescript-image-drawing/storage.ts",
+    "/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/MiniApps/Examples/nativescript-image-drawing/drawing.ts"
+  ],
+  "driverSHA256": "c9e6544386b3c0e923c2e33077d930407cb47e516668c40ae5803b768916346f",
+  "modelReceiptSHA256": "7450ea31c837a6818dea1a7587ff6a65bce50dc6bfd7d48363361f2962569b5a",
+  "inputs": [
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/README.md",
+      "bytes": 5742,
+      "sha256": "520c2f36b86c2da8839a0d5d8cc7013c643752f13f882b10d54daea4ec73b826"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/drawing.ts",
+      "bytes": 4027,
+      "sha256": "0d6b26a7908444c8cab5e7e2e777e3d8b134e2dbf1075c52c9dea14e79a89a52"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/hanlin.authoring.json",
+      "bytes": 107,
+      "sha256": "1bf949fb4ba1fd14481df380299652fe9b587aa5c30afdb6621fe23be6c02094"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/index.ts",
+      "bytes": 14377,
+      "sha256": "bb117c46ad1dc0f7aaa0e2f040a74261b589c3acc9820fb90a0f7d03dbee454f"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/model.ts",
+      "bytes": 4998,
+      "sha256": "d0920de37b580f27bd82c07e95b5a4b5e151f265704f84663478bd866294d844"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/package.json",
+      "bytes": 265,
+      "sha256": "1afd6a35ddbded83f27fa826ecc553ce6440db2d4eb5e22057f5e5a766671c06"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/script.json",
+      "bytes": 799,
+      "sha256": "3a3f7653954774d3196d5267a066c5aafa4bd54fd1e9a43ba272e64ac1d5dfaa"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/storage.ts",
+      "bytes": 1760,
+      "sha256": "8cb889359c0ff6dbe5a387d98e3d92d14fedae4801508b58cb1e14fae99a6a5f"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/tsconfig.json",
+      "bytes": 90,
+      "sha256": "9aab0800f3d148d07cbc5c48ca3e0c0843b9b920f8a7bcc2365d6af94d343191"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/w4-image-editor-model.test.mjs",
+      "bytes": 6956,
+      "sha256": "67b7553c9c59a21950808242c778b78321b968332b6ef4d3021f72a536633c9f"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/index.json",
+      "bytes": 1682,
+      "sha256": "3ff4691e1568eeaf43d209aa3a09ac9a59324ef26d5bf4f41d396b4e0da126f7"
+    }
+  ]
+}

@@ -1,10 +1,21 @@
 {
   "name": "Native Image Drawing",
-  "version": "1.0.0",
-  "description": "Original UIKit drawing through NativeScript, with center rotation and explicit invalid-size rejection.",
+  "version": "1.1.0",
+  "description": "Original UIKit image editor through NativeScript: transform, undo, before/after, saved state and actual transparent PNG output.",
   "entry": "nativescript/app/bundle.mjs",
   "runInApp": true,
   "hanlinRuntime": "hanlin-nativescript",
   "icon": "paintbrush.pointed",
-  "color": "#2563EB"
+  "color": "#2563EB",
+  "capabilities": [
+    "files"
+  ],
+  "localizedNames": {
+    "he": "ציור ועריכת תמונה",
+    "en": "Native Image Drawing"
+  },
+  "localizedDescriptions": {
+    "he": "עורך תמונה נייטיבי: סיבוב, קנה מידה, מיקום, ביטול עריכה, מצב נשמר ופלט PNG שקוף.",
+    "en": "Original native image editing with transforms, Undo, saved state and transparent PNG output."
+  }
 }

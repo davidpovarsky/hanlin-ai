@@ -1,11 +1,12 @@
 {
   "name": "nativescript-image-drawing",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "main": "index.ts",
   "hanlinRuntime": "hanlin-nativescript",
   "dependencies": {
-    "@nativescript/core": "9.1.4"
+    "@nativescript/core": "9.1.4",
+    "@hanlin/host-services": "1.0.0"
   }
 }

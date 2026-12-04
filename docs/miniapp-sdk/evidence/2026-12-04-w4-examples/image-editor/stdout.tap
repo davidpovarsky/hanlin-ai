@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: image state roundtrips both languages without mutating independent initial sessions
+ok 1 - image state roundtrips both languages without mutating independent initial sessions
+  ---
+  duration_ms: 4.700404
+  type: 'test'
+  ...
+# Subtest: image saved payload rejects foreign versions, fields, prototypes and unsafe geometry
+ok 2 - image saved payload rejects foreign versions, fields, prototypes and unsafe geometry
+  ---
+  duration_ms: 1.121211
+  type: 'test'
+  ...
+# Subtest: original angle cycle and bounded zoom and position actions remain deterministic
+ok 3 - original angle cycle and bounded zoom and position actions remain deterministic
+  ---
+  duration_ms: 0.611526
+  type: 'test'
+  ...
+# Subtest: every supported transform keeps the original canvas and translates around the image center
+ok 4 - every supported transform keeps the original canvas and translates around the image center
+  ---
+  duration_ms: 21.27905
+  type: 'test'
+  ...
+# Subtest: bounded undo restores transforms and retains the currently selected language
+ok 5 - bounded undo restores transforms and retains the currently selected language
+  ---
+  duration_ms: 2.232375
+  type: 'test'
+  ...
+# Subtest: saved text validation rejects empty, malformed and oversized input
+ok 6 - saved text validation rejects empty, malformed and oversized input
+  ---
+  duration_ms: 0.88399
+  type: 'test'
+  ...
+# Subtest: untyped invalid actions and transforms fail before entering the native renderer
+ok 7 - untyped invalid actions and transforms fail before entering the native renderer
+  ---
+  duration_ms: 1.022514
+  type: 'test'
+  ...
+# Subtest: dirty comparison tracks every persisted edit and explicit reset reconstructs the source state
+ok 8 - dirty comparison tracks every persisted edit and explicit reset reconstructs the source state
+  ---
+  duration_ms: 1.03721
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10162.067568

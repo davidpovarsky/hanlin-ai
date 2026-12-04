@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "6da1e8a5b135f3740b517d296ccf9ab69d23d11d",
+  "modelExecutor": "Parent/root, one exclusive delegated run; no rerun by worker",
+  "modelCases": 8,
+  "modelPassed": 8,
+  "modelFailed": 0,
+  "modelSkipped": 0,
+  "sourceMatchesOriginalModelRun": true,
+  "originalDrawingAndIndexUnchanged": true,
+  "syntaxFiles": 4,
+  "syntaxOnly": true,
+  "sourceCollectorImageFiles": 9,
+  "source": [
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/README.md",
+      "bytes": 5742,
+      "sha256": "520c2f36b86c2da8839a0d5d8cc7013c643752f13f882b10d54daea4ec73b826"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/drawing.ts",
+      "bytes": 4027,
+      "sha256": "0d6b26a7908444c8cab5e7e2e777e3d8b134e2dbf1075c52c9dea14e79a89a52"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/hanlin.authoring.json",
+      "bytes": 107,
+      "sha256": "1bf949fb4ba1fd14481df380299652fe9b587aa5c30afdb6621fe23be6c02094"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/index.ts",
+      "bytes": 14377,
+      "sha256": "bb117c46ad1dc0f7aaa0e2f040a74261b589c3acc9820fb90a0f7d03dbee454f"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/model.ts",
+      "bytes": 4998,
+      "sha256": "d0920de37b580f27bd82c07e95b5a4b5e151f265704f84663478bd866294d844"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/package.json",
+      "bytes": 265,
+      "sha256": "1afd6a35ddbded83f27fa826ecc553ce6440db2d4eb5e22057f5e5a766671c06"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/script.json",
+      "bytes": 799,
+      "sha256": "3a3f7653954774d3196d5267a066c5aafa4bd54fd1e9a43ba272e64ac1d5dfaa"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/storage.ts",
+      "bytes": 1760,
+      "sha256": "8cb889359c0ff6dbe5a387d98e3d92d14fedae4801508b58cb1e14fae99a6a5f"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/tsconfig.json",
+      "bytes": 90,
+      "sha256": "9aab0800f3d148d07cbc5c48ca3e0c0843b9b920f8a7bcc2365d6af94d343191"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/w4-image-editor-model.test.mjs",
+      "bytes": 6956,
+      "sha256": "67b7553c9c59a21950808242c778b78321b968332b6ef4d3021f72a536633c9f"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/index.json",
+      "bytes": 1682,
+      "sha256": "3ff4691e1568eeaf43d209aa3a09ac9a59324ef26d5bf4f41d396b4e0da126f7"
+    }
+  ],
+  "raw": {
+    "INPUTS.json": "7021f0fd62ecee7d69427b3381727751e7e3f2d9d5b80ce01963f84b80e269d7",
+    "RESULT.json": "7450ea31c837a6818dea1a7587ff6a65bce50dc6bfd7d48363361f2962569b5a",
+    "stdout.tap": "dede484e1839ebb3191176cd83320c892eb85cc5a2c29cc5ab47c200c68bad7d",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "SYNTAX-INPUTS.json": "621d1333cad67aa079170de86df70164cd9fbb21b4bfb4e2d0de6d5d2bd4ecd4",
+    "SYNTAX-RESULT.json": "d98bd7c52df106d7aaad247532f0d6b1cd62c3663a251211cbdc5c9b06db0d1b",
+    "parse-image-source.mjs": "c9e6544386b3c0e923c2e33077d930407cb47e516668c40ae5803b768916346f",
+    "syntax.stdout.log": "ed94b86a53de5c67c2a5a2e8598afbc47a29af3d496ac5c04a35b1ddaba49cf8",
+    "syntax.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "COLLECTOR-INPUTS.json": "a59318413ba91062caf2277b04a8aaeb1bc98d006074920f756a396c8a771902",
+    "COLLECTOR-RESULT.json": "6f677b8714b89bb4b8312413207fc180fbc6a375cbc7835a89fbf180e758e78e",
+    "COLLECTED-SOURCE.json": "b81f7d8dd3bff1c968a843c48ad74b95122f29d5f3b6747555eab6bfd11fd6d0",
+    "collect-image-inputs.mjs": "1eaeaea074b8789896dca0be6476ea1b4edd1be963ac7e6d992fe943c77c65ce",
+    "collector.stdout.log": "478554e6823411debb709603018fd800a5df6edb49cb5d4676c8fe1d32f0f0d6",
+    "collector.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "notRun": [
+    "Shipping SDK/compiler/Metro build",
+    "NativeScript VM and UIKit rendering or PNG bytes",
+    "Native storage/session callbacks",
+    "Installed App, RTL, windows and upgrade",
+    "Physical device and all five W4 families acceptance"
+  ]
+}
