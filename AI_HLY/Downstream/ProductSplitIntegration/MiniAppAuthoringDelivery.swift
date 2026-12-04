@@ -134,69 +134,70 @@ enum MiniAppAuthoringDelivery {
         return String(decoding: try JSONEncoder().encode(receipt), as: UTF8.self)
     }
 
-    private static var activeImports: [UUID: Task<Void, Error>] = [:]
+    private static var activeImports: [UUID: Task<UUID?, Error>] = [:]
     private static var importTail: Task<Void, Never>?
 
-    static func receiveImport(_ id: UUID, platform: HanlinScriptingPlatform) async throws {
+    /// Returns only this delivery's failed/inspectable attempt, never a global
+    /// preview owned by another window. Successful installation has no preview.
+    @discardableResult
+    static func receiveImport(_ id: UUID, platform: HanlinScriptingPlatform) async throws -> UUID? {
         if let active = activeImports[id] {
-            try await active.value
-            return
+            return try await active.value
         }
         let predecessor = importTail
         let task = Task { @MainActor in
             if let predecessor { await predecessor.value }
-            try await performImport(id, platform: platform)
+            return try await performImport(id, platform: platform)
         }
         activeImports[id] = task
         importTail = Task { _ = await task.result }
         defer { activeImports[id] = nil }
-        try await task.value
+        return try await task.value
     }
 
-    private static func performImport(_ id: UUID, platform: HanlinScriptingPlatform) async throws {
+    private static func performImport(_ id: UUID, platform: HanlinScriptingPlatform) async throws -> UUID? {
         let (store, transfer, archive) = try verifiedArchive(id, purpose: .install)
         let previous = try store.receipt(for: id)
-        if previous.status == .installed { return }
+        if previous.status == .installed { return nil }
         try store.record(.init(transferID: id, status: .received))
-        await platform.importPackage(from: archive)
-        guard platform.preview?.source.contentSHA256 == transfer.archiveSHA256 else {
+        let attemptID = UUID()
+        let inspectedAttemptID = await platform.importPackage(from: archive, attemptID: attemptID)
+        guard inspectedAttemptID == attemptID, platform.currentImportAttemptID == attemptID,
+              platform.preview?.source.contentSHA256 == transfer.archiveSHA256 else {
             let message: String
-            if case .failed(let reason) = platform.activity { message = reason }
+            if platform.currentImportAttemptID == attemptID, case .failed(let reason) = platform.activity { message = reason }
             else { message = "The import was replaced by another package before installation." }
             try store.record(.init(transferID: id, status: .failed, message: message))
-            return
+            return attemptID
         }
         if let creationID = transfer.creationRequestID {
             let creation = try store.creationRequest(creationID)
             guard platform.authoringReport?.engine == creation.engine else {
                 try store.record(.init(transferID: id, status: .failed,
                     message: "The generated package must retain source for the requested \(creation.engine) engine."))
-                return
+                return attemptID
             }
         }
         guard platform.canInstallPreview else {
             let description = platform.importDiagnostics.map(\.message).joined(separator: "\n")
             try store.record(.init(transferID: id, status: .failed,
                 message: description.isEmpty ? "Import validation did not succeed." : description))
-            return
+            return attemptID
         }
-        let sourceDigest = platform.preview?.source.contentSHA256
-        await platform.installPreview()
-        if platform.activity == .idle, let sourceDigest,
-           let package = platform.installedPackages.first(where: { $0.record.sourceDigest == sourceDigest }) {
-            // Publish the same actual installed registry before telling the agent
-            // that the package is available in the companion catalog.
+        switch await platform.installPreview(expectedAttemptID: attemptID) {
+        case .installed(let packageID):
+            // The canonical store returned this exact attempt's actual result.
+            // A newer preview or another package's failure cannot replace it.
             try await HanlinMiniAppsProvider(platform: platform).refreshCatalog()
-            let publicationMessage = platform.widgetPublicationDiagnostics[package.record.installedPackageID].map {
+            let publicationMessage = platform.widgetPublicationDiagnostics[packageID].map {
                 "The package is installed, but an extension could not be published: " + $0.redactedReportString
             }
             try store.record(.init(transferID: id, status: .installed,
-                installedPackageID: package.record.installedPackageID.rawValue, message: publicationMessage))
-        } else {
-            let message: String
-            if case .failed(let reason) = platform.activity { message = reason }
-            else { message = "Installation did not return an installed package." }
+                installedPackageID: packageID.rawValue, message: publicationMessage))
+            return nil
+        case .rejected(let message):
             try store.record(.init(transferID: id, status: .failed, message: message))
+            return attemptID
         }
     }
 }

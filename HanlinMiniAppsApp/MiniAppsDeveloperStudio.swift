@@ -1187,6 +1187,7 @@ private struct MiniAppsStudioProjectView: View {
     @AppStorage("miniapps.studio.theme") private var theme = MiniAppsEditorTheme.system.rawValue
     @State private var showsFontPicker = false
     @State private var showsImport = false
+    @State private var importAttemptID: UUID?
     @State private var showsPathPrompt = false
     @State private var newPath = ""
     @State private var movingPath: String?
@@ -1260,8 +1261,8 @@ private struct MiniAppsStudioProjectView: View {
                 Button {
                     Task {
                         if let archive = await project.build() {
-                            await HanlinScriptingPlatform.shared.importPackage(from: archive)
-                            showsImport = true
+                            importAttemptID = await HanlinScriptingPlatform.shared.importPackage(from: archive)
+                            showsImport = importAttemptID != nil
                         }
                     }
                 } label: { Image(systemName: "play.fill") }
@@ -1313,7 +1314,9 @@ private struct MiniAppsStudioProjectView: View {
         .onDisappear { perform { try project.save() } }
         .sheet(isPresented: $showsFontPicker) { MiniAppsStudioFontPicker(fontName: $fontName) }
         .sheet(isPresented: $showsImport) {
-            NavigationStack { ScriptingPackageImportView(platform: .shared) }
+            NavigationStack {
+                ScriptingPackageImportView(platform: .shared, existingImportAttemptID: importAttemptID)
+            }
         }
         .sheet(isPresented: $showsDiagnostics) { diagnostics }
         .sheet(isPresented: $showsProperties) {
@@ -1321,8 +1324,8 @@ private struct MiniAppsStudioProjectView: View {
                 showsProperties = false
                 Task {
                     if let archive = await project.build() {
-                        await HanlinScriptingPlatform.shared.importPackage(from: archive)
-                        showsImport = true
+                        importAttemptID = await HanlinScriptingPlatform.shared.importPackage(from: archive)
+                        showsImport = importAttemptID != nil
                     }
                 }
             }
