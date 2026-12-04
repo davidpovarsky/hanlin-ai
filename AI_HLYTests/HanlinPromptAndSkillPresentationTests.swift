@@ -37,6 +37,70 @@ struct HanlinPromptAndSkillPresentationTests {
         #expect(legacy.presentation.toolIdentityKey == HanlinToolIdentityKey.tool("old_tool"))
     }
 
+    @Test func composerSkillToggleReportsWriteFailureAndReloadDoesNotReplayIt() throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("composer-skill-write-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        var rejectWrite = true
+        var writeAttempts = 0
+        let store = SkillStore(rootDirectoryURL: root, onCatalogChange: {}, writeState: { bytes, url in
+            writeAttempts += 1
+            if rejectWrite { throw CocoaError(.fileWriteNoPermission) }
+            try bytes.write(to: url, options: .atomic)
+        })
+        let id = try HanlinSkillID(validating: "composer-persistence")
+        var displayedFailure: SkillStore.PersistenceFailure?
+        let binding = HanlinComposerToolsRootView.skillEnabledBinding(id: id, store: store) {
+            displayedFailure = $0
+        }
+        #expect(binding.wrappedValue && store.isStateAvailable)
+
+        binding.wrappedValue = false
+        #expect(writeAttempts == 1)
+        #expect(binding.wrappedValue, "Failed persistence must not turn the displayed toggle off")
+        #expect(displayedFailure?.kind == .write)
+        #expect(displayedFailure == store.persistenceFailure)
+        #expect(!FileManager.default.fileExists(atPath: root.appendingPathComponent("state.json").path))
+
+        HanlinComposerToolsRootView.reloadSkillState(store: store) { displayedFailure = $0 }
+        #expect(writeAttempts == 1, "Reload must not retry the failed user mutation")
+        #expect(displayedFailure == nil && store.isStateAvailable && binding.wrappedValue)
+
+        rejectWrite = false
+        binding.wrappedValue = false
+        #expect(writeAttempts == 2 && !binding.wrappedValue && displayedFailure == nil)
+        let reopened = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        #expect(!reopened.isSkillEnabled(id: id), "The next explicit toggle must survive reopening")
+    }
+
+    @Test func composerSkillRecoveryReadsOtherWindowWithoutReplayingStaleToggle() throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("composer-skill-stale-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let writer = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        let observer = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
+        let first = try HanlinSkillID(validating: "composer-first")
+        let second = try HanlinSkillID(validating: "composer-second")
+        var displayedFailure: SkillStore.PersistenceFailure?
+        let binding = HanlinComposerToolsRootView.skillEnabledBinding(id: second, store: observer) {
+            displayedFailure = $0
+        }
+        #expect(binding.wrappedValue)
+        try writer.setSkillEnabledPersisting(id: first, enabled: false)
+        let saved = try Data(contentsOf: root.appendingPathComponent("state.json"))
+
+        binding.wrappedValue = false
+        #expect(displayedFailure?.kind == .staleState)
+        #expect(displayedFailure == observer.persistenceFailure && !observer.isStateAvailable)
+        #expect(try Data(contentsOf: root.appendingPathComponent("state.json")) == saved)
+
+        HanlinComposerToolsRootView.reloadSkillState(store: observer) { displayedFailure = $0 }
+        #expect(displayedFailure == nil && observer.isStateAvailable)
+        #expect(!observer.isSkillEnabled(id: first), "Recovery must show the other window's actual commit")
+        #expect(binding.wrappedValue, "Recovery must not repeat the rejected second toggle")
+        #expect(try Data(contentsOf: root.appendingPathComponent("state.json")) == saved)
+    }
+
     @Test func mountedPreferredToolsRefreshTitleArtworkAndAddedName() async throws {
         let key = HanlinToolIdentityKey.mcpTool("hf01-host", "lookup")
         let initial = HanlinSkillToolReference(name: "hf01_lookup", title: "Original host title",

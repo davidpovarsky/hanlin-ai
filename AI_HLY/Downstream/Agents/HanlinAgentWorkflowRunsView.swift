@@ -261,7 +261,7 @@ private struct HanlinWorkflowRunDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button { center.refreshHistory() } label: { Label(text("workflow.run.refresh"), systemImage: "arrow.clockwise") }
+                Button { refresh() } label: { Label(text("workflow.run.refresh"), systemImage: "arrow.clockwise") }
             }
         }
         .sheet(isPresented: $intervening) {
@@ -385,17 +385,31 @@ private struct HanlinWorkflowRunDetailView: View {
                 LabeledContent(text("workflow.run.conversationID"), value: entry.conversationID.uuidString).font(.caption).textSelection(.enabled)
             }
         }
-        .refreshable { center.refreshHistory() }
-        .task(id: entry) {
-            do {
-                workspaces = try center.workspaceRuns(for: entry)
-                workspaceError = nil
-            } catch {
-                workspaces = []
-                workspaceError = error.localizedDescription
-            }
-            workspaceEntryID = entry.id
+        .refreshable { refresh() }
+        .task(id: entry) { loadWorkspaces(for: entry) }
+    }
+
+    private func refresh() {
+        center.refreshHistory()
+        guard let current = center.entry(entryID) else {
+            workspaces = []
+            workspaceError = nil
+            workspaceEntryID = nil
+            return
         }
+        // Explicit refresh also retries artifact reads when the run itself is unchanged.
+        loadWorkspaces(for: current)
+    }
+
+    private func loadWorkspaces(for entry: HanlinWorkflowRunEntry) {
+        do {
+            workspaces = try center.workspaceRuns(for: entry)
+            workspaceError = nil
+        } catch {
+            workspaces = []
+            workspaceError = error.localizedDescription
+        }
+        workspaceEntryID = entry.id
     }
 
     private func checkpointRow(_ checkpoint: HanlinWorkflowStepCheckpoint, entry: HanlinWorkflowRunEntry) -> some View {
