@@ -10,7 +10,8 @@ struct SkillDetailView: View {
 
     @State private var descriptor: HanlinSkillDescriptor?
     @State private var record: StoredSkillRecord?
-    @State private var instructionsText: String = ""
+    @State private var instructionsText: String?
+    @State private var isLoadingInstructions = true
     @State private var instructionLoadID = UUID()
     @State private var isEnabled: Bool = true
     @State private var isOverride: Bool = false
@@ -71,11 +72,15 @@ struct SkillDetailView: View {
             loadSkillData()
         }
         .task(id: instructionLoadID) {
-            guard let descriptor else { return }
+            guard let descriptor else {
+                isLoadingInstructions = false
+                return
+            }
             let loadID = instructionLoadID
-            let text = await HanlinSkillCatalog.shared.inspectInstalledInstructions(for: descriptor) ?? ""
+            let text = await HanlinSkillCatalog.shared.inspectInstalledInstructions(for: descriptor)
             guard !Task.isCancelled, instructionLoadID == loadID else { return }
             instructionsText = text
+            isLoadingInstructions = false
         }
         .sheet(isPresented: $showEditor) {
             editorSheet
@@ -189,15 +194,25 @@ struct SkillDetailView: View {
     }
 
     @ViewBuilder private var instructionBody: some View {
-        if instructionsText.isEmpty {
-            Text("No instructions provided.", bundle: HanlinLocalization.bundle)
+        if isLoadingInstructions {
+            ProgressView()
+                .accessibilityIdentifier("hanlin-skill-detail-instructions-loading")
+        } else if let instructionsText {
+            if instructionsText.isEmpty {
+                Text("No instructions provided.", bundle: HanlinLocalization.bundle)
+                    .font(HanlinTypography.footnote)
+                    .foregroundColor(.secondary)
+            } else {
+                Text(instructionsText)
+                    .font(HanlinTypography.footnote.monospaced())
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityIdentifier("hanlin-skill-detail-instructions")
+            }
+        } else {
+            Text("Unable to load resource.", bundle: HanlinLocalization.bundle)
                 .font(HanlinTypography.footnote)
                 .foregroundColor(.secondary)
-        } else {
-            Text(instructionsText)
-                .font(HanlinTypography.footnote.monospaced())
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityIdentifier("hanlin-skill-detail-instructions")
+                .accessibilityIdentifier("hanlin-skill-detail-instructions-unavailable")
         }
     }
 
@@ -650,7 +665,8 @@ struct SkillDetailView: View {
         descriptor = catalog.allInstalledSkills().first { $0.id == skillID } ?? record?.descriptor
 
         resources = store.listResources(for: skillID)
-        instructionsText = ""
+        instructionsText = nil
+        isLoadingInstructions = true
         instructionLoadID = UUID()
     }
 
