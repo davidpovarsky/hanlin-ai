@@ -253,10 +253,14 @@ private struct SkillResourceImportPicker: View {
 
     var body: some View {
         Color.clear.frame(width: 0, height: 0)
-            .fileImporter(isPresented: $isPresented, allowedContentTypes: [.item],
-                          allowsMultipleSelection: false) { result in
-                completion(ticket, result)
-            }
+            .fileImporter(
+                isPresented: $isPresented, allowedContentTypes: [.item],
+                allowsMultipleSelection: false,
+                onCompletion: { result in completion(ticket, result) },
+                onCancellation: {
+                    completion(ticket, .failure(CocoaError(.userCancelled)))
+                }
+            )
             .onAppear { isPresented = true }
         // Do not invalidate the ticket when isPresented becomes false: SwiftUI
         // may dismiss its picker before delivering the successful completion.
