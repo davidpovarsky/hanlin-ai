@@ -1,0 +1,20 @@
+{
+  "baseline": "0da39210a607792feb67ebfd3a25da7a1ec0c548",
+  "branch": "hanlin/final05-bridge-20261204",
+  "scope": "Method-level result arbitration only. Exact original mailbox, restore, perform, return, completeJSON, finish, failure/localized bodies and exact two new XCTest bodies. UIKit/engine lifecycle excluded; no app/simulator/WidgetKit/SDK conformance claim.",
+  "selectors": [
+    "CrossAppInvocationTests/testConflictingCompletionIsRejectedWhileIdenticalRetryRemainsIdempotent",
+    "CrossAppInvocationTests/testStaleSessionCannotAcknowledgeCompletionAfterAnotherSessionCancels"
+  ],
+  "files": {
+    "Package.swift": "c6bb143130d83758780c59fe1225c88888c4a9d85e23003c72fd221ae49f9082",
+    "Sources/CompletionComponent/HanlinExternalMiniAppSession.swift": "35141f03e2a03296a07e28368fbf658df8703f24e032153f99cead26a6273d5f",
+    "Tests/CompletionComponentTests/CrossAppInvocationTests.swift": "9fffcb3344cfbf9235943ee920e5c0f8c403e3128fba7a989e7bee6fad968c71",
+    "originals/HanlinExternalMiniAppSession.candidate.swift": "55901eccfd937d53f8bb49422b9ebc13eda5f4c1b2c8119011d843ed6058dc2c",
+    "originals/HanlinExternalMiniAppSession.baseline.swift": "12c473f85519e71f424960a1032a49f5db99405b839c5ce6c5a29592e2410486",
+    "originals/CrossAppInvocationTests.candidate.swift": "61b24f5378897f7c2b5fd2a888e68a189fdbbe91174454acde4c573d939c4df6",
+    "Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift": "a50fcd574c1716c62440ec46ed58e4576d0906c3084b9a7a0e1b3ddad97a1048",
+    "Sources/HanlinMiniAppsBridge/MiniAppContracts.swift": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42",
+    "Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift": "b7a07ed5b111d9272ff5b1334dfa7b1d51562a87f49211d3b3ab4af8b7178b39"
+  }
+}

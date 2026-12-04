@@ -58,11 +58,15 @@ def pair_fixture(request):
 
 
 def changed_pair(before, target, count, enabled):
+    if type(count) is not int:
+        raise TypeError("The authored Matrix count fixture must be an integer")
     result = copy.deepcopy(before)
     row = result[target]
-    row["values"] = {"count": float(count), "enabled": enabled}
+    encoded = {"count": {"type": "integer", "value": str(count)},
+               "enabled": {"type": "bool", "value": enabled}}
+    row["values"] = {key: reader.original.decode_value(value) for key, value in encoded.items()}
     row["state"]["revision"] += 1
-    row["state"]["values"] = copy.deepcopy(row["values"])
+    row["state"]["values"] = copy.deepcopy(encoded)
     row["state"]["committedNonces"].append(str(uuid.uuid4()).upper())
     return refresh_facts(result)
 
@@ -113,6 +117,29 @@ def six_steps(request):
 
 
 class WidgetStateEvidenceControls(unittest.TestCase):
+    def test_native_tagged_integer_count_retains_type_through_transition_reader(self):
+        # Actual run 46238636200 rejected-transition-1.json (48db888f...) records
+        # this integer/bool wire shape. This is a reader control, not a native PASS.
+        before = pair_fixture(request_fixture())
+        valid = changed_pair(before, "A", 1, True)
+        self.assertEqual(valid["A"]["state"]["values"],
+                         {"count": {"type": "integer", "value": "1"},
+                          "enabled": {"type": "bool", "value": True}})
+        self.assertIs(type(valid["A"]["values"]["count"]), int)
+        nonce = reader.require_transition(before, valid, step(1, "A", "toggle", True))
+        self.assertEqual(nonce, valid["A"]["state"]["committedNonces"][-1])
+        for encoded in (
+            {"type": "number", "value": "3ff0000000000000"},
+            {"type": "bool", "value": True},
+            {"type": "string", "value": "1"},
+            {"type": "number", "value": "3ff8000000000000"},
+        ):
+            changed = copy.deepcopy(valid)
+            changed["A"]["state"]["values"]["count"] = copy.deepcopy(encoded)
+            changed["A"]["values"]["count"] = reader.original.decode_value(encoded)
+            with self.subTest(encoded=encoded), self.assertRaises(Error):
+                reader.require_transition(before, changed, step(1, "A", "toggle", True))
+
     def test_six_sequential_boolean_add_refresh_outcomes_and_other_instance(self):
         request = request_fixture()
         _, final, rows = six_steps(request)

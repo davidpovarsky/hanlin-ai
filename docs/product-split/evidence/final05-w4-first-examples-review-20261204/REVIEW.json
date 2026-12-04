@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "HANLIN-FINAL-05 / bridge_extensions",
+  "conversation_id": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+  "agent_id": "agent-1c5ba279574c4be1a51f23b600bd450e",
+  "outcome": "SCOPED_SOURCE_CLEAR_WITH_EXPLICIT_EVIDENCE_ATTRIBUTION_LIMIT",
+  "productCommit": "e38046c256656d2f994ee2253b438252b0fdbf46",
+  "proofSuccessor": "11da0135c3ea432c24d8bd9f1a2202b2d935e192",
+  "proofTree": "e067515dc958a97d5c2cadf1867b38e6a0f8fec4",
+  "scope": "Two original Expo examples only; no producer/consumer/native gate.",
+  "checks": [
+    {
+      "area": "Async completion ownership",
+      "result": "CLEAR",
+      "detail": "Both Apps set the lock ref before awaiting load/save, increment an operation token, require mounted+matching token on completion and finally, and invalidate the token during cleanup. Overlapping load/save and stale completion publication are guarded. This is source review, not a React lifecycle execution test."
+    },
+    {
+      "area": "Corrupt/unreadable data and reset",
+      "result": "CLEAR",
+      "detail": "Only a null original read is a fresh state. Decode/read failures enter blocked mode, disable editing and ordinary save, preserve bytes, offer reload and explicit two-step reset. Reset encodes/writes a fresh validated snapshot before publishing it; a rejected write preserves the prior visible state and blocked/ready mode."
+    },
+    {
+      "area": "File authority and success",
+      "result": "CLEAR",
+      "detail": "Both storage modules use only original @hanlin/expo-ui hostServices readFile/writeFile, relative names and state area. Original adapter calls the original capability-checked context.storageScope broker, writes atomically, and returns ok:true only after write success. No fallback store, absolute path, foreign host context, new dispatcher or other capability."
+    },
+    {
+      "area": "Model and Unicode",
+      "result": "CLEAR",
+      "detail": "Exact field/version checks, quiz answer membership and recomputed scores, content-bound reader indices/sorted unique marks/font bounds. UTF-8 decode rejects malformed bytes; ASCII-subset JSON writes escape each UTF-16 code unit and preserve Hebrew marks, emoji and canonically distinct strings without normalization. These are bounded example payloads."
+    },
+    {
+      "area": "Original upstream controls",
+      "result": "CLEAR_SOURCE",
+      "detail": "Read actual @expo/ui 58.0.29 exported Host/Form/Section/Button/Picker/Stepper/TextField/ProgressView and useNativeState declarations; used props and six modifier declarations match. This does not substitute for admitted-SDK resolution, application typecheck or native rendering."
+    },
+    {
+      "area": "Manifest and original index isolation",
+      "result": "CLEAR",
+      "detail": "Unique app IDs, engine expo, runInApp true, files-only capability, original AppRegistry entry and pinned dependencies. Existing five index entries preserved exactly as parsed rows; only two new rows appended, no competing index or catalog."
+    }
+  ],
+  "finding": {
+    "id": "W4-REVIEW-01",
+    "kind": "EVIDENCE_ATTRIBUTION",
+    "status": "CORRECTED_WITHOUT_RERUN",
+    "detail": "Original VERIFICATION candidateModelHashesMatchRun=true implied a stronger input join than the raw receipt retained. No per-model pre-run digest snapshot was recorded. Author confirmed continuity was an operator observation and corrected README+VERIFICATION in11da0135. Raw logs, tests and all product postimages are unchanged.",
+    "remainingLimit": "11 passing model/schema/index cases are recorded and raw counts/postimages/toolchain were independently verified; source continuity during execution is operator-observed, not an independently retained pre/post cryptographic comparison."
+  },
+  "productDefectsFound": [],
+  "testsRerun": false,
+  "peerFilesMutated": false,
+  "nativeJobsStarted": false,
+  "verifiedSourceAndRaw": {
+    "Scripts/MiniApps/Examples/expo-form-quiz/App.tsx": {
+      "bytes": 11839,
+      "sha256": "8e78d62bd36730c040682fb65f7a4ce4e2af230e7f6159a00b49e452a5792133"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/README.md": {
+      "bytes": 5031,
+      "sha256": "b3d90d63e0f5f94c3305730ef35f5934d07345a6b262ad9e039a2a133f4105b2"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/hanlin.authoring.json": {
+      "bytes": 99,
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/index.ts": {
+      "bytes": 117,
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/json-state.ts": {
+      "bytes": 1433,
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/model.ts": {
+      "bytes": 4378,
+      "sha256": "0cbd1af8f40ee15471f5d5565276a3c827f491bf4f665f4682c17caa8836a101"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/package.json": {
+      "bytes": 253,
+      "sha256": "66ec62751747c803e5bd55a18f7dc9e40d08e2f97a08310dea5d22c5384c34ad"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/script.json": {
+      "bytes": 721,
+      "sha256": "78201a5ca9024aeeffadc7e1aff5e78a2d18e675d38af6173a1f79d711167275"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/storage.ts": {
+      "bytes": 630,
+      "sha256": "b8be7b4fe75cfb792c51050f76aa2cf499803611d5017604ea14ac3576d49c4a"
+    },
+    "Scripts/MiniApps/Examples/expo-form-quiz/tsconfig.json": {
+      "bytes": 108,
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/App.tsx": {
+      "bytes": 12673,
+      "sha256": "1b9c9645e7c650f46d0464dda7b0ffc770a55e9076d3afd4f2d93090805c8e64"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/README.md": {
+      "bytes": 5189,
+      "sha256": "541ca96fa686a54c1996730adeb086d47dbead32e43259e0fceadce0bf144b0b"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/hanlin.authoring.json": {
+      "bytes": 99,
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/index.ts": {
+      "bytes": 117,
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/json-state.ts": {
+      "bytes": 1433,
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/model.ts": {
+      "bytes": 4574,
+      "sha256": "b096f6c11025c4efb4cd6549b013a719dc03a64f0381dd903c4d43b594980e13"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/package.json": {
+      "bytes": 257,
+      "sha256": "3ba7d6f1d3385c9f101884925920e1ff8991e6cd0a8f289fd7e46bc38321f0d5"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/script.json": {
+      "bytes": 748,
+      "sha256": "cb2e06e4824d1af96ea1016bbcfa8f0c7bd8cd6547b8c06a39014eac954dca4d"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/storage.ts": {
+      "bytes": 643,
+      "sha256": "252a4e11088596b2f7e0ded4a7d245dff4713c11171ac9736192331a5d3b37af"
+    },
+    "Scripts/MiniApps/Examples/expo-reading-study/tsconfig.json": {
+      "bytes": 108,
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881"
+    },
+    "Scripts/MiniApps/Examples/index.json": {
+      "bytes": 1339,
+      "sha256": "c6a21215b1d258bd4df3b3f688ce020e477301090855dd184c26a12147a992a4"
+    },
+    "Scripts/MiniApps/Tests/w4-demo-models.test.mjs": {
+      "bytes": 9756,
+      "sha256": "c408ea2e095465a16b2fa1dfbe35f8aff680f77283dfb3e5631f3a00ae332f08"
+    },
+    "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/first-two/models-run.json": {
+      "bytes": 755,
+      "sha256": "5e7f61de6c817c8c8aae8efdafad9eb980e4013b588c1a8c191c06b16819ceba"
+    },
+    "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/first-two/models.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/first-two/models.stdout.log": {
+      "bytes": 1222,
+      "sha256": "96a2f55b44e5db3020ed51be05612da0596cd4c5744608ba305261570735e026"
+    },
+    "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/first-two/ui-syntax.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/first-two/ui-syntax.stdout.log": {
+      "bytes": 302,
+      "sha256": "970a618e7470187e717f8ff8537e499b2274325b8343819a93dab7805321a2b2"
+    }
+  },
+  "verifiedSourceAndRawCount": 27,
+  "originalProofVerificationSHA256": "dddf4047727b2bf5da64af82ab19b12c3e4d41b35ef5d3bce2d1d293f46db6e4",
+  "correctedProofVerificationSHA256": "ce38b1c441374f0711ed42714a263eeba3c70432c4c2dcd9a9d3b220ae8d42c0",
+  "successorDiff": {
+    "changedPaths": [
+      "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/first-two/README.md",
+      "docs/miniapp-sdk/evidence/2026-12-04-w4-examples/first-two/VERIFICATION.json"
+    ],
+    "unchangedSourceRawCount": 27,
+    "exactParent": "e38046c256656d2f994ee2253b438252b0fdbf46"
+  },
+  "originalIndexRowsPreserved": 5,
+  "originalAuthority": {
+    "Packages/HanlinExpoUI/src/host-services.ts": {
+      "bytes": 10449,
+      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+      "excerpts": "202:     } = {}\n203:   ): Promise<RuntimeExecutionResult> {\n204:     return invoke('runtime.execute', { kind, source, ...options });\n205:   },\n206: \n207:   async readFile(path: string, area: HanlinDataArea = 'data'): Promise<Uint8Array | null> {\n208:     const { base64 } = await invoke<{ base64?: string | null }>('files.read', { path, area });\n209:     if (base64 == null) return null;\n210:     return toByteArray(base64);\n211:   },\n212: \n213:   writeFile(path: string, data: Uint8Array, area: HanlinDataArea = 'data'): Promise<{ ok: true }> {\n214:     return invoke('files.write', { path, area, base64: fromByteArray(data) });\n215:   },\n216: \n217:   deleteFile(path: string, area: HanlinDataArea = 'data'): Promise<{ ok: true }> {\n218:     return invoke('files.delete', { path, area });\n219:   },\n220: \n221:   async listFiles(area: HanlinDataArea = 'data'): Promise<string[]> {\n222:     return (await invoke<{ files: string[] }>('files.list', { area })).files;\n223:   },\n224: \n225:   liveActivities: {\n226:     areEnabled: async () => (await invoke<{enabled: boolean}>('liveActivities.areEnabled', {})).enabled,\n227:     list: async () => (await invoke<{activityIDs: string[]}>('liveActivities.list', {})).activityIDs,\n228:     start: request => invoke('liveActivities.start', request),\n229:     update: (activityID, request) => invoke('liveActivities.update', {...request, activityID}),\n230:     end: (activityID, request = {}) => invoke('liveActivities.end', {...request, activityID}),\n231:   } satisfies MiniAppLiveActivities,\n232: \n233:   publishWidget,\n234: } as const;"
+    },
+    "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift": {
+      "bytes": 24160,
+      "sha256": "960fec8103bf0452804b740aeaa479efc0a751363eb9800afcd2cc0159a292b1",
+      "excerpts": "116:             return try Self.encode([\"value\": hasCapability(request.capability)])\n117: \n118:         case \"runtime.execute\":\n119:             return try await HanlinRuntimeWireProtocol.execute(payloadJSON, context: context)\n120: \n121:         case \"files.read\":\n122:             let request = try JSONDecoder().decode(FileRequest.self, from: payloadData)\n123:             let data = try await HanlinHostServicesBroker.shared.readFile(\n124:                 virtualPath: request.path,\n125:                 area: try Self.area(request.area),\n126:                 context: context\n127:             )\n128:             return try Self.encode([\"base64\": data?.base64EncodedString()])\n129: \n130:         case \"files.write\":\n131:             let request = try JSONDecoder().decode(FileWriteRequest.self, from: payloadData)\n132:             guard let data = Data(base64Encoded: request.base64) else {\n133:                 throw HanlinHostServiceError.invalidRequest(\"files.write requires valid base64 data\")\n134:             }\n135:             try await HanlinHostServicesBroker.shared.writeFile(\n136:                 virtualPath: request.path,\n137:                 area: try Self.area(request.area),\n138:                 data: data,\n139:                 context: context\n140:             )\n141:             return \"{\\\"ok\\\":true}\"\n142: \n143:         case \"files.delete\":\n144:             let request = try JSONDecoder().decode(FileRequest.self, from: payloadData)\n145:             try await HanlinHostServicesBroker.shared.deleteFile(\n146:                 virtualPath: request.path,\n147:                 area: try Self.area(request.area),\n148:                 context: context\n149:             )\n150:             return \"{\\\"ok\\\":true}\"\n151: \n152:         case \"files.list\":\n153:             let request = try JSONDecoder().decode(FileListRequest.self, from: payloadData)\n154:             let files = try await HanlinHostServicesBroker.shared.listFiles(\n155:                 area: try Self.area(request.area),\n156:                 context: context\n157:             )\n158:             return try Self.encode([\"files\": files])\n159: \n160:         case \"liveActivities.areEnabled\", \"liveActivities.list\", \"liveActivities.start\", \"liveActivities.update\", \"liveActivities.end\":\n161:             return try await HanlinScriptingPlatform.shared.invokeLiveActivity(operation: operation, payloadJSON: payloadJSON, context: context)\n162: \n163:         case \"widgets.publishPrepared\":\n164:             guard case let .object(object) = try HanlinJSONValue.decodeCanonicalJSON(payloadData, limits: .unbounded),\n165:                   object[\"engine\"] == .string(\"expo\"),\n166:                   case let .string(entrypointID)? = object[\"entrypointID\"],\n167:                   case let .object(rawProps)? = object[\"props\"] else {\n168:                 throw HanlinHostServiceError.invalidRequest(\"Prepared widget publication requires engine expo, entrypointID and a JSON props object\")\n169:             }\n170:             let variantID: String\n171:             if let value = object[\"variantID\"] {\n172:                 guard case let .string(value) = value else {\n173:                     throw HanlinHostServiceError.invalidRequest(\"Widget variantID must be a string\")\n268: \n269:     public func executePython(source: String) async throws -> String {\n270:         return try await executeRuntime(kind: \"python\", source: source)\n271:     }\n272: \n273:     public func readFile(path: String, area: String) async throws -> String {\n274:         let dataArea: HanlinMiniAppDataArea = switch area.lowercased() {\n275:         case \"documents\": .documents\n276:         case \"state\": .state\n277:         case \"cache\": .cache\n278:         default: .data\n279:         }\n280:         let data = try await HanlinHostServicesBroker.shared.readFile(virtualPath: path, area: dataArea, context: context)\n281:         guard let str = String(data: data ?? Data(), encoding: .utf8) else {\n282:             throw HanlinHostServiceError.invalidRequest(\"Failed to decode file as UTF-8 string: \\(path)\")\n283:         }\n284:         return str\n285:     }\n286: \n287:     public func writeFile(path: String, content: String, area: String) async throws {\n288:         let dataArea: HanlinMiniAppDataArea = switch area.lowercased() {\n289:         case \"documents\": .documents\n290:         case \"state\": .state\n291:         case \"cache\": .cache\n292:         default: .data\n293:         }\n294:         let data = content.data(using: .utf8) ?? Data()\n295:         try await HanlinHostServicesBroker.shared.writeFile(virtualPath: path, area: dataArea, data: data, context: context)\n296:     }\n297: \n298:     public func executeSQLite(sql: String, params: [String]?) async throws -> String {\n299:         return try await HanlinSQLiteHostAdapter.shared.fetchAllJSON(handle: \"default\", sql: sql, arguments: params, context: context)\n300:     }\n301: \n302:     public func fetchURL(urlString: String) async throws -> String {\n303:         try await HanlinHostServicesBroker.shared.requireCapability(\"network\", context: context)\n304:         guard let url = URL(string: urlString), url.scheme?.lowercased() == \"https\" else {\n305:             throw HanlinHostServiceError.invalidRequest(\"Invalid or non-HTTPS URL: \\(urlString)\")\n306:         }\n307:         var request = URLRequest(url: url)\n308:         request.timeoutInterval = 15\n309:         let (data, response) = try await URLSession.shared.data(for: request)\n310:         guard let http = response as? HTTPURLResponse else {\n311:             throw HanlinHostServiceError.invalidRequest(\"Invalid server response.\")\n312:         }\n313:         guard (200...299).contains(http.statusCode) else {\n314:             throw HanlinHostServiceError.invalidRequest(\"HTTP \\(http.statusCode) error\")\n315:         }\n316:         return \"HTTPS \\(http.statusCode), \\(data.count) bytes\""
+    },
+    "AI_HLY/Downstream/HostServices/Core/HanlinHostServicesBroker.swift": {
+      "bytes": 6048,
+      "sha256": "4ccf44e7f7922601a5657a79e365588aefc780fdeb0445a68d165bc561f1b8be",
+      "excerpts": "78: \n79:     private func resolveDataStore() async -> HanlinMiniAppDataStore {\n80:         await Self._dataStore\n81:     }\n82: \n83:     func readFile(\n84:         virtualPath: String,\n85:         area: HanlinMiniAppDataArea,\n86:         context: HanlinHostCallContext\n87:     ) async throws -> Data? {\n88:         try await requireCapability(\"files\", context: context)\n89:         let fileURL = try await HanlinFileService.physicalURL(\n90:             for: virtualPath,\n91:             area: area,\n92:             scope: context.storageScope,\n93:             context: context\n94:         )\n95:         guard FileManager.default.fileExists(atPath: fileURL.path(percentEncoded: false)) else {\n96:             return nil\n97:         }\n98:         return try Data(contentsOf: fileURL)\n99:     }\n100: \n101:     func writeFile(\n102:         virtualPath: String,\n103:         area: HanlinMiniAppDataArea,\n104:         data: Data,\n105:         context: HanlinHostCallContext\n106:     ) async throws {\n107:         try await requireCapability(\"files\", context: context)\n108:         let fileURL = try await HanlinFileService.physicalURL(\n109:             for: virtualPath,\n110:             area: area,\n111:             scope: context.storageScope,\n112:             context: context\n113:         )\n114:         let parent = fileURL.deletingLastPathComponent()\n115:         try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)\n116:         try data.write(to: fileURL, options: .atomic)\n117:     }\n118: \n119:     func deleteFile(\n120:         virtualPath: String,\n121:         area: HanlinMiniAppDataArea,\n122:         context: HanlinHostCallContext\n123:     ) async throws {\n124:         try await requireCapability(\"files\", context: context)\n125:         let fileURL = try await HanlinFileService.physicalURL(\n126:             for: virtualPath,\n127:             area: area,\n128:             scope: context.storageScope,\n129:             context: context\n130:         )\n131:         if FileManager.default.fileExists(atPath: fileURL.path(percentEncoded: false)) {\n132:             try FileManager.default.removeItem(at: fileURL)\n133:         }\n134:     }\n135: \n136:     func listFiles(\n137:         area: HanlinMiniAppDataArea,\n138:         context: HanlinHostCallContext\n139:     ) async throws -> [String] {\n140:         try await requireCapability(\"files\", context: context)\n141:         if case .app(let appID) = context.storageScope {\n142:             return try await resolveDataStore().list(appID: appID, area: area)\n143:         }\n144:         let areaDir = try await HanlinFileService.physicalURL(\n145:             for: \"temp-probe\",\n146:             area: area,\n147:             scope: context.storageScope,\n148:             context: context\n149:         ).deletingLastPathComponent()\n150:         let fm = FileManager.default\n151:         guard fm.fileExists(atPath: areaDir.path(percentEncoded: false)) else {\n152:             return []\n153:         }\n154:         return try fm.contentsOfDirectory(atPath: areaDir.path(percentEncoded: false))\n155:     }\n156: }"
+    },
+    "Scripts/MiniApps/Examples/sdk-only-departure-budget/package.json": {
+      "bytes": 223,
+      "sha256": "eaca3101f64376e4a2f23475839757d2215fc565b8be582d5e40e0542c89734b",
+      "excerpts": "1: {\n2:   \"name\": \"departure-budget\",\n3:   \"version\": \"1.0.0\",\n4:   \"private\": true,\n5:   \"main\": \"index.ts\",\n6:   \"dependencies\": {\n7:     \"@expo/ui\": \"58.0.29\",\n8:     \"expo\": \"58.0.26\",\n9:     \"react\": \"19.3.0\",\n10:     \"react-native\": \"0.88.1\"\n11:   }\n12: }"
+    }
+  },
+  "upstreamDeclarations": {
+    "package.json": {
+      "bytes": 6032,
+      "sha256": "5332dd3b83612fcc7e30f50cb2e137f1e0051b6b2032b0d006f5840a13cf5281"
+    },
+    "build/swift-ui/index.d.ts": {
+      "bytes": 2087,
+      "sha256": "34337aa7e5cdad0003eaf593019f512a6f45b00a7648c208771f0e74ce0ca854"
+    },
+    "build/swift-ui/Host/index.d.ts": {
+      "bytes": 3076,
+      "sha256": "1eedbb302a39a7cd9d1c8773de502b23a948cf300e0dd9fd97e03a2ee68e1056"
+    },
+    "build/swift-ui/Button/index.d.ts": {
+      "bytes": 1946,
+      "sha256": "d7b512123183a2c52b26d1866d6cfbc471d8ca877667d5550f67b950af681c4c"
+    },
+    "build/swift-ui/Form/index.d.ts": {
+      "bytes": 276,
+      "sha256": "5199a587e9b2ab9df7defa53e1c560104d7417e3d54a68e38f93867bd25a39be"
+    },
+    "build/swift-ui/Section/index.d.ts": {
+      "bytes": 1149,
+      "sha256": "6beb714ccc47804d10ecc358534d0b5a78546ffae90692bd338bfc4a666e87d6"
+    },
+    "build/swift-ui/Picker/index.d.ts": {
+      "bytes": 1292,
+      "sha256": "13b57df67512dd37b98173595a2bf44b4b90e84e7511490d08e9b1f4ef17703a"
+    },
+    "build/swift-ui/TextField/index.d.ts": {
+      "bytes": 3782,
+      "sha256": "3c642867d19b1087698b683c427362bffe2b0ca0d1c7ee3906c6f0912556fb64"
+    },
+    "build/swift-ui/ProgressView/index.d.ts": {
+      "bytes": 1018,
+      "sha256": "430c38a890e2f314277954bc606b1aaa1994ad34f369d5e13701aaf13e3b29b9"
+    },
+    "build/swift-ui/Stepper/index.d.ts": {
+      "bytes": 703,
+      "sha256": "2fd6e6a1836a60382c2f62125ca685987ed833497cb27a2ff070f6880db5508d"
+    },
+    "build/State/useNativeState.d.ts": {
+      "bytes": 1882,
+      "sha256": "be05de4488b4749f37c1d1035f05c3395ba6877b3a2c1c864428ccbe54980e24"
+    }
+  },
+  "additionalUpstreamModifiers": {
+    "build/swift-ui/modifiers/index.d.ts": {
+      "bytes": 75509,
+      "sha256": "31151f3ee5006c02413b85dfe233a857facaa9b004bc8c95150de7aa19c3b6a3",
+      "declarations": [
+        {
+          "line": 450,
+          "source": " */\nexport declare const disabled: (disabled?: boolean) => ModifierConfig;\n/**\n * Adds a redaction reason to this view hierarchy, replacing rendered content\n * with placeholders. Useful for skeleton loading states. Maps to SwiftUI's\n * `redacted(reason:)`.\n *\n * `placeholder` redacts the whole subtree; `privacy` and `invalidated` redact\n * only descendants marked `privacySensitive()` or `invalidatableContent()`.\n * Reasons are additive and can be combined in an array; use `unredacted()` to\n * exempt a subtree. The `invalidated` reason requires iOS 17+.\n *\n * @param reasons - The redaction reason or reasons to apply (an empty array applies none). Defaults to `'placeholder'`.\n * @see Official [SwiftUI documentation](https://developer.apple.com/documentation/swiftui/view/redacted(reason:)).\n */\nexport declare const redacted: (reasons?: \"placeholder\" | \"privacy\" | \"invalidated\" | (\"placeholder\" | \"privacy\" | \"invalidated\")[]) => ModifierConfig;\n/**"
+        },
+        {
+          "line": 769,
+          "source": " */\nexport declare const accessibilityIdentifier: (identifier: string) => ModifierConfig;\n/**\n * Marks the view as decoratively-named so VoiceOver and other assistive\n * technologies skip it during element traversal. Useful for hero icons or\n * presentational imagery that's already described by adjacent text.\n *\n * @param hidden - Whether the view should be hidden from accessibility. Defaults to `true`.\n * @see Official [SwiftUI documentation](https://developer.apple.com/documentation/swiftui/view/accessibilityhidden(_:)).\n */\nexport declare const accessibilityHidden: (hidden?: boolean) => ModifierConfig;\n/**\n * Controls how a view's child accessibility elements are exposed, mirroring SwiftUI's\n * `accessibilityElement(children:)`. It creates a new accessibility element (or modifies\n * the existing one) and applies the chosen behavior to the subtree.\n *\n * Complements `accessibilityHidden`, which hides a single leaf, by acting on the whole subtree."
+        },
+        {
+          "line": 1000,
+          "source": " */\nexport declare const multilineTextAlignment: (alignment: \"center\" | \"leading\" | \"trailing\") => ModifierConfig;\n/**\n * Controls whether people can select text within this view.\n * @param value - Enable selection\n * @see Official [SwiftUI documentation](https://developer.apple.com/documentation/swiftui/view/textselection(_:)).\n */\nexport declare const textSelection: (value: boolean) => ModifierConfig;\n/**\n * The distance in points between the bottom of one line fragment and the top of the next.\n * @param value - The amount of space between the bottom of one line and the top of the next line in points. This value is always nonnegative. Otherwise, the default value will be used.\n * @see Official [SwiftUI documentation](https://developer.apple.com/documentation/swiftui/view/linespacing(_:)).\n */\nexport declare const lineSpacing: (value: number) => ModifierConfig;\n/**\n * Sets the total line height for text in this view.\n * @param value - The line height in points."
+        },
+        {
+          "line": 1098,
+          "source": " */\nexport declare const font: (params: {\n    /** Custom font family name. */\n    family?: string;\n    /**\n     * Font size in points. Ignored when only `textStyle` is set.\n     *\n     * @default 17\n     */\n    size?: number;\n    /** Font weight. */\n    weight?: \"ultraLight\" | \"thin\" | \"light\" | \"regular\" | \"medium\" | \"semibold\" | \"bold\" | \"heavy\" | \"black\";\n    /** Font design. Applied when no `family` is provided. `Font.custom` always uses the embedded font's own design. */\n    design?: \"default\" | \"rounded\" | \"serif\" | \"monospaced\";\n    /**\n     * SwiftUI text style. When set, the resulting font scales with the user's\n     * Dynamic Type setting."
+        }
+      ]
+    },
+    "build/swift-ui/modifiers/pickerStyle.d.ts": {
+      "bytes": 414,
+      "sha256": "ba0467f10d879be2cb02f34861453c2aaf83c4a4773523d09fc9595cf0177b52",
+      "declarations": [
+        {
+          "line": 7,
+          "source": " */\nexport declare const pickerStyle: (style: PickerStyleType) => import(\"./createModifier\").ModifierConfig;"
+        }
+      ]
+    },
+    "build/swift-ui/modifiers/tag.d.ts": {
+      "bytes": 294,
+      "sha256": "812c54e466625dcc7ebcf8bbce36944d15e57feaa2ae49e0c4e2ad54a8aa1f14",
+      "declarations": [
+        {
+          "line": 6,
+          "source": " */\nexport declare const tag: (tag: string | number) => import(\"./createModifier\").ModifierConfig;"
+        }
+      ]
+    }
+  },
+  "upstreamScope": "Original installed source/declaration read-only join, not admitted shipping SDK.",
+  "rawCountScope": {
+    "modelCases": 11,
+    "failed": 0,
+    "skipped": 0,
+    "finalTSXSyntaxFiles": 2,
+    "syntaxNotBehaviorTests": true,
+    "newExamplesNoInventedRegressionBaseline": true
+  },
+  "openGates": [
+    "Admitted original SDK/resolver/Metro and package import",
+    "Actual native upstream controls and Host file calls",
+    "Corrupt load/reset and stale event behavior in native app",
+    "RTL/LTR/window interaction and upgrade/reopen/isolation",
+    "Physical device",
+    "Swift/NativeScript family equivalents",
+    "All five W4 generated demo acceptance",
+    "Advanced visual composition/variants/state-events/themes"
+  ],
+  "asana": {
+    "task": "1221078484607767",
+    "refreshedModifiedAt": "2026-12-04T04:28:04.664Z",
+    "scope": "W4 remains open; first two example source leaves only."
+  },
+  "at": "2026-12-04T04:35:23.615268+00:00"
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-04T03:41:31.764920+00:00",
+  "sourceBase": "d5979be70f03716cddd7df6c7a96e5ddea0b61f7",
+  "sourceSHA256": {
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs": "d024c96963a5ed7dc1a558ae05b48237a478d477e098fa69f9671bcf1ba3ef40",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs": "6a31140087b8779488c2d4c60c45b6a7378fbb0a7426394282a15f58fc21b6d6",
+    "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift": "55771f56c94a2afa37f96130dc8253b3873ddad7a3043ba8ac7842cc8ddd15bf"
+  },
+  "originalEditorTestSHA256": "6d4830d3ac40687f2e89e4a4d0ebb9af6660cbbe75d56bd8a6397392606e4480",
+  "originalEightCasesUnchangedExceptExistingOperationImport": true,
+  "uniqueCases": 21,
+  "newCases": 13,
+  "caseNames": [
+    "original TypeScript supplies member completion and declaration documentation",
+    "original TypeScript provides active parameter hints and UTF-16 positions",
+    "unsaved overlay diagnostics use canonical strict compiler and never rewrite source",
+    "editor refuses cursor and project path escapes, including symlinks",
+    "original runtime editor completes catalog operation IDs, parameters and results",
+    "original MiniApp facade receives generated native parameter and result help",
+    "same source revision receives fresh completions when native catalog bytes change",
+    "JavaScriptCore completion follows the existing synchronous Apple global",
+    "visual Expo literals come from the original checker and exact SDK declaration",
+    "visual Expo proposal preserves UTF-16 surroundings and validates through the original compiler",
+    "visual NativeScript assignment uses its actual class and round-trips a numeric setter",
+    "visual original literal enum rejects values that are absent from its declaration",
+    "visual edit rejects stale source versions and equal-version changed bytes",
+    "visual edit rejects changed original SDK and native declaration identities",
+    "visual JSX spreads and dynamic callbacks never authorize literal rewrites",
+    "visual NativeScript readonly and nonliteral properties remain explicit unsupported nodes",
+    "visual local components cannot impersonate this engine original SDK declarations",
+    "visual implicit boolean insertion is AST-bounded and validates without rewriting its neighbors",
+    "visual requests cannot supply their own spans or nonfinite numeric values",
+    "visual declaration revision changes retire old property identities without a fabricated edit",
+    "visual declaration symlinks outside the original SDK never expose editable provenance"
+  ],
+  "nativeScriptCompatibilityCases": [
+    "visual NativeScript assignment uses its actual class and round-trips a numeric setter",
+    "visual original literal enum rejects values that are absent from its declaration",
+    "visual NativeScript readonly and nonliteral properties remain explicit unsupported nodes",
+    "visual requests cannot supply their own spans or nonfinite numeric values"
+  ],
+  "baseline": {
+    "pass": 0,
+    "fail": 2,
+    "sourceSHA256": {
+      "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs": "6a3273b004edfa7d5969e6b4c7b6fd9bc4084474e81b1c00da4178909cf357de",
+      "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs": "6a31140087b8779488c2d4c60c45b6a7378fbb0a7426394282a15f58fc21b6d6"
+    }
+  },
+  "candidate": {
+    "pass": 21,
+    "fail": 0,
+    "skip": 0,
+    "node": "v24.5.0",
+    "compiler": "6.0.3"
+  },
+  "nativeScriptCompatibility": {
+    "pass": 4,
+    "fail": 0,
+    "skip": 0,
+    "compiler": "5.9.3",
+    "additionalUniqueCases": 0
+  },
+  "gates": {
+    "originalTypeScriptFixtureComponent": "PASS",
+    "originalUpstreamExamplesCurrentSDK": "PENDING original producer directory and source/compiler receipt",
+    "fullSwiftBridgeTargetTypecheck": "NOT_RUN",
+    "nativeStudioInteraction": "NOT_RUN",
+    "device": "NOT_RUN",
+    "shippingHostAdmission": "NOT_RUN"
+  },
+  "rawArtifacts": {
+    "baseline.tap": {
+      "sha256": "40e895a99447b61009b69197efcbdb31a10b1f50697c888a6d1106dbb0299c7d",
+      "bytes": 12797
+    },
+    "baseline.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "baseline.receipt.json": {
+      "sha256": "e89fb179a9d8d25ff87e56e7c0ea4d4c87bd43f4dcc4eebeefc3f6311d23eaa1",
+      "bytes": 915
+    },
+    "candidate.tap": {
+      "sha256": "ceb285a2368d6574f38cecf34cb92eb464444aab7ecb72a5152251103da68f8b",
+      "bytes": 5022
+    },
+    "candidate.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "candidate.receipt.json": {
+      "sha256": "c978baf8bf78b3f81c50bc723f95f52bd9ee2a914f4b2781022a36d4c5f342d2",
+      "bytes": 1739
+    },
+    "nativescript.tap": {
+      "sha256": "6517c7fe7a576755f67f840d36d2d99f2945c4e438ff6c324fd267b2369731ee",
+      "bytes": 1069
+    },
+    "nativescript.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "nativescript.receipt.json": {
+      "sha256": "c251e844bca98ddfb6c1dd1e6b5b353d9ff8bae10b87d45aeef47f62d4a66256",
+      "bytes": 1838
+    },
+    "run-baseline.py": {
+      "sha256": "d30f6a35f914df6ad4972a68a9857f8da9a8be7329e0104c8acfd5b111769b64",
+      "bytes": 1498
+    },
+    "run-candidate.py": {
+      "sha256": "8813b9aab6bc260ec4df9e3fa7972ebd5e60f54b830a06b4d39fe46bcf0fe570",
+      "bytes": 2000
+    },
+    "run-nativescript.py": {
+      "sha256": "c912fd7883bd8d51be9b7e3cf9888f1ea9728d779dd535324a3df9f15f9c3d53",
+      "bytes": 2104
+    }
+  }
+}

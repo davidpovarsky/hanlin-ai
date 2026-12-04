@@ -1,0 +1,104 @@
+{
+  "created_at": "2026-12-04T03:41:38.335377+00:00",
+  "archive_sha256": "dc7eab7052111b773a175ac6142d5b9678cca24e17f8ad5932c792d1ff8c065d",
+  "archive_bytes": 43532,
+  "members": {
+    "HanlinNativePresentation.baseline.swift": {
+      "bytes": 19090,
+      "sha256": "a9e87935202eb8e512e9f230c0381aaa217f1626e50ca48a461ca3f34f2f0b36"
+    },
+    "HanlinNativePresentation.candidate.swift": {
+      "bytes": 19185,
+      "sha256": "c11e45a4bdf42679f1ed3608bcf11752752ee0d591f2eca2699e12c00ec89f60"
+    },
+    "HanlinNativePresentationView.baseline.swift": {
+      "bytes": 14179,
+      "sha256": "27e9176daefc266973d251131eb2b02e419f6ce8de4f771d4633ff9ceaedf3ee"
+    },
+    "HanlinNativePresentationView.candidate.swift": {
+      "bytes": 14602,
+      "sha256": "2fc21502dad49b6eb888c9c53bec8b504e4990e51deea4515c5975153a276f4e"
+    },
+    "Package.before.swift": {
+      "bytes": 1690,
+      "sha256": "c8add7452cbca0f89802696b0f6ac24c901e4e848ece3b49b5e074c57f0e04f8"
+    },
+    "Package.resolved": {
+      "bytes": 1733,
+      "sha256": "1111cd7220323be9e2091de4a7689c44af71ed3f665ae46b55bef1fc9eb4df1f"
+    },
+    "Package.swift": {
+      "bytes": 2073,
+      "sha256": "678ab784de3d08f3c137ef46d2d28473ea06cb9148a00c82d06c427a4827faa0"
+    },
+    "SOURCE-DIFF.patch": {
+      "bytes": 2494,
+      "sha256": "6c5c894e91e2f6d5c15f09ab728e0af49402eca83e924ea082911da87e6ea964"
+    },
+    "SOURCE-INPUT-MEMBERSHIP.json": {
+      "bytes": 5046,
+      "sha256": "4aa41c7528275a0669be0a24f7c054e593c205cad413717fd6a8e8f20bf027cf"
+    },
+    "SOURCE-MANIFEST.json": {
+      "bytes": 2090,
+      "sha256": "bf0a7aa597d11d31c1c40096db8576f7323e2c888af6d3a32ab34302c884798f"
+    },
+    "baseline-results.json": {
+      "bytes": 2646,
+      "sha256": "ef12adc92de70416508f3910fb7c7877942b981c784185af6be4f686a97c5f1d"
+    },
+    "baseline-runner.log": {
+      "bytes": 2428,
+      "sha256": "4ce44aac6efc3a8666ea4d0652a836daaa6640ada01d1353c67513afed4c0ae7"
+    },
+    "baseline.log": {
+      "bytes": 5088,
+      "sha256": "74708606bad8953f713206ad112310e43bc83decb41f1a6c367b2cc185bae79a"
+    },
+    "candidate-results.json": {
+      "bytes": 2810,
+      "sha256": "25cccff0b90b2c7a632ded9324297bd8abc41dbe924ad4ed383bf71643677b4a"
+    },
+    "candidate-runner.log": {
+      "bytes": 2586,
+      "sha256": "2410dc356c889f9d3ccdb020a10a4945d4ae136347bbfbe2bb20a1f9a47bab22"
+    },
+    "candidate.log": {
+      "bytes": 4181,
+      "sha256": "04e6b38b60140d0f22e886619302d7d6778e32b3d26c39f6c0cfb160cab63427"
+    },
+    "native-view-parse.json": {
+      "bytes": 805,
+      "sha256": "49fc6a0603a3c0eba17fc8d4eec65ec8b3a336a5dbd14d0dc3bad82a88f11f0c"
+    },
+    "original/HanlinExpoWidgetInteractions.js": {
+      "bytes": 3936,
+      "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00"
+    },
+    "original/HanlinExpoWidgetsRuntime.swift": {
+      "bytes": 5638,
+      "sha256": "cf2b278230ac56365825094e6c6360a386a7ff7c507a6684196ab8c5726038c0"
+    },
+    "qualification/platform-source-manifest.json": {
+      "bytes": 103732,
+      "sha256": "5b19a7b8515c9f1c9fab5dd12daa49daa8986a68749385034bc317bfe495be45"
+    },
+    "run.py": {
+      "bytes": 4897,
+      "sha256": "c6af47a44bf2a00aa54c66136f9a2d00a3b9df7befc38f73b24e1b55b1d28847"
+    },
+    "stage-manifest.json": {
+      "bytes": 1705,
+      "sha256": "6b3b0d5c75ce115e1c4f661566412b890bfa9c9ca2084b883fb49ab0358d172d"
+    },
+    "test/HanlinExpoNativePresentationToggleTests.swift": {
+      "bytes": 8778,
+      "sha256": "d6d8a756045896e0c61ac427adfafe8dbc66a79482630ec3b3e1443817cf8cdd"
+    },
+    "toolchain.json": {
+      "bytes": 212,
+      "sha256": "87357946086891205de3c89755b0cdb1111632d7c87dfda7362c428c510f7ed0"
+    }
+  },
+  "all_members_readback_verified": true
+}

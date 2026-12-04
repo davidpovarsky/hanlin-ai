@@ -1,5 +1,6 @@
 import HanlinPresentationKit
 import HanlinLocalization
+import HanlinPlatformContracts
 import HanlinScriptStore
 import HanlinScriptExtensions
 import QuickLook
@@ -12,6 +13,7 @@ struct ChavrusaShareInboxView: View {
     @State private var legacyItems: [ChavrusaSharedItem] = []
     @State private var hasUnreadableItems = false
     @State private var loadFailed = false
+    @State private var hasLoaded = false
     @State private var previewFile: URL?
     @State private var receipts: [UUID: HanlinInvocationReceipt] = [:]
     @State private var commands: [UUID: HanlinScriptResumeCommand] = [:]
@@ -21,47 +23,50 @@ struct ChavrusaShareInboxView: View {
     @State private var preparingDraft: UUID?
     @State private var draftFailed = false
     @State private var draftFailure = ""
+    @State private var removal: Removal?
+    @State private var showsRemovalConfirmation = false
+    @State private var retrySelection: (batchID: UUID, target: ChavrusaShareActionTarget)?
+    @State private var showsRetryConfirmation = false
+    @State private var unavailableFiles: Set<UUID> = []
+    @State private var removalFailed = false
+
+    private enum Removal {
+        case batch(UUID), legacy(UUID)
+    }
 
     var body: some View {
         List {
-            Section {
-                if useInChat != nil {
-                    Text("Choose a batch to add its text, links and files to your current draft. Nothing is sent until you tap Send.", bundle: HanlinLocalization.bundle)
-                        .font(HanlinTypography.footnote).foregroundStyle(.secondary)
-                } else {
-                    Text("These items are saved on this device. Choose a MiniApp action to send a batch. Its actual status and result appear below.", bundle: HanlinLocalization.bundle)
-                        .font(HanlinTypography.footnote).foregroundStyle(.secondary)
+            if !hasLoaded && !loadFailed {
+                Section {
+                    ProgressView {
+                        Text("Loading shared items…", bundle: HanlinLocalization.bundle)
+                    }
                 }
-                if batches.isEmpty && legacyItems.isEmpty && !loadFailed {
-                    Text("No shared items yet", bundle: HanlinLocalization.bundle).foregroundStyle(.secondary)
+            }
+            if hasLoaded && batches.isEmpty && legacyItems.isEmpty && !loadFailed && !hasUnreadableItems {
+                Section {
+                    Text("No shared items yet", bundle: HanlinLocalization.bundle)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("hanlin-share-empty")
                 }
             }
             if loadFailed || hasUnreadableItems {
                 Section {
-                    Label(hanlin: "Some shared items couldn’t be read. Their original files were kept.", systemImage: "exclamationmark.triangle")
+                    Label(hanlin: "Some shared items are unavailable.", systemImage: "exclamationmark.triangle")
                         .foregroundStyle(.orange)
+                }
+            }
+            if !platform.resumeCommandRejections.isEmpty {
+                Section {
+                    Label(hanlin: "Some saved actions couldn’t be read.", systemImage: "exclamationmark.triangle")
+                        .foregroundStyle(.orange)
+                        .accessibilityIdentifier("hanlin-pending-action-warning")
                 }
             }
             ForEach(batches) { batch in
                 Section {
                     ForEach(batch.items) { item in
-                        switch item.content {
-                        case .text, .url:
-                            Text(item.text ?? "").textSelection(.enabled)
-                        case .file:
-                            Button {
-                                Task {
-                                    do { previewFile = try await ChavrusaShareInbox.shared.ownedFile(batchID: batch.id, itemID: item.id) }
-                                    catch { loadFailed = true }
-                                }
-                            } label: {
-                                Label(item.name ?? String(localized: "Shared file", bundle: HanlinLocalization.bundle), systemImage: "doc")
-                            }
-                            .accessibilityIdentifier("hanlin-share-file-\(item.id.uuidString.lowercased())")
-                        case .rejected:
-                            Label(hanlin: "This item could not be loaded from the source app.", systemImage: "exclamationmark.triangle")
-                                .foregroundStyle(.secondary)
-                        }
+                        sharedItem(item, in: batch)
                     }
                     if let useInChat {
                         Button {
@@ -84,20 +89,47 @@ struct ChavrusaShareInboxView: View {
                     } else {
                         deliveryControls(for: batch)
                     }
-                } header: { Text(batch.createdAt, style: .date) }
+                } header: {
+                    HStack {
+                        Text(batch.createdAt, style: .date)
+                        Spacer()
+                        Menu {
+                            Button(hanlin: "Remove from Shared Items", role: .destructive) {
+                                removal = .batch(batch.id)
+                                showsRemovalConfirmation = true
+                            }
+                            .disabled(!canRemove(batch.id))
+                        } label: {
+                            Label(hanlin: "Shared item actions", systemImage: "ellipsis")
+                                .labelStyle(.iconOnly)
+                        }
+                        .accessibilityIdentifier("hanlin-share-options-" + batch.id.uuidString.lowercased())
+                        .accessibilityValue(batchAccessibilitySummary(batch))
+                    }
+                }
             }
             if !legacyItems.isEmpty {
-                Section(hanlin: "Earlier Shared Items") {
+                Section {
                     ForEach(legacyItems) { item in
-                        if let text = item.text { Text(text).textSelection(.enabled) }
-                        else if let url = item.url, !url.isFileURL { Text(url.absoluteString).textSelection(.enabled) }
-                        else { Text("An earlier file link may no longer be available. The original record was kept.", bundle: HanlinLocalization.bundle) }
+                        legacyItem(item)
+                            .swipeActions(allowsFullSwipe: false) {
+                                Button(hanlin: "Remove", role: .destructive) {
+                                    removal = .legacy(item.id)
+                                    showsRemovalConfirmation = true
+                                }
+                            }
+                            .contextMenu {
+                                Button(hanlin: "Remove from Shared Items", role: .destructive) {
+                                    removal = .legacy(item.id)
+                                    showsRemovalConfirmation = true
+                                }
+                            }
                     }
                 }
             }
         }
         .navigationTitle(Text("Shared Items", bundle: HanlinLocalization.bundle))
-        .accessibilityIdentifier("hanlin-share-inbox")
+        .accessibilityIdentifier(hasLoaded ? "hanlin-share-inbox" : "hanlin-share-inbox-loading")
         .task {
 #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
             if let raw = ProcessInfo.processInfo.environment["HANLIN_SHARE_DRAFT_ACCEPTANCE_ID"],
@@ -109,6 +141,31 @@ struct ChavrusaShareInboxView: View {
             await reload()
         }
         .onDisappear { draftTask?.cancel() }
+        .confirmationDialog(Text("Remove from Shared Items?", bundle: HanlinLocalization.bundle),
+                            isPresented: $showsRemovalConfirmation, titleVisibility: .visible) {
+            Button(hanlin: "Remove", role: .destructive) {
+                guard let selected = removal else { return }
+                removal = nil
+                Task { await remove(selected) }
+            }
+            Button(hanlin: "Cancel", role: .cancel) { removal = nil }
+        } message: {
+            Text("Original files and completed action results are kept.", bundle: HanlinLocalization.bundle)
+        }
+        .confirmationDialog(Text("Run this action again?", bundle: HanlinLocalization.bundle),
+                            isPresented: $showsRetryConfirmation, titleVisibility: .visible) {
+            Button(hanlin: "Try again") {
+                guard let selected = retrySelection else { return }
+                retrySelection = nil
+                retry(selected.batchID, target: selected.target)
+            }
+            Button(hanlin: "Cancel", role: .cancel) { retrySelection = nil }
+        }
+        .alert(Text("Couldn’t remove shared item", bundle: HanlinLocalization.bundle), isPresented: $removalFailed) {
+            Button(hanlin: "OK", role: .cancel) {}
+        } message: {
+            Text("The item was kept. Try again after its action has stopped.", bundle: HanlinLocalization.bundle)
+        }
         .alert(Text("Couldn’t add shared items", bundle: HanlinLocalization.bundle), isPresented: $draftFailed) {
             Button(hanlin: "OK", role: .cancel) {}
         } message: { Text(draftFailure) }
@@ -135,17 +192,131 @@ struct ChavrusaShareInboxView: View {
             .sorted { $0.uuidString < $1.uuidString }
     }
 
+    @ViewBuilder private func sharedItem(_ item: HanlinShareItem, in batch: HanlinShareBatch) -> some View {
+        switch item.content {
+        case .text, .url:
+            Label {
+                Text(item.text ?? "").textSelection(.enabled)
+            } icon: {
+                Image(systemName: item.content == .url ? "link" : "text.alignleading")
+            }
+        case .file:
+            Button {
+                Task {
+                    do {
+                        previewFile = try await ChavrusaShareInbox.shared.ownedFile(batchID: batch.id, itemID: item.id)
+                        unavailableFiles.remove(item.id)
+                    } catch { unavailableFiles.insert(item.id) }
+                }
+            } label: {
+                Label {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(item.name ?? String(localized: "Shared file", bundle: HanlinLocalization.bundle))
+                        if unavailableFiles.contains(item.id) {
+                            Text("File unavailable", bundle: HanlinLocalization.bundle)
+                                .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                        } else if let bytes = item.bytes {
+                            Text(ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file))
+                                .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                } icon: { Image(systemName: "doc") }
+            }
+            .accessibilityIdentifier("hanlin-share-file-\(item.id.uuidString.lowercased())")
+        case .rejected:
+            Label(hanlin: "Item unavailable", systemImage: "exclamationmark.triangle")
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private func legacyItem(_ item: ChavrusaSharedItem) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if let text = item.text, !text.isEmpty {
+                Label { Text(text).textSelection(.enabled) } icon: { Image(systemName: "text.alignleading") }
+            } else if let url = item.url, !url.isFileURL {
+                Label { Text(url.absoluteString).textSelection(.enabled) } icon: { Image(systemName: "link") }
+            } else {
+                Label(item.fileName.map { ($0 as NSString).lastPathComponent }
+                      ?? String(localized: "Shared file", bundle: HanlinLocalization.bundle), systemImage: "doc")
+                Text("File unavailable", bundle: HanlinLocalization.bundle)
+                    .font(HanlinTypography.caption).foregroundStyle(.secondary)
+            }
+            Text(item.createdAt, style: .date)
+                .font(HanlinTypography.caption).foregroundStyle(.secondary)
+        }
+        .accessibilityIdentifier("hanlin-share-legacy-" + item.id.uuidString.lowercased())
+    }
+
+    private func batchAccessibilitySummary(_ batch: HanlinShareBatch) -> String {
+        let summary = batch.items.compactMap { $0.text ?? $0.name }.first { !$0.isEmpty }
+            ?? String(localized: "Shared Items", bundle: HanlinLocalization.bundle)
+        return String(summary.prefix(120))
+    }
+
+    private func canRemove(_ id: UUID) -> Bool {
+        !loadFailed && preparingDraft != id && !submitting.contains(id)
+            && (receipts[id]?.status.isTerminal ?? true)
+    }
+
+    private func remove(_ selected: Removal) async {
+        do {
+            switch selected {
+            case let .batch(id):
+                guard canRemove(id), try platform.resumeReceipt(id)?.status.isTerminal != false else {
+                    removalFailed = true
+                    return
+                }
+                try await ChavrusaShareInbox.shared.removeBatchFromInbox(id)
+            case let .legacy(id):
+                try await ChavrusaShareInbox.shared.removeLegacyItemFromInbox(id)
+            }
+            await reload()
+        } catch { removalFailed = true }
+    }
+
+    private func permitsRetry(_ receipt: HanlinInvocationReceipt) -> Bool {
+        guard receipt.failure != .interruptedOutcomeUnknown else { return false }
+        return [.failed, .cancelled, .expired, .stale].contains(receipt.status)
+    }
+
+    private func retry(_ batchID: UUID, target: ChavrusaShareActionTarget) {
+        guard !submitting.contains(batchID) else { return }
+        submitting.insert(batchID)
+        Task {
+            defer { submitting.remove(batchID) }
+            do {
+                guard let receipt = try platform.resumeReceipt(batchID), permitsRetry(receipt),
+                      platform.shareActionTargets.contains(target) else {
+                    throw HanlinInvocationQueueError.invalidTransition
+                }
+                let successor = try await ChavrusaShareInbox.shared.retryBatch(batchID)
+                // Retries re-enter the original dispatcher; its immutable ID and
+                // generation checks prevent a second execution from repeated taps.
+                try await platform.submitShareBatch(successor.id, to: target)
+                await reload()
+            } catch {
+                actionFailed = true
+                await reload()
+            }
+        }
+    }
+
     @ViewBuilder private func deliveryControls(for batch: HanlinShareBatch) -> some View {
         if let receipt = receipts[batch.id] {
             LabeledContent(hanlin: "Action status", value: statusText(receipt))
                 .accessibilityIdentifier("hanlin-share-status-\(batch.id.uuidString.lowercased())")
-            if let command = commands[batch.id] {
-                Text("\(command.invocation.delivery?.appID.rawValue ?? command.invocation.identity.packageID.rawValue) · \(command.invocation.entityID ?? "")", bundle: HanlinLocalization.bundle)
+            if let command = commands[batch.id], let target = platform.shareActionTargets.first(where: {
+                $0.identity == command.invocation.identity && $0.actionID.rawValue == command.invocation.entityID
+            }) {
+                Text(target.title)
                     .font(HanlinTypography.caption).textSelection(.enabled)
             }
-            if let value = receipt.value,
-               let data = try? JSONEncoder().encode(value), let text = String(data: data, encoding: .utf8) {
-                Text(text).textSelection(.enabled)
+            if let value = receipt.value, let text = resultText(value) {
+                DisclosureGroup {
+                    Text(text).textSelection(.enabled)
+                } label: {
+                    Text("Result", bundle: HanlinLocalization.bundle)
+                }
             }
             if !receipt.status.isTerminal && !receipt.cancellationRequested {
                 Button(hanlin: "Cancel action", role: .destructive) {
@@ -153,10 +324,19 @@ struct ChavrusaShareInboxView: View {
                     catch { actionFailed = true }
                 }
             }
-        } else if platform.shareActionTargets.isEmpty {
-            Text("No installed MiniApp currently declares a supported share action.", bundle: HanlinLocalization.bundle)
-                .font(HanlinTypography.footnote).foregroundStyle(.secondary)
-        } else {
+            if permitsRetry(receipt) && !platform.shareActionTargets.isEmpty {
+                Menu(hanlin: "Try again") {
+                    ForEach(platform.shareActionTargets) { target in
+                        Button(target.title) {
+                            retrySelection = (batch.id, target)
+                            showsRetryConfirmation = true
+                        }
+                    }
+                }
+                .disabled(submitting.contains(batch.id))
+                .accessibilityIdentifier("hanlin-share-retry-" + batch.id.uuidString.lowercased())
+            }
+        } else if !platform.shareActionTargets.isEmpty {
             Menu(hanlin: "Choose MiniApp action") {
                 ForEach(platform.shareActionTargets) { target in
                     Button(target.title) {
@@ -174,17 +354,29 @@ struct ChavrusaShareInboxView: View {
         }
     }
 
+    private func resultText(_ value: HanlinValue) -> String? {
+        switch value {
+        case .null: return nil
+        case let .string(text): return text
+        case let .data(data): return ByteCountFormatter.string(fromByteCount: Int64(data.count), countStyle: .file)
+        default:
+            guard let data = try? value.jsonValue().canonicalJSONData() else { return nil }
+            return String(data: data, encoding: .utf8)
+        }
+    }
+
     private func statusText(_ receipt: HanlinInvocationReceipt) -> String {
-        if receipt.cancellationRequested && !receipt.status.isTerminal { return String(localized: "Cancellation requested; waiting for the action to stop", bundle: HanlinLocalization.bundle) }
+        if receipt.cancellationRequested && !receipt.status.isTerminal { return String(localized: "Cancelling…", bundle: HanlinLocalization.bundle) }
         switch receipt.status {
-        case .queued: return String(localized: "Queued; waiting for the Host", bundle: HanlinLocalization.bundle)
+        case .queued: return String(localized: "Waiting", bundle: HanlinLocalization.bundle)
         case .running: return String(localized: "Running", bundle: HanlinLocalization.bundle)
         case .succeeded: return String(localized: "Completed", bundle: HanlinLocalization.bundle)
         case .cancelled: return String(localized: "Cancelled", bundle: HanlinLocalization.bundle)
         case .expired: return String(localized: "Expired", bundle: HanlinLocalization.bundle)
-        case .stale: return String(localized: "The installed target changed", bundle: HanlinLocalization.bundle)
-        case .needsForeground, .deferred: return String(localized: "Open the target app to continue", bundle: HanlinLocalization.bundle)
-        case .failed: return String(localized: "The action failed; saved items were kept", bundle: HanlinLocalization.bundle)
+        case .stale: return String(localized: "MiniApp changed", bundle: HanlinLocalization.bundle)
+        case .needsForeground: return String(localized: "Open the target app to continue", bundle: HanlinLocalization.bundle)
+        case .deferred: return String(localized: "Action interrupted", bundle: HanlinLocalization.bundle)
+        case .failed: return String(localized: "Action failed", bundle: HanlinLocalization.bundle)
         case .acknowledged: return String(localized: "Acknowledged", bundle: HanlinLocalization.bundle)
         }
     }
@@ -203,11 +395,12 @@ struct ChavrusaShareInboxView: View {
     }
 
     private func reload() async {
+        defer { hasLoaded = true }
         do {
             let scan = try await ChavrusaShareInbox.shared.pendingBatches()
-            batches = scan.batches
+            batches = scan.batches.sorted { $0.createdAt > $1.createdAt }
             hasUnreadableItems = !scan.rejected.isEmpty
-            legacyItems = try await ChavrusaShareInbox.shared.pendingItems()
+            legacyItems = try await ChavrusaShareInbox.shared.pendingItems().sorted { $0.createdAt > $1.createdAt }
             loadFailed = false
             refreshReceipts()
         } catch { loadFailed = true }

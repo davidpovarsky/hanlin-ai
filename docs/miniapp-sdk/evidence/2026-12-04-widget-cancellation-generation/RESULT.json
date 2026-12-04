@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source_commit": "16fb8a3bc7abc3573f0a7807628ce1ec41bd6221",
+  "source_tree": "b94b0ccf4a8dedfaebd1a9f3f55f1eaede5c9a98",
+  "original_generator_sha256": "5b1fb83e86b7993d98d333ce9c3af31da5b657b94d571b035f8dcc75217d2d47",
+  "node": "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+  "node_sha256": "e0e46d3a1c0667117303412647cafcbcefb1be7612493015ec8fd6b7440162a4",
+  "commands": [
+    {
+      "mode": "generate",
+      "command": [
+        "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+        "--jitless",
+        "Scripts/MiniApps/generate-scriptwidget-service-types.mjs"
+      ],
+      "started_at": "2026-12-04T04:43:12.930121+00:00",
+      "finished_at": "2026-12-04T04:43:13.123768+00:00",
+      "returncode": 0,
+      "stdout": "{\"globals\":41,\"nativeObjects\":24,\"nativeMethods\":118,\"output\":\"/mnt/development/projects/worktrees/hanlin-final05-share-20261204/Scripts/MiniApps/scriptwidget\"}\n",
+      "stderr": ""
+    },
+    {
+      "mode": "check",
+      "command": [
+        "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+        "--jitless",
+        "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "--check"
+      ],
+      "started_at": "2026-12-04T04:43:13.123802+00:00",
+      "finished_at": "2026-12-04T04:43:13.288736+00:00",
+      "returncode": 0,
+      "stdout": "{\"globals\":41,\"nativeObjects\":24,\"nativeMethods\":118,\"output\":\"/mnt/development/projects/worktrees/hanlin-final05-share-20261204/Scripts/MiniApps/scriptwidget\"}\n",
+      "stderr": ""
+    }
+  ],
+  "source_rows_verified": 41,
+  "metadata_only_source_hash_deltas": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "before_sha256": "a056b0f95a33dc962c4cf0843369aa599b9351499a2a8206679347a9295a926d",
+      "after_sha256": "3120840d4ff05eb3fd9e4e47f10d9e5b104dc67fec2934df02601278a5b69360"
+    }
+  ],
+  "all_other_58_retained_inputs_unchanged": true,
+  "native_object_count": 24,
+  "native_method_count": 118,
+  "declarations_and_all_other_metadata_unchanged": true,
+  "metadata_before_sha256": "cfa2bedf4d19fc2f36052b8c33699c950a37ce48d1743b303e7bc09ec6fe43b8",
+  "metadata_after_sha256": "3a58fc8f598f4eb0af25ac6b7aedd94c2e257e4e517a6c09516408306f43512d",
+  "scope": "Original source-only generator and check on isolated following-stage composition; no SDK/native/Host producer, catalog, frozen3aeb ref, App, test rerun or upload."
+}

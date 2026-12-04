@@ -162,7 +162,244 @@ struct HanlinScriptingPlatformCompositionTests {
         #expect(platform.importDiagnostics.isEmpty)
     }
 
-    private func makePlatform() -> (URL, HanlinScriptingPlatform, PublicationQueue) {
+    @Test func installingAttemptRetainsItsInputsAndCannotConsumeIdenticalNewPreview() async throws {
+        let firstID = UUID()
+        let secondID = UUID()
+        let checkpoint = ImportCheckpoint(attemptID: firstID)
+        let (root, platform, _) = makePlatform(beforeInstallArtifact: { await checkpoint.pause($0) })
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = try originalExpoArchive()
+        try #require(platform.bootstrapError == nil)
+        #expect(await platform.importPackage(from: archive, attemptID: firstID) == firstID)
+        try #require(platform.canInstallPreview)
+        let digest = try #require(platform.preview?.source.contentSHA256)
+        let firstInput = ownedImportArchive(root: root, attemptID: firstID, source: archive)
+        let secondInput = ownedImportArchive(root: root, attemptID: secondID, source: archive)
+        let installation = Task { await platform.installPreview(expectedAttemptID: firstID) }
+        await checkpoint.waitUntilEntered()
+
+        // Identical bytes deliberately defeat digest/name-based attempt matching.
+        #expect(await platform.importPackage(from: archive, attemptID: secondID) == secondID)
+        #expect(platform.currentImportAttemptID == secondID)
+        #expect(platform.preview?.source.contentSHA256 == digest)
+        #expect(FileManager.default.fileExists(atPath: firstInput.path))
+        #expect(FileManager.default.fileExists(atPath: secondInput.path))
+        #expect(!platform.discardPreview(expectedAttemptID: firstID))
+        if case .installed = await platform.installPreview(expectedAttemptID: firstID) {
+            Issue.record("A stale Install must not install the newer identical preview")
+        }
+        #expect(platform.currentImportAttemptID == secondID)
+        #expect(platform.activity == .previewReady)
+
+        checkpoint.release()
+        let result = await installation.value
+        guard case let .installed(installedID) = result else {
+            Issue.record("The original installation must finish with its real installed ID: \(result)")
+            return
+        }
+        #expect(platform.currentImportAttemptID == secondID)
+        #expect(platform.activity == .previewReady)
+        #expect(platform.preview?.source.contentSHA256 == digest)
+        #expect(platform.canInstallPreview)
+        #expect(platform.canRepairImport)
+        #expect(!FileManager.default.fileExists(atPath: firstInput.path))
+        #expect(FileManager.default.fileExists(atPath: secondInput.path))
+        let firstGeneration = try #require(platform.installedPackages.first {
+            $0.record.installedPackageID == installedID
+        }?.record.activeGeneration)
+
+        guard case let .installed(updatedID) = await platform.installPreview(expectedAttemptID: secondID) else {
+            Issue.record("The newer preview must remain independently installable")
+            return
+        }
+        #expect(updatedID == installedID)
+        #expect(platform.installedPackages.first {
+            $0.record.installedPackageID == installedID
+        }?.record.activeGeneration == firstGeneration + 1)
+        #expect(platform.currentImportAttemptID == nil)
+        #expect(!FileManager.default.fileExists(atPath: secondInput.path))
+    }
+
+    @Test func olderInstallationCannotClearNewerMalformedPackageDiagnostic() async throws {
+        let firstID = UUID()
+        let secondID = UUID()
+        let checkpoint = ImportCheckpoint(attemptID: firstID)
+        let (root, platform, _) = makePlatform(beforeInstallArtifact: { await checkpoint.pause($0) })
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = try originalExpoArchive()
+        let malformed = root.appending(path: "newer-invalid-miniapp.zip")
+        try Data("The newer archive is malformed.".utf8).write(to: malformed)
+        try #require(platform.bootstrapError == nil)
+        #expect(await platform.importPackage(from: archive, attemptID: firstID) == firstID)
+        try #require(platform.canInstallPreview)
+        let firstInput = ownedImportArchive(root: root, attemptID: firstID, source: archive)
+        let secondInput = ownedImportArchive(root: root, attemptID: secondID, source: malformed)
+        let installation = Task { await platform.installPreview(expectedAttemptID: firstID) }
+        await checkpoint.waitUntilEntered()
+        #expect(await platform.importPackage(from: malformed, attemptID: secondID) == secondID)
+        var newerFailure: String?
+        if case let .failed(message) = platform.activity { newerFailure = message }
+        #expect(newerFailure != nil)
+        #expect(FileManager.default.fileExists(atPath: firstInput.path))
+        checkpoint.release()
+        let result = await installation.value
+
+        guard case let .installed(installedID) = result else {
+            Issue.record("An unrelated import failure cannot change an actual install result: \(result)")
+            return
+        }
+        #expect(platform.installedPackages.contains { $0.record.installedPackageID == installedID })
+        #expect(platform.currentImportAttemptID == secondID)
+        if case let .failed(message) = platform.activity {
+            #expect(message == newerFailure)
+        } else {
+            Issue.record("Older installation erased the newer import error")
+        }
+        #expect(platform.preview == nil)
+        #expect(platform.canRepairImport)
+        #expect(!FileManager.default.fileExists(atPath: firstInput.path))
+        #expect(FileManager.default.fileExists(atPath: secondInput.path))
+        do {
+            _ = try platform.importDiagnosticJSON(expectedAttemptID: firstID)
+            Issue.record("A stale diagnostic request read another import's report")
+        } catch {
+            #expect((error as NSError).domain == "HanlinMiniApps.Import")
+        }
+        do {
+            _ = try platform.prepareImportRepair(expectedAttemptID: firstID)
+            Issue.record("A stale repair request enqueued another import's archive")
+        } catch {
+            #expect((error as NSError).domain == "HanlinMiniApps.Import")
+        }
+        let report = try JSONDecoder().decode(HanlinMiniAppAuthoringReport.self,
+            from: platform.importDiagnosticJSON(expectedAttemptID: secondID))
+        #expect(report.diagnostics.contains { $0.message == newerFailure })
+        #expect(platform.discardPreview(expectedAttemptID: secondID))
+        #expect(!FileManager.default.fileExists(atPath: secondInput.path))
+    }
+
+    @Test func dismissingAndCancellingInstallCallerRetainsInputsUntilWorkerTerminates() async throws {
+        let attemptID = UUID()
+        let checkpoint = ImportCheckpoint(attemptID: attemptID)
+        let (root, platform, _) = makePlatform(beforeInstallArtifact: { await checkpoint.pause($0) })
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = try originalExpoArchive()
+        try #require(platform.bootstrapError == nil)
+        #expect(await platform.importPackage(from: archive, attemptID: attemptID) == attemptID)
+        try #require(platform.canInstallPreview)
+        let input = ownedImportArchive(root: root, attemptID: attemptID, source: archive)
+        let installation = Task { await platform.installPreview(expectedAttemptID: attemptID) }
+        await checkpoint.waitUntilEntered()
+        installation.cancel()
+        #expect(platform.discardPreview(expectedAttemptID: attemptID))
+        #expect(platform.currentImportAttemptID == nil)
+        #expect(platform.isInstallingImport(attemptID))
+        #expect(FileManager.default.fileExists(atPath: input.path))
+        checkpoint.release()
+        let result = await installation.value
+
+        guard case let .installed(installedID) = result else {
+            Issue.record("Cancelling the presenter cannot erase a completed atomic installation: \(result)")
+            return
+        }
+        #expect(platform.installedPackages.contains { $0.record.installedPackageID == installedID })
+        #expect(!platform.isInstallingImport(attemptID))
+        #expect(platform.currentImportAttemptID == nil)
+        #expect(platform.activity == .idle)
+        #expect(!FileManager.default.fileExists(atPath: input.path))
+    }
+
+    @Test(arguments: [false, true])
+    func supersededInspectionCleansOnlyItsOwnInputsAfterActualTermination(cancelCaller: Bool) async throws {
+        let firstID = UUID()
+        let secondID = UUID()
+        let checkpoint = ImportCheckpoint(attemptID: firstID)
+        let (root, platform, _) = makePlatform(beforeImportInspection: { await checkpoint.pause($0) })
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = try originalExpoArchive()
+        let malformed = root.appending(path: "current-invalid-miniapp.zip")
+        try Data("Current import diagnostic must survive late inspection.".utf8).write(to: malformed)
+        try #require(platform.bootstrapError == nil)
+        let firstInput = ownedImportArchive(root: root, attemptID: firstID, source: archive)
+        let secondInput = ownedImportArchive(root: root, attemptID: secondID, source: malformed)
+        let inspection = Task { await platform.importPackage(from: archive, attemptID: firstID) }
+        await checkpoint.waitUntilEntered()
+        if cancelCaller { inspection.cancel() }
+        #expect(FileManager.default.fileExists(atPath: firstInput.path))
+        #expect(await platform.importPackage(from: malformed, attemptID: secondID) == secondID)
+        var newerFailure: String?
+        if case let .failed(message) = platform.activity { newerFailure = message }
+        #expect(newerFailure != nil)
+        #expect(FileManager.default.fileExists(atPath: firstInput.path))
+        checkpoint.release()
+        #expect(await inspection.value == nil)
+
+        #expect(platform.currentImportAttemptID == secondID)
+        if case let .failed(message) = platform.activity {
+            #expect(message == newerFailure)
+        } else {
+            Issue.record("Late inspection replaced the current import diagnostic")
+        }
+        #expect(platform.preview == nil)
+        #expect(platform.canRepairImport)
+        #expect(!FileManager.default.fileExists(atPath: firstInput.path))
+        #expect(FileManager.default.fileExists(atPath: secondInput.path))
+        #expect(platform.discardPreview(expectedAttemptID: secondID))
+    }
+
+    private func originalExpoArchive() throws -> URL {
+        let bundle = Bundle(for: HanlinExpoHostServicesAcceptanceTests.self)
+        let resources = try #require(bundle.url(forResource: "HostServicesProbe", withExtension: "bundle", subdirectory: "Fixtures")
+            ?? bundle.url(forResource: "HostServicesProbe", withExtension: "bundle"))
+        let archive = resources.appending(path: "ExpoSwiftUIProbeA.hanlinExpo")
+        try #require(FileManager.default.fileExists(atPath: archive.path),
+            "The original Metro fixture preparation must supply the actual hosted Expo archive")
+        return archive
+    }
+
+    private func ownedImportArchive(root: URL, attemptID: UUID, source: URL) -> URL {
+        root.appending(path: "ImportStaging", directoryHint: .isDirectory)
+            .appending(path: "repair-input-\(attemptID.uuidString.lowercased())", directoryHint: .isDirectory)
+            .appending(path: source.lastPathComponent)
+    }
+
+    @MainActor
+    private final class ImportCheckpoint {
+        private let attemptID: UUID
+        private var entered = false
+        private var released = false
+        private var waiters: [CheckedContinuation<Void, Never>] = []
+        private var continuation: CheckedContinuation<Void, Never>?
+
+        init(attemptID: UUID) { self.attemptID = attemptID }
+
+        func pause(_ incomingID: UUID) async {
+            guard incomingID == attemptID else { return }
+            entered = true
+            let pending = waiters
+            waiters.removeAll()
+            for waiter in pending { waiter.resume() }
+            if !released {
+                await withCheckedContinuation { continuation = $0 }
+            }
+        }
+
+        func waitUntilEntered() async {
+            if entered { return }
+            await withCheckedContinuation { waiters.append($0) }
+        }
+
+        func release() {
+            released = true
+            continuation?.resume()
+            continuation = nil
+        }
+    }
+
+    private func makePlatform(
+        beforeImportInspection: (@MainActor @Sendable (UUID) async throws -> Void)? = nil,
+        beforeInstallArtifact: (@MainActor @Sendable (UUID) async throws -> Void)? = nil
+    ) -> (URL, HanlinScriptingPlatform, PublicationQueue) {
         let root = FileManager.default.temporaryDirectory.appending(
             path: "platform-composition-\(UUID().uuidString)", directoryHint: .isDirectory
         )
@@ -178,7 +415,9 @@ struct HanlinScriptingPlatformCompositionTests {
                 #expect(store.root.deletingLastPathComponent().pathComponents == root.resolvingSymlinksInPath().pathComponents)
                 return store
             },
-            enqueuePublication: { queue.pending.append($0) }
+            enqueuePublication: { queue.pending.append($0) },
+            beforeImportInspection: beforeImportInspection,
+            beforeInstallArtifact: beforeInstallArtifact
         ))
         #expect(expoRegistrationCount == 1)
         #expect(storeConstructionCount == 1)

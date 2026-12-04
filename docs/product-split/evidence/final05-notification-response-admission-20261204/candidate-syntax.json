@@ -1,0 +1,19 @@
+{
+  "scope": "FULL_CONTROLLER_SYNTAX_ONLY_NOT_TYPECHECK",
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios27.0-simulator",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+    "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target/evidence/notification-response-admission/controller.candidate.swift"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "sourceSHA256": "f723ad3e020a1f9ee8e824d2eedc1d9487d801bc4e350ceadb879ce4cba13538",
+  "at": "2026-12-04T03:21:06.189880+00:00"
+}

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-04T04:32:26.334316+00:00",
+  "command": [
+    "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+    "--jitless",
+    "--test",
+    "--test-reporter=tap",
+    "/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/MiniApps/Tests/w4-dashboard-game-models.test.mjs"
+  ],
+  "sourceBefore": {
+    "Scripts/MiniApps/Examples/expo-study-dashboard/App.tsx": {
+      "sha256": "8421c6ff296ac158d73c04c9152bbe658b7439cea0fb94b020f77bf8719142ae",
+      "bytes": 12773
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/README.md": {
+      "sha256": "4792fbf8331236a441017d6342b0bd4be547e06f3e3aee3e1145bd68037ba2e7",
+      "bytes": 4842
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/hanlin.authoring.json": {
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "bytes": 99
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/index.ts": {
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee",
+      "bytes": 117
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/json-state.ts": {
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244",
+      "bytes": 1433
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/model.ts": {
+      "sha256": "f66ae11623aa9f48912cacf0ed611c842eb0261502480d0e72693af86c7e09c9",
+      "bytes": 2855
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/package.json": {
+      "sha256": "955f2066e6e5fe8cf337c540d48467aa2ecc62e9f6821b5048388b75c5993a3c",
+      "bytes": 259
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/script.json": {
+      "sha256": "30ae6f29bfaae3894a8bd03d6e77f1519c540b6f7e743f96acb28d23dff33eb3",
+      "bytes": 785
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/storage.ts": {
+      "sha256": "3ce5dcb9599cd54964fa7ad761f99164021e4b8fc21a74a9aafe8a06ea9ac74d",
+      "bytes": 659
+    },
+    "Scripts/MiniApps/Examples/expo-study-dashboard/tsconfig.json": {
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881",
+      "bytes": 108
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/App.tsx": {
+      "sha256": "8d044a915b8690de25fc83ace0bd26fa7f0cf04a40c39ddc2691e98b12cea498",
+      "bytes": 12743
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/README.md": {
+      "sha256": "65b0a4df663972c367e93c02855b7087333234d6560672c9e40ad589d982d525",
+      "bytes": 4909
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/hanlin.authoring.json": {
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "bytes": 99
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/index.ts": {
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee",
+      "bytes": 117
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/json-state.ts": {
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244",
+      "bytes": 1433
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/model.ts": {
+      "sha256": "b3c37a5507cf167895c806d9b5ff45697db7c596cf3d654387fee6b2f30b0460",
+      "bytes": 3225
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/package.json": {
+      "sha256": "c6638960d19eaac6b30c3b1e68c5f87c118b5c8743ed1af92379658a9e5d0fc1",
+      "bytes": 255
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/script.json": {
+      "sha256": "ff064ce9f1625b992d23fa93fb92bac845d122aa404d98da9432093a9027afab",
+      "bytes": 742
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/storage.ts": {
+      "sha256": "f960e2988a295eeeedcb7b6e88f4c24a7cded0faf4607c87f5c91d6d52e6c486",
+      "bytes": 640
+    },
+    "Scripts/MiniApps/Examples/expo-lights-game/tsconfig.json": {
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881",
+      "bytes": 108
+    },
+    "Scripts/MiniApps/Examples/index.json": {
+      "sha256": "3ff4691e1568eeaf43d209aa3a09ac9a59324ef26d5bf4f41d396b4e0da126f7",
+      "bytes": 1682
+    },
+    "Scripts/MiniApps/Tests/w4-dashboard-game-models.test.mjs": {
+      "sha256": "239c6cbeb64f322e406316f6015f8264841b4fe0f761599964bec0b61236558d",
+      "bytes": 9949
+    }
+  },
+  "compilerPath": "/mnt/development/projects/worktrees/hanlin-pro03-host-fd154-20261204/Scripts/Expo/node_modules/typescript",
+  "compilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+  "nodeSHA256": "e0e46d3a1c0667117303412647cafcbcefb1be7612493015ec8fd6b7440162a4"
+}

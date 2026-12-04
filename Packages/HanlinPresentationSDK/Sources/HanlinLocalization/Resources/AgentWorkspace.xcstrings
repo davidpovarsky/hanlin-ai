@@ -1923,6 +1923,86 @@
           }
         }
       }
+    },
+    "workspace.restoreVersion": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore this version"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שחזור גרסה זו"
+          }
+        }
+      }
+    },
+    "workspace.restoring": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restoring the selected version…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שחזור הגרסה שנבחרה…"
+          }
+        }
+      }
+    },
+    "workspace.restoreFooter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies the retained contents into a new version of this artifact. Earlier versions stay available. The selected version’s title, type and retention are preserved."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מעתיק את התוכן השמור לגרסה חדשה של התוצר. הגרסאות הקודמות נשארות זמינות. השם, הסוג והגדרות השמירה של הגרסה שנבחרה נשמרים."
+          }
+        }
+      }
+    },
+    "workspace.restoreReceipts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved restoration files"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובצי שחזור שנשמרו"
+          }
+        }
+      }
+    },
+    "workspace.openRestoredVersion": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open restored version"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת הגרסה ששוחזרה"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

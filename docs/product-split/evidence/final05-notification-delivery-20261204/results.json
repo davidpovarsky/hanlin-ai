@@ -1,0 +1,29 @@
+{
+  "started_at": "2026-12-04T01:16:43.411425+00:00",
+  "scope": "PRODUCTION_COMPONENT_NOT_OS_EXTENSION_ACCEPTANCE",
+  "runs": {
+    "service_syntax": {
+      "command": [
+        "xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "originals/HanlinNotificationService.swift",
+        "Sources/HanlinNotificationExtension/HanlinNotificationDelivery.swift"
+      ],
+      "returncode": 0
+    },
+    "delivery_tests": {
+      "command": [
+        "swift",
+        "test",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/718fec6c8df4479aa32056d7/notification",
+        "--filter",
+        "notification"
+      ],
+      "returncode": 0
+    }
+  },
+  "finished_at": "2026-12-04T01:16:52.685588+00:00"
+}

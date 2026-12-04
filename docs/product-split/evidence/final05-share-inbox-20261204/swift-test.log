@@ -1,0 +1,52 @@
+Building for debugging...
+[Planning deferred tasks]
+[28 / 52]
+[29 / 53] HanlinScriptStore
+[38 / 94]
+[41 / 94]
+[47 / 94]
+[49 / 94]
+[53 / 94]
+[56 / 94]
+[62 / 94]
+[64 / 94]
+[65 / 94]
+[70 / 94] HanlinScriptStore
+[78 / 94] HanlinScriptStore
+[80 / 94] HanlinScriptStore
+[84 / 95] HanlinScriptStoreTests-product
+[85 / 100]
+[89 / 100] HanlinScriptStoreTests-product
+[94 / 100] HanlinScriptStoreTests-product
+[96 / 100] HanlinScriptStoreTests-product
+Build complete! (7,96 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Owned Share ingress transactions" started.
+◇ Test cancelledStagingAndCorruptBatchesCannotRemoveOrStarveHealthyItems() started.
+◇ Test rejectedAndTamperedInputNeverBecomesARetry() started.
+◇ Test removingOneBatchPersistsWithoutDeletingFilesOrBreakingQueuedPayloadReads() started.
+◇ Test explicitRetriesUseOneDurableSuccessorAndPreserveMixedInput() started.
+◇ Test legacyRemovalNeverRewritesHistoricalMetadataAndUsesAnIndependentNamespace() started.
+◇ Test corruptRemovalRecordsCannotHideOtherBatchesOrOverwriteOriginalData() started.
+◇ Test copiedFilesSurviveProviderDeletionAndPublishOnlyWithTheirWholeBatch() started.
+◇ Test tamperedPathsLinksAndBytesCannotBecomeVerifiedOwnedFiles() started.
+◇ Test independentConcurrentBatchesNeverOverwriteEachOtherOrHistoricalInbox() started.
+◇ Test concurrentRetryRequestsCannotProduceMultipleExecutableSuccessors() started.
+◇ Test existingInboxPathsMustBeRealDirectoriesWhenReopened() started.
+◇ Test realItemProvidersCopyFilesAndPreserveTextURLAndPerItemErrors() started.
+✔ Test existingInboxPathsMustBeRealDirectoriesWhenReopened() passed after 0.025 seconds.
+✔ Test legacyRemovalNeverRewritesHistoricalMetadataAndUsesAnIndependentNamespace() passed after 0.027 seconds.
+✔ Test cancelledStagingAndCorruptBatchesCannotRemoveOrStarveHealthyItems() passed after 0.027 seconds.
+✔ Test corruptRemovalRecordsCannotHideOtherBatchesOrOverwriteOriginalData() passed after 0.027 seconds.
+✔ Test rejectedAndTamperedInputNeverBecomesARetry() passed after 0.027 seconds.
+✔ Test removingOneBatchPersistsWithoutDeletingFilesOrBreakingQueuedPayloadReads() passed after 0.027 seconds.
+✔ Test tamperedPathsLinksAndBytesCannotBecomeVerifiedOwnedFiles() passed after 0.027 seconds.
+✔ Test explicitRetriesUseOneDurableSuccessorAndPreserveMixedInput() passed after 0.027 seconds.
+✔ Test concurrentRetryRequestsCannotProduceMultipleExecutableSuccessors() passed after 0.030 seconds.
+✔ Test independentConcurrentBatchesNeverOverwriteEachOtherOrHistoricalInbox() passed after 0.038 seconds.
+✔ Test copiedFilesSurviveProviderDeletionAndPublishOnlyWithTheirWholeBatch() passed after 0.039 seconds.
+✔ Test realItemProvidersCopyFilesAndPreserveTextURLAndPerItemErrors() passed after 0.045 seconds.
+✔ Suite "Owned Share ingress transactions" passed after 0.045 seconds.
+✔ Test run with 12 tests in 1 suite passed after 0.046 seconds.

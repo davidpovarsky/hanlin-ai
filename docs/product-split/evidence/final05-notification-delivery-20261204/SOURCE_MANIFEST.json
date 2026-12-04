@@ -1,0 +1,11 @@
+{
+  "baseline": "0da39210a607792feb67ebfd3a25da7a1ec0c548",
+  "scope": "Exact production notification delivery component and exact original package tests using real Apple UserNotifications. Service syntax parse only; no OS push/extension queue/device acceptance. No mocks/stubs in compiled delivery component.",
+  "files": {
+    "Package.swift": "2ce78ccae3fb4c97acc8f155d595b92e8a0578107f69fe42c9313e1e90338d2f",
+    "Sources/HanlinNotificationExtension/HanlinNotificationDelivery.swift": "a4b62b10cbb9db99061aa929cda00dc32fb085ea572607daabc58043d7859efd",
+    "Tests/HanlinNotificationExtensionTests/HanlinNotificationDeliveryTests.swift": "cc4f9f46c808d72648f6eb62fed867fce18edd17359a38ce0e041b9b81dbe97b",
+    "originals/HanlinNotificationService.swift": "9749f0fe2ce0823ae9faeea39d718283154b110df720bec02f8baa886e6c212d",
+    "originals/HanlinNotificationService.baseline.swift": "fd2568e373da3dfdd2c35a2f0138f02cf46d7e6bd67c70b4d38109718b39480e"
+  }
+}

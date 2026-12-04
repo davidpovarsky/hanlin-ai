@@ -1,0 +1,36 @@
+Building for debugging...
+[Planning deferred tasks]
+[27 / 50]
+[28 / 51] HanlinNotificationExtension
+[38 / 88]
+[43 / 88]
+[45 / 88]
+[47 / 88]
+[51 / 88]
+[53 / 88]
+[56 / 88]
+[59 / 88]
+[61 / 88]
+[62 / 88]
+[65 / 88] HanlinNotificationExtension
+[73 / 88] HanlinNotificationExtension
+[78 / 89] HanlinNotificationExtensionTests-product
+[79 / 94]
+[83 / 94] HanlinNotificationExtensionTests-product
+[88 / 94] HanlinNotificationExtensionTests-product
+[90 / 94] HanlinNotificationExtensionTests-product
+Build complete! (6,96 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test notificationConcurrentFinishInvokesOriginalCallbackExactlyOnce() started.
+◇ Test notificationExpiryCancelsOwnedWorkAndReturnsBestContentOnce() started.
+◇ Test notificationExpiryDoesNotCancelAnotherDeliveryWork() started.
+◇ Test notificationDeliveriesCompleteInReverseOrderWithoutCrossingContent() started.
+◇ Test notificationWorkAttachedAfterExpiryIsCancelled() started.
+✔ Test notificationWorkAttachedAfterExpiryIsCancelled() passed after 0.001 seconds.
+✔ Test notificationConcurrentFinishInvokesOriginalCallbackExactlyOnce() passed after 0.001 seconds.
+✔ Test notificationExpiryDoesNotCancelAnotherDeliveryWork() passed after 0.001 seconds.
+✔ Test notificationDeliveriesCompleteInReverseOrderWithoutCrossingContent() passed after 0.001 seconds.
+✔ Test notificationExpiryCancelsOwnedWorkAndReturnsBestContentOnce() passed after 0.001 seconds.
+✔ Test run with 5 tests in 0 suites passed after 0.001 seconds.

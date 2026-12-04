@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-04T04:22:39.327342+00:00",
+  "completedAt": "2026-12-04T04:23:01.613446+00:00",
+  "returncode": 0,
+  "command": [
+    "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+    "--jitless",
+    "--test",
+    "/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/MiniApps/Tests/w4-demo-models.test.mjs"
+  ],
+  "compiler": "/mnt/development/projects/worktrees/hanlin-pro03-host-fd154-20261204/Scripts/Expo/node_modules/typescript",
+  "compilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+  "nodeSHA256": "e0e46d3a1c0667117303412647cafcbcefb1be7612493015ec8fd6b7440162a4",
+  "testSHA256": "c408ea2e095465a16b2fa1dfbe35f8aff680f77283dfb3e5631f3a00ae332f08"
+}

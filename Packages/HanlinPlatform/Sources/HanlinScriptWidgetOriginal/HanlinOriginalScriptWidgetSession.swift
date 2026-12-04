@@ -234,8 +234,8 @@ private final class HanlinOriginalScriptWidgetTransaction: ScriptWidgetStorageBa
     init(metadata: any ScriptWidgetStorageBackend, values: [String: Any]) throws {
         self.metadata = metadata
         self.records = try values.mapValues { value in
-            if let dictionary = value as? [String: Any] {
-                return try HanlinOriginalScriptWidgetSession.jsonData(dictionary)
+            if value is [String: Any] || value is [Any] || value is NSNull {
+                return try HanlinOriginalScriptWidgetSession.jsonData(value)
             }
             return value
         }
@@ -274,7 +274,7 @@ private final class HanlinOriginalScriptWidgetTransaction: ScriptWidgetStorageBa
     func synchronize() -> Bool { metadata.synchronize() }
     func exportValue(forKey key: String) throws -> Any? {
         guard let value = records[key] else { return nil }
-        if let data = value as? Data { return try JSONSerialization.jsonObject(with: data) }
+        if let data = value as? Data { return try JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed]) }
         return value
     }
     func setExportedValue(_ value: Any, forKey key: String) throws {
@@ -284,7 +284,7 @@ private final class HanlinOriginalScriptWidgetTransaction: ScriptWidgetStorageBa
         guard bytes.count <= ScriptWidgetAtomicPreferences.maximumValueBytes else {
             throw ScriptWidgetStorageNamespaceError.limitExceeded
         }
-        let stored: Any = value is [String: Any] ? bytes : value
+        let stored: Any = value is [String: Any] || value is [Any] || value is NSNull ? bytes : value
         guard try ScriptWidgetStorageNamespaces.fitsBudget(namespace: namespace, defaults: self, replacing: [key: stored]) else {
             throw ScriptWidgetStorageNamespaceError.limitExceeded
         }
@@ -292,7 +292,7 @@ private final class HanlinOriginalScriptWidgetTransaction: ScriptWidgetStorageBa
     }
     func exportValues() throws -> [String: Any] {
         try records.mapValues { value in
-            if let data = value as? Data { return try JSONSerialization.jsonObject(with: data) }
+            if let data = value as? Data { return try JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed]) }
             return value
         }
     }

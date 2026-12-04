@@ -1,0 +1,57 @@
+{
+  "scope": "ORIGINAL_NOTIFICATION_CONTROLLER_METHODS_REAL_REQUESTS_AND_QUEUE_UI_OS_FIXTURES_EXPLICIT",
+  "phase": "candidate",
+  "started_at": "2026-12-04T03:19:49.057091+00:00",
+  "pid": 46516,
+  "source_qualification": {
+    "platform_files": 487,
+    "unchanged_from_0da": 484,
+    "changed": {
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift": "0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200",
+      "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift": "15e8e558d319a9880b2b03719d812656f93d58b000f650014f96c64eea30d092",
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift": "6369224e16ec4de0dd5cc9a891c0241136375db0a86da8466c7a4dec867cb520"
+    },
+    "test_sha256": "2f7a74f152821dbbe1334fa2274ee5d5e95fde1e5af8954e47661f5736278f50",
+    "previous_test_source_unchanged": true
+  },
+  "original_method_extraction": {
+    "controllerSHA256": "f723ad3e020a1f9ee8e824d2eedc1d9487d801bc4e350ceadb879ce4cba13538",
+    "methodSHA256": [
+      "ecaa6dd290264a97c7a84c8a4bdd03c0e7560cc34000db2355e4df8b6b0ec218",
+      "72cec3329690b296f481e00c4afd9521f536ab9835edcbd2907b821416dcedec",
+      "02943bbd3c76caf54fd844c49068009c49e549afdc0607a6e90b925a8b8b0cec"
+    ],
+    "harnessSHA256": "0e8867b7ae03ccbaf201632459aae60552b85828fedac42737a975df32977db4",
+    "transformation": "THREE_COMPLETE_METHODS_BYTE_EXTRACTED_WITHOUT_BODY_EDITS"
+  },
+  "new_test_sha256": "5ff4967aadc7ad69b05181848013a7395f5ab8783d5b0ff28921875c0fe2b051",
+  "scaffolding": [
+    "OS-created UNNotification and UNNotificationResponse fixture wrappers",
+    "UI model/view/size stand-ins",
+    "configuration-only original-store initializer overload"
+  ],
+  "real_boundaries": [
+    "UNNotificationRequest and UNMutableNotificationContent",
+    "three complete original controller method bodies",
+    "original presentation/event decoders and descriptor validation",
+    "original immutable snapshot and durable invocation queue"
+  ],
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target",
+    "--cache-path",
+    "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target/cache",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/87d840fa0a4b34d4d03ee8c8/notification-original",
+    "--skip-update",
+    "--disable-automatic-resolution",
+    "--jobs",
+    "2",
+    "--filter",
+    "HanlinNotificationResponseRoutingTests"
+  ],
+  "returncode": 0,
+  "finished_at": "2026-12-04T03:19:54.836223+00:00"
+}

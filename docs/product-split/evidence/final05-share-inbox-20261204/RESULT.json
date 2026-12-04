@@ -1,0 +1,29 @@
+{
+  "kind": "native original Swift component tests; not application or device acceptance",
+  "started": 1796346338.696733,
+  "base": "0da39210a607792feb67ebfd3a25da7a1ec0c548",
+  "disk": {
+    "total": 494384795648,
+    "used": 429559914496,
+    "free": 64824881152
+  },
+  "storage_plan": "attempted;15s timeout before test launch; isolated scratch below, component need<256MiB",
+  "ChavrusaShareInbox_parse": 0,
+  "ChavrusaShareInboxView_parse": 0,
+  "command": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/hanlin-final05-share-20261204",
+    "--scratch-path",
+    "/Users/m1/caches/DerivedData/hanlin-final05-share-component",
+    "--jobs",
+    "4",
+    "--filter",
+    "HanlinShareInboxStoreTests"
+  ],
+  "returncode": 0,
+  "finished": 1796346350.0230222,
+  "log_sha256": "63526f57f12c126ef9fa816c9478105b3133882b3ede5606a89486d43369ba32"
+}

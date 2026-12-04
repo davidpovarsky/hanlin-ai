@@ -56,13 +56,47 @@ final class HanlinMiniAppsUITests: XCTestCase {
 
     func testPackageImportUsesExistingPreviewScreen() throws {
         app.launch()
-        let manage = app.buttons["hanlin-apps-add"]
-        XCTAssertTrue(manage.waitForExistence(timeout: 30))
-        manage.tap()
-        let importPackage = app.buttons["hanlin-import-script-package"]
-        XCTAssertTrue(importPackage.waitForExistence(timeout: 15))
-        importPackage.tap()
-        XCTAssertTrue(app.buttons["hanlin-file-importer"].waitForExistence(timeout: 15))
+        let add = app.buttons["hanlin-apps-add"].firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 30))
+        add.tap()
+        let cancel = app.buttons["Cancel"].firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 15), "Plus must present the system Files picker immediately.")
+        XCTAssertFalse(app.buttons["hanlin-import-script-package"].exists)
+        XCTAssertFalse(app.buttons["hanlin-file-importer"].exists)
+        XCTAssertFalse(app.staticTexts["Bundled Swift Apps"].exists)
+        let picker = XCTAttachment(screenshot: app.screenshot())
+        picker.name = "Direct system package picker"
+        picker.lifetime = .keepAlways
+        self.add(picker)
+        cancel.tap()
+        XCTAssertTrue(add.waitForExistence(timeout: 15))
+        XCTAssertTrue(add.isHittable)
+        XCTAssertFalse(app.buttons["hanlin-package-install"].exists)
+        XCTAssertFalse(app.descendants(matching: .any)["hanlin-import-error-message"].exists)
+    }
+
+    func testHebrewDirectPackagePickerCancelReturnsToCatalog() {
+        app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        app.launch()
+        let add = app.buttons["hanlin-apps-add"].firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 30))
+        XCTAssertLessThan(add.frame.midX, app.frame.midX,
+                          "The catalog's trailing import action must follow Hebrew RTL layout.")
+        add.tap()
+        let cancel = app.buttons.matching(NSPredicate(
+            format: "label IN %@", ["ביטול", "Cancel"])).firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["hanlin-import-script-package"].exists)
+        XCTAssertFalse(app.buttons["hanlin-file-importer"].exists)
+        let picker = XCTAttachment(screenshot: app.screenshot())
+        picker.name = "Hebrew direct system package picker"
+        picker.lifetime = .keepAlways
+        self.add(picker)
+        cancel.tap()
+        XCTAssertTrue(add.waitForExistence(timeout: 15))
+        XCTAssertTrue(add.isHittable)
+        XCTAssertFalse(app.buttons["hanlin-package-install"].exists)
+        XCTAssertFalse(app.descendants(matching: .any)["hanlin-import-error-message"].exists)
     }
 
     func testInstalledScriptUIAppearsAndRunsAfterRestart() throws {
@@ -71,29 +105,14 @@ final class HanlinMiniAppsUITests: XCTestCase {
         let manage = app.buttons["hanlin-apps-add"]
         XCTAssertTrue(manage.waitForExistence(timeout: 30))
         manage.tap()
-        let importPackage = app.buttons["hanlin-import-script-package"]
-        XCTAssertTrue(importPackage.waitForExistence(timeout: 15))
-        importPackage.tap()
-        let archive = app.buttons["HanlinScriptUIValid"]
-        let packages = app.collectionViews["hanlin-package-import-list"]
-        XCTAssertTrue(packages.waitForExistence(timeout: 15))
-        for _ in 0..<12 {
-            if archive.exists && archive.isHittable { break }
-            packages.swipeUp()
-        }
-        XCTAssertTrue(archive.exists && archive.isHittable,
-                      "The production package fixture must be reachable in this app's Documents list.")
-        archive.tap()
+        app.hanlinSelectPackageArchive("HanlinScriptUIValid")
         let install = app.buttons["hanlin-package-install"]
         XCTAssertTrue(install.waitForExistence(timeout: 30))
         XCTAssertTrue(install.isEnabled)
         install.tap()
         let installed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: install)
         XCTAssertEqual(XCTWaiter.wait(for: [installed], timeout: 60), .completed)
-        app.buttons["hanlin-package-import-done"].tap()
-        let close = app.buttons["hanlin-apps-add-done"]
-        XCTAssertTrue(close.waitForExistence(timeout: 15))
-        close.tap()
+        app.hanlinFinishPackageImport()
         let scriptCard = app.buttons["hanlin-package-card-Hanlin ScriptUI Valid"].firstMatch
         revealCard(scriptCard)
         scriptCard.press(forDuration: 1)
@@ -112,6 +131,47 @@ final class HanlinMiniAppsUITests: XCTestCase {
         app.launch()
         try openScriptUI()
         XCTAssertTrue(app.staticTexts["Count 0"].waitForExistence(timeout: 30))
+    }
+
+    func testWidgetOnlyImportOpensOriginalPackageInformation() {
+        executionTimeAllowance = 240
+        app.launch()
+        let add = app.buttons["hanlin-apps-add"].firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 30))
+        add.tap()
+        app.hanlinSelectPackageArchive("Hanlin-Expo-Widget-Components")
+        let install = app.buttons["hanlin-package-install"].firstMatch
+        XCTAssertTrue(install.waitForExistence(timeout: 120),
+                      "The original widget package must reach the validating preview.")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Widget Components Pilot")).firstMatch.exists)
+        XCTAssertTrue(install.isEnabled)
+        install.tap()
+        let installed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: install)
+        XCTAssertEqual(XCTWaiter.wait(for: [installed], timeout: 60), .completed)
+        app.hanlinFinishPackageImport()
+        let card = app.buttons["hanlin-package-card-Widget Components Pilot"].firstMatch
+        revealCard(card)
+        card.tap()
+        XCTAssertTrue(app.buttons["hanlin-package-details-done"].waitForExistence(timeout: 15))
+        let instanceName = app.textFields["hanlin-widget-instance-name"].firstMatch
+        for _ in 0..<4 {
+            if instanceName.exists && instanceName.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(instanceName.exists && instanceName.isHittable,
+                      "A widget-only package opens its original configuration and information.")
+        XCTAssertFalse(app.buttons["hanlin-script-app-close"].exists)
+        let detail = XCTAttachment(screenshot: app.screenshot())
+        detail.name = "Widget-only package information"
+        detail.lifetime = .keepAlways
+        self.add(detail)
+        app.buttons["hanlin-package-details-done"].tap()
+        revealCard(card)
+        card.press(forDuration: 1)
+        XCTAssertTrue(app.buttons["hanlin-package-information-menu-item"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["hanlin-configure-widget-menu-item"].exists)
+        XCTAssertFalse(app.buttons["Open"].exists,
+                       "A widget-only package must not advertise an application launch.")
     }
 
     func testOriginalCardMenuHideRestoreAndSearch() {
@@ -134,10 +194,12 @@ final class HanlinMiniAppsUITests: XCTestCase {
         XCTAssertTrue(card.waitForNonExistence(timeout: 10))
         app.buttons["Done"].tap()
 
-        app.buttons["hanlin-apps-add"].tap()
-        XCTAssertTrue(app.staticTexts["Hidden Apps"].waitForExistence(timeout: 10))
-        app.buttons["Swift Parity"].tap()
-        app.buttons["hanlin-apps-add-done"].tap()
+        app.buttons["hanlin-apps-more"].tap()
+        app.buttons["hanlin-hidden-apps"].tap()
+        XCTAssertTrue(app.navigationBars["Hidden Apps"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["Bundled Swift Apps"].exists)
+        app.buttons["hanlin-unhide-app-hanlin.demo.swift-parity"].tap()
+        app.buttons["hanlin-hidden-apps-done"].tap()
         revealCard(card)
 
         let search = app.searchFields["Search Apps"].firstMatch
@@ -146,6 +208,665 @@ final class HanlinMiniAppsUITests: XCTestCase {
         search.tap()
         search.typeText("Swift Parity")
         XCTAssertTrue(card.waitForExistence(timeout: 10))
+    }
+
+    func testStudioCreatesWithOriginalAIInstallsAndPreservesEditedSource() throws {
+        guard ProcessInfo.processInfo.environment["HANLIN_STUDIO_LIVE_CREATION_ACCEPTANCE"] == "1" else {
+            throw XCTSkip("Requires the matching original Hanlin AI app and its configured real model/provider on the acceptance simulator.")
+        }
+        executionTimeAllowance = 900
+        let nonce = UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased()
+        let title = "StudioCreate-" + String(nonce.prefix(12))
+        let editMarker = "STUDIO_EDIT_" + nonce
+        let hanlin = XCUIApplication(bundleIdentifier: "com.itorah.chavrusachat")
+
+        func openCreation() {
+            let studio = app.buttons["miniapps-open-studio"].firstMatch
+            XCTAssertTrue(studio.waitForExistence(timeout: 30))
+            studio.tap()
+            let create = app.buttons["miniapps-studio-create-ai"].firstMatch
+            XCTAssertTrue(create.waitForExistence(timeout: 15))
+            create.tap()
+            XCTAssertTrue(app.descendants(matching: .any)["miniapps-studio-creation"]
+                .firstMatch.waitForExistence(timeout: 15))
+        }
+
+        func reveal(_ element: XCUIElement) {
+            for towardStart in [true, false] {
+                for _ in 0..<12 {
+                    if element.exists && element.isHittable { return }
+                    if towardStart { app.swipeDown() } else { app.swipeUp() }
+                }
+            }
+            XCTAssertTrue(element.exists && element.isHittable)
+        }
+
+        func requestIdentity() throws -> String {
+            let information = app.buttons["Request information"].firstMatch
+            reveal(information)
+            information.tap()
+            let identity = app.descendants(matching: .any)["miniapps-creation-request-id"].firstMatch
+            XCTAssertTrue(identity.waitForExistence(timeout: 10))
+            let pattern = try NSRegularExpression(pattern: "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+            let label = identity.label + " " + (identity.value as? String ?? "")
+            let matches = pattern.matches(in: label, range: NSRange(label.startIndex..., in: label))
+            let values = Set(matches.map { (label as NSString).substring(with: $0.range) })
+            XCTAssertEqual(values.count, 1, "The real request must expose one canonical durable identity.")
+            let value = try XCTUnwrap(values.first)
+            XCTAssertNotNil(UUID(uuidString: value))
+            information.tap()
+            return value
+        }
+
+        func selectRequest(_ id: String) throws {
+            if app.buttons["miniapps-creation-new"].firstMatch.exists,
+               try requestIdentity() == id { return }
+            let saved = app.buttons["miniapps-creation-request-" + id].firstMatch
+            reveal(saved)
+            saved.tap()
+            XCTAssertEqual(try requestIdentity(), id)
+        }
+
+        app.launch()
+        openCreation()
+        let new = app.buttons["miniapps-creation-new"].firstMatch
+        if new.exists { new.tap() }
+        let prompt = app.descendants(matching: .any)["miniapps-creation-prompt"].firstMatch
+        XCTAssertTrue(prompt.waitForExistence(timeout: 15))
+        let previous = prompt.value as? String ?? ""
+        guard previous.isEmpty || previous == prompt.placeholderValue else {
+            throw XCTSkip("An existing unsent Studio draft is present. Preserve it and run this live acceptance on the dedicated simulator.")
+        }
+        app.buttons["miniapps-creation-engine"].tap()
+        let expo = app.buttons["Expo"].firstMatch
+        XCTAssertTrue(expo.waitForExistence(timeout: 10))
+        expo.tap()
+        prompt.tap()
+        prompt.typeText("""
+        Create a small Expo MiniApp with package ID dev.hanlin.studioqa.r\(nonce) and exact display name \(title). Put all runnable UI in the retained editable App.tsx entry. It must display the exact title \(title), a native accessible Increment button, and one accessible text element labeled Count: 0 initially. Each tap increments the counter, and its value persists when the app is closed and reopened. Use only the original supported SDK APIs and private package storage. No network, camera, notifications, or other device capabilities are needed. Validate, build and install the real package through the original MiniApp tools, retain its original source, and query the real installation result.
+        """)
+        let proceed = app.buttons["miniapps-creation-continue"].firstMatch
+        reveal(proceed)
+        XCTAssertTrue(proceed.isEnabled)
+        proceed.tap()
+        XCTAssertTrue(hanlin.wait(for: .runningForeground, timeout: 30),
+                      "The original create request must open the real Hanlin AI receiving app.")
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 600),
+                      "The real authoring tools must return the compiled package to MiniApps; opening AI alone is not success.")
+        let status = app.descendants(matching: .any)["miniapps-creation-status"].firstMatch
+        reveal(status)
+        let edit = app.buttons["miniapps-creation-edit-source"].firstMatch
+        XCTAssertTrue(edit.waitForExistence(timeout: 120),
+                      "Only an actual installed receipt with a nonempty package identity may expose source editing.")
+        let identity = try requestIdentity()
+        let installed = XCTAttachment(screenshot: app.screenshot())
+        installed.name = "Real AI creation installed through the original import receipt"
+        installed.lifetime = .keepAlways
+        add(installed)
+
+        let catalog = app.buttons["miniapps-creation-open-catalog"].firstMatch
+        reveal(catalog)
+        catalog.tap()
+        let card = app.buttons["hanlin-package-card-" + title].firstMatch
+        revealCard(card)
+        card.tap()
+        XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.staticTexts["Count: 0"].waitForExistence(timeout: 15))
+        let increment = app.buttons["Increment"].firstMatch
+        XCTAssertTrue(increment.exists && increment.isHittable)
+        increment.tap()
+        XCTAssertTrue(app.staticTexts["Count: 1"].waitForExistence(timeout: 15))
+        let close = app.buttons["hanlin-script-app-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 15))
+        close.tap()
+        revealCard(card)
+        card.tap()
+        XCTAssertTrue(app.staticTexts["Count: 1"].waitForExistence(timeout: 30),
+                      "The generated app must use the original persistent package storage.")
+        app.buttons["hanlin-script-app-close"].tap()
+
+        openCreation()
+        try selectRequest(identity)
+        XCTAssertEqual(try requestIdentity(), identity)
+        reveal(edit)
+        edit.tap()
+        let editor = app.textViews["miniapps-studio-editor"].firstMatch
+        XCTAssertTrue(editor.waitForExistence(timeout: 60),
+                      "Edit source must open the actual digest-verified retained authoring project.")
+        let original = try XCTUnwrap(editor.value as? String)
+        XCTAssertTrue(original.contains(title), "The original App.tsx must contain this generated MiniApp's exact title.")
+        let edited = original + "\n// " + editMarker + "\n"
+        editor.tap()
+        editor.press(forDuration: 1.2)
+        let menuItem = app.menuItems["Select All"].firstMatch
+        let menuButton = app.buttons["Select All"].firstMatch
+        XCTAssertTrue(menuItem.waitForExistence(timeout: 5) || menuButton.waitForExistence(timeout: 5),
+                      "The original native text selection menu must expose Select All.")
+        (menuItem.exists ? menuItem : menuButton).tap()
+        editor.typeText(edited)
+        let exactEdit = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", edited), object: editor)
+        XCTAssertEqual(XCTWaiter.wait(for: [exactEdit], timeout: 20), .completed)
+        app.buttons["miniapps-studio-editor-options"].tap()
+        let save = app.buttons["Save"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 10))
+        save.tap()
+        XCTAssertFalse(app.alerts["Editor"].exists)
+        let source = XCTAttachment(screenshot: app.screenshot())
+        source.name = "Real generated source edited in original Studio"
+        source.lifetime = .keepAlways
+        add(source)
+
+        app.terminate()
+        app.launch()
+        openCreation()
+        try selectRequest(identity)
+        XCTAssertEqual(try requestIdentity(), identity,
+                       "Relaunch must recover the same durable request, without enqueueing a new one.")
+        let reopenedEdit = app.buttons["miniapps-creation-edit-source"].firstMatch
+        reveal(reopenedEdit)
+        reopenedEdit.tap()
+        let restored = app.textViews["miniapps-studio-editor"].firstMatch
+        XCTAssertTrue(restored.waitForExistence(timeout: 60))
+        XCTAssertEqual(restored.value as? String, edited,
+                       "Opening retained source again must preserve the independent user's edits rather than recopy the archive.")
+        app.buttons["miniapps-studio-editor-options"].tap()
+        let export = app.buttons["miniapps-studio-export-package"].firstMatch
+        XCTAssertTrue(export.waitForExistence(timeout: 10))
+        XCTAssertTrue(export.isEnabled)
+        export.tap()
+        let cancelExport = app.buttons["Cancel"].firstMatch
+        XCTAssertTrue(cancelExport.waitForExistence(timeout: 120),
+                      "Export must build this retained edited project through the original compiler and open the native Files exporter.")
+        let exporting = XCTAttachment(screenshot: app.screenshot())
+        exporting.name = "Original compiled Studio package in native Files export"
+        exporting.lifetime = .keepAlways
+        add(exporting)
+        cancelExport.tap()
+        XCTAssertTrue(restored.waitForExistence(timeout: 15))
+        XCTAssertEqual(restored.value as? String, edited,
+                       "Cancelling package export must preserve the original edited source.")
+        XCTAssertFalse(app.alerts["Editor"].exists, "Cancelling Files export must not be shown as a compilation error.")
+
+        let result = XCTAttachment(string: "request_id=\(identity)\npackage_name=\(title)\nsource_edit_marker=\(editMarker)\n")
+        result.name = "Original Studio live creation and source persistence identities"
+        result.lifetime = .keepAlways
+        add(result)
+    }
+
+
+    func testStudioVisualExpoPropertyPersistsAndBuildsOriginalRuntime() throws {
+        try runStudioVisualPropertyAcceptance(engine: "expo")
+    }
+
+    func testStudioVisualNativeScriptPropertyPersistsAndBuildsOriginalRuntime() throws {
+        try runStudioVisualPropertyAcceptance(engine: "nativescript")
+    }
+
+    private func runStudioVisualPropertyAcceptance(engine: String) throws {
+        executionTimeAllowance = 900
+        let nonce = String(UUID().uuidString.prefix(10))
+        let folderName = "VisualQA-" + nonce
+        let example = engine + "-hello-world"
+        let sourceFile = engine == "expo" ? "App.tsx" : "index.ts"
+        let propertyName = engine == "expo" ? "label" : "text"
+        let originalValue = engine == "expo" ? "Say hello" : "Hello from NativeScript!"
+        let marker = "שלום " + nonce
+        let title = "StudioVisual-" + engine + "-" + nonce
+
+        func reveal(_ element: XCUIElement) {
+            for towardStart in [true, false] {
+                for _ in 0..<12 {
+                    if element.exists && element.isHittable { return }
+                    if towardStart { app.swipeDown() } else { app.swipeUp() }
+                }
+            }
+            XCTAssertTrue(element.exists && element.isHittable)
+        }
+
+        func openLibrary() {
+            let studio = app.buttons["miniapps-open-studio"].firstMatch
+            XCTAssertTrue(studio.waitForExistence(timeout: 30))
+            studio.tap()
+            let local = app.buttons["miniapps-studio-local-projects"].firstMatch
+            XCTAssertTrue(local.waitForExistence(timeout: 15))
+            local.tap()
+            XCTAssertTrue(app.buttons["miniapps-studio-add"].waitForExistence(timeout: 30))
+        }
+
+        func replaceSource(_ editor: XCUIElement, with source: String) {
+            XCTAssertTrue(editor.waitForExistence(timeout: 30))
+            editor.tap()
+            editor.press(forDuration: 1.1)
+            let item = app.menuItems["Select All"].firstMatch
+            let button = app.buttons["Select All"].firstMatch
+            XCTAssertTrue(item.waitForExistence(timeout: 5) || button.waitForExistence(timeout: 5),
+                          "Use the actual native editor selection menu; no source file is injected.")
+            (item.exists ? item : button).tap()
+            editor.typeText(source)
+            let exact = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", source), object: editor)
+            XCTAssertEqual(XCTWaiter.wait(for: [exact], timeout: 20), .completed)
+            XCTAssertTrue((editor.value as? String)?.utf8.elementsEqual(source.utf8) == true)
+        }
+
+        func replaceField(_ field: XCUIElement, with value: String) {
+            XCTAssertTrue(field.exists && field.isHittable)
+            let previous = field.value as? String ?? ""
+            field.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: previous.count) + value)
+            let exact = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", value), object: field)
+            XCTAssertEqual(XCTWaiter.wait(for: [exact], timeout: 15), .completed)
+        }
+
+        func selectFile(_ path: String) -> XCUIElement {
+            let files = app.buttons["miniapps-studio-files"].firstMatch
+            XCTAssertTrue(files.waitForExistence(timeout: 30))
+            files.tap()
+            let item = app.buttons[path].firstMatch
+            XCTAssertTrue(item.waitForExistence(timeout: 10))
+            item.tap()
+            let editor = app.textViews["miniapps-studio-editor"].firstMatch
+            XCTAssertTrue(editor.waitForExistence(timeout: 15))
+            return editor
+        }
+
+        func pointAtOriginalLiteral(_ editor: XCUIElement, source: String) throws {
+            let range = (source as NSString).range(of: originalValue)
+            XCTAssertNotEqual(range.location, NSNotFound)
+            guard range.location != NSNotFound else { throw NSError(domain: "StudioVisualAcceptance", code: 1) }
+            replaceSource(editor, with: source)
+            let caret = String.Index(utf16Offset: range.location + 1, in: source)
+            // Actual native keyboard navigation moves over characters. The
+            // product converts that real UITextView caret to UTF-16 for TS.
+            let moves = source[caret...].count
+            editor.typeText(String(repeating: XCUIKeyboardKey.leftArrow.rawValue, count: moves))
+            XCTAssertTrue((editor.value as? String)?.utf8.elementsEqual(source.utf8) == true,
+                          "Moving the native caret must not modify the original example.")
+        }
+
+        func openProperty() -> XCUIElement {
+            app.buttons["miniapps-studio-editor-options"].tap()
+            let show = app.buttons["miniapps-studio-show-properties"].firstMatch
+            XCTAssertTrue(show.waitForExistence(timeout: 10))
+            show.tap()
+            let property = app.buttons["miniapps-visual-property-" + propertyName].firstMatch
+            XCTAssertTrue(property.waitForExistence(timeout: 120),
+                          "The actual installed SDK declaration and original TypeScript service must expose this existing literal.")
+            if engine == "expo" {
+                XCTAssertFalse(app.buttons["miniapps-visual-property-onPress"].exists,
+                               "The existing dynamic callback must not become an editable literal.")
+            }
+            property.tap()
+            let sourceInformation = app.buttons["Source information"].firstMatch
+            XCTAssertTrue(sourceInformation.waitForExistence(timeout: 10))
+            sourceInformation.tap()
+            let package = engine == "expo" ? "@expo/ui@" : "@nativescript/core@"
+            XCTAssertTrue(app.descendants(matching: .any).matching(
+                NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", package, package))
+                .firstMatch.waitForExistence(timeout: 15),
+                "Property provenance must come from the actual original SDK package.")
+            let field = app.textFields["miniapps-visual-value"].firstMatch
+            let multiline = app.textViews["miniapps-visual-value"].firstMatch
+            XCTAssertTrue(field.exists || multiline.exists)
+            let value = field.exists ? field : multiline
+            reveal(value)
+            return value
+        }
+
+        app.launch()
+        openLibrary()
+        app.buttons["miniapps-studio-add"].tap()
+        app.buttons["New folder"].tap()
+        let folderPrompt = app.alerts["New folder"].firstMatch
+        XCTAssertTrue(folderPrompt.waitForExistence(timeout: 10))
+        replaceField(folderPrompt.textFields.firstMatch, with: folderName)
+        folderPrompt.buttons["Save"].tap()
+        let folder = app.buttons[folderName].firstMatch
+        reveal(folder)
+        folder.tap()
+        app.buttons["miniapps-studio-add"].tap()
+        app.buttons["miniapps-studio-open-gallery"].tap()
+        let originalExample = app.buttons["miniapps-gallery-" + example].firstMatch
+        XCTAssertTrue(originalExample.waitForExistence(timeout: 120))
+        reveal(originalExample)
+        originalExample.tap()
+        let copied = app.alerts["Project copied"].firstMatch
+        XCTAssertTrue(copied.waitForExistence(timeout: 30))
+        copied.buttons["Open library"].tap()
+        let projects = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", example + "-"))
+        XCTAssertTrue(projects.firstMatch.waitForExistence(timeout: 30))
+        XCTAssertEqual(projects.count, 1, "Only this newly copied SDK project belongs in the fresh nonce folder.")
+        let projectName = projects.firstMatch.label
+        projects.firstMatch.tap()
+        let editor = selectFile(sourceFile)
+        let originalSource = try XCTUnwrap(editor.value as? String)
+        try pointAtOriginalLiteral(editor, source: originalSource)
+
+        let discarded = openProperty()
+        replaceField(discarded, with: "Unapplied-" + nonce)
+        let back = app.navigationBars[propertyName].buttons["Properties"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 10))
+        back.tap()
+        app.buttons["miniapps-visual-done"].tap()
+        XCTAssertTrue(editor.waitForExistence(timeout: 15))
+        XCTAssertTrue((editor.value as? String)?.utf8.elementsEqual(originalSource.utf8) == true,
+                      "Leaving a property draft without Apply must not change the source.")
+        try pointAtOriginalLiteral(editor, source: originalSource)
+        let field = openProperty()
+        XCTAssertEqual(field.value as? String, originalValue)
+        replaceField(field, with: marker)
+        let apply = app.buttons["miniapps-visual-apply"].firstMatch
+        reveal(apply)
+        XCTAssertTrue(apply.isEnabled)
+        apply.tap()
+        let propertyEditor = app.descendants(matching: .any)["miniapps-studio-property-editor"].firstMatch
+        let applied = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: propertyEditor)
+        XCTAssertEqual(XCTWaiter.wait(for: [applied], timeout: 120), .completed,
+                       "The original compiler must propose, authenticate and save the edit successfully.")
+        XCTAssertFalse(app.descendants(matching: .any)["miniapps-visual-error"].exists)
+        app.buttons["miniapps-visual-done"].tap()
+        let changedSource = try XCTUnwrap(editor.value as? String)
+        XCTAssertTrue(changedSource.contains(marker))
+        XCTAssertFalse(changedSource.contains(originalValue))
+        XCTAssertEqual(changedSource.components(separatedBy: marker).count, 2)
+        XCTAssertFalse(app.alerts["Editor"].exists)
+
+        // Rename only this copied package through the existing source editor.
+        // Other installed packages, examples, permissions and user data remain untouched.
+        let manifestEditor = selectFile("script.json")
+        let oldManifest = try XCTUnwrap(manifestEditor.value as? String)
+        var manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(oldManifest.utf8)) as? [String: Any])
+        XCTAssertEqual(manifest["hanlinRuntime"] as? String, "hanlin-" + engine)
+        manifest["name"] = title
+        let manifestData = try JSONSerialization.data(withJSONObject: manifest, options: [.prettyPrinted, .sortedKeys])
+        replaceSource(manifestEditor, with: String(decoding: manifestData, as: UTF8.self))
+        app.buttons["miniapps-studio-editor-options"].tap()
+        app.buttons["Save"].tap()
+        app.buttons["miniapps-studio-build-install"].tap()
+        let install = app.buttons["hanlin-package-install"].firstMatch
+        XCTAssertTrue(install.waitForExistence(timeout: 180),
+                      "Preview must be the real original compiler/package-import path.")
+        XCTAssertTrue(install.isEnabled)
+        install.tap()
+        let finished = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: install)
+        XCTAssertEqual(XCTWaiter.wait(for: [finished], timeout: 90), .completed)
+        XCTAssertFalse(app.descendants(matching: .any)["hanlin-import-error-message"].exists)
+        let done = app.buttons["hanlin-package-import-done"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 30))
+        done.tap()
+
+        app.terminate()
+        app.launch()
+        let card = app.buttons["hanlin-package-card-" + title].firstMatch
+        revealCard(card)
+        card.tap()
+        let action = app.buttons[engine == "expo" ? marker : "Say hello"].firstMatch
+        XCTAssertTrue(action.waitForExistence(timeout: 45))
+        if engine == "nativescript" {
+            XCTAssertTrue(app.staticTexts[marker].waitForExistence(timeout: 15))
+        }
+        action.tap()
+        XCTAssertTrue(app.staticTexts["Button taps: 1"].waitForExistence(timeout: 20),
+                      "The real original runtime callback must remain functional after the property edit.")
+        let runtime = XCTAttachment(screenshot: app.screenshot())
+        runtime.name = "Original " + engine + " runtime after visual property edit"
+        runtime.lifetime = .keepAlways
+        add(runtime)
+        let close = app.buttons["hanlin-script-app-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 15))
+        close.tap()
+        openLibrary()
+        reveal(folder)
+        folder.tap()
+        let reopenedProject = app.buttons[projectName].firstMatch
+        XCTAssertTrue(reopenedProject.waitForExistence(timeout: 20))
+        reopenedProject.tap()
+        let restored = selectFile(sourceFile)
+        XCTAssertTrue((restored.value as? String)?.utf8.elementsEqual(changedSource.utf8) == true,
+                      "The same independent source edit must survive original build/install and process relaunch.")
+        let identity = XCTAttachment(string: "engine=\(engine)\nproject_folder=\(folderName)\nproject=\(projectName)\npackage=\(title)\nvalue=\(marker)\n")
+        identity.name = "Original Studio visual property acceptance identities"
+        identity.lifetime = .keepAlways
+        add(identity)
+    }
+
+
+    func testStudioGalleryFiltersOriginalSDKExamplesAndCancelsSourceImport() {
+        executionTimeAllowance = 240
+        app.launch()
+        let studio = app.buttons["miniapps-open-studio"].firstMatch
+        XCTAssertTrue(studio.waitForExistence(timeout: 30))
+        studio.tap()
+        let local = app.buttons["miniapps-studio-local-projects"].firstMatch
+        XCTAssertTrue(local.waitForExistence(timeout: 15))
+        local.tap()
+        let create = app.buttons["miniapps-studio-add"].firstMatch
+        XCTAssertTrue(create.waitForExistence(timeout: 30))
+        create.tap()
+        app.buttons["miniapps-studio-open-gallery"].tap()
+
+        let expo = app.buttons["miniapps-gallery-expo-hello-world"].firstMatch
+        let native = app.buttons["miniapps-gallery-nativescript-hello-world"].firstMatch
+        XCTAssertTrue(expo.waitForExistence(timeout: 120),
+                      "The gallery must load the original bundled SDK's examples.")
+        let search = app.searchFields.firstMatch
+        if !search.isHittable { app.swipeDown() }
+        XCTAssertTrue(search.waitForExistence(timeout: 10))
+        XCTAssertTrue(search.isHittable)
+        search.tap()
+        search.typeText("nativescript-hello-world\n")
+        XCTAssertTrue(native.waitForExistence(timeout: 15))
+        XCTAssertFalse(expo.exists, "Search must filter the real SDK examples by their canonical identifier.")
+
+        let engine = app.buttons["miniapps-gallery-engine"].firstMatch
+        XCTAssertTrue(engine.waitForExistence(timeout: 10))
+        XCTAssertTrue(engine.isHittable)
+        engine.tap()
+        let expoEngine = app.buttons["expo"].firstMatch
+        XCTAssertTrue(expoEngine.waitForExistence(timeout: 10))
+        expoEngine.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["miniapps-gallery-empty"]
+            .firstMatch.waitForExistence(timeout: 15))
+        XCTAssertFalse(native.exists, "Engine and search filters must both apply.")
+        XCTAssertFalse(expo.exists)
+        let filtered = XCTAttachment(screenshot: app.screenshot())
+        filtered.name = "Original Studio SDK examples filtered by engine and ID"
+        filtered.lifetime = .keepAlways
+        add(filtered)
+
+        engine.tap()
+        let all = app.buttons["All engines"].firstMatch
+        XCTAssertTrue(all.waitForExistence(timeout: 10))
+        all.tap()
+        XCTAssertTrue(native.waitForExistence(timeout: 15))
+        search.tap()
+        XCTAssertEqual(search.value as? String, "nativescript-hello-world")
+        search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue,
+                               count: "nativescript-hello-world".count) + "\n")
+        XCTAssertTrue(expo.waitForExistence(timeout: 15),
+                      "Removing a filter must restore the same original example.")
+
+        app.buttons["miniapps-gallery-done"].tap()
+        XCTAssertTrue(create.waitForExistence(timeout: 15))
+        create.tap()
+        app.buttons["miniapps-studio-import-source-folder"].tap()
+        let cancel = app.buttons["Cancel"].firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 15),
+                      "Source import must use the original system folder picker.")
+        cancel.tap()
+        XCTAssertTrue(create.waitForExistence(timeout: 15))
+        XCTAssertTrue(create.isHittable)
+        XCTAssertFalse(app.alerts["Project unavailable"].exists,
+                       "Canceling the system picker must leave the original project library usable.")
+    }
+
+    func testHebrewStudioOpensOriginalInteractiveComponentCatalogue() {
+        app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        app.launch()
+        let studio = app.buttons["miniapps-open-studio"].firstMatch
+        XCTAssertTrue(studio.waitForExistence(timeout: 30))
+        XCTAssertEqual(studio.label, "סטודיו לפיתוח")
+        studio.tap()
+        XCTAssertTrue(app.staticTexts["פרויקטים"].waitForExistence(timeout: 15))
+        let entry = app.buttons["miniapps-studio-component-catalogue"].firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 15))
+        XCTAssertEqual(entry.label, "קטלוג הממשק")
+        entry.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["hanlin-component-catalogue"]
+            .firstMatch.waitForExistence(timeout: 15))
+        let toggle = app.switches["מופעל"].firstMatch
+        for _ in 0..<6 {
+            if toggle.exists && toggle.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(toggle.exists && toggle.isHittable,
+                      "Studio must expose the original shared catalogue's real native controls.")
+        let original = toggle.value as? String
+        XCTAssertTrue(original == "0" || original == "1")
+        toggle.tap()
+        let changed = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value != %@", original ?? ""), object: toggle)
+        XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 10), .completed)
+        let interactive = XCTAttachment(screenshot: app.screenshot())
+        interactive.name = "Hebrew Studio original interactive component catalogue"
+        interactive.lifetime = .keepAlways
+        add(interactive)
+        toggle.tap()
+        let restored = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", original ?? ""), object: toggle)
+        XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 10), .completed)
+    }
+
+    func testSharedItemsRemovalRequiresConfirmationAndSurvivesRelaunch() {
+        executionTimeAllowance = 300
+        let nonce = UUID().uuidString
+        let markerText = "SHARE_DRAFT_" + nonce
+        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = nonce
+        app.launchEnvironment["HANLIN_SHARE_DRAFT_ACCEPTANCE_ID"] = nonce
+        let marker = app.staticTexts[markerText].firstMatch
+        let link = app.staticTexts["https://example.org/hanlin-share?case=" + nonce].firstMatch
+        let inbox = app.descendants(matching: .any)["hanlin-share-inbox"].firstMatch
+
+        func openInbox() {
+            let more = app.buttons["hanlin-apps-more"].firstMatch
+            XCTAssertTrue(more.waitForExistence(timeout: 30))
+            more.tap()
+            let shared = app.buttons["hanlin-share-inbox-link"].firstMatch
+            XCTAssertTrue(shared.waitForExistence(timeout: 10))
+            shared.tap()
+            XCTAssertTrue(inbox.waitForExistence(timeout: 30),
+                          "The inbox identifier is exposed only after the original initial scan completes.")
+            XCTAssertFalse(app.buttons["hanlin-file-importer"].exists)
+        }
+        func capture(_ name: String) {
+            let screenshot = XCTAttachment(screenshot: app.screenshot())
+            screenshot.name = name
+            screenshot.lifetime = .keepAlways
+            self.add(screenshot)
+        }
+        func visiblePosition() -> String {
+            (inbox.buttons.allElementsBoundByIndex + inbox.staticTexts.allElementsBoundByIndex)
+                .filter(\.isHittable)
+                .map { "\($0.identifier):\($0.label):\($0.frame)" }.joined(separator: "|")
+        }
+        func inventory() -> (batches: Set<String>, legacy: Set<String>) {
+            var batches = Set<String>()
+            var legacy = Set<String>()
+            var reachedEnd = false
+            for _ in 0..<24 {
+                batches.formUnion(inbox.buttons.matching(NSPredicate(
+                    format: "identifier BEGINSWITH %@", "hanlin-share-options-"))
+                    .allElementsBoundByIndex.map(\.identifier))
+                legacy.formUnion(inbox.descendants(matching: .any).matching(NSPredicate(
+                    format: "identifier BEGINSWITH %@", "hanlin-share-legacy-"))
+                    .allElementsBoundByIndex.map(\.identifier))
+                let before = visiblePosition()
+                inbox.swipeUp()
+                if visiblePosition() == before { reachedEnd = true; break }
+            }
+            XCTAssertTrue(reachedEnd, "A complete bounded UI inventory is required before changing this existing inbox.")
+            for _ in 0..<24 {
+                let before = visiblePosition()
+                inbox.swipeDown()
+                if visiblePosition() == before { break }
+            }
+            return (batches, legacy)
+        }
+
+        app.launch()
+        openInbox()
+        XCTAssertTrue(marker.waitForExistence(timeout: 30),
+                      "The guarded fixture must commit through the original Share store.")
+        XCTAssertTrue(link.exists)
+        XCTAssertTrue(app.staticTexts["shared-note.txt"].firstMatch.exists)
+        let ownMenu = inbox.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND value CONTAINS %@",
+            "hanlin-share-options-", markerText))
+        XCTAssertEqual(ownMenu.count, 1, "Only the batch whose native accessibility value contains this nonce may be removed.")
+        let batchMenuID = ownMenu.firstMatch.identifier
+        let before = inventory()
+        let unrelated = before.batches.subtracting([batchMenuID])
+        XCTAssertTrue(before.batches.contains(batchMenuID))
+        capture("Shared Items original input and retained existing inbox")
+
+        func assertUnrelatedItemsPreserved(_ current: (batches: Set<String>, legacy: Set<String>)) {
+            XCTAssertTrue(unrelated.isSubset(of: current.batches),
+                          "Removing the newly seeded batch must preserve every pre-existing batch.")
+            XCTAssertTrue(before.legacy.isSubset(of: current.legacy),
+                          "Historical shared items must remain present.")
+        }
+        func requestRemoval() {
+            let menu = app.buttons[batchMenuID].firstMatch
+            XCTAssertTrue(menu.waitForExistence(timeout: 10))
+            XCTAssertTrue(menu.isHittable)
+            menu.tap()
+            let remove = app.buttons["Remove from Shared Items"].firstMatch
+            XCTAssertTrue(remove.waitForExistence(timeout: 10))
+            remove.tap()
+            XCTAssertTrue(app.staticTexts["Remove from Shared Items?"]
+                .firstMatch.waitForExistence(timeout: 10))
+            XCTAssertTrue(app.staticTexts["Original files and completed action results are kept."].exists)
+        }
+
+        requestRemoval()
+        capture("Shared Items explicit removal confirmation")
+        let cancel = app.buttons["Cancel"].firstMatch
+        if cancel.waitForExistence(timeout: 3) && cancel.isHittable {
+            cancel.tap()
+        } else {
+            // iPad uses the original confirmation popover's outside-tap cancel.
+            XCTAssertTrue(app.popovers.firstMatch.exists)
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.95)).tap()
+        }
+        XCTAssertTrue(app.staticTexts["Remove from Shared Items?"].firstMatch.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(marker.exists)
+        XCTAssertTrue(link.exists)
+        XCTAssertTrue(app.staticTexts["shared-note.txt"].firstMatch.exists)
+        let cancelled = inventory()
+        XCTAssertTrue(cancelled.batches.contains(batchMenuID))
+        assertUnrelatedItemsPreserved(cancelled)
+        capture("Shared Items cancelled removal preserves inputs and history")
+
+        requestRemoval()
+        app.buttons["Remove"].firstMatch.tap()
+        XCTAssertTrue(marker.waitForNonExistence(timeout: 20))
+        XCTAssertFalse(link.exists)
+        XCTAssertFalse(app.buttons[batchMenuID].exists)
+        XCTAssertFalse(app.alerts["Couldn’t remove shared item"].exists)
+        assertUnrelatedItemsPreserved(inventory())
+        capture("Shared Items removes only the selected batch")
+
+        // Same nonce and original App Group: the persisted seed receipt must
+        // prevent recreating this batch. Existing or legacy items may remain.
+        app.terminate()
+        app.launch()
+        openInbox()
+        let reopened = inventory()
+        XCTAssertFalse(reopened.batches.contains(batchMenuID))
+        XCTAssertFalse(marker.exists)
+        XCTAssertFalse(link.exists)
+        assertUnrelatedItemsPreserved(reopened)
+        capture("Shared Items selective removal survives process relaunch")
     }
 
     func testOriginalPhotoStudyActionOpensCapture() {
@@ -1396,21 +2117,7 @@ final class MiniAppsProductionRuntimeUITests: XCTestCase {
     private func importAndInstall(archive: String) {
         openApps()
         app.buttons["hanlin-apps-add"].tap()
-        let importButton = app.buttons["hanlin-import-script-package"].firstMatch
-        XCTAssertTrue(importButton.waitForExistence(timeout: 15))
-        importButton.tap()
-        let list = app.collectionViews["hanlin-package-import-list"].firstMatch
-        XCTAssertTrue(list.waitForExistence(timeout: 15))
-        let source = list.buttons[archive].firstMatch
-        // The native List creates accessibility rows lazily. Search within that
-        // list before requiring existence, including the later SDK-only inputs.
-        for _ in 0..<8 {
-            if source.exists && source.isHittable { break }
-            list.swipeUp()
-        }
-        XCTAssertTrue(source.waitForExistence(timeout: 15))
-        XCTAssertTrue(source.isHittable)
-        source.tap()
+        app.hanlinSelectPackageArchive(archive)
         let install = app.buttons["hanlin-package-install"].firstMatch
         let importError = app.staticTexts["hanlin-import-error-message"].firstMatch
         let diagnostics = app.descendants(matching: .any)["hanlin-import-diagnostics-sheet"].firstMatch
@@ -1433,12 +2140,7 @@ final class MiniAppsProductionRuntimeUITests: XCTestCase {
                       "The existing installer must complete in the companion's own namespace")
         XCTAssertFalse(importError.exists, "The original installer failed: \(importError.exists ? importError.label : "")")
         XCTAssertFalse(install.exists, "Successful installation must consume the original preview")
-        let done = app.buttons["hanlin-package-import-done"].firstMatch
-        XCTAssertTrue(done.waitForExistence(timeout: 10))
-        done.tap()
-        let close = app.buttons["hanlin-apps-add-done"].firstMatch
-        XCTAssertTrue(close.waitForExistence(timeout: 10))
-        close.tap()
+        app.hanlinFinishPackageImport()
         openApps()
         capture(name: "companion-import-" + archive)
     }
@@ -1587,8 +2289,7 @@ extension MiniAppsProductionRuntimeUITests {
         // The unchanged original widget fixture exposes the original system
         // access UI. Grant only the notification permission through Apple's UI.
         importAndInstall(archive: "Hanlin-ScriptWidget-Actions")
-        // Widget-only packages are configured in the original Add Apps sheet.
-        app.buttons["hanlin-apps-add"].tap()
+        // Widget-only catalog items open their original package configuration.
         launchInstalledPackage(named: "ScriptWidget Actions")
         let services = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@", "hanlin-widget-services-")).firstMatch

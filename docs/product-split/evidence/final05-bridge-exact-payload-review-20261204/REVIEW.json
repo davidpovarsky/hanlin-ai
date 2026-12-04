@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "reviewedCommit": "c3ebfdf93104e68ee905ab1af1594278a46ca093",
+  "reviewer": "HANLIN-FINAL-05 / miniapps_ux_studio",
+  "conversationID": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+  "agentID": "agent-cc767bdf37084744adcc4116f5d46dca",
+  "reviewedAt": "2026-12-04T05:13:49.894645+00:00",
+  "scope": "Independent source and existing raw custody review; no native execution or product edits",
+  "verdict": "SCOPED_SOURCE_CLEAR_WITH_APP_TEST_COVERAGE_NOTE",
+  "source": {
+    "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift": {
+      "before": "a50fcd574c1716c62440ec46ed58e4576d0906c3084b9a7a0e1b3ddad97a1048",
+      "after": "223f857f3467377bbf5e64f15b8bdc92783688af81f96de671fa8494b8fec64d"
+    },
+    "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift": {
+      "before": "b7a07ed5b111d9272ff5b1334dfa7b1d51562a87f49211d3b3ab4af8b7178b39",
+      "after": "3d70231249f4429c430bc5d442aac87d817896633da2177f1439be6ec647ef28"
+    },
+    "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift": {
+      "before": "55901eccfd937d53f8bb49422b9ebc13eda5f4c1b2c8119011d843ed6058dc2c",
+      "after": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f"
+    }
+  },
+  "checks": [
+    "Existing sorted-key JSON encoder is used for both exact duplicate admission and atomic persistence under the same original flock transaction.",
+    "Duplicate request/result bytes are compared before returning idempotent success; original records remain immutable on rejection, including after acknowledgement.",
+    "Selection range retains original UTF-16 bounds validation, then compares exact UTF-8 elements before text replacement.",
+    "Host completeJSON retains requestID from the durable restored request; callback URL still derives from that request and saved result.",
+    "Session finish delegates byte-sensitive completion to the canonical store before callback execution and keeps the previously saved result on conflict.",
+    "Existing returnToSource returning flag prevents concurrent callback opens; sequential user retry remains possible. Lifetime at-most-once callback delivery is not claimed.",
+    "Full new package tests and affected original source methods were read; original package manifest and original fifteen-test source are unchanged."
+  ],
+  "rawCustody": {
+    "file": "docs/product-split/evidence/final05-bridge-exact-payload-20261204/RAW.json",
+    "sha256": "47c4dbf2b941ba85d40e06ee23331607d10ee1ebc6fe49fbaa1f1644d9459695",
+    "decodedRehashedMembers": 37,
+    "candidateGitSourceMatches": 19,
+    "sourceHashes": {
+      "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+      "HanlinMiniAppsTests/CrossAppInvocationTests.swift": "7d423aff64aeb16f32cf85155aacceb75e29bbc5edac9f1f12af552ffba841e5",
+      "Packages/HanlinMiniAppsBridge/Package.swift": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+      "Packages/HanlinMiniAppsBridge/README.md": "e506bbcee3c9c10ae42d3b961a9b7fecd40e900f6d55a1742bbc042a43cec486",
+      "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift": "223f857f3467377bbf5e64f15b8bdc92783688af81f96de671fa8494b8fec64d",
+      "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42",
+      "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift": "3d70231249f4429c430bc5d442aac87d817896633da2177f1439be6ec647ef28",
+      "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/MiniAppPicker.swift": "b7b54c73a4b08717123f444c73b6be6880e6342641d44ce82940098c7efd6f7b",
+      "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/Resources/en.lproj/Localizable.strings": "1e7e5001049acf763bb950d8c6bc7906a82300e25ded7904caaefc37c820534e",
+      "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/Resources/he.lproj/Localizable.strings": "5c12392611d138854e20ca02ac56105501d583378bfad4a3de7d2c3db738d156",
+      "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift": "7df0bc183e28ee4b280f018096dd425698b4e796735c0f4f7c8b5ed3db4287bf",
+      "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeTests.swift": "15bcb9245b5f999142d83af99a9fcb22dd74a3842fb9ab232b7204224e96acba",
+      "Packages/HanlinMiniAppsBridge/Verification/AppleCompilation/BridgeCompilation.xcodeproj/project.pbxproj": "c5ba64f0c889c5dfacca3e32c841e6f397a23e394cdeac570947104715c0a2e8",
+      "Packages/HanlinMiniAppsBridge/Verification/AppleCompilation/BridgeCompilation.xcodeproj/xcshareddata/xcschemes/HanlinMiniAppsBridgeCompilation.xcscheme": "c86649c7b6be80d5a89451fb1e8395bd0c029ecf9bed88c8608560318bb3e42c",
+      "Packages/HanlinMiniAppsBridge/Verification/AppleCompilation/CompilationProbe.swift": "7c460732e7972e3194387de304bafa343f81249325a44826cfb65a4c9aafb10a",
+      "Packages/HanlinMiniAppsBridge/Verification/apple-swiftui-20261123-excerpt.txt": "4274afefa09cdde7c317da66c65d58d596970aba3e471fe0372cc972d30b71eb",
+      "Packages/HanlinMiniAppsBridge/Verification/apple-swiftui-20261123.json": "4aa15164091ef2f6d6b58d5114ba46db94481ffdb17da8cfe116a95564c5ced5",
+      "Packages/HanlinMiniAppsBridge/Verification/portable-manifest-20261123.json": "6f71bdc7f82302ce811f37ec10ff278a9a9b08b01663acddeff49fb533bad4be",
+      "Packages/HanlinMiniAppsBridge/Verification/portable-swift-20261123.txt": "5fb7a5af356a554e42820b7acf82ccabf8b62eefb615577c89afb3dac756447f"
+    }
+  },
+  "originalEvidence": {
+    "baseline": {
+      "job": "job_ba342016f3a9",
+      "startedAt": "2026-12-04T04:57:11.207014+00:00",
+      "finishedAt": "2026-12-04T04:57:14.039055+00:00",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/hanlin-final05-bridge-20261204/bridge-exact-payload/source/Packages/HanlinMiniAppsBridge",
+        "--cache-path",
+        "/Users/m1/builds/hanlin-final05-bridge-20261204/bridge-exact-payload/cache",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/87d840fa0a4b34d4d03ee8c8/bridge-exact-payload",
+        "--skip-update",
+        "--disable-automatic-resolution",
+        "--jobs",
+        "1",
+        "--filter",
+        "MiniAppBridgeExactPayloadTests"
+      ],
+      "commandReturncode": 1,
+      "pass": 1,
+      "fail": 3,
+      "issues": 4,
+      "inputRows": 19,
+      "prePostInputsEqual": true,
+      "logSHA256": "8c435b76a7ef59a1518ecb37f0e01e648002448f8336f0c97e5d408f6d2f2b82"
+    },
+    "candidate": {
+      "job": "job_68521c3bf04a",
+      "startedAt": "2026-12-04T04:59:24.840857+00:00",
+      "finishedAt": "2026-12-04T04:59:30.115343+00:00",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/hanlin-final05-bridge-20261204/bridge-exact-payload/source/Packages/HanlinMiniAppsBridge",
+        "--cache-path",
+        "/Users/m1/builds/hanlin-final05-bridge-20261204/bridge-exact-payload/cache",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/87d840fa0a4b34d4d03ee8c8/bridge-exact-payload",
+        "--skip-update",
+        "--disable-automatic-resolution",
+        "--jobs",
+        "1",
+        "--filter",
+        "MiniAppBridgeExactPayloadTests"
+      ],
+      "commandReturncode": 0,
+      "pass": 4,
+      "fail": 0,
+      "issues": 0,
+      "inputRows": 19,
+      "prePostInputsEqual": true,
+      "logSHA256": "d0fe89de151cbb8bd11195664c44db6cf307561f387c5503aac08936759e28f5"
+    }
+  },
+  "appSyntaxEvidence": {
+    "startedAt": "2026-12-04T05:00:53.308202+00:00",
+    "scope": "iOS syntax parse only; no App typecheck/execution",
+    "commands": [
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "sha256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+        "command": [
+          "xcrun",
+          "swiftc",
+          "-frontend",
+          "-parse",
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+          "-target",
+          "arm64-apple-ios27.0-simulator",
+          "/Users/m1/builds/hanlin-final05-bridge-20261204/bridge-exact-payload/source/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+        "sha256": "7d423aff64aeb16f32cf85155aacceb75e29bbc5edac9f1f12af552ffba841e5",
+        "command": [
+          "xcrun",
+          "swiftc",
+          "-frontend",
+          "-parse",
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+          "-target",
+          "arm64-apple-ios27.0-simulator",
+          "/Users/m1/builds/hanlin-final05-bridge-20261204/bridge-exact-payload/source/HanlinMiniAppsTests/CrossAppInvocationTests.swift"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "finishedAt": "2026-12-04T05:00:53.425603+00:00"
+  },
+  "appTestCoverageNote": {
+    "selector": "testByteDistinctEquivalentCompletionIsRejectedWithoutOpeningItsCallback",
+    "finding": "The conflicting call uses perform(miniapps.complete), whose original path sets returnsToSource=false. The no-callback assertion therefore does not exercise the callback-capable completion branch.",
+    "requestedCorrection": "Use existing try await session.complete(.string(reordered)) for the conflicting call while preserving the conflict/retained-byte assertions and XCTFail callback.",
+    "authorAcknowledged": true,
+    "successorStatus": "Pending separate test-only source/syntax leaf; original c3eb receipts remain unchanged.",
+    "packageRerunRequired": false
+  },
+  "notRunByReviewer": [
+    "Any tests",
+    "Apple compilation or parsing",
+    "App callback selector",
+    "App Group/OS callback delivery",
+    "Downstream document commits",
+    "Device/TestFlight"
+  ],
+  "sdkAdmission": "No whole-candidate SDK/Host/source applicability or publication conclusion is made by this review."
+}

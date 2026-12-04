@@ -98,3 +98,35 @@ test('Host operation ingress rejects changed input identity without executing it
   assert.equal(executed,false);assert.equal(jobs.snapshot(id).state,'failed');
   assert.equal((await fs.readFile(path.join(root,id,'request.json'))).equals(body),true);
 });
+
+
+for (const mode of ['generated', 'uppercase', 'artifact']) test('Host operation callback receives its reserved journal identity: ' + mode, async t => {
+  const {root, jobs} = await fixture(t);
+  const expected = mode === 'generated' ? undefined : randomUUID();
+  const original = {payload: 'owned input', ...(expected ? {executionID: expected.toUpperCase()} : {})};
+  let body = {...original}, bytes;
+  if (mode === 'artifact') {
+    const inbox = path.join(root, 'inbox');
+    await fs.mkdir(inbox);
+    jobs.inputInbox = inbox;
+    bytes = Buffer.from(JSON.stringify(original));
+    await fs.writeFile(path.join(inbox, expected + '.json'), bytes);
+    body = {executionID: expected, inputArtifact: {bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex')}};
+  }
+  const started = await jobs.startOperation(body, async ({input, emit}) => {
+    await emit({operationID: input.executionID});
+    return {executionID: input.executionID, payload: input.payload};
+  });
+  const completed = await jobs.wait(started.executionID);
+  assert.equal(completed.state, 'completed');
+  if (expected) assert.equal(started.executionID, expected);
+  assert.match(started.executionID, /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);
+  assert.equal(completed.result.value.executionID, started.executionID);
+  assert.equal(completed.progress.operationID, started.executionID);
+  assert.equal(completed.result.value.payload, 'owned input');
+  assert.deepEqual(mode === 'artifact' ? JSON.parse(bytes) : body, original, 'The submitted body stays unchanged');
+  if (bytes) assert.deepEqual(await fs.readFile(path.join(root, expected, 'request.json')), bytes);
+  const reopened = new ExecutionJobs({root});
+  await reopened.initialize();
+  assert.equal(reopened.snapshot(started.executionID).result.value.executionID, started.executionID);
+});

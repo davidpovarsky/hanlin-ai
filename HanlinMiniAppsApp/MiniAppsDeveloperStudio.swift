@@ -1,8 +1,16 @@
 import Foundation
+import HanlinChatUI
+import HanlinLocalization
 import HanlinPlatformContracts
+import HanlinProductSplit
+import HanlinScriptCompiler
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
+
+nonisolated func studioText(_ key: String.LocalizationValue) -> String {
+    String(localized: key, table: "MiniAppsStudio", bundle: HanlinLocalization.bundle)
+}
 
 struct MiniAppsDeveloperStudio: View {
     @Environment(\.dismiss) private var dismiss
@@ -10,36 +18,453 @@ struct MiniAppsDeveloperStudio: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("Projects") {
+                Section(studioText("Projects")) {
+                    NavigationLink {
+                        MiniAppsStudioCreationView(onShowCatalog: { dismiss() })
+                    } label: { Label(studioText("Create with AI"), systemImage: "sparkles") }
+                    .accessibilityIdentifier("miniapps-studio-create-ai")
                     NavigationLink {
                         MiniAppsStudioLibrary(isCloud: false)
-                    } label: { Label("On this device", systemImage: "iphone") }
+                    } label: { Label(studioText("On this device"), systemImage: "iphone") }
+                    .accessibilityIdentifier("miniapps-studio-local-projects")
                     NavigationLink {
                         MiniAppsStudioLibrary(isCloud: true)
-                    } label: { Label("iCloud Drive", systemImage: "icloud") }
+                    } label: { Label(studioText("iCloud Drive"), systemImage: "icloud") }
+                    .accessibilityIdentifier("miniapps-studio-icloud-projects")
                 }
-                Section("Tools") {
+                Section(studioText("Tools")) {
+                    NavigationLink {
+                        HanlinComponentCatalogView()
+                    } label: { Label(hanlin: "Interface catalogue", systemImage: "square.grid.2x2") }
+                    .accessibilityIdentifier("miniapps-studio-component-catalogue")
                     NavigationLink {
                         HanlinAppleDeveloperPlaygroundView()
                     } label: { Label(ApplePlaygroundText.value("playground.title"), systemImage: "hammer.circle") }
 
                     NavigationLink {
                         MiniAppsStudioLogs()
-                    } label: { Label("Live logs", systemImage: "terminal") }
+                    } label: { Label(studioText("Live logs"), systemImage: "terminal") }
                     NavigationLink {
                         MiniAppsStudioRecoveredDrafts()
-                    } label: { Label("Recovered drafts", systemImage: "doc.badge.clock") }
+                    } label: { Label(studioText("Recovered drafts"), systemImage: "doc.badge.clock") }
                     Link(destination: URL(string: "https://docs.expo.dev/")!) {
-                        Label("Expo reference", systemImage: "book")
+                        Label(studioText("Expo reference"), systemImage: "book")
                     }
                     Link(destination: URL(string: "https://docs.nativescript.org/")!) {
-                        Label("NativeScript reference", systemImage: "book")
+                        Label(studioText("NativeScript reference"), systemImage: "book")
                     }
                 }
             }
-            .navigationTitle("Developer Studio")
+            .navigationTitle(studioText("Developer Studio"))
             .accessibilityIdentifier("miniapps-studio")
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(studioText("Done")) { dismiss() }
+                        .accessibilityIdentifier("miniapps-studio-done")
+                }
+            }
+        }
+    }
+}
+
+
+private struct MiniAppsStudioCreationView: View {
+    let onShowCatalog: () -> Void
+    @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
+    @SceneStorage("miniapps.studio.creation.prompt") private var draftPrompt = ""
+    @SceneStorage("miniapps.studio.creation.engine") private var draftEngine = "expo"
+    @SceneStorage("miniapps.studio.creation.selection") private var selectedRequestID = ""
+    @State private var request: MiniAppCreationRequest?
+    @State private var requests: [MiniAppCreationRequest] = []
+    @State private var receipts: [UUID: MiniAppAuthoringTransferReceipt] = [:]
+    @State private var receiptErrors: [UUID: String] = [:]
+    @State private var historyError: String?
+    @State private var hasLoadedHistory = false
+    @State private var error: String?
+    @State private var isOpening = false
+    @State private var sourceOperationID: UUID?
+    @State private var sourceURL: URL?
+
+    private var receipt: MiniAppAuthoringTransferReceipt? {
+        request.flatMap { receipts[$0.id] }
+    }
+    private var previousRequests: [MiniAppCreationRequest] { requests.filter { $0.id != request?.id } }
+    private var pollRequestID: UUID? { scenePhase == .active ? request?.id : nil }
+    private var isBusy: Bool { isOpening || sourceOperationID != nil }
+    private var isInstalled: Bool {
+        receipt?.status == .installed && receipt?.installedPackageID?.isEmpty == false
+    }
+
+    var body: some View {
+        Form {
+            requestFields
+            if let request { requestStatus(request) }
+            if let historyError {
+                Section {
+                    Label(studioText("Requests unavailable"), systemImage: "exclamationmark.triangle")
+                    Text(historyError).font(.caption).textSelection(.enabled)
+                    Button(studioText("Try again")) { reloadHistory() }
+                }
+            }
+            if !previousRequests.isEmpty { requestHistory }
+        }
+        .navigationTitle(studioText("Create with AI"))
+        .accessibilityIdentifier(hasLoadedHistory ? "miniapps-studio-creation" : "miniapps-studio-creation-loading")
+        .disabled(!hasLoadedHistory)
+        .overlay {
+            if !hasLoadedHistory { ProgressView(studioText("Loading requests…")) }
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .toolbar {
+            if request != nil {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(studioText("New request"), systemImage: "plus") {
+                        request = nil
+                        selectedRequestID = ""
+                        error = nil
+                    }
+                    .disabled(isBusy)
+                    .accessibilityIdentifier("miniapps-creation-new")
+                }
+            }
+        }
+        .task { reloadHistory() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { reloadHistory() }
+        }
+        .refreshable { reloadHistory() }
+        .task(id: pollRequestID) {
+            guard let id = pollRequestID else { return }
+            while !Task.isCancelled {
+                refreshReceipt(id)
+                if receipts[id]?.status == .installed { return }
+                do { try await Task.sleep(for: .seconds(2)) } catch { return }
+            }
+        }
+        .task(id: sourceOperationID) {
+            guard let operation = sourceOperationID else { return }
+            defer { if sourceOperationID == operation { sourceOperationID = nil } }
+            guard let request, let receipt = receipts[request.id] else { return }
+            do {
+                let url = try await MiniAppsStudioCreationSource.open(request: request, receipt: receipt)
+                try Task.checkCancellation()
+                // The real editor resolves its original descriptor and sourceRoot.
+                // Do not invent a project when an archive did not retain source.
+                _ = try MiniAppsStudioProject(project: url)
+                sourceURL = url
+            } catch is CancellationError {
+            } catch {
+                guard !Task.isCancelled else { return }
+                self.error = error.localizedDescription
+            }
+        }
+        .navigationDestination(item: $sourceURL) { url in
+            MiniAppsStudioProjectLoader(url: url)
+        }
+        .alert(studioText("Request unavailable"),
+               isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {
+            Button(studioText("OK")) { error = nil }
+        } message: { Text(error ?? "") }
+    }
+
+    private var requestFields: some View {
+        Section {
+            if let request {
+                LabeledContent(studioText("Engine"), value: engineTitle(request.engine))
+                Text(request.prompt).textSelection(.enabled)
+                    .accessibilityIdentifier("miniapps-creation-saved-prompt")
+            } else {
+                Picker(studioText("Engine"), selection: $draftEngine) {
+                    Text(verbatim: "Expo").tag("expo")
+                    Text(verbatim: "NativeScript").tag("nativescript")
+                    Text(verbatim: "ScriptWidget").tag("scriptwidget")
+                }
+                .accessibilityIdentifier("miniapps-creation-engine")
+                TextField(studioText("Describe the MiniApp you want"), text: $draftPrompt, axis: .vertical)
+                    .lineLimit(5...12)
+                    .accessibilityIdentifier("miniapps-creation-prompt")
+                Text(studioText("Hanlin AI will use your selected model and the original MiniApp tools."))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            if !isInstalled {
+                Button {
+                    continueInHanlin()
+                } label: {
+                    if isOpening { ProgressView() }
+                    else {
+                        Label(studioText(request == nil ? "Continue in Hanlin AI" : "Open request in Hanlin AI"),
+                              systemImage: "arrow.up.forward.app")
+                    }
+                }
+                .disabled(isBusy || (request == nil && (draftPrompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    || !["expo", "nativescript", "scriptwidget"].contains(draftEngine))))
+                .accessibilityIdentifier("miniapps-creation-continue")
+            }
+        } header: {
+            Text(studioText(request == nil ? "New MiniApp" : "Saved request"))
+        }
+    }
+
+    @ViewBuilder
+    private func requestStatus(_ request: MiniAppCreationRequest) -> some View {
+        Section(studioText("Progress")) {
+            LabeledContent(studioText("Request status"), value: statusText(receipts[request.id]))
+                .accessibilityIdentifier("miniapps-creation-status")
+            if let failure = receiptErrors[request.id] {
+                Text(studioText("The latest status could not be read."))
+                    .foregroundStyle(.secondary)
+                DisclosureGroup(studioText("Details")) {
+                    Text(failure).font(.caption).textSelection(.enabled)
+                }
+            } else if let receipt = receipts[request.id], let message = receipt.message, !message.isEmpty {
+                DisclosureGroup(studioText("Details")) {
+                    Text(message).font(.caption).textSelection(.enabled)
+                }
+            }
+            if isInstalled {
+                Button(studioText("Edit generated source"), systemImage: "curlybraces") {
+                    sourceOperationID = UUID()
+                }
+                .disabled(isBusy)
+                .accessibilityIdentifier("miniapps-creation-edit-source")
+                if sourceOperationID != nil { ProgressView(studioText("Opening source…")) }
+                Button(studioText("Open catalog"), systemImage: "square.grid.2x2", action: onShowCatalog)
+                    .accessibilityIdentifier("miniapps-creation-open-catalog")
+            }
+            NavigationLink {
+                MiniAppsStudioLibrary(isCloud: false)
+            } label: {
+                Label(studioText("My Projects"), systemImage: "folder")
+            }
+            DisclosureGroup(studioText("Request information")) {
+                LabeledContent(studioText("Created"), value: request.createdAt.formatted())
+                LabeledContent(studioText("Request ID"), value: request.id.uuidString.lowercased())
+                    .textSelection(.enabled)
+                    .accessibilityIdentifier("miniapps-creation-request-id")
+                if let packageID = receipt?.installedPackageID, !packageID.isEmpty {
+                    LabeledContent(studioText("Installed package"), value: packageID)
+                        .textSelection(.enabled)
+                }
+            }
+        }
+    }
+
+    private var requestHistory: some View {
+        Section(studioText("Previous requests")) {
+            ForEach(previousRequests) { previous in
+                Button {
+                    request = previous
+                    selectedRequestID = previous.id.uuidString.lowercased()
+                    refreshReceipt(previous.id)
+                } label: {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(previous.prompt).lineLimit(2)
+                        Text(engineTitle(previous.engine) + " · " + statusText(receipts[previous.id]))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .disabled(isBusy)
+                .accessibilityIdentifier("miniapps-creation-request-" + previous.id.uuidString.lowercased())
+            }
+        }
+    }
+
+    private func continueInHanlin() {
+        guard !isBusy else { return }
+        do {
+            let original: MiniAppCreationRequest
+            if let request {
+                original = request
+            } else {
+                original = try MiniAppAuthoringDelivery.prepareCreation(prompt: draftPrompt, engine: draftEngine)
+                request = original
+                selectedRequestID = original.id.uuidString.lowercased()
+                draftPrompt = ""
+                reloadHistory()
+            }
+            isOpening = true
+            openURL(original.wakeURL) { opened in
+                Task { @MainActor in
+                    isOpening = false
+                    refreshReceipt(original.id)
+                    if !opened && request?.id == original.id {
+                        error = studioText("Hanlin AI could not be opened. Your request is saved; try opening it again.")
+                    }
+                }
+            }
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    private func reloadHistory() {
+        defer { hasLoadedHistory = true }
+        do {
+            let store = try MiniAppAuthoringDelivery.store()
+            requests = try store.creationRequests().sorted { $0.createdAt > $1.createdAt }
+            if request == nil, !selectedRequestID.isEmpty {
+                request = requests.first { $0.id.uuidString.lowercased() == selectedRequestID }
+            }
+            for previous in requests { refreshReceipt(previous.id) }
+            historyError = nil
+        } catch {
+            historyError = error.localizedDescription
+        }
+    }
+
+    private func refreshReceipt(_ id: UUID) {
+        do {
+            receipts[id] = try MiniAppAuthoringDelivery.store().receipt(for: id)
+            receiptErrors[id] = nil
+        } catch {
+            receiptErrors[id] = error.localizedDescription
+        }
+    }
+
+    private func statusText(_ receipt: MiniAppAuthoringTransferReceipt?) -> String {
+        guard let receipt else { return studioText("Status unavailable") }
+        switch receipt.status {
+        case .queued: return studioText("Saved. Ready to open in Hanlin AI.")
+        case .received: return studioText("Received by Hanlin AI")
+        case .submitted: return studioText("Submitted to Hanlin AI")
+        case .installed:
+            return receipt.installedPackageID?.isEmpty == false
+                ? studioText("Installed") : studioText("Waiting for installation confirmation")
+        case .failed: return studioText("The request could not be completed")
+        }
+    }
+
+    private func engineTitle(_ engine: String) -> String {
+        switch engine {
+        case "expo": "Expo"
+        case "nativescript": "NativeScript"
+        case "scriptwidget": "ScriptWidget"
+        default: engine
+        }
+    }
+}
+
+private enum MiniAppsStudioCreationSource {
+    private struct Provenance: Codable, Sendable {
+        let schemaVersion: Int
+        let requestID: UUID
+        let installationTransferID: UUID
+        let installedPackageID: String
+        let archiveSHA256: String
+    }
+
+    private enum Failure: LocalizedError, Sendable {
+        case notInstalled, sourceMissing, sourceChanged, conflictingCopies, metadataConflict
+        nonisolated var errorDescription: String? {
+            switch self {
+            case .notInstalled:
+                studioText("The MiniApp must finish installing before its generated source can be opened.")
+            case .sourceMissing:
+                studioText("This package did not retain an editable source project. Ask Hanlin AI to rebuild it with the original source.")
+            case .sourceChanged:
+                studioText("The generated source no longer matches this request. Your existing projects have been kept.")
+            case .conflictingCopies:
+                studioText("More than one source project matches this request. Open your chosen copy from My Projects.")
+            case .metadataConflict:
+                studioText("The source destination is already in use. Open or rename that project in My Projects before trying again.")
+            }
+        }
+    }
+
+    nonisolated static func open(request: MiniAppCreationRequest,
+                                 receipt: MiniAppAuthoringTransferReceipt) async throws -> URL {
+        let worker = Task.detached(priority: .userInitiated) {
+            try materialize(request: request, receipt: receipt)
+        }
+        return try await withTaskCancellationHandler {
+            let url = try await worker.value
+            try Task.checkCancellation()
+            return url
+        } onCancel: { worker.cancel() }
+    }
+
+    nonisolated private static func materialize(request: MiniAppCreationRequest,
+                                                receipt: MiniAppAuthoringTransferReceipt) throws -> URL {
+        try Task.checkCancellation()
+        guard receipt.transferID == request.id, receipt.status == .installed,
+              let installedID = receipt.installedPackageID, !installedID.isEmpty,
+              let installationID = receipt.installationTransferID else { throw Failure.notInstalled }
+        let transfer = try MiniAppAuthoringDelivery.store().request(installationID)
+        guard transfer.id == installationID, transfer.purpose == .install,
+              transfer.creationRequestID == request.id else { throw Failure.sourceChanged }
+        let root = try RuntimeFileLayout.default.workspace(client: .tools, identifier: "miniapp-studio")
+        let workspace = try MiniAppsDeveloperWorkspace(root: root)
+        let metadataName = ".miniapps-creation.json"
+        func owns(_ value: Provenance) -> Bool {
+            value.schemaVersion == 1 && value.requestID == request.id
+                && value.installationTransferID == installationID
+                && value.installedPackageID == installedID
+                && value.archiveSHA256 == transfer.archiveSHA256
+        }
+        func existingCopy(_ relative: String) throws -> URL {
+            let value = try JSONDecoder().decode(Provenance.self,
+                from: workspace.read(relative + "/" + metadataName).original)
+            guard owns(value) else { throw Failure.sourceChanged }
+            return try workspace.url(for: relative)
+        }
+        var directories = [""]
+        var matches: [URL] = []
+        while let directory = directories.popLast() {
+            try Task.checkCancellation()
+            for entry in try workspace.entries(in: directory) where entry.isDirectory {
+                let folder = try workspace.url(for: entry.path)
+                let metadata = try workspace.url(for: entry.path + "/" + metadataName)
+                if FileManager.default.fileExists(atPath: metadata.path) {
+                    if let value = try? JSONDecoder().decode(Provenance.self,
+                        from: workspace.read(entry.path + "/" + metadataName).original),
+                       value.requestID == request.id {
+                        guard owns(value) else { throw Failure.sourceChanged }
+                        matches.append(folder)
+                    }
+                }
+                if !FileManager.default.fileExists(atPath: folder.appending(path: "hanlin.authoring.json").path)
+                    && !["node_modules", ".git", ".hanlin-build", ".hanlin-authoring"].contains(entry.name) {
+                    directories.append(entry.path)
+                }
+            }
+        }
+        guard matches.count <= 1 else { throw Failure.conflictingCopies }
+        if let existing = matches.first { return existing }
+
+        let destination = "Created-" + request.id.uuidString.lowercased()
+        if FileManager.default.fileExists(atPath: try workspace.url(for: destination).path) {
+            return try existingCopy(destination)
+        }
+        let archive = try MiniAppAuthoringDelivery.creationArchiveURL(for: request.id)
+        let staging = try workspace.url(for: ".creation-staging-" + UUID().uuidString.lowercased())
+        try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: false)
+        defer { try? FileManager.default.removeItem(at: staging) }
+        let center = HanlinPackageCenter()
+        let package = try center.stageAndInspect(sourceURL: archive, stagingParent: staging)
+        defer { try? center.discard(package) }
+        guard package.source.contentSHA256 == transfer.archiveSHA256 else { throw Failure.sourceChanged }
+        let descriptor = package.packageRoot.appending(path: "hanlin.authoring.json")
+        guard FileManager.default.fileExists(atPath: descriptor.path),
+              try descriptor.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else {
+            throw Failure.sourceMissing
+        }
+        let metadata = package.packageRoot.appending(path: metadataName)
+        guard !FileManager.default.fileExists(atPath: metadata.path) else { throw Failure.metadataConflict }
+        let provenance = Provenance(schemaVersion: 1, requestID: request.id,
+            installationTransferID: installationID, installedPackageID: installedID,
+            archiveSHA256: package.source.contentSHA256)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        try encoder.encode(provenance).write(to: metadata, options: .atomic)
+        try Task.checkCancellation()
+        do {
+            let copied = try workspace.copyProject(from: package.packageRoot, named: destination)
+            return try workspace.url(for: copied)
+        } catch MiniAppsDeveloperWorkspace.Failure.alreadyExists {
+            // Another window may have published the same original project after
+            // our scan. Reuse only its matching provenance; never overwrite it.
+            return try existingCopy(destination)
         }
     }
 }
@@ -51,12 +476,12 @@ private struct MiniAppsStudioLibrary: View {
     var body: some View {
         Group {
             if let workspace = load.workspace {
-                MiniAppsStudioBrowser(workspace: workspace, directory: "", title: isCloud ? "iCloud Projects" : "My Projects")
+                MiniAppsStudioBrowser(workspace: workspace, directory: "", title: studioText(isCloud ? "iCloud Projects" : "My Projects"))
             } else if let error = load.error {
-                ContentUnavailableView("Library unavailable", systemImage: "folder.badge.questionmark",
+                ContentUnavailableView(studioText("Library unavailable"), systemImage: "folder.badge.questionmark",
                     description: Text(error))
             } else {
-                ProgressView("Opening projects…")
+                ProgressView(studioText("Opening projects…"))
             }
         }
         .task(id: isCloud) {
@@ -69,7 +494,7 @@ private struct MiniAppsStudioLibrary: View {
                         guard let container = FileManager.default.url(forUbiquityContainerIdentifier: "iCloud.com.itorah.chavrusachat") else {
                             throw NSError(domain: "MiniApps.Studio", code: 1,
                                 userInfo: [NSLocalizedDescriptionKey:
-                                    "iCloud document storage is unavailable for this app on this device. Check iCloud Drive, then reopen this library."])
+                                    studioText("iCloud document storage is unavailable for this app on this device. Check iCloud Drive, then reopen this library.")])
                         }
                         return container.appending(path: "Documents/MiniAppsStudio", directoryHint: .isDirectory)
                     }
@@ -107,8 +532,8 @@ private struct MiniAppsStudioBrowser: View {
     var body: some View {
         List {
             if entries.isEmpty {
-                ContentUnavailableView("No projects yet", systemImage: "folder",
-                    description: Text("Choose an example from the gallery or import a source project."))
+                ContentUnavailableView(studioText("No projects yet"), systemImage: "folder",
+                    description: Text(studioText("Choose an example from the gallery or import a source project.")))
             }
             ForEach(entries) { entry in
                 if entry.isDirectory {
@@ -126,15 +551,15 @@ private struct MiniAppsStudioBrowser: View {
                             .foregroundStyle(studioColor(style.color))
                     }
                     .contextMenu {
-                        Button("Rename or move", systemImage: "folder.badge.arrow.forward") {
+                        Button(studioText("Rename or move"), systemImage: "folder.badge.arrow.forward") {
                             moving = entry; pathText = entry.path; showsPathPrompt = true
                         }
-                        Button("Icon and color", systemImage: "paintpalette") { styling = entry }
+                        Button(studioText("Icon and color"), systemImage: "paintpalette") { styling = entry }
                     }
                 } else {
                     Label(entry.name, systemImage: "doc")
                         .contextMenu {
-                            Button("Rename or move") {
+                            Button(studioText("Rename or move")) {
                                 moving = entry; pathText = entry.path; showsPathPrompt = true
                             }
                         }
@@ -145,16 +570,19 @@ private struct MiniAppsStudioBrowser: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    Button("Gallery", systemImage: "square.grid.2x2") { showsGallery = true }
-                    Button("Import source folder", systemImage: "square.and.arrow.down") { showsImport = true }
-                    Button("New folder", systemImage: "folder.badge.plus") {
+                    Button(studioText("Gallery"), systemImage: "square.grid.2x2") { showsGallery = true }
+                        .accessibilityIdentifier("miniapps-studio-open-gallery")
+                    Button(studioText("Import source folder"), systemImage: "square.and.arrow.down") { showsImport = true }
+                        .accessibilityIdentifier("miniapps-studio-import-source-folder")
+                    Button(studioText("New folder"), systemImage: "folder.badge.plus") {
                         moving = nil
-                        pathText = directory.isEmpty ? "New Folder" : directory + "/New Folder"
+                        let folderName = studioText("New Folder")
+                        pathText = directory.isEmpty ? folderName : directory + "/" + folderName
                         showsPathPrompt = true
                     }
-                    Button("Refresh", systemImage: "arrow.clockwise") { refresh() }
+                    Button(studioText("Refresh"), systemImage: "arrow.clockwise") { refresh() }
                 } label: { Image(systemName: "plus") }
-                .accessibilityLabel("Create or import project")
+                .accessibilityLabel(studioText("Create or import project"))
                 .accessibilityIdentifier("miniapps-studio-add")
             }
         }
@@ -176,22 +604,27 @@ private struct MiniAppsStudioBrowser: View {
                 _ = try workspace.copyProject(from: source,
                     named: source.lastPathComponent + "-" + UUID().uuidString.prefix(8), into: directory)
                 refresh()
-            } catch { self.error = error.localizedDescription }
+            } catch {
+                let failure = error as NSError
+                guard failure.domain != NSCocoaErrorDomain
+                    || failure.code != CocoaError.userCancelled.rawValue else { return }
+                self.error = error.localizedDescription
+            }
         }
-        .alert(moving == nil ? "New folder" : "Rename or move", isPresented: $showsPathPrompt) {
-            TextField("Path in this library", text: $pathText)
+        .alert(studioText(moving == nil ? "New folder" : "Rename or move"), isPresented: $showsPathPrompt) {
+            TextField(studioText("Path in this library"), text: $pathText)
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
-            Button("Save") {
+            Button(studioText("Save")) {
                 do {
                     if let moving { try workspace.move(moving.path, to: pathText) }
                     else { try workspace.createFolder(pathText) }
                     refresh()
                 } catch { self.error = error.localizedDescription }
             }
-            Button("Cancel", role: .cancel) {}
-        } message: { Text("Use / to place an item inside a folder. Existing files are kept.") }
-        .alert("Project unavailable", isPresented: errorBinding) {
-            Button("OK") { error = nil }
+            Button(studioText("Cancel"), role: .cancel) {}
+        } message: { Text(studioText("Use / to place an item inside a folder. Existing files are kept.")) }
+        .alert(studioText("Project unavailable"), isPresented: errorBinding) {
+            Button(studioText("OK")) { error = nil }
         } message: { Text(error ?? "") }
     }
 
@@ -215,11 +648,27 @@ private struct MiniAppsStudioGallery: View {
     @State private var sdk: MiniAppsStudioSDK?
     @State private var error: String?
     @State private var imported: String?
+    @State private var query = ""
+    @State private var selectedEngine = ""
+    @State private var isLoading = true
+
+    private var engines: [String] {
+        Array(Set(sdk?.examples.map(\.engine) ?? [])).sorted()
+    }
+
+    private var examples: [MiniAppsStudioSDK.Example] {
+        let search = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        return (sdk?.examples ?? []).filter { example in
+            (selectedEngine.isEmpty || example.engine == selectedEngine)
+                && (search.isEmpty || [example.title, example.id, example.engine, example.path]
+                    .joined(separator: " ").localizedStandardContains(search))
+        }
+    }
 
     var body: some View {
         List {
             if let sdk {
-                ForEach(sdk.examples) { example in
+                ForEach(examples) { example in
                     Button {
                         do {
                             let source = try MiniAppsDeveloperWorkspace(root: URL(fileURLWithPath: sdk.sdkRoot))
@@ -235,22 +684,71 @@ private struct MiniAppsStudioGallery: View {
                     }
                     .accessibilityIdentifier("miniapps-gallery-" + example.id)
                 }
-            } else if let error {
-                Text(error).foregroundStyle(.secondary)
+            } else if isLoading {
+                ProgressView(studioText("Loading examples…"))
             } else {
-                ProgressView("Loading examples…")
+                ContentUnavailableView {
+                    Label(studioText("Examples unavailable"), systemImage: "square.grid.2x2")
+                } description: {
+                    Text(studioText("Check the SDK and try again."))
+                } actions: {
+                    Button(studioText("Try again")) { Task { await loadSDK() } }
+                }
             }
         }
-        .navigationTitle("Example Gallery")
-        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
-        .task {
-            do { sdk = try await MiniAppsStudioSDK.load() }
-            catch { self.error = error.localizedDescription }
+        .overlay {
+            if sdk != nil && examples.isEmpty {
+                ContentUnavailableView(studioText("No matching examples"), systemImage: "magnifyingglass",
+                    description: Text(studioText("Try another search or choose a different engine.")))
+                    .accessibilityIdentifier("miniapps-gallery-empty")
+            }
         }
-        .alert("Project copied", isPresented: Binding(get: { imported != nil }, set: { if !$0 { imported = nil } })) {
-            Button("Open library") { dismiss() }
+        .navigationTitle(studioText("Example Gallery"))
+        .accessibilityIdentifier("miniapps-example-gallery")
+        .searchable(text: $query, prompt: Text(studioText("Search examples")))
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Picker(studioText("Engine"), selection: $selectedEngine) {
+                    Text(studioText("All engines")).tag("")
+                    ForEach(engines, id: \.self) { engine in Text(engine).tag(engine) }
+                }
+                .pickerStyle(.menu)
+                .accessibilityIdentifier("miniapps-gallery-engine")
+                .disabled(sdk == nil)
+            }
+            ToolbarItem(placement: .confirmationAction) {
+                Button(studioText("Done")) { dismiss() }
+                    .accessibilityIdentifier("miniapps-gallery-done")
+            }
+        }
+        .task { await loadSDK() }
+        .alert(studioText("Project copied"),
+               isPresented: Binding(get: { imported != nil }, set: { if !$0 { imported = nil } })) {
+            Button(studioText("Open library")) { dismiss() }
         } message: {
-            Text("Your independent copy is ready to edit, validate and install.")
+            Text(studioText("Your independent copy is ready to edit, validate and install."))
+        }
+        .alert(studioText("Project unavailable"),
+               isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {
+            Button(studioText("OK")) { error = nil }
+        } message: {
+            Text(error ?? "")
+        }
+    }
+
+    private func loadSDK() async {
+        guard sdk == nil else { return }
+        isLoading = true
+        defer { isLoading = false }
+        do {
+            let value = try await MiniAppsStudioSDK.load()
+            guard !Task.isCancelled else { return }
+            sdk = value
+            error = nil
+        } catch is CancellationError {
+        } catch {
+            guard !Task.isCancelled else { return }
+            self.error = error.localizedDescription
         }
     }
 }
@@ -269,8 +767,8 @@ private struct MiniAppsFolderStyleSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("SF Symbol") {
-                    TextField("Symbol name", text: $symbol).textInputAutocapitalization(.never).autocorrectionDisabled()
+                Section(studioText("SF Symbol")) {
+                    TextField(studioText("Symbol name"), text: $symbol).textInputAutocapitalization(.never).autocorrectionDisabled()
                     ScrollView(.horizontal) {
                         HStack {
                             ForEach(symbols, id: \.self) { value in
@@ -280,16 +778,18 @@ private struct MiniAppsFolderStyleSheet: View {
                     }
                     Label(entry.name, systemImage: symbol).foregroundStyle(studioColor(color))
                 }
-                Picker("Color", selection: $color) {
-                    ForEach(colors, id: \.self) { Text($0.capitalized).tag($0) }
+                Picker(studioText("Color"), selection: $color) {
+                    ForEach(colors, id: \.self) { value in
+                        Text(studioText(String.LocalizationValue(stringLiteral: value.capitalized))).tag(value)
+                    }
                 }
                 if let error { Text(error).foregroundStyle(.red) }
             }
-            .navigationTitle("Folder appearance")
+            .navigationTitle(studioText("Folder appearance"))
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button(studioText("Cancel")) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
+                    Button(studioText("Save")) {
                         do {
                             try workspace.setStyle(.init(symbol: symbol, color: color), for: entry.path)
                             dismiss()
@@ -330,8 +830,8 @@ struct MiniAppsStudioProjectLoader: View {
         Group {
             if let project { MiniAppsStudioProjectView(project: project) }
             else if let error {
-                ContentUnavailableView("Project unavailable", systemImage: "doc.badge.exclamationmark", description: Text(error))
-            } else { ProgressView("Opening source…") }
+                ContentUnavailableView(studioText("Project unavailable"), systemImage: "doc.badge.exclamationmark", description: Text(error))
+            } else { ProgressView(studioText("Opening source…")) }
         }
         .task {
             do {
@@ -345,8 +845,337 @@ struct MiniAppsStudioProjectLoader: View {
 
 private enum MiniAppsEditorTheme: String, CaseIterable {
     case system, light, dark
+    var title: String {
+        switch self {
+        case .system: studioText("System")
+        case .light: studioText("Light")
+        case .dark: studioText("Dark")
+        }
+    }
     var colorScheme: ColorScheme? {
         switch self { case .system: nil; case .light: .light; case .dark: .dark }
+    }
+}
+
+
+private struct MiniAppsStudioArchiveExport: Identifiable, Sendable {
+    let id: UUID
+    let file: URL
+    private let directory: URL
+
+    nonisolated private init(id: UUID, file: URL, directory: URL) {
+        self.id = id
+        self.file = file
+        self.directory = directory
+    }
+
+    nonisolated static func prepare(_ archive: URL) async throws -> Self {
+        let worker = Task.detached(priority: .userInitiated) {
+            try Task.checkCancellation()
+            let values = try archive.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
+            guard values.isRegularFile == true, values.isSymbolicLink != true else {
+                throw CocoaError(.fileReadInvalidFileName)
+            }
+            let id = UUID()
+            let directory = FileManager.default.temporaryDirectory
+                .appending(path: "MiniApps-Studio-Export-" + id.uuidString, directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+            var retained = false
+            defer { if !retained { try? FileManager.default.removeItem(at: directory) } }
+            let file = directory.appending(path: archive.lastPathComponent)
+            // A byte-for-byte independent copy retains the original producer's
+            // exact name. No UTType preferred-extension conversion participates.
+            try FileManager.default.copyItem(at: archive, to: file)
+            try Task.checkCancellation()
+            retained = true
+            return Self(id: id, file: file, directory: directory)
+        }
+        return try await withTaskCancellationHandler {
+            let value = try await worker.value
+            guard !Task.isCancelled else {
+                value.discard()
+                throw CancellationError()
+            }
+            return value
+        } onCancel: { worker.cancel() }
+    }
+
+    nonisolated func discard() {
+        // This directory was created only for this export; the compiler's
+        // original archive and the user's selected destination are never removed.
+        try? FileManager.default.removeItem(at: directory)
+    }
+}
+
+
+private struct MiniAppsStudioPropertiesView: View {
+    @Bindable var project: MiniAppsStudioProject
+    let onPreview: () -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var isLoading = true
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if isLoading {
+                    ProgressView(studioText("Reading source properties…"))
+                } else if let inspection = project.visualInspection,
+                          let visual = inspection.visual {
+                    if let editable = inspection.editableVisual(in: project.text, engine: project.engine),
+                       !editable.properties.isEmpty {
+                        Section(editable.selection?.name ?? studioText("Properties")) {
+                            ForEach(editable.properties) { property in
+                                NavigationLink {
+                                    MiniAppsStudioPropertyEditor(project: project, inspection: inspection,
+                                        source: project.text, property: property)
+                                } label: {
+                                    LabeledContent(property.name, value: studioVisualValue(property.value))
+                                }
+                                .accessibilityIdentifier("miniapps-visual-property-" + property.name)
+                            }
+                        }
+                    } else {
+                        unavailable
+                    }
+                    if !visual.unsupportedProperties.isEmpty {
+                        Section(studioText("Read-only properties")) {
+                            ForEach(Array(visual.unsupportedProperties.enumerated()), id: \.offset) { item in
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Label(item.element.name, systemImage: "lock")
+                                    DisclosureGroup(studioText("Details")) {
+                                        Text(item.element.reason).font(.caption).textSelection(.enabled)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if let reason = visual.reason, !reason.isEmpty {
+                        Section {
+                            DisclosureGroup(studioText("Details")) {
+                                Text(reason).font(.caption).textSelection(.enabled)
+                            }
+                        }
+                    }
+                } else {
+                    unavailable
+                    if let error = project.helpError {
+                        Section {
+                            DisclosureGroup(studioText("Details")) {
+                                Text(error).font(.caption).textSelection(.enabled)
+                            }
+                        }
+                    }
+                }
+            }
+            .accessibilityIdentifier("miniapps-studio-properties")
+            .navigationTitle(studioText("Properties"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(studioText("Done")) { dismiss() }
+                        .accessibilityIdentifier("miniapps-visual-done")
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    Button(action: onPreview) { Image(systemName: "play.fill") }
+                        .accessibilityLabel(studioText("Build and install"))
+                        .accessibilityIdentifier("miniapps-visual-build-install")
+                        .disabled(project.isBusy)
+                }
+            }
+            .task(id: "\(project.version):\(project.selection.location)") {
+                isLoading = true
+                await project.inspect()
+                guard !Task.isCancelled else { return }
+                isLoading = false
+            }
+        }
+    }
+
+    private var unavailable: some View {
+        ContentUnavailableView {
+            Label(studioText("No editable properties at this position"), systemImage: "slider.horizontal.3")
+        } description: {
+            Text(studioText("Select a component or property in the source to edit its supported values."))
+            Text(studioText("Only typed literal values in the selected source can be edited here."))
+        }
+    }
+}
+
+private struct MiniAppsStudioPropertyEditor: View {
+    @Bindable var project: MiniAppsStudioProject
+    private struct Context {
+        let inspection: MiniAppsEditorInspection
+        let source: String
+        let property: MiniAppsEditorInspection.VisualProperty
+    }
+    @State private var context: Context
+    private var inspection: MiniAppsEditorInspection { context.inspection }
+    private var source: String { context.source }
+    private var property: MiniAppsEditorInspection.VisualProperty { context.property }
+    @Environment(\.dismiss) private var dismiss
+    @State private var textValue: String
+    @State private var booleanValue: Bool
+    @State private var selectedChoice: Int
+    @State private var editRequest: UUID?
+    @State private var errorMessage: String?
+    @State private var errorDetails: String?
+
+    init(project: MiniAppsStudioProject, inspection: MiniAppsEditorInspection,
+         source: String, property: MiniAppsEditorInspection.VisualProperty) {
+        self.project = project
+        // Keep the exact selection that opened this editor, even if SwiftUI
+        // recomputes its parent while another window or request changes source.
+        _context = State(initialValue: Context(inspection: inspection, source: source, property: property))
+        let text: String
+        switch property.value {
+        case .string(let value): text = value
+        case .number(let value): text = String(value)
+        default: text = ""
+        }
+        _textValue = State(initialValue: text)
+        if case .boolean(let value) = property.value {
+            _booleanValue = State(initialValue: value)
+        } else {
+            _booleanValue = State(initialValue: false)
+        }
+        _selectedChoice = State(initialValue: property.choices?.firstIndex(where: property.isSameValue) ?? -1)
+    }
+
+    var body: some View {
+        Form {
+            Section(property.name) {
+                valueEditor
+                    .disabled(editRequest != nil || project.isBusy)
+                if property.literalKind == "number", candidate == nil {
+                    Text(studioText("Enter a finite number, using a decimal point if needed."))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                if !property.documentation.isEmpty {
+                    Text(property.documentation).font(.caption).textSelection(.enabled)
+                }
+            }
+            Section {
+                Button(studioText("Apply and save")) { editRequest = UUID() }
+                    .accessibilityIdentifier("miniapps-visual-apply")
+                    .disabled(editRequest != nil || project.isBusy || !hasChanges)
+                if editRequest != nil { ProgressView() }
+            }
+            if let errorMessage {
+                Section {
+                    Text(errorMessage).foregroundStyle(.red)
+                        .accessibilityIdentifier("miniapps-visual-error")
+                    if let errorDetails {
+                        DisclosureGroup(studioText("Details")) {
+                            Text(errorDetails).font(.caption).textSelection(.enabled)
+                        }
+                    }
+                }
+            }
+            Section {
+                DisclosureGroup(studioText("Source information")) {
+                    LabeledContent(studioText("Type"), value: property.type)
+                    LabeledContent(studioText("Package"),
+                                   value: property.provenance.packageName + "@" + property.provenance.packageVersion)
+                    LabeledContent(studioText("Declaration"), value: property.provenance.declarationFile)
+                }
+                .textSelection(.enabled)
+            }
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .navigationTitle(property.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .accessibilityIdentifier("miniapps-studio-property-editor")
+        .task(id: editRequest) {
+            guard let request = editRequest, let value = candidate else { return }
+            defer { if editRequest == request { editRequest = nil } }
+            errorMessage = nil
+            errorDetails = nil
+            do {
+                try await project.applyVisual(property: property, value: value,
+                                              inspection: inspection, source: source)
+                guard !Task.isCancelled, editRequest == request else { return }
+                dismiss()
+            } catch is CancellationError {
+            } catch let error as MiniAppsEditorInspection.VisualEditFailure {
+                guard !Task.isCancelled, editRequest == request else { return }
+                switch error {
+                case .staleSource:
+                    errorMessage = studioText("This source changed. Select the property again before applying an edit.")
+                case .unsupported:
+                    errorMessage = studioText("This property is not available for visual editing.")
+                case .invalidValue:
+                    errorMessage = studioText("Choose a value allowed by the original component type.")
+                case .invalidProposal:
+                    errorMessage = studioText("The proposed edit did not match the current source. No changes were applied.")
+                case .rejected(let message):
+                    errorMessage = studioText("The SDK did not accept this value.")
+                    errorDetails = message
+                }
+            } catch {
+                guard !Task.isCancelled, editRequest == request else { return }
+                errorMessage = studioText("The property could not be saved.")
+                errorDetails = error.localizedDescription
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var valueEditor: some View {
+        if let choices = property.choices {
+            Picker(studioText("Value"), selection: $selectedChoice) {
+                ForEach(Array(choices.enumerated()), id: \.offset) { entry in
+                    Text(studioVisualValue(entry.element)).tag(entry.offset)
+                }
+            }
+            .accessibilityIdentifier("miniapps-visual-value")
+        } else if property.literalKind == "boolean" {
+            Toggle(property.name, isOn: $booleanValue)
+                .accessibilityIdentifier("miniapps-visual-value")
+        } else if property.literalKind == "number" {
+            TextField(studioText("Value"), text: $textValue)
+                .keyboardType(.numbersAndPunctuation)
+                .textInputAutocapitalization(.never).autocorrectionDisabled()
+                .environment(\.layoutDirection, .leftToRight)
+                .accessibilityIdentifier("miniapps-visual-value")
+        } else {
+            TextField(studioText("Value"), text: $textValue, axis: .vertical)
+                .lineLimit(1...6)
+                .textInputAutocapitalization(.never).autocorrectionDisabled()
+                .accessibilityIdentifier("miniapps-visual-value")
+        }
+    }
+
+    private var hasChanges: Bool {
+        guard let candidate else { return false }
+        return !property.isSameValue(candidate)
+    }
+
+    private var candidate: RuntimeJSONValue? {
+        let value: RuntimeJSONValue
+        if let choices = property.choices {
+            guard choices.indices.contains(selectedChoice) else { return nil }
+            value = choices[selectedChoice]
+        } else {
+            switch property.literalKind {
+            case "boolean": value = .boolean(booleanValue)
+            case "string": value = .string(textValue)
+            case "number":
+                guard let number = Double(textValue.trimmingCharacters(in: .whitespacesAndNewlines)),
+                      number.isFinite else { return nil }
+                value = .number(number)
+            default: return nil
+            }
+        }
+        return property.accepts(value) ? value : nil
+    }
+}
+
+private func studioVisualValue(_ value: RuntimeJSONValue) -> String {
+    switch value {
+    case .string(let string): string
+    case .number(let number): String(number)
+    case .boolean(let boolean): boolean ? "true" : "false"
+    default: ""
     }
 }
 
@@ -358,10 +1187,17 @@ private struct MiniAppsStudioProjectView: View {
     @AppStorage("miniapps.studio.theme") private var theme = MiniAppsEditorTheme.system.rawValue
     @State private var showsFontPicker = false
     @State private var showsImport = false
+    @State private var importAttemptID: UUID?
     @State private var showsPathPrompt = false
     @State private var newPath = ""
     @State private var movingPath: String?
     @State private var showsDiagnostics = false
+    @State private var showsProperties = false
+    @State private var exportRequest: UUID?
+    @State private var archiveExport: MiniAppsStudioArchiveExport?
+    @State private var showsExport = false
+
+    private var isExporting: Bool { exportRequest != nil }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -371,21 +1207,21 @@ private struct MiniAppsStudioProjectView: View {
                         Button(entry.path) { perform { try project.select(entry.path) } }
                     }
                 } label: {
-                    Label(project.selectedPath ?? "Source files", systemImage: "doc.text")
+                    Label(project.selectedPath ?? studioText("Source files"), systemImage: "doc.text")
                         .lineLimit(1).truncationMode(.middle)
                 }
                 .accessibilityIdentifier("miniapps-studio-files")
-                .disabled(project.isBusy)
+                .disabled(project.isBusy || isExporting)
                 Spacer()
-                if project.isDirty { Image(systemName: "circle.fill").font(.system(size: 6)).accessibilityLabel("Unsaved changes") }
-                if project.isBusy { ProgressView() }
+                if project.isDirty { Image(systemName: "circle.fill").font(.system(size: 6)).accessibilityLabel(studioText("Unsaved changes")) }
+                if project.isBusy || isExporting { ProgressView() }
             }.padding(10)
             if project.conflict {
                 VStack(alignment: .leading) {
-                    Text("This file changed elsewhere. Your draft is preserved.").font(.callout)
+                    Text(studioText("This file changed elsewhere. Your draft is preserved.")).font(.callout)
                     HStack {
-                        Button("Reload file") { perform { try project.reloadAfterConflict() } }
-                        Button("Save a copy") { perform { try project.saveConflictCopy() } }
+                        Button(studioText("Reload file")) { perform { try project.reloadAfterConflict() } }
+                        Button(studioText("Save a copy")) { perform { try project.saveConflictCopy() } }
                     }
                 }.padding().frame(maxWidth: .infinity, alignment: .leading).background(.orange.opacity(0.15))
             }
@@ -398,20 +1234,20 @@ private struct MiniAppsStudioProjectView: View {
                 onApply: { project.apply($0) },
                 onDocumentation: { project.selectedCompletion = $0.name })
                 .accessibilityIdentifier("miniapps-studio-editor")
-                .disabled(project.isBusy)
+                .disabled(project.isBusy || isExporting)
             if let inspection = project.inspection {
                 MiniAppsCodeInspectionView(inspection: inspection)
             }
             HStack {
                 if let report = project.report {
-                    Button(report.succeeded ? "Validation succeeded" : "\(report.diagnostics.count) diagnostics") { showsDiagnostics = true }
+                    Button(report.succeeded ? studioText("Validation succeeded") : studioText("Diagnostics: \(report.diagnostics.count)")) { showsDiagnostics = true }
                 } else if let count = project.inspection?.diagnostics.count, count > 0 {
-                    Button("\(count) diagnostics") { showsDiagnostics = true }
+                    Button(studioText("Diagnostics: \(count)")) { showsDiagnostics = true }
                 } else if let helpError = project.helpError {
                     Text(helpError).lineLimit(2)
                 }
                 Spacer()
-                Text("Ln \(lineNumber), \(project.engine)").foregroundStyle(.secondary)
+                Text(studioText("Ln \(lineNumber), \(project.engine)")).foregroundStyle(.secondary)
             }.font(.caption).padding(8)
         }
         .navigationTitle(project.workspace.root.lastPathComponent)
@@ -420,44 +1256,53 @@ private struct MiniAppsStudioProjectView: View {
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button { Task { await project.validate() } } label: { Image(systemName: "checkmark.circle") }
-                    .accessibilityLabel("Validate source").disabled(project.isBusy)
+                    .accessibilityLabel(studioText("Validate source")).disabled(project.isBusy || isExporting)
                     .accessibilityIdentifier("miniapps-studio-validate")
                 Button {
                     Task {
                         if let archive = await project.build() {
-                            await HanlinScriptingPlatform.shared.importPackage(from: archive)
-                            showsImport = true
+                            importAttemptID = await HanlinScriptingPlatform.shared.importPackage(from: archive)
+                            showsImport = importAttemptID != nil
                         }
                     }
                 } label: { Image(systemName: "play.fill") }
-                    .accessibilityLabel("Build and install").disabled(project.isBusy)
+                    .accessibilityLabel(studioText("Build and install")).disabled(project.isBusy || isExporting)
                     .accessibilityIdentifier("miniapps-studio-build-install")
                 Menu {
-                    Button("Save", systemImage: "square.and.arrow.down") { perform { try project.save() } }
-                        .disabled(project.isBusy)
-                    Button("New source file", systemImage: "doc.badge.plus") { movingPath = nil; newPath = "new.ts"; showsPathPrompt = true }
-                        .disabled(project.isBusy)
-                    Button("Rename or move file", systemImage: "folder.badge.arrow.forward") {
+                    Button(studioText("Save"), systemImage: "square.and.arrow.down") { perform { try project.save() } }
+                        .disabled(project.isBusy || isExporting)
+                    Button(studioText("Properties"), systemImage: "slider.horizontal.3") { showsProperties = true }
+                        .disabled(project.isBusy || isExporting)
+                        .accessibilityIdentifier("miniapps-studio-show-properties")
+                    Button(studioText("Export package"), systemImage: "square.and.arrow.up") {
+                        exportRequest = UUID()
+                    }
+                    .disabled(project.isBusy || isExporting)
+                    .accessibilityIdentifier("miniapps-studio-export-package")
+                    Button(studioText("New source file"), systemImage: "doc.badge.plus") { movingPath = nil; newPath = "new.ts"; showsPathPrompt = true }
+                        .disabled(project.isBusy || isExporting)
+                    Button(studioText("Rename or move file"), systemImage: "folder.badge.arrow.forward") {
                         movingPath = project.selectedPath; newPath = project.selectedPath ?? ""; showsPathPrompt = true
-                    }.disabled(project.isBusy)
-                    Button("Choose font", systemImage: "textformat") { showsFontPicker = true }
-                    Menu("Font size") {
+                    }.disabled(project.isBusy || isExporting)
+                    Button(studioText("Choose font"), systemImage: "textformat") { showsFontPicker = true }
+                    Menu(studioText("Font size")) {
                         ForEach([12.0, 15.0, 18.0, 22.0], id: \.self) { size in
-                            Button("\(Int(size)) pt") { fontSize = size }
+                            Button(studioText("\(Int(size)) pt")) { fontSize = size }
                         }
                     }
-                    Picker("Theme", selection: $theme) {
+                    Picker(studioText("Theme"), selection: $theme) {
                         ForEach(MiniAppsEditorTheme.allCases, id: \.rawValue) { value in
-                            Text(value.rawValue.capitalized).tag(value.rawValue)
+                            Text(value.title).tag(value.rawValue)
                         }
                     }
-                    Button("Show suggestions", systemImage: "text.cursor") { project.showsSuggestions = true }
+                    Button(studioText("Show suggestions"), systemImage: "text.cursor") { project.showsSuggestions = true }
                 } label: { Image(systemName: "ellipsis.circle") }
-                .accessibilityLabel("Editor options")
+                .accessibilityLabel(studioText("Editor options"))
                 .accessibilityIdentifier("miniapps-studio-editor-options")
             }
         }
-        .task(id: "\(project.version):\(project.selection.location):\(project.selectedCompletion ?? "")") {
+        .task(id: "\(project.version):\(project.selection.location):\(project.selectedCompletion ?? ""):\(showsProperties)") {
+            guard !showsProperties else { return }
             do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
             await project.inspect()
         }
@@ -469,12 +1314,37 @@ private struct MiniAppsStudioProjectView: View {
         .onDisappear { perform { try project.save() } }
         .sheet(isPresented: $showsFontPicker) { MiniAppsStudioFontPicker(fontName: $fontName) }
         .sheet(isPresented: $showsImport) {
-            NavigationStack { ScriptingPackageImportView(platform: .shared) }
+            NavigationStack {
+                ScriptingPackageImportView(platform: .shared, existingImportAttemptID: importAttemptID)
+            }
         }
         .sheet(isPresented: $showsDiagnostics) { diagnostics }
-        .alert(movingPath == nil ? "New source file" : "Rename or move", isPresented: $showsPathPrompt) {
-            TextField("Relative path", text: $newPath).textInputAutocapitalization(.never).autocorrectionDisabled()
-            Button("Save") {
+        .sheet(isPresented: $showsProperties) {
+            MiniAppsStudioPropertiesView(project: project) {
+                showsProperties = false
+                Task {
+                    if let archive = await project.build() {
+                        importAttemptID = await HanlinScriptingPlatform.shared.importPackage(from: archive)
+                        showsImport = importAttemptID != nil
+                    }
+                }
+            }
+        }
+        .sheet(isPresented: $showsExport, onDismiss: discardExport) {
+            if let archiveExport {
+                HanlinDocumentExportController(urls: [archiveExport.file], initialDirectory: nil) { result in
+                    if case .failure(let error) = result { project.error = error.localizedDescription }
+                    showsExport = false
+                }
+            }
+        }
+        .task(id: exportRequest) {
+            guard let request = exportRequest else { return }
+            await prepareExport(request)
+        }
+        .alert(studioText(movingPath == nil ? "New source file" : "Rename or move"), isPresented: $showsPathPrompt) {
+            TextField(studioText("Relative path"), text: $newPath).textInputAutocapitalization(.never).autocorrectionDisabled()
+            Button(studioText("Save")) {
                 perform {
                     if movingPath != nil {
                         try project.moveSelectedFile(to: newPath)
@@ -486,11 +1356,33 @@ private struct MiniAppsStudioProjectView: View {
                     }
                 }
             }
-            Button("Cancel", role: .cancel) {}
+            Button(studioText("Cancel"), role: .cancel) {}
         }
-        .alert("Editor", isPresented: Binding(get: { project.error != nil }, set: { if !$0 { project.error = nil } })) {
-            Button("OK") { project.error = nil }
+        .alert(studioText("Editor"), isPresented: Binding(get: { project.error != nil }, set: { if !$0 { project.error = nil } })) {
+            Button(studioText("OK")) { project.error = nil }
         } message: { Text(project.error ?? "") }
+    }
+
+    private func prepareExport(_ request: UUID) async {
+        defer { if exportRequest == request { exportRequest = nil } }
+        guard !project.isBusy, let archive = await project.build(), !Task.isCancelled else { return }
+        do {
+            let copy = try await MiniAppsStudioArchiveExport.prepare(archive)
+            guard !Task.isCancelled, exportRequest == request else {
+                copy.discard()
+                return
+            }
+            archiveExport = copy
+            showsExport = true
+        } catch is CancellationError {
+        } catch {
+            if exportRequest == request { project.error = error.localizedDescription }
+        }
+    }
+
+    private func discardExport() {
+        archiveExport?.discard()
+        archiveExport = nil
     }
 
     private var lineNumber: Int {
@@ -579,26 +1471,26 @@ private struct MiniAppsStudioLogs: View {
     var body: some View {
         VStack(spacing: 0) {
             if isTail {
-                Text("Showing and searching the most recent 512 KB. Export the file to read the complete log.")
+                Text(studioText("Showing and searching the most recent 512 KB. Export the file to read the complete log."))
                     .font(.caption).foregroundStyle(.secondary).padding(8)
             }
             ScrollView {
-                Text(visible.isEmpty ? "No matching log messages" : visible)
+                Text(visible.isEmpty ? studioText("No matching log messages") : visible)
                     .font(.caption.monospaced()).frame(maxWidth: .infinity, alignment: .leading)
                     .textSelection(.enabled).padding()
             }
         }
-        .navigationTitle("Live logs")
-        .searchable(text: $search, prompt: "Find messages")
+        .navigationTitle(studioText("Live logs"))
+        .searchable(text: $search, prompt: Text(studioText("Find messages")))
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Menu {
                     ForEach(files, id: \.path) { file in
                         Button(file.lastPathComponent) { selectedName = file.lastPathComponent }
                     }
-                } label: { Label(selectedName ?? "Choose log", systemImage: "doc.text") }
+                } label: { Label(selectedName ?? studioText("Choose log"), systemImage: "doc.text") }
                 if let selectedFile {
-                    ShareLink(item: selectedFile) { Label("Export complete log", systemImage: "square.and.arrow.up") }
+                    ShareLink(item: selectedFile) { Label(studioText("Export complete log"), systemImage: "square.and.arrow.up") }
                 }
             }
         }

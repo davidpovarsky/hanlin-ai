@@ -1,0 +1,53 @@
+{
+  "path": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/Maktabah-d7bf-73ff-python312/Vendor/HanlinSDK/AI_HLY/RuntimeHostResources.zip",
+  "observedAtUTC": "2026-12-04T01:51:44.233146+00:00",
+  "manifestBytes": 5268718,
+  "manifestSHA256": "79aa08b28d3ec72afbc0198834350d60cfc65a99355c41d7ad21397e56ab2885",
+  "sourceInputCount": 401,
+  "sourceInputMatches": [
+    {
+      "path": "docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md",
+      "sha256": "1c9a43f36b5317c263868ac549567a31d08440e600d20b96fd7fef493e31fbca"
+    },
+    {
+      "path": "docs/miniapp-sdk/SCRIPTWIDGET_CONTROLS.md",
+      "sha256": "1a22bcd767f2747a6e522fae41c4ef245594ad43ecacf85bed768c1912f34064"
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "sha256": "b964f54c355f4ac37f45a4e9a96c5308b8677f451a3217e83be20925f95acf6d"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/components.d.ts",
+      "sha256": "6a58b4510a4f6ed0b4fb35ced943f25d9748bcd4d9f290af021ee4cad3263651"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+      "sha256": "a934caa95793a2411f7504c38663b08ae3f92b6588c39dc97f95fdbbcb19a03d"
+    }
+  ],
+  "generatedTypes": [
+    {
+      "path": "MiniAppSDK/scriptwidget/original-api.d.ts",
+      "bytes": 21065,
+      "sha256": "3d5e3158b0d940d5c4a4b873b8e21c62191ea8be8a8e770c4eade88f2314ff79",
+      "actionParameterLines": [],
+      "tail": [
+        "  keyboard: {insertText(text: string): void; deleteBackward(): void; adjustTextPosition(offset: number): void; nextInputMode(): void};",
+        "  notification: {openApp(): void; dismiss(): void};",
+        "};"
+      ]
+    },
+    {
+      "path": "MiniAppSDK/scriptwidget/components.d.ts",
+      "bytes": 5240,
+      "sha256": "6a58b4510a4f6ed0b4fb35ced943f25d9748bcd4d9f290af021ee4cad3263651",
+      "actionParameterLines": [],
+      "tail": [
+        "    };",
+        "  }",
+        "}"
+      ]
+    }
+  ]
+}

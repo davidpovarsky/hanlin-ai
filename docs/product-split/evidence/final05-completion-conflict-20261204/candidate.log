@@ -1,0 +1,20 @@
+Building for debugging...
+[1 / 5]
+[2 / 6] CompletionComponent
+[5 / 7] CompletionComponent
+[7 / 11] CompletionComponent
+[10 / 11] CompletionComponentTests-product
+Build complete! (1,15 secs)
+Test Suite 'Selected tests' started at 2026-12-04 02:05:13.186.
+Test Suite 'CompletionComponentTests.xctest' started at 2026-12-04 02:05:13.187.
+Test Suite 'CrossAppInvocationTests' started at 2026-12-04 02:05:13.187.
+Test Case '-[CompletionComponentTests.CrossAppInvocationTests testConflictingCompletionIsRejectedWhileIdenticalRetryRemainsIdempotent]' started.
+Test Case '-[CompletionComponentTests.CrossAppInvocationTests testConflictingCompletionIsRejectedWhileIdenticalRetryRemainsIdempotent]' passed (0.005 seconds).
+Test Case '-[CompletionComponentTests.CrossAppInvocationTests testStaleSessionCannotAcknowledgeCompletionAfterAnotherSessionCancels]' started.
+Test Case '-[CompletionComponentTests.CrossAppInvocationTests testStaleSessionCannotAcknowledgeCompletionAfterAnotherSessionCancels]' passed (0.002 seconds).
+Test Suite 'CrossAppInvocationTests' passed at 2026-12-04 02:05:13.194.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'CompletionComponentTests.xctest' passed at 2026-12-04 02:05:13.194.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'Selected tests' passed at 2026-12-04 02:05:13.194.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds

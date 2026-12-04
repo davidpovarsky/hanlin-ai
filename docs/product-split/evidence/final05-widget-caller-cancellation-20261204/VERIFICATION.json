@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "project": "Hanlin AI",
+  "owner": "HANLIN-FINAL-05 / bridge_extensions",
+  "conversation_id": "conv-f5da815c6b6640caba308ea76c3d4cfa",
+  "agent_id": "agent-1c5ba279574c4be1a51f23b600bd450e",
+  "run_id": "chat-bf867dad6be4468e8f95fb3f736e066e",
+  "source_parent_commit": "29f20c870a78d0501d51202a6ff57c516f6a9286",
+  "original_base_commit": "0da39210a607792feb67ebfd3a25da7a1ec0c548",
+  "source_path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+  "source_sha256": "3120840d4ff05eb3fd9e4e47f10d9e5b104dc67fec2934df02601278a5b69360",
+  "test_path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetCallerCancellationTests.swift",
+  "test_sha256": "d99765e20b77eb9a9772f42002dc81983a86962905767a85da5cee37232e3eee",
+  "baseline": {
+    "scope": "ORIGINAL_SCRIPTWIDGET_NATIVE_PRESENTATION_CALLER_TASK_CANCELLATION",
+    "phase": "baseline",
+    "started_at": "2026-12-04T04:19:24.234605+00:00",
+    "pid": 77626,
+    "source_qualification": {
+      "platform_files": 487,
+      "unchanged_from_0da": 483,
+      "changed": {
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift": "c11e45a4bdf42679f1ed3608bcf11752752ee0d591f2eca2699e12c00ec89f60",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift": "0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200",
+        "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift": "15e8e558d319a9880b2b03719d812656f93d58b000f650014f96c64eea30d092",
+        "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift": "6369224e16ec4de0dd5cc9a891c0241136375db0a86da8466c7a4dec867cb520"
+      },
+      "runtime_sha256": "a056b0f95a33dc962c4cf0843369aa599b9351499a2a8206679347a9295a926d",
+      "test_sha256": "d99765e20b77eb9a9772f42002dc81983a86962905767a85da5cee37232e3eee",
+      "driver_sha256": "86f226de0236816cc5bb12fb08097cb64bca6d334fcdfe8d37123ad22a39e7b0",
+      "six_upstream_pins_lockfile_sha256": "1111cd7220323be9e2091de4a7689c44af71ed3f665ae46b55bef1fc9eb4df1f"
+    },
+    "fixture_boundary": "Actual original public Runtime.run and pending JavaScriptCore Promise under original store.withLock with existing caller-selected two-second limits. Independent original native presentation executor control. No HTTP, no Promise/engine/store replacements, no cancellation action-nonce acceptance, OS extension delivery, app, simulator, signed device or infinite synchronous JS cancellation claim.",
+    "resources": {
+      "load": [
+        2.5537109375,
+        7.82958984375,
+        16.0859375
+      ],
+      "free_GiB": 64.56351089477539,
+      "pressure": "kern.memorystatus_vm_pressure_level: 1\n"
+    },
+    "command": [
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target",
+      "--cache-path",
+      "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target/cache",
+      "--scratch-path",
+      "/Users/m1/caches/managed/derived/87d840fa0a4b34d4d03ee8c8/notification-original",
+      "--skip-update",
+      "--disable-automatic-resolution",
+      "--jobs",
+      "1",
+      "--filter",
+      "HanlinScriptWidgetCallerCancellationTests"
+    ],
+    "command_pid": 77628,
+    "returncode": 1,
+    "finished_at": "2026-12-04T04:19:32.927712+00:00"
+  },
+  "candidate": {
+    "scope": "ORIGINAL_SCRIPTWIDGET_NATIVE_PRESENTATION_CALLER_TASK_CANCELLATION",
+    "phase": "candidate",
+    "started_at": "2026-12-04T04:20:22.392417+00:00",
+    "pid": 78012,
+    "source_qualification": {
+      "platform_files": 487,
+      "unchanged_from_0da": 482,
+      "changed": {
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift": "c11e45a4bdf42679f1ed3608bcf11752752ee0d591f2eca2699e12c00ec89f60",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift": "0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift": "3120840d4ff05eb3fd9e4e47f10d9e5b104dc67fec2934df02601278a5b69360",
+        "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift": "15e8e558d319a9880b2b03719d812656f93d58b000f650014f96c64eea30d092",
+        "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift": "6369224e16ec4de0dd5cc9a891c0241136375db0a86da8466c7a4dec867cb520"
+      },
+      "runtime_sha256": "3120840d4ff05eb3fd9e4e47f10d9e5b104dc67fec2934df02601278a5b69360",
+      "test_sha256": "d99765e20b77eb9a9772f42002dc81983a86962905767a85da5cee37232e3eee",
+      "driver_sha256": "86f226de0236816cc5bb12fb08097cb64bca6d334fcdfe8d37123ad22a39e7b0",
+      "six_upstream_pins_lockfile_sha256": "1111cd7220323be9e2091de4a7689c44af71ed3f665ae46b55bef1fc9eb4df1f"
+    },
+    "fixture_boundary": "Actual original public Runtime.run and pending JavaScriptCore Promise under original store.withLock with existing caller-selected two-second limits. Independent original native presentation executor control. No HTTP, no Promise/engine/store replacements, no cancellation action-nonce acceptance, OS extension delivery, app, simulator, signed device or infinite synchronous JS cancellation claim.",
+    "resources": {
+      "load": [
+        2.6259765625,
+        6.9677734375,
+        15.24658203125
+      ],
+      "free_GiB": 64.55432510375977,
+      "pressure": "kern.memorystatus_vm_pressure_level: 1\n"
+    },
+    "command": [
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target",
+      "--cache-path",
+      "/Users/m1/builds/hanlin-final05-bridge-20261204/notification-original-target/cache",
+      "--scratch-path",
+      "/Users/m1/caches/managed/derived/87d840fa0a4b34d4d03ee8c8/notification-original",
+      "--skip-update",
+      "--disable-automatic-resolution",
+      "--jobs",
+      "1",
+      "--filter",
+      "HanlinScriptWidgetCallerCancellationTests"
+    ],
+    "command_pid": 78014,
+    "returncode": 0,
+    "finished_at": "2026-12-04T04:20:36.488726+00:00"
+  },
+  "accepted_component_result": {
+    "baseline_failed": 1,
+    "baseline_passed": 1,
+    "candidate_passed": 2,
+    "candidate_failed": 0,
+    "candidate_suite_seconds": 0.639,
+    "baseline_cancellation_return_seconds": 1.720485334,
+    "baseline_sibling_return_seconds": 1.793307084,
+    "asserted_candidate_each_max_seconds": 1
+  },
+  "raw": {
+    "path": "RAW.json",
+    "members": 41,
+    "bytes": 114445,
+    "sha256": "4d1e57548ce99c905ca5304c85ca0f2447129fd482f522216b271429cab000f2",
+    "all_payload_hashes_verified_after_transfer": true
+  },
+  "fixture_failures_uncounted": [
+    "rejected-loopback-attempt",
+    "rejected-urlprotocol-attempt",
+    "rejected-global-promise-api-attempt"
+  ],
+  "source_inputs": {
+    "path": "SOURCE_INPUTS.json",
+    "sha256": "7aba9931d6f3ec8b1b969c64b680b4cd6b3f9d11c0bb4cce7fcdd4313474cdbc",
+    "runtime_node_sdk_member": true,
+    "runtime_native16_member": false,
+    "declaration_provenance_regeneration": "FOLLOWING_STAGE_ORIGINAL_PRODUCER_ONLY_NOT_RUN"
+  },
+  "gates": {
+    "original_scoped_macOS_component": "PASS_2",
+    "full_current_root_candidate_graph": "NOT_RUN",
+    "HTTP_lifecycle": "NOT_RUN",
+    "cancelled_native_presentation_action_nonce": "NOT_RUN",
+    "synchronous_infinite_JS_cancellation": "NOT_CLAIMED",
+    "app_or_extension_UI": "NOT_RUN",
+    "WidgetKit_OS_delivery": "NOT_RUN",
+    "physical_device": "NOT_RUN",
+    "TestFlight": "NOT_RUN"
+  },
+  "at": "2026-12-04T04:25:40.364094+00:00"
+}

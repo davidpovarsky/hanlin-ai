@@ -158,6 +158,127 @@ struct HanlinShareInboxStoreTests {
         #expect(items[3].content == .rejected && items[3].failure == .providerFailed)
     }
 
+    @Test func removingOneBatchPersistsWithoutDeletingFilesOrBreakingQueuedPayloadReads() throws {
+        let root = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = try HanlinShareInboxStore(container: root)
+        let source = root.appending(path: "original.pdf")
+        let bytes = Data("%PDF original שלום".utf8)
+        try bytes.write(to: source)
+        let removedID = try store.begin(), retainedID = try store.begin()
+        let file = try store.copyFile(source, batchID: removedID, ordinal: 0, typeIdentifier: UTType.pdf.identifier)
+        let removed = try store.commit(removedID, items: [file])
+        let retained = try store.commit(retainedID, items: [.text("retained", ordinal: 0, typeIdentifier: UTType.plainText.identifier)])
+        try store.removeFromInbox(removedID)
+        try store.removeFromInbox(removedID)
+        let reopened = try HanlinShareInboxStore(container: root)
+        #expect(try reopened.scan().batches == [retained])
+        #expect(try reopened.batch(removedID) == removed)
+        #expect(try Data(contentsOf: reopened.ownedFile(batchID: removedID, itemID: file.id)) == bytes)
+        #expect(try Data(contentsOf: source) == bytes)
+        try reopened.restoreToInbox(removedID)
+        #expect(Set(try reopened.scan().batches.map(\.id)) == Set([removedID, retainedID]))
+    }
+
+    @Test func legacyRemovalNeverRewritesHistoricalMetadataAndUsesAnIndependentNamespace() throws {
+        let root = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let historical = root.appending(path: "share-inbox.json")
+        let bytes = Data("original metadata kept byte-for-byte, including inaccessible links".utf8)
+        try bytes.write(to: historical)
+        let store = try HanlinShareInboxStore(container: root)
+        let id = try store.begin(), other = UUID()
+        let batch = try store.commit(id, items: [.text("current", ordinal: 0, typeIdentifier: UTType.plainText.identifier)])
+        try store.removeLegacyItemFromInbox(id)
+        let reopened = try HanlinShareInboxStore(container: root)
+        #expect(try reopened.isLegacyItemRemoved(id))
+        #expect(try !reopened.isLegacyItemRemoved(other))
+        #expect(try reopened.scan().batches == [batch])
+        #expect(try Data(contentsOf: historical) == bytes)
+        try reopened.restoreLegacyItemToInbox(id)
+        #expect(try !reopened.isLegacyItemRemoved(id))
+    }
+
+    @Test func explicitRetriesUseOneDurableSuccessorAndPreserveMixedInput() throws {
+        let root = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = try HanlinShareInboxStore(container: root), id = try store.begin()
+        let source = root.appending(path: "original.txt")
+        let bytes = Data("original retry input שלום🙂".utf8)
+        try bytes.write(to: source)
+        let file = try store.copyFile(source, batchID: id, ordinal: 2, typeIdentifier: UTType.plainText.identifier)
+        let original = try store.commit(id, items: [
+            .text("source text", ordinal: 0, typeIdentifier: UTType.plainText.identifier),
+            .text("https://example.org/original", ordinal: 1, typeIdentifier: UTType.url.identifier, isURL: true), file
+        ], createdAt: Date(timeIntervalSince1970: 1_000))
+        let next = try store.retryBatch(id)
+        #expect(next.id != id && next.createdAt > original.createdAt)
+        #expect(next.items.map(\.content) == original.items.map(\.content))
+        #expect(next.items.map(\.text) == original.items.map(\.text))
+        #expect(Set(next.items.map(\.id)).isDisjoint(with: original.items.map(\.id)))
+        #expect(next.items[2].name == file.name && next.items[2].sha256 == file.sha256)
+        try FileManager.default.removeItem(at: source)
+        let reopened = try HanlinShareInboxStore(container: root)
+        #expect(try reopened.retryBatch(id) == next)
+        #expect(try reopened.batch(id) == original)
+        #expect(try Data(contentsOf: reopened.ownedFile(batchID: next.id, itemID: next.items[2].id)) == bytes)
+        #expect(try reopened.scan().batches.count == 2)
+    }
+
+    @Test func concurrentRetryRequestsCannotProduceMultipleExecutableSuccessors() async throws {
+        let root = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = try HanlinShareInboxStore(container: root), id = try store.begin()
+        _ = try store.commit(id, items: [.text("once", ordinal: 0, typeIdentifier: UTType.plainText.identifier)])
+        let results = try await withThrowingTaskGroup(of: UUID?.self) { group in
+            for _ in 0..<12 {
+                group.addTask {
+                    do { return try HanlinShareInboxStore(container: root).retryBatch(id).id }
+                    catch HanlinShareInboxError.retryInProgress { return nil }
+                }
+            }
+            var ids: [UUID] = []
+            for try await value in group { if let value { ids.append(value) } }
+            return ids
+        }
+        #expect(!results.isEmpty && Set(results).count == 1)
+        #expect(try store.retryBatch(id).id == results.first)
+        #expect(try store.scan().batches.count == 2)
+    }
+
+    @Test func rejectedAndTamperedInputNeverBecomesARetry() throws {
+        let root = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = try HanlinShareInboxStore(container: root), rejectedID = try store.begin()
+        _ = try store.commit(rejectedID, items: [.rejected(ordinal: 0, typeIdentifier: UTType.data.identifier, failure: .providerFailed)])
+        #expect(throws: HanlinShareInboxError.invalidBatch) { _ = try store.retryBatch(rejectedID) }
+        let source = root.appending(path: "tampered.bin")
+        try Data([1, 2, 3]).write(to: source)
+        let id = try store.begin(), item = try store.copyFile(source, batchID: id, ordinal: 0, typeIdentifier: UTType.data.identifier)
+        _ = try store.commit(id, items: [item])
+        let owned = try store.ownedFile(batchID: id, itemID: item.id)
+        try Data([4, 5, 6]).write(to: owned)
+        #expect(throws: HanlinShareInboxError.integrityMismatch) { _ = try store.retryBatch(id) }
+        #expect(try store.scan().batches.count == 2)
+        #expect(try FileManager.default.contentsOfDirectory(at: store.directory.appending(path: "Staging"), includingPropertiesForKeys: nil).isEmpty)
+    }
+
+    @Test func corruptRemovalRecordsCannotHideOtherBatchesOrOverwriteOriginalData() throws {
+        let root = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = try HanlinShareInboxStore(container: root), id = try store.begin(), other = try store.begin()
+        let first = try store.commit(id, items: [.text("first", ordinal: 0, typeIdentifier: UTType.plainText.identifier)])
+        let second = try store.commit(other, items: [.text("second", ordinal: 0, typeIdentifier: UTType.plainText.identifier)])
+        let record = store.directory.appending(path: "RemovedBatches/" + id.uuidString.lowercased() + ".json")
+        let corrupt = Data("not a removal record".utf8)
+        try corrupt.write(to: record)
+        let scan = try store.scan()
+        #expect(scan.batches == [second] && scan.rejected.compactMap { $0 } == [id])
+        #expect(throws: (any Error).self) { try store.removeFromInbox(id) }
+        #expect(try Data(contentsOf: record) == corrupt)
+        #expect(try store.batch(id) == first)
+    }
+
     private func fixture() throws -> URL {
         let root = FileManager.default.temporaryDirectory.appending(path: "owned-share-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)

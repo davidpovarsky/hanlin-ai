@@ -38,6 +38,17 @@ export interface RuntimeRequestHandle {
   /** Cooperative request, not a claim that a native operation has drained. */
   cancel(): boolean;
 }
+/** The existing Host storage areas. The native context chooses the package. */
+export type MiniAppFileArea = 'data' | 'documents' | 'state' | 'cache';
+export interface MiniAppFileServices {
+  /** Null means missing; an empty string is an existing zero-byte file. */
+  readBase64(path: string, area?: MiniAppFileArea): Promise<string | null>;
+  /** Base64 bytes, not a path or a caller-selected storage owner. */
+  writeBase64(path: string, base64: string, area?: MiniAppFileArea): Promise<{ok: true}>;
+  delete(path: string, area?: MiniAppFileArea): Promise<{ok: true}>;
+  list(area?: MiniAppFileArea): Promise<string[]>;
+}
+
 export type MiniAppOperation = 'display' | 'insert' | 'replaceSelection' | 'replaceDocument' | 'custom';
 export interface MiniAppContent {
   kind: 'text' | 'url' | 'file' | 'json';
@@ -127,6 +138,53 @@ export function createHostServicesForBridge(bridge: NativeRuntimeBridge) {
         });
     });
   }
+  function fileRequest(operation: string, payload: Record<string, string>): Promise<unknown> {
+    return new Promise((resolve, reject) => {
+      boundBridge.sendRequestActionCapabilityPayloadJSONCompletion(
+        'hanlin.host-services', operation, 'files', JSON.stringify(payload), (receipt, error) => {
+          if (error !== null) { reject(new Error(error)); return; }
+          if (receipt === null) { reject(new Error('File operation returned no receipt.')); return; }
+          try { resolve(JSON.parse(receipt) as unknown); }
+          catch { reject(new Error('File operation returned invalid JSON.')); }
+        });
+    });
+  }
+  function fileRecord(value: unknown): Record<string, unknown> {
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+      throw new Error('File operation returned an invalid receipt.');
+    }
+    return value as Record<string, unknown>;
+  }
+  function fileAcknowledgment(value: unknown): {ok: true} {
+    const receipt = fileRecord(value);
+    if (!Object.hasOwn(receipt, 'ok') || receipt.ok !== true) {
+      throw new Error('File operation was not acknowledged.');
+    }
+    return {ok: true};
+  }
+  const files: MiniAppFileServices = {
+    async readBase64(path, area = 'data') {
+      const receipt = fileRecord(await fileRequest('files.read', {path, area}));
+      if (!Object.hasOwn(receipt, 'base64') || (receipt.base64 !== null && typeof receipt.base64 !== 'string')) {
+        throw new Error('File read returned invalid base64 metadata.');
+      }
+      return receipt.base64 as string | null;
+    },
+    async writeBase64(path, base64, area = 'data') {
+      return fileAcknowledgment(await fileRequest('files.write', {path, base64, area}));
+    },
+    async delete(path, area = 'data') {
+      return fileAcknowledgment(await fileRequest('files.delete', {path, area}));
+    },
+    async list(area = 'data') {
+      const receipt = fileRecord(await fileRequest('files.list', {area}));
+      if (!Object.hasOwn(receipt, 'files') || !Array.isArray(receipt.files)
+        || receipt.files.some(file => typeof file !== 'string')) {
+        throw new Error('File listing returned invalid names.');
+      }
+      return [...receipt.files] as string[];
+    },
+  };
   function surface<T>(operation: string, payload: unknown = {}): Promise<T> {
     return new Promise((resolve, reject) => {
       boundBridge.sendRequestActionCapabilityPayloadJSONCompletion(
@@ -198,6 +256,7 @@ export function createHostServicesForBridge(bridge: NativeRuntimeBridge) {
         );
       });
     },
+    files,
     apple: createAppleServices(appleTransport),
     workspace: createWorkspaceServices(appleTransport),
     assistant: createMiniAppAssistant(assistant),

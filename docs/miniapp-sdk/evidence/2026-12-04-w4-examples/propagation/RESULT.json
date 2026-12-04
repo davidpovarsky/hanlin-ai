@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-04T05:03:20.237947+00:00",
+  "sourceCommit": "6c80989a8e661d710aad4bedcb5ca8e7135df2b6",
+  "argv": [
+    "/mnt/development/tooling/hanlin-node-24.5.0/node_modules/node/bin/node",
+    "--jitless",
+    "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/runtime/w4-propagation/helper-copy.mjs",
+    "/mnt/development/projects/worktrees/hanlin-final05-runtime-20261204/Scripts/MiniApps/stage-sdk.mjs",
+    "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/runtime/w4-propagation/source-copy-1qutan9_/input/Scripts/MiniApps/Examples",
+    "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/runtime/w4-propagation/source-copy-1qutan9_/copied-examples",
+    "/mnt/development/projects/evidence/hanlin-pro-coordination-20261201/FINAL-05/runtime/w4-propagation/COPY-OUTPUT.json"
+  ],
+  "exitCode": 0,
+  "projects": 9,
+  "newProjects": 4,
+  "newProjectFiles": 40,
+  "copiedProjectFiles": 77,
+  "inputFiles": 78,
+  "sourceInputsMatchGitBeforeAndAfter": true,
+  "helperInputsUnchanged": true,
+  "shippingSDK": "NOT_GENERATED",
+  "studioInstalledSDK": "NOT_RUN",
+  "nativeAcceptance": "NOT_RUN",
+  "raw": {
+    "INPUTS.json": "699c2206610a8da0a0fd39e954f6bf6de10ea51166d84152739b1fb4d63acdd8",
+    "COPY-OUTPUT.json": "10fef93d62ab0ce5400ba24f1d49aaaa254465513e4c6ab981c8b20cc867ea12",
+    "helper-copy.mjs": "66a3931092ae5f8a6286a60efb73b7af2e991f1a269701e7a0cba550e94abf1c",
+    "stdout.log": "3f4a6d4630dd5da24356587b66534ca564a2f82b7d8292a800810869176c6768",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "temporaryGitExportAndHelperCopyRemoved": true
+}

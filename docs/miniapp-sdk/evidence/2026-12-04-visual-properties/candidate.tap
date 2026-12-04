@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: original TypeScript supplies member completion and declaration documentation
+ok 1 - original TypeScript supplies member completion and declaration documentation
+  ---
+  duration_ms: 27872.179549
+  type: 'test'
+  ...
+# Subtest: original TypeScript provides active parameter hints and UTF-16 positions
+ok 2 - original TypeScript provides active parameter hints and UTF-16 positions
+  ---
+  duration_ms: 8149.131028
+  type: 'test'
+  ...
+# Subtest: unsaved overlay diagnostics use canonical strict compiler and never rewrite source
+ok 3 - unsaved overlay diagnostics use canonical strict compiler and never rewrite source
+  ---
+  duration_ms: 8875.843883
+  type: 'test'
+  ...
+# Subtest: editor refuses cursor and project path escapes, including symlinks
+ok 4 - editor refuses cursor and project path escapes, including symlinks
+  ---
+  duration_ms: 21.77016
+  type: 'test'
+  ...
+# Subtest: original runtime editor completes catalog operation IDs, parameters and results
+ok 5 - original runtime editor completes catalog operation IDs, parameters and results
+  ---
+  duration_ms: 3170.299446
+  type: 'test'
+  ...
+# Subtest: original MiniApp facade receives generated native parameter and result help
+ok 6 - original MiniApp facade receives generated native parameter and result help
+  ---
+  duration_ms: 7653.243887
+  type: 'test'
+  ...
+# Subtest: same source revision receives fresh completions when native catalog bytes change
+ok 7 - same source revision receives fresh completions when native catalog bytes change
+  ---
+  duration_ms: 5728.49453
+  type: 'test'
+  ...
+# Subtest: JavaScriptCore completion follows the existing synchronous Apple global
+ok 8 - JavaScriptCore completion follows the existing synchronous Apple global
+  ---
+  duration_ms: 2250.205748
+  type: 'test'
+  ...
+# Subtest: visual Expo literals come from the original checker and exact SDK declaration
+ok 9 - visual Expo literals come from the original checker and exact SDK declaration
+  ---
+  duration_ms: 2380.388911
+  type: 'test'
+  ...
+# Subtest: visual Expo proposal preserves UTF-16 surroundings and validates through the original compiler
+ok 10 - visual Expo proposal preserves UTF-16 surroundings and validates through the original compiler
+  ---
+  duration_ms: 7661.943252
+  type: 'test'
+  ...
+# Subtest: visual NativeScript assignment uses its actual class and round-trips a numeric setter
+ok 11 - visual NativeScript assignment uses its actual class and round-trips a numeric setter
+  ---
+  duration_ms: 9017.09831
+  type: 'test'
+  ...
+# Subtest: visual original literal enum rejects values that are absent from its declaration
+ok 12 - visual original literal enum rejects values that are absent from its declaration
+  ---
+  duration_ms: 6580.662449
+  type: 'test'
+  ...
+# Subtest: visual edit rejects stale source versions and equal-version changed bytes
+ok 13 - visual edit rejects stale source versions and equal-version changed bytes
+  ---
+  duration_ms: 4167.996204
+  type: 'test'
+  ...
+# Subtest: visual edit rejects changed original SDK and native declaration identities
+ok 14 - visual edit rejects changed original SDK and native declaration identities
+  ---
+  duration_ms: 4193.249042
+  type: 'test'
+  ...
+# Subtest: visual JSX spreads and dynamic callbacks never authorize literal rewrites
+ok 15 - visual JSX spreads and dynamic callbacks never authorize literal rewrites
+  ---
+  duration_ms: 2799.128526
+  type: 'test'
+  ...
+# Subtest: visual NativeScript readonly and nonliteral properties remain explicit unsupported nodes
+ok 16 - visual NativeScript readonly and nonliteral properties remain explicit unsupported nodes
+  ---
+  duration_ms: 6463.767675
+  type: 'test'
+  ...
+# Subtest: visual local components cannot impersonate this engine original SDK declarations
+ok 17 - visual local components cannot impersonate this engine original SDK declarations
+  ---
+  duration_ms: 1281.653367
+  type: 'test'
+  ...
+# Subtest: visual implicit boolean insertion is AST-bounded and validates without rewriting its neighbors
+ok 18 - visual implicit boolean insertion is AST-bounded and validates without rewriting its neighbors
+  ---
+  duration_ms: 3668.281257
+  type: 'test'
+  ...
+# Subtest: visual requests cannot supply their own spans or nonfinite numeric values
+ok 19 - visual requests cannot supply their own spans or nonfinite numeric values
+  ---
+  duration_ms: 5326.78101
+  type: 'test'
+  ...
+# Subtest: visual declaration revision changes retire old property identities without a fabricated edit
+ok 20 - visual declaration revision changes retire old property identities without a fabricated edit
+  ---
+  duration_ms: 2556.865896
+  type: 'test'
+  ...
+# Subtest: visual declaration symlinks outside the original SDK never expose editable provenance
+ok 21 - visual declaration symlinks outside the original SDK never expose editable provenance
+  ---
+  duration_ms: 1307.8005
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 121998.533208

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source_commit": "243bc122220b6effa7c9d7cb138dc8e2381b3b9a",
+  "source_tree": "e687223ae4b24df99141940138179376eaacf8f1",
+  "job_id": "job_400dace0b0b1",
+  "host_id": "host_a7a5c99a2800101b",
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "started_at": "2026-12-04T04:30:39.251051+00:00",
+  "finished_at": "2026-12-04T04:31:08.814332+00:00",
+  "job_exit_code": 0,
+  "commands_passed": 9,
+  "ui_target_members_typechecked": 7,
+  "affected_swift_files_parsed": 7,
+  "localized_keys": 150,
+  "languages": [
+    "en",
+    "he"
+  ],
+  "source_inputs_verified_against_git": 30,
+  "source_unchanged_after_run": true,
+  "raw_members_verified": 22,
+  "raw_bytes": 31685,
+  "raw_sha256": "83ce27cd1f4050324093a59ec459d5e6c5491c15706f502dc7b0463f303d03c3",
+  "typecheck_warnings": 50,
+  "toolchain": {
+    "utc": "2026-12-04T04:29:35.424093+00:00",
+    "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "uid": 501,
+    "pressure": "1",
+    "load": [
+      3.71533203125,
+      3.861328125,
+      9.47802734375
+    ],
+    "free_bytes": 67219542016,
+    "native_processes": "",
+    "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "source_files_verified": 30
+  },
+  "preparation_failure_preserved": "evidence/PREPARE-PYTHON39-FAILURE.json; default Python3.9 cannot load original union annotations; retried preparation only with existing Python3.12.16, no source changes",
+  "scope": "Actual complete original XCTest-only seven-member UI target typecheck including two new runtime selectors; seven affected Swift syntax checks; original150-key Studio HE/EN string compilation. No App build, UI execution, SDK generation or device acceptance.",
+  "not_run": [
+    "App build",
+    "UI execution",
+    "live provider",
+    "runtime engines",
+    "Simulator/device interaction",
+    "signed distribution"
+  ],
+  "verified_at": "2026-12-04T04:39:43.803824+00:00"
+}

@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: visual Expo literals come from the original checker and exact SDK declaration
+ok 1 - visual Expo literals come from the original checker and exact SDK declaration
+  ---
+  duration_ms: 10005.734024
+  type: 'test'
+  ...
+# Subtest: visual NativeScript assignment uses its actual class and round-trips a numeric setter
+ok 2 - visual NativeScript assignment uses its actual class and round-trips a numeric setter
+  ---
+  duration_ms: 25238.667956
+  type: 'test'
+  ...
+# Subtest: visual provenance rejects both missing version authority
+ok 3 - visual provenance rejects both missing version authority
+  ---
+  duration_ms: 10984.716655
+  type: 'test'
+  ...
+# Subtest: visual provenance rejects empty version authority
+ok 4 - visual provenance rejects empty version authority
+  ---
+  duration_ms: 7937.13523
+  type: 'test'
+  ...
+# Subtest: visual provenance rejects whitespace version authority
+ok 5 - visual provenance rejects whitespace version authority
+  ---
+  duration_ms: 13221.014383
+  type: 'test'
+  ...
+# Subtest: visual provenance rejects padded version authority
+ok 6 - visual provenance rejects padded version authority
+  ---
+  duration_ms: 11531.994483
+  type: 'test'
+  ...
+# Subtest: visual provenance rejects missing manifest entry version authority
+ok 7 - visual provenance rejects missing manifest entry version authority
+  ---
+  duration_ms: 11547.642977
+  type: 'test'
+  ...
+# Subtest: visual provenance rejects inherited manifest entry version authority
+ok 8 - visual provenance rejects inherited manifest entry version authority
+  ---
+  duration_ms: 11231.069296
+  type: 'test'
+  ...
+# Subtest: visual provenance rejects inherited package field version authority
+ok 9 - visual provenance rejects inherited package field version authority
+  ---
+  duration_ms: 10103.921392
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 114434.259788

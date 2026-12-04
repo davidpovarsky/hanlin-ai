@@ -1,0 +1,1966 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-04T04:03:54.425993+00:00",
+  "candidate_source": "df74fd868785ac0225dd59c10d352c3abe1d3cae",
+  "candidate_tree": "d36954d1cfd32a988de2e69edc6f8eacbd5a8fa3",
+  "intake_base": "0da39210a607792feb67ebfd3a25da7a1ec0c548",
+  "observed_compositions": {
+    "observed_original_sdk_successor": "b5d4b90f4c36a00aba8740f4dd9b2ee3a4024834",
+    "observed_original_app_composition": "349f24663f94b86d671c3421a7fd4e07a005082e"
+  },
+  "scope": "Exact Git blob and mode classification of every non-doc path changed by FINAL05 relative to its agreed source base. Observations are immutable snapshots, not a release freeze, automatic merge authorization, native ABI proof or artifact qualification. Preserve original producer source/ref cutoff and apply selected leaves through its existing route.",
+  "counts": {
+    "observed_original_sdk_successor": {
+      "unchanged_preimage": 55,
+      "diverged_requires_owner_review": 2,
+      "already_same_postimage": 8
+    },
+    "observed_original_app_composition": {
+      "diverged_requires_owner_review": 2,
+      "unchanged_preimage": 63
+    }
+  },
+  "paths": [
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "520cdd3c48411c81b67349325806a3db6c172717"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "eee91e554ffafbf986a0156fcdc62daa15b5256f"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "520cdd3c48411c81b67349325806a3db6c172717"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "3b0ac70435a5ffacdbc08a56c85e2a9a7b35b948"
+          },
+          "state": "diverged_requires_owner_review"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d3f877a455f16d2c6e92d63a521093ce58acbcab"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3f201c537268b9728fe711e184b0092f9bb7200b"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "d3f877a455f16d2c6e92d63a521093ce58acbcab"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "d3f877a455f16d2c6e92d63a521093ce58acbcab"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsCatalogView.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "de122b76144ada1a58ffdc393d5ed0b467cb0907"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "844196bce2c0fed1ea555c016d1d6b4f1408c78f"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "de122b76144ada1a58ffdc393d5ed0b467cb0907"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "de122b76144ada1a58ffdc393d5ed0b467cb0907"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/MiniAppAuthoringDelivery.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c79d18c0244472893faae6239f6eda97113598a6"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "220a0e1eadd9ddd02b91b40b100f6d478af5e313"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "c79d18c0244472893faae6239f6eda97113598a6"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "c79d18c0244472893faae6239f6eda97113598a6"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dd9f09e9eeb25736dd2ca912077017e2b898c648"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7ab0ed0e710134deb56bf9f7f0d1179ba05f7293"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "dd9f09e9eeb25736dd2ca912077017e2b898c648"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "dd9f09e9eeb25736dd2ca912077017e2b898c648"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-operations.test.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e77d42927ad7d07cc21e550873b1314c164b1e89"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "23318ad396b57f6d2733528df7ced62dfbef3c29"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "e77d42927ad7d07cc21e550873b1314c164b1e89"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "e77d42927ad7d07cc21e550873b1314c164b1e89"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5aa9af8c8f66fb2859684afeaea3fcd287f23005"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a5742c629dc59b859798dfc8c425bdb7b7a0d182"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "5aa9af8c8f66fb2859684afeaea3fcd287f23005"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "5aa9af8c8f66fb2859684afeaea3fcd287f23005"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "99b8a0a0d130f0245cde3fbc79a46d1bdd6cec2a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2a6ee0a22de6b05dab77296a6a85c692148f7a9a"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "99b8a0a0d130f0245cde3fbc79a46d1bdd6cec2a"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "99b8a0a0d130f0245cde3fbc79a46d1bdd6cec2a"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-jobs.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "627e0cd0fbdcb69c13433f1a39fed0cf9780283a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b84392284d82610eb34132474c4227f66fb1f3cc"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "627e0cd0fbdcb69c13433f1a39fed0cf9780283a"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "627e0cd0fbdcb69c13433f1a39fed0cf9780283a"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/host.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8fc18756685ce345f431103d4f49f5e1058ee1cb"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0be3b0b7d35b1b4ce0a54f2f2747668188af3428"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "8fc18756685ce345f431103d4f49f5e1058ee1cb"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "8fc18756685ce345f431103d4f49f5e1058ee1cb"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5fb3bf5b69df28d62102da52ac43472d847db234"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2851199815f114a3e22b0abdabaa7ecf1f11a418"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "5fb3bf5b69df28d62102da52ac43472d847db234"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "5fb3bf5b69df28d62102da52ac43472d847db234"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0adcf0446bff8ef5f2b1e66de2074cc82fc551b7"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ee7d04b57abaa34e55f25607465a1cd621be229c"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "0adcf0446bff8ef5f2b1e66de2074cc82fc551b7"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "0adcf0446bff8ef5f2b1e66de2074cc82fc551b7"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Tools/MiniAppAuthoringTool.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b512eaf2e02bbc2f2fa29f19753edb19c25bd827"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dc1d18705e1916870e09b04c3d648008c85b54bd"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "b512eaf2e02bbc2f2fa29f19753edb19c25bd827"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "b512eaf2e02bbc2f2fa29f19753edb19c25bd827"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "954bc47623c8a06980bcd22364574c0e3c470480"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0c0d38e422df27e9dcf486105ea4b01ea208c9ff"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "954bc47623c8a06980bcd22364574c0e3c470480"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "954bc47623c8a06980bcd22364574c0e3c470480"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/MiniAppRepairCoordinator.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "15186dc7b7407e899f8b38f681fd89af04fa93f6"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b75999187707e771a8e3ca0a812cef26110a7b87"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "15186dc7b7407e899f8b38f681fd89af04fa93f6"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "15186dc7b7407e899f8b38f681fd89af04fa93f6"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingSystemUI.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ce39a90a499b0ce24730fe8ab410eee395898c3a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3edcc935c3da61db300db89dd67d1891d8913111"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "ce39a90a499b0ce24730fe8ab410eee395898c3a"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "ce39a90a499b0ce24730fe8ab410eee395898c3a"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "312704bfecdcbefb0d061b1879a8bf4427835dbc"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "765d082b9eeb34cd7aa78571ecbf8f3b29fafb69"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "312704bfecdcbefb0d061b1879a8bf4427835dbc"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "312704bfecdcbefb0d061b1879a8bf4427835dbc"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a9031956ef181f15162905b74e6a88817e9b485b"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "00341597ea77fb9ad2e5ef203e32fdc202e7857c"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "a9031956ef181f15162905b74e6a88817e9b485b"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "a9031956ef181f15162905b74e6a88817e9b485b"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "eb9d1c8660b1858ba11629990c6e7a1c9f61cb85"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d17a6936e4ffe67682f82c2690922489bf5240b6"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "eb9d1c8660b1858ba11629990c6e7a1c9f61cb85"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "eb9d1c8660b1858ba11629990c6e7a1c9f61cb85"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppsAddSheet.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3943d0d0cac0d200ff0b52ff6d8041e9c91e6cef"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8bf849cfd1030120fffe70d9e454184b546d84fe"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "3943d0d0cac0d200ff0b52ff6d8041e9c91e6cef"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "3943d0d0cac0d200ff0b52ff6d8041e9c91e6cef"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppsCatalogView.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8da10242209fd96b566325147a55379c62c9f5af"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "94b941a4f39093eb4ffaea9ac28dd03bd5372605"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "e56b1050a3181cbd9415915754f063cac6e52454"
+          },
+          "state": "diverged_requires_owner_review"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "8da10242209fd96b566325147a55379c62c9f5af"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9cdb5d2bb80684b50c05b64924da81f1c8362ca8"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "9cdb5d2bb80684b50c05b64924da81f1c8362ca8"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "9cdb5d2bb80684b50c05b64924da81f1c8362ca8"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "22f245bbf30c69e96861659348863d676e35ab21"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dcf2815aeb5b27820883bfa641fb42435d65f76d"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "22f245bbf30c69e96861659348863d676e35ab21"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "22f245bbf30c69e96861659348863d676e35ab21"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLYUITests/HanlinExpoNativeAPIIntegrationUITests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "430383c3516fc49f84f089f1dfa66f73ea7abedc"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7f60ea619b3065d76ac2bd41b8f453c70d856e9f"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "430383c3516fc49f84f089f1dfa66f73ea7abedc"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "430383c3516fc49f84f089f1dfa66f73ea7abedc"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLYUITests/HanlinExpoProductionE2ETests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0889c2c7c3bfca3cc1cc58cbc4ca4957185d6638"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a62541122a88ea466839ebbbc1d3eeccdc1ba553"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "0889c2c7c3bfca3cc1cc58cbc4ca4957185d6638"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "0889c2c7c3bfca3cc1cc58cbc4ca4957185d6638"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLYUITests/HanlinNativeScriptProductionE2ETests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c0ee20b6df1b08117f1898294890cd5b8e416dae"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "30ff2a2076d618d9916cc029624679e2b21a9037"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "c0ee20b6df1b08117f1898294890cd5b8e416dae"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "c0ee20b6df1b08117f1898294890cd5b8e416dae"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLYUITests/HanlinPackagePickerSupport.swift",
+      "base": null,
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "666460af8635ac722a8e7a22ad9edc9ab963bf85"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": null,
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": null,
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLYUITests/HanlinPairedProductUITests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4a1b578a9b1f161636d9e3e0c993087645f5f169"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "28647dd6ada40eab148902c32b1880e10fde2b9e"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "4a1b578a9b1f161636d9e3e0c993087645f5f169"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "4a1b578a9b1f161636d9e3e0c993087645f5f169"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLYUITests/HanlinScriptUIProductionE2ETests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d5590a30b80f391c2323e219129c4891ed1739a5"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "08883e304fbc496ecf54abee9d87f767b08bf66b"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "d5590a30b80f391c2323e219129c4891ed1739a5"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "d5590a30b80f391c2323e219129c4891ed1739a5"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLYUITests/HanlinUIPerformanceUITests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "18ccbdffbe96afbaa12de6c405efc1d9d174cd83"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1d4b9df7928b6b0b4ebefc3e2248faa0916e62b9"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "18ccbdffbe96afbaa12de6c405efc1d9d174cd83"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "18ccbdffbe96afbaa12de6c405efc1d9d174cd83"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "AI_HLYUITests/MiniAppAuthoringUITests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c00493d8a486d6289a88bc263411c6cc1f16b755"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "464208a4e7c0b077d65d73fed093efabb883c37c"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "c00493d8a486d6289a88bc263411c6cc1f16b755"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "c00493d8a486d6289a88bc263411c6cc1f16b755"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "189c9e65469192e5b20d2ce5888b3a89c3c98364"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "34d042cf62ae0c4b3d898e0c8ee48f57924c1dda"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "189c9e65469192e5b20d2ce5888b3a89c3c98364"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "189c9e65469192e5b20d2ce5888b3a89c3c98364"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsStudioProject.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "071ea38c32d380538750e14c8cfbbeec7b73e703"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "75a4abaad70d8301c62465fa35c71905e04365b0"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "071ea38c32d380538750e14c8cfbbeec7b73e703"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "071ea38c32d380538750e14c8cfbbeec7b73e703"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "93c07f46dd88142dbc0ec3b85e2387c2dca1fc6a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4855f242f5ded8ec52c89df576b1e8fd4a92d749"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "93c07f46dd88142dbc0ec3b85e2387c2dca1fc6a"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "93c07f46dd88142dbc0ec3b85e2387c2dca1fc6a"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "HanlinMiniAppsTests/MiniAppsStudioProjectTests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fc2056f2ad0a344595d62f93f212a4a7c77dfe06"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "927e95d3604315d8c5edc60c4ee4507cd990d4e8"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "fc2056f2ad0a344595d62f93f212a4a7c77dfe06"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "fc2056f2ad0a344595d62f93f212a4a7c77dfe06"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1449a132bb69d10b3b84b8753b6f91b96e5eb467"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "aee3b516a0a921618c945191871cbcfe658e81b1"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "1449a132bb69d10b3b84b8753b6f91b96e5eb467"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "1449a132bb69d10b3b84b8753b6f91b96e5eb467"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3ef178dd74bb91191658559dba89e0fe0fabc8cb"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "040e83ca91ae7942d38a9359ae804b292524aa65"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "3ef178dd74bb91191658559dba89e0fe0fabc8cb"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "3ef178dd74bb91191658559dba89e0fe0fabc8cb"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9f74efc02d939e4b0e484b3b36f5fec3d1a2ff95"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "88a42ae442368d3d87153ea098f3cd8bc469a7f8"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "9f74efc02d939e4b0e484b3b36f5fec3d1a2ff95"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "9f74efc02d939e4b0e484b3b36f5fec3d1a2ff95"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "400428acbb1748624cea93942e54fe78a4667c3b"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0ad07a60d95c6ed83d5d2c53fe8a8ecc0ac87110"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "400428acbb1748624cea93942e54fe78a4667c3b"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "400428acbb1748624cea93942e54fe78a4667c3b"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2411c76f8ffbb9cbf1c6a1d386c45dae8367362a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f21ec18f4d995dff7320395fadc3fa619d71c765"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "2411c76f8ffbb9cbf1c6a1d386c45dae8367362a"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "2411c76f8ffbb9cbf1c6a1d386c45dae8367362a"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationContentUI/HanlinNotificationContentViewController.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "83f31625a0215e848eba0dcf0597b37af31728ad"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "100ba3f32fc155697e98939ac4048b7185285d78"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "100ba3f32fc155697e98939ac4048b7185285d78"
+          },
+          "state": "already_same_postimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "83f31625a0215e848eba0dcf0597b37af31728ad"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationDelivery.swift",
+      "base": null,
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f4f1accbba6c3963d8f71583ce8eb83d0e9eebd9"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": null,
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": null,
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationService.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2906130f229a23523f377c6de669c01a2c0c9f0b"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "727ad535bb694efb5e34e92960c3563f466c3bb1"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "2906130f229a23523f377c6de669c01a2c0c9f0b"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "2906130f229a23523f377c6de669c01a2c0c9f0b"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4c0861513bbbc4419c00dc0f6bab1ac7bf7a0bea"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f227999eebc3f0df3c407e9135e5c5bb0d412f86"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "4c0861513bbbc4419c00dc0f6bab1ac7bf7a0bea"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "4c0861513bbbc4419c00dc0f6bab1ac7bf7a0bea"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinNotificationExtensionTests/HanlinNotificationDeliveryTests.swift",
+      "base": null,
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "43d00d6c2c7f13e4c7bac1fabb04ca79f7eef9c2"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": null,
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": null,
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3486a38750b218c8a712145540e366ad18f7a577"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f1205b94b6d4fd4058ce5f5b56f11500bb32b002"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "3486a38750b218c8a712145540e366ad18f7a577"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "3486a38750b218c8a712145540e366ad18f7a577"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b3d988be6d2d10e7c033a96c1cd2cd8022343653"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2f989f292b90affeb6b84462e6ef53bcc13afb6d"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "2f989f292b90affeb6b84462e6ef53bcc13afb6d"
+          },
+          "state": "already_same_postimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "b3d988be6d2d10e7c033a96c1cd2cd8022343653"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "830a2aa2b38f4101aa75326c1895c8e12f3c9b19"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a0ded0018072a8596fad6c6c412603ad46140bc7"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "830a2aa2b38f4101aa75326c1895c8e12f3c9b19"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "830a2aa2b38f4101aa75326c1895c8e12f3c9b19"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5afd69ce3a07222c53e3df65cf21ece2dead5160"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cc6beab4ed6d5c5140f6c1acd92db55e1d9638bb"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "cc6beab4ed6d5c5140f6c1acd92db55e1d9638bb"
+          },
+          "state": "already_same_postimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "5afd69ce3a07222c53e3df65cf21ece2dead5160"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift",
+      "base": null,
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0c86d35c430b062c0f9d7e3e5ed1677c31e1b8a1"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": null,
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": null,
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExactStorageTests.swift",
+      "base": null,
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "81a9dcd8c5984effd98b432d2d695238c3a48481"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "81a9dcd8c5984effd98b432d2d695238c3a48481"
+          },
+          "state": "already_same_postimage"
+        },
+        "observed_original_app_composition": {
+          "blob": null,
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinWidgetActionParametersTests.swift",
+      "base": null,
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4577a5ae6b98af02549fd0586265ec65f76629d3"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "4577a5ae6b98af02549fd0586265ec65f76629d3"
+          },
+          "state": "already_same_postimage"
+        },
+        "observed_original_app_composition": {
+          "blob": null,
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7bbbdc70d00d45222d05979257eb643b82ca42a8"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "521d753d3257e5baf813203a72ddbcbebeeeb9de"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "7bbbdc70d00d45222d05979257eb643b82ca42a8"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "7bbbdc70d00d45222d05979257eb643b82ca42a8"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8907dcab9133c60bf467d9677ebc629fbfb751c6"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0a433a92c19ea9e07a279beedb8bb642510af54e"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "c8c49df18bac7ffb6e87abd50aeb28f4de50253d"
+          },
+          "state": "diverged_requires_owner_review"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "a3c5e18594e8d9d0dc3cbb8f2846d8016996b2f1"
+          },
+          "state": "diverged_requires_owner_review"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings",
+      "base": null,
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e83e52d360e8528bbc2f8c0ff1f12de5c9916fde"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": null,
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": null,
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Sources/HanlinProductSplit/MiniAppAuthoringTransfer.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e286f889ae500be30ce4fb65443eb8b7348f05c6"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "89078914b06cd8d8a2e699a8ff43c0012d1e3aa1"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "e286f889ae500be30ce4fb65443eb8b7348f05c6"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "e286f889ae500be30ce4fb65443eb8b7348f05c6"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Tests/RegisteredIntegrationTests/MiniAppAuthoringTransferTests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f5e568d325066bcb691e9d2094ba28bc5fc9e967"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "32fdedbfac45c77327886aa9173cd5452bb633a9"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "f5e568d325066bcb691e9d2094ba28bc5fc9e967"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "f5e568d325066bcb691e9d2094ba28bc5fc9e967"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ca538bad6c8ea826b664f6117dd06bc18dbb385a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c2393c7e3dd2eedfeb1bbfa93799a920638d4223"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "ca538bad6c8ea826b664f6117dd06bc18dbb385a"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "ca538bad6c8ea826b664f6117dd06bc18dbb385a"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2fd2aaed8ae27d2fbae7fee419a6ae4519c00925"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "21f7b006eb9008ea235af8d5490490a68047aa5e"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "2fd2aaed8ae27d2fbae7fee419a6ae4519c00925"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "2fd2aaed8ae27d2fbae7fee419a6ae4519c00925"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/Tests/test_widget_state_observer.py",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "159948bb9ff09353305c5120760e096b3b781a97"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "64ce2620e1d54ab17a90f848b0cbb7d93dd80baa"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "159948bb9ff09353305c5120760e096b3b781a97"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "159948bb9ff09353305c5120760e096b3b781a97"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "30b0a03899a3e6cd057cc3f8fbd4679764e941a1"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a3151ae88762a741c8be23ce6fedea7108b50bb2"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "a3151ae88762a741c8be23ce6fedea7108b50bb2"
+          },
+          "state": "already_same_postimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "30b0a03899a3e6cd057cc3f8fbd4679764e941a1"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "28dfae8dfe4bb1badfe0c3154f19156d20dec49a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ec6369a88b2651f854e31fe50439f82f48a47e8c"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "ec6369a88b2651f854e31fe50439f82f48a47e8c"
+          },
+          "state": "already_same_postimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "28dfae8dfe4bb1badfe0c3154f19156d20dec49a"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "66b6a8355df5070c234f7ffac0296005de0beb05"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6dfada069409ef76bbe0dd545e6f5c6e0508ef5b"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "6dfada069409ef76bbe0dd545e6f5c6e0508ef5b"
+          },
+          "state": "already_same_postimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "66b6a8355df5070c234f7ffac0296005de0beb05"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/observe_widget_state.py",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d61ddb3e772717e1052d501c16b0c230f0c9ab5b"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b2eef37a8c9bbd49b2bb78ab2f2cc44415fabc92"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "d61ddb3e772717e1052d501c16b0c230f0c9ab5b"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "d61ddb3e772717e1052d501c16b0c230f0c9ab5b"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/verify_targets.py",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "680c81e83af645a3d4bf9fca5504c7dcaf8b149a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d9d7092c8fc4ffc8b606d48218b232e6070a6b26"
+      },
+      "observations": {
+        "observed_original_sdk_successor": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "680c81e83af645a3d4bf9fca5504c7dcaf8b149a"
+          },
+          "state": "unchanged_preimage"
+        },
+        "observed_original_app_composition": {
+          "blob": {
+            "mode": "100644",
+            "type": "blob",
+            "blob": "680c81e83af645a3d4bf9fca5504c7dcaf8b149a"
+          },
+          "state": "unchanged_preimage"
+        }
+      }
+    }
+  ],
+  "current_native_api_41_rows": "Matched all41 c40 original source hashes on candidate; no generator or producer rerun.",
+  "pending_runtime_leaf": "Cancellation wait audit is a future separate source change and is not present. It may affect one of41 inputs and will require original source-bound regeneration after intake."
+}
