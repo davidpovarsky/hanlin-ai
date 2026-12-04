@@ -1,0 +1,161 @@
+[
+  {
+    "step": "ui-target-typecheck",
+    "command": [
+      "xcrun",
+      "--sdk",
+      "iphonesimulator",
+      "swiftc",
+      "-typecheck",
+      "-module-name",
+      "HanlinMiniAppsUITests",
+      "-swift-version",
+      "6",
+      "-target",
+      "arm64-apple-ios27.0-simulator",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+      "-Isystem",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib",
+      "-module-alias",
+      "Testing=_Testing_Unavailable",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/Developer/Library/Frameworks",
+      "-enable-experimental-feature",
+      "DebugDescriptionMacro",
+      "-enable-testing",
+      "-D",
+      "DEBUG",
+      "AI_HLYUITests/HanlinPackagePickerSupport.swift",
+      "HanlinMiniAppsUITests/HanlinMiniAppsUITests.swift",
+      "HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests.swift",
+      "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests.swift",
+      "HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests.swift",
+      "HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests.swift",
+      "Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift"
+    ],
+    "started_at": "2026-12-04T03:09:18.445831+00:00",
+    "finished_at": "2026-12-04T03:09:20.098876+00:00",
+    "returncode": 0,
+    "timed_out": false,
+    "seconds": 1.652840708004078,
+    "log": "ui-target-typecheck.log",
+    "bytes": 26680,
+    "sha256": "5efc1ad569e8a4f3d78232752619d0262d54406dcb9f99ef761eabbf486638ce"
+  },
+  {
+    "step": "syntax-1",
+    "command": [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "-frontend",
+      "-parse",
+      "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift"
+    ],
+    "started_at": "2026-12-04T03:09:20.099172+00:00",
+    "finished_at": "2026-12-04T03:09:20.164118+00:00",
+    "returncode": 0,
+    "timed_out": false,
+    "seconds": 0.06495087499934016,
+    "log": "syntax-1.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "step": "syntax-2",
+    "command": [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "-frontend",
+      "-parse",
+      "AI_HLY/Downstream/ProductSplitIntegration/MiniAppAuthoringDelivery.swift"
+    ],
+    "started_at": "2026-12-04T03:09:20.164313+00:00",
+    "finished_at": "2026-12-04T03:09:20.229103+00:00",
+    "returncode": 0,
+    "timed_out": false,
+    "seconds": 0.06479620799655095,
+    "log": "syntax-2.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "step": "syntax-3",
+    "command": [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "-frontend",
+      "-parse",
+      "AI_HLY/Downstream/SDK/MiniAppRepairCoordinator.swift"
+    ],
+    "started_at": "2026-12-04T03:09:20.229315+00:00",
+    "finished_at": "2026-12-04T03:09:20.293916+00:00",
+    "returncode": 0,
+    "timed_out": false,
+    "seconds": 0.06460816699836869,
+    "log": "syntax-3.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "step": "syntax-4",
+    "command": [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "-frontend",
+      "-parse",
+      "AI_HLY/Downstream/RuntimeCore/Tools/MiniAppAuthoringTool.swift"
+    ],
+    "started_at": "2026-12-04T03:09:20.294130+00:00",
+    "finished_at": "2026-12-04T03:09:20.358666+00:00",
+    "returncode": 0,
+    "timed_out": false,
+    "seconds": 0.06454391599982046,
+    "log": "syntax-4.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "step": "syntax-5",
+    "command": [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "-frontend",
+      "-parse",
+      "AI_HLYTests/MiniAppAuthoringToolTests.swift"
+    ],
+    "started_at": "2026-12-04T03:09:20.358900+00:00",
+    "finished_at": "2026-12-04T03:09:20.423473+00:00",
+    "returncode": 0,
+    "timed_out": false,
+    "seconds": 0.06458066699997289,
+    "log": "syntax-5.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "step": "localization-1",
+    "command": [
+      "/usr/bin/xcrun",
+      "xcstringstool",
+      "compile",
+      "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings",
+      "--output-directory",
+      "/Users/m1/builds/hanlin-final05-ui-creation-14b3b393-20261204/LocalizationCompiled/MiniAppsStudio",
+      "--language",
+      "he",
+      "--language",
+      "en"
+    ],
+    "started_at": "2026-12-04T03:09:20.423708+00:00",
+    "finished_at": "2026-12-04T03:09:20.488401+00:00",
+    "returncode": 0,
+    "timed_out": false,
+    "seconds": 0.06470062500011409,
+    "log": "localization-1.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]
