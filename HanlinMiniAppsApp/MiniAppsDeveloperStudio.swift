@@ -1168,6 +1168,7 @@ private struct MiniAppsStudioPropertiesView: View {
     @State private var showsComponents = false
     @State private var showsBindings = false
     @State private var showsPropertyInsertion = false
+    @State private var showsComposition = false
 
     var body: some View {
         NavigationStack {
@@ -1179,6 +1180,11 @@ private struct MiniAppsStudioPropertiesView: View {
                         }
                         .disabled(project.isBusy || isLoading)
                         .accessibilityIdentifier("miniapps-visual-add-property")
+                        Button(studioCompositionText("Add child component"), systemImage: "square.stack.3d.up.badge.a") {
+                            showsComposition = true
+                        }
+                        .disabled(project.isBusy || isLoading)
+                        .accessibilityIdentifier("miniapps-visual-add-component")
                     }
                 }
                 if isLoading {
@@ -1268,6 +1274,9 @@ private struct MiniAppsStudioPropertiesView: View {
             }
             .sheet(isPresented: $showsPropertyInsertion) {
                 MiniAppsStudioPropertyInsertionView(project: project)
+            }
+            .sheet(isPresented: $showsComposition) {
+                MiniAppsStudioCompositionView(project: project)
             }
             .task(id: "\(project.version):\(project.selection.location)") {
                 isLoading = true

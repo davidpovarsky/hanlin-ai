@@ -9,6 +9,7 @@ import {appleTypeOverlays} from './apple-type-overlays.mjs';
 import {inspectMiniAppComponentOutline} from './miniapp-component-outline.mjs';
 import {createMiniAppVisualBindings, bindingDiagnosticDelta} from './miniapp-visual-bindings.mjs';
 import {createMiniAppVisualPropertyInsertion} from './miniapp-visual-property-insertion.mjs';
+import {createMiniAppVisualComposition} from './miniapp-visual-composition.mjs';
 
 const engines = new Set(['expo', 'nativescript', 'scriptwidget']);
 const ignoredDirectories = new Set(['node_modules', '.git', '.hanlin-build', '.hanlin-authoring']);
@@ -1017,7 +1018,8 @@ export async function runMiniAppOperation(request, {sdkRoot, compiler} = {}) {
  * No source is executed or written; Studio retains the existing save/build path. */
 async function inspectVisualMiniApp({ts, service, file, source, position, version, input, sdk, parsed,
   runtimeKind, appleTypesSHA256, edit, includeVisualBindings = false, bindingEdit, bindingFile, validateBindingProposal,
-  includeVisualPropertyInsertion = false, propertyInsertionEdit}) {
+  includeVisualPropertyInsertion = false, propertyInsertionEdit,
+  includeVisualComposition = false, compositionComponentID, compositionEdit, compositionContext}) {
   const visual = {schemaVersion: 1, engine: input.engine, sourceSHA256: sha256(source),
     status: 'unsupported', properties: [], unsupportedProperties: []};
   const targets = new Map();
@@ -1119,6 +1121,14 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
       manifestSHA256: sdk.manifestSHA256, appleTypesSHA256, visual, provenance, isWritable,
       primitiveType, validateProposal: validateBindingProposal
     }) : undefined;
+  const composition = includeVisualComposition || compositionEdit !== undefined || compositionComponentID !== undefined
+    ? createMiniAppVisualComposition({
+      ts, checker, sourceFile, source, file: bindingFile, absoluteFile: file, version, engine: input.engine,
+      compilerVersion: ts.version, manifestSHA256: sdk.manifestSHA256, appleTypesSHA256,
+      visual, provenance, isWritable, primitiveType, originalPackages: parsed.originalPackages,
+      ...compositionContext, validateProposal: validateBindingProposal,
+      componentID: compositionEdit?.componentID ?? compositionComponentID
+    }) : undefined;
   const append = async ({name, symbol, valueNode, spanNode, implicit = false, jsx = false, quoted = false, type}) => {
     await bindings?.append({name, symbol, type, valueNode, spanNode, implicit, jsx});
     const reject = (reasonCode, reason) => visual.unsupportedProperties.push({name, reasonCode, reason});
@@ -1178,6 +1188,7 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
           const counts = new Map();
           for (const attr of opening.attributes.properties) counts.set(attr.name.getText(sourceFile), (counts.get(attr.name.getText(sourceFile)) ?? 0) + 1);
           await propertyInsertion?.collect({opening, propsType, counts});
+          await composition?.collect({selected, opening, propsType, counts});
           for (const attr of opening.attributes.properties) {
             const name = attr.name.getText(sourceFile);
             if (counts.get(name) > 1) {
@@ -1217,8 +1228,9 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
   }
   const bindingResult = await bindings?.finish(bindingEdit);
   const insertionResult = await propertyInsertion?.finish(propertyInsertionEdit);
-  if (bindingEdit !== undefined || propertyInsertionEdit !== undefined || edit === undefined)
-    return {visual, ...bindingResult, ...insertionResult};
+  const compositionResult = await composition?.finish(compositionEdit);
+  if (bindingEdit !== undefined || propertyInsertionEdit !== undefined || compositionEdit !== undefined || edit === undefined)
+    return {visual, ...bindingResult, ...insertionResult, ...compositionResult};
   const rejected = (code, message) => ({visual, visualEdit: {schemaVersion: 1, status: 'rejected', code, message}});
   const fields = new Set(['schemaVersion', 'version', 'sourceSHA256', 'manifestSHA256', 'appleTypesSHA256', 'propertyID', 'literalKind', 'value']);
   if (!edit || typeof edit !== 'object' || Array.isArray(edit) || Object.keys(edit).some(key => !fields.has(key))
@@ -1251,11 +1263,21 @@ async function inspectVisualMiniApp({ts, service, file, source, position, versio
 
 /** The editor and builds share the same original TypeScript SDK resolution. */
 export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
+  if (request.includeVisualComposition !== undefined && typeof request.includeVisualComposition !== 'boolean')
+    throw new Error('A visual composition request must be a boolean.');
+  if (request.compositionComponentID !== undefined && (typeof request.compositionComponentID !== 'string'
+    || !/^[a-f0-9]{64}$/.test(request.compositionComponentID)))
+    throw new Error('An original component identity is required.');
+  if (request.compositionComponentID !== undefined && request.visualCompositionEdit !== undefined
+    && request.compositionComponentID !== request.visualCompositionEdit?.componentID)
+    throw new Error('Choose one original component for each composition request.');
+  const wantsComposition = request.includeVisualComposition === true
+    || request.compositionComponentID !== undefined || request.visualCompositionEdit !== undefined;
   if (request.includeVisualPropertyInsertion !== undefined && typeof request.includeVisualPropertyInsertion !== 'boolean')
     throw new Error('A property insertion request must be a boolean.');
   if (request.includeVisualBindings !== undefined && typeof request.includeVisualBindings !== 'boolean')
     throw new Error('A visual bindings request must be a boolean.');
-  if ([request.visualEdit, request.visualBindingEdit, request.visualPropertyInsertionEdit]
+  if ([request.visualEdit, request.visualBindingEdit, request.visualPropertyInsertionEdit, request.visualCompositionEdit]
       .filter(value => value !== undefined).length > 1)
     throw new Error('Choose one visual edit for each source transaction.');
   if (request.includeComponentOutline !== undefined && typeof request.includeComponentOutline !== 'boolean')
@@ -1306,7 +1328,8 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
     fileExists: name => virtualTypes.has(path.resolve(name)) || parsed.compilerHost.fileExists(name),
     readFile: name => virtualTypes.get(path.resolve(name))?.text ?? parsed.compilerHost.readFile(name),
     getCompilationSettings: () => parsed.options,
-    getScriptFileNames: () => [...new Set([...parsed.program.getRootFileNames(), file, ...overlays.map(value => value.file)])],
+    getScriptFileNames: () => [...new Set([...parsed.program.getRootFileNames(), file, ...overlays.map(value => value.file),
+      ...(wantsComposition && input.engine === 'expo' && runtimeKind === undefined && publicModule ? [publicModule] : [])])],
     getScriptVersion: name => sameFile(name)
       ? String(request.version ?? 0) + (proposalGeneration ? ':binding-' + proposalGeneration : '')
       : virtualTypes.get(path.resolve(name))?.version ?? '0',
@@ -1321,6 +1344,19 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
     useCaseSensitiveFileNames: () => ts.sys.useCaseSensitiveFileNames
   };
   const service = ts.createLanguageService(host);
+  // Explicit editor consumers share this service; even a failed import or
+  // proposal inspection restores the original source snapshot in finally.
+  const withSourceSnapshot = async (proposed, operation) => {
+    const previous = editorSource;
+    editorSource = proposed; proposalGeneration += 1;
+    try {
+      const program = service.getProgram();
+      if (!program) throw new Error('The original TypeScript program is unavailable.');
+      return await operation({program, checker: program.getTypeChecker(), sourceFile: program.getSourceFile(file)});
+    } finally {
+      editorSource = previous; proposalGeneration += 1;
+    }
+  };
   const validateBindingProposal = async (proposed, edit) => {
     const diagnostics = () => {
       const program = service.getProgram();
@@ -1328,14 +1364,11 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
       return [...program.getSyntacticDiagnostics(), ...program.getSemanticDiagnostics()];
     };
     const before = diagnostics();
-    editorSource = proposed; proposalGeneration += 1;
-    try {
+    return withSourceSnapshot(proposed, () => {
       const added = bindingDiagnosticDelta(ts, before, diagnostics(), file, edit);
       return {accepted: added.length === 0,
         message: added.slice(0, 3).map(value => ts.flattenDiagnosticMessageText(value.messageText, '\n')).join('; ')};
-    } finally {
-      editorSource = request.source; proposalGeneration += 1;
-    }
+    });
   };
   try {
     const completions = service.getCompletionsAtPosition(file, request.position,
@@ -1357,7 +1390,14 @@ export async function inspectMiniAppSource(request, {sdkRoot, compiler} = {}) {
       includeVisualBindings: request.includeVisualBindings === true, bindingEdit: request.visualBindingEdit,
       bindingFile: request.file, validateBindingProposal,
       includeVisualPropertyInsertion: request.includeVisualPropertyInsertion === true,
-      propertyInsertionEdit: request.visualPropertyInsertionEdit});
+      propertyInsertionEdit: request.visualPropertyInsertionEdit,
+      includeVisualComposition: request.includeVisualComposition === true,
+      compositionComponentID: request.compositionComponentID, compositionEdit: request.visualCompositionEdit,
+      compositionContext: wantsComposition ? {publicModule, withSourceSnapshot,
+        serviceHost: {...host, getProgram: () => service.getProgram()},
+        inspectCandidate: position => inspectVisualMiniApp({ts, service, file, source: editorSource,
+          position, version: request.version ?? 0, input, sdk, parsed, runtimeKind, appleTypesSHA256: overlays[0].version})
+      } : undefined});
     const componentOutline = request.includeComponentOutline === true
       ? await inspectMiniAppComponentOutline({
         ts, sourceFile: service.getProgram()?.getSourceFile(file),

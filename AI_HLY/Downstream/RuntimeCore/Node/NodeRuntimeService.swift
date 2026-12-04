@@ -690,7 +690,10 @@ actor NodeRuntimeService {
                               includeVisualBindings: Bool = false,
                               visualBindingEdit: RuntimeJSONValue? = nil,
                               includeVisualPropertyInsertion: Bool = false,
-                              visualPropertyInsertionEdit: RuntimeJSONValue? = nil) async throws -> RuntimeJSONValue {
+                              visualPropertyInsertionEdit: RuntimeJSONValue? = nil,
+                              includeVisualComposition: Bool = false,
+                              compositionComponentID: String? = nil,
+                              visualCompositionEdit: RuntimeJSONValue? = nil) async throws -> RuntimeJSONValue {
         let workspace = try fileLayout.validatedWorkspace(project)
         var body: [String: Any] = ["operation": "editor", "engine": engine, "projectRoot": workspace.path,
                                   "file": file, "source": source, "position": position, "version": version,
@@ -700,6 +703,11 @@ actor NodeRuntimeService {
         if includeComponentOutline { body["includeComponentOutline"] = true }
         if includeVisualBindings { body["includeVisualBindings"] = true }
         if includeVisualPropertyInsertion { body["includeVisualPropertyInsertion"] = true }
+        if includeVisualComposition { body["includeVisualComposition"] = true }
+        if let compositionComponentID { body["compositionComponentID"] = compositionComponentID }
+        if let visualCompositionEdit {
+            body["visualCompositionEdit"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(visualCompositionEdit))
+        }
         if let visualPropertyInsertionEdit {
             body["visualPropertyInsertionEdit"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(visualPropertyInsertionEdit))
         }
