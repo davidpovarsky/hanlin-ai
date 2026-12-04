@@ -4784,7 +4784,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     func prepareAgentTestingSession(request: HanlinAppAgentSessionOwner.Request, model: AllModels,
                                     profile: HanlinAgentProfile, configurationID: String,
                                     evidence: HanlinAgentTestExecutionEvidence,
-                                    localeIdentifier: String) async throws -> HanlinAgentTestPreparedSession {
+                                    localeIdentifier: String,
+                                    prepareFixtureMessages: (@MainActor @Sendable (HanlinAppAgentSessionOwner.DataAccess) async throws -> [HanlinAISDKMessage])? = nil) async throws -> HanlinAgentTestPreparedSession {
         try Task.checkCancellation()
         try profile.validate()
         guard model.modelContext === context, !model.isDeleted, model.identity == "model",
@@ -4800,6 +4801,20 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         guard supportsTools || (profile.defaultToolExposure != .direct &&
             !profile.tools.contains(where: { $0.exposure != .disabled })) else {
             throw HanlinComposerCapabilityError.toolsUnsupported
+        }
+        // The original App factory interprets only its declared inline fixture schema.
+        // Import under this actual request lease before creating the provider engine.
+        let fixtureMessages = try await prepareFixtureMessages?(access) ?? []
+        try Task.checkCancellation()
+        _ = try requireDataAccess(expected: access)
+        guard model.modelContext === context, !model.isDeleted, model.identity == "model",
+              model.company == profile.model.provider,
+              restoreBaseModelName(from: model.name ?? "") == profile.model.modelID,
+              expectedAgentProfile == nil || expectedAgentProfile == profile else { throw HanlinHostError.staleContext }
+        try HanlinApplicationModelAccess(context: context).requireSelectable(model)
+        guard HanlinAppleModelCatalogAdapter.isNative(model) == native,
+              (model.agentCapabilities.supportsNativeToolCalling && !native) == supportsTools else {
+            throw HanlinHostError.staleContext
         }
         let progressSummaryRequired = model.agentCapabilities.supportsProgressSummaryField
         let supportsReportProgress = model.agentCapabilities.supportsReportProgressTool
@@ -4857,7 +4872,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         return try await agentSessionOwner.prepareAgentTestingSession(request: request, modelContext: context,
             configuration: runtime.configuration, engine: runtime.engine, toolAdapter: adapter, dataAccess: access,
             profile: profile, configurationID: configurationID, evidence: evidence,
-            localeIdentifier: localeIdentifier, fixtureMessages: knowledge,
+            localeIdentifier: localeIdentifier, fixtureMessages: knowledge + fixtureMessages,
             fallbackResolver: makeAgentFallbackResolver(profile: profile, request: request, access: access),
             retainingProvider: { [self] in withExtendedLifetime(self) {} },
             inspectArtifacts: { runID in
