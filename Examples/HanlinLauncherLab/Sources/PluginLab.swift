@@ -261,7 +261,7 @@ struct LabPluginBrowser: View {
                     }
                 }
                 .listRowBackground(Color.clear)
-                Section(management ? (hebrew ? "ספריית Plugins" : "Plugin library") : (hebrew ? "הוסף יכולת" : "Add a capability")) {
+                Section {
                     if plugins.isEmpty {
                         ContentUnavailableView.search(text: search)
                             .listRowBackground(Color.clear)
@@ -285,6 +285,8 @@ struct LabPluginBrowser: View {
                             }
                         }
                     }
+                } header: {
+                    Text(management ? (hebrew ? "ספריית Plugins" : "Plugin library") : (hebrew ? "הוסף יכולת" : "Add a capability"))
                 } footer: {
                     Text(hebrew ? "מעבדת ממשק • נתוני דוגמה מקומיים בלבד. בחירה אינה מפעילה כלי."
                                 : "Interface lab • local sample data only. Selection never runs a tool.")

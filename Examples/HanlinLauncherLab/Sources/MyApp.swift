@@ -383,7 +383,7 @@ private struct LabChat: View {
                                     .frame(maxWidth: .infinity)
                             }
                             .buttonStyle(.glass)
-                            PhotosPicker(selection: $photo, matching: .images) {
+                            PhotosPicker(selection: $photo, matching: .images) { [hebrew] in
                                 Label(hebrew ? "תמונות" : "Photos", systemImage: "photo")
                                     .frame(maxWidth: .infinity)
                             }
