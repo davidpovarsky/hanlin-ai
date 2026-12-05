@@ -66,7 +66,9 @@ MANAGED_PLAN_KEYS = {"workspace", "workspace_lock_key", "project", "profile", "j
 
 def managed_execution(options, repo, evidence):
     if options.managed_storage is None:
-        gate.require(options.managed_profile is None and options.managed_need_gib is None and options.managed_margin_gib is None,
+        gate.require(options.managed_profile is None and options.managed_need_gib is None and options.managed_margin_gib is None
+                     and getattr(options, "managed_project", None) is None
+                     and getattr(options, "managed_dependency_file", None) is None,
                      "Managed admission values require the actual storage wrapper")
         return [], None
     gate.require(not any((options.derived_data, options.cloned_source_packages, options.package_cache)),
@@ -78,7 +80,16 @@ def managed_execution(options, repo, evidence):
                  "Invalid actual incremental storage estimate")
     executable = options.managed_storage.resolve()
     gate.require(executable.is_file(), "Actual managed storage executable missing")
-    identity = ["--workspace", str(repo), "--project", "hanlin-ai", "--profile", options.managed_profile]
+    project = getattr(options, "managed_project", None) or "hanlin-ai"
+    gate.require(isinstance(project, str) and bool(project.strip()) and project == project.strip(),
+                 "Invalid managed project identity")
+    identity = ["--workspace", str(repo), "--project", project, "--profile", options.managed_profile]
+    dependency_file = getattr(options, "managed_dependency_file", None)
+    if dependency_file is not None:
+        dependency_file = dependency_file.resolve()
+        gate.require(dependency_file.is_file() and dependency_file.is_relative_to(repo.resolve()),
+                     "Managed dependency identity must be an existing file in the actual workspace")
+        identity += ["--dependency-file", str(dependency_file)]
     result, process = captured([str(executable), "plan", *identity])
     gate.write(evidence / "managed-plan.process.json", process)
     (evidence / "managed-plan.stderr").write_text(result.stderr)
@@ -86,7 +97,7 @@ def managed_execution(options, repo, evidence):
     plan = json.loads(result.stdout)
     gate.require(isinstance(plan, dict) and set(plan) == MANAGED_PLAN_KEYS and all(isinstance(v, str) and v for v in plan.values()),
                  "Managed plan schema changed; original interface review required")
-    gate.require(plan["workspace"] == str(repo) and plan["project"] == "hanlin-ai" and plan["profile"] == options.managed_profile,
+    gate.require(plan["workspace"] == str(repo) and plan["project"] == project and plan["profile"] == options.managed_profile,
                  "Managed plan belongs to another workspace/profile")
     paths = [Path(plan[k]) for k in ("derived", "sources", "packages")]
     gate.require(all(p.is_absolute() for p in paths) and len(set(paths)) == 3, "Invalid managed cache locations")
@@ -206,6 +217,8 @@ def main(argv=None):
     parser.add_argument("--package-cache", type=Path, help="Original managed SwiftPM package cache")
     parser.add_argument("--managed-storage", type=Path, help="Actual Mac storage manager; wraps every Xcode invocation with its lease")
     parser.add_argument("--managed-profile", help="Dedicated production UI profile, separate from unit-host products")
+    parser.add_argument("--managed-project", help="Existing managed project identity; defaults to hanlin-ai")
+    parser.add_argument("--managed-dependency-file", type=Path, help="Original lockfile inside the actual workspace; preserves its managed cache identity")
     parser.add_argument("--managed-need-gib", type=float, help="Measured incremental build disk need for original storage admission")
     parser.add_argument("--managed-margin-gib", type=float, help="Explicit storage margin for the same admission")
     args = parser.parse_args(argv)
