@@ -620,12 +620,40 @@ private func leaseGalleryButton(_ label: String, in view: UIView) async throws -
                 "keyWindow": String(window?.isKeyWindow == true),
                 "windowHidden": String(window?.isHidden == true),
                 "sceneState": String(describing: window?.windowScene?.activationState),
-                "viewFrame": NSCoder.string(for: view.frame)]
+                "viewFrame": NSCoder.string(for: view.frame),
+                "nativeAccessibilityOutline": leaseGalleryAccessibilityOutline(in: view)]
     }) {
+        view.layoutIfNeeded()
         guard let button = leaseGalleryElement(label: label, in: view) else { return false }
         return !button.accessibilityTraits.contains(.notEnabled)
     }
     return try #require(leaseGalleryElement(label: label, in: view))
+}
+
+/// Retain bounded failure evidence from the same public native AX graph.
+@MainActor
+private func leaseGalleryAccessibilityOutline(in view: UIView) -> String {
+    var visited: Set<ObjectIdentifier> = []
+    var rows: [String] = []
+    func visit(_ object: NSObject, depth: Int) {
+        guard depth < 32, rows.count < 128,
+              visited.insert(ObjectIdentifier(object)).inserted else { return }
+        rows.append("\(type(of: object)) label=\(object.accessibilityLabel ?? "nil") traits=\(object.accessibilityTraits.rawValue)")
+        if let view = object as? UIView {
+            for child in view.subviews { visit(child, depth: depth + 1) }
+        }
+        for child in (object.accessibilityElements ?? []) + (object.automationElements ?? []) {
+            if let child = child as? NSObject { visit(child, depth: depth + 1) }
+        }
+        let count = object.accessibilityElementCount()
+        if count != NSNotFound, count > 0 {
+            for index in 0..<min(count, 128) {
+                if let child = object.accessibilityElement(at: index) as? NSObject { visit(child, depth: depth + 1) }
+            }
+        }
+    }
+    visit(view, depth: 0)
+    return rows.joined(separator: "\n")
 }
 
 /// Same public AX traversal used by the original OpenUI mounted Gallery cases.

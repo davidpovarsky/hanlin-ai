@@ -11,6 +11,7 @@ struct NativeOpenUINode: View {
     let runtime: OpenUIBridgeModel
     let configuration: OpenUIRendererConfiguration
     @State private var tabsSelection = TabsSelection()
+    @State private var accordionSelection = AccordionSelection()
     @State private var galleryMount: GalleryMount?
     @State private var selectedGalleryImage: GalleryPreview?
 
@@ -50,6 +51,49 @@ struct NativeOpenUINode: View {
             }
             previousContentSizes = nextSizes
             if let candidate, !candidate.isEmpty { active = candidate }
+        }
+    }
+
+    /// The original Accordion follows only item-count growth until the user
+    /// chooses or collapses a section. Values, not positions, identify selection.
+    private struct AccordionInput: Equatable {
+        let runtime: ObjectIdentifier
+        let renderer: PresentationRendererGeneration?
+        let nodeID: String
+        let items: [PresentationValue]
+
+        func hasSameMount(as other: Self) -> Bool {
+            runtime == other.runtime && renderer == other.renderer && nodeID.utf8.elementsEqual(other.nodeID.utf8)
+        }
+
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            guard lhs.hasSameMount(as: rhs), lhs.items == rhs.items else { return false }
+            // Keep the original typed source comparison, with exact JS value
+            // identity for input refresh and captured-binding admission.
+            return zip(lhs.items, rhs.items).allSatisfy { left, right in
+                let leftValue = left.object?["props"]?.object?["value"]?.string ?? ""
+                let rightValue = right.object?["props"]?.object?["value"]?.string ?? ""
+                return leftValue.utf8.elementsEqual(rightValue.utf8)
+            }
+        }
+    }
+
+    private struct AccordionSelection {
+        var input: AccordionInput?
+        var active = ""
+        var userHasInteracted = false
+        var previousItemCount = 0
+
+        mutating func update(_ next: AccordionInput) {
+            if input.map({ !$0.hasSameMount(as: next) }) ?? true { self = .init() }
+            input = next
+            if !userHasInteracted, next.items.count > previousItemCount,
+               let newest = next.items.last {
+                active = newest.object?["props"]?.object?["value"]?.string ?? ""
+            }
+            // Shrink and reordering do not select a substitute. The original
+            // value can become visible again if that same item returns.
+            previousItemCount = next.items.count
         }
     }
 
@@ -167,12 +211,30 @@ struct NativeOpenUINode: View {
             }
             .onChange(of: input, initial: true) { _, next in tabsSelection.update(next) }
         case "Accordion":
+            let items = array("items")
+            let input = AccordionInput(runtime: ObjectIdentifier(runtime), renderer: runtime.rendererGeneration,
+                nodeID: id, items: items)
+            let active = accordionSelection.input?.hasSameMount(as: input) == true ? accordionSelection.active : ""
             VStack(alignment: .leading) {
-                ForEach(Array(array("items").enumerated()), id: \.offset) { _, item in
+                ForEach(Array(items.enumerated()), id: \.offset) { _, item in
                     let p = item.object?["props"]?.object ?? [:]
-                    DisclosureGroup(p["trigger"]?.string ?? "Details") { children(p["content"]) }
+                    let itemValue = p["value"]?.string ?? ""
+                    DisclosureGroup(p["trigger"]?.string ?? "Details", isExpanded: Binding(
+                        get: { !active.isEmpty && active.utf8.elementsEqual(itemValue.utf8) },
+                        set: { expanded in
+                            guard let renderer = input.renderer, runtime.rendererGeneration == renderer,
+                                  accordionSelection.input == input else { return }
+                            let next = expanded ? itemValue : ""
+                            // Original JS values use exact string identity; Swift
+                            // canonical equivalence must not merge distinct IDs.
+                            // Controlled Radix emits only for a changed value.
+                            guard !next.utf8.elementsEqual(accordionSelection.active.utf8) else { return }
+                            accordionSelection.userHasInteracted = true
+                            accordionSelection.active = next
+                        })) { children(p["content"]) }
                 }
             }
+            .onChange(of: input, initial: true) { _, next in accordionSelection.update(next) }
         case "Carousel":
             ScrollView(.horizontal) { HStack(alignment: .top, spacing: 12) {
                 ForEach(Array(array("children").enumerated()), id: \.offset) { _, item in
