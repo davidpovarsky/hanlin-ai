@@ -23,7 +23,7 @@ struct HanlinAgentHomeLiveMountTests {
     enum NativeExit: CaseIterable, Equatable, Sendable { case backButton, edgeGesture, contentGesture }
 
     @MainActor @Observable
-    private final class Fixture {
+    fileprivate final class Fixture {
         let container: ModelContainer
         let row: ChatRecords
         let owner = HanlinAppAgentSessionOwner()

@@ -211,7 +211,7 @@ struct HanlinAppleMediaAudioConversionHostTests {
         #expect(receipt.byteCount == String(bytes.count) && String(audio.length) == receipt.verifiedFileFrameCount)
         #expect(file.scope == .agent && file.agentWorkspace == fixture.context.agentWorkspace)
         #expect(output.registrationError == nil && output.namingError == nil && !output.automaticRetryAllowed)
-        #expect(output.artifactReceipt?.artifact != nil && (try fixture.access.artifacts()).count == 1)
+        #expect(try output.artifactReceipt?.artifact != nil && fixture.access.artifacts().count == 1)
         let preservedSource = try Data(contentsOf: fixture.sourceURL)
         #expect(preservedSource == fixture.source)
         let cards = try AppleNativeTool.mediaAudioConversionResultBlocks(json: json)

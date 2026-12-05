@@ -19,7 +19,7 @@ struct HanlinThinkingLevelPickerTests {
 
     @MainActor
     @Observable
-    private final class Control {
+    fileprivate final class Control {
         var selection = 1
         var writes: [Int] = []
         var enabled = true
