@@ -214,7 +214,7 @@ private actor HomeFallbackGateStore: HanlinConversationStore {
         let bytes = try JSONEncoder().encode(record)
         let restored = try JSONDecoder().decode(HanlinConversationRecord.self, from: bytes)
         try restored.validate()
-        #expect(restored == record && restored.formatVersion == 3)
+        #expect(restored == record && restored.formatVersion == 4)
         let originalReader = try JSONDecoder().decode(OriginalV2ConversationRecordFixture.self, from: bytes)
         #expect(throws: HanlinHostError.unsupportedVersion) { try originalReader.validate() }
     }
@@ -258,7 +258,7 @@ private actor HomeFallbackGateStore: HanlinConversationStore {
         let restored = try #require(await store.load(original.conversationID, namespace: original.context.namespace))
         #expect(restored.revision == 1 && restored.agentHomeStates == record.agentHomeStates)
         #expect(restored.modelAttempts == record.modelAttempts && restored.agentProfileSnapshots == record.agentProfileSnapshots)
-        #expect(restored.formatVersion == 3)
+        #expect(restored.formatVersion == 4)
     }
 
     @Test(.timeLimit(.minutes(1)))
@@ -325,7 +325,7 @@ private actor HomeFallbackGateStore: HanlinConversationStore {
         for try await _ in stream {}
         let reopened = try HanlinPrivateConversationStore(directory: directory)
         let current = try #require(await reopened.load(original.conversationID, namespace: original.context.namespace))
-        #expect(current.formatVersion == 3 && current.revision > old.revision)
+        #expect(current.formatVersion == 4 && current.revision > old.revision)
         #expect(current.draft == old.draft && current.entries.first == old.entries.first)
         #expect(current.agentProfileSnapshots?[previousRun] == profile)
         #expect(current.agentHomeStates == nil)

@@ -3670,7 +3670,7 @@ extension HanlinAppAgentSessionOwnerTests {
         let fresh = ModelContext(container)
         let reopenedRow = try #require(fresh.fetch(FetchDescriptor<ChatRecords>()).first { $0.id == id })
         let current = try JSONDecoder().decode(HanlinConversationRecord.self, from: #require(reopenedRow.agentSDKRecordData))
-        #expect(current.formatVersion == 3 && current.revision == 1)
+        #expect(current.formatVersion == 4 && current.revision == 1)
         #expect(current.draft == old.draft && current.entries == old.entries && current.model == old.model)
         #expect(current.agentProfileSnapshots == old.agentProfileSnapshots && current.modelAttempts == nil)
         #expect(current.agentHomeStates == [try #require(saved.state)])
