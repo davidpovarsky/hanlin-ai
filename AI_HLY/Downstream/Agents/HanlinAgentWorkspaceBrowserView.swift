@@ -64,6 +64,8 @@ private struct HanlinWorkspaceLibrary: View {
     let center: HanlinWorkspaceBrowserCenter
     @State private var search = ""
     @State private var showsRemoved = false
+    @State private var filters = HanlinWorkspaceArtifactFilters()
+    @State private var showsFilters = false
     @State private var creating: HanlinWorkspaceShelf?
     @State private var actionFailed = false
 
@@ -74,7 +76,7 @@ private struct HanlinWorkspaceLibrary: View {
         var id: String { shelf.id + "/" + group.id.uuidString }
     }
 
-    private var items: [Item] {
+    private func unfilteredItems(search: String) -> [Item] {
         center.shelves.flatMap { shelf in
             HanlinWorkspaceArtifactPresentation.visibleGroups(shelf.center.artifacts,
                 search: search, showsRemoved: showsRemoved).compactMap { group -> Item? in
@@ -87,6 +89,25 @@ private struct HanlinWorkspaceLibrary: View {
         }
     }
 
+    private var items: [Item] {
+        unfilteredItems(search: search).filter {
+            filters.includes(sourceKind: $0.current.source.kind.rawValue,
+                retentionKind: $0.current.retention.kind.rawValue, mimeType: $0.current.mimeType,
+                workspaceID: $0.shelf.id)
+        }
+    }
+
+    private var filterOptions: HanlinWorkspaceArtifactFilters.Options {
+        let available = unfilteredItems(search: "")
+        return .init(
+            sources: available.map { .init(value: $0.current.source.kind.rawValue,
+                title: HanlinWorkspaceArtifactFilterText.source($0.current.source.kind.rawValue)) },
+            retentions: available.map { .init(value: $0.current.retention.kind.rawValue,
+                title: HanlinWorkspaceArtifactFilterText.retention($0.current.retention.kind.rawValue)) },
+            mimeTypes: available.map { .init(value: $0.current.mimeType, title: $0.current.mimeType) },
+            workspaces: available.map { .init(value: $0.shelf.id, title: destinationName($0.shelf)) })
+    }
+
     private func text(_ key: String) -> String { HanlinWorkspaceText.value(key) }
 
     var body: some View {
@@ -97,8 +118,11 @@ private struct HanlinWorkspaceLibrary: View {
                 Label(text("workspace.partial"), systemImage: "exclamationmark.triangle")
                     .foregroundStyle(.secondary)
             }
+            if filters.isActive {
+                HanlinWorkspaceArtifactFilterSummary(filters: $filters)
+            }
             if visible.isEmpty && receipts.isEmpty && center.error == nil && center.warnings.isEmpty {
-                ContentUnavailableView(text(search.isEmpty ? "workspace.empty" : "workspace.noArtifacts"),
+                ContentUnavailableView(text(search.isEmpty && !filters.isActive ? "workspace.empty" : "workspace.noArtifacts"),
                     systemImage: "folder")
                     .accessibilityIdentifier("hanlin-artifacts-empty")
             }
@@ -123,6 +147,11 @@ private struct HanlinWorkspaceLibrary: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
+                    Button { showsFilters = true } label: {
+                        Label(HanlinWorkspaceArtifactFilterText.value("Filter artifacts"),
+                              systemImage: filters.isActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
+                    }
+                    .accessibilityIdentifier("hanlin-artifact-filters")
                     if let shelf = center.shelves.first, center.shelves.count == 1 {
                         Button { creating = shelf } label: { Label(text("workspace.newArtifact"), systemImage: "plus") }
                     } else if !center.shelves.isEmpty {
@@ -149,6 +178,9 @@ private struct HanlinWorkspaceLibrary: View {
         }
         .sheet(item: $creating) { shelf in
             NavigationStack { HanlinWorkspaceArtifactEditorView(center: shelf.center, mode: .create) }
+        }
+        .sheet(isPresented: $showsFilters) {
+            NavigationStack { HanlinWorkspaceArtifactFilterView(filters: $filters, options: filterOptions) }
         }
         .alert(text("workspace.requestFailed"), isPresented: $actionFailed) {
             Button(text("workspace.ok"), role: .cancel) {}

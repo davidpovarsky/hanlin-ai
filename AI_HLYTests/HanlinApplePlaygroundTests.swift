@@ -241,6 +241,71 @@ struct HanlinApplePlaygroundTests {
         #expect(contents.receipt.output == run.output && contents.source == "{}")
     }
 
+    @Test(arguments: ["regularFile", "symbolicLink", "workspaceLink"])
+    func partialHistoryKeepsOtherWorkspacesAndRecoversAfterAnExplicitRepair(_ failure: String) throws {
+        let (root, workspace) = try historyWorkspace()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let valid = try retainRun(in: workspace)
+        let receiptURL = try workspace.url(for: "Runs/" + valid.id.uuidString.lowercased() + "/receipt.json")
+        let originalReceipt = try Data(contentsOf: receiptURL)
+        let originalSource = try workspace.read(valid.sourcePath).original
+
+        let empty = try MiniAppsDeveloperWorkspace(root: root.appending(path: "developer-playground-empty"))
+        let damaged = try MiniAppsDeveloperWorkspace(root: root.appending(path: "developer-playground-damaged"))
+        let unavailable: URL
+        if failure == "workspaceLink" {
+            unavailable = damaged.root
+            try FileManager.default.removeItem(at: unavailable)
+        } else {
+            unavailable = try damaged.url(for: "Runs")
+        }
+        let untouched = root.appending(path: "unrelated-original")
+        try FileManager.default.createDirectory(at: untouched, withIntermediateDirectories: true)
+        let marker = untouched.appending(path: "marker.txt")
+        let markerBytes = Data("unrelated original bytes".utf8)
+        try markerBytes.write(to: marker)
+        let unrelatedLink = root.appending(path: "unrelated-link")
+        try FileManager.default.createSymbolicLink(at: unrelatedLink, withDestinationURL: untouched)
+        if failure == "regularFile" {
+            try markerBytes.write(to: unavailable)
+        } else {
+            try FileManager.default.createSymbolicLink(at: unavailable, withDestinationURL: untouched)
+        }
+
+        let partial = try ApplePlaygroundSavedRun.scan(in: root)
+        #expect(partial.runs.count == 1 && partial.failures.count == 1)
+        #expect(!FileManager.default.fileExists(atPath: try empty.url(for: "Runs").path))
+        #expect(partial.failures.first?.workspaceName == damaged.root.lastPathComponent)
+        #expect(partial.failures.first?.message.isEmpty == false)
+        #expect(partial.diagnostic?.contains(damaged.root.lastPathComponent) == true)
+        let retained = try #require(partial.runs.first)
+        #expect(retained.receipt?.requestID == valid.id && retained.failure == nil)
+        #expect(try retained.read().receiptText == String(decoding: originalReceipt, as: UTF8.self))
+        #expect(try Data(contentsOf: receiptURL) == originalReceipt)
+        #expect(try workspace.read(valid.sourcePath).original == originalSource)
+        #expect(try Data(contentsOf: marker) == markerBytes)
+        #expect(try FileManager.default.destinationOfSymbolicLink(atPath: unrelatedLink.path) == untouched.path)
+        if failure == "regularFile" {
+            #expect(try Data(contentsOf: unavailable) == markerBytes)
+        } else {
+            #expect(try FileManager.default.destinationOfSymbolicLink(atPath: unavailable.path) == untouched.path)
+        }
+        #expect(throws: ApplePlaygroundSavedRun.WorkspaceReadFailure.self) {
+            try ApplePlaygroundSavedRun.list(in: root)
+        }
+
+        // Only this fixture repair changes the failed path; scanning never repairs it.
+        try FileManager.default.removeItem(at: unavailable)
+        let recovered = try retainRun(in: damaged)
+        let refreshed = try ApplePlaygroundSavedRun.scan(in: root)
+        #expect(refreshed.failures.isEmpty && refreshed.diagnostic == nil)
+        #expect(Set(refreshed.runs.compactMap { $0.receipt?.requestID }) == [valid.id, recovered.id])
+        #expect(try ApplePlaygroundSavedRun.list(in: root).count == 2)
+        #expect(try Data(contentsOf: receiptURL) == originalReceipt)
+        #expect(try workspace.read(valid.sourcePath).original == originalSource)
+        #expect(try Data(contentsOf: marker) == markerBytes)
+    }
+
     private func historyWorkspace() throws -> (URL, MiniAppsDeveloperWorkspace) {
         let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         let workspace = try MiniAppsDeveloperWorkspace(root: root.appending(path: "developer-playground-fixture"))

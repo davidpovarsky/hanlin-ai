@@ -1,3 +1,4 @@
+import HanlinLocalization
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -21,6 +22,7 @@ enum HanlinWorkspaceArtifactEditorMode: Identifiable {
 
 @MainActor
 struct HanlinWorkspaceArtifactEditorView: View {
+    private typealias TextLoading = HanlinWorkspaceArtifactTextLoading
     let center: HanlinWorkspaceArtifactCenter
     let mode: HanlinWorkspaceArtifactEditorMode
     @Environment(\.dismiss) private var dismiss
@@ -38,10 +40,15 @@ struct HanlinWorkspaceArtifactEditorView: View {
     @State private var error: String?
     @State private var submitting = false
     @State private var presentationID = UUID()
+    @State private var textLoadingPresentation: TextLoading.Presentation
+    @State private var activeTextLoad: TextLoading.Request?
+    @State private var textLoadTask: Task<Void, Never>?
+    @State private var pendingTextReplacement: TextLoading.Request?
     private func text(_ key: String) -> String { HanlinWorkspaceText.value(key) }
 
     init(center: HanlinWorkspaceArtifactCenter, mode: HanlinWorkspaceArtifactEditorMode) {
         self.center = center; self.mode = mode
+        _textLoadingPresentation = State(initialValue: .init(center: ObjectIdentifier(center), modeID: mode.id))
         _title = State(initialValue: mode.artifact.map { HanlinWorkspaceArtifactPresentation.displayTitle($0) } ?? "")
         _mimeType = State(initialValue: mode.artifact?.mimeType ?? "text/plain")
         let retention = mode.artifact?.retention ?? .durable
@@ -99,6 +106,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
                             }
                         }
                     } else {
+                        textLoadingControls
                         TextEditor(text: $textContent).frame(minHeight: 180)
                             .accessibilityLabel(text("workspace.textContent"))
                             .accessibilityIdentifier("hanlin-artifact-content")
@@ -129,7 +137,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
             ToolbarItem(placement: .cancellationAction) { Button(text("workspace.close")) { dismiss() } }
             ToolbarItem(placement: .confirmationAction) {
                 Button(text("workspace.save")) { save() }
-                    .disabled(submitting || title.isEmpty || (!mode.isMetadata && (mimeType.isEmpty || (usesFile && imported == nil))) || importID != nil)
+                    .disabled(submitting || title.isEmpty || (!mode.isMetadata && (mimeType.isEmpty || (usesFile && imported == nil))) || importID != nil || activeTextLoad != nil)
                     .accessibilityIdentifier("hanlin-artifact-save")
             }
         }
@@ -139,7 +147,136 @@ struct HanlinWorkspaceArtifactEditorView: View {
             case .failure(let failure): error = HanlinWorkspaceArtifactPresentation.failureMessage(failure)
             }
         }
-        .onDisappear { cancelImport(); presentationID = UUID() }
+        .confirmationDialog(textLoadingLabel("artifact.text.replaceTitle"),
+            isPresented: Binding(get: { pendingTextReplacement != nil },
+                set: { if !$0 { pendingTextReplacement = nil } }),
+            titleVisibility: .visible) {
+                Button(textLoadingLabel("artifact.text.replace"), role: .destructive) {
+                    guard let request = pendingTextReplacement else { return }
+                    pendingTextReplacement = nil
+                    beginTextLoading(request)
+                }
+                Button(textLoadingLabel("artifact.text.keepDraft"), role: .cancel) { pendingTextReplacement = nil }
+            } message: {
+                Text(textLoadingLabel("artifact.text.replaceMessage"))
+            }
+        .onChange(of: textLoadingContext) { _, current in
+            guard textLoadingPresentation != current else { return }
+            cancelTextLoading()
+            pendingTextReplacement = nil
+            textLoadingPresentation = current
+        }
+        .onChange(of: usesFile) { _, _ in
+            if usesFile { cancelTextLoading(); pendingTextReplacement = nil }
+        }
+        .onChange(of: TextLoading.ExactText(textContent)) { _, _ in
+            let current = TextLoading.ExactText(textContent)
+            if let request = activeTextLoad, current != request.openingDraft { cancelTextLoading() }
+            if let request = pendingTextReplacement, current != request.openingDraft { pendingTextReplacement = nil }
+        }
+        .onDisappear {
+            if textLoadingPresentation == textLoadingContext {
+                cancelTextLoading()
+                pendingTextReplacement = nil
+            }
+            cancelImport(); presentationID = UUID()
+        }
+    }
+
+    private var textLoadingContext: TextLoading.Presentation {
+        .init(center: ObjectIdentifier(center), modeID: mode.id)
+    }
+
+    private var selectedTextSource: HanlinAgentArtifactDescriptor? {
+        guard case .version(let source, _) = mode, source.removedAt == nil else { return nil }
+        let type = UTType(mimeType: source.mimeType)
+        guard source.mimeType.hasPrefix("text/") || type?.conforms(to: .text) == true ||
+                type?.conforms(to: .json) == true || type?.conforms(to: .xml) == true else { return nil }
+        return source
+    }
+
+    private func textLoadingLabel(_ key: String) -> String {
+        String(localized: String.LocalizationValue(key), table: "ArtifactTextEditing", bundle: HanlinLocalization.bundle)
+    }
+
+    @ViewBuilder private var textLoadingControls: some View {
+        if let source = selectedTextSource {
+            LabeledContent(textLoadingLabel("artifact.text.sourceSize"),
+                value: ByteCountFormatter.string(fromByteCount: Int64(source.byteCount), countStyle: .file))
+            Button(textLoadingLabel("artifact.text.load")) { requestTextLoading(source) }
+                .disabled(activeTextLoad != nil || importID != nil)
+                .accessibilityIdentifier("hanlin-artifact-load-selected-text")
+            if activeTextLoad != nil {
+                HStack {
+                    ProgressView(textLoadingLabel("artifact.text.loading"))
+                    Spacer()
+                    Button(textLoadingLabel("artifact.text.cancel")) { cancelTextLoading() }
+                        .accessibilityIdentifier("hanlin-artifact-cancel-text-loading")
+                }
+            }
+            Text(textLoadingLabel("artifact.text.footer")).font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    private func requestTextLoading(_ source: HanlinAgentArtifactDescriptor) {
+        guard !submitting, activeTextLoad == nil, importID == nil, !usesFile,
+              textLoadingPresentation == textLoadingContext else { return }
+        do {
+            let request = try TextLoading.Request(presentation: textLoadingContext, source: source, draft: textContent)
+            if textContent.isEmpty { beginTextLoading(request) }
+            else { pendingTextReplacement = request }
+        } catch {
+            self.error = textLoadingFailure(error)
+        }
+    }
+
+    private func beginTextLoading(_ request: TextLoading.Request) {
+        guard !submitting, activeTextLoad == nil, importID == nil,
+              textLoadingPresentation == textLoadingContext,
+              request.matches(presentation: textLoadingPresentation, draft: textContent, usesFile: usesFile) else { return }
+        activeTextLoad = request
+        error = nil
+        textLoadTask = Task { @MainActor in
+            defer {
+                if activeTextLoad?.id == request.id { activeTextLoad = nil; textLoadTask = nil }
+            }
+            do {
+                let loaded = try await TextLoading.load(request) { offset, limit in
+                    try await center.read(request.source, offset: offset, limit: limit)
+                }
+                try Task.checkCancellation()
+                guard request.accepts(activeID: activeTextLoad?.id, presentation: textLoadingPresentation,
+                    draft: textContent, usesFile: usesFile) else { return }
+                // Refresh only original metadata/authority after the decoding await.
+                // Content is still read exactly once through center.read.
+                guard request.matchesSource(try center.handle.artifact(reference: request.source.referenceID)) else {
+                    throw TextLoading.Failure.unavailableSource
+                }
+                textContent = loaded
+            } catch is CancellationError { }
+            catch {
+                if request.accepts(activeID: activeTextLoad?.id, presentation: textLoadingPresentation,
+                    draft: textContent, usesFile: usesFile) {
+                    self.error = textLoadingFailure(error)
+                }
+            }
+        }
+    }
+
+    private func cancelTextLoading() {
+        activeTextLoad = nil
+        textLoadTask?.cancel()
+        textLoadTask = nil
+    }
+
+    private func textLoadingFailure(_ failure: Error) -> String {
+        switch failure as? TextLoading.Failure {
+        case .unavailableSource: text("workspace.artifactUnavailable")
+        case .incompleteRead: textLoadingLabel("artifact.text.incomplete")
+        case .changedContent: textLoadingLabel("artifact.text.changed")
+        case .invalidUTF8: textLoadingLabel("artifact.text.invalidUTF8")
+        case nil: HanlinWorkspaceArtifactPresentation.failureMessage(failure)
+        }
     }
 
     private func save() {

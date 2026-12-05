@@ -1,0 +1,451 @@
+diff --git a/AI_HLY.xcodeproj/project.pbxproj b/AI_HLY.xcodeproj/project.pbxproj
+index 520cdd3c48411c81b67349325806a3db6c172717..eee91e554ffafbf986a0156fcdc62daa15b5256f 100644
+--- a/AI_HLY.xcodeproj/project.pbxproj
++++ b/AI_HLY.xcodeproj/project.pbxproj
+@@ -935,6 +935,14 @@
+ 			"isa" = "PBXBuildFile";
+ 			"productRef" = "AC1900000000000000000056";
+ 		};
++		53686B1690BB962A860C7733 /* Shared package picker */ = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "30071647927F11218120B245";
++		};
++		E4321B9DAF591928E3F6E4F1 /* MiniApps original component catalogue */ = {
++			"isa" = "PBXBuildFile";
++			"productRef" = "AC1800000000000000000004";
++		};
+ /* End PBXBuildFile section */
+ 
+ /* Begin PBXContainerItemProxy section */
+@@ -1830,6 +1838,12 @@
+ 			"path" = "HanlinMiniAppsCameraCapture.appex";
+ 			"sourceTree" = "BUILT_PRODUCTS_DIR";
+ 		};
++		30071647927F11218120B245 /* Shared package picker */ = {
++			"isa" = "PBXFileReference";
++			"lastKnownFileType" = "sourcecode.swift";
++			"path" = "AI_HLYUITests/HanlinPackagePickerSupport.swift";
++			"sourceTree" = "SOURCE_ROOT";
++		};
+ /* End PBXFileReference section */
+ 
+ /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+@@ -2858,6 +2872,7 @@
+ 			"isa" = "PBXFrameworksBuildPhase";
+ 			"buildActionMask" = "2147483647";
+ 			files = (
++				"E4321B9DAF591928E3F6E4F1",
+ 				"AA2EE09EBEA951A8D246ABF6" ,
+ 				"5C9E09846872D07C4D50662E" ,
+ 				"F800000000000000000000B5" ,
+@@ -3020,6 +3035,7 @@
+ 				"D7C6558C2E6C731A0041F1C7" ,
+ 				"F9F4C452EBF2FA6B1274B4D7" ,
+ 				"F9B7E7C84FC34223BA56BFA6" ,
++				"30071647927F11218120B245",
+ 				"FA8159CB799005F585B0200D" ,
+ 				"FAF7E5E7F0B960B85183BF07" ,
+ 				"C1D9E69575D3B7BC691961CD" ,
+@@ -3361,6 +3377,7 @@
+ 			"fileSystemSynchronizedGroups" = ("F80000000000000000000003", );
+ 			"name" = "HanlinMiniApps";
+ 			packageProductDependencies = (
++				"AC1800000000000000000004",
+ 				"C0F20F8DB55A21AFC010BCE2" ,
+ 				"26B9238591CBD8BD492D137C" ,
+ 				"F80000000000000000000051" ,
+@@ -4195,6 +4212,7 @@
+ 				"A1B493CA26A1406FA702F002",
+ 				"FD2B21070BBD04C64242ADD1" ,
+ 				"F927041F0B429D7A68AD6E86" ,
++				"53686B1690BB962A860C7733",
+ 				"AC4F02D6D50561F3F8BF1799" ,
+ 				"D0AD25D376AEA6B0A4824621" ,
+ 			);
+diff --git a/AI_HLYUITests/HanlinUIPerformanceUITests.swift b/AI_HLYUITests/HanlinUIPerformanceUITests.swift
+index 18ccbdffbe96afbaa12de6c405efc1d9d174cd83..1d4b9df7928b6b0b4ebefc3e2248faa0916e62b9 100644
+--- a/AI_HLYUITests/HanlinUIPerformanceUITests.swift
++++ b/AI_HLYUITests/HanlinUIPerformanceUITests.swift
+@@ -188,9 +188,6 @@ final class HanlinUIPerformanceUITests: XCTestCase {
+ 
+             let start = CFAbsoluteTimeGetCurrent()
+             ensureAppsAddButton(timeout: 15).tap()
+-            let importLink = app.buttons["hanlin-import-script-package"].firstMatch
+-            XCTAssertTrue(importLink.waitForExistence(timeout: 10), "Import Script Package link missing")
+-            importLink.tap()
+ 
+             selectArchive(named: "HanlinScriptUIValid")
+             let installButton = app.buttons["hanlin-package-install"].firstMatch
+@@ -223,7 +220,7 @@ final class HanlinUIPerformanceUITests: XCTestCase {
+ 
+             let packageCard = findPackageCard(named: validScriptUIPackageName)
+             XCTAssertTrue(packageCard.waitForExistence(timeout: 15), "Installed package card missing from Apps list")
+-            closeAddSheetIfNeeded()
++
+         }
+ 
+         emitSample(
+@@ -511,17 +508,7 @@ final class HanlinUIPerformanceUITests: XCTestCase {
+     }
+ 
+     private func selectArchive(named archiveName: String) {
+-        let direct = app.buttons[archiveName].firstMatch
+-        if direct.waitForExistence(timeout: 5) {
+-            _ = waitUntil(timeout: 5) { direct.isHittable }
+-            direct.tap()
+-            return
+-        }
+-        let predicate = NSPredicate(format: "label CONTAINS %@ OR identifier CONTAINS %@", archiveName, archiveName)
+-        let element = app.descendants(matching: .any).matching(predicate).firstMatch
+-        if element.waitForExistence(timeout: 10) {
+-            element.tap()
+-        }
++        app.hanlinSelectPackageArchive(archiveName)
+     }
+ 
+     private func ensureValidScriptUIPackageInstalled() {
+@@ -529,10 +516,6 @@ final class HanlinUIPerformanceUITests: XCTestCase {
+         if card.waitForExistence(timeout: 3) { return }
+ 
+         ensureAppsAddButton(timeout: 15).tap()
+-        let importLink = app.buttons["hanlin-import-script-package"].firstMatch
+-        if importLink.waitForExistence(timeout: 10) {
+-            importLink.tap()
+-        }
+         selectArchive(named: "HanlinScriptUIValid")
+ 
+         let installButton = app.buttons["hanlin-package-install"].firstMatch
+@@ -568,10 +551,6 @@ final class HanlinUIPerformanceUITests: XCTestCase {
+         if card.waitForExistence(timeout: 3) { return }
+ 
+         ensureAppsAddButton(timeout: 15).tap()
+-        let importLink = app.buttons["hanlin-import-script-package"].firstMatch
+-        if importLink.waitForExistence(timeout: 10) {
+-            importLink.tap()
+-        }
+         selectArchive(named: "HanlinNativeScriptSwiftUI")
+ 
+         let installButton = app.buttons["hanlin-package-install"].firstMatch
+@@ -634,17 +613,7 @@ final class HanlinUIPerformanceUITests: XCTestCase {
+                 closeDetails()
+             }
+         }
+-        closeAddSheetIfNeeded()
+-    }
+ 
+-    private func closeAddSheetIfNeeded() {
+-        if app.navigationBars["Add Apps"].exists {
+-            let done = app.buttons["Done"].firstMatch
+-            if done.waitForExistence(timeout: 2) && done.isHittable {
+-                done.tap()
+-                _ = waitUntil(timeout: 3) { !app.navigationBars["Add Apps"].exists }
+-            }
+-        }
+     }
+ 
+     private func launchPackage(named name: String) {
+@@ -699,22 +668,7 @@ final class HanlinUIPerformanceUITests: XCTestCase {
+     }
+ 
+     private func closeImportSurfaces() {
+-        let scriptPackageNav = app.navigationBars["Script Package"].firstMatch
+-        if scriptPackageNav.exists {
+-            let done = app.buttons["Done"].firstMatch
+-            if done.exists && done.isHittable { done.tap() }
+-            _ = waitUntil(timeout: 5) { !scriptPackageNav.exists }
+-        }
+-        let addAppsNav = app.navigationBars["Add Apps"].firstMatch
+-        if addAppsNav.waitForExistence(timeout: 3) || addAppsNav.exists {
+-            let done = app.buttons["Done"].firstMatch
+-            if done.waitForExistence(timeout: 3) && done.isHittable { done.tap() }
+-            _ = waitUntil(timeout: 5) { !addAppsNav.exists }
+-        }
+-        let cancel = app.buttons["Cancel"].firstMatch
+-        if cancel.exists && cancel.isHittable { cancel.tap() }
+-        let close = app.buttons["Close"].firstMatch
+-        if close.exists && close.isHittable { close.tap() }
++        app.hanlinFinishPackageImport()
+     }
+ 
+     private func findPackageCard(named name: String) -> XCUIElement {
+@@ -732,26 +686,6 @@ final class HanlinUIPerformanceUITests: XCTestCase {
+             if element.waitForExistence(timeout: 2) { return element }
+         }
+ 
+-        if !app.navigationBars["Add Apps"].exists && appsAddButton.waitForExistence(timeout: 5) {
+-            appsAddButton.tap()
+-            _ = app.navigationBars["Add Apps"].waitForExistence(timeout: 5)
+-            let inSheet = app.descendants(matching: .any).matching(predicate).firstMatch
+-            if inSheet.waitForExistence(timeout: 3) {
+-                return inSheet
+-            }
+-            for _ in 1...3 {
+-                app.swipeUp()
+-                if inSheet.waitForExistence(timeout: 2) {
+-                    return inSheet
+-                }
+-            }
+-            closeAddSheetIfNeeded()
+-        } else if app.navigationBars["Add Apps"].exists {
+-            let inSheet = app.descendants(matching: .any).matching(predicate).firstMatch
+-            if inSheet.waitForExistence(timeout: 3) {
+-                return inSheet
+-            }
+-        }
+         return element
+     }
+ 
+diff --git a/Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift b/Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift
+index ca538bad6c8ea826b664f6117dd06bc18dbb385a..c2393c7e3dd2eedfeb1bbfa93799a920638d4223 100644
+--- a/Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift
++++ b/Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift
+@@ -33,42 +33,32 @@ final class MiniAppsProviderUITests: XCTestCase {
+     func testManagementPresentsExistingPackageImportScreen() {
+         let app = launchLibrary()
+         app.buttons["hanlin-apps-add"].tap()
+-        let importing = app.buttons["hanlin-import-script-package"]
+-        XCTAssertTrue(importing.waitForExistence(timeout: 10))
+-        importing.tap()
+-        XCTAssertTrue(app.buttons["hanlin-file-importer"].waitForExistence(timeout: 10), "Original package importer was not presented")
+-        XCTAssertTrue(app.descendants(matching: .any)["hanlin-share-inbox-link"].firstMatch.exists)
++        let cancel = app.buttons["Cancel"].firstMatch
++        XCTAssertTrue(cancel.waitForExistence(timeout: 10), "Plus must open the original system picker.")
++        XCTAssertFalse(app.buttons["hanlin-import-script-package"].exists)
++        XCTAssertFalse(app.buttons["hanlin-file-importer"].exists)
+         let attachment = XCTAttachment(screenshot: app.screenshot())
+-        attachment.name = "Existing package management and import screen"
++        attachment.name = "Direct system package picker"
+         attachment.lifetime = .keepAlways
+         add(attachment)
++        cancel.tap()
++        app.buttons["hanlin-apps-more"].tap()
++        XCTAssertTrue(app.buttons["hanlin-share-inbox-link"].waitForExistence(timeout: 10))
++        XCTAssertTrue(app.buttons["hanlin-hidden-apps"].exists)
+     }
+ 
+     @MainActor
+     func testOrdinaryInstalledScriptUICatalogAndStatefulLaunch() {
+         let app = launchLibrary()
+         app.buttons["hanlin-apps-add"].tap()
+-        app.buttons["hanlin-import-script-package"].tap()
+-        let package = app.buttons["MiniApps-Ordinary-ScriptUI"]
+-        let packages = app.collectionViews["hanlin-package-import-list"]
+-        XCTAssertTrue(packages.waitForExistence(timeout: 15))
+-        for _ in 0..<12 {
+-            if package.exists && package.isHittable { break }
+-            packages.swipeUp()
+-        }
+-        XCTAssertTrue(package.exists && package.isHittable,
+-                      "The actual package must be reachable in this simulator app's Documents list")
+-        package.tap()
++        app.hanlinSelectPackageArchive("MiniApps-Ordinary-ScriptUI")
+         let install = app.buttons["hanlin-package-install"]
+         XCTAssertTrue(install.waitForExistence(timeout: 90), "Canonical package preview/compilation did not succeed")
+         XCTAssertTrue(install.isEnabled)
+         install.tap()
+         let installed = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: install)
+         wait(for: [installed], timeout: 90)
+-        app.navigationBars["Script Package"].buttons["Done"].tap()
+-        let addDone = app.buttons["hanlin-apps-add-done"].firstMatch
+-        XCTAssertTrue(addDone.waitForExistence(timeout: 10))
+-        addDone.tap()
++        app.hanlinFinishPackageImport()
+         let card = app.buttons["hanlin-package-card-Production ScriptUI TSX"].firstMatch
+         for _ in 0..<5 {
+             if card.exists && card.isHittable { break }
+diff --git a/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json b/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json
+index 2fd2aaed8ae27d2fbae7fee419a6ae4519c00925..21f7b006eb9008ea235af8d5490490a68047aa5e 100644
+--- a/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json
++++ b/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json
+@@ -115,6 +115,7 @@
+   "products": [
+     "HanlinA2UI",
+     "HanlinAgentActivityCore",
++    "HanlinChatUI",
+     "HanlinExpoNativeAPI",
+     "HanlinExpoRuntime",
+     "HanlinExtensionContracts",
+diff --git a/Scripts/CI/Tests/test_widget_state_observer.py b/Scripts/CI/Tests/test_widget_state_observer.py
+index 159948bb9ff09353305c5120760e096b3b781a97..64ce2620e1d54ab17a90f848b0cbb7d93dd80baa 100644
+--- a/Scripts/CI/Tests/test_widget_state_observer.py
++++ b/Scripts/CI/Tests/test_widget_state_observer.py
+@@ -58,11 +58,15 @@ def pair_fixture(request):
+ 
+ 
+ def changed_pair(before, target, count, enabled):
++    if type(count) is not int:
++        raise TypeError("The authored Matrix count fixture must be an integer")
+     result = copy.deepcopy(before)
+     row = result[target]
+-    row["values"] = {"count": float(count), "enabled": enabled}
++    encoded = {"count": {"type": "integer", "value": str(count)},
++               "enabled": {"type": "bool", "value": enabled}}
++    row["values"] = {key: reader.original.decode_value(value) for key, value in encoded.items()}
+     row["state"]["revision"] += 1
+-    row["state"]["values"] = copy.deepcopy(row["values"])
++    row["state"]["values"] = copy.deepcopy(encoded)
+     row["state"]["committedNonces"].append(str(uuid.uuid4()).upper())
+     return refresh_facts(result)
+ 
+@@ -113,6 +117,29 @@ def six_steps(request):
+ 
+ 
+ class WidgetStateEvidenceControls(unittest.TestCase):
++    def test_native_tagged_integer_count_retains_type_through_transition_reader(self):
++        # Actual run 46238636200 rejected-transition-1.json (48db888f...) records
++        # this integer/bool wire shape. This is a reader control, not a native PASS.
++        before = pair_fixture(request_fixture())
++        valid = changed_pair(before, "A", 1, True)
++        self.assertEqual(valid["A"]["state"]["values"],
++                         {"count": {"type": "integer", "value": "1"},
++                          "enabled": {"type": "bool", "value": True}})
++        self.assertIs(type(valid["A"]["values"]["count"]), int)
++        nonce = reader.require_transition(before, valid, step(1, "A", "toggle", True))
++        self.assertEqual(nonce, valid["A"]["state"]["committedNonces"][-1])
++        for encoded in (
++            {"type": "number", "value": "3ff0000000000000"},
++            {"type": "bool", "value": True},
++            {"type": "string", "value": "1"},
++            {"type": "number", "value": "3ff8000000000000"},
++        ):
++            changed = copy.deepcopy(valid)
++            changed["A"]["state"]["values"]["count"] = copy.deepcopy(encoded)
++            changed["A"]["values"]["count"] = reader.original.decode_value(encoded)
++            with self.subTest(encoded=encoded), self.assertRaises(Error):
++                reader.require_transition(before, changed, step(1, "A", "toggle", True))
++
+     def test_six_sequential_boolean_add_refresh_outcomes_and_other_instance(self):
+         request = request_fixture()
+         _, final, rows = six_steps(request)
+diff --git a/Scripts/NativeScript/build-host-services.mjs b/Scripts/NativeScript/build-host-services.mjs
+index 8e4041e2b4f7bd7e020021626c27939069fd4456..822b58b2917d385c1bb42d5a877928d5b01d4df9 100644
+--- a/Scripts/NativeScript/build-host-services.mjs
++++ b/Scripts/NativeScript/build-host-services.mjs
+@@ -20,7 +20,7 @@ const diagnostics = ts.getPreEmitDiagnostics(program);
+ if (diagnostics.length) throw new Error(ts.formatDiagnosticsWithColorAndContext(diagnostics, {
+   getCanonicalFileName: p => p, getCurrentDirectory: () => root, getNewLine: () => '\n'}));
+ const fixture = name => path.join(import.meta.dirname, 'Fixtures/HostServices', name + '.ts');
+-const valid = ts.getPreEmitDiagnostics(ts.createProgram([fixture('valid'), fixture('live-activities'), fixture('assistant'), fixture('workspace')], {...options, noEmit: true}));
++const valid = ts.getPreEmitDiagnostics(ts.createProgram([fixture('valid'), fixture('live-activities'), fixture('assistant'), fixture('workspace'), fixture('files')], {...options, noEmit: true}));
+ if (valid.length) throw new Error('The public NativeScript runtime facade example does not typecheck.');
+ const invalid = ts.getPreEmitDiagnostics(ts.createProgram([fixture('invalid')], {...options, noEmit: true}));
+ const expectedCodes = [2322, 2345, 2353, 7006];
+@@ -28,8 +28,13 @@ if (JSON.stringify(invalid.map(d => d.code).sort((a, b) => a - b)) !== JSON.stri
+   throw new Error(`NativeScript negative fixture diagnostics drifted: ${invalid.map(d => d.code).join(',')}`);
+ }
+ const invalidWorkspace = ts.getPreEmitDiagnostics(ts.createProgram([fixture('workspace-invalid')], {...options, noEmit: true}));
+-if (JSON.stringify(invalidWorkspace.map(d => d.code).sort((a, b) => a - b)) !== JSON.stringify([2322, 2322, 2345, 2353]))
++if (JSON.stringify(invalidWorkspace.map(d => d.code).sort((a, b) => a - b)) !== JSON.stringify([2322, 2322, 2322, 2339, 2345, 2345, 2345, 2353, 2353]))
+   throw new Error(`Workspace negative fixture diagnostics drifted: ${invalidWorkspace.map(d => d.code).join(',')}`);
++const invalidFiles = ts.getPreEmitDiagnostics(ts.createProgram([fixture('files-invalid')], {...options, noEmit: true}));
++if (JSON.stringify(invalidFiles.map(d => d.code)) !== JSON.stringify([2345, 2345, 2345])
++  || invalidFiles.some(d => d.file?.fileName !== fixture('files-invalid'))) {
++  throw new Error(`File negative fixture diagnostics drifted: ${invalidFiles.map(d => d.code).join(',')}`);
++}
+ const hash = createHash('sha256').update(await readFile(input))
+   .update(await readFile(path.join(root, 'Packages/HanlinExpoUI/src/system-surfaces.ts')))
+   .update(await readFile(path.join(root, 'Packages/HanlinExpoUI/src/miniapp-assistant.ts')))
+@@ -68,11 +73,11 @@ if (process.argv.includes('--write')) {
+ } else throw new Error('Use --write after reviewing source changes, or --check for read-only compiler/drift verification.');
+ // Resolve the actual package.json/types entry after emission and relocation,
+ // rather than testing only imports of the TypeScript source module.
+-const packaged = ts.getPreEmitDiagnostics(ts.createProgram([fixture('packaged')], {...options, noEmit: true}));
++const packaged = ts.getPreEmitDiagnostics(ts.createProgram([fixture('packaged'), fixture('files-packaged')], {...options, noEmit: true}));
+ if (packaged.length) throw new Error(ts.formatDiagnosticsWithColorAndContext(packaged, {
+   getCanonicalFileName: p => p, getCurrentDirectory: () => root, getNewLine: () => '\n'}));
+ if (process.argv.includes('--check')) {
+-  execFileSync(process.execPath, ['--test', path.join(import.meta.dirname, 'host-service-actions.test.mjs')],
++  execFileSync(process.execPath, ['--test', path.join(import.meta.dirname, 'host-service-actions.test.mjs'), path.join(import.meta.dirname, 'host-service-files.test.mjs')],
+     {cwd: root, stdio: 'inherit'});
+ }
+ console.log(`PASS: TypeScript${ts.version} strict native facade, declarations and JS ${process.argv.includes('--write') ? 'generated' : 'unchanged'}; native execution is a separate gate.`);
+diff --git a/Scripts/ProductSplit/observe_widget_state.py b/Scripts/ProductSplit/observe_widget_state.py
+index d61ddb3e772717e1052d501c16b0c230f0c9ab5b..b2eef37a8c9bbd49b2bb78ab2f2cc44415fabc92 100644
+--- a/Scripts/ProductSplit/observe_widget_state.py
++++ b/Scripts/ProductSplit/observe_widget_state.py
+@@ -298,9 +298,9 @@ def require_transition(before, current, step):
+     expected = copy.deepcopy(old["values"])
+     old_count, _ = count_and_value(old)
+     if action == "toggle":
+-        expected.update(enabled=desired, count=float(old_count + 1))
++        expected.update(enabled=desired, count=old_count + 1)
+     elif action == "add":
+-        expected.update(count=float(old_count + 1))
++        expected.update(count=old_count + 1)
+     require(type(new["state"].get("revision")) is int
+             and new["state"]["revision"] == old["state"]["revision"] + 1
+             and original.equal_typed_json(new["values"], expected),
+@@ -382,6 +382,42 @@ def retain_response(directory, evidence, name, response):
+     (evidence / name).write_text(json.dumps(response, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+ 
+ 
++def retain_rejected_transition(case, directory, request, pair, error):
++    """Retain the first actual rejected pair without changing the original assertion."""
++    try:
++        step = request["step"]
++        fields = ("identity", "state", "values", "snapshotSHA256", "otherStatesSHA256")
++        payload = {
++            "schema": 1, "status": "ORIGINAL_TRANSITION_ASSERTION_REJECTED",
++            "runID": request["runID"], "sourceSHA": request["sourceSHA"],
++            "attemptID": request["attemptID"],
++            "inputManifestSHA256": case["inputs"]["sha256"],
++            "step": step, "armedAt": case["armed"]["armedAt"],
++            "observedAt": time.time() * 1000,
++            "error": {"type": type(error).__name__, "message": str(error)},
++            "before": {key: {field: case["armed"]["before"][key][field]
++                             for field in fields} for key in ("A", "B")},
++            "current": {key: {field: pair[key][field] for field in fields}
++                        for key in ("A", "B")},
++            "scope": "Actual observer inputs at the unchanged rejection; no acceptance credit.",
++        }
++        raw = json.dumps(payload, ensure_ascii=False, allow_nan=False,
++                         sort_keys=True, indent=2) + "\n"
++        require(len(raw.encode("utf-8")) <= 64 * 1024,
++                "Rejected-transition diagnostic exceeds its evidence-only bound")
++        path = directory / ("rejected-transition-" + str(step["index"]) + ".json")
++        with path.open("x", encoding="utf-8") as stream:
++            stream.write(raw)
++    except FileExistsError:
++        pass  # Keep the first actual rejection instead of overwriting it during polling.
++    except Exception as retention_error:
++        try:
++            print("Rejected-transition evidence was not retained: "
++                  + type(retention_error).__name__ + ": " + str(retention_error), flush=True)
++        except Exception:
++            pass  # Diagnostic output must never replace the original rejection.
++
++
+ def observe_case(args, request, directory, evidence, seen, fixture):
+     identity = request_identity(request)
+     run_id, phase = request["runID"], request.get("phase")
+@@ -474,7 +510,11 @@ def observe_case(args, request, directory, evidence, seen, fixture):
+         target = step["instance"]
+         if pair[target]["state"]["revision"] == armed["before"][target]["state"]["revision"]:
+             return
+-        nonce = require_transition(armed["before"], pair, step)
++        try:
++            nonce = require_transition(armed["before"], pair, step)
++        except original.ObservationError as error:
++            retain_rejected_transition(case, target_evidence, request, pair, error)
++            raise
+         require_ui(request["ui"], pair, case["placed"], case["frames"])
+         require(original.equal_typed_json(request.get("configurationBindings"), case["bindings"]),
+                 "A saved physical-instance association changed during the actual tap")
+diff --git a/Scripts/ProductSplit/verify_targets.py b/Scripts/ProductSplit/verify_targets.py
+index 680c81e83af645a3d4bf9fca5504c7dcaf8b149a..d9d7092c8fc4ffc8b606d48218b232e6070a6b26 100644
+--- a/Scripts/ProductSplit/verify_targets.py
++++ b/Scripts/ProductSplit/verify_targets.py
+@@ -24,8 +24,11 @@ def validate_native_test_membership():
+              for phase in source_phases for key in phase["files"]]
+     expected = {path.relative_to(ROOT).as_posix()
+                 for path in (ROOT / "HanlinMiniAppsUITests").glob("*.swift")}
+-    # The original provider test is intentionally shared outside the target directory.
+-    expected.add("Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift")
++    # The provider suite and shared Files-picker helper live outside the target directory.
++    expected.update({
++        "Scripts/CI/IntegrationValidation/MiniAppsProviderUITests.swift",
++        "AI_HLYUITests/HanlinPackagePickerSupport.swift",
++    })
+     if not expected or len(paths) != len(set(paths)) or set(paths) != expected:
+         raise RuntimeError("MiniApps UI-test target membership mismatch: " + json.dumps({
+             "omitted": sorted(expected - set(paths)), "unexpected": sorted(set(paths) - expected),

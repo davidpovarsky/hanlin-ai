@@ -11,8 +11,8 @@ const sdk = path.join(root, 'Scripts/MiniApps/scriptwidget');
 const compilerPath = process.env.HANLIN_AUTHORING_TYPESCRIPT;
 assert.ok(compilerPath, 'Set HANLIN_AUTHORING_TYPESCRIPT to the original installed TypeScript compiler.');
 const ts = (await import(compilerPath.startsWith('file:') ? compilerPath : pathToFileURL(compilerPath).href)).default;
-const definitions = ['components.d.ts', 'host-globals.d.ts'].map(name => path.join(sdk, name));
-async function diagnostics(source) {
+async function diagnostics(source, declarationsRoot = sdk) {
+  const definitions = ['components.d.ts', 'host-globals.d.ts'].map(name => path.join(declarationsRoot, name));
   const temporary = await mkdtemp(path.join(os.tmpdir(), 'scriptwidget-native-types-'));
   try {
     const file = path.join(temporary, 'consumer.tsx');
@@ -111,7 +111,9 @@ test('a new original native method cannot silently receive a fabricated result s
 test('actual presentation bindings preserve native context, regions, action values and diagnostics', async () => {
   const source = `
 const context = $getenv("presentation");
-if (context) { const text: string = context.inputText; const kind: "snippet" | "translationUI" = context.kind; }
+if (context) { const text: string = context.inputText; const kind: "snippet" | "translationUI" | "keyboard" | "notificationUI" = context.kind; }
+const supportedKinds: ScriptWidgetPresentationContext["kind"][] = ["snippet", "translationUI", "keyboard", "notificationUI"];
+void supportedKinds;
 if ($widget.presentation) { const replacementAllowed: boolean = $widget.presentation.allowsReplacement; }
 $presentation.expandSheet();
 $presentation.finish("Selected replacement");
@@ -126,11 +128,56 @@ const event: ScriptWidgetActionEvent<{query: string}> = {parameters: {query: "ש
     '$dynamic_island({minimal: "not an element"});',
     '$presentation.finish(42);',
     '$render(<button actionParameters={{run: () => 1}}>Invalid</button>);',
-    'const contextKind = $getenv("presentation").kind;'
+    'const contextKind = $getenv("presentation").kind;',
+    'const unsupportedPresentationKind: ScriptWidgetPresentationContext["kind"] = "unsupported";'
   ].join('\n'));
   assert.ok(errors.some(item => item.code === 2322 && item.line === 1));
   assert.ok(errors.some(item => item.code === 2345 && item.line === 2));
   assert.ok(errors.some(item => item.code === 2322 && item.line === 3));
   assert.ok(errors.some(item => item.code === 2339 && item.line === 4));
-  assert.equal(errors.length, 4);
+  assert.ok(errors.some(item => item.code === 2322 && item.line === 5));
+  assert.equal(errors.length, 5);
+});
+
+
+test('freshly generated action parameters retain the real JSON typing contract', async () => {
+  const temporary = await mkdtemp(path.join(os.tmpdir(), 'scriptwidget-action-types-'));
+  try {
+    const generated = path.join(temporary, 'scriptwidget');
+    await cp(sdk, generated, {recursive: true});
+    await generateScriptWidgetServiceTypes({root, output: generated});
+    assert.deepEqual(await diagnostics(
+      '$render(<button onClick="select" actionParameters={{text: "שלום", count: 1, selected: true, values: [null]}}><text>Select</text></button>);',
+      generated), []);
+    const errors = await diagnostics(
+      '$render(<button actionParameters={{run: () => 1}}>Invalid</button>);', generated);
+    assert.equal(errors.length, 1);
+    assert.equal(errors[0].code, 2322);
+    assert.equal(await readFile(path.join(generated, 'original-api.d.ts'), 'utf8'),
+      await readFile(path.join(sdk, 'original-api.d.ts'), 'utf8'));
+  } finally { await rm(temporary, {recursive: true, force: true}); }
+});
+
+test('native action parameter bindings reject conversion, payload and registration drift', async () => {
+  const temporary = await mkdtemp(path.join(os.tmpdir(), 'scriptwidget-action-drift-'));
+  try {
+    for (const relative of ['Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget',
+      'Scripts/MiniApps/scriptwidget']) {
+      await cp(path.join(root, relative), path.join(temporary, relative), {recursive: true});
+    }
+    const host = path.join(temporary,
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift');
+    const original = await readFile(host, 'utf8');
+    for (const [before, after] of [
+      ['let nativeActionParameters = try HanlinWidgetJSON.object(actionParameters)', 'let nativeActionParameters = NSNull()'],
+      ['["parameters": nativeActionParameters]', '["discardedParameters": nativeActionParameters]'],
+      ['forKeyedSubscript: "__hanlinEvent" as NSString', 'forKeyedSubscript: "__unboundActionEvent" as NSString'],
+    ]) {
+      assert.ok(original.includes(before));
+      await writeFile(host, original.replace(before, after));
+      await assert.rejects(generateScriptWidgetServiceTypes({root: temporary, output: path.join(temporary, 'generated')}),
+        /Native action parameter binding changed/);
+    }
+  } finally { await rm(temporary, {recursive: true, force: true}); }
 });

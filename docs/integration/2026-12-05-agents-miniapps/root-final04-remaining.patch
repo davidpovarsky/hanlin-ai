@@ -1,0 +1,282 @@
+diff --git a/AI_HLY/Downstream/ChatInput/HanlinComposerPopupView.swift b/AI_HLY/Downstream/ChatInput/HanlinComposerPopupView.swift
+index f0c0e02d16b2a91137ffe10276537b9de462c412..07b20419b36554b1d2731f90a661ffc155a2500c 100644
+--- a/AI_HLY/Downstream/ChatInput/HanlinComposerPopupView.swift
++++ b/AI_HLY/Downstream/ChatInput/HanlinComposerPopupView.swift
+@@ -1290,6 +1290,40 @@ struct HanlinComposerToolsRootView: View {
+         }
+     }
+ 
++    /// Keep the visible value owned by the durable store. A failed write is
++    /// reported to the existing Composer surface, never published optimistically.
++    static func skillEnabledBinding(
++        id: HanlinSkillID, store: SkillStore,
++        reportFailure: @escaping (SkillStore.PersistenceFailure?) -> Void
++    ) -> Binding<Bool> {
++        Binding(
++            get: { store.isSkillEnabled(id: id) },
++            set: { enabled in
++                do {
++                    try store.setSkillEnabledPersisting(id: id, enabled: enabled)
++                    reportFailure(nil)
++                } catch {
++                    reportFailure(store.persistenceFailure
++                        ?? .init(kind: .write, detail: error.localizedDescription))
++                }
++            }
++        )
++    }
++
++    /// Recovery reads the original saved state; it does not repeat a toggle.
++    static func reloadSkillState(
++        store: SkillStore,
++        reportFailure: (SkillStore.PersistenceFailure?) -> Void
++    ) {
++        do {
++            try store.retryStateRecovery()
++            reportFailure(nil)
++        } catch {
++            reportFailure(store.persistenceFailure
++                ?? .init(kind: .unavailableState, detail: error.localizedDescription))
++        }
++    }
++
+     @Bindable var coordinator: HanlinComposerPopupCoordinator
+     let chatID: UUID
+     let temporaryRecord: Bool
+@@ -1312,6 +1346,7 @@ struct HanlinComposerToolsRootView: View {
+     @State private var selectionError: String?
+     @State private var intentFeedback = HanlinMCPIntentFeedback()
+     @State private var skillSearchText: String = ""
++    @State private var skillPersistenceError: SkillStore.PersistenceFailure?
+ 
+     private typealias LiveContext = HanlinComposerRefreshContext
+ 
+@@ -1656,10 +1691,9 @@ struct HanlinComposerToolsRootView: View {
+         if !skills.isEmpty {
+             Text(title).font(.subheadline.weight(.semibold))
+             ForEach(skills) { skill in
+-                Toggle(isOn: Binding(
+-                    get: { SkillStore.shared.isSkillEnabled(id: skill.id) },
+-                    set: { SkillStore.shared.setSkillEnabled(id: skill.id, enabled: $0) }
+-                )) {
++                Toggle(isOn: Self.skillEnabledBinding(id: skill.id, store: .shared) {
++                    skillPersistenceError = $0
++                }) {
+                     Label {
+                         Text(skill.composerDisplayTitle)
+                             .font(HanlinTypography.subheadline)
+@@ -1671,11 +1705,33 @@ struct HanlinComposerToolsRootView: View {
+                 }
+                 .tint(accentColor)
+                 .frame(minHeight: 44)
++                .disabled(!SkillStore.shared.isStateAvailable)
+                 .accessibilityIdentifier("hanlin-skill-toggle-\(skill.id.rawValue)")
+             }
+         }
+     }
+ 
++    @ViewBuilder
++    private var skillPersistenceFeedback: some View {
++        if let failure = SkillStore.shared.persistenceFailure ?? skillPersistenceError {
++            VStack(alignment: .leading, spacing: 8) {
++                Label(SkillL10n.string(failure.messageKey), systemImage: "exclamationmark.triangle")
++                    .font(HanlinTypography.caption)
++                    .foregroundStyle(.red)
++                    .fixedSize(horizontal: false, vertical: true)
++                    .accessibilityIdentifier("hanlin-composer-skill-persistence-error")
++                Button(SkillL10n.string("Reload saved settings")) {
++                    Self.reloadSkillState(store: .shared) { skillPersistenceError = $0 }
++                }
++                .buttonStyle(.bordered)
++                .tint(accentColor)
++                .frame(minHeight: HanlinControlMetrics.minimumHitTarget)
++                .accessibilityIdentifier("hanlin-composer-skill-reload")
++            }
++            .accessibilityElement(children: .contain)
++        }
++    }
++
+     private var skillsSubpage: some View {
+         VStack(alignment: .leading, spacing: 0) {
+             if !embeddedInMorph {
+@@ -1693,6 +1749,7 @@ struct HanlinComposerToolsRootView: View {
+ 
+             HanlinComposerPageScroll(intrinsic: embeddedInMorph, showsIndicators: true) {
+                 VStack(alignment: .leading, spacing: 6) {
++                    skillPersistenceFeedback
+                     let disabled = disabledSkillIDs
+                     let matches = filteredSkills
+                     skillToggles(matches.filter { !disabled.contains($0.id.rawValue) },
+@@ -1712,6 +1769,7 @@ struct HanlinComposerToolsRootView: View {
+                                 capabilities: attachable,
+                                 attachments: capabilityDraft.capabilityAttachments,
+                                 onSelect: { onAttachCapability?($0, $1) })
++                                .disabled(!SkillStore.shared.isStateAvailable)
+                         }
+                     }
+ 
+@@ -1745,6 +1803,12 @@ struct HanlinComposerToolsRootView: View {
+                 .accessibilityIdentifier("hanlin-tools-skills-page")
+         }
+         .toolbar(.hidden, for: .navigationBar)
++        .onAppear {
++            skillPersistenceError = SkillStore.shared.persistenceFailure
++        }
++        .onChange(of: SkillStore.shared.persistenceFailure) { _, failure in
++            skillPersistenceError = failure
++        }
+         .accessibilityElement(children: .contain)
+         .accessibilityIdentifier("hanlin-tools-skills-page")
+     }
+diff --git a/AI_HLY/Views/Components/ModelsViewComponents.swift b/AI_HLY/Views/Components/ModelsViewComponents.swift
+index 34f1b19c7dd88dbc264f4df09c83d6cf3eb02c8b..ee17a361659782952539a5083e1c4c97ff41a219 100644
+--- a/AI_HLY/Views/Components/ModelsViewComponents.swift
++++ b/AI_HLY/Views/Components/ModelsViewComponents.swift
+@@ -1397,7 +1397,12 @@ struct EditModelSheetView: View {
+                 if let profile = editedAgentProfile {
+                     Section {
+                         NavigationLink {
+-                            HanlinAgentConfigurationView(profile: agentProfileBinding(profile), existingModel: model)
++                            HanlinAgentConfigurationView(profile: agentProfileBinding(profile), existingModel: model,
++                                historyActions: .init(prepare: prepareAgentVersionChange,
++                                    didSave: didSaveAgentVersion, persistDraft: {
++                                        do { try persistAgentDraftChanges() }
++                                        catch { showAgentDraftError(error); throw error }
++                                    }))
+                         } label: {
+                             Label(HanlinAgentEditorText.string("Agent configuration"), systemImage: "slider.horizontal.3")
+                         }
+@@ -1596,6 +1601,32 @@ struct EditModelSheetView: View {
+         lastPersistedAgentProfile = currentAgentDraft
+     }
+ 
++    private func prepareAgentVersionChange(_ selection: HanlinAgentEditorHistorySelection) throws -> HanlinAgentProfileHistory {
++        guard agentDraftLoaded, !agentEditorClosed, let profile = currentAgentDraft,
++              let application = HanlinApplicationContextRegistry.context(for: modelContext.container),
++              application.modelContainer.mainContext === modelContext else { throw HanlinHostError.staleContext }
++        let history = try HanlinAgentEditorPersistence.prepareVersionChange(
++            profile: profile, lastPersistedProfile: lastPersistedAgentProfile,
++            row: model, selection: selection, editorHistoryRevision: agentDraftHistoryRevision,
++            editorDraftRevision: agentDraftRevision, context: modelContext)
++        // Staging is already durable even if the following version action fails.
++        // Preserve these new tokens and the original protected draft values.
++        agentDraftHistoryRevision = history.revision
++        agentDraftRevision = history.draft?.revision
++        if let draft = history.draft { agentProfileBinding(profile).wrappedValue = draft.profile }
++        lastPersistedAgentProfile = currentAgentDraft
++        return history
++    }
++
++    private func didSaveAgentVersion(_ current: HanlinAgentProfile, _ history: HanlinAgentProfileHistory) {
++        agentDraftHistoryRevision = history.revision
++        agentDraftRevision = history.draft?.revision
++        // A retained draft keeps its original base revision after Restore. Only
++        // an editor without a draft follows the newly restored live profile.
++        agentProfileBinding(current).wrappedValue = history.draft?.profile ?? current
++        lastPersistedAgentProfile = currentAgentDraft
++    }
++
+     private func discardAgentDraft() {
+         guard let expectedHistoryRevision = agentDraftHistoryRevision,
+               let expectedDraftRevision = agentDraftRevision else { return }
+diff --git a/AI_HLYTests/HanlinPromptAndSkillPresentationTests.swift b/AI_HLYTests/HanlinPromptAndSkillPresentationTests.swift
+index 8d214b1efd6d2e1b25f4024cbe969ec65b96ad20..67f412f235bc65a0b1fca6b2534e734945630fed 100644
+--- a/AI_HLYTests/HanlinPromptAndSkillPresentationTests.swift
++++ b/AI_HLYTests/HanlinPromptAndSkillPresentationTests.swift
+@@ -37,6 +37,70 @@ struct HanlinPromptAndSkillPresentationTests {
+         #expect(legacy.presentation.toolIdentityKey == HanlinToolIdentityKey.tool("old_tool"))
+     }
+ 
++    @Test func composerSkillToggleReportsWriteFailureAndReloadDoesNotReplayIt() throws {
++        let root = FileManager.default.temporaryDirectory
++            .appendingPathComponent("composer-skill-write-\(UUID().uuidString)", isDirectory: true)
++        defer { try? FileManager.default.removeItem(at: root) }
++        var rejectWrite = true
++        var writeAttempts = 0
++        let store = SkillStore(rootDirectoryURL: root, onCatalogChange: {}, writeState: { bytes, url in
++            writeAttempts += 1
++            if rejectWrite { throw CocoaError(.fileWriteNoPermission) }
++            try bytes.write(to: url, options: .atomic)
++        })
++        let id = try HanlinSkillID(validating: "composer-persistence")
++        var displayedFailure: SkillStore.PersistenceFailure?
++        let binding = HanlinComposerToolsRootView.skillEnabledBinding(id: id, store: store) {
++            displayedFailure = $0
++        }
++        #expect(binding.wrappedValue && store.isStateAvailable)
++
++        binding.wrappedValue = false
++        #expect(writeAttempts == 1)
++        #expect(binding.wrappedValue, "Failed persistence must not turn the displayed toggle off")
++        #expect(displayedFailure?.kind == .write)
++        #expect(displayedFailure == store.persistenceFailure)
++        #expect(!FileManager.default.fileExists(atPath: root.appendingPathComponent("state.json").path))
++
++        HanlinComposerToolsRootView.reloadSkillState(store: store) { displayedFailure = $0 }
++        #expect(writeAttempts == 1, "Reload must not retry the failed user mutation")
++        #expect(displayedFailure == nil && store.isStateAvailable && binding.wrappedValue)
++
++        rejectWrite = false
++        binding.wrappedValue = false
++        #expect(writeAttempts == 2 && !binding.wrappedValue && displayedFailure == nil)
++        let reopened = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
++        #expect(!reopened.isSkillEnabled(id: id), "The next explicit toggle must survive reopening")
++    }
++
++    @Test func composerSkillRecoveryReadsOtherWindowWithoutReplayingStaleToggle() throws {
++        let root = FileManager.default.temporaryDirectory
++            .appendingPathComponent("composer-skill-stale-\(UUID().uuidString)", isDirectory: true)
++        defer { try? FileManager.default.removeItem(at: root) }
++        let writer = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
++        let observer = SkillStore(rootDirectoryURL: root, onCatalogChange: {})
++        let first = try HanlinSkillID(validating: "composer-first")
++        let second = try HanlinSkillID(validating: "composer-second")
++        var displayedFailure: SkillStore.PersistenceFailure?
++        let binding = HanlinComposerToolsRootView.skillEnabledBinding(id: second, store: observer) {
++            displayedFailure = $0
++        }
++        #expect(binding.wrappedValue)
++        try writer.setSkillEnabledPersisting(id: first, enabled: false)
++        let saved = try Data(contentsOf: root.appendingPathComponent("state.json"))
++
++        binding.wrappedValue = false
++        #expect(displayedFailure?.kind == .staleState)
++        #expect(displayedFailure == observer.persistenceFailure && !observer.isStateAvailable)
++        #expect(try Data(contentsOf: root.appendingPathComponent("state.json")) == saved)
++
++        HanlinComposerToolsRootView.reloadSkillState(store: observer) { displayedFailure = $0 }
++        #expect(displayedFailure == nil && observer.isStateAvailable)
++        #expect(!observer.isSkillEnabled(id: first), "Recovery must show the other window's actual commit")
++        #expect(binding.wrappedValue, "Recovery must not repeat the rejected second toggle")
++        #expect(try Data(contentsOf: root.appendingPathComponent("state.json")) == saved)
++    }
++
+     @Test func mountedPreferredToolsRefreshTitleArtworkAndAddedName() async throws {
+         let key = HanlinToolIdentityKey.mcpTool("hf01-host", "lookup")
+         let initial = HanlinSkillToolReference(name: "hf01_lookup", title: "Original host title",
+diff --git a/Scripts/CI/skill_runtime_contract_checks.py b/Scripts/CI/skill_runtime_contract_checks.py
+index 1ff465be83b671deb1c5afbd246e1e19e18fba0c..dd23e275187fb0c197a723ef84d38bc7aac35677 100644
+--- a/Scripts/CI/skill_runtime_contract_checks.py
++++ b/Scripts/CI/skill_runtime_contract_checks.py
+@@ -24,7 +24,7 @@ def main(node_facts=False):
+     output = OUTPUT.with_name("skill-runtime-node-facts") if node_facts else OUTPUT
+     sources = [SOURCES[0], SOURCES[0].with_name("SkillRuntimeNodeCapabilityAdapter.swift")] if node_facts else SOURCES
+     checks_source = CHECKS.with_name("SkillRuntimeNodeCapabilityAdapterChecks.swift") if node_facts else CHECKS
+-    expected_cases = 20 if node_facts else 40
++    expected_cases = 20 if node_facts else 52
+     output.mkdir(parents=True, exist_ok=False)
+     compiler = subprocess.check_output(["xcrun", "--find", "swiftc"], text=True).strip()
+     sdk = subprocess.check_output(["xcrun", "--sdk", "iphonesimulator", "--show-sdk-path"], text=True).strip()
+diff --git a/Scripts/NativeScript/build-host-services.mjs b/Scripts/NativeScript/build-host-services.mjs
+index 8e4041e2b4f7bd7e020021626c27939069fd4456..907e2aadf86dee4d18abcf9909faab2bee6a5a61 100644
+--- a/Scripts/NativeScript/build-host-services.mjs
++++ b/Scripts/NativeScript/build-host-services.mjs
+@@ -28,7 +28,7 @@ if (JSON.stringify(invalid.map(d => d.code).sort((a, b) => a - b)) !== JSON.stri
+   throw new Error(`NativeScript negative fixture diagnostics drifted: ${invalid.map(d => d.code).join(',')}`);
+ }
+ const invalidWorkspace = ts.getPreEmitDiagnostics(ts.createProgram([fixture('workspace-invalid')], {...options, noEmit: true}));
+-if (JSON.stringify(invalidWorkspace.map(d => d.code).sort((a, b) => a - b)) !== JSON.stringify([2322, 2322, 2345, 2353]))
++if (JSON.stringify(invalidWorkspace.map(d => d.code).sort((a, b) => a - b)) !== JSON.stringify([2322, 2322, 2322, 2339, 2345, 2345, 2345, 2353, 2353]))
+   throw new Error(`Workspace negative fixture diagnostics drifted: ${invalidWorkspace.map(d => d.code).join(',')}`);
+ const hash = createHash('sha256').update(await readFile(input))
+   .update(await readFile(path.join(root, 'Packages/HanlinExpoUI/src/system-surfaces.ts')))

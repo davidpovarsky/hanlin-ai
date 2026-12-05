@@ -454,7 +454,9 @@ private final class HanlinScriptWidgetCompletion: @unchecked Sendable {
         signal.signal()
     }
     func wait(until deadline: ContinuousClock.Instant?, isActive: () -> Bool) -> Result<HanlinScriptWidgetEvaluation, Error> {
-        while isActive(), deadline.map({ ContinuousClock.now < $0 }) ?? true {
+        // The caller owns this wait too. Return through the existing native
+        // cancel/drain/finish path when its Task is cancelled.
+        while !Task.isCancelled, isActive(), deadline.map({ ContinuousClock.now < $0 }) ?? true {
             lock.lock(); let current = result; lock.unlock()
             if let current { return current }
             if Thread.isMainThread {
@@ -465,6 +467,7 @@ private final class HanlinScriptWidgetCompletion: @unchecked Sendable {
                 _ = signal.wait(timeout: .now() + .milliseconds(10))
             }
         }
+        if Task.isCancelled { return .failure(CancellationError()) }
         lock.lock(); defer { lock.unlock() }
         return result ?? .failure(HanlinScriptWidgetError("ScriptWidget execution was cancelled or exceeded its caller-selected deadline."))
     }

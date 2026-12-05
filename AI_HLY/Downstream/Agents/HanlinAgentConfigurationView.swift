@@ -2,11 +2,13 @@ import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
 import HanlinHostContracts
+import HanlinAgentCore
 import HanlinPlatformContracts
 import HanlinChatUI
 import HanlinPresentationKit
 import HanlinRichUI
 import HanlinMiniAppCore
+import HanlinScriptDeviceServices
 
 /// Edits the same profile used by the SDK and AllModels. Catalog selection and
 /// configuration reuse the existing composer controls and original providers.
@@ -48,17 +50,35 @@ struct HanlinAgentConfigurationView: View {
                 HanlinToolIdentityEditor(key: HanlinToolIdentityKey.agent(profile.id.uuidString.lowercased()),
                                          symbol: profile.icon.isEmpty ? "person.crop.circle" : profile.icon,
                                          onSymbolChange: { profile.icon = $0 })
-                Menu {
-                    ForEach(templates) { model in
-                        Button(model.presentationName) {
-                            do {
-                                guard let snapshot = try model.agentProfileSnapshot() else { return }
-                                replaceDraft(with: snapshot)
-                            } catch { self.error = error.localizedDescription }
+                NavigationLink {
+                    HanlinAgentTemplateBrowserView(destination: profile, load: {
+                        let rows = models.filter {
+                            !$0.isDeleted && $0.identity == "agent" && $0.id != profile.id
+                        }.sorted {
+                            $0.presentationName.localizedStandardCompare($1.presentationName) == .orderedAscending
                         }
+                        return try await HanlinAgentTemplateSelection.readTemplates(rows) { row in
+                            guard !row.isDeleted, row.modelContext === modelContext else { return nil }
+                            return try row.agentProfileSnapshot()
+                        }
+                    }) { selected, openingDraft in
+                        let row = models.first {
+                            !$0.isDeleted && $0.identity == "agent"
+                                && $0.id == selected.profile.id && $0.modelContext === modelContext
+                        }
+                        let current = try row?.agentProfileSnapshot()
+                        try HanlinAgentTemplateSelection.apply(template: selected, destination: openingDraft,
+                            currentTemplate: current, currentDestination: profile) { source in
+                                replaceDraft(with: source)
+                            }
                     }
-                } label: { Label(text("Use an agent as a template"), systemImage: "square.on.square") }
-                .disabled(templates.isEmpty)
+                } label: {
+                    Label(HanlinAgentTemplateText.string("Agent templates"), systemImage: "square.on.square")
+                }
+                .disabled(!models.contains {
+                    !$0.isDeleted && $0.identity == "agent" && $0.id != profile.id
+                })
+                .accessibilityIdentifier("hanlin-agent-template-browser-open")
             }
 
             toolSection
@@ -115,8 +135,9 @@ struct HanlinAgentConfigurationView: View {
                     HanlinAppleDeveloperPlaygroundView(profile: profile)
                 } label: { Label(ApplePlaygroundText.value("playground.title"), systemImage: "hammer.circle") }
             }
-            HanlinAgentRuntimeSection(runtime: $profile.runtime, models: models, validity: validity)
-            HanlinAgentToolExportSection(exports: $profile.toolExports, agentName: profile.name, validity: validity)
+            HanlinAgentRuntimeSection(runtime: $profile.runtime, profileID: $profile.id, models: models, validity: validity)
+            HanlinAgentToolExportSection(exports: $profile.toolExports, profileID: $profile.id,
+                agentName: profile.name, validity: validity)
             historySection
 
             Section {
@@ -250,10 +271,62 @@ struct HanlinAgentConfigurationView: View {
                 }
                 .navigationTitle(text("Add capabilities"))
             } label: { Label(text("Add tools, Skills, MCP or MiniApps"), systemImage: "plus.circle") }
+            NavigationLink {
+                HanlinAgentToolReuseBrowser(destination: profile, load: loadAgentToolReuse,
+                                           apply: addAgentToolReuse)
+            } label: {
+                Label(HanlinAgentToolReuseText.string("Use a saved agent as a tool"),
+                      systemImage: "person.crop.circle.badge.plus")
+            }
+            .accessibilityIdentifier("hanlin-agent-tool-reuse-open")
         } header: { Text(text("Tools and capabilities")) }
         footer: {
             Text(text("Direct tools are sent in the first model request. Other tools can be discovered when needed. Availability and system permissions are checked when they run."))
         }
+    }
+
+    private func loadAgentToolReuse() async throws -> HanlinAgentToolReuseEditing.Inventory {
+        let ownerID = profile.id
+        let rows = try modelContext.fetch(FetchDescriptor<AllModels>()).filter {
+            !$0.isDeleted && $0.modelContext === modelContext
+                && $0.identity == "agent" && $0.id != ownerID
+        }.sorted { $0.presentationName.localizedStandardCompare($1.presentationName) == .orderedAscending }
+        let saved = try await HanlinAgentTemplateSelection.readTemplates(rows) { row in
+            guard !row.isDeleted, row.modelContext === modelContext,
+                  row.identity == "agent", row.id != ownerID else { return nil }
+            return try row.agentProfileSnapshot()
+        }
+        let descriptors = HanlinAgentAssistantToolExports.descriptors(profiles: saved.profiles)
+        return try await HanlinAgentToolReuseEditing.inventory(profiles: saved.profiles,
+            unavailableProfileCount: saved.unavailableCount, descriptors: descriptors,
+            providerID: HanlinAgentAssistantToolExports.providerID,
+            capabilityID: { HanlinAgentAssistantToolExports.toolName(profileID: $0, actionID: $1) })
+    }
+
+    private func addAgentToolReuse(_ selected: HanlinAgentToolReuseEditing.Candidate,
+                                  destination: HanlinAgentTemplateSelection.Snapshot,
+                                  exposure: HanlinAgentToolExposure) throws {
+        // Fetch original live rows at Add, even before a @Query redraw. No await
+        // separates this fetch, exact comparisons and the existing draft write.
+        let rows = try modelContext.fetch(FetchDescriptor<AllModels>()).filter {
+            !$0.isDeleted && $0.modelContext === modelContext
+                && $0.identity == "agent" && $0.id == selected.source.profile.id
+        }
+        guard rows.count <= 1 else { throw HanlinAgentToolReuseEditing.Failure.ambiguousSource }
+        guard let row = rows.first, let profile = try row.agentProfileSnapshot() else {
+            throw HanlinAgentToolReuseEditing.Failure.sourceUnavailable
+        }
+        let source = try HanlinAgentToolReuseEditing.Source(profile)
+        let current = try HanlinAgentToolReuseEditing.candidate(source: source,
+            actionID: selected.action.id,
+            descriptors: HanlinAgentAssistantToolExports.descriptors(profiles: [profile]),
+            providerID: HanlinAgentAssistantToolExports.providerID,
+            capabilityID: HanlinAgentAssistantToolExports.toolName(profileID: profile.id,
+                                                                 actionID: selected.action.id))
+        let next = try HanlinAgentToolReuseEditing.appending(selected, destination: destination,
+            currentSource: current, currentDestination: self.profile, exposure: exposure)
+        self.profile = next
+        try HanlinAgentToolReuseEditing.verifyApplied(next, current: self.profile)
     }
 
     private var memorySection: some View {
@@ -269,8 +342,17 @@ struct HanlinAgentConfigurationView: View {
                     get: { profile.appleOperationIDs != nil },
                     set: { profile.appleOperationIDs = $0 ? [] : nil }))
                 if profile.appleOperationIDs != nil {
-                    HanlinAgentLineListField(title: text("Apple operation IDs"), values: Binding(
-                        get: { profile.appleOperationIDs ?? [] }, set: { profile.appleOperationIDs = $0 }))
+                    HanlinAgentAppleOperationField(profile: $profile) {
+                        let language = Locale.current.language.languageCode?.identifier ?? "en"
+                        return HanlinAppleCapabilityCatalog.operations.map {
+                            .init(operationID: $0.operationID,
+                                title: $0.title[language] ?? $0.title["en"] ?? $0.operationID,
+                                frameworks: $0.frameworks, requestSchemaJSON: $0.requestSchemaJSON,
+                                implementationStatus: $0.implementationStatus,
+                                runtimeAvailability: $0.runtimeAvailability,
+                                sourcePath: $0.sourcePath, documentationURLs: $0.documentationURLs)
+                        }
+                    }
                 }
             }
             NavigationLink(text("Knowledge sources")) {
@@ -449,6 +531,7 @@ private struct HanlinAgentCapabilityEditor: View {
 @MainActor
 private struct HanlinAgentRuntimeSection: View {
     @Binding var runtime: HanlinAgentRuntimeConfiguration
+    @Binding var profileID: UUID
     let models: [AllModels]
     let validity: (String, Bool) -> Void
     private func text(_ key: String) -> String { HanlinAgentEditorText.string(key) }
@@ -476,8 +559,12 @@ private struct HanlinAgentRuntimeSection: View {
                     }
                 }
             DisclosureGroup(text("Structured response")) {
-                HanlinAgentJSONField(text("Response schema"), key: "responseSchema",
-                    value: $runtime.responseSchema, validity: validity)
+                HanlinAgentSchemaField(text("Response schema"), key: "responseSchema",
+                    value: $runtime.responseSchema,
+                    context: { [profileID.uuidString, "responseSchema"] },
+                    validate: { schema in
+                        _ = try HanlinHostSchemaValidation(schemaJSON: schema.canonicalJSONData(limits: .unbounded))
+                    }, validity: validity)
             }
         } header: { Text(text("Execution")) }
         footer: { Text(text("Leave limits empty to use all supported capacity. Provider, device and system limits still apply.")) }
@@ -487,12 +574,15 @@ private struct HanlinAgentRuntimeSection: View {
 @MainActor
 private struct HanlinAgentToolExportSection: View {
     @Binding var exports: [HanlinAgentToolExport]
+    @Binding var profileID: UUID
     let agentName: String
     let validity: (String, Bool) -> Void
     @State private var editorIDs: [UUID]
 
-    init(exports: Binding<[HanlinAgentToolExport]>, agentName: String, validity: @escaping (String, Bool) -> Void) {
-        self._exports = exports; self.agentName = agentName; self.validity = validity
+    init(exports: Binding<[HanlinAgentToolExport]>, profileID: Binding<UUID>,
+         agentName: String, validity: @escaping (String, Bool) -> Void) {
+        self._exports = exports; self._profileID = profileID
+        self.agentName = agentName; self.validity = validity
         _editorIDs = State(initialValue: exports.wrappedValue.map { _ in UUID() })
     }
 
@@ -532,11 +622,40 @@ private struct HanlinAgentToolExportSection: View {
                             Text(HanlinAgentEditorText.exposure($0)).tag($0)
                         }
                     }
-                    HanlinAgentJSONField(text("Input schema"), key: "input-" + editorID.uuidString,
-                        value: Binding(get: { item.wrappedValue.inputSchema }, set: { if let value = $0 { item.wrappedValue.inputSchema = value } }),
-                        requiredObject: true, validity: validity)
-                    HanlinAgentJSONField(text("Output schema"), key: "output-" + editorID.uuidString,
-                        value: item.outputSchema, validity: validity)
+                    HanlinAgentSchemaField(text("Input schema"), key: "input-" + editorID.uuidString,
+                        value: schemaBinding(index, editorID: editorID, output: false), requiredObject: true,
+                        context: { schemaContext(index, editorID: editorID, output: false) },
+                        isAvailable: { schemaAvailable(index, editorID: editorID) },
+                        validate: { schema in
+                            _ = try HanlinHostSchemaValidation(schemaJSON: schema.canonicalJSONData(limits: .unbounded))
+                        }, validity: validity)
+                    HanlinAgentSchemaField(text("Output schema"), key: "output-" + editorID.uuidString,
+                        value: schemaBinding(index, editorID: editorID, output: true),
+                        context: { schemaContext(index, editorID: editorID, output: true) },
+                        isAvailable: { schemaAvailable(index, editorID: editorID) },
+                        validate: { schema in
+                            _ = try HanlinHostSchemaValidation(schemaJSON: schema.canonicalJSONData(limits: .unbounded))
+                        }, validity: validity)
                 }
+    }
+
+    private func schemaAvailable(_ index: Int, editorID: UUID) -> Bool {
+        exports.indices.contains(index) && editorIDs.indices.contains(index) && editorIDs[index] == editorID
+    }
+
+    private func schemaContext(_ index: Int, editorID: UUID, output: Bool) -> [String] {
+        let identity = schemaAvailable(index, editorID: editorID) ? exports[index].id : ""
+        return [profileID.uuidString, editorID.uuidString, identity, output ? "outputSchema" : "inputSchema"]
+    }
+
+    private func schemaBinding(_ index: Int, editorID: UUID, output: Bool) -> Binding<HanlinJSONValue?> {
+        Binding(get: {
+            guard schemaAvailable(index, editorID: editorID) else { return nil }
+            return output ? exports[index].outputSchema : exports[index].inputSchema
+        }, set: { value in
+            guard schemaAvailable(index, editorID: editorID) else { return }
+            if output { exports[index].outputSchema = value }
+            else if let value { exports[index].inputSchema = value }
+        })
     }
 }

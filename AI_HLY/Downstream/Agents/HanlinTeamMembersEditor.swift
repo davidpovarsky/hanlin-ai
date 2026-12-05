@@ -1,12 +1,24 @@
 import SwiftUI
 import HanlinHostContracts
+import HanlinAgentCore
 import HanlinPlatformContracts
 import HanlinChatUI
+
+/// The original team invocation exposes only these two expression roots.
+/// Dependency results are delivered by the existing delegation coordinator.
+private enum HanlinTeamExpressionReferences {
+    static var all: [HanlinWorkflowExpressionReference] {
+        [
+            .init(title: HanlinTeamText.value("inputs"), pointer: "/inputs"),
+            .init(title: HanlinTeamText.value("goal"), pointer: "/goal")
+        ]
+    }
+}
 
 @MainActor
 struct HanlinTeamMembersEditor: View {
     @Binding var definition: HanlinAgentTeamDefinition
-    let owner: HanlinAgentProfile
+    @Binding var owner: HanlinAgentProfile
     let capabilities: [HanlinComposerCapabilityDescriptor]
     let models: [AllModels]
     let validity: (String, Bool) -> Void
@@ -17,8 +29,8 @@ struct HanlinTeamMembersEditor: View {
             Section {
                 ForEach($definition.members) { $member in
                     NavigationLink {
-                        HanlinTeamMemberEditor(member: $member, peers: definition.members,
-                            owner: owner, capabilities: capabilities, models: models, validity: validity)
+                        HanlinTeamMemberEditor(definition: $definition, member: $member, peers: definition.members,
+                            owner: $owner, capabilities: capabilities, models: models, validity: validity)
                     } label: {
                         Label {
                             VStack(alignment: .leading, spacing: 4) {
@@ -51,9 +63,10 @@ struct HanlinTeamMembersEditor: View {
 
 @MainActor
 private struct HanlinTeamMemberEditor: View {
+    @Binding var definition: HanlinAgentTeamDefinition
     @Binding var member: HanlinAgentTeamMember
     let peers: [HanlinAgentTeamMember]
-    let owner: HanlinAgentProfile
+    @Binding var owner: HanlinAgentProfile
     let capabilities: [HanlinComposerCapabilityDescriptor]
     let models: [AllModels]
     let validity: (String, Bool) -> Void
@@ -65,6 +78,8 @@ private struct HanlinTeamMemberEditor: View {
     }
 
     var body: some View {
+        let schemaMemberID = member.id
+        let schemaRowIndex = HanlinTeamSchemaEditing.memberIndex(schemaMemberID, in: definition)
         Form {
             Section {
                 TextField(text("memberTitle"), text: $member.title)
@@ -75,7 +90,8 @@ private struct HanlinTeamMemberEditor: View {
             }
             selectionSection
             Section {
-                HanlinWorkflowCodableField(text("taskExpression"), key: key + "task", value: $member.task, validity: validity)
+                HanlinWorkflowVisualValueField(title: text("taskExpression"), key: key + "task",
+                    value: $member.task, references: HanlinTeamExpressionReferences.all, validity: validity)
             } header: { Text(text("task")) }
             footer: { Text(text("taskFooter")) }
             Section {
@@ -88,17 +104,43 @@ private struct HanlinTeamMemberEditor: View {
             } header: { Text(text("dependencies")) }
             footer: { Text(text("dependenciesFooter")) }
             Section {
-                Toggle(text("requireOutputSchema"), isOn: Binding(get: { member.outputSchema != nil }, set: {
-                    member.outputSchema = $0 ? .object(["type": .string("object")]) : nil
-                    validity(key + "output", true)
-                }))
-                if member.outputSchema != nil {
-                    HanlinAgentJSONField(text("outputSchema"), key: key + "output", value: $member.outputSchema, validity: validity)
-                }
+                HanlinAgentSchemaField(text("outputSchema"), key: key + "output",
+                    value: outputSchemaBinding(schemaMemberID, rowIndex: schemaRowIndex),
+                    context: { outputSchemaContext(schemaMemberID, rowIndex: schemaRowIndex) ?? [] },
+                    isAvailable: { outputSchemaContext(schemaMemberID, rowIndex: schemaRowIndex) != nil },
+                    validate: { schema in
+                        _ = try HanlinHostSchemaValidation(schemaJSON: schema.canonicalJSONData(limits: .unbounded))
+                    }, validity: validity)
             } footer: { Text(text("outputSchemaFooter")) }
         }
         .navigationTitle(member.title)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func schemaMemberIndex(_ id: UUID, rowIndex: Int?) -> Int? {
+        // First prove the original row still occupies its captured position;
+        // do not read an old positional Binding after removal or reordering.
+        // The actual write still resolves the unique current member UUID.
+        guard let rowIndex,
+              let index = HanlinTeamSchemaEditing.memberIndex(id, in: definition),
+              index == rowIndex, member.id == id else { return nil }
+        return index
+    }
+
+    private func outputSchemaContext(_ id: UUID, rowIndex: Int?) -> [String]? {
+        guard schemaMemberIndex(id, rowIndex: rowIndex) != nil else { return nil }
+        return try? HanlinTeamSchemaEditing.outputContext(owner: owner, definition: definition,
+            memberID: id, boundMemberID: member.id)
+    }
+
+    private func outputSchemaBinding(_ id: UUID, rowIndex: Int?) -> Binding<HanlinJSONValue?> {
+        Binding(get: {
+            guard let index = schemaMemberIndex(id, rowIndex: rowIndex) else { return nil }
+            return definition.members[index].outputSchema
+        }, set: { value in
+            guard let index = schemaMemberIndex(id, rowIndex: rowIndex) else { return }
+            definition.members[index].outputSchema = value
+        })
     }
 
     @ViewBuilder private var selectionSection: some View {
@@ -273,8 +315,8 @@ private struct HanlinTeamRoutingEditor: View {
             ForEach($routing.rules) { $rule in
                 DisclosureGroup(rule.title.isEmpty ? text("rule") : rule.title) {
                     TextField(text("ruleTitle"), text: $rule.title)
-                    HanlinWorkflowCodableField(text("condition"), key: prefix + rule.id.uuidString + "/condition",
-                        value: $rule.condition, validity: validity)
+                    HanlinWorkflowVisualConditionField(title: text("condition"), key: prefix + rule.id.uuidString + "/condition",
+                        condition: $rule.condition, references: HanlinTeamExpressionReferences.all, validity: validity)
                     Picker(text("selectedAgent"), selection: $rule.agentID) {
                         ForEach(routing.candidates) { Text(name($0.agentID)).tag($0.agentID) }
                     }
