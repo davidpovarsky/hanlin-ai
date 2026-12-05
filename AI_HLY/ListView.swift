@@ -64,6 +64,7 @@ struct ListView: View {
     @State private var measuredContainerWidth: CGFloat = 0
     @State private var selectedChatRecord: ChatRecords? = nil
     @State private var wideColumnVisibility: NavigationSplitViewVisibility = .automatic
+    @State private var compactColumnVisibility: NavigationSplitViewVisibility = .automatic
     @State private var preferredCompactColumn: NavigationSplitViewColumn = .detail
     @State private var hasInitializedWorkspaceRoute = false
     #if DEBUG || HANLIN_TESTING
@@ -160,9 +161,14 @@ struct ListView: View {
     }
 
     private var columnVisibility: Binding<NavigationSplitViewVisibility> {
-        Binding(get: { useCompactWorkspace ? .detailOnly : wideColumnVisibility }, set: { proposed in
-            guard !useCompactWorkspace else { return }
-            wideColumnVisibility = proposed
+        // Native compact navigation must be able to reconcile its visibility.
+        // Its updates retain the separate wide sidebar preference.
+        Binding(get: { useCompactWorkspace ? compactColumnVisibility : wideColumnVisibility }, set: { proposed in
+            if useCompactWorkspace {
+                compactColumnVisibility = proposed
+            } else {
+                wideColumnVisibility = proposed
+            }
         })
     }
 
