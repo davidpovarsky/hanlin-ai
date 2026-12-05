@@ -15,7 +15,8 @@ const prefix = "import {Label, Required} from '@property-insertion/components';\
 // Type-only fixture declarations consumed by the complete ORIGINAL service.
 // These tests execute source inspection/proposals, never authored MiniApp code.
 async function fixture(t, engine = 'expo') {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-property-insertion-'));
+  // Observe the canonical compiler path, including macOS /tmp and /var aliases.
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-property-insertion-')));
   t.after(() => fs.rm(root, {recursive: true, force: true}));
   const project = path.join(root, 'project'), sdkRoot = path.join(root, 'sdk');
   const packageName = '@property-insertion/components';

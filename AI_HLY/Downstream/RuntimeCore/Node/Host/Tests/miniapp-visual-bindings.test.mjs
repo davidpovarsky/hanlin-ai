@@ -15,7 +15,8 @@ const expo = "import {Label} from '@bindings/components';\n";
 // Type-only SDK fixture, resolved through the complete ORIGINAL authoring
 // service. These checks do not execute user source or substitute a native/UI gate.
 async function fixture(t, engine = 'expo') {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-visual-bindings-'));
+  // Observe the canonical compiler path, including macOS /tmp and /var aliases.
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-visual-bindings-')));
   t.after(() => fs.rm(root, {recursive: true, force: true}));
   const project = path.join(root, 'project'), sdkRoot = path.join(root, 'sdk');
   const packageName = '@bindings/components', pkg = path.join(sdkRoot, 'tooling/node_modules', packageName);
