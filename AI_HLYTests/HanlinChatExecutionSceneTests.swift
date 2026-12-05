@@ -43,7 +43,7 @@ final class HanlinChatExecutionSceneFixture {
         let agent = try HanlinAgentEditorPersistence.makeRow(profile: requested, base: base,
             position: 1, context: context)
         context.insert(agent)
-        profile = try #require(agent.agentProfileSnapshot())
+        profile = try #require(try agent.agentProfileSnapshot())
         originalProfileBytes = agent.agentProfileJSON
         row = ChatRecords(name: "Original scene conversation", type: "chat", useModel: 1)
         if let conversationID { row.id = conversationID }

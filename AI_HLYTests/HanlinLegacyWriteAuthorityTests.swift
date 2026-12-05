@@ -327,7 +327,7 @@ struct HanlinLegacyWriteAuthorityTests {
             #expect(persisted.messages.first { $0.id == fixture.originalMessage.id }?.text == "Owned pending text")
             let replacement = try store.clearHistory(replacementText: "Original clear-history marker")
             #expect(fixture.original.messages?.map(\.id) == [replacement.id])
-            let record = try #require(store.canonicalHistorySnapshot())
+            let record = try #require(try store.canonicalHistorySnapshot())
             #expect(record.revision == 1 && record.entries.isEmpty)
             #expect(try fixture.persistedRecord(fixture.foreign.id!).messages.first?.id == fixture.foreignMessage.id)
         }

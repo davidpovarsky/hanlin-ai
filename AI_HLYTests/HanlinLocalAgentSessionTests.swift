@@ -114,7 +114,7 @@ private final class LocalAgentApplicationFixture {
         container.mainContext.insert(UserInfo())
         try selectedAgent.setAgentProfile(configured, in: container.mainContext)
         try container.mainContext.save()
-        profile = try #require(selectedAgent.agentProfileSnapshot())
+        profile = try #require(try selectedAgent.agentProfileSnapshot())
         conversation = try OriginalConversationRequestFixture(context: container.mainContext)
         modelFileURL = getModelDirectory().appendingPathComponent(modelName + ".gguf")
         try Data("OWNED_DRIVER_FIXTURE_NOT_A_MODEL".utf8).write(to: modelFileURL, options: .atomic)
