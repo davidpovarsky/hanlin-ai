@@ -20,7 +20,8 @@ const saved = 'export const savedSource = "unchanged";\n';
 // Type-only declarations consumed by the complete ORIGINAL source service.
 // These fixtures are not a replacement SDK and never execute authored code.
 async function fixture(t, engine = 'expo') {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-structured-values-'));
+  // Observe the canonical compiler path, including macOS /tmp and /var aliases.
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-structured-values-')));
   t.after(() => fs.rm(root, {recursive: true, force: true}));
   const project = path.join(root, 'project'), sdkRoot = path.join(root, 'sdk');
   const name = '@structured/components', pkg = path.join(sdkRoot, 'tooling/node_modules', name);

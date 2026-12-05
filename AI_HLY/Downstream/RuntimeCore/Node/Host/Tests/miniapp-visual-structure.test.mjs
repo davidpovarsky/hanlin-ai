@@ -15,7 +15,8 @@ const prefix = "import {Stack, Leaf, StrictParent, VoidParent, AnyParent, Unknow
 // Declaration fixtures are consumed by the complete ORIGINAL authoring service.
 // No project code is evaluated and no replacement parser/catalog is used.
 async function fixture(t, engine = 'expo') {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-structure-'));
+  // Observe the canonical compiler path, including macOS /tmp and /var aliases.
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-structure-')));
   t.after(() => fs.rm(root, {recursive: true, force: true}));
   const project = path.join(root, 'project'), sdkRoot = path.join(root, 'sdk');
   const name = '@hanlin/expo-ui', version = '1.0.0-fixture';
