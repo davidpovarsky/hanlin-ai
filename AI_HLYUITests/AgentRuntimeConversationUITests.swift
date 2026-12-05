@@ -3048,8 +3048,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             )).firstMatch
             if sidebarToggle.exists && sidebarToggle.isHittable { sidebarToggle.tap() }
         }
-        XCTAssertTrue(profile.waitForExistence(timeout: 5) && profile.isHittable,
-                      "The actual sidebar and its shared profile control must be visible", file: file, line: line)
+        XCTAssertTrue(vision.waitForExistence(timeout: 5) && vision.isHittable,
+                      "The actual sidebar and its Vision control must be visible", file: file, line: line)
     }
 
     private func chatListToolbarButton(_ identifier: String, in app: XCUIApplication,
