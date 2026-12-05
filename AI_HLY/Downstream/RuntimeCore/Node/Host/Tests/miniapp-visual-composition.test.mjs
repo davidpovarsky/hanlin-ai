@@ -16,7 +16,8 @@ const saved = 'export const originalSavedSource = true;\n';
 // Public SDK declaration fixtures are consumed by the complete ORIGINAL
 // language service. Authored project code is never evaluated by these tests.
 async function fixture(t, engine = 'expo', {mixedChildren = false, publicExports = false} = {}) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-composition-'));
+  // Observe the canonical compiler path, including macOS /tmp and /var aliases.
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-composition-')));
   t.after(() => fs.rm(root, {recursive: true, force: true}));
   const project = path.join(root, 'project'), sdkRoot = path.join(root, 'sdk');
   const versions = {'@hanlin/expo-ui': '1.0.0-fixture', '@composition/parent': '1.0.0-fixture'};
