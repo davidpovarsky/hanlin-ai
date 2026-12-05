@@ -4,6 +4,7 @@ These helpers produce evidence; they do not decide whether a UI case passed.
 """
 from __future__ import annotations
 
+import ctypes
 import datetime
 import hashlib
 import json
@@ -12,6 +13,7 @@ import os
 from pathlib import Path
 import signal
 import subprocess
+import sys
 import time
 
 
@@ -33,8 +35,73 @@ def deadline(args):
     return 1800 if "build-for-testing" in args else 900 if "test-without-building" in args else 120
 
 
+def _observe_darwin_group(group, *, until):
+    """Read one exact PGID through the public SDK; only complete empty reads close it."""
+    row = {"group": group, "state": "UNRESOLVED", "method": "proc_listpids",
+           "selector": 2, "bufferBytes": 16384, "reads": []}
+    if sys.platform != "darwin":
+        row["error"] = "Darwin libproc is unavailable on this platform"
+        return row
+    if type(group) is not int or not 0 < group <= 0x7fffffff:
+        row["error"] = "Invalid positive pid_t process group"
+        return row
+    try:
+        # Public libproc.h / sys/proc_info.h: PROC_PGRP_ONLY=2, result is bytes.
+        # Apple's libproc wrapper returns zero on syscall error, retaining errno.
+        # The kernel visits the exact group's live and zombie PIDs; a full
+        # buffer is incomplete. No all-process query or NULL sizing probe runs.
+        library = ctypes.CDLL("/usr/lib/libproc.dylib", use_errno=True)
+        listpids = library.proc_listpids
+        listpids.argtypes = [ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p, ctypes.c_int]
+        listpids.restype = ctypes.c_int
+        pid_size = ctypes.sizeof(ctypes.c_int)
+        if pid_size != 4:
+            raise ValueError("Unsupported Darwin pid_t representation")
+        capacity = row["bufferBytes"]
+        own_pid, own_group = os.getpid(), os.getpgrp()
+        if not 0 < own_pid <= 0x7fffffff or not 0 < own_group <= 0x7fffffff:
+            raise ValueError("Invalid own-process positive control")
+
+        def read(pgid, purpose):
+            if time.monotonic() >= until:
+                raise TimeoutError("Process-group observation deadline expired")
+            buffer = (ctypes.c_int * (capacity // pid_size))()
+            ctypes.set_errno(0)
+            count = listpids(2, pgid, buffer, capacity)
+            error = ctypes.get_errno()
+            receipt = {"purpose": purpose, "group": pgid, "returnedBytes": count,
+                       "errno": error}
+            row["reads"].append(receipt)
+            if error:
+                raise OSError(error, "proc_listpids failed")
+            if count < 0 or count >= capacity or count % pid_size:
+                raise ValueError("Incomplete or invalid proc_listpids byte count")
+            pids = list(buffer[:count // pid_size])
+            if any(pid <= 0 for pid in pids) or len(set(pids)) != len(pids):
+                raise ValueError("Invalid proc_listpids PID entries")
+            receipt["pids"] = pids
+            if time.monotonic() >= until:
+                raise TimeoutError("Process-group observation exceeded its deadline")
+            return pids
+
+        if own_pid not in read(own_group, "positive-control-before"):
+            raise ValueError("Own PID missing from native positive control")
+        for attempt in (1, 2):
+            pids = read(group, f"target-{attempt}")
+            if pids:
+                row.update(state="PRESENT", matchingPIDs=pids)
+                return row
+        if (own_pid not in read(own_group, "positive-control-after")
+                or (os.getpid(), os.getpgrp()) != (own_pid, own_group)):
+            raise ValueError("Own-process positive control changed")
+        row.update(state="EMPTY", matchingPIDs=[], completeEmptyReads=2)
+    except Exception as error:
+        row["error"] = repr(error)
+    return row
+
+
 def observe_owned_group(group, *, fallback_timeout=2):
-    """Read only: EPERM stays unknown unless a complete process-table read resolves it."""
+    """Read only: EPERM requires a complete native or process-table observation."""
     row = {"group": group, "observedAtUTC": utc(), "method": "killpg-zero"}
     try:
         os.killpg(group, 0)
@@ -44,9 +111,20 @@ def observe_owned_group(group, *, fallback_timeout=2):
     except PermissionError as error:
         row.update(state="UNRESOLVED", zeroSignalError=repr(error))
         try:
+            until = time.monotonic() + fallback_timeout
+            native = _observe_darwin_group(group, until=until)
+            row["nativeProcessGroup"] = native
+            if native["state"] in ("PRESENT", "EMPTY"):
+                row.update(state=native["state"], method="libproc-after-EPERM",
+                           matchingProcesses=[{"pid": pid, "pgid": group}
+                                              for pid in native["matchingPIDs"]])
+                return row
+            remaining = until - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("Process-group observation budget exhausted")
             command = ["/bin/ps", "-axo", "pid=,ppid=,pgid=,uid=,stat="]
             result = subprocess.run(command, capture_output=True, text=True,
-                                    timeout=fallback_timeout, check=False)
+                                    timeout=remaining, check=False)
             row["completeProcessTable"] = {"argv": command, "exitCode": result.returncode,
                                            "stdout": result.stdout, "stderr": result.stderr}
             if result.returncode != 0:

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import errno
 import json
 import os
 from pathlib import Path
@@ -131,6 +132,220 @@ class PreparedIdentityTests(unittest.TestCase):
         (self.root / "docs/agent-sdk/unified-package-manifest.json").write_text("changed receipt\n")
         self.assertNotEqual(first["prepared_sha256"]["docs/agent-sdk/unified-package-manifest.json"],
                             run_app.snapshot(self.root)["prepared_sha256"]["docs/agent-sdk/unified-package-manifest.json"])
+
+
+class DarwinGroupObservationTests(unittest.TestCase):
+    """Synthetic public-ABI returns; no test here reads or signals a real PGID."""
+    own_pid = 101
+    own_group = 77
+    target_group = 345
+
+    def run_probe(self, replies, *, observer=False, table=None, platform="darwin",
+                  load_error=None, library_missing=False, group=None, initial_time=0,
+                  final_own_group=None):
+        replies = list(replies)
+        calls = []
+        clock = [initial_time]
+
+        def native(selector, pgid, buffer, capacity):
+            self.assertEqual(selector, 2)
+            self.assertEqual(capacity, 16384)
+            self.assertIsNotNone(buffer, "A NULL sizing/all-process query is not permitted")
+            self.assertEqual(execution.ctypes.get_errno(), 0, "Reset stale errno before every ABI call")
+            self.assertTrue(replies, "The bounded native sequence made an extra call")
+            expected_group, reply = replies.pop(0)
+            self.assertEqual(pgid, expected_group)
+            calls.append((selector, pgid, capacity))
+            values = reply.get("pids", [])
+            for index, pid in enumerate(values):
+                buffer[index] = pid
+            execution.ctypes.set_errno(reply.get("errno", 0))
+            clock[0] += reply.get("elapsed", 0)
+            return reply.get("bytes", len(values) * 4)
+
+        function = mock.Mock(side_effect=native)
+        library = object() if library_missing else SimpleNamespace(proc_listpids=function)
+        selected_group = self.target_group if group is None else group
+        groups = [self.own_group, final_own_group] if final_own_group is not None else None
+        with mock.patch.object(execution.sys, "platform", platform), \
+             mock.patch.object(execution.os, "getpid", return_value=self.own_pid), \
+             mock.patch.object(execution.os, "getpgrp", return_value=self.own_group,
+                               side_effect=groups), \
+             mock.patch.object(execution.time, "monotonic", side_effect=lambda: clock[0]), \
+             mock.patch.object(execution.ctypes, "CDLL", return_value=library,
+                               side_effect=load_error) as loader, \
+             mock.patch.object(execution.os, "killpg", side_effect=PermissionError("synthetic EPERM")) as zero, \
+             mock.patch.object(execution.subprocess, "run",
+                               side_effect=None if table is not None else AssertionError("Unexpected ps query"),
+                               return_value=subprocess.CompletedProcess(["synthetic-ps"], 0, table, "")) as ps:
+            execution.ctypes.set_errno(123)
+            if observer:
+                result = execution.observe_owned_group(selected_group, fallback_timeout=2)
+            else:
+                result = execution._observe_darwin_group(selected_group, until=2)
+            execution.ctypes.set_errno(0)
+        return result, calls, function, loader, zero, ps
+
+    def control(self):
+        return (self.own_group, {"pids": [self.own_pid]})
+
+    def empty(self):
+        return (self.target_group, {"pids": []})
+
+    def test_positive_exact_group_preserves_live_members_without_ps_or_signals(self):
+        row, calls, function, loader, zero, ps = self.run_probe([
+            self.control(), (self.target_group, {"pids": [222, 333]})])
+        self.assertEqual(row["state"], "PRESENT")
+        self.assertEqual(row["matchingPIDs"], [222, 333])
+        self.assertEqual([item[1] for item in calls], [self.own_group, self.target_group])
+        loader.assert_called_once_with("/usr/lib/libproc.dylib", use_errno=True)
+        self.assertEqual(function.argtypes,
+                         [execution.ctypes.c_uint32, execution.ctypes.c_uint32,
+                          execution.ctypes.c_void_p, execution.ctypes.c_int])
+        self.assertIs(function.restype, execution.ctypes.c_int)
+        zero.assert_not_called()
+        ps.assert_not_called()
+
+    def test_empty_requires_two_clean_target_reads_and_both_positive_controls(self):
+        row, calls, _, _, zero, ps = self.run_probe([
+            self.control(), self.empty(), self.empty(), self.control()])
+        self.assertEqual(row["state"], "EMPTY")
+        self.assertEqual(row["completeEmptyReads"], 2)
+        self.assertEqual(row["matchingPIDs"], [])
+        self.assertEqual([item[1] for item in calls],
+                         [self.own_group, self.target_group, self.target_group, self.own_group])
+        self.assertTrue(all(item["errno"] == 0 for item in row["reads"]))
+        zero.assert_not_called()
+        ps.assert_not_called()
+
+    def test_member_appearing_on_second_read_prevents_empty(self):
+        row, calls, *_ = self.run_probe([
+            self.control(), self.empty(), (self.target_group, {"pids": [222]})])
+        self.assertEqual(row["state"], "PRESENT")
+        self.assertEqual(row["matchingPIDs"], [222])
+        self.assertEqual(len(calls), 3)
+        self.assertNotIn("completeEmptyReads", row)
+
+    def test_zero_or_positive_with_errno_never_proves_empty(self):
+        for error in (errno.EPERM, errno.EACCES, errno.EINVAL, errno.EIO, errno.ENOMEM):
+            for pids in ([], [222]):
+                with self.subTest(error=error, pids=pids):
+                    row, *_ = self.run_probe([
+                        self.control(), (self.target_group, {"pids": pids, "errno": error})])
+                    self.assertEqual(row["state"], "UNRESOLVED")
+                    self.assertEqual(row["reads"][-1]["errno"], error)
+                    self.assertNotIn("completeEmptyReads", row)
+
+    def test_overflow_negative_and_misaligned_byte_counts_remain_unknown(self):
+        for count in (-1, 1, 3, 16384, 16388):
+            with self.subTest(count=count):
+                row, *_ = self.run_probe([
+                    self.control(), (self.target_group, {"bytes": count})])
+                self.assertEqual(row["state"], "UNRESOLVED")
+                self.assertIn("byte count", row["error"])
+
+    def test_invalid_or_duplicate_native_pids_remain_unknown(self):
+        for pids in ([0], [-1], [222, 222]):
+            with self.subTest(pids=pids):
+                row, *_ = self.run_probe([self.control(), (self.target_group, {"pids": pids})])
+                self.assertEqual(row["state"], "UNRESOLVED")
+                self.assertIn("PID entries", row["error"])
+
+    def test_missing_positive_control_never_queries_target_or_proves_empty(self):
+        for pids in ([], [102]):
+            with self.subTest(pids=pids):
+                row, calls, *_ = self.run_probe([(self.own_group, {"pids": pids})])
+                self.assertEqual(row["state"], "UNRESOLVED")
+                self.assertEqual(len(calls), 1)
+
+    def test_lost_or_changed_final_control_rejects_two_empty_target_reads(self):
+        for control in ({"pids": []}, {"pids": [self.own_pid], "errno": errno.EPERM}):
+            with self.subTest(control=control):
+                row, *_ = self.run_probe([
+                    self.control(), self.empty(), self.empty(), (self.own_group, control)])
+                self.assertEqual(row["state"], "UNRESOLVED")
+        row, *_ = self.run_probe([
+            self.control(), self.empty(), self.empty(), self.control()], final_own_group=78)
+        self.assertEqual(row["state"], "UNRESOLVED")
+
+    def test_unsupported_or_unavailable_native_api_cannot_prove_empty(self):
+        for kwargs in ({"platform": "linux"}, {"load_error": OSError("no libproc")},
+                       {"library_missing": True}):
+            with self.subTest(kwargs=kwargs):
+                row, calls, *_ = self.run_probe([], **kwargs)
+                self.assertEqual(row["state"], "UNRESOLVED")
+                self.assertEqual(calls, [])
+
+    def test_invalid_group_cannot_wrap_into_another_native_group(self):
+        for group in (0, -1, True, 0x80000000, 1.5, "345"):
+            with self.subTest(group=group):
+                row, calls, _, loader, *_ = self.run_probe([], group=group)
+                self.assertEqual(row["state"], "UNRESOLVED")
+                self.assertEqual(calls, [])
+                loader.assert_not_called()
+
+    def test_expired_or_late_native_observation_is_not_accepted(self):
+        row, calls, *_ = self.run_probe([], initial_time=2)
+        self.assertEqual(row["state"], "UNRESOLVED")
+        self.assertEqual(calls, [])
+        row, calls, *_ = self.run_probe([
+            (self.own_group, {"pids": [self.own_pid], "elapsed": 3})])
+        self.assertEqual(row["state"], "UNRESOLVED")
+        self.assertEqual(len(calls), 1)
+        self.assertIn("deadline", row["error"])
+
+    def test_eperm_native_empty_keeps_original_error_and_avoids_full_ps(self):
+        row, _, _, _, zero, ps = self.run_probe([
+            self.control(), self.empty(), self.empty(), self.control()], observer=True)
+        self.assertEqual(row["state"], "EMPTY")
+        self.assertEqual(row["method"], "libproc-after-EPERM")
+        self.assertIn("synthetic EPERM", row["zeroSignalError"])
+        self.assertEqual(row["nativeProcessGroup"]["completeEmptyReads"], 2)
+        zero.assert_called_once_with(self.target_group, 0)
+        ps.assert_not_called()
+
+    def test_unavailable_native_api_retains_original_complete_ps_fallback(self):
+        row, _, _, _, zero, ps = self.run_probe(
+            [], observer=True, load_error=OSError("no libproc"), table=SIGNED_UID_PROCESS_TABLE)
+        self.assertEqual(row["state"], "EMPTY")
+        self.assertEqual(row["method"], "complete-ps-after-EPERM")
+        self.assertEqual(row["observedProcessCount"], 5)
+        self.assertEqual(row["nativeProcessGroup"]["state"], "UNRESOLVED")
+        self.assertGreater(ps.call_args.kwargs["timeout"], 0)
+        self.assertLessEqual(ps.call_args.kwargs["timeout"], 2)
+        zero.assert_called_once_with(self.target_group, 0)
+
+    def test_failed_native_and_incomplete_ps_preserve_unresolved_state(self):
+        row, *_ = self.run_probe(
+            [self.control(), (self.target_group, {"errno": errno.EPERM})],
+            observer=True, table="incomplete process observation\n")
+        self.assertEqual(row["state"], "UNRESOLVED")
+        self.assertIn("parseError", row["completeProcessTable"])
+        self.assertEqual(row["nativeProcessGroup"]["reads"][-1]["errno"], errno.EPERM)
+
+    def test_native_read_does_not_grant_an_additional_ps_timeout_window(self):
+        row, _, _, _, _, ps = self.run_probe([
+            (self.own_group, {"pids": [self.own_pid], "elapsed": 3})], observer=True)
+        self.assertEqual(row["state"], "UNRESOLVED")
+        self.assertIn("budget exhausted", row["fallbackError"])
+        ps.assert_not_called()
+        row, _, _, _, _, ps = self.run_probe([
+            (self.own_group, {"errno": errno.EPERM, "elapsed": 0.75})],
+            observer=True, table=SIGNED_UID_PROCESS_TABLE)
+        self.assertEqual(row["state"], "EMPTY")
+        self.assertEqual(ps.call_args.kwargs["timeout"], 1.25)
+
+    def test_non_eperm_zero_signal_results_do_not_invoke_native_or_ps(self):
+        for outcome, expected in ((None, "PRESENT"), (ProcessLookupError(), "EMPTY"),
+                                  (OSError(errno.EIO, "synthetic"), "UNRESOLVED")):
+            with self.subTest(expected=expected), \
+                 mock.patch.object(execution.os, "killpg", side_effect=outcome) as zero, \
+                 mock.patch.object(execution, "_observe_darwin_group") as native, \
+                 mock.patch.object(execution.subprocess, "run") as ps:
+                self.assertEqual(execution.observe_owned_group(self.target_group)["state"], expected)
+                zero.assert_called_once_with(self.target_group, 0)
+                native.assert_not_called()
+                ps.assert_not_called()
 
 
 class OwnedExecutionTests(unittest.TestCase):
