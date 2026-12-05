@@ -299,8 +299,10 @@ private struct LabChat: View {
     @State private var activePage: String?
     @State private var editorHeight: CGFloat = 38
     @State private var toolbarHeight: CGFloat = 44
-    @State private var showsPlugins = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var pickerQuery = ""
+    @State private var pluginFilter: LabPluginKind?
+    @State private var focusedPlugin: LabPlugin?
     @State private var query: HanlinComposerCapabilityQuery?
     @State private var selectionRequest: NativeMultilineTextEditor.SelectionRequest?
     @State private var showsFiles = false
@@ -311,13 +313,95 @@ private struct LabChat: View {
         Binding(get: { session.draft.text }, set: { session.draft.text = $0 })
     }
 
+    private var hasChips: Bool {
+        !session.plugins.selected.isEmpty || !session.attachments.isEmpty
+    }
+
     private var accessoryHeight: CGFloat {
-        (session.plugins.selected.isEmpty && session.attachments.isEmpty ? 0 : 44) + (query == nil ? 0 : 58)
+        (hasChips ? 34 : 0) + (query != nil && !isExpanded ? 46 : 0)
+    }
+
+    private func openPlugins(_ search: String = "") {
+        pickerQuery = search
+        pluginFilter = nil
+        focusedPlugin = nil
+        withAnimation(reduceMotion ? nil : .spring(response: 0.48, dampingFraction: 0.84)) {
+            activePage = "plugins"
+            isExpanded = true
+        }
+    }
+
+    private func closePanel() {
+        withAnimation(reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.84)) {
+            isExpanded = false
+            activePage = nil
+        }
+    }
+
+    private var chips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
+                ForEach(session.plugins.selected) { item in
+                    LabSelectionChip(item: item, hebrew: hebrew) {
+                        withAnimation(reduceMotion ? nil : .snappy(duration: 0.22)) { session.plugins.remove(item.id) }
+                    }
+                }
+                ForEach(session.attachments, id: \.self) { item in
+                    Button {
+                        session.attachments.removeAll { $0 == item }
+                    } label: {
+                        Label(item, systemImage: "paperclip").font(.caption).lineLimit(1)
+                        Image(systemName: "xmark").font(.caption2)
+                    }
+                    .buttonStyle(.bordered)
+                }
+            }
+            .padding(.horizontal, 2)
+        }
+        .frame(height: 32)
+        .accessibilityIdentifier("plugin-selected-chips")
+    }
+
+    private var pluginHome: some View {
+        Button {
+            openPlugins(query?.query ?? "")
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "square.grid.2x2.fill")
+                    .font(.system(size: 21, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 46, height: 46)
+                    .background(Color.accentColor.opacity(0.13), in: RoundedRectangle(cornerRadius: 14))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Plugins").font(.headline).foregroundStyle(.primary)
+                    Text(hebrew ? "כלים, Skills ויישומים" : "Tools, skills and apps")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                HStack(spacing: -7) {
+                    ForEach(Array(session.plugins.catalog.filter { session.plugins.isInstalled($0) }.prefix(3))) { plugin in
+                        LabPluginIcon(plugin: plugin, size: 25)
+                            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
+                    }
+                }
+                .accessibilityHidden(true)
+                Image(systemName: "chevron.forward")
+                    .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            }
+            .padding(12)
+            .background(Color.accentColor.opacity(0.065), in: RoundedRectangle(cornerRadius: 18))
+            .overlay {
+                RoundedRectangle(cornerRadius: 18).strokeBorder(Color.accentColor.opacity(0.13), lineWidth: 0.7)
+                    .allowsHitTesting(false)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("inline-plugins-home")
     }
 
     var body: some View {
         GeometryReader { geo in
-            let inputHeight = max(38, editorHeight) + 56
+            let inputHeight = max(38, editorHeight) + 56 + accessoryHeight
             HanlinChatView(shell: .init(id: "hanlin.standard", title: "Hanlin"),
                            showsComposerBackdrop: false) {
                 ScrollView {
@@ -334,46 +418,34 @@ private struct LabChat: View {
                         }
                     }
                     .padding(16)
-                    .padding(.bottom, inputHeight + accessoryHeight + (isExpanded ? 180 : 34))
+                    .padding(.bottom, inputHeight + (isExpanded ? 180 : 34))
                     .frame(maxWidth: 820)
                     .frame(maxWidth: .infinity)
                 }
                 .defaultScrollAnchor(.bottom)
             } composer: {
                 VStack(spacing: 5) {
-                    if !session.plugins.selected.isEmpty || !session.attachments.isEmpty {
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 7) {
-                                ForEach(session.plugins.selected) { item in
-                                    LabSelectionChip(item: item, hebrew: hebrew) { session.plugins.remove(item.id) }
-                                }
-                                ForEach(session.attachments, id: \.self) { item in
-                                    Button {
-                                        session.attachments.removeAll { $0 == item }
-                                    } label: {
-                                        Label(item, systemImage: "paperclip").font(.caption).lineLimit(1)
-                                        Image(systemName: "xmark").font(.caption2)
-                                    }
-                                    .buttonStyle(.bordered)
-                                }
-                            }
-                            .padding(.horizontal, 5)
-                        }
-                        .frame(height: 40)
-                        .accessibilityIdentifier("plugin-selected-chips")
-                    }
-                    if let query {
-                        suggestions(query)
-                    }
                     HanlinMorphComposer(
                         isExpanded: $isExpanded, activePage: $activePage,
-                        availableHeight: geo.size.height, accessoryHeight: accessoryHeight,
+                        availableHeight: geo.size.height, accessoryHeight: 0,
                         inputHeight: inputHeight,
-                        title: { _ in hebrew ? "הוספת תוכן" : "Add content" },
-                        subtitle: { _ in hebrew ? "קבצים ותמונות" : "Files and photos" },
+                        title: { page in
+                            page == "plugins" ? (focusedPlugin?.title ?? "Plugins") : (hebrew ? "מרכז פעולות" : "Action center")
+                        },
+                        subtitle: { page in
+                            page == "plugins" ? (hebrew ? "בחר יכולת לשיחה" : "Choose a capability for this message") : (hebrew ? "הוסף תוכן או יכולות" : "Add content or capabilities")
+                        },
                         backIdentifier: { _ in "lab-composer-back" },
-                        onOpen: {}, onBackgroundTap: {}, onToolbarHeightChange: { toolbarHeight = $0 }
+                        onOpen: {
+                            pickerQuery = ""
+                            pluginFilter = nil
+                            focusedPlugin = nil
+                        }, onBackgroundTap: {}, onToolbarHeightChange: { toolbarHeight = $0 }
                     ) {
+                        pluginHome
+                        Text(hebrew ? "הוספת תוכן" : "Add content")
+                            .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                            .padding(.leading, 4)
                         HStack(spacing: 12) {
                             Button {
                                 isExpanded = false
@@ -389,12 +461,17 @@ private struct LabChat: View {
                             }
                             .buttonStyle(.glass)
                         }
-                        Text(hebrew ? "מצלמה ומנועי ריצה אינם חלק מהמעבדה." : "Camera and runtime engines are not included in this lab.")
-                            .font(.caption).foregroundStyle(.secondary)
-                    } detail: { _ in
-                        EmptyView()
+                    } detail: { page in
+                        if page == "plugins" {
+                            LabBubblePluginPicker(store: session.plugins, hebrew: hebrew,
+                                search: $pickerQuery, filter: $pluginFilter,
+                                focusedPlugin: $focusedPlugin,
+                                onSelection: consumeQuery, onClose: closePanel)
+                        }
                     } input: {
                         VStack(alignment: .leading, spacing: 2) {
+                            if hasChips { chips }
+                            if let query, !isExpanded { suggestions(query) }
                             NativeMultilineTextEditor(
                                 text: draft, textHeight: $editorHeight,
                                 placeholderText: labels.placeholder, minHeight: 38,
@@ -406,9 +483,11 @@ private struct LabChat: View {
                                 .frame(maxWidth: .infinity)
                             HStack(spacing: 8) {
                                 Button {
-                                    pickerQuery = query?.query ?? ""
-                                    showsPlugins = true
-                                    isExpanded = false
+                                    if isExpanded && activePage == "plugins" {
+                                        closePanel()
+                                    } else {
+                                        openPlugins(query?.query ?? "")
+                                    }
                                 } label: {
                                     HStack(spacing: 5) {
                                         Image(systemName: "square.grid.2x2")
@@ -426,6 +505,7 @@ private struct LabChat: View {
                                     .frame(minHeight: 34)
                                 }
                                 .buttonStyle(.glass)
+                                .tint(isExpanded && activePage == "plugins" ? .accentColor : .primary)
                                 .accessibilityIdentifier("plugin-composer-picker")
                                 Menu {
                                     Toggle(hebrew ? "חיפוש" : "Search", isOn: Binding(get: { session.plugins.searchEnabled }, set: { session.plugins.searchEnabled = $0 }))
@@ -445,7 +525,7 @@ private struct LabChat: View {
                                     .font(.caption2).foregroundStyle(.secondary)
                                 Button {
                                     if session.isStreaming { session.stop() }
-                                    else { session.sendDraft(); query = nil }
+                                    else { session.sendDraft(); query = nil; closePanel() }
                                 } label: {
                                     Image(systemName: session.isStreaming ? "stop.fill" : "arrow.up")
                                         .font(.system(size: 18, weight: .semibold))
@@ -465,10 +545,6 @@ private struct LabChat: View {
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 6)
             }
-        }
-        .sheet(isPresented: $showsPlugins) {
-            LabPluginBrowser(store: session.plugins, hebrew: hebrew, initialQuery: pickerQuery, onSelection: consumeQuery)
-                .presentationDetents([.medium, .large])
         }
         .fileImporter(isPresented: $showsFiles, allowedContentTypes: [.item], allowsMultipleSelection: true) { result in
             if case .success(let urls) = result {
@@ -523,8 +599,7 @@ private struct LabChat: View {
                     .buttonStyle(.glass)
                 }
                 Button {
-                    pickerQuery = query.query
-                    showsPlugins = true
+                    openPlugins(query.query)
                 } label: {
                     Label(hebrew ? "כל היכולות" : "All capabilities", systemImage: "magnifyingglass").font(.caption)
                 }
@@ -533,7 +608,7 @@ private struct LabChat: View {
             .padding(.horizontal, 5)
             .padding(.vertical, 4)
         }
-        .frame(height: 50)
+        .frame(height: 44)
         .accessibilityIdentifier("plugin-mention-suggestions")
     }
 }

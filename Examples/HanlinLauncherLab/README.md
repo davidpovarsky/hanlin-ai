@@ -99,3 +99,14 @@ HanlinChatUI from the original SDK. Device export uses Xcode 27, arm64 iOS 27.
 Build 6 is unsigned for user-managed signing; physical-device acceptance is
 separate. The exact device-build and export evidence is tracked in Asana
 1221195849791631.
+
+## 1.1.1 (7) — Plugins inside the original morphing glass bubble
+
+The chat picker is now an inline page of the original HanlinMorphComposer,
+with the original measured viewport, back/close controls and morph animation.
+The plus home contains a compact Plugins entry and content attachments.
+The direct Plugins button opens the same inline page, not a modal sheet.
+Search, category filters, package/component selection, nested plugin details,
+dependency summaries and local MiniApp preview all stay in the bubble.
+Selection chips and mention suggestions are inside the original input glass.
+The separate Plugin Center in the sidebar remains for library management only.
