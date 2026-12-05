@@ -114,8 +114,9 @@ struct HanlinApplicationAgentHomeTests {
         _ = try fixture.home.saveState()
         let record = try JSONDecoder().decode(HanlinConversationRecord.self,
             from: #require(fixture.row.agentSDKRecordData))
-        #expect(Set(record.agentHomeStates.map(\.key)) == Set([fixture.home.stateKey, second.stateKey]))
-        let retained = try #require(record.agentHomeStates.first { $0.key == second.stateKey })
+        let homeStates = try #require(record.agentHomeStates)
+        #expect(Set(homeStates.map(\.key)) == Set([fixture.home.stateKey, second.stateKey]))
+        let retained = try #require(homeStates.first { $0.key == second.stateKey })
         #expect(try retained.value == value(second.state.snapshot))
         #expect(record.entries.isEmpty && (fixture.row.messages?.isEmpty ?? true))
     }

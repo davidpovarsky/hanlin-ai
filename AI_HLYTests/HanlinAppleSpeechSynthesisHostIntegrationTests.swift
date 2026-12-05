@@ -205,7 +205,7 @@ struct HanlinAppleSpeechSynthesisHostIntegrationTests {
         #expect(file.scope == .agent && file.agentWorkspace == fixture.context.agentWorkspace)
         #expect(output.registrationError == nil && !output.automaticRetryAllowed)
         let artifact = try #require(output.artifactReceipt?.artifact)
-        #expect(artifact.source.file == file && (try fixture.access.artifacts()).count == 1)
+        #expect(try artifact.source.file == file && (try fixture.access.artifacts()).count == 1)
         let blocks = try await AppleNativeTool(kind: .speechSynthesis).speechSynthesisResultBlocks(json: json)
         #expect(blocks.contains { $0.file == file })
         #expect(!AppleNativeTool.speechSynthesisResultIsIncomplete(json))
@@ -249,7 +249,7 @@ struct HanlinAppleSpeechSynthesisHostIntegrationTests {
         #expect(output.file == nil && output.registrationError != nil && !output.automaticRetryAllowed)
         #expect(AppleNativeTool.hasCommittedSpeechSynthesisFile(json) && AppleNativeTool.speechSynthesisResultIsIncomplete(json))
         let files = try fixture.outputFiles()
-        #expect(files.count == 1 && (try fixture.access.artifacts()).isEmpty)
+        #expect(try files.count == 1 && (try fixture.access.artifacts()).isEmpty)
         #expect(try hash(Data(contentsOf: #require(files.first))) == receipt.sha256)
     }
 
