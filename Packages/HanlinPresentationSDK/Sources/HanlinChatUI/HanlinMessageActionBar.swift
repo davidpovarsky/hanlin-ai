@@ -61,7 +61,8 @@ public struct HanlinMessageActionBar: View {
                     .foregroundColor(isCopy ? Color.hanlinHLGreen : .secondary)
                     .frame(width: size_24, height: size_24)
                     .clipShape(Circle())
-                    .scaleEffect(isCopy ? 1.2 : 1.0)
+                    .modifier(MessageActionScale(scale: isCopy ? 1.2 : 1.0,
+                        allowsAnimation: animationScope.allowsAnimation, targetScale: isCopy ? 1.2 : 1.0))
                     .animation(scopedAnimation(.spring(response: 0.3, dampingFraction: 0.7)), value: isCopy)
             }
             .buttonStyle(PlainButtonStyle())
@@ -108,7 +109,8 @@ public struct HanlinMessageActionBar: View {
                         .frame(width: size_24, height: size_24)
                         .foregroundColor(isSpeaking ? Color(.systemRed) : .secondary)
                         .clipShape(Circle())
-                        .scaleEffect(isSpeaking ? 1.2 : 1.0)
+                        .modifier(MessageActionScale(scale: isSpeaking ? 1.2 : 1.0,
+                            allowsAnimation: animationScope.allowsAnimation, targetScale: isSpeaking ? 1.2 : 1.0))
                         .animation(scopedAnimation(.spring(response: 0.3, dampingFraction: 0.7)), value: isSpeaking)
                 }
             }
@@ -262,6 +264,24 @@ public struct HanlinMessageActionBar: View {
         var transaction = Transaction(animation: nil)
         transaction.disablesAnimations = true
         withTransaction(transaction) { animationGeneration &+= 1 }
+    }
+}
+
+/// Keep the existing icon and its spring identity. A nonanimatable policy gate
+/// projects the current endpoint immediately, including while SwiftUI retires
+/// an in-flight spring whose target value itself has not changed.
+private nonisolated struct MessageActionScale: ViewModifier, Animatable {
+    var scale: CGFloat
+    let allowsAnimation: Bool
+    let targetScale: CGFloat
+
+    var animatableData: CGFloat {
+        get { scale }
+        set { scale = newValue }
+    }
+
+    func body(content: Content) -> some View {
+        content.scaleEffect(allowsAnimation ? scale : targetScale)
     }
 }
 

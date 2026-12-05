@@ -550,7 +550,10 @@ struct HanlinToolActivityHeaderLifecycleTests {
                     last = sample
                     if try predicate(sample) { return sample }
                 }
-                try await Task.sleep(for: .milliseconds(12))
+                // Timed reversal observes a 100 ms slice of the actual fade.
+                // Yield promptly between captures so polling does not skip its
+                // earliest intermediate frame; the original bound is unchanged.
+                try await Task.sleep(for: .milliseconds(deadline == nil ? 12 : 1))
             } while clock.now < bound
             if let last { try record(last, name: "required-native-state-failed") }
             let sample = try #require(last, "The actual Header did not mount in its native window")

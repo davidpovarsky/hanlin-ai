@@ -30,7 +30,6 @@ struct HanlinDisclosureLifecycleTests {
             let opening = try await host.waitForSample {
                 $0.footerY > closed.footerY + 3 && $0.footerY < open.footerY - 3
             }
-            try host.record(opening, name: "\(interruption.rawValue)-opening")
             let openingDuration = ChatMotionConfiguration.forPreset(.gentleSqueeze).openingDuration
             try #require(openingStart.duration(to: clock.now) < .seconds(openingDuration / 2),
                 "The native fixture must observe the transition before its ordinary endpoint")
@@ -50,7 +49,6 @@ struct HanlinDisclosureLifecycleTests {
             let closing = try await host.waitForSample {
                 $0.footerY > closed.footerY + 3 && $0.footerY < open.footerY - 3
             }
-            try host.record(closing, name: "\(interruption.rawValue)-closing")
             let closingDuration = ChatMotionConfiguration.forPreset(.gentleSqueeze).closingDuration
             try #require(closingStart.duration(to: clock.now) < .seconds(closingDuration / 2))
             interruption.apply(to: control)
@@ -67,6 +65,10 @@ struct HanlinDisclosureLifecycleTests {
             try host.requireOriginal(original, attached: true)
             #expect(host.recorder.creations == 1,
                 "A policy interruption must not replace the original editor or its selection")
+            // Encoding evidence must not consume the unchanged early-frame
+            // budget or defer applying the interruption to the original view.
+            try host.record(opening, name: "\(interruption.rawValue)-opening")
+            try host.record(closing, name: "\(interruption.rawValue)-closing")
             try host.record(interruptedClosed, name: "\(interruption.rawValue)-settled")
         }
     }
@@ -405,12 +407,15 @@ struct HanlinDisclosureLifecycleTests {
             format.opaque = true
             format.preferredRange = .standard
             var complete = false
-            let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
+            // Preserve the same native window/marker oracle while allocating
+            // only its measured region, rather than every unrelated iPad pixel.
+            let image = UIGraphicsImageRenderer(size: rect.size, format: format).image { context in
+                context.cgContext.translateBy(x: -rect.minX, y: -rect.minY)
                 complete = window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
             }
             try #require(complete)
-            let whole = try #require(image.cgImage)
-            let crop = try #require(whole.cropping(to: rect))
+            let crop = try #require(image.cgImage)
+            try #require(crop.width == Int(rect.width) && crop.height == Int(rect.height))
             let width = crop.width, height = crop.height
             var rgba = [UInt8](repeating: 0, count: width * height * 4)
             try rgba.withUnsafeMutableBytes { bytes in
