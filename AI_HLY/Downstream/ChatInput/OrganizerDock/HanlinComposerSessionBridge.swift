@@ -138,6 +138,7 @@ enum HanlinComposerInputCommitError: LocalizedError {
 @Observable
 final class HanlinActiveComposerSessionBridge {
 
+    @MainActor
     struct Endpoint {
         let sessionID: UUID
         let registrationToken: UUID
@@ -301,6 +302,7 @@ final class HanlinActiveComposerSessionBridge {
             let temperature, topP: Double
             let maxTokens, maxMessages: Int
 
+            @MainActor
             init(_ endpoint: Endpoint) throws {
                 textState = endpoint.readCurrentMessageState?()
                 // Swift String equality treats canonically equivalent Unicode
@@ -829,7 +831,7 @@ final class HanlinActiveComposerSessionBridge {
             guard navigationPreparationID == nil else { throw HanlinComposerInputCommitError.busy }
             navigationCallbackID = nil
             let endpoint = activeEndpoint
-            let requireRoute = { [weak self] in
+            let requireRoute: @MainActor () throws -> Void = { [weak self] in
                 try Task.checkCancellation()
                 guard let self else { throw HanlinComposerInputCommitError.replaced }
                 guard expectedActiveSessionID == nil || expectedActiveSessionID == expectedSessionID else {
@@ -873,7 +875,7 @@ final class HanlinActiveComposerSessionBridge {
             guard let leave = input.prepareToLeave else { throw HanlinComposerInputCommitError.replaced }
             let id = UUID()
             navigationPreparationID = id
-            let requireInput = { [weak self] in
+            let requireInput: @MainActor () throws -> Void = { [weak self] in
                 try requireRoute()
                 guard self?.navigationPreparationID == id,
                       endpoint.readInputCommit?()?.id == input.id else {

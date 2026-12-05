@@ -334,8 +334,8 @@ struct HanlinCompactChatWorkspace: View {
                     }
                 }
                 .safeAreaInset(edge: .bottom, spacing: 0) {
-                    HanlinSidebarActions(onOpenSettings: { navigate(perform: onOpenProfile) },
-                        onOpenVision: { navigate(perform: onOpenVision) })
+                    HanlinSidebarActions(onOpenSettings: { navigate { onOpenProfile() } },
+                        onOpenVision: { navigate { onOpenVision() } })
                         .background(Color.hanlinHLSidebarBackground.ignoresSafeArea(.container, edges: .bottom))
                         .accessibilityHidden(true, isEnabled: !showsHistory)
                 }
