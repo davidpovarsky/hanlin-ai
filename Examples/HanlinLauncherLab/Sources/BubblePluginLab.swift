@@ -36,6 +36,7 @@ struct LabBubblePluginPicker: View {
                     .frame(maxWidth: .infinity, alignment: .center)
             }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("plugins-inline-bubble")
         .onChange(of: focusedPlugin) { _, _ in preview = nil }
     }

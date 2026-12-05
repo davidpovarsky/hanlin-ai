@@ -382,6 +382,7 @@ private struct LabChat: View {
             }
         }
         .frame(height: 32)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("plugin-selected-chips")
     }
 

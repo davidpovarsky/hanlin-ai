@@ -277,6 +277,7 @@ struct LabPluginLibrary: View {
     let store: LabPluginStore
     let hebrew: Bool
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var search = ""
 
     private var installed: [LabPlugin] { store.catalog.filter { store.isInstalled($0) } }
@@ -392,7 +393,8 @@ struct LabPluginLibrary: View {
                     sectionHeading(title, arrow: true)
                 }.buttonStyle(.plain)
             } else { sectionHeading(title, arrow: false) }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 270, maximum: 500), spacing: 22)],
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(minimum: 0), spacing: 22),
+                                               count: horizontalSizeClass == .regular ? 2 : 1),
                       alignment: .leading, spacing: 21) {
                 ForEach(plugins) { plugin in libraryRow(plugin) }
             }

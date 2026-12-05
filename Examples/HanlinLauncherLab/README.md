@@ -127,3 +127,11 @@ search, add/manage and detail navigation. Installed, connected (simulated)
 and selected states are separate. All catalog data and execution are local
 fixtures; no actual provider or account connection. Camera uses the system
 capture picker only on supported hardware and stores only a local attachment label.
+
+## 1.2.1 (9) — iPad QA corrections
+
+The build-8 iPad AX hierarchy proved the inline page opened correctly, but
+the parent accessibility identifier propagated to the search field and
+selection buttons. Keep container and child identities separate. The selected
+chip row has the same explicit containment. Library uses exactly two columns
+at regular horizontal size class and one in compact width.
