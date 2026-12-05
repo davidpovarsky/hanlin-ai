@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 import warnings
@@ -41,6 +42,35 @@ class ForegroundProofTests(unittest.TestCase):
         self.origin_sha = self.report['commit_base_at_execution']
         self.toolchain = self.report['toolchain']
         self.compiler_tools = copy.deepcopy(self.report['compiler_tools'])
+
+        # This immutable proof belongs to the original source, not today's App.
+        # Materialize the real Git bytes captured in its manifest so negative
+        # controls reach the intended admission gate without blessing new code.
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        historical_root = Path(temporary.name)
+        original_root = Path(self.report['binaries'][0]['compile_event']['cwd'])
+        expected = dict(self.report['source_sha256'])
+        for record in self.report['runner_sources']:
+            expected[Path(record['path']).relative_to(original_root).as_posix()] = record['sha256']
+        source_archive = Path(__file__).with_name('Fixtures')/'foreground53-original-source.tar.gz'
+        with tarfile.open(source_archive, 'r:gz') as archive:
+            members = archive.getmembers()
+            self.assertEqual(len(members), len(expected))
+            self.assertEqual({member.name for member in members}, set(expected))
+            for member in members:
+                relative = Path(member.name)
+                self.assertFalse(relative.is_absolute() or '..' in relative.parts)
+                self.assertTrue(member.isfile())
+                self.assertLessEqual(member.size, 1_000_000)
+                data = archive.extractfile(member).read()
+                self.assertEqual(hashlib.sha256(data).hexdigest(), expected[member.name])
+                destination = historical_root/relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_bytes(data)
+        original_sources = patch.object(guard, 'ROOT', historical_root)
+        original_sources.start()
+        self.addCleanup(original_sources.stop)
 
     def report_change(self, update):
         report = json.loads(self.files[self.prefix+'foreground-results.json'])
@@ -80,6 +110,11 @@ class ForegroundProofTests(unittest.TestCase):
         report,payload,_ = self.validate()
         self.assertEqual(report['count'],53)
         self.assertEqual(len(payload),20)
+
+    def test_original_proof_still_rejects_current_changed_source(self):
+        with patch.object(guard, 'ROOT', ROOT):
+            with self.assertRaisesRegex(ValueError, 'source/test closure'):
+                self.validate()
 
     def test_changed_source_digest_invalidates(self):
         self.report_change(lambda r:r['source_sha256'].__setitem__(next(iter(r['source_sha256'])),'0'*64))
