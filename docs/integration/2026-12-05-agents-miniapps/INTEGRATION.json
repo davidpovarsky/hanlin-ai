@@ -912,7 +912,7 @@
     "originalCount": 689,
     "proposedCount": 725,
     "originalSHA256": "ae5adc0957d0a6a0f957da63f5b2488a95effba698cedb149e74f0e8ab6244fa",
-    "proposedSHA256": "a6804ed895f575582ba4617208043240eaeb3e503f1e5a82f1e3d2bb67de0698",
+    "proposedSHA256": "1bc810f31efdde1d432e59a10ba0a9bd605fed2d81d1a8769e192f0c98a85d22",
     "expectedOriginalSHA256": "ae5adc0957d0a6a0f957da63f5b2488a95effba698cedb149e74f0e8ab6244fa",
     "expectedProposedSHA256": "1bc810f31efdde1d432e59a10ba0a9bd605fed2d81d1a8769e192f0c98a85d22",
     "applied": false,
@@ -920,7 +920,9 @@
       "commit": "c7f51efc3d2150eddb5be65a10b10f2a37c75df2",
       "scope": "Original FINAL01 AgentProfiles localization confirmation key AND EditorSupport callsite together; preserve actual current original owner composition.",
       "actualArtifactStoreGate": "AUTHORED_NOT_RUN: whole WorkspaceAccess/ApplicationContext/SessionOwner/Center/ChatRecords/SwiftData/Host graph needed; no sliced substitute."
-    }
+    },
+    "patchSHA256": "2ae36fff1288975a18076b0d0cbe7c244732124d00ab8fec7edec6004af44192",
+    "patchProvenance": "Exact original archived V8 patch recovered read-only; no synthesized ordering"
   },
   "validation": {
     "swiftParse": {
@@ -936,13 +938,62 @@
       "expected": 36,
       "matched": 36
     },
-    "focusedNode": "NOT_STARTED",
+    "focusedNode": {
+      "initial": {
+        "node": "24.22.0",
+        "hostTypeScript": "6.0.3",
+        "files": 15,
+        "pass": 171,
+        "fail": 3,
+        "returncode": 1,
+        "scope": "Initial environment-scoped component run; raw receipt preserved"
+      },
+      "followup": {
+        "node": "24.5.0",
+        "originalTypeScript": "5.9.3",
+        "pass": 16,
+        "fail": 0,
+        "scope": "Failed test scopes only;15 ScriptWidget/image-model cases and1 Host delayed-import/package/lifecycle case",
+        "cause": "Required compiler environment variables and authenticated original Yarn dependency patch preparation"
+      },
+      "fullCanonicalHostArchiveGate": "NOT_RUN in this child; root original prepare-runtime-host owns final packaged validation"
+    },
     "appBuild": "Root owner, not run in this child",
     "nativeUI": "Historical evidence contains failures; no green app claim"
   },
   "lateLocalWork": {
-    "status": "RECOVERY_PENDING; latest checkpoint Studio native values frozen but gate plans NOT_RUN; workflow graph / node package presentation not accepted into release yet",
-    "source": "/mnt/development/projects/evidence/hanlin-agents-miniapps-898298ed"
+    "status": "PRESERVED_ON_MAC_AND_PUBLIC_RECOVERY_BRANCHES; NOT ADOPTED INTO RELEASE",
+    "items": [
+      {
+        "lane": "studio-native-values",
+        "head": "08a006121e9bae04df9409e1c15922449032706e",
+        "ref": "refs/heads/hanlin/recovered-studio-native-values-20261205",
+        "source": "/mnt/development/projects/worktrees/hanlin-agents-miniapps-studio-native-values-898298ed",
+        "releaseIncluded": false,
+        "validation": "NOT_RUN"
+      },
+      {
+        "lane": "node-package-presentation",
+        "head": "53177a335c49ac0162ebbee05467094620275d73",
+        "ref": "refs/heads/hanlin/recovered-node-package-presentation-20261205",
+        "source": "/mnt/development/projects/worktrees/hanlin-agents-miniapps-node-package-presentation-898298ed",
+        "releaseIncluded": false,
+        "validation": "NOT_RUN"
+      },
+      {
+        "lane": "workflow-graph",
+        "head": "8c70998c2aa93baf77c6c93f372b953a4827f2bd",
+        "ref": "refs/heads/hanlin/recovered-workflow-graph-20261205",
+        "source": "/mnt/development/projects/worktrees/hanlin-agents-miniapps-workflow-graph-898298ed",
+        "releaseIncluded": false,
+        "validation": "NOT_RUN"
+      }
+    ]
   },
-  "evidencePolicy": "Original public branch/commit evidence remains available. Source patches applied with three-way merge; banner-only conflicts matched original generator composite hash. No root Package/pbxproj/SDK graph changed."
+  "evidencePolicy": "Original public branch/commit evidence remains available. Source patches applied with three-way merge; banner-only conflicts matched original generator composite hash. No root Package/pbxproj/SDK graph changed.",
+  "pr42": {
+    "head": "e3b2aeaa69ebf8c1eaab6d974180e968b67a3276",
+    "comparedPaths": 4,
+    "status": "Exact byte-for-byte inclusion in4cba5dc"
+  }
 }

@@ -1,0 +1,259 @@
+{
+  "base": "e520d5f7ca32a098ce9ff726f0941f1878da7142",
+  "expected": 36,
+  "matched": 36,
+  "rows": [
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/UI/SkillInvocationArguments.swift",
+      "source_commit": "4a185a259c46e2bdb71d61263cdebc4f5f099fce",
+      "expected": "f5f78b6b07b42ff468d463eb64d0b8b91fd4c94d465fadca090d76d6e235d0b2",
+      "actual": "f5f78b6b07b42ff468d463eb64d0b8b91fd4c94d465fadca090d76d6e235d0b2",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/UI/SkillInvocationArgumentsEditor.swift",
+      "source_commit": "4a185a259c46e2bdb71d61263cdebc4f5f099fce",
+      "expected": "1dc386241391a3e46fa6115df5839668bbe064a58df1d298934d5f54a2165a7a",
+      "actual": "1dc386241391a3e46fa6115df5839668bbe064a58df1d298934d5f54a2165a7a",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowConditionEditor.swift",
+      "source_commit": "0c87c7c263e8a54b81500892b014ba886d0bee78",
+      "expected": "d029d2b2e7fb932edad77fa648864369db547f9a7767affd2fe22485bb71a102",
+      "actual": "d029d2b2e7fb932edad77fa648864369db547f9a7767affd2fe22485bb71a102",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowExpressionEditing.swift",
+      "source_commit": "0c87c7c263e8a54b81500892b014ba886d0bee78",
+      "expected": "18a4ebfcaf39ed99981379b1ab3bc6eddd853e46555941b122d9bdd7bb1872f4",
+      "actual": "18a4ebfcaf39ed99981379b1ab3bc6eddd853e46555941b122d9bdd7bb1872f4",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowValueEditor.swift",
+      "source_commit": "0c87c7c263e8a54b81500892b014ba886d0bee78",
+      "expected": "1d44bc588287dc764f86e40a7bd662bdfd00a9acbc8d545f59c3bc3c6a4ef7c3",
+      "actual": "1d44bc588287dc764f86e40a7bd662bdfd00a9acbc8d545f59c3bc3c6a4ef7c3",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowVisualExpressionField.swift",
+      "source_commit": "0c87c7c263e8a54b81500892b014ba886d0bee78",
+      "expected": "0b20dcd3cd059cb89b52cd1eeca14ae782e4974e94db6a916e64d9b2d49928e4",
+      "actual": "0b20dcd3cd059cb89b52cd1eeca14ae782e4974e94db6a916e64d9b2d49928e4",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/UI/SkillImportRequirementsSummary.swift",
+      "source_commit": "7a0688e1da608a99cbb1030a83e4b0586dd62f74",
+      "expected": "ce9df0a754d873bd040ef0b45e9df25cee041454cf464457582691223551f76c",
+      "actual": "ce9df0a754d873bd040ef0b45e9df25cee041454cf464457582691223551f76c",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/UI/SkillImportRequirementsView.swift",
+      "source_commit": "7a0688e1da608a99cbb1030a83e4b0586dd62f74",
+      "expected": "e589bc8056d0f5305bd018ce762a75e5f7e3566f5e3f00c25b791a9fa4bd7d97",
+      "actual": "e589bc8056d0f5305bd018ce762a75e5f7e3566f5e3f00c25b791a9fa4bd7d97",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentCreationReviewProjection.swift",
+      "source_commit": "b72a14d939dd0d41e46fd73b4185dff99cecb0ef",
+      "expected": "7dd5bceedc1573d4166e26c5ef80547cf7fa0e58cfbd93a896d4ea4e9f67304c",
+      "actual": "7dd5bceedc1573d4166e26c5ef80547cf7fa0e58cfbd93a896d4ea4e9f67304c",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentCreationReviewView.swift",
+      "source_commit": "b72a14d939dd0d41e46fd73b4185dff99cecb0ef",
+      "expected": "d4577e8f4cef7744ef283dbad934af657cc563dc9a67fbf6d37ae01b76001ff5",
+      "actual": "d4577e8f4cef7744ef283dbad934af657cc563dc9a67fbf6d37ae01b76001ff5",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/UI/SkillEditorSaveGuard.swift",
+      "source_commit": "68773c1b484ba621b812d8095a7ca0d514bf4089",
+      "expected": "215625647945c6c0a1712df4e80ac5eced4ab1f6eeadf4bc9a2b7d930ba70b7d",
+      "actual": "215625647945c6c0a1712df4e80ac5eced4ab1f6eeadf4bc9a2b7d930ba70b7d",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkspaceArtifactFilters.swift",
+      "source_commit": "26b0826d227cbb3fc5e7cbc0c27415039d120708",
+      "expected": "d8474800da7b5cfacb23693c852c426ae6ec3c33702e6ee40c07c05da3d61d7d",
+      "actual": "d8474800da7b5cfacb23693c852c426ae6ec3c33702e6ee40c07c05da3d61d7d",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkspaceArtifactFilterView.swift",
+      "source_commit": "26b0826d227cbb3fc5e7cbc0c27415039d120708",
+      "expected": "23135e4b936ef7b143d6d27fcd81e9b1f78518908bb6dc09bcedea10fea073c0",
+      "actual": "23135e4b936ef7b143d6d27fcd81e9b1f78518908bb6dc09bcedea10fea073c0",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Services/KnowledgeServices/HanlinKnowledgeChunking.swift",
+      "source_commit": "a53642c26f86c30f677d251c81caada3187e3049",
+      "expected": "d2975f4009d6d14a4eadba699d35c7b38c352dabde768cd32e79c46102214183",
+      "actual": "d2975f4009d6d14a4eadba699d35c7b38c352dabde768cd32e79c46102214183",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentTemplateSelection.swift",
+      "source_commit": "508240fb14362993411b32b61f4735c035a207ac",
+      "expected": "ea55134832c871edd2ad706b4045fc104358d4c064dea01e1f894df88d8f6cd3",
+      "actual": "ea55134832c871edd2ad706b4045fc104358d4c064dea01e1f894df88d8f6cd3",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentTemplateBrowserView.swift",
+      "source_commit": "508240fb14362993411b32b61f4735c035a207ac",
+      "expected": "76b2a0c87927e8e5299b721def046fae31c4753c21ee157f89d0f03f9d2286e2",
+      "actual": "76b2a0c87927e8e5299b721def046fae31c4753c21ee157f89d0f03f9d2286e2",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowInterfaceEditing.swift",
+      "source_commit": "47e8196e4017acc916835262600b770945e176d9",
+      "expected": "74a4cf6e0c07dbe181c1cf7129fd53a26c152a48e1ffb6d30a6272ea58267428",
+      "actual": "74a4cf6e0c07dbe181c1cf7129fd53a26c152a48e1ffb6d30a6272ea58267428",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowInterfaceEditor.swift",
+      "source_commit": "47e8196e4017acc916835262600b770945e176d9",
+      "expected": "79020b005cda97496419c0b6c37828014a46c0af20bdacfe97c9991df3ee6f0a",
+      "actual": "79020b005cda97496419c0b6c37828014a46c0af20bdacfe97c9991df3ee6f0a",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowJSONValueEditor.swift",
+      "source_commit": "47e8196e4017acc916835262600b770945e176d9",
+      "expected": "d0996c5a4b784d7bb67d5e6371ea206b8e68f74eebb6045d965fb86062ef2c10",
+      "actual": "d0996c5a4b784d7bb67d5e6371ea206b8e68f74eebb6045d965fb86062ef2c10",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Services/KnowledgeServices/HanlinKnowledgeEmbeddingSnapshot.swift",
+      "source_commit": "8467a750cebe04a4a93f7c8ee848f7d4d9abba35",
+      "expected": "afd22dcced62dac1e967909e39998d054e2cbb55588e0507aafc2d672d41ee23",
+      "actual": "afd22dcced62dac1e967909e39998d054e2cbb55588e0507aafc2d672d41ee23",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentSchemaEditing.swift",
+      "source_commit": "0ed82f7dcc76c6b1a797501aef9ebf0e1a4b5a83",
+      "expected": "3b04f2e0a2def59594e5acd3031b3e5e6c560716c3e0065b371c529aaa0e6246",
+      "actual": "3b04f2e0a2def59594e5acd3031b3e5e6c560716c3e0065b371c529aaa0e6246",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentSchemaEditor.swift",
+      "source_commit": "0ed82f7dcc76c6b1a797501aef9ebf0e1a4b5a83",
+      "expected": "746428b7014a8e0bd5e841f2b8d2545b315e915bb95cae159d2fd057ed506079",
+      "actual": "746428b7014a8e0bd5e841f2b8d2545b315e915bb95cae159d2fd057ed506079",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkspaceArtifactTextLoading.swift",
+      "source_commit": "5ef8f4e910ad64a7a161381b83b1225142a8e1a7",
+      "expected": "4697d87b680267ab459a96a4f8dc46c85da8eae5f5a2a4cbb40254860bb61a14",
+      "actual": "4697d87b680267ab459a96a4f8dc46c85da8eae5f5a2a4cbb40254860bb61a14",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinTriggerExpressionEditing.swift",
+      "source_commit": "c974fd35ba0ff1cfd73e5dbed68eea3314a54eac",
+      "expected": "0981d7550d0d9c99ac725fc693444990cafb6cc64f51de704afa20207a5be006",
+      "actual": "0981d7550d0d9c99ac725fc693444990cafb6cc64f51de704afa20207a5be006",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinTriggerExpressionEditor.swift",
+      "source_commit": "c974fd35ba0ff1cfd73e5dbed68eea3314a54eac",
+      "expected": "01a3eaf925fe9a62f5ded3fefa48ea344000db8288a8b898d28157afa2afb35f",
+      "actual": "01a3eaf925fe9a62f5ded3fefa48ea344000db8288a8b898d28157afa2afb35f",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/UI/SkillResourceDraft.swift",
+      "source_commit": "c9ad483be6026cc3cf72042d85611d7161da3d67",
+      "expected": "8089270afaa90fd965a13302e5eeb4ddc31dd63d0860737dcff41e1458a5fa9e",
+      "actual": "8089270afaa90fd965a13302e5eeb4ddc31dd63d0860737dcff41e1458a5fa9e",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/UI/SkillResourceEditorView.swift",
+      "source_commit": "c9ad483be6026cc3cf72042d85611d7161da3d67",
+      "expected": "67f9fca2180ca30b9a1bb6d635efadd9439e0c511b34f8552de3036dc10eae4f",
+      "actual": "67f9fca2180ca30b9a1bb6d635efadd9439e0c511b34f8552de3036dc10eae4f",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinTeamSchemaEditing.swift",
+      "source_commit": "984772a02c18a9eec838a12b643d7638fdb2b0b3",
+      "expected": "19b089d98bcec39e85f9e81fd71d34701fdd4ee62482ee1af0ee144fa8cbc7d4",
+      "actual": "19b089d98bcec39e85f9e81fd71d34701fdd4ee62482ee1af0ee144fa8cbc7d4",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkspaceArtifactProvenance.swift",
+      "source_commit": "91f8d531dde24b38b1f56b8dd02cb9a082be590b",
+      "expected": "c73fd2612ccb0e20ad18a606b32687f90df68a95066d0278101ffe501abee95f",
+      "actual": "c73fd2612ccb0e20ad18a606b32687f90df68a95066d0278101ffe501abee95f",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkspaceArtifactProvenanceView.swift",
+      "source_commit": "91f8d531dde24b38b1f56b8dd02cb9a082be590b",
+      "expected": "b33ec123ff8198c66cbecb69da4e1d56a17d24c2ce5fbafb2c38cbd4278a91c9",
+      "actual": "b33ec123ff8198c66cbecb69da4e1d56a17d24c2ce5fbafb2c38cbd4278a91c9",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentAppleOperationEditing.swift",
+      "source_commit": "40908f99276cdfbdc68d2b32a5114544411ef731",
+      "expected": "a720f680a2bcebb1ea3355f4a34052f0121ec3c26ae8a7faaa39fa28248337dc",
+      "actual": "a720f680a2bcebb1ea3355f4a34052f0121ec3c26ae8a7faaa39fa28248337dc",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentAppleOperationPicker.swift",
+      "source_commit": "40908f99276cdfbdc68d2b32a5114544411ef731",
+      "expected": "48d276edd144aaedeed1b21e615cc6350cd7af3b9b2ead9e12f5064bb5670a81",
+      "actual": "48d276edd144aaedeed1b21e615cc6350cd7af3b9b2ead9e12f5064bb5670a81",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/UI/SkillResourceImportDraft.swift",
+      "source_commit": "a026fed61eb1d694aa5d78aac8e39ac2bef2b319",
+      "expected": "e39f338d76dc2e6687fee71983a382f10e3eab1b2b9f286a00323cb89a630327",
+      "actual": "e39f338d76dc2e6687fee71983a382f10e3eab1b2b9f286a00323cb89a630327",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/UI/SkillResourceImportView.swift",
+      "source_commit": "a026fed61eb1d694aa5d78aac8e39ac2bef2b319",
+      "expected": "a52bfa78697320482eca4af6c062dbec3a8f5fa37bbf62c028093029e449f7e5",
+      "actual": "a52bfa78697320482eca4af6c062dbec3a8f5fa37bbf62c028093029e449f7e5",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentToolReuseEditing.swift",
+      "source_commit": "c1011d600a5714d595e0790c1dee237b736c43db",
+      "expected": "a195c433c1009f459a969d07e182e192d9d2d160eb90a69263dc723391607d9b",
+      "actual": "a195c433c1009f459a969d07e182e192d9d2d160eb90a69263dc723391607d9b",
+      "matches": true
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentToolReuseBrowser.swift",
+      "source_commit": "c1011d600a5714d595e0790c1dee237b736c43db",
+      "expected": "84397ed861ca703e77dec5292f6b7329ddf762cd2d3f1fd0fbe6196497047d95",
+      "actual": "84397ed861ca703e77dec5292f6b7329ddf762cd2d3f1fd0fbe6196497047d95",
+      "matches": true
+    }
+  ]
+}
