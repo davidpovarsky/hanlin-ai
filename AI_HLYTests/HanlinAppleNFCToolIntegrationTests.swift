@@ -134,7 +134,7 @@ struct HanlinAppleNFCToolIntegrationTests {
         for name in ["canPresentUI", "userGesturePresent", "appSessionID", "path", "inputAttachments", "writeLock"] {
             #expect(fields[name] == nil)
         }
-        #expect(AppleNativeTool(kind: .nfc).composer == nil)
+        #expect(AppleNativeTool(kind: .nfc).catalogEntry.composerConfiguration == nil)
     }
 
     @Test(arguments: [HanlinAppleNFCOperation.readNDEF, .writeNDEF])

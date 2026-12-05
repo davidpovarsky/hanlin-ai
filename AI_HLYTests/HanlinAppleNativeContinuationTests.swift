@@ -81,7 +81,7 @@ struct HanlinAppleNativeContinuationTests {
                 try HanlinAppleMusicRoute.validate(route)
                 #expect(route.payload.values.isEmpty)
             } else {
-                let request = try #require(HanlinAppleScreenCaptureRoute.request(from: route))
+                let request = try #require(try HanlinAppleScreenCaptureRoute.request(from: route))
                 #expect(request.operation == .requestSelection && request.sessionID == nil)
                 #expect(request.source == .fullDisplay && request.capturesAudio == false)
                 #expect(request.samplingIntervalSeconds == 0)

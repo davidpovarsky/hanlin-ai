@@ -115,8 +115,13 @@ struct HanlinAppleNFCHostBridgeTests {
     @Test(arguments: [false, true])
     func originalApplePolicyRejectsAnExcludedOperationBeforeNativeConstruction(_ allowsAPI: Bool) throws {
         let owner = try context(operations: ["nfc.capabilities"], allowsAppleAPI: allowsAPI)
-        #expect(throws: HanlinHostServiceError.capabilityNotGranted("nfc.read_ndef")) {
+        do {
             try HanlinSystemServicesBroker().requireNFCAuthority(operation: .readNDEF, context: owner)
+            Issue.record("Expected capabilityNotGranted for nfc.read_ndef")
+        } catch HanlinHostServiceError.capabilityNotGranted(let operationID) {
+            #expect(operationID == "nfc.read_ndef")
+        } catch {
+            Issue.record("Expected capabilityNotGranted for nfc.read_ndef, received: \(error)")
         }
         #expect(!owner.userGesturePresent)
     }

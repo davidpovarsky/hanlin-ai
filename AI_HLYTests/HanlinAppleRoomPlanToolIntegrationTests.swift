@@ -56,7 +56,7 @@ struct HanlinAppleRoomPlanToolIntegrationTests {
         #expect(route.appID == HanlinAppleVisionKitRoute.appID)
         #expect(route.screen == HanlinAppleVisionKitRoute.roomPlanScreen)
         #expect(Set(route.payload.values.keys) == ["requestJSON"])
-        let decoded = try #require(HanlinAppleVisionKitRoute.roomPlanRequest(from: route))
+        let decoded = try #require(try HanlinAppleVisionKitRoute.roomPlanRequest(from: route))
         let expected = try HanlinSystemServicesBroker.roomPlanRequest(operationID: "roomplan.capture_room",
             parametersJSON: parameters)
         #expect(decoded == expected)

@@ -57,7 +57,7 @@ struct HanlinAppleScreenCaptureHostBridgeTests {
     @Test func originalRoutePreservesChoicesAndRejectsSessionAndOwnerSmuggling() throws {
         let request = try HanlinScreenCaptureRequest.decode(#"{"operation":"request_selection","source":"fullDisplay","backend":"screenCaptureKit","capturesAudio":false,"samplingIntervalSeconds":0,"width":640,"height":480}"#)
         let route = try HanlinAppleScreenCaptureRoute.route(request: request)
-        let decoded = try #require(HanlinAppleScreenCaptureRoute.request(from: route))
+        let decoded = try #require(try HanlinAppleScreenCaptureRoute.request(from: route))
         #expect(decoded.source == .fullDisplay && decoded.capturesAudio == false)
         #expect(decoded.samplingIntervalSeconds == 0 && decoded.width == 640 && decoded.height == 480)
         #expect(throws: (any Error).self) {

@@ -32,7 +32,7 @@ struct HanlinAppleMessageComposeToolIntegrationTests {
         let route = try #require(action.route)
         #expect(route.appID == HanlinAppleMessageComposeRoute.appID)
         #expect(Set(route.payload.values.keys) == ["requestJSON"])
-        let request = try #require(HanlinAppleMessageComposeRoute.request(from: route))
+        let request = try #require(try HanlinAppleMessageComposeRoute.request(from: route))
         #expect(request.operation.rawValue == operation && request.body == "שלום")
         #expect(request.recipients == ["example@example.test"])
         #expect(request.attachments?.first?.fileName == "report.pdf")
@@ -56,7 +56,7 @@ struct HanlinAppleMessageComposeToolIntegrationTests {
         let arguments = #"{"operationID":"message_compose.prepare_mail","parameters":{"subject":"Original","body":"<b>Body</b>","isHTML":true}}"#
         let result = await AppleNativeTool(kind: .messageCompose).execute(argumentsJSON: arguments, context: context(composer: config))
         let route = try #require(result.uiBlocks.flatMap(\.actions).first?.route)
-        let request = try #require(HanlinAppleMessageComposeRoute.request(from: route))
+        let request = try #require(try HanlinAppleMessageComposeRoute.request(from: route))
         #expect(request.subject == "Original" && request.isHTML == true)
         var missing: HanlinObject<HanlinJSONValue> = [:]
         try AppleNativeTool.applyMessageComposeComposer(configuration: [
