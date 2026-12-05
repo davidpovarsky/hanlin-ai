@@ -10,6 +10,26 @@ public struct HanlinWorkflowStepInvocation: Sendable {
     public let arguments: HanlinJSONValue
     public let value: HanlinJSONValue?
     public let profile: HanlinAgentProfile
+    /// Set only by the original scheduler when the executing definition is saved
+    /// in this exact profile. An ad-hoc workflow cannot grant historical authority.
+    let savedWorkflowDefinition: HanlinAgentWorkflowDefinition?
+
+    /// Preserve the original scheduled step's saved-reference authority when the
+    /// host delegates through the existing agent/session coordinator.
+    public func agentDelegation(profile selected: HanlinAgentProfile,
+                                parentToolCallID: String? = nil) throws -> HanlinAgentDelegationRequest {
+        guard step.kind == .agent, let reference = step.agent,
+              reference.agentID == selected.id,
+              reference.revision.map({ $0 == selected.revision }) ?? true,
+              case .string(let task)? = value else { throw HanlinHostError.invalidArguments }
+        try selected.validate()
+        let request = HanlinAgentDelegationRequest(id: invocationID, profile: selected,
+            task: reference.instructions.isEmpty ? task : reference.instructions + "\n\n" + task,
+            role: reference.role, parentToolCallID: parentToolCallID)
+            .boundToWorkflow(self)
+        _ = try request.configuredSavedReference(owner: profile)
+        return request
+    }
 }
 public struct HanlinWorkflowStepOutcome: Sendable {
     public let output: HanlinJSONValue
@@ -316,8 +336,14 @@ public final class HanlinAgentWorkflowCoordinator {
                 let value = try (initial.value ?? step.value?.resolve(in: root)).map(resolved)
                 snapshot?.checkpoints[path]?.arguments = arguments
                 snapshot?.checkpoints[path]?.value = value
+                let savedDefinition = workflowStack.last.flatMap { id in
+                    id == run.definition.id
+                        ? run.profile.workflows.first { $0 == run.definition }
+                        : run.profile.workflows.first { $0.id == id }
+                }
                 let call = HanlinWorkflowStepInvocation(workflowRunID: run.id, checkpointPath: path,
-                    invocationID: invocationID, step: step, arguments: arguments, value: value, profile: run.profile)
+                    invocationID: invocationID, step: step, arguments: arguments, value: value,
+                    profile: run.profile, savedWorkflowDefinition: savedDefinition)
                 try boundary()
                 snapshot?.checkpoints[path]?.state = .running
                 try await persist() // Durable pending evidence precedes every possible host dispatch.
