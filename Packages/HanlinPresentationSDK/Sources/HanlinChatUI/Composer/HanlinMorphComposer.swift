@@ -162,6 +162,12 @@ public enum HanlinMorphGeometry {
 public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Input: View>: View {
     @Binding var isExpanded: Bool
     @Binding var activePage: Page?
+    // Read the host's projected bindings while it constructs this view. These
+    // values participate in view input updates even when a custom Binding
+    // closes over an observable coordinator. The bindings remain the only
+    // write path; no separate state or editor identity is introduced.
+    private let renderedIsExpanded: Bool
+    private let renderedActivePage: Page?
     let availableHeight: CGFloat
     let accessoryHeight: CGFloat
     let inputHeight: CGFloat
@@ -206,6 +212,8 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     ) {
         self._isExpanded = isExpanded
         self._activePage = activePage
+        self.renderedIsExpanded = isExpanded.wrappedValue
+        self.renderedActivePage = activePage.wrappedValue
         self.availableHeight = availableHeight
         self.accessoryHeight = accessoryHeight
         self.inputHeight = inputHeight
@@ -228,13 +236,13 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     private var azure: Color { appearance.composerHighlight ?? HanlinMorphStyle.azure }
 
     private var pageID: HanlinMorphPageID<Page> {
-        activePage.map(HanlinMorphPageID.detail) ?? .home
+        renderedActivePage.map(HanlinMorphPageID.detail) ?? .home
     }
 
     public var body: some View {
         GlassEffectContainer(spacing: HanlinMorphStyle.glassMergeDistance) {
             VStack(spacing: HanlinMorphStyle.panelInputSpacing) {
-                if isExpanded {
+                if renderedIsExpanded {
                     panel
                         .transition(.asymmetric(
                             insertion: .opacity.combined(with: .move(edge: .bottom)),
@@ -245,7 +253,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                     Button(action: toggleLauncher) {
                         Image(systemName: "plus")
                             .font(HanlinTypography.fixed(size: 21, weight: .semibold))
-                            .rotationEffect(.degrees(isExpanded ? 45 : 0))
+                            .rotationEffect(.degrees(renderedIsExpanded ? 45 : 0))
                             .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
                             .contentShape(Circle())
                     }
@@ -266,7 +274,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                                 .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(isExpanded
+                        .accessibilityLabel(renderedIsExpanded
                             ? String(localized: "Close action center", bundle: HanlinLocalization.bundle)
                             : String(localized: "Open action center", bundle: HanlinLocalization.bundle))
                         .accessibilityIdentifier("hanlin-composer-general-menu")
@@ -289,7 +297,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                                 // An overlapping material must not draw a second
                                 // border through the editor's text and controls.
                                 .mask {
-                                    Rectangle().padding(.top, isExpanded
+                                    Rectangle().padding(.top, renderedIsExpanded
                                         ? max(0, panelGlassExtension - HanlinMorphStyle.panelInputSpacing) : 0)
                                 }
                                 .allowsHitTesting(false)
@@ -303,10 +311,10 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     }
 
     private func toggleLauncher() {
-        let opening = !isExpanded
+        let opening = !renderedIsExpanded
         withAnimation(reduceMotion ? nil : .spring(response: 0.48, dampingFraction: 0.79)) {
-            isExpanded.toggle()
-            if !isExpanded { activePage = nil; swipeOffset = 0 }
+            isExpanded = opening
+            if !opening { activePage = nil; swipeOffset = 0 }
         }
         if opening { onOpen() }
     }
@@ -316,7 +324,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     }
 
     private var spacingScale: CGFloat {
-        guard isExpanded else { return inputSpacingScale }
+        guard renderedIsExpanded else { return inputSpacingScale }
         return HanlinMorphGeometry.panelSpacingScale(availableHeight: availableHeight,
             accessoryHeight: accessoryHeight, inputHeight: inputHeight, toolbarHeight: measuredToolbarHeight)
     }
@@ -344,7 +352,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                     home()
                 }
                 .tag(HanlinMorphPageID<Page>.home)
-                if let page = activePage {
+                if let page = renderedActivePage {
                     VStack(alignment: .leading, spacing: 14) {
                         if dynamicTypeSize.isAccessibilitySize { toolbarText }
                         detail(page)
@@ -356,7 +364,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             .environment(\.hanlinPinnedCapabilityConfirmation, capabilityConfirmation != nil)
             .id(capabilityConfirmation?.id)
             .overlay(alignment: .leading) {
-                if activePage != nil {
+                if renderedActivePage != nil {
                     Color.clear.frame(width: 24).contentShape(Rectangle())
                         .highPriorityGesture(edgeBackGesture)
                         .accessibilityHidden(true)
@@ -389,7 +397,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
 
     private var toolbar: some View {
         HStack(spacing: 10) {
-            if activePage != nil {
+            if renderedActivePage != nil {
                 Button(action: goBack) {
                     Image(systemName: "chevron.backward")
                         .font(HanlinTypography.subheadline.weight(.semibold))
@@ -400,8 +408,8 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                 .buttonStyle(.plain)
                 .foregroundStyle(azure)
                 .accessibilityLabel(String(localized: "Back", bundle: HanlinLocalization.bundle))
-                .accessibilityIdentifier(activePage.map(backIdentifier) ?? "composer-toolbar-back")
-                .id(activePage)
+                .accessibilityIdentifier(renderedActivePage.map(backIdentifier) ?? "composer-toolbar-back")
+                .id(renderedActivePage)
             } else {
                 Image(systemName: "square.grid.3x2.fill").foregroundStyle(azure)
             }
@@ -434,9 +442,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
 
     private var toolbarText: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(title(activePage)).font(HanlinTypography.headline.weight(.semibold)).lineLimit(2)
-            if !subtitle(activePage).isEmpty {
-                Text(subtitle(activePage)).font(HanlinTypography.caption).foregroundStyle(.secondary)
+            Text(title(renderedActivePage)).font(HanlinTypography.headline.weight(.semibold)).lineLimit(2)
+            if !subtitle(renderedActivePage).isEmpty {
+                Text(subtitle(renderedActivePage)).font(HanlinTypography.caption).foregroundStyle(.secondary)
             }
         }
         .contentTransition(.identity)
