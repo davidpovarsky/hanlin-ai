@@ -3264,6 +3264,7 @@ enum ChatTurnStateOperations {
             self.scope = scope
         }
 
+        @MainActor
         func isCurrent(activeID: UUID?, currentOrigin: ImportOrigin?, sceneAdmitted: Bool,
                        expectedActiveSessionID: UUID? = nil) -> Bool {
             guard sceneAdmitted, activeID == id, currentOrigin == origin else { return false }
@@ -3276,6 +3277,7 @@ enum ChatTurnStateOperations {
             return true
         }
 
+        @MainActor
         func requireCurrent(activeID: UUID?, currentOrigin: ImportOrigin?, sceneAdmitted: Bool,
                             expectedActiveSessionID: UUID? = nil) throws {
             guard isCurrent(activeID: activeID, currentOrigin: currentOrigin, sceneAdmitted: sceneAdmitted,
