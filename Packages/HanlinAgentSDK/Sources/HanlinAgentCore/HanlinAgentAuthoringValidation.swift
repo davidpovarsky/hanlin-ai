@@ -124,12 +124,21 @@ public enum HanlinAgentAuthoringValidation {
         func child(_ reference: HanlinAgentChildReference, field: String) {
             let matches = inventory.agents.filter { $0.id == reference.agentID && $0.id != profile.id }
             guard matches.count == 1, let agent = matches.first,
-                  reference.revision.map({ $0 == agent.revision }) ?? true else {
+                  agent.revision > 0,
+                  Set(agent.retainedRevisions).count == agent.retainedRevisions.count,
+                  agent.retainedRevisions.allSatisfy({ $0 > 0 && $0 < agent.revision }) else {
                 add(field, reference.agentID.uuidString, "AllModels.agentProfileHistory", .unavailable,
-                    "The selected child is missing, self-referential or pinned to an unavailable current execution revision."); return
+                    "The selected child is missing, self-referential or has inconsistent original revision history."); return
             }
-            add(field, agent.id.uuidString + "@" + String(agent.revision), "AllModels.agentProfileJSON", .requiresRuntimeCheck,
-                "This actual child profile will be admitted by its independent original Session.")
+            let revision = reference.revision ?? agent.revision
+            guard revision == agent.revision || agent.retainedRevisions.contains(revision) else {
+                add(field, reference.agentID.uuidString, "AllModels.agentProfileHistory", .unavailable,
+                    "The explicitly pinned child revision is not retained in the original history."); return
+            }
+            add(field, agent.id.uuidString + "@" + String(revision),
+                revision == agent.revision ? "AllModels.agentProfileJSON" : "AllModels.agentProfileHistory",
+                .requiresRuntimeCheck,
+                "This exact original revision will be resolved under current host authority and admitted by its independent original Session.")
         }
         for value in profile.children { child(value, field: "children") }
         for team in profile.teams {

@@ -54,7 +54,12 @@ public extension HanlinApplicationContext {
             miniApps: miniApps.map { .init(id: $0.id.rawValue,
                 title: $0.descriptor.name.preferredValue(forLocale: Locale.current.identifier),
                 engine: $0.engine.rawValue, appEntrypoints: $0.descriptor.entryPoints.filter { $0.kind == .app }.map(\.handler)) },
-            agents: profiles.filter { $0.id != excludingAgentID }.map(HanlinAgentAuthoringInventory.Agent.init),
+            agents: try profiles.filter { $0.id != excludingAgentID }.map { profile in
+                let matches = rows.filter { $0.id == profile.id && $0.identity == "agent" && !$0.isDeleted }
+                guard matches.count == 1, let row = matches.first,
+                      try row.agentProfileSnapshot() == profile else { throw HanlinHostError.staleContext }
+                return .init(profile: profile, retainedRevisions: try row.agentVersionHistory().snapshots.map(\.revision))
+            },
             knowledge: knowledge.map { .init(reference: $0.id.uuidString, title: $0.name) })
     }
 

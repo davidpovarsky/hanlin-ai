@@ -1,4 +1,5 @@
 import Foundation
+import HanlinAgentCore
 import HanlinHostContracts
 import SwiftData
 import Testing
@@ -220,4 +221,94 @@ import Testing
         context.delete(originalRow)
         #expect(throws: (any Error).self) { try originalRow.setAgentProfile(profile) }
     }
+
+    @Test func explicitRetainedResolutionPreservesOneCurrentCatalogAndExactOriginalBytes() throws {
+        let (container, row, original) = try fixture()
+        var changed = original
+        changed.instructions = "Current revision only"
+        changed.toolExports = [.init(id: "current", title: "Current action")]
+        try row.setAgentProfile(changed); try container.mainContext.save()
+        let current = try #require(row.agentProfileSnapshot())
+        let profiles = try HanlinAgentAssistantToolExports.profiles(in: container.mainContext)
+        let beforeHistory = row.agentProfileHistoryJSON
+        let selected = try HanlinAgentAssistantToolExports.resolveSavedProfile(
+            .init(agentID: original.id, revision: 1), availableProfiles: profiles, context: container.mainContext)
+        #expect(selected == original && selected.revision == 1 && current.revision == 2)
+        #expect(profiles == [current])
+        #expect(HanlinAgentAssistantToolExports.descriptors(profiles: profiles)
+            .allSatisfy { $0.reference.revision != "1" })
+        #expect(try row.agentProfileSnapshot() == current && row.agentProfileHistoryJSON == beforeHistory)
+        #expect(try HanlinAgentAssistantToolExports.resolveSavedProfile(.init(agentID: original.id),
+            availableProfiles: profiles, context: container.mainContext) == current)
+    }
+
+    @Test func retainedCapabilitySessionRequiresFactoryBindingAndRevokesWhenCurrentChanges() throws {
+        let (container, row, original) = try fixture()
+        var next = original; next.name = "Second"
+        try row.setAgentProfile(next); try container.mainContext.save()
+        let current = try #require(row.agentProfileSnapshot())
+        let session = AssistantCapabilitySession(isTemporaryChat: true, agentProfile: original,
+            availableAgentProfiles: [current])
+        #expect(throws: HanlinHostError.staleContext) {
+            try session.requireAgentProfile(original, context: container.mainContext)
+        }
+        try session.bindRetainedAgentAuthority(current, context: container.mainContext)
+        try session.requireAgentProfile(original, context: container.mainContext)
+        #expect(throws: HanlinHostError.staleContext) {
+            try session.bindRetainedAgentAuthority(current, context: container.mainContext)
+        }
+        var third = current; third.instructions = "Changed live authority"
+        try row.setAgentProfile(third); try container.mainContext.save()
+        #expect(throws: HanlinHostError.staleContext) {
+            try session.requireAgentProfile(original, context: container.mainContext)
+        }
+        #expect(try row.agentVersionHistory().profile(revision: 1,
+            current: #require(row.agentProfileSnapshot())) == original)
+    }
+
+    @Test func retainedAuthorityCannotUseACachedRowAfterAnotherContextAdvancesIt() throws {
+        let (container, row, original) = try fixture()
+        var next = original; next.name = "Second"
+        try row.setAgentProfile(next); try container.mainContext.save()
+        let current = try #require(row.agentProfileSnapshot())
+        let other = ModelContext(container); other.autosaveEnabled = false
+        let stored = try #require(other.fetch(FetchDescriptor<AllModels>()).first { $0.id == original.id })
+        var third = current; third.name = "Third in another context"
+        try stored.setAgentProfile(third); try other.save()
+        #expect(throws: (any Error).self) {
+            try HanlinAgentAssistantToolExports.requireSelected(original, current: current,
+                context: container.mainContext)
+        }
+    }
+
+    @Test func aRetainedRevisionNumberCannotAuthorizeAlteredProfileBytes() throws {
+        let (container, row, original) = try fixture()
+        var next = original; next.name = "Second"
+        try row.setAgentProfile(next); try container.mainContext.save()
+        let current = try #require(row.agentProfileSnapshot())
+        var forged = original; forged.instructions = "Not in the original retained snapshot"
+        #expect(throws: HanlinHostError.staleContext) {
+            try HanlinAgentAssistantToolExports.requireSelected(forged, current: current,
+                context: container.mainContext)
+        }
+        #expect(throws: HanlinAgentProfileError.missingRevision(99)) {
+            try HanlinAgentAssistantToolExports.resolveSavedProfile(
+                .init(agentID: original.id, revision: 99), availableProfiles: [current],
+                context: container.mainContext)
+        }
+    }
+
+    @Test func deletedOriginalRowCannotBeRecoveredIntoExecutionByItsRetainedSnapshot() throws {
+        let (container, row, original) = try fixture()
+        var next = original; next.name = "Second"
+        try row.setAgentProfile(next); try container.mainContext.save()
+        let current = try #require(row.agentProfileSnapshot())
+        container.mainContext.delete(row); try container.mainContext.save()
+        #expect(throws: HanlinHostError.staleContext) {
+            try HanlinAgentAssistantToolExports.resolveSavedProfile(
+                .init(agentID: original.id, revision: 1), availableProfiles: [current],
+                context: container.mainContext)
+        }
+    }
+
 }
