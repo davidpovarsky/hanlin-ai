@@ -1,0 +1,287 @@
+{
+  "node": "v24.5.0",
+  "sdkZipSHA256": "324f990b8c122de4d60f8d0a70b882a71381839658e815e002e88fcd67ba0868",
+  "sdkManifestSHA256": "6c67e1b9fc5f96c6c2ac74a8eae55734b678bfb6f93cde2b84636621ba7687d4",
+  "compiler": {
+    "packageName": "typescript",
+    "packageVersion": "5.9.3",
+    "compilerVersion": "5.9.3"
+  },
+  "sourceSHA256": "0dcf64f8b9acef4c06b217ba3c9ac0ed879b09a87a6e857464979457d6c167da",
+  "opening": {
+    "schemaVersion": 1,
+    "status": "supported",
+    "context": {
+      "schemaVersion": 1,
+      "file": "index.ts",
+      "version": 31,
+      "engine": "nativescript",
+      "sourceSHA256": "0dcf64f8b9acef4c06b217ba3c9ac0ed879b09a87a6e857464979457d6c167da",
+      "compilerVersion": "5.9.3",
+      "manifestSHA256": "6c67e1b9fc5f96c6c2ac74a8eae55734b678bfb6f93cde2b84636621ba7687d4",
+      "appleTypesSHA256": "ce0a523f2878c35197ff7eb270e9821818341c690dae3a18d3f4a5c3ed146a89",
+      "status": "supported",
+      "selection": {
+        "kind": "nativescript-property",
+        "name": "StackLayout",
+        "start": 97,
+        "length": 35,
+        "provenance": {
+          "packageName": "@nativescript/core",
+          "packageVersion": "9.1.4",
+          "declarationFile": "nativescript/node_modules/@nativescript/core/ui/layouts/stack-layout/index.d.ts",
+          "sha256": "b9bc5857a591dacf6268cb2d2f4c2531349e3397caa0519bd5b55b9629cf2985"
+        }
+      },
+      "properties": [],
+      "unsupportedProperties": [
+        {
+          "name": "width",
+          "reasonCode": "DYNAMIC_EXPRESSION",
+          "reason": "Only an existing string, finite number or boolean literal can be edited."
+        }
+      ]
+    },
+    "limits": {
+      "schemaDepth": 8,
+      "schemaNodes": 256,
+      "recordMembers": 64,
+      "valueDepth": 8,
+      "valueNodes": 1024,
+      "arrayRows": 128,
+      "valueBytes": 262144
+    },
+    "property": {
+      "name": "width",
+      "type": "PercentLengthType",
+      "documentation": "Gets or sets the desired width of the view.",
+      "start": 112,
+      "length": 20,
+      "expectedText": "{unit:\"dip\",value:8}",
+      "provenance": {
+        "packageName": "@nativescript/core",
+        "packageVersion": "9.1.4",
+        "declarationFile": "nativescript/node_modules/@nativescript/core/ui/core/view/index.d.ts",
+        "sha256": "e4f417e58743dcb2cf6643d63616a3c58595b28bb9d110f93dda46b46eb5d100"
+      },
+      "branches": [
+        {
+          "type": "LengthDipUnit",
+          "schema": {
+            "kind": "record",
+            "type": "LengthDipUnit",
+            "fields": [
+              {
+                "name": "unit",
+                "required": true,
+                "schema": {
+                  "kind": "scalar",
+                  "type": "\"dip\"",
+                  "kinds": [
+                    "string"
+                  ],
+                  "broadKinds": [],
+                  "choices": [
+                    "dip"
+                  ],
+                  "unsupportedBranches": []
+                },
+                "documentation": ""
+              },
+              {
+                "name": "value",
+                "required": true,
+                "schema": {
+                  "kind": "scalar",
+                  "type": "number",
+                  "kinds": [
+                    "number"
+                  ],
+                  "broadKinds": [
+                    "number"
+                  ],
+                  "choices": [],
+                  "unsupportedBranches": []
+                },
+                "documentation": ""
+              }
+            ]
+          },
+          "provenance": {
+            "packageName": "@nativescript/core",
+            "packageVersion": "9.1.4",
+            "declarationFile": "nativescript/node_modules/@nativescript/core/core-types/index.d.ts",
+            "sha256": "d5c082a1cbfd127191c5b003c5057272a4ce8d0a86afaaea6727f059c26d62a9"
+          },
+          "documentation": "dip\nDenotes a length number that is in device independent pixel units.",
+          "id": "15e8b9225cba5efeeb9f163598ce1e92b25b5351d3548c6ca8e5f6e51ebc5ba1"
+        },
+        {
+          "type": "LengthPxUnit",
+          "schema": {
+            "kind": "record",
+            "type": "LengthPxUnit",
+            "fields": [
+              {
+                "name": "unit",
+                "required": true,
+                "schema": {
+                  "kind": "scalar",
+                  "type": "\"px\"",
+                  "kinds": [
+                    "string"
+                  ],
+                  "broadKinds": [],
+                  "choices": [
+                    "px"
+                  ],
+                  "unsupportedBranches": []
+                },
+                "documentation": ""
+              },
+              {
+                "name": "value",
+                "required": true,
+                "schema": {
+                  "kind": "scalar",
+                  "type": "number",
+                  "kinds": [
+                    "number"
+                  ],
+                  "broadKinds": [
+                    "number"
+                  ],
+                  "choices": [],
+                  "unsupportedBranches": []
+                },
+                "documentation": ""
+              }
+            ]
+          },
+          "provenance": {
+            "packageName": "@nativescript/core",
+            "packageVersion": "9.1.4",
+            "declarationFile": "nativescript/node_modules/@nativescript/core/core-types/index.d.ts",
+            "sha256": "d5c082a1cbfd127191c5b003c5057272a4ce8d0a86afaaea6727f059c26d62a9"
+          },
+          "documentation": "px\nDenotes a length number that is in physical device pixels.",
+          "id": "c59f4603b7e8c692cb8df4b4a818a759597b99f9020a5b2ee0b6bc964a64a35e"
+        },
+        {
+          "type": "LengthPercentUnit",
+          "schema": {
+            "kind": "record",
+            "type": "LengthPercentUnit",
+            "fields": [
+              {
+                "name": "unit",
+                "required": true,
+                "schema": {
+                  "kind": "scalar",
+                  "type": "\"%\"",
+                  "kinds": [
+                    "string"
+                  ],
+                  "broadKinds": [],
+                  "choices": [
+                    "%"
+                  ],
+                  "unsupportedBranches": []
+                },
+                "documentation": ""
+              },
+              {
+                "name": "value",
+                "required": true,
+                "schema": {
+                  "kind": "scalar",
+                  "type": "number",
+                  "kinds": [
+                    "number"
+                  ],
+                  "broadKinds": [
+                    "number"
+                  ],
+                  "choices": [],
+                  "unsupportedBranches": []
+                },
+                "documentation": ""
+              }
+            ]
+          },
+          "provenance": {
+            "packageName": "@nativescript/core",
+            "packageVersion": "9.1.4",
+            "declarationFile": "nativescript/node_modules/@nativescript/core/core-types/index.d.ts",
+            "sha256": "d5c082a1cbfd127191c5b003c5057272a4ce8d0a86afaaea6727f059c26d62a9"
+          },
+          "documentation": "percent\nDenotes a normalized percent number.\n0% is represented as 0\n50% is represented as 0.5\n100% is represented as 1",
+          "id": "24e24c96e71074ec6dfe72cf9a0e368eede5107138b18660961fb3de864ec770"
+        }
+      ],
+      "opening": {
+        "kind": "branch",
+        "branchID": "15e8b9225cba5efeeb9f163598ce1e92b25b5351d3548c6ca8e5f6e51ebc5ba1",
+        "value": {
+          "kind": "record",
+          "members": [
+            {
+              "name": "unit",
+              "value": {
+                "kind": "scalar",
+                "scalar": "dip"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "kind": "scalar",
+                "scalar": 8
+              }
+            }
+          ]
+        }
+      },
+      "id": "abf3b078ce4ec4e98a7a15208dc80fafee51722b32f946a360040ce4d42030ef"
+    },
+    "unsupportedTypes": [
+      {
+        "type": "number",
+        "reason": "This scalar, template or other type form remains in the source editor."
+      },
+      {
+        "type": "\"auto\"",
+        "reason": "This scalar, template or other type form remains in the source editor."
+      },
+      {
+        "type": "`${number}dip`",
+        "reason": "This scalar, template or other type form remains in the source editor."
+      },
+      {
+        "type": "`${number}px`",
+        "reason": "This scalar, template or other type form remains in the source editor."
+      },
+      {
+        "type": "\"initial\"",
+        "reason": "This scalar, template or other type form remains in the source editor."
+      },
+      {
+        "type": "\"inherit\"",
+        "reason": "This scalar, template or other type form remains in the source editor."
+      },
+      {
+        "type": "\"unset\"",
+        "reason": "This scalar, template or other type form remains in the source editor."
+      },
+      {
+        "type": "\"revert\"",
+        "reason": "This scalar, template or other type form remains in the source editor."
+      },
+      {
+        "type": "`${number}%`",
+        "reason": "This scalar, template or other type form remains in the source editor."
+      }
+    ]
+  },
+  "diagnostics": []
+}

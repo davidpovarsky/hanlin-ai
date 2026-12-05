@@ -1,0 +1,56 @@
+{
+  "scope": "Real original SDK authoring service and compiler, no App UI or authored code execution",
+  "node": "v24.5.0",
+  "sdkZipSHA256": "324f990b8c122de4d60f8d0a70b882a71381839658e815e002e88fcd67ba0868",
+  "sdkManifestSHA256": "6c67e1b9fc5f96c6c2ac74a8eae55734b678bfb6f93cde2b84636621ba7687d4",
+  "sourceSHA256": "0dcf64f8b9acef4c06b217ba3c9ac0ed879b09a87a6e857464979457d6c167da",
+  "finalSourceSHA256": "2f7da16ab6580be1369f9c76dcec7d13aef69421e04260bd45f9d41fab136cd8",
+  "compiler": "5.9.3",
+  "steps": [
+    {
+      "name": "actual SDK branch identity and unit documentation",
+      "status": "PASS",
+      "branches": [
+        "LengthDipUnit",
+        "LengthPxUnit",
+        "LengthPercentUnit"
+      ],
+      "declarationSHA256": "d5c082a1cbfd127191c5b003c5057272a4ce8d0a86afaaea6727f059c26d62a9"
+    },
+    {
+      "name": "original compiler proposal and reopened px",
+      "status": "PASS",
+      "value": 12.5,
+      "sourceSHA256": "5bb01beb49ecdb1cab2ced48cb17e603f6a78778ba4ab15ab51a3612f5578d0c"
+    },
+    {
+      "name": "original compiler proposal and reopened %",
+      "status": "PASS",
+      "value": 0.25,
+      "sourceSHA256": "2f7da16ab6580be1369f9c76dcec7d13aef69421e04260bd45f9d41fab136cd8"
+    },
+    {
+      "name": "stale source is rejected without writing",
+      "status": "PASS",
+      "code": "NATIVE_VALUES_STALE_SOURCE"
+    },
+    {
+      "name": "wrong selected unit is rejected without writing",
+      "status": "PASS",
+      "code": "NATIVE_VALUES_INVALID_VALUE"
+    },
+    {
+      "name": "unknown alternative is rejected without writing",
+      "status": "PASS",
+      "code": "NATIVE_VALUES_UNSUPPORTED_TARGET"
+    },
+    {
+      "name": "proposed source passes original actual SDK validate",
+      "status": "PASS",
+      "compilerVersion": "5.9.3"
+    }
+  ],
+  "pending": [
+    "Actual app native Studio UI Apply/save/cancel/RTL/owner replacement"
+  ]
+}

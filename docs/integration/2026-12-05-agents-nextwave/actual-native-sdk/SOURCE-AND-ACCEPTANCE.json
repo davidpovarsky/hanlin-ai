@@ -1,0 +1,687 @@
+{
+  "qualifiedSource": "c4783e5ba680e671ee8a8d49e64d005b856f507e",
+  "qualifiedScope": "NativeValues original authoring service, authentic shipped declarations and TypeScript compiler; future wave only",
+  "sourceClosure": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/server.mjs",
+      "sha256": "7e1521b53b692c7d8a98b58b993c839b4ad4d0ff88671833d85bb4e2111c6d26",
+      "bytes": 125
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/esm-import-only/server.mjs",
+      "sha256": "af757b65e58926dae8f3589bb7dc0c59b02830f745ea6731676aa6ef8db42cd8",
+      "bytes": 590
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-call/server.mjs",
+      "sha256": "bf25ec65bbcc4ad87197761ef3480767a83db0e8acc4f833c7ccca4fa59b1aaf",
+      "bytes": 87
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-call/server.mjs",
+      "sha256": "1666731ee4e9de5e6dc5fb001b0a70e74e72b023f03fb4295daf0a7651806932",
+      "bytes": 95
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-sync-call/server.mjs",
+      "sha256": "be8004c181241556663195ccb4ec16be1945e92cadb321e7bad1e710a1fd628c",
+      "bytes": 103
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-sync-call/server.mjs",
+      "sha256": "d60241ae2bf053b0def9fb275a50df155e24e3018f4914fdb7c3ade25fe8f6d4",
+      "bytes": 95
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-call/server.mjs",
+      "sha256": "f48c749f711648c7a2e66a13f9b57ddf02bdf27c79c86bbe010bedaa14469786",
+      "bytes": 87
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-child-call/server.mjs",
+      "sha256": "469e6811ee4107c85e9c677ce9671cb97e27d0a09e75cde21b80c2c37cac0e2b",
+      "bytes": 99
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/get-builtin-call/server.mjs",
+      "sha256": "97d410354e56192ad76696be8fc87a2667f31e94427b79ea69ee85e625c735ec",
+      "bytes": 92
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/process-wrap-blocked/server.mjs",
+      "sha256": "f8fa6c96fde4f2ecbf2dde0501c302fe92d126cd7e932244e9d2886e53ba658f",
+      "bytes": 60
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-call/server.mjs",
+      "sha256": "3ad8fcd57978a902487b9cca7f9a7fed05e10e3201cf77308810e934e410a6b6",
+      "bytes": 89
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-sync-call/server.mjs",
+      "sha256": "77e660683b86d631a4ec91a19933d87e88ab23a1b1af33677c95ffa0d350ac67",
+      "bytes": 97
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/module-a.mjs",
+      "sha256": "3ad8fcd57978a902487b9cca7f9a7fed05e10e3201cf77308810e934e410a6b6",
+      "bytes": 89
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/server.mjs",
+      "sha256": "b475e1821d9ffa16c29e7ee7f84b42c43b97071a013c36450f32274af8ed72f1",
+      "bytes": 52
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/binding-blocked/server.mjs",
+      "sha256": "107ad2aec7efd4e2cda5882c8d885fe5fa47e872279b79a1f868c5e7478330fa",
+      "bytes": 31
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/cluster-blocked/server.mjs",
+      "sha256": "734230e94ef0bdf1ea36dd6fb2cf747ee6793da6253c54156819fd4d070fd50d",
+      "bytes": 18
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/direct-blocked/server.mjs",
+      "sha256": "35ef18067a5ebf605ecce7716a83867e86af0d3e4e962c4e4b6140f9c82e1573",
+      "bytes": 586
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/dynamic-blocked/server.mjs",
+      "sha256": "89f6cf99c2588c96b646a27509251e65d3dbcc83162b0f0d16b5d12ef05f9002",
+      "bytes": 574
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/server.mjs",
+      "sha256": "e32b05eac2c5aff8741a3789ea663508ba158e32daa351edfc646792095d3ddf",
+      "bytes": 35
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/fetch-compatibility-probe.mjs",
+      "sha256": "35074bed12cc9b999a442d2df93b52823d2b367e2ce71fad029ae16be2c108c3",
+      "bytes": 4278
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/get-builtin-blocked/server.mjs",
+      "sha256": "f4aaafa9ee2a7d17a9be772e7248445e0bda288ce76f66859f23f2a89444fde0",
+      "bytes": 583
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/mcp-reference-lifecycle.mjs",
+      "sha256": "b9731a89cf08147c9ab88b25e517e0935b757ff970f7c808085baf8dfe9fc2f6",
+      "bytes": 2463
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/module-a.mjs",
+      "sha256": "518dbab9b57fdde73a9d8d7a450ec07dee293c0b2293026ff901a0974cbf0cec",
+      "bytes": 29
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/server.mjs",
+      "sha256": "777da3779c5b19b5f52aa0d3e0377350771f11d034b0b2ee9b93da71edc88a1d",
+      "bytes": 566
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/server.mjs",
+      "sha256": "7e655246f02417a2d116db324363e9aee036ebf7de04d829a2e68bcb8a0670f8",
+      "bytes": 537
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/apple-type-overlays.test.mjs",
+      "sha256": "cee86207ee34add9c3232ae9688f82af44d6479eaf918dee2dbab67435c88766",
+      "bytes": 4207
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/archive-resources.test.mjs",
+      "sha256": "ef0caf9c8e714e3d943f0f14845c731f3a183c782bae055d9886a2b2a62b8712",
+      "bytes": 1757
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cablate-google-map.integration.mjs",
+      "sha256": "d9adab3a75c797ba3225b1c35f95b9bbc0f21da242f0db37fba94e16afa5bdc9",
+      "bytes": 2328
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+      "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc",
+      "bytes": 1726
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/compatibility.test.mjs",
+      "sha256": "f2abaa0927107ca4ed1761637077381967127c48ca4ae4613b83d21ab91e6cce",
+      "bytes": 16080
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-input.test.mjs",
+      "sha256": "36da4dac42aefe9c0d08e46d8146e848ed642c12618c0fb9aad4ebad4054affb",
+      "bytes": 14443
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+      "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa",
+      "bytes": 23830
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-compatibility.test.mjs",
+      "sha256": "72b68cd74580c9bac8f48f01eb38dec4c8e1ca1541f57191dad29eae9041b7f5",
+      "bytes": 1048
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-conformance.test.mjs",
+      "sha256": "4057560be54e16a5c1a3193852ff15534c352bdf02ba80ad1258a3c0a5ff8dfe",
+      "bytes": 1549
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs",
+      "sha256": "dcefef013c3a86fba4a8419a8aa42114f415419cff88342de309d7d727f98140",
+      "bytes": 16520
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-dependency-patches.test.mjs",
+      "sha256": "404fb0ad2f3fca8597e03aaa48b6d4ffc98938ec71774806baaf2bbe3118718a",
+      "bytes": 4424
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-operations.test.mjs",
+      "sha256": "d83cacb3e3ce67dbee05d44637067f78a32ef48c991698cdd603b4842ef94f02",
+      "bytes": 7766
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host.test.mjs",
+      "sha256": "9ebc3c45ab85b11f66b3d31d6bf8fc92c40772a05b2035d3092b631f130ee42e",
+      "bytes": 23804
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/job-terminal-publication.test.mjs",
+      "sha256": "0b01e02fa3c3792e78ed0c8e79817176c62256e732c925438ec2340ffaa25acf",
+      "bytes": 2407
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/lifecycle.integration.mjs",
+      "sha256": "250459bbe1026aaea1ff91610c409a783525072ff8ef5c56afb67ee8fd184e77",
+      "bytes": 15541
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-cancellation-ordering.test.mjs",
+      "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2",
+      "bytes": 17905
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-event-stream-lifetime.test.mjs",
+      "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756",
+      "bytes": 11584
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-install-lifecycle.test.mjs",
+      "sha256": "2b9b60e58bb374daaa4650c9e3907545f13dea699139b0ec0fb117200cffe2e8",
+      "bytes": 4248
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-large-probe.test.mjs",
+      "sha256": "a3ebc3f8f39167dc48825a6c6c41bf41dcea071ffbe788d3c775828c90f50df2",
+      "bytes": 4881
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-large-transport.test.mjs",
+      "sha256": "f3ea855dabb03883ae87db7a06acae4936a6be01a13e344bd1f974e762cf5b7b",
+      "bytes": 7580
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-package-generations.test.mjs",
+      "sha256": "96ea36d1338f056e0bff77adef5c0bbd60cca586af5d37c3c87436eecdc341dc",
+      "bytes": 3499
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-server-regression.integration.mjs",
+      "sha256": "9d206b38579703a08800ecdb62b42a4f53666224ccd5611716ab7917ffcadf0b",
+      "bytes": 2354
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-assistant-tools.test.mjs",
+      "sha256": "b8f86abaa554036ee22b12cbd25f0b61fad536432b98d9ad583dc3bc455c9cda",
+      "bytes": 17504
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "sha256": "c0488941c09d6de75835f5c2a831508ece2dcf749a0b808ced11dcf95b82c214",
+      "bytes": 38723
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-component-outline.test.mjs",
+      "sha256": "40c24d0e5ca1e2f2236f8e9ec722ccfd39830a2cae6c5b18327b9ea0e0f4ad0c",
+      "bytes": 11514
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs",
+      "sha256": "c14d3e387d9f9e35890a61acee89ac917f911610ef9752425012370697789b6f",
+      "bytes": 27580
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-native-presentation.integration.mjs",
+      "sha256": "12000ca578a0aab96685faa544a2f70647f7b9462f18df2ea52f5b1e9d0c54b1",
+      "bytes": 10354
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-sdk-resolution.test.mjs",
+      "sha256": "5feff98ed62727330f2a64abedff0d4a3af9f71d5a8b1f7c8e39396c90e7d65f",
+      "bytes": 9062
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-bindings.test.mjs",
+      "sha256": "f12a70b217a5d219d0f89e3136ecf915e067b9b00d9401517a596ea1fe93bef1",
+      "bytes": 17424
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-composition.test.mjs",
+      "sha256": "1a7f5f63a17e0ea222af5118e888ee8616950c98e2adba379161af659ab1e9d5",
+      "bytes": 23543
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+      "sha256": "b9b9b081380d1440809483c37ee2f894361de08511a818d663de51a5db824614",
+      "bytes": 24555
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-property-insertion.test.mjs",
+      "sha256": "8eb9f046b015329c0fb11a7e5443605028d11e5cea83e0a0a692175028c8f1f3",
+      "bytes": 19113
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structure.test.mjs",
+      "sha256": "48a1da6add60db242f3b4bf729896a02ad2c56265b9705bebe82dd9842ab58ee",
+      "bytes": 20955
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs",
+      "sha256": "9dae5a3206d1d8bb26f2f9afe1b4df34f3215c2b42c0c9d8cd9d9f31c3541564",
+      "bytes": 22547
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/native-commands.test.mjs",
+      "sha256": "499815fe8fefeac546c6ef2b494f064ed7e9e5d388c5ebddf374a15b3f0524cd",
+      "bytes": 17520
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/network-diagnostics.test.mjs",
+      "sha256": "8d0c8edfc99e5ca37f75b7bcceb68f04fb0b637c2be7f1d4749ad48a3f5faba5",
+      "bytes": 2160
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/optional-lifecycle.test.mjs",
+      "sha256": "54d1ed12d8f044fda90e1ab5a81af5f7b33d306aa6c97a29479835912353f0b7",
+      "bytes": 11245
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/package-lifecycle.test.mjs",
+      "sha256": "c7d0fb58af6b07e61bfd235e01bdb9d11483254ed0601d4f9363b375c2e0f2f9",
+      "bytes": 16334
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/package-validation.test.mjs",
+      "sha256": "6cfec074c956d98500c6c840f83970d2ec6ee076e1abb9024701af2dc34dc2df",
+      "bytes": 5143
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/portable-shell.test.mjs",
+      "sha256": "709ad1b564b1f7a0daa87a35059d25dd8f4bd89db28bdcf4f4436a0706801b8a",
+      "bytes": 6081
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-capabilities.test.mjs",
+      "sha256": "2c8fd6849c15517c1af5eb347533a174ab76f4c2d7cd50bc6881f7a7aa51d0ae",
+      "bytes": 750
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-command-broker.test.mjs",
+      "sha256": "31d9ba300648b0c13c558d49e99956aa6f6dbde8b833327cad7501ef5778b383",
+      "bytes": 9794
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-package-target.test.mjs",
+      "sha256": "4ec582aa39ccbcb236e5b225f007b84a02127544adbc92c4a3096a349e4f64e0",
+      "bytes": 11905
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime.test.mjs",
+      "sha256": "cbd84f7ef1d192ec3ba171982f6597aafea72e7efa4be14f69e207b9dbfee320",
+      "bytes": 9258
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/server-everything.integration.mjs",
+      "sha256": "9789308a914581e96608eb80b192cfc39d4af945aac8b7939dcea79d307bc022",
+      "bytes": 3172
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs",
+      "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c",
+      "bytes": 7594
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/warning-diagnostics.test.mjs",
+      "sha256": "40a6a53c243c06a01bf64b341ac535c6131b143c76fb1d598030fd0708ef28c1",
+      "bytes": 2148
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/workspace-io.test.mjs",
+      "sha256": "d817d3b2d244013c900dfa2b72287bee4d577a07b4a1cb3aaddd4b681ab9f2a2",
+      "bytes": 3020
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+      "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+      "bytes": 4700
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apply-host-dependency-patches.mjs",
+      "sha256": "ad74dbf9ffdf23d8fe0a75905f11cf52760a0d815e601813fea9bab1aa2d5d96",
+      "bytes": 3793
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/cli-preload.mjs",
+      "sha256": "f1443f786a3fe2e80c735c819242c311399f666cbaf80c6d89813e2903e5a833",
+      "bytes": 772
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/diagnostic-worker.mjs",
+      "sha256": "2b7d4ecd3651521ccef6b3860ca13ba530e03b040e627c96f1e6ec87ffb95ddc",
+      "bytes": 288
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-context.mjs",
+      "sha256": "ab9d145b80ffcae8f4e8fccd02e4c8f5db67f15dae57f5cacea49ed84424e4c7",
+      "bytes": 2959
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-input.mjs",
+      "sha256": "127a06f12bb687736c0e28a7fd0a8f6e060325d4b518e487ed37c0bef8b5c3b0",
+      "bytes": 3986
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-jobs.mjs",
+      "sha256": "2a0f274b8a7e63512fdd53df3f713abfa717a8e6cec8c373d96ed131d3bb98b6",
+      "bytes": 27376
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-modules.mjs",
+      "sha256": "3a581b4f68a80b39ae013a0e345d973146533551eb1d6166e09cf970357e0252",
+      "bytes": 3438
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-worker.mjs",
+      "sha256": "92e0368e0ab09270c8ab3f0a4c989b570c0f7bebb0d2a41fda35b7efb9e993f1",
+      "bytes": 1284
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/fetch-compatibility.mjs",
+      "sha256": "e1c2bdbe192a2d9b3f0e0aed7141796d91a730d76ce8746015eef1e4a5fff483",
+      "bytes": 2341
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/global-package-manager.mjs",
+      "sha256": "8a6e55845061cad50c7a8bb8ff4ec98714f83de261c51d1c8bca6d223116c010",
+      "bytes": 14165
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/global-package-state.mjs",
+      "sha256": "1ec7ffe20def4025cec4d228b8432c9d9950d01ccdf5b076a3c4b92dd3a16a5c",
+      "bytes": 4994
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/host.mjs",
+      "sha256": "a1bf74d62317fcfb96dac86dbd0b1919e0473962d431f08e08aa5f6a718c953f",
+      "bytes": 45339
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/lifecycle-executor.mjs",
+      "sha256": "f989f12f516ab4e9ef4bc2471ba0603cc566716d746444ab5364c1f415653c92",
+      "bytes": 3041
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/lifecycle-planner.mjs",
+      "sha256": "7e8937094fed66ae25fbdac8bfc3fd5a91779855a51bbe2f97517d313e137b58",
+      "bytes": 8117
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/mcp-framing.mjs",
+      "sha256": "6c558bb28dae24ea4582450a0af7067bbbb7cee9d675e6ccb047ce3140eebffb",
+      "bytes": 823
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/mcp-package-generations.mjs",
+      "sha256": "67b608d52a7bdc7dea854c50e777ab4d466517958903bcc746a13e98a132d96c",
+      "bytes": 4714
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+      "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+      "bytes": 15917
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "sha256": "cf6485653e364df3ae26c7dac8d28aed8717ebc82022e07b6bbc24f88a4e8a5a",
+      "bytes": 95975
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+      "sha256": "dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145",
+      "bytes": 3884
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+      "sha256": "fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f",
+      "bytes": 11252
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+      "sha256": "93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c",
+      "bytes": 27975
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+      "sha256": "827fb0167b40c8e90bf5be7c0b6f44945d6232d54287a56ad215daed430c79b8",
+      "bytes": 15022
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+      "sha256": "95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc",
+      "bytes": 8268
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+      "sha256": "f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1",
+      "bytes": 12333
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+      "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c",
+      "bytes": 20761
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/native-commands.mjs",
+      "sha256": "352a093ac98735d06c4b03c8660f7618d04857603b6fb589a062a4441bfa0988",
+      "bytes": 7586
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/network-diagnostics.mjs",
+      "sha256": "e8cda97ae01cae485138c1f9d01f246935ece9c26da3cfd5f94e09bd08c6bc26",
+      "bytes": 5777
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/optional-lifecycle.mjs",
+      "sha256": "1f668656e67d4be59536fd606f7ab92ef2587d45d3f9fc1fb509eedd3a8134ba",
+      "bytes": 6601
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-compatibility.mjs",
+      "sha256": "32424b3a6e153d655677c524e85ab6b96a1085941d7d356906cfe3dfd609cd45",
+      "bytes": 19815
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-installer.mjs",
+      "sha256": "fbc7c68aafafdbc8b80a8ff70466ab0d2b780a733975d4442a887cb7a884ee05",
+      "bytes": 16910
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-validation.mjs",
+      "sha256": "b95da83e38ee55603712c17fed092232c8f23a13ce7c86d3bba1c450d185560c",
+      "bytes": 3515
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/portable-shell.mjs",
+      "sha256": "2059b49ae6e86d45d8533e2a2bd66e2f9604307c73b3784f04c370f8c87b91f3",
+      "bytes": 5259
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/runtime-capabilities.mjs",
+      "sha256": "43bd9d0fe8696a9578ec6df30b5c7e86b7f265c77013ee11f1bd28234180b2fa",
+      "bytes": 2133
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/runtime-command-broker.mjs",
+      "sha256": "4e208da349560179aa791745fa415b077b5e4ea463008154b2f377833036dffc",
+      "bytes": 5880
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/runtime-command-client.mjs",
+      "sha256": "621af880e349fd99b6ec888e0d8cefa0fa4b447c64d96a7216c4d8d2803d1bc7",
+      "bytes": 3434
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/runtime-command-resolution.mjs",
+      "sha256": "827f8862daff087ab3526ff713c9014b3f87593a28b987ef072094ba2a540328",
+      "bytes": 2326
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/runtime-probe.mjs",
+      "sha256": "8f6c140c337ea0524747450162ce8a712bc9c0142e305ad6fc3c24de2ba442b7",
+      "bytes": 14737
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/server-worker.mjs",
+      "sha256": "53255b3b3d1cd77671219afa2dde6440636250804b3719e32b2d50e2add8a2d1",
+      "bytes": 13404
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/typescript-compiler.mjs",
+      "sha256": "5087914fff6d01aa9c264d99c6620aa45f70cf55630261590fc696bb952b95b7",
+      "bytes": 9112
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/warning-diagnostics.mjs",
+      "sha256": "b2d4111e9f22f2ae9c1ef61716040646b9e1e5aa7f93d4b7fc2a16ae3fe73d08",
+      "bytes": 585
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+      "sha256": "ab2fb5e77dff9ebfba65dc211d7183e1b0ffe0f38225e290cc48c87cbdfd8873",
+      "bytes": 5106
+    }
+  ],
+  "sdkZIP": {
+    "sha256": "324f990b8c122de4d60f8d0a70b882a71381839658e815e002e88fcd67ba0868",
+    "extractedBy": "handoff_mail/Core",
+    "extractionReceiptSHA256": "1d18c1e19e1813fd7300f747bdf474b7d1f75d931bac71f028e64d52f5f43d36",
+    "readOnlyPath": "/Users/m1/builds/hanlin-integration-p0-native-7d404929/host-sdk-readonly/MiniAppSDK"
+  },
+  "results": {
+    "actualSDKChecks": 7,
+    "passed": 7,
+    "failed": 0,
+    "originalCompiler": "5.9.3",
+    "originalNode": "24.5.0",
+    "originalNativeScriptCore": "9.1.4"
+  },
+  "gatesStillPending": [
+    "Native app Studio UI apply/save/cancel and stale-owner actions",
+    "Real RTL and navigation acceptance",
+    "Full future Host/App integration gate"
+  ],
+  "evidence": [
+    {
+      "path": "ACTUAL-SDK-ACCEPTANCE.json",
+      "sha256": "150bb93923901902278995e0cb40a79fb8bd0f800c2ba7d6d99c22a0c682004c",
+      "bytes": 1904
+    },
+    {
+      "path": "actual-sdk-opening.json",
+      "sha256": "843fd17174ecb5e0361e008364eb7678d6fb56734703e2b16f8be07965f2ce6f",
+      "bytes": 1501047
+    },
+    {
+      "path": "actual-sdk-probe.json",
+      "sha256": "05ab426dc3e66a91a5f330b37d62419984290ff57642756b4b930561c18e444b",
+      "bytes": 9454
+    },
+    {
+      "path": "actual-sdk-probe.mjs",
+      "sha256": "daab9cab276afa22fed33c976d249b4c4006344b251531f0b981bb9998486f73",
+      "bytes": 2981
+    },
+    {
+      "path": "actual-sdk-acceptance.mjs",
+      "sha256": "80ab1ef5f788f3c2cb949b78be3fc884e51764228a1029b26105e4e695709ee7",
+      "bytes": 6831
+    },
+    {
+      "path": "proposal-px.json",
+      "sha256": "c8039fd058e3d9efe23f803f4f4f8caa2ec16a7782f47c075016afb994381dce",
+      "bytes": 1502072
+    },
+    {
+      "path": "proposal-percent.json",
+      "sha256": "ea759960bcd796bbfac33389bcef4158a0738c1ff55f7796acbd6550071f3d19",
+      "bytes": 1502085
+    },
+    {
+      "path": "reopened-px.json",
+      "sha256": "08be064a1a0e3cc45fcf3304d81fef18e57ff34c5f2869049348c448db6368ed",
+      "bytes": 1501056
+    },
+    {
+      "path": "reopened-percent.json",
+      "sha256": "6fc63355b40fc2bf508b8d0c43b1d05bce0ccd15966f592e52be154bbde02d4b",
+      "bytes": 1501054
+    },
+    {
+      "path": "rejected-stale-source.json",
+      "sha256": "4c35e0dd6042ec1f7456753a4bc4592a23fcfb145400523df6b79978ca91ae0b",
+      "bytes": 1501244
+    },
+    {
+      "path": "rejected-wrong-selected-unit.json",
+      "sha256": "0850503139a39c8d16b00ebcda2669948435914c6291f2a14fce95f6a4bb046c",
+      "bytes": 1501267
+    },
+    {
+      "path": "rejected-unknown-alternative.json",
+      "sha256": "aceef15c56e5f6b25a6480541d7dfeb8843bd88e8373588b88eff991f8ba9268",
+      "bytes": 1501267
+    },
+    {
+      "path": "actual-sdk-validation.json",
+      "sha256": "fc8ce5a2fd6e4d7ffe118e41fc783df6340248c356536fe8e9612d982e6bcc18",
+      "bytes": 990
+    },
+    {
+      "path": "acceptance-01.log",
+      "sha256": "00a44aa9061e8a6bc6c36e6b7a8a1a3e95c8ce0b703f8d974d6159604570cb78",
+      "bytes": 422
+    },
+    {
+      "path": "acceptance-01-result.json",
+      "sha256": "b3f00d6ad39227d47abde133365c241184c372f30d38befd801d353535c08de0",
+      "bytes": 9
+    },
+    {
+      "path": "probe-01.log",
+      "sha256": "9c35b523934198554a2833e24fe505a149ae30463a83e6ee04233890273a80dc",
+      "bytes": 4804
+    },
+    {
+      "path": "probe-01-result.json",
+      "sha256": "b3f00d6ad39227d47abde133365c241184c372f30d38befd801d353535c08de0",
+      "bytes": 9
+    }
+  ]
+}

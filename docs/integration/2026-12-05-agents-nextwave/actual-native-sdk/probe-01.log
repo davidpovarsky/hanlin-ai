@@ -1,0 +1,180 @@
+{
+  "status": "supported",
+  "property": "width",
+  "branches": [
+    {
+      "type": "LengthDipUnit",
+      "provenance": {
+        "packageName": "@nativescript/core",
+        "packageVersion": "9.1.4",
+        "declarationFile": "nativescript/node_modules/@nativescript/core/core-types/index.d.ts",
+        "sha256": "d5c082a1cbfd127191c5b003c5057272a4ce8d0a86afaaea6727f059c26d62a9"
+      },
+      "documentation": "dip\nDenotes a length number that is in device independent pixel units.",
+      "schema": {
+        "kind": "record",
+        "type": "LengthDipUnit",
+        "fields": [
+          {
+            "name": "unit",
+            "required": true,
+            "schema": {
+              "kind": "scalar",
+              "type": "\"dip\"",
+              "kinds": [
+                "string"
+              ],
+              "broadKinds": [],
+              "choices": [
+                "dip"
+              ],
+              "unsupportedBranches": []
+            },
+            "documentation": ""
+          },
+          {
+            "name": "value",
+            "required": true,
+            "schema": {
+              "kind": "scalar",
+              "type": "number",
+              "kinds": [
+                "number"
+              ],
+              "broadKinds": [
+                "number"
+              ],
+              "choices": [],
+              "unsupportedBranches": []
+            },
+            "documentation": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "LengthPxUnit",
+      "provenance": {
+        "packageName": "@nativescript/core",
+        "packageVersion": "9.1.4",
+        "declarationFile": "nativescript/node_modules/@nativescript/core/core-types/index.d.ts",
+        "sha256": "d5c082a1cbfd127191c5b003c5057272a4ce8d0a86afaaea6727f059c26d62a9"
+      },
+      "documentation": "px\nDenotes a length number that is in physical device pixels.",
+      "schema": {
+        "kind": "record",
+        "type": "LengthPxUnit",
+        "fields": [
+          {
+            "name": "unit",
+            "required": true,
+            "schema": {
+              "kind": "scalar",
+              "type": "\"px\"",
+              "kinds": [
+                "string"
+              ],
+              "broadKinds": [],
+              "choices": [
+                "px"
+              ],
+              "unsupportedBranches": []
+            },
+            "documentation": ""
+          },
+          {
+            "name": "value",
+            "required": true,
+            "schema": {
+              "kind": "scalar",
+              "type": "number",
+              "kinds": [
+                "number"
+              ],
+              "broadKinds": [
+                "number"
+              ],
+              "choices": [],
+              "unsupportedBranches": []
+            },
+            "documentation": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "LengthPercentUnit",
+      "provenance": {
+        "packageName": "@nativescript/core",
+        "packageVersion": "9.1.4",
+        "declarationFile": "nativescript/node_modules/@nativescript/core/core-types/index.d.ts",
+        "sha256": "d5c082a1cbfd127191c5b003c5057272a4ce8d0a86afaaea6727f059c26d62a9"
+      },
+      "documentation": "percent\nDenotes a normalized percent number.\n0% is represented as 0\n50% is represented as 0.5\n100% is represented as 1",
+      "schema": {
+        "kind": "record",
+        "type": "LengthPercentUnit",
+        "fields": [
+          {
+            "name": "unit",
+            "required": true,
+            "schema": {
+              "kind": "scalar",
+              "type": "\"%\"",
+              "kinds": [
+                "string"
+              ],
+              "broadKinds": [],
+              "choices": [
+                "%"
+              ],
+              "unsupportedBranches": []
+            },
+            "documentation": ""
+          },
+          {
+            "name": "value",
+            "required": true,
+            "schema": {
+              "kind": "scalar",
+              "type": "number",
+              "kinds": [
+                "number"
+              ],
+              "broadKinds": [
+                "number"
+              ],
+              "choices": [],
+              "unsupportedBranches": []
+            },
+            "documentation": ""
+          }
+        ]
+      }
+    }
+  ],
+  "opening": {
+    "kind": "branch",
+    "branchID": "15e8b9225cba5efeeb9f163598ce1e92b25b5351d3548c6ca8e5f6e51ebc5ba1",
+    "value": {
+      "kind": "record",
+      "members": [
+        {
+          "name": "unit",
+          "value": {
+            "kind": "scalar",
+            "scalar": "dip"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "kind": "scalar",
+            "scalar": 8
+          }
+        }
+      ]
+    }
+  },
+  "diagnostics": []
+}
