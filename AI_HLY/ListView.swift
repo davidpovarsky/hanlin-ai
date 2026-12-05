@@ -485,6 +485,14 @@ struct ListView: View {
                 selectWorkspaceConversation(record)
             }
         })
+        .onChange(of: useCompactWorkspace) { _, compact in
+            // The native sidebar is removed in compact layout. Select the
+            // retained detail once at this layout boundary; native navigation
+            // still owns subsequent writes to its preferred-column binding.
+            if compact, preferredCompactColumn != .detail {
+                preferredCompactColumn = .detail
+            }
+        }
         .onGeometryChange(for: CGFloat.self) { proxy in
             proxy.size.width
         } action: { newWidth in
