@@ -24,7 +24,7 @@ struct HanlinMessageActionBarMotionTests {
                 control.state.isCopied = target
                 let transient = try await host.waitForTransient(endpoints, began: began)
                 interruption.apply(to: control)
-                let settled = try host.capture()
+                let settled = try await host.captureAfterNativeCommit()
                 try #require(began.duration(to: ContinuousClock().now) < .milliseconds(360),
                     "The interrupted frame must precede the original 0.8-second row spring")
                 try #require(endpoints.matches(settled, active: target),
@@ -173,11 +173,21 @@ struct HanlinMessageActionBarMotionTests {
 
     @MainActor @Observable
     fileprivate final class Control {
-        var state = HanlinMessageActionState(canSavePersonal: false, isResponding: true)
-        var branchVisible = true
-        var phase = ScenePhase.active
-        var preset = ChatMotionPreset.relaxed
+        var state = HanlinMessageActionState(canSavePersonal: false, isResponding: true) {
+            didSet { recordInputChange("state") }
+        }
+        var branchVisible = true { didSet { recordInputChange("branch") } }
+        var phase = ScenePhase.active { didSet { recordInputChange("scene") } }
+        var preset = ChatMotionPreset.relaxed { didSet { recordInputChange("preset") } }
         var actions: [String] = []
+        @ObservationIgnored var inputChanges: [[String: Any]] = []
+
+        private func recordInputChange(_ field: String) {
+            let changedAt = ProcessInfo.processInfo.systemUptime
+            guard inputChanges.count < 128 else { return }
+            inputChanges.append(["field": field, "changedUptime": changedAt,
+                "input": Input(self).report])
+        }
     }
 
     /// An immutable value read by this original fixture body and delivered to
@@ -195,8 +205,15 @@ struct HanlinMessageActionBarMotionTests {
             preset = control.preset
         }
 
+        // This code is also drawn by SwiftUI in the same fixture body as the
+        // original row. A UIKit marker update alone does not witness that frame.
+        var renderCode: UInt32 {
+            let value = "\(state.isCopied)|\(state.isSpeaking)|\(branchVisible)|\(phase)|\(preset.rawValue)"
+            return value.utf8.reduce(UInt32(2_166_136_261)) { ($0 ^ UInt32($1)) &* 16_777_619 }
+        }
+
         var report: [String: Any] {
-            ["copied": state.isCopied, "copyFeedback": state.copyFeedback,
+            ["renderCode": renderCode, "copied": state.isCopied, "copyFeedback": state.copyFeedback,
              "speechPreparing": state.isSpeechPreparing, "speaking": state.isSpeaking,
              "translating": state.isTranslating, "translated": state.isTranslated,
              "personallySaved": state.isPersonallySaved, "canSavePersonal": state.canSavePersonal,
@@ -219,6 +236,7 @@ struct HanlinMessageActionBarMotionTests {
     private final class Recorder {
         weak var row: UIView?
         weak var raster: UIView?
+        weak var witness: UIView?
         weak var editor: UITextView?
         var deliveredInput: DeliveredInput?
         var deliveryCount = 0
@@ -243,6 +261,15 @@ struct HanlinMessageActionBarMotionTests {
                     .padding(.top, 8)
                     .frame(width: 320, height: 72, alignment: .topLeading)
                     .background(Marker(region: .raster, input: Input(control), recorder: recorder))
+                    .overlay {
+                        RenderedInputWitness(code: Input(control).renderCode)
+                            .frame(width: 136, height: 4)
+                            .background(Marker(region: .witness, input: Input(control), recorder: recorder))
+                            // The existing row raster ends at y=72 and the
+                            // editor begins at y=88. Use only their spacing;
+                            // keep every original raster pixel unchanged.
+                            .position(x: 68, y: 80)
+                    }
                     .onAppear { recorder.appearances += 1 }
                     .onDisappear { recorder.disappearances += 1 }
                 NativeEditor(recorder: recorder).frame(width: 320, height: 72)
@@ -259,7 +286,28 @@ struct HanlinMessageActionBarMotionTests {
         }
     }
 
-    private enum Region { case row, raster }
+    /// A native SwiftUI raster witness outside the original measured action row.
+    /// It identifies the first captured frame containing the requested input;
+    /// observation never waits for the row pixels to match their endpoint.
+    private struct RenderedInputWitness: View {
+        let code: UInt32
+        var body: some View {
+            HStack(spacing: 0) {
+                Color(.sRGB, red: 0, green: 0, blue: 1, opacity: 1).frame(width: 4)
+                ForEach(0..<32, id: \.self) { bit in
+                    (code & (UInt32(1) << bit) == 0 ? Color.black : Color.white)
+                        .frame(width: 4)
+                }
+                Color(.sRGB, red: 1, green: 0, blue: 0, opacity: 1).frame(width: 4)
+            }
+            .environment(\.layoutDirection, .leftToRight)
+            .transaction { $0.animation = nil; $0.disablesAnimations = true }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
+    }
+
+    private enum Region { case row, raster, witness }
 
     private struct Marker: UIViewRepresentable {
         let region: Region
@@ -282,6 +330,7 @@ struct HanlinMessageActionBarMotionTests {
                 recorder.deliveredInput = DeliveredInput(input: input,
                     sequence: recorder.deliveryCount, uptime: ProcessInfo.processInfo.systemUptime)
             case .raster: recorder.raster = view
+            case .witness: recorder.witness = view
             }
         }
     }
@@ -316,6 +365,9 @@ struct HanlinMessageActionBarMotionTests {
         let deliveredAfterDraw: DeliveredInput?
         let rowRectBeforeDraw: CGRect
         let rowRectAfterDraw: CGRect
+        let renderedInputCode: UInt32?
+        let witnessRect: CGRect
+        let nativeCommitUptime: TimeInterval?
 
         var report: [String: Any] {
             ["captureStartedUptime": started, "captureCompletedUptime": completed,
@@ -323,7 +375,10 @@ struct HanlinMessageActionBarMotionTests {
              "nativeMarkerBeforeDraw": deliveredBeforeDraw?.report as Any? ?? NSNull(),
              "nativeMarkerAfterDraw": deliveredAfterDraw?.report as Any? ?? NSNull(),
              "rowRectBeforeDraw": NSCoder.string(for: rowRectBeforeDraw),
-             "rowRectAfterDraw": NSCoder.string(for: rowRectAfterDraw)]
+             "rowRectAfterDraw": NSCoder.string(for: rowRectAfterDraw),
+             "renderedInputCode": renderedInputCode as Any? ?? NSNull(),
+             "witnessRect": NSCoder.string(for: witnessRect),
+             "nativeCommitUptime": nativeCommitUptime as Any? ?? NSNull()]
         }
     }
 
@@ -333,6 +388,31 @@ struct HanlinMessageActionBarMotionTests {
         let rowRect: CGRect
         let rgba: [UInt8]
         let observation: CaptureObservation
+
+        static func renderedInputCode(from rgba: [UInt8], width: Int, height: Int) -> UInt32? {
+            guard width >= 136, height >= 4 else { return nil }
+            // CGImage/context row origins may differ. The two color anchors
+            // identify the witness, without assuming a bitmap vertical origin.
+            for y in [2, height - 3] {
+              for originX in [0, width - 136] {
+                func pixel(_ x: Int) -> (UInt8, UInt8, UInt8) {
+                    let offset = (y * width + originX + x) * 4
+                    return (rgba[offset], rgba[offset + 1], rgba[offset + 2])
+                }
+                let start = pixel(2), end = pixel(134)
+                guard start.2 > 220 && start.0 < 40 && end.0 > 220 && end.2 < 40 else { continue }
+                var code: UInt32 = 0
+                var complete = true
+                for bit in 0..<32 {
+                    let p = pixel(6 + 4 * bit)
+                    if min(p.0, min(p.1, p.2)) > 240 { code |= UInt32(1) << bit }
+                    else if max(p.0, max(p.1, p.2)) >= 15 { complete = false; break }
+                }
+                if complete { return code }
+              }
+            }
+            return nil
+        }
 
         var inkPixels: Int {
             stride(from: 0, to: rgba.count, by: 4).reduce(0) {
@@ -406,6 +486,7 @@ struct HanlinMessageActionBarMotionTests {
         private var captureTrace: [CaptureObservation] = []
         private var omittedTraceSamples = 0
         private var lastCapture: Sample?
+        private var lastNativeCommitUptime: TimeInterval?
 
         init(control: Control, scene: UIWindowScene) {
             self.control = control
@@ -485,6 +566,12 @@ struct HanlinMessageActionBarMotionTests {
             feedback.set(true, on: control)
             let active = try await waitForStableSample()
             try #require(inactive.rect == active.rect && inactive.rgba.count == active.rgba.count)
+            for sample in [inactive, active] {
+                try #require(sample.observation.renderedInputCode == sample.observation.requested.renderCode,
+                    "Endpoint references must contain the requested SwiftUI-rendered input")
+            }
+            // The witness is captured outside this original raster. Preserve
+            // the original all-pixel endpoint mask without excluding any rows.
             let offsets = stride(from: 0, to: inactive.rgba.count, by: 4).filter { index in
                 (0..<3).contains { abs(Int(inactive.rgba[index + $0]) - Int(active.rgba[index + $0])) > 12 }
             }
@@ -579,14 +666,27 @@ struct HanlinMessageActionBarMotionTests {
         private enum ObservationFailure: Error { case noStableEndpoint, requiredStateMissing }
 
         func captureAfterNativeCommit() async throws -> Sample {
-            // Input-marker delivery is not a rendered-frame completion. Observe
-            // the first real UIKit transaction commit after this state edit;
-            // keep the caller's original 200 ms interruption deadline unchanged.
+            let expected = Input(control).renderCode
+            let deadline = ContinuousClock().now.advanced(by: .milliseconds(200))
+            repeat {
+                // Acquire the first native commit containing the new input.
+                // Never wait for the action row to match its expected endpoint.
+                // The caller still measures its original input-event deadline.
+                try await waitForNativeCommit(before: deadline)
+                let sample = try capture()
+                if sample.observation.renderedInputCode == expected { return sample }
+            } while ContinuousClock().now < deadline
+            throw ObservationFailure.requiredStateMissing
+        }
+
+        private func waitForNativeCommit(before deadline: ContinuousClock.Instant) async throws {
+            let remaining = ContinuousClock().now.duration(to: deadline)
+            guard remaining > .zero else { throw ObservationFailure.requiredStateMissing }
             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
                 let link = UIUpdateLink(view: controller.view)
                 var completed = false
                 let timeout = Task { @MainActor in
-                    try await Task.sleep(for: .milliseconds(200))
+                    try await Task.sleep(for: remaining)
                     guard !completed else { return }
                     completed = true
                     link.isEnabled = false
@@ -595,6 +695,7 @@ struct HanlinMessageActionBarMotionTests {
                 link.addAction(to: .afterCATransactionCommit) { link, _ in
                     guard !completed else { return }
                     completed = true
+                    self.lastNativeCommitUptime = ProcessInfo.processInfo.systemUptime
                     link.isEnabled = false
                     timeout.cancel()
                     continuation.resume()
@@ -602,7 +703,6 @@ struct HanlinMessageActionBarMotionTests {
                 link.requiresContinuousUpdates = true
                 link.isEnabled = true
             }
-            return try capture()
         }
 
         func capture() throws -> Sample {
@@ -616,37 +716,43 @@ struct HanlinMessageActionBarMotionTests {
             controller.view.layoutIfNeeded()
             let row = try #require(recorder.row)
             let raster = try #require(recorder.raster)
+            let witness = try #require(recorder.witness)
             try #require(row.window === window && raster.window === window)
+            try #require(witness.window === window)
             let windowBounds = window.bounds
             let rasterBounds = raster.convert(raster.bounds, to: window)
             let rowBounds = row.convert(row.bounds, to: window)
-            for bounds in [windowBounds, rasterBounds, rowBounds] {
+            let witnessBounds = witness.convert(witness.bounds, to: window)
+            for bounds in [windowBounds, rasterBounds, rowBounds, witnessBounds] {
                 try #require([bounds.minX, bounds.minY, bounds.width, bounds.height].allSatisfy { $0.isFinite }
                     && bounds.width > 0 && bounds.height > 0,
                     "Native pixel observation requires finite positive geometry")
             }
             let rect = rasterBounds.integral
             let rowRect = rowBounds.integral
+            let witnessRect = witnessBounds.integral
             try #require(rect.width > 0 && rect.height > 0 && rowRect.width > 0 && rowRect.height > 0)
             try #require(windowBounds.contains(rect) && rect.contains(rowRect))
+            try #require(windowBounds.contains(witnessRect) && !rect.intersects(witnessRect),
+                "The input witness must never overwrite an original observation pixel")
+            let captureRect = rect.union(witnessRect).integral
             let format = UIGraphicsImageRendererFormat()
             format.scale = 1
             format.opaque = true
             format.preferredRange = .standard
             var complete = false
             let deliveredBeforeDraw = recorder.deliveredInput
-            // The oracle already uses only this measured native raster. Draw
-            // the same window at scale one into that region without allocating
-            // unrelated window pixels; preserve every original timing bound.
-            let image = UIGraphicsImageRenderer(size: rect.size, format: format).image { context in
-                context.cgContext.translateBy(x: -rect.minX, y: -rect.minY)
+            // Draw once, then keep the full original raster and the separate
+            // input witness as independent crops of that same native image.
+            let rendered = UIGraphicsImageRenderer(size: captureRect.size, format: format).image { context in
+                context.cgContext.translateBy(x: -captureRect.minX, y: -captureRect.minY)
                 complete = window.drawHierarchy(in: windowBounds, afterScreenUpdates: true)
             }
             let deliveredAfterDraw = recorder.deliveredInput
             let rowRectAfterDraw = row.convert(row.bounds, to: window).integral
-            try #require(complete && image.scale == 1)
-            let cgImage = try #require(image.cgImage)
-            let pixelRect = CGRect(origin: .zero, size: rect.size).integral
+            try #require(rendered.scale == 1)
+            let cgImage = try #require(rendered.cgImage)
+            let pixelRect = rect.offsetBy(dx: -captureRect.minX, dy: -captureRect.minY).integral
             let pixelBounds = CGRect(x: 0, y: 0, width: CGFloat(cgImage.width), height: CGFloat(cgImage.height))
             try #require([pixelRect.minX, pixelRect.minY, pixelRect.width, pixelRect.height].allSatisfy { $0.isFinite }
                 && pixelRect.width > 0 && pixelRect.height > 0 && pixelBounds.contains(pixelRect),
@@ -654,19 +760,22 @@ struct HanlinMessageActionBarMotionTests {
             let crop = try #require(cgImage.cropping(to: pixelRect))
             try #require(crop.width == Int(pixelRect.width) && crop.height == Int(pixelRect.height),
                 "CGImage must not silently clip the requested native observation region")
-            var rgba = [UInt8](repeating: 0, count: crop.width * crop.height * 4)
-            try rgba.withUnsafeMutableBytes { storage in
-                let context = try #require(CGContext(data: storage.baseAddress,
-                    width: crop.width, height: crop.height, bitsPerComponent: 8, bytesPerRow: crop.width * 4,
-                    space: CGColorSpaceCreateDeviceRGB(),
-                    bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue))
-                context.draw(crop, in: CGRect(x: 0, y: 0,
-                    width: CGFloat(crop.width), height: CGFloat(crop.height)))
-            }
+            let image = UIImage(cgImage: crop, scale: 1, orientation: .up)
+            try #require(complete && image.scale == 1)
+            let rgba = try pixelBytes(crop)
+            let witnessPixels = witnessRect.offsetBy(dx: -captureRect.minX, dy: -captureRect.minY).integral
+            try #require(pixelBounds.contains(witnessPixels))
+            let witnessCrop = try #require(cgImage.cropping(to: witnessPixels))
+            try #require(witnessCrop.width == Int(witnessPixels.width)
+                && witnessCrop.height == Int(witnessPixels.height))
+            let witnessRGBA = try pixelBytes(witnessCrop)
             let observation = CaptureObservation(started: started,
                 completed: ProcessInfo.processInfo.systemUptime, requested: requested,
                 deliveredBeforeDraw: deliveredBeforeDraw, deliveredAfterDraw: deliveredAfterDraw,
-                rowRectBeforeDraw: rowRect, rowRectAfterDraw: rowRectAfterDraw)
+                rowRectBeforeDraw: rowRect, rowRectAfterDraw: rowRectAfterDraw,
+                renderedInputCode: Sample.renderedInputCode(from: witnessRGBA,
+                    width: witnessCrop.width, height: witnessCrop.height),
+                witnessRect: witnessRect, nativeCommitUptime: lastNativeCommitUptime)
             let sample = Sample(image: image, rect: rect, rowRect: rowRect, rgba: rgba,
                 observation: observation)
             if captureTrace.count < 512 { captureTrace.append(observation) }
@@ -675,12 +784,26 @@ struct HanlinMessageActionBarMotionTests {
             return sample
         }
 
+        private func pixelBytes(_ image: CGImage) throws -> [UInt8] {
+            var rgba = [UInt8](repeating: 0, count: image.width * image.height * 4)
+            try rgba.withUnsafeMutableBytes { storage in
+                let context = try #require(CGContext(data: storage.baseAddress,
+                    width: image.width, height: image.height, bitsPerComponent: 8, bytesPerRow: image.width * 4,
+                    space: CGColorSpaceCreateDeviceRGB(),
+                    bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue))
+                context.draw(image, in: CGRect(x: 0, y: 0,
+                    width: CGFloat(image.width), height: CGFloat(image.height)))
+            }
+            return rgba
+        }
+
         func recordCaptureTrace() {
             let report: [String: Any] = [
-                "scope": "Diagnostic input delivery and capture timing; native marker delivery is not GPU-frame completion",
+                "scope": "Input delivery, native capture timing and SwiftUI-rendered input witness; endpoint pixels remain the independent oracle",
                 "sampleLimit": 512, "samples": captureTrace.map { $0.report },
+                "inputChangeLimit": 128, "inputChanges": control.inputChanges,
                 "omittedSamples": omittedTraceSamples,
-                "capture": "Same actual window hierarchy clipped to the original measured action-row raster"
+                "capture": "One actual-window image; complete original action-row raster and disjoint input-witness crop"
             ]
             do {
                 Attachment.record(try JSONSerialization.data(withJSONObject: report,
