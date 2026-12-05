@@ -266,6 +266,9 @@ struct HanlinDisclosureLifecycleTests {
     private struct Sample {
         let image: UIImage
         let footerY: Double
+        let capturedAt: ContinuousClock.Instant
+        let nativeCaptureSeconds: Double
+        let pixelAnalysisSeconds: Double
     }
 
     private func withHost(_ control: Control,
@@ -368,10 +371,9 @@ struct HanlinDisclosureLifecycleTests {
             let deadline = clock.now.advanced(by: .seconds(3))
             var latest: Sample?
             repeat {
-                let sample = try capture()
+                let sample = try await captureAfterNativeCommit()
                 latest = sample
                 if predicate(sample) { return sample }
-                try await Task.sleep(for: .milliseconds(12))
             } while clock.now < deadline
             let last = try #require(latest)
             try record(last, name: "missing-native-geometry")
@@ -391,7 +393,37 @@ struct HanlinDisclosureLifecycleTests {
             } while clock.now < deadline
         }
 
+        func captureAfterNativeCommit() async throws -> Sample {
+            // Wait for the next native UI transaction instead of repeatedly
+            // rasterizing an unchanged frame while starving the update loop.
+            // The original opening/closing observation bounds remain unchanged.
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
+                let link = UIUpdateLink(view: controller.view)
+                var completed = false
+                let timeout = Task { @MainActor in
+                    try await Task.sleep(for: .seconds(1))
+                    guard !completed else { return }
+                    completed = true
+                    link.isEnabled = false
+                    continuation.resume(throwing: NativeCommitFailure.unavailable)
+                }
+                link.addAction(to: .afterCATransactionCommit) { link, _ in
+                    guard !completed else { return }
+                    completed = true
+                    link.isEnabled = false
+                    timeout.cancel()
+                    continuation.resume()
+                }
+                link.requiresContinuousUpdates = true
+                link.isEnabled = true
+            }
+            return try capture()
+        }
+
+        private enum NativeCommitFailure: Error { case unavailable }
+
         func capture() throws -> Sample {
+            let captureStarted = ProcessInfo.processInfo.systemUptime
             try #require(window.isKeyWindow && !window.isHidden && controller.view.window === window)
             try #require(window.windowScene?.activationState == .foregroundActive)
             window.layoutIfNeeded()
@@ -412,6 +444,10 @@ struct HanlinDisclosureLifecycleTests {
                 complete = window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
             }
             try #require(complete)
+            // Capture and analysis diagnostics do not replace the original
+            // elapsed-time assertions, which still include all fixture work.
+            let capturedAt = ContinuousClock().now
+            let capturedUptime = ProcessInfo.processInfo.systemUptime
             let crop = try #require(image.cgImage)
             try #require(crop.width == Int(rect.width) && crop.height == Int(rect.height))
             let width = crop.width, height = crop.height
@@ -460,7 +496,9 @@ struct HanlinDisclosureLifecycleTests {
             // origin; no assumed Core Graphics vertical orientation is needed.
             let footerY = abs(Double(rows.reduce(0, +)) / Double(rows.count)
                 - Double(anchorRows.reduce(0, +)) / Double(anchorRows.count))
-            return Sample(image: UIImage(cgImage: crop), footerY: footerY)
+            return Sample(image: UIImage(cgImage: crop), footerY: footerY,
+                capturedAt: capturedAt, nativeCaptureSeconds: capturedUptime - captureStarted,
+                pixelAnalysisSeconds: ProcessInfo.processInfo.systemUptime - capturedUptime)
         }
 
         func record(_ sample: Sample, name: String) throws {
@@ -468,6 +506,8 @@ struct HanlinDisclosureLifecycleTests {
             Attachment.record(png, named: "disclosure-\(name).png")
             let report: [String: Any] = [
                 "name": name, "renderedMarkerDistance": sample.footerY,
+                "nativeCaptureSeconds": sample.nativeCaptureSeconds,
+                "pixelAnalysisSeconds": sample.pixelAnalysisSeconds,
                 "nativeEditorCreations": recorder.creations,
                 "appearances": recorder.appearances, "disappearances": recorder.disappearances,
                 "actualForegroundScene": window.windowScene?.activationState == .foregroundActive,
