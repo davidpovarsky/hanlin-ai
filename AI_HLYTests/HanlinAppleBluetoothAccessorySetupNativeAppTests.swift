@@ -13,7 +13,7 @@ import Testing
 struct HanlinAppleBluetoothAccessorySetupNativeAppTests {
     private static let accessoryID = "6D279616-86D2-4CD9-B44A-E86D9B6171B3"
     private static let anotherID = "27B42FD1-2B3E-4ABA-AEEA-334EE05B2A6B"
-    private static let operations: [HanlinAppleAccessorySetupOperation] =
+    nonisolated private static let operations: [HanlinAppleAccessorySetupOperation] =
         [.accessories, .showPicker, .renameAccessory, .removeAccessory]
 
     private static func capabilities(

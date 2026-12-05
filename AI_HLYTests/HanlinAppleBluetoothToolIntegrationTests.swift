@@ -330,7 +330,7 @@ struct HanlinAppleBluetoothToolIntegrationTests {
             "configuration", "productImage", "newName", "grant"] {
             #expect(fields[key] == nil)
         }
-        #expect(tool.composer == nil)
+        #expect(tool.catalogEntry.composerConfiguration == nil)
     }
 
     @Test(arguments: [HanlinAppleBluetoothOperation.requestAuthorization, .scan, .discover,
