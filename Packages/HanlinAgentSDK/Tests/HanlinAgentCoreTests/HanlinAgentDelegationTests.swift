@@ -774,4 +774,143 @@ private struct DelegationScriptModel: LanguageModelV3 {
         }
     }
 
+
+    @Test(.timeLimit(.minutes(1)), arguments: ["direct", "branch", "loop", "reusable"]) @MainActor
+    func savedWorkflowOnlyPinsRetainTheOriginalScheduledDelegation(placement: String) async throws {
+        let value = retainedTeamFixture()
+        var owner = value.owner
+        owner.children = []; owner.teams = []; owner.runtime.allowsDynamicChildren = false
+        var reference = HanlinAgentChildReference(agentID: value.original.id, revision: 1)
+        reference.instructions = "Retained step instructions"; reference.role = "Versioned specialist"
+        let agent = HanlinWorkflowStep(id: "retained", kind: .agent, agent: reference,
+            value: .literal(.string("Run exact saved task")))
+        var definition = HanlinAgentWorkflowDefinition(title: "Original saved workflow", steps: [agent])
+        switch placement {
+        case "branch":
+            definition.steps = [.init(id: "choose", kind: .branch,
+                condition: .equals(.literal(.bool(true)), .literal(.bool(true))), steps: [agent])]
+        case "loop":
+            definition.steps = [.init(id: "repeat", kind: .forEach, variable: "item",
+                value: .literal(.array([.string("first"), .string("second")])), steps: [agent])]
+        case "reusable":
+            let nested = HanlinAgentWorkflowDefinition(title: "Original reusable workflow", steps: [agent])
+            definition.steps = [.init(id: "nested", kind: .workflow, workflowID: nested.id)]
+            owner.workflows = [nested]
+        default: break
+        }
+        owner.workflows.insert(definition, at: 0)
+        let savedOwner = owner
+        let parent = try identity(), parentRunID = UUID()
+        let store = HanlinInMemoryConversationStore()
+        let source = DelegationModelSource(answer: "Actual retained workflow child")
+        var completedChildren: [HanlinAgentDelegationResult] = []
+        let delegates = HanlinAgentDelegationCoordinator(parent: parent, parentRunID: parentRunID,
+            parentProfile: savedOwner) { request in
+                let configured = try request.configuredSavedReference(owner: savedOwner)
+                #expect(configured == reference)
+                #expect(request.profile == value.original)
+                #expect(request.task == "Retained step instructions\n\nRun exact saved task")
+                return self.session(parent: parent, source: source, store: store,
+                    modelID: request.profile.model.modelID)
+            }
+        let workflows = HanlinAgentWorkflowCoordinator(namespace: parent.context.namespace, store: store,
+            admission: { run in #expect(run.profile == savedOwner) }, performer: { invocation in
+                let request = try invocation.agentDelegation(profile: value.original)
+                    .addingHostContext([], ancestorAgentIDs: [])
+                #expect(request.id == invocation.invocationID && request.teamBinding == nil)
+                let results = try await delegates.runTeam([request])
+                let result = try #require(results.first)
+                #expect(results.count == 1 && result.outcome == .completed)
+                completedChildren.append(result)
+                return .init(output: .string(result.text), receipt: .init(
+                    invocationID: invocation.invocationID, sessionID: result.session?.id, runID: result.runID))
+            })
+        let completed = try await workflows.start(.init(definition: definition, profile: savedOwner,
+            parentSession: parent, parentRunID: parentRunID, inputs: .object([:])))
+        let count = placement == "loop" ? 2 : 1
+        #expect(completed.state == .completed && completedChildren.count == count)
+        #expect(await source.modelIDs == Array(repeating: "retained-model", count: count))
+        #expect(Set(completedChildren.map(\.delegationID)).count == count)
+        for child in completedChildren {
+            let identity = try #require(child.session), runID = try #require(child.runID)
+            let record = try #require(await store.load(identity.conversationID, namespace: parent.context.namespace))
+            #expect(record.agentProfileSnapshots?[runID] == value.original)
+            #expect(record.agentRunLineage?[runID]?.parentRunID == parentRunID)
+            #expect(completed.checkpoints.values.contains { $0.invocationID == child.delegationID
+                && $0.receipt?.sessionID == identity.id && $0.receipt?.runID == runID })
+        }
+        #expect(value.current.revision == 2 && value.current.model.modelID == "current-model")
+    }
+
+    @Test @MainActor
+    func workflowOnlyPinCannotAuthorizeAnUnboundGenericDelegation() async throws {
+        let value = retainedTeamFixture()
+        var owner = value.owner
+        owner.children = []; owner.teams = []; owner.runtime.allowsDynamicChildren = false
+        owner.workflows = [.init(title: "Saved pin", steps: [.init(id: "child", kind: .agent,
+            agent: .init(agentID: value.original.id, revision: 1), value: .literal(.string("Run")))])]
+        let request = HanlinAgentDelegationRequest(profile: value.original, task: "Unbound request")
+        #expect(try request.configuredSavedReference(owner: owner) == nil)
+        var factories = 0
+        let coordinator = HanlinAgentDelegationCoordinator(parent: try identity(), parentRunID: UUID(),
+            parentProfile: owner) { _ in factories += 1; throw HanlinHostError.invalidContext }
+        do {
+            _ = try await coordinator.runTeam([request])
+            Issue.record("A saved workflow pin cannot authorize an unrelated ad-hoc request.")
+        } catch {}
+        #expect(factories == 0)
+    }
+
+    @Test @MainActor
+    func scheduledWorkflowBindingRejectsAnotherRevisionAndChangedOwner() async throws {
+        let value = retainedTeamFixture()
+        var owner = value.owner; owner.children = []; owner.teams = []
+        let definition = HanlinAgentWorkflowDefinition(title: "Exact original", steps: [
+            .init(id: "child", kind: .agent, agent: .init(agentID: value.original.id, revision: 1),
+                value: .literal(.string("Run")))])
+        owner.workflows = [definition]
+        let savedOwner = owner, parent = try identity()
+        var performed = 0
+        let workflow = HanlinAgentWorkflowCoordinator(namespace: parent.context.namespace,
+            store: HanlinInMemoryConversationStore(), admission: { _ in }, performer: { invocation in
+                performed += 1
+                #expect(throws: HanlinHostError.invalidArguments) {
+                    try invocation.agentDelegation(profile: value.current)
+                }
+                let request = try invocation.agentDelegation(profile: value.original)
+                var altered = savedOwner; altered.name = "Another same-ID configuration"
+                #expect(throws: HanlinHostError.staleContext) {
+                    try request.configuredSavedReference(owner: altered)
+                }
+                #expect(try request.configuredSavedReference(owner: savedOwner)?.revision == 1)
+                return .init(output: .null, receipt: .init(invocationID: invocation.invocationID))
+            })
+        let run = try await workflow.start(.init(definition: definition, profile: savedOwner,
+            parentSession: parent, parentRunID: UUID(), inputs: .object([:])))
+        #expect(run.state == .completed && performed == 1)
+    }
+
+    @Test @MainActor
+    func adHocWorkflowCannotInventRetainedSavedReferenceAuthority() async throws {
+        let value = retainedTeamFixture()
+        var owner = value.owner; owner.children = []; owner.teams = []; owner.workflows = []
+        owner.runtime.allowsDynamicChildren = true
+        let definition = HanlinAgentWorkflowDefinition(title: "Not in saved profile", steps: [
+            .init(id: "child", kind: .agent, agent: .init(agentID: value.original.id, revision: 1),
+                value: .literal(.string("Run")))])
+        let parent = try identity()
+        var rejected = 0
+        let workflow = HanlinAgentWorkflowCoordinator(namespace: parent.context.namespace,
+            store: HanlinInMemoryConversationStore(), admission: { _ in }, performer: { invocation in
+                #expect(throws: HanlinHostError.staleContext) {
+                    try invocation.agentDelegation(profile: value.original)
+                }
+                rejected += 1
+                return .init(output: .null, receipt: .init(invocationID: invocation.invocationID))
+            })
+        let run = try await workflow.start(.init(definition: definition, profile: owner,
+            parentSession: parent, parentRunID: UUID(), inputs: .object([:])))
+        #expect(run.state == .completed && rejected == 1)
+    }
+
 }

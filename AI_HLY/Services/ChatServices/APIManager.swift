@@ -4531,12 +4531,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             }
         case .agent:
             guard let reference = invocation.step.agent,
-                  case .string(let task)? = invocation.value else { throw HanlinHostError.invalidArguments }
+                  case .string(_)? = invocation.value else { throw HanlinHostError.invalidArguments }
             let childProfile = try HanlinAgentAssistantToolExports.resolveSavedProfile(reference,
                 availableProfiles: capabilitySession.availableAgentProfiles, context: context)
-            let results = try await performAgentDelegations([.init(id: invocation.invocationID, profile: childProfile,
-                task: reference.instructions.isEmpty ? task : reference.instructions + "\n\n" + task,
-                role: reference.role, parentToolCallID: parentToolCallID)], parent: parent, capabilitySession: capabilitySession,
+            let delegation = try invocation.agentDelegation(profile: childProfile, parentToolCallID: parentToolCallID)
+            let results = try await performAgentDelegations([delegation], parent: parent, capabilitySession: capabilitySession,
                 parentProfileOverride: invocation.profile, coordinationID: invocation.workflowRunID)
             guard let result = results.first, results.count == 1 else { throw HanlinHostError.invalidRecord }
             let recordStore = try agentSessionOwner.workflowStore(id: invocation.invocationID, parent: parent,
