@@ -59,8 +59,9 @@ final class HanlinAppleVisionKitController {
          cameraAccess: CameraAccessOperation? = nil, document: DocumentOperation? = nil, data: DataOperation? = nil) throws {
         let initial = try HanlinAppleVisionKitRoute.request(from: context.initialRoute)
         hasInitialRequest = initial != nil
-        request = initial ?? .document(.init())
-        mode = if case .document = request { .document } else { .data }
+        let resolvedRequest = initial ?? .document(.init())
+        request = resolvedRequest
+        mode = if case .document = resolvedRequest { .document } else { .data }
         guard let session = context.session, !session.isClosed,
               session.appID == HanlinAppleVisionKitRoute.appID else {
             throw HanlinAppleVisionKitRoute.Failure.invalidSession
