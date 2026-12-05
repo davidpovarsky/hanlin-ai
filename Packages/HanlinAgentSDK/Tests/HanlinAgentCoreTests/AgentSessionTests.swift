@@ -1063,7 +1063,7 @@ private actor EnteredReceiptStore: HanlinConversationStore {
             try HanlinHostResultEvent(resultID: callback.resultID, call: staleCall, result: callback.result)
         }
         let record = try #require(await store.load(identity.conversationID, namespace: namespace))
-        #expect(record.formatVersion == 2)
+        #expect(record.formatVersion == 4)
         #expect(record.entries.contains { if case .hostResultIdentity(let id, let call) = $0.payload { return id == callback.resultID && call == callback.call }; return false })
         #expect(record.entries.contains { if case .toolResult("opaque/fixture-call", _) = $0.payload { return true }; return false })
     }

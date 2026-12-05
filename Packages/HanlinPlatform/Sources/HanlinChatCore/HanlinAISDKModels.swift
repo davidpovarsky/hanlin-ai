@@ -124,22 +124,39 @@ public struct HanlinAISDKToolDefinition: Sendable {
     }
 }
 
+/// Transient input resolved by the original owner for one logical run. IDs retain
+/// their exact message bytes across steps and acquisition retries. This carries
+/// no serialized attachment authority and cannot add system/assistant messages.
+public struct HanlinAISDKStepUserInput: Hashable, Sendable {
+    public let id: UUID
+    public let messages: [HanlinAISDKMessage]
+
+    public init(id: UUID, messages: [HanlinAISDKMessage]) {
+        self.id = id; self.messages = messages
+    }
+}
+
 public struct HanlinAISDKStepPreparation: Hashable, Sendable {
     public let activeToolAliases: [String]
     public let loadedSkillIDs: [String]
     public let loadedSkillInstructions: [String]
     public let visibleSchemaBytes: Int
+    /// Newly accepted or repeated identical inputs; earlier admissions remain in
+    /// their original conversation positions even when this array is empty.
+    public let userInputs: [HanlinAISDKStepUserInput]
 
     public init(
         activeToolAliases: [String],
         loadedSkillIDs: [String] = [],
         loadedSkillInstructions: [String] = [],
-        visibleSchemaBytes: Int = 0
+        visibleSchemaBytes: Int = 0,
+        userInputs: [HanlinAISDKStepUserInput] = []
     ) {
         self.activeToolAliases = activeToolAliases
         self.loadedSkillIDs = loadedSkillIDs
         self.loadedSkillInstructions = loadedSkillInstructions
         self.visibleSchemaBytes = visibleSchemaBytes
+        self.userInputs = userInputs
     }
 }
 

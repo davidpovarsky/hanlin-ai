@@ -7,6 +7,10 @@ import SwiftAISDK
 public actor HanlinAISDKAgentEngine {
     public typealias ApprovalHandler = @MainActor @Sendable (HanlinAISDKToolApprovalRequest) async throws -> Bool
     public typealias StepPreparation = @MainActor @Sendable (_ stepNumber: Int) async -> HanlinAISDKStepPreparation
+    /// After original input validation, before this actual step is returned to
+    /// SwiftAISDK. IDs include earlier admitted inputs for current-scope checks.
+    /// A successful return is input admission, not provider output or a Host effect.
+    public typealias StepInputAdmission = @MainActor @Sendable (_ stepNumber: Int, _ inputIDs: [UUID]) async throws -> Void
 
     private let configuration: HanlinChatModelConfiguration
     private let telemetry: TelemetrySettings?
@@ -58,6 +62,132 @@ public actor HanlinAISDKAgentEngine {
             return changed
         }
     }
+
+    // The original SDK reconstructs later prompts from its initial messages plus
+    // response messages, not from prepareStep overrides. Retain only this run's
+    // admitted inputs at offsets in that original response history. Candidate
+    // cache/system prefixes can differ, including at acquisition-only fallback.
+    private actor StepInputProjection {
+        private struct Retained: Sendable {
+            let id: UUID
+            let payload: Data
+            let messages: [ModelMessage]
+            let responseOffset: Int
+            let hasImage: Bool
+        }
+        private var retained: [Retained] = []
+        private var preparing = false
+        private var admissionError: (any Error)?
+
+        var originalError: (any Error)? { admissionError }
+        var hasImageInput: Bool { retained.contains { $0.hasImage } }
+
+        func messages(inputs: [HanlinAISDKStepUserInput], original: [ModelMessage],
+                      baseCount: Int, step: Int, kind: HanlinAISDKProviderKind,
+                      observer: StepInputAdmission?, stopper: StreamStopper) async throws -> [ModelMessage]? {
+            do {
+                if let admissionError { throw admissionError }
+                guard !preparing else {
+                    throw HanlinAISDKError.invalidConversation("Concurrent step-input admission.")
+                }
+                preparing = true
+                defer { preparing = false }
+                guard baseCount >= 0, original.count >= baseCount else {
+                    throw HanlinAISDKError.invalidConversation("Invalid original step-input history.")
+                }
+                var next = retained
+                var seen = Set<UUID>()
+                for input in inputs {
+                    guard seen.insert(input.id).inserted else {
+                        throw HanlinAISDKError.invalidConversation("Duplicate step-input identity.")
+                    }
+                    let (payload, hasImage) = try Self.payload(for: input)
+                    if let previous = next.first(where: { $0.id == input.id }) {
+                        guard previous.payload == payload else {
+                            throw HanlinAISDKError.invalidConversation("Changed step-input payload.")
+                        }
+                    } else {
+                        next.append(Retained(id: input.id, payload: payload,
+                            messages: try HanlinAISDKAgentEngine.modelMessages(from: input.messages,
+                                includeSystemMessages: false, breakpointOptions: nil),
+                            responseOffset: original.count - baseCount, hasImage: hasImage))
+                    }
+                }
+                if kind == .appleOnDevice || kind == .localLLM {
+                    guard !next.contains(where: { $0.hasImage }) else {
+                        throw HanlinAISDKError.nativeUnsupportedContent
+                    }
+                }
+                var projected: [ModelMessage] = []
+                var cursor = 0
+                for entry in next {
+                    guard entry.responseOffset >= 0, entry.responseOffset <= original.count - baseCount else {
+                        throw HanlinAISDKError.invalidConversation("Regressed original step-input history.")
+                    }
+                    let index = baseCount + entry.responseOffset
+                    guard index >= cursor else {
+                        throw HanlinAISDKError.invalidConversation("Reordered original step-input history.")
+                    }
+                    projected.append(contentsOf: original[cursor..<index])
+                    projected.append(contentsOf: entry.messages)
+                    cursor = index
+                }
+                projected.append(contentsOf: original[cursor...])
+                try Task.checkCancellation()
+                if stopper.isCancellationRequested { throw CancellationError() }
+                // Recheck all retained IDs even at memoized fallback step zero.
+                // Empty input also lets the owner surface failed preparation/CAS.
+                try await observer?(step, next.map(\.id))
+                try Task.checkCancellation()
+                if stopper.isCancellationRequested { throw CancellationError() }
+                if let admissionError { throw admissionError }
+                retained = next
+                return next.isEmpty ? nil : projected
+            } catch {
+                if admissionError == nil { admissionError = error }
+                // The SDK may reflect preparation errors into diagnostics. Keep
+                // the original owner error out of that pipeline and restore it
+                // at our existing outer cancellation/drain boundary.
+                throw StepInputAdmissionFailure()
+            }
+        }
+
+        private static func payload(for input: HanlinAISDKStepUserInput) throws -> (Data, Bool) {
+            guard !input.messages.isEmpty else {
+                throw HanlinAISDKError.invalidConversation("Empty step input.")
+            }
+            var hasImage = false
+            let messages: [JSONValue] = try input.messages.map { message in
+                guard message.role == .user, !message.cacheBreakpoint, !message.parts.isEmpty else {
+                    throw HanlinAISDKError.invalidConversation("Step input must contain user messages only.")
+                }
+                var hasContent = false
+                let parts: [JSONValue] = try message.parts.map { part in
+                    switch part {
+                    case .text(let value):
+                        hasContent = hasContent || !value.isEmpty
+                        return .object(["text": .string(value)])
+                    case .imageData(let data, let mediaType):
+                        guard !data.isEmpty else { throw HanlinAISDKError.nativeUnsupportedContent }
+                        hasContent = true; hasImage = true
+                        return .object(["imageData": .string(data.base64EncodedString()),
+                            "mediaType": mediaType.map(JSONValue.string) ?? .null])
+                    case .imageURL:
+                        // Live attachments must already have been read by the
+                        // original scoped registry; URLs are not authority.
+                        throw HanlinAISDKError.nativeUnsupportedContent
+                    }
+                }
+                guard hasContent else { throw HanlinAISDKError.invalidConversation("Empty step input.") }
+                return .object(["role": .string("user"), "parts": .array(parts)])
+            }
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+            return (try encoder.encode(JSONValue.array(messages)), hasImage)
+        }
+    }
+
+    private struct StepInputAdmissionFailure: Error, Sendable {}
 
     public init(
         configuration: HanlinChatModelConfiguration,
@@ -142,6 +272,7 @@ public actor HanlinAISDKAgentEngine {
         transport: HanlinAISDKTurnTransport? = nil,
         fallback: HanlinAISDKFallbackResolver? = nil,
         onModelAttempt: HanlinAISDKModelAttemptObserver? = nil,
+        onStepInputAdmission: StepInputAdmission? = nil,
         prepareStep: @escaping @MainActor @Sendable () -> HanlinAISDKStepPreparation
     ) throws -> AsyncThrowingStream<HanlinAISDKStreamEvent, Error> {
         try stream(
@@ -159,6 +290,7 @@ public actor HanlinAISDKAgentEngine {
             transport: transport,
             fallback: fallback,
             onModelAttempt: onModelAttempt,
+            onStepInputAdmission: onStepInputAdmission,
             prepareStep: { (_: Int) in prepareStep() }
         )
     }
@@ -178,6 +310,7 @@ public actor HanlinAISDKAgentEngine {
         transport: HanlinAISDKTurnTransport? = nil,
         fallback: HanlinAISDKFallbackResolver? = nil,
         onModelAttempt: HanlinAISDKModelAttemptObserver? = nil,
+        onStepInputAdmission: StepInputAdmission? = nil,
         prepareStep: @escaping @MainActor @Sendable () async -> HanlinAISDKStepPreparation
     ) throws -> AsyncThrowingStream<HanlinAISDKStreamEvent, Error> {
         try stream(
@@ -195,6 +328,7 @@ public actor HanlinAISDKAgentEngine {
             transport: transport,
             fallback: fallback,
             onModelAttempt: onModelAttempt,
+            onStepInputAdmission: onStepInputAdmission,
             prepareStep: { (_: Int) async in await prepareStep() }
         )
     }
@@ -214,6 +348,7 @@ public actor HanlinAISDKAgentEngine {
         transport: HanlinAISDKTurnTransport? = nil,
         fallback: HanlinAISDKFallbackResolver? = nil,
         onModelAttempt: HanlinAISDKModelAttemptObserver? = nil,
+        onStepInputAdmission: StepInputAdmission? = nil,
         prepareStep: @escaping StepPreparation
     ) throws -> AsyncThrowingStream<HanlinAISDKStreamEvent, Error> {
         try stream(
@@ -232,6 +367,7 @@ public actor HanlinAISDKAgentEngine {
             runControl: nil,
             fallback: fallback,
             onModelAttempt: onModelAttempt,
+            onStepInputAdmission: onStepInputAdmission,
             prepareStep: prepareStep
         )
     }
@@ -253,6 +389,7 @@ public actor HanlinAISDKAgentEngine {
         runControl: HanlinAISDKRunControl?,
         fallback: HanlinAISDKFallbackResolver? = nil,
         onModelAttempt: HanlinAISDKModelAttemptObserver? = nil,
+        onStepInputAdmission: StepInputAdmission? = nil,
         prepareStep: @escaping StepPreparation
     ) throws -> AsyncThrowingStream<HanlinAISDKStreamEvent, Error> {
         let primary = HanlinAISDKModelCandidate(configuration: configuration, resolvedProvider: resolvedProvider,
@@ -276,6 +413,7 @@ public actor HanlinAISDKAgentEngine {
             let stopper = StreamStopper()
             let cancellation = HanlinChatTransportCancellation()
             let initialPreparation = HanlinInitialStepPreparation()
+            let stepInputs = StepInputProjection()
             let attemptSequence = HanlinModelAttemptSequence()
             let drain = HanlinCandidateDrain(primary.providerDrain)
             let task = HanlinChatTransportCancellation.$current.withValue(cancellation) { Task {
@@ -362,6 +500,7 @@ public actor HanlinAISDKAgentEngine {
                         }
 
                         let offsetSnapshot = stepOffset
+                        let baseMessageCount = selected.messages.count
                         var activeResult: DefaultStreamTextResult<JSONValue, JSONValue>?
                         do {
                         let result: DefaultStreamTextResult<JSONValue, JSONValue> = try streamText(
@@ -393,6 +532,11 @@ public actor HanlinAISDKAgentEngine {
                                         !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                                     }, hasTools: false
                                 )
+                                let projectedMessages = try await stepInputs.messages(
+                                    inputs: preparation.userInputs, original: options.messages,
+                                    baseCount: baseMessageCount, step: globalStep,
+                                    kind: resolvedProvider.descriptor.kind,
+                                    observer: onStepInputAdmission, stopper: stopper)
                                 if shouldEmit {
                                     continuation.yield(.stepStarted(index: globalStep, preparation: preparation))
                                 }
@@ -403,8 +547,9 @@ public actor HanlinAISDKAgentEngine {
                                     },
                                     messages: systemPromptForSDK == nil
                                         ? Self.messagesWithSkillInstructions(
-                                            options.messages, instructions: preparation.loadedSkillInstructions
-                                        ) : nil
+                                            projectedMessages ?? options.messages,
+                                            instructions: preparation.loadedSkillInstructions
+                                        ) : projectedMessages
                                 )
                             },
                             stopWhen: stopConditions,
@@ -600,6 +745,7 @@ public actor HanlinAISDKAgentEngine {
                                 // An observer may have stopped the original SDK to discard an
                                 // already-returned stream. Its durable-admission error remains
                                 // the terminal cause; an SDK abort must not turn it into success.
+                                if let error = await stepInputs.originalError { throw error }
                                 if let error = await witnessSnapshot?.originalObservationError() { throw error }
                                 continuation.yield(.cancelled)
                                 continuation.finish()
@@ -659,6 +805,7 @@ public actor HanlinAISDKAgentEngine {
                         }
 
                         if !shouldReloadToolsAndContinue {
+                            if let error = await stepInputs.originalError { throw error }
                             if let error = await witnessSnapshot?.originalObservationError() { throw error }
                             continuation.finish()
                             return
@@ -667,15 +814,21 @@ public actor HanlinAISDKAgentEngine {
                             // Only the witness of original doStream calls can admit a transition.
                             // Stream errors, preparation/schema/tool errors and observer/CAS errors
                             // never become acquisition failures merely because their type is retryable.
-                            let originalError = await witnessSnapshot?.originalObservationError() ?? error
+                            let inputError = await stepInputs.originalError
+                            let observationError = await witnessSnapshot?.originalObservationError()
+                            let originalError = inputError ?? observationError ?? error
                             let eligibleBoundary = await witnessSnapshot?.mayConsiderFallback() == true
                                 && !didSelectFallback && stepOffset == 0 && fallback != nil
+                                && inputError == nil
                                 && !stopper.isCancellationRequested && !Task.isCancelled
-                            if observesAcquisition && !eligibleBoundary {
+                            if inputError != nil || (observesAcquisition && !eligibleBoundary) {
                                 cancellation.cancel()
                                 stopper.stop()
                             }
-                            if observesAcquisition, let activeResult { _ = try? await activeResult.waitForFinish() }
+                            if observesAcquisition || inputError != nil, let activeResult {
+                                _ = try? await activeResult.waitForFinish()
+                            }
+                            if let inputError { throw inputError }
                             if let observationError = await witnessSnapshot?.originalObservationError() {
                                 throw observationError
                             }
@@ -690,10 +843,11 @@ public actor HanlinAISDKAgentEngine {
                             try Task.checkCancellation()
                             if stopper.isCancellationRequested { throw CancellationError() }
                             didSelectFallback = true
+                            let hasAdmittedImageInput = await stepInputs.hasImageInput
                             let requirements = HanlinAISDKFallbackRequirements(
                                 hasImageInput: messages.contains { message in message.parts.contains { part in
                                     if case .text = part { return false }; return true
-                                } }, toolAliases: preparation.activeToolAliases,
+                                } } || hasAdmittedImageInput, toolAliases: preparation.activeToolAliases,
                                 structuredPartChannel: structuredResponse != nil ? HanlinChatStructuredPart.channel
                                     : prepared.resolvedProvider.descriptor.structuredPartChannel,
                                 responseSchema: responseSchema, temperature: prepared.settings.temperature,
