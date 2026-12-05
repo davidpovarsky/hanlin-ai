@@ -106,7 +106,7 @@ struct HanlinAgentHomeView: View {
         self.onSend = onSend
     }
 
-    private struct PreparationID: Hashable {
+    fileprivate struct PreparationID: Hashable {
         let profile: HanlinAgentProfile
         let conversationID: UUID?
         let mode: Mode
@@ -121,7 +121,7 @@ struct HanlinAgentHomeView: View {
     /// View membership only; original facade/Owner remain the sole authority.
     /// The Owner's freshness callback holds this weakly, never the whole view.
     @MainActor @Observable
-    private final class MountLifetime {
+    fileprivate final class MountLifetime {
         var isVisible = false
         var preparation: PreparationID?
     }
@@ -161,7 +161,7 @@ struct HanlinAgentHomeView: View {
         case local(MessageOpenUIStateStore, MessageRichPart)
         case live(LivePresentation)
 
-        var state: MessageOpenUIStateStore {
+        @MainActor var state: MessageOpenUIStateStore {
             switch self {
             case .local(let state, _): state
             case .live(let live): live.home.state

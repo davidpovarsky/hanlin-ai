@@ -391,7 +391,7 @@ public final class SkillStore {
             var proposed = cachedState
             proposed.metadataBySkillID[id.rawValue] = meta
             try mutateSource(id: id, isOverride: false, originalDigest: originalDigest, proposed: proposed) { replacement in
-                try prepareSourceCopy(from: originalDigest == nil ? nil : dir, to: replacement)
+                try self.prepareSourceCopy(from: originalDigest == nil ? nil : dir, to: replacement)
                 try document.originalSource.write(to: replacement.appendingPathComponent("SKILL.md"), options: .atomic)
                 try HanlinSkillMetadata.encoder().encode(meta).write(
                     to: replacement.appendingPathComponent("hanlin.json"), options: .atomic)
@@ -413,8 +413,8 @@ public final class SkillStore {
             var installedDescriptor: HanlinSkillDescriptor?
             try mutateSource(id: id, isOverride: false, originalDigest: originalDigest, proposed: proposed) { replacement in
                 // Retain the original importer staging for a truthful retry on failure.
-                try prepareSourceCopy(from: stagedPackage.skillRootDirectoryURL, to: replacement)
-                guard let descriptor = loadDescriptor(from: replacement, skillID: id, isOverride: false) else {
+                try self.prepareSourceCopy(from: stagedPackage.skillRootDirectoryURL, to: replacement)
+                guard let descriptor = self.loadDescriptor(from: replacement, skillID: id, isOverride: false) else {
                     throw SkillImportError.invalidFrontmatter("Could not load installed skill descriptor.")
                 }
                 installedDescriptor = descriptor
@@ -469,7 +469,7 @@ public final class SkillStore {
             let override = overridesDirectoryURL.appendingPathComponent(skillID.rawValue, isDirectory: true)
             try mutateSource(id: skillID, isOverride: base.standardizedFileURL == override.standardizedFileURL,
                 originalDigest: originalDigest, proposed: cachedState) { replacement in
-                try prepareSourceCopy(from: base, to: replacement)
+                try self.prepareSourceCopy(from: base, to: replacement)
                 let destination = replacement.appendingPathComponent(clean).standardizedFileURL.resolvingSymlinksInPath()
                 guard destination.path.hasPrefix(replacement.standardizedFileURL.resolvingSymlinksInPath().path + "/") else {
                     throw SkillImportError.stagingFailed("Invalid Skill resource path.")
@@ -506,7 +506,7 @@ public final class SkillStore {
             var proposed = cachedState
             proposed.metadataBySkillID[baseSkill.id.rawValue] = meta
             try mutateSource(id: baseSkill.id, isOverride: true, originalDigest: originalDigest, proposed: proposed) { replacement in
-                try prepareSourceCopy(from: originalDigest == nil ? nil : dir, to: replacement)
+                try self.prepareSourceCopy(from: originalDigest == nil ? nil : dir, to: replacement)
                 try document.originalSource.write(to: replacement.appendingPathComponent("SKILL.md"), options: .atomic)
                 try HanlinSkillMetadata.encoder().encode(meta).write(
                     to: replacement.appendingPathComponent("hanlin.json"), options: .atomic)
