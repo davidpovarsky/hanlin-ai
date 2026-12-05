@@ -20,7 +20,8 @@ const saved = 'export const saved = "untouched";\n';
 // Declaration fixtures consumed by the COMPLETE original authoring service.
 // They are not shipped SDK/runtime replacements and authored code is never run.
 async function fixture(t, engine = 'nativescript') {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-native-values-'));
+  // Match the original compiler's canonical project path on macOS.
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'hanlin-native-values-')));
   t.after(() => fs.rm(root, {recursive: true, force: true}));
   const project = path.join(root, 'project'), sdkRoot = path.join(root, 'sdk');
   const name = '@native-values/components', pkg = path.join(sdkRoot, 'tooling/node_modules', name);
@@ -106,6 +107,8 @@ function noTarget(result, code) {
 test('original NativeScript unions expose all three length records despite many scalar and template arms', async t => {
   const f = await fixture(t), source = prefix + 'layout.width = {unit:"dip",value:8};';
   const result = await f.query(source), target = property(result);
+  assert.equal(result.visualStructuredValues.status, 'unsupported');
+  assert.equal(result.visualStructuredValues.reasonCode, 'EXPO_ONLY');
   assert.equal(target.branches.length, 3);
   assert.equal(target.opening.kind, 'branch');
   assert.equal(target.opening.branchID, branch(target, 'dip').id);
@@ -122,6 +125,11 @@ test('original NativeScript unions expose all three length records despite many 
   }
   assert.match(branch(target, '%').documentation, /0.5 means 50 percent/);
   assert.match(branch(target, '%').documentation, /PercentageRatio/);
+  const legacyEdit = request(result, target, branch(target, 'dip'), lengthValue('dip', 9));
+  delete legacyEdit.branchID;
+  const legacyResponse = await f.query(source, {visualStructuredValuesEdit: legacyEdit});
+  assert.equal(legacyResponse.visualStructuredValuesEdit.code, 'STRUCTURED_UNSUPPORTED_TARGET');
+  assert.equal(legacyResponse.visualNativeValuesEdit.code, 'NATIVE_VALUES_INVALID_EDIT');
 });
 
 test('explicit alternative edits preserve Unicode and every byte outside the authenticated RHS', async t => {

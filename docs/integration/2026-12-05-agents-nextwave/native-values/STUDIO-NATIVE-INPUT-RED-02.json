@@ -1,0 +1,32 @@
+{
+  "sourceHEAD": "69820ec1768d757c72d9582765031e94afb93b28",
+  "inputs": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeModels.swift",
+      "copy": "/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-studio-values/Sources/HanlinMiniApps/RuntimeModels.swift",
+      "sha256": "b9ea45c988129aa39bae892edc43f1e19bb007986f4fa1ba640b074a889e6283"
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsVisualBindings.swift",
+      "copy": "/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-studio-values/Sources/HanlinMiniApps/MiniAppsVisualBindings.swift",
+      "sha256": "6b0609d1841bc92eb4401a1e757a213b5d605c61e11f841d8da2b89e2be10220"
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsVisualStructuredValues.swift",
+      "copy": "/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-studio-values/Sources/HanlinMiniApps/MiniAppsVisualStructuredValues.swift",
+      "sha256": "2ef31e64f4c247b410bc85e878d29ae601ba14a9c983705ff4d2984825e528e5"
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsVisualNativeValues.swift",
+      "copy": "/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-studio-values/Sources/HanlinMiniApps/MiniAppsVisualNativeValues.swift",
+      "sha256": "67ddea09a5b52221c806ab872049eb949e447e8ced3fe03338bf7598eb8d02ef"
+    },
+    {
+      "path": "HanlinMiniAppsTests/MiniAppsVisualNativeValuesTests.swift",
+      "copy": "/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-studio-values/Tests/HanlinMiniAppsTests/MiniAppsVisualNativeValuesTests.swift",
+      "sha256": "3c9af6cfaa75f26e7238938e063fb74beddc48d95c45938b19d8da98f80fb5ec"
+    }
+  ],
+  "scope": "Exact original DTOs, entire RuntimeModels, authored new native tests. Not App/SwiftUI/runtime acceptance.",
+  "testRepair": "Decode before original #require optional assertion; Swift6.4 macro closure otherwise loses throwing effect. All authored test semantics remain."
+}

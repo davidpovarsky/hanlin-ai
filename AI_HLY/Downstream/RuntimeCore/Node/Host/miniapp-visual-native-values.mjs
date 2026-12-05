@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {createMiniAppVisualBindings} from './miniapp-visual-bindings.mjs';
-import {createMiniAppStructuredLiteralPolicy, structuredValueLimits} from './miniapp-visual-structured-values.mjs';
+import {createMiniAppStructuredLiteralPolicy, createMiniAppVisualStructuredValues, structuredValueLimits} from './miniapp-visual-structured-values.mjs';
 
 const digest = value => createHash('sha256').update(value, 'utf8').digest('hex');
 
@@ -13,6 +13,8 @@ const digest = value => createHash('sha256').update(value, 'utf8').digest('hex')
 export function createMiniAppVisualNativeValues(context) {
   const {ts, checker, sourceFile, source, engine, visual, provenance, isWritable, validateProposal} = context;
   const policy = createMiniAppStructuredLiteralPolicy(context);
+  // Retain the original Expo DTO/rejection contract for existing callers.
+  const originalStructuredValues = createMiniAppVisualStructuredValues(context);
   const bindings = createMiniAppVisualBindings(context); // Authentication only; append is never called.
   const printer = ts.createPrinter({newLine: ts.NewLineKind.LineFeed});
   let target, collected = false, reasonCode, reason;
@@ -167,6 +169,7 @@ export function createMiniAppVisualNativeValues(context) {
   };
 
   const finish = async edit => {
+    const originalResult = await originalStructuredValues.finish(edit?.branchID === undefined ? edit : undefined);
     const {visualBindings: metadata} = await bindings.finish();
     const supported = engine === 'nativescript' && collected && metadata.status === 'supported';
     const snapshot = {schemaVersion: 1, status: supported ? 'supported' : 'unsupported', context: metadata,
@@ -174,8 +177,8 @@ export function createMiniAppVisualNativeValues(context) {
       unsupportedTypes: supported ? unsupportedTypes : [],
       ...(!target || !supported ? {reasonCode: reasonCode ?? visual.reasonCode ?? 'NATIVESCRIPT_ASSIGNMENT_REQUIRED',
         reason: reason ?? visual.reason ?? 'Select an original NativeScript property assignment.'} : {})};
-    if (edit === undefined) return {visualNativeValues: snapshot};
-    const rejected = (code, message) => ({visualNativeValues: snapshot,
+    if (edit === undefined) return {...originalResult, visualNativeValues: snapshot};
+    const rejected = (code, message) => ({...originalResult, visualNativeValues: snapshot,
       visualNativeValuesEdit: {schemaVersion: 1, status: 'rejected', code, message}});
     if (!policy.exactKeys(edit, ['schemaVersion', 'version', 'sourceSHA256', 'manifestSHA256',
       'appleTypesSHA256', 'propertyID', 'branchID', 'value']) || edit.schemaVersion !== 1
@@ -202,7 +205,7 @@ export function createMiniAppVisualNativeValues(context) {
     const validation = await validateProposal(proposed, {start: property.start, length: property.length, replacement});
     if (!validation.accepted) return rejected('NATIVE_VALUES_NEW_DIAGNOSTICS',
       'The value would introduce an original TypeScript error: ' + validation.message);
-    return {visualNativeValues: snapshot, visualNativeValuesEdit: {schemaVersion: 1, status: 'proposed',
+    return {...originalResult, visualNativeValues: snapshot, visualNativeValuesEdit: {schemaVersion: 1, status: 'proposed',
       propertyID: property.id, branchID: branch.id, value: edit.value, source: proposed, sourceSHA256: digest(proposed),
       start: property.start, length: property.length, expectedText: property.expectedText, replacement}};
   };

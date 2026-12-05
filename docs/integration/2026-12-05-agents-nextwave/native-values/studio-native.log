@@ -1,0 +1,103 @@
+Building for debugging...
+[2 / 13] HanlinMiniAppsTests-product
+[4 / 15] HanlinMiniAppsTests-product
+[7 / 13] HanlinMiniAppsTests-product
+[9 / 13] HanlinMiniAppsTests-product
+Build complete! (2,15 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Studio original NativeScript typed values" started.
+◇ Test supportedReadOnlySnapshotPreservesItsReasonWithoutAnEditableProperty() started.
+◇ Test scalarOpeningRequiresExplicitAlternativeAndNewRequiredFields() started.
+◇ Test originalValuePolicyRejectsUnrepresentableOrWrongAlternativeValues(_:) started.
+◇ Test orderedKeysAreValidatedBeforeOriginalRuntimeDictionaryConversion(_:) started.
+◇ Test unchangedCurrentAlternativeCannotCreateASave() started.
+◇ Test proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:) started.
+◇ Test anEditNeedsTheExactOpeningAndDeclaredAlternative(_:) started.
+◇ Test alternativesRetainDistinctOriginalSchemaAndOpeningAuthority(_:) started.
+◇ Test openingBranchDraftRetainsTheOriginalOrderedValueAndRowIdentity() started.
+◇ Test oneAggregateSchemaBudgetAllowsNineButRejectsCombinedExhaustion() started.
+◇ Test choosingAnotherUnitResetsFieldsWithoutConversionOrNumericCarry() started.
+◇ Test unknownAlternativeDoesNotDiscardTheCurrentDraft() started.
+◇ Test aDeclaredArrayAlternativeUsesTheSameOriginalRowDraftAndValueValidation() started.
+◇ Test originalCompilerRejectionRemainsARejection() started.
+◇ Test wrongOriginalContextIsRejected(_:) started.
+◇ Test exactUnicodeFormsArePreservedAcrossTheOriginalValueTransport(_:) started.
+◇ Test authenticAssignmentAndScalarOpeningKeepExactUTF16RHS(_:) started.
+◇ Test tamperedAssignmentMetadataCannotReachApply(_:) started.
+◇ Test case passing 1 argument mutation → "negativeZero" to originalValuePolicyRejectsUnrepresentableOrWrongAlternativeValues(_:) started.
+◇ Test case passing 1 argument mutation → "infinite" to originalValuePolicyRejectsUnrepresentableOrWrongAlternativeValues(_:) started.
+◇ Test case passing 1 argument mutation → "wrongKind" to originalValuePolicyRejectsUnrepresentableOrWrongAlternativeValues(_:) started.
+◇ Test case passing 1 argument mutation → "null" to originalValuePolicyRejectsUnrepresentableOrWrongAlternativeValues(_:) started.
+◇ Test case passing 1 argument mutation → "unsafe" to originalValuePolicyRejectsUnrepresentableOrWrongAlternativeValues(_:) started.
+◇ Test case passing 1 argument mutation → "wrongUnit" to originalValuePolicyRejectsUnrepresentableOrWrongAlternativeValues(_:) started.
+◇ Test case passing 1 argument mutation → "duplicate" to alternativesRetainDistinctOriginalSchemaAndOpeningAuthority(_:) started.
+◇ Test case passing 1 argument mutation → "exact" to orderedKeysAreValidatedBeforeOriginalRuntimeDictionaryConversion(_:) started.
+◇ Test case passing 1 argument mutation → "scalar" to alternativesRetainDistinctOriginalSchemaAndOpeningAuthority(_:) started.
+◇ Test case passing 1 argument mutation → "canonical" to orderedKeysAreValidatedBeforeOriginalRuntimeDictionaryConversion(_:) started.
+◇ Test case passing 1 argument mutation → "schema" to alternativesRetainDistinctOriginalSchemaAndOpeningAuthority(_:) started.
+◇ Test case passing 1 argument mutation → "unsafe" to orderedKeysAreValidatedBeforeOriginalRuntimeDictionaryConversion(_:) started.
+◇ Test case passing 1 argument mutation → "property" to proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:) started.
+◇ Test case passing 1 argument mutation → "origin" to alternativesRetainDistinctOriginalSchemaAndOpeningAuthority(_:) started.
+◇ Test case passing 1 argument mutation → "unknown" to orderedKeysAreValidatedBeforeOriginalRuntimeDictionaryConversion(_:) started.
+◇ Test case passing 1 argument mutation → "type" to alternativesRetainDistinctOriginalSchemaAndOpeningAuthority(_:) started.
+◇ Test case passing 1 argument mutation → "missing" to orderedKeysAreValidatedBeforeOriginalRuntimeDictionaryConversion(_:) started.
+◇ Test case passing 1 argument mutation → "branch" to proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:) started.
+◇ Test case passing 1 argument mutation → "unknownOpening" to alternativesRetainDistinctOriginalSchemaAndOpeningAuthority(_:) started.
+◇ Test case passing 1 argument mutation → "start" to proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:) started.
+◇ Test case passing 1 argument mutation → "ambiguous" to alternativesRetainDistinctOriginalSchemaAndOpeningAuthority(_:) started.
+◇ Test case passing 1 argument mutation → "length" to proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:) started.
+◇ Test case passing 1 argument mutation → "engine" to wrongOriginalContextIsRejected(_:) started.
+◇ Test case passing 1 argument mutation → "expected" to proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:) started.
+◇ Test case passing 1 argument mutation → "property" to anEditNeedsTheExactOpeningAndDeclaredAlternative(_:) started.
+◇ Test case passing 1 argument mutation → "digest" to proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:) started.
+◇ Test case passing 1 argument mutation → "schema" to exactUnicodeFormsArePreservedAcrossTheOriginalValueTransport(_:) started.
+◇ Test case passing 1 argument mutation → "file" to wrongOriginalContextIsRejected(_:) started.
+◇ Test case passing 1 argument scalarOpening → false to authenticAssignmentAndScalarOpeningKeepExactUTF16RHS(_:) started.
+◇ Test case passing 1 argument mutation → "outside" to proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:) started.
+◇ Test case passing 1 argument mutation → "payload" to exactUnicodeFormsArePreservedAcrossTheOriginalValueTransport(_:) started.
+◇ Test case passing 1 argument scalarOpening → true to authenticAssignmentAndScalarOpeningKeepExactUTF16RHS(_:) started.
+◇ Test case passing 1 argument mutation → "value" to proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:) started.
+◇ Test case passing 1 argument mutation → "version" to wrongOriginalContextIsRejected(_:) started.
+◇ Test case passing 1 argument mutation → "replacement" to proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:) started.
+◇ Test case passing 1 argument mutation → "branch" to anEditNeedsTheExactOpeningAndDeclaredAlternative(_:) started.
+◇ Test case passing 1 argument mutation → "source" to wrongOriginalContextIsRejected(_:) started.
+◇ Test case passing 1 argument mutation → "source" to proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:) started.
+◇ Test case passing 1 argument mutation → "compiler" to wrongOriginalContextIsRejected(_:) started.
+◇ Test case passing 1 argument mutation → "context" to proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:) started.
+◇ Test case passing 1 argument mutation → "manifest" to wrongOriginalContextIsRejected(_:) started.
+◇ Test case passing 1 argument mutation → "sdk" to proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:) started.
+◇ Test case passing 1 argument mutation → "selection" to wrongOriginalContextIsRejected(_:) started.
+◇ Test case passing 1 argument mutation → "id" to tamperedAssignmentMetadataCannotReachApply(_:) started.
+◇ Test case passing 1 argument mutation → "version" to anEditNeedsTheExactOpeningAndDeclaredAlternative(_:) started.
+◇ Test case passing 1 argument mutation → "origin" to wrongOriginalContextIsRejected(_:) started.
+◇ Test case passing 1 argument mutation → "name" to tamperedAssignmentMetadataCannotReachApply(_:) started.
+◇ Test case passing 1 argument mutation → "range" to wrongOriginalContextIsRejected(_:) started.
+◇ Test case passing 1 argument mutation → "type" to tamperedAssignmentMetadataCannotReachApply(_:) started.
+◇ Test case passing 1 argument mutation → "provenance" to tamperedAssignmentMetadataCannotReachApply(_:) started.
+◇ Test case passing 1 argument mutation → "source" to anEditNeedsTheExactOpeningAndDeclaredAlternative(_:) started.
+◇ Test case passing 1 argument mutation → "span" to tamperedAssignmentMetadataCannotReachApply(_:) started.
+◇ Test case passing 1 argument mutation → "expected" to tamperedAssignmentMetadataCannotReachApply(_:) started.
+◇ Test case passing 1 argument mutation → "empty" to tamperedAssignmentMetadataCannotReachApply(_:) started.
+◇ Test case passing 1 argument mutation → "outside" to tamperedAssignmentMetadataCannotReachApply(_:) started.
+✔ Test supportedReadOnlySnapshotPreservesItsReasonWithoutAnEditableProperty() passed after 0.024 seconds.
+✔ Test scalarOpeningRequiresExplicitAlternativeAndNewRequiredFields() passed after 0.025 seconds.
+✔ Test unchangedCurrentAlternativeCannotCreateASave() passed after 0.024 seconds.
+✔ Test originalValuePolicyRejectsUnrepresentableOrWrongAlternativeValues(_:) with 6 test cases passed after 0.025 seconds.
+✔ Test alternativesRetainDistinctOriginalSchemaAndOpeningAuthority(_:) with 7 test cases passed after 0.024 seconds.
+✔ Test choosingAnotherUnitResetsFieldsWithoutConversionOrNumericCarry() passed after 0.024 seconds.
+✔ Test unknownAlternativeDoesNotDiscardTheCurrentDraft() passed after 0.024 seconds.
+✔ Test orderedKeysAreValidatedBeforeOriginalRuntimeDictionaryConversion(_:) with 5 test cases passed after 0.025 seconds.
+✔ Test openingBranchDraftRetainsTheOriginalOrderedValueAndRowIdentity() passed after 0.025 seconds.
+✔ Test wrongOriginalContextIsRejected(_:) with 9 test cases passed after 0.024 seconds.
+✔ Test originalCompilerRejectionRemainsARejection() passed after 0.024 seconds.
+✔ Test anEditNeedsTheExactOpeningAndDeclaredAlternative(_:) with 4 test cases passed after 0.025 seconds.
+✔ Test aDeclaredArrayAlternativeUsesTheSameOriginalRowDraftAndValueValidation() passed after 0.024 seconds.
+✔ Test exactUnicodeFormsArePreservedAcrossTheOriginalValueTransport(_:) with 2 test cases passed after 0.024 seconds.
+✔ Test authenticAssignmentAndScalarOpeningKeepExactUTF16RHS(_:) with 2 test cases passed after 0.024 seconds.
+✔ Test tamperedAssignmentMetadataCannotReachApply(_:) with 8 test cases passed after 0.025 seconds.
+✔ Test proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:) with 12 test cases passed after 0.026 seconds.
+✔ Test oneAggregateSchemaBudgetAllowsNineButRejectsCombinedExhaustion() passed after 0.030 seconds.
+✔ Suite "Studio original NativeScript typed values" passed after 0.030 seconds.
+✔ Test run with 18 tests in 1 suite passed after 0.030 seconds.

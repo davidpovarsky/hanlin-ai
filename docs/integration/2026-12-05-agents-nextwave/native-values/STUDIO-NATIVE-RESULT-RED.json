@@ -1,0 +1,25 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "15",
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-studio-values",
+    "--scratch-path",
+    "/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-studio-values/.build",
+    "-j",
+    "2",
+    "--parallel",
+    "--num-workers",
+    "2",
+    "--xunit-output",
+    "/Users/m1/builds/hanlin-agents-nextwave-7d404929/evidence/studio-native.xml"
+  ],
+  "returncode": 1,
+  "durationSeconds": 11.018624917,
+  "completedAt": "2026-12-05T17:41:32.343196+00:00",
+  "inputsUnchanged": true
+}

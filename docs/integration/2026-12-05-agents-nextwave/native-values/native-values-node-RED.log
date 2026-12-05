@@ -1,0 +1,44 @@
+✔ original NativeScript unions expose all three length records despite many scalar and template arms (398.47025ms)
+✔ explicit alternative edits preserve Unicode and every byte outside the authenticated RHS (1310.342833ms)
+✔ an original scalar opening permits only an explicit complete alternative and carries no number implicitly (1504.849334ms)
+✔ declared homogeneous arrays reuse the original ordered value policy and factory (1365.431833ms)
+✔ original writable property and receiver authorities reject readonly private getter and foreign targets (1524.44675ms)
+✔ bindings calls shorthand spreads accessors computed keys and ambiguous literal openings remain read-only (1912.277875ms)
+✔ runtime class objects and unsupported original record shapes never become constructor surrogates (1556.771542ms)
+✔ the original aggregate schema budget allows nine alternatives and visibly rejects exhaustion without truncation (406.063709ms)
+✔ ordered exact keys and selected schemas reject duplicate unsafe missing and cross-alternative values (2861.524417ms)
+✔ Apply reauthenticates exact source SDK target and alternative identities and rejects combined requests (2090.018167ms)
+✔ original comments and diagnostic multiplicity survive accepted edits and reject newly introduced identical errors (2256.667209ms)
+✔ the same original service restores exact source and version after accepted failed and cancelled proposal analysis (1866.156167ms)
+✔ native enumeration is explicitly opt-in and never queries binding candidates or executes authored source (432.560875ms)
+✔ the affected original Expo consumer retains insertion replacement and ordered values after exact policy extraction (2604.588083ms)
+✔ original schemas expose mixed scalar kinds, optional opaque branches and exact source member order (314.900167ms)
+✔ array record edits preserve number versus string, Unicode and every byte outside the original JSX span (1265.849041ms)
+✔ missing arrays and records are inserted as one original attribute with explicit typed values (3062.819584ms)
+✔ bound values, calls, spreads, accessors and nonliteral members are preserved as read-only (1755.41775ms)
+✔ unsupported original shapes and exact row, depth, member and byte budgets decline visibly (1569.7245ms)
+✔ ordered input rejects exact and canonical duplicate keys, prototype names, missing fields and invalid scalar kinds (2452.152375ms)
+✔ record enum choices, unchanged values and unknown targets cannot introduce source (1029.825417ms)
+✔ exact source revisions and original SDK revisions are reauthenticated at Apply (1339.067125ms)
+✔ original component authentication rejects spreads, duplicate attributes, incomplete JSX and local components (682.33225ms)
+✔ original factory keeps comments for value edits and declines structural changes in commented literals (1398.939458ms)
+✔ required structured creation preserves original diagnostic multiplicity and restores source after a proposal (1879.85875ms)
+✔ the same original service restores exact source and revision after proposal-analysis failure (641.172542ms)
+✖ structured enumeration is opt-in, does not collect bindings and never evaluates the authored source (503.652917ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 26
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40343.480125
+
+✖ failing tests:
+
+test at Tests/miniapp-visual-structured-values.test.mjs:308:1
+✖ structured enumeration is opt-in, does not collect bindings and never evaluates the authored source (503.652917ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'status')
+      at TestContext.<anonymous> (file:///Users/m1/builds/hanlin-agents-nextwave-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs:335:48)
+      at async Test.run (node:internal/test_runner/test:1088:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7)

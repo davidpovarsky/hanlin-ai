@@ -1,0 +1,38 @@
+{
+  "command": [
+    "/Users/m1/builds/hanlin-integration-agents-7d404929/tooling/node-v24.5.0-darwin-arm64/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "Tests/miniapp-visual-native-values.test.mjs",
+    "Tests/miniapp-visual-structured-values.test.mjs"
+  ],
+  "node": "v24.5.0",
+  "typescript": "6.0.3",
+  "inputs": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+      "sha256": "2636b71d6026d091b6486cc80c9aecd283a5d78516c9dc3aaf79e4d197fa1464"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs",
+      "sha256": "9dae5a3206d1d8bb26f2f9afe1b4df34f3215c2b42c0c9d8cd9d9f31c3541564"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+      "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+      "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "sha256": "cf6485653e364df3ae26c7dac8d28aed8717ebc82022e07b6bbc24f88a4e8a5a"
+    }
+  ],
+  "environment": {
+    "TMPDIR": "/tmp",
+    "HANLIN_AUTHORING_TYPESCRIPT": "/Users/m1/builds/hanlin-integration-agents-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Host/node_modules/typescript/lib/typescript.js"
+  },
+  "fixtureRootCorrection": "same realpath convention as releasef0, no assertion changes"
+}

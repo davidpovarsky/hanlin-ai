@@ -1,0 +1,49 @@
+{
+  "status": "SOURCE_AND_COMPONENT_QUALIFIED_APP_AND_ACTUAL_SDK_PENDING",
+  "recoveredOriginalHead": "08a006121e9bae04df9409e1c15922449032706e",
+  "nodeInitial": {
+    "tests": 27,
+    "passed": 26,
+    "failed": 1,
+    "note": "All14 new NativeScript tests passed. One original Expo-only metadata backward-compatibility test failed; retained original helper DTO/rejection repairs it."
+  },
+  "nodeCorrection": {
+    "tests": 5,
+    "passed": 5,
+    "failed": 0,
+    "scope": "Affected legacy opt-in + native success/proposal/stale/denial/no-execution routes; all original assertions preserved"
+  },
+  "swiftNative": {
+    "methods": 18,
+    "cases": 64,
+    "failures": 0,
+    "skips": 0,
+    "compiler": "Apple Swift6.4",
+    "testMacroCorrection": "One original throwing property helper evaluated before #require; exact inverse restores original test bytes"
+  },
+  "swiftParsePaths": [
+    "HanlinMiniAppsApp/MiniAppsStudioNativeValuesView.swift",
+    "HanlinMiniAppsApp/MiniAppsVisualNativeValues.swift",
+    "HanlinMiniAppsApp/MiniAppsStudioStructuredValuesView.swift",
+    "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+    "HanlinMiniAppsTests/MiniAppsVisualNativeValuesTests.swift"
+  ],
+  "localizedKeysChecked": 27,
+  "languageValues": [
+    "en",
+    "he"
+  ],
+  "newAppMembers": [
+    "HanlinMiniAppsApp/MiniAppsStudioNativeValuesView.swift",
+    "HanlinMiniAppsApp/MiniAppsVisualNativeValues.swift"
+  ],
+  "newTestMembers": [
+    "HanlinMiniAppsTests/MiniAppsVisualNativeValuesTests.swift"
+  ],
+  "pending": [
+    "Read-only acceptance against actual original staged MiniAppSDK declarations",
+    "App typecheck with original NodeRuntime/Studio",
+    "Actual native UI Apply/save/cancel/owner replacement/HE-RTL"
+  ],
+  "nextWaveOnly": true
+}

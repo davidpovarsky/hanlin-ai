@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="TestResults" errors="0" tests="18" failures="0" skipped="0" time="0.030599542">
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="scalarOpeningRequiresExplicitAlternativeAndNewRequiredFields()" time="0.02502625" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="alternativesRetainDistinctOriginalSchemaAndOpeningAuthority(_:)" time="0.024989417" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="openingBranchDraftRetainsTheOriginalOrderedValueAndRowIdentity()" time="0.025019542" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="unchangedCurrentAlternativeCannotCreateASave()" time="0.024997209" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="tamperedAssignmentMetadataCannotReachApply(_:)" time="0.025815959" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="wrongOriginalContextIsRejected(_:)" time="0.024914583" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="supportedReadOnlySnapshotPreservesItsReasonWithoutAnEditableProperty()" time="0.024986959" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="unknownAlternativeDoesNotDiscardTheCurrentDraft()" time="0.02497675" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="originalCompilerRejectionRemainsARejection()" time="0.02497975" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="exactUnicodeFormsArePreservedAcrossTheOriginalValueTransport(_:)" time="0.024936917" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="choosingAnotherUnitResetsFieldsWithoutConversionOrNumericCarry()" time="0.024977083" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="originalValuePolicyRejectsUnrepresentableOrWrongAlternativeValues(_:)" time="0.025050292" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="authenticAssignmentAndScalarOpeningKeepExactUTF16RHS(_:)" time="0.024953375" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="oneAggregateSchemaBudgetAllowsNineButRejectsCombinedExhaustion()" time="0.030070125" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="aDeclaredArrayAlternativeUsesTheSameOriginalRowDraftAndValueValidation()" time="0.024999" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="orderedKeysAreValidatedBeforeOriginalRuntimeDictionaryConversion(_:)" time="0.025082334" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="proposalsCannotEscapeTheExactOriginalRHSOrEchoAnotherValue(_:)" time="0.026800292" />
+    <testcase classname="HanlinMiniAppsTests.MiniAppsVisualNativeValuesTests" name="anEditNeedsTheExactOpeningAndDeclaredAlternative(_:)" time="0.025076833" />
+  </testsuite>
+</testsuites>

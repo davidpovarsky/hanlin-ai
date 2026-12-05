@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/Users/m1/builds/hanlin-integration-agents-7d404929/tooling/node-v24.5.0-darwin-arm64/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-name-pattern=structured enumeration is opt-in|original NativeScript unions|explicit alternative edits|Apply reauthenticates|native enumeration is explicitly",
+    "Tests/miniapp-visual-native-values.test.mjs",
+    "Tests/miniapp-visual-structured-values.test.mjs"
+  ],
+  "returncode": 0,
+  "durationSeconds": 5.4295385,
+  "repair": "Original structured DTO/rejection retained through original helper; no weakened assertion"
+}
