@@ -24,6 +24,7 @@ struct LabBubblePluginPicker: View {
                 detail(plugin)
             } else {
                 searchBar
+                if filter == nil && search.isEmpty { installedStrip }
                 categoryBar
                 if !store.selected.isEmpty {
                     selectionStrip
@@ -37,6 +38,37 @@ struct LabBubblePluginPicker: View {
         }
         .accessibilityIdentifier("plugins-inline-bubble")
         .onChange(of: focusedPlugin) { _, _ in preview = nil }
+    }
+
+    private var installedStrip: some View {
+        let installed = store.catalog.filter { store.isInstalled($0) }
+        let recent = store.recent.compactMap { id in installed.first { $0.id == id } }
+        let items = recent.isEmpty ? Array(installed.prefix(5)) : recent
+        return VStack(alignment: .leading, spacing: 7) {
+            HStack {
+                Text(recent.isEmpty ? (hebrew ? "מותקנים · מומלצים" : "Installed · suggested") : (hebrew ? "בשימוש לאחרונה" : "Recently used"))
+                    .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                Spacer()
+            }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 11) {
+                    ForEach(items) { plugin in
+                        Button {
+                            withAnimation(reduceMotion ? nil : .snappy(duration: 0.26)) { focusedPlugin = plugin }
+                        } label: {
+                            VStack(spacing: 5) {
+                                LabPluginIcon(plugin: plugin, size: 39)
+                                Text(plugin.title).font(.caption2).lineLimit(1)
+                                    .foregroundStyle(.primary)
+                            }
+                            .frame(width: 68)
+                        }.buttonStyle(.plain)
+                        .accessibilityIdentifier("inline-recent-" + plugin.id)
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+        }
     }
 
     private var searchBar: some View {
@@ -240,6 +272,8 @@ struct LabBubblePluginPicker: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .disabled(!store.isAvailable(plugin))
+        .opacity(store.isAvailable(plugin) ? 1 : 0.4)
         .accessibilityLabel((selected ? (hebrew ? "הסר " : "Remove ") : (hebrew ? "בחר " : "Select ")) + (component?.title ?? plugin.title))
         .accessibilityIdentifier("inline-select-" + plugin.id + "-" + (component?.id ?? "all"))
     }
@@ -260,6 +294,7 @@ struct LabBubblePluginPicker: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(plugin.title).font(.headline)
                     Text(plugin.detail(hebrew)).font(.caption).foregroundStyle(.secondary)
+                    Text(store.status(plugin, hebrew)).font(.caption2).foregroundStyle(.secondary)
                 }
                 Spacer()
                 selectionButton(plugin, nil)

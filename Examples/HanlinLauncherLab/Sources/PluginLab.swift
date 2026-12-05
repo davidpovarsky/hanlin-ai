@@ -1,5 +1,6 @@
 import SwiftUI
 import Observation
+import HanlinPresentationKit
 
 // Presentation-only fixtures. These IDs are deliberately local and have no
 // relationship to runtime aliases, connected accounts or tool execution.
@@ -63,9 +64,13 @@ struct LabPlugin: Identifiable, Hashable {
         case "purple": .purple
         case "orange": .orange
         case "gray": .secondary
+        case "black": .primary
+        case "red": .red
+        case "yellow": .orange
         default: .blue
         }
     }
+    var needsConnection: Bool { ["sentinel", "asana", "mail", "github", "drive", "calendar", "notion", "dropbox"].contains(id) }
     func detail(_ he: Bool) -> String { he ? hebrew : english }
     func matches(_ query: String) -> Bool {
         query.isEmpty || ([title, english, hebrew] + components.flatMap { [$0.title, $0.english, $0.hebrew] })
@@ -110,11 +115,38 @@ struct LabPlugin: Identifiable, Hashable {
                 .init(id: "notes", kind: .app, title: "Research Board", english: "Organize source notes", hebrew: "ארגון הערות ומקורות"),
                 .init(id: "template", kind: .resource, title: "Research template", english: "Reusable document structure", hebrew: "מבנה מסמך לשימוש חוזר"),
               ]),
-        .init(id: "mail", title: "Gmail", icon: "envelope.fill", tint: "orange",
+        .init(id: "mail", title: "Gmail", icon: "envelope.fill", tint: "red",
               english: "Email and follow-ups", hebrew: "דואר אלקטרוני ומעקב",
               components: [
                 .init(id: "search", kind: .tool, title: "Search mail", english: "Find matching messages", hebrew: "איתור הודעות"),
                 .init(id: "draft", kind: .tool, title: "Draft email", english: "Prepare an email draft", hebrew: "הכנת טיוטת דואר"),
+              ]),
+        .init(id: "github", title: "GitHub", icon: "chevron.left.forwardslash.chevron.right", tint: "black",
+              english: "Repositories, issues and pull requests", hebrew: "מאגרים, משימות ובקשות מיזוג",
+              components: [
+                .init(id: "repos", kind: .tool, title: "Find repositories", english: "Search repositories", hebrew: "חיפוש מאגרים"),
+                .init(id: "prs", kind: .skill, title: "Review pull requests", english: "Structured code review", hebrew: "סקירת קוד"),
+              ]),
+        .init(id: "drive", title: "Google Drive", icon: "triangle.fill", tint: "green",
+              english: "Documents, sheets and shared files", hebrew: "מסמכים, גיליונות וקבצים משותפים",
+              components: [
+                .init(id: "files", kind: .tool, title: "Find files", english: "Search shared files", hebrew: "חיפוש קבצים"),
+                .init(id: "summary", kind: .skill, title: "Summarize documents", english: "Summarize selected documents", hebrew: "סיכום מסמכים"),
+              ]),
+        .init(id: "calendar", title: "Google Calendar", icon: "calendar", tint: "blue",
+              english: "Manage events and availability", hebrew: "אירועים וזמינות",
+              components: [
+                .init(id: "events", kind: .tool, title: "Find events", english: "Inspect your calendar", hebrew: "עיון בלוח השנה"),
+              ]),
+        .init(id: "notion", title: "Notion", icon: "book.pages", tint: "black",
+              english: "Notes and shared knowledge", hebrew: "הערות ומקורות ידע",
+              components: [
+                .init(id: "search", kind: .tool, title: "Search notes", english: "Find pages", hebrew: "איתור דפים"),
+              ]),
+        .init(id: "dropbox", title: "Dropbox", icon: "shippingbox", tint: "blue",
+              english: "Find and organize files", hebrew: "איתור וארגון קבצים",
+              components: [
+                .init(id: "files", kind: .tool, title: "Browse files", english: "Browse shared files", hebrew: "עיון בקבצים"),
               ]),
     ]
 }
@@ -131,25 +163,50 @@ struct LabPluginSelection: Identifiable, Hashable {
 @MainActor @Observable
 final class LabPluginStore {
     let catalog = LabPlugin.catalog
-    private(set) var installed: Set<String> = ["sentinel", "asana", "apple", "release"]
+    private(set) var installed: Set<String> = ["sentinel", "asana", "apple", "release", "mail", "github", "drive"]
+    private(set) var connected: Set<String> = ["sentinel", "asana", "mail", "github", "drive"]
+    private(set) var recent: [String] = []
     private(set) var selected: [LabPluginSelection] = []
     var searchEnabled = true
     var thinkingEnabled = false
     var creationEnabled = false
+    var temperature: Double = 0.7
+    var tokenBudget = 4096
 
     func isInstalled(_ plugin: LabPlugin) -> Bool { installed.contains(plugin.id) }
+    func isAvailable(_ plugin: LabPlugin) -> Bool {
+        isInstalled(plugin) && (!plugin.needsConnection || connected.contains(plugin.id))
+    }
+    func toggleConnection(_ plugin: LabPlugin) {
+        guard isInstalled(plugin), plugin.needsConnection else { return }
+        if connected.contains(plugin.id) {
+            connected.remove(plugin.id)
+            selected.removeAll { $0.plugin.id == plugin.id }
+        } else {
+            connected.insert(plugin.id)
+        }
+    }
+    func status(_ plugin: LabPlugin, _ he: Bool) -> String {
+        if !isInstalled(plugin) { return he ? "זמין להתקנה" : "Available" }
+        if plugin.needsConnection {
+            return connected.contains(plugin.id) ? (he ? "מחובר · הדגמה" : "Connected · demo") : (he ? "לא מחובר" : "Not connected")
+        }
+        return he ? "מותקן · מקומי" : "Installed · local"
+    }
     func contains(_ plugin: LabPlugin, _ component: LabPluginComponent? = nil) -> Bool {
         selected.contains { $0.id == LabPluginSelection(plugin: plugin, component: component).id }
     }
     @discardableResult
     func toggle(_ plugin: LabPlugin, _ component: LabPluginComponent? = nil) -> Bool {
-        guard isInstalled(plugin) else { return false }
+        guard isAvailable(plugin) else { return false }
         let selection = LabPluginSelection(plugin: plugin, component: component)
         if contains(plugin, component) {
             remove(selection.id)
             return false
         }
         selected.append(selection)
+        recent.removeAll { $0 == plugin.id }
+        recent.insert(plugin.id, at: 0)
         return true
     }
     func remove(_ id: String) { selected.removeAll { $0.id == id } }
@@ -157,6 +214,7 @@ final class LabPluginStore {
     func toggleInstallation(_ plugin: LabPlugin) {
         if isInstalled(plugin) {
             installed.remove(plugin.id)
+            connected.remove(plugin.id)
             selected.removeAll { $0.plugin.id == plugin.id }
         } else {
             installed.insert(plugin.id)
@@ -205,211 +263,204 @@ struct LabSelectionChip: View {
         .font(.caption)
         .padding(.horizontal, 9)
         .padding(.vertical, remove == nil ? 7 : 2)
-        .background(.thinMaterial, in: Capsule())
+        .foregroundStyle(.primary)
+        .background(item.plugin.color.opacity(0.13), in: Capsule())
+        .overlay { Capsule().strokeBorder(item.plugin.color.opacity(0.12), lineWidth: 0.7).allowsHitTesting(false) }
         .accessibilityElement(children: .contain)
     }
 }
 
-struct LabPluginBrowser: View {
+/// The reference-inspired library is deliberately separate from per-message
+/// selection. Installed icons, editorial categories and the bottom search
+/// all read the same local sample store used by the composer.
+struct LabPluginLibrary: View {
     let store: LabPluginStore
     let hebrew: Bool
-    var managementInitially = false
-    var initialQuery = ""
-    var onSelection: () -> Void = {}
     @Environment(\.dismiss) private var dismiss
     @State private var search = ""
-    @State private var management = false
-    @State private var filter: LabPluginKind?
-    @State private var showCatalog = false
 
-    private var plugins: [LabPlugin] {
-        store.matches(search, kind: filter, installedOnly: !management || !showCatalog)
+    private var installed: [LabPlugin] { store.catalog.filter { store.isInstalled($0) } }
+    private var popular: [LabPlugin] { group(["mail", "drive", "calendar", "github"]) }
+    private var newItems: [LabPlugin] { group(["release", "research", "notion", "apple"]) }
+    private var work: [LabPlugin] { group(["asana", "sentinel", "dropbox", "notion"]) }
+    private func group(_ ids: [String]) -> [LabPlugin] {
+        ids.compactMap { id in store.catalog.first { $0.id == id } }
     }
 
     var body: some View {
         NavigationStack {
-            List {
-                if management {
-                    Section {
-                        Picker(hebrew ? "קטלוג" : "Catalog", selection: $showCatalog) {
-                            Text(hebrew ? "מותקנים" : "Installed").tag(false)
-                            Text(hebrew ? "כל הפלוגינים" : "All plugins").tag(true)
-                        }
-                        .pickerStyle(.segmented)
-                    }
-                    .listRowBackground(Color.clear)
-                } else if !store.selected.isEmpty {
-                    Section(hebrew ? "נבחרו להודעה" : "Selected for this message") {
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 6) {
-                                ForEach(store.selected) { item in
-                                    LabSelectionChip(item: item, hebrew: hebrew) { store.remove(item.id) }
-                                }
-                            }
-                        }
-                    }
-                }
-                Section {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 7) {
-                            filterButton(nil, label: hebrew ? "הכל" : "All", icon: "square.grid.2x2")
-                            ForEach(LabPluginKind.allCases) { kind in
-                                filterButton(kind, label: kind.title(hebrew), icon: kind.icon)
-                            }
-                        }
-                        .padding(.vertical, 3)
-                    }
-                }
-                .listRowBackground(Color.clear)
-                Section {
-                    if plugins.isEmpty {
-                        ContentUnavailableView.search(text: search)
-                            .listRowBackground(Color.clear)
-                    }
-                    ForEach(plugins) { plugin in
-                        if let filter {
-                            ForEach(plugin.components.filter { component in
-                                component.kind == filter && (search.isEmpty || plugin.title.localizedCaseInsensitiveContains(search)
-                                    || [component.title, component.english, component.hebrew].contains { $0.localizedCaseInsensitiveContains(search) })
-                            }) { component in
-                                componentResult(plugin, component)
-                            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 28) {
+                    if search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        installedStrip
+                        librarySection(hebrew ? "פופולריים" : "Popular", popular)
+                        librarySection(hebrew ? "חדשים ומומלצים" : "New & noteworthy", newItems)
+                        librarySection(hebrew ? "עבודה ופרודוקטיביות" : "Work & productivity", work)
+                    } else {
+                        let matches = store.matches(search, installedOnly: false)
+                        if matches.isEmpty {
+                            ContentUnavailableView.search(text: search)
                         } else {
-                            pluginRow(plugin)
-                            if !search.isEmpty && !management {
-                                ForEach(plugin.components.filter { component in
-                                    [component.title, component.english, component.hebrew].contains { $0.localizedCaseInsensitiveContains(search) }
-                                }) { component in
-                                    componentResult(plugin, component)
-                                }
-                            }
+                            librarySection(hebrew ? "תוצאות חיפוש" : "Search results", matches, showsLink: false)
                         }
                     }
-                } header: {
-                    Text(management ? (hebrew ? "ספריית Plugins" : "Plugin library") : (hebrew ? "הוסף יכולת" : "Add a capability"))
-                } footer: {
-                    Text(hebrew ? "מעבדת ממשק • נתוני דוגמה מקומיים בלבד. בחירה אינה מפעילה כלי."
-                                : "Interface lab • local sample data only. Selection never runs a tool.")
-                        .font(.caption)
+                    Text(hebrew ? "ספריית הדגמה מקומית. התקנה וחיבור כאן אינם מחברים לחשבון אמיתי." : "Local sample library. Installation and connection here do not connect a real account.")
+                        .font(.caption).foregroundStyle(.secondary)
+                        .padding(.top, 3)
                 }
+                .padding(.horizontal, 24)
+                .padding(.vertical, 18)
+                .frame(maxWidth: 1060)
+                .frame(maxWidth: .infinity, alignment: .center)
             }
-            .listStyle(.insetGrouped)
-            .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always),
-                        prompt: hebrew ? "חיפוש פלוגינים ויכולות" : "Search plugins and capabilities")
-            .navigationTitle(management ? "Plugin Center" : "Plugins")
+            .background(Color(uiColor: .systemBackground))
+            .safeAreaInset(edge: .bottom) {
+                HStack(spacing: 9) {
+                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                    TextField(hebrew ? "חיפוש פלוגינים" : "Search plugins", text: $search)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .accessibilityIdentifier("plugin-library-search")
+                    if !search.isEmpty {
+                        Button { search = "" } label: {
+                            Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                        }.buttonStyle(.plain)
+                    }
+                }
+                .padding(.horizontal, 16)
+                .frame(minHeight: 48)
+                .background(Color(uiColor: .secondarySystemBackground), in: Capsule())
+                .overlay { Capsule().strokeBorder(Color.primary.opacity(0.07), lineWidth: 0.8) }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 8)
+                .background(Color(uiColor: .systemBackground))
+            }
+            .navigationTitle("Plugins")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        management.toggle()
-                        filter = nil
-                        showCatalog = false
-                    } label: {
-                        Label(management ? (hebrew ? "בחירה" : "Select") : (hebrew ? "ניהול" : "Manage"),
-                              systemImage: management ? "checkmark.circle" : "slider.horizontal.3")
-                    }
-                    .accessibilityIdentifier("plugin-browser-manage")
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(hebrew ? "סיום" : "Done") { dismiss() }
-                        .fontWeight(.semibold)
-                        .accessibilityIdentifier("plugin-browser-done")
+                    Button { dismiss() } label: { Image(systemName: "chevron.backward") }
+                        .accessibilityLabel(hebrew ? "חזור" : "Back")
+                        .accessibilityIdentifier("plugin-library-close")
                 }
             }
-        }
-        .onAppear {
-            search = initialQuery
-            management = managementInitially
         }
         .environment(\.layoutDirection, hebrew ? .rightToLeft : .leftToRight)
     }
 
-    private func filterButton(_ kind: LabPluginKind?, label: String, icon: String) -> some View {
-        Button {
-            filter = kind
-        } label: {
-            Label(label, systemImage: icon)
-                .font(.subheadline.weight(.medium))
-                .padding(.horizontal, 11)
-                .padding(.vertical, 8)
-                .foregroundStyle(filter == kind ? Color.white : Color.primary)
-                .background(filter == kind ? Color.accentColor : Color(uiColor: .secondarySystemGroupedBackground), in: Capsule())
+    private var installedStrip: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            NavigationLink {
+                collection(hebrew ? "מותקנים" : "Installed", items: installed)
+            } label: {
+                sectionHeading(hebrew ? "מותקנים" : "Installed", arrow: true)
+            }.buttonStyle(.plain)
+            if installed.isEmpty {
+                Text(hebrew ? "עדיין לא הותקנו פלוגינים" : "No plugins installed yet").font(.subheadline).foregroundStyle(.secondary)
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 13) {
+                        ForEach(installed) { plugin in
+                            NavigationLink {
+                                LabPluginDetail(store: store, plugin: plugin, hebrew: hebrew, management: true, onSelection: {})
+                            } label: {
+                                LabPluginIcon(plugin: plugin, size: 51)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(plugin.title)
+                            .accessibilityIdentifier("library-installed-" + plugin.id)
+                        }
+                    }.padding(.vertical, 2)
+                }
+            }
         }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(filter == kind ? .isSelected : [])
-        .accessibilityIdentifier("plugin-filter-" + (kind?.rawValue ?? "all"))
     }
 
-    private func pluginRow(_ plugin: LabPlugin) -> some View {
-        HStack(spacing: 11) {
+    private func sectionHeading(_ title: String, arrow: Bool) -> some View {
+        HStack(spacing: 6) {
+            Text(title).font(.headline.weight(.medium))
+            if arrow { Image(systemName: "chevron.forward").font(.subheadline.weight(.semibold)) }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(.secondary)
+        .contentShape(Rectangle())
+    }
+
+    private func librarySection(_ title: String, _ plugins: [LabPlugin], showsLink: Bool = true) -> some View {
+        VStack(alignment: .leading, spacing: 15) {
+            if showsLink {
+                NavigationLink { collection(title, items: plugins) } label: {
+                    sectionHeading(title, arrow: true)
+                }.buttonStyle(.plain)
+            } else { sectionHeading(title, arrow: false) }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 270, maximum: 500), spacing: 22)],
+                      alignment: .leading, spacing: 21) {
+                ForEach(plugins) { plugin in libraryRow(plugin) }
+            }
+        }
+    }
+
+    private func collection(_ title: String, items: [LabPlugin]) -> some View {
+        ScrollView {
+            LazyVStack(spacing: 15) {
+                ForEach(items) { plugin in libraryRow(plugin) }
+            }
+            .padding(24)
+            .frame(maxWidth: 700)
+            .frame(maxWidth: .infinity)
+        }
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func libraryRow(_ plugin: LabPlugin) -> some View {
+        HStack(spacing: 9) {
             NavigationLink {
-                LabPluginDetail(store: store, plugin: plugin, hebrew: hebrew, management: management, onSelection: onSelection)
+                LabPluginDetail(store: store, plugin: plugin, hebrew: hebrew, management: true, onSelection: {})
             } label: {
                 HStack(spacing: 12) {
-                    LabPluginIcon(plugin: plugin)
+                    LabPluginIcon(plugin: plugin, size: 48)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(plugin.title).font(.body.weight(.semibold))
-                        Text(plugin.detail(hebrew)).font(.caption).foregroundStyle(.secondary)
-                        HStack(spacing: 8) {
-                            ForEach(LabPluginKind.allCases.filter { kind in plugin.components.contains { $0.kind == kind } }) { kind in
-                                Image(systemName: kind.icon).font(.caption2).foregroundStyle(.secondary)
-                            }
-                            Text("\(plugin.components.count)").font(.caption2).foregroundStyle(.secondary)
+                        Text(plugin.title).font(.body.weight(.medium)).foregroundStyle(.primary).lineLimit(1)
+                        Text(plugin.detail(hebrew)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        if store.isInstalled(plugin) {
+                            Text(store.status(plugin, hebrew)).font(.caption2)
+                                .foregroundStyle(store.isAvailable(plugin) ? HanlinMorphStyle.azure : Color.secondary)
+                                .lineLimit(1)
                         }
-                        .accessibilityHidden(true)
                     }
+                    Spacer(minLength: 0)
                 }
+                .contentShape(Rectangle())
             }
-            .accessibilityIdentifier("plugin-detail-" + plugin.id)
-            if management {
-                Button {
-                    store.toggleInstallation(plugin)
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("library-detail-" + plugin.id)
+            if store.isInstalled(plugin) {
+                Menu {
+                    if plugin.needsConnection {
+                        Button(store.connected.contains(plugin.id) ? (hebrew ? "נתק חיבור הדגמה" : "Disconnect demo") : (hebrew ? "חבר הדגמה" : "Connect demo")) {
+                            store.toggleConnection(plugin)
+                        }
+                    }
+                    Button(hebrew ? "הסר" : "Remove", role: .destructive) { store.toggleInstallation(plugin) }
                 } label: {
-                    Text(store.isInstalled(plugin) ? (hebrew ? "הסר" : "Remove") : (hebrew ? "הוסף" : "Add"))
-                        .font(.subheadline.weight(.medium))
+                    Image(systemName: "ellipsis").font(.headline)
+                        .foregroundStyle(.secondary)
+                        .frame(width: 40, height: 44)
                 }
-                .buttonStyle(.borderless)
-                .tint(store.isInstalled(plugin) ? .secondary : .accentColor)
-                .accessibilityIdentifier("plugin-install-" + plugin.id)
+                .buttonStyle(.plain)
+                .accessibilityLabel((hebrew ? "ניהול " : "Manage ") + plugin.title)
+                .accessibilityIdentifier("library-manage-" + plugin.id)
             } else {
-                selectButton(plugin)
-            }
-        }
-        .padding(.vertical, 4)
-    }
-
-    private func componentResult(_ plugin: LabPlugin, _ component: LabPluginComponent) -> some View {
-        HStack(spacing: 12) {
-            LabPluginIcon(plugin: plugin, size: 34)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(component.title).font(.subheadline.weight(.semibold))
-                Text(plugin.title + " · " + component.kind.title(hebrew)).font(.caption).foregroundStyle(.secondary)
-            }
-            Spacer()
-            if management {
-                NavigationLink(hebrew ? "פרטים" : "Details") {
-                    LabPluginDetail(store: store, plugin: plugin, hebrew: hebrew, management: true, onSelection: onSelection)
+                Button { store.toggleInstallation(plugin) } label: {
+                    Image(systemName: "plus").font(.headline)
+                        .foregroundStyle(.secondary).frame(width: 40, height: 44)
                 }
-                .font(.caption)
-            } else {
-                selectButton(plugin, component)
+                .buttonStyle(.plain)
+                .accessibilityLabel((hebrew ? "התקן " : "Install ") + plugin.title)
+                .accessibilityIdentifier("library-install-" + plugin.id)
             }
         }
-        .padding(.vertical, 4)
-    }
-
-    private func selectButton(_ plugin: LabPlugin, _ component: LabPluginComponent? = nil) -> some View {
-        Button {
-            if store.toggle(plugin, component) { onSelection() }
-        } label: {
-            Image(systemName: store.contains(plugin, component) ? "checkmark.circle.fill" : "plus.circle")
-                .font(.title2)
-                .foregroundStyle(store.contains(plugin, component) ? Color.accentColor : Color.secondary)
-                .frame(minWidth: 38, minHeight: 40)
-        }
-        .buttonStyle(.borderless)
-        .accessibilityLabel((store.contains(plugin, component) ? (hebrew ? "הסר " : "Remove ") : (hebrew ? "בחר " : "Select ")) + (component?.title ?? plugin.title))
-        .accessibilityIdentifier("plugin-select-" + plugin.id + "-" + (component?.id ?? "all"))
+        .padding(.vertical, 3)
     }
 }
 
@@ -429,7 +480,7 @@ private struct LabPluginDetail: View {
                     VStack(alignment: .leading, spacing: 5) {
                         Text(plugin.title).font(.title2.bold())
                         Text(plugin.detail(hebrew)).font(.subheadline).foregroundStyle(.secondary)
-                        Text(hebrew ? "חבילת הדגמה מקומית" : "Local sample package")
+                        Text(store.status(plugin, hebrew))
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
@@ -439,8 +490,14 @@ private struct LabPluginDetail: View {
                         store.toggleInstallation(plugin)
                     }
                     .accessibilityIdentifier("plugin-detail-install")
+                    if store.isInstalled(plugin) && plugin.needsConnection {
+                        Button(store.connected.contains(plugin.id) ? (hebrew ? "נתק חיבור הדגמה" : "Disconnect demo") : (hebrew ? "חבר הדגמה" : "Connect demo")) {
+                            store.toggleConnection(plugin)
+                        }
+                        .accessibilityIdentifier("plugin-detail-connect")
+                    }
                 }
-                if store.isInstalled(plugin) {
+                if !management && store.isAvailable(plugin) {
                     Button {
                         if store.toggle(plugin) { onSelection() }
                     } label: {
@@ -468,7 +525,7 @@ private struct LabPluginDetail: View {
                                         Text(kind.mode(hebrew)).font(.caption2.weight(.medium)).foregroundStyle(plugin.color)
                                     }
                                     Spacer()
-                                    if store.isInstalled(plugin) {
+                                    if !management && store.isAvailable(plugin) {
                                         Button {
                                             if store.toggle(plugin, component) { onSelection() }
                                         } label: {

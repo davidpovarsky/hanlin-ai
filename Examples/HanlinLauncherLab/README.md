@@ -110,3 +110,20 @@ Search, category filters, package/component selection, nested plugin details,
 dependency summaries and local MiniApp preview all stay in the bubble.
 Selection chips and mention suggestions are inside the original input glass.
 The separate Plugin Center in the sidebar remains for library management only.
+
+## 1.2.0 (8) — original Hanlin tiles and dedicated Plugin Library
+
+Restores the production morph capability-card grid with the public SDK's
+HanlinMorphStyle metrics, typography and blue; removes nested glass from all
+home tiles, inner editor controls and selection chips. The original outer
+HanlinMorphComposer remains the only glass owner. The collapsed input has only
+the editor and solid send/stop; selected-plugin editing appears conditionally.
+The plus home has Camera, Photos and Files and a capability grid; tool/skill/
+MiniApp/agent/workflow tiles are filtered routes into the single plugin picker.
+Search/thinking/creation/model settings are inline local mode panels.
+The standalone Plugin Library follows the owner-provided ChatGPT reference:
+installed icon strip, editorial two-column sections on wide screens, bottom
+search, add/manage and detail navigation. Installed, connected (simulated)
+and selected states are separate. All catalog data and execution are local
+fixtures; no actual provider or account connection. Camera uses the system
+capture picker only on supported hardware and stores only a local attachment label.
