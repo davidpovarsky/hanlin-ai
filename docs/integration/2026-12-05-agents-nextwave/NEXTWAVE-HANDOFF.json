@@ -1,0 +1,167 @@
+{
+  "at": "2026-12-05T18:32:50.515814+00:00",
+  "owner": "/root/mac2_source_recovery",
+  "conversation": "conv-7d4049291abd4b159748121fdf16349c",
+  "host": {
+    "hostID": "host_4b47bdb65d00e49d",
+    "linkID": "link_6b05f2866b80819186b74f8c85154eac"
+  },
+  "worktree": "/Users/m1/builds/hanlin-agents-nextwave-7d404929/source",
+  "futureSourceHEAD": "18a8292f196c022b86c882ff480005ce7dd5ee8e",
+  "futureBranch": "hanlin/agents-nextwave-20261205-7d404929",
+  "scope": "Separate post-release wave; first release remains root owned. Source is clean and pushed; App/UI admission still required.",
+  "releaseFixes": [
+    {
+      "sha": "a15da57b70273aeb8219c1c65b5d25b12bfb0e71",
+      "base": "f73fc19ddb203d2cf114eb96d6a2510bc96d9729",
+      "paths": [
+        "SkillStore.swift",
+        "HanlinAgentHomeView.swift"
+      ],
+      "result": "Initial actual App explicit-capture, Observation visibility and main actor state errors corrected; root confirmed next pass removed prior diagnostics."
+    },
+    {
+      "sha": "67ab1535d31e940cb70d9e861f3f4a5b9a154e7c",
+      "base": "e6595d354ebc1a8cf1806016a69df6070dcda925",
+      "paths": [
+        "SkillStore.swift",
+        "HanlinAgentHomeView.swift"
+      ],
+      "result": "Synchronous resource updater bounded with withoutActuallyEscaping; original cancellation facade captured. Actual root pass cleared SkillStore; actor capture syntax subsequently adjusted in b88."
+    },
+    {
+      "sha": "b88e0cf2bcb4134daa1372a2532772ae987a1217",
+      "base": "5d6323f038fab9ecd8df3707ff026d2ee1de66a5",
+      "paths": [
+        "HanlinAgentHomeView.swift"
+      ],
+      "result": "Original home reference captured outside task group; normal child awaits original MainActor method. Exact Mac2 Swift6.4.2 Xcode27.2 Release object compiler probe PASS. Root integrated at8ad; actual full App next pass owned by root."
+    }
+  ],
+  "releaseFixWorktree": {
+    "path": "/Users/m1/builds/hanlin-agents-release-fix-7d404929/source",
+    "head": "b88e0cf2bcb4134daa1372a2532772ae987a1217",
+    "materializedKiB": 3172,
+    "retirement": "Cancelled by root; one reused sparse checkout, not two. No files removed."
+  },
+  "qualifiedFeatureHeads": {
+    "nodeAndNativeValues": "c4783e5ba680e671ee8a8d49e64d005b856f507e",
+    "originalRecoveredGraphIntake": "e149b309eaa4f082375573f88fe8f1fafc27f7d0",
+    "actualSDKNodeEvidence": "b7eb8c43e21b460ad143c3b7c418b0d7502aa47b",
+    "graphHooksAndNativeProof": "8c72d7b60f6c67fac7d40af5f816328901af1dd7",
+    "actualSDKSwiftConsumerEvidence": "18a8292f196c022b86c882ff480005ce7dd5ee8e"
+  },
+  "gates": {
+    "nodePresentation": {
+      "methods": 12,
+      "cases": 32,
+      "pass": 32,
+      "productUI": "PENDING"
+    },
+    "nativeValuesDTO": {
+      "methods": 18,
+      "cases": 64,
+      "pass": 64,
+      "actualSDKNode": {
+        "pass": 7,
+        "node": "24.5.0",
+        "compiler": "5.9.3",
+        "declarations": "@nativescript/core9.1.4"
+      },
+      "actualSDKSwift": {
+        "methods": 3,
+        "cases": 5,
+        "passAcrossRecordedRuns": 5,
+        "note": "Initial new test incorrectly expected stable source-authenticated IDs; corrected focused roundtrip requires fresh ID and same original declared type/value. Original production source unchanged; RED/GREEN retained."
+      },
+      "productUI": "PENDING"
+    },
+    "workflowProjection": {
+      "methods": 13,
+      "cases": 42,
+      "pass": 42,
+      "originalModules": [
+        "HanlinHostContracts",
+        "HanlinPlatformContracts"
+      ],
+      "localizedKeys": 35,
+      "languages": [
+        "en",
+        "he"
+      ],
+      "productUI": "PENDING"
+    }
+  },
+  "mergePreflight": {
+    "at": "2026-12-05T18:26:26.327879+00:00",
+    "rootReleaseHEAD": "8ad757c92abe839614c6ff1189bef526290fbe83",
+    "futureHEAD": "18a8292f196c022b86c882ff480005ce7dd5ee8e",
+    "mergeBase": "6d6828dea8297a73b0675a2d06a7b75b37f19462",
+    "operation": "git merge-tree --write-tree: Git objects only; no source checkout/index/branch mutation or build",
+    "rc": 0,
+    "resultTree": "97456517e49c31f53b99d6bdc025d9ce84beb95a",
+    "details": "97456517e49c31f53b99d6bdc025d9ce84beb95a\n",
+    "stderr": "",
+    "deltaFromCurrentRoot": "M\tAI_HLY/Downstream/Agents/HanlinAgentWorkflowLibraryView.swift\nA\tAI_HLY/Downstream/Agents/HanlinWorkflowGraphProjection.swift\nA\tAI_HLY/Downstream/Agents/HanlinWorkflowGraphView.swift\nM\tAI_HLY/Downstream/Agents/HanlinWorkflowStepsEditor.swift\nA\tAI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs\nM\tAI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs\nA\tAI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs\nM\tAI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs\nA\tAI_HLY/Downstream/RuntimeCore/UI/NodePackageOperationPresentation.swift\nM\tAI_HLY/Downstream/RuntimeCore/UI/NodePackagesView.swift\nA\tAI_HLYTests/HanlinWorkflowGraphProjectionTests.swift\nA\tAI_HLYTests/NodePackagesPresentationTests.swift\nM\tHanlinMiniAppsApp/MiniAppsDeveloperStudio.swift\nA\tHanlinMiniAppsApp/MiniAppsStudioNativeValuesView.swift\nM\tHanlinMiniAppsApp/MiniAppsStudioStructuredValuesView.swift\nA\tHanlinMiniAppsApp/MiniAppsVisualNativeValues.swift\nA\tHanlinMiniAppsTests/MiniAppsVisualNativeValuesTests.swift\nA\tPackages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsVisualNativeValues.xcstrings\nA\tPackages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkflowGraph.xcstrings\nA\tdocs/integration/2026-12-05-agents-nextwave/NODE-PRESENTATION-ACCEPTANCE.json\nA\tdocs/integration/2026-12-05-agents-nextwave/NODE-PRESENTATION-INPUT-RED.json\nA\tdocs/integration/2026-12-05-agents-nextwave/NODE-PRESENTATION-INPUT.json\nA\tdocs/integration/2026-12-05-agents-nextwave/NODE-PRESENTATION-RESULT-RED.json\nA\tdocs/integration/2026-12-05-agents-nextwave/NODE-PRESENTATION-RESULT.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/ACTUAL-SDK-ACCEPTANCE.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/SOURCE-AND-ACCEPTANCE.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/acceptance-01-result.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/acceptance-01.log\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/actual-sdk-acceptance.mjs\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/actual-sdk-opening.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/actual-sdk-probe.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/actual-sdk-probe.mjs\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/actual-sdk-validation.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/probe-01-result.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/probe-01.log\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/proposal-percent.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/proposal-px.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/rejected-stale-source.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/rejected-unknown-alternative.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/rejected-wrong-selected-unit.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/reopened-percent.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/reopened-px.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/ACTUAL-SDK-SWIFT-CONSUMER-ACCEPTANCE.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/ActualOriginalSDKNativeValuesTests-RED01.swift\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/ActualOriginalSDKNativeValuesTests.swift\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/COMPONENT-PACKAGE.swift\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/SWIFT-BOUNDARY-INPUTS.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/SWIFT-BOUNDARY-TEST-CORRECTION.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/actual-sdk-input.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/actual-sdk-swift-01-result.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/actual-sdk-swift-01.log\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/actual-sdk-swift-02-result.json\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/actual-sdk-swift-02-swift-testing.xml\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/actual-sdk-swift-02.log\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/actual-sdk-swift-02.xml\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/actual-sdk-swift-swift-testing.xml\nA\tdocs/integration/2026-12-05-agents-nextwave/actual-native-sdk/swift-consumer/actual-sdk-swift.xml\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/NATIVE-VALUES-COMPATIBILITY-RESULT.json\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/NATIVE-VALUES-LEGACY-REJECTION-RESULT.json\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/NATIVE-VALUES-NODE-INPUT-RED.json\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/NATIVE-VALUES-NODE-RESULT-RED.json\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/STUDIO-NATIVE-INPUT-RED-02.json\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/STUDIO-NATIVE-INPUT-RED.json\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/STUDIO-NATIVE-INPUT.json\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/STUDIO-NATIVE-QUALIFICATION.json\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/STUDIO-NATIVE-RESULT-RED-02.json\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/STUDIO-NATIVE-RESULT-RED.json\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/STUDIO-NATIVE-RESULT.json\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/native-values-compatibility.log\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/native-values-legacy-rejection.log\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/native-values-node-RED.log\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/studio-native-swift-testing.xml\nA\tdocs/integration/2026-12-05-agents-nextwave/native-values/studio-native.log\nA\tdocs/integration/2026-12-05-agents-nextwave/node-presentation-swift-testing.xml\nA\tdocs/integration/2026-12-05-agents-nextwave/node-presentation.log\nA\tdocs/integration/2026-12-05-agents-nextwave/workflow-graph/NATIVE-COMPONENT-PACKAGE.swift\nA\tdocs/integration/2026-12-05-agents-nextwave/workflow-graph/WORKFLOW-GRAPH-QUALIFICATION.json\nA\tdocs/integration/2026-12-05-agents-nextwave/workflow-graph/WORKFLOW-LOCALIZATION.json\nA\tdocs/integration/2026-12-05-agents-nextwave/workflow-graph/WORKFLOW-NATIVE-INPUTS.json\nA\tdocs/integration/2026-12-05-agents-nextwave/workflow-graph/WORKFLOW-ORIGINAL-HOOKS.json\nA\tdocs/integration/2026-12-05-agents-nextwave/workflow-graph/workflow-graph-native-01-result.json\nA\tdocs/integration/2026-12-05-agents-nextwave/workflow-graph/workflow-graph-native-01.log\nA\tdocs/integration/2026-12-05-agents-nextwave/workflow-graph/workflow-graph-native-02-result.json\nA\tdocs/integration/2026-12-05-agents-nextwave/workflow-graph/workflow-graph-native-02.log\nA\tdocs/integration/2026-12-05-agents-nextwave/workflow-graph/workflow-graph-native-swift-testing.xml\nA\tdocs/integration/2026-12-05-agents-nextwave/workflow-graph/workflow-graph-package-RED01.swift\n",
+    "admission": "Source preflight only; root first release unchanged; App/Studio/Graph UI gates remain pending"
+  },
+  "newSourceMembership": {
+    "AI_Hanlin": [
+      "AI_HLY/Downstream/RuntimeCore/UI/NodePackageOperationPresentation.swift",
+      "AI_HLY/Downstream/Agents/HanlinWorkflowGraphProjection.swift",
+      "AI_HLY/Downstream/Agents/HanlinWorkflowGraphView.swift"
+    ],
+    "HanlinMiniApps": [
+      "HanlinMiniAppsApp/MiniAppsStudioNativeValuesView.swift",
+      "HanlinMiniAppsApp/MiniAppsVisualNativeValues.swift"
+    ],
+    "AI_HLYTests": [
+      "AI_HLYTests/NodePackagesPresentationTests.swift",
+      "AI_HLYTests/HanlinWorkflowGraphProjectionTests.swift"
+    ],
+    "HanlinMiniAppsTests": [
+      "HanlinMiniAppsTests/MiniAppsVisualNativeValuesTests.swift"
+    ],
+    "localization": [
+      "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsVisualNativeValues.xcstrings",
+      "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkflowGraph.xcstrings"
+    ]
+  },
+  "resourceActualAppSelectorsSentToCore": [
+    "AI_HLYTests/SkillStoreAndImportTests/resourceFileReplacementPreservesOriginalAndHandlesIdentity(_:)",
+    "AI_HLYTests/SkillStoreAndImportTests/failedSkillSourceMutationRestoresOriginalBytes(_:)",
+    "AI_HLYTests/SkillResourceDraftTests/originalStoreReopenEditPreservesResourceAndMetadata()"
+  ],
+  "existingMiniAppsProductDriversNotRun": [
+    "MiniAppsNativeScriptPackageWindowUITests/testDifferentPackagesKeepModulesResourcesAndCallbacksWhenCompletingInReverseOrder()",
+    "MiniAppsNativeScriptPackageWindowUITests/testCancellingOnePackageKeepsOtherPackageAndItsPreparedCallbackAlive()",
+    "MiniAppsNativeScriptPackageWindowUITests/testReturningToCatalogKeepsPendingRequestInExistingRootWindow()",
+    "MiniAppsNativeScriptExternalModalUITests/testExternalInvocationSurvivesNestedFullScreenModal()"
+  ],
+  "archives": [
+    {
+      "sourceHEAD": "8c72d7b60f6c67fac7d40af5f816328901af1dd7",
+      "remote": "dev_archive_crypt:evidence/hanlin/integration-7d404929/nextwave-8c72d7b60-20261205/nextwave-8c72d7b60-20261205.tar.gz",
+      "sha256": "669e81b94cdb7a872f8503de41ca4ed143de341f502b04c2f320c8c675a2dd7e",
+      "verifiedRestoredMembers": 76
+    },
+    {
+      "heads": [
+        "a15da57b70273aeb8219c1c65b5d25b12bfb0e71",
+        "67ab1535d31e940cb70d9e861f3f4a5b9a154e7c"
+      ],
+      "remote": "dev_archive_crypt:evidence/hanlin/integration-7d404929/closed-release-fixes-67ab1535d-20261205/closed-release-fixes-67ab1535d-20261205.tar.gz",
+      "sha256": "aac8b72a1178f3d7487a16763300f98dfe5ec62860d241389733e1f1d1fd64ef",
+      "verifiedRestoredMembers": 10
+    }
+  ],
+  "remaining": [
+    "Root actual App first-release and TestFlight gates",
+    "Core actual App P0 and Skill resource update selectors",
+    "Post-release source membership then full future Host/App compile",
+    "Native Studio Apply/save/cancel/source replacement/RTL product tests",
+    "Native graph navigation, editing, nested branches and RTL product tests"
+  ],
+  "ownership": "Root owns integration/project graph/signing/release; Core owns P0 App capacity and retained-r1 revision gap; UI agent owns Mac2 native UI sessions; this lane owns graph/Node presentation/Studio NativeValues future source.",
+  "activeOwnedJobs": []
+}
