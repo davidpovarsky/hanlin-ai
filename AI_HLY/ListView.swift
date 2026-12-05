@@ -310,53 +310,69 @@ struct ListView: View {
         #endif
     }
 
-    var body: some View {
-        NavigationSplitView(columnVisibility: columnVisibility, preferredCompactColumn: $preferredCompactColumn) {
-            if !useCompactWorkspace {
-                sidebarContent
-                    .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
-                    .safeAreaInset(edge: .bottom, spacing: 0) {
-                        HanlinSidebarActions(onOpenSettings: { navigateFromSidebar(perform: onOpenProfile) },
-                            onOpenVision: { navigateFromSidebar(perform: onOpenVision) })
-                    }
-                    .toolbar { commonToolbar }
-            }
-        } detail: {
-            // Keep this detail, its NavigationStack and its one native editor at
-            // the same structural position when the window changes width.
-            HanlinCompactChatWorkspace(
-                chatRecords: visibleLegacyChatRecords,
-                allModels: allModels,
-                path: workspacePath,
-                searchText: $searchText,
-                matchedSnippets: matchedSnippets,
-                loadHistoryMessages: loadHistoryMessages,
-                forceRefresh: forceRefresh,
-                onOpenSafariGuide: { showSafariGuide = true },
-                onCreateAuthorizedNewChat: { createAuthorizedNewChatRecord(modelID: $0) },
-                onTogglePin: { record in togglePin(record) },
-                onEditRecord: { record in beginEditingRecord(record) },
-                onDeleteRecord: { record in deleteChat(record) },
-                onRefresh: { handleOnAppear() },
-                sessionBridge: sessionBridge,
-                onOpenProfile: onOpenProfile, onOpenMiniApps: onOpenMiniApps,
-                onOpenVision: onOpenVision, onOpenLibrary: onOpenLibrary,
-                onCreateAuthorizedNewChatForNavigation: { try createAuthorizedNewChatRecordThrowing(modelID: $0) },
-                compactPresentation: Binding(get: { useCompactWorkspace }, set: { _ in })
-            )
-            .environment(\.hanlinFollowLatestHostedExternally, !useCompactWorkspace)
-            // The nearer environment keeps compact's original local control.
-            // Wide still resolves the original anchor in this detail, not in
-            // its sibling sidebar or a copied geometry cache.
-            .hanlinFollowLatestOverlayHost(selectedConversationID: Binding(
-                get: { useCompactWorkspace ? nil : selectedChatRecord?.id }, set: { _ in }
-            )) { request in
-                HanlinFollowLatestButton(isTemporaryRecord: request.isTemporaryRecord) {
-                    traceFollowLatestHostAction(request)
-                    request.perform()
-                }
+    private var retainedWorkspaceDetail: some View {
+        // Keep this detail, its NavigationStack and its one native editor at
+        // the same structural position when the window changes width.
+        HanlinCompactChatWorkspace(
+            chatRecords: visibleLegacyChatRecords,
+            allModels: allModels,
+            path: workspacePath,
+            searchText: $searchText,
+            matchedSnippets: matchedSnippets,
+            loadHistoryMessages: loadHistoryMessages,
+            forceRefresh: forceRefresh,
+            onOpenSafariGuide: { showSafariGuide = true },
+            onCreateAuthorizedNewChat: { createAuthorizedNewChatRecord(modelID: $0) },
+            onTogglePin: { record in togglePin(record) },
+            onEditRecord: { record in beginEditingRecord(record) },
+            onDeleteRecord: { record in deleteChat(record) },
+            onRefresh: { handleOnAppear() },
+            sessionBridge: sessionBridge,
+            onOpenProfile: onOpenProfile, onOpenMiniApps: onOpenMiniApps,
+            onOpenVision: onOpenVision, onOpenLibrary: onOpenLibrary,
+            onCreateAuthorizedNewChatForNavigation: { try createAuthorizedNewChatRecordThrowing(modelID: $0) },
+            compactPresentation: Binding(get: { useCompactWorkspace }, set: { _ in })
+        )
+        .environment(\.hanlinFollowLatestHostedExternally, !useCompactWorkspace)
+        // The nearer environment keeps compact's original local control.
+        // Wide still resolves the original anchor in this detail, not in
+        // its sibling sidebar or a copied geometry cache.
+        .hanlinFollowLatestOverlayHost(selectedConversationID: Binding(
+            get: { useCompactWorkspace ? nil : selectedChatRecord?.id }, set: { _ in }
+        )) { request in
+            HanlinFollowLatestButton(isTemporaryRecord: request.isTemporaryRecord) {
+                traceFollowLatestHostAction(request)
+                request.perform()
             }
         }
+    }
+
+    @ViewBuilder
+    private var workspaceNavigation: some View {
+        // The device idiom is stable across rotation and window resizing.
+        // Phones retain their original direct native stack; iPad keeps this
+        // same split/detail owner at every width instead of remounting Chat.
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            retainedWorkspaceDetail
+        } else {
+            NavigationSplitView(columnVisibility: columnVisibility, preferredCompactColumn: $preferredCompactColumn) {
+                if !useCompactWorkspace {
+                    sidebarContent
+                        .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
+                        .safeAreaInset(edge: .bottom, spacing: 0) {
+                            HanlinSidebarActions(onOpenSettings: { navigateFromSidebar(perform: onOpenProfile) },
+                                onOpenVision: { navigateFromSidebar(perform: onOpenVision) })
+                        }
+                        .toolbar { commonToolbar }
+                }
+            } detail: {
+                retainedWorkspaceDetail
+            }
+        }
+    }
+
+    var body: some View {
+        workspaceNavigation
         .toolbar(removing: useCompactWorkspace ? .sidebarToggle : nil)
         .onReceive(NotificationCenter.default.publisher(for: HanlinConversationMutation.didChange)) { notification in
             guard let change = HanlinConversationMutation.change(from: notification, in: modelContext.container) else { return }
