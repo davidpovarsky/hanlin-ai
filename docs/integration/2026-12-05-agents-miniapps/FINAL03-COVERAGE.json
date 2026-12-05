@@ -1,0 +1,428 @@
+{
+  "observedAt": "2026-12-05T17:29:09.793330+00:00",
+  "release": "6d6828dea8297a73b0675a2d06a7b75b37f19462",
+  "rows": [
+    {
+      "lane": "hanlin-final03-root-20261204",
+      "originalHead": "794917d2ebbc7894acd2666ecb4a10a2c9be9e5c",
+      "originalState": "committed",
+      "path": "AI_HLY/Downstream/HostServices/Tools/AppleNativeTool+Health.swift",
+      "originalSHA256": "ead9b5773eeae9057cf071278aaf171716219a5c9fc74f32994dee8ca6340465",
+      "releaseSHA256": "ead9b5773eeae9057cf071278aaf171716219a5c9fc74f32994dee8ca6340465",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-root-20261204",
+      "originalHead": "794917d2ebbc7894acd2666ecb4a10a2c9be9e5c",
+      "originalState": "committed",
+      "path": "AI_HLYTests/HanlinAppleHealthHostBridgeTests.swift",
+      "originalSHA256": "5f794b5fe5a24485ed6ee36cfa0b79fa699fc6bb53b7dc69cb1b24358053fbe9",
+      "releaseSHA256": "5f794b5fe5a24485ed6ee36cfa0b79fa699fc6bb53b7dc69cb1b24358053fbe9",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-root-20261204",
+      "originalHead": "794917d2ebbc7894acd2666ecb4a10a2c9be9e5c",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Health.swift",
+      "originalSHA256": "a6af89d02d6aecbd58642aef4fa7a02caa32ceb6a2bb818f52336f63deffaed2",
+      "releaseSHA256": "a6af89d02d6aecbd58642aef4fa7a02caa32ceb6a2bb818f52336f63deffaed2",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-root-20261204",
+      "originalHead": "794917d2ebbc7894acd2666ecb4a10a2c9be9e5c",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Runtime.swift",
+      "originalSHA256": "e5842415cc94bf46280374fb762c087e02906626e253b4ddac3ef083a98d43d6",
+      "releaseSHA256": "e5842415cc94bf46280374fb762c087e02906626e253b4ddac3ef083a98d43d6",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-root-20261204",
+      "originalHead": "794917d2ebbc7894acd2666ecb4a10a2c9be9e5c",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthContracts.swift",
+      "originalSHA256": "579a9bd591696886d97fc3bb15198086c7e2a69af60290b302bd476221a535f6",
+      "releaseSHA256": "579a9bd591696886d97fc3bb15198086c7e2a69af60290b302bd476221a535f6",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-root-20261204",
+      "originalHead": "794917d2ebbc7894acd2666ecb4a10a2c9be9e5c",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthService+Mutations.swift",
+      "originalSHA256": "cc1a33ed1946b3c1e42bd8812918948b801a67b8d2898590fec11c062ce591f9",
+      "releaseSHA256": "ea7f0561d82c45d7eeaec736d82a636eb8a99e4e79652168656eacbfdb339f08",
+      "matchesOriginal": false,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-root-20261204",
+      "originalHead": "794917d2ebbc7894acd2666ecb4a10a2c9be9e5c",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthService+Operations.swift",
+      "originalSHA256": "b44243a821407a3a9572ce38eba16d8734fa59b4e30454391d867f4063e9246e",
+      "releaseSHA256": "62c6300f75a167e0aa956eea7d330e8336406b56d139691436eeb9a97a7e1977",
+      "matchesOriginal": false,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-root-20261204",
+      "originalHead": "794917d2ebbc7894acd2666ecb4a10a2c9be9e5c",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthTypes.swift",
+      "originalSHA256": "146c02dffe35ded4fce5f903d4383edc30f21139324544f8a873e1d3de689751",
+      "releaseSHA256": "146c02dffe35ded4fce5f903d4383edc30f21139324544f8a873e1d3de689751",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-root-20261204",
+      "originalHead": "794917d2ebbc7894acd2666ecb4a10a2c9be9e5c",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleHealthAvailabilityTests.swift",
+      "originalSHA256": "e07f8b91b04fb5a5f6572c5edb7298fc567e1c5e1432ff574ae62dac1161e2dd",
+      "releaseSHA256": "e07f8b91b04fb5a5f6572c5edb7298fc567e1c5e1432ff574ae62dac1161e2dd",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-root-20261204",
+      "originalHead": "794917d2ebbc7894acd2666ecb4a10a2c9be9e5c",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleHealthContractTests.swift",
+      "originalSHA256": "7762781cb13f0f8b9fabe1671713c9fed47875055d90b209410bd7b2ad923ddf",
+      "releaseSHA256": "7762781cb13f0f8b9fabe1671713c9fed47875055d90b209410bd7b2ad923ddf",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-root-20261204",
+      "originalHead": "794917d2ebbc7894acd2666ecb4a10a2c9be9e5c",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleHealthNativeValueTests.swift",
+      "originalSHA256": "5194261b37f25113e8c674caaf498dc40c460e5cb4330254c46d2470be7377b9",
+      "releaseSHA256": "0012c9c34e20a85dde29ae105700f746cb2781e02b2be7abf2e9b338b49da926",
+      "matchesOriginal": false,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-personal-20261204",
+      "originalHead": "04a8f5442e6d4de7f21147378bf9ebadbb923fde",
+      "originalState": "dirty",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCalendarService.swift",
+      "originalSHA256": "d584eacc4185410468eacdc9450c1529751475254113704074594f01b961a0be",
+      "releaseSHA256": "cd4b213501fc044526ab0d31b1abe153631227d22219212a55629d0a1ce88a4d",
+      "matchesOriginal": false,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-personal-20261204",
+      "originalHead": "04a8f5442e6d4de7f21147378bf9ebadbb923fde",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Contacts.swift",
+      "originalSHA256": "657e44db459a85b567f9777a6febad840b171ff8040a71583897a416962c8a7d",
+      "releaseSHA256": "657e44db459a85b567f9777a6febad840b171ff8040a71583897a416962c8a7d",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-personal-20261204",
+      "originalHead": "04a8f5442e6d4de7f21147378bf9ebadbb923fde",
+      "originalState": "dirty",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+System.swift",
+      "originalSHA256": "42be56bdeaba9a6aeb5039f4de21933075948e5c02d68d091532032581d13aaa",
+      "releaseSHA256": "42be56bdeaba9a6aeb5039f4de21933075948e5c02d68d091532032581d13aaa",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-personal-20261204",
+      "originalHead": "04a8f5442e6d4de7f21147378bf9ebadbb923fde",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleContactContracts.swift",
+      "originalSHA256": "37920907f2d087af8d02f1a1ad658bf0c0f0f068dad4292cac22235f043fa958",
+      "releaseSHA256": "2a06d9e6e64fbf67af46edf0c8c6707e4899900fa7eaf6d3800c7ea6c516dee1",
+      "matchesOriginal": false,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-personal-20261204",
+      "originalHead": "04a8f5442e6d4de7f21147378bf9ebadbb923fde",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleContactsService.swift",
+      "originalSHA256": "78f0881be3e1e62ebde3708bae32a358b6f76fec34d55df9e1848a305c1f6e0c",
+      "releaseSHA256": "0534c5c5972740933a99b4fc64713d25f9dc372d29912a24a7ce75056d1200e3",
+      "matchesOriginal": false,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-personal-20261204",
+      "originalHead": "04a8f5442e6d4de7f21147378bf9ebadbb923fde",
+      "originalState": "dirty",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleNotificationContracts.swift",
+      "originalSHA256": "962736182f22dce113dcec89c0e3f6a57fbae5a615a8a6e3e1aa579cde53f49e",
+      "releaseSHA256": "754f8084185cf837c09bc7b13ef45b2aa1406510ba809e143c3202cee44cb0d2",
+      "matchesOriginal": false,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-personal-20261204",
+      "originalHead": "04a8f5442e6d4de7f21147378bf9ebadbb923fde",
+      "originalState": "dirty",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleNotificationService.swift",
+      "originalSHA256": "6079dbe0c44543f5e9161dcf659f3be31f5f408014cccd3545b443655863d5b9",
+      "releaseSHA256": "3a9e7d5635065795f3c31574a7d9de4cdd3367adf367d166a28870c84d16722e",
+      "matchesOriginal": false,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-personal-20261204",
+      "originalHead": "04a8f5442e6d4de7f21147378bf9ebadbb923fde",
+      "originalState": "dirty",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleServiceContracts.swift",
+      "originalSHA256": "164a4443a85bd456f905d41615284681b04f02b12c3d859ca26b26e56eaf841a",
+      "releaseSHA256": "164a4443a85bd456f905d41615284681b04f02b12c3d859ca26b26e56eaf841a",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-personal-20261204",
+      "originalHead": "04a8f5442e6d4de7f21147378bf9ebadbb923fde",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleContactPublicAPITests.swift",
+      "originalSHA256": "61156f98bb88e5e890f68b0ec26b4dd4c3a25cda622373e7771ef2586673aa4a",
+      "releaseSHA256": "61156f98bb88e5e890f68b0ec26b4dd4c3a25cda622373e7771ef2586673aa4a",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-personal-20261204",
+      "originalHead": "04a8f5442e6d4de7f21147378bf9ebadbb923fde",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleContactTests.swift",
+      "originalSHA256": "d5f8ba0d5c69c36d7f41fae37dd190d05232e03ab72a8eb783276a6cc127bade",
+      "releaseSHA256": "d5f8ba0d5c69c36d7f41fae37dd190d05232e03ab72a8eb783276a6cc127bade",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-personal-20261204",
+      "originalHead": "04a8f5442e6d4de7f21147378bf9ebadbb923fde",
+      "originalState": "untracked",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleNotificationValidationTests.swift",
+      "originalSHA256": "bf6d4c8a3fd814a33a5c20e1883d247a17a11cc00804b9b53318fbc20c6ee173",
+      "releaseSHA256": "bf6d4c8a3fd814a33a5c20e1883d247a17a11cc00804b9b53318fbc20c6ee173",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-personal-20261204",
+      "originalHead": "04a8f5442e6d4de7f21147378bf9ebadbb923fde",
+      "originalState": "untracked",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleReminderCalendarSelectionTests.swift",
+      "originalSHA256": "9bf3ddf23b7eaa7eb0a90794bfa24b4976f868c1cc6bc8922135b38edf2e03eb",
+      "releaseSHA256": "9bf3ddf23b7eaa7eb0a90794bfa24b4976f868c1cc6bc8922135b38edf2e03eb",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-media-20261204",
+      "originalHead": "bdacb5dd52ca035681ea89b6ad1ca61e0c500fcd",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCapabilityCatalog+Music.swift",
+      "originalSHA256": "d6a4a216cc64c5d365767fd566b073b4c4e6f972765a08225882a69b731c608f",
+      "releaseSHA256": "d6a4a216cc64c5d365767fd566b073b4c4e6f972765a08225882a69b731c608f",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-media-20261204",
+      "originalHead": "bdacb5dd52ca035681ea89b6ad1ca61e0c500fcd",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMusicContracts.swift",
+      "originalSHA256": "40681e07a826a98f00bbceeafa72739feaf120174625237794e45e7432e1a167",
+      "releaseSHA256": "355936912efeeeabb1f66f846fcbde433ca022ee7bcc4e246a79dfc502278d15",
+      "matchesOriginal": false,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-media-20261204",
+      "originalHead": "bdacb5dd52ca035681ea89b6ad1ca61e0c500fcd",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMusicService.swift",
+      "originalSHA256": "b664e941a004eeaebd0154ff408e2ffea2562069eb42407a2a092b52009551f4",
+      "releaseSHA256": "e44219edbe10f36e77ed4e980ebbb00385de90ad12eb34fbf89e8783a8fc0ed6",
+      "matchesOriginal": false,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-media-20261204",
+      "originalHead": "bdacb5dd52ca035681ea89b6ad1ca61e0c500fcd",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleMusicTests.swift",
+      "originalSHA256": "dade310654a24d587e6d9bd248a058864cc6658ced2d65298033c63a8dcc7fe5",
+      "releaseSHA256": "dade310654a24d587e6d9bd248a058864cc6658ced2d65298033c63a8dcc7fe5",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-vision-20261204",
+      "originalHead": "e8c299781f1a9177e8e6f47acfb70f770889d33b",
+      "originalState": "untracked",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleImageContracts.swift",
+      "originalSHA256": "593ef31528b84ffb98330d84afd06973a3c6c9f1b9fda8fad069b2ca77e76725",
+      "releaseSHA256": "c023b48a8a8d7b93373bab362363b5c35831d8535c004f84b265ae13187fb0df",
+      "matchesOriginal": false,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-vision-20261204",
+      "originalHead": "e8c299781f1a9177e8e6f47acfb70f770889d33b",
+      "originalState": "untracked",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleImageService+Edits.swift",
+      "originalSHA256": "b0c75cc57c64e3268c601a1d50b2ab24636d1d4440b09da6dc8cd9dcd997e798",
+      "releaseSHA256": "4510a53c92b34e250d4397079759381208c07acb3f84254ca09ac15fdfecba5c",
+      "matchesOriginal": false,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-vision-20261204",
+      "originalHead": "e8c299781f1a9177e8e6f47acfb70f770889d33b",
+      "originalState": "untracked",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleImageService+Metadata.swift",
+      "originalSHA256": "c9a75213d8d2bf330dbdf52b63314693abad7dcef863628d2aada0c0c967ac85",
+      "releaseSHA256": "c9a75213d8d2bf330dbdf52b63314693abad7dcef863628d2aada0c0c967ac85",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-vision-20261204",
+      "originalHead": "e8c299781f1a9177e8e6f47acfb70f770889d33b",
+      "originalState": "untracked",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleImageService.swift",
+      "originalSHA256": "acbef82f4463ccc162ac90e0e142ae9b3ec8218016e4353bd97e4f67c9f20dfa",
+      "releaseSHA256": "9e2c4d62c4530ecdc6d69d3c0db5dd11347bff8c95d0a657941d49b2ac11dc3a",
+      "matchesOriginal": false,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-vision-20261204",
+      "originalHead": "e8c299781f1a9177e8e6f47acfb70f770889d33b",
+      "originalState": "committed",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleVisionDocumentTests.swift",
+      "originalSHA256": "008da37c87ccf9f112049316ced366feabe95e61f2d4b1180c4956cf54a5fe85",
+      "releaseSHA256": "008da37c87ccf9f112049316ced366feabe95e61f2d4b1180c4956cf54a5fe85",
+      "matchesOriginal": true,
+      "matchesCompletion16ad": true
+    },
+    {
+      "lane": "hanlin-final03-bottomsheet-error-alert-20261204",
+      "originalHead": "ffdf5521707d06abfa426697c219bd4a4e83806d",
+      "originalState": "committed",
+      "path": "AI_HLY/Views/Components/ChatViewComponents.swift",
+      "originalSHA256": "3fbeb82e2c72c3bcbeb7dbf0f1ba07cae3fd1131de9db9e58bda4414a3c02533",
+      "releaseSHA256": "80e2b35e6037c2ec62a7eea8de93ced1426d87a40ac9eb1e9df15c510211c669",
+      "matchesOriginal": false,
+      "matchesCompletion16ad": true
+    }
+  ],
+  "originalAppleFiles": 32,
+  "originalAppleExact": 19,
+  "originalAppleLater": 13,
+  "sourceReview": "All 32 original Apple files are present: 19 byte-identical and 13 later completed native-service corrections retain original operations. App/runtime acceptance remains parent-owned and is not asserted.",
+  "reviewedForwardDiffs": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthService+Mutations.swift",
+      "diff": "--- FINAL03/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthService+Mutations.swift\n+++ COMPLETION16ad/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthService+Mutations.swift\n@@ -99,8 +99,8 @@\n             throw HanlinAppleHealthError.invalidRequest(\"exact_type_and_sample_ids_required\")\n         }\n         let ids = try HanlinHealthRequest.canonicalSampleIDs(requested)\n+        let ownSource = try Self.currentAppSource()\n         try requireCurrentSharing([type])\n-        let ownSource = HKSource.default()\n         let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [\n             HKQuery.predicateForObjects(with: Set(ids)), HKQuery.predicateForObjects(from: ownSource)\n         ])\n@@ -128,17 +128,20 @@\n     }\n \n     nonisolated static func validateOwnedSamples(_ samples: [HKSample], requested: [UUID],\n-        typeIdentifier: String, source: HKSource) throws {\n+        typeIdentifier: String, source: @autoclosure () throws -> HKSource) throws {\n         let requestedIDs = Set(requested)\n         let actualIDs = Set(samples.map(\\.uuid))\n         guard actualIDs == requestedIDs, samples.count == requestedIDs.count else {\n             let unresolved = requestedIDs.subtracting(actualIDs).map(\\.uuidString).sorted()\n             throw HanlinAppleHealthError.ownedSamplesNotResolved(unresolved.isEmpty ? requested.map(\\.uuidString).sorted() : unresolved)\n         }\n+        // Resolve the native source only after the exact record set is known.\n+        // A missing record must fail without consulting application identity.\n+        let currentSource = try source()\n         for sample in samples {\n             // Only retrieved native query results reach this helper; unsaved\n             // samples do not have a valid sourceRevision and are not fixtures.\n-            guard sample.sampleType.identifier == typeIdentifier, sample.sourceRevision.source == source else {\n+            guard sample.sampleType.identifier == typeIdentifier, sample.sourceRevision.source == currentSource else {\n                 throw HanlinAppleHealthError.ownedSamplesNotResolved([sample.uuid.uuidString])\n             }\n         }\n",
+      "added": 6,
+      "removed": 3
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthService+Operations.swift",
+      "diff": "--- FINAL03/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthService+Operations.swift\n+++ COMPLETION16ad/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleHealthService+Operations.swift\n@@ -228,13 +228,25 @@\n         return value\n     }\n \n+    /// HealthKit resolves this identity from the actual calling application.\n+    /// Command-line and unhosted test contexts cannot manufacture an app source.\n+    nonisolated static func currentAppSource() throws -> HKSource {\n+        let bundle = Bundle.main\n+        guard [\"app\", \"appex\"].contains(bundle.bundleURL.pathExtension.lowercased()),\n+              let identifier = bundle.bundleIdentifier,\n+              !identifier.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {\n+            throw HanlinAppleHealthError.nativeValue(\"application_source_requires_application_bundle\")\n+        }\n+        return HKSource.default()\n+    }\n+\n     func samplePredicate(type: HKSampleType, query: HanlinHealthQuery) async throws -> NSPredicate {\n         var options: HKQueryOptions = []\n         if query.strictStartDate { options.insert(.strictStartDate) }\n         if query.strictEndDate { options.insert(.strictEndDate) }\n         var predicates = [HKQuery.predicateForSamples(withStart: query.startDate, end: query.endDate, options: options)]\n         if query.onlyCurrentAppSource {\n-            predicates.append(HKQuery.predicateForObjects(from: HKSource.default()))\n+            predicates.append(HKQuery.predicateForObjects(from: try Self.currentAppSource()))\n         } else if let identifiers = query.sourceBundleIdentifiers {\n             try Task.checkCancellation()\n             // Resolve real native identities across this type's readable history;\n",
+      "added": 13,
+      "removed": 1
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleHealthNativeValueTests.swift",
+      "diff": "--- FINAL03/Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleHealthNativeValueTests.swift\n+++ COMPLETION16ad/Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleHealthNativeValueTests.swift\n@@ -274,6 +274,32 @@\n         }\n         // Positive/foreign-source ownership requires actual retrieved records;\n         // an unsaved sample with a fabricated source is deliberately not used.\n+    }\n+\n+    @Test func currentAppSourceUsesOnlyTheActualApplicationIdentity() throws {\n+        let bundle = Bundle.main\n+        let identifier = bundle.bundleIdentifier?.trimmingCharacters(in: .whitespacesAndNewlines)\n+        if [\"app\", \"appex\"].contains(bundle.bundleURL.pathExtension.lowercased()),\n+           let identifier, !identifier.isEmpty {\n+            let source = try HanlinAppleHealthService.currentAppSource()\n+            #expect(source.bundleIdentifier == identifier)\n+        } else {\n+            #expect(throws: HanlinAppleHealthError.nativeValue(\"application_source_requires_application_bundle\")) {\n+                _ = try HanlinAppleHealthService.currentAppSource()\n+            }\n+        }\n+    }\n+\n+    @Test func matchingRecordIDsDoNotBypassSourceResolution() throws {\n+        let sample = try HanlinAppleHealthService.nativeWriteSample(water())\n+        let expected = HanlinAppleHealthError.nativeValue(\"controlled_source_unavailable\")\n+        func unavailableSource() throws -> HKSource { throw expected }\n+        #expect(throws: expected) {\n+            try HanlinAppleHealthService.validateOwnedSamples([sample], requested: [sample.uuid],\n+                typeIdentifier: sample.sampleType.identifier, source: try unavailableSource())\n+        }\n+        // This is an unsaved native value. The throwing source resolver must\n+        // prevent reading its nonexistent sourceRevision; no source is forged.\n     }\n \n     @Test(arguments: [HanlinHealthOperation.writeSamples, .deleteOwnSamples])\n",
+      "added": 26,
+      "removed": 0
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCalendarService.swift",
+      "diff": "--- FINAL03/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCalendarService.swift\n+++ COMPLETION16ad/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleCalendarService.swift\n@@ -47,7 +47,14 @@\n \n     /// The original chat calendar/reminder implementation, now shared by SDK hosts.\n     public func search(_ request: HanlinCalendarSearchRequest) async throws -> [HanlinSystemEvent] {\n-        try Task.checkCancellation()\n+        try await search(request, inputBudget: .standard)\n+    }\n+\n+    public func search(\n+        _ request: HanlinCalendarSearchRequest, inputBudget: HanlinAppleCalendarInputBudget\n+    ) async throws -> [HanlinSystemEvent] {\n+        try Task.checkCancellation()\n+        try inputBudget.validateSearch(request)\n         guard request.hasCriteria else { return [] }\n         let calendarGranted = request.searchesCalendar ? try await requestCalendarAuthorization() : false\n         let remindersGranted = request.searchesReminders ? try await requestReminderAuthorization() : false\n@@ -80,32 +87,47 @@\n             let reminders: [HanlinSystemEvent] = try await fetchReminders(\n                 matching: store.predicateForReminders(in: nil)\n             ) { reminders in\n-                reminders.map { reminder in\n-                    .init(type: \"reminder\", title: reminder.title ?? \"\",\n-                        dueDate: reminder.dueDateComponents?.date, notes: reminder.notes,\n-                        priority: reminder.priority == 0 ? nil : reminder.priority,\n-                        completed: reminder.isCompleted, identifier: reminder.calendarItemIdentifier,\n-                        calendarID: reminder.calendar?.calendarIdentifier)\n-                }\n-            }\n-            result += reminders.filter { reminder in\n-                let notes = reminder.notes ?? \"\"\n-                let keywordMatches = request.keyword.map {\n-                    reminder.title.localizedCaseInsensitiveContains($0) || notes.localizedCaseInsensitiveContains($0)\n-                } ?? true\n-                let locationMatches = request.location.map {\n-                    reminder.title.localizedCaseInsensitiveContains($0) || notes.localizedCaseInsensitiveContains($0)\n-                } ?? true\n-                let dateMatches = request.matchesDate(reminder.dueDate)\n-                return keywordMatches && locationMatches && dateMatches\n-            }\n+                Self.reminderSearchResults(reminders, matching: request)\n+            }\n+            result += reminders\n         }\n         try Task.checkCancellation()\n         return result\n     }\n \n+    /// The callback uses the same native location carried by typed EventKit\n+    /// operation results. A location query never falls back to title or notes.\n+    nonisolated static func reminderSearchResults(\n+        _ reminders: [EKReminder],\n+        matching request: HanlinCalendarSearchRequest\n+    ) -> [HanlinSystemEvent] {\n+        reminders.map { reminder in\n+            HanlinSystemEvent(type: \"reminder\", title: reminder.title ?? \"\",\n+                dueDate: reminder.dueDateComponents?.date, location: reminder.location,\n+                notes: reminder.notes, priority: reminder.priority == 0 ? nil : reminder.priority,\n+                completed: reminder.isCompleted, identifier: reminder.calendarItemIdentifier,\n+                calendarID: reminder.calendar?.calendarIdentifier)\n+        }.filter { reminder in\n+            let notes = reminder.notes ?? \"\"\n+            let keywordMatches = request.keyword.map {\n+                reminder.title.localizedCaseInsensitiveContains($0) || notes.localizedCaseInsensitiveContains($0)\n+            } ?? true\n+            let locationMatches = request.location.map {\n+                (reminder.location ?? \"\").localizedCaseInsensitiveContains($0)\n+            } ?? true\n+            return keywordMatches && locationMatches && request.matchesDate(reminder.dueDate)\n+        }\n+    }\n+\n     public func write(_ request: HanlinCalendarWriteRequest) async throws -> HanlinSystemEvent {\n-        try Task.checkCancellation()\n+        try await write(request, inputBudget: .standard)\n+    }\n+\n+    public func write(\n+        _ request: HanlinCalendarWriteRequest, inputBudget: HanlinAppleCalendarInputBudget\n+    ) async throws -> HanlinSystemEvent {\n+        try Task.checkCancellation()\n+        try inputBudget.validateWrite(request)\n         if request.type == \"calendar\" {\n             guard try await requestCalendarAuthorization() else {\n                 throw HanlinAppleDeviceServiceError.denied(.calendar)\n@@ -131,12 +153,12 @@\n             [\"year\": components.year, \"month\": components.month, \"day\": components.day,\n              \"hour\": components.hour, \"minute\": components.minute, \"second\": components.second].compactMapValues { $0 }\n         }\n-        let identifier = try await saveReminder(identifier: nil, calendarIdentifier: nil, title: request.title,\n+        let reminder = try await saveReminderRecord(identifier: nil, calendarIdentifier: nil, title: request.title,\n             notes: request.notes, priority: request.priority ?? 0, isCompleted: false, completionDate: nil,\n             dueDateComponentValues: values, timeZoneIdentifier: due?.timeZone?.identifier,\n-            alarmRelativeOffset: request.reminderOffset, alarmAbsoluteDate: request.reminderAbsoluteDate)\n-        return .init(type: request.type, title: request.title, dueDate: request.dueDate, notes: request.notes,\n-            priority: request.priority, completed: false, identifier: identifier)\n+            alarmRelativeOffset: request.reminderOffset, alarmAbsoluteDate: request.reminderAbsoluteDate,\n+            location: request.location)\n+        return Self.legacyReminderWriteResult(request, savedReminder: reminder)\n     }\n \n     /// EventKit shortens a single predicate to four years. Partition the original\n@@ -196,6 +218,49 @@\n         alarmRelativeOffset: TimeInterval? = nil,\n         alarmAbsoluteDate: Date? = nil\n     ) async throws -> String {\n+        try await saveReminder(\n+            identifier: identifier, calendarIdentifier: calendarIdentifier, title: title,\n+            notes: notes, priority: priority, isCompleted: isCompleted, completionDate: completionDate,\n+            dueDateComponentValues: dueDateComponentValues, timeZoneIdentifier: timeZoneIdentifier,\n+            alarmRelativeOffset: alarmRelativeOffset, alarmAbsoluteDate: alarmAbsoluteDate,\n+            inputBudget: .standard)\n+    }\n+\n+    public func saveReminder(\n+        identifier: String?, calendarIdentifier: String?, title: String, notes: String?,\n+        priority: Int, isCompleted: Bool, completionDate: Date?,\n+        dueDateComponentValues: [String: Int]?, timeZoneIdentifier: String?,\n+        alarmRelativeOffset: TimeInterval? = nil, alarmAbsoluteDate: Date? = nil,\n+        inputBudget: HanlinAppleCalendarInputBudget\n+    ) async throws -> String {\n+        try inputBudget.validateReminder(\n+            identifier: identifier, calendarIdentifier: calendarIdentifier, title: title,\n+            notes: notes, dueDateComponentValues: dueDateComponentValues,\n+            timeZoneIdentifier: timeZoneIdentifier)\n+        let reminder = try await saveReminderRecord(\n+            identifier: identifier, calendarIdentifier: calendarIdentifier, title: title,\n+            notes: notes, priority: priority, isCompleted: isCompleted, completionDate: completionDate,\n+            dueDateComponentValues: dueDateComponentValues, timeZoneIdentifier: timeZoneIdentifier,\n+            alarmRelativeOffset: alarmRelativeOffset, alarmAbsoluteDate: alarmAbsoluteDate, location: nil)\n+        return reminder.calendarItemIdentifier\n+    }\n+\n+    /// The existing SDK signature above and the legacy chat writer share one\n+    /// native save. Only the legacy writer supplies its explicit location value.\n+    private func saveReminderRecord(\n+        identifier: String?,\n+        calendarIdentifier: String?,\n+        title: String,\n+        notes: String?,\n+        priority: Int,\n+        isCompleted: Bool,\n+        completionDate: Date?,\n+        dueDateComponentValues: [String: Int]?,\n+        timeZoneIdentifier: String?,\n+        alarmRelativeOffset: TimeInterval?,\n+        alarmAbsoluteDate: Date?,\n+        location: String?\n+    ) async throws -> EKReminder {\n         guard !title.isEmpty, title.utf8.count <= 4_096,\n               notes?.utf8.count ?? 0 <= 65_536,\n               (0 ... 9).contains(priority) else {\n@@ -225,8 +290,35 @@\n \n         let reminder = existing ?? EKReminder(eventStore: store)\n         reminder.calendar = calendar\n+        try Self.configureReminderForSave(\n+            reminder, title: title, notes: notes, priority: priority,\n+            isCompleted: isCompleted, completionDate: completionDate,\n+            dueDateComponentValues: dueDateComponentValues, timeZoneIdentifier: timeZoneIdentifier,\n+            alarmRelativeOffset: alarmRelativeOffset, alarmAbsoluteDate: alarmAbsoluteDate,\n+            location: location)\n+        try Task.checkCancellation()\n+        try store.save(reminder, commit: true)\n+        return reminder\n+    }\n+\n+    /// Applies the original native fields before the single store save. Nil\n+    /// location preserves the existing SDK update behavior and its native value.\n+    static func configureReminderForSave(\n+        _ reminder: EKReminder,\n+        title: String,\n+        notes: String?,\n+        priority: Int,\n+        isCompleted: Bool,\n+        completionDate: Date?,\n+        dueDateComponentValues: [String: Int]?,\n+        timeZoneIdentifier: String?,\n+        alarmRelativeOffset: TimeInterval?,\n+        alarmAbsoluteDate: Date?,\n+        location: String?\n+    ) throws {\n         reminder.title = title\n         reminder.notes = notes\n+        if let location { reminder.location = location }\n         reminder.priority = priority\n         reminder.completionDate = completionDate\n         reminder.isCompleted = isCompleted || completionDate != nil\n@@ -238,9 +330,17 @@\n         } else { reminder.dueDateComponents = nil }\n         if let offset = alarmRelativeOffset { reminder.addAlarm(EKAlarm(relativeOffset: offset)) }\n         if let date = alarmAbsoluteDate { reminder.addAlarm(EKAlarm(absoluteDate: date)) }\n-        try Task.checkCancellation()\n-        try store.save(reminder, commit: true)\n-        return reminder.calendarItemIdentifier\n+    }\n+\n+    /// Location comes from the native record returned after save, including any\n+    /// native normalization. The previous legacy receipt fields are preserved.\n+    static func legacyReminderWriteResult(\n+        _ request: HanlinCalendarWriteRequest,\n+        savedReminder: EKReminder\n+    ) -> HanlinSystemEvent {\n+        .init(type: request.type, title: request.title, dueDate: request.dueDate,\n+            location: savedReminder.location, notes: request.notes,\n+            priority: request.priority, completed: false, identifier: savedReminder.calendarItemIdentifier)\n     }\n \n     /// An explicitly requested list must resolve exactly. A stale ID must never\n@@ -263,6 +363,13 @@\n     }\n \n     public func removeReminder(identifier: String) async throws {\n+        try await removeReminder(identifier: identifier, inputBudget: .standard)\n+    }\n+\n+    public func removeReminder(\n+        identifier: String, inputBudget: HanlinAppleCalendarInputBudget\n+    ) async throws {\n+        try inputBudget.validateIdentifier(identifier)\n         try await authorizeReminders()\n         guard let reminder = store.calendarItem(withIdentifier: identifier) as? EKReminder else {\n             throw HanlinAppleDeviceServiceError.invalidRequest(\"reminder_identifier\")\n@@ -271,6 +378,13 @@\n     }\n \n     public func reminder(identifier: String) async throws -> HanlinScriptReminderItem? {\n+        try await reminder(identifier: identifier, inputBudget: .standard)\n+    }\n+\n+    public func reminder(\n+        identifier: String, inputBudget: HanlinAppleCalendarInputBudget\n+    ) async throws -> HanlinScriptReminderItem? {\n+        try inputBudget.validateIdentifier(identifier)\n         try await authorizeReminders()\n         guard let reminder = store.calendarItem(withIdentifier: identifier) as? EKReminder else { return nil }\n         return try Self.reminderValue(reminder)\n@@ -293,6 +407,15 @@\n         endDate: Date?,\n         calendarIdentifiers: [String]\n     ) async throws -> [HanlinScriptReminderItem] {\n+        try await reminders(completed: completed, startDate: startDate, endDate: endDate,\n+                            calendarIdentifiers: calendarIdentifiers, inputBudget: .standard)\n+    }\n+\n+    public func reminders(\n+        completed: Bool?, startDate: Date?, endDate: Date?, calendarIdentifiers: [String],\n+        inputBudget: HanlinAppleCalendarInputBudget\n+    ) async throws -> [HanlinScriptReminderItem] {\n+        try inputBudget.validateCalendarIdentifiers(calendarIdentifiers)\n         try HanlinCalendarDateParser.validateRange(start: startDate, end: endDate)\n         try await authorizeReminders()\n         let calendars = try calendarIdentifiers.map { identifier in\n",
+      "added": 151,
+      "removed": 28
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleContactContracts.swift",
+      "diff": "--- FINAL03/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleContactContracts.swift\n+++ COMPLETION16ad/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleContactContracts.swift\n@@ -237,12 +237,15 @@\n     ]\n \n     public func validate() throws {\n+        try validate(inputBudget: .standard)\n+    }\n+\n+    public func validate(inputBudget: HanlinAppleContactsInputBudget) throws {\n+        try inputBudget.validateFields(self)\n         try birthday?.validate()\n         try nonGregorianBirthday?.validate()\n         for date in dates ?? [] { try date.value.validate() }\n-        if let imageBase64, Data(base64Encoded: imageBase64) == nil {\n-            throw HanlinAppleDeviceServiceError.invalidRequest(\"contact_image_base64\")\n-        }\n+        if let imageBase64 { _ = try inputBudget.imageData(imageBase64) }\n         if let clearFields, !Set(clearFields).isSubset(of: Self.writableNames.subtracting([\"clearFields\", \"contactType\"])) {\n             throw HanlinAppleDeviceServiceError.invalidRequest(\"contact_clear_fields\")\n         }\n@@ -327,6 +330,11 @@\n     }\n \n     public static func decode(_ json: String) throws -> Self {\n+        try decode(json, inputBudget: .standard)\n+    }\n+\n+    public static func decode(_ json: String, inputBudget: HanlinAppleContactsInputBudget) throws -> Self {\n+        try inputBudget.validateWireByteCount(json.utf8.count)\n         let data = Data(json.utf8)\n         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],\n               !object.values.contains(where: { $0 is NSNull }),\n@@ -389,11 +397,18 @@\n         guard Set(object.keys).isSubset(of: request.operation.requestKeys) else {\n             throw HanlinAppleDeviceServiceError.invalidRequest(\"contact_fields_not_applicable_to_operation\")\n         }\n-        try request.validate()\n+        try request.validate(inputBudget: inputBudget)\n         return request\n     }\n \n     public func validate() throws {\n+        try validate(inputBudget: .standard)\n+    }\n+\n+    public func validate(inputBudget: HanlinAppleContactsInputBudget) throws {\n+        // Preserve the original direct typed path. No JSON is constructed merely\n+        // to measure a wire representation that this entry point does not use.\n+        try inputBudget.validateInput(self)\n         let supplied: [String: Bool] = [\n             \"identifier\": identifier != nil,\n             \"identifiers\": identifiers != nil,\n@@ -440,16 +455,18 @@\n         if operation == .exportVCard, identifiers?.isEmpty ?? true {\n             throw HanlinAppleDeviceServiceError.invalidRequest(\"contact_identifiers_required\")\n         }\n-        if operation == .importVCard,\n-           !nonempty(vCardBase64) || Data(base64Encoded: vCardBase64 ?? \"\") == nil {\n-            throw HanlinAppleDeviceServiceError.invalidRequest(\"contact_vcard_required\")\n+        if operation == .importVCard {\n+            guard nonempty(vCardBase64) else {\n+                throw HanlinAppleDeviceServiceError.invalidRequest(\"contact_vcard_required\")\n+            }\n+            _ = try inputBudget.vCardData(vCardBase64 ?? \"\")\n         }\n         guard limit.map({ $0 > 0 }) ?? true, offset.map({ $0 >= 0 }) ?? true,\n               birthdayMonth.map({ (1...12).contains($0) }) ?? true,\n               birthdayDay.map({ (1...31).contains($0) }) ?? true else {\n             throw HanlinAppleDeviceServiceError.invalidRequest(\"contact_filter_or_pagination\")\n         }\n-        try item?.validate()\n+        try item?.validate(inputBudget: inputBudget)\n     }\n }\n \n",
+      "added": 25,
+      "removed": 8
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleContactsService.swift",
+      "diff": "--- FINAL03/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleContactsService.swift\n+++ COMPLETION16ad/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleContactsService.swift\n@@ -21,9 +21,48 @@\n         }\n     }\n \n+    /// Fetches one exact native contact for the original visible Contacts UI.\n+    /// Required keys are native Apple descriptors, never decoded wire values.\n+    /// Unlike execute(_:), this path can never request system authorization.\n+    public func contactForNativePresentation(\n+        _ request: HanlinAppleContactPresentationRequest,\n+        keysToFetch: sending [CNKeyDescriptor]\n+    ) throws -> sending CNContact {\n+        try Task.checkCancellation()\n+        try Self.requireNativePresentationAuthorization(CNContactStore.authorizationStatus(for: .contacts))\n+        guard !keysToFetch.isEmpty else {\n+            throw HanlinAppleContactPresentationError.missingRequiredKeys\n+        }\n+        let contact = try store.unifiedContact(withIdentifier: request.identifier, keysToFetch: keysToFetch)\n+        try Task.checkCancellation()\n+        try Self.requireNativePresentationAuthorization(CNContactStore.authorizationStatus(for: .contacts))\n+        // A unified lookup may resolve a linked or replaced record. Do not show\n+        // another identifier merely because it has the same name or linkage.\n+        try request.validateNativeContact(contact, requiredKeys: keysToFetch)\n+        let snapshot = try HanlinAppleContactPresentationTransfer.archive(contact)\n+        try Task.checkCancellation()\n+        try Self.requireNativePresentationAuthorization(CNContactStore.authorizationStatus(for: .contacts))\n+        return try HanlinAppleContactPresentationTransfer.restore(snapshot)\n+    }\n+\n+    nonisolated static func requireNativePresentationAuthorization(_ status: CNAuthorizationStatus) throws {\n+        switch status {\n+        case .authorized, .limited: return\n+        case .notDetermined, .restricted, .denied:\n+            throw HanlinAppleDeviceServiceError.denied(.contacts)\n+        @unknown default:\n+            throw HanlinAppleDeviceServiceError.denied(.contacts)\n+        }\n+    }\n+\n     public func execute(_ request: HanlinContactOperationRequest) async throws -> HanlinContactOperationResult {\n-        try Task.checkCancellation()\n-        try request.validate()\n+        try await execute(request, inputBudget: .standard)\n+    }\n+\n+    public func execute(_ request: HanlinContactOperationRequest,\n+                        inputBudget: HanlinAppleContactsInputBudget) async throws -> HanlinContactOperationResult {\n+        try Task.checkCancellation()\n+        try request.validate(inputBudget: inputBudget)\n         if request.operation == .authorizationStatus {\n             return result(request)\n         }\n@@ -79,7 +118,7 @@\n                 }\n                 contact = mutable\n             }\n-            if let fields = request.item { try Self.apply(fields, to: contact) }\n+            if let fields = request.item { try Self.apply(fields, to: contact, inputBudget: inputBudget) }\n             try Task.checkCancellation()\n             let save = CNSaveRequest()\n             save.shouldRefetchContacts = true\n@@ -169,17 +208,7 @@\n             receipt.affectedIdentifiers = contacts.map(\\.identifier)\n             return receipt\n         case .importVCard:\n-            guard let data = Data(base64Encoded: request.vCardBase64 ?? \"\") else {\n-                throw HanlinAppleDeviceServiceError.invalidRequest(\"contact_vcard\")\n-            }\n-            let imported = try CNContactVCardSerialization.contacts(with: data)\n-            guard !imported.isEmpty else { throw HanlinAppleDeviceServiceError.invalidRequest(\"empty_vcard\") }\n-            let contacts = try imported.map { value -> CNMutableContact in\n-                guard let mutable = value.mutableCopy() as? CNMutableContact else {\n-                    throw HanlinAppleDeviceServiceError.invalidRequest(\"contact_vcard_mutability\")\n-                }\n-                return mutable\n-            }\n+            let contacts = try Self.preparedVCardContacts(request.vCardBase64 ?? \"\", inputBudget: inputBudget)\n             let save = CNSaveRequest()\n             save.shouldRefetchContacts = true\n             for contact in contacts { save.add(contact, toContainerWithIdentifier: request.containerIdentifier) }\n@@ -187,6 +216,31 @@\n             try store.execute(save)\n             return verifiedMutation(request, identifiers: contacts.map(\\.identifier))\n         }\n+    }\n+\n+    /// The original parser and mutable-copy preparation, before the one original\n+    /// save transaction. Byte admission precedes parsing; the native parser can\n+    /// allocate before its result count is known. No alternative vCard parser.\n+    nonisolated static func preparedVCardContacts(\n+        _ base64: String,\n+        inputBudget: HanlinAppleContactsInputBudget\n+    ) throws -> [CNMutableContact] {\n+        try Task.checkCancellation()\n+        let data = try inputBudget.vCardData(base64, invalidReason: \"contact_vcard\")\n+        let imported = try CNContactVCardSerialization.contacts(with: data)\n+        try Task.checkCancellation()\n+        guard !imported.isEmpty else { throw HanlinAppleDeviceServiceError.invalidRequest(\"empty_vcard\") }\n+        try inputBudget.validateImportedContactCount(imported.count)\n+        var contacts: [CNMutableContact] = []\n+        contacts.reserveCapacity(imported.count)\n+        for value in imported {\n+            try Task.checkCancellation()\n+            guard let mutable = value.mutableCopy() as? CNMutableContact else {\n+                throw HanlinAppleDeviceServiceError.invalidRequest(\"contact_vcard_mutability\")\n+            }\n+            contacts.append(mutable)\n+        }\n+        return contacts\n     }\n \n     private func authorize() async throws {\n@@ -324,7 +378,12 @@\n     }\n \n     nonisolated static func apply(_ fields: HanlinContactFields, to contact: CNMutableContact) throws {\n-        try fields.validate()\n+        try apply(fields, to: contact, inputBudget: .standard)\n+    }\n+\n+    nonisolated static func apply(_ fields: HanlinContactFields, to contact: CNMutableContact,\n+                                  inputBudget: HanlinAppleContactsInputBudget) throws {\n+        try fields.validate(inputBudget: inputBudget)\n         let clear = Set(fields.clearFields ?? [])\n         if let value = fields.contactType { contact.contactType = value == .organization ? .organization : .person }\n         if let value = fields.namePrefix { contact.namePrefix = value }\n@@ -374,7 +433,7 @@\n                 .init(label: $0.label, value: CNInstantMessageAddress(username: $0.username, service: $0.service))\n             }\n         }\n-        if let image = fields.imageBase64 { contact.imageData = Data(base64Encoded: image) }\n+        if let image = fields.imageBase64 { contact.imageData = try inputBudget.imageData(image) }\n         if clear.contains(\"namePrefix\") { contact.namePrefix = \"\" }\n         if clear.contains(\"givenName\") { contact.givenName = \"\" }\n         if clear.contains(\"middleName\") { contact.middleName = \"\" }\n",
+      "added": 75,
+      "removed": 16
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleNotificationContracts.swift",
+      "diff": "--- FINAL03/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleNotificationContracts.swift\n+++ COMPLETION16ad/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleNotificationContracts.swift\n@@ -27,6 +27,11 @@\n     }\n \n     public func validate() throws {\n+        try validate(inputBudget: .standard)\n+    }\n+\n+    public func validate(inputBudget: HanlinAppleNotificationInputBudget) throws {\n+        try inputBudget.validateRegion(self)\n         guard !identifier.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,\n               latitude.isFinite, (-90...90).contains(latitude),\n               longitude.isFinite, (-180...180).contains(longitude),\n@@ -85,6 +90,11 @@\n     }\n \n     public func validate() throws {\n+        try validate(inputBudget: .standard)\n+    }\n+\n+    public func validate(inputBudget: HanlinAppleNotificationInputBudget) throws {\n+        try inputBudget.validateTrigger(self)\n         if let zone = timeZoneIdentifier, TimeZone(identifier: zone) == nil {\n             throw HanlinAppleDeviceServiceError.invalidRequest(\"notification_time_zone\")\n         }\n@@ -125,7 +135,7 @@\n             guard seconds == nil, components == nil, timeZoneIdentifier == nil, let region else {\n                 throw HanlinAppleDeviceServiceError.invalidRequest(\"notification_location_trigger_fields\")\n             }\n-            try region.validate()\n+            try region.validate(inputBudget: inputBudget)\n         }\n     }\n \n@@ -167,11 +177,22 @@\n     /// Swift and wire consumers enter the same validation path before the service\n     /// can request any permission or submit a native notification.\n     public init(notification: HanlinScriptLocalNotification) throws {\n-        try Self.validate(notification)\n+        try self.init(notification: notification, inputBudget: .standard)\n+    }\n+\n+    public init(notification: HanlinScriptLocalNotification,\n+                inputBudget: HanlinAppleNotificationInputBudget) throws {\n+        try Self.validate(notification, inputBudget: inputBudget)\n         self.notification = notification\n     }\n \n     public static func validate(_ notification: HanlinScriptLocalNotification) throws {\n+        try validate(notification, inputBudget: .standard)\n+    }\n+\n+    public static func validate(_ notification: HanlinScriptLocalNotification,\n+                                inputBudget: HanlinAppleNotificationInputBudget) throws {\n+        try inputBudget.validateNotification(notification)\n         guard !notification.id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,\n               !notification.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,\n               notification.badge.map({ $0 >= 0 }) ?? true,\n@@ -189,7 +210,7 @@\n                 throw HanlinAppleDeviceServiceError.invalidRequest(\"notification_sound_name\")\n             }\n         }\n-        try HanlinAppleNotificationTrigger(nativeValue: notification.trigger).validate()\n+        try HanlinAppleNotificationTrigger(nativeValue: notification.trigger).validate(inputBudget: inputBudget)\n         if let data = notification.userInfoJSON {\n             guard let value = try? JSONSerialization.jsonObject(with: data),\n                   value is [String: Any] else {\n@@ -199,6 +220,12 @@\n     }\n \n     public static func decode(_ json: String) throws -> Self {\n+        try decode(json, inputBudget: .standard)\n+    }\n+\n+    public static func decode(_ json: String,\n+                              inputBudget: HanlinAppleNotificationInputBudget) throws -> Self {\n+        try inputBudget.validateWireByteCount(json.utf8.count)\n         let data = Data(json.utf8)\n         guard let values = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {\n             throw HanlinAppleDeviceServiceError.invalidRequest(\"notification_object\")\n@@ -244,7 +271,7 @@\n         }\n         let payload = try JSONDecoder().decode(Payload.self, from: data)\n         let trigger = payload.trigger ?? .init()\n-        try trigger.validate()\n+        try trigger.validate(inputBudget: inputBudget)\n         var userInfo: Data?\n         if let object = values[\"userInfo\"] {\n             guard let dictionary = object as? [String: Any], JSONSerialization.isValidJSONObject(dictionary) else {\n@@ -258,7 +285,7 @@\n             interruptionLevel: payload.interruptionLevel, threadIdentifier: payload.threadIdentifier ?? \"\",\n             userInfoJSON: userInfo, trigger: trigger.nativeValue,\n             categoryIdentifier: payload.categoryIdentifier, soundName: payload.soundName\n-        ))\n+        ), inputBudget: inputBudget)\n     }\n }\n \n",
+      "added": 32,
+      "removed": 5
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleNotificationService.swift",
+      "diff": "--- FINAL03/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleNotificationService.swift\n+++ COMPLETION16ad/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleNotificationService.swift\n@@ -6,9 +6,14 @@\n import UserNotifications\n \n public actor HanlinAppleNotificationService {\n-    private let center: UNUserNotificationCenter\n-\n-    public init(center: UNUserNotificationCenter = .current()) { self.center = center }\n+    private let suppliedCenter: UNUserNotificationCenter?\n+\n+    // Resolve the application-owned singleton only when an operation needs it.\n+    // Construction and cancelled/invalid requests must not touch native state.\n+    private var center: UNUserNotificationCenter { suppliedCenter ?? .current() }\n+\n+    public init(center: UNUserNotificationCenter) { self.suppliedCenter = center }\n+    public init() { self.suppliedCenter = nil }\n \n     public func requestAuthorization() async throws -> Bool {\n         try Task.checkCancellation()\n@@ -18,10 +23,15 @@\n     }\n \n     public func schedule(_ notification: HanlinScriptLocalNotification) async throws {\n+        try await schedule(notification, inputBudget: .standard)\n+    }\n+\n+    public func schedule(_ notification: HanlinScriptLocalNotification,\n+                         inputBudget: HanlinAppleNotificationInputBudget) async throws {\n         try Task.checkCancellation()\n         // Build and validate before any system prompt. Direct Swift calls and\n         // decoded agent/SDK calls have exactly the same native preconditions.\n-        let request = try Self.nativeRequest(notification)\n+        let request = try Self.nativeRequest(notification, inputBudget: inputBudget)\n         if let category = notification.categoryIdentifier {\n             let categories = await center.notificationCategories()\n             try Task.checkCancellation()\n@@ -47,7 +57,13 @@\n \n     /// Pure native request construction, without authorization or submission.\n     nonisolated static func nativeRequest(_ notification: HanlinScriptLocalNotification) throws -> UNNotificationRequest {\n-        try HanlinAppleNotificationScheduleRequest.validate(notification)\n+        try nativeRequest(notification, inputBudget: .standard)\n+    }\n+\n+    nonisolated static func nativeRequest(\n+        _ notification: HanlinScriptLocalNotification, inputBudget: HanlinAppleNotificationInputBudget\n+    ) throws -> UNNotificationRequest {\n+        try HanlinAppleNotificationScheduleRequest.validate(notification, inputBudget: inputBudget)\n         let content = UNMutableNotificationContent()\n         content.title = notification.title\n         content.subtitle = notification.subtitle\n@@ -142,7 +158,13 @@\n     public func scheduleWithReceipt(\n         _ notification: HanlinScriptLocalNotification\n     ) async throws -> HanlinAppleMutationReceipt {\n-        try await schedule(notification)\n+        try await scheduleWithReceipt(notification, inputBudget: .standard)\n+    }\n+\n+    public func scheduleWithReceipt(\n+        _ notification: HanlinScriptLocalNotification, inputBudget: HanlinAppleNotificationInputBudget\n+    ) async throws -> HanlinAppleMutationReceipt {\n+        try await schedule(notification, inputBudget: inputBudget)\n         return .init(operationID: \"notifications.schedule\",\n                      ids: [notification.id], meaning: .acceptedBySystem)\n     }\n",
+      "added": 28,
+      "removed": 6
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMusicContracts.swift",
+      "diff": "--- FINAL03/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMusicContracts.swift\n+++ COMPLETION16ad/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMusicContracts.swift\n@@ -54,6 +54,12 @@\n         self.source = source; self.kind = kind; self.identifier = identifier\n     }\n     public func validate() throws {\n+        try validate(inputBudget: .standard)\n+    }\n+\n+    /// The admission policy is supplied by trusted Swift callers, never JSON.\n+    public func validate(inputBudget: HanlinAppleMusicInputBudget) throws {\n+        try inputBudget.validateReferenceValue(self)\n         guard !identifier.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {\n             throw HanlinMusicRequest.invalid(\"empty_identifier\")\n         }\n@@ -82,10 +88,16 @@\n     public init(operation: HanlinMusicOperation) { self.operation = operation }\n \n     public static func decode(_ json: String) throws -> Self {\n+        try decode(json, inputBudget: .standard)\n+    }\n+\n+    public static func decode(_ json: String, inputBudget: HanlinAppleMusicInputBudget) throws -> Self {\n+        try inputBudget.validateWireByteCount(json.utf8.count)\n         guard let data = json.data(using: .utf8),\n               let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],\n               let raw = object[\"operation\"] as? String,\n               let operation = HanlinMusicOperation(rawValue: raw) else { throw invalid(\"operation_required\") }\n+        try inputBudget.validateDecodedCollectionCounts(object)\n         try validateObject(object, keys: operation.requestKeys)\n         if let item = object[\"item\"] {\n             guard let value = item as? [String: Any] else { throw invalid(\"invalid_item\") }\n@@ -96,12 +108,19 @@\n             for value in values { try validateObject(value, keys: [\"source\", \"kind\", \"identifier\"]) }\n         }\n         let request = try JSONDecoder().decode(Self.self, from: data)\n-        try request.validate()\n+        try request.validate(inputBudget: inputBudget)\n         return request\n     }\n \n     public func validate() throws {\n-        guard let object = try JSONSerialization.jsonObject(with: JSONEncoder().encode(self)) as? [String: Any] else {\n+        try validate(inputBudget: .standard)\n+    }\n+\n+    public func validate(inputBudget: HanlinAppleMusicInputBudget) throws {\n+        try inputBudget.validateRequestValues(self)\n+        let encoded = try JSONEncoder().encode(self)\n+        try inputBudget.validateWireByteCount(encoded.count)\n+        guard let object = try JSONSerialization.jsonObject(with: encoded) as? [String: Any] else {\n             throw Self.invalid(\"object_required\")\n         }\n         try Self.validateObject(object, keys: operation.requestKeys)\n@@ -111,8 +130,8 @@\n         if let term, term.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { throw Self.invalid(\"empty_term\") }\n         if let name, name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { throw Self.invalid(\"empty_name\") }\n         if let identifier, identifier.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { throw Self.invalid(\"empty_identifier\") }\n-        try item?.validate()\n-        try items?.forEach { try $0.validate() }\n+        try item?.validate(inputBudget: inputBudget)\n+        try items?.forEach { try $0.validate(inputBudget: inputBudget) }\n         switch operation {\n         case .catalogSearch, .librarySearch:\n             guard term != nil else { throw Self.invalid(\"term_required\") }\n@@ -150,7 +169,7 @@\n         guard (items ?? []).allSatisfy({ $0.kind == .song }) else { throw Self.invalid(\"playlist_items_must_be_songs\") }\n     }\n     private static func validateObject(_ value: [String: Any], keys: Set<String>) throws {\n-        guard Set(value.keys).isSubset(of: keys) else { throw invalid(\"unknown_or_irrelevant_field\") }\n+        guard value.count <= keys.count, Set(value.keys).isSubset(of: keys) else { throw invalid(\"unknown_or_irrelevant_field\") }\n         guard !value.values.contains(where: { $0 is NSNull }) else { throw invalid(\"explicit_null_not_supported\") }\n     }\n     static func invalid(_ value: String) -> HanlinAppleDeviceServiceError { .invalidRequest(\"music_\" + value) }\n",
+      "added": 24,
+      "removed": 5
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMusicService.swift",
+      "diff": "--- FINAL03/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMusicService.swift\n+++ COMPLETION16ad/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleMusicService.swift\n@@ -10,8 +10,14 @@\n \n     @MainActor\n     public func execute(_ request: HanlinMusicRequest) async throws -> HanlinMusicResult {\n-        try Task.checkCancellation()\n-        try request.validate()\n+        try await execute(request, inputBudget: .standard)\n+    }\n+\n+    @MainActor\n+    public func execute(_ request: HanlinMusicRequest,\n+                        inputBudget: HanlinAppleMusicInputBudget) async throws -> HanlinMusicResult {\n+        try Task.checkCancellation()\n+        try request.validate(inputBudget: inputBudget)\n         #if canImport(MusicKit) && (os(iOS) || os(macOS))\n         if request.operation.mutatesLibrary {\n             #if os(macOS) || targetEnvironment(macCatalyst)\n",
+      "added": 8,
+      "removed": 2
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleImageContracts.swift",
+      "diff": "--- FINAL03/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleImageContracts.swift\n+++ COMPLETION16ad/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleImageContracts.swift\n@@ -67,6 +67,7 @@\n     public init(x: Double, y: Double) { self.x = x; self.y = y }\n }\n \n+/// Unpremultiplied sRGB components shared by Core Image, Graphics and Text.\n public struct HanlinAppleImageColor: Codable, Hashable, Sendable {\n     public var red: Double\n     public var green: Double\n@@ -111,6 +112,17 @@\n     public init(kind: HanlinImageEditKind) { self.kind = kind }\n \n     func validate(externalOverlayCount: Int) throws {\n+        var admission = try HanlinAppleImageInputAdmission(budget: .standard)\n+        try validate(externalOverlayCount: externalOverlayCount, inputAdmission: &admission)\n+    }\n+\n+    func validate(externalOverlayCount: Int, inputAdmission: inout HanlinAppleImageInputAdmission) throws {\n+        guard externalOverlayCount >= 0 else {\n+            throw HanlinImageOperationRequest.invalid(\"unused_or_missing_authorized_overlay\")\n+        }\n+        if let overlayImageBase64 {\n+            try inputAdmission.validateEncodedByteCount(overlayImageBase64.utf8.count)\n+        }\n         try HanlinImageOperationRequest.validateObject(\n             JSONSerialization.jsonObject(with: JSONEncoder().encode(self)) as? [String: Any] ?? [:], keys: kind.keys)\n         try rect?.validate(); try color?.validate()\n@@ -146,8 +158,8 @@\n             guard rect != nil, (overlayImageBase64 != nil) != (overlayInputIndex != nil) else {\n                 throw HanlinImageOperationRequest.invalid(\"exactly_one_overlay_source_and_rectangle_required\")\n             }\n-            if let overlayImageBase64, Data(base64Encoded: overlayImageBase64)?.isEmpty != false {\n-                throw HanlinImageOperationRequest.invalid(\"invalid_overlay_base64\")\n+            if let overlayImageBase64 {\n+                _ = try inputAdmission.decodeInline(overlayImageBase64, invalidReason: \"invalid_overlay_base64\")\n             }\n             if let overlayInputIndex, !(0..<externalOverlayCount).contains(overlayInputIndex) {\n                 throw HanlinImageOperationRequest.invalid(\"authorized_overlay_index_out_of_range\")\n@@ -211,6 +223,14 @@\n \n     public static func decode(_ json: String, externalImageProvided: Bool = false,\n                               externalOverlayCount: Int = 0) throws -> Self {\n+        try decode(json, externalImageProvided: externalImageProvided,\n+            externalOverlayCount: externalOverlayCount, inputBudget: .standard)\n+    }\n+\n+    public static func decode(_ json: String, externalImageProvided: Bool = false,\n+                              externalOverlayCount: Int = 0,\n+                              inputBudget: HanlinAppleImageInputBudget) throws -> Self {\n+        try inputBudget.validateWireByteCount(json.utf8.count)\n         let data = Data(json.utf8)\n         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],\n               let name = object[\"operation\"] as? String, let operation = HanlinImageOperation(rawValue: name) else {\n@@ -239,24 +259,43 @@\n         if let encoding = object[\"encoding\"] as? [String: Any] { try nested(encoding[\"backgroundColor\"], keys: colorKeys) }\n         try nested(object[\"metadata\"], keys: [\"preserveSource\", \"removeLocation\", \"imageDescription\", \"artist\", \"copyright\", \"dateTimeOriginal\", \"userComment\", \"dpi\"])\n         let request = try JSONDecoder().decode(Self.self, from: data)\n-        try request.validate(externalImageProvided: externalImageProvided, externalOverlayCount: externalOverlayCount)\n+        try request.validate(externalImageProvided: externalImageProvided,\n+            externalOverlayCount: externalOverlayCount, inputBudget: inputBudget)\n         return request\n     }\n \n     public func validate(externalImageProvided: Bool = false, externalOverlayCount: Int = 0) throws {\n-        try Self.validateObject(JSONSerialization.jsonObject(with: JSONEncoder().encode(self)) as? [String: Any] ?? [:], keys: operation.requestKeys)\n+        try validate(externalImageProvided: externalImageProvided,\n+            externalOverlayCount: externalOverlayCount, inputBudget: .standard)\n+    }\n+\n+    public func validate(externalImageProvided: Bool = false, externalOverlayCount: Int = 0,\n+                         inputBudget: HanlinAppleImageInputBudget) throws {\n+        guard externalOverlayCount >= 0 else { throw Self.invalid(\"unused_or_missing_authorized_overlay\") }\n+        try inputBudget.validateSourceValues(self)\n+        var admission = try HanlinAppleImageInputAdmission(budget: inputBudget)\n+        let encoder = JSONEncoder()\n+        encoder.outputFormatting = [.withoutEscapingSlashes]\n+        let data = try encoder.encode(self)\n+        try inputBudget.validateWireByteCount(data.count)\n+        try Self.validateObject(JSONSerialization.jsonObject(with: data) as? [String: Any] ?? [:], keys: operation.requestKeys)\n         if operation == .metadata || operation == .render {\n             guard externalImageProvided != (imageBase64 != nil) else { throw Self.invalid(\"exactly_one_image_source_required\") }\n-            if let imageBase64, Data(base64Encoded: imageBase64)?.isEmpty != false { throw Self.invalid(\"invalid_image_base64\") }\n+            if let imageBase64 { _ = try admission.decodeInline(imageBase64, invalidReason: \"invalid_image_base64\") }\n         } else if externalImageProvided { throw Self.invalid(\"unexpected_image_source\") }\n         if let imageIndex, imageIndex < 0 { throw Self.invalid(\"nonnegative_image_index_required\") }\n         if let orientation, !(1...8).contains(orientation) { throw Self.invalid(\"exif_orientation_1_to_8_required\") }\n         if let maximumPixelCount, maximumPixelCount <= 0 { throw Self.invalid(\"positive_pixel_budget_required\") }\n         try encoding?.validate()\n         if let dpi = metadata?.dpi, !dpi.isFinite || dpi <= 0 { throw Self.invalid(\"positive_dpi_required\") }\n-        for edit in edits ?? [] { try edit.validate(externalOverlayCount: externalOverlayCount) }\n+        for edit in edits ?? [] {\n+            try edit.validate(externalOverlayCount: externalOverlayCount, inputAdmission: &admission)\n+        }\n         let used = Set((edits ?? []).compactMap(\\.overlayInputIndex))\n-        guard externalOverlayCount >= 0, used == Set(0..<externalOverlayCount) else { throw Self.invalid(\"unused_or_missing_authorized_overlay\") }\n+        guard used.count == externalOverlayCount,\n+              used.allSatisfy({ (0..<externalOverlayCount).contains($0) }) else {\n+            throw Self.invalid(\"unused_or_missing_authorized_overlay\")\n+        }\n         if operation == .generateQR {\n             guard let message, !message.isEmpty else { throw Self.invalid(\"qr_message_required\") }\n             if let moduleScale, moduleScale < 1 { throw Self.invalid(\"positive_integer_qr_scale_required\") }\n",
+      "added": 46,
+      "removed": 7
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleImageService+Edits.swift",
+      "diff": "--- FINAL03/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleImageService+Edits.swift\n+++ COMPLETION16ad/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleImageService+Edits.swift\n@@ -8,6 +8,13 @@\n extension HanlinAppleImageService {\n     static func apply(_ edit: HanlinAppleImageEdit, image: CIImage,\n                       overlays: [HanlinAppleResourceInput], budget: Int?) throws -> CIImage {\n+        var inputAdmission = try HanlinAppleImageInputAdmission(budget: .standard)\n+        return try apply(edit, image: image, overlays: overlays, budget: budget, inputAdmission: &inputAdmission)\n+    }\n+\n+    static func apply(_ edit: HanlinAppleImageEdit, image: CIImage,\n+                      overlays: [HanlinAppleResourceInput], budget: Int?,\n+                      inputAdmission: inout HanlinAppleImageInputAdmission) throws -> CIImage {\n         switch edit.kind {\n         case .crop:\n             return normalized(image.cropped(to: try nativeRect(edit.rect!, image: image)))\n@@ -54,16 +61,20 @@\n                 \"inputTopLeft\": vectors[0], \"inputTopRight\": vectors[1], \"inputBottomRight\": vectors[2], \"inputBottomLeft\": vectors[3]]))\n         case .composite:\n             let rect = try nativeRect(edit.rect!, image: image)\n-            let input: HanlinAppleResourceInput = edit.overlayInputIndex.map { overlays[$0] }\n-                ?? .data(Data(base64Encoded: edit.overlayImageBase64!)!)\n-            let snapshot = try HanlinAppleResourceAccess.snapshot(input, checkCancellation: Task.checkCancellation)\n+            let input: HanlinAppleResourceInput\n+            if let index = edit.overlayInputIndex { input = overlays[index] }\n+            else { input = .data(try inputAdmission.inlineData(edit.overlayImageBase64!, invalidReason: \"invalid_overlay_base64\")) }\n+            let snapshot = try admittedSnapshot(input, admission: &inputAdmission)\n             defer { snapshot.cleanup() }\n             let source = try imageSource(snapshot.input)\n             guard CGImageSourceGetCount(source) == 1 else { throw HanlinImageOperationRequest.invalid(\"overlay_must_be_single_frame\") }\n             let metadata = try properties(source, index: 0)\n             let info = try imageInfo(source, index: 0, properties: metadata)\n             try validatePixels(width: Double(info.pixelWidth), height: Double(info.pixelHeight), budget: budget)\n-            guard let cg = CGImageSourceCreateImageAtIndex(source, 0, nil),\n+            // Finish native decoding while the coordinated snapshot is alive.\n+            // The deferred Core Image graph must retain pixels, not a deleted file.\n+            guard let cg = CGImageSourceCreateImageAtIndex(source, 0,\n+                    [kCGImageSourceShouldCache: true, kCGImageSourceShouldCacheImmediately: true] as CFDictionary),\n                   let orientation = CGImagePropertyOrientation(rawValue: UInt32(info.orientation)) else {\n                 throw HanlinImageOperationRequest.invalid(\"overlay_decode_failed\")\n             }\n@@ -100,8 +111,9 @@\n             throw HanlinImageOperationRequest.invalid(\"drawing_context_unavailable\")\n         }\n         let color = edit.color ?? .init(red: 0, green: 0, blue: 0)\n-        context.setFillColor(red: color.red, green: color.green, blue: color.blue, alpha: color.alpha)\n-        context.setStrokeColor(red: color.red, green: color.green, blue: color.blue, alpha: color.alpha)\n+        let nativeColor = CGColor(srgbRed: color.red, green: color.green, blue: color.blue, alpha: color.alpha)\n+        context.setFillColor(nativeColor)\n+        context.setStrokeColor(nativeColor)\n         context.setLineWidth(edit.lineWidth ?? 1)\n         switch edit.kind {\n         case .text:\n@@ -112,7 +124,7 @@\n             let font = CTFontCreateWithName(name as CFString, edit.fontSize ?? 24, nil)\n             let attributes: [NSAttributedString.Key: Any] = [\n                 .init(kCTFontAttributeName as String): font,\n-                .init(kCTForegroundColorAttributeName as String): CGColor(red: color.red, green: color.green, blue: color.blue, alpha: color.alpha)]\n+                .init(kCTForegroundColorAttributeName as String): nativeColor]\n             let text = NSAttributedString(string: edit.text!, attributes: attributes)\n             let setter = CTFramesetterCreateWithAttributedString(text)\n             let frame = CTFramesetterCreateFrame(setter, CFRange(location: 0, length: text.length), CGPath(rect: rect, transform: nil), nil)\n",
+      "added": 19,
+      "removed": 7
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleImageService.swift",
+      "diff": "--- FINAL03/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleImageService.swift\n+++ COMPLETION16ad/Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleImageService.swift\n@@ -16,13 +16,26 @@\n                         input: HanlinAppleResourceInput? = nil,\n                         overlayInputs: [HanlinAppleResourceInput] = [],\n                         outputURL: URL? = nil) async throws -> HanlinImageOperationResult {\n-        try Task.checkCancellation()\n-        try request.validate(externalImageProvided: input != nil, externalOverlayCount: overlayInputs.count)\n+        try await execute(request, input: input, overlayInputs: overlayInputs,\n+            outputURL: outputURL, inputBudget: .standard)\n+    }\n+\n+    public func execute(_ request: HanlinImageOperationRequest,\n+                        input: HanlinAppleResourceInput? = nil,\n+                        overlayInputs: [HanlinAppleResourceInput] = [],\n+                        outputURL: URL? = nil,\n+                        inputBudget: HanlinAppleImageInputBudget) async throws -> HanlinImageOperationResult {\n+        try Task.checkCancellation()\n+        try request.validate(externalImageProvided: input != nil,\n+            externalOverlayCount: overlayInputs.count, inputBudget: inputBudget)\n         if outputURL != nil, request.operation != .render && request.operation != .generateQR {\n             throw HanlinImageOperationRequest.invalid(\"output_not_applicable\")\n         }\n         let worker = Task.detached(priority: .userInitiated) {\n-            try autoreleasepool { try Self.perform(request, input: input, overlays: overlayInputs, outputURL: outputURL) }\n+            try autoreleasepool {\n+                try Self.perform(request, input: input, overlays: overlayInputs,\n+                    outputURL: outputURL, inputBudget: inputBudget)\n+            }\n         }\n         // Core Image/ImageIO do not expose an interrupt for these synchronous\n         // operations. Cancellation is checked between stages and before commit;\n@@ -34,8 +47,10 @@\n                               \"CIPerspectiveCorrection\", \"CIColorMatrix\", \"CIQRCodeGenerator\"]\n \n     private static func perform(_ request: HanlinImageOperationRequest, input: HanlinAppleResourceInput?,\n-                                overlays: [HanlinAppleResourceInput], outputURL: URL?) throws -> HanlinImageOperationResult {\n-        try Task.checkCancellation()\n+                                overlays: [HanlinAppleResourceInput], outputURL: URL?,\n+                                inputBudget: HanlinAppleImageInputBudget) throws -> HanlinImageOperationResult {\n+        try Task.checkCancellation()\n+        var inputAdmission = try HanlinAppleImageInputAdmission(budget: inputBudget)\n         var result = HanlinImageOperationResult(operation: request.operation)\n         if request.operation == .capabilities {\n             result.capabilities = .init(readableTypeIdentifiers: (CGImageSourceCopyTypeIdentifiers() as? [String] ?? []).sorted(),\n@@ -56,8 +71,10 @@\n         } else {\n             let resource: HanlinAppleResourceInput\n             if let input { resource = input }\n-            else { resource = .data(Data(base64Encoded: request.imageBase64!)!) }\n-            let snapshot = try HanlinAppleResourceAccess.snapshot(resource, checkCancellation: Task.checkCancellation)\n+            else {\n+                resource = .data(try inputAdmission.inlineData(request.imageBase64!, invalidReason: \"invalid_image_base64\"))\n+            }\n+            let snapshot = try admittedSnapshot(resource, admission: &inputAdmission)\n             defer { snapshot.cleanup() }\n             let source = try imageSource(snapshot.input)\n             let index = request.imageIndex ?? 0\n@@ -69,7 +86,7 @@\n             }\n             try validatePixels(width: Double(result.input!.pixelWidth), height: Double(result.input!.pixelHeight), budget: request.maximumPixelCount)\n             guard let decoded = CGImageSourceCreateImageAtIndex(source, index,\n-                    [kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else {\n+                    [kCGImageSourceShouldCache: true, kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else {\n                 throw HanlinImageOperationRequest.invalid(\"image_decode_failed\")\n             }\n             originalColorSpace = decoded.colorSpace\n@@ -83,7 +100,8 @@\n \n         for edit in request.edits ?? [] {\n             try Task.checkCancellation()\n-            image = try apply(edit, image: image, overlays: overlays, budget: request.maximumPixelCount)\n+            image = try apply(edit, image: image, overlays: overlays, budget: request.maximumPixelCount,\n+                inputAdmission: &inputAdmission)\n             try validateExtent(image.extent, budget: request.maximumPixelCount)\n         }\n         image = normalized(image)\n@@ -164,6 +182,33 @@\n         return source\n     }\n \n+    /// The existing resource coordinator owns every snapshot and its bounded\n+    /// copy. Only the actual call-owned input size is charged, once per read.\n+    static func admittedSnapshot(_ input: HanlinAppleResourceInput,\n+                                 admission: inout HanlinAppleImageInputAdmission) throws -> HanlinAppleResourceSnapshot {\n+        try Task.checkCancellation()\n+        let maximum = try admission.maximumNextReadByteCount()\n+        let snapshot = try HanlinAppleResourceAccess.snapshot(input, maximumByteCount: maximum,\n+            checkCancellation: Task.checkCancellation)\n+        do {\n+            try Task.checkCancellation()\n+            let count: Int\n+            switch snapshot.input {\n+            case .data(let data): count = data.count\n+            case .fileURL(let url):\n+                guard let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize, size >= 0 else {\n+                    throw HanlinImageOperationRequest.invalid(\"snapshot_size_unavailable\")\n+                }\n+                count = size\n+            }\n+            try admission.recordByteCount(count)\n+            return snapshot\n+        } catch {\n+            snapshot.cleanup()\n+            throw error\n+        }\n+    }\n+\n     static func normalized(_ image: CIImage) -> CIImage {\n         image.transformed(by: .init(translationX: -image.extent.minX, y: -image.extent.minY))\n     }\n",
+      "added": 54,
+      "removed": 9
+    }
+  ],
+  "bottomSheet": {
+    "originalSourceCommit": "9ea317ee50088751583f795171f3fdb342fef6c8",
+    "originalHead": "ffdf5521707d06abfa426697c219bd4a4e83806d",
+    "path": "AI_HLY/Views/Components/ChatViewComponents.swift",
+    "missingBehavior": "BottomSheet error state updates lack a bound alert",
+    "patchSHA256": "e4ec420115651b81a4f9840a30cba709e443cc6d965e44eb5fb4dd2b853ba8f2",
+    "status": "PATCH_PROVIDED_TO_ROOT_SOURCE_FROZEN"
+  }
+}

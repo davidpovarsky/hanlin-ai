@@ -1,0 +1,173 @@
+{
+  "scope": "Acceptance mapping, not task completion",
+  "sourceIntegration": "4cba5dc60084c464ea14e1e5aef927057d140413",
+  "hostFix": "f0e1df33fecce6544ba4217fd1cdf482ca9242f5",
+  "tasks": [
+    {
+      "task": "1221038440221631",
+      "title": "[AGENT-EXPANSION-01] עורך סוכנים מתקדם + יצירה באמצעות AI + תבניות",
+      "completed": false,
+      "modifiedAt": "2026-12-04T20:14:14.337Z",
+      "acceptance": "קבלה: AI מייצר פרופיל תקין עם כלי Apple ישיר, כלי לפי דרישה, child ומעטפת קיימת; עורכים ושומרים, מחליפים base model, משכפלים ומייבאים/מייצאים, משדרגים סוכן קיים בלי אובדן, בודקים פערי מודל/כלי ו־preview iPhone/iPad RTL/LTR. אין שמות כלים מומצאים או הפעלה בעת עריכת פרופיל.",
+      "latestCommentAt": "2026-12-04T20:14:14.337Z",
+      "included": "Original editor, creator review, templates, schemas, native Apple-operation picker and canonical migration consumer",
+      "gate": "Integrated App compiler and real create/edit/save/import/export/migration + iPhone/iPad HE/EN preview; UI selection must not execute tools",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    },
+    {
+      "task": "1221038457230363",
+      "title": "[AGENT-EXPANSION-02] Agent as a Tool — סוכן ככלי מובנה לשימוש חוזר",
+      "completed": false,
+      "modifiedAt": "2026-12-04T21:09:38.679Z",
+      "acceptance": "קבלה: שני סוכנים עצמאיים משתמשים באותו מומחה מסמכים ככלי, אחד direct ואחד דרך discovery; קלט PDF מורשה → קריאות Vision/PDFKit → פלט מובנה וקובץ/מקורות עם זהות child אמיתית. ביטול, schema invalid, tool removed, recursive cycle ו-partial failure נבדקים.",
+      "latestCommentAt": "2026-12-04T21:09:38.678Z",
+      "included": "Original canonical export, exposed profile selection, saved agent/action reuse browser",
+      "gate": "Two actual direct/deferred consumers of a PDF expert; actual child, result/artifact IDs; cancellation/schema/cycle/removed-tool cases",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    },
+    {
+      "task": "1221038457156004",
+      "title": "[AGENT-EXPANSION-03] Subagents, Agent Teams, Routing ו-Handoff",
+      "completed": false,
+      "modifiedAt": "2026-12-04T19:29:55.183Z",
+      "acceptance": "קבלה: צוות 3+ עם מודלים שונים, parallel אמיתי, שרשור dependent, handoff, reviewer, router, child זמני, parent stop, cycle/duplicate, partial failure, SDK host, אייפד ואייפון. אימות סשנים, תוצאות ואירועים מקוריים, לא סימולציה או טקסט בלבד.",
+      "latestCommentAt": "2026-12-04T19:29:55.183Z",
+      "included": "Original teams, schema editing and delegation activity projection",
+      "gate": "Actual3+ children with parallel/dependency/router/reviewer/handoff/parent-cancel; SDK and phone/tablet evidence",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    },
+    {
+      "task": "1221038509373836",
+      "title": "[AGENT-EXPANSION-04] Workflows — תהליכים שמורים, עריכה והרצה מחדש",
+      "completed": false,
+      "modifiedAt": "2026-12-04T22:55:56.587Z",
+      "acceptance": "קבלה: מסמכים → OCR → סוכן מומחה → review → PDF/מסמך → שמירת קובץ/CloudKit; שמירה והרצה חוזרת עם קלט שונה, branch/parallel/loop, כשל וביטול, resume, version update, UI, tool export ו-SDK consumer. אין אוטומציה שנוצרה או הופעלה בפועל בשלב התכנון.",
+      "latestCommentAt": "2026-12-04T22:55:56.587Z",
+      "included": "Original workflow value/condition/schema editors and required-field handling; unfinished graph isolated on recovery branch",
+      "gate": "Real executable document workflow, alternate inputs/branch/parallel/loop/resume/version and SDK/tool export; graph WIP is not release-qualified",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    },
+    {
+      "task": "1221038457230299",
+      "title": "[AGENT-EXPANSION-05] הפעלת סוכנים ותהליכים בעקבות אירועים ותזמון",
+      "completed": false,
+      "modifiedAt": "2026-12-04T18:18:38.057Z",
+      "acceptance": "קבלה: share/file אירוע אמיתי, שינוי CloudKit מאומת, notification action, schedule supported, dedupe, interruption/offline/missed run, disabled trigger, user cancel, background versus foreground distinction. בדיקות במכשיר כאשר ה-OS דורש; לסמן מה לא נתמך, לא לדחות את הקבוצה לגל אחר.",
+      "latestCommentAt": "2026-12-04T18:18:38.056Z",
+      "included": "Original trigger filter/input/task expression forms",
+      "gate": "Real share/file/CloudKit/notification/schedule events; dedupe, interrupted/offline/relaunch; actual background availability",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    },
+    {
+      "task": "1221038457230171",
+      "title": "[AGENT-EXPANSION-06] Agent Workspace + Artifact Registry + ידע וזיכרון מתמשכים",
+      "completed": false,
+      "modifiedAt": "2026-12-04T19:44:54.112Z",
+      "acceptance": "קבלה: child יוצר artifact, parent משתמש בו, workflow קורא אותו משיחה חדשה, משתמש פותח/מייצא, שינוי גרסה, מחיקה, offline/relaunch, isolation בין סוכנים/hosts ופתיחת קבצים אמיתיים. בדיקת נפח גדול ללא העתקות מיותרות.",
+      "latestCommentAt": "2026-12-04T19:44:54.111Z",
+      "included": "Original artifact restore/CAS, filters, bounded text editing, exact-version provenance navigation, knowledge chunking/publication",
+      "gate": "Real child→parent→workflow artifact transfer, version/delete/offline/relaunch/host isolation and large inputs",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    },
+    {
+      "task": "1221038714211539",
+      "title": "[AGENT-EXPANSION-07] Agent Home — דף בית אינטראקטיבי ומעטפת מותאמת",
+      "completed": false,
+      "modifiedAt": "2026-12-04T12:14:46.383Z",
+      "acceptance": "קבלה: שני agents עם דפי בית שונים (ניהול זמן ומסמכים), נתוני EventKit אמיתיים לאחר הרשאה, quick action פועל, כרטיס תוצאה אמיתי, הצגת error/offline, שינוי פרופיל ללא שינוי הודעות היסטוריות, SDK host consumer ו-snapshots.",
+      "latestCommentAt": "2026-12-04T12:14:46.383Z",
+      "included": "Parent FINAL01 Chat/Home navigation and original ProfilePicker consumers",
+      "gate": "Two actual Homes with real EventKit permission/data, quick action, offline/error and historical-message immutability; parent UI owner",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    },
+    {
+      "task": "1221038457219235",
+      "title": "[AGENT-EXPANSION-08] Developer Playground — גילוי, ניסוי ופיתוח עם Apple API",
+      "completed": false,
+      "modifiedAt": "2026-12-04T06:31:39.808Z",
+      "acceptance": "קבלה: discover → inspect schema → generate code → execute real Apple API → view structured result and artifact → save snippet or build reusable tool; parity Swift/Expo/NS ו-code runtime supported, invalid schema/unsupported OS/cancel/relaunch. catalog drift CI ומסכי iPad/iPhone.",
+      "latestCommentAt": "2026-12-04T06:31:39.808Z",
+      "included": "Three-path FINAL04 partial-history correction and original Playground routes",
+      "gate": "Discover/schema/code/real Apple execution/result/artifact/save reusable snippet; cancellation/relaunch and supported language parity",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    },
+    {
+      "task": "1221038509458235",
+      "title": "[AGENT-EXPANSION-09] Checkpoints, Resume ו-Live Intervention",
+      "completed": false,
+      "modifiedAt": "2026-12-04T09:29:10.168Z",
+      "acceptance": "קבלה: ריצה ארוכה עם children, checkpoint, שליחת הוראה באמצע, עצירה וחידוש, כשל רשת, relaunch, שינוי פרופיל אחרי checkpoint, פעולה שנכתבה ואז נקטעה — אין כתיבה כפולה; היסטוריה ותוצאות נפתחות, statuses מבוססים על events אמיתיים. iOS suspension נבדק ומוגבל לפי המציאות.",
+      "latestCommentAt": "2026-12-04T09:29:10.167Z",
+      "included": "Parent/Core pending control and real intervention source",
+      "gate": "Long run with children, checkpoint/resume/relaunch/interruption/unknown write reconciliation; original fixture native evidence only when same closure",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    },
+    {
+      "task": "1221038457230235",
+      "title": "[AGENT-EXPANSION-10] Version History, Agent Testing, SDK ואינטגרציה סופית",
+      "completed": false,
+      "modifiedAt": "2026-12-04T13:55:43.035Z",
+      "acceptance": "סטטוס: תכנון מחייב שאושר להוספה לתכולת גל Apple Native Tools; ביצוע רק לאחר הוראת הבעלים בשיחת הביצוע החדשה. חלק ממשימת הסוכנים 1221038420226416, משימת האב 1221037595047730. לא ליצור מנוע, קטלוג, dispatcher, store, renderer או runtime כפול. לרענן מקור ובעלות קיימת, לשמר תוצרים וראיות, לתאם עם בעלי המשימות המקבילות. להשתמש ב־Hanlin SDK ובשפת הממשק הקיימת. אין מכסות מוצר שרירותיות או אישורים פנימיים חוזרים; הגדרות תקציב/מקביליות/היקף בשליטת המשתמש, זמינות לפי יכולת חומרה/ספק/OS והרשאות אמיתיות. אין לעקוף מגבלות iOS או להציג הצלחה לא מוכחת. בדיקות מקור, unit, integration, SDK consumer, UI ו-device לפי רלוונטיות; לשמור SHA/logs/xcresult ותוצאות PASS/FAIL/BLOCKED/NOT_RUN נפרדות. לתעד ולעדכן Asana אחרי אבני דרך; אין הפעלת פיתוח, CI או TestFlight מתוך עדכון התכנון בלבד.\n\nמטרה: ניהול גרסאות ותשתית בדיקות לסוכנים, workflows, teams, homes, tools ו-catalog profiles; שער הקבלה המשותף של כל ההרחבות.\n• גרסאות פרופיל/תהליך/צוות/בית, draft/published/archived, diff instructions/tools/models/shells/API/actions, clone/restore, import/export schema migrations, version refs immutable להיסטוריה/ריצות. שינוי תצורה לא משנה שיחה ישנה או child running; reference missing ברור.\n• Agent Testing: test suites reusable עם prompts, fixture inputs, expected output schema, required/forbidden tools, events, artifact checks, review criteria, model/config/profile version matrix, result/latency/usage, compare versions, repeatability where possible, isolated test environment. הפרדה בין בדיקות מדומות, compile, real model, real Apple effect, device. לעולם לא לייחס איכות מוחלטת או PASS לאותה ריצה בלי ראיות. \n• QA across all 01–09 and original requirements: migration, direct/deferred/off and user-config, two agents same model different tools, free API alongside built-ins, all three UI surfaces, native opening, teams/parallel/trigger/workspace/restore, crash/relaunch/offline, errors, long runs, accessibility and RTL. SDK API & example host, independent import without Hanlin installed. Test existing MiniApps consumers; no duplicated engines or APIs. \n• לכל שלב קבלה עצמאית, regression suite, actual source SHA/receipts/screenshots; תיאום ענפים עם בעלי המשימות הפעילים. אחרי אישור ביצוע בשיחה חדשה, להפיץ incremental verified releases בהתאם לתוכנית האב, signing/TestFlight. לא להכריז completed אם gates חסרים.",
+      "latestCommentAt": "2026-12-04T13:55:43.035Z",
+      "included": "Original version history/testing consumers; integrated source graph managed by parent",
+      "gate": "Full cross-domain acceptance plus retained revision behavior; explicit r1 after currentr2 remains unresolved per Core owner d4e213f",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    },
+    {
+      "task": "1221078484607767",
+      "title": "[W4][P0] Hanlin MiniApps — קטלוג רכיבים, Bridge, יצירת אפליקציות ו־Studio חזותי",
+      "completed": false,
+      "modifiedAt": "2026-12-04T22:25:06.654Z",
+      "acceptance": "להרחיב HanlinMiniAppsUI, HanlinMiniAppsBridge, HanlinPlatform/HanlinMiniAppCore, HanlinSwiftUIBridgeGenerator/Generated SwiftUIBridge, MiniAppsDeveloperStudio ו-authoring service דרך התשתית המשותפת. \nExpose versioned model-safe component catalog, typed props/binding/events/availability, generator examples/skills/manifest, runtime validation, capability allowlist, render lifecycle, runtime-specific adapters (SwiftUI first; Expo/NativeScript only where actual support proved). Model learns catalog automatically, no need to rewrite animation source each generation. \nPrioritize suiss/ui (forms, Questionnaire, SelectionList, CardStack, Calendar, SignaturePad, TableList, charts and dashboard), ShipSwift (NetworkGraph, Heatmap, chart variations, Full-Screen, Before/After, scanning, stepper), MotionLibrary transitions/cards/scrolls, SweetUI theme tokens/live tuner, SwiftPieces permitted components (inputs, media, navigation, cards, controls), Vortex/Metal/Rive optional for games/media. Source: https://github.com/e-suiss/ui ; https://github.com/e-suiss/uim-swift ; https://shipswift.app/skills ; https://github.com/BigTsung/SwiftUI-Motion-Library ; https://sweetui.dev/ ; https://swiftpieces.com/components ; https://github.com/twostraws/Vortex ; https://github.com/krispuckett/SwiftUIShaders ; https://github.com/rive-app/rive-ios. \nStudio: searchable native gallery, component properties/variants, state/events, theme editor, light/dark/RTL, preview, sample code in actually supported languages, no reflow/keyboard issues; no code distribution without license scope (user reports SwiftPieces permission; retain terms). \nAcceptance: build/install/open/run and interact with >=5 real generated demos (form+quiz, dashboard/chart, image editor, game/particles, reading/study utility); persisted state, actions, invalid inputs, host isolation, runtime matrix Swift/Expo/NativeScript, no privilege escalation/unsafe network/device/tool calls; no unauthorized asset/code exports. Native screenshots and performance, real host tests, versioned docs/examples. PRO-02 owns runtime, PRO-01 UI adapter, PRO-03 integration.\nתוכנית־אב מלאה: https://app.asana.com/0/0/1221078279485730. לקרוא את כל סעיפי המלאי, הארכיטקטורה ותנאי הקבלה שם; כל דרישות המקור, הגרסאות והרישוי חלות גם כאן. סטטוס PLANNED. אין שינוי קוד/dispatch בשלב התיעוד. תיאום בעלות עם סוכני PRO והימנעות מבדיקות כפולות.",
+      "latestCommentAt": "2026-12-04T22:25:06.653Z",
+      "included": "Studio component tree, bindings, insertion, composition, structure and structured values through963; PR42 bridge02; native-values recovery isolated",
+      "gate": "At least5 actual generated demos with persisted state/actions/invalid-input/host isolation; Swift/Expo/NativeScript runtime matrix, native screens/performance",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    },
+    {
+      "task": "1221152680456641",
+      "title": "[MINIAPPS-UX-SHARE-03][P0] פריטים משותפים: מסך משתמש נקי, נתונים היסטוריים וניהול בטוח",
+      "completed": false,
+      "modifiedAt": "2026-12-04T01:34:56.561Z",
+      "acceptance": "ממצא צילום משתמש 03.12 ובדיקת מקור 38cb0dbf2a9: ChavrusaShareInboxView.swift מציג טקסטי Debug/הסבר באנגלית 'These items are saved on this device...' ו-'Earlier Shared Items'; לכל legacy item בלי text או URL רגיל מופיעה שוב ושוב ההודעה 'An earlier file link may no longer be available. The original record was kept.' (שתי רשומות במקרה שנצפה). מסך 'פריטים משותפים' אינו מציג למשתמש שם/סוג/מקור/פעולה מספקת. התשתית אינה 'שמורים/מועדפים' אלא Share Extension inbox. משימת Share existing INT-04 1220374076182161 — לתאם, לא לכתוב Inbox מקביל.\nUX מחייב: כניסה למסך פריטים משותפים מתוך תפריט משני/הקשר מתאים, לא לדחוף פריטי legacy בשכבת הייבוא. הצג batches תקינים כרשומות ברורות (טקסט/קישור/קובץ, תאריך, מקור אם זמין), preview ל-file via QuickLook, הפעולה 'פתח באמצעות/שלח אל MiniApp' רק כש-action supported; receipt states אמיתיים queued/running/completed/failed/cancelled, עם אפשרות retry לפי כללי dedup. Empty state נקי ('עדיין אין פריטים משותפים'). רשומות קובץ היסטוריות שאינן נגישות: הודעה קצרה אחת לכל פריט/קבוצה או מצב disabled ברור; אל תציג שני טקסטי warning חוזרים עצומים. אפשר מחיקה מפורשת של רשומה/אצווה לפי מדיניות storage, עם אישור לפעולה הרסנית; לעולם לא לנקות wholesale או למחוק קובץ מקור/נתון פעיל בעקבות fallback. לשמר legacy metadata ושחזור אם אפשר. ניתן לשקול badge כשיש פריטים שלא טופלו, לא לטעון שכבר קיים.\nהסתר טקסטים טכניים ושגיאות פנימיות, localization HE/EN ו-RTL מלא, VoiceOver, dynamic type, offline, 10 images/PDF/URL/text, expiry/inaccessible file. מימוש שומר AppGroup durable queue, share targets, permission, receipts ו-no silent success. QA device signed Share Sheet iPhone/iPad foreground/background+relaunch, cancel/delete/retry/duplicate, legacy migration, no data loss.\nקבצים: AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift, ChavrusaShareInbox.swift, Packages/HanlinPlatform/.../HanlinShareInboxStore.swift, ScriptingPackageCenterViews.swift. OPEN.",
+      "latestCommentAt": "2026-12-04T01:34:56.561Z",
+      "included": "Original ShareInbox compact UI, preserved metadata/files, durable remove/retry semantics",
+      "gate": "Signed share sheet actual iPhone/iPad, foreground/background/relaunch, cancel/delete/retry/duplicate/legacy; historical12 Store tests alone do not close",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    },
+    {
+      "task": "1221152697616754",
+      "title": "[MINIAPPS-UX-QA-04][P0] קבלת UX משולבת, תרגום Hebrew/RTL ו-TestFlight ללא נסיגות",
+      "completed": false,
+      "modifiedAt": "2026-12-04T07:28:22.960Z",
+      "acceptance": "משימת QA משלימה לרגרסיות משתמש בבנייה 8401 (03.12.2026), לא תחליף לשערי TEST/Release האחרים. יש לתאם עם 1220916800603484, 1220917894260371 ו-INT-04 1220374076182161, ולא להכריז על בנייה מוצלחת לפני native acceptance.\nבדיקות מסלולים: (+) → Files → preview/validation → Install; Cancel; valid/invalid/upgrade files; קטלוג קיים; הסתרה ושחזור; Studio; פריטים משותפים חדשים והיסטוריים; share action target/receipt/delete; תרגום כל המחרוזות האנגליות והתאמה RTL (מיקום back/done, כיוון שמות ואייקונים, Dynamic Type, VoiceOver); iPad portrait/landscape + iPhone, HE/EN, light/dark/liquid glass. לא לשכפל אפליקציות Swift, לא להציג debug user-facing, לא לקבור את הבורר בעומק מסכים. בדיקות automated + צילומי מכשיר/סימולטור + exact SHA/xcresult. לאחר שהמקור המשולב Green, העברת תוצרים לבעל האינטגרציה לפרסום TestFlight ובדיקת הבנייה במכשיר.\nמצב OPEN; כרגע אין ראיית תיקון, ריצה או שחרור חדש למשימות אלו.",
+      "latestCommentAt": "2026-12-04T07:28:22.959Z",
+      "included": "Original MiniApps QA selectors/recipe corrections and current release integration",
+      "gate": "Full native import/cancel/install/open/shared-items/Studio/HE-RTL/EN/device layouts/VoiceOver/dynamic type plus exact candidate TestFlight",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    },
+    {
+      "task": "1221152702422067",
+      "title": "[MINIAPPS-UX-IMPORT-01][P0] פלוס → בורר הקבצים המערכתי ישירות, ללא שני מסכי ביניים",
+      "completed": false,
+      "modifiedAt": "2026-12-04T05:05:47.454Z",
+      "acceptance": "דיווח משתמש מבנייה MiniApps 0.1.0 (8401), 03.12.2026; אומת מול מקור 38cb0dbf2a9. מצב: OPEN, טרם תוקן.\nממצא: NativeAppsCatalogView.swift: כפתור + מעלה showsAddSheet ומציג NativeAppsAddSheet; NativeAppsAddSheet.swift: NavigationLink ל-ScriptingPackageImportView; ScriptingPackageCenterViews.swift: לחיצה נוספת על Import Script Package מציבה showsImporter=true ורק אז מציגה SwiftUI .fileImporter. נדרשות שלוש לחיצות והמשתמש נאלץ לעבור שני מסכי ביניים בלתי נחוצים.\nהתנהגות מחייבת: לחיצה אחת על + בקטלוג → fileImporter המערכתי המקורי (Files; iCloud Drive/On My iPad/Files providers), ללא Add Apps/Script Package ביניים. Cancel מחזיר לקטלוג בלי שינויים/שגיאה. בחירת קובץ מפעילה את platform.importPackage(from:) הקנוני, תצוגה מקדימה אמיתית של שם/גרסה/הרשאות/תאימות, ואישור התקנה נפרד בלבד; לא לבצע התקנה אוטומטית ולא לעקוף validation, trust, manifest, staging, checksum או capabilities. בייבוא מוצלח רענון קטלוג והצגת המיני־אפליקציה, טיפול בשגיאה בעברית ובצורה ידידותית.\nטיפול ב-UTType: לאמת כיסוי .scripting, .hanlinNativeScript, .hanlinExpo, .zip; כרגע allowedContentTypes [.hanlinScriptingPackage,.zip], למרות טקסט שמונה ארבע סיומות. לתקן התאמת fileImporter/זיהוי ולא לאפשר arbitrary files ללא validation. Preserve security-scoped read, concurrency, handoff, preview lifecycle, installing/error/cancel states.\nQA: iPad/iPhone; HE/EN+RTL; Files/iCloud/local/offline; valid/invalid/oversized/corrupt/duplicate package; cancellation, permission denied, successful import→preview→install→open, existing package upgrade, no wrong nested sheet, no regression package runtime. XCTest/XCUITest עם ראיית מסך native; integration branch/testflight רק דרך owner release. לא ליצור מסלול יבוא שני.\nקבצים: AI_HLY/NativeAppPlatform/AppsHub/NativeAppsCatalogView.swift; AI_HLY/NativeAppPlatform/AppsHub/NativeAppsAddSheet.swift; AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift.",
+      "latestCommentAt": "2026-12-04T05:05:47.454Z",
+      "included": "Original direct Files picker and attempt-owned import lifecycle",
+      "gate": "One-tap+→Files→validation/preview→explicit install→open; valid/corrupt/oversized/duplicate/upgrade, cancel/offline/provider permissions on phone/tablet",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    },
+    {
+      "task": "1221152702435819",
+      "title": "[MINIAPPS-UX-IMPORT-02][P0] ניקוי Add Apps: ביטול רשימת Swift כפולה והפרדת הסתרה/ניהול",
+      "completed": false,
+      "modifiedAt": "2026-12-04T04:25:51.138Z",
+      "acceptance": "ממצא מקור מאומת 38cb0dbf2a9: NativeAppsAddSheet.swift מציג Section Bundled Swift Apps באמצעות ForEach(items.filter {$0.engine == .swift}) ובתוכו Label בלבד; לכן הרשימה מציגה אפליקציות שכבר מוצגות בקטלוג ואינה פעולת הוספה. כולל גם Hidden Apps ו-Scripting Packages במסך ששמו Add Apps. זוהי צפיפות וחוסר משמעות תפקודית.\nדרישה: לחיצה על + תבצע ייבוא (משימת IMPORT-01). ניהול מותקנות יישאר בקטלוג, ובתפריט ... של כל פריט: פתח/פרטים/ניהול חבילה/הסתר לפי סוג ומצב. שחזור מוסתרות במצב עריכה או ממשק ניהול משני, נגיש ומדויק (לא במסך הייבוא). מניעת התנגשות עם מסך Developer Studio הנפרד (יצירה אינה ייבוא); אם נדרשות פעולות יצירה נוספות, הצג אותן בתפריט פעולה נפרד בעל כותרות ברורות, לא במסכי יבוא מקוננים. אל תמחק את תשתיות installedPackages, hide/unhide, upgrade, info, widgets או launch; רק שייך כניסות UX נכונות.\nQA: מספר אפליקציות Swift מובנות, package native/expo, מוסתרת/מוחזרת, פתיחה/התקנה/פרטים/אייקון/RTL, השוואה לזרימה הישנה, no double listing. בדיקות UI בגרסת MiniApps הרלוונטית, לא רק Swift parse.\nקבצים: NativeAppsAddSheet.swift, NativeAppsCatalogView.swift, ScriptingInstalledPackageDetailView. OPEN.",
+      "latestCommentAt": "2026-12-04T04:25:51.138Z",
+      "included": "Removed duplicate bundled Swift list and intermediary Add Apps; hidden apps secondary manager and widget-only details",
+      "gate": "Actual catalog no double listing; hide/restore/info/open/widgets and RTL navigation on integrated candidate",
+      "closure": "OPEN_PENDING_ACTUAL_ACCEPTANCE"
+    }
+  ],
+  "note": "The source and focused component/Host checks do not establish whole App, OS, model/provider or device acceptance. Parent owns release/test closure and task updates."
+}
