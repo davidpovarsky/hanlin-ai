@@ -76,3 +76,26 @@ docs/agent-sdk/evidence/shared-chat-interactions-20261126 retains the
 result bundle, exact test identities, raw logs and preceding failed attempts.
 Full application UI, live providers and physical-device appearance remain
 separate acceptance gates.
+
+## 1.1.0 (6) — isolated Plugins presentation experiment
+
+The default screen is now a native split-view chat using the original HanlinChatView,
+HanlinMorphComposer, native editor and message components. The previous launcher
+lab remains accessible from the sidebar. The plus panel is content-only;
+Plugins and model controls are separate. The Plugins browser supports search,
+component filters, package details, whole-plugin selection, precise component
+selection, local catalog add/remove, dependencies and a sample MiniApp preview.
+Native @ suggestions use the existing composer query parser. Selections are
+draft-owned and snapshot into submitted local messages; they do not run tools.
+All plugin metadata, connections, installations and results are explicitly local
+fixtures; this is not the production Plugin runtime or registry. No provider,
+Node, Python, NativeScript, Expo or credentials are needed. File/photo selection
+shows local attachment names only; no file content is uploaded. The UI lab
+remains separate from the production app, and the branch must not be merged
+before design approval.
+
+The selected products are HanlinChatPresentation, HanlinPresentationKit and
+HanlinChatUI from the original SDK. Device export uses Xcode 27, arm64 iOS 27.
+Build 6 is unsigned for user-managed signing; physical-device acceptance is
+separate. The exact device-build and export evidence is tracked in Asana
+1221195849791631.

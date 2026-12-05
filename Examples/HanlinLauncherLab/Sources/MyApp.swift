@@ -1,6 +1,8 @@
 import SwiftUI
 import UIKit
 import Observation
+import UniformTypeIdentifiers
+import PhotosUI
 import HanlinChatPresentation
 import HanlinPresentationKit
 import HanlinChatUI
@@ -9,6 +11,7 @@ private struct LabMessage: Identifiable {
     let id = UUID()
     let isUser: Bool
     var text: String
+    var selections: [LabPluginSelection] = []
 }
 
 /// Deliberately offline, deterministic fixture. All visible chat chrome is
@@ -16,8 +19,10 @@ private struct LabMessage: Identifiable {
 @MainActor @Observable
 private final class LabSession {
     let draft = HanlinComposerDraft()
+    let plugins = LabPluginStore()
+    var attachments: [String] = []
     var messages: [LabMessage] = [
-        .init(isUser: false, text: "שלום! אני Hanlin. אפשר לעבור בין חלונית הזכוכית ל־Inspector מבלי לאבד את השיחה או הטיוטה.")
+        .init(isUser: false, text: "שלום! איך אפשר לעזור?")
     ]
     var isStreaming = false
     private var streamTask: Task<Void, Never>?
@@ -26,13 +31,19 @@ private final class LabSession {
     func send(_ raw: String) {
         let value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !value.isEmpty, !isStreaming else { return }
+        let chosen = plugins.selected
         draft.text = ""
-        messages.append(.init(isUser: true, text: value))
+        plugins.clear()
+        attachments.removeAll()
+        messages.append(.init(isUser: true, text: value, selections: chosen))
         messages.append(.init(isUser: false, text: ""))
         let responseID = messages[messages.count - 1].id
         isStreaming = true
         streamTask = Task { @MainActor [weak self] in
-            let answer = "### Hanlin SDK\n\nזוהי תשובת הדגמה מקומית, המוזרמת בהדרגה כדי לבחון את השיחה האמיתית של ה־SDK. \n\nהחלף בין Sheet ל־Inspector בזמן הכתיבה: ההודעות והטיוטה נשארות באותו מודל."
+            let names = chosen.map { $0.title + " — " + $0.mode(true) }.joined(separator: "\n- ")
+            let answer = chosen.isEmpty
+                ? "זוהי תשובת הדגמה מקומית של Hanlin SDK. אפשר לבחור Plugin, Skill או כלי באמצעות הכפתור בתחתית הצ׳אט או באמצעות @."
+                : "### היכולות שצירפת\n\n- " + names + "\n\nהבחירה נשמרה בהודעה. זוהי הדגמת ממשק בלבד; לא הופעלו כלים או חיבורים חיצוניים."
             for part in answer.split(separator: " ", omittingEmptySubsequences: false) {
                 guard !Task.isCancelled, let self,
                       let index = self.messages.firstIndex(where: { $0.id == responseID }) else { return }
@@ -73,7 +84,7 @@ private enum LabModes: String, CaseIterable, Identifiable {
 @main
 struct HanlinLauncherLabApp: App {
     var body: some Scene {
-        WindowGroup { LabReader() }
+        WindowGroup { LabExperimentRoot() }
     }
 }
 
@@ -201,21 +212,112 @@ private struct LabReader: View {
 }
 
 @MainActor
+private struct LabExperimentRoot: View {
+    @State private var session = LabSession()
+    @State private var hebrew = true
+    @State private var showsLauncherLab = false
+    @State private var showsPluginCenter = false
+    @State private var columnVisibility: NavigationSplitViewVisibility = .automatic
+    @State private var compactColumn: NavigationSplitViewColumn = .detail
+
+    private var labels: HanlinLauncherLabels {
+        hebrew ? .init(title: "Hanlin", ask: "שאל את Hanlin", placeholder: "אפשר לשאול כל שאלה",
+                       send: "שלח", close: "סגור", sheet: "חלונית", inspector: "חלונית צד") : .init()
+    }
+
+    var body: some View {
+        NavigationSplitView(columnVisibility: $columnVisibility, preferredCompactColumn: $compactColumn) {
+            List {
+                Section {
+                    Button {
+                        compactColumn = .detail
+                        session.stop()
+                        session.draft.text = ""
+                        session.plugins.clear()
+                        session.attachments.removeAll()
+                        session.messages = [.init(isUser: false, text: hebrew ? "שלום! איך אפשר לעזור?" : "Hi! How can I help?")]
+                    } label: { Label(hebrew ? "צ׳אט חדש" : "New chat", systemImage: "square.and.pencil") }
+                    .accessibilityIdentifier("lab-new-chat")
+                    Label(hebrew ? "השיחה הנוכחית" : "Current chat", systemImage: "bubble.left")
+                        .foregroundStyle(.secondary)
+                }
+                Section {
+                    Button { showsPluginCenter = true } label: {
+                        Label("Plugin Center", systemImage: "square.grid.2x2")
+                    }
+                    .accessibilityIdentifier("lab-plugin-center")
+                    Button { showsLauncherLab = true } label: {
+                        Label(hebrew ? "מעבדת חלוניות" : "Launcher lab", systemImage: "rectangle.on.rectangle")
+                    }
+                    Toggle(hebrew ? "עברית ו־RTL" : "Hebrew / RTL", isOn: $hebrew)
+                }
+                Section {
+                    Text(hebrew ? "סביבת ניסוי של Hanlin SDK. נתוני דוגמה בלבד." : "Hanlin SDK experiment. Local sample data only.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            .navigationTitle("Hanlin")
+            .navigationSplitViewColumnWidth(min: 230, ideal: 275, max: 340)
+        } detail: {
+            LabChat(session: session, labels: labels)
+                .navigationTitle(hebrew ? "צ׳אט חדש" : "New chat")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { showsPluginCenter = true } label: {
+                            Label("Plugins", systemImage: "square.grid.2x2")
+                                .labelStyle(.iconOnly)
+                        }
+                        .accessibilityLabel("Plugin Center")
+                        .accessibilityIdentifier("lab-top-plugin-center")
+                    }
+                }
+        }
+        .environment(\.layoutDirection, hebrew ? .rightToLeft : .leftToRight)
+        .sheet(isPresented: $showsPluginCenter) {
+            LabPluginBrowser(store: session.plugins, hebrew: hebrew, managementInitially: true)
+        }
+        .sheet(isPresented: $showsLauncherLab) {
+            NavigationStack {
+                LabReader()
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button(hebrew ? "סיום" : "Done") { showsLauncherLab = false }
+                        }
+                    }
+            }
+        }
+    }
+}
+
+@MainActor
 private struct LabChat: View {
     let session: LabSession
     let labels: HanlinLauncherLabels
+    @Environment(\.layoutDirection) private var direction
     @State private var isExpanded = false
     @State private var activePage: String?
     @State private var editorHeight: CGFloat = 38
     @State private var toolbarHeight: CGFloat = 44
+    @State private var showsPlugins = false
+    @State private var pickerQuery = ""
+    @State private var query: HanlinComposerCapabilityQuery?
+    @State private var selectionRequest: NativeMultilineTextEditor.SelectionRequest?
+    @State private var showsFiles = false
+    @State private var photo: PhotosPickerItem?
 
+    private var hebrew: Bool { direction == .rightToLeft }
     private var draft: Binding<String> {
         Binding(get: { session.draft.text }, set: { session.draft.text = $0 })
     }
 
+    private var accessoryHeight: CGFloat {
+        (session.plugins.selected.isEmpty && session.attachments.isEmpty ? 0 : 44) + (query == nil ? 0 : 58)
+    }
+
     var body: some View {
         GeometryReader { geo in
-            let inputHeight = max(52, editorHeight + 16)
+            let inputHeight = max(38, editorHeight) + 56
             HanlinChatView(shell: .init(id: "hanlin.standard", title: "Hanlin"),
                            showsComposerBackdrop: false) {
                 ScrollView {
@@ -227,54 +329,212 @@ private struct LabChat: View {
                         if session.isStreaming {
                             HStack(spacing: 8) {
                                 ProgressView().controlSize(.mini)
-                                Text("מנסח תשובה…").font(.caption).foregroundStyle(.secondary)
+                                Text(hebrew ? "מנסח תשובה…" : "Writing…").font(.caption).foregroundStyle(.secondary)
                             }
                         }
                     }
                     .padding(16)
-                    .padding(.bottom, inputHeight + (isExpanded ? 220 : 34))
+                    .padding(.bottom, inputHeight + accessoryHeight + (isExpanded ? 180 : 34))
+                    .frame(maxWidth: 820)
+                    .frame(maxWidth: .infinity)
                 }
                 .defaultScrollAnchor(.bottom)
             } composer: {
-                HanlinMorphComposer(
-                    isExpanded: $isExpanded, activePage: $activePage,
-                    availableHeight: geo.size.height, accessoryHeight: 0,
-                    inputHeight: inputHeight,
-                    title: { _ in "Hanlin" },
-                    subtitle: { _ in "Original SDK composer" },
-                    backIdentifier: { _ in "lab-composer-back" },
-                    onOpen: {}, onBackgroundTap: {}, onToolbarHeightChange: { toolbarHeight = $0 }
-                ) {
-                    Button { session.draft.text = "סכם את הקטע הנוכחי" } label: {
-                        Label("סיכום הקטע", systemImage: "text.alignleft")
-                    }
-                    .buttonStyle(.glass)
-                } detail: { _ in
-                    Text("Hanlin")
-                } input: {
-                    HStack(alignment: .bottom, spacing: 6) {
-                        NativeMultilineTextEditor(
-                            text: draft, textHeight: $editorHeight,
-                            placeholderText: labels.placeholder, minHeight: 38,
-                            maxHeight: 110, onSendMessage: session.sendDraft,
-                            readCurrentTextState: { session.draft.snapshot })
-                            .frame(height: max(38, editorHeight))
-                            .frame(maxWidth: .infinity)
-                        Button {
-                            if session.isStreaming { session.stop() } else { session.sendDraft() }
-                        } label: {
-                            Image(systemName: session.isStreaming ? "stop.fill" : "arrow.up")
-                                .frame(width: 28, height: 28)
+                VStack(spacing: 5) {
+                    if !session.plugins.selected.isEmpty || !session.attachments.isEmpty {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 7) {
+                                ForEach(session.plugins.selected) { item in
+                                    LabSelectionChip(item: item, hebrew: hebrew) { session.plugins.remove(item.id) }
+                                }
+                                ForEach(session.attachments, id: \.self) { item in
+                                    Button {
+                                        session.attachments.removeAll { $0 == item }
+                                    } label: {
+                                        Label(item, systemImage: "paperclip").font(.caption).lineLimit(1)
+                                        Image(systemName: "xmark").font(.caption2)
+                                    }
+                                    .buttonStyle(.bordered)
+                                }
+                            }
+                            .padding(.horizontal, 5)
                         }
-                        .buttonStyle(.glassProminent)
-                        .disabled(!session.isStreaming && session.draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                        .accessibilityLabel(labels.send)
+                        .frame(height: 40)
+                        .accessibilityIdentifier("plugin-selected-chips")
                     }
-                    .padding(.horizontal, 9)
-                    .padding(.vertical, 8)
+                    if let query {
+                        suggestions(query)
+                    }
+                    HanlinMorphComposer(
+                        isExpanded: $isExpanded, activePage: $activePage,
+                        availableHeight: geo.size.height, accessoryHeight: accessoryHeight,
+                        inputHeight: inputHeight,
+                        title: { _ in hebrew ? "הוספת תוכן" : "Add content" },
+                        subtitle: { _ in hebrew ? "קבצים ותמונות" : "Files and photos" },
+                        backIdentifier: { _ in "lab-composer-back" },
+                        onOpen: {}, onBackgroundTap: {}, onToolbarHeightChange: { toolbarHeight = $0 }
+                    ) {
+                        HStack(spacing: 12) {
+                            Button {
+                                isExpanded = false
+                                showsFiles = true
+                            } label: {
+                                Label(hebrew ? "קבצים" : "Files", systemImage: "doc")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.glass)
+                            PhotosPicker(selection: $photo, matching: .images) {
+                                Label(hebrew ? "תמונות" : "Photos", systemImage: "photo")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.glass)
+                        }
+                        Text(hebrew ? "מצלמה ומנועי ריצה אינם חלק מהמעבדה." : "Camera and runtime engines are not included in this lab.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    } detail: { _ in
+                        EmptyView()
+                    } input: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            NativeMultilineTextEditor(
+                                text: draft, textHeight: $editorHeight,
+                                placeholderText: labels.placeholder, minHeight: 38,
+                                maxHeight: 110, onSendMessage: session.sendDraft,
+                                readCurrentTextState: { session.draft.snapshot },
+                                onCapabilityQueryChange: { query = $0 },
+                                selectionRequest: selectionRequest)
+                                .frame(height: max(38, editorHeight))
+                                .frame(maxWidth: .infinity)
+                            HStack(spacing: 8) {
+                                Button {
+                                    pickerQuery = query?.query ?? ""
+                                    showsPlugins = true
+                                    isExpanded = false
+                                } label: {
+                                    HStack(spacing: 5) {
+                                        Image(systemName: "square.grid.2x2")
+                                            .font(.system(size: 17, weight: .medium))
+                                        Text("Plugins").font(.caption.weight(.semibold))
+                                        if !session.plugins.selected.isEmpty {
+                                            Text("\(session.plugins.selected.count)")
+                                                .font(.caption2.bold())
+                                                .foregroundStyle(.white)
+                                                .padding(4)
+                                                .background(.tint, in: Circle())
+                                        }
+                                    }
+                                    .padding(.horizontal, 3)
+                                    .frame(minHeight: 34)
+                                }
+                                .buttonStyle(.glass)
+                                .accessibilityIdentifier("plugin-composer-picker")
+                                Menu {
+                                    Toggle(hebrew ? "חיפוש" : "Search", isOn: Binding(get: { session.plugins.searchEnabled }, set: { session.plugins.searchEnabled = $0 }))
+                                    Toggle(hebrew ? "חשיבה" : "Thinking", isOn: Binding(get: { session.plugins.thinkingEnabled }, set: { session.plugins.thinkingEnabled = $0 }))
+                                    Toggle(hebrew ? "יצירה" : "Creation", isOn: Binding(get: { session.plugins.creationEnabled }, set: { session.plugins.creationEnabled = $0 }))
+                                    Text(hebrew ? "הגדרות להדגמה בלבד" : "Demo settings only")
+                                } label: {
+                                    Image(systemName: "slider.horizontal.3")
+                                        .font(.system(size: 17, weight: .medium))
+                                        .frame(width: 34, height: 34)
+                                }
+                                .buttonStyle(.glass)
+                                .accessibilityLabel(hebrew ? "הגדרות מודל" : "Model settings")
+                                .accessibilityIdentifier("lab-model-settings")
+                                Spacer(minLength: 0)
+                                Text(hebrew ? "הדגמה" : "Demo")
+                                    .font(.caption2).foregroundStyle(.secondary)
+                                Button {
+                                    if session.isStreaming { session.stop() }
+                                    else { session.sendDraft(); query = nil }
+                                } label: {
+                                    Image(systemName: session.isStreaming ? "stop.fill" : "arrow.up")
+                                        .font(.system(size: 18, weight: .semibold))
+                                        .frame(width: 32, height: 32)
+                                }
+                                .buttonStyle(.glassProminent)
+                                .disabled(!session.isStreaming && session.draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                                .accessibilityLabel(labels.send)
+                                .accessibilityIdentifier("lab-send")
+                            }
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                    }
+                }
+                .frame(maxWidth: 820)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 6)
+            }
+        }
+        .sheet(isPresented: $showsPlugins) {
+            LabPluginBrowser(store: session.plugins, hebrew: hebrew, initialQuery: pickerQuery, onSelection: consumeQuery)
+                .presentationDetents([.medium, .large])
+        }
+        .fileImporter(isPresented: $showsFiles, allowedContentTypes: [.item], allowsMultipleSelection: true) { result in
+            if case .success(let urls) = result {
+                for url in urls where !session.attachments.contains(url.lastPathComponent) {
+                    session.attachments.append(url.lastPathComponent)
                 }
             }
         }
+        .onChange(of: photo) { _, item in
+            guard item != nil else { return }
+            let title = hebrew ? "תמונה" : "Photo"
+            if !session.attachments.contains(title) { session.attachments.append(title) }
+            photo = nil
+            isExpanded = false
+        }
+    }
+
+    private func consumeQuery() {
+        guard let query, let result = query.replacingToken(in: session.draft.text) else { return }
+        session.draft.text = result
+        selectionRequest = .init(text: result, range: query.selectionAfterReplacing(), ownerID: session.draft.snapshot.ownerID)
+        self.query = nil
+    }
+
+    private func suggestions(_ query: HanlinComposerCapabilityQuery) -> some View {
+        let plugins = session.plugins.matches(query.query, installedOnly: true)
+        let matches: [LabPluginSelection] = plugins.flatMap { plugin -> [LabPluginSelection] in
+            if query.query.isEmpty { return [.init(plugin: plugin, component: nil)] }
+            var results: [LabPluginSelection] = []
+            if plugin.title.localizedCaseInsensitiveContains(query.query) {
+                results.append(.init(plugin: plugin, component: nil))
+            }
+            results += plugin.components.filter {
+                [$0.title, $0.english, $0.hebrew].contains { $0.localizedCaseInsensitiveContains(query.query) }
+            }.map { .init(plugin: plugin, component: $0) }
+            return results
+        }
+        return ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(Array(matches.prefix(4))) { item in
+                    Button {
+                        if !session.plugins.contains(item.plugin, item.component) {
+                            _ = session.plugins.toggle(item.plugin, item.component)
+                        }
+                        consumeQuery()
+                    } label: {
+                        HStack(spacing: 6) {
+                            LabPluginIcon(plugin: item.plugin, size: 26)
+                            Text(item.title).font(.caption.weight(.medium))
+                        }
+                    }
+                    .buttonStyle(.glass)
+                }
+                Button {
+                    pickerQuery = query.query
+                    showsPlugins = true
+                } label: {
+                    Label(hebrew ? "כל היכולות" : "All capabilities", systemImage: "magnifyingglass").font(.caption)
+                }
+                .buttonStyle(.glass)
+            }
+            .padding(.horizontal, 5)
+            .padding(.vertical, 4)
+        }
+        .frame(height: 50)
+        .accessibilityIdentifier("plugin-mention-suggestions")
     }
 }
 
@@ -310,8 +570,20 @@ private struct LabMessageRow: View {
             if message.isUser {
                 HStack {
                     Spacer(minLength: 10)
-                    HanlinUserMessageBubble(text: message.text, containerWidth: containerWidth) {
-                        HanlinMessageActionMenu(actions: actions.userMenu)
+                    VStack(alignment: .trailing, spacing: 5) {
+                        if !message.selections.isEmpty {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 5) {
+                                    ForEach(message.selections) { item in
+                                        LabSelectionChip(item: item, hebrew: direction == .rightToLeft)
+                                    }
+                                }
+                            }
+                            .accessibilityIdentifier("sent-plugin-snapshot")
+                        }
+                        HanlinUserMessageBubble(text: message.text, containerWidth: containerWidth) {
+                            HanlinMessageActionMenu(actions: actions.userMenu)
+                        }
                     }
                 }
             } else {

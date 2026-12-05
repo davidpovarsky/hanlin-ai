@@ -11,7 +11,7 @@ packages:
     path: ../..
   HanlinStreamingMarkdown:
     url: https://github.com/davidpovarsky/hanlin-streaming-markdown
-    revision: 5cbb4b6c950051f98f02a0b0ae56756f5174a9b8
+    revision: a5b5448cbc375089618cf7d465c456501c759481
 targets:
   HanlinLauncherLab:
     type: application
@@ -32,10 +32,10 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.davidpovarsky.HanlinLauncherLab
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Hanlin Launcher Lab
+        INFOPLIST_KEY_CFBundleDisplayName: Hanlin Plugins Lab
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        MARKETING_VERSION: "1.0.3"
-        CURRENT_PROJECT_VERSION: "4"
+        MARKETING_VERSION: "1.1.0"
+        CURRENT_PROJECT_VERSION: "6"
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO
   HanlinLauncherLabTests:
