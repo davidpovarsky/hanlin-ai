@@ -70,6 +70,85 @@ class SystemOptimizer {
         return (optimizationModelName, modelCompany, apiKey, url, modelEntry.supportReasoningChange)
     }
 
+    /// A local optimization remains in its original imported model scope. A
+    /// missing/unsupported local model cannot fall through to provider credentials.
+    @MainActor
+    func coreAIOptimizationConfiguration(isVisual: Bool, temperature: Double)
+        throws -> HanlinChatModelConfiguration? {
+        try Task.checkCancellation()
+        let user = try context.fetch(FetchDescriptor<UserInfo>()).first
+        let name = isVisual
+            ? (user?.optimizationVisualModel ?? "glm-4v-flash_hanlin")
+            : (user?.optimizationTextModel ?? "glm-4.5-flash_hanlin")
+        let rows = try context.fetch(FetchDescriptor<AllModels>(
+            predicate: #Predicate { $0.name == name }))
+        guard rows.contains(where: HanlinCoreAIModelCatalogAdapter.isNative) else { return nil }
+        guard rows.count == 1, let model = rows.first else {
+            throw HanlinChatError.invalidRequest("The selected local optimization model is ambiguous.")
+        }
+        guard !isVisual else {
+            throw HanlinCoreAIProviderError.unsupportedCapability("image input")
+        }
+        try HanlinApplicationModelAccess(context: context).requireSelectable(model)
+        return try HanlinCoreAIModelCatalogAdapter.configuration(for: model,
+            temperature: temperature, supportsToolUse: false)
+    }
+
+    /// One text-only request through the original engine; no auxiliary store,
+    /// HTTP fallback or tool execution is introduced for optimization.
+    @MainActor
+    private func generateCoreAIOptimization(_ configuration: HanlinChatModelConfiguration,
+                                            prompt: String, systemPrompt: String? = nil) async throws -> String {
+        try Task.checkCancellation()
+        let engine = try await HanlinCoreAIModelCatalogAdapter.makeEngine(configuration: configuration)
+        let control = HanlinAISDKRunControl()
+        do {
+            let result = try await withTaskCancellationHandler {
+                try Task.checkCancellation()
+                let stream = try await engine.stream(messages: [.init(role: .user, text: prompt)],
+                    baseSystemPrompt: systemPrompt, tools: [], maxSteps: 1, runControl: control,
+                    prepareStep: { _ in .init(activeToolAliases: []) })
+                var text = ""
+                var bytes = 0
+                var completed = false
+                for try await event in stream {
+                    try Task.checkCancellation()
+                    switch event {
+                    case .textDelta(let delta):
+                        guard delta.utf8.count <= 262144 - bytes else {
+                            throw HanlinChatError.invalidRequest("The local optimization response exceeded its output limit.")
+                        }
+                        bytes += delta.utf8.count
+                        text += delta
+                    case .finished(let reason, _):
+                        guard reason == "stop" else {
+                            throw HanlinChatError.invalidRequest("The local optimization response did not finish completely.")
+                        }
+                        completed = true
+                    case .cancelled:
+                        throw CancellationError()
+                    default:
+                        break
+                    }
+                }
+                try Task.checkCancellation()
+                guard completed, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                    throw HanlinChatError.invalidRequest("The local optimization response is incomplete or empty.")
+                }
+                return text
+            } onCancel: {
+                control.cancel()
+            }
+            await control.waitUntilFinished()
+            try Task.checkCancellation()
+            return result
+        } catch {
+            control.cancel()
+            await control.waitUntilFinished()
+            throw error
+        }
+    }
+
     private func applyThinkingParametersIfNeeded(
         supportReasoningChange: Bool,
         company: String,
@@ -157,9 +236,8 @@ class SystemOptimizer {
     }
     
     // MARK: 优化提示词
+    @MainActor
     func optimizePrompt(inputPrompt: String) async throws -> String {
-        let apiConfig = try fetchAPIConfig(isVisual: false)
-        let optimizationModelName = restoreBaseModelName(from: apiConfig.modelName)
         
         let currentLanguage = Locale.preferredLanguages.first ?? "zh-Hans"
         let languageKey = currentLanguage.hasPrefix("zh") ? "zh-Hans" : "en"
@@ -207,6 +285,12 @@ class SystemOptimizer {
                 """
         ]
         let systemMessage = systemMessages[languageKey] ?? systemMessages["zh-Hans"]!
+        if let local = try coreAIOptimizationConfiguration(isVisual: false, temperature: 0.5) {
+            return try await generateCoreAIOptimization(local, prompt: "\(systemMessage)\n\n\(inputPrompt)")
+        }
+        let apiConfig = try fetchAPIConfig(isVisual: false)
+        let optimizationModelName = restoreBaseModelName(from: apiConfig.modelName)
+
         var messages: [[String: Any]] = [
             [
                 "role": "user",
@@ -271,9 +355,8 @@ class SystemOptimizer {
     }
     
     // MARK: 优化文章内容
+    @MainActor
     func optimizeContent(inputContent: String) async throws -> String {
-        let apiConfig = try fetchAPIConfig(isVisual: false)
-        let optimizationModelName = restoreBaseModelName(from: apiConfig.modelName)
         
         let currentLanguage = Locale.preferredLanguages.first ?? "zh-Hans"
         let languageKey = currentLanguage.hasPrefix("zh") ? "zh-Hans" : "en"
@@ -320,6 +403,12 @@ class SystemOptimizer {
                 """
         ]
         let systemMessage = systemMessages[languageKey] ?? systemMessages["zh-Hans"]!
+        if let local = try coreAIOptimizationConfiguration(isVisual: false, temperature: 0.6) {
+            return try await generateCoreAIOptimization(local, prompt: "\(systemMessage)\n\n\(inputContent)")
+        }
+        let apiConfig = try fetchAPIConfig(isVisual: false)
+        let optimizationModelName = restoreBaseModelName(from: apiConfig.modelName)
+
         var messages: [[String: Any]] = [
             [
                 "role": "user",
@@ -384,11 +473,10 @@ class SystemOptimizer {
     }
     
     // MARK: 优化联网搜索提问
+    @MainActor
     func optimizeSearchQuestion(inputPrompt: String, recentMessages: String, inputImages: [UIImage]? = nil) async throws -> String {
         // 根据是否存在图片决定使用视觉模型
         let isVisual = (inputImages != nil && !(inputImages!.isEmpty))
-        let apiConfig = try fetchAPIConfig(isVisual: isVisual)
-        let optimizationModelName = restoreBaseModelName(from: apiConfig.modelName)
         
         let currentLanguage = Locale.preferredLanguages.first ?? "zh-Hans"
         let languageKey = currentLanguage.hasPrefix("zh") ? "zh-Hans" : "en"
@@ -456,6 +544,12 @@ class SystemOptimizer {
                       """
         ]
         
+        if let local = try coreAIOptimizationConfiguration(isVisual: isVisual, temperature: 0.6) {
+            return try await generateCoreAIOptimization(local, prompt: prompts[languageKey] ?? prompts["zh-Hans"]!)
+        }
+        let apiConfig = try fetchAPIConfig(isVisual: isVisual)
+        let optimizationModelName = restoreBaseModelName(from: apiConfig.modelName)
+
         var messages: [[String: Any]] = []
         let isChinese = languageKey == "zh-Hans"
         
@@ -538,11 +632,10 @@ class SystemOptimizer {
     }
     
     // MARK: 优化知识背包提问
+    @MainActor
     func optimizeKnowledgeQuestion(inputPrompt: String, recentMessages: String, inputImages: [UIImage]? = nil) async throws -> String {
         // 根据是否存在图片决定使用视觉模型
         let isVisual = (inputImages != nil && !(inputImages!.isEmpty))
-        let apiConfig = try fetchAPIConfig(isVisual: isVisual)
-        let optimizationModelName = restoreBaseModelName(from: apiConfig.modelName)
         
         let currentLanguage = Locale.preferredLanguages.first ?? "zh-Hans"
         let languageKey = currentLanguage.hasPrefix("zh") ? "zh-Hans" : "en"
@@ -608,6 +701,12 @@ class SystemOptimizer {
                   """
         ]
         
+        if let local = try coreAIOptimizationConfiguration(isVisual: isVisual, temperature: 0.5) {
+            return try await generateCoreAIOptimization(local, prompt: prompts[languageKey] ?? prompts["zh-Hans"]!)
+        }
+        let apiConfig = try fetchAPIConfig(isVisual: isVisual)
+        let optimizationModelName = restoreBaseModelName(from: apiConfig.modelName)
+
         var messages: [[String: Any]] = []
         let isChinese = languageKey == "zh-Hans"
         
@@ -690,11 +789,10 @@ class SystemOptimizer {
     }
     
     // MARK: 优化图片生成提示词
+    @MainActor
     func optimizeImagePrompt(inputPrompt: String, recentMessages: String, inputImages: [UIImage]? = nil) async throws -> String {
         // 根据是否存在图片决定使用视觉模型
         let isVisual = (inputImages != nil && !(inputImages!.isEmpty))
-        let apiConfig = try fetchAPIConfig(isVisual: isVisual)
-        let optimizationModelName = restoreBaseModelName(from: apiConfig.modelName)
         
         let currentLanguage = Locale.preferredLanguages.first ?? "zh-Hans"
         let languageKey = currentLanguage.hasPrefix("zh") ? "zh-Hans" : "en"
@@ -731,6 +829,12 @@ class SystemOptimizer {
                   """
         ]
         
+        if let local = try coreAIOptimizationConfiguration(isVisual: isVisual, temperature: 1.0) {
+            return try await generateCoreAIOptimization(local, prompt: prompts[languageKey] ?? prompts["zh-Hans"]!)
+        }
+        let apiConfig = try fetchAPIConfig(isVisual: isVisual)
+        let optimizationModelName = restoreBaseModelName(from: apiConfig.modelName)
+
         var messages: [[String: Any]] = []
         let isChinese = languageKey == "zh-Hans"
         
@@ -1111,9 +1215,8 @@ class SystemOptimizer {
     }
     
     // MARK: 自动生成智能体设定
+    @MainActor
     func autoFillCharacterPrompt(inputName: String) async throws -> String {
-        let apiConfig = try fetchAPIConfig(isVisual: false)
-        let optimizationModelName = restoreBaseModelName(from: apiConfig.modelName)
         
         let currentLanguage = Locale.preferredLanguages.first ?? "zh-Hans"
         let systemPrompt: [String: String] = [
@@ -1121,6 +1224,12 @@ class SystemOptimizer {
             "en": "Please write a character profile for the agent named “\(inputName)”, including personality, hobbies, and response style. Return the result directly without adding any extra explanations."
         ]
         let promptContent = systemPrompt[currentLanguage.hasPrefix("zh") ? "zh-Hans" : "en"]!
+        if let local = try coreAIOptimizationConfiguration(isVisual: false, temperature: 1.0) {
+            return try await generateCoreAIOptimization(local, prompt: promptContent)
+        }
+        let apiConfig = try fetchAPIConfig(isVisual: false)
+        let optimizationModelName = restoreBaseModelName(from: apiConfig.modelName)
+
         var messages: [[String: Any]] = [
             [ "role": "user", "content": promptContent ]
         ]
@@ -1182,9 +1291,8 @@ class SystemOptimizer {
     }
     
     // MARK: 翻译功能
+    @MainActor
     func translatePrompt(inputPrompt: String) async throws -> String {
-        let apiConfig = try fetchAPIConfig(isVisual: false)
-        let optimizationModelName = restoreBaseModelName(from: apiConfig.modelName)
         
         let systemPrompt: [String: String] = [
             "zh-Hans": "请直接翻译以下内容，保留原意。如果输入内容是中文，则翻译为英文；如果是其他语言，则翻译为中文。直接给出翻译结果，不要添加额外信息。",
@@ -1192,6 +1300,13 @@ class SystemOptimizer {
         ]
         let currentLanguage = Locale.preferredLanguages.first ?? "zh-Hans"
         let promptContent = systemPrompt[currentLanguage.hasPrefix("zh") ? "zh-Hans" : "en"]!
+        if let local = try coreAIOptimizationConfiguration(isVisual: false, temperature: 0.9) {
+            return try await generateCoreAIOptimization(local, prompt: inputPrompt,
+                systemPrompt: promptContent)
+        }
+        let apiConfig = try fetchAPIConfig(isVisual: false)
+        let optimizationModelName = restoreBaseModelName(from: apiConfig.modelName)
+
         var messages: [[String: Any]] = [
             [ "role": "system", "content": promptContent ],
             [ "role": "user", "content": inputPrompt ]

@@ -17,10 +17,10 @@ const issuer = 'https://accounts.test';
 const resource = publicURL + '/mcp';
 const host = 'bridge.test';
 
-function request(port, path, { token = 'client', body, raw, headers = {}, method = 'POST' } = {}) {
+function request(port, path, { token = 'client', body, raw, headers = {}, method = 'POST', signal } = {}) {
   const bytes = raw ?? (body === undefined ? '' : JSON.stringify(body));
   return new Promise((resolve, reject) => {
-    const req = http.request({ host: '127.0.0.1', port, path, method, headers: { host, accept: 'application/json, text/event-stream', ...(token ? { authorization: 'Bearer ' + token } : {}), ...(method === 'POST' ? { 'content-type': 'application/json', 'content-length': Buffer.byteLength(bytes) } : {}), ...headers } }, res => {
+    const req = http.request({ host: '127.0.0.1', port, path, method, signal, headers: { host, accept: 'application/json, text/event-stream', ...(token ? { authorization: 'Bearer ' + token } : {}), ...(method === 'POST' ? { 'content-type': 'application/json', 'content-length': Buffer.byteLength(bytes) } : {}), ...headers } }, res => {
       const chunks = []; res.on('data', data => chunks.push(data)); res.once('error', reject);
       res.once('end', () => {
         const text = Buffer.concat(chunks).toString('utf8');
@@ -59,10 +59,12 @@ async function fixture(t, options = {}) {
     ['device', claims({ client_id: 'native-notebook', scope: SCOPES.device, device_id: 'ipad-a', app_id: 'notebook' })],
     ['wrong-device', claims({ client_id: 'native-notebook', scope: SCOPES.device, device_id: 'ipad-b', app_id: 'notebook' })]
   ]);
+  const authority = {};
   const introspection = http.createServer(async (req, res) => {
     let data = ''; for await (const chunk of req) data += chunk;
     assert.equal(req.headers.authorization, 'Basic ' + Buffer.from('fixture-id:fixture-secret').toString('base64'));
     const params = new URLSearchParams(data);
+    if (authority.beforeReply) await authority.beforeReply(params.get('token'));
     res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify(tokens.get(params.get('token')) ?? { active: false }));
   });
   introspection.listen(0, '127.0.0.1'); await once(introspection, 'listening');
@@ -78,7 +80,7 @@ async function fixture(t, options = {}) {
     ledger.close(); rmSync(directory, { recursive: true, force: true });
   });
   return {
-    port, broker, ledger, directory, audit, tokens,
+    port, broker, ledger, directory, audit, tokens, authority,
     req: (path, opts) => request(port, path, opts),
     rpc: (method, params = {}, extra = {}) => request(port, '/mcp', { body: { jsonrpc: '2.0', id: randomUUID(), method, params }, headers: { 'MCP-Protocol-Version': '2025-11-25' }, ...extra }),
     modern: (method, params = {}, extra = {}) => request(port, '/mcp', { body: { jsonrpc: '2.0', id: randomUUID(), method, params: { ...params, _meta: { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientInfo': { name: 'gateway-test', version: '1' }, 'io.modelcontextprotocol/clientCapabilities': {} } } }, headers: { 'MCP-Protocol-Version': '2026-07-28', 'Mcp-Method': method, ...(method === 'tools/call' ? { 'Mcp-Name': params.name } : {}) }, ...extra }),
@@ -392,4 +394,223 @@ test('receiptless success and unmarked native failure remain rejected', async t 
   assert.equal((await f.req('/v1/devices/result', { token: 'device', body })).status, 409);
   assert.equal((await f.req('/v1/devices/result', { token: 'device', body: nativeResult(route, call.command) })).status, 200);
   await call.pending;
+});
+
+async function queuedCall(f, route, { write = true, args = { text: 'authorized before revocation' }, signal } = {}) {
+  const tool = (await names(f)).find(item =>
+    item._meta?.['com.hanlin/logicalToolID'] === (write ? 'documents:edit' : 'documents:read'));
+  const requestID = randomUUID();
+  let reserved;
+  const reservation = new Promise(resolve => { reserved = resolve; });
+  const originalAudit = f.broker.audit;
+  f.broker.audit = event => {
+    originalAudit(event);
+    if (event.event === 'invocation_reserved') reserved();
+  };
+  const pending = f.rpc('tools/call', {
+    name: tool.name, arguments: { routeID: route.routeID, requestID, arguments: args }
+  }, { signal });
+  pending.catch(() => {});
+  await reservation;
+  f.broker.audit = originalAudit;
+  return { pending, requestID, tool, args };
+}
+
+for (const [label, replacement, error] of [
+  ['revoked originating client', { active: false }, 'invalid_token'],
+  ['originating client without write scope', claims({ scope: SCOPES.read }), 'insufficient_scope'],
+  ['originating client without read scope', claims({ scope: SCOPES.write }), 'insufficient_scope'],
+  ...['sub', 'tenant_id', 'account_id', 'client_id'].map(key => ['originating client with changed ' + key, claims({ [key]: 'changed' }), 'invalid_token'])
+]) {
+  test(label + ' cannot dispatch an already queued write', { timeout: 5000 }, async t => {
+    const f = await fixture(t);
+    const route = await f.register();
+    const call = await queuedCall(f, route);
+    f.tokens.set('client', replacement);
+
+    const poll = await f.req('/v1/devices/poll', {
+      token: 'device', body: { routeID: route.routeID, sessionID: route.payload.session.id }
+    });
+    assert.equal(poll.status, 200, poll.text);
+    assert.deepEqual(poll.value.commands, [], 'No native command may cross the revoked grant');
+    const response = await call.pending;
+    assert.equal(response.value.result.isError, true);
+    assert.equal(response.value.result.structuredContent.error, error);
+    f.tokens.set('renewed-client', claims());
+    const receipt = await f.rpc('tools/call', {
+      name: 'hanlin_get_receipt', arguments: { requestID: call.requestID }
+    }, { token: 'renewed-client' });
+    assert.equal(receipt.value.result.structuredContent.effectState, 'notDispatched');
+    const replay = await f.rpc('tools/call', {
+      name: call.tool.name,
+      arguments: { routeID: route.routeID, requestID: call.requestID, arguments: call.args }
+    }, { token: 'renewed-client' });
+    assert.equal(replay.value.result.structuredContent.error, 'duplicate_request');
+  });
+}
+
+function holdIntrospection(f, expectedToken = 'client', occurrence = 1) {
+  let release, entered;
+  const held = new Promise(resolve => { release = resolve; });
+  const started = new Promise(resolve => { entered = resolve; });
+  f.authority.beforeReply = async token => {
+    if (token !== expectedToken || --occurrence > 0) return;
+    f.authority.beforeReply = undefined;
+    entered();
+    await held;
+  };
+  return { started, release };
+}
+
+test('queued command authorization keeps one poll owner and delivers exactly once', { timeout: 5000 }, async t => {
+  const f = await fixture(t), route = await f.register();
+  const call = await queuedCall(f, route);
+  const gate = holdIntrospection(f);
+  const body = { routeID: route.routeID, sessionID: route.payload.session.id };
+  const first = f.req('/v1/devices/poll', { token: 'device', body });
+  try {
+    await gate.started;
+    const concurrent = await f.req('/v1/devices/poll', { token: 'device', body });
+    assert.equal(concurrent.status, 409);
+    assert.equal(concurrent.value.error, 'poll_already_active');
+  } finally { gate.release(); }
+  const delivered = await first;
+  assert.equal(delivered.status, 200, delivered.text);
+  assert.equal(delivered.value.commands.length, 1);
+  assert.equal(delivered.value.commands[0].requestID, call.requestID);
+  const empty = await f.req('/v1/devices/poll', { token: 'device', body });
+  assert.deepEqual(empty.value.commands, []);
+  await f.req('/v1/devices/result', {
+    token: 'device', body: nativeResult(route, delivered.value.commands[0], 'confirmedCommitted')
+  });
+  assert.equal((await call.pending).value.result.isError, false);
+});
+
+test('route revocation and reconnect during queued authorization cannot revive an old command', { timeout: 5000 }, async t => {
+  const f = await fixture(t), route = await f.register();
+  const call = await queuedCall(f, route), gate = holdIntrospection(f);
+  const first = f.req('/v1/devices/poll', {
+    token: 'device', body: { routeID: route.routeID, sessionID: route.payload.session.id }
+  });
+  let successor;
+  try {
+    await gate.started;
+    assert.equal((await f.req('/v1/devices/revoke', {
+      token: 'device', body: { routeID: route.routeID, sessionID: route.payload.session.id }
+    })).status, 200);
+    const payload = structuredClone(route.payload);
+    payload.session.id = randomUUID();
+    payload.session.context.generation = randomUUID();
+    successor = await f.register(payload);
+  } finally { gate.release(); }
+  const oldPoll = await first;
+  assert.equal(oldPoll.status, 409, oldPoll.text);
+  const response = await call.pending;
+  assert.equal(response.value.result.structuredContent.effectState, 'notDispatched');
+  const newPoll = await f.req('/v1/devices/poll', {
+    token: 'device', body: { routeID: successor.routeID, sessionID: successor.payload.session.id }
+  });
+  assert.deepEqual(newPoll.value.commands, []);
+});
+
+test('queued authorization rechecks the native deadline after the issuer await', { timeout: 5000 }, async t => {
+  let now = Date.now();
+  const f = await fixture(t, { broker: { clock: () => now, callMs: 10000 } });
+  const route = await f.register(), call = await queuedCall(f, route);
+  const gate = holdIntrospection(f);
+  const poll = f.req('/v1/devices/poll', {
+    token: 'device', body: { routeID: route.routeID, sessionID: route.payload.session.id }
+  });
+  try { await gate.started; now += 10001; }
+  finally { gate.release(); }
+  const response = await poll;
+  assert.equal(response.status, 200, response.text);
+  assert.deepEqual(response.value.commands, []);
+  const result = await call.pending;
+  assert.equal(result.value.result.structuredContent.error, 'deadline_exceeded');
+  assert.equal(result.value.result.structuredContent.effectState, 'notDispatched');
+});
+
+test('cancelled originating HTTP request cannot dispatch after its authorization resumes', { timeout: 5000 }, async t => {
+  const f = await fixture(t), route = await f.register();
+  const controller = new AbortController();
+  const call = await queuedCall(f, route, { signal: controller.signal });
+  const gate = holdIntrospection(f);
+  const poll = f.req('/v1/devices/poll', {
+    token: 'device', body: { routeID: route.routeID, sessionID: route.payload.session.id }
+  });
+  let cancellationObserved;
+  const cancelled = new Promise(resolve => { cancellationObserved = resolve; });
+  const originalFinish = f.broker.finish.bind(f.broker);
+  f.broker.finish = (record, reason) => {
+    originalFinish(record, reason);
+    if (record.requestID === call.requestID && reason === 'cancelled') cancellationObserved();
+  };
+  try {
+    await gate.started;
+    controller.abort();
+    await assert.rejects(call.pending, { name: 'AbortError' });
+    await cancelled;
+  } finally { gate.release(); }
+  const response = await poll;
+  assert.equal(response.status, 200, response.text);
+  assert.deepEqual(response.value.commands, []);
+  const receipt = await f.rpc('tools/call', {
+    name: 'hanlin_get_receipt', arguments: { requestID: call.requestID }
+  });
+  assert.equal(receipt.value.result.structuredContent.effectState, 'notDispatched');
+  assert.equal(receipt.value.result.structuredContent.status, 'cancelled');
+});
+
+test('aborted device poll preserves the authorized queued command for one later delivery', { timeout: 5000 }, async t => {
+  const f = await fixture(t), route = await f.register();
+  const call = await queuedCall(f, route), gate = holdIntrospection(f);
+  const controller = new AbortController();
+  const body = { routeID: route.routeID, sessionID: route.payload.session.id };
+  let pollFinished, abortObserved;
+  const finished = new Promise(resolve => { pollFinished = resolve; });
+  const abortedOnServer = new Promise(resolve => { abortObserved = resolve; });
+  const originalPoll = f.broker.poll.bind(f.broker);
+  f.broker.poll = async (...args) => {
+    args[2].addEventListener('abort', abortObserved, { once: true });
+    try { return await originalPoll(...args); }
+    finally { pollFinished(); }
+  };
+  const aborted = f.req('/v1/devices/poll', { token: 'device', body, signal: controller.signal });
+  try {
+    await gate.started;
+    controller.abort();
+    await assert.rejects(aborted, { name: 'AbortError' });
+    await abortedOnServer;
+  } finally { gate.release(); }
+  await finished;
+  const next = await f.req('/v1/devices/poll', { token: 'device', body });
+  assert.equal(next.status, 200, next.text);
+  assert.equal(next.value.commands.length, 1);
+  assert.equal(next.value.commands[0].requestID, call.requestID);
+  await f.req('/v1/devices/result', {
+    token: 'device', body: nativeResult(route, next.value.commands[0], 'confirmedCommitted')
+  });
+  assert.equal((await call.pending).value.result.isError, false);
+  assert.deepEqual((await f.req('/v1/devices/poll', { token: 'device', body })).value.commands, []);
+});
+
+test('route revocation during final device authorization suppresses prepared commands', { timeout: 5000 }, async t => {
+  const f = await fixture(t), route = await f.register();
+  const call = await queuedCall(f, route);
+  const gate = holdIntrospection(f, 'device', 2);
+  const poll = f.req('/v1/devices/poll', {
+    token: 'device', body: { routeID: route.routeID, sessionID: route.payload.session.id }
+  });
+  try {
+    await gate.started;
+    assert.equal((await f.req('/v1/devices/revoke', {
+      token: 'device', body: { routeID: route.routeID, sessionID: route.payload.session.id }
+    })).status, 200);
+  } finally { gate.release(); }
+  const response = await poll;
+  assert.equal(response.status, 409, response.text);
+  assert.equal(response.value.error, 'device_offline');
+  const result = await call.pending;
+  assert.equal(result.value.result.structuredContent.effectState, 'notDispatched');
 });

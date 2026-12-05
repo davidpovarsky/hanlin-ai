@@ -87,35 +87,60 @@ export class DeviceBroker {
     return this.availability(route);
   }
 
-  async poll(principal, body, signal) {
+  async poll(principal, body, signal, authorizeDevice) {
     strictKeys(body, ['routeID', 'sessionID'], ['routeID', 'sessionID']);
     const route = this.deviceRoute(principal, body);
-    if (route.poll) fail('poll_already_active', 409);
-    if (!route.queue.length) {
-      await new Promise(resolve => {
-        const done = () => { clearTimeout(timer); signal?.removeEventListener('abort', done); route.poll = undefined; resolve(); };
-        const timer = setTimeout(done, Math.min(this.pollMs, route.leaseExpiresAt - this.clock()));
-        route.poll = done;
-        signal?.addEventListener('abort', done, { once: true });
-        if (signal?.aborted) done();
-      });
-    }
-    if (signal?.aborted) fail('poll_cancelled', 499);
-    this.deviceRoute(principal, body);
-    const commands = [];
-    // A single bounded invocation per poll avoids multiplying the maximum native
-    // argument/context sizes by a batch width. The next poll is immediate.
-    for (const command of route.queue.splice(0, 1)) {
-      if (command.kind === 'invoke') {
-        const record = this.requests.get(command.requestID);
-        if (!record || record.settled || record.deadline <= this.clock()) continue;
-        // Commit the delivery marker before allowing bytes onto the network.
-        this.ledger.mark(record.key, record.isWrite ? 'uncertain' : 'confirmedNoEffect', 'delivered');
-        record.delivered = true;
+    if (typeof authorizeDevice !== 'function') fail('authorization_unavailable', 503);
+    if (route.pollActive) fail('poll_already_active', 409);
+    route.pollActive = true;
+    try {
+      if (!route.queue.length) {
+        await new Promise(resolve => {
+          const done = () => { clearTimeout(timer); signal?.removeEventListener('abort', done); route.poll = undefined; resolve(); };
+          const timer = setTimeout(done, Math.min(this.pollMs, route.leaseExpiresAt - this.clock()));
+          route.poll = done;
+          signal?.addEventListener('abort', done, { once: true });
+          if (signal?.aborted) done();
+        });
       }
-      commands.push(command);
+      if (signal?.aborted) fail('poll_cancelled', 499);
+      this.deviceRoute(principal, body);
+      const currentDevice = await authorizeDevice();
+      if (signal?.aborted) fail('poll_cancelled', 499);
+      this.deviceRoute(currentDevice, body);
+      const commands = [];
+      // Keep the command queued until authorization completes. An interrupted
+      // poll must not lose an invocation or let a second poll deliver it.
+      const command = route.queue[0];
+      if (command?.kind === 'invoke') {
+        const record = this.requests.get(command.requestID);
+        if (!record || record.settled) route.queue.shift();
+        else {
+          try { await record.authorize(); }
+          catch (error) {
+            this.finish(record, error instanceof GatewayError ? error.code : 'authorization_unavailable');
+          }
+          if (signal?.aborted) fail('poll_cancelled', 499);
+          this.deviceRoute(currentDevice, body);
+          if (!record.settled && record.deadline <= this.clock()) this.finish(record, 'deadline_exceeded');
+          if (!record.settled) {
+            // Route, cancellation and deadline are checked again after the issuer
+            // await. Journal delivery before allowing any native bytes out.
+            this.ledger.mark(record.key, record.isWrite ? 'uncertain' : 'confirmedNoEffect', 'delivered');
+            record.delivered = true;
+            route.queue.shift();
+            commands.push(command);
+          }
+        }
+      } else if (command) {
+        route.queue.shift();
+        commands.push(command);
+      }
+      // One bounded command per response; later commands retain their own grant.
+      return { commands, ...this.availability(route) };
+    } finally {
+      route.pollActive = false;
     }
-    return { commands, ...this.availability(route) };
   }
 
   revoke(principal, body) {
@@ -155,8 +180,9 @@ export class DeviceBroker {
     return catalog;
   }
 
-  async invoke(principal, name, envelope, argumentsJSON, signal) {
+  async invoke(principal, name, envelope, argumentsJSON, signal, authorize) {
     requireScope(principal, SCOPES.read, this.clock);
+    if (typeof authorize !== 'function') fail('authorization_unavailable', 503);
     strictKeys(envelope, ['routeID', 'requestID', 'arguments', 'expectedRevision'], ['routeID', 'requestID', 'arguments']);
     const routeID = uuid(envelope.routeID), requestID = uuid(envelope.requestID);
     if (!isObject(envelope.arguments) || typeof argumentsJSON !== 'string' || Buffer.byteLength(argumentsJSON) > 131072) fail('invalid_arguments', 400);
@@ -178,7 +204,7 @@ export class DeviceBroker {
     if (this.requests.has(requestID) && this.requests.get(requestID).key !== key) fail('duplicate_request', 409);
     this.ledger.reserve(key, fingerprint, !tool.readOnly);
     const deadline = Math.min(this.clock() + this.callMs, route.leaseExpiresAt, principal.expiresAt);
-    const record = { key, requestID, routeID: route.routeID, sessionID: route.session.id, principal, devicePrincipal: route.principal, deviceID: route.deviceID, appID: route.session.context.namespace.app, context: route.session.context, isWrite: !tool.readOnly, delivered: false, settled: false, createdAt: this.clock(), deadline };
+    const record = { key, requestID, routeID: route.routeID, sessionID: route.session.id, principal, devicePrincipal: route.principal, deviceID: route.deviceID, appID: route.session.context.namespace.app, context: route.session.context, isWrite: !tool.readOnly, delivered: false, settled: false, createdAt: this.clock(), deadline, authorize };
     const promise = new Promise(resolve => { record.resolve = resolve; });
     this.requests.set(requestID, record);
     record.timer = setTimeout(() => this.finish(record, 'deadline_exceeded'), Math.max(1, deadline - this.clock()));
@@ -252,7 +278,7 @@ export class DeviceBroker {
   settle(record, result) {
     record.settled = true; record.settledAt = this.clock(); clearTimeout(record.timer);
     record.signal?.removeEventListener('abort', record.abort);
-    const resolve = record.resolve; record.resolve = undefined; record.signal = undefined; record.abort = undefined;
+    const resolve = record.resolve; record.resolve = undefined; record.signal = undefined; record.abort = undefined; record.authorize = undefined;
     resolve(result);
   }
 
