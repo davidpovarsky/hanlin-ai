@@ -1,0 +1,34 @@
+Building for debugging...
+[Planning deferred tasks]
+[1 / 25]
+[6 / 15] HanlinMiniAppsTests-product
+[8 / 17] HanlinMiniAppsTests-product
+[12 / 16] HanlinMiniAppsTests-product
+Build complete! (2,90 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Actual shipped SDK NativeScript values protocol" started.
+◇ Test actualRejectedResponsesCannotBecomeSuccessfulSwiftEdits(_:) started.
+◇ Test originalCompilerDeclarationSnapshotIsAcceptedByTheProductionSwiftConsumer() started.
+◇ Test actualPixelAndPercentProposalsPassTheOriginalSwiftApplyGuards() started.
+◇ Test case passing 1 argument name → "stale-source" to actualRejectedResponsesCannotBecomeSuccessfulSwiftEdits(_:) started.
+◇ Test case passing 1 argument name → "wrong-selected-unit" to actualRejectedResponsesCannotBecomeSuccessfulSwiftEdits(_:) started.
+◇ Test case passing 1 argument name → "unknown-alternative" to actualRejectedResponsesCannotBecomeSuccessfulSwiftEdits(_:) started.
+✔ Test originalCompilerDeclarationSnapshotIsAcceptedByTheProductionSwiftConsumer() passed after 0.006 seconds.
+✔ Test actualRejectedResponsesCannotBecomeSuccessfulSwiftEdits(_:) with 3 test cases passed after 0.016 seconds.
+✘ Test actualPixelAndPercentProposalsPassTheOriginalSwiftApplyGuards() recorded an issue at ActualOriginalSDKNativeValuesTests.swift:75:13: Expectation failed: property.opening.branchID == branchID
+↳ property.opening.branchID == branchID → false
+↳   property.opening.branchID → "efb94b8d1669e047f7dbd32857e0dc11b574c39af6b68515855f4902b3036c3d"
+↳     some → "efb94b8d1669e047f7dbd32857e0dc11b574c39af6b68515855f4902b3036c3d"
+↳   branchID → "c59f4603b7e8c692cb8df4b4a818a759597b99f9020a5b2ee0b6bc964a64a35e"
+✘ Test actualPixelAndPercentProposalsPassTheOriginalSwiftApplyGuards() recorded an issue at ActualOriginalSDKNativeValuesTests.swift:75:13: Expectation failed: property.opening.branchID == branchID
+↳ property.opening.branchID == branchID → false
+↳   property.opening.branchID → "c5bec335e27f6477829ef4f0968795df4a43dd3838cf1254817e348741a1f7da"
+↳     some → "c5bec335e27f6477829ef4f0968795df4a43dd3838cf1254817e348741a1f7da"
+↳   branchID → "931955dd849bc78a303c2ca6101eda2b8d93c41949b7aaa2a3c3fd2fdaaf737e"
+✘ Test actualPixelAndPercentProposalsPassTheOriginalSwiftApplyGuards() failed after 0.026 seconds with 2 issues.
+✘ Suite "Actual shipped SDK NativeScript values protocol" failed after 0.026 seconds with 2 issues.
+✘ Test run with 3 tests in 1 suite failed after 0.026 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - HanlinMiniAppsTests (Swift Testing)

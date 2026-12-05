@@ -1,0 +1,149 @@
+{
+  "status": "Actual shipped SDK Node and production Swift protocol boundary PASS; native App UI still PENDING",
+  "sourceHEAD": "8c72d7b60f6c67fac7d40af5f816328901af1dd7",
+  "qualifiedNativeValuesSource": "c4783e5ba680e671ee8a8d49e64d005b856f507e",
+  "originalSDKZIP_SHA256": "324f990b8c122de4d60f8d0a70b882a71381839658e815e002e88fcd67ba0868",
+  "productionSources": [
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsVisualBindings.swift",
+      "sha256": "6b0609d1841bc92eb4401a1e757a213b5d605c61e11f841d8da2b89e2be10220",
+      "bytes": 11033,
+      "nativeTarget": "/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-studio-values/Sources/HanlinMiniApps/MiniAppsVisualBindings.swift"
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsVisualNativeValues.swift",
+      "sha256": "67ddea09a5b52221c806ab872049eb949e447e8ced3fe03338bf7598eb8d02ef",
+      "bytes": 12173,
+      "nativeTarget": "/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-studio-values/Sources/HanlinMiniApps/MiniAppsVisualNativeValues.swift"
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsVisualStructuredValues.swift",
+      "sha256": "2ef31e64f4c247b410bc85e878d29ae601ba14a9c983705ff4d2984825e528e5",
+      "bytes": 25935,
+      "nativeTarget": "/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-studio-values/Sources/HanlinMiniApps/MiniAppsVisualStructuredValues.swift"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeModels.swift",
+      "sha256": "b9ea45c988129aa39bae892edc43f1e19bb007986f4fa1ba640b074a889e6283",
+      "bytes": 9678,
+      "nativeTarget": "/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-studio-values/Sources/HanlinMiniApps/RuntimeModels.swift"
+    }
+  ],
+  "productionSourcesModifiedForTesting": false,
+  "actualSavedReports": "Parent actual-native-sdk directory; original full Node inspection responses, not manufactured DTO fixtures",
+  "nodeActualSDKChecks": {
+    "passed": 7,
+    "failed": 0,
+    "compiler": "5.9.3",
+    "node": "24.5.0",
+    "package": "@nativescript/core@9.1.4"
+  },
+  "swiftConsumer": {
+    "initialRun": {
+      "methods": 3,
+      "passedMethods": 2,
+      "failedMethods": 1,
+      "passedCases": 4,
+      "failure": "New test incorrectly expected an old branch ID to survive a source change; original authentication intentionally derives a fresh ID from exact source bytes."
+    },
+    "correctedFocusedRun": {
+      "methods": 1,
+      "passed": 1,
+      "failed": 0,
+      "assertion": "Fresh authenticated ID, same original declared length type and value; exact actual proposal source/UTF16 caret accepted."
+    },
+    "currentCoverage": {
+      "methods": 3,
+      "cases": 5,
+      "passedAcrossRecordedRuns": 5,
+      "scope": "Original SDK opening, two sequential pixel/percent proposals, three real denial responses"
+    },
+    "buildSecondsInLog": 1.61,
+    "ownedWarmLabBytes": 86081536,
+    "incrementalLabBytes": 1597440,
+    "noXcodebuild": true
+  },
+  "pending": [
+    "App Studio SwiftUI compile with source membership",
+    "Native Apply/save/cancel and stale-owner interaction",
+    "Hebrew RTL and actual navigation/product acceptance"
+  ],
+  "evidence": [
+    {
+      "path": "SWIFT-BOUNDARY-INPUTS.json",
+      "sha256": "b23980f135af20ea80a824665093f65399622de2ceeb8dd2be9d9ddb6f1c15de",
+      "bytes": 612
+    },
+    {
+      "path": "SWIFT-BOUNDARY-TEST-CORRECTION.json",
+      "sha256": "6c8e07663c3637bb629d8679d2b02989aa94c2c0733ae8d37058d7d7246ca9c1",
+      "bytes": 664
+    },
+    {
+      "path": "ActualOriginalSDKNativeValuesTests-RED01.swift",
+      "sha256": "2c6d12ae5b02e32d18ddea07fc141d01ed560f4ea8d6be4463e56f93f02b4ed9",
+      "bytes": 5248
+    },
+    {
+      "path": "actual-sdk-swift-01.log",
+      "sha256": "3bb69244abd5c7aedb5ffded8dd2b772ae5cdc062e42af696ac23fe063840982",
+      "bytes": 2698
+    },
+    {
+      "path": "actual-sdk-swift-01-result.json",
+      "sha256": "782c7c94401b2d36b66d0fae0888af7efec97361f802c3462f707aec19df8edc",
+      "bytes": 107
+    },
+    {
+      "path": "actual-sdk-swift-02.log",
+      "sha256": "96adf7bf4515bdc19c65ae1f26cc71c2b0c520a5fdf341c23af5d11bb988a281",
+      "bytes": 692
+    },
+    {
+      "path": "actual-sdk-swift-02-result.json",
+      "sha256": "19b1ad0bdc0189a55a94c0c1605856ee174cf8574d05f3ab34b76b842bc7cbff",
+      "bytes": 106
+    },
+    {
+      "path": "actual-sdk-swift-swift-testing.xml",
+      "sha256": "b2385ea5248a2a0cc441e17f06a0b0c8b6a5204dfb4ad8a6b982db4cead7aee6",
+      "bytes": 909
+    },
+    {
+      "path": "actual-sdk-swift.xml",
+      "sha256": "296c8cf1a62e619a3ec1402e3df6c8eb54d650403b538b664e734e65b4c467c2",
+      "bytes": 156
+    },
+    {
+      "path": "actual-sdk-swift-02.xml",
+      "sha256": "296c8cf1a62e619a3ec1402e3df6c8eb54d650403b538b664e734e65b4c467c2",
+      "bytes": 156
+    },
+    {
+      "path": "actual-sdk-swift-02-swift-testing.xml",
+      "sha256": "1fe65d78def64e8ad535b91ebc7d1ccce9b76424c69cf0cabc522e15d34460ab",
+      "bytes": 353
+    },
+    {
+      "path": "ActualOriginalSDKNativeValuesTests.swift",
+      "sha256": "8eae104be7484100de005ab8464512b435525c78767e7290d78f59e1f54c612d",
+      "bytes": 5726
+    },
+    {
+      "path": "COMPONENT-PACKAGE.swift",
+      "sha256": "23e3395097c193d99d37d870f900e8281cc3b5fa973dd65ec19bfdde8d8de9e9",
+      "bytes": 350
+    },
+    {
+      "path": "actual-sdk-input.json",
+      "sha256": "0e96d2edacba953b2f92474e344fc0426dd46739ce24d8d2859dbf5716217c84",
+      "bytes": 327
+    }
+  ],
+  "sourceInputTransport": {
+    "file": "actual-sdk-input.json",
+    "field": "source",
+    "encoding": "UTF-8",
+    "note": "JSON preserves the exact intentional CRLF and decomposed Unicode input without treating the fixture as a source whitespace defect; decode to actual-sdk-input.ts before reproducing the native boundary test."
+  }
+}

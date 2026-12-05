@@ -1,0 +1,7 @@
+{
+  "originalTestSHA256": "2c6d12ae5b02e32d18ddea07fc141d01ed560f4ea8d6be4463e56f93f02b4ed9",
+  "correctedTestSHA256": "8eae104be7484100de005ab8464512b435525c78767e7290d78f59e1f54c612d",
+  "productSourceChanged": false,
+  "reason": "Original native alternative ID includes sourceSHA256 and position; a reopened source correctly has a fresh branch ID. The initial new interoperability test incorrectly expected stable old IDs. Corrected assertion requires a fresh ID AND the same exact declared original Length type and value.",
+  "productionContract": "miniapp-visual-native-values.mjs branch.id digest includes visual.sourceSHA256; unchanged original protocol"
+}

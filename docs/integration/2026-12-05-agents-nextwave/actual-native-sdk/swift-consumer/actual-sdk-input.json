@@ -1,0 +1,5 @@
+{
+  "encoding": "UTF-8",
+  "sha256": "0dcf64f8b9acef4c06b217ba3c9ac0ed879b09a87a6e857464979457d6c167da",
+  "source": "import {StackLayout} from \"@nativescript/core\";\nconst layout = new StackLayout();\n// \u05e9\u05dc\u05d5\u05dd \ud83d\ude00 e\u0301\r\nlayout.width = {unit:\"dip\",value:8};\r\nexport const tail = 42;\n"
+}

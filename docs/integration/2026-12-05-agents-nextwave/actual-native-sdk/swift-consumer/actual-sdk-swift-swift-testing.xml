@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="TestResults" errors="0" tests="3" failures="2" skipped="0" time="0.026980167">
+    <testcase classname="HanlinMiniAppsTests.ActualOriginalSDKNativeValuesTests" name="originalCompilerDeclarationSnapshotIsAcceptedByTheProductionSwiftConsumer()" time="0.006975917" />
+    <testcase classname="HanlinMiniAppsTests.ActualOriginalSDKNativeValuesTests" name="actualPixelAndPercentProposalsPassTheOriginalSwiftApplyGuards()" time="0.026606" >
+      <failure message="Expectation failed: property.opening.branchID == branchID (error)" />
+      <failure message="Expectation failed: property.opening.branchID == branchID (error)" />
+    </testcase>
+    <testcase classname="HanlinMiniAppsTests.ActualOriginalSDKNativeValuesTests" name="actualRejectedResponsesCannotBecomeSuccessfulSwiftEdits(_:)" time="0.016917625" />
+  </testsuite>
+</testsuites>
