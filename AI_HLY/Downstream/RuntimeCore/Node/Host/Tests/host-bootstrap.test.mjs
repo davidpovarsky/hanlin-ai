@@ -165,7 +165,7 @@ test('A delayed package import leaves health responsive and then runs original p
   assert.equal((await host.request('/v1/runtime')).body.executions, 0);
   await host.release('package-installer.mjs');
   const result = await preview;
-  assert.equal(result.status, 200);
+  assert.equal(result.status, 200, JSON.stringify(result.body));
   assert.equal(result.body.packageName, 'hanlin-bootstrap-package');
 
   const {planLifecycle} = await import('../lifecycle-planner.mjs');
