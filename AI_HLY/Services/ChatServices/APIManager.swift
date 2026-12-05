@@ -126,6 +126,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     private let runLifecycle: AgentRunLifecycleCoordinator
     private let userInitiated: Bool
     private let expectedAgentProfile: HanlinAgentProfile?
+    /// Only an admitted explicit historical child receives this current-row binding.
+    private var retainedAgentAuthority: HanlinAgentProfile?
     private let providerCredentials: HanlinAppProviderCredentials
     private let chatEngineFactory: () -> HanlinChatEngine
     private var currentTask: URLSessionDataTask? // 当前流式请求任务
@@ -220,6 +222,10 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         -> (request: HanlinAppAgentSessionOwner.RequestScope, access: HanlinAppAgentSessionOwner.DataAccess,
             home: HanlinAppAgentSessionOwner.HomeOperationScope?) {
         guard !isCancelled else { throw HanlinHostError.staleContext }
+        if let current = retainedAgentAuthority {
+            guard let selected = expectedAgentProfile else { throw HanlinHostError.staleContext }
+            try HanlinAgentAssistantToolExports.requireSelected(selected, current: current, context: context)
+        }
         if let request = agentSDKRequest {
             guard let dataAccess, namespace.map({ $0 == dataAccess.namespace }) ?? true,
                   expected.map({ $0 == dataAccess }) ?? true else { throw HanlinHostError.staleContext }
@@ -4333,22 +4339,25 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         guard let row = try context.fetch(FetchDescriptor<AllModels>()).first(where: { $0.identity == "agent" && $0.id == selected.id }),
               !row.isDeleted, var current = try row.agentProfileSnapshot() else { throw HanlinHostError.staleContext }
+        try capabilitySession.requireAgentProfile(selected, context: context)
 
         let protectedInputs = try HanlinWorkflowProtectedInputs(profileID: selected.id, namespace: access.namespace,
             keychain: providerCredentials.toolValueStore(in: context),
             temporaryConversation: original.temporary ? original.conversation : nil,
-            inputSchema: capabilitySession.workflowInputSchema, requireAuthority: { [weak self] in
-                guard let self else { throw HanlinHostError.staleContext }
+            inputSchema: capabilitySession.workflowInputSchema, requireAuthority: { [weak self, weak capabilitySession] in
+                guard let self, let capabilitySession else { throw HanlinHostError.staleContext }
                 _ = try self.requireDataAccess(expected: access)
-                try HanlinAgentAssistantToolExports.requireCurrent(selected, context: self.context)
+                try capabilitySession.requireAgentProfile(selected, context: self.context)
             })
 
         switch command.operation {
-        case .list: return try HanlinAgentWorkflowTools.json(current.workflows)
+        case .list: return try HanlinAgentWorkflowTools.json(selected.workflows)
         case .show:
-            guard let definition = current.workflows.first(where: { $0.id == command.workflowID }) else { throw HanlinHostError.invalidArguments }
+            guard let definition = selected.workflows.first(where: { $0.id == command.workflowID }) else { throw HanlinHostError.invalidArguments }
             return try HanlinAgentWorkflowTools.json(definition)
         case .save, .delete, .duplicate:
+            // Retained execution never edits or replaces the current saved version.
+            try HanlinAgentAssistantToolExports.requireCurrent(selected, context: context)
             let definition: HanlinAgentWorkflowDefinition?
             if command.operation == .save {
                 guard var requested = command.definition else { throw HanlinHostError.invalidArguments }
@@ -4404,7 +4413,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     parentToolCallID: parentToolCallID, protectedInputs: protectedInputs)
             })
         if command.operation == .run {
-            try HanlinAgentAssistantToolExports.requireCurrent(selected, context: context)
+            try capabilitySession.requireAgentProfile(selected, context: context)
             guard let definition = selected.workflows.first(where: { $0.id == command.workflowID }) else {
                 throw HanlinAgentProfileError.invalid("The workflow is not in this request's saved profile revision. Use its current profile for the next run.")
             }
@@ -4435,7 +4444,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 return try await self.reconcileWorkflowStep(checkpoint, parent: parent, original: original, access: access)
             }
         case .resume:
-            try HanlinAgentAssistantToolExports.requireCurrent(snapshot.profile, context: context)
+            try capabilitySession.requireAgentProfile(snapshot.profile, context: context)
             return try HanlinAgentWorkflowTools.json(await coordinator.resume(runID))
         default: throw HanlinHostError.invalidArguments
         }
@@ -4455,7 +4464,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             guard let actualRun = parent.currentRunID else { throw HanlinHostError.staleContext }
             original = request; parentRunID = actualRun
             try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
-            try HanlinAgentAssistantToolExports.requireCurrent(invocation.profile, context: context)
+            try capabilitySession.requireAgentProfile(invocation.profile, context: context)
         } catch {
             throw HanlinWorkflowStepFailure(message: error.localizedDescription,
                 receipt: .init(invocationID: invocation.invocationID, effectState: .notDispatched))
@@ -4522,9 +4531,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             }
         case .agent:
             guard let reference = invocation.step.agent,
-                  let childProfile = capabilitySession.availableAgentProfiles.first(where: { $0.id == reference.agentID }),
-                  reference.revision.map({ $0 == childProfile.revision }) ?? true,
                   case .string(let task)? = invocation.value else { throw HanlinHostError.invalidArguments }
+            let childProfile = try HanlinAgentAssistantToolExports.resolveSavedProfile(reference,
+                availableProfiles: capabilitySession.availableAgentProfiles, context: context)
             let results = try await performAgentDelegations([.init(id: invocation.invocationID, profile: childProfile,
                 task: reference.instructions.isEmpty ? task : reference.instructions + "\n\n" + task,
                 role: reference.role, parentToolCallID: parentToolCallID)], parent: parent, capabilitySession: capabilitySession,
@@ -4861,6 +4870,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 agentSessionOwner: self.agentSessionOwner, providerCredentials: self.providerCredentials,
                 runLifecycle: self.runLifecycle, userInitiated: self.userInitiated,
                 expectedAgentProfile: profile)
+            manager.retainedAgentAuthority = self.retainedAgentAuthority
             // Reuse the original authority; prepareDataAccess would revoke its active run.
             manager.agentSDKRequest = originalChatRequest
             manager.preparedHomeBinding = originalHomeBinding
@@ -5134,9 +5144,20 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         let originalHomeBinding = preparedHomeBinding
         let profile = delegation.profile
         try profile.validate()
-        if let saved = parentCapabilities.availableAgentProfiles.first(where: { $0.id == profile.id }) {
-            guard saved == profile else { throw HanlinHostError.denied }
-            try HanlinAgentAssistantToolExports.requireCurrent(saved, context: context)
+        var retainedAuthority: HanlinAgentProfile?
+        let savedMatches = parentCapabilities.availableAgentProfiles.filter { $0.id == profile.id }
+        guard savedMatches.count <= 1 else { throw HanlinHostError.staleContext }
+        if let saved = savedMatches.first {
+            if saved == profile {
+                try HanlinAgentAssistantToolExports.requireCurrent(saved, context: context)
+            } else {
+                guard let reference = try delegation.configuredSavedReference(owner: parentProfile),
+                      reference.revision == profile.revision, profile.revision < saved.revision else {
+                    throw HanlinHostError.denied
+                }
+                try HanlinAgentAssistantToolExports.requireSelected(profile, current: saved, context: context)
+                retainedAuthority = saved
+            }
         } else if (parentProfile.children + parentProfile.teams.flatMap(\.savedAgentReferences))
             .contains(where: { $0.agentID == profile.id }) {
             throw HanlinAgentProfileError.invalid("The configured child is no longer available.")
@@ -5150,6 +5171,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         let manager = APIManager(context: context, chatEngineFactory: chatEngineFactory,
             agentSessionOwner: agentSessionOwner, providerCredentials: providerCredentials, runLifecycle: runLifecycle, userInitiated: userInitiated, expectedAgentProfile: profile)
+        manager.retainedAgentAuthority = retainedAuthority
         // Reuse the immutable, still-current lease; creating another lease would revoke the parent.
         try agentSessionOwner.requireDataAccess(access, request: original, modelContext: context)
         manager.agentSDKRequest = originalChatRequest
@@ -5173,6 +5195,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             chatID: delegation.id.uuidString, isTemporaryChat: original.temporary, agentProfile: profile,
             availableAgentProfiles: parentCapabilities.availableAgentProfiles,
             agentAncestorIDs: parentCapabilities.agentAncestorIDs + [parentProfile.id])
+        if let retainedAuthority {
+            try capabilities.bindRetainedAgentAuthority(retainedAuthority, context: context)
+        }
         let adapter: HanlinAISDKToolAdapter?
         if supportsTools {
             let catalog = HanlinComposerCapabilities.catalog()
