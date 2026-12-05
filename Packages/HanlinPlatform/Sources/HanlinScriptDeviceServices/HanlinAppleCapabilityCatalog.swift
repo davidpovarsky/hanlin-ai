@@ -1,3 +1,4 @@
+import CoreFoundation
 import Foundation
 
 /// A filter over native API documentation. Searching never requests permission.
@@ -74,8 +75,57 @@ extension HanlinAppleCapabilityDescriptor {
 
     // Only used for the built-in capability catalog. External schemas keep their
     // original wire bytes and the host checks provider equivalence for every tool.
-    private struct SchemaValue: Decodable {
+    fileprivate struct SchemaValue: Codable {
         let value: Any
+
+        init(_ value: Any) {
+            self.value = value
+        }
+
+        func encode(to encoder: Encoder) throws {
+            var container = encoder.singleValueContainer()
+            if value is NSNull {
+                try container.encodeNil()
+            } else if let text = value as? String {
+                try container.encode(text)
+            } else if let number = value as? NSNumber {
+                // NSNumber's conditional Bool cast also accepts numeric 0 and 1.
+                // Inspect the original bridge identity before encoding a number.
+                if CFGetTypeID(number) == CFBooleanGetTypeID() {
+                    try container.encode(number.boolValue)
+                } else if let decimal = number as? NSDecimalNumber {
+                    guard !decimal.decimalValue.isNaN else {
+                        throw EncodingError.invalidValue(value, .init(
+                            codingPath: encoder.codingPath,
+                            debugDescription: "A capability schema number must be finite"))
+                    }
+                    try container.encode(decimal.decimalValue)
+                } else {
+                    switch String(cString: number.objCType) {
+                    case "c", "s", "i", "l", "q":
+                        try container.encode(number.int64Value)
+                    case "C", "S", "I", "L", "Q":
+                        try container.encode(number.uint64Value)
+                    case "f":
+                        try container.encode(number.floatValue)
+                    case "d":
+                        try container.encode(number.doubleValue)
+                    default:
+                        throw EncodingError.invalidValue(value, .init(
+                            codingPath: encoder.codingPath,
+                            debugDescription: "Unsupported capability schema number"))
+                    }
+                }
+            } else if let array = value as? [Any] {
+                try container.encode(array.map(Self.init))
+            } else if let object = value as? [String: Any] {
+                try container.encode(object.mapValues(Self.init))
+            } else {
+                throw EncodingError.invalidValue(value, .init(
+                    codingPath: encoder.codingPath,
+                    debugDescription: "A capability schema field must be a JSON value"))
+            }
+        }
 
         init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
@@ -158,9 +208,21 @@ public enum HanlinAppleCapabilityCatalog {
         return lines.joined(separator: "\n")
     }
 
+    /// Author built-in schemas from their original Swift numeric types. The
+    /// existing decimal-preserving decoder then retains that authored JSON value
+    /// through dictionary publication and the catalog's stable text formatting.
+    /// External schema bytes and the host's strict projection check are untouched.
+    static func schemaData(_ object: [String: Any]) throws -> Data {
+        typealias Value = HanlinAppleCapabilityDescriptor.SchemaValue
+        let authored = try JSONEncoder().encode(object.mapValues(Value.init))
+        let exact = try JSONDecoder().decode([String: Value].self, from: authored)
+            .mapValues(\.value)
+        return try JSONSerialization.data(withJSONObject: exact, options: [.sortedKeys, .prettyPrinted])
+    }
+
     static func jsonSchema(_ object: [String: Any]) -> String {
         do {
-            let bytes = try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys, .prettyPrinted])
+            let bytes = try schemaData(object)
             guard let value = String(data: bytes, encoding: .utf8) else {
                 preconditionFailure("Apple capability schema must be UTF-8")
             }

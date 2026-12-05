@@ -6,12 +6,36 @@ import UIKit
 import HanlinAgentCore
 import HanlinHostContracts
 import HanlinPlatformContracts
-import HanlinScriptDeviceServices
+@testable import HanlinScriptDeviceServices
 @testable import AI_Hanlin
 
 @MainActor
 @Suite("PhotoKit tools use original host contracts and actual retained resources", .serialized)
 struct HanlinApplePhotosHostTests {
+    @Test(arguments: [Double(0.1), Double(Int64.max)])
+    func authoredNativeSchemaNumbersPassTheUnchangedProviderProjection(_ value: Double) throws {
+        let original = try HanlinAppleCapabilityCatalog.schemaData([
+            "type": "object",
+            "properties": ["value": ["type": "number", "exclusiveMaximum": value]],
+            "additionalProperties": false
+        ])
+        let published = try HanlinHostSchemaValidation.providerSchema(original)
+        #expect(published == original)
+    }
+
+    @Test(arguments: [UInt64(9_007_199_254_740_993), UInt64.max])
+    func schemaAuthorshipDoesNotConcealUnrepresentableIntegers(_ value: UInt64) throws {
+        let original = try HanlinAppleCapabilityCatalog.schemaData([
+            "type": "object",
+            "properties": ["value": ["type": "integer", "maximum": value]]
+        ])
+        let text = try #require(String(data: original, encoding: .utf8))
+        #expect(text.contains(String(value)))
+        #expect(throws: HanlinHostSchemaValidation.Failure.lossyProjection) {
+            try HanlinHostSchemaValidation.providerSchema(original)
+        }
+    }
+
     @Test func everyAppleToolPublishesItsExactSchemaToTheProvider() throws {
         for kind in AppleNativeTool.Kind.allCases {
             let tool = AppleNativeTool(kind: kind)
