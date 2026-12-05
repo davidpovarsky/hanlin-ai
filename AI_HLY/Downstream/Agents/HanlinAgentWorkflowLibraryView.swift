@@ -148,6 +148,7 @@ struct HanlinWorkflowDefinitionEditor: View {
     @State private var draft: HanlinAgentWorkflowDefinition
     @State private var invalidFields: Set<String> = []
     @State private var fieldGeneration = UUID()
+    @State private var interfaceGeneration = UUID()
     @State private var error: String?
     let original: HanlinAgentWorkflowDefinition?
     let library: [HanlinAgentWorkflowDefinition]
@@ -171,6 +172,13 @@ struct HanlinWorkflowDefinitionEditor: View {
         if valid, key.hasSuffix("/") {
             invalidFields = invalidFields.filter { !$0.hasPrefix(key) }
         } else if valid { invalidFields.remove(key) } else { invalidFields.insert(key) }
+    }
+
+    private var canEditInterface: Bool {
+        !invalidFields.contains { key in
+            ["workflow-input-schema", "workflow-default-inputs", "workflow-outputs", "workflow-definition"]
+                .contains { key == $0 || key.hasPrefix($0 + "-") }
+        }
     }
 
     var body: some View {
@@ -206,12 +214,37 @@ struct HanlinWorkflowDefinitionEditor: View {
                 NavigationLink(text("Expressions and conditions")) { HanlinWorkflowExpressionHelpView() }
             }
             Section(text("Inputs and outputs")) {
-                HanlinWorkflowCodableField(text("Input schema"), key: "workflow-input-schema",
-                    value: $draft.inputSchema, validity: validity).id("schema-" + fieldGeneration.uuidString)
-                HanlinWorkflowCodableField(text("Default inputs"), key: "workflow-default-inputs",
-                    value: $draft.defaultInputs, validity: validity).id("defaults-" + fieldGeneration.uuidString)
-                HanlinWorkflowCodableField(text("Output expressions"), key: "workflow-outputs",
-                    value: $draft.outputs, validity: validity).id("outputs-" + fieldGeneration.uuidString)
+                NavigationLink(HanlinWorkflowInterfaceText.string("Edit inputs and outputs visually")) {
+                    HanlinWorkflowInterfaceEditor(initial: .init(draft),
+                        references: HanlinWorkflowInterfaceEditing.outputReferences(steps: draft.steps)) { candidate, baseline in
+                            guard canEditInterface else { throw HanlinWorkflowInterfaceEditing.EditError.changedValue }
+                            let updated = try HanlinWorkflowInterfaceEditing.committing(
+                                candidate, expected: baseline, current: .init(draft))
+                            draft.inputSchema = updated.inputSchema
+                            draft.defaultInputs = updated.defaultInputs
+                            draft.outputs = updated.outputs
+                            // Recreate only these three valid JSON fields.
+                            // Unfinished step/definition text keeps its identity.
+                            interfaceGeneration = UUID()
+                        }
+                }
+                .disabled(!canEditInterface)
+                .accessibilityIdentifier("hanlin-workflow-interface-open")
+                if !canEditInterface {
+                    Text(HanlinWorkflowInterfaceText.string("Correct the interface or complete workflow JSON before visual editing."))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                DisclosureGroup(HanlinWorkflowInterfaceText.string("Advanced JSON")) {
+                    HanlinWorkflowCodableField(text("Input schema"), key: "workflow-input-schema",
+                        value: $draft.inputSchema, validity: validity)
+                        .id("schema-" + fieldGeneration.uuidString + interfaceGeneration.uuidString)
+                    HanlinWorkflowCodableField(text("Default inputs"), key: "workflow-default-inputs",
+                        value: $draft.defaultInputs, validity: validity)
+                        .id("defaults-" + fieldGeneration.uuidString + interfaceGeneration.uuidString)
+                    HanlinWorkflowCodableField(text("Output expressions"), key: "workflow-outputs",
+                        value: $draft.outputs, validity: validity)
+                        .id("outputs-" + fieldGeneration.uuidString + interfaceGeneration.uuidString)
+                }
             }
             Section {
                 NavigationLink(text("Edit complete workflow JSON")) {

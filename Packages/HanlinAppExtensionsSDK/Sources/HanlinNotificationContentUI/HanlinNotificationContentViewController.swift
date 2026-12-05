@@ -110,10 +110,10 @@ open class HanlinNotificationContentViewController: UIViewController, @MainActor
             return
         }
         do {
-            // The system can deliver a response before a presentation pass.
-            if notificationRequestID != response.notification.request.identifier {
-                didReceive(response.notification)
-            }
+            // Identifiers can be reused when the system replaces a delivered
+            // notification. Admit the actual response envelope, including its
+            // current presentation and continuation, before forwarding.
+            didReceive(response.notification)
             if let error = model.error { throw HanlinNotificationContentError(message: error) }
             try enqueueContinuationIfPresent()
             completion(.dismissAndForwardAction)

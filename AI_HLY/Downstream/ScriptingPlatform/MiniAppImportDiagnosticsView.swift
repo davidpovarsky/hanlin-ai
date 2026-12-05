@@ -11,10 +11,13 @@ struct MiniAppImportDiagnosticsSelection: Identifiable {
 /// Presents the same structured diagnostics returned to the authoring tools.
 struct MiniAppImportDiagnosticsView: View {
     let platform: HanlinScriptingPlatform
+    let expectedAttemptID: UUID
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var isSending = false
     @State private var deliveryMessage: String?
+
+    private var isCurrentAttempt: Bool { platform.currentImportAttemptID == expectedAttemptID }
 
     private var errors: Int { platform.importDiagnostics.filter { $0.category == "error" }.count }
     private var warnings: Int { platform.importDiagnostics.filter { $0.category == "warning" }.count }
@@ -24,72 +27,78 @@ struct MiniAppImportDiagnosticsView: View {
 
     var body: some View {
         List {
-            Section {
-                LabeledContent(hanlin: "Package", value: platform.preview?.manifest?.name
-                    ?? platform.preview?.source.originalFileName ?? String(localized: "Imported package", bundle: HanlinLocalization.bundle))
-                LabeledContent(hanlin: "Errors", value: String(errors))
-                LabeledContent(hanlin: "Warnings", value: String(warnings))
-                if let report = platform.authoringReport {
-                    LabeledContent(hanlin: "TypeScript validation",
-                        value: report.succeeded
-                            ? String(localized: "Passed", bundle: HanlinLocalization.bundle)
-                            : String(localized: "Needs correction", bundle: HanlinLocalization.bundle))
-                } else if platform.preview == nil {
-                    Text("TypeScript validation has not run. The original package is kept with the import diagnostic.", bundle: HanlinLocalization.bundle)
-                        .font(HanlinTypography.footnote)
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text("TypeScript validation has not run because a complete authoring project was not recognized. Package compatibility was inspected. If only compiled JavaScript is available, original TypeScript types cannot be reconstructed.", bundle: HanlinLocalization.bundle)
-                        .font(HanlinTypography.footnote)
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            Section {
-                Button {
-                    sendToAgent()
-                } label: {
-                    Label(hanlin: "Send to Hanlin AI to fix", systemImage: "sparkles")
-                }
-                .disabled(!platform.canRepairImport || isSending)
-                .accessibilityIdentifier("hanlin-import-repair-agent")
-                Button {
-                    do {
-                        UIPasteboard.general.string = String(decoding: try platform.importDiagnosticJSON(), as: UTF8.self)
-                        deliveryMessage = String(localized: "Diagnostic report copied.", bundle: HanlinLocalization.bundle)
-                    } catch {
-                        deliveryMessage = error.localizedDescription
-                    }
-                } label: {
-                    Label(hanlin: "Copy diagnostic report", systemImage: "doc.on.doc")
-                }
-                .accessibilityIdentifier("hanlin-import-diagnostics-copy")
-                if let deliveryMessage {
-                    Text(deliveryMessage)
-                        .font(HanlinTypography.footnote)
-                        .accessibilityIdentifier("hanlin-import-repair-status")
-                }
-            } footer: {
-                Text("The original package and this report are sent together. Hanlin AI opens a dedicated repair conversation and can rebuild, validate, and return the corrected package.", bundle: HanlinLocalization.bundle)
-            }
-
-            ForEach(files, id: \.self) { file in
+            if !isCurrentAttempt {
+                Text("This import is no longer active. Choose the package again.", bundle: HanlinLocalization.bundle)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("hanlin-import-diagnostics-replaced")
+            } else {
                 Section {
-                    ForEach(Array(platform.importDiagnostics.enumerated()).filter {
-                        ($0.element.file ?? "") == file
-                    }, id: \.offset) { index, diagnostic in
-                        MiniAppImportDiagnosticRow(diagnostic: diagnostic)
-                            .accessibilityIdentifier("hanlin-import-diagnostic-\(index)")
-                    }
-                } header: {
-                    if file.isEmpty {
-                        Text("Package", bundle: HanlinLocalization.bundle).textCase(nil)
+                    LabeledContent(hanlin: "Package", value: platform.preview?.manifest?.name
+                        ?? platform.preview?.source.originalFileName ?? String(localized: "Imported package", bundle: HanlinLocalization.bundle))
+                    LabeledContent(hanlin: "Errors", value: String(errors))
+                    LabeledContent(hanlin: "Warnings", value: String(warnings))
+                    if let report = platform.authoringReport {
+                        LabeledContent(hanlin: "TypeScript validation",
+                            value: report.succeeded
+                                ? String(localized: "Passed", bundle: HanlinLocalization.bundle)
+                                : String(localized: "Needs correction", bundle: HanlinLocalization.bundle))
+                    } else if platform.preview == nil {
+                        Text("TypeScript validation has not run. The original package is kept with the import diagnostic.", bundle: HanlinLocalization.bundle)
+                            .font(HanlinTypography.footnote)
+                            .foregroundStyle(.secondary)
                     } else {
-                        Text(verbatim: file)
-                            .font(HanlinTypography.caption.monospaced())
-                            .environment(\.layoutDirection, .leftToRight)
-                            .textSelection(.enabled)
-                            .textCase(nil)
+                        Text("TypeScript validation has not run because a complete authoring project was not recognized. Package compatibility was inspected. If only compiled JavaScript is available, original TypeScript types cannot be reconstructed.", bundle: HanlinLocalization.bundle)
+                            .font(HanlinTypography.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                Section {
+                    Button {
+                        sendToAgent()
+                    } label: {
+                        Label(hanlin: "Send to Hanlin AI to fix", systemImage: "sparkles")
+                    }
+                    .disabled(!platform.canRepairImport || isSending)
+                    .accessibilityIdentifier("hanlin-import-repair-agent")
+                    Button {
+                        do {
+                            UIPasteboard.general.string = String(decoding: try platform.importDiagnosticJSON(expectedAttemptID: expectedAttemptID), as: UTF8.self)
+                            deliveryMessage = String(localized: "Diagnostic report copied.", bundle: HanlinLocalization.bundle)
+                        } catch {
+                            deliveryMessage = error.localizedDescription
+                        }
+                    } label: {
+                        Label(hanlin: "Copy diagnostic report", systemImage: "doc.on.doc")
+                    }
+                    .accessibilityIdentifier("hanlin-import-diagnostics-copy")
+                    if let deliveryMessage {
+                        Text(deliveryMessage)
+                            .font(HanlinTypography.footnote)
+                            .accessibilityIdentifier("hanlin-import-repair-status")
+                    }
+                } footer: {
+                    Text("The original package and this report are sent together. Hanlin AI opens a dedicated repair conversation and can rebuild, validate, and return the corrected package.", bundle: HanlinLocalization.bundle)
+                }
+
+                ForEach(files, id: \.self) { file in
+                    Section {
+                        ForEach(Array(platform.importDiagnostics.enumerated()).filter {
+                            ($0.element.file ?? "") == file
+                        }, id: \.offset) { index, diagnostic in
+                            MiniAppImportDiagnosticRow(diagnostic: diagnostic)
+                                .accessibilityIdentifier("hanlin-import-diagnostic-\(index)")
+                        }
+                    } header: {
+                        if file.isEmpty {
+                            Text("Package", bundle: HanlinLocalization.bundle).textCase(nil)
+                        } else {
+                            Text(verbatim: file)
+                                .font(HanlinTypography.caption.monospaced())
+                                .environment(\.layoutDirection, .leftToRight)
+                                .textSelection(.enabled)
+                                .textCase(nil)
+                        }
                     }
                 }
             }
@@ -107,12 +116,13 @@ struct MiniAppImportDiagnosticsView: View {
     }
 
     private func sendToAgent() {
-        guard !isSending else { return }
+        guard isCurrentAttempt, !isSending else { return }
         isSending = true
         do {
-            let url = try platform.prepareImportRepair()
+            let url = try platform.prepareImportRepair(expectedAttemptID: expectedAttemptID)
             openURL(url) { opened in
                 isSending = false
+                guard isCurrentAttempt else { return }
                 deliveryMessage = opened
                     ? String(localized: "Repair request saved and Hanlin AI opened.", bundle: HanlinLocalization.bundle)
                     : String(localized: "Hanlin AI could not be opened. The repair request is saved; retry after opening Hanlin AI.", bundle: HanlinLocalization.bundle)

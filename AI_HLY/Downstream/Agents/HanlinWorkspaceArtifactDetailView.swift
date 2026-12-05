@@ -10,7 +10,20 @@ struct HanlinWorkspaceArtifactDetailView: View {
     @State private var editor: HanlinWorkspaceArtifactEditorMode?
     @State private var exportSelection: HanlinAgentArtifactDescriptor?
     @State private var error: String?
+    @State private var relatedSelection: HanlinWorkspaceArtifactProvenance.Selection?
+    @State private var presentedContext: HanlinWorkspaceArtifactProvenance.Context
     private func text(_ key: String) -> String { HanlinWorkspaceText.value(key) }
+
+    init(center: HanlinWorkspaceArtifactCenter, reference: String) {
+        self.center = center
+        self.reference = reference
+        _presentedContext = State(initialValue: .init(center: ObjectIdentifier(center),
+            handle: ObjectIdentifier(center.handle), reference: reference))
+    }
+
+    private var provenanceContext: HanlinWorkspaceArtifactProvenance.Context {
+        .init(center: ObjectIdentifier(center), handle: ObjectIdentifier(center.handle), reference: reference)
+    }
 
     var body: some View {
         Group {
@@ -30,10 +43,51 @@ struct HanlinWorkspaceArtifactDetailView: View {
         .sheet(item: $exportSelection) { artifact in
             NavigationStack { HanlinWorkspaceArtifactExportView(center: center, artifact: artifact) }
         }
+        .navigationDestination(isPresented: Binding(
+            get: { relatedSelection != nil },
+            set: { if !$0 { relatedSelection = nil } })) {
+                if let selection = relatedSelection,
+                   selection.isCurrent(context: provenanceContext, workspace: center.handle.identity,
+                                       available: center.artifacts) {
+                    HanlinWorkspaceArtifactDetailView(center: center, reference: selection.target.referenceID)
+                } else {
+                    ContentUnavailableView(artifactProvenanceText("Related artifact unavailable"),
+                        systemImage: "doc.questionmark",
+                        description: Text(artifactProvenanceText("The recorded relationship changed. Return and refresh before opening it.")))
+                }
+            }
+        .onChange(of: provenanceContext, initial: true) { _, current in
+            if presentedContext != current { relatedSelection = nil }
+            presentedContext = current
+        }
         .alert(text("workspace.requestFailed"), isPresented: Binding(
             get: { error != nil }, set: { if !$0 { error = nil } })) {
                 Button(text("workspace.ok"), role: .cancel) {}
             } message: { Text(error ?? "") }
+    }
+
+    private func openRelated(_ selection: HanlinWorkspaceArtifactProvenance.Selection) {
+        do {
+            let issued = center.handle
+            let current = provenanceContext
+            guard presentedContext == current, selection.context == current else {
+                throw HanlinWorkspaceArtifactProvenance.Failure.changedSelection
+            }
+            // Metadata-only reads still use the original live authority closure.
+            let source = try issued.artifact(reference: reference)
+            let target = try issued.artifact(reference: selection.target.referenceID)
+            guard presentedContext == current, provenanceContext == current else {
+                throw HanlinWorkspaceArtifactProvenance.Failure.changedSelection
+            }
+            _ = try selection.resolve(context: current, workspace: issued.identity,
+                source: source, target: target, available: center.artifacts)
+            // No await separates the final original-context check and navigation.
+            relatedSelection = selection
+        } catch is HanlinWorkspaceArtifactProvenance.Failure {
+            error = artifactProvenanceText("The recorded relationship changed. Refresh before opening it.")
+        } catch {
+            self.error = HanlinWorkspaceArtifactPresentation.failureMessage(error)
+        }
     }
 
     private func detail(_ artifact: HanlinAgentArtifactDescriptor) -> some View {
@@ -56,6 +110,13 @@ struct HanlinWorkspaceArtifactDetailView: View {
                     LabeledContent(text("workspace.expires")) { Text(date, format: .dateTime) }
                 }
             }
+
+            HanlinWorkspaceArtifactProvenanceView(
+                snapshot: try? .init(context: provenanceContext, workspace: center.handle.identity,
+                                     source: artifact, available: center.artifacts),
+                sourceLabel: text(artifact.source.kind == .hostFile ? "workspace.hostFile" : "workspace.toolResult"),
+                titleFor: HanlinWorkspaceArtifactPresentation.displayTitle,
+                onOpen: openRelated)
 
             if artifact.removedAt == nil {
                 Section(text("workspace.previewAndShare")) {

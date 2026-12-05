@@ -308,6 +308,7 @@ public enum HanlinNativePresentationExecutor {
                     throw HanlinNativePresentationError.invalidAction
                 }
                 environment["target"] = .string(action.target)
+                environment["__hanlinToggleValue"] = action.desiredValue.map(HanlinValue.bool)
                 let result = try HanlinExpoWidgetsRuntime.shared.handlePress(layout: program.javaScript,
                     props: state.values.mapValues { $0.toAny() },
                     environment: environment.mapValues { $0.toAny() }).get()

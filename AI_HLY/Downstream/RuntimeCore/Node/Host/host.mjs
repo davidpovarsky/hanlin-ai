@@ -258,7 +258,7 @@ const server = http.createServer(async (request, response) => {
     if (request.method === 'POST' && url.pathname === '/v1/install') {
       const control = await readJSON(request);
       const operation = await executionJobs.startOperation({...control,executionID:control.executionID??control.operationID},async({signal,emit,input:body})=>{
-        body.operationID??=body.executionID;
+        body.operationID=String(body.operationID??body.executionID).toLowerCase();
         if(body.operationID!==body.executionID)throw new Error('Installation operation ID mismatch.');
         const progress=data=>{installProgress.set(body.operationID,data);const written=emit(data);emitGlobal('install',data);return written;};
         await progress({operationID:body.operationID,phase:'resolving',fraction:0});
@@ -415,8 +415,9 @@ async function validateExecutionInput(body) {
   const cli = body.executionMode === 'cli';
   if (!cli && typeof body.source !== 'string') throw new Error('JavaScript source is missing.');
   if (!['esm', 'commonjs'].includes(body.moduleKind)) throw new Error('Unsupported JavaScript module kind.');
-  const workspace = path.resolve(String(body.workspace ?? ''));
-  if (!workspace) throw new Error('Execution workspace must be specified.');
+  // Resolve only an explicit path; an empty input would otherwise select the Host cwd.
+  if (typeof body.workspace !== 'string' || body.workspace.length === 0) throw new Error('Execution workspace must be specified.');
+  const workspace = path.resolve(body.workspace);
   let stat;
   try {
     stat = await fs.stat(workspace);

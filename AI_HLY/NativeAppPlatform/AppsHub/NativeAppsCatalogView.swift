@@ -33,13 +33,15 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
 
     @State private var searchText = ""
     @State private var isEditingApps = false
-    @State private var showsAddSheet = false
+    @State private var showsPackagePicker = false
+    @State private var importSelection: MiniAppPackageImportSelection?
+    @State private var showsHiddenApps = false
+    @State private var showsSharedItems = false
     @State private var showsTorahCapture = false
     @State private var scriptingPlatform = HanlinScriptingPlatform.shared
     @State private var miniAppHost = HanlinMiniAppHost.shared
     @State private var informationItem: HanlinMiniAppCatalogItem?
     @State private var scriptingPackageID: HanlinInstalledPackageID?
-    @State private var pendingPackageLaunchID: HanlinInstalledPackageID?
 
     private let columns = [
         GridItem(.adaptive(minimum: 205, maximum: 320), spacing: 20)
@@ -53,6 +55,7 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                     engineSection(.scriptingJSC, title: "ScriptUI")
                     engineSection(.nativeScript, title: "NativeScript")
                     engineSection(.expo, title: "Expo")
+                    supplementalPackageSection
                 }
                 .padding(.horizontal, 24)
                 .padding(.vertical, 18)
@@ -63,11 +66,27 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
             .searchable(text: $searchText, prompt: Text("hanlin.apps.search", bundle: HanlinLocalization.bundle))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { showsAddSheet = true } label: {
+                    Button { showsPackagePicker = true } label: {
                         Label(hanlin: "Add App", systemImage: "plus")
                     }
                     .accessibilityIdentifier("hanlin-apps-add")
-                    .accessibilityLabel(Text("hanlin-apps-add", bundle: HanlinLocalization.bundle))
+                    .accessibilityLabel(Text("Import Package", bundle: HanlinLocalization.bundle))
+                    .disabled(scriptingPlatform.activity == .importing || scriptingPlatform.activity == .installing)
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        Button { showsSharedItems = true } label: {
+                            Label(hanlin: "Shared Items", systemImage: "tray.and.arrow.down")
+                        }
+                        .accessibilityIdentifier("hanlin-share-inbox-link")
+                        Button { showsHiddenApps = true } label: {
+                            Label(hanlin: "Hidden Apps", systemImage: "eye.slash")
+                        }
+                        .accessibilityIdentifier("hanlin-hidden-apps")
+                    } label: {
+                        Label(hanlin: "More", systemImage: "ellipsis.circle")
+                    }
+                    .accessibilityIdentifier("hanlin-apps-more")
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     Button(hanlin: isEditingApps ? "完成" : "编辑") { isEditingApps.toggle() }
@@ -85,32 +104,38 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                 TorahPhotoStudyCaptureView(presentsSourceReader: presentsSourceReader)
             }
             .overlay {
-                if !searchText.isEmpty && filteredItems.isEmpty {
+                if !searchText.isEmpty && filteredItems.isEmpty && supplementalPackages.isEmpty {
                     ContentUnavailableView.search(text: searchText)
                 }
             }
-            .sheet(isPresented: $showsAddSheet, onDismiss: {
-                let packageID = pendingPackageLaunchID
-                pendingPackageLaunchID = nil
-                Task {
-                    await refreshCatalog()
-                    if let packageID {
-                        if let package = scriptingPlatform.installedPackages.first(where: {
-                            $0.record.installedPackageID == packageID
-                        }), !package.hasLaunchableApp {
-                            scriptingPackageID = packageID
-                        } else {
-                            onLaunchPackage(packageID)
+            .hanlinPackageFileImporter(isPresented: $showsPackagePicker, platform: scriptingPlatform) { url in
+                importSelection = MiniAppPackageImportSelection(url: url)
+            } onFailure: { attemptID in
+                importSelection = MiniAppPackageImportSelection(url: nil, attemptID: attemptID)
+            }
+            .sheet(item: $importSelection, onDismiss: {
+                Task { await refreshCatalog() }
+            }) { selection in
+                NavigationStack {
+                    ScriptingPackageImportView(
+                        platform: scriptingPlatform,
+                        initialImportURL: selection.url,
+                        existingImportAttemptID: selection.attemptID,
+                        onInstalled: {
+                            if importSelection?.id == selection.id { importSelection = nil }
                         }
-                    }
+                    )
                 }
-            }) {
-                NativeAppsAddSheet(
+            }
+            .sheet(isPresented: $showsHiddenApps) {
+                NativeAppsHiddenAppsView(
                     items: miniAppHost.items,
-                    host: miniAppHost,
-                    scriptingPlatform: scriptingPlatform,
-                    onLaunchPackage: { pendingPackageLaunchID = $0 }
+                    packages: scriptingPlatform.installedPackages,
+                    host: miniAppHost
                 )
+            }
+            .sheet(isPresented: $showsSharedItems) {
+                NavigationStack { ChavrusaShareInboxView(platform: scriptingPlatform) }
             }
             .sheet(item: $informationItem) { item in
                 MiniAppDescriptorDetailView(item: item, package: installedPackage(for: item))
@@ -170,7 +195,7 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
         let appName = item.descriptor.name.preferredValue(forLocale: Locale.current.identifier)
         let identity = item.artwork(package: installedPackage(for: item))
         return ZStack(alignment: .topLeading) {
-            Button { onLaunch(item) } label: {
+            Button { open(item) } label: {
                 MiniAppCardView(descriptor: item.descriptor,
                                 icon: HanlinToolIdentityIcon(key: identity.key, symbol: identity.symbol,
                                                              icons: identity.icons, size: 32),
@@ -206,6 +231,101 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
         }
     }
 
+    private func open(_ item: HanlinMiniAppCatalogItem) {
+        if let package = installedPackage(for: item), !package.hasLaunchableApp {
+            scriptingPackageID = package.record.installedPackageID
+        } else {
+            onLaunch(item)
+        }
+    }
+
+    // The canonical launch catalog intentionally excludes widget-only and
+    // disabled packages. Keep their original management entrypoint visible
+    // without duplicating any launchable or hidden catalog item.
+    private var supplementalPackages: [HanlinStoredPackageSnapshot] {
+        let catalogIDs = Set(miniAppHost.items.map(\.id))
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        return scriptingPlatform.installedPackages.filter { package in
+            guard !catalogIDs.contains(package.appID),
+                  !miniAppHost.isHidden(package.appID) else { return false }
+            guard !query.isEmpty else { return true }
+            return [package.manifest?.name ?? "", package.record.packageID.rawValue]
+                .joined(separator: " ").localizedStandardContains(query)
+        }
+    }
+
+    @ViewBuilder
+    private var supplementalPackageSection: some View {
+        if !supplementalPackages.isEmpty {
+            Section {
+                ForEach(supplementalPackages, id: \.record.installedPackageID) { package in
+                    let name = package.manifest?.name ?? package.record.packageID.rawValue
+                    HStack {
+                        Button {
+                            scriptingPackageID = package.record.installedPackageID
+                        } label: {
+                            LabeledContent {
+                                if !package.enabled {
+                                    Text("Disabled", bundle: HanlinLocalization.bundle)
+                                } else if package.entrypoints.contains(where: { $0.kind == .widget }) {
+                                    Text("Widget", bundle: HanlinLocalization.bundle)
+                                }
+                            } label: {
+                                Label(name, systemImage: package.hasLaunchableApp ? "shippingbox" : "square.grid.2x2")
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(isEditingApps)
+                        .accessibilityIdentifier("hanlin-package-card-\(name)")
+                        .contextMenu { supplementalPackageActions(for: package) }
+                        if isEditingApps {
+                            Button { miniAppHost.setHidden(true, appID: package.appID) } label: {
+                                Image(systemName: "minus.circle.fill")
+                                    .foregroundStyle(.red)
+                            }
+                            .accessibilityLabel(Text("Hide \(name)", bundle: HanlinLocalization.bundle))
+                        } else {
+                            Menu { supplementalPackageActions(for: package) } label: {
+                                Image(systemName: "ellipsis.circle")
+                                    .font(HanlinTypography.title2)
+                            }
+                            .accessibilityLabel(Text("App Actions", bundle: HanlinLocalization.bundle))
+                            .accessibilityIdentifier("hanlin-app-actions-\(package.appID.rawValue)")
+                        }
+                    }
+                    .padding()
+                    .background(.background, in: RoundedRectangle(cornerRadius: 16))
+                }
+            } header: {
+                Text("Packages", bundle: HanlinLocalization.bundle)
+                    .font(HanlinTypography.title2.bold())
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func supplementalPackageActions(for package: HanlinStoredPackageSnapshot) -> some View {
+        Button {
+            scriptingPackageID = package.record.installedPackageID
+        } label: {
+            Label(hanlin: "Package Information", systemImage: "info.circle")
+        }
+        .accessibilityIdentifier("hanlin-package-information-menu-item")
+        if package.entrypoints.contains(where: { $0.kind == .widget }) {
+            Button {
+                scriptingPackageID = package.record.installedPackageID
+            } label: {
+                Label(hanlin: "Configure Widget", systemImage: "square.grid.2x2")
+            }
+            .accessibilityIdentifier("hanlin-configure-widget-menu-item")
+        }
+        Button { miniAppHost.setHidden(true, appID: package.appID) } label: {
+            Label(hanlin: "Hide App", systemImage: "eye.slash")
+        }
+    }
+
     private func installedPackage(for item: HanlinMiniAppCatalogItem) -> HanlinStoredPackageSnapshot? {
         scriptingPlatform.installedPackages.first {
             $0.appID == item.id || $0.record.packageID.rawValue == item.id.rawValue
@@ -214,7 +334,9 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
 
     @ViewBuilder
     private func commonActions(for item: HanlinMiniAppCatalogItem) -> some View {
-        Button { onLaunch(item) } label: { Label(hanlin: "Open", systemImage: "play.fill") }
+        if installedPackage(for: item)?.hasLaunchableApp != false {
+            Button { open(item) } label: { Label(hanlin: "Open", systemImage: "play.fill") }
+        }
         if let pkg = installedPackage(for: item) {
             Button { scriptingPackageID = pkg.record.installedPackageID } label: {
                 Label(hanlin: "Package Information", systemImage: "info.circle")
@@ -284,4 +406,10 @@ private struct MiniAppDescriptorDetailView: View {
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(hanlin: "Done") { dismiss() } } }
         }
     }
+}
+
+private struct MiniAppPackageImportSelection: Identifiable {
+    let id = UUID()
+    let url: URL?
+    var attemptID: UUID? = nil
 }

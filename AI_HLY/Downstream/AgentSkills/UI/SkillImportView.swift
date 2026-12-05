@@ -152,6 +152,16 @@ struct SkillImportView: View {
 
             SkillCompatibilityUnknownSection(identifierScope: "import")
 
+            SkillImportRequirementsView(summary: SkillImportRequirementsSummary(
+                document: staged.parsedMarkdown.document,
+                actionRoutes: staged.resources.compactMap { resource in
+                    guard let engine = SkillRuntimeRequirements.suggestedEngine(path: resource.relativePath) else {
+                        return nil
+                    }
+                    return .init(relativePath: resource.relativePath, suggestedEngineID: engine.rawValue)
+                }
+            ))
+
             if !staged.metadata.preferredToolIDs.isEmpty {
                 Section(header: Text("Preferred Tools", bundle: HanlinLocalization.bundle)) {
                     SkillPreferredToolRows(names: staged.metadata.preferredToolIDs)

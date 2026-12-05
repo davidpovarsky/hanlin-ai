@@ -35,7 +35,9 @@ public struct HanlinShareItem: Codable, Identifiable, Sendable, Equatable {
     }
 }
 
-public enum HanlinShareInboxError: Error, Sendable, Equatable { case invalidPath, invalidBatch, invalidFile, integrityMismatch }
+public enum HanlinShareInboxError: Error, Sendable, Equatable {
+    case invalidPath, invalidBatch, invalidFile, integrityMismatch, retryInProgress
+}
 
 /// The existing ScriptStore product owns ingress files; no runtime is linked or
 /// launched by this store. Each extension instance has its own private staging
@@ -49,6 +51,9 @@ public struct HanlinShareInboxStore: Sendable {
         try Self.createDirectory(directory)
         try Self.createDirectory(directory.appending(path: "Staging", directoryHint: .isDirectory))
         try Self.createDirectory(directory.appending(path: "Batches", directoryHint: .isDirectory))
+        for name in ["RemovedBatches", "RemovedLegacyItems", "Retries"] {
+            try Self.createDirectory(directory.appending(path: name, directoryHint: .isDirectory))
+        }
     }
 
     public func begin() throws -> UUID {
@@ -138,7 +143,7 @@ public struct HanlinShareInboxStore: Sendable {
                 let batch = try JSONDecoder().decode(HanlinShareBatch.self, from: Self.readRegularFile(metadata))
                 guard batch.id == id else { throw HanlinShareInboxError.invalidBatch }
                 try validate(batch, at: child, verifyFiles: false)
-                accepted.append(batch)
+                if try !isRemoved(id, legacy: false) { accepted.append(batch) }
             } catch { rejected.append(id) }
         }
         return (accepted.sorted { $0.createdAt < $1.createdAt }, rejected)
@@ -160,6 +165,122 @@ public struct HanlinShareInboxStore: Sendable {
         guard batch.id == id else { throw HanlinShareInboxError.invalidBatch }
         try validate(batch, at: root, verifyFiles: false)
         return batch
+    }
+
+    /// Remove only this record from the visible inbox. Immutable ingress remains
+    /// readable by an already queued invocation, an open preview or a draft copy.
+    /// In particular, this never unlinks a source file or rewrites legacy JSON.
+    public func removeFromInbox(_ id: UUID) throws {
+        _ = try batch(id)
+        try markRemoved(id, legacy: false)
+    }
+
+    public func restoreToInbox(_ id: UUID) throws {
+        _ = try batch(id)
+        try restoreRecord(id, legacy: false)
+    }
+
+    public func removeLegacyItemFromInbox(_ id: UUID) throws {
+        try markRemoved(id, legacy: true)
+    }
+
+    public func isLegacyItemRemoved(_ id: UUID) throws -> Bool {
+        try isRemoved(id, legacy: true)
+    }
+
+    public func restoreLegacyItemToInbox(_ id: UUID) throws {
+        try restoreRecord(id, legacy: true)
+    }
+
+    /// An explicit retry gets a fresh immutable batch and thus a fresh queue ID.
+    /// Concurrent windows/processes and repeated taps reuse the same successor;
+    /// a later retry belongs to that successor, never to the completed command.
+    /// The caller must first verify the original receipt permits an explicit retry.
+    public func retryBatch(_ id: UUID) throws -> HanlinShareBatch {
+        let retries = directory.appending(path: "Retries", directoryHint: .isDirectory)
+        try Self.requireDirectory(directory)
+        try Self.requireDirectory(retries)
+        let lockURL = retries.appending(path: id.uuidString.lowercased() + ".lock")
+        let descriptor = open(lockURL.path, O_RDWR | O_CREAT | O_NOFOLLOW | O_CLOEXEC, 0o600)
+        guard descriptor >= 0 else { throw HanlinShareInboxError.invalidFile }
+        defer { close(descriptor) }
+        var info = stat()
+        guard fstat(descriptor, &info) == 0, info.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG),
+              info.st_nlink == 1 else { throw HanlinShareInboxError.invalidFile }
+        guard flock(descriptor, LOCK_EX | LOCK_NB) == 0 else { throw HanlinShareInboxError.retryInProgress }
+        defer { flock(descriptor, LOCK_UN) }
+
+        let recordURL = retries.appending(path: id.uuidString.lowercased() + ".json")
+        if FileManager.default.fileExists(atPath: recordURL.path) {
+            let record = try JSONDecoder().decode(RetryRecord.self, from: Self.readRegularFile(recordURL))
+            guard record.originalID == id, record.batchID != id else { throw HanlinShareInboxError.invalidBatch }
+            return try batch(record.batchID)
+        }
+        let original = try batch(id)
+        guard !original.items.contains(where: { $0.content == .rejected }) else {
+            throw HanlinShareInboxError.invalidBatch
+        }
+        let nextID = try begin()
+        defer { try? abort(nextID) }
+        let items = try original.items.map { item -> HanlinShareItem in
+            switch item.content {
+            case .text, .url:
+                return .text(item.text ?? "", ordinal: item.ordinal,
+                             typeIdentifier: item.typeIdentifier, isURL: item.content == .url)
+            case .file:
+                let source = try ownedFile(batchID: id, itemID: item.id)
+                let copy = try copyFile(source, batchID: nextID, ordinal: item.ordinal,
+                                       typeIdentifier: item.typeIdentifier, suggestedName: item.name)
+                guard copy.bytes == item.bytes, copy.sha256 == item.sha256 else {
+                    throw HanlinShareInboxError.integrityMismatch
+                }
+                return copy
+            case .rejected:
+                throw HanlinShareInboxError.invalidBatch
+            }
+        }
+        let next = try commit(nextID, items: items)
+        try Self.writeRecord(RetryRecord(originalID: id, batchID: next.id), to: recordURL)
+        return next
+    }
+
+    private struct RetryRecord: Codable {
+        let originalID: UUID
+        let batchID: UUID
+    }
+
+    private struct RemovalRecord: Codable {
+        let id: UUID
+    }
+
+    private func removalURL(_ id: UUID, legacy: Bool) throws -> URL {
+        try Self.requireDirectory(directory)
+        let parent = directory.appending(path: legacy ? "RemovedLegacyItems" : "RemovedBatches", directoryHint: .isDirectory)
+        try Self.requireDirectory(parent)
+        return parent.appending(path: id.uuidString.lowercased() + ".json")
+    }
+
+    private func isRemoved(_ id: UUID, legacy: Bool) throws -> Bool {
+        let url = try removalURL(id, legacy: legacy)
+        guard FileManager.default.fileExists(atPath: url.path) else { return false }
+        let record = try JSONDecoder().decode(RemovalRecord.self, from: Self.readRegularFile(url))
+        guard record.id == id else { throw HanlinShareInboxError.invalidBatch }
+        return true
+    }
+
+    private func markRemoved(_ id: UUID, legacy: Bool) throws {
+        if try isRemoved(id, legacy: legacy) { return }
+        try Self.writeRecord(RemovalRecord(id: id), to: removalURL(id, legacy: legacy))
+    }
+
+    private func restoreRecord(_ id: UUID, legacy: Bool) throws {
+        guard try isRemoved(id, legacy: legacy) else { return }
+        try FileManager.default.removeItem(at: removalURL(id, legacy: legacy))
+    }
+
+    private static func writeRecord<T: Encodable>(_ record: T, to url: URL) throws {
+        try JSONEncoder().encode(record).write(to: url, options: .atomic)
+        if !protection.isEmpty { try FileManager.default.setAttributes(protection, ofItemAtPath: url.path) }
     }
 
     private func validate(_ batch: HanlinShareBatch, at root: URL, verifyFiles: Bool) throws {

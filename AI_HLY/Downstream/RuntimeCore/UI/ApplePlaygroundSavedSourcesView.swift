@@ -151,14 +151,14 @@ struct ApplePlaygroundSavedRunsView: View {
         defer { if loadID == request { isLoading = false } }
         let root = RuntimeFileLayout.default.clients.appending(path: RuntimeFileLayout.Client.executions.rawValue)
         do {
-            let worker = Task.detached(priority: .userInitiated) { try ApplePlaygroundSavedRun.list(in: root) }
+            let worker = Task.detached(priority: .userInitiated) { try ApplePlaygroundSavedRun.scan(in: root) }
             let found = try await withTaskCancellationHandler {
                 let result = try await worker.value
                 try Task.checkCancellation()
                 return result
             } onCancel: { worker.cancel() }
             guard loadID == request else { return }
-            runs = found; error = nil
+            runs = found.runs; error = found.diagnostic
         } catch is CancellationError {
         } catch {
             guard loadID == request, !Task.isCancelled else { return }

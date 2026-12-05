@@ -49,24 +49,38 @@ public actor HanlinInvocationExecutor {
         let store = self.store
         let task = Task<HanlinInvocationReceipt?, Error> {
             do {
-                let value = try await withThrowingTaskGroup(of: HanlinValue.self) { group in
-                    group.addTask { try Task.checkCancellation(); return try await handler(claim.command) }
-                    group.addTask {
-                        while true {
-                            try await Task.sleep(for: .seconds(1))
-                            guard let receipt = try store.receipt(for: invocationID), receipt.leaseID == claim.leaseID else {
-                                throw HanlinInvocationQueueError.staleLease
-                            }
-                            if receipt.cancellationRequested { throw CancellationError() }
-                            let expiresAt = claim.command.invocation.delivery?.expiresAt
-                                ?? claim.command.createdAt.addingTimeInterval(86_400)
-                            if expiresAt <= .now { throw HanlinInvocationDispatchError(.expired, .deadlineExceeded) }
-                            try store.renew(claim)
+                let handlerResult = HanlinInvocationHandlerResult()
+                let value: HanlinValue
+                do {
+                    value = try await withThrowingTaskGroup(of: HanlinValue.self) { group in
+                        group.addTask {
+                            try Task.checkCancellation()
+                            let result = try await handler(claim.command)
+                            await handlerResult.record(result)
+                            return result
                         }
+                        group.addTask {
+                            while true {
+                                try await Task.sleep(for: .seconds(1))
+                                guard let receipt = try store.receipt(for: invocationID), receipt.leaseID == claim.leaseID else {
+                                    throw HanlinInvocationQueueError.staleLease
+                                }
+                                if receipt.cancellationRequested { throw CancellationError() }
+                                let expiresAt = claim.command.invocation.delivery?.expiresAt
+                                    ?? claim.command.createdAt.addingTimeInterval(86_400)
+                                if expiresAt <= .now { throw HanlinInvocationDispatchError(.expired, .deadlineExceeded) }
+                                try store.renew(claim)
+                            }
+                        }
+                        defer { group.cancelAll() }
+                        guard let result = try await group.next() else { throw CancellationError() }
+                        return result
                     }
-                    defer { group.cancelAll() }
-                    guard let result = try await group.next() else { throw CancellationError() }
-                    return result
+                } catch is CancellationError {
+                    // The group has drained the actual handler before this catch.
+                    // A cancellation request must not erase its successful result.
+                    guard let result = await handlerResult.value else { throw CancellationError() }
+                    value = result
                 }
                 try store.complete(claim, status: .succeeded, value: value)
             } catch is CancellationError {
@@ -92,4 +106,10 @@ public actor HanlinInvocationExecutor {
         defer { active[invocationID] = nil }
         return try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
     }
+}
+
+private actor HanlinInvocationHandlerResult {
+    var value: HanlinValue?
+
+    func record(_ value: HanlinValue) { self.value = value }
 }

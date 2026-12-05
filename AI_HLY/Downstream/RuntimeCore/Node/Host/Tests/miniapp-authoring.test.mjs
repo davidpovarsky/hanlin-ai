@@ -512,3 +512,113 @@ test('system native presentations require keyboard and notification source decla
   assert(diagnostics.every(d => d.file === 'script.json' && d.category === 'error'));
   assert.equal(report.preparedPackagePath, undefined);
 });
+
+test('custom output inside the source project is excluded from retained authoring sources', async t => {
+  const f = await fixture(t);
+  const outputDirectory = path.join(f.project, 'generated', 'prepared');
+  const report = await f.run('build', {outputDirectory});
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  assert.equal(report.preparedPackagePath, outputDirectory);
+  assert.equal(await fs.readFile(path.join(outputDirectory, 'source', 'index.ts'), 'utf8'),
+    await fs.readFile(f.entry, 'utf8'));
+  await assert.rejects(fs.stat(path.join(outputDirectory, 'source', 'generated', 'prepared')), {code: 'ENOENT'});
+  const check = await f.run('validate', {projectRoot: outputDirectory});
+  assert.equal(check.succeeded, true, JSON.stringify(check));
+});
+
+test('retained source rejects a link outside the authored project and cleans only its new output', async t => {
+  const f = await fixture(t);
+  const external = path.join(f.root, 'outside.txt');
+  await fs.writeFile(external, 'external bytes stay outside the package');
+  await fs.symlink(external, path.join(f.project, 'outside-link.txt'));
+  const outputDirectory = path.join(f.root, 'prepared');
+  const report = await f.run('build', {outputDirectory});
+  assert.equal(report.succeeded, false, JSON.stringify(report));
+  assert.match(report.diagnostics.map(item => item.message).join('\n'), /source.*outside|source.*leaves/i);
+  await assert.rejects(fs.stat(outputDirectory), {code: 'ENOENT'});
+  assert.equal(await fs.readFile(external, 'utf8'), 'external bytes stay outside the package');
+  assert.equal((await fs.lstat(path.join(f.project, 'outside-link.txt'))).isSymbolicLink(), true);
+});
+
+test('retained source materializes internal relative links without collecting aliased build output', async t => {
+  const f = await fixture(t);
+  await fs.mkdir(path.join(f.project, 'assets'));
+  const bytes = Buffer.from([0, 1, 2, 127, 255]);
+  await fs.writeFile(path.join(f.project, 'assets', 'icon.bin'), bytes);
+  await fs.symlink('assets', path.join(f.project, 'linked-assets'), 'dir');
+  await fs.mkdir(path.join(f.project, 'generated'));
+  await fs.symlink('generated', path.join(f.project, 'linked-output'), 'dir');
+  const outputDirectory = path.join(f.project, 'linked-output', 'prepared');
+  const report = await f.run('build', {outputDirectory});
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  const retained = path.join(outputDirectory, 'source');
+  assert.deepEqual(await fs.readFile(path.join(retained, 'assets', 'icon.bin')), bytes);
+  assert.deepEqual(await fs.readFile(path.join(retained, 'linked-assets', 'icon.bin')), bytes);
+  assert.equal((await fs.lstat(path.join(retained, 'linked-assets'))).isDirectory(), true);
+  for (const name of ['generated', 'linked-output'])
+    await assert.rejects(fs.stat(path.join(retained, name, 'prepared')), {code: 'ENOENT'});
+});
+
+
+test('resource selection excludes the whole canonical package output from source and runtime resources', async t => {
+  const f = await fixture(t);
+  await fs.mkdir(path.join(f.project, 'assets'));
+  await fs.writeFile(path.join(f.project, 'assets', 'value.json'), '{"source":true}');
+  await fs.symlink('assets', path.join(f.project, 'linked-assets'), 'dir');
+  const author = JSON.parse(await fs.readFile(path.join(f.project, 'hanlin.authoring.json'), 'utf8'));
+  author.resources = ['linked-assets'];
+  await fs.writeFile(path.join(f.project, 'hanlin.authoring.json'), JSON.stringify(author));
+  const outputDirectory = path.join(f.project, 'linked-assets', 'prepared');
+  const report = await f.run('build', {outputDirectory});
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  for (const folder of ['source', 'nativescript/app/modules']) {
+    const root = path.join(outputDirectory, folder, 'linked-assets');
+    assert.equal(await fs.readFile(path.join(root, 'value.json'), 'utf8'), '{"source":true}');
+    await assert.rejects(fs.stat(path.join(root, 'prepared')), {code: 'ENOENT'});
+  }
+});
+
+test('authoring build receipt failure cannot publish success or keep its partial package', async t => {
+  const f = await fixture(t, 'scriptwidget');
+  const resource = path.join(f.project, 'hanlin.validation.json');
+  await fs.mkdir(resource);
+  await fs.writeFile(path.join(resource, 'kept.txt'), 'original user resource\n');
+  const authoringPath = path.join(f.project, 'hanlin.authoring.json');
+  const authoring = JSON.parse(await fs.readFile(authoringPath, 'utf8'));
+  authoring.resources.push('hanlin.validation.json');
+  await fs.writeFile(authoringPath, JSON.stringify(authoring));
+  const outputDirectory = path.join(f.root, 'new-package');
+  const existingDirectory = path.join(f.root, 'existing-package');
+  await fs.mkdir(existingDirectory);
+  await fs.writeFile(path.join(existingDirectory, 'kept.txt'), 'previous package\n');
+  const report = await f.run('build', {outputDirectory});
+  assert.ok(report.diagnostics.some(item => item.category === 'error'
+    && item.message.includes('EISDIR') && item.message.includes('hanlin.validation.json')), JSON.stringify(report));
+  assert.equal(report.succeeded, false, JSON.stringify(report));
+  assert.equal(report.preparedPackagePath, undefined, 'A failed receipt must not expose a package for import.');
+  await assert.rejects(fs.stat(outputDirectory), {code: 'ENOENT'});
+  assert.equal(await fs.readFile(path.join(resource, 'kept.txt'), 'utf8'), 'original user resource\n');
+  assert.equal(await fs.readFile(path.join(existingDirectory, 'kept.txt'), 'utf8'), 'previous package\n');
+  assert.equal(await fs.readFile(f.entry, 'utf8'), 'export const answer: number = 42;\n');
+});
+
+test('authoring build receipt success agrees with the returned package and survives revalidation', async t => {
+  const f = await fixture(t, 'scriptwidget');
+  const outputDirectory = path.join(f.root, 'complete-package');
+  const report = await f.run('build', {outputDirectory});
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  assert.equal(report.preparedPackagePath, outputDirectory);
+  assert.deepEqual(report.diagnostics, []);
+  const receipt = JSON.parse(await fs.readFile(path.join(outputDirectory, 'hanlin.validation.json'), 'utf8'));
+  assert.equal(receipt.succeeded, true);
+  assert.equal(receipt.operation, 'build');
+  assert.equal(receipt.engine, 'scriptwidget');
+  assert.equal(receipt.sourceRoot, 'source', 'The durable receipt must remain relocatable.');
+  assert.equal(Object.hasOwn(receipt, 'preparedPackagePath'), false);
+  assert.deepEqual(receipt.sdk, report.sdk);
+  assert.deepEqual(receipt.diagnostics, []);
+  const revalidated = await f.run('validate', {projectRoot: outputDirectory});
+  assert.equal(revalidated.succeeded, true, JSON.stringify(revalidated));
+  assert.deepEqual(revalidated.diagnostics, []);
+  assert.equal(revalidated.sdk.compilerVersion, ts.version);
+});

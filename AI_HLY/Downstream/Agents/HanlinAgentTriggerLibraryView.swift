@@ -85,7 +85,7 @@ struct HanlinAgentTriggerLibraryView: View {
         .sheet(item: $editing) { selection in
             NavigationStack {
                 HanlinAgentTriggerDefinitionEditor(initial: selection.draft, original: selection.original,
-                    profile: profile, agents: agents) { candidate in
+                    profile: $profile, agents: agents) { candidate in
                         profile.triggers = try HanlinTriggerEditing.upserting(candidate,
                             replacing: selection.original, in: profile.triggers)
                         editing = nil
@@ -128,17 +128,18 @@ private struct HanlinAgentTriggerDefinitionEditor: View {
     @State private var draft: HanlinAgentTriggerDefinition
     @State private var invalidFields: Set<String> = []
     @State private var generation = UUID()
+    @State private var expressionGeneration = UUID()
     @State private var error: String?
     let original: HanlinAgentTriggerDefinition?
-    let profile: HanlinAgentProfile
+    @Binding private var profile: HanlinAgentProfile
     let agents: [AllModels]
     let save: (HanlinAgentTriggerDefinition) throws -> Void
 
     init(initial: HanlinAgentTriggerDefinition, original: HanlinAgentTriggerDefinition?,
-         profile: HanlinAgentProfile, agents: [AllModels],
+         profile: Binding<HanlinAgentProfile>, agents: [AllModels],
          save: @escaping (HanlinAgentTriggerDefinition) throws -> Void) {
         _draft = State(initialValue: initial); self.original = original
-        self.profile = profile; self.agents = agents; self.save = save
+        _profile = profile; self.agents = agents; self.save = save
     }
     private func text(_ key: String) -> String { HanlinTriggerText.value(key) }
     private func validity(_ key: String, _ valid: Bool) {
@@ -156,6 +157,10 @@ private struct HanlinAgentTriggerDefinitionEditor: View {
     private var targetProfile: HanlinAgentProfile? {
         guard let revision = draft.agentRevision else { return targetVersions.first }
         return targetVersions.first { $0.revision == revision }
+    }
+
+    private var expressionContext: HanlinTriggerExpressionEditing.Context {
+        .init(owner: profile, targetProfile: targetProfile, definition: draft)
     }
 
     var body: some View {
@@ -187,6 +192,7 @@ private struct HanlinAgentTriggerDefinitionEditor: View {
                                 draft = value; generation = UUID()
                                 invalidFields = invalidFields.filter { $0.hasPrefix("trigger-definition") }
                             }), validity: validity)
+                            .id("definition-expressions-" + expressionGeneration.uuidString)
                     }
                     .navigationTitle(text("trigger.definition"))
                     .navigationBarTitleDisplayMode(.inline)
@@ -242,6 +248,7 @@ private struct HanlinAgentTriggerDefinitionEditor: View {
                 HanlinWorkflowCodableField(text("trigger.filter"), key: "trigger-filter",
                     value: Binding(get: { draft.filter ?? filter }, set: { draft.filter = $0 }),
                     validity: validity)
+                    .id("filter-expressions-" + expressionGeneration.uuidString)
             }
         } header: { Text(text("trigger.source")) }
         footer: { Text(text("trigger.sourceFooter")) }
@@ -304,13 +311,36 @@ private struct HanlinAgentTriggerDefinitionEditor: View {
 
     private var mappingSection: some View {
         Section {
+            NavigationLink {
+                HanlinTriggerExpressionEditor(context: expressionContext) { candidate in
+                    let updated = try HanlinTriggerExpressionEditing.committing(candidate,
+                        current: expressionContext, invalidFields: invalidFields)
+                    draft = updated
+                    guard try HanlinTriggerExpressionEditing.equal(draft, updated) else {
+                        throw HanlinTriggerExpressionEditing.EditError.changedContext
+                    }
+                    // All affected raw drafts were valid at commit. Refresh only
+                    // these expression/definition fields; retain unrelated input.
+                    expressionGeneration = UUID()
+                }
+            } label: {
+                Label(HanlinTriggerExpressionText.string("Edit trigger expressions"),
+                      systemImage: "slider.horizontal.3")
+            }
+            .disabled(HanlinTriggerExpressionEditing.hasInvalidExpressionDraft(invalidFields))
+            .accessibilityIdentifier("hanlin-trigger-edit-expressions")
+            if HanlinTriggerExpressionEditing.hasInvalidExpressionDraft(invalidFields) {
+                Text(HanlinTriggerExpressionText.string(
+                    "Correct the expression or complete trigger JSON draft before opening the visual editor."))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             HanlinWorkflowCodableField(text("trigger.inputs"), key: "trigger-inputs",
                 value: $draft.inputs, validity: validity)
+                .id("inputs-expressions-" + expressionGeneration.uuidString)
             if draft.target == .agent {
                 HanlinWorkflowCodableField(text("trigger.task"), key: "trigger-task",
-                    value: Binding(get: { draft.task ?? .reference("/event/payload/task") },
-                        set: { draft.task = $0 }), validity: validity)
-                .onAppear { if draft.task == nil { draft.task = .reference("/event/payload/task") } }
+                    value: $draft.task, validity: validity)
+                    .id("task-expressions-" + expressionGeneration.uuidString)
             }
             NavigationLink(HanlinAgentEditorText.string("Expressions and conditions")) { HanlinWorkflowExpressionHelpView() }
             Text("/event/payload\n/event/kind\n/event/sourceID\n/event/correlationID\n/event/occurredAt")

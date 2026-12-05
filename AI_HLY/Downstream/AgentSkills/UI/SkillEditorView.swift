@@ -1,6 +1,14 @@
+import Foundation
 import HanlinLocalization
+import HanlinSkillFormat
 import SwiftUI
 import HanlinPlatformContracts
+
+private enum SkillEditorSaveGuardL10n {
+    static func string(_ key: String) -> String {
+        HanlinLocalization.bundle.localizedString(forKey: key, value: nil, table: "SkillEditorSaveGuard")
+    }
+}
 
 enum SkillEditorMode: Identifiable {
     case create
@@ -33,69 +41,117 @@ struct SkillEditorView: View {
     @State private var triggerHintsText: String = ""
     @State private var keywordsText: String = ""
     @State private var errorMessage: String? = nil
+    @State private var openingSnapshot: SkillEditorSaveGuard.Snapshot?
+    @State private var hasSaveConflict = false
 
     init(mode: SkillEditorMode, onSaved: @escaping () -> Void = {}) {
         self.mode = mode
         self.onSaved = onSaved
+        let initial = Self.openingContent(for: mode)
+        // Both the visible draft and its source comparison are retained State.
+        // SwiftUI reinitialization must not pair new source bytes with old fields.
+        _openingSnapshot = State(initialValue: initial.snapshot)
+        _rawID = State(initialValue: initial.descriptor?.id.rawValue ?? "")
+        _title = State(initialValue: initial.descriptor?.title.preferredValue() ?? "")
+        _summary = State(initialValue: initial.descriptor?.summary.preferredValue() ?? "")
+        let bodyText: String
+        if let descriptor = initial.descriptor, case .inline(let text) = descriptor.instructions { bodyText = text }
+        else { bodyText = "" }
+        _instructions = State(initialValue: bodyText)
+        _selectedTools = State(initialValue: Set(initial.descriptor?.preferredToolIDs ?? []))
+        _preferredToolsText = State(initialValue: initial.descriptor?.preferredToolIDs.joined(separator: ", ") ?? "")
+        _triggerHintsText = State(initialValue: initial.descriptor?.triggerHints.joined(separator: ", ") ?? "")
+        _keywordsText = State(initialValue: initial.descriptor?.keywords.joined(separator: ", ") ?? "")
+    }
+
+    private static func openingContent(for mode: SkillEditorMode) -> (descriptor: HanlinSkillDescriptor?, snapshot: SkillEditorSaveGuard.Snapshot?) {
         switch mode {
         case .create:
-            _rawID = State(initialValue: "")
-            _title = State(initialValue: "")
-            _summary = State(initialValue: "")
-            _instructions = State(initialValue: "")
-            _selectedTools = State(initialValue: [])
-            _preferredToolsText = State(initialValue: "")
-            _triggerHintsText = State(initialValue: "")
-            _keywordsText = State(initialValue: "")
-
+            return (nil, nil)
         case .editCustom(let record):
-            _rawID = State(initialValue: record.descriptor.id.rawValue)
-            _title = State(initialValue: record.descriptor.title.preferredValue())
-            _summary = State(initialValue: record.descriptor.summary.preferredValue())
-            let bodyText: String
-            if case .inline(let t) = record.descriptor.instructions {
-                bodyText = t
-            } else {
-                bodyText = ""
+            return (record.descriptor, snapshot(id: record.id, kind: .custom,
+                document: record.isOverride ? nil : record.markdownDocument,
+                descriptor: record.descriptor, exists: true))
+        case .editOverride(let baseSkill, let existing):
+            // A same-ID custom record is not an override source. The detail
+            // screen can supply that record while the original override wins.
+            if let existing, existing.isOverride, existing.id == baseSkill.id {
+                return (existing.descriptor, snapshot(id: baseSkill.id, kind: .userOverride,
+                    document: existing.markdownDocument, descriptor: existing.descriptor, exists: true))
             }
-            _instructions = State(initialValue: bodyText)
-            _selectedTools = State(initialValue: Set(record.descriptor.preferredToolIDs))
-            _preferredToolsText = State(initialValue: record.descriptor.preferredToolIDs.joined(separator: ", "))
-            _triggerHintsText = State(initialValue: record.descriptor.triggerHints.joined(separator: ", "))
-            _keywordsText = State(initialValue: record.descriptor.keywords.joined(separator: ", "))
-
-        case .editOverride(let baseSkill, let existingOverride):
-            _rawID = State(initialValue: baseSkill.id.rawValue)
-            if let existing = existingOverride {
-                _title = State(initialValue: existing.descriptor.title.preferredValue())
-                _summary = State(initialValue: existing.descriptor.summary.preferredValue())
-                let bodyText: String
-                if case .inline(let t) = existing.descriptor.instructions {
-                    bodyText = t
-                } else {
-                    bodyText = ""
-                }
-                _instructions = State(initialValue: bodyText)
-                _selectedTools = State(initialValue: Set(existing.descriptor.preferredToolIDs))
-                _preferredToolsText = State(initialValue: existing.descriptor.preferredToolIDs.joined(separator: ", "))
-                _triggerHintsText = State(initialValue: existing.descriptor.triggerHints.joined(separator: ", "))
-                _keywordsText = State(initialValue: existing.descriptor.keywords.joined(separator: ", "))
-            } else {
-                _title = State(initialValue: baseSkill.title.preferredValue())
-                _summary = State(initialValue: baseSkill.summary.preferredValue())
-                let bodyText: String
-                if case .inline(let t) = baseSkill.instructions {
-                    bodyText = t
-                } else {
-                    bodyText = ""
-                }
-                _instructions = State(initialValue: bodyText)
-                _selectedTools = State(initialValue: Set(baseSkill.preferredToolIDs))
-                _preferredToolsText = State(initialValue: baseSkill.preferredToolIDs.joined(separator: ", "))
-                _triggerHintsText = State(initialValue: baseSkill.triggerHints.joined(separator: ", "))
-                _keywordsText = State(initialValue: baseSkill.keywords.joined(separator: ", "))
-            }
+            let current = currentContent(id: baseSkill.id, kind: .userOverride)
+            return (current.descriptor ?? baseSkill, current.snapshot)
         }
+    }
+
+    private static func snapshot(id: HanlinSkillID, kind: SkillEditorSaveGuard.SourceKind,
+                                 document: SkillMarkdownDocument?, descriptor: HanlinSkillDescriptor?,
+                                 exists: Bool) -> SkillEditorSaveGuard.Snapshot {
+        let identity = SkillEditorSaveGuard.SourceIdentity(skillID: id.rawValue, kind: kind)
+        guard exists else { return .init(identity: identity, content: .absent) }
+        guard let document, let descriptor, descriptor.id == id,
+              case .inline(let body) = descriptor.instructions,
+              Data(document.name.utf8) == Data(id.rawValue.utf8),
+              Data(document.displayTitle.utf8) == Data(descriptor.title.preferredValue().utf8),
+              Data(document.description.utf8) == Data(descriptor.summary.preferredValue().utf8),
+              Data(document.instructionBody.utf8) == Data(body.utf8),
+              let descriptorBytes = try? SkillEditorSaveGuard.descriptorBytes(descriptor) else {
+            return .init(identity: identity, content: .unavailable)
+        }
+        return .init(identity: identity, content: .present(document: document.originalSource, descriptor: descriptorBytes))
+    }
+
+    private static func currentContent(id: HanlinSkillID, kind: SkillEditorSaveGuard.SourceKind)
+        -> (descriptor: HanlinSkillDescriptor?, snapshot: SkillEditorSaveGuard.Snapshot) {
+        let store = SkillStore.shared
+        let descriptor: HanlinSkillDescriptor?
+        let exists: Bool
+        switch kind {
+        case .custom:
+            descriptor = store.allCustomSkillDescriptors().first { $0.id == id }
+            exists = store.directoryURL(for: id) != nil
+        case .userOverride:
+            descriptor = store.overrideDescriptor(for: id)
+            exists = store.hasOverride(for: id)
+        }
+        let document = store.markdownDocument(for: id, isOverride: kind == .userOverride)
+        return (descriptor, snapshot(id: id, kind: kind, document: document, descriptor: descriptor,
+                                     exists: exists || descriptor != nil || document != nil))
+    }
+
+    private func identifierIsOccupied(_ rawID: String) -> Bool {
+        guard let id = try? HanlinSkillID(validating: rawID) else { return false }
+        return SkillEditorSaveGuard.identifierIsOccupied(rawID,
+            installedIDs: HanlinSkillCatalog.shared.allInstalledSkills().map { $0.id.rawValue },
+            hasStoredSource: SkillStore.shared.directoryURL(for: id) != nil)
+    }
+
+    private func reloadLatestSkill() {
+        let id: HanlinSkillID
+        let kind: SkillEditorSaveGuard.SourceKind
+        switch mode {
+        case .create: return
+        case .editCustom(let record): id = record.id; kind = .custom
+        case .editOverride(let baseSkill, _): id = baseSkill.id; kind = .userOverride
+        }
+        let current = Self.currentContent(id: id, kind: kind)
+        guard case .present = current.snapshot.content, let descriptor = current.descriptor else {
+            errorMessage = SkillEditorSaveGuardL10n.string(current.snapshot.content == .absent
+                ? "This Skill is no longer available. Your draft is still in this editor."
+                : "The Skill source could not be read. Your draft is still in this editor.")
+            return
+        }
+        rawID = descriptor.id.rawValue
+        title = descriptor.title.preferredValue()
+        summary = descriptor.summary.preferredValue()
+        if case .inline(let text) = descriptor.instructions { instructions = text }
+        selectedTools = Set(descriptor.preferredToolIDs)
+        preferredToolsText = descriptor.preferredToolIDs.joined(separator: ", ")
+        triggerHintsText = descriptor.triggerHints.joined(separator: ", ")
+        keywordsText = descriptor.keywords.joined(separator: ", ")
+        openingSnapshot = current.snapshot
+        hasSaveConflict = false
+        errorMessage = nil
     }
 
     private var availableCanonicalTools: [HanlinSkillToolReference] {
@@ -109,7 +165,7 @@ struct SkillEditorView: View {
             return SkillL10n.string("Invalid Skill ID: use lowercase letters, numbers, hyphens, and underscores.")
         }
         if case .create = mode {
-            if HanlinSkillCatalog.shared.resolve(rawID: trimmed) != nil {
+            if identifierIsOccupied(trimmed) {
                 return SkillL10n.format("Skill '%@' already exists. Edit or override it instead.", trimmed)
             }
         }
@@ -176,6 +232,14 @@ struct SkillEditorView: View {
                             .foregroundColor(.red)
                             .font(HanlinTypography.footnote)
                             .accessibilityIdentifier("hanlin-skill-editor-save-error")
+                        if hasSaveConflict {
+                            Text(SkillEditorSaveGuardL10n.string("Reloading replaces this draft with the latest saved Skill."))
+                                .font(HanlinTypography.footnote)
+                            Button(SkillEditorSaveGuardL10n.string("Reload and replace draft")) {
+                                reloadLatestSkill()
+                            }
+                            .accessibilityIdentifier("hanlin-skill-editor-reload-latest")
+                        }
                     }
                 }
 
@@ -290,7 +354,7 @@ struct SkillEditorView: View {
                         save()
                     }
                     .bold()
-                    .disabled(!isFormValid)
+                    .disabled(!isFormValid || hasSaveConflict)
                     .accessibilityIdentifier("hanlin-skill-editor-save-button")
                 }
             }
@@ -340,11 +404,6 @@ struct SkillEditorView: View {
             return
         }
 
-        if case .create = mode, HanlinSkillCatalog.shared.resolve(rawID: trimmedID) != nil {
-            errorMessage = SkillL10n.format("Skill '%@' already exists. Edit or override it instead.", trimmedID)
-            return
-        }
-
         let trimmedSummary = summary.trimmingCharacters(in: .whitespacesAndNewlines)
         let effectiveSummary = trimmedSummary.isEmpty ? trimmedTitle : trimmedSummary
         let trimmedInstructions = instructions.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -363,29 +422,46 @@ struct SkillEditorView: View {
 
         do {
             switch mode {
-            case .create, .editCustom:
+            case .create:
+                try SkillEditorSaveGuard.requireAvailableIdentifier(trimmedID,
+                    installedIDs: HanlinSkillCatalog.shared.allInstalledSkills().map { $0.id.rawValue },
+                    hasStoredSource: SkillStore.shared.directoryURL(for: skillID) != nil)
                 try SkillStore.shared.saveCustomSkill(
-                    id: skillID,
-                    title: trimmedTitle,
-                    description: effectiveSummary,
-                    instructions: trimmedInstructions,
-                    preferredToolIDs: tools,
-                    triggerHints: hints,
-                    keywords: keywords
-                )
+                    id: skillID, title: trimmedTitle, description: effectiveSummary,
+                    instructions: trimmedInstructions, preferredToolIDs: tools,
+                    triggerHints: hints, keywords: keywords)
+            case .editCustom:
+                guard let openingSnapshot else { throw SkillEditorSaveGuard.Conflict.unavailableSource }
+                try SkillEditorSaveGuard.save(expected: openingSnapshot,
+                    current: Self.currentContent(id: skillID, kind: .custom).snapshot) {
+                    try SkillStore.shared.saveCustomSkill(
+                        id: skillID, title: trimmedTitle, description: effectiveSummary,
+                        instructions: trimmedInstructions, preferredToolIDs: tools,
+                        triggerHints: hints, keywords: keywords)
+                }
             case .editOverride(let baseSkill, _):
-                try SkillStore.shared.createOrUpdateOverride(
-                    for: baseSkill,
-                    newTitle: trimmedTitle,
-                    newDescription: effectiveSummary,
-                    newInstructions: trimmedInstructions,
-                    preferredToolIDs: tools,
-                    triggerHints: hints,
-                    keywords: keywords
-                )
+                guard let openingSnapshot else { throw SkillEditorSaveGuard.Conflict.unavailableSource }
+                try SkillEditorSaveGuard.save(expected: openingSnapshot,
+                    current: Self.currentContent(id: skillID, kind: .userOverride).snapshot) {
+                    try SkillStore.shared.createOrUpdateOverride(
+                        for: baseSkill, newTitle: trimmedTitle, newDescription: effectiveSummary,
+                        newInstructions: trimmedInstructions, preferredToolIDs: tools,
+                        triggerHints: hints, keywords: keywords)
+                }
             }
             onSaved()
             dismiss()
+        } catch let conflict as SkillEditorSaveGuard.Conflict {
+            switch conflict {
+            case .identifierCollision:
+                errorMessage = SkillL10n.format("Skill '%@' already exists. Edit or override it instead.", trimmedID)
+            case .changedSource:
+                hasSaveConflict = true
+                errorMessage = SkillEditorSaveGuardL10n.string("This Skill changed since editing began. Your draft is still in this editor.")
+            case .unavailableSource:
+                hasSaveConflict = true
+                errorMessage = SkillEditorSaveGuardL10n.string("The Skill source could not be read. Your draft is still in this editor.")
+            }
         } catch {
             errorMessage = error.localizedDescription
         }

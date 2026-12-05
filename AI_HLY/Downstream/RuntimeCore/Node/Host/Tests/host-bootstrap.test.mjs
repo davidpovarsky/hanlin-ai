@@ -254,3 +254,74 @@ test('An optional module initialization failure settles its admitted job and pre
   assert.equal((await host.request('/health')).body.ok, true);
   assert.equal((await host.request('/v1/runtime')).body.executions, 0);
 });
+
+
+for (const mode of ['generated', 'uppercase']) test('Install HTTP progress uses the admitted journal identity: ' + mode, async t => {
+  const host = await startHost(t, {failingModule: 'package-installer.mjs'});
+  const expected = mode === 'generated' ? undefined : randomUUID();
+  const admitted = await host.request('/v1/install', {
+    ...(expected ? {executionID: expected.toUpperCase(), operationID: expected.toUpperCase()} : {}),
+    serverID: randomUUID(), source: {kind: 'file', path: path.join(host.sandbox, 'unused.tgz')}, detached: true,
+  });
+  assert.equal(admitted.status, 200);
+  const id = admitted.body.executionID;
+  if (expected) assert.equal(id, expected);
+  await host.entered('package-installer.mjs');
+  const progress = await host.request('/v1/install/status/' + id);
+  assert.equal(progress.status, 200);
+  assert.equal(progress.body.progress.operationID, id);
+  assert.equal(progress.body.progress.phase, 'resolving');
+  await host.release('package-installer.mjs');
+  const terminal = await waitFor(async () => {
+    const {body} = await host.job(id);
+    return body.state === 'failed' ? body : false;
+  }, 'The same original journal must retain the controlled import failure');
+  assert.match(terminal.error, /fixture module initialization failed/);
+  assert.equal(terminal.progress.operationID, id);
+  const persisted = JSON.parse(await fs.readFile(path.join(host.root, 'jobs', 'node', id, 'job.json'), 'utf8'));
+  assert.equal(persisted.executionID, id);
+  assert.equal(persisted.progress.operationID, id);
+});
+
+for (const [label, workspace] of [
+  ['omitted', undefined], ['empty', ''], ['null', null], ['array', []],
+]) test('Execution HTTP requires a declared workspace: ' + label, async t => {
+  const host = await startHost(t);
+  const id = randomUUID();
+  const response = await host.request('/v1/executions', {
+    executionID: id, workspace, moduleKind: 'esm',
+    source: 'console.log("UNDECLARED_WORKSPACE_EXECUTED"); export default process.cwd();',
+  });
+  assert.equal(response.status, 400, JSON.stringify(response.body));
+  assert.match(response.body.error, /Execution workspace must be specified/);
+  const rejected = await host.job(id);
+  assert.equal(rejected.status, 200);
+  assert.equal(rejected.body.state, 'failed');
+  assert.equal(rejected.body.result, null);
+  assert.equal(rejected.body.stdoutBytes, 0);
+  assert.equal(rejected.body.stderrBytes, 0);
+  const persisted = JSON.parse(await fs.readFile(path.join(host.root, 'jobs', 'node', id, 'job.json'), 'utf8'));
+  assert.equal(persisted.state, 'failed');
+  assert.match(persisted.error, /Execution workspace must be specified/);
+  assert.equal((await host.request('/v1/runtime')).body.executions, 0);
+  assert.equal((await host.request('/health')).body.ok, true);
+  await host.untouched();
+});
+
+test('Execution HTTP keeps explicit external, relative and linked workspaces available', async t => {
+  const host = await startHost(t);
+  const workspace = path.join(host.sandbox, 'external workspace');
+  const linked = path.join(host.sandbox, 'linked workspace');
+  await fs.mkdir(workspace);
+  await fs.symlink(workspace, linked, 'dir');
+  for (const declared of [workspace, path.relative(process.cwd(), workspace), linked]) {
+    const response = await host.request('/v1/executions', {
+      executionID: randomUUID(), workspace: declared, moduleKind: 'esm',
+      source: 'console.log("declared workspace"); export default 42;',
+    });
+    assert.equal(response.status, 200, JSON.stringify(response.body));
+    assert.equal(response.body.stdout, 'declared workspace\n');
+    assert.equal(response.body.value, 42);
+  }
+  await host.untouched();
+});
