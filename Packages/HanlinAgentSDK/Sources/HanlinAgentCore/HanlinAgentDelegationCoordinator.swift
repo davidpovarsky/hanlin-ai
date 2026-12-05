@@ -57,6 +57,16 @@ public struct HanlinAgentDelegationRequest: Sendable, Identifiable {
         return member
     }
 
+    /// A reference from this exact saved parent/validated team, not model-supplied
+    /// revision metadata. The original coordinator still owns admission and scope.
+    public func configuredSavedReference(owner: HanlinAgentProfile) throws -> HanlinAgentChildReference? {
+        let member = try configuredTeamMember(owner: owner)
+        let references = (owner.children + (member?.savedAgentReferences ?? []))
+            .filter { $0.agentID == profile.id }
+        return references.first { $0.revision == profile.revision }
+            ?? references.first { $0.revision == nil }
+    }
+
     fileprivate func resolvingDependencies(_ values: [HanlinAgentDelegationResult]) throws -> Self {
         var copy = self
         copy.dependencyResults = values
