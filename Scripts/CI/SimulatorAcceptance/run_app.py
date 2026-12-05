@@ -23,6 +23,95 @@ def command(args, **kwargs):
     return subprocess.check_output(args, text=True, **kwargs).strip()
 
 
+
+def recorded_freshness_probe(args, folder, name, timeout_seconds):
+    """Retain each bounded probe separately; a failed probe is never absence."""
+    output = folder / f"{name}.stdout"
+    errors = folder / f"{name}.stderr"
+    process = folder / f"{name}.process.json"
+    gate.require(not any(path.exists() for path in (output, errors, process)),
+                 "Refusing to overwrite existing freshness evidence")
+    try:
+        result, receipt = captured(args, timeout_seconds=timeout_seconds)
+    except BaseException as error:
+        gate.write(process, {"argv": [str(arg) for arg in args],
+                             "deadline_seconds": timeout_seconds, "error": repr(error),
+                             "termination": getattr(error, "termination", None)})
+        raise
+    output.write_text(result.stdout)
+    errors.write_text(result.stderr)
+    gate.write(process, receipt)
+    return result, receipt
+
+
+def freshness_group_closed(receipt):
+    end = receipt.get("termination", {})
+    group = receipt.get("owned_process_group")
+    return (type(group) is int and group > 0
+            and end.get("owned_process_group") == group
+            and receipt.get("process_exit_code") is not None
+            and end.get("exit_code") == receipt["process_exit_code"]
+            and bool(receipt.get("finished_utc"))
+            and end.get("owned_process_group_empty") is True
+            and end.get("owned_group_status") == "CONFIRMED_EMPTY")
+
+
+def freshness_completed(result, receipt, code):
+    return (result.returncode == code and receipt.get("process_exit_code") == code
+            and receipt.get("timed_out") is False and freshness_group_closed(receipt)
+            and receipt["termination"].get("forced_kill") is False)
+
+
+def qualified_app_absence(result, receipt):
+    return (freshness_completed(result, receipt, 2) and not result.stdout.strip()
+            and "(domain=NSPOSIXErrorDomain, code=2)" in result.stderr)
+
+
+def require_fresh_app_container(device, bundle_id, folder):
+    """At most two original 30-second absence probes, separated by real readiness."""
+    probe = ["xcrun", "simctl", "get_app_container", device, bundle_id, "data"]
+    first, first_receipt = recorded_freshness_probe(probe, folder, "freshness-probe-01", 30)
+    qualified_attempt = 1
+    if not qualified_app_absence(first, first_receipt):
+        gate.require(first.returncode == 124 and first_receipt.get("timed_out") is True
+                     and freshness_group_closed(first_receipt),
+                     "App absence was not observed; preexisting data, terminal error or unresolved cleanup blocks execution")
+        # The first timeout remains failed evidence. Only its fully closed owned
+        # group permits one readiness sequence and one new negative query.
+        boot, boot_receipt = recorded_freshness_probe(
+            ["xcrun", "simctl", "bootstatus", device, "-b"], folder, "freshness-readiness-boot", 120)
+        gate.require(freshness_completed(boot, boot_receipt, 0), "Simulator readiness did not complete")
+        apps, apps_receipt = recorded_freshness_probe(
+            ["xcrun", "simctl", "listapps", device], folder, "freshness-readiness-apps", 30)
+        gate.require(freshness_completed(apps, apps_receipt, 0), "LaunchServices did not return its application catalog")
+        # simctl emits an OpenStep property list. The native converter also
+        # accepts XML/binary plists and JSON without evaluating any shell text.
+        converted, converted_receipt = recorded_freshness_probe(
+            ["/usr/bin/plutil", "-convert", "json", "-o", "-",
+             str(folder / "freshness-readiness-apps.stdout")],
+            folder, "freshness-readiness-catalog", 30)
+        gate.require(freshness_completed(converted, converted_receipt, 0),
+                     "LaunchServices catalog is not a valid property list")
+        try:
+            catalog = json.loads(converted.stdout)
+        except (TypeError, ValueError) as error:
+            raise gate.GateError("LaunchServices catalog conversion did not return JSON") from error
+        gate.require(isinstance(catalog, dict) and bool(catalog)
+                     and all(isinstance(key, str) and isinstance(value, dict)
+                             and value.get("CFBundleIdentifier") == key for key, value in catalog.items()),
+                     "LaunchServices catalog is not a nonempty application dictionary")
+        gate.require(bundle_id not in catalog, "Refusing an already installed acceptance app")
+        second, second_receipt = recorded_freshness_probe(probe, folder, "freshness-probe-02", 30)
+        gate.require(qualified_app_absence(second, second_receipt),
+                     "Second bounded probe did not establish app-data absence")
+        qualified_attempt = 2
+    gate.write(folder / "freshness-verification.json",
+               {"device_udid": device, "bundle_id": bundle_id, "status": "VERIFIED_ABSENT",
+                "qualified_probe_attempt": qualified_attempt, "probe_deadline_seconds": 30,
+                "first_probe_was_timeout": qualified_attempt == 2,
+                "first_timeout_is_absence_evidence": False})
+
+
 def production_import_settings(repo: Path):
     """Use the canonical importer recipe without making the app a unit host."""
     location = repo / "Scripts/CI/IntegrationValidation/run_cache_app_native.py"
@@ -285,8 +374,7 @@ def main(argv=None):
             try:
                 gate.require(logged(["xcrun", "simctl", "boot", device], folder / "boot-command.log") == 0, "Simulator boot command failed")
                 gate.require(logged(["xcrun", "simctl", "bootstatus", device, "-b"], folder / "boot.log") == 0, "Simulator did not boot")
-                container = subprocess.run(["xcrun", "simctl", "get_app_container", device, policy["app_bundle_id"], "data"], capture_output=True, text=True, timeout=30)
-                gate.require(container.returncode != 0, "Refusing preexisting app data before destructive acceptance fixture")
+                require_fresh_app_container(device, policy["app_bundle_id"], folder)
                 gate.write(folder / "device-creation.json", {"device_udid": device, "created_by_this_run": True, "was_in_original_inventory": False, "preexisting_app_container": False, "fixture_reseeds_each_launch": True, "relaunch_persistence_coverage": False})
                 env = dict(os.environ, TEST_RUNNER_HANLIN_SIM_ACCEPTANCE_LOCALE=variant["locale"], TEST_RUNNER_HANLIN_SIM_ACCEPTANCE_FAMILY=family)
                 selectors = [f"-only-testing:{selector}" for selector in variant["selectors"]]

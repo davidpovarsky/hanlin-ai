@@ -7,6 +7,7 @@ from __future__ import annotations
 import datetime
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import signal
@@ -174,10 +175,16 @@ def logged(args, log: Path, env=None):
     return code
 
 
-def captured(args):
-    """Bounded owned execution when stdout needs filtering before persistence."""
+def captured(args, *, timeout_seconds=None):
+    """Bounded owned execution; callers may only tighten the original deadline."""
+    limit = deadline(args)
+    if timeout_seconds is not None:
+        if (type(timeout_seconds) not in (int, float) or not math.isfinite(timeout_seconds)
+                or not 0 < timeout_seconds <= limit):
+            raise ValueError("Captured timeout must be finite, positive and no longer than the original deadline")
+        limit = timeout_seconds
     record = {"argv": [str(a) for a in args], "started_utc": utc(),
-              "deadline_seconds": deadline(args), "timed_out": False}
+              "deadline_seconds": limit, "timed_out": False}
     process = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                text=True, encoding="utf-8", start_new_session=True)
     record["owned_process_group"] = process.pid
