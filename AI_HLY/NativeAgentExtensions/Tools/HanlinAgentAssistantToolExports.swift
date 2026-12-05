@@ -297,10 +297,14 @@ private struct HanlinDelegateAgentsTool: NativeTool {
                 guard case .object(let item) = item, case .string(let task)? = item["task"],
                       (item["agent_id"] != nil) != (item["profile"] != nil) else { throw HanlinHostError.invalidArguments }
                 let profile: HanlinAgentProfile
-                if case .string(let raw)? = item["agent_id"], let id = UUID(uuidString: raw),
-                   let selected = session.availableAgentProfiles.first(where: { $0.id == id }) {
-                    try HanlinAgentAssistantToolExports.requireCurrent(selected, context: modelContext)
-                    profile = selected
+                if case .string(let raw)? = item["agent_id"], let id = UUID(uuidString: raw) {
+                    // Only this original parent's saved child declaration can pin a
+                    // historical revision. Model arguments never choose history.
+                    let references = parent.children.filter { $0.agentID == id }
+                    guard references.count <= 1 else { throw HanlinHostError.staleContext }
+                    profile = try HanlinAgentAssistantToolExports.resolveSavedProfile(
+                        references.first ?? .init(agentID: id),
+                        availableProfiles: session.availableAgentProfiles, context: modelContext)
                 } else if let value = item["profile"], parent.runtime.allowsDynamicChildren {
                     profile = try .imported(from: value.canonicalJSONData(limits: .unbounded))
                 } else { throw HanlinHostError.denied }
