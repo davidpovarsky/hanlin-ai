@@ -30,6 +30,7 @@ struct HanlinDisclosureLifecycleTests {
             let opening = try await host.waitForSample {
                 $0.footerY > closed.footerY + 3 && $0.footerY < open.footerY - 3
             }
+            defer { try? host.record(opening, name: "\(interruption.rawValue)-opening") }
             let openingDuration = ChatMotionConfiguration.forPreset(.gentleSqueeze).openingDuration
             try #require(openingStart.duration(to: clock.now) < .seconds(openingDuration / 2),
                 "The native fixture must observe the transition before its ordinary endpoint")
@@ -49,6 +50,7 @@ struct HanlinDisclosureLifecycleTests {
             let closing = try await host.waitForSample {
                 $0.footerY > closed.footerY + 3 && $0.footerY < open.footerY - 3
             }
+            defer { try? host.record(closing, name: "\(interruption.rawValue)-closing") }
             let closingDuration = ChatMotionConfiguration.forPreset(.gentleSqueeze).closingDuration
             try #require(closingStart.duration(to: clock.now) < .seconds(closingDuration / 2))
             interruption.apply(to: control)
@@ -65,10 +67,6 @@ struct HanlinDisclosureLifecycleTests {
             try host.requireOriginal(original, attached: true)
             #expect(host.recorder.creations == 1,
                 "A policy interruption must not replace the original editor or its selection")
-            // Encoding evidence must not consume the unchanged early-frame
-            // budget or defer applying the interruption to the original view.
-            try host.record(opening, name: "\(interruption.rawValue)-opening")
-            try host.record(closing, name: "\(interruption.rawValue)-closing")
             try host.record(interruptedClosed, name: "\(interruption.rawValue)-settled")
         }
     }
@@ -424,22 +422,26 @@ struct HanlinDisclosureLifecycleTests {
                     bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue))
                 context.draw(crop, in: CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)))
             }
-            let rows = (0..<height).filter { y in
-                let green = (0..<width).reduce(0) { total, x in
-                    let i = (y * width + x) * 4
-                    return total + (rgba[i] < 40 && rgba[i + 1] > 220 && rgba[i + 2] < 40 ? 1 : 0)
+            // Inspect every original pixel with the same two marker thresholds.
+            // One bounded pass avoids closure/allocation overhead in the timed
+            // native observation without sampling fewer pixels or easing its bound.
+            var rows: [Int] = []
+            var anchorRows: [Int] = []
+            rgba.withUnsafeBufferPointer { pixels in
+                for y in 0..<height {
+                    var green = 0, red = 0
+                    for x in 0..<width {
+                        let i = (y * width + x) * 4
+                        let r = pixels[i], g = pixels[i + 1], b = pixels[i + 2]
+                        if r < 40 && g > 220 && b < 40 { green += 1 }
+                        if r > 220 && g < 40 && b < 40 { red += 1 }
+                    }
+                    if green > width * 3 / 4 { rows.append(y) }
+                    if red > width * 3 / 4 { anchorRows.append(y) }
                 }
-                return green > width * 3 / 4
             }
             try #require(rows.count >= 3 && rows.count <= 8,
                 "The actual native footer must be visible as one bounded green strip")
-            let anchorRows = (0..<height).filter { y in
-                let red = (0..<width).reduce(0) { total, x in
-                    let i = (y * width + x) * 4
-                    return total + (rgba[i] > 220 && rgba[i + 1] < 40 && rgba[i + 2] < 40 ? 1 : 0)
-                }
-                return red > width * 3 / 4
-            }
             if anchorRows.count < 2 || anchorRows.count > 6 {
                 if let png = UIImage(cgImage: crop).pngData() {
                     Attachment.record(png, named: "disclosure-missing-native-anchor.png")
