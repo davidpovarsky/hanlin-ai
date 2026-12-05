@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "05f9da9f5",
+  "recoveredOriginal": "53177a335c49ac0162ebbee05467094620275d73",
+  "base": "6d6828dea8297a73b0675a2d06a7b75b37f19462",
+  "status": "NATIVE_COMPONENT_PASS_APP_PENDING",
+  "nativeMethods": 12,
+  "parameterizedCasesAndNonparameterizedTests": 32,
+  "failures": 0,
+  "skips": 0,
+  "compiler": "Apple Swift6.4 on Mac1 arm64 macOS27",
+  "productSourceUnchangedByTestRepair": true,
+  "exactAssertionInverseToOriginal": true,
+  "mutationCallsHoisted": 49,
+  "testOriginalSHA256": "69bd5afaeb0b3029d35e3903bd8b0bc8fdd0cdd87c9075a98bbf84de64df0b3b",
+  "testCorrectedSHA256": "033ae4de1f01ae6e437fc8acbee05f44aee64157c58c9725809fc57f88ce2296",
+  "applicationSourceMembershipRequired": [
+    "AI_HLY/Downstream/RuntimeCore/UI/NodePackageOperationPresentation.swift"
+  ],
+  "testMembershipRequired": [
+    "AI_HLYTests/NodePackagesPresentationTests.swift"
+  ],
+  "existingViewHook": "AI_HLY/Downstream/RuntimeCore/UI/NodePackagesView.swift",
+  "localizations": "Existing RuntimeLocalizable original cancellation key verified EN/HE/zh-Hans",
+  "notRun": [
+    "App typecheck with actualRuntimeCore",
+    "native package install/probe/cancel UI interactions",
+    "phone/tablet RTL/VoiceOver"
+  ],
+  "nextWaveOnly": true
+}

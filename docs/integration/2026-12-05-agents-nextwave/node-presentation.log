@@ -1,0 +1,64 @@
+Building for debugging...
+[1 / 21]
+[2 / 13] NodePackagePresentationComponentTests-product
+[4 / 15] NodePackagePresentationComponentTests-product
+[7 / 13] NodePackagePresentationComponentTests-product
+[9 / 13] NodePackagePresentationComponentTests-product
+Build complete! (1,89 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite NodePackagesPresentationTests started.
+◇ Test onlyTheLatestPassiveReadCanPublish(_:) started.
+◇ Test cancellationKeepsTheActiveOperationUntilItActuallyEnds(_:) started.
+◇ Test passiveRefreshCannotDisplaceAnOwnedActionRead() started.
+◇ Test unreadAndLoadingInventoryAreNeverSuccessfulEmptyReads() started.
+◇ Test failedRefreshNeverQualifiesEmptyAndRetainsPriorSnapshotKnowledge(_:) started.
+◇ Test finishedActionCannotPublishAnUnfinishedInventoryRead() started.
+◇ Test oldCompletionCannotRetireTheNextOperation(_:) started.
+◇ Test returnedSuccessAfterCancellationStillBelongsToItsRequest() started.
+◇ Test onlyMutationsInvalidateACompletedInventorySnapshot(_:) started.
+◇ Test actionRetainsExactCapturedInput(_:) started.
+◇ Test successfulOwnedReadDoesNotEndPendingCancellation() started.
+◇ Test case passing 1 argument obsoleteSucceeded → false to onlyTheLatestPassiveReadCanPublish(_:) started.
+◇ Test case passing 1 argument obsoleteSucceeded → true to onlyTheLatestPassiveReadCanPublish(_:) started.
+◇ Test case passing 1 argument action → .preview to cancellationKeepsTheActiveOperationUntilItActuallyEnds(_:) started.
+◇ Test startingAnActionInvalidatesAnEarlierPassiveRead(_:) started.
+◇ Test case passing 1 argument action → .preview to oldCompletionCannotRetireTheNextOperation(_:) started.
+◇ Test case passing 1 argument action → .install to cancellationKeepsTheActiveOperationUntilItActuallyEnds(_:) started.
+◇ Test case passing 1 argument action → .uninstall to cancellationKeepsTheActiveOperationUntilItActuallyEnds(_:) started.
+◇ Test case passing 1 argument action → .uninstall to oldCompletionCannotRetireTheNextOperation(_:) started.
+◇ Test case passing 1 argument action → .install to oldCompletionCannotRetireTheNextOperation(_:) started.
+◇ Test case passing 1 argument input → Input(name: "alpha", version: nil) to actionRetainsExactCapturedInput(_:) started.
+◇ Test case passing 1 argument hasPriorSnapshot → false to failedRefreshNeverQualifiesEmptyAndRetainsPriorSnapshotKnowledge(_:) started.
+◇ Test case passing 1 argument action → .probe to oldCompletionCannotRetireTheNextOperation(_:) started.
+◇ Test case passing 1 argument hasPriorSnapshot → true to failedRefreshNeverQualifiesEmptyAndRetainsPriorSnapshotKnowledge(_:) started.
+◇ Test case passing 1 argument input → Input(name: " two words ", version: Optional("  next ")) to actionRetainsExactCapturedInput(_:) started.
+◇ Test case passing 1 argument action → .probe to cancellationKeepsTheActiveOperationUntilItActuallyEnds(_:) started.
+◇ Test case passing 1 argument action → .uninstall to startingAnActionInvalidatesAnEarlierPassiveRead(_:) started.
+◇ Test case passing 1 argument expected → InventoryExpectation(action: NodePackagePresentationComponent.NodePackageOperationPresentation.Action.probe, preservesCurrent: true) to onlyMutationsInvalidateACompletedInventorySnapshot(_:) started.
+◇ Test case passing 1 argument action → .preview to startingAnActionInvalidatesAnEarlierPassiveRead(_:) started.
+◇ Test case passing 1 argument action → .install to startingAnActionInvalidatesAnEarlierPassiveRead(_:) started.
+◇ Test case passing 1 argument expected → InventoryExpectation(action: NodePackagePresentationComponent.NodePackageOperationPresentation.Action.preview, preservesCurrent: true) to onlyMutationsInvalidateACompletedInventorySnapshot(_:) started.
+◇ Test case passing 1 argument input → Input(name: "@scope/pkg", version: Optional("")) to actionRetainsExactCapturedInput(_:) started.
+◇ Test case passing 1 argument expected → InventoryExpectation(action: NodePackagePresentationComponent.NodePackageOperationPresentation.Action.uninstall, preservesCurrent: false) to onlyMutationsInvalidateACompletedInventorySnapshot(_:) started.
+✔ Test unreadAndLoadingInventoryAreNeverSuccessfulEmptyReads() passed after 0.001 seconds.
+◇ Test case passing 1 argument action → .probe to startingAnActionInvalidatesAnEarlierPassiveRead(_:) started.
+◇ Test case passing 1 argument expected → InventoryExpectation(action: NodePackagePresentationComponent.NodePackageOperationPresentation.Action.install, preservesCurrent: false) to onlyMutationsInvalidateACompletedInventorySnapshot(_:) started.
+✔ Test returnedSuccessAfterCancellationStillBelongsToItsRequest() passed after 0.001 seconds.
+✔ Test finishedActionCannotPublishAnUnfinishedInventoryRead() passed after 0.001 seconds.
+✔ Test onlyTheLatestPassiveReadCanPublish(_:) with 2 test cases passed after 0.001 seconds.
+✔ Test oldCompletionCannotRetireTheNextOperation(_:) with 4 test cases passed after 0.001 seconds.
+✔ Test cancellationKeepsTheActiveOperationUntilItActuallyEnds(_:) with 4 test cases passed after 0.001 seconds.
+✔ Test passiveRefreshCannotDisplaceAnOwnedActionRead() passed after 0.001 seconds.
+◇ Test case passing 1 argument input → Input(name: "שלום", version: Optional("גרסה")) to actionRetainsExactCapturedInput(_:) started.
+✔ Test failedRefreshNeverQualifiesEmptyAndRetainsPriorSnapshotKnowledge(_:) with 2 test cases passed after 0.001 seconds.
+◇ Test case passing 1 argument input → Input(name: "é", version: Optional("é")) to actionRetainsExactCapturedInput(_:) started.
+✔ Test successfulOwnedReadDoesNotEndPendingCancellation() passed after 0.001 seconds.
+✔ Test onlyMutationsInvalidateACompletedInventorySnapshot(_:) with 4 test cases passed after 0.001 seconds.
+◇ Test case passing 1 argument input → Input(name: "", version: Optional("")) to actionRetainsExactCapturedInput(_:) started.
+◇ Test case passing 1 argument input → Input(name: "é", version: Optional("é")) to actionRetainsExactCapturedInput(_:) started.
+✔ Test startingAnActionInvalidatesAnEarlierPassiveRead(_:) with 4 test cases passed after 0.001 seconds.
+✔ Test actionRetainsExactCapturedInput(_:) with 7 test cases passed after 0.001 seconds.
+✔ Suite NodePackagesPresentationTests passed after 0.001 seconds.
+✔ Test run with 12 tests in 1 suite passed after 0.001 seconds.

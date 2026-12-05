@@ -1,0 +1,26 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "15",
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-node-presentation",
+    "--scratch-path",
+    "/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-node-presentation/.build",
+    "-j",
+    "2",
+    "--parallel",
+    "--num-workers",
+    "2",
+    "--xunit-output",
+    "/Users/m1/builds/hanlin-agents-nextwave-7d404929/evidence/node-presentation.xml"
+  ],
+  "returncode": 0,
+  "durationSeconds": 4.365,
+  "completedAt": "2026-12-05T17:36:09.416952+00:00",
+  "scope": "Original Foundation presentation source and original authored test methods; no App/native runtime/SwiftUI claim",
+  "filesUnchanged": true
+}

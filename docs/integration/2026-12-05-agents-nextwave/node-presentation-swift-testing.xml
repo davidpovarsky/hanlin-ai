@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="TestResults" errors="0" tests="12" failures="0" skipped="0" time="0.001523792">
+    <testcase classname="NodePackagePresentationComponentTests.NodePackagesPresentationTests" name="unreadAndLoadingInventoryAreNeverSuccessfulEmptyReads()" time="0.000618291" />
+    <testcase classname="NodePackagePresentationComponentTests.NodePackagesPresentationTests" name="passiveRefreshCannotDisplaceAnOwnedActionRead()" time="0.000771875" />
+    <testcase classname="NodePackagePresentationComponentTests.NodePackagesPresentationTests" name="startingAnActionInvalidatesAnEarlierPassiveRead(_:)" time="0.000637208" />
+    <testcase classname="NodePackagePresentationComponentTests.NodePackagesPresentationTests" name="onlyTheLatestPassiveReadCanPublish(_:)" time="0.000681833" />
+    <testcase classname="NodePackagePresentationComponentTests.NodePackagesPresentationTests" name="actionRetainsExactCapturedInput(_:)" time="0.000833458" />
+    <testcase classname="NodePackagePresentationComponentTests.NodePackagesPresentationTests" name="onlyMutationsInvalidateACompletedInventorySnapshot(_:)" time="0.000788417" />
+    <testcase classname="NodePackagePresentationComponentTests.NodePackagesPresentationTests" name="returnedSuccessAfterCancellationStillBelongsToItsRequest()" time="0.000671708" />
+    <testcase classname="NodePackagePresentationComponentTests.NodePackagesPresentationTests" name="finishedActionCannotPublishAnUnfinishedInventoryRead()" time="0.000682084" />
+    <testcase classname="NodePackagePresentationComponentTests.NodePackagesPresentationTests" name="cancellationKeepsTheActiveOperationUntilItActuallyEnds(_:)" time="0.000786625" />
+    <testcase classname="NodePackagePresentationComponentTests.NodePackagesPresentationTests" name="successfulOwnedReadDoesNotEndPendingCancellation()" time="0.000845292" />
+    <testcase classname="NodePackagePresentationComponentTests.NodePackagesPresentationTests" name="failedRefreshNeverQualifiesEmptyAndRetainsPriorSnapshotKnowledge(_:)" time="0.000766667" />
+    <testcase classname="NodePackagePresentationComponentTests.NodePackagesPresentationTests" name="oldCompletionCannotRetireTheNextOperation(_:)" time="0.000692208" />
+  </testsuite>
+</testsuites>
