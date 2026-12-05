@@ -657,7 +657,12 @@ private struct DelegationScriptModel: LanguageModelV3 {
         let coordinator = HanlinAgentDelegationCoordinator(parent: parent, parentRunID: UUID(),
             parentProfile: value.owner) { request in
                 #expect(request.profile == value.original)
-                #expect(try request.configuredSavedReference(owner: value.owner)?.revision == 1)
+                do {
+                    let reference = try request.configuredSavedReference(owner: value.owner)
+                    #expect(reference?.revision == 1)
+                } catch {
+                    Issue.record(error, "The admitted retained request must preserve its exact saved reference.")
+                }
                 return self.session(parent: parent, source: source, store: store, modelID: request.profile.model.modelID)
             }
         let results = try await coordinator.runTeam(invocation.requests)
