@@ -104,6 +104,16 @@ public final class AssistantCapabilitySession {
         }
     }
 
+    /// A retained agent's own deterministic workflow operation inherits the live
+    /// session authority. It is not a historical child/self-reference or catalog grant.
+    func requireRetainedHostOperation(_ profile: HanlinAgentProfile, current: HanlinAgentProfile,
+                                      parent: HanlinHostSession, context: ModelContext?) throws {
+        guard agentProfile == profile, retainedAgentAuthority == current, hostSession == parent else {
+            throw HanlinHostError.staleContext
+        }
+        try HanlinAgentAssistantToolExports.requireSelected(profile, current: current, context: context)
+    }
+
     /// Installed exactly once by the original Session owner before dispatch. Catalog
     /// selection/preparation cannot turn a selected profile into filesystem authority.
     func bindHostSession(_ identity: HanlinHostSession) throws {

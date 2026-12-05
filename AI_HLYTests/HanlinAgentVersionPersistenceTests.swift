@@ -1,6 +1,7 @@
 import Foundation
 import HanlinAgentCore
 import HanlinHostContracts
+import HanlinPlatformContracts
 import SwiftData
 import Testing
 @testable import AI_Hanlin
@@ -311,4 +312,190 @@ import Testing
         }
     }
 
+
+    private func savedParent(children: [HanlinAgentChildReference],
+                             context: ModelContext) throws -> HanlinAgentProfile {
+        let parent = HanlinAgentProfile(name: "Parent", model: .init(provider: "fixture", modelID: "base"),
+            children: children)
+        let row = AllModels(id: parent.id, name: "base_agent_" + parent.id.uuidString,
+            displayName: parent.name, identity: "agent", position: 2, company: "fixture")
+        try row.setAgentProfile(parent, in: context)
+        context.insert(row); try context.save()
+        return try #require(row.agentProfileSnapshot())
+    }
+
+    private func hostSession(conversationID: UUID = UUID()) throws -> HanlinHostSession {
+        .init(conversationID: conversationID, context: .init(
+            namespace: try .init(app: "agent-version-tests", account: "fixture",
+                                 workspace: "isolated", space: UUID().uuidString),
+            sceneID: UUID(), generation: UUID()))
+    }
+
+    @Test(arguments: ["retained", "current", "unversioned", "unconfigured"])
+    func directSavedChildToolUsesOnlyParentsPinnedRevision(selection: String) async throws {
+        let (container, row, original) = try fixture()
+        let context = container.mainContext
+        var next = original; next.instructions = "Current configuration"
+        try row.setAgentProfile(next); try context.save()
+        let current = try #require(row.agentProfileSnapshot())
+        let children: [HanlinAgentChildReference]
+        switch selection {
+        case "retained": children = [.init(agentID: original.id, revision: original.revision)]
+        case "current": children = [.init(agentID: original.id, revision: current.revision)]
+        case "unversioned": children = [.init(agentID: original.id)]
+        default: children = []
+        }
+        let parent = try savedParent(children: children, context: context)
+        let before = row.agentProfileHistoryJSON
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let capabilities = AssistantCapabilitySession(isTemporaryChat: true,
+            resultStore: ToolResultStore(directory: directory), agentProfile: parent,
+            availableAgentProfiles: [current])
+        let captured = VersionDelegationCapture()
+        capabilities.delegateAgents = { requests in
+            captured.requests = requests
+            // This fixture observes the real tool's selection boundary. The original
+            // Coordinator/session execution is covered separately by native SDK tests.
+            return requests.map { .init(delegationID: $0.id, profile: $0.profile,
+                parentToolCallID: $0.parentToolCallID, outcome: .completed, text: "selection fixture") }
+        }
+        let tool = try #require(HanlinAgentAssistantToolExports.tools(profiles: [current])
+            .first { $0.name == HanlinAgentAssistantToolExports.delegationName })
+        // A model-supplied revision field cannot create a retained authority.
+        let wire = """
+        {"agents":[{"agent_id":"\(original.id.uuidString)","task":"Select original child","revision":1}]}
+        """
+        let result = await tool.execute(argumentsJSON: wire, context: .init(localeIdentifier: "en",
+            modelContext: context, toolCallID: "version-selection", capabilitySession: capabilities))
+        let selected = try #require(captured.requests.first)
+        #expect(captured.requests.count == 1 && result.outcome == .succeeded)
+        #expect(selected.profile == (selection == "retained" ? original : current))
+        #expect(selected.parentToolCallID == "version-selection")
+        #expect(try row.agentProfileSnapshot() == current && row.agentProfileHistoryJSON == before)
+        #expect(try HanlinAgentAssistantToolExports.profiles(in: context)
+            .filter { $0.id == original.id } == [current])
+    }
+
+    @Test(arguments: ["missing", "advanced", "deleted", "unavailable", "ambiguous"])
+    func directSavedChildToolRejectsMissingOrStaleHistory(reason: String) async throws {
+        let (container, row, original) = try fixture()
+        let context = container.mainContext
+        var next = original; next.name = "Second"
+        try row.setAgentProfile(next); try context.save()
+        let current = try #require(row.agentProfileSnapshot())
+        let parent = try savedParent(children: [.init(agentID: original.id,
+            revision: reason == "missing" ? 99 : original.revision)], context: context)
+        var available = [current]
+        if reason == "advanced" {
+            let other = ModelContext(container); other.autosaveEnabled = false
+            let stored = try #require(other.fetch(FetchDescriptor<AllModels>())
+                .first { $0.id == original.id })
+            var third = current; third.instructions = "Changed durable authority"
+            try stored.setAgentProfile(third); try other.save()
+        } else if reason == "deleted" {
+            context.delete(row); try context.save()
+        } else if reason == "unavailable" {
+            available = []
+        } else if reason == "ambiguous" {
+            available = [current, current]
+        }
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let capabilities = AssistantCapabilitySession(isTemporaryChat: true,
+            resultStore: ToolResultStore(directory: directory), agentProfile: parent,
+            availableAgentProfiles: available)
+        let captured = VersionDelegationCapture()
+        capabilities.delegateAgents = { requests in captured.requests = requests; return [] }
+        let tool = try #require(HanlinAgentAssistantToolExports.tools(profiles: [current])
+            .first { $0.name == HanlinAgentAssistantToolExports.delegationName })
+        let result = await tool.execute(argumentsJSON: """
+            {"agents":[{"agent_id":"\(original.id.uuidString)","task":"Must not execute stale child"}]}
+            """, context: .init(localeIdentifier: "en", modelContext: context,
+                toolCallID: "version-denied", capabilitySession: capabilities))
+        #expect(result.outcome == .failed && captured.requests.isEmpty)
+    }
+
+    @Test func retainedHostOperationRequiresItsOriginalBoundSession() throws {
+        let (container, row, original) = try fixture()
+        let context = container.mainContext
+        var next = original; next.name = "Second"
+        try row.setAgentProfile(next); try context.save()
+        let current = try #require(row.agentProfileSnapshot())
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let capabilities = AssistantCapabilitySession(isTemporaryChat: true,
+            resultStore: ToolResultStore(directory: directory), agentProfile: original,
+            availableAgentProfiles: [current])
+        let owner = try hostSession()
+        #expect(throws: HanlinHostError.staleContext) {
+            try capabilities.requireRetainedHostOperation(original, current: current,
+                parent: owner, context: context)
+        }
+        try capabilities.bindRetainedAgentAuthority(current, context: context)
+        #expect(throws: HanlinHostError.staleContext) {
+            try capabilities.requireRetainedHostOperation(original, current: current,
+                parent: owner, context: context)
+        }
+        try capabilities.bindHostSession(owner)
+        try capabilities.requireRetainedHostOperation(original, current: current,
+            parent: owner, context: context)
+        let foreign = HanlinHostSession(conversationID: owner.conversationID, context: .init(
+            namespace: owner.context.namespace, sceneID: owner.context.sceneID, generation: UUID()))
+        #expect(throws: HanlinHostError.staleContext) {
+            try capabilities.requireRetainedHostOperation(original, current: current,
+                parent: foreign, context: context)
+        }
+        var forged = original; forged.instructions = "Not the admitted owner"
+        #expect(throws: HanlinHostError.staleContext) {
+            try capabilities.requireRetainedHostOperation(forged, current: current,
+                parent: owner, context: context)
+        }
+        #expect(throws: HanlinHostError.staleContext) {
+            try capabilities.requireRetainedHostOperation(original, current: original,
+                parent: owner, context: context)
+        }
+        #expect(capabilities.hostSession == owner && capabilities.retainedAgentAuthority == current)
+        #expect(try row.agentProfileSnapshot() == current)
+        #expect(try row.agentVersionHistory().profile(revision: 1, current: current) == original)
+    }
+
+    @Test(arguments: ["advanced", "deleted"])
+    func retainedHostOperationRevokesWhenDurableAuthorityChanges(change: String) throws {
+        let (container, row, original) = try fixture()
+        let context = container.mainContext
+        var next = original; next.name = "Second"
+        try row.setAgentProfile(next); try context.save()
+        let current = try #require(row.agentProfileSnapshot())
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let capabilities = AssistantCapabilitySession(isTemporaryChat: true,
+            resultStore: ToolResultStore(directory: directory), agentProfile: original,
+            availableAgentProfiles: [current])
+        try capabilities.bindRetainedAgentAuthority(current, context: context)
+        let owner = try hostSession()
+        try capabilities.bindHostSession(owner)
+        try capabilities.requireRetainedHostOperation(original, current: current,
+            parent: owner, context: context)
+        let other = ModelContext(container); other.autosaveEnabled = false
+        let stored = try #require(other.fetch(FetchDescriptor<AllModels>()).first { $0.id == original.id })
+        if change == "deleted" {
+            other.delete(stored)
+        } else {
+            var third = current; third.name = "Third"
+            try stored.setAgentProfile(third)
+        }
+        try other.save()
+        #expect(throws: HanlinHostError.staleContext) {
+            try capabilities.requireRetainedHostOperation(original, current: current,
+                parent: owner, context: context)
+        }
+        #expect(capabilities.hostSession == owner && capabilities.retainedAgentAuthority == current)
+    }
+
+}
+
+@MainActor
+private final class VersionDelegationCapture {
+    var requests: [HanlinAgentDelegationRequest] = []
 }

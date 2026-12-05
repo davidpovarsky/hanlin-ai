@@ -5150,11 +5150,18 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             if saved == profile {
                 try HanlinAgentAssistantToolExports.requireCurrent(saved, context: context)
             } else {
-                guard let reference = try delegation.configuredSavedReference(owner: parentProfile),
-                      reference.revision == profile.revision, profile.revision < saved.revision else {
-                    throw HanlinHostError.denied
+                if resolveHostOperation != nil, profile == parentProfile {
+                    // This private path performs the same owner's original workflow
+                    // tool. Its exact live session binding cannot authorize a child.
+                    try parentCapabilities.requireRetainedHostOperation(profile, current: saved,
+                        parent: parent.identity, context: context)
+                } else {
+                    guard let reference = try delegation.configuredSavedReference(owner: parentProfile),
+                          reference.revision == profile.revision, profile.revision < saved.revision else {
+                        throw HanlinHostError.denied
+                    }
+                    try HanlinAgentAssistantToolExports.requireSelected(profile, current: saved, context: context)
                 }
-                try HanlinAgentAssistantToolExports.requireSelected(profile, current: saved, context: context)
                 retainedAuthority = saved
             }
         } else if (parentProfile.children + parentProfile.teams.flatMap(\.savedAgentReferences))
