@@ -1,0 +1,16 @@
+error: 'native-workflow-graph': Invalid manifest (compiled with: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc", "-vfsoverlay", "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.b2jl41/vfs.yaml", "-L", "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI", "-lPackageDescription", "-Xlinker", "-rpath", "-Xlinker", "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI", "-target", "arm64-apple-macosx14.0", "-plugin-path", "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk", "-F", "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks", "-I", "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib", "-L", "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib", "-swift-version", "6", "-I", "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI", "-sdk", "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk", "-package-description-version", "6.0.0", "/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-workflow-graph/Package.swift", "-o", "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.O36IWg/native-workflow-graph-manifest"])
+/Users/m1/builds/hanlin-agents-nextwave-7d404929/native-workflow-graph/Package.swift:3:92: error: 'v26' is unavailable
+1 | // swift-tools-version: 6.0
+2 | import PackageDescription
+3 | let package = Package(name: "WorkflowGraphOriginalContractAcceptance", platforms: [.macOS(.v26)], targets: [
+  |                                                                                            `- error: 'v26' is unavailable
+4 |     .target(name: "HanlinPlatformContracts", resources: [.process("Resources")]),
+5 |     .target(name: "HanlinHostContracts", dependencies: ["HanlinPlatformContracts"]),
+
+PackageDescription.SupportedPlatform.MacOSVersion.v26:4:23: note: 'v26' was introduced in PackageDescription 6.2
+2 |   struct MacOSVersion {
+3 | @available(_PackageDescription 6.2)
+4 |     public static let v26: SupportedPlatform.MacOSVersion  }
+  |                       `- note: 'v26' was introduced in PackageDescription 6.2
+5 | }
+6 |

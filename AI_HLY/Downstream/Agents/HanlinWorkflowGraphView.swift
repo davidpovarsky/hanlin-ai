@@ -7,6 +7,16 @@ enum HanlinWorkflowGraphText {
         NSLocalizedString(key, tableName: "WorkflowGraph", bundle: HanlinLocalization.bundle, comment: "")
     }
 
+    static func validation(_ message: String) -> String {
+        switch message {
+        case "Workflow step IDs and dependencies must be unique and valid.",
+             "Workflow dependencies contain a cycle.":
+            string(message)
+        default:
+            string("Review the actions, required values and dependencies before applying this workflow.")
+        }
+    }
+
     static func failure(_ error: Error) -> String {
         switch error as? HanlinWorkflowGraphProjection.Failure {
         case .changedContext:
@@ -75,15 +85,15 @@ struct HanlinWorkflowGraphView<StepEditor: View>: View {
                         VStack(alignment: .leading, spacing: 6) {
                             Label(text("Some steps need attention"), systemImage: "exclamationmark.triangle")
                                 .font(.headline)
-                            Text(verbatim: validation).font(.callout).textSelection(.enabled)
-                            Text(text("Workflow checks run again when you apply the complete definition."))
+                            Text(HanlinWorkflowGraphText.validation(validation)).font(.callout)
+                            Text(text("The workflow is checked again when you apply your changes."))
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                         .accessibilityElement(children: .combine)
                     }
                     if group.nodes.isEmpty {
                         ContentUnavailableView(text("No workflow steps yet"), systemImage: "point.3.connected.trianglepath.dotted",
-                            description: Text(text("Use Add step to create an action with the original workflow editor.")))
+                            description: Text(text("Use Add step to create an action.")))
                     } else {
                         diagram(group, editable: isCurrent)
                     }
@@ -231,7 +241,7 @@ struct HanlinWorkflowGraphView<StepEditor: View>: View {
                     if node.failureSteps > 0 {
                         LabeledContent(text("Failure steps"), value: node.failureSteps.formatted())
                     }
-                    Text(text("Open the step to reach its original nested editors."))
+                    Text(text("Open the step to edit its nested actions."))
                         .foregroundStyle(.secondary)
                 }
                 .font(.caption)

@@ -1,0 +1,138 @@
+{
+  "status": "Projection native gate PASS; original UI hooks source complete; actual full App and product UI gates PENDING",
+  "recoveredOriginalCommit": "8c70998c2aa93baf77c6c93f372b953a4827f2bd",
+  "baseSource": "b7eb8c43e21b460ad143c3b7c418b0d7502aa47b",
+  "sourceFiles": [
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowGraphProjection.swift",
+      "sha256": "a956031c0a65c7817a30c281c60751a3b16df6af904d005c11fcbc4769041cf2",
+      "bytes": 7961
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowGraphView.swift",
+      "sha256": "5926b313232ebdf2a81fbfc3a7e378922642a54102667400355f9bb21f6ff0fa",
+      "bytes": 15729
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinWorkflowStepsEditor.swift",
+      "sha256": "abbf84f15e2f68eadb12153d5800db338ef77787d79ba9b4cf06767984ae326f",
+      "bytes": 22356
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkflowLibraryView.swift",
+      "sha256": "5f3fbf9a198995ac18b92a56f60d8c73d4f83b233353088394461c90a99c02bb",
+      "bytes": 18664
+    },
+    {
+      "path": "AI_HLYTests/HanlinWorkflowGraphProjectionTests.swift",
+      "sha256": "586fcfc84fe98a647b1da202946f9ae000ade9c005f561372858d178a2ea0496",
+      "bytes": 12766
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkflowGraph.xcstrings",
+      "sha256": "21ef12a403c1c2845a34530f4f8b36ae30cb162da105fc01fa80b9dc9979bc80",
+      "bytes": 16269
+    }
+  ],
+  "newAppSourceMembership": [
+    "AI_HLY/Downstream/Agents/HanlinWorkflowGraphProjection.swift",
+    "AI_HLY/Downstream/Agents/HanlinWorkflowGraphView.swift"
+  ],
+  "newAppTestMembership": [
+    "AI_HLYTests/HanlinWorkflowGraphProjectionTests.swift"
+  ],
+  "newLocalizationResource": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkflowGraph.xcstrings",
+  "rootOwnedGraphFilesNotModified": [
+    "Scripts/SDK/application_products.json",
+    "AI_HLY.xcodeproj/project.pbxproj",
+    "Package.swift"
+  ],
+  "originalEditorAndFactoryPreserved": true,
+  "hookRemovalRestoresBothOriginalFilesByteForByte": true,
+  "localizedKeys": 35,
+  "languages": [
+    "en",
+    "he"
+  ],
+  "nativeAcceptance": {
+    "testMethods": 13,
+    "parameterInvocations": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "modules": "Exact complete original HanlinHostContracts and HanlinPlatformContracts plus production projection",
+    "sourceResourceFiles": 55,
+    "elapsedSeconds": 30.97147011756897,
+    "ownedCacheBytes": 149856256,
+    "diskDeltaFromSourceBytes": 149196800,
+    "downloads": 0,
+    "xcodebuildInvocations": 0
+  },
+  "preservedBehavior": [
+    "stored order and explicit dependencies",
+    "original SDK validation and incomplete editable drafts",
+    "exact Unicode snapshot and step identity freshness",
+    "unique current selection and context replacement rejection",
+    "original creation factory with explicit predecessor or independent insertion",
+    "readback acknowledgement after original binding writes",
+    "late original editor validity callback guarded by live context"
+  ],
+  "pending": [
+    "Full App SwiftUI hooks typecheck and new source membership",
+    "Native graph navigation, editing and nested editor product acceptance",
+    "Hebrew RTL and Dynamic Type product acceptance",
+    "Source-owner replacement and rejected write UI acceptance"
+  ],
+  "evidence": [
+    {
+      "path": "WORKFLOW-ORIGINAL-HOOKS.json",
+      "sha256": "41cb1d912cf8b3e149b1a5b3c75135eca32e75b427c2f8b7615c61f4ad324cf1",
+      "bytes": 6393
+    },
+    {
+      "path": "WORKFLOW-LOCALIZATION.json",
+      "sha256": "b44b0e4717bfa173926587c89ce8e7077a65cb573884ab262e7f20fb59e06da9",
+      "bytes": 420
+    },
+    {
+      "path": "WORKFLOW-NATIVE-INPUTS.json",
+      "sha256": "ee5c100af6154c7a2033a7aad8b47b575fdc28d885f6d180c9d2766e9b458509",
+      "bytes": 19863
+    },
+    {
+      "path": "workflow-graph-native-01.log",
+      "sha256": "a7908df440acfdfc39f27d8bca9abf52d26459b588599a27bc1282c4a98b5e6b",
+      "bytes": 2551
+    },
+    {
+      "path": "workflow-graph-native-01-result.json",
+      "sha256": "b8008b44df1005b0eaf4b999706aaa42e165f8987af4536ceb65507b54c40296",
+      "bytes": 102
+    },
+    {
+      "path": "workflow-graph-package-RED01.swift",
+      "sha256": "90d548132efd4580007789ce421bb7432613094c81d2c1b9be5d731efdae08ae",
+      "bytes": 590
+    },
+    {
+      "path": "workflow-graph-native-02.log",
+      "sha256": "205ef1f442e2da37a80299924f626c400d7d1acc7bff15a4168bf65dcdc059dd",
+      "bytes": 8899
+    },
+    {
+      "path": "workflow-graph-native-02-result.json",
+      "sha256": "c834f3722b0464628f5e6c10ff4103b0dc80c0ff00e104b230a489a130c4d236",
+      "bytes": 107
+    },
+    {
+      "path": "workflow-graph-native-swift-testing.xml",
+      "sha256": "5cd2ac29f2e819b066440e2891bd9ed442dd5f786d26570f44c31ac0dcf7ae5b",
+      "bytes": 2487
+    },
+    {
+      "path": "NATIVE-COMPONENT-PACKAGE.swift",
+      "sha256": "e0670f4c25a4002b3ad850b8998f2fe671a6f1591d78be07bdc47b03fa956499",
+      "bytes": 590
+    }
+  ]
+}

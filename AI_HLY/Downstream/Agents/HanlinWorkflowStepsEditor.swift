@@ -9,6 +9,7 @@ struct HanlinWorkflowStepsEditor: View {
     @Binding var steps: [HanlinWorkflowStep]
     let title: String
     let workflowID: UUID
+    let liveWorkflowID: () -> UUID
     let library: [HanlinAgentWorkflowDefinition]
     let capabilities: [HanlinComposerCapabilityDescriptor]
     let agents: [AllModels]
@@ -19,9 +20,30 @@ struct HanlinWorkflowStepsEditor: View {
     var body: some View {
         List {
             Section {
+                NavigationLink {
+                    HanlinWorkflowGraphView(steps: $steps,
+                        context: { .init(workflowID: liveWorkflowID(), path: path) },
+                        kinds: HanlinWorkflowEditing.kinds,
+                        kindTitle: HanlinWorkflowEditing.title,
+                        kindSymbol: HanlinWorkflowEditing.symbol,
+                        add: addFromGraph,
+                        editor: { selection in
+                            HanlinWorkflowGraphStepEditor(steps: $steps, selection: selection,
+                                context: { .init(workflowID: liveWorkflowID(), path: path) },
+                                workflowID: workflowID, liveWorkflowID: liveWorkflowID,
+                                library: library, capabilities: capabilities, agents: agents,
+                                validity: validity, path: path)
+                        })
+                } label: {
+                    Label(HanlinWorkflowGraphText.string("Workflow graph"),
+                          systemImage: "point.3.connected.trianglepath.dotted")
+                }
+                .accessibilityIdentifier("hanlin-workflow-open-graph")
+            }
+            Section {
                 ForEach($steps) { $step in
                     NavigationLink {
-                        HanlinWorkflowStepEditor(step: $step, siblings: steps, workflowID: workflowID,
+                        HanlinWorkflowStepEditor(step: $step, siblings: steps, workflowID: workflowID, liveWorkflowID: liveWorkflowID,
                             library: library, capabilities: capabilities, agents: agents,
                             validity: validity, path: path + "/" + step.id)
                     } label: {
@@ -58,6 +80,107 @@ struct HanlinWorkflowStepsEditor: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { EditButton() }
     }
+
+    private func addFromGraph(_ insertion: HanlinWorkflowGraphProjection.Insertion,
+                              _ kind: HanlinWorkflowStep.Kind) throws {
+        typealias Graph = HanlinWorkflowGraphProjection
+        let current = try Graph.Snapshot(context: .init(workflowID: liveWorkflowID(), path: path), steps: steps)
+        let predecessor = try Graph.predecessorID(for: insertion, current: current)
+        let step = HanlinWorkflowEditing.step(kind, after: predecessor)
+        let expected = try Graph.appending(step, insertion: insertion, current: current)
+        steps = expected.steps
+        let retained = try Graph.Snapshot(context: .init(workflowID: liveWorkflowID(), path: path), steps: steps)
+        try Graph.verifyApplied(expected, current: retained)
+    }
+}
+
+/// Holds the graph's opening snapshot while the existing editor changes it.
+/// A stale callback cannot resolve a different row or clear another draft's validation.
+@MainActor
+private struct HanlinWorkflowGraphStepEditor: View {
+    typealias Graph = HanlinWorkflowGraphProjection
+    @Binding var steps: [HanlinWorkflowStep]
+    let context: () -> Graph.Context
+    let workflowID: UUID
+    let liveWorkflowID: () -> UUID
+    let library: [HanlinAgentWorkflowDefinition]
+    let capabilities: [HanlinComposerCapabilityDescriptor]
+    let agents: [AllModels]
+    let validity: (String, Bool) -> Void
+    let path: String
+    @State private var selection: Graph.Selection
+    @State private var failure: String?
+
+    init(steps: Binding<[HanlinWorkflowStep]>, selection: Graph.Selection,
+         context: @escaping () -> Graph.Context,
+         workflowID: UUID, liveWorkflowID: @escaping () -> UUID,
+         library: [HanlinAgentWorkflowDefinition],
+         capabilities: [HanlinComposerCapabilityDescriptor], agents: [AllModels],
+         validity: @escaping (String, Bool) -> Void, path: String) {
+        _steps = steps
+        _selection = State(initialValue: selection)
+        self.context = context
+        self.workflowID = workflowID
+        self.liveWorkflowID = liveWorkflowID
+        self.library = library
+        self.capabilities = capabilities
+        self.agents = agents
+        self.validity = validity
+        self.path = path
+    }
+
+    private var current: Graph.Snapshot? {
+        try? .init(context: context(), steps: steps)
+    }
+
+    private var isCurrent: Bool {
+        guard let current else { return false }
+        return (try? Graph.resolve(selection, current: current)) != nil
+    }
+
+    private var step: Binding<HanlinWorkflowStep> {
+        Binding(get: {
+            guard let current, let index = try? Graph.resolve(selection, current: current) else {
+                return selection.snapshot.steps[selection.index]
+            }
+            return current.steps[index]
+        }, set: { value in
+            do {
+                let opening = try Graph.Snapshot(context: context(), steps: steps)
+                let expected = try Graph.replacing(value, selection: selection, current: opening)
+                steps = expected.steps
+                let retained = try Graph.Snapshot(context: context(), steps: steps)
+                try Graph.verifyApplied(expected, current: retained)
+                selection = try Graph.selection(at: selection.index, in: retained)
+                failure = nil
+            } catch {
+                failure = HanlinWorkflowGraphText.failure(error)
+            }
+        })
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if !isCurrent || failure != nil {
+                Label(failure ?? HanlinWorkflowGraphText.string(
+                    "The workflow group changed. Return to the graph and reload its current steps."),
+                    systemImage: "exclamationmark.triangle")
+                    .font(.callout)
+                    .padding()
+                    .accessibilityIdentifier("hanlin-workflow-graph-stale-editor")
+            }
+            // Keep the original editor mounted so local field drafts survive a
+            // rejected write. Its live Binding still performs every guard.
+            HanlinWorkflowStepEditor(step: step, siblings: current?.steps ?? selection.snapshot.steps,
+                workflowID: workflowID, liveWorkflowID: liveWorkflowID,
+                library: library, capabilities: capabilities, agents: agents,
+                validity: { key, valid in
+                    guard isCurrent else { return }
+                    validity(key, valid)
+                }, path: path + "/" + selection.stepID)
+                .disabled(!isCurrent || failure != nil)
+        }
+    }
 }
 
 @MainActor
@@ -65,6 +188,7 @@ private struct HanlinWorkflowStepEditor: View {
     @Binding var step: HanlinWorkflowStep
     let siblings: [HanlinWorkflowStep]
     let workflowID: UUID
+    let liveWorkflowID: () -> UUID
     let library: [HanlinAgentWorkflowDefinition]
     let capabilities: [HanlinComposerCapabilityDescriptor]
     let agents: [AllModels]
@@ -259,7 +383,7 @@ private struct HanlinWorkflowStepEditor: View {
     private func nested(_ title: String, steps: Binding<[HanlinWorkflowStep]>, suffix: String) -> some View {
         NavigationLink {
             // Type erasure is limited to the recursive graph-editor boundary.
-            AnyView(HanlinWorkflowStepsEditor(steps: steps, title: title, workflowID: workflowID,
+            AnyView(HanlinWorkflowStepsEditor(steps: steps, title: title, workflowID: workflowID, liveWorkflowID: liveWorkflowID,
                 library: library, capabilities: capabilities, agents: agents,
                 validity: validity, path: path + "/" + suffix))
         } label: { LabeledContent(title, value: steps.wrappedValue.count.formatted()) }

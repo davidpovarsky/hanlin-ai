@@ -1,0 +1,122 @@
+Building for debugging...
+[Pre-planning 1 / 153]
+[Planning deferred tasks]
+[12 / 93]
+[51 / 94]
+[54 / 142]
+[55 / 142]
+[59 / 142]
+[61 / 142]
+[64 / 142]
+[66 / 142]
+[69 / 142]
+[72 / 142]
+[75 / 142]
+[77 / 142]
+[79 / 142]
+[80 / 142]
+[81 / 142]
+[84 / 142]
+[85 / 142]
+[87 / 142]
+[89 / 142]
+[90 / 142] WorkflowGraphOriginalContractAcceptance_HanlinPlatformContracts
+[93 / 142] HanlinPlatformContracts
+[95 / 142] HanlinPlatformContracts
+[102 / 142] HanlinPlatformContracts
+[103 / 142] HanlinPlatformContracts
+[104 / 142] HanlinPlatformContracts
+[105 / 142] HanlinPlatformContracts
+[106 / 142] HanlinPlatformContracts
+[107 / 142] HanlinPlatformContracts
+[108 / 142] HanlinPlatformContracts
+[111 / 143]
+[113 / 154] HanlinHostContracts
+[115 / 154] HanlinHostContracts
+[122 / 154] HanlinHostContracts
+[123 / 154] HanlinHostContracts
+[124 / 154] WorkflowGraphComponent
+[125 / 154] WorkflowGraphComponent
+[127 / 154] HanlinHostContracts
+[128 / 154] HanlinHostContracts
+[128 / 154]
+[130 / 155] HanlinPlatformContracts
+[133 / 157] WorkflowGraphComponent
+[146 / 158] WorkflowGraphAcceptanceTests-product
+[148 / 163]
+[151 / 163] WorkflowGraphAcceptanceTests-product
+[152 / 163] WorkflowGraphAcceptanceTests-product
+[155 / 163] WorkflowGraphAcceptanceTests-product
+[159 / 163] AllIncludingTests
+[160 / 163]
+Build complete! (26,49 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original workflow graph projection" started.
+◇ Test appendingUsesOnlyTheChosenOriginalPredecessorAndPreservesStoredSteps(_:) started.
+◇ Test diagramRetainsStoredOrderAndEveryExplicitFanOutJoinEdge() started.
+◇ Test anOutOfRangeSelectionCannotReachAnEditor(_:) started.
+◇ Test snapshotGuardsPreserveExactUnicodeWhileSDKRelationshipsRetainStringSemantics() started.
+◇ Test replacingOneStepPreservesEveryUneditedOriginalFieldAndSibling(_:) started.
+◇ Test rejectedInsertionNeverProducesAReplacementGroup(_:) started.
+◇ Test anOpeningCannotResolveAfterAnyCurrentGroupChange(_:) started.
+◇ Test replacingCannotChangeTheExactOpeningIdentifier(_:) started.
+◇ Test writeAcknowledgementRequiresTheExactRetainedGroup(_:) started.
+◇ Test duplicateIdentifiersCannotSelectEitherRow(_:) started.
+◇ Test invalidOriginalGroupsRemainVisibleWithTheOriginalValidatorError(_:) started.
+◇ Test case passing 1 argument index → nil to appendingUsesOnlyTheChosenOriginalPredecessorAndPreservesStoredSteps(_:) started.
+◇ Test emptyAndDuplicateDependencyListsKeepOriginalMeaning() started.
+◇ Test aConfirmedOwnEditCanAdvanceItsSelectionWithoutAdmittingTheOldSelection() started.
+◇ Test case passing 1 argument index → 0 to appendingUsesOnlyTheChosenOriginalPredecessorAndPreservesStoredSteps(_:) started.
+◇ Test case passing 1 argument index → 1 to appendingUsesOnlyTheChosenOriginalPredecessorAndPreservesStoredSteps(_:) started.
+◇ Test case passing 1 argument index → -1 to anOutOfRangeSelectionCannotReachAnEditor(_:) started.
+◇ Test case passing 1 argument index → 1 to anOutOfRangeSelectionCannotReachAnEditor(_:) started.
+◇ Test case passing 1 argument index → 100 to anOutOfRangeSelectionCannotReachAnEditor(_:) started.
+◇ Test case passing 1 argument change → "duplicate" to rejectedInsertionNeverProducesAReplacementGroup(_:) started.
+◇ Test case passing 1 argument change → "workflow" to anOpeningCannotResolveAfterAnyCurrentGroupChange(_:) started.
+◇ Test case passing 1 argument change → "canonicalDuplicate" to rejectedInsertionNeverProducesAReplacementGroup(_:) started.
+◇ Test case passing 1 argument change → "path" to anOpeningCannotResolveAfterAnyCurrentGroupChange(_:) started.
+◇ Test case passing 1 argument change → "reorder" to anOpeningCannotResolveAfterAnyCurrentGroupChange(_:) started.
+◇ Test case passing 1 argument change → "extraDependency" to rejectedInsertionNeverProducesAReplacementGroup(_:) started.
+◇ Test case passing 1 argument change → "missingDependency" to rejectedInsertionNeverProducesAReplacementGroup(_:) started.
+◇ Test case passing 1 argument change → "title" to anOpeningCannotResolveAfterAnyCurrentGroupChange(_:) started.
+◇ Test case passing 1 argument change → "dependency" to anOpeningCannotResolveAfterAnyCurrentGroupChange(_:) started.
+◇ Test case passing 1 argument index → 0 to duplicateIdentifiersCannotSelectEitherRow(_:) started.
+◇ Test case passing 1 argument change → "nested" to anOpeningCannotResolveAfterAnyCurrentGroupChange(_:) started.
+◇ Test case passing 1 argument change → "changedContext" to rejectedInsertionNeverProducesAReplacementGroup(_:) started.
+◇ Test case passing 1 argument index → 1 to duplicateIdentifiersCannotSelectEitherRow(_:) started.
+◇ Test case passing 1 argument change → "argument" to anOpeningCannotResolveAfterAnyCurrentGroupChange(_:) started.
+◇ Test case passing 1 argument kind → "missing" to invalidOriginalGroupsRemainVisibleWithTheOriginalValidatorError(_:) started.
+◇ Test case passing 1 argument kind → .tool to replacingOneStepPreservesEveryUneditedOriginalFieldAndSibling(_:) started.
+◇ Test case passing 1 argument identifier → "different" to replacingCannotChangeTheExactOpeningIdentifier(_:) started.
+◇ Test case passing 1 argument kind → "duplicate" to invalidOriginalGroupsRemainVisibleWithTheOriginalValidatorError(_:) started.
+◇ Test case passing 1 argument identifier → "é" to replacingCannotChangeTheExactOpeningIdentifier(_:) started.
+◇ Test case passing 1 argument kind → "self" to invalidOriginalGroupsRemainVisibleWithTheOriginalValidatorError(_:) started.
+◇ Test case passing 1 argument kind → .appleAPI to replacingOneStepPreservesEveryUneditedOriginalFieldAndSibling(_:) started.
+◇ Test case passing 1 argument kind → "nested" to invalidOriginalGroupsRemainVisibleWithTheOriginalValidatorError(_:) started.
+◇ Test case passing 1 argument kind → "cycle" to invalidOriginalGroupsRemainVisibleWithTheOriginalValidatorError(_:) started.
+◇ Test case passing 1 argument outcome → "discarded" to writeAcknowledgementRequiresTheExactRetainedGroup(_:) started.
+◇ Test case passing 1 argument outcome → "replacedOwner" to writeAcknowledgementRequiresTheExactRetainedGroup(_:) started.
+◇ Test case passing 1 argument kind → .agent to replacingOneStepPreservesEveryUneditedOriginalFieldAndSibling(_:) started.
+◇ Test case passing 1 argument kind → .assign to replacingOneStepPreservesEveryUneditedOriginalFieldAndSibling(_:) started.
+◇ Test case passing 1 argument outcome → "transformed" to writeAcknowledgementRequiresTheExactRetainedGroup(_:) started.
+◇ Test case passing 1 argument kind → .forEach to replacingOneStepPreservesEveryUneditedOriginalFieldAndSibling(_:) started.
+◇ Test case passing 1 argument kind → .workflow to replacingOneStepPreservesEveryUneditedOriginalFieldAndSibling(_:) started.
+◇ Test case passing 1 argument kind → .waitForInput to replacingOneStepPreservesEveryUneditedOriginalFieldAndSibling(_:) started.
+◇ Test case passing 1 argument kind → .branch to replacingOneStepPreservesEveryUneditedOriginalFieldAndSibling(_:) started.
+✔ Test appendingUsesOnlyTheChosenOriginalPredecessorAndPreservesStoredSteps(_:) with 3 test cases passed after 0.002 seconds.
+✔ Test anOpeningCannotResolveAfterAnyCurrentGroupChange(_:) with 7 test cases passed after 0.002 seconds.
+✔ Test rejectedInsertionNeverProducesAReplacementGroup(_:) with 5 test cases passed after 0.002 seconds.
+✔ Test anOutOfRangeSelectionCannotReachAnEditor(_:) with 3 test cases passed after 0.002 seconds.
+✔ Test duplicateIdentifiersCannotSelectEitherRow(_:) with 2 test cases passed after 0.002 seconds.
+✔ Test diagramRetainsStoredOrderAndEveryExplicitFanOutJoinEdge() passed after 0.002 seconds.
+✔ Test snapshotGuardsPreserveExactUnicodeWhileSDKRelationshipsRetainStringSemantics() passed after 0.002 seconds.
+✔ Test invalidOriginalGroupsRemainVisibleWithTheOriginalValidatorError(_:) with 5 test cases passed after 0.002 seconds.
+✔ Test replacingCannotChangeTheExactOpeningIdentifier(_:) with 2 test cases passed after 0.002 seconds.
+✔ Test writeAcknowledgementRequiresTheExactRetainedGroup(_:) with 3 test cases passed after 0.002 seconds.
+✔ Test emptyAndDuplicateDependencyListsKeepOriginalMeaning() passed after 0.002 seconds.
+✔ Test aConfirmedOwnEditCanAdvanceItsSelectionWithoutAdmittingTheOldSelection() passed after 0.002 seconds.
+✔ Test replacingOneStepPreservesEveryUneditedOriginalFieldAndSibling(_:) with 8 test cases passed after 0.002 seconds.
+✔ Suite "Original workflow graph projection" passed after 0.003 seconds.
+✔ Test run with 13 tests in 1 suite passed after 0.003 seconds.

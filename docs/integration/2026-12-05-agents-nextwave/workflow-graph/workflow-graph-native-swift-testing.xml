@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="TestResults" errors="0" tests="13" failures="0" skipped="0" time="0.0034305">
+    <testcase classname="WorkflowGraphAcceptanceTests.HanlinWorkflowGraphProjectionTests" name="replacingCannotChangeTheExactOpeningIdentifier(_:)" time="0.00270625" />
+    <testcase classname="WorkflowGraphAcceptanceTests.HanlinWorkflowGraphProjectionTests" name="anOpeningCannotResolveAfterAnyCurrentGroupChange(_:)" time="0.002539292" />
+    <testcase classname="WorkflowGraphAcceptanceTests.HanlinWorkflowGraphProjectionTests" name="invalidOriginalGroupsRemainVisibleWithTheOriginalValidatorError(_:)" time="0.002658875" />
+    <testcase classname="WorkflowGraphAcceptanceTests.HanlinWorkflowGraphProjectionTests" name="aConfirmedOwnEditCanAdvanceItsSelectionWithoutAdmittingTheOldSelection()" time="0.002626958" />
+    <testcase classname="WorkflowGraphAcceptanceTests.HanlinWorkflowGraphProjectionTests" name="snapshotGuardsPreserveExactUnicodeWhileSDKRelationshipsRetainStringSemantics()" time="0.002704625" />
+    <testcase classname="WorkflowGraphAcceptanceTests.HanlinWorkflowGraphProjectionTests" name="appendingUsesOnlyTheChosenOriginalPredecessorAndPreservesStoredSteps(_:)" time="0.002551" />
+    <testcase classname="WorkflowGraphAcceptanceTests.HanlinWorkflowGraphProjectionTests" name="diagramRetainsStoredOrderAndEveryExplicitFanOutJoinEdge()" time="0.002700166" />
+    <testcase classname="WorkflowGraphAcceptanceTests.HanlinWorkflowGraphProjectionTests" name="rejectedInsertionNeverProducesAReplacementGroup(_:)" time="0.002596917" />
+    <testcase classname="WorkflowGraphAcceptanceTests.HanlinWorkflowGraphProjectionTests" name="replacingOneStepPreservesEveryUneditedOriginalFieldAndSibling(_:)" time="0.00298825" />
+    <testcase classname="WorkflowGraphAcceptanceTests.HanlinWorkflowGraphProjectionTests" name="duplicateIdentifiersCannotSelectEitherRow(_:)" time="0.00258225" />
+    <testcase classname="WorkflowGraphAcceptanceTests.HanlinWorkflowGraphProjectionTests" name="writeAcknowledgementRequiresTheExactRetainedGroup(_:)" time="0.002702" />
+    <testcase classname="WorkflowGraphAcceptanceTests.HanlinWorkflowGraphProjectionTests" name="emptyAndDuplicateDependencyListsKeepOriginalMeaning()" time="0.002707042" />
+    <testcase classname="WorkflowGraphAcceptanceTests.HanlinWorkflowGraphProjectionTests" name="anOutOfRangeSelectionCannotReachAnEditor(_:)" time="0.00253025" />
+  </testsuite>
+</testsuites>
