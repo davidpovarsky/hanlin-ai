@@ -77,6 +77,8 @@ class OwnedGroupModel:
         with contextlib.ExitStack() as stack:
             stack.enter_context(mock.patch.object(execution.os, "getpgid", side_effect=self.getpgid))
             stack.enter_context(mock.patch.object(execution.os, "killpg", side_effect=self.killpg))
+            stack.enter_context(mock.patch.object(execution, "_observe_darwin_group",
+                return_value={"state": "UNRESOLVED", "error": "Synthetic unavailable native observer"}))
             stack.enter_context(mock.patch.object(execution.time, "monotonic", side_effect=lambda: self.clock))
             stack.enter_context(mock.patch.object(execution.time, "sleep", side_effect=self.sleep))
             self.popen = stack.enter_context(mock.patch.object(execution.subprocess, "Popen", return_value=self.process))
