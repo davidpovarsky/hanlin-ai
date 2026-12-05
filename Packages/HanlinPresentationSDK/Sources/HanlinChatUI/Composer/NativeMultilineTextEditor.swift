@@ -822,17 +822,22 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
             traceEdit("native-should-change", in: textView,
                       detail: "range=\(range.location):\(range.length) replacementUTF16=\(text.utf16.count)")
             #endif
-            guard text.isEmpty, textView.textColor != .placeholderText else { return true }
+            guard text.isEmpty else { return true }
+            return !deleteMentionIfNeeded(in: textView, range: range)
+        }
+
+        /// One policy serves both delegate-driven edits and UIKit's direct
+        /// UIKeyInput deletion, which can publish didChange without shouldChange.
+        fileprivate func deleteMentionIfNeeded(in textView: UITextView, range: NSRange) -> Bool {
+            guard textView.markedTextRange == nil, textView.textColor != .placeholderText,
+                  range.length > 0 else { return false }
             let raw = textView.text ?? ""
-            let ns = raw as NSString
-            if let match = Self.matchContaining(index: range.location, in: raw) {
-                // Keep atomic mention removal and the complete selected deletion.
-                let deletionRange = NSUnionRange(range, match.range)
-                textView.text = ns.replacingCharacters(in: deletionRange, with: "")
-                textView.selectedRange = NSRange(location: deletionRange.location, length: 0)
-                textViewDidChange(textView)
-                return false
-            }
+            guard Range(range, in: raw) != nil,
+                  let match = Self.matchContaining(index: range.location, in: raw) else { return false }
+            let deletionRange = NSUnionRange(range, match.range)
+            textView.text = (raw as NSString).replacingCharacters(in: deletionRange, with: "")
+            textView.selectedRange = NSRange(location: deletionRange.location, length: 0)
+            textViewDidChange(textView)
             return true
         }
 
@@ -887,6 +892,21 @@ public final class MultilineInnerTextView: UITextView {
         return result
     }
     #endif
+
+    public override func deleteBackward() {
+        // Keep marked text under UIKit/IME ownership. Ordinary text and editors
+        // without the original coordinator retain their native deletion path.
+        if markedTextRange == nil,
+           let coordinator = delegate as? NativeMultilineTextEditor.Coordinator {
+            let nativeText = (text ?? "") as NSString
+            var range = selectedRange
+            if range.length == 0, range.location > 0, range.location <= nativeText.length {
+                range = nativeText.rangeOfComposedCharacterSequence(at: range.location - 1)
+            }
+            if coordinator.deleteMentionIfNeeded(in: self, range: range) { return }
+        }
+        super.deleteBackward()
+    }
 
     public override var keyCommands: [UIKeyCommand]? {
         let returnCommand = UIKeyCommand(

@@ -54,7 +54,7 @@ struct HanlinMessageActionBarMotionTests {
             control.state.isSpeaking = true
             let transient = try await host.waitForTransient(endpoints, began: began, bound: .milliseconds(120))
             control.preset = .none
-            let settled = try host.capture()
+            let settled = try await host.captureAfterNativeCommit()
             try #require(began.duration(to: ContinuousClock().now) < .milliseconds(200),
                 "The speech scale must be interrupted before its original 0.3-second spring settles")
             try #require(endpoints.matches(settled, active: true))
@@ -63,7 +63,7 @@ struct HanlinMessageActionBarMotionTests {
             // A fresh state change while disabled is immediately current. Policy
             // re-entry alone must not animate it, but the next actual state edit must.
             control.state.isSpeaking = false
-            let disabled = try host.capture()
+            let disabled = try await host.captureAfterNativeCommit()
             try #require(endpoints.matches(disabled, active: false))
             control.preset = .relaxed
             try await host.requireEndpoint(endpoints, active: false, for: .milliseconds(700))
@@ -577,6 +577,33 @@ struct HanlinMessageActionBarMotionTests {
         }
 
         private enum ObservationFailure: Error { case noStableEndpoint, requiredStateMissing }
+
+        func captureAfterNativeCommit() async throws -> Sample {
+            // Input-marker delivery is not a rendered-frame completion. Observe
+            // the first real UIKit transaction commit after this state edit;
+            // keep the caller's original 200 ms interruption deadline unchanged.
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
+                let link = UIUpdateLink(view: controller.view)
+                var completed = false
+                let timeout = Task { @MainActor in
+                    try await Task.sleep(for: .milliseconds(200))
+                    guard !completed else { return }
+                    completed = true
+                    link.isEnabled = false
+                    continuation.resume(throwing: ObservationFailure.requiredStateMissing)
+                }
+                link.addAction(to: .afterCATransactionCommit) { link, _ in
+                    guard !completed else { return }
+                    completed = true
+                    link.isEnabled = false
+                    timeout.cancel()
+                    continuation.resume()
+                }
+                link.requiresContinuousUpdates = true
+                link.isEnabled = true
+            }
+            return try capture()
+        }
 
         func capture() throws -> Sample {
             let started = ProcessInfo.processInfo.systemUptime
