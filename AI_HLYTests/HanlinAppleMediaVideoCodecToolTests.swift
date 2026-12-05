@@ -276,7 +276,7 @@ struct HanlinAppleMediaVideoCodecToolTests {
         let probe = VideoCodecAttachmentReadProbe()
         let context = NativeToolExecutionContext(localeIdentifier: "en", chatID: UUID().uuidString,
             requestID: UUID().uuidString, attachmentResolver: { _ in await probe.read() })
-        let reply = await tool.execute(argumentsJSON: VideoCodecHostFixtures.json(.object(envelope)), context: context)
+        let reply = await tool.execute(argumentsJSON: try VideoCodecHostFixtures.json(.object(envelope)), context: context)
         let reads = await probe.reads
         #expect(reply.isError && reads == 0)
     }
@@ -286,7 +286,7 @@ struct HanlinAppleMediaVideoCodecToolTests {
         try requireInstalledToolSchema(tool)
         let envelope: HanlinJSONValue = .object(["operationID": .string("media.video_hardware_decode"),
             "parameters": .object(VideoCodecHostFixtures.parameters(for: "media.video_hardware_decode"))])
-        let reply = await tool.execute(argumentsJSON: VideoCodecHostFixtures.json(envelope),
+        let reply = await tool.execute(argumentsJSON: try VideoCodecHostFixtures.json(envelope),
             context: .init(localeIdentifier: "en", chatID: UUID().uuidString, requestID: UUID().uuidString))
         #expect(!reply.isError)
         #expect(reply.uiBlocks.first?.id == "video-codec-result" && reply.uiBlocks.first?.type == .card)

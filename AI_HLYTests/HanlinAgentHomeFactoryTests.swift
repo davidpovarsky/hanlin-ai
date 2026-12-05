@@ -523,7 +523,7 @@ struct HanlinAgentHomeFactoryTests {
             _ = try await fixture.query(binding, invocationID: invocation)
             let store = HanlinAppConversationStore(context: fixture.context, conversation: fixture.conversation,
                 namespace: binding.session.context.namespace, conversationID: fixture.conversationID, temporary: false)
-            let record = try #require(store.canonicalHistorySnapshot())
+            let record = try #require(try store.canonicalHistorySnapshot())
             let providerCallID = "workflow:" + invocation.uuidString.lowercased()
             var entries: [HanlinTranscriptEntry]
             if duplicateIdentity {

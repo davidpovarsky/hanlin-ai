@@ -67,7 +67,7 @@ struct HanlinAppleMediaAudioConversionToolTests {
             requestID: UUID().uuidString, attachmentResolver: { _ in await probe.read() })
         let envelope: HanlinJSONValue = .object(["operationID": .string("media.convert_audio"),
             "parameters": .object(parameters), "inputAttachments": .array([.string("original-handle")])])
-        let reply = await tool.execute(argumentsJSON: AudioConversionHostFixtures.json(envelope), context: context)
+        let reply = await tool.execute(argumentsJSON: try AudioConversionHostFixtures.json(envelope), context: context)
         #expect(reply.isError)
         #expect(await probe.reads == 0)
     }

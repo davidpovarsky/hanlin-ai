@@ -117,7 +117,7 @@ struct HanlinAgentEditorTests {
         let reader = ModelContext(container)
         let restored = try #require(reader.fetch(FetchDescriptor<AllModels>()).first)
         #expect(restored.agentProfileJSON == nil)
-        let profile = try #require(restored.agentProfileSnapshot())
+        let profile = try #require(try restored.agentProfileSnapshot())
         #expect(profile.id == id && profile.revision == 1)
         #expect(profile.model == .init(provider: "EDITOR_TEST", modelID: "legacy-model"))
         #expect(profile.instructions == "Existing instructions")
@@ -139,27 +139,27 @@ struct HanlinAgentEditorTests {
         let row = try HanlinAgentEditorPersistence.makeRow(profile: profile(first), base: first, position: 2, context: context)
         context.insert(row); try context.save()
         let identity = row.id
-        var draft = try #require(row.agentProfileSnapshot())
+        var draft = try #require(try row.agentProfileSnapshot())
         #expect(draft.model == .init(provider: "EDITOR_TEST", modelID: "editor-model"))
         draft.summary = "Preserved after editing a user-added model"
         try HanlinAgentEditorPersistence.save(profile: draft, row: row, base: first,
             copyBase: nil, copyPosition: 3, cacheMutation: .preserve,
             cachePolicyJSON: nil, copyCachePolicyJSON: nil, context: context)
-        let edited = try #require(row.agentProfileSnapshot())
+        let edited = try #require(try row.agentProfileSnapshot())
         #expect(edited.id == identity && edited.model == draft.model && edited.revision == 2)
         #expect(edited.tools == draft.tools && edited.presentationProfileID == draft.presentationProfileID)
 
         try HanlinAgentEditorPersistence.save(profile: edited, row: row, base: second,
             copyBase: first, copyPosition: 3, cacheMutation: .preserve,
             cachePolicyJSON: nil, copyCachePolicyJSON: nil, context: context)
-        let rebound = try #require(row.agentProfileSnapshot())
+        let rebound = try #require(try row.agentProfileSnapshot())
         #expect(rebound.id == identity && rebound.revision == 3)
         #expect(rebound.model == .init(provider: "OTHER_TEST", modelID: "other-model"))
         #expect(row.agentProfileHistory.map(\.revision) == [1, 2])
         let copied = try #require(context.fetch(FetchDescriptor<AllModels>()).first {
             $0.identity == "agent" && $0.id != identity
         })
-        let copy = try #require(copied.agentProfileSnapshot())
+        let copy = try #require(try copied.agentProfileSnapshot())
         #expect(copy.model == draft.model && copy.revision == 1 && copy.id != identity)
         #expect(copy.tools == rebound.tools && copy.knowledgeReferences == rebound.knowledgeReferences)
         #expect(copy.presentationProfileID == rebound.presentationProfileID)
@@ -185,7 +185,7 @@ struct HanlinAgentEditorTests {
         let loadedPrimary = try #require(models.first { $0.id == primary.id })
         let loadedFallback = try #require(models.first { $0.id == fallbackID })
         let loadedOtherProvider = try #require(models.first { $0.id == otherProvider.id })
-        var draft = try #require(loaded.agentProfileSnapshot())
+        var draft = try #require(try loaded.agentProfileSnapshot())
         let selection = HanlinAgentEditorFallbackModelSelection.binding(
             reference: Binding(get: { draft.runtime.fallbackModel }, set: { draft.runtime.fallbackModel = $0 }),
             models: [loadedOtherProvider, loadedFallback, loadedPrimary, loaded])
@@ -200,7 +200,7 @@ struct HanlinAgentEditorTests {
 
         let reloadedModels = try ModelContext(container).fetch(FetchDescriptor<AllModels>())
         let saved = try #require(reloadedModels.first { $0.id == rowID })
-        var reopened = try #require(saved.agentProfileSnapshot())
+        var reopened = try #require(try saved.agentProfileSnapshot())
         let restoredSelection = HanlinAgentEditorFallbackModelSelection.binding(
             reference: Binding(get: { reopened.runtime.fallbackModel }, set: { reopened.runtime.fallbackModel = $0 }),
             models: reloadedModels)
@@ -281,7 +281,7 @@ struct HanlinAgentEditorTests {
         let source = HanlinAgentAuthoringSource(conversationID: UUID(), responseRowID: UUID(),
             uiRunID: UUID(), canonicalRunID: UUID(), model: original.model)
         try row.setAgentProfile(original, in: context, source: source); try context.save()
-        let current = try #require(row.agentProfileSnapshot())
+        let current = try #require(try row.agentProfileSnapshot())
         let unchanged = try HanlinAgentProfileDiff.compare(original, current)
         #expect(current.revision == 2 && unchanged.changes.isEmpty)
         var editable = current
@@ -299,7 +299,7 @@ struct HanlinAgentEditorTests {
         #expect(staged == before)
         try row.restoreAgentProfile(revision: 1); try context.save()
         let reopened = try #require(ModelContext(container).fetch(FetchDescriptor<AllModels>()).first { $0.id == row.id })
-        let restored = try #require(reopened.agentProfileSnapshot()), history = try reopened.agentVersionHistory()
+        let restored = try #require(try reopened.agentProfileSnapshot()), history = try reopened.agentVersionHistory()
         let comparison = try HanlinAgentProfileDiff.compare(original, restored)
         #expect(restored.revision == 3 && comparison.changes.isEmpty)
         #expect(history.metadata(for: 3)?.restoredFromRevision == 1 && history.metadata(for: 3)?.source == nil)
@@ -402,11 +402,11 @@ struct HanlinAgentEditorTests {
         context.insert(base); context.insert(unrelated); try context.save()
         let row = try HanlinAgentEditorPersistence.makeRow(profile: profile(base), base: base, position: 2, context: context)
         context.insert(row); try context.save()
-        var earlier = try #require(row.agentProfileSnapshot())
+        var earlier = try #require(try row.agentProfileSnapshot())
         earlier.summary = "Earlier unsaved edit"
         try row.setAgentProfile(earlier)
         unrelated.displayName = "Unrelated unsaved edit"
-        let staged = try #require(row.agentProfileSnapshot())
+        let staged = try #require(try row.agentProfileSnapshot())
         let bytes = row.agentProfileJSON, history = row.agentProfileHistoryJSON
         var rejected = staged
         rejected.summary = "This edit must roll back when copying fails"
@@ -418,12 +418,12 @@ struct HanlinAgentEditorTests {
         }
         #expect(row.agentProfileJSON == bytes && row.agentProfileHistoryJSON == history)
         #expect(unrelated.displayName == "Unrelated unsaved edit" && context.hasChanges)
-        var recovered = try #require(row.agentProfileSnapshot())
+        var recovered = try #require(try row.agentProfileSnapshot())
         recovered.summary = "Committed after failed copy"
         try HanlinAgentEditorPersistence.save(profile: recovered, row: row, base: base,
             copyBase: nil, copyPosition: 3, cacheMutation: .preserve,
             cachePolicyJSON: nil, copyCachePolicyJSON: nil, context: context)
-        let saved = try #require(row.agentProfileSnapshot())
+        let saved = try #require(try row.agentProfileSnapshot())
         #expect(saved.summary == recovered.summary && saved.revision == staged.revision + 1)
         #expect(try ModelContext(container).fetch(FetchDescriptor<AllModels>()).filter { $0.identity == "agent" }.count == 1)
     }
@@ -434,7 +434,7 @@ struct HanlinAgentEditorTests {
         context.insert(base); try context.save()
         let row = try HanlinAgentEditorPersistence.makeRow(profile: profile(base), base: base, position: 1, context: context)
         context.insert(row); try context.save()
-        let original = try #require(row.agentProfileSnapshot())
+        let original = try #require(try row.agentProfileSnapshot())
         var draft = original; draft.instructions = "Persisted editor draft, not live"
         let staged = try HanlinAgentEditorPersistence.stageDraft(draft, row: row,
             expectedHistoryRevision: row.agentVersionHistory().revision, expectedDraftRevision: nil, context: context)
@@ -464,7 +464,7 @@ struct HanlinAgentEditorTests {
         context.insert(row); try context.save()
         let otherContext = ModelContext(container)
         let other = try #require(otherContext.fetch(FetchDescriptor<AllModels>()).first { $0.id == row.id })
-        let original = try #require(row.agentProfileSnapshot())
+        let original = try #require(try row.agentProfileSnapshot())
         let originalHistory = try other.agentVersionHistory()
         var draft = original; draft.summary = "First window"
         let saved = try HanlinAgentEditorPersistence.stageDraft(draft, row: row,
@@ -493,7 +493,7 @@ struct HanlinAgentEditorTests {
         context.insert(base); try context.save()
         let row = try HanlinAgentEditorPersistence.makeRow(profile: profile(base), base: base, position: 1, context: context)
         context.insert(row); try context.save()
-        let original = try #require(row.agentProfileSnapshot())
+        let original = try #require(try row.agentProfileSnapshot())
         var draft = original; draft.summary = "Saved draft"
         let history = try HanlinAgentEditorPersistence.stageDraft(draft, row: row,
             expectedHistoryRevision: row.agentVersionHistory().revision, expectedDraftRevision: nil, context: context)

@@ -102,7 +102,7 @@ struct HanlinAgentTriggerPersistenceTests {
         profile.triggers[0].schedule = .init(kind: .once, startAt: due, timeZoneIdentifier: "UTC")
         try row.setAgentProfile(profile, in: container.mainContext)
         try container.mainContext.save()
-        let trigger = try #require(row.agentProfileSnapshot()).triggers[0]
+        let trigger = try #require(try row.agentProfileSnapshot()).triggers[0]
         let profileBytes = row.agentProfileJSON
         var failAdmission = true
         var acknowledged: [UUID]?
@@ -236,7 +236,7 @@ struct HanlinAgentTriggerPersistenceTests {
         profile.triggers[0].schedule = .init(kind: .once, startAt: due, timeZoneIdentifier: "UTC", missedRunPolicy: .skip)
         try row.setAgentProfile(profile, in: container.mainContext)
         try container.mainContext.save()
-        let trigger = try #require(row.agentProfileSnapshot()).triggers[0]
+        let trigger = try #require(try row.agentProfileSnapshot()).triggers[0]
         var failedOnce = false
         var missedAttempts: [UUID] = []
         var admittedIDs: [[UUID]] = []
@@ -307,7 +307,7 @@ struct HanlinAgentTriggerPersistenceTests {
         profile.triggers[0].schedule = .init(kind: .once, startAt: due, timeZoneIdentifier: "UTC", missedRunPolicy: .skip)
         try row.setAgentProfile(profile, in: container.mainContext)
         try container.mainContext.save()
-        let trigger = try #require(row.agentProfileSnapshot()).triggers[0]
+        let trigger = try #require(try row.agentProfileSnapshot()).triggers[0]
         func save(_ queue: HanlinAgentTriggerQueue, _ owner: AllModels) throws {
             try owner.saveAgentTriggerQueue(queue, replacing: owner.agentTriggerQueueJSON, in: container.mainContext)
         }
@@ -346,7 +346,7 @@ struct HanlinAgentTriggerPersistenceTests {
         profile.triggers[0].schedule = .init(kind: .once, startAt: due, timeZoneIdentifier: "UTC", missedRunPolicy: .skip)
         try row.setAgentProfile(profile, in: container.mainContext)
         try container.mainContext.save()
-        let trigger = try #require(row.agentProfileSnapshot()).triggers[0]
+        let trigger = try #require(try row.agentProfileSnapshot()).triggers[0]
         var failedOnce = false
         var acknowledged: [UUID]?
 
