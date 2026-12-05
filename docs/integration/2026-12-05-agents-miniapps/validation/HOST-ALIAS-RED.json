@@ -1,0 +1,14 @@
+{
+  "rc": 1,
+  "stdout": "\u2716 structure is opt-in and shares exactly one original canonical outline per explicit request (372.847917ms)\n\u2716 the same original service restores exact source and revision after proposal-analysis failure (583.398625ms)\n\u2139 tests 2\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 2\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 787.090459\n\n\u2716 failing tests:\n\ntest at AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structure.test.mjs:81:1\n\u2716 structure is opt-in and shares exactly one original canonical outline per explicit request (372.847917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  0 !== 1\n  \n      at TestContext.<anonymous> (file:///Users/m1/builds/hanlin-integration-agents-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structure.test.mjs:106:10)\n      at async Test.run (node:internal/test_runner/test:1088:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:332:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    expected: 1,\n    operator: 'strictEqual'\n  }\n\ntest at AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs:279:1\n\u2716 the same original service restores exact source and revision after proposal-analysis failure (583.398625ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + 'export const savedSource = \"unchanged\";\\n'\n  - \"import {Chart, Required} from '@structured/components';\\n\" +\n  -   'const view=<Chart data={[]}/>;'\n  \n      at TestContext.<anonymous> (file:///Users/m1/builds/hanlin-integration-agents-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs:302:10)\n      at async Test.run (node:internal/test_runner/test:1088:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:332:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'export const savedSource = \"unchanged\";\\n',\n    expected: \"import {Chart, Required} from '@structured/components';\\nconst view=<Chart data={[]}/>;\",\n    operator: 'strictEqual'\n  }\n",
+  "stderr": "",
+  "command": [
+    "/Users/m1/builds/hanlin-integration-agents-7d404929/tooling/node-v24.5.0-darwin-arm64/bin/node",
+    "--test",
+    "--test-name-pattern=structure is opt-in and shares exactly one original canonical outline|the same original service restores exact source and revision after proposal-analysis failure",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structure.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs"
+  ],
+  "TMPDIR": "/tmp",
+  "tmpRealpath": "/private/tmp"
+}

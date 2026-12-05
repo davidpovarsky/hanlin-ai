@@ -1,0 +1,53 @@
+{
+  "cause": "Fixture paths were aliases while original compiler host uses canonical project root. Instrumentation was observing persisted disk text under a different path key.",
+  "changes": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-bindings.test.mjs",
+      "beforeSHA256": "e3ca476ff5aca78c964ca2c56c30b1bd71498a7005e33e9a59e969fffda23d41",
+      "afterSHA256": "f12a70b217a5d219d0f89e3136ecf915e067b9b00d9401517a596ea1fe93bef1"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-composition.test.mjs",
+      "beforeSHA256": "62336a997212aec0027bc1f67eb603b7b5479910a18293331f2694433edc8095",
+      "afterSHA256": "1a7f5f63a17e0ea222af5118e888ee8616950c98e2adba379161af659ab1e9d5"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-property-insertion.test.mjs",
+      "beforeSHA256": "68fc0f65c1f7057fb0148dc24cb21ee65f2a14c82f479b34ea71ef23a44edc6e",
+      "afterSHA256": "8eb9f046b015329c0fb11a7e5443605028d11e5cea83e0a0a692175028c8f1f3"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structure.test.mjs",
+      "beforeSHA256": "205859afd5b3d090e390dda86d70eb63471a5bf224ee1e6b78f35f18b307cbc5",
+      "afterSHA256": "48a1da6add60db242f3b4bf729896a02ad2c56265b9705bebe82dd9842ab58ee"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs",
+      "beforeSHA256": "3dd3dbb5d31d61cf00f9369aaf38fe40adc7b6f6dbde32eb47fbe8f81ff89e7e",
+      "afterSHA256": "9dae5a3206d1d8bb26f2f9afe1b4df34f3215c2b42c0c9d8cd9d9f31c3541564"
+    }
+  ],
+  "command": [
+    "/Users/m1/builds/hanlin-integration-agents-7d404929/tooling/node-v24.5.0-darwin-arm64/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-name-pattern=a failed original proposal analysis restores source and snapshot generation before disposal|temporary import and proposal programs restore source and versions on success and compiler failure|insertion restores original source and snapshot generation when original proposal analysis fails|structure is opt-in and shares exactly one original canonical outline per explicit request|the same original service restores its opening source and revision after a proposal or compiler exception|the same original service restores exact source and revision after proposal-analysis failure",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-bindings.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-composition.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-property-insertion.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structure.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs"
+  ],
+  "environment": {
+    "node": "24.5.0",
+    "typescript": "6.0.3",
+    "TMPDIR": "/tmp",
+    "tmpRealpath": "/private/tmp"
+  },
+  "returncode": 0,
+  "duration": 8.339914083480835,
+  "stdout": "\u2714 a failed original proposal analysis restores source and snapshot generation before disposal (822.884625ms)\n\u2714 temporary import and proposal programs restore source and versions on success and compiler failure (1814.7285ms)\n\u2714 insertion restores original source and snapshot generation when original proposal analysis fails (1623.465583ms)\n\u2714 structure is opt-in and shares exactly one original canonical outline per explicit request (722.341208ms)\n\u2714 the same original service restores its opening source and revision after a proposal or compiler exception (1769.506625ms)\n\u2714 the same original service restores exact source and revision after proposal-analysis failure (844.787125ms)\n\u2139 tests 6\n\u2139 suites 0\n\u2139 pass 6\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 8310.015333\n",
+  "stderr": "",
+  "assertionsChanged": false,
+  "productCodeChanged": false
+}
