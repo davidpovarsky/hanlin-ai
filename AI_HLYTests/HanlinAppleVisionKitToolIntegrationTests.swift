@@ -36,7 +36,7 @@ struct HanlinAppleVisionKitToolIntegrationTests {
         let route = try #require(actions.first?.route)
         #expect(route.appID == HanlinAppleVisionKitRoute.appID && route.screen == HanlinAppleVisionKitRoute.screen)
         #expect(Set(route.payload.values.keys) == ["requestJSON"])
-        let request = try #require(HanlinAppleVisionKitRoute.request(from: route))
+        let request = try #require(try HanlinAppleVisionKitRoute.request(from: route))
         switch request {
         case .document(let value):
             #expect(operation == "scan_document" && value.output == .pdf && value.imageCompressionQuality == 0.8)
