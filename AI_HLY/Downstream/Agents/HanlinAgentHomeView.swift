@@ -658,8 +658,8 @@ struct HanlinAgentHomeView: View {
         let ids = live.home.pendingInvocationIDs
         let failure = await withTaskGroup(of: String?.self, returning: String?.self) { group in
             for id in ids {
-                group.addTask { @MainActor in
-                    do { try await live.home.cancelInvocation(id); return nil }
+                group.addTask { @MainActor [home = live.home] in
+                    do { try await home.cancelInvocation(id); return nil }
                     catch { return error.localizedDescription }
                 }
             }

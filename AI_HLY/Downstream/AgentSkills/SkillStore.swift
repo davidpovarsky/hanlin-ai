@@ -467,14 +467,18 @@ public final class SkillStore {
             }
             let originalDigest = try sourceDigest(at: base)
             let override = overridesDirectoryURL.appendingPathComponent(skillID.rawValue, isDirectory: true)
-            try mutateSource(id: skillID, isOverride: base.standardizedFileURL == override.standardizedFileURL,
-                originalDigest: originalDigest, proposed: cachedState) { replacement in
-                try self.prepareSourceCopy(from: base, to: replacement)
-                let destination = replacement.appendingPathComponent(clean).standardizedFileURL.resolvingSymlinksInPath()
-                guard destination.path.hasPrefix(replacement.standardizedFileURL.resolvingSymlinksInPath().path + "/") else {
-                    throw SkillImportError.stagingFailed("Invalid Skill resource path.")
+            // The optional source builder is invoked synchronously inside this
+            // transaction. The resource update must not outlive that call.
+            try withoutActuallyEscaping(update) { update in
+                try mutateSource(id: skillID, isOverride: base.standardizedFileURL == override.standardizedFileURL,
+                    originalDigest: originalDigest, proposed: cachedState) { replacement in
+                    try self.prepareSourceCopy(from: base, to: replacement)
+                    let destination = replacement.appendingPathComponent(clean).standardizedFileURL.resolvingSymlinksInPath()
+                    guard destination.path.hasPrefix(replacement.standardizedFileURL.resolvingSymlinksInPath().path + "/") else {
+                        throw SkillImportError.stagingFailed("Invalid Skill resource path.")
+                    }
+                    try update(destination, base.appendingPathComponent(clean))
                 }
-                try update(destination, base.appendingPathComponent(clean))
             }
         }
     }
