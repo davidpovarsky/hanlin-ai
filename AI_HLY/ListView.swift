@@ -64,6 +64,7 @@ struct ListView: View {
     @State private var measuredContainerWidth: CGFloat = 0
     @State private var selectedChatRecord: ChatRecords? = nil
     @State private var wideColumnVisibility: NavigationSplitViewVisibility = .automatic
+    @State private var preferredCompactColumn: NavigationSplitViewColumn = .detail
     @State private var hasInitializedWorkspaceRoute = false
     #if DEBUG || HANLIN_TESTING
     private final class FollowLatestActionDiagnostics {
@@ -304,7 +305,7 @@ struct ListView: View {
     }
 
     var body: some View {
-        NavigationSplitView(columnVisibility: columnVisibility, preferredCompactColumn: .constant(.detail)) {
+        NavigationSplitView(columnVisibility: columnVisibility, preferredCompactColumn: $preferredCompactColumn) {
             if !useCompactWorkspace {
                 sidebarContent
                     .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
